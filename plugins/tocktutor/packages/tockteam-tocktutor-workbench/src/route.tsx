@@ -6966,7 +6966,7 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
     pendingEditorFocus.current?.()
     const container = root.current
     if (!active || snapshot.path === null || container === null) return
-    const selector = snapshot.mode === 'source' ? '.cm-content' : snapshot.mode === 'live-preview' ? '.tocktutor-crepe-editor .ProseMirror' : '[aria-label$="View"]'
+    const selector = snapshot.mode === 'source' ? '.cm-content' : snapshot.mode === 'live-preview' ? '.tocktutor-crepe-editor .ProseMirror' : 'section[aria-label="Reading View"]'
     const stop = (): void => {
       observer.disconnect()
       container.ownerDocument.removeEventListener('pointerdown', stop, true)

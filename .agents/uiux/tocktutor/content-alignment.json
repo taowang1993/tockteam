@@ -1,4 +1,590 @@
 {
+  "readingPassiveOutlineRefresh": {
+    "id": "tockteam-8tl1.2-passive-reading-outline-2026-10-04",
+    "status": "capture-verified-user-review-pending",
+    "publicationAllowlist": [
+      "tocktutor-editor-reading.png"
+    ],
+    "screenshotSha256": "47255c478d6213a99737ef96b931bed778b135c2ae5438ce21fa2bde2414f393",
+    "captureProof": "/private/tmp/tocktutor-passive-outline.D9W2D2/d8/capture-proof.json",
+    "guardStop": "/private/tmp/tocktutor-passive-outline.D9W2D2/d8/guard-stop.json",
+    "previousReading": {
+      "sha256": "de6edded659b2dfdb7967ebc82c3879438084a07a4ad2ba98f911ab3fc426435",
+      "captureProof": "/private/tmp/tocktutor-reading-focus.BhusEa/d6/capture-proof.json",
+      "backup": "/private/tmp/tocktutor-passive-outline.D9W2D2/pub/previous-content-alignment.json"
+    },
+    "historicalReadingRefreshes": "readingIconsRefresh and readingFocusRefresh describe earlier D4/D6 captures, not this current image.",
+    "sourceRouteSha256": "27a63b2453fdff86a81140d64265d5884351e2e06beb3c82ed12acdf96672e32",
+    "passiveReadingRoot": {
+      "path": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
+      "sha256": "0d7d24fbcb42078f1dc0f1c0a6b1ab0f4cb9fb2adad992c38cade21de4636ef4",
+      "tuple": {
+        "dev": 16777234,
+        "ino": 235488458,
+        "uid": 501,
+        "gid": 20,
+        "mode": 33188,
+        "size": 24973,
+        "mtimeMs": 1791120304708.5884,
+        "ctimeMs": 1791120304708.5884
+      }
+    },
+    "SDKBuildInputWindow": {
+      "at": "2026-10-04T13:28:48.280Z",
+      "SDKSourceReadWindowClosed": true,
+      "SDKSourceLeaseReleased": true,
+      "sharedArtifactsRemainReservedUntilUIRelease": true,
+      "buildInput": {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+        "sha256": "889778e4793e0d4dc3b8163aef72d83e9b0a78b88b82c683d451cc4c93ba3cd7",
+        "tuple": {
+          "dev": 16777234,
+          "ino": 234882358,
+          "uid": 501,
+          "gid": 20,
+          "mode": 33188,
+          "size": 38358,
+          "mtimeMs": 1791104201449.9082,
+          "ctimeMs": 1791104201449.9082
+        }
+      },
+      "builtSDKAPI": {
+        "path": "/Users/taowang/projects/tockteam/dist/user-raycast/api.mjs",
+        "sha256": "f2434d0653e432e09565121f420c8bc6c78e2b76d55ea7c96eb6354aafd43e53",
+        "tuple": {
+          "dev": 16777234,
+          "ino": 339700828,
+          "uid": 501,
+          "gid": 20,
+          "mode": 33188,
+          "size": 36875,
+          "mtimeMs": 1791117093622.9512,
+          "ctimeMs": 1791117093622.9512
+        }
+      },
+      "exactReadonlyBuildRecipeMatched": true,
+      "SDKExecuted": false,
+      "SDKAcceptance": false,
+      "APIInputBackup": "/private/tmp/tocktutor-passive-outline.D9W2D2/SDK-API889-input.ts",
+      "aliasTestPeerRebaseline": {
+        "prior9029": {
+          "path": "/Users/taowang/projects/tockteam/tests/user-raycast-action-aliases.test.ts",
+          "sha256": "9029b1aed5d81fc97c7f7deb523a2fed9d16ae03625611349b6c237cfe1f141a",
+          "tuple": {
+            "dev": 16777234,
+            "ino": 339582231,
+            "uid": 501,
+            "gid": 20,
+            "mode": 33188,
+            "size": 9922,
+            "mtimeMs": 1791119217610.3833,
+            "ctimeMs": 1791119217610.3833
+          }
+        },
+        "current": {
+          "path": "/Users/taowang/projects/tockteam/tests/user-raycast-action-aliases.test.ts",
+          "sha256": "e5fc9827c7a1b5f895d0ff4f98b2858cce4a8df551f2ab303d9260254383ddf0",
+          "tuple": {
+            "dev": 16777234,
+            "ino": 339582231,
+            "uid": 501,
+            "gid": 20,
+            "mode": 33188,
+            "size": 9964,
+            "mtimeMs": 1791120300833.0308,
+            "ctimeMs": 1791120300833.0308
+          }
+        },
+        "reason": "Peer01a0f5f3 confirmed authorized canonical compare two-line setup correction before receiving hold; all4 bodies unchanged. Not restored or touched by UI agent."
+      }
+    },
+    "REDProof": "/private/tmp/tocktutor-passive-outline.D9W2D2/d7/capture-proof.json",
+    "actualBootWitness": [
+      {
+        "id": "@tockteam/skins",
+        "rev": "64e5e889bd727fa2-51",
+        "url": "/plugins/??@tockteam/skins/client.js&rev=64e5e889bd727fa2-51",
+        "httpStatus": 200,
+        "contentType": "text/javascript; charset=utf-8",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "servedBytes": 1858752,
+        "normalizedSha256": "c9ec9789fd244c2a5c981e1c7bc0b149af8aece65ce5c34e3a6a93f62c5562c8",
+        "trailerMatchesPinnedClientModules": true
+      },
+      {
+        "id": "@tockteam/tocktutor-workbench",
+        "rev": "64e5e889bd727fa2-2",
+        "url": "/plugins/??@tockteam/tocktutor-workbench/client.js&rev=64e5e889bd727fa2-2",
+        "httpStatus": 200,
+        "contentType": "text/javascript; charset=utf-8",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "servedBytes": 6330640,
+        "normalizedSha256": "c17b2cbf805f682eef4f53abdc2f3f8f35c6bfd4365b6a3d4148843f25fec574",
+        "trailerMatchesPinnedClientModules": true
+      }
+    ],
+    "focusChecks": {
+      "afterEntering": {
+        "active": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "noteIsActive": false,
+        "editIsActive": true,
+        "noteFocusVisible": false,
+        "editFocusVisible": true,
+        "note": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "none",
+          "outlineWidth": "1.5px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "edit": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        }
+      },
+      "afterFindClose": {
+        "active": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "none",
+          "outlineWidth": "1px",
+          "outlineColor": "rgb(153, 200, 255)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "noteIsActive": true,
+        "editIsActive": false,
+        "noteFocusVisible": true,
+        "editFocusVisible": false,
+        "note": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "none",
+          "outlineWidth": "1px",
+          "outlineColor": "rgb(153, 200, 255)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "edit": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "none",
+          "outlineWidth": "1.5px",
+          "outlineColor": "rgb(207, 211, 214)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        }
+      },
+      "editKeyboard": {
+        "active": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "noteIsActive": false,
+        "editIsActive": true,
+        "noteFocusVisible": false,
+        "editFocusVisible": true,
+        "note": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "none",
+          "outlineWidth": "1.5px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "edit": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        }
+      },
+      "linkKeyboard": {
+        "text": "Welcome",
+        "focusVisible": true,
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(153, 200, 255)",
+        "boxShadow": "none"
+      },
+      "final": {
+        "active": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "none",
+          "outlineWidth": "1px",
+          "outlineColor": "rgb(153, 200, 255)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "noteIsActive": true,
+        "editIsActive": false,
+        "noteFocusVisible": true,
+        "editFocusVisible": false,
+        "note": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "none",
+          "outlineWidth": "1px",
+          "outlineColor": "rgb(153, 200, 255)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "edit": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "none",
+          "outlineWidth": "1.5px",
+          "outlineColor": "rgb(207, 211, 214)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        }
+      }
+    },
+    "actualCleanup": {
+      "id": "2b5f3c8b-f88f-4ced-afa5-128eeb963f99",
+      "stopped": true,
+      "rootPid": 99400,
+      "recordedPids": [
+        99400,
+        99402,
+        99403,
+        99405,
+        99406,
+        99409,
+        99439,
+        99564,
+        99565,
+        99566,
+        99567,
+        99568,
+        99569,
+        99640,
+        99778,
+        99779,
+        99781,
+        99782,
+        99783,
+        99784,
+        190,
+        191,
+        192,
+        193,
+        194,
+        312,
+        313
+      ],
+      "remaining": [],
+      "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-jbmYI0"
+    },
+    "namedCliCleanup": {
+      "namedOnly": true,
+      "daemonPid": 278,
+      "sessionFile": "/private/tmp/tocktutor-passive-outline.D9W2D2/d8/cli-state/20cbab448a73888a/tocktutor-passive-outline-d8-D9W2D2.session",
+      "socketPath": "/private/tmp/tocktutor-passive-outline.D9W2D2/d8/s/cli/ed1800a2253a613e.sock",
+      "globalInventoryQueried": false,
+      "errors": [],
+      "detach": {
+        "session": "tocktutor-passive-outline-d8-D9W2D2",
+        "status": "detached"
+      },
+      "close": {
+        "session": "tocktutor-passive-outline-d8-D9W2D2",
+        "status": "not-open"
+      },
+      "sessionFileAbsent": true,
+      "socketAbsent": true,
+      "pidAbsent": true
+    },
+    "userEyePending": true,
+    "parentEyePassed": false,
+    "imageReaderBlocked": true,
+    "unrelatedExistingCapturesUnchanged": 61,
+    "scopeLimitations": [
+      "Only Reading View dark/no skin. Existing non-Reading captures are protected.",
+      "Root broad tests deferred by owner: unfinished foreign Alias test and known three gallery historical expectation gaps.",
+      "Nested full first run had unrelated host-death ESRCH failure; unchanged focused retry and full2134 retry passed.",
+      "No SDK/native/account/installed/release acceptance. Keyboard Edit focus remains visible; canonical capture focus must be the Reading section."
+    ]
+  },
+  "readingFocusRefresh": {
+    "id": "tockteam-8tl1.1-reading-focus-2026-10-04",
+    "status": "capture-verified-user-review-pending",
+    "publicationAllowlist": [
+      "tocktutor-editor-reading.png"
+    ],
+    "screenshotSha256": "de6edded659b2dfdb7967ebc82c3879438084a07a4ad2ba98f911ab3fc426435",
+    "captureProof": "/private/tmp/tocktutor-reading-focus.BhusEa/d6/capture-proof.json",
+    "guardStop": "/private/tmp/tocktutor-reading-focus.BhusEa/d6/guard-stop.json",
+    "previousReading": {
+      "sha256": "5fdc68fd778deed88240603283777f6ba9d4bdfc93e49f2a8eeee6d3cd60d986",
+      "captureProof": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/ttc1.NcpmxE/d4-receipt.json",
+      "backup": "/private/tmp/tocktutor-reading-focus.BhusEa/pub/previous-content-alignment.json"
+    },
+    "historicalReadingIconsRefresh": "The existing readingIconsRefresh entry describes the earlier D4 capture, not this current image.",
+    "sourceRouteSha256": "27a63b2453fdff86a81140d64265d5884351e2e06beb3c82ed12acdf96672e32",
+    "actualBootWitness": [
+      {
+        "id": "@tockteam/skins",
+        "rev": "1ec225fd877af760-51",
+        "url": "/plugins/??@tockteam/skins/client.js&rev=1ec225fd877af760-51",
+        "httpStatus": 200,
+        "contentType": "text/javascript; charset=utf-8",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "servedBytes": 1858752,
+        "normalizedSha256": "c9ec9789fd244c2a5c981e1c7bc0b149af8aece65ce5c34e3a6a93f62c5562c8",
+        "trailerMatchesPinnedClientModules": true
+      },
+      {
+        "id": "@tockteam/tocktutor-workbench",
+        "rev": "1ec225fd877af760-2",
+        "url": "/plugins/??@tockteam/tocktutor-workbench/client.js&rev=1ec225fd877af760-2",
+        "httpStatus": 200,
+        "contentType": "text/javascript; charset=utf-8",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "servedBytes": 6330627,
+        "normalizedSha256": "735d10294097835754f0919a7dca7f276a7d48f2e7b79a9c447d5a9e088a1b9e",
+        "trailerMatchesPinnedClientModules": true
+      }
+    ],
+    "focusChecks": {
+      "afterEntering": {
+        "active": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "noteIsActive": false,
+        "editIsActive": true,
+        "noteFocusVisible": false,
+        "editFocusVisible": true,
+        "note": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "none",
+          "outlineWidth": "1.5px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "edit": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        }
+      },
+      "afterFindClose": {
+        "active": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "auto",
+          "outlineWidth": "1px",
+          "outlineColor": "rgb(153, 200, 255)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "noteIsActive": true,
+        "editIsActive": false,
+        "noteFocusVisible": true,
+        "editFocusVisible": false,
+        "note": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "auto",
+          "outlineWidth": "1px",
+          "outlineColor": "rgb(153, 200, 255)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "edit": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "none",
+          "outlineWidth": "1.5px",
+          "outlineColor": "rgb(207, 211, 214)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        }
+      },
+      "editKeyboard": {
+        "active": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "noteIsActive": false,
+        "editIsActive": true,
+        "noteFocusVisible": false,
+        "editFocusVisible": true,
+        "note": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "none",
+          "outlineWidth": "1.5px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "edit": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(249, 250, 251)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        }
+      },
+      "final": {
+        "active": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "auto",
+          "outlineWidth": "1px",
+          "outlineColor": "rgb(153, 200, 255)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "noteIsActive": true,
+        "editIsActive": false,
+        "noteFocusVisible": true,
+        "editFocusVisible": false,
+        "note": {
+          "tag": "SECTION",
+          "label": "Reading View",
+          "outlineStyle": "auto",
+          "outlineWidth": "1px",
+          "outlineColor": "rgb(153, 200, 255)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        },
+        "edit": {
+          "tag": "BUTTON",
+          "label": "Switch to Editing View",
+          "outlineStyle": "none",
+          "outlineWidth": "1.5px",
+          "outlineColor": "rgb(207, 211, 214)",
+          "outlineOffset": "0px",
+          "boxShadow": "none",
+          "borderRadius": "0px"
+        }
+      }
+    },
+    "actualCleanup": {
+      "id": "aa4628d6-ed9d-426f-b333-85bf12395e6b",
+      "stopped": true,
+      "rootPid": 93127,
+      "recordedPids": [
+        93127,
+        93129,
+        93130,
+        93131,
+        93132,
+        93135,
+        93142,
+        93343,
+        93345,
+        93352,
+        93583,
+        93587,
+        93589,
+        93749,
+        93750,
+        93751,
+        93752
+      ],
+      "remaining": [],
+      "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-Bb0oB2"
+    },
+    "namedCliCleanup": {
+      "namedOnly": true,
+      "daemonPid": 93888,
+      "sessionFile": "/private/tmp/tocktutor-reading-focus.BhusEa/d6/cli-state/baa108f31c770f54/tocktutor-reading-focus-d6.session",
+      "socketPath": "/private/tmp/tocktutor-reading-focus.BhusEa/d6/s/cli/baa108f31c770f54-tocktutor-reading-focus-d6.sock",
+      "globalInventoryQueried": false,
+      "errors": [],
+      "detach": {
+        "session": "tocktutor-reading-focus-d6",
+        "status": "detached"
+      },
+      "close": {
+        "session": "tocktutor-reading-focus-d6",
+        "status": "not-open"
+      },
+      "sessionFileAbsent": true,
+      "socketAbsent": true,
+      "pidAbsent": true
+    },
+    "userEyePending": true,
+    "parentEyePassed": false,
+    "imageReaderBlocked": true,
+    "unrelatedExistingCapturesUnchanged": 61,
+    "scopeLimitations": [
+      "Only Reading View dark/no skin. Existing non-Reading captures are protected.",
+      "Root broad tests deferred by owner: unfinished foreign Alias test and known three gallery historical expectation gaps.",
+      "Nested full first run had unrelated host-death ESRCH failure; unchanged focused retry and full2134 retry passed.",
+      "No SDK/native/account/installed/release acceptance. Keyboard Edit focus remains visible; canonical capture focus must be the Reading section."
+    ]
+  },
   "readingIconsRefresh": {
     "id": "tockteam-8tl1-reading-2026-10-04",
     "status": "capture-verified-user-review-pending",
@@ -6352,10 +6938,10 @@
     "tocktutor-editor-reading.png": {
       "product": "TockTutor Source-Built Desktop",
       "captureScope": "real-desktop",
-      "refreshId": "tockteam-8tl1-reading-2026-10-04",
-      "sourceCommit": "3d4157af82789e6755b7bb49f74e3800b0c44cb2",
+      "refreshId": "tockteam-8tl1.2-passive-reading-outline-2026-10-04",
+      "sourceCommit": "f9a6dd6cea3d7ff1b7422f6ff21fdc23af54edfa",
       "sourceDirty": true,
-      "sourceProvenance": "Frozen Source10/Source2Fix TockTutor and skins TEMP candidates over the unchanged staged Desktop runtime. B1 build verification failed; P1 is current-read custody, not build-time, whole-repository or SDK acceptance.",
+      "sourceProvenance": "Official Workbench build and bounded quick Desktop staging from current UI sources over unchanged built Desktop Host and SDK API889 artifacts. Actual served client bytes matched the fresh staged payload. The independent SDK source lease was released after its API889 read-only compile verification; subsequent peer-owned SDK edits are not these captured compiled bytes. No whole-repository or SDK acceptance.",
       "route": "/tocktutor/UIUX%20Comparison.md",
       "path": "UIUX Comparison.md",
       "mode": "reading",
@@ -6368,9 +6954,9 @@
       },
       "theme": "dark",
       "skin": null,
-      "capturedAt": "2026-10-04T10:16:22.067Z",
-      "sha256": "5fdc68fd778deed88240603283777f6ba9d4bdfc93e49f2a8eeee6d3cd60d986",
-      "bytes": 279249,
+      "capturedAt": "2026-10-04T13:29:37.583Z",
+      "sha256": "47255c478d6213a99737ef96b931bed778b135c2ae5438ce21fa2bde2414f393",
+      "bytes": 279328,
       "visibleState": {
         "geometry": [
           1512,
@@ -7273,7 +7859,43 @@
         "documentMode": "reading",
         "assertedText": "Markdown Rendering Lab",
         "assertionPassed": true,
-        "overlayCount": 0
+        "overlayCount": 0,
+        "focus": {
+          "active": {
+            "tag": "SECTION",
+            "label": "Reading View",
+            "outlineStyle": "none",
+            "outlineWidth": "1px",
+            "outlineColor": "rgb(153, 200, 255)",
+            "outlineOffset": "0px",
+            "boxShadow": "none",
+            "borderRadius": "0px"
+          },
+          "noteIsActive": true,
+          "editIsActive": false,
+          "noteFocusVisible": true,
+          "editFocusVisible": false,
+          "note": {
+            "tag": "SECTION",
+            "label": "Reading View",
+            "outlineStyle": "none",
+            "outlineWidth": "1px",
+            "outlineColor": "rgb(153, 200, 255)",
+            "outlineOffset": "0px",
+            "boxShadow": "none",
+            "borderRadius": "0px"
+          },
+          "edit": {
+            "tag": "BUTTON",
+            "label": "Switch to Editing View",
+            "outlineStyle": "none",
+            "outlineWidth": "1.5px",
+            "outlineColor": "rgb(207, 211, 214)",
+            "outlineOffset": "0px",
+            "boxShadow": "none",
+            "borderRadius": "0px"
+          }
+        }
       },
       "runtimeErrors": [],
       "failedRequests": [],
@@ -7282,8 +7904,8 @@
         "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
         "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
       ],
-      "runtimeErrorMonitoring": "Playwright pageerror/console-error/request-failed listeners installed before navigation on the returned owned CDP endpoint. Cold-start diagnostics retained separately; no cause inferred.",
-      "proofFile": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/ttc1.NcpmxE/d4-receipt.json",
+      "runtimeErrorMonitoring": "Playwright pageerror, console-error and request monitors started before Reading interactions on the returned owned CDP endpoint. Guard artifacts preserve startup logs separately.",
+      "proofFile": "/private/tmp/tocktutor-passive-outline.D9W2D2/d8/capture-proof.json",
       "userEyePending": true
     },
     "tocktutor-editor-source.png": {

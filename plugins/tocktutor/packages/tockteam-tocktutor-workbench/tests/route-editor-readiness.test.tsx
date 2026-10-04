@@ -50,6 +50,28 @@ function readyEditor() {
 }
 
 describe('deferred route editor focus', () => {
+  it('focuses the note instead of Edit when entering Reading View', async () => {
+    mountRoute()
+    await waitForLoadedNote()
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to Reading View' }))
+    const note = await screen.findByRole('region', { name: 'Reading View', exact: true })
+    await waitFor(() => expect(document.activeElement).toBe(note))
+  })
+
+  it('returns focus to the note instead of Edit when closing Find in Reading View', async () => {
+    mountRoute()
+    await waitForLoadedNote()
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to Reading View' }))
+    const note = await screen.findByRole('region', { name: 'Reading View', exact: true })
+    const isMac = /Mac|iPhone|iPad/u.test(navigator.platform)
+    fireEvent.keyDown(note, { key: 'f', ctrlKey: !isMac, metaKey: isMac })
+    const find = await screen.findByRole('searchbox', { name: 'Find in Note', exact: true })
+    await waitFor(() => expect(document.activeElement).toBe(find))
+    fireEvent.keyDown(find, { key: 'Escape' })
+    await waitFor(() => expect(document.activeElement).toBe(note))
+    expect(screen.queryByRole('searchbox', { name: 'Find in Note', exact: true })).toBeNull()
+  })
+
   it('focuses the editor when its asynchronous renderer is ready', async () => {
     mountRoute()
     await waitForLoadedNote()

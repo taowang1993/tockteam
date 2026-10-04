@@ -75,7 +75,7 @@ export function ImageViewerDialog(props) {
     };
     // Keep media and controls in separate rows over a uniformly dimmed app.
     return (_jsx(Dialog, { open: image !== null, onOpenChange: open => { if (!open)
-            props.onClose(); }, children: _jsxs(DialogContent, { className: "fixed inset-0 z-[2147483647] box-border flex flex-col gap-3 overflow-hidden p-4 pt-[calc(var(--tockteam-titlebar-height,0px)+12px)] text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 [-webkit-app-region:no-drag]", "data-tocktutor-image-viewer": "", overlayClassName: "z-[2147483646] !bg-[color-mix(in_srgb,var(--dsw-alias-bg-base)_95%,transparent)]", showCloseButton: false, unstyled: true, onClick: event => { if (event.target === event.currentTarget && !panned.current)
+            props.onClose(); }, children: _jsxs(DialogContent, { className: "tocktutor-icons fixed inset-0 z-[2147483647] box-border flex flex-col gap-3 overflow-hidden p-4 pt-[calc(var(--tockteam-titlebar-height,0px)+12px)] text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 [-webkit-app-region:no-drag]", "data-tocktutor-image-viewer": "", overlayClassName: "z-[2147483646] !bg-[color-mix(in_srgb,var(--dsw-alias-bg-base)_95%,transparent)]", showCloseButton: false, unstyled: true, onClick: event => { if (event.target === event.currentTarget && !panned.current)
                 props.onClose(); }, onPointerDownCapture: event => { if (event.button === 0)
                 panned.current = false; }, onOpenAutoFocus: event => {
                 if (event.target instanceof HTMLElement) {
