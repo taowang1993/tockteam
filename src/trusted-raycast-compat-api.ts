@@ -397,7 +397,8 @@ export const Action = Object.assign(action, {
     } })
   },
 })
-export const ActionPanel = Object.assign(component('raycast-action-panel'), { Section: component('raycast-action-section') })
+export const ActionPanel = Object.assign(component('raycast-action-panel'), { Item: Action, Section: component('raycast-action-section') })
+export const ActionPanelItem = Action, ActionPanelSection = ActionPanel.Section
 
 const unsupported = (name: string): never => { throw new Error(`Raycast API ${name} is not admitted by this capability`) }
 export async function clearSearchBar(): Promise<void> { return unsupported('clearSearchBar') }
