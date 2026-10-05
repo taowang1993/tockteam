@@ -44,7 +44,7 @@ test('preserves the full TockTutor refresh and supersedes only explicitly retake
   for (const name of refresh.publicationAllowlist) {
     const capture = proof.captures[name]
     assert.equal(capture.captureScope, 'real-desktop', name)
-    const focused = proof.propertyColorsRefresh ?? proof.propertyAccessoriesRefresh ?? proof.livePreviewExpandedRefresh ?? proof.completedTaskRefresh
+    const focused = [proof.quoteColorRefresh, proof.propertyColorsRefresh, proof.propertyAccessoriesRefresh, proof.livePreviewExpandedRefresh, proof.completedTaskRefresh].find(refresh => refresh?.publicationAllowlist.includes(name))
     assert.equal(capture.refreshId, focused?.publicationAllowlist.includes(name) ? focused.id : refresh.id, name)
     assert.ok(Date.parse(capture.capturedAt) >= Date.parse(refresh.startedAt), name)
     assert.deepEqual(capture.geometry, { width: 1512, height: 949, deviceScaleFactor: 2 }, name)
@@ -217,9 +217,11 @@ test('matches the Properties dropdown to the sidebar and lightens only the autho
     assert.ok(appearance.arrowContrast >= 3)
   }
   for (const [index, name] of refresh.publicationAllowlist.entries()) {
-    const capture = proof.captures[name]
+    const superseded = proof.quoteColorRefresh?.previousCaptures[name]
+    const capture = superseded ?? proof.captures[name]
     assert.deepEqual(capture, verified.captures[name], name)
-    assert.equal(sha256(readFileSync(resolve(root, 'screenshots', name))), capture.sha256, name)
+    const image = superseded ? resolve(proof.quoteColorRefresh.captureProof, '..', 'previous-lower.png') : resolve(root, 'screenshots', name)
+    assert.equal(sha256(readFileSync(image)), capture.sha256, name)
     const png = readFileSync(resolve(refresh.captureProof, '..', index ? 'tt-lower.png' : 'tt-upper.png'))
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [3024, 1898])
     assert.equal(sha256(png), capture.sha256, name)
@@ -946,4 +948,39 @@ test('binds shared Markdown and structured documents to the captured content', (
   for (const pair of proof.pairs) {
     if (['comparison.md', 'UIUX Comparison.md'].includes(pair.tocktutor.path)) assert.equal(pair.tocktutor.contentSha256, ['imported-properties', 'live-preview', 'live-preview-lower'].includes(pair.surface) ? sharedHash : historicalHash, pair.surface)
   }
+})
+
+test('shows a purple Live Preview quote bar while preserving all other captures', () => {
+  const refresh = proof.quoteColorRefresh
+  assert.deepEqual(refresh.publicationAllowlist, ['tocktutor-live-preview-lower.png'])
+  const verified = JSON.parse(readFileSync(resolve(refresh.captureProof), 'utf8'))
+  const capture = proof.captures[refresh.publicationAllowlist[0]]
+  assert.deepEqual(capture, verified.capture)
+  assert.equal(sha256(readFileSync(resolve(root, 'screenshots', refresh.publicationAllowlist[0]))), capture.sha256)
+  assert.equal(capture.visibleState.color, 'rgb(166, 138, 249)')
+  assert.equal(capture.visibleState.quoteVisible, true)
+  assert.equal(capture.visibleState.propertiesExpanded, true)
+  assert.equal(capture.visibleState.propertyCount, 9)
+  assert.deepEqual(capture.visibleState.geometry, [1512, 949, 2])
+  assert.equal(capture.visibleState.rootColorScheme, 'dark')
+  assert.equal(capture.visibleState.rootSkin, null)
+  assert.equal(capture.visibleState.bodySkin, null)
+  assert.equal(capture.contentSha256, sha256(readFileSync(resolve(root, 'comparison.md'))))
+  assert.deepEqual(capture.runtimeErrors, [])
+  assert.deepEqual(capture.failedRequests, [])
+  assert.notEqual(verified.red.color, capture.visibleState.color)
+  assert.deepEqual(verified.red.quoteBounds, capture.visibleState.quoteBounds)
+  assert.equal(verified.appearances.length, 8)
+  for (const appearance of verified.appearances) {
+    assert.equal(appearance.color, appearance.expected)
+    assert.ok(appearance.contrast >= 3)
+  }
+  assert.equal(sha256(readFileSync(resolve(refresh.captureProof, '..', 'previous-lower.png'))), refresh.previousCaptures['tocktutor-live-preview-lower.png'].sha256)
+  assert.equal(Object.keys(verified.preservedCaptures).length, 61)
+  for (const [name, prior] of Object.entries(verified.preservedCaptures) as [string, { sha256: string; metadataSha256: string }][]) {
+    assert.equal(sha256(readFileSync(resolve(root, 'screenshots', name))), prior.sha256, name)
+    assert.equal(sha256(JSON.stringify(proof.captures[name])), prior.metadataSha256, name)
+  }
+  assert.ok(verified.cleanup.every((run: { stopped: boolean; remaining: number[] }) => run.stopped && !run.remaining.length))
+  assert.match(html, /Purple Quote Bar/u)
 })

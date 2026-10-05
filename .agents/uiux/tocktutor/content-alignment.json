@@ -5941,7 +5941,11 @@
         "route": "app://obsidian.md/index.html",
         "path": "comparison.md",
         "documentMode": "live-preview",
-        "geometry": [1512, 949, 2],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
         "theme": "obsidian",
         "rootColorScheme": "",
         "bodyColorScheme": "dark",
@@ -5952,11 +5956,24 @@
         "propertiesVisible": false,
         "propertyCount": 9,
         "scrollTop": 958,
-        "visibleHeadings": ["Data", "Code and Notes", "Small Heading"],
+        "visibleHeadings": [
+          "Data",
+          "Code and Notes",
+          "Small Heading"
+        ],
         "headingPositions": [
-          { "text": "Data", "top": 209.921875 },
-          { "text": "Code and Notes", "top": 454.171875 },
-          { "text": "Small Heading", "top": 804.0390625 }
+          {
+            "text": "Data",
+            "top": 209.921875
+          },
+          {
+            "text": "Code and Notes",
+            "top": 454.171875
+          },
+          {
+            "text": "Small Heading",
+            "top": 804.0390625
+          }
         ],
         "assertionPassed": true,
         "sha256": "4231cf9d02613e731e9000cb2459359c240e3c909f9d8126db79e6612a4c623c",
@@ -5996,7 +6013,11 @@
         "route": "app://obsidian.md/index.html",
         "path": "comparison.md",
         "documentMode": "live-preview",
-        "geometry": [1512, 949, 2],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
         "theme": "obsidian",
         "rootColorScheme": "",
         "bodyColorScheme": "dark",
@@ -6007,11 +6028,24 @@
         "propertiesVisible": true,
         "propertyCount": 9,
         "scrollTop": 0,
-        "visibleHeadings": ["Markdown Rendering Lab", "Structure", "Lists"],
+        "visibleHeadings": [
+          "Markdown Rendering Lab",
+          "Structure",
+          "Lists"
+        ],
         "headingPositions": [
-          { "text": "Markdown Rendering Lab", "top": 579.046875 },
-          { "text": "Structure", "top": 746.109375 },
-          { "text": "Lists", "top": 814.171875 }
+          {
+            "text": "Markdown Rendering Lab",
+            "top": 579.046875
+          },
+          {
+            "text": "Structure",
+            "top": 746.109375
+          },
+          {
+            "text": "Lists",
+            "top": 814.171875
+          }
         ],
         "assertionPassed": true,
         "sha256": "daa9eb94e4651602736e27ac3be3fd3cffed7370401a8ea3c697fe4915fffa36",
@@ -6899,7 +6933,11 @@
         "route": "/tocktutor/comparison.md",
         "path": "comparison.md",
         "documentMode": "live-preview",
-        "geometry": [1512, 949, 2],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
         "rootColorScheme": "dark",
         "rootSkin": null,
         "bodySkin": null,
@@ -6907,11 +6945,24 @@
         "propertiesVisible": true,
         "propertyCount": 9,
         "scrollTop": 0,
-        "visibleHeadings": ["Markdown Rendering Lab", "Structure", "Lists"],
+        "visibleHeadings": [
+          "Markdown Rendering Lab",
+          "Structure",
+          "Lists"
+        ],
         "headingPositions": [
-          { "text": "Markdown Rendering Lab", "top": 498.5 },
-          { "text": "Structure", "top": 637.5 },
-          { "text": "Lists", "top": 690.5 }
+          {
+            "text": "Markdown Rendering Lab",
+            "top": 498.5
+          },
+          {
+            "text": "Structure",
+            "top": 637.5
+          },
+          {
+            "text": "Lists",
+            "top": 690.5
+          }
         ],
         "completedTask": {
           "text": "Completed task",
@@ -8445,10 +8496,10 @@
     "tocktutor-live-preview-lower.png": {
       "product": "TockTutor Source-Built Desktop",
       "captureScope": "real-desktop",
-      "refreshId": "tockteam-2f2j-2026-10-04",
-      "sourceCommit": "f176241d852a28349ca6469efd97bc98e36351e1",
+      "refreshId": "tockteam-w56a-2026-10-05",
+      "sourceCommit": "09c1675e901c3cb36e99b37b6138903a0a6c3a5d",
       "sourceDirty": true,
-      "sourceProvenance": "Built and staged the sidebar-matched suggestion button and clearer Markdown divider. Frozen SDK/storage/report custody is preserved; visual checks are not SDK acceptance.",
+      "sourceProvenance": "Root build and quick stage with only the quote-color source addition. Existing tooltip changes remain separate and uncommitted. SDK source was held during compilation; later SDK edits are not part of this captured build or its acceptance.",
       "route": "/tocktutor/comparison.md",
       "path": "comparison.md",
       "mode": "live-preview",
@@ -8461,50 +8512,59 @@
       },
       "theme": "dark",
       "skin": null,
-      "capturedAt": "2026-10-04T02:32:33.932Z",
-      "sha256": "0e918619c099c1e7cbfdef60d62ea2f43d5be3a8fe96caea0a9ff73bc354e18c",
-      "bytes": 262201,
+      "capturedAt": "2026-10-05T02:28:10.872Z",
+      "sha256": "6ba8f5b6493ad5b5caf926638efee2e5f9a8f5695b3a582f49256eaefc88d2ca",
+      "bytes": 269686,
       "visibleState": {
-        "region": "lower",
-        "capturedAt": "2026-10-04T02:32:33.932Z",
+        "capturedAt": "2026-10-05T02:28:10.872Z",
         "route": "/tocktutor/comparison.md",
-        "path": "comparison.md",
-        "documentMode": "live-preview",
-        "geometry": [1512, 949, 2],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
         "rootColorScheme": "dark",
         "rootSkin": null,
         "bodySkin": null,
-        "propertiesExpanded": true,
-        "propertiesVisible": false,
-        "propertyCount": 9,
-        "scrollTop": 812.5,
-        "visibleHeadings": ["Data", "Code and Notes", "Small Heading"],
-        "headingPositions": [
-          { "text": "Data", "top": 210 },
-          { "text": "Code and Notes", "top": 448 },
-          { "text": "Small Heading", "top": 759.5234375 }
+        "color": "rgb(166, 138, 249)",
+        "expected": "rgb(166, 138, 249)",
+        "width": "4px",
+        "top": "4px",
+        "bottom": "4px",
+        "radius": "100px",
+        "quoteText": "A short quote should begin close to its leading bar.\n\nA second paragraph tests spacing inside the same quote.",
+        "quoteVisible": true,
+        "quoteBounds": {
+          "x": 562,
+          "y": 118,
+          "width": 700,
+          "height": 64
+        },
+        "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+        "visibleHeadings": [
+          "Data",
+          "Code and Notes",
+          "Small Heading"
         ],
-        "completedTask": {
-          "text": "Completed task",
-          "decoration": "line-through",
-          "visible": false
-        },
-        "pendingTask": {
-          "text": "Pending task with Welcome",
-          "decoration": "none",
-          "visible": true
-        },
+        "scrollTop": 812.5,
+        "propertyCount": 9,
+        "propertiesExpanded": true,
         "sourceVisible": false,
         "fontsReady": true,
-        "assertionPassed": true,
-        "sha256": "0e918619c099c1e7cbfdef60d62ea2f43d5be3a8fe96caea0a9ff73bc354e18c",
-        "bytes": 262201
+        "errors": [],
+        "failedRequests": [],
+        "region": "lower",
+        "documentMode": "live-preview",
+        "assertionPassed": true
       },
       "runtimeErrors": [],
-      "runtimeErrorMonitoring": "Owned Playwright pageerror, console-error and failed-request listeners before app-scoped note navigation; cold-start console archived separately.",
       "failedRequests": [],
-      "warnings": [],
-      "proofFile": ".beads/reports/2026-10-04-tocktutor-property-colors/proof.json"
+      "runtimeErrorMonitoring": "App-scoped Playwright pageerror, console-error and failed-request listeners before navigation, through eight appearances and capture. Cold-start warnings recorded separately.",
+      "warnings": [
+        "Existing unpackaged Electron CSP warning",
+        "Existing pinned DSH Vue compile-time feature-flags warning"
+      ],
+      "proofFile": ".beads/reports/2026-10-05-tocktutor-quote-color/proof.json"
     },
     "tocktutor-marketplace.png": {
       "product": "TockTutor Source-Built Desktop",
@@ -11428,7 +11488,12 @@
   "propertyAccessoriesRefresh": {
     "id": "tockteam-qs1w-2026-10-04",
     "status": "verified-historical",
-    "publicationAllowlist": ["tocktutor-editor-live-preview.png", "tocktutor-live-preview-lower.png", "obsidian-main-editor.png", "obsidian-live-preview-lower.png"],
+    "publicationAllowlist": [
+      "tocktutor-editor-live-preview.png",
+      "tocktutor-live-preview-lower.png",
+      "obsidian-main-editor.png",
+      "obsidian-live-preview-lower.png"
+    ],
     "unrelatedExistingCapturesUnchanged": 58,
     "sameNoteBytes": true,
     "samePropertyTypes": true,
@@ -11477,7 +11542,30 @@
       "id": "736d5104-3c0f-491b-a4dc-191cd321f310",
       "stopped": true,
       "rootPid": 49523,
-      "recordedPids": [49523,49525,49526,49527,49528,49535,49539,49737,49741,49979,49980,49981,49982,49983,49984,49985,49986,50146,50147,50148,50149,50332],
+      "recordedPids": [
+        49523,
+        49525,
+        49526,
+        49527,
+        49528,
+        49535,
+        49539,
+        49737,
+        49741,
+        49979,
+        49980,
+        49981,
+        49982,
+        49983,
+        49984,
+        49985,
+        49986,
+        50146,
+        50147,
+        50148,
+        50149,
+        50332
+      ],
       "remaining": [],
       "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-xftmlH"
     }
@@ -11498,8 +11586,15 @@
     "galleryVerification": {
       "route": "/.agents/uiux/tocktutor/tocktutor.html#live-preview",
       "mode": "gallery-preview",
-      "geometry": [1512, 949, 2],
-      "pixels": [3024, 1898],
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "pixels": [
+        3024,
+        1898
+      ],
       "theme": "dark",
       "rootSkin": null,
       "bodySkin": null,
@@ -11522,7 +11617,12 @@
         "displayId": 24,
         "focused": false,
         "rootPid": 4433,
-        "recordedPids": [4433, 4435, 4436, 4437],
+        "recordedPids": [
+          4433,
+          4435,
+          4436,
+          4437
+        ],
         "stopped": true,
         "remaining": []
       },
@@ -15989,5 +16089,97 @@
       "Navigation-aborted listTree requests and the existing Vue feature-flag warning are recorded, not suppressed or counted as confirmed product bugs.",
       "Page View retains the existing dark guest styling and clipped preformatted content; no guest-style change was attempted. Reader View is loaded and readable."
     ]
+  },
+  "quoteColorRefresh": {
+    "id": "tockteam-w56a-2026-10-05",
+    "status": "capture-verified-user-review-pending",
+    "publicationAllowlist": [
+      "tocktutor-live-preview-lower.png"
+    ],
+    "captureProof": ".beads/reports/2026-10-05-tocktutor-quote-color/proof.json",
+    "previousCaptures": {
+      "tocktutor-live-preview-lower.png": {
+        "product": "TockTutor Source-Built Desktop",
+        "captureScope": "real-desktop",
+        "refreshId": "tockteam-2f2j-2026-10-04",
+        "sourceCommit": "f176241d852a28349ca6469efd97bc98e36351e1",
+        "sourceDirty": true,
+        "sourceProvenance": "Built and staged the sidebar-matched suggestion button and clearer Markdown divider. Frozen SDK/storage/report custody is preserved; visual checks are not SDK acceptance.",
+        "route": "/tocktutor/comparison.md",
+        "path": "comparison.md",
+        "mode": "live-preview",
+        "contentSha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2",
+        "noteBytes": 1413,
+        "geometry": {
+          "width": 1512,
+          "height": 949,
+          "deviceScaleFactor": 2
+        },
+        "theme": "dark",
+        "skin": null,
+        "capturedAt": "2026-10-04T02:32:33.932Z",
+        "sha256": "0e918619c099c1e7cbfdef60d62ea2f43d5be3a8fe96caea0a9ff73bc354e18c",
+        "bytes": 262201,
+        "visibleState": {
+          "region": "lower",
+          "capturedAt": "2026-10-04T02:32:33.932Z",
+          "route": "/tocktutor/comparison.md",
+          "path": "comparison.md",
+          "documentMode": "live-preview",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "rootColorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "propertiesExpanded": true,
+          "propertiesVisible": false,
+          "propertyCount": 9,
+          "scrollTop": 812.5,
+          "visibleHeadings": [
+            "Data",
+            "Code and Notes",
+            "Small Heading"
+          ],
+          "headingPositions": [
+            {
+              "text": "Data",
+              "top": 210
+            },
+            {
+              "text": "Code and Notes",
+              "top": 448
+            },
+            {
+              "text": "Small Heading",
+              "top": 759.5234375
+            }
+          ],
+          "completedTask": {
+            "text": "Completed task",
+            "decoration": "line-through",
+            "visible": false
+          },
+          "pendingTask": {
+            "text": "Pending task with Welcome",
+            "decoration": "none",
+            "visible": true
+          },
+          "sourceVisible": false,
+          "fontsReady": true,
+          "assertionPassed": true,
+          "sha256": "0e918619c099c1e7cbfdef60d62ea2f43d5be3a8fe96caea0a9ff73bc354e18c",
+          "bytes": 262201
+        },
+        "runtimeErrors": [],
+        "runtimeErrorMonitoring": "Owned Playwright pageerror, console-error and failed-request listeners before app-scoped note navigation; cold-start console archived separately.",
+        "failedRequests": [],
+        "warnings": [],
+        "proofFile": ".beads/reports/2026-10-04-tocktutor-property-colors/proof.json"
+      }
+    },
+    "unrelatedExistingCapturesUnchanged": 61
   }
 }
