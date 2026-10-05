@@ -99,6 +99,10 @@ export function createUserRaycastStorage(path: string) {
   const storage = cache()
   return {
     get: storage.get, has: storage.has, set: storage.set, remove: storage.remove, subscribe: storage.subscribe, cache,
+    legacyCache: (namespace = '') => {
+      const view = cache(namespace)
+      return Object.freeze({ get: view.get, has: view.has, get isEmpty(): boolean { return view.isEmpty } })
+    },
     get isEmpty(): boolean { return storage.isEmpty },
     typed: true as const,
     allItems: async (): Promise<Record<string, UserRaycastLocalStorageValue>> => Object.fromEntries(localValues()),

@@ -10,6 +10,60 @@ import { pathToFileURL } from 'node:url'
 import { test } from 'node:test'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 
+test('legacy Cache read-only views preserve bytes and exact default and named membership without writes', t => {
+  const root = mkdtempSync(join(tmpdir(), 'user-raycast-legacy-cache-view-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const path = join(root, 'state.json'), sidecar = `${path}.local-storage.v1.json`, namespace = 'name\ud800'
+  const hash = (value: string) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
+  const prefix = `cache:${hash(namespace)}:`, publicKey = `${prefix}short`, lone = 'key\udc00'
+  const raw = JSON.stringify(Object.fromEntries([
+    ['plain', 'Old string'], ['empty', ''], ['large', 'x'.repeat(8000)], [lone, 'value\ud800\u0000🪴'],
+    [publicKey, 'Public prefix-shaped key'], [`${prefix}${hash('private')}`, 'Named old string'],
+  ])) + '\n'
+  writeFileSync(path, raw, { mode: 0o640 }); writeFileSync(sidecar, 'Unrelated invalid typed sidecar', { mode: 0o640 })
+  const tuple = (file: string) => { const s = lstatSync(file); return { dev: s.dev, ino: s.ino, mode: s.mode, bytes: s.size, mtimeMs: s.mtimeMs, ctimeMs: s.ctimeMs } }
+  const before = [path, sidecar].map(tuple), storage = createUserRaycastStorage(path)
+  assert.equal(typeof storage.legacyCache, 'function', 'The new backend needs a read-only legacy capability')
+  const view = storage.legacyCache(), named = storage.legacyCache(namespace)
+  assert.ok(Object.isFrozen(view) && Object.isFrozen(named))
+  assert.deepEqual(Object.keys(view).sort(), ['get', 'has', 'isEmpty'])
+  assert.equal(view.get('plain'), 'Old string'); assert.equal(view.get('empty'), '')
+  assert.equal(view.has('empty'), true); assert.equal(view.get('large'), 'x'.repeat(8000))
+  assert.equal(view.get(lone), 'value\ud800\u0000🪴'); assert.equal(view.get(publicKey), 'Public prefix-shaped key')
+  assert.equal(view.isEmpty, false); assert.equal(named.isEmpty, false)
+  assert.equal(named.get('private'), 'Named old string'); assert.equal(named.has('private'), true)
+  assert.equal(named.get('short'), undefined); assert.equal(named.has('short'), false)
+  assert.equal(storage.legacyCache('unseen').isEmpty, true)
+  assert.equal(storage.legacyCache('unseen').get('private'), undefined)
+  for (const key of ['', 'x'.repeat(129), null, 1]) { assert.throws(() => view.get(key as never)); assert.throws(() => named.has(key as never)) }
+  for (const name of ['x'.repeat(129), null, 1]) assert.throws(() => storage.legacyCache(name as never))
+  assert.deepEqual(readdirSync(root).sort(), ['state.json', 'state.json.local-storage.v1.json'])
+  assert.equal(readFileSync(path, 'utf8'), raw); assert.equal(readFileSync(sidecar, 'utf8'), 'Unrelated invalid typed sidecar')
+  assert.deepEqual([path, sidecar].map(tuple), before)
+  writeFileSync(path, '{"later":"An explicitly changed legacy source"}')
+  assert.equal(view.get('plain'), undefined); assert.equal(view.get('later'), 'An explicitly changed legacy source')
+  assert.equal(named.isEmpty, true, 'Readers use the current bounded raw view, not a captured copy')
+})
+
+test('legacy Cache read-only views leave missing data absent and reject invalid or linked raw files', t => {
+  const root = mkdtempSync(join(tmpdir(), 'user-raycast-legacy-cache-admission-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const path = join(root, 'state.json'), storage = createUserRaycastStorage(path)
+  assert.equal(typeof storage.legacyCache, 'function', 'The new backend needs a read-only legacy capability')
+  const view = storage.legacyCache()
+  assert.equal(view.get('missing'), undefined); assert.equal(view.has('missing'), false); assert.equal(view.isEmpty, true)
+  assert.deepEqual(readdirSync(root), [])
+  for (const raw of ['Not JSON', '{"typed":false}', JSON.stringify({ big: 'x'.repeat(65536) })]) {
+    writeFileSync(path, raw)
+    assert.throws(() => view.get('missing')); assert.throws(() => view.has('missing')); assert.throws(() => view.isEmpty)
+    assert.equal(readFileSync(path, 'utf8'), raw); assert.deepEqual(readdirSync(root), ['state.json'])
+  }
+  renameSync(path, join(root, 'original.json')); symlinkSync(join(root, 'original.json'), path)
+  assert.throws(() => view.get('missing')); assert.throws(() => view.has('missing')); assert.throws(() => view.isEmpty)
+  assert.equal(readlinkSync(path), join(root, 'original.json'))
+  assert.deepEqual(readdirSync(root).sort(), ['original.json', 'state.json'])
+})
+
 test('default Cache clear preserves exact legacy LocalStorage strings before its first mutation', async t => {
   const root = mkdtempSync(join(tmpdir(), 'user-raycast-storage-preservation-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))

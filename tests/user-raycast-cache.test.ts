@@ -11,6 +11,38 @@ import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 
 const owner = { webContentsId: 17 }
 
+for (const [name, expected] of [['DEFAULT_CAPACITY', 10 * 1024 * 1024], ['STORAGE_DIRECTORY_NAME', 'tockteam-cache-v1']] as const) {
+  test(`Cache ${name} is a configuration-independent read-only distribution default`, async t => {
+    const root = mkdtempSync(join(tmpdir(), 'tockteam-cache-default-')), runtime = join(root, 'host'), source = join(root, 'source')
+    const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+    const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
+      onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
+    t.after(async () => {
+      try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) }
+      finally { rmSync(root, { recursive: true, force: true }) }
+    })
+    await buildUserRaycast(runtime); mkdirSync(source)
+    writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'cache-default', title: 'Offline Cache Defaults', commands: [{ name: 'run', mode: 'view' }] }))
+    writeFileSync(join(source, 'run.js'), `
+      const React = require('react'), { Cache, List, configureCompatibility } = require('@raycast/api');
+      global.fetch = () => { throw Error('Network prohibited'); };
+      configureCompatibility({ native: async () => { throw Error('Native prohibited'); }, selection: async () => '', toast: () => {} });
+      const value = Cache[${JSON.stringify(name)}], descriptor = Object.getOwnPropertyDescriptor(Cache, ${JSON.stringify(name)});
+      const result = { value, getter: typeof descriptor?.get, setter: typeof descriptor?.set, write: Reflect.set(Cache, ${JSON.stringify(name)}, 'Not an admitted default'), after: Cache[${JSON.stringify(name)}] };
+      exports.default = () => React.createElement(List, null, React.createElement(List.Item, { title: JSON.stringify(result) }));
+    `)
+    const selected = install.prepare(source, 'run'); install.approve(selected.digest); install.enable()
+    const opening = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await opening
+    const titles = (node: any): string[] => node && typeof node === 'object' && Array.isArray(node.children) ? [...(node.type === 'raycast-list-item' ? [String(node.props.title)] : []), ...node.children.flatMap(titles)] : []
+    assert.deepEqual(errors, [])
+    const title = messages.flatMap(message => titles(message.root)).at(-1); assert.ok(title)
+    const result = JSON.parse(title)
+    assert.equal(result.value, expected)
+    assert.equal(result.getter, 'function'); assert.equal(result.setter, 'undefined')
+    assert.equal(result.write, false); assert.equal(result.after, expected)
+  })
+}
+
 test('Cache removal reports whether an entry was removed without changing other namespaces', t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-cache-remove-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))

@@ -289,6 +289,60 @@ test('support folders require the approved enabled extension identity before any
   } finally { f.close() }
 })
 
+test('cache locators require approval and existing support without creating any cache files', () => {
+  const f = fixture()
+  try {
+    const selected = f.store.prepare(f.source), state = join(f.data, 'state'), support = join(state, 'color-picker.support')
+    assert.equal(typeof f.store.cacheLocators, 'function', 'The approved Host must supply immutable cache locators')
+    assert.throws(() => f.store.cacheLocators(selected.extensionId, selected.digest), /approved.*enabled/i)
+    f.store.approve(selected.digest)
+    assert.throws(() => f.store.cacheLocators(selected.extensionId, selected.digest), /approved.*enabled/i)
+    f.store.enable()
+    assert.throws(() => f.store.cacheLocators(selected.extensionId, selected.digest), /ENOENT|directory/i)
+    assert.equal(existsSync(state), false, 'Locating cache must not create installer state or support')
+    const receipt = f.store.prepareSupportDirectory(selected.extensionId, selected.digest)
+    const locator = f.store.cacheLocators(selected.extensionId, selected.digest)
+    assert.equal(locator.extensionId, selected.extensionId)
+    assert.equal(locator.supportPath, realpathSync(support))
+    assert.equal(locator.root, join(realpathSync(support), 'tockteam-cache-v1'))
+    assert.equal(locator.ownershipReceipt, join(realpathSync(state), 'color-picker.cache-owner.v1.json'))
+    assert.ok(Object.isFrozen(locator) && Object.isFrozen(locator.ancestors) && locator.ancestors.every(Object.isFrozen))
+    assert.equal(JSON.parse(JSON.stringify(locator)).root, locator.root)
+    assert.equal(existsSync(locator.root), false)
+    assert.equal(existsSync(locator.ownershipReceipt), false)
+    assert.throws(() => f.store.cacheLocators('other-extension', selected.digest), /identity|approved/i)
+    assert.throws(() => f.store.cacheLocators('../color-picker', selected.digest), /identity/i)
+    assert.throws(() => f.store.cacheLocators(selected.extensionId, '0'.repeat(64)), /identity|approved/i)
+    assert.equal(existsSync(f.marker), false)
+    receipt.discardIfEmpty(); assert.equal(existsSync(support), false)
+  } finally { f.close() }
+})
+
+test('cache locators preserve foreign reserved folders and old data and reject linked support', () => {
+  const f = fixture()
+  try {
+    const selected = f.store.prepare(f.source); f.store.approve(selected.digest); f.store.enable()
+    const state = f.store.statePath(selected.extensionId), support = join(realpathSync(f.data), 'state/color-picker.support')
+    const raw = Buffer.from('{"old":"Keep the exact bytes"}'), typed = Buffer.from('{"version":1,"values":{"old":true}}')
+    writeFileSync(state, raw); writeFileSync(`${state}.local-storage.v1.json`, typed)
+    mkdirSync(support, { mode: 0o750 }); const supportMode = lstatSync(support).mode, supportInode = lstatSync(support).ino
+    const reserved = join(support, 'tockteam-cache-v1'); mkdirSync(reserved, { mode: 0o750 }); writeFileSync(join(reserved, 'user-data'), 'Not owned by the cache')
+    const reservedMode = lstatSync(reserved).mode, reservedInode = lstatSync(reserved).ino
+    assert.equal(typeof f.store.cacheLocators, 'function', 'The approved Host must supply immutable cache locators')
+    const locator = f.store.cacheLocators(selected.extensionId, selected.digest)
+    assert.equal(locator.root, reserved); assert.equal(existsSync(locator.ownershipReceipt), false)
+    assert.equal(lstatSync(support).mode, supportMode); assert.equal(lstatSync(support).ino, supportInode)
+    assert.equal(lstatSync(reserved).mode, reservedMode); assert.equal(lstatSync(reserved).ino, reservedInode)
+    assert.equal(readFileSync(join(reserved, 'user-data'), 'utf8'), 'Not owned by the cache')
+    assert.deepEqual(readFileSync(state), raw); assert.deepEqual(readFileSync(`${state}.local-storage.v1.json`), typed)
+    const moved = `${support}.saved`; renameSync(support, moved); symlinkSync(moved, support)
+    assert.throws(() => f.store.cacheLocators(selected.extensionId, selected.digest), /ancestor link|directory/i)
+    assert.equal(lstatSync(support).isSymbolicLink(), true)
+    assert.equal(readFileSync(join(moved, 'tockteam-cache-v1/user-data'), 'utf8'), 'Not owned by the cache')
+    assert.equal(existsSync(f.marker), false)
+  } finally { f.close() }
+})
+
 test('extension folder admission keeps the full file allowance at the deepest supported paths', () => {
   const root = mkdtempSync(join(tmpdir(), 'user-raycast-deep-files-'))
   try {

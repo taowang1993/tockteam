@@ -404,6 +404,9 @@ const unsupported = (name: string): never => { throw new Error(`Raycast API ${na
 export async function clearSearchBar(): Promise<void> { return unsupported('clearSearchBar') }
 export async function showHUD(message: string): Promise<void> { if (!compatibility.hud) return unsupported('showHUD'); compatibility.hud(message) }
 export class Cache {
+  // Distribution defaults; the public SDK does not specify these literal values.
+  static get DEFAULT_CAPACITY(): number { return 10 * 1024 * 1024 }
+  static get STORAGE_DIRECTORY_NAME(): string { return 'tockteam-cache-v1' }
   private readonly store: ReturnType<NonNullable<Compatibility['cache']>>
   constructor(options: { namespace?: string } = {}) {
     const createCache = compatibility.cache ?? unsupported('Cache')
