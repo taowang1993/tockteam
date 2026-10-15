@@ -39,9 +39,9 @@ export function LinkedNotePane({ controller, id }: { controller: WorkbenchRouteC
       {linked.kind === 'properties' && save}
       {snapshot.saveStatus === 'save-failed' && <Alert unstyled role="alert">{snapshot.message}</Alert>}
       {!linked.path ? <Alert unstyled role="status">No active editor note.</Alert>
-        : loading ? <Alert unstyled role="status">Loading {title.toLocaleLowerCase()}…</Alert>
+        : loading && linked.kind !== 'graph' ? <Alert unstyled role="status">Loading {title.toLocaleLowerCase()}…</Alert>
           : snapshot.linkedError || snapshot.documentUnavailable ? <Alert unstyled role="status">{snapshot.linkedError ?? 'This note is unavailable. Any local draft has been retained.'} <Button variant="ghost" onClick={retry}>Retry</Button></Alert>
-            : snapshot.documentKind !== 'markdown' ? <Alert unstyled role="status">Open a Markdown note to use this linked view.</Alert>
+            : snapshot.documentKind !== 'markdown' && !loading ? <Alert unstyled role="status">Open a Markdown note to use this linked view.</Alert>
               : <>
                 {(linked.kind === 'backlinks' || linked.kind === 'outgoing-links' || linked.kind === 'graph') && snapshot.saveStatus !== 'saved' && <Alert unstyled role="status">Relationships reflect the saved note. Save to refresh.</Alert>}
                 {linked.kind === 'backlinks' && <NoteBacklinks links={snapshot.links} loading={snapshot.linksLoading === true} onSelect={onSelect} onRetry={retry} />}
@@ -55,10 +55,7 @@ export function LinkedNotePane({ controller, id }: { controller: WorkbenchRouteC
                   const seat = Array.from(document.querySelectorAll<HTMLElement>('[data-pane-id]')).find(node => node.dataset.paneId === editor.focusedPaneId)
                   return scrollOutlineHeading(seat?.querySelector<HTMLElement>(editor.mode === 'reading' ? '.tocktutor-reading' : '.ProseMirror') ?? null, headings, index)
                 }} />}
-                {linked.kind === 'graph' && <>
-                  <NoteGraphPanel snapshot={snapshot} localOnly onOpenGraphNode={onSelect} />
-                  {(snapshot.graph?.complete === false || snapshot.graph?.truncated) && <Alert unstyled className="absolute bottom-0 right-0 max-w-64 bg-[var(--tt-panel)] p-2 text-xs" role="status">Graph results are incomplete because the vault scan reached its limit.</Alert>}
-                </>}
+                {linked.kind === 'graph' && <NoteGraphPanel snapshot={{ ...snapshot, graphLoading: loading }} settingsOwnerKey={`${id}:${lifetime}:${linked.sourceGroupId ?? ''}:${linked.sourceTabId ?? ''}`} localOnly onOpenGraphNode={onSelect} onSettingsChange={change => current() && controller.updateSettings(change)} />}
               </>}
     </div>
   </section>

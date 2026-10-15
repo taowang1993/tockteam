@@ -1,3 +1,4 @@
+import { compileGraphQuery, MAX_GRAPH_QUERY_LENGTH } from './graph.ts'
 import {
   createWorkbenchSession,
   hydrateWorkbenchSession,
@@ -15,17 +16,48 @@ export interface KeyValueStorage {
   removeItem(key: string): void
 }
 
+export const MAX_GRAPH_COLOR_GROUPS = 16
+
+export interface GraphColorGroup { id: string; query: string; color: string }
+
+export function isValidGraphColorGroup(value: unknown): value is GraphColorGroup {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
+  const group = value as Record<string, unknown>
+  return typeof group.id === 'string' && group.id.length > 0 && group.id.length <= 64
+    && typeof group.query === 'string' && group.query.trim().length > 0 && group.query.length <= MAX_GRAPH_QUERY_LENGTH
+    && compileGraphQuery(group.query).error === null
+    && typeof group.color === 'string' && /^#[0-9a-f]{6}$/iu.test(group.color)
+}
+
+export function isValidGraphColorGroups(value: unknown): value is GraphColorGroup[] {
+  return Array.isArray(value) && value.length <= MAX_GRAPH_COLOR_GROUPS
+    && value.every(isValidGraphColorGroup) && new Set(value.map(group => group.id)).size === value.length
+}
+
+function restoredGraphColorGroups(value: unknown): GraphColorGroup[] {
+  if (!Array.isArray(value)) return []
+  const seen = new Set<string>()
+  return value.slice(0, MAX_GRAPH_COLOR_GROUPS).filter(group => {
+    if (!isValidGraphColorGroup(group) || seen.has(group.id)) return false
+    seen.add(group.id)
+    return true
+  }).map(({ id, query, color }) => ({ id, query, color }))
+}
+
 export interface TockTutorSettings {
   attachmentFolder: string
   backlinksInDocument: boolean
   defaultEditingMode: 'live-preview' | 'source'
   graphDepth: 1 | 2 | 3
+  graphLocalDirection: 'both' | 'backlinks' | 'outgoing'
+  graphIncludeNeighborLinks: boolean
   graphIncludeAttachments: boolean
   graphIncludeOrphans: boolean
   graphIncludeTags: boolean
   graphQuery: string
   graphGroupBy: 'folder' | 'none'
   graphColorBy: 'folder' | 'none'
+  graphColorGroups: readonly GraphColorGroup[]
   journalFolder: string
   newNoteLocation: 'vault' | 'current' | 'folder'
   newNoteFolder: string
@@ -55,12 +87,15 @@ const DEFAULT_SETTINGS: TockTutorSettings = Object.freeze({
   backlinksInDocument: false,
   defaultEditingMode: 'live-preview',
   graphDepth: 2,
+  graphLocalDirection: 'both',
+  graphIncludeNeighborLinks: true,
   graphIncludeAttachments: false,
   graphIncludeOrphans: true,
   graphIncludeTags: false,
   graphQuery: '',
   graphGroupBy: 'none',
   graphColorBy: 'none',
+  graphColorGroups: Object.freeze([]),
   journalFolder: 'Journals',
   newNoteLocation: 'vault',
   newNoteFolder: 'Notes',
@@ -101,12 +136,15 @@ function normalizeSettings(value: unknown): TockTutorSettings {
     backlinksInDocument: record.backlinksInDocument === true,
     defaultEditingMode: record.defaultEditingMode === 'source' ? 'source' : 'live-preview',
     graphDepth: record.graphDepth === 1 || record.graphDepth === 3 ? record.graphDepth : 2,
+    graphLocalDirection: record.graphLocalDirection === 'backlinks' || record.graphLocalDirection === 'outgoing' ? record.graphLocalDirection : 'both',
+    graphIncludeNeighborLinks: record.graphIncludeNeighborLinks !== false,
     graphIncludeAttachments: record.graphIncludeAttachments === true,
     graphIncludeOrphans: record.graphIncludeOrphans !== false,
     graphIncludeTags: record.graphIncludeTags === true,
-    graphQuery: typeof record.graphQuery === 'string' ? record.graphQuery.slice(0, 1_000) : '',
+    graphQuery: typeof record.graphQuery === 'string' ? record.graphQuery.slice(0, MAX_GRAPH_QUERY_LENGTH + 1) : '',
     graphGroupBy: record.graphGroupBy === 'folder' ? 'folder' : 'none',
     graphColorBy: record.graphColorBy === 'folder' ? 'folder' : 'none',
+    graphColorGroups: restoredGraphColorGroups(record.graphColorGroups),
     journalFolder: safeFolder(record.journalFolder, DEFAULT_SETTINGS.journalFolder),
     newNoteLocation: record.newNoteLocation === 'current' || record.newNoteLocation === 'folder' ? record.newNoteLocation : 'vault',
     newNoteFolder: safeFolder(record.newNoteFolder, DEFAULT_SETTINGS.newNoteFolder),
@@ -150,7 +188,10 @@ export function saveTockTutorSettings(
   change: Partial<TockTutorSettings>,
 ): TockTutorSettings {
   if (!validVaultId(vaultId)) return { ...DEFAULT_SETTINGS }
-  const settings = normalizeSettings({ ...loadTockTutorSettings(storage, vaultId), ...change })
+  const previous = loadTockTutorSettings(storage, vaultId)
+  if ('graphQuery' in change && (typeof change.graphQuery !== 'string' || compileGraphQuery(change.graphQuery).error)) return previous
+  if ('graphColorGroups' in change && !isValidGraphColorGroups(change.graphColorGroups)) return previous
+  const settings = normalizeSettings({ ...previous, ...change })
   writeJson(storage, settingsKey(vaultId), settings)
   return settings
 }

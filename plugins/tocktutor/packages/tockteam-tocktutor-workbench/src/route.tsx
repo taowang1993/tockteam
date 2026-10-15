@@ -107,7 +107,7 @@ import {
 import { renderMarkdownHtml } from './rich-markdown.ts'
 import { isValidPropertyName, parseFrontmatterProperties, removeFrontmatterProperty, renameFrontmatterProperty, setFrontmatterProperty, preparePropertyTypeChange, obsidianPropertyType, type EditablePropertyType, type PropertyValue } from './properties.ts'
 import { addBookmark, editBookmark as updateBookmark, getBookmark, loadBookmarks, remapBookmarks, removeBookmark as removeStoredBookmark, saveBookmarks, type Bookmark as TockTutorBookmark } from './bookmarks.ts'
-import { layoutGraph, projectGraph, type GraphPosition } from './graph.ts'
+import { compileGraphQuery, layoutGraph, loadGraphPages, projectGraph, type GraphPosition, type GraphProjection } from './graph.ts'
 import { BUILTIN_TEMPLATES, buildCaptureNote, buildJournalNote, expandTemplate, uniqueNotePath } from './capture.ts'
 import { buildOrganizationProposal, type OrganizationProposal } from './organize.ts'
 import { convertMarkdownFormats, extractSelectionToNote } from './composer.ts'
@@ -119,6 +119,7 @@ import { markdownLinkHref, resolveMarkdownLink, SlashWriteUncertainError, type S
 import { collectEmbedTargets, resolveEmbedGraph, type EmbedTarget } from './embeds.ts'
 import {
   createNamedWorkspace,
+  isValidGraphColorGroups,
   loadTockTutorSettings,
   loadWorkbenchState,
   saveTockTutorSettings,
@@ -373,7 +374,10 @@ export interface WorkbenchRouteSnapshot {
   focusedPaneId: string
   focusMode?: boolean
   graph?: VaultGraphResult | null
+  graphProjection?: Readonly<GraphProjection> | null
+  graphError?: string | null
   graphLayout?: readonly GraphPosition[]
+  graphLoading?: boolean
   graphMode?: 'global' | 'local'
   links?: VaultLinksResult | null
   linksLoading?: boolean
@@ -768,7 +772,10 @@ function initialSnapshot(): WorkbenchRouteSnapshot {
     focusedPaneId: 'pane-1',
     focusMode: false,
     graph: null,
+    graphProjection: null,
+    graphError: null,
     graphLayout: Object.freeze([]),
+    graphLoading: false,
     graphMode: 'global',
     links: null,
     message: 'Loading the active vault.',
@@ -860,6 +867,7 @@ export class WorkbenchRouteController {
   private propertyTypesRevision: string | null | undefined
   private propertyTypeWrite: AbortController | null = null
   private facetsAbort: AbortController | null = null
+  private graphAbort: AbortController | null = null
   private readonly propertyInputDrafts = new Map<string, Map<string, string>>()
   private shellSession: WorkbenchSession = createWorkbenchSession(ROUTE_PREFIX, null, 'pane-1')
   private readonly recentlyClosed: RouteTabSummary[] = []
@@ -1646,38 +1654,50 @@ export class WorkbenchRouteController {
     }
   }
 
+  private graphView(graph: VaultGraphResult): Pick<WorkbenchRouteSnapshot, 'graphProjection' | 'graphLayout'> {
+    const settings = this.snapshot.settings
+    const graphProjection = Object.freeze(projectGraph(graph, {
+      includeOrphans: settings?.graphIncludeOrphans ?? true,
+      query: settings?.graphQuery ?? '',
+      ...(graph.path !== null ? { local: { depth: settings?.graphDepth ?? 2, direction: settings?.graphLocalDirection ?? 'both', includeNeighborLinks: settings?.graphIncludeNeighborLinks ?? true } } : {}),
+    }))
+    return { graphProjection, graphLayout: Object.freeze(layoutGraph(graphProjection, {
+      centerForce: 0.1, iterations: 32, linkDistance: 120, linkForce: 0.08, repelForce: 1_800,
+    }).map(node => Object.freeze(node))) }
+  }
+
   async loadGraph(mode: 'global' | 'local'): Promise<boolean> {
     const vault = this.snapshot.vault
-    if (vault === null || (mode === 'local' && this.snapshot.path === null)) return false
-    const operation = this.nextOperation()
+    const path = mode === 'local' ? this.snapshot.path : null
+    if (this.disposed || this.snapshot.phase !== 'ready' || vault === null || (mode === 'local' && path === null)) return false
+    const pane = this.snapshot.focusedPaneId, lifetime = this.paneLifetimeFor(pane)
+    const document = this.activeDocument(), epoch = document?.epoch
+    this.graphAbort?.abort()
+    const abort = new AbortController()
+    this.graphAbort = abort
+    const current = (): boolean => !this.disposed && !abort.signal.aborted && this.graphAbort === abort && sameVault(this.snapshot.vault, vault)
+      && (mode === 'global' || this.snapshot.path === path && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime
+        && (!document || this.documentCurrent(document, epoch)))
+    this.update({ graph: null, graphProjection: null, graphError: null, graphLayout: Object.freeze([]), graphLoading: true, graphMode: mode })
     try {
-      const graph = remoteValue(await this.remote.tocktutorWorkbench.graph({
+      const graph = await loadGraphPages({
         ...(mode === 'local'
-          ? { depth: this.snapshot.settings?.graphDepth ?? 2, direction: 'both', path: this.snapshot.path!, scope: 'local' }
+          ? { depth: this.snapshot.settings?.graphDepth ?? 2, direction: this.snapshot.settings?.graphLocalDirection ?? 'both', path: path!, scope: 'local' }
           : {
               includeAttachments: this.snapshot.settings?.graphIncludeAttachments ?? false,
               includeTags: this.snapshot.settings?.graphIncludeTags ?? false,
-              limit: 180,
               scope: 'global',
             }),
         expectedVault: vault,
-      }, operation.signal))
-      if (!this.current(operation.id, vault)
-        || graph.generation !== vault.generation
-        || !Array.isArray(graph.nodes)
-        || !Array.isArray(graph.edges)) return false
-      const projected = projectGraph(graph, { includeOrphans: this.snapshot.settings?.graphIncludeOrphans ?? true, query: '' })
-      const graphLayout = layoutGraph(projected, {
-        centerForce: 0.1,
-        iterations: 32,
-        linkDistance: 120,
-        linkForce: 0.08,
-        repelForce: 1_800,
-      })
-      this.update({ graph, graphLayout: Object.freeze(graphLayout.map(node => Object.freeze(node))), graphMode: mode })
+      }, abort.signal, async (request, signal) => remoteValue(await this.remote.tocktutorWorkbench.graph(request, signal)))
+      if (!current()) return false
+      this.update({ graph, ...this.graphView(graph) })
       return true
     } catch {
+      if (current()) this.update({ graphError: 'Graph could not be loaded. Retry to refresh the map.' })
       return false
+    } finally {
+      if (this.graphAbort === abort) { this.graphAbort = null; this.update({ graphLoading: false }) }
     }
   }
 
@@ -1926,7 +1946,7 @@ export class WorkbenchRouteController {
     const document = path && this.snapshot.vault ? this.documents.get(this.documentKey(this.snapshot.vault, path)) : undefined
     const mode = pane?.tabs.find(tab => tab.path === path)?.mode ?? 'live-preview'
     const empty = pane?.linkedView ? initialSnapshot() : null
-    return { ...this.snapshot, ...(empty ? { ...Object.fromEntries(DOCUMENT_FIELDS.map(field => [field, empty[field]])), graph: null, graphLayout: [], graphMode: 'local' as const } : {}), source: '', revision: null, documentKind: null, documentUnavailable: false, saveStatus: 'saved',
+    return { ...this.snapshot, ...(empty ? { ...Object.fromEntries(DOCUMENT_FIELDS.map(field => [field, empty[field]])), graph: null, graphProjection: null, graphError: null, graphLayout: [], graphLoading: false, graphMode: 'local' as const } : {}), source: '', revision: null, documentKind: null, documentUnavailable: false, saveStatus: 'saved',
       ...document?.state, ...this.paneViews.get(id), ...(pane?.linkedView ? this.linkedLoads.get(id)?.state : {}), localEditRevision: this.paneViews.get(id)?.localEditRevision ?? 0, mode, path, focusedPaneId: id }
   }
 
@@ -2248,7 +2268,7 @@ export class WorkbenchRouteController {
     const vault = this.snapshot.vault
     if (!pane?.linkedView || !path || !vault || this.disposed) return false
     this.linkedLoads.get(id)?.abort.abort()
-    const load = { abort: new AbortController(), lifetime: this.paneLifetimeFor(id), state: { linkedLoading: true, linkedError: null, graph: null, graphLayout: [] } as Partial<WorkbenchRouteSnapshot> }
+    const load = { abort: new AbortController(), lifetime: this.paneLifetimeFor(id), state: { linkedLoading: true, linkedError: null, graph: null, graphProjection: null, graphLayout: [] } as Partial<WorkbenchRouteSnapshot> }
     this.linkedLoads.set(id, load)
     const current = (): boolean => !this.disposed && !load.abort.signal.aborted && this.linkedLoads.get(id) === load && this.paneLifetimeFor(id) === load.lifetime && sameVault(this.snapshot.vault, vault) && this.pane(id)?.activePath === path
     this.update({})
@@ -2266,12 +2286,11 @@ export class WorkbenchRouteController {
       if (document.state.documentKind !== 'markdown') throw new Error('Open a Markdown note to use this linked view.')
       if (pane.linkedView.kind === 'graph') {
         const epoch = document.epoch
-        const graph = remoteValue(await this.remote.tocktutorWorkbench.graph({ expectedVault: vault, path, scope: 'local', direction: 'both', depth: this.snapshot.settings?.graphDepth ?? 2, limit: 180 }, load.abort.signal))
+        const graph = remoteValue(await this.remote.tocktutorWorkbench.graph({ expectedVault: vault, path, scope: 'local', direction: this.snapshot.settings?.graphLocalDirection ?? 'both', depth: this.snapshot.settings?.graphDepth ?? 2, limit: 180 }, load.abort.signal))
         if (!current()) return false
         if (!this.documentCurrent(document, epoch)) throw new Error('This note changed while its graph was loading. Retry against the current note.')
         if (graph.generation !== vault.generation || graph.path !== path) throw new Error('The graph response no longer matches this note.')
-        const graphLayout = layoutGraph(projectGraph(graph, { includeOrphans: true, query: '' }), { centerForce: .1, iterations: 32, linkDistance: 120, linkForce: .08, repelForce: 1800 })
-        load.state = { ...load.state, graph, graphLayout, graphMode: 'local' }
+        load.state = { ...load.state, graph, ...this.graphView(graph), graphMode: 'local' }
       } else if (pane.linkedView.kind === 'backlinks' || pane.linkedView.kind === 'outgoing-links') {
         await this.hydrateDocument(document)
         if (current() && !document.state.links) throw new Error('Relationships are unavailable.')
@@ -2620,6 +2639,8 @@ export class WorkbenchRouteController {
     this.propertyTypesAbort = null
     this.facetsAbort?.abort()
     this.facetsAbort = null
+    this.graphAbort?.abort()
+    this.graphAbort = null
     this.cancelTreeRefresh()
     for (const load of this.linkedLoads.values()) load.abort.abort()
     this.linkedLoads.clear()
@@ -2658,7 +2679,10 @@ export class WorkbenchRouteController {
       facetsStatus: 'idle',
       focusedPaneId: 'pane-1',
       graph: null,
+      graphProjection: null,
+      graphError: null,
       graphLayout: Object.freeze([]),
+      graphLoading: false,
       graphMode: 'global',
       links: null,
       message: 'Loading the active vault.',
@@ -2844,7 +2868,7 @@ export class WorkbenchRouteController {
     for (const pane of this.snapshot.panes) {
       if (!pane.linkedView || pane.activePath !== path) continue
       this.linkedLoads.get(pane.id)?.abort.abort()
-      this.linkedLoads.set(pane.id, { abort: new AbortController(), lifetime: this.paneLifetimeFor(pane.id), state: { linkedLoading: false, linkedError: 'This note is unavailable. Any local draft has been retained.', graph: null, graphLayout: [] } })
+      this.linkedLoads.set(pane.id, { abort: new AbortController(), lifetime: this.paneLifetimeFor(pane.id), state: { linkedLoading: false, linkedError: 'This note is unavailable. Any local draft has been retained.', graph: null, graphProjection: null, graphLayout: [] } })
     }
     this.update({})
   }
@@ -3515,11 +3539,37 @@ export class WorkbenchRouteController {
 
   updateSettings(change: Partial<TockTutorSettings>): boolean {
     const vault = this.snapshot.vault
-    if (vault === null || this.storage === null) return false
+    if (this.disposed || vault === null || this.storage === null) return false
+    const previous = this.snapshot.settings
+    if ('graphQuery' in change && (typeof change.graphQuery !== 'string' || compileGraphQuery(change.graphQuery).error)) return false
+    if ('graphColorGroups' in change && !isValidGraphColorGroups(change.graphColorGroups)) return false
     const settings = saveTockTutorSettings(this.storage, vault.id, change)
-    this.nextOperation()
+    if (Object.keys(change).some(key => key.startsWith('graph'))) {
+      const persisted = loadTockTutorSettings(this.storage, vault.id)
+      if (Object.keys(change).filter(key => key.startsWith('graph')).some(key => JSON.stringify(persisted[key as keyof TockTutorSettings]) !== JSON.stringify(settings[key as keyof TockTutorSettings]))) {
+        this.update({ message: 'This graph preference could not be remembered. Your previous graph and note are unchanged.' })
+        return false
+      }
+    }
+    // Graph preferences must not cancel unrelated note navigation or saves.
+    if (!Object.keys(change).every(key => key.startsWith('graph'))) this.nextOperation()
     this.update({ searchAnswer: { status: 'idle', answer: '', citations: [] }, settings })
     if (settings.backlinksInDocument) void this.loadRelationships()
+    const localChanged = previous?.graphDepth !== settings.graphDepth || previous?.graphLocalDirection !== settings.graphLocalDirection
+    const projectionChanged = previous?.graphIncludeOrphans !== settings.graphIncludeOrphans || previous?.graphQuery !== settings.graphQuery
+      || previous?.graphIncludeNeighborLinks !== settings.graphIncludeNeighborLinks
+    const globalChanged = previous?.graphIncludeTags !== settings.graphIncludeTags || previous?.graphIncludeAttachments !== settings.graphIncludeAttachments
+    const mode = this.snapshot.graphMode ?? 'global'
+    if ((this.snapshot.graph || this.snapshot.graphLoading) && (mode === 'global' ? globalChanged : localChanged)) void this.loadGraph(mode)
+    else if (projectionChanged && this.snapshot.graph) this.update(this.graphView(this.snapshot.graph))
+    for (const pane of this.snapshot.panes) {
+      if (pane.linkedView?.kind !== 'graph') continue
+      if (localChanged) void this.loadLinkedView(pane.id)
+      else if (projectionChanged) {
+        const load = this.linkedLoads.get(pane.id)
+        if (load?.state.graph) { load.state = { ...load.state, ...this.graphView(load.state.graph) }; this.update({}) }
+      }
+    }
     return true
   }
 
@@ -4673,6 +4723,7 @@ export class WorkbenchRouteController {
     this.propertyTypesAbort?.abort()
     this.propertyTypeWrite?.abort()
     this.facetsAbort?.abort()
+    this.graphAbort?.abort()
     this.propertyInputDrafts.clear()
     this.cancelRecoveryOperations()
     this.cancelEmbedOperation()
@@ -4793,7 +4844,7 @@ export interface TockTutorRouteViewProps {
   onSearchFilters?(filters: { directory?: string; modifiedFrom?: number | null; modifiedTo?: number | null; titleOnly?: boolean }): void
   onSelectSearchMatch?(match: VaultSearchMatch, newTab: boolean): Promise<boolean> | boolean | void
   onHideSearchPreview?(): void
-  onSettingsChange?(change: Partial<TockTutorSettings>): void
+  onSettingsChange?(change: Partial<TockTutorSettings>): boolean | void
   onSelectionChange?(start: number, end: number): void
   onStoreAttachment?(fileName: string, dataBase64: string): void
   onSetProperty?(key: string, value: PropertyValue): boolean
@@ -7152,7 +7203,7 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
         onSearchFilters={filters => { controller.setSearchFilters(filters) }}
         onSelectSearchMatch={(match, newTab) => controller.openSearchMatch(match, newTab)}
         onHideSearchPreview={() => { controller.hideSearchPreview() }}
-        onSettingsChange={change => { controller.updateSettings(change) }}
+        onSettingsChange={change => controller.updateSettings(change)}
         onSelect={path => { void controller.select(path) }}
         onSelectionChange={(start, end) => { controller.setSourceEditorSelection(start, end) }}
         onSetProperty={(key, value) => controller.setProperty(key, value)}
