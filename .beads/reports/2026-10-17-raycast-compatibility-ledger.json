@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After finite subtitle metadata and private approved sibling-command snapshots; public launchCommand/source transport/coordinator, actual native dialogs, full expanded scope and final gates remain open, not a complete requirement audit",
+  "checkpoint": "After private approved sibling snapshots and source-owned SDK launch transport; production Main dispatch/lane coordination, installed inventory/inter-extension resolution, actual native dialogs, full expanded scope and final gates remain open, not a complete requirement audit",
   "goal": {
     "id": "4b0dc34e-1afa-4ef6-9578-ffae55d250f1",
     "objective": "Complete the plan.",
@@ -17,11 +17,11 @@
   "sourcePins": [
     {
       "path": "src/user-raycast-launch.ts",
-      "sha256": "76dd68438fec4d1bc6696667e2f4f240080e40b08fcc7f6635b0b2116fda7589"
+      "sha256": "29757bf6c4f57646675bb9246ad81508199d2766ad3fd00ba016568d0b4104c5"
     },
     {
       "path": "src/user-raycast-read.ts",
-      "sha256": "7e35c43847316c739c8265e8ae18d8b0579c04dcd93acdb78cbc9b6321a77c8b"
+      "sha256": "1249d5f072ba200595aa39d380235f96f6cab4c1731f252b356322be9abed613"
     },
     {
       "path": "src/user-raycast-clipboard.ts",
@@ -49,15 +49,15 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "b428423c4a2de5aa2439cc96a0bfe17efcb85e35960a73dbad08a2e3b4682d61"
+      "sha256": "483b9a2f2ebe4a85b9492b530d32100d3784721548120d8ab1819c3496d196f7"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "9a5c0a4dc916f12ded17786ff920b3c16bf8684be2cd641f5b475c04f21ff4fc"
+      "sha256": "0019e7937da90cc4dd907ee9b6f7a8e2f18478a744b5262340c090ea1ee8df04"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "3ce2d68d9fe4da2eaceeddf1cd9b8d04f97b5c6db0bf9c42a166970b53af0101"
+      "sha256": "2ba161a5f1af4edeaf3396885d9f6a78372a8a6aa692b64c414512f38446df45"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -105,6 +105,21 @@
     }
   ],
   "verification": {
+    "currentCommandLaunchTransport": {
+      "sourceCommit": "2ae31131",
+      "focusedPassed": 36,
+      "relatedPassed": 513,
+      "relatedSkipped": 7,
+      "failed": 0,
+      "countsAreAdditive": false,
+      "confirmedReviewFindings": 0,
+      "review": "Independent bdaeb903 source-only; all five final source hashes match reviewed pins; parent added and passed direct Host-deadline test afterward",
+      "actualFirstPartyGroups": 25,
+      "nativeEffects": 0,
+      "evidence": ".beads/reports/2026-10-17-raycast-command-launch-transport.md",
+      "scope": "Public SDK bounded options plus private captured source lease and controlled actual sibling start, source menu/view/no-view identity, cancellation/retirement; no production Main/UI dispatch, inventory/inter-extension or installed proof",
+      "incompleteCheck": "All-user-raycast wildcard exceeded120s during long native Cache checks without terminal result; not passed/waived; narrower513-test selection completed"
+    },
     "currentCommandTargetFoundation": {
       "sourceCommit": "a2cc50ae",
       "focusedPassed": 6,
@@ -722,14 +737,16 @@
       "metadataBeads": "tockteam-qwzg.8.12",
       "dispatchBeads": "tockteam-qwzg.8.13",
       "privateTargetBeads": "tockteam-qwzg.8.13.1",
+      "sourceTransportBeads": "tockteam-qwzg.8.13.2",
       "completedMembers": [
         "Private Host may snapshot a named built command from the same approved bundle only after authenticating saved selection/full digest; default selection and state/support/cache locations remain unchanged, with real view/no-view target proofs and no renderer target selector",
+        "Bounded public launchCommand option codec with nullable/Date/Buffer JSON semantics, captured SDK provider, source-owned private transport/Host origin and cancellation/approval checks; controlled actual sibling start acknowledges before completion, not production Main dispatch",
         "Public bounded own-data subtitle update, empty-object/undefined-subtitle no-op, empty custom value, null restoring manifest default and real private acknowledgements",
         "Current approved enabled extension/command/digest and session/revision/sequence admission; no field/native-action borrowing or retired trailing-packet commit",
         "Private command metadata survives cold reopen/update/recovery, remains separate from manifest and SDK LocalStorage/Cache bytes, and clears on explicit uninstall",
         "Current view/no-view selected Main/preload/IPC/guard/Manager/child and inert caption, draft/focus and repeated-startup behavior across all8 palettes; source-resolved fast success/failure receipt ordering"
       ],
-      "limitations": "Public launchCommand/source-session transport and command/lane coordinator, multiple installed identities, inter-extension approvals and own deep-link dispatch remain missing. Root-search publication, generic menu/background metadata, full Desktop/installed and third-party coverage remain unverified; private target snapshots do not complete command dispatch"
+      "limitations": "SDK/source-session transport is a finite foundation only; production Main command/lane coordination and foreground handoff, multiple installed identities, inter-extension approvals and own deep-link dispatch remain missing. Root-search publication, generic menu/background metadata, full Desktop/installed and third-party coverage remain unverified; no complete command dispatch claim"
     },
     {
       "id": "menu-api",
