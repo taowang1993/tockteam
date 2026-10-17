@@ -36,8 +36,22 @@ Private evidence: `/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-com
 
 ## Review and Remaining Gates
 
-**Confirmed review findings: 0.** Fresh independent reviewer `bdaeb903-d3d1-4466-9a51-72cea475cbe7` read the full647-line scoped diff, all new tests and adjacent owners, applying all three review references (simplification, security and performance). Verdict: **OK with notes**, source-only; no child commands/tests/build/GUI ran. Additional test discovery was blocked by `fd EACCES`; named files were read directly. Its optional Host-timeout coverage request was subsequently covered by the parent. All five final source hashes match its reviewed pins; only that test-only addition followed the review.
+**Initial independent review findings: 0.** Fresh independent reviewer `bdaeb903-d3d1-4466-9a51-72cea475cbe7` read the full647-line scoped diff, all new tests and adjacent owners, applying all three review references (simplification, security and performance). Verdict: **OK with notes**, source-only; no child commands/tests/build/GUI ran. Additional test discovery was blocked by `fd EACCES`; named files were read directly. Its optional Host-timeout coverage request was subsequently covered by the parent. All five final source hashes match its reviewed pins; only that test-only addition followed the review.
 
 Review artifact: `/Users/taowang/.pi/agent/sessions/--Users-taowang-projects-tockteam--/subagent-artifacts/outputs/bdaeb903-d3d1-4466-9a51-72cea475cbe7/raycast-command-launch-review.md`.
 
 Remaining: production source-to-target coordination and foreground handoff, bounded background/menu lanes, explicit installed inventory and inter-extension permission/resolution, root-search inputs, own deep links, full expanded API/UI scope, native-dialog evidence, root gates/build/stage, final real-command matrix, installed verification and human acceptance. No screenshot was refreshed because this leaf changes no production browser-visible UI. No push, live install update or full-goal completion occurred.
+
+## Subsequent Declared-Name Compatibility Fix
+
+**Total confirmed findings: 1, fixed.**
+
+1. **P2 — Preserve Existing Argument-Name Capacity.** Parent caller inspection after the initial review found `src/user-raycast-launch.ts` limited SDK argument keys to128 bytes, while existing approved definitions/open requests admit ASCII names up to255 characters. Valid129–255-character sibling inputs were refused before dispatch. A new public SDK-to-target-declaration test failed RED for an exact255-character name, then the one-bound correction preserved its whitespace/Unicode value while still rejecting256. Fixed in **`11d1757d`**, tracked as `tockteam-qwzg.8.13.3`; no input is truncated and no data format moves.
+
+Final follow-up verification: **87 passed, 0 failed/skipped**, including all37 launch checks, argument/input/context coverage and17 explicit API alias/census checks. Counts overlap the earlier513. Typecheck still exits2 with the same15 unrelated diagnostics and none in this source/test scope. All three review references were applied by the parent to the one-bound fix. This subsequent fix is not represented as part of the earlier independent review.
+
+```sh
+NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node --test --test-isolation=none --test-timeout=20000 tests/user-raycast-command-launch*.test.ts tests/user-raycast-argument-*.test.ts tests/user-raycast-launch-input.test.ts tests/user-raycast-launch-context.test.ts tests/user-raycast-action-aliases.test.ts
+```
+
+Follow-up logs are `argument-name-fix.log` and `argument-name-typecheck.log` in the same private verification directory. Production dispatch and all other remaining gates above remain open.

@@ -17,7 +17,7 @@
   "sourcePins": [
     {
       "path": "src/user-raycast-launch.ts",
-      "sha256": "29757bf6c4f57646675bb9246ad81508199d2766ad3fd00ba016568d0b4104c5"
+      "sha256": "cacebdd3a8107f9fcb49f5140401a08ce054ed0f615f5920a58ab8c83c3682bd"
     },
     {
       "path": "src/user-raycast-read.ts",
@@ -106,14 +106,17 @@
   ],
   "verification": {
     "currentCommandLaunchTransport": {
-      "sourceCommit": "2ae31131",
-      "focusedPassed": 36,
-      "relatedPassed": 513,
-      "relatedSkipped": 7,
+      "sourceCommit": "11d1757d",
+      "initialSourceCommit": "2ae31131",
+      "focusedPassed": 37,
+      "finalRelatedPassed": 87,
+      "initialRelatedPassed": 513,
+      "initialRelatedSkipped": 7,
       "failed": 0,
       "countsAreAdditive": false,
-      "confirmedReviewFindings": 0,
-      "review": "Independent bdaeb903 source-only; all five final source hashes match reviewed pins; parent added and passed direct Host-deadline test afterward",
+      "fixedConfirmedFindings": 1,
+      "unresolvedReviewFindings": 0,
+      "review": "Independent bdaeb903 source-only initially0; parent subsequently found/fixed128-versus255 argument-name mismatch with public RED, then37 launch checks within87 final related passed; earlier review pins remain historical",
       "actualFirstPartyGroups": 25,
       "nativeEffects": 0,
       "evidence": ".beads/reports/2026-10-17-raycast-command-launch-transport.md",
