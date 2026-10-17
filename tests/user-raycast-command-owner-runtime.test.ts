@@ -37,6 +37,14 @@ test('actual Desktop foreground handoff retires the caller and announces the tar
   assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
 })
 
+test('a user-initiated no-view sibling replaces its caller and reports its own visible completion', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, actionSource(sourceAction('Run Sibling', `await api.launchCommand(${commandIntent('foreground')});throw Error('Retired caller resumed')`)))
+  await f.open(); const source = await f.ready(); await f.invoke('Run Sibling')
+  const handoff = await f.wait(message => message.type === 'launching' && message.launch?.command === 'foreground'), outcome = await f.wait(message => message.type === 'outcome' && message.eventId === 'run')
+  assert.equal(handoff.mode, 'no-view'); assert.notEqual(handoff.sessionId, source.sessionId); assert.equal(outcome.sessionId, handoff.sessionId); assert.equal(outcome.succeeded, true, outcome.message)
+  assert.equal(f.install.launchInfo()!.command, 'source'); assert.equal(f.install.launchInfo('foreground')!.subtitle, 'Foreground Finished'); await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
+})
+
 test('unknown commands, undeclared/missing arguments and foreign namespaces fail before unwanted source retirement', { timeout: 20000 }, async t => {
   const cases = [
     ['Unknown', `{name:'absent',type:api.LaunchType.UserInitiated}`, 'The target command is not installed.'],
