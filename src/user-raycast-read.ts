@@ -1,11 +1,11 @@
 type ReadOwner = Readonly<{ extensionId: string; sessionId: string; revision: () => number }>
-type ReadCodec<Request> = Readonly<{ channel: 'application' | 'clipboard'; label: string; isRequest: (value: unknown) => value is Request; snapshot: (request: Request, value: unknown) => unknown }>
+type ReadCodec<Request> = Readonly<{ channel: 'application' | 'clipboard' | 'metadata'; label: string; isRequest: (value: unknown) => value is Request; snapshot: (request: Request, value: unknown) => unknown }>
 type PendingRead<Request> = { revision: number; request: Request; resolve: (value: unknown) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }
 
-/** One private read policy; these channels cannot consume or grant a native-action slot. */
+/** Bounded private transport; codecs and Host owners admit each data operation, never a native-action slot. */
 export function createUserRaycastReadChannel<Request extends object>(owner: ReadOwner, send: (frame: object) => void, codec: ReadCodec<Request>) {
   const { extensionId, sessionId, revision: currentRevision } = owner, { channel, label, isRequest, snapshot } = codec
-  const requestType = channel === 'application' ? 'application-lookup' : 'clipboard-read'
+  const requestType = { application: 'application-lookup', clipboard: 'clipboard-read', metadata: 'command-metadata' }[channel]
   const identity = new RegExp(`^${channel}-[1-9]\\d{0,15}$`), sequenceOf = (value: string): number => Number(value.slice(channel.length + 1))
   let sequence = 0, closed = false
   const pending = new Map<string, PendingRead<Request>>()

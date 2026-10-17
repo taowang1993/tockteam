@@ -12,7 +12,7 @@ import { snapshotUserRaycastClipboard, validateUserRaycastClipboardOptions, type
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
 import { authorizeUserRaycastPkce } from './user-raycast-oauth.ts'
 import type { UserRaycastLocalStorageValue } from './user-raycast-storage.ts'
-import { isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldKind, type UserRaycastFieldValue, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldKind, type UserRaycastFieldValue, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 
 const element = (type: string, props: Record<string, unknown> | null, children: React.ReactNode[] = []) => React.createElement(type, props, ...children)
 const component = (type: string) => (props: Record<string, unknown>) => element(type, props, React.Children.toArray(props.children as React.ReactNode))
@@ -168,10 +168,11 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { environment?: CommandEnvironment; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; hud?: (message: string) => void; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; hud?: (message: string) => void; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
 let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
+let commandMetadata: Compatibility['updateCommandMetadata']
 let compatibilityOwner = Symbol()
 let commandEnvironment: CommandEnvironment | undefined
 export let queryEpoch = 0
@@ -184,6 +185,9 @@ export function configureCompatibility(value: Compatibility): void {
   const clipboard = Object.getOwnPropertyDescriptor(value, 'clipboardRead')
   if (clipboard && (!Object.hasOwn(clipboard, 'value') || clipboard.value !== undefined && typeof clipboard.value !== 'function')
     || !clipboard && 'clipboardRead' in value) throw new Error('Invalid Clipboard read provider')
+  const metadata = Object.getOwnPropertyDescriptor(value, 'updateCommandMetadata')
+  if (metadata && (!Object.hasOwn(metadata, 'value') || metadata.value !== undefined && typeof metadata.value !== 'function')
+    || !metadata && 'updateCommandMetadata' in value) throw new Error('Invalid command metadata provider')
   const creator = value.environment == null ? undefined : Object.getOwnPropertyDescriptor(value.environment, 'ownerOrAuthorName')
   // Validate this optional member before spreading any provider or replacing active delegates.
   if (creator && (!Object.hasOwn(creator, 'value') || creator.value !== undefined && !isUserRaycastCreatorName(creator.value))) throw new Error('Invalid command environment')
@@ -206,6 +210,7 @@ export function configureCompatibility(value: Compatibility): void {
   compatibility = value
   applicationLookup = applications?.value
   clipboardRead = clipboard?.value
+  commandMetadata = metadata?.value
   compatibilityOwner = Symbol()
   commandEnvironment = snapshot
 }
@@ -728,6 +733,16 @@ export async function savePreferenceValues(next: Readonly<Record<string, boolean
 export async function getSelectedText(): Promise<string> {
   // The source handles optional auto-input failures and keeps manual input available.
   return compatibility.selection()
+}
+export async function updateCommandMetadata(metadata: { subtitle?: string | null }): Promise<void> {
+  const provider = commandMetadata, owner = compatibilityOwner, request = snapshotUserRaycastCommandMetadata(metadata)
+  if (!request) throw new Error('Invalid command metadata')
+  if (owner !== compatibilityOwner) throw new Error('Command metadata is no longer current')
+  if (!provider) return unsupported('updateCommandMetadata')
+  if (!Object.hasOwn(request, 'subtitle')) return
+  try { await provider(request) }
+  catch (error) { if (owner !== compatibilityOwner) throw new Error('Command metadata is no longer current'); throw error }
+  if (owner !== compatibilityOwner) throw new Error('Command metadata is no longer current')
 }
 export async function closeMainWindow(): Promise<void> { return unsupported('closeMainWindow') }
 export async function popToRoot(options?: { clearSearchBar?: boolean }): Promise<void> {

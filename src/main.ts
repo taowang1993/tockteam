@@ -2846,7 +2846,7 @@ function initializeLauncher(): void {
     const base = { ...status, ...(sourceCandidate ? { sourceCandidate } : {}) }
     if (!status.installed) return base
     try { const launch = userRaycastInstall?.launchInfo(); return launch?.digest === status.digest ? { ...base, launch } : base }
-    catch { return { ...base, launchError: 'This command declares unsupported argument metadata.' } }
+    catch (error) { return { ...base, launchError: error instanceof Error && error.message === 'This command declares unsupported argument metadata.' ? error.message : 'Command details could not be read. Review this installation.' } }
   }
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,

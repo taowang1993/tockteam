@@ -10,7 +10,7 @@ import { argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs
 import { isUserRaycastStatus } from '../src/user-raycast-contract.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 
-const evaluate = (text: string, context: object) => runInNewContext(ts.transpileModule(`(${text})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText, context)
+const evaluate = (text: string, context: object) => runInNewContext(ts.transpileModule(`(${text})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText, Object.assign(context, { Error }))
 
 test('production Main state projects approved argument metadata and an honest unavailable result without importing code', t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-arguments-main-')), source = join(root, 'source'); mkdirSync(source); t.after(() => rmSync(root, { recursive: true, force: true }))

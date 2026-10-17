@@ -11,7 +11,8 @@ export const USER_RAYCAST_IPC = Object.freeze({
   close: 'user-raycast:close', view: 'user-raycast:view',
 })
 export type UserRaycastArgumentDefinition = Readonly<{ name: string; type: 'text' | 'password' | 'dropdown'; placeholder: string; required: boolean; data?: readonly Readonly<{ title: string; value: string }>[] }>
-export type UserRaycastLaunchInfo = Readonly<{ digest: string; command: string; title: string; arguments: readonly UserRaycastArgumentDefinition[] }>
+export type UserRaycastLaunchInfo = Readonly<{ digest: string; command: string; title: string; subtitle?: string; arguments: readonly UserRaycastArgumentDefinition[] }>
+export type UserRaycastCommandMetadata = Readonly<{ subtitle?: string | null }>
 export type UserRaycastOpenRequest = Readonly<{ digest: string; arguments: Readonly<Record<string, string>> }>
 export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar' }>
 export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover'
@@ -45,6 +46,14 @@ const argumentRecord = (value: unknown): value is Record<string, unknown> => rec
 const argumentArray = (value: unknown, max: number): value is unknown[] => Array.isArray(value) && Object.getPrototypeOf(value) === Array.prototype && value.length <= max
   && Reflect.ownKeys(value).length === value.length + 1 && Array.from({ length: value.length }, (_, index) => Object.getOwnPropertyDescriptor(value, index)).every(descriptor => descriptor?.enumerable && Object.hasOwn(descriptor, 'value'))
 
+/** Inert command-owned data, not a manifest rewrite or caller-selected namespace. */
+export function snapshotUserRaycastCommandMetadata(value: unknown): UserRaycastCommandMetadata | undefined {
+  if (!argumentRecord(value) || Object.keys(value).some(key => key !== 'subtitle')) return
+  const subtitle = Object.getOwnPropertyDescriptor(value, 'subtitle')?.value
+  if (subtitle !== undefined && subtitle !== null && (!argumentText(subtitle, 512) || subtitle.includes('\0'))) return
+  return Object.freeze(subtitle === undefined ? {} : { subtitle })
+}
+
 /** Inert manifest definitions shared by admission and browser projection; never values or callbacks. */
 export function snapshotUserRaycastArgumentDefinitions(value: unknown): readonly UserRaycastArgumentDefinition[] | undefined {
   if (value === undefined) return Object.freeze([])
@@ -75,7 +84,8 @@ export function snapshotUserRaycastArgumentDefinitions(value: unknown): readonly
   return new TextEncoder().encode(JSON.stringify(result)).byteLength <= 65536 ? Object.freeze(result) : undefined
 }
 export function isUserRaycastLaunchInfo(value: unknown): value is UserRaycastLaunchInfo {
-  if (!argumentRecord(value) || !exact(value, ['digest', 'command', 'title', 'arguments']) || !digest(value.digest) || !commandIdentity(value.command) || !argumentText(value.title, 512)
+  if (!argumentRecord(value) || !exact(value, ['digest', 'command', 'title', 'arguments', ...(Object.hasOwn(value, 'subtitle') ? ['subtitle'] : [])]) || !digest(value.digest) || !commandIdentity(value.command) || !argumentText(value.title, 512)
+    || Object.hasOwn(value, 'subtitle') && (!argumentText(value.subtitle, 512) || value.subtitle.includes('\0'))
     || !argumentArray(value.arguments, 3) || !snapshotUserRaycastArgumentDefinitions(value.arguments)) return false
   return value.arguments.every(argument => argumentRecord(argument) && exact(argument, ['name', 'type', 'placeholder', 'required', ...(argument.type === 'dropdown' ? ['data'] : [])])
     && typeof argument.required === 'boolean' && typeof argument.placeholder === 'string'
@@ -232,6 +242,9 @@ export function isUserRaycastAuthUrl(value: unknown): value is string {
 }
 export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMessage {
   if (!record(value) || !identity(value.extensionId) || typeof value.sessionId !== 'string' || value.sessionId.length > 128 || !Number.isSafeInteger(value.revision) || (value.revision as number) < 0) return false
+  if (value.type === 'metadata') return argumentRecord(value) && exact(value, ['type', 'extensionId', 'sessionId', 'revision', 'digest', 'command', 'subtitle'])
+    && digest(value.digest) && commandIdentity(value.command) && typeof value.sessionId === 'string' && value.sessionId.length > 0
+    && (value.subtitle === null || typeof value.subtitle === 'string' && snapshotUserRaycastCommandMetadata({ subtitle: value.subtitle }) !== undefined)
   if (value.type === 'auth-url') return value.extensionId === 'linear' && isUserRaycastAuthUrl(value.url)
   if (value.type === 'ready' || value.type === 'patch') return record(value.root) && value.root.type === 'root' && Array.isArray(value.root.children)
   if (value.type === 'outcome') return typeof value.eventId === 'string' && value.eventId.length <= 128 && typeof value.succeeded === 'boolean' && typeof value.message === 'string' && value.message.length <= 512

@@ -6,7 +6,7 @@ import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.
 import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection } from './user-raycast-grid-content.ts'
 import { isUserRaycastBrowserImageSource } from './user-raycast-svg-content.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
-import type { UserRaycastFieldEvent, UserRaycastFieldValue, UserRaycastStatus } from './user-raycast-contract.ts'
+import { isUserRaycastViewMessage, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 
 type ActionShortcut = { key: string; modifiers: number; aria: string; label: string }
@@ -80,6 +80,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   sourceSummary.className = 'min-w-0 break-words text-sm text-muted-foreground'
   const summary = document.createElement('div')
   summary.className = 'min-w-0 break-words text-sm text-muted-foreground'
+  const commandSubtitle = document.createElement('p')
+  commandSubtitle.className = 'm-0 min-w-0 whitespace-pre-wrap break-words text-sm text-muted-foreground'
+  commandSubtitle.dataset.userRaycastCommandSubtitle = 'true'; commandSubtitle.hidden = true
+  commandSubtitle.setAttribute('role', 'status'); commandSubtitle.setAttribute('aria-live', 'polite'); commandSubtitle.setAttribute('aria-atomic', 'true')
   const controls = document.createElement('div')
   controls.className = 'flex flex-wrap gap-2'
   const rendered = document.createElement('div')
@@ -103,7 +107,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   feedback.className = 'm-0 text-sm text-muted-foreground'
   feedback.setAttribute('role', 'status')
   feedback.setAttribute('aria-live', 'polite')
+  let feedbackRevision = 0
   const setFeedback = (text: string, role?: 'status' | 'alert'): void => {
+    feedbackRevision++
     const row = rendered.querySelector<HTMLElement>('[aria-selected="true"]'), bounds = row?.getBoundingClientRect(), viewport = rendered.getBoundingClientRect()
     const visible = bounds !== undefined && bounds.top >= viewport.top && bounds.bottom <= viewport.bottom
     feedback.textContent = text
@@ -114,7 +120,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
   close.addEventListener('click', () => goBack())
   const argumentInputs = createUserRaycastArguments(document, () => controls.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')?.click())
-  element.append(close, title, subtitle, warning, sourceInputs, sourceSummary, summary, argumentInputs.element, controls, feedback, rendered)
+  element.append(close, title, subtitle, warning, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false
   let reviewed = false
@@ -167,12 +173,18 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const execute = async (action: () => Promise<unknown> | void): Promise<void> => {
     const argumentFocus = argumentInputs.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
+    const feedbackAtStart = feedbackRevision
     busy = true; paint()
-    try { await action(); if (!disposed && (!state.enabled || state.mode !== 'menu-bar') && !(state.mode === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error]')) setFeedback('') }
+    try { await action(); if (!disposed && feedbackRevision === feedbackAtStart && (!state.enabled || state.mode !== 'menu-bar') && !(state.mode === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error]')) setFeedback('') }
     catch (error) { if (!disposed) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed', 'alert') }
     finally { busy = false; if (!disposed) { paint(); if (argumentFocus?.isConnected && document.activeElement === document.body) argumentFocus.focus() } }
   }
+  const paintSubtitle = (): void => {
+    commandSubtitle.hidden = !state.installed || !state.launch?.subtitle
+    commandSubtitle.textContent = state.launch?.subtitle ?? ''
+  }
   const paint = (): void => {
+    paintSubtitle()
     argumentInputs.update(state.launch, busy || !state.installed || !state.enabled, state.launchError)
     if (!state.enabled || !state.installed) argumentInputs.clearPasswords()
     argumentInputs.element.setAttribute('aria-busy', String(busy))
@@ -704,8 +716,18 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       return
     }
     if (message.type !== 'ready' && active && message.sessionId !== active.sessionId) return
+    if (message.type === 'metadata') {
+      if (!isUserRaycastViewMessage(message) || !state.installed || !state.enabled || !state.launch || message.digest !== state.digest || message.command !== state.launch.command
+        || active && (message.extensionId !== active.extensionId || message.revision < active.revision)) return
+      const { subtitle: _previous, ...launch } = state.launch
+      state = { ...state, launch: message.subtitle === null ? launch : { ...launch, subtitle: message.subtitle! } }
+      paintSubtitle(); return
+    }
     if (message.type === 'error') { closeDatePicker?.(); setActionPending(false); active = undefined; setFeedback(message.message ?? 'Extension failed', 'alert'); return }
-    if (message.type === 'outcome') { setActionPending(false); applyFocusRequests(); setFeedback(message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', message.succeeded ? 'status' : 'alert'); return }
+    if (message.type === 'outcome') {
+      if (message.eventId === 'run' && state.mode === 'no-view') active = undefined
+      setActionPending(false); applyFocusRequests(); setFeedback(message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', message.succeeded ? 'status' : 'alert'); return
+    }
     if (message.type === 'toast') { setFeedback(message.title ?? ''); return }
     if (!message.root || typeof message.root !== 'object') return
     const detailFocus = captureDetailFocus()

@@ -15,11 +15,12 @@ export function createUserRaycastField(document: Document, node: UserRaycastFiel
   title.className = 'min-w-0 break-words text-sm font-medium'; label.className = node.props.fieldKind === 'checkbox' ? 'min-w-0 break-words text-sm' : 'min-w-0 break-words text-sm font-medium'
   input.id = `user-${sessionId}-${id}`; label.htmlFor = input.id
   if (input.tagName === 'INPUT') (input as HTMLInputElement).type = node.props.fieldKind === 'checkbox' ? 'checkbox' : node.props.fieldKind === 'password' ? 'password' : 'text'
-  input.className = node.props.fieldKind === 'checkbox' ? 'm-0 box-border size-4 shrink-0 p-0 accent-primary focus-visible:outline-2 focus-visible:outline-ring' : 'box-border w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 font-[family-name:inherit] text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+  // The brand ring is below 3:1 in supported themes; keep keyboard focus on the semantic foreground.
+  input.className = node.props.fieldKind === 'checkbox' ? 'm-0 box-border size-4 shrink-0 p-0 accent-primary focus-visible:outline-2 focus-visible:outline-foreground' : 'box-border w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 font-[family-name:inherit] text-sm text-foreground focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
   if (input.tagName === 'SELECT') (input as HTMLSelectElement).multiple = node.props.fieldKind === 'tagpicker'
   else if (input.tagName === 'BUTTON') {
     const button = input as HTMLButtonElement; button.type = 'button'; button.dataset.userRaycastFileField = 'true'; button.textContent = 'Choose Files'
-    button.classList.add('text-left'); button.classList.remove('focus-visible:outline-ring'); button.classList.add('focus-visible:outline-foreground')
+    button.classList.add('text-left')
   } else (input as HTMLInputElement | HTMLTextAreaElement).maxLength = 16384
   info.className = 'm-0 min-w-0 break-words text-xs text-muted-foreground'; error.className = 'm-0 min-w-0 break-words text-sm text-destructive'
   info.id = `${input.id}-info`; error.id = `${input.id}-error`; error.setAttribute('role', 'alert')
@@ -70,8 +71,6 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   const current = () => !disposed && row.isConnected
   const retainQueryFocus = (control: HTMLButtonElement): void => { for (const type of ['pointerdown', 'mousedown']) control.addEventListener(type, event => event.preventDefault()) }
   trigger.type = 'button'; trigger.className = select.className.replace('w-full ', ''); trigger.classList.add('inline-flex', 'items-center', 'justify-between', 'gap-2', 'w-auto', 'text-left'); trigger.setAttribute('aria-haspopup', 'listbox'); trigger.setAttribute('aria-expanded', 'false')
-  // The launcher's brand ring can be below 3:1; filter focus uses its high-contrast semantic foreground.
-  for (const control of [trigger, search]) { control.classList.remove('focus-visible:outline-ring'); control.classList.add('focus-visible:outline-foreground') }
   panel.className = 'fixed z-50 hidden box-border min-w-0 flex-col gap-2 overflow-auto rounded-md border border-border bg-background p-2 text-foreground shadow-md'; panel.hidden = true
   panel.id = `${select.id}-popup`
   list.setAttribute('role', 'listbox'); list.id = `${select.id}-options`; trigger.setAttribute('aria-controls', list.id); search.setAttribute('aria-controls', list.id)

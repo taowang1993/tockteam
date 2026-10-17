@@ -3,7 +3,8 @@ import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, opend
 import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { validMenuIcon } from './user-raycast-menu.ts'
-import { snapshotUserRaycastArgumentDefinitions, type UserRaycastLaunchInfo } from './user-raycast-contract.ts'
+import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo } from './user-raycast-contract.ts'
+import { createUserRaycastStorage } from './user-raycast-storage.ts'
 import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
@@ -133,15 +134,43 @@ export class UserRaycastInstall {
     } catch { return undefined }
   }
   private inspect(name: 'stage' | 'current' | 'previous'): UserRaycastCandidate | undefined { return this.inspectSnapshot(this.path(name))?.candidate }
+  private commandMetadataStore(extensionId: string, create = false) {
+    if (!ID.test(extensionId)) throw new Error('Invalid command metadata identity')
+    const state = this.path('state')
+    if (create) this.statePath(extensionId)
+    else if (!existsSync(state)) return
+    if (!lstatSync(state).isDirectory()) throw new Error('Command metadata storage changed')
+    // A separate owned namespace reuses the bounded atomic string store, never SDK Cache/LocalStorage bytes.
+    return createUserRaycastStorage(join(state, `${extensionId}.json.command-metadata.v1.json`))
+  }
   /** Inert metadata from the same bytes whose digest was admitted; no live-source reread or command import. */
-  launchInfo(): UserRaycastLaunchInfo | undefined {
+  launchInfo(selectedCommand?: string): UserRaycastLaunchInfo | undefined {
     const snapshot = this.inspectSnapshot(this.path('current'))
     if (!snapshot || snapshot.candidate.digest !== this.readDecision().digest) return
-    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: Array<{ name: string; title?: unknown; arguments?: unknown }> }
-    const command = manifest.commands.find(command => command.name === snapshot.candidate.command)!
+    const selected = selectedCommand === undefined ? snapshot.candidate : candidate(snapshot.files, selectedCommand)
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: Array<{ name: string; title?: unknown; subtitle?: unknown; arguments?: unknown }> }
+    const command = manifest.commands.find(command => command.name === selected.command)!
     const definitions = snapshotUserRaycastArgumentDefinitions(command.arguments)
     if (!definitions || command.title !== undefined && (typeof command.title !== 'string' || !command.title.isWellFormed() || Buffer.byteLength(command.title) > 512)) throw new Error('This command declares unsupported argument metadata.')
-    return Object.freeze({ digest: snapshot.candidate.digest, command: snapshot.candidate.command, title: typeof command.title === 'string' && command.title ? command.title : snapshot.candidate.command, arguments: definitions })
+    const stored = this.commandMetadataStore(selected.extensionId)?.get(selected.command), subtitle = stored ?? command.subtitle
+    if (subtitle !== undefined && (typeof subtitle !== 'string' || !snapshotUserRaycastCommandMetadata({ subtitle }))) throw new Error('Invalid command metadata')
+    return Object.freeze({ digest: selected.digest, command: selected.command, title: typeof command.title === 'string' && command.title ? command.title : selected.command, ...(subtitle === undefined ? {} : { subtitle: subtitle as string }), arguments: definitions })
+  }
+  /** Called by the current approved child service; the caller never chooses its namespace. */
+  updateCommandMetadata(extensionId: string, command: string, expectedDigest: string, value: unknown): string | null | undefined {
+    const metadata = snapshotUserRaycastCommandMetadata(value)
+    if (!metadata) throw new Error('Invalid command metadata')
+    this.requireSupportIdentity(extensionId, expectedDigest)
+    const snapshot = this.inspectSnapshot(this.path('current'))!, selected = candidate(snapshot.files, command)
+    if (selected.extensionId !== extensionId || selected.digest !== expectedDigest) throw new Error('Command metadata identity changed')
+    if (metadata.subtitle === undefined) return
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: Array<{ name: string; subtitle?: unknown }> }
+    const subtitle = metadata.subtitle === null ? manifest.commands.find(item => item.name === command)!.subtitle : metadata.subtitle
+    if (subtitle !== undefined && (typeof subtitle !== 'string' || !snapshotUserRaycastCommandMetadata({ subtitle }))) throw new Error('Invalid command metadata')
+    const store = this.commandMetadataStore(extensionId, true)!
+    if (metadata.subtitle === null) { if (store.has(command)) store.remove(command) }
+    else if (store.get(command) !== metadata.subtitle) store.set(command, metadata.subtitle)
+    return subtitle as string | undefined ?? null
   }
   status(): Readonly<{ candidate?: UserRaycastCandidate; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar' }> {
     const trust = this.readDecision()
