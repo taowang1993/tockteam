@@ -80,7 +80,11 @@ export async function captureCommonShortcutsPreview(root, scope) {
     assert.equal((await snapshot()).calls,0); assert.deepEqual((await snapshot()).errors,[]); assert.deepEqual(errors,[]); assert.deepEqual(requests,[]); proof.captureChecksPassed=true; proof.nativeCalls=0; proof.synthesizedShortcuts=17; proof.appScopedKeyboardSamples=3; proof.callbacks=count
   } catch(error) {proof.failure=String(error);if(page)try{proof.failureVisibleText=await page.locator('body').innerText()}catch{}}
   finally {
-    if(page)try{await page.evaluate(async()=>{await window.fixtureProof.closeOwner();window.openActionProof.dispose()});proof.managerClosed=true}catch(error){proof.cleanupFailure=String(error);proof.captureChecksPassed=false}
+    if(page)try{
+      // The controller takes fresh native child rows, then stops the whole owned app before its unchanged deadline.
+      if(scope.nativeObservationBeforeStop===true&&proof.captureChecksPassed)proof.nativeObservationPending=true
+      else{await page.evaluate(async()=>{await window.fixtureProof.closeOwner();window.openActionProof.dispose()});proof.managerClosed=true}
+    }catch(error){proof.cleanupFailure=String(error);proof.captureChecksPassed=false}
     clearTimeout(timer);await cdp?.detach().catch(error=>errors.push(String(error)));await browser?.close().catch(error=>errors.push(String(error)));check(scope);proof.captureChecksPassed=proof.captureChecksPassed&&errors.length===0&&requests.length===0;save(join(output,'proof.json'),proof)
   }
   console.log(JSON.stringify({output,captureChecksPassed:proof.captureChecksPassed,failure:proof.failure,cleanupPending:true}));if(!proof.captureChecksPassed)process.exitCode=1

@@ -44,6 +44,23 @@ test('common-shortcut proof waits for this action outcome, not a previous succes
   await settled(); assert.equal(reads, 3)
 })
 
+test('successful shortcut captures can retain their bounded child for native status, but failed/default captures close it', async () => {
+  const source = ts.createSourceFile('proof.mjs', readFileSync(new URL('user-raycast-common-shortcuts-proof.mjs', scripts), 'utf8'), ts.ScriptTarget.ES2024, true)
+  let cleanup: string | undefined
+  const visit = (node: ts.Node): void => { if (ts.isFunctionDeclaration(node) && node.name?.text === 'captureCommonShortcutsPreview') for (const statement of node.body!.statements) if (ts.isTryStatement(statement)) cleanup = statement.finallyBlock?.getText(source); ts.forEachChild(node, visit) }
+  visit(source); assert.ok(cleanup)
+  for (const [requested, passed] of [[true, true], [true, false], [false, true]]) {
+    let closes = 0, disconnects = 0
+    const proof: Record<string, unknown> = { captureChecksPassed: passed }
+    const context = { page: { evaluate: async () => { closes++ } }, proof, scope: { nativeObservationBeforeStop: requested }, clearTimeout, timer: undefined, cdp: { detach: async () => {} }, browser: { close: async () => { disconnects++ } }, errors: [], requests: [], check: () => {}, save: () => {}, join: (...parts: string[]) => parts.join('/'), output: '/unused' }
+    await runInNewContext(`(async()=>${cleanup})()`, context)
+    const held = requested && passed
+    assert.equal(closes, held ? 0 : 1); assert.equal(disconnects, 1)
+    assert.equal(proof.nativeObservationPending === true, held)
+    assert.equal(proof.managerClosed === true, !held)
+  }
+})
+
 test('Host polling awaits repeated false IPC results before accepting a real true result', async () => {
   let reads = 0
   const page: HostProofPage = { evaluate: async (predicate, argument) => await predicate(argument) }
