@@ -1,0 +1,224 @@
+{
+  "workerPid": 61761,
+  "workerStopped": true,
+  "fixtureRemoved": true,
+  "graph": [
+    "src/trusted-raycast-compat-api.ts",
+    "src/trusted-raycast-effect-callback.ts",
+    "src/user-raycast-clipboard.ts",
+    "src/user-raycast-common-shortcuts.ts",
+    "src/user-raycast-contract.ts",
+    "src/user-raycast-environment.ts",
+    "src/user-raycast-files.ts",
+    "src/user-raycast-grid-content.ts",
+    "src/user-raycast-launch.ts",
+    "src/user-raycast-oauth.ts",
+    "src/user-raycast-read.ts",
+    "src/user-raycast-unavailable-services.ts"
+  ],
+  "externals": [
+    "node:crypto",
+    "node:http",
+    "node:path",
+    "node:url",
+    "react"
+  ],
+  "compiledSha256": "5fc4e76894f8581f23337a058b71b617d48f31aef22e1a259842296451e03ef0",
+  "sourceTuples": [
+    {
+      "name": "src/trusted-raycast-compat-api.ts",
+      "sha256": "7046c8d184359f6fe25b2ff8f6d96747858974d0a9074f0cd57cf8577b21f51a",
+      "tuple": [
+        "16777234",
+        "234882358",
+        "73608",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1792230866401541978",
+        "1792230866401541978"
+      ]
+    },
+    {
+      "name": "src/trusted-raycast-effect-callback.ts",
+      "sha256": "d54a120f35de52f5b7e12e21ad6e1f7048ab50c45de1fb7043c86f0705c14a69",
+      "tuple": [
+        "16777234",
+        "176496153",
+        "200",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1789243414216573563",
+        "1789243414216573563"
+      ]
+    },
+    {
+      "name": "src/user-raycast-clipboard.ts",
+      "sha256": "2489674fa1b9d7502b082f47f9fdad49b39548750e97dd500de57c764b642a9b",
+      "tuple": [
+        "16777234",
+        "379434961",
+        "6112",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1792214920031489079",
+        "1792214920031489079"
+      ]
+    },
+    {
+      "name": "src/user-raycast-common-shortcuts.ts",
+      "sha256": "217608646b95c54c7797b276f1b42321142638befac2d4101f2e600da1739835",
+      "tuple": [
+        "16777234",
+        "379402122",
+        "1784",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1792211600854739049",
+        "1792211600854739049"
+      ]
+    },
+    {
+      "name": "src/user-raycast-contract.ts",
+      "sha256": "8d9d598c63d9f56baa161158b6df5f610a5e8b7ba73dacd6ffe589054302a12a",
+      "tuple": [
+        "16777234",
+        "281738624",
+        "25474",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1792231306929951380",
+        "1792231306929951380"
+      ]
+    },
+    {
+      "name": "src/user-raycast-environment.ts",
+      "sha256": "705e1440e0864c27e109626696f84ee530e8b53432671a248328bfde30285f84",
+      "tuple": [
+        "16777234",
+        "339421000",
+        "991",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1792208592060605576",
+        "1792208592060605576"
+      ]
+    },
+    {
+      "name": "src/user-raycast-files.ts",
+      "sha256": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546",
+      "tuple": [
+        "16777234",
+        "379766658",
+        "2646",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1792231033698344950",
+        "1792231033698344950"
+      ]
+    },
+    {
+      "name": "src/user-raycast-grid-content.ts",
+      "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021",
+      "tuple": [
+        "16777234",
+        "350217110",
+        "10956",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1791417078685783874",
+        "1791417078685783874"
+      ]
+    },
+    {
+      "name": "src/user-raycast-launch.ts",
+      "sha256": "76dd68438fec4d1bc6696667e2f4f240080e40b08fcc7f6635b0b2116fda7589",
+      "tuple": [
+        "16777234",
+        "379477389",
+        "5559",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1792222593611208398",
+        "1792222593611208398"
+      ]
+    },
+    {
+      "name": "src/user-raycast-oauth.ts",
+      "sha256": "e849a6cac2f29b3aa4dc79e55131ec51d40508e544c00dddcbee27d38bd2caae",
+      "tuple": [
+        "16777234",
+        "290121757",
+        "4398",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1790924567741876016",
+        "1790924567741876016"
+      ]
+    },
+    {
+      "name": "src/user-raycast-read.ts",
+      "sha256": "b0e1513bd8e036de37b85e8d2f59f8ed617c23bb75bb2f2482dece2d9e2ee73b",
+      "tuple": [
+        "16777234",
+        "379436039",
+        "4788",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1792214130533200464",
+        "1792214130533200464"
+      ]
+    },
+    {
+      "name": "src/user-raycast-unavailable-services.ts",
+      "sha256": "24749b482b3e1e2b50963dc4fb0fe782d35804171d4a33ca9e5043b635dd26fd",
+      "tuple": [
+        "16777234",
+        "379386590",
+        "8590",
+        "33188",
+        "501",
+        "20",
+        "1",
+        "1792208278859741699",
+        "1792208278859741699"
+      ]
+    }
+  ],
+  "reactVersion": "19.0.0",
+  "focusedPassed": 45,
+  "focusedSkipped": 0,
+  "typecheck": {
+    "exit": 2,
+    "diagnostics": 15,
+    "paths": [
+      "tests/tocktutor-capture-artifact.test.ts",
+      "tests/tocktutor-gallery-palette-proof.test.ts",
+      "tests/tocktutor-graph-capture-handoff.test.ts",
+      "tests/tocktutor-graph-prepare-copy.test.ts",
+      "tests/tocktutor-graph-queries-proof.test.ts",
+      "tests/tocktutor-graph-runtime-copy.test.ts"
+    ]
+  }
+}

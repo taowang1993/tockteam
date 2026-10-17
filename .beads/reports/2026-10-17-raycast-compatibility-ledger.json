@@ -101,6 +101,16 @@
     }
   ],
   "verification": {
+    "currentApiFixture": {
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "exactFirstPartyInputs": 12,
+      "exactExternals": ["node:crypto", "node:http", "node:path", "node:url", "react"],
+      "productionChanged": false,
+      "evidence": ".beads/reports/2026-10-17-raycast-api-fixture.md",
+      "scope": "Explicit current import census and 17 legacy aliases plus related pure SDK checks; not full API or release coverage"
+    },
     "currentFilePicker": {
       "focusedPassed": 44,
       "focusedFailed": 0,
