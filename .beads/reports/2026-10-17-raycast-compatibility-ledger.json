@@ -133,7 +133,7 @@
       "untrackedOriginalsRemainUnstaged": true,
       "evidence": ".beads/reports/2026-10-17-root-typecheck-repair.md",
       "scope": "Current working checkout including user-owned untracked tests/helpers; only exact authorized repair deltas saved/staged, no clean-checkout/full-root/build/stage/Desktop/installed/third-party/human acceptance",
-      "rootSuiteCustody": "tockteam-qwzg.7.3 will isolate the existing test's real nested package install before running the full suite"
+      "rootSuiteCustody": "tockteam-qwzg.7.3 now runs the unchanged installer only in a disposable recording-pnpm fixture, with exact CLI/current-Node/cwd assertions and success/failure paths. Its5 focused tests pass; complete root/build/stage remains reserved for the coordinated final barrier"
     },
     "currentCommandOwner": {
       "sourceCommit": "a5e807b6",
@@ -163,7 +163,7 @@
       "readonlySourcePinsMatchedAfterStop": 474,
       "minimumSubtitleContrast": 4.832895561154151,
       "minimumFocusContrast": 11.738037009519548,
-      "rootTypecheck": "Exit2, same15 unrelated diagnostics in six TockTutor/Graph test files; unwaived",
+      "rootTypecheck": "Historical at this source checkpoint: exit2/15 unrelated diagnostics. Subsequently repaired with user permission under .7.2; current fresh root check exits0, without waivers",
       "reactDoctor": "Exit0,100/100, five selected files only; not whole-repository/imperative UI certification",
       "evidence": ".beads/reports/2026-10-17-raycast-command-owner.md",
       "proof": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
@@ -295,10 +295,12 @@
       "scope": "Actual first-party child/Manager launch, appearance, private read, dropdown and Open With paths; fake-only native providers, not Main/installed/real extension proof"
     },
     "rootTypecheck": {
-      "exit": 2,
-      "diagnostics": 15,
-      "files": 6,
-      "attribution": "Unrelated TockTutor/Graph tests; not waived"
+      "exit": 0,
+      "diagnostics": 0,
+      "files": 0,
+      "historical": { "exit": 2, "diagnostics": 15, "files": 6 },
+      "attribution": "User-approved precise TockTutor/Graph test and helper contracts repaired under .7.2; no suppressed diagnostics or overwritten user baselines",
+      "evidence": ".beads/reports/2026-10-17-root-typecheck-repair.md"
     },
     "installed": "unverified",
     "humanAcceptance": "pending"
