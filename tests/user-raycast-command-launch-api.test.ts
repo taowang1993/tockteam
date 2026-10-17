@@ -60,6 +60,14 @@ test('invalid launch options cannot execute accessors/toJSON, coerce fields or c
   assert.equal(reads, 0); assert.equal(calls, 0)
 })
 
+test('SDK launches preserve the full existing declared argument-name capacity without truncating target input', async () => {
+  const key = 'argument'.padEnd(255, 'x'), value = '  Full Declared Name 李  '; let received: unknown
+  api.configureCompatibility({ ...base, launchCommand: (intent: any) => { received = prepareUserRaycastLaunch({ mode: 'no-view', arguments: [{ name: key, type: 'text', required: true }] }, { launchType: intent.type, arguments: intent.arguments }) } })
+  await launch({ name: 'sibling', type: 'background', arguments: { [key]: value } })
+  assert.deepEqual(received, { launchType: 'background', arguments: { [key]: value } })
+  await assert.rejects(async () => launch({ name: 'sibling', type: 'background', arguments: { [key + 'x']: value } }), /Invalid command launch options/)
+})
+
 test('per-value, context node/depth and cumulative encoded launch limits reject rather than truncate', async () => {
   const seen: any[] = []; api.configureCompatibility({ ...base, launchCommand: (value: unknown) => { seen.push(value) } } as any)
   const valid = { name: 'sibling', type: 'background' }, nested = (depth: number): object => ({ value: depth ? nested(depth - 1) : true })

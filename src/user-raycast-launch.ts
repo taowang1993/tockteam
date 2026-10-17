@@ -102,7 +102,7 @@ export function snapshotUserRaycastCommandLaunch(value: unknown, serializeNodeVa
       || (supplied.extensionName !== undefined || supplied.ownerOrAuthorName !== undefined)
         && (typeof supplied.extensionName !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(supplied.extensionName) || !isUserRaycastCreatorName(supplied.ownerOrAuthorName))) return invalid()
     const args = supplied.arguments == null ? undefined : record(supplied.arguments)
-    if (args && (args.length > 3 || args.some(([key, value]) => !key || !text(key, 128) || !text(value)))) return invalid()
+    if (args && (args.length > 3 || args.some(([key, value]) => !key || !text(key, 255) || !text(value)))) return invalid()
     const request: UserRaycastCommandLaunch = Object.freeze({ name: supplied.name, type: supplied.type,
       ...(args === undefined ? {} : { arguments: Object.freeze(Object.fromEntries(args)) as Readonly<Record<string, string>> }),
       ...(supplied.context == null ? {} : { context: snapshotLaunchContext(supplied.context, serializeNodeValues) }),
