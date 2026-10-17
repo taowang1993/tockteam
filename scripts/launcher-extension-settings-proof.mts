@@ -5,6 +5,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
+import { pathToFileURL } from 'node:url'
 import { build, stop } from 'esbuild'
 import { buildTailwindCss } from './tailwind.mjs'
 import { LauncherPersistenceRepository } from '../src/launcher-persistence.ts'
@@ -158,6 +159,7 @@ try {
   console.log(JSON.stringify({ evidence, electronPid: child.pid, rootPid: process.pid }))
   await cli('attach', `--cdp=${endpoint}`)
   const result = await cli('run-code', `async page => {
+    const { waitForHostFunction } = await import(${JSON.stringify(pathToFileURL(join(root, 'scripts/user-raycast-proof-waits.mjs')).href)});
     const check = (value, message) => { if (!value) throw Error(message); };
     const errors = []; page.on('pageerror', error => errors.push(error.message)); page.on('console', entry => { if (entry.type() === 'error' || entry.type() === 'warning') errors.push(entry.text()); });
     const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false });
@@ -316,30 +318,30 @@ try {
     await back();
     await page.getByRole('searchbox', { name: 'Search Built-In Tools' }).fill('precision'); check(await sidebar.locator('[id$="-builtins"] button[data-extension-id]').count() === 1, 'field search');
     await page.getByRole('searchbox', { name: 'Search Built-In Tools' }).press('Tab'); await page.keyboard.press('Enter'); const precision = page.getByRole('spinbutton', { name: 'Calculator Precision', exact: true }); await precision.waitFor(); await precision.fill('4'); await precision.blur();
-    await page.waitForFunction(async () => (await window.dshDesktop.launcher.settings.getSnapshot()).values['extension[Calculator].precision'] === 4);
+    await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getSnapshot()).values['extension[Calculator].precision'] === 4);
     await back(); check(await page.locator('[data-tocklauncher-navigation] [aria-current="page"]').innerText() === 'General', 'General is selected in the sidebar');
     await page.getByRole('searchbox', { name: 'Search Built-In Tools' }).fill(''); await open('Calculator'); await precision.fill('13'); await precision.blur();
     await page.getByText('TockLauncher settings could not be saved.', { exact: true }).waitFor(); await back(); await open('Calculator'); check(await precision.inputValue() === '13', 'failed draft survives navigation');
     await page.getByRole('button', { name: 'Models', exact: true }).click(); await page.getByRole('alertdialog').waitFor(); await page.getByRole('button', { name: 'Keep Editing' }).click(); check(await precision.inputValue() === '13', 'leaving TockLauncher protects drafts');
     await page.keyboard.press('Escape'); await page.getByRole('alertdialog').waitFor(); await page.getByRole('button', { name: 'Keep Editing' }).click(); check(await precision.inputValue() === '13', 'cancel discard retains input');
-    await precision.fill('6'); await precision.blur(); await page.waitForFunction(async () => (await window.dshDesktop.launcher.settings.getSnapshot()).values['extension[Calculator].precision'] === 6);
+    await precision.fill('6'); await precision.blur(); await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getSnapshot()).values['extension[Calculator].precision'] === 6);
     await page.getByText('Saved.', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'Models', exact: true }).click(); await page.getByRole('heading', { name: 'Models', exact: true }).waitFor();
     await open('Calculator'); check(await precision.inputValue() === '6', 'sidebar activates launcher from another section');
     await back(); await open('UuidGenerator'); const formats = page.getByRole('textbox', { name: 'UUID Search Result Formats', exact: true }); await formats.fill('{bad'); await formats.blur(); await back(); await open('UuidGenerator'); check(await formats.inputValue() === '{bad', 'invalid JSON survives navigation');
-    await formats.fill('[]'); await formats.blur(); await page.waitForFunction(async () => JSON.stringify((await window.dshDesktop.launcher.settings.getSnapshot()).values['extension[UuidGenerator].searchResultFormats']) === '[]');
+    await formats.fill('[]'); await formats.blur(); await waitForHostFunction(page, async () => JSON.stringify((await window.dshDesktop.launcher.settings.getSnapshot()).values['extension[UuidGenerator].searchResultFormats']) === '[]');
     await back(); await open('google-translate'); await page.getByRole('combobox', { name: 'Primary Language', exact: true }).selectOption('zh-CN');
-    await page.waitForFunction(async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.lang1 === 'zh-CN');
+    await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.lang1 === 'zh-CN');
     await page.getByText('Advanced', { exact: true }).click(); const proxy = page.getByRole('textbox', { name: 'Proxy Override', exact: true }); await proxy.fill('http://127.0.0.1:58309'); await proxy.blur();
-    await page.waitForFunction(async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.proxy === 'http://127.0.0.1:58309');
-    await page.getByRole('button', { name: 'Use System Proxy', exact: true }).click(); await page.waitForFunction(async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.proxy === '');
+    await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.proxy === 'http://127.0.0.1:58309');
+    await page.getByRole('button', { name: 'Use System Proxy', exact: true }).click(); await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.proxy === '');
     await page.locator('[data-testid="tocklauncher-preferences-google-translate"] button[data-variant="default"]:enabled').waitFor();
     await page.evaluate(async () => { const before = await window.dshDesktop.launcher.settings.getExtension('google-translate'); await window.dshDesktop.launcher.settings.updateExtension({ extensionId: before.extensionId, revision: before.revision, patch: { lang2: 'fr' } }); });
-    await page.getByRole('switch', { name: 'Enable google-translate', exact: true }).click(); await page.waitForFunction(async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).state.enabled);
+    await page.getByRole('switch', { name: 'Enable google-translate', exact: true }).click(); await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).state.enabled);
     await page.getByRole('combobox', { name: 'Primary Language', exact: true }).selectOption('de'); await page.getByText('Settings changed elsewhere. Refresh, review your edits, and save again.', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'Refresh Settings', exact: true }).click(); await page.getByText('Latest settings loaded. Review your edits before saving.', { exact: true }).waitFor();
     check(await page.getByRole('combobox', { name: 'Primary Language', exact: true }).inputValue() === 'de', 'refresh preserves own edit'); check(await page.getByRole('combobox', { name: 'Secondary Language', exact: true }).inputValue() === 'fr', 'refresh merges external edit');
-    await page.getByRole('button', { name: 'Save Preferences', exact: true }).click(); await page.waitForFunction(async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.lang1 === 'de');
+    await page.getByRole('button', { name: 'Save Preferences', exact: true }).click(); await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.lang1 === 'de');
     await page.getByRole('status').filter({ hasText: 'Saved. Changes apply the next time you open this extension.' }).waitFor();
     await page.getByText('Advanced', { exact: true }).click();
     await sidebar.getByRole('button', { name: 'Built-In Tools', exact: true }).click(); await sidebarGeometry();
@@ -348,9 +350,9 @@ try {
     check(await page.locator('[data-extension-heading]').isVisible(), 'dedicated page has its own title');
     const capture = await page.evaluate(() => ({ layout: [...document.querySelectorAll('html, body, [role="dialog"], [role="dialog"] > nav, [data-testid="tocklauncher-settings"]')].map(node => ({ tag: node.tagName, width: node.clientWidth, scrollWidth: node.scrollWidth })), route: location.pathname, extensionId: document.querySelector('[data-testid="tocklauncher-extension-detail"]').dataset.extensionId, mode: 'Hidden Electron with Pinned DSH Settings Shell', advancedExpanded: document.querySelector('[data-testid="tocklauncher-preferences-google-translate"] details').open, saved: document.body.innerText.includes('Saved. Changes apply'), scrollY, colorScheme: document.documentElement.style.colorScheme, skin: document.documentElement.dataset.tockteamSkin ?? null }));
     const screenshot = (await cdp.send('Page.captureScreenshot', { format: 'png' })).data;
-    await back(); await open('kaomoji-search'); await page.getByRole('combobox', { name: 'Display Mode', exact: true }).selectOption('grid'); await page.waitForFunction(async () => (await window.dshDesktop.launcher.settings.getExtension('kaomoji-search')).values.displayMode === 'grid');
+    await back(); await open('kaomoji-search'); await page.getByRole('combobox', { name: 'Display Mode', exact: true }).selectOption('grid'); await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('kaomoji-search')).values.displayMode === 'grid');
     await back(); await open('can-i-use'); const targets = page.getByRole('textbox', { name: 'Browser Targets', exact: true }); await targets.fill('defaults'); await targets.blur(); await page.getByRole('alert').filter({ hasText: 'These settings are invalid' }).waitFor(); check(await targets.inputValue() === 'defaults', 'invalid target draft preserved');
-    await targets.fill('chrome 100, firefox 100'); await targets.blur(); await page.waitForFunction(async () => (await window.dshDesktop.launcher.settings.getExtension('can-i-use')).values.defaultQuery === 'chrome 100,firefox 100');
+    await targets.fill('chrome 100, firefox 100'); await targets.blur(); await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('can-i-use')).values.defaultQuery === 'chrome 100,firefox 100');
     await back(); await open('DeeplTranslator'); check(await page.getByRole('textbox', { name: 'DeepL API Key', exact: true }).count() === 0 || await page.locator('#tocklauncher-deepl-key').isDisabled(), 'unavailable secure storage blocks writes');
     await back(); await open('SystemCommands'); check(await page.getByText('This extension has no additional settings.', { exact: true }).isVisible(), 'no-options page');
     await back(); await open('Workflow'); await page.getByRole('button', { name: 'Add Workflow', exact: true }).click(); await back(); await open('Workflow'); check(await page.getByRole('textbox', { name: 'Workflow Name', exact: true }).isVisible(), 'workflow draft still mounted');

@@ -8,8 +8,9 @@ import { build, stop } from 'esbuild'
 import { prepareArgumentPreview, argumentMain } from './user-raycast-argument-proof.mjs'
 import { searchDropdownThemeFixture } from './user-raycast-search-dropdown-proof.mjs'
 import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
+import { waitForHostFunction } from './user-raycast-proof-waits.mjs'
 const repo = resolve(import.meta.dirname, '..'), hash = bytes => createHash('sha256').update(bytes).digest('hex')
-const check = scope => { assert.ok(Date.now() + 5000 < scope.workEnd); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path) }
+const check = scope => { assert.ok(Date.now() + 5000 < scope.workEnd); assert.ok(scope.sourceReadonlyPins.some(pin => pin.path === join(repo, 'scripts/user-raycast-proof-waits.mjs')), 'Freeze the Host proof wait helper'); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path) }
 const save = (path, value) => writeFileSync(path, Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
 const pins = result => Object.keys(result.metafile.inputs).filter(name => name !== '<stdin>').map(name => { const path = resolve(repo, name); return { path, sha256: hash(readFileSync(path)) } })
 export const metadataNoViewCommand = () => String.raw`const{environment,updateCommandMetadata}=require('@raycast/api'),fs=require('node:fs'),path=require('node:path');global.fetch=()=>{throw Error('Network prohibited')};
@@ -84,7 +85,7 @@ export async function captureMetadataPreview(root, scope) {
       if (prepared.noViewMetadata) {
         const run = button('Run Command')
         for (let repeat = 0; repeat < 2; repeat++) {
-          await run.waitFor(); const before = await page.evaluate(() => window.argumentProof.snapshot()); await run.click(); await waitSubtitle('Startup ' + (before.launches + 1)); await page.waitForFunction(async count => { const state = await window.argumentProof.snapshot(); return state.outcomes.length === count + 1 && state.outcomes.at(-1).succeeded }, before.outcomes.length); await page.getByText('Command Complete', { exact: true }).waitFor(); await page.evaluate(() => window.argumentProof.closeOwner())
+          await run.waitFor(); const before = await page.evaluate(() => window.argumentProof.snapshot()); await run.click(); await waitSubtitle('Startup ' + (before.launches + 1)); await waitForHostFunction(page, async count => { const state = await window.argumentProof.snapshot(); return state.outcomes.length === count + 1 && state.outcomes.at(-1).succeeded }, before.outcomes.length, plan.captureDeadline); await page.getByText('Command Complete', { exact: true }).waitFor(); await page.evaluate(() => window.argumentProof.closeOwner())
         }
         const measurement = await page.evaluate(measureMetadata); assert.equal(measurement.subtitle.text, 'Startup ' + ((themes.length + 1) * 2)); assert.equal(measurement.subtitle.font, measurement.subtitle.inheritedFont); assert.deepEqual(measurement.subtitle.foreground, measurement.subtitle.expectedForeground); assert.ok(measurement.subtitle.contrast >= 4.5); assert.equal(measurement.systemDark, theme.mode !== 'dark'); assert.equal(measurement.reducedMotion, true)
         await shot('command-metadata-no-view-' + theme.file + '.png', theme); themes.push({ theme, measurement, repeatedStartupMetadataBeforeReady: true }); continue

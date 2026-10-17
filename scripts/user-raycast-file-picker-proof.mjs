@@ -8,8 +8,9 @@ import { build, stop } from 'esbuild'
 import { prepareArgumentPreview, argumentMain } from './user-raycast-argument-proof.mjs'
 import { searchDropdownThemeFixture } from './user-raycast-search-dropdown-proof.mjs'
 import { resolvePlaywrightBinding, pngDimensions } from './capture-tocktutor.mjs'
+import { waitForHostFunction } from './user-raycast-proof-waits.mjs'
 const repo = resolve(import.meta.dirname, '..'), hash = bytes => createHash('sha256').update(bytes).digest('hex')
-const check = scope => { assert.ok(Date.now()+5000<scope.workEnd); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)),pin.sha256,pin.path) }
+const check = scope => { assert.ok(Date.now()+5000<scope.workEnd); assert.ok(scope.sourceReadonlyPins.some(pin=>pin.path===join(repo,'scripts/user-raycast-proof-waits.mjs')),'Freeze the Host proof wait helper'); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)),pin.sha256,pin.path) }
 const save = (path,value) => writeFileSync(path,Buffer.isBuffer(value)||typeof value==='string'?value:JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'})
 const pins = result => Object.keys(result.metafile.inputs).filter(name=>name!=='<stdin>').map(name=>{const path=resolve(repo,name);return {path,sha256:hash(readFileSync(path))}})
 export const fileFieldCommand = () => String.raw`Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,1500);
@@ -68,7 +69,7 @@ export async function captureFileFieldPreview(root,scope) {
     page.on('pageerror',error=>errors.push(String(error)));page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});page.on('requestfailed',request=>errors.push(request.failure()?.errorText));page.on('request',request=>{if(!prepared.files.some(file=>request.url()===pathToFileURL(join(prepared.scene,file.name)).href)&&!request.url().startsWith('data:'))requests.push(request.url())})
     cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:true});await cdp.send('Emulation.setDeviceMetricsOverride',{width:1512,height:949,deviceScaleFactor:2,mobile:false});await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});await page.reload({waitUntil:'load'})
     const button=name=>page.getByRole('button',{name,exact:true}),field=()=>button('Attachments'),open=()=>button('Open Command'),snapshot=()=>page.evaluate(()=>window.argumentProof.snapshot())
-    const waitChoice=()=>page.waitForFunction(async()=>Boolean((await window.argumentProof.snapshot()).filePending))
+    const waitChoice=()=>waitForHostFunction(page,async()=>Boolean((await window.argumentProof.snapshot()).filePending),undefined,plan.captureDeadline)
     const waitIdle=()=>page.waitForFunction(()=>{const input=document.querySelector('[data-user-raycast-file-field]');return input&&!input.disabled})
     const names=()=>page.locator('[data-slot="field"] ul li').allTextContents()
     const shot=async name=>{const file=name+'.png';assert.ok(!captures.some(item=>item.file===file));await page.evaluate(()=>document.fonts.ready);const state=await page.evaluate(()=>({route:location.pathname,mode:document.body.dataset.proofMode,colorScheme:document.documentElement.style.colorScheme,skin:document.documentElement.dataset.tockteamSkin??null,bodySkin:document.body.dataset.tockteamSkin??null,node:typeof window.require,fontsReady:document.fonts.status==='loaded'}));assert.equal(state.route,new URL(url).pathname);assert.equal(state.mode,'isolated-file-field');assert.equal(state.node,'undefined');assert.equal(state.fontsReady,true);const bytes=await page.screenshot({type:'png',fullPage:false,animations:'disabled',scale:'device'});assert.deepEqual(pngDimensions(bytes),[3024,1898]);assert.ok(bytes.length<=8*1024*1024);save(join(output,file),bytes);captures.push({file,sha256:hash(bytes),bytes:bytes.length,css:[1512,949],pixels:[3024,1898],url:page.url(),state,mode:'isolated-file-field'})}

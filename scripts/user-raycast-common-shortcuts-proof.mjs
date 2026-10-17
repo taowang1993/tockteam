@@ -8,10 +8,11 @@ import { build, stop } from 'esbuild'
 import { prepareOpenActionPreview, commonShortcutActionCommand, openActionRenderer, openActionMain } from './user-raycast-open-action-proof.mjs'
 import { buildTailwindCss } from './tailwind.mjs'
 import { resolvePlaywrightBinding, validateState, pngDimensions } from './capture-tocktutor.mjs'
+import { waitForHostFunction } from './user-raycast-proof-waits.mjs'
 import { userRaycastCommonShortcuts } from '../src/user-raycast-common-shortcuts.ts'
 const repo = resolve(import.meta.dirname, '..'), hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const save = (path, value) => writeFileSync(path, Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value, null, 2)+'\n', { flag: 'wx', mode: 0o600 })
-const check = scope => { assert.ok(Date.now()+5000 < scope.workEnd); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path) }
+const check = scope => { assert.ok(Date.now()+5000 < scope.workEnd); assert.ok(scope.sourceReadonlyPins.some(pin=>pin.path===join(repo,'scripts/user-raycast-proof-waits.mjs')),'Freeze the Host proof wait helper'); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path) }
 export async function prepareCommonShortcutsPreview(root, scope) {
   check(scope); await prepareOpenActionPreview(root, { ...scope, shortcutActions: true })
   const prepared = JSON.parse(readFileSync(join(root, 'prepared.json'))), command = join(root, 'command')
@@ -62,8 +63,8 @@ export async function captureCommonShortcutsPreview(root, scope) {
     const ready = async name => page.waitForFunction(name => [...document.querySelectorAll('button[aria-label]')].some(button => button.getAttribute('aria-label')===name&&!button.disabled),name)
     const record = async phase => observations.push({phase,state:await sample(),host:await snapshot()})
     const capture = async name => {const state=await sample();validateState(state,{route:new URL(url).pathname,mode:prepared.mode,text:['Common Shortcuts','No Native Effects']});assert.equal(state.node,'undefined');assert.ok(state.fontFamily.includes('sans'));const bytes=Buffer.from((await cdp.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64');assert.deepEqual(pngDimensions(bytes),[3024,1898]);assert.ok(bytes.length<=8*1024*1024);save(join(output,name),bytes);captures.push({file:name,sha256:hash(bytes),bytes:bytes.length,pixels:pngDimensions(bytes),state,geometryEmulated:true})}
-    let count = 0
-    const settled = async () => {await page.waitForFunction(async()=>{const m=(await window.fixtureProof.snapshot()).messages.at(-1);return m?.type==='outcome'&&m.succeeded===true})}
+    let count = 0, outcomes = 0
+    const settled = async (succeeded=true) => {await waitForHostFunction(page,async({count,succeeded})=>{const messages=(await window.fixtureProof.snapshot()).messages.filter(message=>message.type==='outcome');return messages.length===count&&messages.at(-1)?.succeeded===succeeded},{count:++outcomes,succeeded},plan.captureDeadline)}
     await page.locator('[data-user-raycast-action="open"]').click(); await button('Run Copy').waitFor(); await search().fill('Keep This Text'); await value('Current Shortcut','Copy')
     for (const [name, shortcut] of Object.entries(userRaycastCommonShortcuts)) {
       await value('Current Shortcut',name); await ready('Run '+name); await search().focus()
@@ -73,8 +74,8 @@ export async function captureCommonShortcutsPreview(root, scope) {
       await record('synthesized-current-'+name); await button('Next Shortcut').click(); await settled()
     }
     await value('Current Shortcut','Copy'); await ready('Run Copy'); await search().focus(); await search().press('Meta+Shift+c'); await value('Callback Count',String(++count)); await settled(); await record('app-scoped-copy-keyboard')
-    await button('Show Form').click(); await button('Show List').waitFor(); await ready('Run Copy'); const entry=page.getByRole('textbox',{name:'Entry',exact:true}); await entry.focus(); await entry.press('Meta+Shift+c'); await value('Callback Count',String(++count)); await settled(); assert.equal(await entry.inputValue(),'Untouched'); await capture('common-shortcut-form.png'); await record('focused-form-common-copy')
-    const before = count; await button('Fail Callback').click(); await page.getByRole('alert').filter({hasText:'Common Shortcut Callback Failed'}).waitFor(); await value('Callback Count',String(before)); await capture('common-shortcut-error.png'); await record('owned-callback-error-no-success')
+    await button('Show Form').click(); await button('Show List').waitFor(); await ready('Run Copy'); await settled(); const entry=page.getByRole('textbox',{name:'Entry',exact:true}); await entry.focus(); await entry.press('Meta+Shift+c'); await value('Callback Count',String(++count)); await settled(); assert.equal(await entry.inputValue(),'Untouched'); await capture('common-shortcut-form.png'); await record('focused-form-common-copy')
+    const before = count; await button('Fail Callback').click(); await settled(false); await page.getByRole('alert').filter({hasText:'Common Shortcut Callback Failed'}).waitFor(); await value('Callback Count',String(before)); await capture('common-shortcut-error.png'); await record('owned-callback-error-no-success')
     await entry.focus(); await entry.press('Meta+Shift+c'); await value('Callback Count',String(++count)); await settled(); await page.getByRole('alert').filter({hasText:'Common Shortcut Callback Failed'}).waitFor({state:'hidden'}); await record('callback-recovered-without-native-effect')
     assert.equal((await snapshot()).calls,0); assert.deepEqual((await snapshot()).errors,[]); assert.deepEqual(errors,[]); assert.deepEqual(requests,[]); proof.captureChecksPassed=true; proof.nativeCalls=0; proof.synthesizedShortcuts=17; proof.appScopedKeyboardSamples=3; proof.callbacks=count
   } catch(error) {proof.failure=String(error);if(page)try{proof.failureVisibleText=await page.locator('body').innerText()}catch{}}

@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
+import ts from 'typescript'
+import { waitForHostFunction, type HostProofPage } from '../scripts/user-raycast-proof-waits.mjs'
+
+const scripts = new URL('../scripts/', import.meta.url)
+const files = readdirSync(scripts).filter(name => /raycast.*proof.*\.(?:mjs|mts|ts)$/u.test(name) || name === 'launcher-extension-settings-proof.mts')
+
+test('Raycast proof predicates poll synchronous DOM state, never a Promise from the Host bridge', () => {
+  const failures: string[] = []
+  const inspect = (name: string, text: string): void => {
+    const source = ts.createSourceFile(name, text, ts.ScriptTarget.ES2024, true)
+    const visit = (node: ts.Node): void => {
+      if (ts.isNoSubstitutionTemplateLiteral(node) && node.text.includes('waitForFunction')) inspect(name + ':embedded', node.text)
+      if (ts.isTemplateExpression(node)) {
+        const embedded = node.head.text + node.templateSpans.map(span => 'undefined' + span.literal.text).join('')
+        if (embedded.includes('waitForFunction')) inspect(name + ':embedded', embedded)
+      }
+      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'waitForFunction') {
+        const callback = node.arguments[0]
+        const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1
+        if (!callback || !ts.isArrowFunction(callback) && !ts.isFunctionExpression(callback)
+          || callback.modifiers?.some(modifier => modifier.kind === ts.SyntaxKind.AsyncKeyword)
+          || /window\.(?:fixtureProof|argumentProof|dshDesktop)\b|\bPromise\b|\.then\s*\(/u.test(callback.getText(source))) failures.push(`${name}:${line}`)
+      }
+      ts.forEachChild(node, visit)
+    }
+    visit(source)
+  }
+  for (const name of files) inspect(name, readFileSync(new URL(name, scripts), 'utf8'))
+  assert.deepEqual(failures, [], 'Playwright must not treat an asynchronous Host predicate as a truthy Promise')
+})
+
+test('common-shortcut proof waits for this action outcome, not a previous successful receipt', async () => {
+  const source = ts.createSourceFile('proof.mjs', readFileSync(new URL('user-raycast-common-shortcuts-proof.mjs', scripts), 'utf8'), ts.ScriptTarget.ES2024, true)
+  let initializer: string | undefined, reads = 0
+  const visit = (node: ts.Node): void => { if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'settled') initializer = node.initializer?.getText(source); ts.forEachChild(node, visit) }
+  visit(source); assert.ok(initializer)
+  const page: HostProofPage = { evaluate: async (callback, argument) => await callback(argument) }
+  const window = { fixtureProof: { snapshot: async () => ({ messages: ++reads < 3 ? [{ type: 'outcome', succeeded: true }] : [{ type: 'outcome', succeeded: true }, { type: 'outcome', succeeded: true }] }) } }
+  const settled = runInNewContext(`(${initializer})`, { page, window, outcomes: 1, waitForHostFunction, plan: { captureDeadline: Date.now() + 8000 } }) as () => Promise<void>
+  await settled(); assert.equal(reads, 3)
+})
+
+test('Host polling awaits repeated false IPC results before accepting a real true result', async () => {
+  let reads = 0
+  const page: HostProofPage = { evaluate: async (predicate, argument) => await predicate(argument) }
+  await waitForHostFunction(page, async expected => ++reads === expected, 3)
+  assert.equal(reads, 3)
+})
+
+test('Host polling forwards the exact argument and stops after one successful read', async () => {
+  const argument = { value: 'Owned 李', enabled: false }, calls: unknown[] = []
+  const page: HostProofPage = { evaluate: async (predicate, value) => { calls.push(value); return await predicate(value) } }
+  await waitForHostFunction(page, value => value === argument, argument)
+  assert.deepEqual(calls, [argument])
+})
+
+test('Host read failures reject the proof instead of being retried or treated as success', async () => {
+  const failure = new Error('Fixture Host read refused'); let reads = 0
+  const page: HostProofPage = { evaluate: async () => { reads++; throw failure } }
+  await assert.rejects(waitForHostFunction(page, () => true), error => error === failure)
+  assert.equal(reads, 1)
+})
+
+test('a malformed non-boolean Host predicate cannot pass as truthy', async () => {
+  const page = { evaluate: async () => 'not-a-boolean' }
+  await assert.rejects(Reflect.apply(waitForHostFunction, undefined, [page, () => true]), /must return a boolean/u)
+})
+
+test('the original remaining deadline bounds even a never-resolving read and suppresses late retries', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1000 })
+  let reads = 0, release: (value: boolean) => void = () => { throw new Error('Read not started') }
+  const held = new Promise<boolean>(resolve => { release = resolve })
+  const page: HostProofPage = { evaluate: async () => { reads++; return await held } }
+  const rejected = assert.rejects(waitForHostFunction(page, () => false, undefined, 1200), /timed out/u)
+  t.mock.timers.tick(200); await rejected
+  release(false); await Promise.resolve(); await Promise.resolve(); t.mock.timers.tick(20000)
+  assert.equal(reads, 1)
+})
+
+test('an already expired or invalid deadline rejects before reading the Host', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1000 })
+  let reads = 0
+  const page: HostProofPage = { evaluate: async () => { reads++; return true } }
+  for (const deadline of [0, 1000, -1, Infinity, Number.NaN, 1000.5]) {
+    await assert.rejects(waitForHostFunction(page, () => true, undefined, deadline), /deadline has expired/u)
+  }
+  assert.equal(reads, 0)
+})
+
+test('Host polling never borrows a longer supplied deadline beyond its eight-second per-read budget', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1000 })
+  const page: HostProofPage = { evaluate: async () => await new Promise<boolean>(() => {}) }
+  const rejected = assert.rejects(waitForHostFunction(page, () => true, undefined, 100000), /timed out/u)
+  t.mock.timers.tick(8000); await rejected
+})

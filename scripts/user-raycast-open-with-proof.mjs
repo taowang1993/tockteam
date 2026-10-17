@@ -7,10 +7,11 @@ import { pathToFileURL, fileURLToPath } from 'node:url'
 import { build, stop } from 'esbuild'
 import { prepareOpenActionPreview, openWithActionCommand, openActionMain, openActionRenderer } from './user-raycast-open-action-proof.mjs'
 import { resolvePlaywrightBinding, validateState, pngDimensions } from './capture-tocktutor.mjs'
+import { waitForHostFunction } from './user-raycast-proof-waits.mjs'
 import { buildTailwindCss } from './tailwind.mjs'
 const repo = resolve(import.meta.dirname, '..'), hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const save = (path, data) => writeFileSync(path, typeof data === 'string' || Buffer.isBuffer(data) ? data : JSON.stringify(data, null, 2)+'\n', { flag: 'wx', mode: 0o600 })
-const check = scope => { assert.ok(Date.now() + 5000 < scope.workEnd); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path) }
+const check = scope => { assert.ok(Date.now() + 5000 < scope.workEnd); assert.ok(scope.sourceReadonlyPins.some(pin => pin.path === join(repo, 'scripts/user-raycast-proof-waits.mjs')), 'Freeze the Host proof wait helper'); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path) }
 
 export async function prepareOpenWithPreview(root, scope) {
   check(scope)
@@ -76,20 +77,21 @@ export async function captureOpenWithPreview(root, scope) {
       save(join(output, name), png); captures.push({ file: name, bytes: png.length, sha256: hash(png), pixels: pngDimensions(png), state: visible, geometryEmulated: true })
     }
     const rootCount = async count => { await button('Open With').waitFor(); await page.waitForFunction(count => [...document.querySelectorAll('[aria-label="Detail Metadata"] dl')].some(row => row.querySelector('dt')?.textContent === 'Callback Count' && row.querySelector('dd')?.textContent === String(count)), count) }
-    const settled = async succeeded => page.waitForFunction(async succeeded => { const snapshot = await window.fixtureProof.snapshot(); return !snapshot.pending && snapshot.messages.at(-1)?.type === 'outcome' && snapshot.messages.at(-1)?.succeeded === succeeded }, succeeded)
+    let outcomes = 0
+    const settled = async succeeded => waitForHostFunction(page, async ({ count, succeeded }) => { const snapshot = await window.fixtureProof.snapshot(), messages = snapshot.messages.filter(message => message.type === 'outcome'); return !snapshot.pending && messages.length === count && messages.at(-1)?.succeeded === succeeded }, { count: ++outcomes, succeeded }, plan.captureDeadline)
     await page.locator('[data-user-raycast-action="open"]').click(); await rootCount(0)
     await button('Open With').focus(); await button('Open With').press('Meta+Shift+o'); await button('Back').waitFor()
-    await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).lookupPending); await page.locator('[data-slot="collection-loading"]').filter({ hasText: 'Loading…' }).waitFor({ state: 'visible' })
+    await waitForHostFunction(page, async () => (await window.fixtureProof.snapshot()).lookupPending, undefined, plan.captureDeadline); await page.locator('[data-slot="collection-loading"]').filter({ hasText: 'Loading…' }).waitFor({ state: 'visible' })
     assert.equal((await snapshot()).calls, 0); await record('loading-no-native-effect'); await mode('ready')
     await button('Open With Cobalt Editor').waitFor(); await capture('open-with-chooser.png')
     const search = page.getByRole('searchbox', { name: 'Search Extension', exact: true }); assert.equal(await search.getAttribute('placeholder'), 'Search Applications…'); await search.fill('Saffron'); await button('Open With Saffron Notes').waitFor(); await button('Open With Cobalt Editor').waitFor({ state: 'hidden' }); await search.fill(''); await button('Open With Cobalt Editor').waitFor()
     await button('Back').click(); await rootCount(0)
     await button('Legacy Open With').click(); await button('Open With Saffron Notes').waitFor(); await button('Open With Saffron Notes').press('Enter')
-    await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).pending); assert.equal((await snapshot()).calls, 1)
+    await waitForHostFunction(page, async () => (await window.fixtureProof.snapshot()).pending, undefined, plan.captureDeadline); assert.equal((await snapshot()).calls, 1)
     await page.evaluate(() => window.fixtureProof.fail()); await settled(false); await page.getByRole('alert').filter({ hasText: 'Fixture Application Opening Unavailable' }).waitFor(); await record('opening-refused-no-callback')
-    await button('Open With Saffron Notes').click(); await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).pending); await page.evaluate(() => window.fixtureProof.succeed()); await settled(true)
+    await button('Open With Saffron Notes').click(); await waitForHostFunction(page, async () => (await window.fixtureProof.snapshot()).pending, undefined, plan.captureDeadline); await page.evaluate(() => window.fixtureProof.succeed()); await settled(true)
     await button('Back').click(); await rootCount(1); await record('legacy-accepted-original-path-and-root-preserved')
-    await button('Callback Error').click(); await button('Open With Cobalt Editor').click(); await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).pending); await page.evaluate(() => window.fixtureProof.succeed()); await settled(false); await page.getByRole('alert').filter({ hasText: 'Open With Callback Failed' }).waitFor(); assert.equal((await snapshot()).calls, 3)
+    await button('Callback Error').click(); await button('Open With Cobalt Editor').click(); await waitForHostFunction(page, async () => (await window.fixtureProof.snapshot()).pending, undefined, plan.captureDeadline); await page.evaluate(() => window.fixtureProof.succeed()); await settled(false); await page.getByRole('alert').filter({ hasText: 'Open With Callback Failed' }).waitFor(); assert.equal((await snapshot()).calls, 3)
     await button('Back').click(); await rootCount(1); await mode('fail'); await button('Open With').click(); await page.getByText('Applications Unavailable', { exact: true }).waitFor(); await capture('open-with-error.png'); await record('private-lookup-error-sanitized')
     await mode('ready'); await button('Try Again').click(); await button('Open With Cobalt Editor').waitFor(); await record('lookup-recovered-without-an-open')
     await button('Back').click(); await rootCount(1); await mode('empty'); await button('Open With').click(); await page.getByText('No Applications Found', { exact: true }).waitFor(); assert.equal((await snapshot()).calls, 3); await record('empty-without-fabricated-success')

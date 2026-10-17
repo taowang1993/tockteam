@@ -8,10 +8,11 @@ import { build, stop } from 'esbuild'
 import { buildUserRaycast } from './user-raycast-build.mjs'
 import { prepareDetailLinkPreview } from './user-raycast-detail-link-proof.mjs'
 import { resolvePlaywrightBinding, validateState, pngDimensions } from './capture-tocktutor.mjs'
+import { waitForHostFunction } from './user-raycast-proof-waits.mjs'
 const repo = resolve(import.meta.dirname, '..'), hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const save = (root, name, value) => writeFileSync(join(root, name), typeof value === 'string' || value instanceof Uint8Array ? value : JSON.stringify(value, null, 2), { mode: 0o600, flag: 'wx' })
 export { save as writeProofFile }
-const check = scope => { assert.ok(Date.now() + 5000 < scope.workEnd); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path) }
+const check = scope => { assert.ok(Date.now() + 5000 < scope.workEnd); assert.ok(scope.sourceReadonlyPins.some(pin => pin.path === join(repo, 'scripts/user-raycast-proof-waits.mjs')), 'Freeze the Host proof wait helper'); for (const pin of scope.sourceReadonlyPins) assert.equal(hash(readFileSync(pin.path)), pin.sha256, pin.path) }
 
 export function openActionCommand(grouped = false) {
   const openGroups = grouped ? "React.createElement(ActionPanel.Submenu,{title:'More'},React.createElement(ActionPanelSubmenu,{title:'Older'}," : '', closeGroups = grouped ? '))' : ''
@@ -147,7 +148,7 @@ void run().catch(error=>{console.error(error);app.exit(1)});`
 }
 
 export async function prepareOpenActionPreview(root, scope) {
-  check(scope); assert.ok([scope.pushActions, scope.popActions, scope.staticSubmenu, scope.shortcutActions, scope.styleActions, scope.finderActions, scope.localOpenActions, scope.trashActions, scope.applicationOpenActions].filter(value => value === true).length <= 1); await prepareDetailLinkPreview(root, { ...scope, previewDetail: true })
+  assert.ok([scope.pushActions, scope.popActions, scope.staticSubmenu, scope.shortcutActions, scope.styleActions, scope.finderActions, scope.localOpenActions, scope.trashActions, scope.applicationOpenActions].filter(value => value === true).length <= 1); check(scope); await prepareDetailLinkPreview(root, { ...scope, previewDetail: true })
   const prepared = JSON.parse(readFileSync(join(root, 'prepared.json'), 'utf8'))
   await buildUserRaycast(join(root, 'runtime'))
   const command = join(root, 'command'); mkdirSync(command, { mode: 0o700 })
@@ -179,7 +180,7 @@ export async function verifyPushActionFlow(page, sample, snapshot, observations)
   }
   let outcomes = 0
   const outcome = async succeeded => {
-    await page.waitForFunction(async ({ count, succeeded }) => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === succeeded }, { count: ++outcomes, succeeded })
+    await waitForHostFunction(page, async ({ count, succeeded }) => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === succeeded }, { count: ++outcomes, succeeded })
     const host = await snapshot(); assert.equal(host.calls, 0); assert.deepEqual(host.errors, []); return host
   }
   const initial = await sample(); assert.ok(initial.text.includes('Push Actions')); await waitValue('Callback Count', '0'); await waitValue('Last Callback', 'Not Called'); await waitValue('Root Mount', '1')
@@ -206,7 +207,7 @@ export async function verifyPopActionFlow(page, sample, snapshot, observations) 
   }
   let outcomes = 0, callbacks = 0, targets = 0
   const outcome = async succeeded => {
-    await page.waitForFunction(async ({ count, succeeded }) => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === succeeded }, { count: ++outcomes, succeeded })
+    await waitForHostFunction(page, async ({ count, succeeded }) => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === succeeded }, { count: ++outcomes, succeeded })
     const host = await snapshot(); assert.equal(host.calls, 0); assert.deepEqual(host.errors, []); return host
   }
   await waitValue('Callback Count', '0'); await waitValue('Root Mount', '1'); assert.ok((await sample()).text.includes('Return Callbacks'))
@@ -230,7 +231,7 @@ export async function verifyShortcutActionFlow(page, sample, snapshot, observati
   const waitValue = async (title, expected) => { await page.waitForFunction(([title, expected]) => [...document.querySelectorAll('[aria-label="Detail Metadata"] dl')].some(row => row.querySelector('dt')?.textContent === title && row.querySelector('dd')?.textContent === expected), [title, expected]) }
   let outcomes = 0
   const outcome = async succeeded => {
-    await page.waitForFunction(async ({ count, succeeded }) => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === succeeded }, { count: ++outcomes, succeeded })
+    await waitForHostFunction(page, async ({ count, succeeded }) => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === succeeded }, { count: ++outcomes, succeeded })
     const host = await snapshot(); assert.equal(host.calls, 0); assert.deepEqual(host.errors, []); return host
   }
   await waitValue('Callback Count', '0'); await waitValue('Root Mount', '1')
@@ -300,10 +301,10 @@ async function verifyFileActionFlow(page, sample, snapshot, observations, kind) 
   const waitValue = async (title, expected) => { await page.waitForFunction(([title, expected]) => [...document.querySelectorAll('[aria-label="Detail Metadata"] dl')].some(row => row.querySelector('dt')?.textContent === title && row.querySelector('dd')?.textContent === expected), [title, expected]) }
   let outcomes = 0, calls = 0, callbacks = 0
   const outcome = async succeeded => {
-    await page.waitForFunction(async ({ count, succeeded }) => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === succeeded }, { count: ++outcomes, succeeded })
+    await waitForHostFunction(page, async ({ count, succeeded }) => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === succeeded }, { count: ++outcomes, succeeded })
     const host = await snapshot(); assert.equal(host.calls, calls); assert.deepEqual(host.errors, []); return host
   }
-  const pending = async () => { await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).pending); assert.equal((await snapshot()).calls, ++calls); await waitValue('Callback Count', String(callbacks)); assert.equal(await button(currentTitle).isDisabled(), true) }
+  const pending = async () => { await waitForHostFunction(page, async () => (await window.fixtureProof.snapshot()).pending); assert.equal((await snapshot()).calls, ++calls); await waitValue('Callback Count', String(callbacks)); assert.equal(await button(currentTitle).isDisabled(), true) }
   await waitValue('Callback Count', '0'); await waitValue('Root Mount', '1'); assert.ok((await sample()).text.includes(applicationOpen ? 'Chosen-application responses are simulated' : trash ? 'Trash batch responses are simulated' : localOpen ? 'File-opening responses are simulated' : 'Finder responses are simulated')); assert.equal((await sample()).text.includes(marker), false)
   assert.equal(await button(currentTitle).getAttribute('aria-keyshortcuts'), 'Meta+' + key.toUpperCase())
   await button(currentTitle).focus(); await button(currentTitle).press('Enter'); await pending()
@@ -364,18 +365,18 @@ export async function captureOpenActionPreview(root, scope) {
     else if (prepared.pushActions) proof.pushActionFlow = await verifyPushActionFlow(page, sample, snapshot, observations)
     else {
     const initial = await sample(); validateState(initial, { route: new URL(url).pathname, mode: expectedMode, text: ['Website Actions', 'Callback Count', 'Not Called'] }); assert.equal(initial.activeHTML, false); assert.equal(initial.text.includes('example.invalid'), false)
-    await button('Open Website').focus(); await button('Open Website').press('Enter'); await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).pending); assert.equal((await snapshot()).calls, 1); assert.equal(await button('Open Website').isDisabled(), true); assert.ok((await metadata().innerText()).includes('0'))
+    await button('Open Website').focus(); await button('Open Website').press('Enter'); await waitForHostFunction(page, async () => (await window.fixtureProof.snapshot()).pending, undefined, plan.captureDeadline); assert.equal((await snapshot()).calls, 1); assert.equal(await button('Open Website').isDisabled(), true); assert.ok((await metadata().innerText()).includes('0'))
     await page.evaluate(() => document.querySelector('[aria-label="Extension Detail"] button').click()); assert.equal((await snapshot()).calls, 1); observations.push({ phase: 'pending-no-callback', state: await sample(), host: await snapshot() })
     await page.evaluate(() => window.fixtureProof.fail()); await page.getByRole('alert').filter({ hasText: 'Fixture Browser Unavailable' }).waitFor(); assert.equal(await button('Open Website').isEnabled(), true); assert.ok((await metadata().innerText()).includes('0')); observations.push({ phase: 'failed-retry-ready', state: await sample(), host: await snapshot() })
     expectedCalls = 1; let expectedCallbacks = 0
     for (const title of ['Open Website', 'Legacy Open', 'Browser Action', 'Legacy Browser']) {
-      await button(title).focus(); await button(title).press('Space'); await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).pending); assert.equal((await snapshot()).calls, ++expectedCalls); assert.ok((await metadata().innerText()).includes(String(expectedCallbacks)))
-      await page.evaluate(() => window.fixtureProof.succeed()); expectedCallbacks++; await page.waitForFunction(count => document.querySelector('[aria-label="Detail Metadata"]').textContent.includes(String(count)), expectedCallbacks); await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).messages.at(-1)?.type === 'outcome'); assert.equal((await snapshot()).messages.at(-1).succeeded, true)
+      await button(title).focus(); await button(title).press('Space'); await waitForHostFunction(page, async () => (await window.fixtureProof.snapshot()).pending, undefined, plan.captureDeadline); assert.equal((await snapshot()).calls, ++expectedCalls); assert.ok((await metadata().innerText()).includes(String(expectedCallbacks)))
+      await page.evaluate(() => window.fixtureProof.succeed()); expectedCallbacks++; await page.waitForFunction(count => document.querySelector('[aria-label="Detail Metadata"]').textContent.includes(String(count)), expectedCallbacks); await waitForHostFunction(page, async count => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === true }, expectedCalls, plan.captureDeadline); assert.equal((await snapshot()).messages.at(-1).succeeded, true)
       observations.push({ phase: title, state: await sample(), host: await snapshot() })
     }
-    await button('Callback Error').click(); await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).pending); assert.equal((await snapshot()).calls, ++expectedCalls); await page.evaluate(() => window.fixtureProof.succeed()); await page.getByRole('alert').filter({ hasText: 'Fixture callback rejected' }).waitFor(); assert.equal((await snapshot()).calls, expectedCalls); assert.ok((await metadata().innerText()).includes('4')); observations.push({ phase: 'callback-error-no-effect-replay', state: await sample(), host: await snapshot() })
+    await button('Callback Error').click(); await waitForHostFunction(page, async () => (await window.fixtureProof.snapshot()).pending, undefined, plan.captureDeadline); assert.equal((await snapshot()).calls, ++expectedCalls); await page.evaluate(() => window.fixtureProof.succeed()); await page.getByRole('alert').filter({ hasText: 'Fixture callback rejected' }).waitFor(); await waitForHostFunction(page, async count => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === false }, expectedCalls, plan.captureDeadline); assert.equal((await snapshot()).calls, expectedCalls); assert.ok((await metadata().innerText()).includes('4')); observations.push({ phase: 'callback-error-no-effect-replay', state: await sample(), host: await snapshot() })
     // Capture the recovered, successful state, not the intentional error alert.
-    await button('Open Website').click(); await page.waitForFunction(async () => (await window.fixtureProof.snapshot()).pending); expectedCalls++; await page.evaluate(() => window.fixtureProof.succeed()); await page.waitForFunction(() => document.querySelector('[aria-label="Detail Metadata"]').textContent.includes('5')); await button('Open Website').focus()
+    await button('Open Website').click(); await waitForHostFunction(page, async () => (await window.fixtureProof.snapshot()).pending, undefined, plan.captureDeadline); expectedCalls++; await page.evaluate(() => window.fixtureProof.succeed()); await page.waitForFunction(() => document.querySelector('[aria-label="Detail Metadata"]').textContent.includes('5')); await waitForHostFunction(page, async count => { const messages = (await window.fixtureProof.snapshot()).messages.filter(message => message.type === 'outcome'); return messages.length === count && messages.at(-1)?.succeeded === true }, expectedCalls, plan.captureDeadline); await button('Open Website').focus()
     }
     const state = await sample(); validateState(state, { route: new URL(url).pathname, mode: expectedMode, text: prepared.applicationOpenActions ? ['Application Open Actions', 'simulated', 'Callback Count', 'Current', 'Root Mount'] : prepared.trashActions ? ['Trash Actions', 'simulated', 'Callback Count', 'Current', 'Root Mount'] : prepared.localOpenActions ? ['Local File Actions', 'simulated', 'Callback Count', 'Current', 'Root Mount'] : prepared.finderActions ? ['Finder Actions', 'simulated', 'Callback Count', 'Current', 'Root Mount'] : prepared.shortcutActions || prepared.styleActions ? ['Keyboard Actions', 'Callback Count', 'Current', 'Root Mount'] : prepared.popActions ? ['Return Callbacks', 'Callback Count', 'Current', 'Root Mount'] : prepared.pushActions ? ['Push Actions', 'Callback Count', 'Current', 'Root Mount'] : ['Website Actions', 'Callback Count', 'Open'] }); assert.deepEqual(errors, []); assert.deepEqual(requests, []); assert.deepEqual((await snapshot()).errors, [])
     const png = Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).data, 'base64'); assert.deepEqual(pngDimensions(png), [3024, 1898]); assert.ok(png.length <= 8 * 1024 * 1024); save(output, 'open-actions-preview.png', png); proof.capture = { file: 'open-actions-preview.png', sha256: hash(png), bytes: png.length, pixels: pngDimensions(png), state, rendererGeometryEmulated: true }
