@@ -126,14 +126,14 @@ export class UserRaycastManager {
     if (!validMenuIcon(icon)) throw new Error('Menu icon changed')
     return icon
   }
-  async start(owner: UserRaycastOwner, input?: UserRaycastLaunchInput, expectedDigest?: string): Promise<void> {
+  async start(owner: UserRaycastOwner, input?: UserRaycastLaunchInput, expectedDigest?: string, selectedCommand?: string): Promise<void> {
     if (this.session || this.cleanupSession || this.stopping) throw new Error('User extension is busy')
     if (!Number.isSafeInteger(owner.webContentsId) || ![this.options.nodePath, this.options.runtime, this.options.artifact].every(isAbsolute) || !existsSync(this.options.nodePath)) throw new Error('Invalid user extension owner or runtime')
     if (!this.options.install.runtimeDir()) throw new Error('Approved extension is not enabled')
     const workspace = mkdtempSync(join(tmpdir(), 'tockteam-user-raycast-'))
     let support: ReturnType<UserRaycastInstall['prepareSupportDirectory']> | undefined
     try {
-      const chosen = this.options.install.snapshotTo(join(workspace, 'source'))
+      const chosen = this.options.install.snapshotTo(join(workspace, 'source'), selectedCommand)
       if (expectedDigest !== undefined && (typeof expectedDigest !== 'string' || !/^[a-f0-9]{64}$/.test(expectedDigest) || chosen.digest !== expectedDigest)) throw new Error('The installed command changed. Review its inputs again.')
       const linearClientId = chosen.extensionId === 'linear' && chosen.command === 'search-issues' ? this.options.linearClientId : undefined
       if (linearClientId !== undefined && !/^[a-f0-9]{32}$/i.test(linearClientId)) throw new Error('Invalid Linear test client ID')

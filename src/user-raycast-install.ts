@@ -273,7 +273,7 @@ export class UserRaycastInstall {
     try { checkParents() } catch (error) { discardIfEmpty(); throw error }
     return Object.freeze({ path, discardIfEmpty })
   }
-  snapshotTo(directory: string): UserRaycastCandidate {
+  snapshotTo(directory: string, selectedCommand?: string): UserRaycastCandidate {
     const status = this.status()
     if (!status.installed || !status.enabled) throw new Error('Approved extension is not enabled')
     if (!isAbsolute(directory) || existsSync(directory)) throw new Error('Snapshot destination must not exist')
@@ -282,6 +282,8 @@ export class UserRaycastInstall {
     files.delete('selection.json')
     const actual = candidate(files, selected?.command)
     if (actual.digest !== status.digest || JSON.stringify(actual) !== JSON.stringify(selected)) throw new Error('Approved extension changed before launch')
+    // Resolve another command only after authenticating the saved selection and the entire approved bundle.
+    const target = selectedCommand === undefined ? actual : candidate(files, selectedCommand)
     mkdirSync(directory, { mode: 0o700 })
     try {
       for (const [relative, bytes] of files) {
@@ -289,7 +291,7 @@ export class UserRaycastInstall {
         mkdirSync(join(directory, relative, '..'), { recursive: true })
         writeFileSync(destination, bytes, { flag: 'wx', mode: 0o600 })
       }
-      return actual
+      return target
     } catch (error) { rmSync(directory, { recursive: true, force: true }); throw error }
   }
   recoverPrevious(): void {

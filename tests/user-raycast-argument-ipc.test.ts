@@ -10,7 +10,7 @@ test('preload forwards one inert argument request without granting context or ba
   const calls: unknown[] = [], bridge = createLauncherPreloadBridge({ invoke: async (channel, request) => { calls.push({ channel, request }); return { ok: true } } })
   await bridge.userRaycastOpen(input)
   assert.deepEqual(calls, [{ channel: USER_RAYCAST_IPC.open, request: input }])
-  for (const request of [{ ...input, launchType: 'background' }, { ...input, launchContext: { authority: true } }, { ...input, path: '/Never' }, { digest, arguments: { query: 1 } }, { digest, arguments: { query: '\ud800' } }]) await assert.rejects(bridge.userRaycastOpen(request as any), /Invalid|arguments/)
+  for (const request of [{ ...input, launchType: 'background' }, { ...input, launchContext: { authority: true } }, { ...input, path: '/Never' }, { ...input, command: 'sibling' }, { ...input, selectedCommand: 'sibling' }, { digest, arguments: { query: 1 } }, { digest, arguments: { query: '\ud800' } }]) await assert.rejects(bridge.userRaycastOpen(request as any), /Invalid|arguments/)
   assert.equal(calls.length, 1)
   await bridge.userRaycastOpen(); assert.equal(calls.length, 2, 'Legacy no-input callers remain valid')
 })
@@ -27,7 +27,7 @@ test('Host argument launch is bound to the current reviewed digest and exact own
   try {
     await handlers.get(USER_RAYCAST_IPC.open)!(event, input)
     assert.deepEqual(requests, [{ owner: { role: 'launcher', webContentsId: 42 }, request: input }])
-    for (const request of [{ ...input, digest: 'b'.repeat(64) }, { ...input, launchType: 'background' }, { ...input, arguments: { query: 3 } }]) await assert.rejects(handlers.get(USER_RAYCAST_IPC.open)!(event, request) as Promise<unknown>, /Invalid|review|digest/i)
+    for (const request of [{ ...input, digest: 'b'.repeat(64) }, { ...input, launchType: 'background' }, { ...input, command: 'sibling' }, { ...input, selectedCommand: 'sibling' }, { ...input, arguments: { query: 3 } }]) await assert.rejects(handlers.get(USER_RAYCAST_IPC.open)!(event, request) as Promise<unknown>, /Invalid|review|digest/i)
     await assert.rejects(handlers.get(USER_RAYCAST_IPC.open)!({ sender: { id: 99 } }, input) as Promise<unknown>, /owner denied/)
     assert.equal(requests.length, 1)
     await assert.rejects(handlers.get(USER_RAYCAST_IPC.open)!(event, { ...input, arguments: { query: 'Retire' } }) as Promise<unknown>, /owner denied/)
