@@ -1,0 +1,293 @@
+import assert from 'node:assert/strict'
+import { createRequire, registerHooks } from 'node:module'
+import { test } from 'node:test'
+import { pathToFileURL } from 'node:url'
+import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
+import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isUserRaycastRasterSource } from '../src/user-raycast-grid-content.ts'
+import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
+import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
+
+const require = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
+const react = pathToFileURL(require.resolve('react')).href
+const hooks = registerHooks({ resolve(specifier, context, next) { return specifier === 'react' ? { url: react, shortCircuit: true } : next(specifier, context) } })
+const api = await import('../src/trusted-raycast-compat-api.ts').finally(() => hooks.deregister())
+const { JSDOM } = require('jsdom')
+const flush = () => new Promise(resolve => setImmediate(resolve))
+type Node = { type: string; props: Record<string, unknown>; children: Node[] }
+const tile = (id: string, content: unknown, extra = {}): Node => {
+  const previous = process.env.TOCKTEAM_USER_RAYCAST_ID
+  process.env.TOCKTEAM_USER_RAYCAST_ID = 'grid-colors'
+  try {
+    const element = api.Grid.Item({ id, title: id, content, ...extra })!
+    // Match the selected child's primitive-only wire projection; no extension code enters the view.
+    const props = Object.fromEntries(Object.entries(element.props).filter(([, value]) => value === null || ['string', 'number', 'boolean'].includes(typeof value)))
+    return { type: String(element.type), props, children: [] }
+  } finally {
+    if (previous === undefined) delete process.env.TOCKTEAM_USER_RAYCAST_ID
+    else process.env.TOCKTEAM_USER_RAYCAST_ID = previous
+  }
+}
+const frame = (items: Node[], props = {}): Node => ({ type: 'root', props: {}, children: [{ type: 'raycast-grid', props, children: items }] })
+async function setup(root: Node) {
+  const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
+  document.documentElement.style.colorScheme = 'dark'
+  let listener: ((message: UserRaycastMessage) => void) | undefined, revision = -1
+  const emit = (tree: Node) => listener?.({ type: ++revision ? 'patch' : 'ready', extensionId: 'grid-colors', sessionId: 'grid-session', revision, root: tree })
+  const bridge = { userRaycastState: async () => ({ installed: true, enabled: true, digest: 'a'.repeat(64), hasPrevious: false }),
+    userRaycastOpen: async () => emit(root), userRaycastClose: async () => {}, userRaycastEvent: async () => {},
+    onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = undefined } },
+  } as unknown as LauncherPreloadBridge
+  const view = createUserRaycastView(document, bridge, () => {})
+  document.body.append(view.element); await flush()
+  document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
+  return { dom, document, view, emit,
+    outcome: (message: string) => listener?.({ type: 'outcome', extensionId: 'grid-colors', sessionId: 'grid-session', revision, eventId: 'fixture-action', succeeded: false, message }),
+    close: () => { view.dispose(); dom.window.close() } }
+}
+
+test('public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips', async () => {
+  const tooltip = '<img src="https://example.invalid/" onerror="alert(1)">'
+  const f = await setup(frame([tile('Color Tile', { value: { color: '#ff0000' }, tooltip }, { subtitle: 'Caption' })], { columns: 3, aspectRatio: '4/3', inset: 'md' }))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Color Tile"]')!
+    assert.ok(row, 'The public API tile must have reached the view')
+    const content = row.querySelector<HTMLElement>('[data-slot="grid-content"]')!
+    assert.ok(content, 'Grid color content must be visible, not silently discarded')
+    assert.equal(content.style.aspectRatio, '4/3'); assert.equal(content.style.padding, '10%')
+    const swatch = content.querySelector<HTMLElement>('[role="img"]')!
+    assert.ok(swatch); assert.equal(swatch.style.backgroundColor, 'rgb(255, 0, 0)')
+    assert.equal(swatch.style.width, '100%'); assert.equal(swatch.style.height, '100%')
+    assert.equal(swatch.title, tooltip); assert.equal(swatch.getAttribute('aria-label'), tooltip)
+    assert.equal(row.querySelector('[data-slot="item-title"]')?.textContent, 'Color Tile')
+    assert.ok(row.textContent?.includes('Caption')); assert.equal(content.contains(row.querySelector('[data-slot="item-title"]')), false)
+    assert.equal(f.document.querySelector('img, script, iframe, svg'), null)
+  } finally { f.close() }
+})
+
+test('theme-aware Grid colors follow the actual appearance without replacing focus and stop observing after disposal', async () => {
+  const f = await setup(frame([tile('Theme Tile', { color: { light: '#00ff00', dark: '#ff0000', adjustContrast: false } })]))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Theme Tile"]')!, swatch = row.querySelector<HTMLElement>('[role="img"]')!
+    assert.equal(swatch.style.backgroundColor, 'rgb(255, 0, 0)'); row.focus()
+    f.document.documentElement.style.colorScheme = 'light'; await flush()
+    assert.equal(swatch.style.backgroundColor, 'rgb(0, 255, 0)'); assert.equal(f.document.activeElement, row)
+    assert.equal(f.document.querySelector('[aria-selected="true"]'), row)
+    f.view.dispose(); f.document.documentElement.style.colorScheme = 'dark'; await flush()
+    assert.equal(swatch.style.backgroundColor, 'rgb(0, 255, 0)', 'A disposed view must not retain an appearance listener')
+  } finally { f.close() }
+})
+
+test('Grid color tokens include RGB, HSL, OKLCH, named colors and both compatibility and SDK built-in names', async () => {
+  const values = ['#f00', '#ff000080', 'rgb(255, 0, 0)', 'rgb(255 0 0 / 50%)', 'hsl(120, 100%, 50%)', 'oklch(0.7 0.15 30)', 'rebeccapurple', api.Color.Red, 'raycast-blue', api.Color.PrimaryText]
+  const f = await setup(frame(values.map((color, index) => tile(`Color ${index}`, { color }))))
+  try {
+    const swatches = [...f.document.querySelectorAll<HTMLElement>('[data-slot="grid-content"] [role="img"]')]
+    assert.equal(swatches.length, values.length)
+    for (const swatch of swatches) assert.notEqual(swatch.style.backgroundColor, '')
+    assert.equal(f.document.querySelector('[role="alert"]'), null)
+  } finally { f.close() }
+})
+
+test('secondary text Grid colors use the shared application color in both built-in names', async () => {
+  const items = [api.Color.SecondaryText, 'raycast-secondary-text'].map((color, index) => tile(`Secondary ${index}`, { color }))
+  for (const item of items) {
+    assert.equal(item.props.contentColorLight, 'var(--dsw-alias-label-secondary)')
+    assert.equal(item.props.contentColorDark, 'var(--dsw-alias-label-secondary)')
+    assert.equal(isUserRaycastGridColorProjection(item.props), true)
+  }
+  const f = await setup(frame(items))
+  try {
+    const swatches = [...f.document.querySelectorAll<HTMLElement>('[data-slot="grid-content"] [role="img"]')]
+    assert.equal(swatches.length, items.length)
+    for (const swatch of swatches) assert.equal(swatch.style.backgroundColor, 'var(--dsw-alias-label-secondary)')
+    assert.equal(f.document.querySelector('[role="alert"]'), null)
+  } finally { f.close() }
+})
+
+test('color artwork uses section geometry without changing text-only legacy Grid layout', async () => {
+  const override = { type: 'raycast-section', props: { title: 'Override', aspectRatio: '2/3', inset: 'sm' }, children: [tile('Override Color', { color: 'red' })] }
+  const f = await setup(frame([override, tile('Inherited Color', { color: 'blue' }), { type: 'raycast-grid-item', props: { id: 'legacy', title: 'Legacy' }, children: [] }], { aspectRatio: '4/3', inset: 'lg' }))
+  try {
+    const contents = [...f.document.querySelectorAll<HTMLElement>('[data-slot="grid-content"]')]
+    assert.equal(contents[0]!.style.aspectRatio, '2/3'); assert.equal(contents[0]!.style.padding, '5%')
+    assert.equal(contents[1]!.style.aspectRatio, '4/3'); assert.equal(contents[1]!.style.padding, '15%')
+    const legacy = f.document.querySelector<HTMLElement>('[data-item-id="legacy"]')!
+    assert.equal(legacy.style.aspectRatio, '4/3'); assert.equal(legacy.style.padding, '15%'); assert.equal(legacy.querySelector('[data-slot="grid-content"]'), null)
+  } finally { f.close() }
+})
+
+test('color content rejects resource expressions, oversized UTF-8 tooltips and unsupported automatic contrast requests', () => {
+  for (const color of ['url(https://example.invalid/)', 'var(--unknown)', 'var(--dsw-alias-label-secondary, red)', 'var(--dsw-alias-label-secondary);color:red', 'red;position:fixed', '<script>alert(1)</script>', '#nothex', 'x'.repeat(257), null, [], 123]) {
+    assert.throws(() => tile('Invalid', { color }), /Grid color/)
+  }
+  for (const content of [
+    { value: { color: 'red' }, tooltip: '界'.repeat(171) },
+    { value: { color: 'red' }, tooltip: false },
+    { color: 'red', script: 'Ignored properties are not admitted' },
+    { color: { light: 'red', dark: 'blue' } },
+    { color: { light: 'red', dark: 'blue', adjustContrast: true } },
+    { color: { light: 'red', dark: 'blue', adjustContrast: false, extra: true } },
+  ]) assert.throws(() => tile('Invalid', content), /Grid (?:color|automatic)/)
+  assert.ok(tile('Exact Tooltip', { value: { color: 'red' }, tooltip: '界'.repeat(170) + 'xx' }))
+})
+
+test('the shared Host admission rejects mixed image/color packets, missing variants and non-text or oversized data', () => {
+  const valid = { contentColorLight: '#fff', contentColorDark: 'oklch(0.7 0.15 30)' }
+  assert.equal(isUserRaycastGridColorProjection(valid), true)
+  for (const props of [
+    { contentColorLight: '#fff' }, { ...valid, contentColorDark: null }, { ...valid, contentColorDark: 'url(https://example.invalid/)' },
+    { ...valid, contentDark: 'https://example.invalid/' }, { ...valid, contentLight: null },
+    { ...valid, contentTooltip: false }, { ...valid, contentTooltip: '界'.repeat(171) },
+  ]) assert.equal(isUserRaycastGridColorProjection(props), false)
+})
+
+test('the browser reports semantically invalid or forged colors explicitly instead of creating a resource or hiding an error', async () => {
+  const invalid = { type: 'raycast-grid-item', props: { id: 'invalid', title: 'Invalid', contentColorLight: 'notacolor', contentColorDark: 'red' }, children: [] }
+  const f = await setup(frame([invalid]))
+  try {
+    assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/)
+    assert.equal(f.document.querySelector('[data-slot="grid-content"] [role="img"]'), null)
+    f.emit(frame([{ ...invalid, props: { ...invalid.props, contentColorLight: 'url(https://example.invalid/)' } }]))
+    assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/)
+    assert.equal(f.document.querySelector('img, script, iframe, svg'), null)
+  } finally { f.close() }
+})
+
+test('a corrected color patch clears its own display error without clearing unrelated action feedback', async () => {
+  const invalid = { type: 'raycast-grid-item', props: { id: 'tile', title: 'Tile', contentColorLight: 'notacolor', contentColorDark: 'red' }, children: [] }
+  const f = await setup(frame([invalid]))
+  try {
+    assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/)
+    f.emit(frame([tile('tile', { color: 'blue' })])); await flush()
+    assert.equal(f.document.querySelector('[role="alert"]'), null, 'A corrected current color must clear only its own stale error')
+    f.outcome('Owned action rejected'); f.emit(frame([tile('tile', { color: 'red' })])); await flush()
+    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Owned action rejected')
+  } finally { f.close() }
+})
+
+test('Grid raster artwork fills its content region, respects fit, and keeps captions outside the inset', async () => {
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+  const f = await setup(frame([tile('Raster Tile', { value: { source: png, mask: 'circle' }, tooltip: 'Literal Artwork' }, { subtitle: 'Caption' })], { columns: 3, aspectRatio: '4/3', fit: 'contain', inset: 'md' }))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Raster Tile"]')!
+    const content = row.querySelector<HTMLElement>('[data-slot="grid-content"]')!
+    assert.ok(content, 'Public Grid image content must reach the view')
+    const image = content.querySelector<HTMLImageElement>('img')!
+    assert.ok(image, 'Raster artwork must not be silently discarded')
+    assert.equal(image.src, png); assert.equal(image.style.objectFit, 'contain')
+    assert.equal(image.style.width, '100%'); assert.equal(image.style.height, '100%')
+    assert.equal(image.style.borderRadius, '50%'); assert.equal(image.title, 'Literal Artwork')
+    assert.equal(content.style.aspectRatio, '4/3'); assert.equal(content.style.padding, '10%')
+    assert.equal(content.contains(row.querySelector('[data-slot="item-title"]')), false)
+    assert.equal(f.document.querySelector('[role="alert"]'), null)
+  } finally { f.close() }
+})
+
+const rasterPNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+const rasterGIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+
+test('image artwork follows live application appearance, section fit and disposal without replacing focus', async () => {
+  const section = { type: 'raycast-section', props: { title: 'Images', fit: 'fill', inset: 'sm' }, children: [tile('Appearance', { source: { dark: rasterPNG, light: rasterGIF } })] }
+  const f = await setup(frame([section], { fit: 'contain' }))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Appearance"]')!, image = row.querySelector<HTMLImageElement>('img')!
+    assert.ok(image); assert.equal(image.src, rasterPNG); assert.equal(image.style.objectFit, 'cover')
+    row.focus(); f.document.documentElement.style.colorScheme = 'light'; await flush()
+    assert.equal(image.src, rasterGIF); assert.equal(f.document.activeElement, row)
+    assert.equal(row.querySelector<HTMLElement>('[data-slot="grid-content"]')!.style.padding, '5%')
+    f.view.dispose(); f.document.documentElement.style.colorScheme = 'dark'; await flush()
+    assert.equal(image.src, rasterGIF)
+  } finally { f.close() }
+})
+
+test('image decode failure uses a bounded fallback once, then reports a recoverable display error', async () => {
+  const f = await setup(frame([tile('Fallback', { source: rasterPNG, fallback: rasterGIF, mask: api.Image.Mask.RoundedRectangle })]))
+  try {
+    const image = f.document.querySelector<HTMLImageElement>('img')!
+    assert.equal(image.style.borderRadius, '12%')
+    image.dispatchEvent(new f.dom.window.Event('error')); assert.equal(image.src, rasterGIF)
+    image.dispatchEvent(new f.dom.window.Event('error'))
+    assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /image cannot be displayed/)
+    f.emit(frame([tile('Fallback', rasterGIF)])); await flush()
+    assert.equal(f.document.querySelector('[role="alert"]'), null)
+    f.outcome('Unrelated action failed'); f.emit(frame([tile('Fallback', rasterPNG)])); await flush()
+    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Unrelated action failed')
+  } finally { f.close() }
+})
+
+test('public image forms and masks normalize without changing bundled projection or exposing executable resources', () => {
+  assert.equal(api.ImageMask, api.Image.Mask)
+  for (const content of [rasterPNG, { source: rasterPNG }, { source: { dark: rasterPNG } }, { source: { light: rasterPNG }, mask: null }, { value: rasterPNG, tooltip: '<script>literal</script>' }]) {
+    const props = tile('Valid', content).props
+    assert.equal(props.contentLight, rasterPNG); assert.equal(props.contentDark, rasterPNG)
+    assert.equal(isUserRaycastGridImageProjection(props), true)
+  }
+  for (const content of [
+    'data:image/svg+xml,<svg onload="alert(1)"/>', 'data:image/png;base64,AA==', { source: rasterPNG, mask: 'unknown' },
+    { source: rasterPNG, tintColor: 'red' }, { source: rasterPNG, script: 'ignored' }, { source: { light: rasterPNG, extra: true } },
+    { value: rasterPNG, tooltip: '界'.repeat(171) }, { value: rasterPNG, tooltip: false }, { fileIcon: '/outside/file' },
+  ]) assert.throws(() => tile('Invalid', content), /Grid image/)
+  assert.equal(isUserRaycastRasterSource(rasterGIF), true)
+  assert.equal(isUserRaycastRasterSource(rasterGIF.replace('image/gif', 'image/png')), false)
+  const oversizedDimensions = Buffer.from(rasterPNG.split(',')[1]!, 'base64'); oversizedDimensions.writeUInt32BE(4097, 16)
+  assert.equal(isUserRaycastRasterSource(`data:image/png;base64,${oversizedDimensions.toString('base64')}`), false)
+})
+
+test('forged image packets cannot grant the browser file, remote, mixed color or markup authority', async () => {
+  const valid = { contentLight: rasterPNG, contentDark: rasterGIF }
+  for (const extra of [
+    { contentLight: 'https://example.invalid/pixel.png' }, { contentDark: 'file:///private/secret.png' },
+    { contentColorLight: 'red', contentColorDark: 'blue' }, { contentMask: 'url(https://example.invalid/)' },
+    { contentFallbackDark: rasterPNG }, { contentTooltip: '界'.repeat(171) },
+  ]) {
+    const props = { ...valid, ...extra }
+    assert.equal(isUserRaycastGridImageProjection(props), false)
+    assert.equal(isUserRaycastGridColorProjection(props), false)
+    const f = await setup(frame([{ type: 'raycast-grid-item', props: { ...props, id: 'forged', title: 'Forged' }, children: [] }]))
+    try {
+      assert.equal(f.document.querySelector('img, svg, iframe, script'), null)
+      assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/)
+    } finally { f.close() }
+  }
+})
+
+test('the browser refuses forged SVG resources and malformed markup before assigning an image source', async () => {
+  for (const svg of ['<svg><use href="https://example.invalid/image.svg"/></svg>', '<svg><rect style="fill:url(https://example.invalid/paint.svg)"/></svg>', '<?xml-stylesheet href="https://example.invalid/paint.css"?><svg/>', '<svg><rect></path></svg>', '<svg width="4096" height="4096"/>']) {
+    const source = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
+    const f = await setup(frame([{ type: 'raycast-grid-item', props: { contentKind: 'image', contentLight: source, contentDark: source, id: 'forged-vector', title: 'Forged Vector' }, children: [] }]))
+    try {
+      assert.equal(f.document.querySelector('img, svg, iframe, script'), null)
+      assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/)
+    } finally { f.close() }
+  }
+})
+
+test('a public Circle mask remains circular inside a non-square Grid content region', async () => {
+  const f = await setup(frame([tile('Circle Artwork', { source: rasterPNG, mask: api.Image.Mask.Circle })], { columns: 3, aspectRatio: '4/3', fit: 'contain' }))
+  try {
+    const image = f.document.querySelector<HTMLImageElement>('[data-slot="grid-content"] img')!
+    assert.ok(image)
+    assert.equal(image.style.clipPath, 'circle(closest-side)', 'A percentage border radius alone creates an ellipse in a rectangular tile')
+  } finally { f.close() }
+})
+
+test('safe inline SVG artwork is decoded as an image without inserting SVG nodes into the UI', async () => {
+  const source = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80"><rect width="120" height="80" fill="#647ee5"/></svg>').toString('base64')}`
+  const f = await setup(frame([tile('Vector Artwork', { source })]))
+  try {
+    const image = f.document.querySelector<HTMLImageElement>('[data-slot="grid-content"] img')!
+    assert.ok(image); assert.equal(image.src, source)
+    assert.equal(f.document.querySelector('svg, script, iframe'), null)
+    assert.equal(f.document.querySelector('[role="alert"]'), null)
+  } finally { f.close() }
+})
+
+test('existing bundled Grid images and non-color content keep their original projection', () => {
+  const previous = process.env.TOCKTEAM_USER_RAYCAST_ID; delete process.env.TOCKTEAM_USER_RAYCAST_ID
+  try {
+    const projected = api.Grid.Item({ title: 'Legacy', content: { source: { light: 'Legacy Light', dark: 'Legacy Dark' } } })!
+    assert.equal(projected.props.contentLight, 'Legacy Light'); assert.equal(projected.props.contentDark, 'Legacy Dark')
+    assert.equal(Object.hasOwn(projected.props, 'contentColorLight'), false)
+  } finally { if (previous !== undefined) process.env.TOCKTEAM_USER_RAYCAST_ID = previous }
+  assert.equal(Object.hasOwn(tile('Image Remains Separate', { source: { light: 'Original Light', dark: 'Original Dark' } }).props, 'contentColorLight'), false)
+})

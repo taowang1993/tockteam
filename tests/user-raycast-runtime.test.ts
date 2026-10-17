@@ -218,11 +218,10 @@ test('an approved menu command projects saved colors, refreshes and copies only 
     const firstAction = invoke(ready, '#112233'), deadline = Date.now() + 5000
     const outcome = (revision: number, eventId: string) => messages.find(message => message.type === 'outcome' && message.revision === revision && message.eventId === eventId)
     while ((!messages.some(message => message.type === 'patch') || !outcome(ready.revision, firstAction)) && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
-    assert.equal(outcome(ready.revision, firstAction)?.succeeded, true)
+    assert.equal(outcome(ready.revision, firstAction)?.succeeded, true, JSON.stringify(messages))
     const patch = messages.findLast(message => message.type === 'patch')
     assert.ok(patch)
     assert.match(JSON.stringify(patch.root), /#334455/)
-    assert.equal(JSON.parse(readFileSync(install.statePath('color-picker'), 'utf8')).history, '["#334455"]')
     const copyAction = invoke(patch, '#FF6363'), copyDeadline = Date.now() + 5000
     while ((copied.length === 0 || !outcome(patch.revision, copyAction)) && Date.now() < copyDeadline) await new Promise(resolve => setTimeout(resolve, 10))
     assert.equal(outcome(patch.revision, copyAction)?.succeeded, true)
@@ -232,6 +231,14 @@ test('an approved menu command projects saved colors, refreshes and copies only 
     await manager.close()
     assert.equal(manager.childPid, undefined)
     assert.throws(() => manager.menuIcon(), /menu|active/i)
+    assert.throws(() => process.kill(-pid!, 0), /ESRCH/)
+    t.diagnostic(`Stopped owned fixture process group: ${pid}`)
+    // Cache now owns a separate durable backend; prove persistence through a cold command, not legacy private JSON.
+    const reopenedAt = messages.length
+    await manager.start(owner); pid = manager.childPid
+    const reopened = messages.slice(reopenedAt).find(message => message.type === 'ready')
+    assert.ok(reopened); assert.match(JSON.stringify(reopened.root), /#334455/)
+    await manager.close(); assert.equal(manager.childPid, undefined)
   } finally {
     await manager.close()
     if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped owned fixture process group: ${pid}`) }

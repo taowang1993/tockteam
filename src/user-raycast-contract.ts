@@ -8,12 +8,18 @@ export const USER_RAYCAST_IPC = Object.freeze({
   mutate: 'user-raycast:mutate', open: 'user-raycast:open', event: 'user-raycast:event',
   close: 'user-raycast:close', view: 'user-raycast:view',
 })
-export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar' }>
+export type UserRaycastArgumentDefinition = Readonly<{ name: string; type: 'text' | 'password' | 'dropdown'; placeholder: string; required: boolean; data?: readonly Readonly<{ title: string; value: string }>[] }>
+export type UserRaycastLaunchInfo = Readonly<{ digest: string; command: string; title: string; arguments: readonly UserRaycastArgumentDefinition[] }>
+export type UserRaycastOpenRequest = Readonly<{ digest: string; arguments: Readonly<Record<string, string>> }>
+export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar' }>
 export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover'
 export type UserRaycastFieldKind = 'text' | 'password' | 'textarea' | 'checkbox' | 'dropdown' | 'tagpicker' | 'date'
 export type UserRaycastFieldValue = string | boolean | readonly string[] | null
 export type UserRaycastFieldEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fieldChanged' | 'fieldFocused' | 'fieldBlurred' | 'fieldSearchChanged'; value: UserRaycastFieldValue }>
-export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string }> | UserRaycastFieldEvent
+export type UserRaycastSelectionEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'selectionChanged'; value: string | null }>
+export type UserRaycastDateEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'datePicked'; value: string | null }>
+export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent
+export const isUserRaycastSelectionId = (value: unknown): value is string | null => value === null || typeof value === 'string' && value.length > 0 && value.length <= 128
 export function isUserRaycastFieldValue(kind: unknown, value: unknown): value is UserRaycastFieldValue {
   if (kind === 'date') return value === null || typeof value === 'string' && value.length <= 27 && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value
   if (kind === 'tagpicker') return Array.isArray(value) && value.length <= 64 && Object.keys(value).length === value.length && !Object.hasOwn(value, 'toJSON')
@@ -29,6 +35,56 @@ const digest = (value: unknown): value is string => typeof value === 'string' &&
 const identity = (value: unknown): boolean => typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/.test(value)
 const commandIdentity = (value: unknown): boolean => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(value)
 const exact = (value: object, expected: string[]): boolean => JSON.stringify(Object.keys(value).sort()) === JSON.stringify(expected.sort())
+const argumentText = (value: unknown, max: number): value is string => typeof value === 'string' && value.length <= max && value.isWellFormed() && new TextEncoder().encode(value).byteLength <= max
+const argumentRecord = (value: unknown): value is Record<string, unknown> => record(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value))
+  && Reflect.ownKeys(value).length <= 512 && Reflect.ownKeys(value).every(key => { const descriptor = Object.getOwnPropertyDescriptor(value, key)!; return typeof key === 'string' && descriptor.enumerable && Object.hasOwn(descriptor, 'value') })
+const argumentArray = (value: unknown, max: number): value is unknown[] => Array.isArray(value) && Object.getPrototypeOf(value) === Array.prototype && value.length <= max
+  && Reflect.ownKeys(value).length === value.length + 1 && Array.from({ length: value.length }, (_, index) => Object.getOwnPropertyDescriptor(value, index)).every(descriptor => descriptor?.enumerable && Object.hasOwn(descriptor, 'value'))
+
+/** Inert manifest definitions shared by admission and browser projection; never values or callbacks. */
+export function snapshotUserRaycastArgumentDefinitions(value: unknown): readonly UserRaycastArgumentDefinition[] | undefined {
+  if (value === undefined) return Object.freeze([])
+  if (!argumentArray(value, 3)) return
+  const names = new Set<string>(), result: UserRaycastArgumentDefinition[] = []
+  let bytes = 2
+  for (const argument of value) {
+    if (!argumentRecord(argument) || typeof argument.name !== 'string' || !/^[a-zA-Z0-9._~-]{2,255}$/.test(argument.name) || names.has(argument.name)
+      || !['text', 'password', 'dropdown'].includes(argument.type as string) || argument.required !== undefined && typeof argument.required !== 'boolean'
+      || argument.placeholder !== undefined && !argumentText(argument.placeholder, 512)) return
+    const item: UserRaycastArgumentDefinition = { name: argument.name, type: argument.type as UserRaycastArgumentDefinition['type'], placeholder: argument.placeholder as string | undefined ?? argument.name, required: argument.required === true }
+    names.add(item.name)
+    if (item.type === 'dropdown') {
+      if (!argumentArray(argument.data, 256) || !argument.data.length) return
+      const data: Array<Readonly<{ title: string; value: string }>> = []
+      for (const option of argument.data) {
+        if (!argumentRecord(option) || !argumentText(option.value, 16384)) return
+        const title = option.title === undefined ? option.value : option.title
+        if (!argumentText(title, 512)) return
+        const choice = Object.freeze({ title, value: option.value })
+        bytes += new TextEncoder().encode(JSON.stringify(choice)).byteLength + 1
+        if (bytes > 65536) return
+        data.push(choice)
+      }
+      result.push(Object.freeze({ ...item, data: Object.freeze(data) }))
+    } else result.push(Object.freeze(item))
+  }
+  return new TextEncoder().encode(JSON.stringify(result)).byteLength <= 65536 ? Object.freeze(result) : undefined
+}
+export function isUserRaycastLaunchInfo(value: unknown): value is UserRaycastLaunchInfo {
+  if (!argumentRecord(value) || !exact(value, ['digest', 'command', 'title', 'arguments']) || !digest(value.digest) || !commandIdentity(value.command) || !argumentText(value.title, 512)
+    || !argumentArray(value.arguments, 3) || !snapshotUserRaycastArgumentDefinitions(value.arguments)) return false
+  return value.arguments.every(argument => argumentRecord(argument) && exact(argument, ['name', 'type', 'placeholder', 'required', ...(argument.type === 'dropdown' ? ['data'] : [])])
+    && typeof argument.required === 'boolean' && typeof argument.placeholder === 'string'
+    && (argument.type !== 'dropdown' || (argument.data as unknown[]).every(option => argumentRecord(option) && exact(option, ['title', 'value']) && typeof option.title === 'string')))
+}
+export function snapshotUserRaycastOpenRequest(value: unknown): UserRaycastOpenRequest | undefined {
+  if (!argumentRecord(value) || !exact(value, ['digest', 'arguments']) || !digest(value.digest) || !argumentRecord(value.arguments) || Object.keys(value.arguments).length > 3) return
+  const entries = Object.entries(value.arguments)
+  if (entries.some(([key, entry]) => !/^[a-zA-Z0-9._~-]{2,255}$/.test(key) || !argumentText(entry, 16384))) return
+  const request = { digest: value.digest, arguments: Object.freeze(Object.fromEntries(entries)) as Readonly<Record<string, string>> }
+  return new TextEncoder().encode(JSON.stringify(request)).byteLength <= 65536 ? Object.freeze(request) : undefined
+}
+
 // Host-only shutdown details: no provider messages, bodies, URLs or credential identifiers.
 export function isUserRaycastOAuthCleanupReasons(value: unknown): value is readonly UserRaycastOAuthCleanupReason[] {
   return Array.isArray(value) && value.length > 0 && value.length <= 512 && Array.from(value).every(reason => typeof reason === 'string'
@@ -68,17 +124,98 @@ export function isUserRaycastSourceCandidate(value: unknown): value is UserRayca
     && (value.version === undefined || typeof value.version === 'string' && value.version.length <= 64)
 }
 export function isUserRaycastStatus(value: unknown): value is UserRaycastStatus {
-  return record(value) && exact(value, ['digest', 'enabled', 'hasPrevious', 'installed', ...(Object.hasOwn(value, 'candidate') ? ['candidate'] : []), ...(Object.hasOwn(value, 'sourceCandidate') ? ['sourceCandidate'] : []), ...(Object.hasOwn(value, 'mode') ? ['mode'] : [])])
+  return record(value) && exact(value, ['digest', 'enabled', 'hasPrevious', 'installed', ...(Object.hasOwn(value, 'candidate') ? ['candidate'] : []), ...(Object.hasOwn(value, 'sourceCandidate') ? ['sourceCandidate'] : []), ...(Object.hasOwn(value, 'mode') ? ['mode'] : []), ...(Object.hasOwn(value, 'launch') ? ['launch'] : []), ...(Object.hasOwn(value, 'launchError') ? ['launchError'] : [])])
     && (value.digest === '' || digest(value.digest)) && typeof value.enabled === 'boolean' && typeof value.hasPrevious === 'boolean' && typeof value.installed === 'boolean'
     && (value.mode === undefined || value.mode === 'no-view' || value.mode === 'menu-bar')
     && (!Object.hasOwn(value, 'candidate') || isUserRaycastCandidate(value.candidate))
     && (!Object.hasOwn(value, 'sourceCandidate') || isUserRaycastSourceCandidate(value.sourceCandidate))
+    && (!Object.hasOwn(value, 'launch') || value.installed === true && !Object.hasOwn(value, 'launchError') && isUserRaycastLaunchInfo(value.launch) && value.launch.digest === value.digest)
+    && (!Object.hasOwn(value, 'launchError') || value.installed === true && argumentText(value.launchError, 512))
 }
 export function isUserRaycastApproval(value: unknown): value is Readonly<{ digest: string }> {
   return record(value) && exact(value, ['digest']) && digest(value.digest)
 }
 export function isUserRaycastMutation(value: unknown): value is UserRaycastMutation {
   return value === 'enable' || value === 'disable' || value === 'remove' || value === 'recover'
+}
+// Filesystem targets stay in private action requests, never in the inert view.
+export function isUserRaycastFilePath(value: unknown): value is string {
+  return typeof value === 'string' && value.startsWith('/') && value.length <= 4096 && value.isWellFormed() && !value.includes('\0')
+    && new TextEncoder().encode(value).byteLength <= 4096
+}
+export type UserRaycastApplication = Readonly<{ kind: 'name' | 'bundleId' | 'path'; value: string }>
+export function isUserRaycastApplication(value: unknown): value is UserRaycastApplication {
+  if (!record(value) || !exact(value, ['kind', 'value']) || typeof value.value !== 'string' || !value.value.isWellFormed()) return false
+  const text = value.value
+  if (value.kind === 'path') return isUserRaycastFilePath(text) && text.endsWith('.app') && text.split('/').slice(1).every(part => !!part && part !== '.' && part !== '..')
+  if (!text || text.length > 256 || text.trim() !== text || text.startsWith('-') || /[\u0000-\u001f\u007f/\\:]/.test(text) || new TextEncoder().encode(text).byteLength > 256) return false
+  return value.kind === 'name' || value.kind === 'bundleId' && /^[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(text)
+}
+export type UserRaycastApplicationInfo = Readonly<{ name: string; path: string; localizedName?: string; bundleId?: string; windowsAppId?: string }>
+export type UserRaycastApplicationLookup = Readonly<{ kind: 'all' | 'frontmost' }> | Readonly<{ kind: 'suitable' | 'default'; path: string }>
+export function isUserRaycastApplicationLookup(value: unknown): value is UserRaycastApplicationLookup {
+  if (!record(value) || ![Object.prototype, null].includes(Object.getPrototypeOf(value))) return false
+  const keys = Reflect.ownKeys(value), kind = Object.getOwnPropertyDescriptor(value, 'kind')
+  if (!kind?.enumerable || !Object.hasOwn(kind, 'value')) return false
+  if (kind.value === 'all' || kind.value === 'frontmost') return keys.length === 1
+  if (kind.value !== 'suitable' && kind.value !== 'default' || keys.length !== 2) return false
+  const path = Object.getOwnPropertyDescriptor(value, 'path')
+  return path?.enumerable === true && Object.hasOwn(path, 'value') && isUserRaycastFilePath(path.value)
+    && (path.value === '/' || path.value.split('/').slice(1).every((part: string) => !!part && part !== '.' && part !== '..'))
+}
+export const MAX_USER_RAYCAST_APPLICATIONS = 1024
+export const MAX_USER_RAYCAST_APPLICATION_BYTES = 65536
+// Copy only bounded own data; a provider's getters or prototype never become SDK results.
+export function snapshotUserRaycastApplicationInfo(value: unknown): UserRaycastApplicationInfo | undefined {
+  if (!record(value) || ![Object.prototype, null].includes(Object.getPrototypeOf(value))) return
+  const keys = Reflect.ownKeys(value), allowed = ['name', 'path', 'localizedName', 'bundleId', 'windowsAppId']
+  if (keys.length < 2 || keys.length > allowed.length || keys.some(key => typeof key !== 'string' || !allowed.includes(key))) return
+  const data: Record<string, unknown> = {}
+  for (const key of keys as string[]) {
+    const property = Object.getOwnPropertyDescriptor(value, key)
+    if (!property || !Object.hasOwn(property, 'value')) return
+    if (property.value !== undefined) data[key] = property.value
+  }
+  const text = (value: unknown): value is string => typeof value === 'string' && !!value && value.length <= 256 && value.isWellFormed()
+    && !/[\u0000-\u001f\u007f]/.test(value) && new TextEncoder().encode(value).byteLength <= 256
+  if (!text(data.name) || !isUserRaycastApplication({ kind: 'path', value: data.path })
+    || ['localizedName', 'bundleId', 'windowsAppId'].some(key => Object.hasOwn(data, key) && !text(data[key]))
+    || data.bundleId !== undefined && !isUserRaycastApplication({ kind: 'bundleId', value: data.bundleId })) return
+  return data as UserRaycastApplicationInfo
+}
+export function snapshotUserRaycastApplications(value: unknown): UserRaycastApplicationInfo[] | undefined {
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return
+  const length = Object.getOwnPropertyDescriptor(value, 'length')?.value
+  if (!Number.isSafeInteger(length) || length < 0 || length > MAX_USER_RAYCAST_APPLICATIONS || Reflect.ownKeys(value).length !== length + 1) return
+  const result: UserRaycastApplicationInfo[] = []
+  let bytes = 2
+  for (let index = 0; index < length; index++) {
+    const property = Object.getOwnPropertyDescriptor(value, String(index))
+    if (!property || !Object.hasOwn(property, 'value')) return
+    const app = snapshotUserRaycastApplicationInfo(property.value)
+    if (!app) return
+    bytes += new TextEncoder().encode(JSON.stringify(app)).byteLength + (index ? 1 : 0)
+    if (bytes > MAX_USER_RAYCAST_APPLICATION_BYTES) return
+    result.push(app)
+  }
+  return result
+}
+export function isUserRaycastApplicationOpenTarget(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length > 4096 || !value.isWellFormed()) return false
+  if (value.startsWith('/')) return isUserRaycastFilePath(value) && (value === '/' || value.split('/').slice(1).every(part => !!part && part !== '.' && part !== '..'))
+  return isUserRaycastWebUrl(value) && new URL(value).href === value
+}
+export function isUserRaycastTrashPaths(value: unknown): value is readonly string[] {
+  return Array.isArray(value) && value.length > 0 && value.length <= 64 && Object.keys(value).length === value.length && !Object.hasOwn(value, 'toJSON')
+    && Array.from(value).every(isUserRaycastFilePath) && new Set(value).size === value.length
+    && new TextEncoder().encode(JSON.stringify(value)).byteLength <= 65536
+}
+// Browser targets never cross the inert view: only a current private action may ask the Host.
+export function isUserRaycastWebUrl(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length > 4096 || new TextEncoder().encode(value).byteLength > 4096
+    || !/^https?:\/\//i.test(value) || /[\u0000-\u0020\u007f\\]/.test(value)) return false
+  try { const url = new URL(value); return url.href.length <= 4096 && (url.protocol === 'https:' || url.protocol === 'http:') && !!url.hostname && !url.username && !url.password }
+  catch { return false }
 }
 export function isUserRaycastAuthUrl(value: unknown): value is string {
   if (typeof value !== 'string' || value.length > 4096) return false
@@ -104,9 +241,13 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
 export function isUserRaycastEvent(value: unknown): value is UserRaycastEvent {
   if (!record(value) || !Number.isSafeInteger(value.revision) || (value.revision as number) < 0 || typeof value.eventId !== 'string' || !value.eventId || value.eventId.length > 128) return false
   const session = typeof value.sessionId === 'string' && value.sessionId.length > 0 && value.sessionId.length <= 128
+  if (value.kind === 'datePicked') return session && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'value']) && isUserRaycastFieldValue('date', value.value)
+  if (value.kind === 'selectionChanged') return session && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind', 'value'])
+    && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128 && isUserRaycastSelectionId(value.value)
   if (value.kind === 'fieldChanged' || value.kind === 'fieldFocused' || value.kind === 'fieldBlurred' || value.kind === 'fieldSearchChanged') return session
     && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind', 'value']) && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128
     && (value.kind === 'fieldSearchChanged' ? isUserRaycastFieldValue('text', value.value) : isUserRaycastFieldValue('checkbox', value.value) || isUserRaycastFieldValue('text', value.value) || isUserRaycastFieldValue('tagpicker', value.value) || isUserRaycastFieldValue('date', value.value))
-  if (!exact(value, ['revision', 'eventId', 'kind', ...(Object.hasOwn(value, 'sessionId') ? ['sessionId'] : []), ...(Object.hasOwn(value, 'value') ? ['value'] : [])]) || Object.hasOwn(value, 'sessionId') && !session) return false
+  if (!exact(value, ['revision', 'eventId', 'kind', ...(Object.hasOwn(value, 'sessionId') ? ['sessionId'] : []), ...(Object.hasOwn(value, 'value') ? ['value'] : []), ...(Object.hasOwn(value, 'requestId') ? ['requestId'] : [])]) || Object.hasOwn(value, 'sessionId') && !session) return false
+  if (Object.hasOwn(value, 'requestId') && (value.kind !== 'searchChanged' || !session || typeof value.requestId !== 'string' || !value.requestId || value.requestId.length > 128)) return false
   return value.kind === 'action' && !Object.hasOwn(value, 'value') || value.kind === 'searchChanged' && typeof value.value === 'string' && value.value.length <= 16384
 }

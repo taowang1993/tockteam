@@ -101,7 +101,12 @@ export function createUserRaycastStorage(path: string) {
     get: storage.get, has: storage.has, set: storage.set, remove: storage.remove, subscribe: storage.subscribe, cache,
     legacyCache: (namespace = '') => {
       const view = cache(namespace)
-      return Object.freeze({ get: view.get, has: view.has, get isEmpty(): boolean { return view.isEmpty } })
+      const prefix = namespace ? `cache:${hash(namespace)}:` : ''
+      return Object.freeze({ get: view.get, has: view.has, get isEmpty(): boolean { return view.isEmpty },
+        hasUnmasked: (masked: ReadonlySet<string>): boolean => [...load().keys()].some(key => prefix
+          ? key.startsWith(prefix) && /^[a-f0-9]{64}$/.test(key.slice(prefix.length)) && !masked.has(key.slice(prefix.length))
+          : key.length <= 128 && !masked.has(hash(key))),
+      })
     },
     get isEmpty(): boolean { return storage.isEmpty },
     typed: true as const,

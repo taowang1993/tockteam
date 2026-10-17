@@ -15,11 +15,17 @@ type Api = typeof import('../src/trusted-raycast-compat-api.ts')
 let React: typeof import('react')
 let api: Api
 // Namespace import keeps RED behavioral: a missing alias is undefined, not a linker error.
-let legacy: Api & { ActionPanelItem?: Api['Action']; ActionPanelSection?: Api['ActionPanel']['Section'] }
+let legacy: Api & Partial<{
+  ActionPanelItem: Api['Action']; ActionPanelSection: Api['ActionPanel']['Section']
+  ListItem: Api['List']['Item']; ListSection: Api['List']['Section']
+  FormCheckbox: Api['Form']['Checkbox']; FormTextArea: Api['Form']['TextArea']; FormTextField: Api['Form']['TextField']
+  CopyToClipboardAction: Api['Action']['CopyToClipboard']; OpenInBrowserAction: Api['Action']['OpenInBrowser']
+  PasteAction: Api['Action']['Paste']; PushAction: Api['Action']['Push']; SubmitFormAction: Api['Action']['SubmitForm']
+}>
 let panel: Api['ActionPanel'] & { Item?: Api['Action'] }
 const repository = fileURLToPath(new URL('../', import.meta.url))
 const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
-const inputNames = ['src/trusted-raycast-compat-api.ts', 'src/trusted-raycast-effect-callback.ts', 'src/user-raycast-oauth.ts', 'src/user-raycast-contract.ts', 'src/user-raycast-environment.ts'].sort()
+const inputNames = ['src/trusted-raycast-compat-api.ts', 'src/trusted-raycast-effect-callback.ts', 'src/user-raycast-oauth.ts', 'src/user-raycast-contract.ts', 'src/user-raycast-environment.ts', 'src/user-raycast-grid-content.ts'].sort()
 const inputSnapshot = (name: string) => {
   const path = join(repository, name), before = lstatSync(path, { bigint: true })
   const bytes = readTrustedRaycastFile(path, 1048576), after = lstatSync(path, { bigint: true })
@@ -75,9 +81,9 @@ before(async () => {
     const built = await build({ absWorkingDir: repository, entryPoints: [join(repository, 'src/trusted-raycast-compat-api.ts')], outfile: path, bundle: true, packages: 'external', format: 'esm', platform: 'node', target: 'node24', write: false, metafile: true, logLevel: 'silent' })
     assert.equal(built.outputFiles!.length, 1); assert.ok(built.outputFiles![0]!.contents.length <= 1048576)
     const graph = Object.keys(built.metafile!.inputs).map(p => relative(repository, resolve(repository, p)).split(sep).join('/')).sort()
-    assert.deepEqual(graph, inputNames, 'Only the current five first-party API inputs are bundled')
+    assert.deepEqual(graph, inputNames, 'Only the current six first-party API inputs are bundled')
     const externals = [...new Set(Object.values(built.metafile!.outputs).flatMap(out => out.imports.filter(i => i.external).map(i => i.path)))].sort()
-    assert.deepEqual(externals, ['node:crypto', 'node:http', 'react'])
+    assert.deepEqual(externals, ['node:crypto', 'node:http', 'node:path', 'node:url', 'react'])
     assert.deepEqual(inputNames.map(inputSnapshot), inputs, 'Source changed during build')
     writeFileSync(path, built.outputFiles![0]!.contents, { flag: 'wx', mode: 0o600 })
     const compiledBytes = readTrustedRaycastFile(path, 1048576)
@@ -90,7 +96,7 @@ before(async () => {
   assert.equal(React.version, '19.0.0')
   assert.equal(sha(readTrustedRaycastFile(path, 1048576)), compiled!.sha256)
   api = await import(pathToFileURL(path).href) as Api
-  legacy = api as typeof api & { ActionPanelItem?: typeof api.Action; ActionPanelSection?: typeof api.ActionPanel.Section }
+  legacy = api
   panel = api.ActionPanel as typeof api.ActionPanel & { Item?: typeof api.Action }
 })
 
@@ -138,4 +144,69 @@ test('legacy action component names share existing styles and convenience refere
     assert.equal(component!.Style, api.Action.Style)
     for (const key of ['CopyToClipboard', 'OpenInBrowser', 'Paste', 'Push', 'SubmitForm'] as const) assert.equal(component![key], api.Action[key])
   }
+})
+
+for (const name of ['ListItem', 'ListSection', 'FormCheckbox', 'FormTextArea', 'FormTextField', 'CopyToClipboardAction', 'OpenInBrowserAction', 'PasteAction', 'PushAction', 'SubmitFormAction'] as const) {
+  test(`legacy ${name} is a callable reference to its supported canonical component`, () => {
+    const canonical = {
+      ListItem: api.List.Item, ListSection: api.List.Section,
+      FormCheckbox: api.Form.Checkbox, FormTextArea: api.Form.TextArea, FormTextField: api.Form.TextField,
+      CopyToClipboardAction: api.Action.CopyToClipboard, OpenInBrowserAction: api.Action.OpenInBrowser,
+      PasteAction: api.Action.Paste, PushAction: api.Action.Push, SubmitFormAction: api.Action.SubmitForm,
+    }
+    assert.equal(typeof legacy[name], 'function', `Missing callable ${name}`)
+    assert.equal(legacy[name], canonical[name])
+    let invoked = false
+    const callback = () => { invoked = true; throw Error('Callback invocation is prohibited') }
+    const props = { id: 'legacy-field', title: 'Existing Component', onAction: callback, onChange: callback, onSubmit: callback, children: React.createElement('span', null, 'Child') }
+    const element = React.createElement(legacy[name]!, props)
+    assert.equal(React.isValidElement(element), true)
+    assert.equal(element.type, canonical[name])
+    assert.deepEqual(element.props, React.createElement(canonical[name], props).props)
+    assert.equal(invoked, false)
+  })
+}
+
+test('legacy ListItem preserves detail, actions, keywords and existing input rejection', () => {
+  assert.equal(typeof legacy.ListItem, 'function')
+  assert.equal(legacy.ListItem!.Detail, api.List.Item.Detail)
+  const previous = process.env.TOCKTEAM_USER_RAYCAST_ID
+  process.env.TOCKTEAM_USER_RAYCAST_ID = 'legacy-alias-fixture'
+  try {
+    const detail = React.createElement(api.List.Item.Detail, { markdown: 'Existing Detail' })
+    const actions = React.createElement(api.ActionPanel, null, React.createElement(api.Action, { title: 'Existing Action' }))
+    const props = { id: 'existing-item', title: 'Existing Item', subtitle: 'Existing Subtitle', keywords: ['Existing Keyword'], detail, actions }
+    const element = legacy.ListItem!(props)!, canonical = api.List.Item(props)!
+    assert.equal(element.type, canonical.type)
+    assert.deepEqual(element.props, canonical.props)
+    for (const invalid of [{ ...props, id: 1 }, { ...props, keywords: [1] }]) {
+      assert.throws(() => legacy.ListItem!(invalid), /Invalid collection/)
+      assert.throws(() => api.List.Item(invalid), /Invalid collection/)
+    }
+  } finally {
+    if (previous === undefined) delete process.env.TOCKTEAM_USER_RAYCAST_ID
+    else process.env.TOCKTEAM_USER_RAYCAST_ID = previous
+  }
+})
+
+test('legacy ListSection preserves the existing title and ordered children', () => {
+  assert.equal(typeof legacy.ListSection, 'function')
+  const props = { title: 'Existing Section', children: [React.createElement('span', null, 'First Child'), 'Second Child'] }
+  const element = legacy.ListSection!(props), canonical = api.List.Section(props)
+  assert.equal(element.type, canonical.type)
+  assert.deepEqual(element.props, canonical.props)
+})
+
+test('legacy convenience actions preserve output without invoking native effects or navigation', () => {
+  const callback = () => { throw Error('Effect callback invocation is prohibited') }
+  const props = { title: 'Existing Action', content: 'Fixture Content', url: 'https://example.invalid/', target: React.createElement(api.List, null), icon: 'Copy', shortcut: { modifiers: ['cmd'], key: 'k' }, onCopy: callback, onPaste: callback }
+  for (const [alias, canonical] of [[legacy.CopyToClipboardAction, api.Action.CopyToClipboard], [legacy.OpenInBrowserAction, api.Action.OpenInBrowser], [legacy.PasteAction, api.Action.Paste], [legacy.PushAction, api.Action.Push]] as const) {
+    assert.equal(typeof alias, 'function')
+    const element = alias!(props), expected = canonical(props)
+    assert.equal(element.type, expected.type)
+    const { onAction, ...projected } = element.props, { onAction: expectedAction, ...expectedProps } = expected.props
+    assert.equal(typeof onAction, 'function'); assert.equal(typeof expectedAction, 'function')
+    assert.deepEqual(projected, expectedProps)
+  }
+  assert.equal(api.navigationDepth(), 0)
 })

@@ -43,6 +43,56 @@ for (const [name, expected] of [['DEFAULT_CAPACITY', 10 * 1024 * 1024], ['STORAG
   })
 }
 
+test('Cache validates new controls before provider calls and keeps unsupported providers explicit', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-cache-controls-')), runtime = join(root, 'host'), source = join(root, 'source')
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
+    onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
+  t.after(async () => {
+    try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`) }
+    finally { rmSync(root, { recursive: true, force: true }) }
+  })
+  await buildUserRaycast(runtime); mkdirSync(source)
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'cache-controls', title: 'Offline Cache Controls', commands: [{ name: 'run', mode: 'view' }] }))
+  writeFileSync(join(source, 'run.js'), `
+    const React = require('react'), { Cache, List, configureCompatibility } = require('@raycast/api');
+    global.fetch = () => { throw Error('Network prohibited'); };
+    const failure = run => { try { run(); return 'Unexpected Success'; } catch (error) { return error.message; } };
+    const calls = [], create = (namespace, options) => {
+      calls.push({ namespace, options });
+      return { get: () => 'Old Value', has: () => true, isEmpty: false, set: () => {}, remove: () => false, clear: () => {}, subscribe: () => () => {}, ...(create.options ? { storageDirectory: '/approved/cache/default' } : {}) };
+    };
+    configureCompatibility({ native: async () => { throw Error('Native prohibited'); }, selection: async () => '', toast: () => {}, cache: create });
+    const old = new Cache();
+    const unsupported = [failure(() => new Cache({ capacity: 1 })), failure(() => new Cache({ directory: '/approved/cache' })), failure(() => old.storageDirectory)];
+    const oldValue = old.get('old'), oldCalls = calls.length;
+    create.options = true; calls.length = 0;
+    const invalid = [null, [], 'options', 0, { namespace: 1 }, { namespace: 'x'.repeat(129) }, ...[0, -1, 1.5, NaN, Infinity, '1', Cache.DEFAULT_CAPACITY + 1].map(capacity => ({ capacity })), ...['relative', '', '/bad\\0path', '/'+ 'x'.repeat(4096), 1].map(directory => ({ directory }))];
+    const rejected = invalid.map(options => failure(() => new Cache(options))), invalidCalls = calls.length;
+    const options = { namespace: 'name\\ud800', capacity: 123, directory: '/approved/cache' }, cache = new Cache(options);
+    const forwarded = calls[0]; options.namespace = 'changed'; options.capacity = 999; options.directory = '/changed';
+    const frozen = Object.isFrozen(forwarded.options), directory = cache.storageDirectory;
+    const descriptor = Object.getOwnPropertyDescriptor(Cache.prototype, 'storageDirectory');
+    const directoryWrite = Reflect.set(cache, 'storageDirectory', '/not-approved');
+    const valid = [new Cache(), new Cache({ namespace: '', capacity: 1 }), new Cache({ namespace: 'x'.repeat(128), capacity: Cache.DEFAULT_CAPACITY })].length;
+    const result = { unsupported, oldValue, oldCalls, rejected, invalidCalls, forwarded, frozen, directory, directoryWrite, directorySetter: typeof descriptor?.set, valid };
+    exports.default = () => React.createElement(List, null, React.createElement(List.Item, { title: JSON.stringify(result) }));
+  `)
+  const selected = install.prepare(source, 'run'); install.approve(selected.digest); install.enable()
+  const opening = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await opening
+  const titles = (node: any): string[] => node && typeof node === 'object' && Array.isArray(node.children) ? [...(node.type === 'raycast-list-item' ? [String(node.props.title)] : []), ...node.children.flatMap(titles)] : []
+  assert.deepEqual(errors, [])
+  const title = messages.flatMap(message => titles(message.root)).at(-1); assert.ok(title)
+  const result = JSON.parse(title)
+  assert.ok(result.unsupported.every((message: string) => /not admitted/.test(message)), 'Old providers must not silently consume new controls or invent a directory')
+  assert.equal(result.oldValue, 'Old Value'); assert.equal(result.oldCalls, 1)
+  assert.ok(result.rejected.every((message: string) => /^Invalid Cache/.test(message)))
+  assert.equal(result.invalidCalls, 0)
+  assert.deepEqual(result.forwarded, { namespace: 'name\ud800', options: { capacity: 123, directory: '/approved/cache' } })
+  assert.equal(result.frozen, true); assert.equal(result.directory, '/approved/cache/default')
+  assert.equal(result.directoryWrite, false); assert.equal(result.directorySetter, 'undefined'); assert.equal(result.valid, 3)
+})
+
 test('Cache removal reports whether an entry was removed without changing other namespaces', t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-cache-remove-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))

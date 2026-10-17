@@ -128,6 +128,46 @@ TockTeam uses Tailwind CSS at build time to generate a browser-only utility
 layer mapped to DSH semantic theme tokens. TockTeam TUI continues to use its
 native renderer and the shared TockTeam skin palette.
 
+## CommonMark Text Parsing
+
+TockLauncher's bounded Detail text renderer uses `mdast-util-from-markdown`
+`2.0.3` and `micromark` `4.0.2`, with their existing locked MIT dependencies.
+It creates passive native DOM text; raw HTML, links, and images are not executed.
+The following retained copyright notices and MIT grant cover the parsing
+libraries and their supporting utilities and type definitions:
+
+```text
+MIT License
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>
+Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>
+Copyright (c) 2023 Titus Wormer <tituswormer@gmail.com>
+Copyright (c) Microsoft Corporation.
+Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
+Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca>
+Copyright (c) 2018-2021 Josh Junon
+Copyright (c) 2020 Vercel, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## html-to-image
 
 - Project: <https://github.com/bubkoo/html-to-image>

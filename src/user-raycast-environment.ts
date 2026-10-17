@@ -1,3 +1,5 @@
+export const isUserRaycastAppearance = (value: unknown): value is 'light' | 'dark' => value === 'light' || value === 'dark'
+
 // Private handling and startup budget, not an official Raycast name grammar or limit.
 export function isUserRaycastCreatorName(value: unknown): value is string {
   return typeof value === 'string' && value.trim() !== '' && value.isWellFormed()

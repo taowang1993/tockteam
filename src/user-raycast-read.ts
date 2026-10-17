@@ -1,0 +1,67 @@
+type ReadOwner = Readonly<{ extensionId: string; sessionId: string; revision: () => number }>
+type ReadCodec<Request> = Readonly<{ channel: 'application' | 'clipboard'; label: string; isRequest: (value: unknown) => value is Request; snapshot: (request: Request, value: unknown) => unknown }>
+type PendingRead<Request> = { revision: number; request: Request; resolve: (value: unknown) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }
+
+/** One private read policy; these channels cannot consume or grant a native-action slot. */
+export function createUserRaycastReadChannel<Request extends object>(owner: ReadOwner, send: (frame: object) => void, codec: ReadCodec<Request>) {
+  const { extensionId, sessionId, revision: currentRevision } = owner, { channel, label, isRequest, snapshot } = codec
+  const requestType = channel === 'application' ? 'application-lookup' : 'clipboard-read'
+  const identity = new RegExp(`^${channel}-[1-9]\\d{0,15}$`), sequenceOf = (value: string): number => Number(value.slice(channel.length + 1))
+  let sequence = 0, closed = false
+  const pending = new Map<string, PendingRead<Request>>()
+  const close = (): void => {
+    closed = true
+    for (const waiting of pending.values()) { clearTimeout(waiting.timer); waiting.reject(new Error(`${label} is closed`)) }
+    pending.clear()
+  }
+  return {
+    lookup: (request: Request): Promise<unknown> => new Promise((resolve, reject) => {
+      if (closed) throw new Error(`${label} is closed`)
+      if (!isRequest(request)) throw new Error(`Invalid ${label.toLowerCase()} request`)
+      const captured = Object.freeze({ ...request }) as Request
+      if (closed) throw new Error(`${label} is closed`)
+      if (pending.size >= 8) throw new Error(`${label} is busy`)
+      const current = currentRevision()
+      if (!Number.isSafeInteger(current) || current < -1 || !Number.isSafeInteger(sequence + 1)) throw new Error(`Invalid ${label.toLowerCase()} revision or sequence`)
+      const requestId = `${channel}-${++sequence}`, revision = Math.max(0, current)
+      const timer = setTimeout(() => {
+        pending.delete(requestId); reject(new Error(`${label} timed out`))
+        try { send({ type: `${channel}-cancel`, extensionId, sessionId, revision, requestId }) }
+        catch { close() }
+      }, 10000)
+      pending.set(requestId, { revision, request: captured, resolve, reject, timer })
+      try { send({ type: requestType, extensionId, sessionId, revision, requestId, request: captured }) }
+      catch { close() }
+    }),
+    receive: (value: unknown): boolean => {
+      if (!value || typeof value !== 'object' || Object.getOwnPropertyDescriptor(value, 'type')?.value !== `${channel}-result`) return false
+      const frame = Object.create(null) as Record<string, unknown>, keys = Reflect.ownKeys(value)
+      if (![Object.prototype, null].includes(Object.getPrototypeOf(value))) throw new Error(`Invalid ${label.toLowerCase()} result`)
+      for (const key of keys) {
+        const property = Object.getOwnPropertyDescriptor(value, key)
+        if (typeof key !== 'string' || !property?.enumerable || !Object.hasOwn(property, 'value')) throw new Error(`Invalid ${label.toLowerCase()} result`)
+        frame[key] = property.value
+      }
+      const expected = frame.succeeded === true ? 'extensionId,requestId,result,revision,sessionId,succeeded,type' : 'extensionId,message,requestId,revision,sessionId,succeeded,type'
+      if (Object.keys(frame).sort().join(',') !== expected || typeof frame.succeeded !== 'boolean'
+        || frame.extensionId !== extensionId || frame.sessionId !== sessionId || !Number.isSafeInteger(frame.revision) || (frame.revision as number) < 0
+        || typeof frame.requestId !== 'string' || !identity.test(frame.requestId) || !Number.isSafeInteger(sequenceOf(frame.requestId)) || sequenceOf(frame.requestId) > sequence
+        || !frame.succeeded && (typeof frame.message !== 'string' || frame.message.length > 512)) throw new Error(`Unowned ${label.toLowerCase()} result`)
+      const waiting = pending.get(frame.requestId)
+      // A result can cross a timeout/close cancellation in the opposite pipe.
+      if (!waiting) return true
+      if (waiting.revision !== frame.revision) throw new Error(`Unowned ${label.toLowerCase()} result`)
+      clearTimeout(waiting.timer); pending.delete(frame.requestId)
+      if (!frame.succeeded) waiting.reject(new Error(frame.message as string))
+      else {
+        try {
+          const result = snapshot(waiting.request, frame.result)
+          if (result === undefined) throw new Error('Invalid read payload')
+          waiting.resolve(result)
+        } catch { waiting.reject(new Error(`${label} returned invalid or oversized results`)) }
+      }
+      return true
+    },
+    close,
+  }
+}

@@ -1,14 +1,49 @@
-import { mkdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 
+function packageInfo(name, entry) {
+  for (let folder = dirname(entry); ; folder = dirname(folder)) {
+    const path = join(folder, 'package.json')
+    if (existsSync(path)) {
+      const metadata = JSON.parse(readFileSync(path, 'utf8'))
+      if (metadata.name === name) return { folder, metadata }
+    }
+    if (dirname(folder) === folder) throw new Error(`Missing first-party runtime dependency metadata: ${name}`)
+  }
+}
+function retainNotices(output, entries) {
+  const directory = join(output, 'third-party-notices'); mkdirSync(directory, { recursive: true })
+  const parser = packageInfo('fast-xml-parser', entries['fast-xml-parser'])
+  const terms = readFileSync(join(parser.folder, 'LICENSE'), 'utf8').split('Permission is hereby granted')[1]
+  if (!terms) throw new Error('Missing MIT permission text')
+  const inventory = []
+  for (const [name, entry] of Object.entries(entries)) {
+    const { folder, metadata } = packageInfo(name, entry), source = join(folder, 'LICENSE')
+    const file = `${name.replace(/[^\w.-]/g, '_')}.LICENSE`
+    const supplemental = !existsSync(source)
+    if (supplemental) {
+      if (name !== '@nodable/entities' || metadata.license !== 'MIT') throw new Error(`Missing dependency notice: ${name}`)
+      writeFileSync(join(directory, file), `Supplemental Notice — Not an Upstream License File\n\nPackage: ${name}@${metadata.version}\nDeclared License: MIT\nDeclared Author: ${typeof metadata.author === 'string' ? metadata.author : JSON.stringify(metadata.author)}\n\nThe published package has no standalone license text. The following MIT permission text is supplemental, based on its declared license; no copyright year or ownership is invented.\n\nMIT License\n\nPermission is hereby granted${terms}`)
+    } else copyFileSync(source, join(directory, file))
+    inventory.push({ name, version: metadata.version, file, supplemental, ...(supplemental ? {} : { source }) })
+  }
+  writeFileSync(join(directory, 'inventory.json'), JSON.stringify(inventory, null, 2) + '\n')
+}
 /** Build first-party host code, never a selected extension, during product packaging. */
 export async function buildUserRaycast(output) {
   const root = fileURLToPath(new URL('../', import.meta.url))
   mkdirSync(output, { recursive: true })
+  // Bundle the installed source closure, not the publisher's opaque prebundle or any extension's packages.
+  const xml = fileURLToPath(import.meta.resolve('fast-xml-parser')), require = createRequire(xml)
+  const { metadata } = packageInfo('fast-xml-parser', xml)
+  const dependencies = Object.fromEntries(Object.keys(metadata.dependencies).map(name => [name, require.resolve(name)]))
+  const aliases = { 'fast-xml-parser': xml, ...dependencies }
   await Promise.all([
-    build({ entryPoints: [join(root, 'src/user-raycast-child.ts')], outfile: join(output, 'child.mjs'), bundle: true, packages: 'external', external: ['./api.mjs'], format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
+    build({ entryPoints: [join(root, 'src/user-raycast-child.ts')], outfile: join(output, 'child.mjs'), bundle: true, packages: 'external', external: ['./api.mjs'], alias: aliases, format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
     build({ entryPoints: [join(root, 'src/trusted-raycast-compat-api.ts')], outfile: join(output, 'api.mjs'), bundle: true, packages: 'external', format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
   ])
+  retainNotices(output, aliases)
 }

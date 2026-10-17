@@ -83,6 +83,9 @@ importers:
       mathjs:
         specifier: 15.2.0
         version: 15.2.0
+      mdast-util-from-markdown:
+        specifier: 2.0.3
+        version: 2.0.3(supports-color@7.2.0)
       uuid:
         specifier: 14.0.0
         version: 14.0.0

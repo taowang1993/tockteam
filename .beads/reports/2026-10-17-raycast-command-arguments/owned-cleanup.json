@@ -1,0 +1,36 @@
+{
+  "evidenceKind": "Faithful parent transcription of supported extended_display status and stop ToolResults, not raw ToolResult persistence",
+  "id": "05f7b39a-13dd-4532-a8a7-bff25f273651",
+  "rootPid": 54457,
+  "displayId": 106,
+  "runnerRevision": "bc8306519f374e15840dcb9cef9a0cb30b51bb5a73fd9145c338b9890264642a",
+  "statusObservedAt": "2026-10-17T09:45:46.846Z",
+  "rootBirth": "Sat Oct 17 17:45:41 2026",
+  "initialProcesses": [
+    {"pid":54457,"parent":43315,"group":54457,"birth":"Sat Oct 17 17:45:41 2026"},
+    {"pid":54459,"parent":54457,"group":54457,"birth":"Sat Oct 17 17:45:41 2026"},
+    {"pid":54460,"parent":54457,"group":54457,"birth":"Sat Oct 17 17:45:41 2026"},
+    {"pid":54461,"parent":54457,"group":54457,"birth":"Sat Oct 17 17:45:42 2026"}
+  ],
+  "placement": {"windowId":1,"displayId":106,"bounds":{"x":1512,"y":30,"width":1366,"height":994},"visible":true,"focused":false},
+  "stopped": true,
+  "recordedPids": [54457,54459,54460,54461,54536,54544,54550,54557,54559,54563,54565,54571,54579,54585],
+  "recordedProcesses": [
+    {"pid":54457,"birth":"Sat Oct 17 17:45:41 2026"},
+    {"pid":54459,"birth":"Sat Oct 17 17:45:41 2026"},
+    {"pid":54460,"birth":"Sat Oct 17 17:45:41 2026"},
+    {"pid":54461,"birth":"Sat Oct 17 17:45:42 2026"},
+    {"pid":54536,"birth":"Sat Oct 17 17:46:07 2026"},
+    {"pid":54544,"birth":"Sat Oct 17 17:46:09 2026"},
+    {"pid":54550,"birth":"Sat Oct 17 17:46:11 2026"},
+    {"pid":54557,"birth":"Sat Oct 17 17:46:13 2026"},
+    {"pid":54559,"birth":"Sat Oct 17 17:46:13 2026"},
+    {"pid":54563,"birth":"Sat Oct 17 17:46:15 2026"},
+    {"pid":54565,"birth":"Sat Oct 17 17:46:15 2026"},
+    {"pid":54571,"birth":"Sat Oct 17 17:46:17 2026"},
+    {"pid":54579,"birth":"Sat Oct 17 17:46:19 2026"},
+    {"pid":54585,"birth":"Sat Oct 17 17:46:21 2026"}
+  ],
+  "remaining": [],
+  "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-qeFEMw"
+}

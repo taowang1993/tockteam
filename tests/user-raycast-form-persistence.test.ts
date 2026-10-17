@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { lstatSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -7,6 +7,8 @@ import { test, type TestContext } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { createUserRaycastCache } from '../src/user-raycast-cache.ts'
+import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 
 const owner = { webContentsId: 17 }
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
@@ -24,7 +26,9 @@ async function fixture(t: TestContext) {
  const field=(id:string,index=0)=>{const node=nodes('raycast-text-field').filter(n=>n.props.id===id)[index];assert.ok(node,`Missing field ${id}`);return node}
  const edit=(id:string,value:unknown,index=0)=>manager.send(owner,{sessionId:latest().sessionId,revision:latest().revision,eventId:field(id,index).props.fieldEventId,requestId:`store-${++requestSequence}`,kind:'fieldChanged',value} as any)
  const act=async(title='Submit Form')=>{const action=nodes('raycast-action').find(n=>n.props.title===title);assert.ok(action);const before=messages.length;manager.send(owner,{sessionId:latest().sessionId,revision:latest().revision,eventId:action.props.actionEventId,kind:'action'});const deadline=Date.now()+3000;while(!messages.slice(before).some(m=>m.type==='outcome')&&!errors.length&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10));const outcome=messages.slice(before).find(m=>m.type==='outcome');assert.ok(outcome,JSON.stringify({errors,messages}));return outcome}
- return{root,install,manager,messages,errors,pids,select,open,latest,nodes,field,edit,act}
+ const cache=(name:string,command='edit')=>{const selected=install.status();assert.ok(selected.installed&&selected.enabled);return createUserRaycastCache(install.cacheLocators(name,selected.digest),createUserRaycastStorage(install.statePath(name)).legacyCache)(`form:${command}`)}
+ const payloads=(name:string)=>{const directory=cache(name).storageDirectory;return Object.fromEntries(readdirSync(directory).sort().map(file=>[file,readFileSync(join(directory,file))]))}
+ return{root,install,manager,messages,errors,pids,select,open,latest,nodes,field,edit,act,cache,payloads}
 }
 const shell=(fields:string,body='',submit='setAnswer(JSON.stringify(values))',actions='')=>`
  const React=require('react');const {Form,Action,ActionPanel,List,LocalStorage,Cache}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};
@@ -87,43 +91,64 @@ test('common explicitly stored fields retain empty strings, false values and pro
  const f=await fixture(t),fields=`React.createElement(Form.TextField,{id:'__proto__',defaultValue:'text',storeValue:true}),React.createElement(Form.PasswordField,{id:'constructor',defaultValue:'fake-only',storeValue:true}),React.createElement(Form.TextArea,{id:'area',defaultValue:'area',storeValue:true}),React.createElement(Form.Checkbox,{id:'flag',defaultValue:true,storeValue:true,label:'Fake Flag'})`
  f.select('typed-store',shell(fields));await f.open();for(const [id,value]of [['__proto__',''],['constructor','fake-changed'],['area','line\nline'],['flag',false]]as const)await f.edit(id,value);assert.equal((await f.act()).succeeded,true);await f.open()
  assert.equal(f.field('__proto__').props.value,'');assert.equal(f.field('constructor').props.value,'fake-changed');assert.equal(f.field('area').props.value,'line\nline');assert.equal(f.field('flag').props.value,false)
- assert.equal(lstatSync(f.install.statePath('typed-store')).mode&0o777,0o600)
+ const store=f.cache('typed-store'),formId=f.nodes('raycast-form')[0].props.formId
+ assert.equal(store.get(formId),JSON.stringify([['__proto__','text',''],['constructor','password','fake-changed'],['area','textarea','line\nline'],['flag','checkbox',false]]))
+ assert.equal(lstatSync(store.storageDirectory).mode&0o777,0o700)
+ for(const file of readdirSync(store.storageDirectory))assert.equal(lstatSync(join(store.storageDirectory,file)).mode&0o777,0o600)
 })
 
 test('oversized stored snapshots reject before submitting and preserve prior exact bytes and choices',async t=>{
  const f=await fixture(t);f.select('bounded-store',shell(choices));await f.open();await f.edit('locale','fr');await f.edit('tags',['blue']);assert.equal((await f.act()).succeeded,true)
- const path=f.install.statePath('bounded-store'),before=readFileSync(path)
+ const formId=f.nodes('raycast-form')[0].props.formId,before=f.payloads('bounded-store'),value=f.cache('bounded-store').get(formId)
  await f.open();await f.edit('tags',Array.from({length:64},(_,i)=>String(i)+':'+ 'x'.repeat(80)))
- const outcome=await f.act();assert.equal(outcome.succeeded,false);assert.match(outcome.message??'',/4 KiB/);assert.equal(f.nodes('raycast-list-item')[0].props.title,'Ready','Known overflow must not run the submit callback');assert.deepEqual(readFileSync(path),before)
+ const outcome=await f.act();assert.equal(outcome.succeeded,false);assert.match(outcome.message??'',/4 KiB/);assert.equal(f.nodes('raycast-list-item')[0].props.title,'Ready','Known overflow must not run the submit callback');assert.deepEqual(f.payloads('bounded-store'),before);assert.equal(f.cache('bounded-store').get(formId),value)
  await f.open();assert.equal(f.field('locale').props.value,'fr');assert.deepEqual(f.field('tags').props.value,['blue'])
 })
 
-test('replaced state files fail visibly without overwriting their targets or claiming persistence success',async t=>{
- const f=await fixture(t);f.select('write-error-store',shell(choices));await f.open();await f.edit('locale','fr');assert.equal((await f.act()).succeeded,true)
- const path=f.install.statePath('write-error-store'),before=readFileSync(path),target=join(f.root,'replacement.json');writeFileSync(target,before)
- await f.open();await f.edit('locale','en');rmSync(path);symlinkSync(target,path)
- const outcome=await f.act();assert.equal(outcome.succeeded,false);assert.match(outcome.message??'',/storage.*invalid/i);assert.deepEqual(readFileSync(target),before)
+test('replaced native and legacy Cache files fail visibly without overwriting their targets or claiming persistence success',async t=>{
+ for(const native of [true,false]){
+  const f=await fixture(t);f.select('write-error-store',shell(choices));await f.open()
+  if(native){await f.edit('locale','fr');assert.equal((await f.act()).succeeded,true)}
+  else createUserRaycastStorage(f.install.statePath('write-error-store')).cache('form:edit').set(f.nodes('raycast-form')[0].props.formId,JSON.stringify([['locale','dropdown','fr']]))
+  await f.open();assert.equal(f.field('locale').props.value,'fr');await f.edit('locale','en')
+  const path=native?join(f.install.cacheLocators('write-error-store',f.install.status().digest).root,'index.v1.sqlite'):f.install.statePath('write-error-store'),target=join(f.root,'replacement'),payloads=native?f.payloads('write-error-store'):undefined,before=readFileSync(path)
+  writeFileSync(target,before);rmSync(path);symlinkSync(target,path)
+  const outcome=await f.act();assert.equal(outcome.succeeded,false);assert.match(outcome.message??'',native?/Cache Needs Owner/:/storage.*invalid/i);assert.deepEqual(readFileSync(target),before)
+  if(native)assert.deepEqual(f.payloads('write-error-store'),payloads)
+ }
 })
 
 test('retired fields cannot overflow the remembered-field bound or write an unreadable replacement',async t=>{
  const f=await fixture(t),fields=Array.from({length:64},(_,i)=>`React.createElement(Form.TextField,{id:'field-${i}',storeValue:true,defaultValue:'v'})`).join(',')
  f.select('retired-store',shell(fields));await f.open();assert.equal((await f.act()).succeeded,true)
- const path=f.install.statePath('retired-store'),before=readFileSync(path)
+ const formId=f.nodes('raycast-form')[0].props.formId,before=f.payloads('retired-store'),value=f.cache('retired-store').get(formId)
  f.select('retired-store',shell("React.createElement(Form.TextField,{id:'new-field',storeValue:true,defaultValue:'new'})"));await f.open()
- assert.equal((await f.act()).succeeded,false);assert.equal(f.nodes('raycast-list-item')[0].props.title,'Ready','An unrepresentable saved snapshot must reject before the submit callback');assert.deepEqual(readFileSync(path),before)
+ assert.equal((await f.act()).succeeded,false);assert.equal(f.nodes('raycast-list-item')[0].props.title,'Ready','An unrepresentable saved snapshot must reject before the submit callback');assert.deepEqual(f.payloads('retired-store'),before);assert.equal(f.cache('retired-store').get(formId),value)
 })
 
 test('invalid stored records reject without rewriting while opted-out fields ignore them',async t=>{
  const f=await fixture(t);f.select('invalid-store',shell(choices));await f.open();await f.edit('locale','fr');assert.equal((await f.act()).succeeded,true)
- const path=f.install.statePath('invalid-store'),original=JSON.parse(readFileSync(path,'utf8'))as Record<string,string>,record=JSON.parse(Object.values(original)[0]!)as any[]
+ const formId=f.nodes('raycast-form')[0].props.formId,record=JSON.parse(f.cache('invalid-store').get(formId)!)as any[]
  await f.manager.close()
  for(const raw of ['not-json',JSON.stringify(record.concat([record[0]])),JSON.stringify(record.map(entry=>entry[0]==='locale'?[entry[0],'checkbox','invalid']:entry)),JSON.stringify(record.map(entry=>entry[0]==='tags'?[entry[0],entry[1],['red','red']]:entry)),'x'.repeat(4097)]){
-  const bytes=JSON.stringify(Object.fromEntries(Object.keys(original).map(key=>[key,raw])));writeFileSync(path,bytes)
+  f.cache('invalid-store').set(formId,raw);const before=f.payloads('invalid-store')
   await f.open().catch(()=>{});const deadline=Date.now()+2500;while(!f.errors.length&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10))
-  // React may wrap render errors; the public failure and unchanged bytes are the contract.
-  assert.ok(f.errors.length,'Corrupt stored data must fail visibly');assert.equal(f.messages.some(m=>m.type==='outcome'&&m.succeeded),false);await f.manager.close();assert.equal(readFileSync(path,'utf8'),bytes)
+  // React may wrap render errors; the public failure and unchanged payload bytes are the contract.
+  assert.ok(f.errors.length,'Corrupt stored data must fail visibly');assert.equal(f.messages.some(m=>m.type==='outcome'&&m.succeeded),false);await f.manager.close();assert.deepEqual(f.payloads('invalid-store'),before);assert.equal(f.cache('invalid-store').get(formId),raw)
  }
  f.select('invalid-store',shell(choices.replaceAll('storeValue:true','storeValue:false')));await f.open();assert.equal(f.field('locale').props.value,'en');assert.deepEqual(f.field('tags').props.value,['red']);assert.equal((await f.act()).succeeded,true)
+})
+
+test('old Form tuples restore without migration and accepted saves preserve exact legacy and typed LocalStorage bytes',async t=>{
+ const f=await fixture(t);f.select('legacy-form-store',shell(choices));await f.open()
+ const formId=f.nodes('raycast-form')[0].props.formId,path=f.install.statePath('legacy-form-store'),locators=f.install.cacheLocators('legacy-form-store',f.install.status().digest),old=createUserRaycastStorage(path)
+ old.cache('form:edit').set(formId,JSON.stringify([['locale','dropdown','fr'],['tags','tagpicker',['blue','red']]]));await old.setItem('fake-flag',false)
+ const before=readFileSync(path),typed=readFileSync(`${path}.local-storage.v1.json`)
+ assert.equal(existsSync(locators.root),false)
+ await f.open();assert.equal(f.field('locale').props.value,'fr');assert.deepEqual(f.field('tags').props.value,['blue','red']);assert.equal(existsSync(locators.root),false,'Cold legacy reads do not initialize or migrate Cache')
+ assert.deepEqual(readFileSync(path),before);assert.deepEqual(readFileSync(`${path}.local-storage.v1.json`),typed)
+ await f.edit('locale','en');assert.equal((await f.act()).succeeded,true);await f.open();assert.equal(f.field('locale').props.value,'en');assert.deepEqual(f.field('tags').props.value,['blue','red'])
+ assert.deepEqual(readFileSync(path),before);assert.deepEqual(readFileSync(`${path}.local-storage.v1.json`),typed);assert.equal(await createUserRaycastStorage(path).getItem('fake-flag'),false)
 })
 
 test('field-kind changes use their own defaults without discarding unrelated remembered values',async t=>{

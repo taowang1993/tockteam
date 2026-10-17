@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -8,6 +8,8 @@ import { isDeepStrictEqual } from 'node:util'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { createUserRaycastCache } from '../src/user-raycast-cache.ts'
+import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 
 const owner={webContentsId:17},artifact=resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 async function fixture(t:TestContext,command:string){
@@ -23,7 +25,7 @@ async function fixture(t:TestContext,command:string){
  const edit=(id:string,value:unknown,kind='fieldChanged')=>manager.send(owner,{sessionId:latest().sessionId,revision:latest().revision,eventId:field(id).props.fieldEventId,requestId:`date-${++requests}`,kind,value}as any)
  const act=async(title='Submit Form')=>{const action=nodes('raycast-action').find(n=>n.props.title===title);assert.ok(action);const current=latest(),before=messages.length;lastActionStart=before;const ownOutcome=(m:UserRaycastMessage)=>m.type==='outcome'&&m.extensionId===current.extensionId&&m.sessionId===current.sessionId&&m.revision===current.revision&&m.eventId===action.props.actionEventId;manager.send(owner,{sessionId:current.sessionId,revision:current.revision,eventId:action.props.actionEventId,kind:'action'});const deadline=Date.now()+3000;while(!messages.slice(before).some(ownOutcome)&&!errors.length&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10));const outcome=messages.slice(before).find(ownOutcome);assert.ok(outcome,JSON.stringify({errors,messages}));return outcome}
  const answer=async(expected?:unknown)=>{const arrived=()=>{if(expected===undefined)return messages.slice(lastActionStart).some(m=>m.root);try{return isDeepStrictEqual(JSON.parse(nodes('raycast-list-item')[0]?.props.title),expected)}catch{return false}};const deadline=Date.now()+2500;while(!arrived()&&!errors.length&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10));assert.ok(arrived(),JSON.stringify({message:'Wait for the owned callback result to become visible',expected,actual:nodes('raycast-list-item')[0]?.props.title,errors}));return JSON.parse(nodes('raycast-list-item')[0].props.title)}
- await open();return{root,install,manager,messages,errors,pids,open,latest,nodes,field,edit,act,copies:()=>copies,answer}
+ await open();const cache=()=>createUserRaycastCache(install.cacheLocators(chosen.extensionId,chosen.digest),createUserRaycastStorage(install.statePath(chosen.extensionId)).legacyCache)('form:edit');return{root,install,manager,messages,errors,pids,open,latest,nodes,field,edit,act,copies:()=>copies,answer,cache}
 }
 const shell=(fields:string,body='',submit='setAnswer(JSON.stringify(Object.fromEntries(Object.entries(values).map(([id,value])=>[id,value===null?null:{isDate:value instanceof Date,iso:value.toISOString()}]))))',actions='null')=>`
  const React=require('react');const {Form,FormDatePicker,Action,ActionPanel,List}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};
@@ -132,16 +134,16 @@ test('owned date meaning follows the current picker mode and cold values while u
  `React.createElement(Action,{title:'Toggle Date Mode',onAction:()=>setDayOnly(previous=>!previous)}),React.createElement(Action,{title:'Reset Current Date',onAction:()=>dateRef.current.reset()})`))
  const expected=(fullDay:boolean)=>({iso:midnight,fullDay,keys:0,nativePrototype:true,unknown:Array(7).fill(true)})
  assert.equal((await f.act()).succeeded,true);assert.deepEqual(await f.answer(expected(false)),expected(false))
- const path=f.install.statePath('offline-date-fields'),before=readFileSync(path)
- assert.deepEqual(Object.values(JSON.parse(before.toString('utf8'))),[JSON.stringify([['when','date',midnight]])],'Private intent must not change the existing string Cache tuple schema')
+ const formId=f.nodes('raycast-form')[0].props.formId,before=f.cache().get(formId)
+ assert.equal(before,JSON.stringify([['when','date',midnight]]),'Private intent must not change the existing string Cache tuple schema')
  const described=(fullDay:boolean)=>({iso:midnight,fullDay,keys:0,nativePrototype:true}),callback=(kind:string,fullDay:boolean)=>({kind,value:described(fullDay),retained:described(false)})
- await f.edit('when',midnight,'fieldFocused');assert.deepEqual(await f.answer(callback('focus',false)),callback('focus',false));assert.deepEqual(readFileSync(path),before)
+ await f.edit('when',midnight,'fieldFocused');assert.deepEqual(await f.answer(callback('focus',false)),callback('focus',false));assert.equal(f.cache().get(formId),before)
  assert.equal((await f.act('Toggle Date Mode')).succeeded,true);const deadline=Date.now()+2500;while(f.field('when').props.dateType!=='date'&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10))
  assert.equal(f.field('when').props.dateType,'date');assert.equal(f.field('when').props.value,midnight)
- for(const [event,kind]of [['fieldFocused','focus'],['fieldBlurred','blur']]as const){await f.edit('when',midnight,event);assert.deepEqual(await f.answer(callback(kind,true)),callback(kind,true),'Fresh callback intent follows the current mode while the retained old Date keeps its original intent');assert.equal(f.field('when').props.value,midnight);assert.deepEqual(readFileSync(path),before)}
- const resets=f.field('when').props.resetRequest;assert.equal((await f.act('Reset Current Date')).succeeded,true);assert.deepEqual(await f.answer(callback('change',true)),callback('change',true));assert.equal(f.field('when').props.resetRequest,resets+1);assert.equal(f.field('when').props.value,midnight);assert.deepEqual(readFileSync(path),before)
+ for(const [event,kind]of [['fieldFocused','focus'],['fieldBlurred','blur']]as const){await f.edit('when',midnight,event);assert.deepEqual(await f.answer(callback(kind,true)),callback(kind,true),'Fresh callback intent follows the current mode while the retained old Date keeps its original intent');assert.equal(f.field('when').props.value,midnight);assert.equal(f.cache().get(formId),before)}
+ const resets=f.field('when').props.resetRequest;assert.equal((await f.act('Reset Current Date')).succeeded,true);assert.deepEqual(await f.answer(callback('change',true)),callback('change',true));assert.equal(f.field('when').props.resetRequest,resets+1);assert.equal(f.field('when').props.value,midnight);assert.equal(f.cache().get(formId),before)
  assert.equal((await f.act()).succeeded,true);const changed=await f.answer();t.diagnostic(`Current-mode result: ${JSON.stringify(changed)}`);assert.deepEqual(changed,expected(true),'An unchanged timestamp must use the current owned picker mode, not stale registration')
- assert.deepEqual(readFileSync(path),before,'Mode classification and mutations of callback Dates must not alter the persisted tuple bytes')
- await f.open();assert.equal(f.field('when').props.dateType,'date_time');assert.equal(f.field('when').props.value,midnight);assert.deepEqual(readFileSync(path),before,'Cold reads do not migrate or guess private intent bits')
- assert.equal((await f.act()).succeeded,true);assert.deepEqual(await f.answer(expected(false)),expected(false));assert.deepEqual(readFileSync(path),before);assert.deepEqual(f.errors,[])
+ assert.equal(f.cache().get(formId),before,'Mode classification and mutations of callback Dates must not alter the persisted tuple bytes')
+ await f.open();assert.equal(f.field('when').props.dateType,'date_time');assert.equal(f.field('when').props.value,midnight);assert.equal(f.cache().get(formId),before,'Cold reads do not migrate or guess private intent bits')
+ assert.equal((await f.act()).succeeded,true);assert.deepEqual(await f.answer(expected(false)),expected(false));assert.equal(f.cache().get(formId),before);assert.deepEqual(f.errors,[])
 })

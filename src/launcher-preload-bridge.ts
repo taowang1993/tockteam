@@ -23,7 +23,7 @@ import type { LauncherSearchOptions } from './launcher-core-search.ts'
 import { parseLauncherLocalExtensionSettings, type LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'
 import { TRUSTED_RAYCAST_IPC_CHANNELS, TRUSTED_RAYCAST_TRUST_IPC_CHANNELS, isTrustedRaycastFirstUseRequest, type TrustedRaycastFirstUseRequest, isTrustedRaycastTrustAction, isTrustedRaycastTrustResult, isTrustedRaycastTrustStateEnvelope, isTrustedRaycastViewEvent, isTrustedRaycastViewMessage, type TrustedRaycastTrustAction, type TrustedRaycastTrustResult, type TrustedRaycastTrustState, type TrustedRaycastViewEvent, type TrustedRaycastViewMessage } from './trusted-raycast-contract.ts'
 import { getTrustedRaycastDescriptor, type TrustedRaycastExtensionId } from './trusted-raycast-descriptors.ts'
-import { USER_RAYCAST_IPC, isUserRaycastCandidate, isUserRaycastStatus, isUserRaycastApproval, isUserRaycastMutation, isUserRaycastEvent, isUserRaycastSourceCandidate, isUserRaycastSourceSelection, isUserRaycastViewMessage, type UserRaycastEvent, type UserRaycastMutation, type UserRaycastStatus } from './user-raycast-contract.ts'
+import { USER_RAYCAST_IPC, isUserRaycastCandidate, isUserRaycastStatus, isUserRaycastApproval, isUserRaycastMutation, isUserRaycastEvent, isUserRaycastSourceCandidate, isUserRaycastSourceSelection, isUserRaycastViewMessage, snapshotUserRaycastOpenRequest, type UserRaycastOpenRequest, type UserRaycastEvent, type UserRaycastMutation, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
@@ -58,7 +58,7 @@ export type LauncherPreloadBridge = Readonly<{
   userRaycastSourceBuild: (digest: string) => Promise<UserRaycastStatus>
   userRaycastApprove: (digest: string) => Promise<UserRaycastStatus>
   userRaycastMutate: (action: UserRaycastMutation) => Promise<UserRaycastStatus>
-  userRaycastOpen: () => Promise<void>
+  userRaycastOpen: (request?: UserRaycastOpenRequest) => Promise<void>
   userRaycastEvent: (event: UserRaycastEvent) => Promise<void>
   userRaycastClose: () => Promise<void>
   onUserRaycastView: (listener: (message: UserRaycastMessage) => void) => () => void
@@ -240,7 +240,11 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       if (!isUserRaycastStatus(result)) throw new Error('Invalid extension result')
       return result
     },
-    userRaycastOpen: async (...args: unknown[]): Promise<void> => { assertArity('userRaycastOpen', args, 0); await acknowledge(USER_RAYCAST_IPC.open) },
+    userRaycastOpen: async (...args: unknown[]): Promise<void> => {
+      const request = args.length === 1 ? snapshotUserRaycastOpenRequest(args[0]) : undefined
+      if (args.length > 1 || args.length === 1 && !request) throw new Error('Invalid extension launch arguments')
+      await acknowledge(USER_RAYCAST_IPC.open, request)
+    },
     userRaycastEvent: async (event: UserRaycastEvent, ...extra: unknown[]): Promise<void> => {
       assertArity('userRaycastEvent', [event, ...extra], 1)
       if (!isUserRaycastEvent(event)) throw new Error('Invalid extension event')

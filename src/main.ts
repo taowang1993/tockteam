@@ -21,9 +21,16 @@ import { UserRaycastInstall } from './user-raycast-install.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
 import { UserRaycastManager } from './user-raycast-manager.ts'
+import { requestUserRaycastFinderReveal } from './user-raycast-finder.ts'
+import { requestUserRaycastFileOpen } from './user-raycast-open.ts'
+import { requestUserRaycastTrash } from './user-raycast-trash.ts'
+import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'
+import { createUserRaycastApplicationReader } from './user-raycast-applications.ts'
+import { readUserRaycastClipboard } from './user-raycast-clipboard.ts'
+import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
 import { registerUserRaycastIpcHandlers } from './user-raycast-ipc.ts'
-import { USER_RAYCAST_IPC } from './user-raycast-contract.ts'
+import { USER_RAYCAST_IPC, isUserRaycastWebUrl } from './user-raycast-contract.ts'
 import { randomBytes } from 'node:crypto'
 import { Buffer } from 'node:buffer'
 import { execFile } from 'node:child_process'
@@ -2319,6 +2326,11 @@ function initializeLauncher(): void {
   })
   launcherOs = os
   const trustedCandidateRoot = trustedRaycastCandidateRoot(app.getAppPath(), app.isPackaged)
+  const userRaycastApplications = createUserRaycastApplicationReader({
+    helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper'),
+    roots: () => repository.getSetting('extension[ApplicationSearch].macOsFolders',
+      LAUNCHER_DISCOVERY_DEFAULTS(platform, app.getPath('home'), app.getPath('appData')).ApplicationSearch.macOsFolders),
+  })
   const googleTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'google-translate')
   const kaomojiTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'kaomoji-search')
   const canIUseTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'can-i-use')
@@ -2331,6 +2343,20 @@ function initializeLauncher(): void {
       artifact: join(trustedCandidateRoot, 'trusted-raycast', 'artifact.tar'),
       nodePath: runtimePaths().nodeBinary,
       ...(!app.isPackaged && process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID ? { linearClientId: process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID } : {}),
+      appearanceForSession: () => launcherThemeProjector.get().mode,
+      applicationLookupForSession: (capturedOwner, mode) => {
+        const read = userRaycastApplications.forSession(mode)
+        return (owner, request, isCurrent, signal) => read(request, () => owner.webContentsId === capturedOwner.webContentsId
+          && !trustedRaycastDenyEffectsProofEnabled && isCurrent() && (userRaycast?.menuActive === true
+            || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal)
+      },
+      clipboardRead: (owner, request, readIsCurrent, signal) => readUserRaycastClipboard(request, {
+        signal,
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && readIsCurrent() && (userRaycast?.menuActive === true
+          || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
+        formats: () => clipboard.availableFormats(), text: () => clipboard.readText(), html: () => clipboard.readHTML(),
+        fileURL: () => clipboard.read('public.file-url'),
+      }),
       onMessage: (owner, message) => {
         if (userRaycast?.menuActive && (message.type === 'ready' || message.type === 'patch')) {
           if (message.extensionId !== 'color-picker') throw new Error('This menu-bar command is unsupported')
@@ -2354,6 +2380,31 @@ function initializeLauncher(): void {
         clipboard.writeText(text)
         if (clipboard.readText() !== text) throw new Error('Copy was not accepted')
       },
+      openWebURL: (owner, url) => {
+        if (trustedRaycastDenyEffectsProofEnabled || !userRaycast?.menuActive && !BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && window.webContents.id === owner.webContentsId)) throw new Error('Browser is unavailable for this owner')
+        if (!isUserRaycastWebUrl(url)) throw new Error('Unsupported browser target')
+        return shell.openExternal(url)
+      },
+      openFile: (owner, path, actionIsCurrent) => requestUserRaycastFileOpen(path, {
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (userRaycast?.menuActive === true
+          || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
+        openPath: target => shell.openPath(target),
+      }),
+      openApplication: (owner, target, application, actionIsCurrent) => requestUserRaycastApplicationOpen(target, application, {
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (userRaycast?.menuActive === true
+          || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
+        open: async (args, signal) => { await execFileAsync('/usr/bin/open', [...args], { shell: false, signal, timeout: 5000, maxBuffer: 4096 }) },
+      }),
+      trashPaths: (owner, paths, actionIsCurrent) => requestUserRaycastTrash(paths, {
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (userRaycast?.menuActive === true
+          || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
+        trashItem: target => shell.trashItem(target),
+      }),
+      showInFinder: (owner, path, actionIsCurrent) => requestUserRaycastFinderReveal(path, {
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (userRaycast?.menuActive === true
+          || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
+        showItemInFolder: target => shell.showItemInFolder(target),
+      }),
     })
   }
   const translatePreferencesPath = googleTrustedPaths.preferencesFile
@@ -2620,6 +2671,7 @@ function initializeLauncher(): void {
   launcherRescan = rescan
   const onWindowCleared = (window: { webContents: { id: number } }): void => {
     trustedRaycastOrigin.clear()
+    userRaycastApplications.clear()
     const owner = { role: 'launcher' as const, webContentsId: window.webContents.id }
     trustedRaycastFirstUse?.cancel(owner.webContentsId)
     // Revocation cannot be dropped by the bounded mutation queue; the manager coalesces cleanup.
@@ -2636,10 +2688,13 @@ function initializeLauncher(): void {
   }
   const nextController = new LauncherOverlayController({
     beforeShow: async () => {
-      if (process.platform !== 'darwin' || trustedRaycastDenyEffectsProofEnabled) { trustedRaycastOrigin.clear(); return }
-      await trustedRaycastOrigin.capture(() => selectionFixture || pasteFixture
-        ? Promise.resolve({ name: 'TockTeam Fixture Target', capturedAt: Date.now() })
-        : captureTrustedRaycastPriorApp(trustedRaycastNativeDeps, mainWindow))
+      if (process.platform !== 'darwin' || trustedRaycastDenyEffectsProofEnabled) { trustedRaycastOrigin.clear(); userRaycastApplications.clear(); return }
+      await Promise.all([
+        userRaycastApplications.capture(),
+        trustedRaycastOrigin.capture(() => selectionFixture || pasteFixture
+          ? Promise.resolve({ name: 'TockTeam Fixture Target', capturedAt: Date.now() })
+          : captureTrustedRaycastPriorApp(trustedRaycastNativeDeps, mainWindow)),
+      ])
     },
     createWindow: () => createLauncherWindow({ launcherSession, urlPolicy }),
     focusApp: async () => {
@@ -2686,6 +2741,7 @@ function initializeLauncher(): void {
     userRaycastBuildAbort?.abort()
     await Promise.all([userRaycastFetchDone, userRaycastBuildDone])
     await userRaycast?.close()
+    await userRaycastApplications.close()
     destroyUserRaycastMenu()
     await trustedRaycast?.close()
     await launcherCustomBrowser?.close()
@@ -2775,7 +2831,11 @@ function initializeLauncher(): void {
   })
   const userRaycastState = () => {
     const sourceCandidate = userRaycastRegistry?.inspect()
-    return { ...(userRaycastInstall?.status() ?? { digest: '', enabled: false, hasPrevious: false, installed: false }), ...(sourceCandidate ? { sourceCandidate } : {}) }
+    const status = userRaycastInstall?.status() ?? { digest: '', enabled: false, hasPrevious: false, installed: false }
+    const base = { ...status, ...(sourceCandidate ? { sourceCandidate } : {}) }
+    if (!status.installed) return base
+    try { const launch = userRaycastInstall?.launchInfo(); return launch?.digest === status.digest ? { ...base, launch } : base }
+    catch { return { ...base, launchError: 'This command declares unsupported argument metadata.' } }
   }
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
@@ -2836,7 +2896,7 @@ function initializeLauncher(): void {
       })
       if (decision.response !== 0 || window.isDestroyed() || userRaycastInstall.status().candidate?.digest !== digest) throw new Error('Extension approval was canceled or changed')
       userRaycastInstall.approve(digest)
-      return userRaycastInstall.status()
+      return userRaycastState()
     },
     mutate: async action => {
       if (!userRaycastInstall || !userRaycast || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
@@ -2845,12 +2905,12 @@ function initializeLauncher(): void {
       else if (action === 'disable') userRaycastInstall.disable()
       else if (action === 'remove') userRaycastInstall.remove()
       else userRaycastInstall.recoverPrevious()
-      return userRaycastInstall.status()
+      return userRaycastState()
     },
-    open: async owner => {
+    open: async (owner, request) => {
       if (!userRaycast || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
-      if (userRaycast.menuActive) return
-      await userRaycast.start(owner)
+      if (userRaycast.menuActive) { if (request) throw new Error('The menu command is already active. Disable it before changing its inputs.'); return }
+      await userRaycast.start(owner, request ? { arguments: request.arguments } : undefined, request?.digest)
     },
     send: (owner, event) => { if (!userRaycast) throw new Error('Local extension is unavailable'); return userRaycast.send(owner, event) },
     close: async owner => { await userRaycast?.closeOwner(owner) },

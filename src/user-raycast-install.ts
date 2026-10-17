@@ -3,6 +3,7 @@ import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, opend
 import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { validMenuIcon } from './user-raycast-menu.ts'
+import { snapshotUserRaycastArgumentDefinitions, type UserRaycastLaunchInfo } from './user-raycast-contract.ts'
 import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
@@ -40,8 +41,9 @@ export function readFiles(directory: string): Map<string, Buffer> {
       const stat = lstatSync(path)
       if (stat.isSymbolicLink()) throw new Error('Extension folder contains a link')
       if (stat.isDirectory()) { walk(child, depth + 1); continue }
-      if (!stat.isFile() || files.size >= MAX_FILES || stat.size > MAX_BYTES - total) throw new Error('Extension folder exceeds its regular-file bound')
-      const bytes = readTrustedRaycastFile(path, MAX_BYTES - total)
+      const maxBytes = Math.min(MAX_BYTES - total, child === 'selection.json' ? 4096 : MAX_BYTES)
+      if (!stat.isFile() || files.size >= MAX_FILES || stat.size > maxBytes) throw new Error('Extension folder exceeds its regular-file bound')
+      const bytes = readTrustedRaycastFile(path, maxBytes)
       total += bytes.length
       files.set(child, bytes)
     }
@@ -119,15 +121,27 @@ export class UserRaycastInstall {
     } catch { /* No approved installation. */ }
     return { digest: '', enabled: false }
   }
-  private inspect(name: 'stage' | 'current' | 'previous'): UserRaycastCandidate | undefined {
+  private inspectSnapshot(directory: string): { candidate: UserRaycastCandidate; files: Map<string, Buffer> } | undefined {
     try {
-      const dir = this.path(name)
-      const chosen: unknown = JSON.parse(readTrustedRaycastFile(join(dir, 'selection.json'), 4096).toString('utf8'))
-      if (!chosen || typeof chosen !== 'object' || Array.isArray(chosen)) return undefined
-      const declared = chosen as UserRaycastCandidate
-      const actual = candidate(new Map([...readFiles(dir)].filter(([path]) => path !== 'selection.json')), declared.command)
-      return JSON.stringify(actual) === JSON.stringify(declared) ? actual : undefined
+      const files = readFiles(directory), selection = files.get('selection.json')
+      if (!selection || selection.length > 4096) return
+      const declared = JSON.parse(selection.toString('utf8')) as UserRaycastCandidate | null
+      if (!declared || typeof declared !== 'object' || Array.isArray(declared)) return
+      files.delete('selection.json')
+      const actual = candidate(files, declared.command)
+      return JSON.stringify(actual) === JSON.stringify(declared) ? { candidate: actual, files } : undefined
     } catch { return undefined }
+  }
+  private inspect(name: 'stage' | 'current' | 'previous'): UserRaycastCandidate | undefined { return this.inspectSnapshot(this.path(name))?.candidate }
+  /** Inert metadata from the same bytes whose digest was admitted; no live-source reread or command import. */
+  launchInfo(): UserRaycastLaunchInfo | undefined {
+    const snapshot = this.inspectSnapshot(this.path('current'))
+    if (!snapshot || snapshot.candidate.digest !== this.readDecision().digest) return
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: Array<{ name: string; title?: unknown; arguments?: unknown }> }
+    const command = manifest.commands.find(command => command.name === snapshot.candidate.command)!
+    const definitions = snapshotUserRaycastArgumentDefinitions(command.arguments)
+    if (!definitions || command.title !== undefined && (typeof command.title !== 'string' || !command.title.isWellFormed() || Buffer.byteLength(command.title) > 512)) throw new Error('This command declares unsupported argument metadata.')
+    return Object.freeze({ digest: snapshot.candidate.digest, command: snapshot.candidate.command, title: typeof command.title === 'string' && command.title ? command.title : snapshot.candidate.command, arguments: definitions })
   }
   status(): Readonly<{ candidate?: UserRaycastCandidate; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar' }> {
     const trust = this.readDecision()
@@ -155,13 +169,7 @@ export class UserRaycastInstall {
       return selected
     } finally { rmSync(temporary, { recursive: true, force: true }) }
   }
-  private inspectDirectory(directory: string): UserRaycastCandidate | undefined {
-    try {
-      const selected = JSON.parse(readTrustedRaycastFile(join(directory, 'selection.json'), 4096).toString('utf8')) as UserRaycastCandidate
-      const actual = candidate(new Map([...readFiles(directory)].filter(([path]) => path !== 'selection.json')), selected.command)
-      return JSON.stringify(actual) === JSON.stringify(selected) ? actual : undefined
-    } catch { return undefined }
-  }
+  private inspectDirectory(directory: string): UserRaycastCandidate | undefined { return this.inspectSnapshot(directory)?.candidate }
   approve(expectedDigest: string): void {
     const staged = this.inspect('stage')
     if (!staged || staged.digest !== expectedDigest) throw new Error('Candidate digest changed; review it again')

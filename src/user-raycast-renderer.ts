@@ -1,9 +1,39 @@
 import fuzzysort from 'fuzzysort'
+import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts'
+import { createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node } from './launcher-user-raycast-fields.ts'
+import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.ts'
+import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection } from './user-raycast-grid-content.ts'
+import { isUserRaycastBrowserImageSource } from './user-raycast-svg-content.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 import type { UserRaycastFieldEvent, UserRaycastFieldValue, UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 
-type Node = { type: string; props: Record<string, string | number | boolean | null | readonly string[]>; children: Array<Node | string> }
+type ActionShortcut = { key: string; modifiers: number; aria: string; label: string }
+const actionShortcut = (raw: unknown, windows: boolean): ActionShortcut | undefined => {
+  if (typeof raw !== 'string' || raw.length > 2048) return
+  let value: unknown
+  try { value = JSON.parse(raw) } catch { return }
+  const record = (entry: unknown): entry is Record<string, unknown> => entry !== null && typeof entry === 'object' && !Array.isArray(entry)
+  if (!record(value)) return
+  if (Object.hasOwn(value, 'macOS') || Object.hasOwn(value, 'Windows') || Object.hasOwn(value, 'windows')) {
+    if (Object.keys(value).some(key => !['macOS', 'Windows', 'windows'].includes(key))) return
+    value = windows ? value.Windows ?? value.windows : value.macOS
+  }
+  if (!record(value) || Object.keys(value).some(key => key !== 'key' && key !== 'modifiers') || typeof value.key !== 'string'
+    || !Array.isArray(value.modifiers) || value.modifiers.length < 1 || value.modifiers.length > 4) return
+  let modifiers = 0
+  for (const modifier of value.modifiers) {
+    const flag = modifier === 'cmd' || modifier === 'windows' ? 1 : modifier === 'ctrl' ? 2 : modifier === 'opt' || modifier === 'alt' ? 4 : modifier === 'shift' ? 8 : 0
+    if (!flag || modifiers & flag) return
+    modifiers |= flag
+  }
+  const keys: Record<string, string> = { return: 'enter', enter: 'enter', delete: 'backspace', backspace: 'backspace', deleteforward: 'delete', tab: 'tab', arrowup: 'arrowup', arrowdown: 'arrowdown', arrowleft: 'arrowleft', arrowright: 'arrowright', pageup: 'pageup', pagedown: 'pagedown', home: 'home', end: 'end', space: ' ', escape: 'escape' }
+  const rawKey = value.key.toLowerCase(), key = Object.hasOwn(keys, rawKey) ? keys[rawKey] : (rawKey.length === 1 && "abcdefghijklmnopqrstuvwxyz0123456789.,;=+-[]{}«»()/\\'`§^@$".includes(rawKey) ? rawKey : undefined)
+  if (key === undefined) return
+  const names: Record<string, string> = { enter: 'Enter', backspace: 'Backspace', delete: 'Delete', tab: 'Tab', arrowup: 'ArrowUp', arrowdown: 'ArrowDown', arrowleft: 'ArrowLeft', arrowright: 'ArrowRight', pageup: 'PageUp', pagedown: 'PageDown', home: 'Home', end: 'End', ' ': 'Space', escape: 'Escape', '+': 'Plus' }
+  const name = names[key] ?? key.toUpperCase(), aria = [...(modifiers & 1 ? ['Meta'] : []), ...(modifiers & 2 ? ['Control'] : []), ...(modifiers & 4 ? ['Alt'] : []), ...(modifiers & 8 ? ['Shift'] : []), name].join('+')
+  return { key, modifiers, aria, label: windows ? aria.replace('Meta', 'Win').replace('Control', 'Ctrl') : `${modifiers & 1 ? '⌘' : ''}${modifiers & 2 ? '⌃' : ''}${modifiers & 4 ? '⌥' : ''}${modifiers & 8 ? '⇧' : ''}${name}` }
+}
 const dateControlValue = (raw: unknown, type: unknown): { value: string; number: number } => {
   if (typeof raw !== 'string') return { value: '', number: NaN }
   const date = new Date(raw), wall = new Date(0)
@@ -15,7 +45,6 @@ const dateControlValue = (raw: unknown, type: unknown): { value: string; number:
   const time = `${pad(wall.getUTCHours())}:${pad(wall.getUTCMinutes())}${wall.getUTCSeconds() || wall.getUTCMilliseconds() ? `:${pad(wall.getUTCSeconds())}${wall.getUTCMilliseconds() ? `.${pad(wall.getUTCMilliseconds(), 3)}` : ''}` : ''}`
   return { value: type === 'date' ? day : `${day}T${time}`, number: wall.getTime() }
 }
-type Field = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement; row: HTMLElement; title: HTMLElement; label: HTMLElement; info: HTMLElement; error: HTMLElement; node: Node; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string }
 
 /** Inert native controls only: extension code and React never enter the launcher renderer. */
 export function createUserRaycastView(document: Document, bridge: LauncherPreloadBridge, onClose: () => void) {
@@ -54,14 +83,37 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   controls.className = 'flex flex-wrap gap-2'
   const rendered = document.createElement('div')
   rendered.className = 'min-h-0 overflow-auto'
+  const gridColorError = 'This Grid color cannot be displayed.'
+  const gridImageError = 'This Grid image cannot be displayed.'
+  const paintGridColor = (swatch: HTMLElement): void => {
+    swatch.style.backgroundColor = (document.documentElement.style.colorScheme === 'light' ? swatch.dataset.gridColorLight : swatch.dataset.gridColorDark) ?? ''
+  }
+  const paintGridImage = (image: HTMLImageElement): void => {
+    delete image.dataset.gridImageFallback
+    image.src = (document.documentElement.style.colorScheme === 'light' ? image.dataset.gridImageLight : image.dataset.gridImageDark) ?? ''
+  }
+  const themeObserver = new document.defaultView!.MutationObserver(() => {
+    if (disposed) return
+    for (const swatch of rendered.querySelectorAll<HTMLElement>('[data-grid-color-light]')) paintGridColor(swatch)
+    for (const image of rendered.querySelectorAll<HTMLImageElement>('[data-grid-image-light]')) paintGridImage(image)
+  })
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
   const feedback = document.createElement('p')
   feedback.className = 'm-0 text-sm text-muted-foreground'
   feedback.setAttribute('role', 'status')
   feedback.setAttribute('aria-live', 'polite')
+  const setFeedback = (text: string, role?: 'status' | 'alert'): void => {
+    const row = rendered.querySelector<HTMLElement>('[aria-selected="true"]'), bounds = row?.getBoundingClientRect(), viewport = rendered.getBoundingClientRect()
+    const visible = bounds !== undefined && bounds.top >= viewport.top && bounds.bottom <= viewport.bottom
+    feedback.textContent = text
+    if (role) feedback.setAttribute('role', role)
+    if (visible) row?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  }
   const close = document.createElement('button')
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
-  close.addEventListener('click', () => { void bridge.userRaycastClose().finally(onClose) })
-  element.append(close, title, subtitle, warning, sourceInputs, sourceSummary, summary, controls, feedback, rendered)
+  close.addEventListener('click', () => goBack())
+  const argumentInputs = createUserRaycastArguments(document, () => controls.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')?.click())
+  element.append(close, title, subtitle, warning, sourceInputs, sourceSummary, summary, argumentInputs.element, controls, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false
   let reviewed = false
@@ -69,6 +121,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let removing = false
   let active: { extensionId: string; sessionId: string; revision: number } | undefined
   let searchText = ''
+  let collectionPage = 0
+  let navigationEventId: string | undefined, navigationKey = 0, navigationDepth = 0, searchRequest = 0
+  let selectedItem: string | null = null, selectionSeed: string | undefined, reportedSelection: string | null | undefined
+  let selectionEventId: string | undefined, acknowledgedSearch = false
+  let selectionItems = new Set<string>(), collectionFailure: string | undefined
+  const screenPositions: Array<{ scroll: number; page: number; item: string | null; seed?: string; accessory?: { id: string; query: string; seeded: boolean } }> = []
+  let searchAccessory: Field | undefined
   let disposed = false
   let formMode = false
   let actionPending = false
@@ -77,23 +136,45 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const maxQueuedFields = 32
   let fieldQueue = Promise.resolve()
   const fieldFailures = new Map<string, Error>()
+  let fieldFeedback: Error | undefined
+  const clearFieldFailure = (key: string): void => {
+    const previous = fieldFailures.get(key); fieldFailures.delete(key)
+    if (!previous || previous !== fieldFeedback) return
+    fieldFeedback = [...fieldFailures.values()].at(-1)
+    if (feedback.textContent === previous.message.slice(0, 512)) setFeedback(fieldFeedback?.message.slice(0, 512) ?? '', fieldFeedback ? 'alert' : 'status')
+  }
   const fields = new Map<string, Field>()
   const forms = new Map<string, { element: HTMLFormElement; group: HTMLElement; actions: HTMLElement }>()
   const button = (text: string, action: string, run: () => Promise<unknown> | void, disabled = false): HTMLButtonElement => {
     const result = document.createElement('button')
     result.type = 'button'; result.textContent = text; result.dataset.userRaycastAction = action
-    result.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+    result.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
     result.disabled = disabled || busy
-    result.addEventListener('click', () => { if (busy || disposed) return; void execute(run) })
+    result.addEventListener('click', () => { if (busy || disposed || !result.isConnected) return; void execute(run) })
     return result
   }
+  const actionShortcuts = new WeakMap<HTMLButtonElement, ActionShortcut>()
+  const setActionPresentation = (control: HTMLButtonElement, props: Node['props']): void => {
+    if (props.style === 'destructive') {
+      control.style.color = 'var(--dsw-alias-state-error-primary)'
+      control.setAttribute('aria-description', 'Destructive Action')
+    }
+    const shortcut = actionShortcut(props.shortcut, /^Win/.test(document.defaultView!.navigator.platform))
+    if (!shortcut) return
+    actionShortcuts.set(control, shortcut); control.setAttribute('aria-keyshortcuts', shortcut.aria); control.setAttribute('aria-label', control.textContent ?? '')
+    const hint = document.createElement('kbd'); hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; hint.textContent = shortcut.label; control.append(hint)
+  }
   const execute = async (action: () => Promise<unknown> | void): Promise<void> => {
+    const argumentFocus = argumentInputs.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     busy = true; paint()
-    try { await action(); if (!disposed && (!state.enabled || state.mode !== 'menu-bar') && !(state.mode === 'no-view' && active)) feedback.textContent = '' }
-    catch (error) { if (!disposed) { feedback.textContent = error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed'; feedback.setAttribute('role', 'alert') } }
-    finally { busy = false; if (!disposed) paint() }
+    try { await action(); if (!disposed && (!state.enabled || state.mode !== 'menu-bar') && !(state.mode === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error]')) setFeedback('') }
+    catch (error) { if (!disposed) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed', 'alert') }
+    finally { busy = false; if (!disposed) { paint(); if (argumentFocus?.isConnected && document.activeElement === document.body) argumentFocus.focus() } }
   }
   const paint = (): void => {
+    argumentInputs.update(state.launch, busy || !state.installed || !state.enabled, state.launchError)
+    if (!state.enabled || !state.installed) argumentInputs.clearPasswords()
+    argumentInputs.element.setAttribute('aria-busy', String(busy))
     controls.replaceChildren()
     const candidate = state.candidate
     const source = state.sourceCandidate
@@ -125,18 +206,31 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (state.hasPrevious) controls.append(button('Restore Previous Version', 'recover', async () => { await bridge.userRaycastClose(); active = undefined; rendered.replaceChildren(); state = await bridge.userRaycastMutate('recover') }))
     if (!state.installed) return
     if (state.enabled) {
-      controls.append(button(state.mode === 'menu-bar' ? 'Activate Menu Bar' : state.mode === 'no-view' ? 'Run Command' : 'Open Command', 'open', async () => { active = undefined; searchText = ''; rendered.replaceChildren(); await bridge.userRaycastOpen(); if (state.mode === 'menu-bar') feedback.textContent = 'Menu Bar Active' }))
+      controls.append(button(state.mode === 'menu-bar' ? 'Activate Menu Bar' : state.mode === 'no-view' ? 'Run Command' : 'Open Command', 'open', async () => {
+        const request = argumentInputs.collect(state.digest)
+        if (!request) return
+        try { await bridge.userRaycastOpen(request) }
+        catch {
+          let changed = false
+          if (!disposed) {
+            try { const next = await bridge.userRaycastState(); if (!disposed) { state = next; changed = next.digest !== request.digest } }
+            catch { /* Keep existing drafts when state cannot be refreshed. */ }
+          }
+          throw new Error(changed ? 'The installed command changed. Review its inputs again.' : 'Could not open this command. Your inputs are still here.')
+        }
+        if (!disposed) { argumentInputs.clearPasswords(); if (state.mode === 'menu-bar') setFeedback('Menu Bar Active') }
+      }, state.launchError !== undefined))
       controls.append(button('Disable', 'disable', async () => { await bridge.userRaycastClose(); active = undefined; rendered.replaceChildren(); state = await bridge.userRaycastMutate('disable') }))
     } else controls.append(button('Enable', 'enable', async () => { state = await bridge.userRaycastMutate('enable') }))
     controls.append(button(removing ? 'Confirm Remove' : 'Remove Extension', 'remove', async () => {
-      if (!removing) { removing = true; feedback.textContent = 'Select Confirm Remove to remove this extension.'; return }
+      if (!removing) { removing = true; setFeedback('Select Confirm Remove to remove this extension.'); return }
       await bridge.userRaycastClose(); active = undefined; rendered.replaceChildren(); state = await bridge.userRaycastMutate('remove'); removing = false
     }))
   }
-  const collect = (node: Node | string, type: string, output: Node[]): void => {
-    if (typeof node === 'string') return
+  const collect = (node: Node | string, type: string, output: Node[], excludeType?: string): void => {
+    if (typeof node === 'string' || node.type === excludeType) return
     if (node.type === type) output.push(node)
-    for (const child of node.children) collect(child, type, output)
+    for (const child of node.children) collect(child, type, output, excludeType)
   }
   const selectValue = (field: Field, value: unknown): void => {
     const select = field.input as HTMLSelectElement
@@ -161,9 +255,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         const group = groups.get(key) ?? document.createElement('optgroup'); group.label = String(node.props.title ?? ''); group.dataset.groupKey = key
         reorder(group, children(node.children, key, group.label)); group.hidden = Array.from(group.children).every(option => (option as HTMLOptionElement).hidden); return [group]
       }
-      if (node.type !== 'raycast-form-dropdown-item') return children(node.children, key, sectionTitle)
+      if (node.type !== 'raycast-form-dropdown-item' && node.type !== 'raycast-dropdown-item') return children(node.children, key, sectionTitle)
       const id = String(node.props.value ?? '')
-      const option = options.get(id) ?? document.createElement('option'); option.value = id; option.textContent = String(node.props.title ?? id)
+      const option = options.get(id) ?? document.createElement('option'); option.value = id; option.textContent = String(node.props.title ?? id); delete option.dataset.missing
       let keywords: string[] = [sectionTitle]
       if (typeof node.props.keywords === 'string') { try { const parsed: unknown = JSON.parse(node.props.keywords); keywords = Array.isArray(parsed) ? parsed.filter((word): word is string => typeof word === 'string') : [] } catch { keywords = [] } }
       const matched = !filtering || !query || Boolean(fuzzysort.single(query, [option.textContent, ...(select.multiple ? [] : keywords)].join(' ')))
@@ -173,13 +267,24 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     })
     const desired = children(field.node.children)
     for (const id of Array.isArray(value) ? value : typeof value === 'string' ? [value] : []) if (!declared.has(id)) {
-      const option = options.get(id) ?? document.createElement('option'); option.value = id; option.textContent ||= id || 'No Options'
+      const option = options.get(id) ?? document.createElement('option'); option.value = id; option.textContent ||= id || 'No Options'; option.dataset.missing = 'true'
       option.hidden = Boolean(query) && filtering && !select.multiple; desired.push(option)
     }
     reorder(select, desired); selectValue(field, value)
     if (select.multiple) select.size = Math.min(6, Math.max(2, Array.from(select.options).filter(option => !option.hidden).length))
     if (field.results) { field.results.textContent = field.node.props.isLoading === true ? 'Loading Options…' : query && matches === 0 ? 'No Matching Options' : ''; field.results.hidden = !field.results.textContent }
     field.search?.setAttribute('aria-busy', String(field.node.props.isLoading === true))
+    field.accessory?.update()
+  }
+  const queryField = (field: Field): void => {
+    const search = field.search!, id = String(field.node.props.fieldEventId)
+    if (disposed || active?.sessionId !== field.sessionId || fields.get(id) !== field || search.disabled || (field.searchText ?? '') === search.value) return
+    field.searchText = search.value; syncChoices(field)
+    if (field.node.props.searchable === true && field.node.props.fieldKind === 'dropdown') {
+      clearTimeout(field.searchTimer); field.searchPending = true
+      if (field.node.props.throttle === true) field.searchTimer = setTimeout(() => flushSearch(field), 300)
+      else flushSearch(field)
+    }
   }
   const applyValue = (field: Field): void => {
     if (field.dirty !== undefined) return
@@ -207,6 +312,17 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       field.focused = requested; field.autoFocused = true; field.input.focus()
     }
   }
+  const readDateInput = (input: HTMLInputElement, type: unknown, projected?: unknown): string | null => {
+    if (!input.value) return null
+    if (typeof projected === 'string' && input.valueAsNumber === dateControlValue(projected, type).number) return projected
+    const wall = new Date(input.valueAsNumber), local = new Date(0)
+    local.setFullYear(wall.getUTCFullYear(), wall.getUTCMonth(), wall.getUTCDate())
+    local.setHours(wall.getUTCHours(), wall.getUTCMinutes(), wall.getUTCSeconds(), wall.getUTCMilliseconds())
+    if (!Number.isFinite(local.getTime())) throw new Error('Enter a valid date and time.')
+    const value = local.toISOString()
+    if (input.valueAsNumber !== dateControlValue(value, type).number) throw new Error('This local date or time does not exist in your time zone.')
+    return value
+  }
   const fieldValue = (field: Field): UserRaycastFieldValue => {
     if (field.node.props.fieldKind === 'tagpicker') {
       const selected = Array.from((field.input as HTMLSelectElement).selectedOptions).map(option => option.value)
@@ -214,19 +330,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       field.selection = [...previous.filter(value => selected.includes(value)), ...selected.filter(value => !previous.includes(value))]
       return [...field.selection]
     }
-    if (field.node.props.fieldKind === 'date') {
-      const input = field.input as HTMLInputElement
-      if (!input.value) return null
-      const projected = field.node.props.value
-      if (typeof projected === 'string' && input.valueAsNumber === dateControlValue(projected, field.node.props.dateType).number) return projected
-      const wall = new Date(input.valueAsNumber), local = new Date(0)
-      local.setFullYear(wall.getUTCFullYear(), wall.getUTCMonth(), wall.getUTCDate())
-      local.setHours(wall.getUTCHours(), wall.getUTCMinutes(), wall.getUTCSeconds(), wall.getUTCMilliseconds())
-      if (!Number.isFinite(local.getTime())) throw new Error('Enter a valid date and time.')
-      const value = local.toISOString()
-      if (input.valueAsNumber !== dateControlValue(value, field.node.props.dateType).number) throw new Error('This local date or time does not exist in your time zone.')
-      return value
-    }
+    if (field.node.props.fieldKind === 'date') return readDateInput(field.input as HTMLInputElement, field.node.props.dateType, field.node.props.value)
     return field.node.props.fieldKind === 'checkbox' ? (field.input as HTMLInputElement).checked : field.input.value
   }
   const dateError = (field: Field): string | undefined => {
@@ -260,25 +364,26 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     const value = kind === 'fieldSearchChanged' ? field.search?.value ?? '' : field.dateError ? field.node.props.value as UserRaycastFieldValue : fieldValue(field)
     queuedFields++
-    if (queuedFields === maxQueuedFields) { feedback.textContent = 'Waiting for field edits.'; feedback.setAttribute('role', 'status') }
+    if (queuedFields === maxQueuedFields) setFeedback('Waiting for field edits.', 'status')
     setFieldAvailability()
     const id = String(field.node.props.fieldEventId), sessionId = field.sessionId
     fieldQueue = fieldQueue.then(async () => {
       if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) throw new Error('Extension field is no longer open')
       await bridge.userRaycastEvent({ sessionId, revision: active.revision, eventId: id, requestId: `field-request-${++fieldSequence}`, kind, value })
-      fieldFailures.delete(`${id}:${kind}`)
+      clearFieldFailure(`${id}:${kind}`)
       if (kind === 'fieldChanged') {
         if (field.dirty === version) { delete field.dirty; applyValue(field) }
       }
     }).catch(error => {
       if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) return
-      const failure = error instanceof Error ? error : new Error('Field callback failed'); fieldFailures.set(`${id}:${kind}`, failure)
-      feedback.textContent = failure.message.slice(0, 512); feedback.setAttribute('role', 'alert')
+      const failure = error instanceof Error ? error : new Error('Field callback failed'); fieldFailures.set(`${id}:${kind}`, failure); fieldFeedback = failure
+      setFeedback(failure.message.slice(0, 512), 'alert')
     }).finally(() => {
       if (disposed || active?.sessionId !== sessionId) return
       queuedFields--; setFieldAvailability()
       for (const current of fields.values()) if (current.searchPending && !current.searchTimer) flushSearch(current)
-      if (queuedFields === 0 && feedback.textContent === 'Waiting for field edits.') feedback.textContent = 'Fields Updated'
+      seedSearchAccessory()
+      if (queuedFields === 0 && feedback.textContent === 'Waiting for field edits.') setFeedback('Fields Updated')
     })
     return true
   }
@@ -287,23 +392,58 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (field.searchPending && enqueueField(field, 'fieldSearchChanged')) delete field.searchPending
   }
   const retireField = (field: Field): void => {
-    clearTimeout(field.searchTimer)
+    clearTimeout(field.searchTimer); field.accessory?.dispose()
+    if (searchAccessory === field) searchAccessory = undefined
     const id = String(field.node.props.fieldEventId); fields.delete(id)
-    for (const key of fieldFailures.keys()) if (key.slice(0, key.lastIndexOf(':')) === id) fieldFailures.delete(key)
+    for (const key of fieldFailures.keys()) if (key.slice(0, key.lastIndexOf(':')) === id) clearFieldFailure(key)
   }
   const setFieldAvailability = (): void => {
+    const search = rendered.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')
+    if (search) search.disabled = actionPending || queuedFields >= maxQueuedFields
+    for (const page of rendered.querySelectorAll<HTMLButtonElement>('[aria-label="Result Pages"] button')) page.disabled = actionPending || queuedFields >= maxQueuedFields || page.dataset.boundary === 'true'
     for (const field of fields.values()) {
       field.input.disabled = actionPending || queuedFields >= maxQueuedFields
       if (field.search) field.search.disabled = field.input.disabled
-      field.row.toggleAttribute('data-disabled', field.input.disabled)
+      field.row.toggleAttribute('data-disabled', field.input.disabled); field.accessory?.update()
     }
+  }
+  const queueCollectionEvent = (input: Readonly<{ kind: 'searchChanged'; value: string }> | Readonly<{ kind: 'selectionChanged'; value: string | null }>): void => {
+    const { kind, value } = input
+    if (!active || disposed || queuedFields >= maxQueuedFields) return
+    const sessionId = active.sessionId, screen = navigationKey
+    queuedFields++; setFieldAvailability()
+    fieldQueue = fieldQueue.then(async () => {
+      if (disposed || active?.sessionId !== sessionId || navigationKey !== screen) return
+      const eventId = kind === 'searchChanged' ? 'search' : selectionEventId
+      if (!eventId || kind === 'selectionChanged' && value !== null && !selectionItems.has(value)) return
+      await bridge.userRaycastEvent({ ...input, sessionId, revision: active.revision, eventId, requestId: `collection-request-${++fieldSequence}` })
+      if (!disposed && active?.sessionId === sessionId && navigationKey === screen && collectionFailure && feedback.textContent === collectionFailure) {
+        setFeedback('', 'status'); collectionFailure = undefined
+      }
+    }).catch(error => {
+      if (disposed || active?.sessionId !== sessionId || navigationKey !== screen) return
+      if (kind === 'selectionChanged') reportedSelection = undefined
+      collectionFailure = String(error).slice(0, 512); setFeedback(collectionFailure, 'alert')
+    }).finally(() => { if (!disposed && active?.sessionId === sessionId) { queuedFields--; setFieldAvailability() } })
+  }
+  function seedSearchAccessory(): void {
+    const field = searchAccessory
+    if (!field || field.seeded || field.node.props.seedSelection !== true || !field.row.isConnected || !Array.from((field.input as HTMLSelectElement).options).some(option => option.selected && option.dataset.missing !== 'true')) return
+    field.seeded = true
+    if (!enqueueField(field, 'fieldChanged')) field.seeded = false
   }
   const setActionPending = (pending: boolean): void => {
     actionPending = pending
+    close.disabled = Boolean(navigationEventId && pending)
+    const search = rendered.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')
+    if (search) search.disabled = pending
+    for (const control of rendered.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]')) control.disabled = pending
     setFieldAvailability()
     for (const form of forms.values()) for (const control of Array.from(form.actions.querySelectorAll<HTMLButtonElement>('button'))) control.disabled = pending
+    if (!pending) seedSearchAccessory()
   }
-  const runAction = async (id: string, sessionId: string, submitForm?: string): Promise<void> => {
+  let closeDatePicker: (() => void) | undefined
+  const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {
     for (const field of fields.values()) flushSearch(field)
     let pending: Promise<void>
     do { pending = fieldQueue; await pending } while (pending !== fieldQueue)
@@ -313,9 +453,40 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (fieldFailures.size) throw fieldFailures.values().next().value
     if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')
+    if (isCurrent && !isCurrent()) throw new Error('Detail action is no longer visible')
     setActionPending(true)
-    try { await bridge.userRaycastEvent({ sessionId, revision: active.revision, eventId: id, kind: 'action' }) }
+    if (date && active.revision !== date.revision) { setActionPending(false); throw new Error('Date action changed. Open the picker again.') }
+    try { await bridge.userRaycastEvent(date ? { sessionId, revision: date.revision, eventId: id, kind: 'datePicked', value: date.value } : { sessionId, revision: active.revision, eventId: id, kind: 'action' }) }
     catch (error) { setActionPending(false); throw error }
+  }
+  const activateAction = (action: Node, control: HTMLButtonElement, sessionId: string, submitForm?: string, isVisible?: () => boolean): Promise<void> | void => {
+    if (disposed || actionPending || active?.sessionId !== sessionId || !control.isConnected || control.closest('[hidden], [inert], [aria-hidden="true"]') || isVisible && !isVisible()) return
+    const id = String(action.props.actionEventId)
+    if (action.props.pickDateType === undefined) return runAction(id, sessionId, submitForm, isVisible)
+    if (actionPending || active?.sessionId !== sessionId || !control.isConnected || control.closest('[hidden], [inert], [aria-hidden="true"]') || isVisible && !isVisible()) return
+    closeDatePicker?.()
+    const revision = active.revision, type = action.props.pickDateType, group = document.createElement('div'), label = document.createElement('label'), input = document.createElement('input'), error = document.createElement('p'), actions = document.createElement('div')
+    group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Pick a Date'); group.className = 'flex min-w-0 flex-col gap-2 rounded-md border border-border bg-surface p-3'; group.dataset.dateActionPicker = 'true'
+    label.textContent = type === 'date' ? 'Date' : 'Date and Time'; label.className = 'flex min-w-0 flex-col gap-1 text-sm text-foreground'
+    input.type = type === 'date' ? 'date' : 'datetime-local'; input.step = 'any'; input.required = true; input.className = 'min-w-0 rounded-md border border-border bg-surface px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-ring'; input.setAttribute('aria-label', label.textContent)
+    for (const key of ['min', 'max'] as const) if (typeof action.props[key] === 'string') input[key] = dateControlValue(action.props[key], type).value
+    error.className = 'm-0 text-sm'; error.style.color = 'var(--dsw-alias-state-error-primary)'; error.hidden = true; error.setAttribute('role', 'alert')
+    actions.className = 'flex flex-wrap gap-2'; label.append(input); group.append(label, error, actions)
+    const current = () => !disposed && active?.sessionId === sessionId && active.revision === revision && control.isConnected && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!isVisible || isVisible())
+    const dismiss = () => { group.remove(); if (closeDatePicker === dismiss) closeDatePicker = undefined; if (current()) control.focus() }; closeDatePicker = dismiss
+    const read = (): string => {
+      if (!input.value || input.validity.badInput) throw new Error('Choose a valid date and time.')
+      const value = readDateInput(input, type)!
+      const key = (raw: string) => type === 'date' ? dateControlValue(raw, type).number : Date.parse(raw)
+      if (typeof action.props.min === 'string' && key(value) < key(action.props.min) || typeof action.props.max === 'string' && key(value) > key(action.props.max)) throw new Error('The date is outside the allowed range.')
+      return value
+    }
+    const send = (value: string | null) => { if (!current()) { dismiss(); throw new Error('Date action changed. Open the picker again.') } dismiss(); return runAction(id, sessionId, undefined, () => control.isConnected && (!isVisible || isVisible()), { revision, value }) }
+    const apply = button('Apply Date', id, () => send(read()), true), clear = button('Clear Date', id, () => send(null)), cancel = button('Cancel', 'date-cancel', dismiss)
+    input.addEventListener('input', () => { try { read(); error.textContent = ''; apply.disabled = false } catch (failure) { error.textContent = input.value ? failure instanceof Error ? failure.message : 'Choose a valid date and time.' : ''; apply.disabled = true }; error.hidden = !error.textContent; input.setAttribute('aria-invalid', String(!error.hidden)) })
+    group.addEventListener('keydown', event => { if (event.isComposing) return; if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dismiss() } else if (event.key === 'Enter' && event.target === input) { event.preventDefault(); event.stopPropagation(); apply.click() } })
+    clear.disabled = cancel.disabled = false
+    actions.append(apply, clear, cancel); rendered.append(group); input.focus()
   }
   const reorder = (parent: HTMLElement, desired: HTMLElement[]): void => {
     // Remove retired siblings first so a text-only patch never moves a focused control.
@@ -366,52 +537,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         liveFields.add(id)
         let field = fields.get(id)
         if (field && field.node.props.fieldKind !== node.props.fieldKind) { field.row.remove(); retireField(field); field = undefined }
-        if (!field) {
-          const row = document.createElement('div'), title = document.createElement('span'), label = document.createElement('label'), info = document.createElement('p'), error = document.createElement('p')
-          const input = node.props.fieldKind === 'textarea' ? document.createElement('textarea') : node.props.fieldKind === 'dropdown' || node.props.fieldKind === 'tagpicker' ? document.createElement('select') : document.createElement('input')
-          row.className = 'flex min-w-0 flex-col gap-1'; row.dataset.slot = 'field'
-          title.className = 'min-w-0 break-words text-sm font-medium'; label.className = node.props.fieldKind === 'checkbox' ? 'min-w-0 break-words text-sm' : 'min-w-0 break-words text-sm font-medium'
-          input.id = `user-${sessionId}-${id}`; label.htmlFor = input.id
-          if (input.tagName === 'INPUT') (input as HTMLInputElement).type = node.props.fieldKind === 'checkbox' ? 'checkbox' : node.props.fieldKind === 'password' ? 'password' : 'text'
-          input.className = node.props.fieldKind === 'checkbox' ? 'm-0 box-border size-4 shrink-0 p-0 accent-primary focus-visible:outline-2 focus-visible:outline-ring' : 'box-border w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 font-[family-name:inherit] text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
-          if (input.tagName === 'SELECT') (input as HTMLSelectElement).multiple = node.props.fieldKind === 'tagpicker'
-          else (input as HTMLInputElement | HTMLTextAreaElement).maxLength = 16384
-          info.className = 'm-0 min-w-0 break-words text-xs text-muted-foreground'; error.className = 'm-0 min-w-0 break-words text-sm text-destructive'
-          info.id = `${input.id}-info`; error.id = `${input.id}-error`; error.setAttribute('role', 'alert')
-          if (node.props.fieldKind === 'checkbox') {
-            const line = document.createElement('div'); line.className = 'flex min-w-0 items-center gap-2'
-            line.append(input, label); row.append(title, line, info, error)
-          } else row.append(title, label, input, info, error)
-          field = { input, row, title, label, info, error, node, sessionId, version: 0, focused: 0, autoFocused: false }; fields.set(id, field)
-          const owned = field
-          input.addEventListener(input.tagName === 'SELECT' || node.props.fieldKind === 'checkbox' ? 'change' : 'input', () => enqueueField(owned, 'fieldChanged'))
-          row.addEventListener('focusin', event => { if (!row.contains(event.relatedTarget as globalThis.Node | null)) enqueueField(owned, 'fieldFocused') })
-          row.addEventListener('focusout', event => { if (!row.contains(event.relatedTarget as globalThis.Node | null)) enqueueField(owned, 'fieldBlurred') })
-          if (input.tagName === 'SELECT') {
-            const search = document.createElement('input'), results = document.createElement('p')
-            search.type = 'search'; search.maxLength = 16384; search.className = input.className
-            results.id = `${input.id}-results`; results.className = 'm-0 min-w-0 break-words text-xs text-muted-foreground'; results.setAttribute('role', 'status'); results.setAttribute('aria-live', 'polite')
-            search.setAttribute('aria-describedby', results.id); row.insertBefore(search, input); row.insertBefore(results, info)
-            owned.search = search; owned.results = results
-            const changed = (): void => {
-              if (disposed || active?.sessionId !== owned.sessionId || fields.get(id) !== owned || search.disabled || (owned.searchText ?? '') === search.value) return
-              owned.searchText = search.value; syncChoices(owned)
-              if (owned.node.props.searchable === true && owned.node.props.fieldKind === 'dropdown') {
-                clearTimeout(owned.searchTimer); owned.searchPending = true
-                if (owned.node.props.throttle === true) owned.searchTimer = setTimeout(() => flushSearch(owned), 300)
-                else flushSearch(owned)
-              }
-            }
-            search.addEventListener('input', event => { if (!event.isComposing) changed() })
-            search.addEventListener('compositionend', changed)
-            search.addEventListener('keydown', event => {
-              if (event.isComposing) return
-              if (event.key === 'Enter' && !event.metaKey && !event.ctrlKey) event.preventDefault()
-              if (event.key === 'Escape' && search.value) { event.preventDefault(); event.stopPropagation(); search.value = ''; changed() }
-              if (event.key === 'ArrowDown') { event.preventDefault(); input.focus() }
-            })
-          }
-        }
+        if (!field) { field = createUserRaycastField(document, node, sessionId, enqueueField, queryField); fields.set(id, field) }
         if (node.props.fieldKind === 'date') {
           const reset = Number(node.props.resetRequest ?? 0)
           if (reset > (field.resetRequest ?? 0) && field.dateError) { delete field.dirty; delete field.dateModeError }
@@ -450,14 +576,93 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       current.actions.replaceChildren()
       for (const action of actions.slice(0, 16)) if (typeof action.props.actionEventId === 'string') {
         const id = action.props.actionEventId
-        const control = button(String(action.props.title ?? 'Run Action'), id, () => runAction(id, sessionId, action.props.submitForm === true ? formId : undefined))
-        control.disabled = actionPending; current.actions.append(control)
+        const control = button(String(action.props.title ?? 'Run Action'), id, () => activateAction(action, control, sessionId, action.props.submitForm === true ? formId : undefined))
+        setActionPresentation(control, action.props); control.disabled = actionPending; current.actions.append(control)
       }
     }
     for (const [id, field] of fields) if (!liveFields.has(id)) retireField(field)
     for (const [id] of forms) if (!liveForms.has(id)) forms.delete(id)
     reorder(rendered, [...liveForms].map(id => forms.get(id)!.element))
     applyFocusRequests()
+  }
+  const captureDetailFocus = () => {
+    const control = document.activeElement as HTMLButtonElement | null
+    if (!active || !control?.matches('button[data-user-raycast-action]') || control.disabled || !rendered.contains(control) || !control.closest('[aria-label="Extension Detail"]')) return
+    const selected = Boolean(control.closest('[aria-label="Selected Item Detail"]'))
+    const item = selected ? rendered.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId : undefined
+    if (selected && item === undefined) return
+    return { control, sessionId: active.sessionId, extensionId: active.extensionId, screen: navigationKey, selected, item, action: control.dataset.userRaycastAction }
+  }
+  const restoreDetailFocus = (focus: ReturnType<typeof captureDetailFocus>): void => {
+    if (!focus || disposed || focus.control.isConnected || document.activeElement !== document.body || active?.sessionId !== focus.sessionId || active.extensionId !== focus.extensionId || navigationKey !== focus.screen) return
+    const region = rendered.querySelector<HTMLElement>('[aria-label="Extension Detail"]')
+    if (!region || Boolean(region.closest('[aria-label="Selected Item Detail"]')) !== focus.selected || region.closest('[hidden]')) return
+    if (focus.selected && rendered.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId !== focus.item) return
+    const control = [...region.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]')].find(button => button.dataset.userRaycastAction === focus.action)
+    if (control?.isConnected && !control.disabled && !control.closest('[hidden]')) control.focus()
+  }
+  const renderDetail = (node: Node, sessionId: string, selected = false): HTMLElement => {
+    const region = document.createElement('section'), format = document.createElement('span'), loading = document.createElement('p')
+    let text: HTMLElement
+    try { text = renderUserRaycastDetailMarkdown(document, String(node.props.markdown ?? '')) }
+    catch {
+      text = document.createElement('p'); text.className = 'm-0 min-w-0 break-words text-sm'; text.setAttribute('role', 'alert')
+      text.textContent = 'This Markdown could not be displayed.'
+    }
+    region.setAttribute('aria-label', 'Extension Detail'); region.setAttribute('aria-busy', String(node.props.isLoading === true))
+    region.className = 'flex min-w-0 flex-col gap-3 rounded-md border border-border p-3'
+    format.dataset.slot = 'detail-format'; format.className = 'text-xs font-medium text-muted-foreground'; format.textContent = 'Markdown (Text Only)'
+    text.dataset.slot = 'detail-text'
+    loading.className = 'm-0 text-sm text-muted-foreground'; loading.setAttribute('role', 'status'); loading.textContent = 'Loading…'; loading.hidden = node.props.isLoading !== true
+    const content = document.createElement('div'), body = document.createElement('div')
+    content.className = selected ? 'flex min-w-0 flex-col gap-4' : 'flex min-w-0 flex-col gap-4 sm:flex-row'; body.className = 'flex min-w-0 flex-1 flex-col gap-2'
+    body.append(format, text, loading); content.append(body); region.append(content)
+    const metadata = node.children.find((child): child is Node => typeof child !== 'string' && child.type === 'raycast-detail-metadata')
+    if (metadata) {
+      const panel = document.createElement('div'); panel.setAttribute('aria-label', 'Detail Metadata'); panel.dataset.slot = 'detail-metadata'
+      panel.className = selected ? 'flex min-w-0 flex-col gap-3 border-t border-border pt-3' : 'flex min-w-0 flex-1 flex-col gap-3 border-t border-border pt-3 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0'
+      for (const child of metadata.children) {
+        if (typeof child === 'string') continue
+        if (child.type === 'raycast-detail-separator') {
+          const rule = document.createElement('hr'); rule.className = 'm-0 border-0 border-t border-border'; panel.append(rule); continue
+        }
+        if (child.type !== 'raycast-detail-label' && child.type !== 'raycast-detail-tag-list' && child.type !== 'raycast-detail-link') continue
+        const row = document.createElement('dl'), label = document.createElement('dt'), value = document.createElement('dd')
+        row.className = 'm-0 flex min-w-0 flex-col gap-1'; label.className = 'min-w-0 break-words text-xs text-muted-foreground'; label.textContent = String(child.props.title ?? '')
+        value.className = 'm-0 min-w-0 break-words text-sm'
+        if (child.type === 'raycast-detail-label') value.textContent = String(child.props.text ?? '')
+        else if (child.type === 'raycast-detail-link' && typeof child.props.actionEventId === 'string') {
+          const id = child.props.actionEventId, screen = navigationKey
+          const control = button(String(child.props.text ?? ''), id, () => runAction(id, sessionId, undefined, () => control.isConnected && navigationKey === screen))
+          control.className = 'min-w-0 break-words rounded-sm text-left text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+          control.disabled = actionPending; value.append(control)
+        }
+        else {
+          value.className = 'm-0 flex min-w-0 flex-wrap gap-1'; value.setAttribute('role', 'list'); value.setAttribute('aria-label', String(child.props.title ?? 'Tags'))
+          for (const tag of child.children) if (typeof tag !== 'string' && tag.type === 'raycast-detail-tag') {
+            const label = document.createElement('span'); label.setAttribute('role', 'listitem')
+            if (typeof tag.props.actionEventId === 'string' && tag.props.actionEventId) {
+              const id = tag.props.actionEventId, screen = navigationKey
+              const control = button(String(tag.props.text ?? ''), id, () => runAction(id, sessionId, undefined, () => control.isConnected && navigationKey === screen))
+              control.className = 'min-w-0 break-words rounded-md border border-border bg-surface px-2 py-1 text-xs text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+              control.disabled = actionPending; label.append(control)
+            } else { label.className = 'min-w-0 break-words rounded-md border border-border px-2 py-1 text-xs'; label.textContent = String(tag.props.text ?? '') }
+            value.append(label)
+          }
+        }
+        row.append(label, value); panel.append(row)
+      }
+      content.append(panel)
+    }
+    const actions: Node[] = []; collect(node, 'raycast-action', actions)
+    const panel = document.createElement('div'); panel.className = 'flex flex-wrap gap-2 border-t border-border pt-3'
+    for (const action of actions.slice(0, 16)) if (typeof action.props.actionEventId === 'string') {
+      const id = action.props.actionEventId, screen = navigationKey
+      const control = button(String(action.props.title ?? 'Run Action'), id, () => activateAction(action, control, sessionId, undefined, () => control.isConnected && navigationKey === screen))
+      setActionPresentation(control, action.props); control.disabled = actionPending; panel.append(control)
+    }
+    if (panel.childElementCount) region.append(panel)
+    return region
   }
   const update = (message: UserRaycastMessage): void => {
     if (disposed) return
@@ -477,74 +682,375 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       const select = button('Select Sign-In Link', 'select-sign-in-link', () => { field.focus(); field.select() })
       select.disabled = false
       rendered.replaceChildren(label, hint, select)
-      feedback.textContent = 'Waiting for Linear sign-in.'
+      setFeedback('Waiting for Linear sign-in.')
       return
     }
     if (message.type !== 'ready' && active && message.sessionId !== active.sessionId) return
-    if (message.type === 'error') { setActionPending(false); active = undefined; feedback.textContent = message.message ?? 'Extension failed'; feedback.setAttribute('role', 'alert'); return }
-    if (message.type === 'outcome') { setActionPending(false); applyFocusRequests(); feedback.textContent = message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed'; feedback.setAttribute('role', message.succeeded ? 'status' : 'alert'); return }
-    if (message.type === 'toast') { feedback.textContent = message.title ?? ''; return }
+    if (message.type === 'error') { closeDatePicker?.(); setActionPending(false); active = undefined; setFeedback(message.message ?? 'Extension failed', 'alert'); return }
+    if (message.type === 'outcome') { setActionPending(false); applyFocusRequests(); setFeedback(message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', message.succeeded ? 'status' : 'alert'); return }
+    if (message.type === 'toast') { setFeedback(message.title ?? ''); return }
     if (!message.root || typeof message.root !== 'object') return
+    const detailFocus = captureDetailFocus()
     if (message.type === 'ready') {
-      if (active?.sessionId !== message.sessionId) { for (const field of fields.values()) retireField(field); forms.clear(); formMode = false; actionPending = false; queuedFields = 0; fieldQueue = Promise.resolve(); rendered.replaceChildren() }
+      if (active?.sessionId !== message.sessionId) { for (const field of fields.values()) retireField(field); forms.clear(); formMode = false; actionPending = false; queuedFields = 0; fieldQueue = Promise.resolve(); navigationKey = navigationDepth = searchRequest = 0; navigationEventId = selectionEventId = undefined; reportedSelection = selectionSeed = collectionFailure = undefined; selectedItem = null; screenPositions.length = 0; searchText = ''; collectionPage = 0; rendered.replaceChildren() }
       active = { extensionId: message.extensionId, sessionId: message.sessionId, revision: message.revision }
     }
     else if (!active || active.extensionId !== message.extensionId || active.sessionId !== message.sessionId || message.revision <= active.revision) return
     else active.revision = message.revision
-    if (state.mode === 'menu-bar') { rendered.replaceChildren(); feedback.textContent = 'Menu Bar Active'; return }
-    if (state.mode === 'no-view') { rendered.replaceChildren(); feedback.textContent = 'Running Command'; return }
+    closeDatePicker?.()
+    if (state.mode === 'menu-bar') { rendered.replaceChildren(); setFeedback('Menu Bar Active'); return }
+    if (state.mode === 'no-view') { rendered.replaceChildren(); setFeedback('Running Command'); return }
     const root = message.root as Node
+    if (feedback.textContent === gridColorError && rendered.querySelector('[data-grid-color-error]')) setFeedback('', 'status')
+    const nextKey = Number(root.props.navigationKey ?? 0), nextDepth = Number(root.props.navigationDepth ?? 0), nextRequest = Number(root.props.searchRequest ?? 0)
+    const changedScreen = nextKey !== navigationKey, clearedSearch = nextRequest !== searchRequest
+    const previousSelection = selectedItem, restoringScreen = changedScreen && nextDepth < navigationDepth && screenPositions[nextDepth] !== undefined
+    let scroll = rendered.scrollTop
+    if (changedScreen) {
+      screenPositions[navigationDepth] = { scroll, page: collectionPage, item: selectedItem, ...(selectionSeed === undefined ? {} : { seed: selectionSeed }), ...(searchAccessory ? { accessory: { id: String(searchAccessory.node.props.fieldEventId), query: searchAccessory.search?.value ?? '', seeded: searchAccessory.seeded === true } } : {}) }
+      if (nextDepth >= navigationDepth) screenPositions.length = nextDepth
+      scroll = screenPositions[nextDepth]?.scroll ?? 0; collectionPage = screenPositions[nextDepth]?.page ?? 0
+      selectedItem = screenPositions[nextDepth]?.item ?? null; selectionSeed = screenPositions[nextDepth]?.seed; reportedSelection = undefined; screenPositions.length = nextDepth + 1
+    }
+    if ((message.type === 'ready' || changedScreen || clearedSearch) && typeof root.props.searchText === 'string') searchText = root.props.searchText
+    if (clearedSearch && root.props.searchScrollToTop !== false) scroll = 0
+    navigationKey = nextKey; navigationDepth = nextDepth; searchRequest = nextRequest
+    navigationEventId = typeof root.props.navigationEventId === 'string' ? root.props.navigationEventId : undefined
+    selectionEventId = typeof root.props.selectionEventId === 'string' ? root.props.selectionEventId : undefined
+    acknowledgedSearch = typeof root.props.collectionItemLimit === 'number' || selectionEventId !== undefined
+    close.textContent = navigationEventId ? 'Back' : 'Back to Search'; close.disabled = navigationEventId ? actionPending : false
+    if (navigationEventId) close.dataset.userRaycastAction = 'back'; else delete close.dataset.userRaycastAction
     const projectedForms: Node[] = []; collect(root, 'raycast-form', projectedForms)
-    if (projectedForms.length) { renderForms(projectedForms); return }
+    if (projectedForms.length) { if (searchAccessory) { retireField(searchAccessory); searchAccessory = undefined }; renderForms(projectedForms); rendered.scrollTop = scroll; return }
     if (formMode) { for (const field of fields.values()) retireField(field); forms.clear(); formMode = false }
-    const items: Node[] = []
-    collect(root, 'raycast-list-item', items)
-    const searchFocused = document.activeElement === rendered.querySelector('input[aria-label="Search Extension"]')
-    rendered.replaceChildren()
+    const collections: Node[] = []; collect(root, 'raycast-list', collections); collect(root, 'raycast-grid', collections)
+    const collection = collections[0], groups: Array<{ section?: Node; items: Node[] }> = []
+    const dropdown = collection?.children.find((child): child is Node => typeof child !== 'string' && child.type === 'raycast-dropdown')
+    const accessoryFocus = !changedScreen && searchAccessory?.row.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
+    if (searchAccessory && (changedScreen || searchAccessory.node.props.fieldEventId !== dropdown?.props.fieldEventId)) { retireField(searchAccessory); searchAccessory = undefined }
+    if (dropdown && typeof dropdown.props.fieldEventId === 'string') {
+      if (!searchAccessory) {
+        const field = createUserRaycastField(document, dropdown, active.sessionId, enqueueField, queryField)
+        fields.set(dropdown.props.fieldEventId, field); searchAccessory = field
+        field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(field, 'fieldChanged'))
+        const stored = restoringScreen ? screenPositions[nextDepth]?.accessory : undefined
+        if (stored?.id === dropdown.props.fieldEventId) { field.searchText = field.search!.value = stored.query; field.seeded = stored.seeded }
+      }
+      searchAccessory.node = dropdown; searchAccessory.input.disabled = actionPending || queuedFields >= maxQueuedFields; searchAccessory.search!.disabled = searchAccessory.input.disabled
+      syncChoices(searchAccessory)
+    }
+    if (!collection) {
+      const details: Node[] = []; collect(root, 'raycast-detail', details)
+      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
+    }
+    const isGrid = collection?.type === 'raycast-grid'
+    const gridLayout = (section?: Node) => {
+      const rawColumns = section?.props.columns ?? collection?.props.columns, rawRatio = section?.props.aspectRatio ?? collection?.props.aspectRatio
+      const inset = section?.props.inset ?? collection?.props.inset
+      return {
+        columns: Number.isSafeInteger(rawColumns) ? Math.max(1, Math.min(8, Number(rawColumns))) : collection?.props.itemSize === 'small' ? 8 : collection?.props.itemSize === 'large' ? 3 : 5,
+        aspectRatio: ['1', '3/2', '2/3', '4/3', '3/4', '16/9', '9/16'].includes(String(rawRatio)) ? String(rawRatio) : '1',
+        padding: inset === 'sm' ? '5%' : inset === 'md' ? '10%' : inset === 'lg' ? '15%' : '0%',
+        fit: (section?.props.fit ?? collection?.props.fit) === 'fill' ? 'cover' : 'contain',
+      }
+    }
+    const rows = (node: Node, section?: Node): void => {
+      if (node.type === 'raycast-list-item' || node.type === 'raycast-grid-item') {
+        if (!groups.length || groups.at(-1)!.section !== section) groups.push({ ...(section ? { section } : {}), items: [] })
+        groups.at(-1)!.items.push(node)
+      } else if (!node.type.startsWith('raycast-action')) for (const child of node.children) if (typeof child !== 'string') rows(child, node.type === 'raycast-section' ? node : section)
+    }
+    rows(root)
+    const itemIds = new Map(groups.flatMap(group => group.items).map((item, index) => [item, typeof item.props.id === 'string' ? item.props.id : `legacy-item-${index}`]))
+    const previousItems = selectionItems
+    selectionItems = new Set(itemIds.values())
+    const seed = typeof collection?.props.selectedItemId === 'string' ? collection.props.selectedItemId : undefined
+    if (seed !== selectionSeed || !changedScreen && seed && !previousItems.has(seed) && selectionItems.has(seed)) { selectionSeed = seed; if (seed && selectionItems.has(seed)) selectedItem = seed }
+    if (clearedSearch) collectionPage = 0
+    const oldSearch = rendered.querySelector<HTMLInputElement>('input[aria-label="Search Extension"]')
+    const searchFocused = document.activeElement === oldSearch
+    const rowFocused = !changedScreen && Boolean(document.activeElement?.closest('[data-item-id]'))
+    const selection = !changedScreen && !clearedSearch && oldSearch ? [oldSearch.selectionStart, oldSearch.selectionEnd] : undefined
+    // Detaching an active filter cancels composition and can re-enter painting through blur.
+    for (const child of Array.from(rendered.children)) if (child !== searchAccessory?.row) child.remove()
+    const results = document.createElement('div'), loading = document.createElement('p')
+    results.setAttribute('aria-label', 'Extension Results')
+    results.className = 'min-w-0 flex-1'
+    const detailPane = collection?.type === 'raycast-list' && collection.props.isShowingDetail === true ? document.createElement('aside') : undefined
+    if (detailPane) { detailPane.setAttribute('aria-label', 'Selected Item Detail'); detailPane.className = 'min-w-0 flex-1' }
+    const selectedRow = (): HTMLElement | undefined => [...results.querySelectorAll<HTMLElement>('[data-item-id]')].find(row => row.dataset.itemId === selectedItem)
+    const focusSelection = (): void => { (selectedRow() ?? rendered.querySelector<HTMLInputElement>('[aria-label="Search Extension"]'))?.focus() }
+    const scrollSelection = (): void => { selectedRow()?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }) }
+    loading.dataset.slot = 'collection-loading'; loading.setAttribute('role', 'status'); loading.className = 'm-0 text-sm text-muted-foreground'
+    loading.textContent = 'Loading…'; loading.hidden = collection?.props.isLoading !== true
+    let matchedItems: Node[] = [], keyboardRows: Node[][] = []
+    const selectItem = (id: string | null): void => {
+      if (disposed || actionPending || queuedFields >= maxQueuedFields || !results.isConnected) return
+      const previous = selectedItem; selectedItem = id
+      const index = matchedItems.findIndex(item => itemIds.get(item) === id)
+      if (index >= 0) collectionPage = Math.floor(index / 64)
+      paintResults(previous)
+    }
+    const collectionKeys = (event: KeyboardEvent): void => {
+      if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || actionPending || queuedFields >= maxQueuedFields) return
+      const index = matchedItems.findIndex(item => itemIds.get(item) === selectedItem)
+      let next: number
+      if (isGrid && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+        const item = matchedItems[index], rowIndex = keyboardRows.findIndex(row => item !== undefined && row.includes(item))
+        if (rowIndex < 0) return
+        const row = keyboardRows[rowIndex]!, neighbor = keyboardRows[rowIndex + (event.key === 'ArrowDown' ? 1 : -1)]
+        next = neighbor ? matchedItems.indexOf(neighbor[Math.min(row.indexOf(item!), neighbor.length - 1)]!) : index
+      } else if (isGrid && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        if ((event.target as HTMLElement).closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return
+        next = Math.max(0, Math.min(matchedItems.length - 1, index + (event.key === 'ArrowLeft' ? -1 : 1)))
+      } else if (event.key === 'ArrowDown') next = Math.min(matchedItems.length - 1, index + 1)
+      else if (event.key === 'ArrowUp') next = Math.max(0, index - 1)
+      else if ((event.key === 'Home' || event.key === 'End') && !searchText) next = event.key === 'Home' ? 0 : matchedItems.length - 1
+      else if (event.key === 'Enter' && !event.repeat) {
+        const action = selectedRow()?.querySelector<HTMLButtonElement>('button')
+        if (action) { event.preventDefault(); action.click() }
+        return
+      } else return
+      event.preventDefault(); if (matchedItems[next]) selectItem(itemIds.get(matchedItems[next]!)!)
+    }
+    results.addEventListener('keydown', collectionKeys)
+    const paintResults = (previous = selectedItem, detailFocus = captureDetailFocus()): void => {
+      // New selected children declare the rule; an older/custom projection must not gain a second filter.
+      const query = collection?.props.filtering === true ? searchText.trim() : ''
+      const matches = groups.map(group => ({ ...group, items: group.items.flatMap(item => {
+        if (!query) return [{ item, score: 0 }]
+        let keywords: unknown
+        try { keywords = JSON.parse(String(item.props.keywords ?? '[]')) } catch { keywords = [] }
+        const text = [item.props.title, item.props.subtitle, ...(Array.isArray(keywords) ? keywords.filter(word => typeof word === 'string').slice(0, 128) : [])].join(' ')
+        const match = fuzzysort.single(query, text)
+        return match ? [{ item, score: match.score }] : []
+      }) })).filter(group => group.items.length > 0)
+      if (query) {
+        for (const group of matches) group.items.sort((a, b) => b.score - a.score)
+        if (collection?.props.keepSectionOrder !== true) matches.sort((a, b) => b.items[0]!.score - a.items[0]!.score)
+      }
+      matchedItems = matches.flatMap(group => group.items.map(match => match.item))
+      const total = matchedItems.length, pages = Math.max(1, Math.ceil(total / 64))
+      keyboardRows = []
+      if (isGrid) for (let page = 0; page < pages; page++) {
+        let offset = 0
+        for (const group of matches) {
+          const items = group.items.filter((_, index) => offset + index >= page * 64 && offset + index < (page + 1) * 64).map(match => match.item)
+          offset += group.items.length
+          const { columns } = gridLayout(group.section)
+          for (let index = 0; index < items.length; index += columns) keyboardRows.push(items.slice(index, index + columns))
+        }
+      }
+      if (!matchedItems.some(item => itemIds.get(item) === selectedItem)) selectedItem = matchedItems[0] ? itemIds.get(matchedItems[0])! : null
+      const selectedIndex = matchedItems.findIndex(item => itemIds.get(item) === selectedItem)
+      if (selectedIndex >= 0) collectionPage = Math.floor(selectedIndex / 64)
+      collectionPage = Math.min(collectionPage, pages - 1)
+      const focused = Boolean(document.activeElement?.closest('[data-item-id]'))
+      let index = 0
+      results.replaceChildren()
+      for (const group of matches) {
+        const selected = group.items.filter(() => { const position = index++; return position >= collectionPage * 64 && position < (collectionPage + 1) * 64 })
+        if (!selected.length) continue
+        if (group.section && group.section.props.title) {
+          const heading = document.createElement('h3'); heading.dataset.slot = 'collection-section'
+          heading.className = 'mb-1 mt-3 text-sm font-medium text-muted-foreground'; heading.textContent = String(group.section.props.title); results.append(heading)
+        }
+        const list = document.createElement('ul'); list.className = isGrid ? 'm-0 grid list-none gap-2 p-0' : 'm-0 flex list-none flex-col gap-1 p-0'
+        const layout = gridLayout(group.section)
+        if (isGrid) list.style.gridTemplateColumns = `repeat(${layout.columns}, minmax(0, 1fr))`
+        list.setAttribute('role', 'grid'); list.setAttribute('aria-label', String(group.section?.props.title ?? 'Extension Results'))
+        for (const { item } of selected) {
+          const row = document.createElement('li'), id = itemIds.get(item)!
+          const recipe = isGrid ? 'flex min-w-0 flex-col items-stretch justify-center gap-2 rounded-md border border-border p-0 text-center' : 'flex flex-wrap items-center justify-between gap-2 rounded-md border border-border p-2'
+          row.className = `${recipe} ${id === selectedItem ? 'bg-accent text-accent-foreground' : ''}`
+          if (isGrid) { row.style.aspectRatio = layout.aspectRatio; row.style.padding = layout.padding }
+          row.dataset.itemId = id; row.setAttribute('role', 'row'); row.setAttribute('aria-selected', String(id === selectedItem)); row.tabIndex = id === selectedItem ? 0 : -1
+          row.addEventListener('click', event => { if (!(event.target as HTMLElement).closest('button')) selectItem(id) })
+          if (isGrid && ['contentColorLight', 'contentColorDark'].some(key => Object.hasOwn(item.props, key))) {
+            const content = document.createElement('div'), swatch = document.createElement('div')
+            content.dataset.slot = 'grid-content'; content.setAttribute('role', 'gridcell'); content.className = 'box-border w-full shrink-0'
+            content.style.aspectRatio = layout.aspectRatio; content.style.padding = layout.padding
+            swatch.setAttribute('role', 'img'); swatch.style.width = swatch.style.height = '100%'
+            let valid = isUserRaycastGridColorProjection(item.props)
+            if (valid) for (const value of [item.props.contentColorLight, item.props.contentColorDark]) {
+              swatch.style.backgroundColor = ''; swatch.style.backgroundColor = String(value)
+              if (!swatch.style.backgroundColor) valid = false
+            }
+            if (valid) {
+              swatch.dataset.gridColorLight = String(item.props.contentColorLight); swatch.dataset.gridColorDark = String(item.props.contentColorDark)
+              swatch.title = String(item.props.contentTooltip ?? ''); swatch.setAttribute('aria-label', String(item.props.contentTooltip ?? item.props.title ?? 'Color Content'))
+              paintGridColor(swatch); content.append(swatch); row.style.aspectRatio = row.style.padding = ''
+            } else { content.dataset.gridColorError = 'true'; content.textContent = 'Unsupported Grid Color'; setFeedback(gridColorError, 'alert') }
+            row.append(content)
+          }
+          if (isGrid && !['contentColorLight', 'contentColorDark'].some(key => Object.hasOwn(item.props, key))
+            && ['contentLight', 'contentDark', 'contentTooltip', 'contentMask', 'contentFallbackLight', 'contentFallbackDark'].some(key => Object.hasOwn(item.props, key))) {
+            const content = document.createElement('div')
+            content.dataset.slot = 'grid-content'; content.setAttribute('role', 'gridcell'); content.className = 'box-border w-full shrink-0'
+            content.style.aspectRatio = layout.aspectRatio; content.style.padding = layout.padding
+            const fail = (): void => {
+              content.dataset.gridImageError = 'true'; content.textContent = 'Unsupported Grid Image'; setFeedback(gridImageError, 'alert')
+            }
+            if (isUserRaycastGridImageProjection(item.props)
+              && ['contentLight', 'contentDark', 'contentFallbackLight', 'contentFallbackDark'].every(key => !Object.hasOwn(item.props, key) || isUserRaycastBrowserImageSource(document, item.props[key]))) {
+              const image = document.createElement('img')
+              image.alt = String(item.props.contentTooltip ?? item.props.title ?? 'Image Content'); image.title = String(item.props.contentTooltip ?? '')
+              image.style.width = image.style.height = '100%'; image.style.objectFit = layout.fit; image.style.display = 'block'
+              if (item.props.contentMask === 'circle') { image.style.borderRadius = '50%'; image.style.clipPath = 'circle(closest-side)' }
+              else if (item.props.contentMask === 'roundedRectangle') image.style.borderRadius = '12%'
+              image.dataset.gridImageLight = String(item.props.contentLight); image.dataset.gridImageDark = String(item.props.contentDark)
+              image.addEventListener('error', () => {
+                if (disposed || !image.isConnected) return
+                const fallback = document.documentElement.style.colorScheme === 'light' ? item.props.contentFallbackLight : item.props.contentFallbackDark
+                if (typeof fallback === 'string' && image.dataset.gridImageFallback !== 'true') { image.dataset.gridImageFallback = 'true'; image.src = fallback }
+                else fail()
+              })
+              // Intrinsic bitmap height must not enlarge the aspect-ratio box. The absolute padded canvas owns sizing.
+              const canvas = document.createElement('div')
+              content.style.position = 'relative'; canvas.style.position = 'absolute'; canvas.style.inset = '0'
+              canvas.style.boxSizing = 'border-box'; canvas.style.padding = layout.padding
+              paintGridImage(image); canvas.append(image); content.append(canvas); row.style.aspectRatio = row.style.padding = ''
+            } else fail()
+            row.append(content)
+          }
+          const name = document.createElement('span'); name.dataset.slot = 'item-title'; name.setAttribute('role', 'gridcell'); name.className = 'min-w-0 break-words text-sm'; name.textContent = String(item.props.title ?? ''); row.append(name)
+          if (item.props.subtitle) { const subtitle = document.createElement('span'); subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; subtitle.textContent = String(item.props.subtitle); row.append(subtitle) }
+          const actions: Node[] = []; collect(item, 'raycast-action', actions, 'raycast-detail')
+          const actionCell = document.createElement('div'); actionCell.setAttribute('role', 'gridcell'); actionCell.className = 'flex flex-wrap gap-2'
+          for (const action of actions.slice(0, 4)) if (typeof action.props.actionEventId === 'string') {
+            const id = action.props.actionEventId, sessionId = active!.sessionId
+            const run = button(String(action.props.title ?? 'Run Action'), id, () => activateAction(action, run, sessionId, undefined, action.props.pickDateType === undefined ? undefined : () => actionCell.isConnected && row.dataset.itemId === selectedItem)); setActionPresentation(run, action.props); run.disabled = actionPending; actionCell.append(run)
+          }
+          if (actionCell.childElementCount) row.append(actionCell)
+          list.append(row)
+        }
+        results.append(list)
+      }
+      if ((!results.querySelector('[data-grid-color-error]') && feedback.textContent === gridColorError)
+        || (!results.querySelector('[data-grid-image-error]') && feedback.textContent === gridImageError)) setFeedback('', 'status')
+      if (!total && collection?.props.isLoading !== true) {
+        const empty: Node[] = []; collect(root, 'raycast-empty', empty)
+        const hint = document.createElement('p'); hint.className = 'm-0 text-sm text-muted-foreground'; hint.textContent = String(empty[0]?.props.title ?? (query ? 'No Matching Items' : 'No items yet.')); results.append(hint)
+        if (empty[0]?.props.description) { const description = document.createElement('p'); description.className = hint.className; description.textContent = String(empty[0].props.description); results.append(description) }
+      }
+      if (pages > 1) {
+        const paging = document.createElement('nav'); paging.setAttribute('aria-label', 'Result Pages'); paging.className = 'mt-2 flex items-center gap-2 text-sm'
+        for (const [label, delta] of [['Previous', -1], ['Next', 1]] as const) {
+          const control = document.createElement('button'); control.type = 'button'; control.textContent = label; control.setAttribute('aria-label', `${label} Results`)
+          control.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'; control.dataset.boundary = String(collectionPage + delta < 0 || collectionPage + delta >= pages)
+          control.disabled = actionPending || queuedFields >= maxQueuedFields || control.dataset.boundary === 'true'
+          control.addEventListener('click', () => {
+            if (disposed || !results.isConnected || control.disabled || actionPending || queuedFields >= maxQueuedFields) return
+            const focused = document.activeElement === control
+            const previous = selectedItem; collectionPage += delta; selectedItem = itemIds.get(matchedItems[collectionPage * 64]!)!; paintResults(previous); rendered.scrollTop = 0
+            if (focused) (results.querySelector<HTMLButtonElement>(`[aria-label="${label} Results"]:not([disabled])`) ?? results.querySelector<HTMLButtonElement>('[aria-label="Result Pages"] button:not([disabled])'))?.focus()
+          }); paging.append(control)
+        }
+        const count = document.createElement('span'); count.setAttribute('role', 'status'); count.textContent = `Items ${collectionPage * 64 + 1}–${Math.min(total, (collectionPage + 1) * 64)} of ${total}`; paging.append(count); results.append(paging)
+      }
+      if (detailPane) {
+        const item = matchedItems.find(item => itemIds.get(item) === selectedItem)
+        const detail = item?.children.find((child): child is Node => typeof child !== 'string' && child.type === 'raycast-detail')
+        detailPane.replaceChildren(...(detail ? [renderDetail(detail, active!.sessionId, true)] : [])); detailPane.hidden = !detail
+      }
+      if (focused) focusSelection()
+      restoreDetailFocus(detailFocus)
+      if (selectedItem !== previous) scrollSelection()
+      if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }
+    }
+    if (searchAccessory) {
+      if (searchAccessory.row.parentNode !== rendered) rendered.append(searchAccessory.row)
+      if (accessoryFocus && document.activeElement === document.body && searchAccessory.row.contains(accessoryFocus)) accessoryFocus.focus()
+      seedSearchAccessory()
+    }
     if (root.props.searchable === true) {
       const search = document.createElement('input')
-      search.type = 'search'; search.setAttribute('aria-label', 'Search Extension'); search.className = 'mb-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
-      search.value = searchText
+      search.type = 'search'; search.maxLength = 16384; search.setAttribute('aria-label', 'Search Extension'); search.className = 'mb-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
+      search.placeholder = typeof collection?.props.searchBarPlaceholder === 'string' ? collection.props.searchBarPlaceholder : ''
+      search.value = searchText; search.disabled = actionPending
       const sessionId = active!.sessionId
-      search.addEventListener('input', () => { searchText = search.value; if (active?.sessionId === sessionId) void bridge.userRaycastEvent({ sessionId, revision: active.revision, eventId: 'search', kind: 'searchChanged', value: searchText }).catch(error => { feedback.textContent = String(error).slice(0, 512) }) })
-      rendered.append(search)
-      if (searchFocused) search.focus()
-    }
-    const list = document.createElement('ul')
-    list.className = 'm-0 flex list-none flex-col gap-1 p-0'
-    for (const item of items.slice(0, 64)) {
-      const row = document.createElement('li')
-      row.className = 'flex flex-wrap items-center justify-between gap-2 rounded-md border border-border p-2'
-      const name = document.createElement('span')
-      name.className = 'min-w-0 break-words text-sm'
-      name.textContent = String(item.props.title ?? '')
-      row.append(name)
-      const actions: Node[] = []
-      collect(item, 'raycast-action', actions)
-      for (const action of actions.slice(0, 4)) {
-        if (typeof action.props.actionEventId !== 'string') continue
-        const id = action.props.actionEventId
-        const sessionId = active!.sessionId
-        const run = button(String(action.props.title ?? 'Run Action'), id, () => runAction(id, sessionId))
-        run.disabled = false // The parent Open request may still be settling when the ready frame arrives.
-        row.append(run)
+      const changed = (): void => {
+        if (disposed || search.disabled || !search.isConnected || active?.sessionId !== sessionId) return
+        searchText = search.value; collectionPage = 0
+        if (acknowledgedSearch) queueCollectionEvent({ kind: 'searchChanged', value: searchText })
+        else void bridge.userRaycastEvent({ sessionId, revision: active.revision, eventId: 'search', kind: 'searchChanged', value: searchText }).catch(error => { setFeedback(String(error).slice(0, 512)) })
+        paintResults()
       }
-      list.append(row)
+      search.addEventListener('input', event => { if (!event.isComposing) changed() }); search.addEventListener('compositionend', changed); search.addEventListener('keydown', collectionKeys)
+      rendered.append(search)
+      if (searchFocused) { search.focus(); if (selection?.[0] != null && selection[1] != null) search.setSelectionRange(selection[0], selection[1]) }
     }
-    rendered.append(list)
-    if (!items.length) {
-      const empty: Node[] = []
-      collect(root, 'raycast-empty', empty)
-      const hint = document.createElement('p')
-      hint.className = 'm-0 text-sm text-muted-foreground'
-      hint.textContent = String(empty[0]?.props.title ?? 'No items yet.')
+    if (detailPane) {
+      const layout = document.createElement('div'); layout.className = 'flex min-w-0 flex-col gap-4 sm:flex-row'; layout.append(results, detailPane); rendered.append(loading, layout)
+    } else rendered.append(loading, results)
+    paintResults(selectedItem, detailFocus); if (rowFocused) focusSelection()
+    const collectionActions: Node[] = []
+    for (const child of collection?.children ?? []) if (typeof child !== 'string' && child.type === 'raycast-action-panel') collect(child, 'raycast-action', collectionActions)
+    if (collectionActions.length) {
+      const toolbar = document.createElement('div'), sessionId = active!.sessionId, screen = navigationKey
+      toolbar.setAttribute('role', 'group'); toolbar.setAttribute('aria-label', 'Extension Actions'); toolbar.className = 'mt-2 flex flex-wrap gap-2'
+      for (const action of collectionActions) if (typeof action.props.actionEventId === 'string') {
+        const id = action.props.actionEventId
+        const control = button(String(action.props.title ?? 'Run Action'), id, () => activateAction(action, control, sessionId, undefined, () => navigationKey === screen
+          && [...rendered.querySelectorAll<HTMLButtonElement>('[aria-label="Extension Actions"] button[data-user-raycast-action]')].some(button => button.dataset.userRaycastAction === id && !button.closest('[hidden], [inert], [aria-hidden="true"]'))))
+        setActionPresentation(control, action.props); control.disabled = actionPending; toolbar.append(control)
+      }
+      rendered.append(toolbar)
+    }
+    if (root.props.collectionLimited === true) {
+      const limit = root.props.collectionItemLimit, hint = document.createElement('p'); hint.className = 'mt-2 text-sm text-muted-foreground'; hint.setAttribute('role', 'status')
+      hint.textContent = typeof limit === 'number' && Number.isSafeInteger(limit) && limit > 0 && limit <= 256 ? `This command exceeds the ${limit}-item compatibility limit.` : 'This command exceeds its collection compatibility limit.'
       rendered.append(hint)
     }
-    if (items.length > 64) feedback.textContent = `Showing the first 64 of ${items.length} items.`
+    rendered.scrollTop = scroll
+    if (!restoringScreen && selectedItem !== previousSelection) scrollSelection()
+  }
+  const goBack = (): void => {
+    if (disposed) return
+    if (navigationEventId && active) { if (!busy && !actionPending) void runAction(navigationEventId, active.sessionId) }
+    else void bridge.userRaycastClose().then(onClose).catch(error => { setFeedback(String(error).slice(0, 512), 'alert') })
+  }
+  const keydown = (event: KeyboardEvent): void => {
+    if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || disposed) return
+    const target = event.target as HTMLElement | null
+    if (event.key !== 'Escape' && !(event.key === 'Backspace' && !target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) return
+    event.preventDefault(); event.stopPropagation()
+    if (event.key === 'Escape' && searchText && rendered.querySelector('input[aria-label="Search Extension"]') && active && !actionPending) {
+      const search = rendered.querySelector<HTMLInputElement>('input[aria-label="Search Extension"]')!
+      searchText = search.value = ''; rendered.scrollTop = 0
+      search.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true }))
+    } else goBack()
+  }
+  const shortcutKeydown = (event: KeyboardEvent): void => {
+    if (event.defaultPrevented || event.isComposing || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || actionPending || !active) return
+    const target = event.target as HTMLElement | null
+    if (target?.closest('[data-user-raycast-arguments]')) return
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'p' && searchAccessory?.row.isConnected) { event.preventDefault(); event.stopPropagation(); searchAccessory.accessory?.open(); return }
+    const modifiers = Number(event.metaKey) | Number(event.ctrlKey) << 1 | Number(event.altKey) << 2 | Number(event.shiftKey) << 3
+    if (!modifiers) return
+    const key = event.key.toLowerCase(), editable = target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')
+    const windows = /^win/i.test(document.defaultView?.navigator.platform ?? ''), primary = windows ? 2 : 1
+    // Native editing uses exact platform gestures; Cmd+Shift+C and Cmd+Ctrl+C are command actions, not Copy.
+    const editsText = modifiers === primary && (windows ? ['a', 'c', 'v', 'x', 'y', 'z'] : ['a', 'c', 'v', 'x', 'z']).includes(key)
+      || modifiers === (primary | 8) && ['v', 'z'].includes(key)
+      || !windows && (modifiers === 2 || modifiers === 10) && ['a', 'b', 'd', 'e', 'f', 'h', 'k', 'n', 'o', 'p', 't', 'u', 'v', 'w', 'y'].includes(key)
+    const collectionSearch = editable === rendered.querySelector('[aria-label="Search Extension"]')
+    const navigatesControl = ['arrowleft', 'arrowright', 'home', 'end', 'backspace', 'delete', 'tab'].includes(key)
+      || !collectionSearch && ['arrowup', 'arrowdown', 'pageup', 'pagedown'].includes(key)
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && ['+', '=', '-', '0'].includes(key)) return
+    if (editable && (!(modifiers & 7) || navigatesControl || editsText)) return
+    const physical = event.altKey && /^(Key[A-Z]|Digit[0-9])$/.test(event.code) ? event.code.replace(/^(Key|Digit)/, '').toLowerCase() : undefined
+    const control = [...rendered.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]')].find(control => {
+      const shortcut = actionShortcuts.get(control), row = control.closest<HTMLElement>('[data-item-id]')
+      return shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical) && control.isConnected && !control.disabled && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!row || row.dataset.itemId === selectedItem)
+    })
+    if (!control) return
+    event.preventDefault(); event.stopPropagation(); control.click()
   }
   const unsubscribe = bridge.onUserRaycastView(update)
-  element.addEventListener('keydown', event => { if (event.key !== 'Escape') return; event.preventDefault(); event.stopPropagation(); void bridge.userRaycastClose().finally(onClose) })
+  element.addEventListener('keydown', shortcutKeydown, true)
+  element.addEventListener('keydown', keydown)
   paint()
-  void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) { feedback.textContent = String(error).slice(0, 512); feedback.setAttribute('role', 'alert') } })
-  return { element, focus: () => close.focus(), dispose: () => { disposed = true; for (const field of fields.values()) retireField(field); unsubscribe() } }
+  void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
+  return { element, focus: () => close.focus(), dispose: () => { disposed = true; argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

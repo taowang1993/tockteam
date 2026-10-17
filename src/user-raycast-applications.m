@@ -1,0 +1,167 @@
+#import <AppKit/AppKit.h>
+#import <Foundation/Foundation.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <errno.h>
+#include <limits.h>
+
+static const NSUInteger ByteLimit = 65536;
+// App plists may contain large document-type tables; wire messages remain limited to 64 KiB.
+static const NSUInteger PlistByteLimit = 1024 * 1024;
+static void fail(int code) {
+  fputs("Application lookup failed\n", stderr);
+  exit(code);
+}
+static BOOL text(id value, NSUInteger limit) {
+  if (![value isKindOfClass:NSString.class] || [value length] == 0) return NO;
+  NSData *bytes = [value dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
+  return bytes && bytes.length <= limit && [value rangeOfCharacterFromSet:NSCharacterSet.controlCharacterSet].location == NSNotFound;
+}
+static BOOL filePath(id value) {
+  if (![value isKindOfClass:NSString.class] || ![value hasPrefix:@"/"]
+    || [value rangeOfString:[NSString stringWithFormat:@"%C", (unichar)0]].location != NSNotFound
+    || [value dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO] == nil
+    || [value lengthOfBytesUsingEncoding:NSUTF8StringEncoding] > 4096) return NO;
+  if ([value isEqualToString:@"/"]) return YES;
+  // Match the SDK's lexical rules; Foundation standardization also rewrites valid /private aliases.
+  NSArray<NSString *> *parts = [value componentsSeparatedByString:@"/"];
+  for (NSUInteger index = 1; index < parts.count; index++) {
+    if (parts[index].length == 0 || [parts[index] isEqualToString:@"."] || [parts[index] isEqualToString:@".."]) return NO;
+  }
+  return YES;
+}
+static BOOL keys(NSDictionary *value, NSArray<NSString *> *expected) {
+  return [[NSSet setWithArray:value.allKeys] isEqualToSet:[NSSet setWithArray:expected]];
+}
+static NSData *boundedPlist(NSString *path) {
+  int fd = open(path.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+  if (fd < 0) fail(4);
+  struct stat before, after;
+  if (fstat(fd, &before) != 0 || !S_ISREG(before.st_mode) || before.st_size < 0 || before.st_size > PlistByteLimit) { close(fd); fail(3); }
+  NSMutableData *data = [NSMutableData dataWithLength:(NSUInteger)before.st_size];
+  size_t offset = 0;
+  while (offset < data.length) {
+    ssize_t count = read(fd, (char *)data.mutableBytes + offset, data.length - offset);
+    if (count < 0 && errno == EINTR) continue;
+    if (count <= 0) { close(fd); fail(4); }
+    offset += (size_t)count;
+  }
+  char extra;
+  BOOL unchanged = read(fd, &extra, 1) == 0 && fstat(fd, &after) == 0
+    && before.st_dev == after.st_dev && before.st_ino == after.st_ino && before.st_size == after.st_size
+    && before.st_mtimespec.tv_sec == after.st_mtimespec.tv_sec && before.st_mtimespec.tv_nsec == after.st_mtimespec.tv_nsec
+    && before.st_ctimespec.tv_sec == after.st_ctimespec.tv_sec && before.st_ctimespec.tv_nsec == after.st_ctimespec.tv_nsec;
+  close(fd);
+  if (!unchanged) fail(4);
+  return data;
+}
+static NSDictionary *application(NSURL *url) {
+  NSString *path = url.path;
+  if (!url.isFileURL || !filePath(path) || ![path hasSuffix:@".app"]) fail(4);
+  NSData *data = boundedPlist([path stringByAppendingPathComponent:@"Contents/Info.plist"]);
+  id info = [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable format:NULL error:NULL];
+  if (![info isKindOfClass:NSDictionary.class]) fail(4);
+  NSString *name = info[@"CFBundleName"] ?: info[@"CFBundleDisplayName"];
+  if (!text(name, 256)) fail(4);
+  NSMutableDictionary *result = [@{ @"name": name, @"path": path } mutableCopy];
+  for (NSString *key in @[@"CFBundleIdentifier", @"CFBundleDisplayName"]) {
+    id value = info[key];
+    if (value) {
+      if (!text(value, 256)) fail(4);
+      result[[key isEqualToString:@"CFBundleIdentifier"] ? @"bundleId" : @"localizedName"] = value;
+    }
+  }
+  return result;
+}
+static NSArray *allApplications(NSArray *roots) {
+  if (![roots isKindOfClass:NSArray.class] || roots.count > 16) fail(2);
+  NSMutableSet<NSString *> *paths = [NSMutableSet set];
+  NSFileManager *files = NSFileManager.defaultManager;
+  NSUInteger visits = 0;
+  for (id root in roots) {
+    if (!filePath(root)) fail(2);
+    BOOL directory = NO;
+    if (![files fileExistsAtPath:root isDirectory:&directory]) continue;
+    if (!directory) fail(2);
+    NSURL *base = [NSURL fileURLWithPath:root isDirectory:YES];
+    if ([base.path hasSuffix:@".app"]) { [paths addObject:base.path]; continue; }
+    __block BOOL failed = NO;
+    NSDirectoryEnumerator<NSURL *> *entries = [files enumeratorAtURL:base includingPropertiesForKeys:@[NSURLIsDirectoryKey]
+      options:NSDirectoryEnumerationSkipsHiddenFiles | NSDirectoryEnumerationSkipsPackageDescendants
+      errorHandler:^BOOL(NSURL *url, NSError *error) { failed = YES; return NO; }];
+    if (!entries) fail(4);
+    for (NSURL *entry in entries) {
+      if (++visits > 20000) fail(3);
+      NSNumber *isDirectory = nil;
+      if (![entry getResourceValue:&isDirectory forKey:NSURLIsDirectoryKey error:NULL]) fail(4);
+      if (isDirectory.boolValue && [entry.path hasSuffix:@".app"]) {
+        [paths addObject:entry.path];
+        [entries skipDescendants];
+        if (paths.count > 1024) fail(3);
+      }
+    }
+    if (failed) fail(4);
+  }
+  if (paths.count > 1024) fail(3);
+  NSMutableArray *result = [NSMutableArray array];
+  for (NSString *path in [[paths allObjects] sortedArrayUsingSelector:@selector(compare:)]) {
+    @autoreleasepool { [result addObject:application([NSURL fileURLWithPath:path])]; }
+  }
+  return result;
+}
+static id lookup(NSDictionary *request) {
+  NSString *kind = request[@"kind"];
+  if ([kind isEqualToString:@"all"]) {
+    if (!keys(request, @[@"kind", @"roots"])) fail(2);
+    return allApplications(request[@"roots"]);
+  }
+  if ([kind isEqualToString:@"suitable"] || [kind isEqualToString:@"default"]) {
+    if (!keys(request, @[@"kind", @"path"]) || !filePath(request[@"path"])) fail(2);
+    NSURL *target = [NSURL fileURLWithPath:request[@"path"]];
+    if ([kind isEqualToString:@"default"]) {
+      NSURL *url = [NSWorkspace.sharedWorkspace URLForApplicationToOpenURL:target];
+      return url ? application(url) : NSNull.null;
+    }
+    NSArray<NSURL *> *urls = [NSWorkspace.sharedWorkspace URLsForApplicationsToOpenURL:target];
+    if (urls.count > 1024) fail(3);
+    NSMutableArray *result = [NSMutableArray array];
+    for (NSURL *url in urls) {
+      @autoreleasepool { [result addObject:application(url)]; }
+    }
+    return result;
+  }
+  if ([kind isEqualToString:@"frontmost"]) {
+    id excluded = request[@"excludeProcessId"];
+    if (!keys(request, excluded ? @[@"kind", @"excludeProcessId"] : @[@"kind"])) fail(2);
+    if (excluded && (![excluded isKindOfClass:NSNumber.class] || CFGetTypeID((__bridge CFTypeRef)excluded) == CFBooleanGetTypeID()
+      || [excluded longLongValue] < 1 || [excluded longLongValue] > INT_MAX || [excluded doubleValue] != [excluded longLongValue])) fail(2);
+    NSRunningApplication *frontmost = NSWorkspace.sharedWorkspace.frontmostApplication;
+    if (!frontmost || !frontmost.bundleURL || (excluded && frontmost.processIdentifier == [excluded intValue])) return NSNull.null;
+    return application(frontmost.bundleURL);
+  }
+  fail(2);
+  return nil;
+}
+int main(void) {
+  @autoreleasepool {
+    @try {
+      NSMutableData *input = [NSMutableData data];
+      char buffer[4096];
+      ssize_t count;
+      while ((count = read(STDIN_FILENO, buffer, sizeof buffer)) != 0) {
+        if (count < 0 && errno == EINTR) continue;
+        if (count < 0) fail(2);
+        if (input.length + (NSUInteger)count > ByteLimit) fail(3);
+        [input appendBytes:buffer length:(NSUInteger)count];
+      }
+      id request = [NSJSONSerialization JSONObjectWithData:input options:0 error:NULL];
+      if (![request isKindOfClass:NSDictionary.class] || ![request[@"kind"] isKindOfClass:NSString.class]) fail(2);
+      id result = lookup(request);
+      NSData *output = [NSJSONSerialization dataWithJSONObject:result options:NSJSONWritingFragmentsAllowed | NSJSONWritingWithoutEscapingSlashes error:NULL];
+      if (!output || output.length > ByteLimit) fail(3);
+      if (fwrite(output.bytes, 1, output.length, stdout) != output.length || fputc('\n', stdout) == EOF) fail(4);
+      return 0;
+    } @catch (NSException *error) { fail(4); }
+  }
+}

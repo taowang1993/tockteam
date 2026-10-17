@@ -1,0 +1,842 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "After inherited command-argument management UI verification and two reproduced review fixes; full expanded scope and final gates remain open, not a complete requirement audit",
+  "goal": {
+    "id": "c26fde6d-3b72-4edd-a7ea-c2bcbc496456",
+    "objective": "Complete the plan.",
+    "complete": false,
+    "requirementAuditComplete": false
+  },
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "sourcePins": [
+    {
+      "path": "src/user-raycast-launch.ts",
+      "sha256": "76dd68438fec4d1bc6696667e2f4f240080e40b08fcc7f6635b0b2116fda7589"
+    },
+    {
+      "path": "src/user-raycast-read.ts",
+      "sha256": "b0e1513bd8e036de37b85e8d2f59f8ed617c23bb75bb2f2482dece2d9e2ee73b"
+    },
+    {
+      "path": "src/user-raycast-clipboard.ts",
+      "sha256": "2489674fa1b9d7502b082f47f9fdad49b39548750e97dd500de57c764b642a9b"
+    },
+    {
+      "path": "src/user-raycast-application-lookup.ts",
+      "sha256": "ae4853f2cc0234db4221ea29075468b33ab59f8b42fe0648d2c6068b1e246018"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "dcf3ea8d7ac804130e8e1eafbcdf605fe1441743713d2ea5bbc07ac09bdc88e7"
+    },
+    {
+      "path": "src/user-raycast-environment.ts",
+      "sha256": "705e1440e0864c27e109626696f84ee530e8b53432671a248328bfde30285f84"
+    },
+    {
+      "path": "src/user-raycast-unavailable-services.ts",
+      "sha256": "24749b482b3e1e2b50963dc4fb0fe782d35804171d4a33ca9e5043b635dd26fd"
+    },
+    {
+      "path": "src/user-raycast-common-shortcuts.ts",
+      "sha256": "217608646b95c54c7797b276f1b42321142638befac2d4101f2e600da1739835"
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "9f85f3daf35f7134bfb1da52d4ee009f550cdc49aff947f11a56d2a3c07caf38"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "sha256": "30566840de36222962689d8396c354b74c0d8edae2a64dee7d90fa13595d4e61"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "sha256": "486783bfe456f601aea02f46637aacc10e06cae3d96326d8a647dd64089b6437"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "sha256": "5b9e713eab68812164b62641795266bb5f1b8245e5b081ba24cf6e67e9427348"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "sha256": "6513b3251b534470f885085be49734c0bd0dea512e0bbfd6b7d083e2b1531ee3"
+    },
+    {
+      "path": "src/launcher-user-raycast-fields.ts",
+      "sha256": "3f2e0c69d8794a1cd7591f9d76bc4c64860a664b809335e4cee26bfe232277f8"
+    },
+    {
+      "path": "src/user-raycast-menu.ts",
+      "sha256": "dc9dd000ca3f06e4e2f30448efaf7f28e2ad6394b759a0725d5422a149e0e34e"
+    },
+    {
+      "path": "src/user-raycast-applications.ts",
+      "sha256": "eb1caecf756ec4adc721edd3cc458af2dc615d1c8c06ce794b1fceb03179c024"
+    },
+    {
+      "path": "src/user-raycast-storage.ts",
+      "sha256": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2"
+    },
+    {
+      "path": "src/user-raycast-cache.ts",
+      "sha256": "1bab478d62b786493d518a4bef09c1f3433dbbb9f9ef477e6f58c959e0af5f1f"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "sha256": "d7dcf86bcfa2d3506cecc569232a19d9cd388a1ff7a8165074307c8079a31185"
+    }
+  ],
+  "verification": {
+    "currentCommandArguments": {
+      "sourcePassed": 69,
+      "sourceFailed": 0,
+      "sourceSkipped": 0,
+      "reviewRedFailures": 3,
+      "fixedReviewFindings": 2,
+      "themeVariants": 8,
+      "actualFirstPartyCommands": 8,
+      "screenshots": 10,
+      "recordedProcessesStopped": 14,
+      "remaining": [],
+      "evidence": ".beads/reports/2026-10-17-raycast-command-arguments.md",
+      "scope": "Selected management input UI and selected production Main/preload/IPC/guard/Manager/child; not ordinary root search, full Desktop, native effects, installed or complete compatibility"
+    },
+    "historicalFocused": {
+      "passed": 286,
+      "failed": 0,
+      "skipped": 0,
+      "exit": 0,
+      "scope": "Selected launch-input/read/appearance/dropdown/Form/collection/action/service/descriptor regressions; different selection from prior 317, not additive or full-repository",
+      "evidence": ".beads/reports/2026-10-17-raycast-launch-inputs.md",
+      "log": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-launch-input-source.noindex-LuFByK/final-focused.log"
+    },
+    "historicalOwnedRuntime": {
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "jobs": 5,
+      "extensionCloses": 52,
+      "recordedProcessesStopped": 71,
+      "remaining": [],
+      "evidence": ".beads/reports/2026-10-17-raycast-launch-inputs.md",
+      "scope": "Actual first-party child/Manager launch, appearance, private read, dropdown and Open With paths; fake-only native providers, not Main/installed/real extension proof"
+    },
+    "rootTypecheck": {
+      "exit": 2,
+      "diagnostics": 15,
+      "files": 6,
+      "attribution": "Unrelated TockTutor/Graph tests; not waived"
+    },
+    "installed": "unverified",
+    "humanAcceptance": "pending"
+  },
+  "requirements": [
+    {
+      "id": "collections-core",
+      "family": "Collections",
+      "members": [
+        "List/Grid items and sections",
+        "default/custom filtering, title/subtitle/keywords",
+        "visible IDs and selection/null callbacks",
+        "loading/empty/error states",
+        "finite paging and geometry"
+      ],
+      "implementation": "source-verified",
+      "verification": {
+        "source": "tests/user-raycast-collection-renderer.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.7",
+      "limitations": "Full installed composition and accessories/icon parity remain open"
+    },
+    {
+      "id": "collection-dropdown",
+      "family": "Collections",
+      "members": [
+        "shared directly callable List/Grid.Dropdown",
+        "Item/Section defaults and delayed choices",
+        "controlled versus single initial notification",
+        "opt-in remembered choice and cold reopen",
+        "independent search, keyboard/pointer/IME, pending acknowledgement",
+        "Back and retired-owner rejection"
+      ],
+      "implementation": "source-verified",
+      "verification": {
+        "source": "tests/user-raycast-search-dropdown-{api,renderer,runtime,build}.test.ts",
+        "ownedPreview": ".beads/reports/2026-10-17-raycast-collection-filter-canonical/proof.json",
+        "historicalPreview": ".beads/reports/2026-10-17-raycast-search-dropdown/proof.json",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.7.11",
+      "canonicalFollowup": "tockteam-qwzg.8.7.12 closed: own browser field module moved into existing launcher source registration without touching protected CSS; Lucide/utility/bounds/focus/selected marks and all8 palettes verified",
+      "limitations": "Current first-party owned preview includes empty/loading/error/recovery, 320 CSS-pixel bounds, outside/Escape/focus/synthetic composition and cross-system appearance. Finite extracted launcher theme owner plus DSH fixture scope, not full ThemeService/Main/installed composition. Full ImageLike icons and final installed command coverage remain separate"
+    },
+    {
+      "id": "collection-accessories",
+      "family": "Collections",
+      "members": [
+        "List.Item accessories in ordinary/detail mode",
+        "loading/text/date/icon/color/tooltip forms"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.7",
+      "limitations": "Complete official accessory forms and current visible coverage unproven"
+    },
+    {
+      "id": "grid-artwork",
+      "family": "Images",
+      "members": [
+        "Grid content color/raster/vector",
+        "light/dark variants, mask, fallback, fit/inset"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-{grid-content,grid-images,svg}.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.7",
+      "limitations": "Historical finite asset proofs; full ImageLike and final theme/matrix recheck remain"
+    },
+    {
+      "id": "detail-markdown",
+      "family": "Detail",
+      "members": [
+        "block/inline CommonMark",
+        "tables, links, fetched/inline images",
+        "bounded dimensions and safe destinations"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-detail-markdown.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "Current implementation is text-only; tables/active safe links/images remain"
+    },
+    {
+      "id": "detail-metadata",
+      "family": "Detail",
+      "members": [
+        "Label, Link, Separator, TagList/Item",
+        "owned callbacks",
+        "full icon/color styling"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-detail-{api,renderer,link-renderer}.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "Basic labels/tags and HTTP(S) links exist; icons/colors are explicitly rejected"
+    },
+    {
+      "id": "forms-basic",
+      "family": "Forms",
+      "members": [
+        "TextField, PasswordField, TextArea, Checkbox",
+        "default/controlled values, immutable callbacks and typed submit",
+        "reset/focus refs, blur, validation, draft/caret/backpressure"
+      ],
+      "implementation": "source-verified",
+      "verification": {
+        "source": "tests/user-raycast-form-renderer.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.3",
+      "limitations": "Current pure DOM source tests; final Desktop/installed and complete keyboard flow remain"
+    },
+    {
+      "id": "forms-choices",
+      "family": "Forms",
+      "members": [
+        "Dropdown/TagPicker sections/defaults/controlled values",
+        "search/default/custom filtering, ordered tags",
+        "live icons/ranking and rich keyboard popup"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-form-renderer.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.3.5",
+      "limitations": "Native select popup keyboard remains unproven; full rich picker behavior unfinished"
+    },
+    {
+      "id": "forms-date",
+      "family": "Forms",
+      "members": [
+        "DatePicker Date/null and date/date_time",
+        "bounds/reset/focus/typed callbacks/submission",
+        "full-day and natural expressions/presets/calendar keyboard"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-{form-date,pick-date-renderer}.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.3.6",
+      "limitations": "Owned date/instant subset exists; full-day UI, natural expressions and complete visible calendar remain"
+    },
+    {
+      "id": "forms-files",
+      "family": "Forms",
+      "members": [
+        "FilePicker string-array values/defaults/controlled updates",
+        "files/directories/hidden/multiple flags",
+        "refs/change/focus/blur/typed submit and private paths",
+        "owned user selection/cancel/close"
+      ],
+      "implementation": "missing",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.3",
+      "limitations": "No public FilePicker or owned native selection path yet"
+    },
+    {
+      "id": "forms-presentation",
+      "family": "Forms",
+      "members": [
+        "Description/Separator",
+        "labels, help/error/loading",
+        "focus order, Tab wrap, Enter/Cmd+Enter, checkbox/picker keys"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-form-renderer.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.3.7",
+      "limitations": "Presentation exists; complete documented keyboard/long-form accessibility remains unverified"
+    },
+    {
+      "id": "forms-remembered",
+      "family": "Forms",
+      "members": [
+        "opt-in accepted-submit persistence",
+        "extension/command/form/field isolation",
+        "cold restore, reset and dynamic navigation identity"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-form-persistence.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.3.5",
+      "limitations": "Stable mounted-order checkpoint only; dynamic identity and richer file/date values remain"
+    },
+    {
+      "id": "actions-variants",
+      "family": "Actions",
+      "members": [
+        "CopyToClipboard, Paste, OpenInBrowser, Open, OpenWith",
+        "ShowInFinder, Trash, Push, SubmitForm, PickDate",
+        "documented legacy aliases and callback acknowledgement"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-{action-aliases,open-with-api,pick-date-renderer}.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.9",
+      "limitations": "Most finite variants exist; Paste is rejected and full outcome/native matrix remains"
+    },
+    {
+      "id": "actions-open-with",
+      "family": "Actions",
+      "members": [
+        "modern and legacy chooser",
+        "bounded app search/page/loading/retry/Back",
+        "private selectors and accepted-only onOpen"
+      ],
+      "implementation": "source-verified",
+      "verification": {
+        "source": "tests/user-raycast-open-with-{api,runtime,proof}.test.ts",
+        "ownedPreview": ".beads/reports/2026-10-17-raycast-open-with/proof.json",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.9.28",
+      "limitations": "First-party providers/opening receipts; no real application opening or installed acceptance"
+    },
+    {
+      "id": "actions-panel",
+      "family": "Actions",
+      "members": [
+        "sections and flattened submenus",
+        "primary Enter and Cmd+K action UI",
+        "fuzzy search/no-results and full ImageLike icons",
+        "shortcut dispatch and destructive presentation"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-{action-submenu,action-shortcuts,detail-renderer}.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.9",
+      "limitations": "Static groups and shortcuts exist; full searchable action-panel/icon experience remains"
+    },
+    {
+      "id": "common-shortcuts",
+      "family": "Actions",
+      "members": [
+        "all 17 public Common names with macOS and Windows records",
+        "deeply immutable serializable tuples for selected commands",
+        "exact original six mutable bundled values preserved",
+        "command dispatch from focused search/Form without stealing native editing, caret or zoom"
+      ],
+      "implementation": "source-verified",
+      "verification": {
+        "source": "tests/user-raycast-{common-shortcuts,action-shortcuts,shortcut-proof}.test.ts",
+        "ownedPreview": ".beads/reports/2026-10-17-raycast-common-shortcuts/proof.json",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.9.29",
+      "limitations": "17 synthesized macOS key cases and three safe app-scoped keyboard samples, not OS-level input; Windows verified as data only. SDK 2.0.3 pins names, unversioned official docs supply tuples; no executable SDK runtime-value claim. Full action panel remains separate"
+    },
+    {
+      "id": "navigation",
+      "family": "Navigation",
+      "members": [
+        "mounted push/pop and callbacks",
+        "root/clearSearchBar/Escape/Backspace",
+        "query/page/scroll/selection/focus retention",
+        "closeMainWindow"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-navigation-renderer.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "Mounted views/back are measured; closeMainWindow is unsupported"
+    },
+    {
+      "id": "storage",
+      "family": "Persistence",
+      "members": [
+        "typed LocalStorage get/set/remove/clear/allItems",
+        "legacy aliases and old-data preservation",
+        "extension separation and cold reopen"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-storage.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.2",
+      "limitations": "Source implementation/historical checkpoints exist; fresh full persistence and installed gate still required"
+    },
+    {
+      "id": "cache",
+      "family": "Persistence",
+      "members": [
+        "Cache namespace/options/get/has/isEmpty/set/remove/clear/subscribe",
+        "capacity/LRU/directory and interrupted-publication preservation",
+        "default/legacy data and command separation"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-{cache,durable-cache,cache-admission,cache-publication}.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.2.8",
+      "limitations": "Large cache safety checkpoints are not full SDK/rollout acceptance; reconcile every remaining cache leaf"
+    },
+    {
+      "id": "preferences",
+      "family": "Persistence",
+      "members": [
+        "declared extension and command defaults",
+        "required/type validation and editable UI",
+        "user overrides, cold reopen, openExtensionPreferences",
+        "password/sensitive preference ownership"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.2",
+      "limitations": "Defaults only; save request is rejected and open callback absent"
+    },
+    {
+      "id": "feedback",
+      "family": "Feedback",
+      "members": [
+        "showToast object/style/update/hide/actions",
+        "showHUD and owned completion",
+        "confirmAlert/cancel/session preservation",
+        "menu/background suppression"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "Only bounded toast/HUD messages exist; confirmAlert and full lifecycle absent"
+    },
+    {
+      "id": "environment",
+      "family": "Environment",
+      "members": [
+        "immutable identity/author/mode/launch type",
+        "assets/support paths",
+        "immutable appearance/theme captured once from app theme owner",
+        "truthful text size/isDevelopment and complete launch metadata",
+        "no invented Raycast app version"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-{environment,appearance,appearance-runtime,launch}.test.ts",
+        "ownedRuntime": ".beads/reports/2026-10-17-raycast-appearance.md",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.2",
+      "completedMembers": [
+        "Identity/path and truthful appearance snapshots",
+        "Deeply immutable optional legacy environment.launchContext from validated launch JSON, available before import; no invented missing context"
+      ],
+      "limitations": "Current owned first-party child retains appearance 4/4 and adds launch 8/8 including view/no-view/menu context import/run snapshots and next-owner metadata. Main extraction is finite, not full product binding. Text size and complete launch/dispatch metadata remain"
+    },
+    {
+      "id": "clipboard-selection",
+      "family": "Native Effects",
+      "members": [
+        "Clipboard copy/read/readText/clear/paste supported forms",
+        "getSelectedText/getSelectedFinderItems",
+        "frontmost pre-launch ownership and cancellation",
+        "actual native results and permission failures"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-clipboard-{api,child,native}.test.ts; shared read/Main/Manager tests",
+        "ownedRuntime": ".beads/reports/2026-10-17-raycast-clipboard-reads.md",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "completedMembers": [
+        "Latest Clipboard.read/readText private source/transport and finite fake-native Main binding",
+        "64 KiB cumulative encoded snapshots, honest empty/missing/refusal/malformed results and no native-action borrowing",
+        "Actual first-party child 7 clipboard plus 7 retained application cases, full owned cleanup; no user clipboard access"
+      ],
+      "limitations": "Finite latest-content leaf .8.9.30 only. History1-5 explicitly unavailable; compound/concealed copy, clear, paste and selection remain. No atomic pasteboard, native allocation/latency, actual clipboard/menu/Main/installed proof; native/OS input separately gated"
+    },
+    {
+      "id": "application-reads",
+      "family": "Native Effects",
+      "members": [
+        "all/suitable/default/frontmost application metadata",
+        "immutable bounded private replies and cancellation",
+        "view-captured versus menu-current frontmost"
+      ],
+      "implementation": "source-verified",
+      "verification": {
+        "source": "tests/user-raycast-{application-lookup-*,native-applications*}.test.ts",
+        "ownedPreview": ".beads/reports/2026-10-17-raycast-native-application-reads.md",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.9.27",
+      "limitations": "Finite native helper and first-party child proofs; full actual Main/installed binding and x86_64 execution not proven"
+    },
+    {
+      "id": "application-file-effects",
+      "family": "Native Effects",
+      "members": [
+        "open HTTP(S)/local paths/application selectors",
+        "showInFinder and recoverable trash",
+        "current-owner/action cancellation and real callbacks"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-{application-open,open,finder,trash}.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.9",
+      "limitations": "Finite controlled adapters and previews exist; real OS effects/final product route remain unverified"
+    },
+    {
+      "id": "arguments-context",
+      "family": "Command Dispatch",
+      "members": [
+        "declared arguments including empty optional strings",
+        "required-field blocking and inline keyboard entry",
+        "launchContext JSON, fallbackText, draft and launch type"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-launch-{input,context}.test.ts",
+        "ownedRuntime": ".beads/reports/2026-10-17-raycast-launch-inputs.md",
+        "ownedPreview": ".beads/reports/2026-10-17-raycast-command-arguments/proof.json",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.10",
+      "managementEntryBeads": "tockteam-qwzg.8.11 closed at finite verified scope",
+      "completedMembers": [
+        "Private approved-snapshot argument declarations and exact values, empty optional strings and required/choice/unknown-name validation before import",
+        "Bounded deeply immutable JSON context, fallback props and matching truthful launch type through Manager/child; view requests normalize to userInitiated",
+        "Actual first-party launch 8/8, fresh owner/input snapshots and rejected-input recovery; no automatic private metadata renderer projection",
+        "Approved installed-command management exposes bounded text/password/dropdown entry; required/choice/Unicode/empty optional, retry/busy/stale digest/disable/dispose and ephemeral-password behavior verified in current owned first-party flow across all8 palettes",
+        "Resolved dropdown label bounds and active-command filter shortcut isolation fixed after three reproduced regression failures; selected source69/69 and final owned preview pass"
+      ],
+      "limitations": "Management entry is verified, not ordinary root-search inline arguments. Root-search field cycle and fallback prefill, draft values, public launchCommand and full Main/installed command dispatch remain missing"
+    },
+    {
+      "id": "command-launch-metadata",
+      "family": "Command Dispatch",
+      "members": [
+        "launchCommand preserves source namespace, type, arguments/context",
+        "updateCommandMetadata changes only executing command subtitle",
+        "own independent deep links, unknown-command errors"
+      ],
+      "implementation": "missing",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "No public launchCommand/updateCommandMetadata path"
+    },
+    {
+      "id": "menu-api",
+      "family": "Menus",
+      "members": [
+        "MenuBarExtra title/icon/tooltip",
+        "Section/Item/Submenu/separators/subtitles/shortcuts/alternates",
+        "left/right clicks, async actions and disabled empty rows"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-menu.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "Only Color Picker saved-color projection is admitted by Main"
+    },
+    {
+      "id": "menu-lifecycle",
+      "family": "Menus",
+      "members": [
+        "explicit activation, no install-time execution",
+        "saved snapshot without live child; fresh handlers on open",
+        "serialization/deadlines/coalescing/context isolation",
+        "disable/update/uninstall/quit teardown"
+      ],
+      "implementation": "missing",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "Generic transient menu owner and snapshot lifecycle missing"
+    },
+    {
+      "id": "background-refresh",
+      "family": "Scheduling",
+      "members": [
+        "no-view and menu interval parsing/floors",
+        "explicit activation/metadata/last error state",
+        "one due loop, deterministic phase, coalescing/backoff",
+        "foreground preemption, deadlines and complete cancellation"
+      ],
+      "implementation": "missing",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "No scheduler or background dispatch implementation"
+    },
+    {
+      "id": "oauth-pkce",
+      "family": "OAuth",
+      "members": [
+        "provider-approved independent S256 callbacks",
+        "state/verifier/token exchange/cancel/timeouts",
+        "per-extension credentials, cold token restoration and uninstall",
+        "truthful cleanup diagnostics"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-oauth.test.ts",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.6.6",
+      "limitations": "Linear-only direct callback helper; generic providers/secure credentials and historical cleanup gate remain"
+    },
+    {
+      "id": "images-enums",
+      "family": "Images",
+      "members": [
+        "full Icon/Color/Image.Mask values; Common shortcuts owned by their separate row",
+        "asset/URL/data/fileIcon and light/dark/fallback source forms",
+        "tint/mask/theme changes across list/actions/metadata/pickers",
+        "bounded private loading and ownership-safe helpers"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-{grid-images,svg}.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "Finite Grid raster/SVG subsets only; enum names are not full visual behavior"
+    },
+    {
+      "id": "install-recovery",
+      "family": "Installation",
+      "members": [
+        "inert local/public-source prepare",
+        "source/build/built approvals distinct and digest-bound",
+        "apply/enable/disable/remove/previous recovery",
+        "multiple selected commands, arguments/preferences and data roots"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-install.test.ts",
+        "ownedPreview": "historical-only",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.4",
+      "limitations": "Historical selected-command proof; broader commands/recovery/final matrix unproven; protected install sources require current authority"
+    },
+    {
+      "id": "native-helpers",
+      "family": "Installation",
+      "members": [
+        "approved assets and exact helper identity",
+        "executable-mode preservation without silent lifecycle scripts",
+        "build/helper failure preserves current and previous/data"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "Assets/support checkpoint exists; general helper mode/admission and full recovery remain"
+    },
+    {
+      "id": "node-runtime",
+      "family": "Runtime",
+      "members": [
+        "real Node built-ins including streaming fs/http/child processes",
+        "sockets/WebSockets, WASM and cancellation",
+        "owned descendant teardown and command limits"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8",
+      "limitations": "Do not regress working real Node; import presence alone is not lifecycle evidence"
+    },
+    {
+      "id": "unsupported-services",
+      "family": "Exclusions",
+      "members": [
+        "AI, BrowserExtension, WindowManagement imports resolve",
+        "calls fail with explicit reason",
+        "tool/AI entry points and Raycast sign-in proxy unavailable"
+      ],
+      "implementation": "partial",
+      "verification": {
+        "source": "tests/user-raycast-unsupported-services.test.ts",
+        "ownedRuntime": "tests/user-raycast-appearance-runtime.test.ts; see appearance report for actual exit 0",
+        "ownedPreview": "not-applicable-to-namespace-only-slice",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.8.4.3",
+      "completedMembers": [
+        "AI.ask, BrowserExtension.getContent/getTabs, WindowManagement.getDesktops/getActiveWindow/getWindowsOnActiveDesktop/setWindowBounds resolve and explicitly throw",
+        "149 AI.Model literals and DesktopType are inert exact frozen declaration data",
+        "all seven denials observed in actual appearance child modes; no service authority"
+      ],
+      "evidence": ".beads/reports/2026-10-17-raycast-appearance.md",
+      "limitations": "Finite service namespace source/import/denial behavior completed; full tool/AI entry-point and sign-in-proxy exclusion audit and final installed composition remain separate. Never stub successful calls"
+    },
+    {
+      "id": "final-product-gates",
+      "family": "Release",
+      "members": [
+        "current existing-three plus at least ten pinned-command matrix",
+        "boot/render/action/effect recorded separately",
+        "full source gates and coordinated build/stage",
+        "owned final Desktop and one installed smoke",
+        "notices/licensing/reference reconciliation and human acceptance"
+      ],
+      "implementation": "missing",
+      "verification": {
+        "source": "not-verified",
+        "ownedPreview": "not-verified",
+        "installed": "not-verified"
+      },
+      "beads": "tockteam-qwzg.7",
+      "limitations": "Root typecheck has 15 unrelated errors; no final shared build/stage/install or human acceptance"
+    }
+  ],
+  "explicitExceptions": [
+    "No registration or takeover of raycast:// or com.raycast://; provider sign-ins requiring those claims remain incompatible",
+    "Raycast-only AI/browser/window services, non-PKCE proxy and tool/AI entry points remain unsupported",
+    "Windows/Linux unavailable until separately evidenced; no universal Store guarantee"
+  ],
+  "invariants": [
+    "Trusted local extension programs are not sandboxed; renderer remains inert and isolated",
+    "DSH Profile/Loader remains sole DSH composition mechanism",
+    "Approval precedes third-party build/probe/runtime; no new third-party execution from this ledger",
+    "Preserve existing IDs/data/disablement/current-previous recovery, unrelated WIP/index/protected processes",
+    "Native/account/clipboard/Keychain/OS-input verification needs separate immediate permission and supported ownership",
+    "No push, shared generated build/stage/installed barrier or protected installer mutation authority follows from census"
+  ],
+  "requirementRefinements": {
+    "source": "Read-only mechanical cross-check against the full pinned extensions.md, parent-reviewed; no implementation completion follows",
+    "collections": "Audit selectedItemId seeding, visible string/null callbacks, accessories retained beside Detail, global Grid geometry and documented ignored Section props independently",
+    "dropdowns": "Audit host-owned remembered choices separately from LocalStorage, uninstall cleanup, single uncontrolled seed versus controlled no-seed, concrete arrow/Enter/Escape/click-away/filter shortcut paths",
+    "forms": "Audit focusable-row order, Tab wrap, first/autoFocus, hidden search, textarea arrows, backspace editing, Space/Enter file activation, rich picker query/focus and exact submission behavior",
+    "detailAndActions": "Audit inline markup, safe sized images/tables, metadata placement, rowless primary/panel actions and section/loose/submenu boundaries with empty sections suppressed",
+    "dispatchAndLifecycle": "Audit independent deep-link owner/slug/JSON/fallback/type/unknown-command behavior, explicit activation, documented refresh floors/backoff and teardown without Raycast scheme takeover",
+    "runtime": "Audit concrete real-Node streaming/children/WebSocket/WASM/helper lifetimes, not import counts; do not deliberately regress working real Node to Tinycast exclusions",
+    "custody": "Audit all per-extension/command preferences, support/assets, metadata, scheduler/menu records and uninstall cleanup; preserve existing compatibility IDs/data and user disablement"
+  },
+  "interpretation": "Current finite inventory and proving-scope map, not a completion claim. Missing or partial rows remain work under Beads; historical reports and closed leaves do not satisfy broader final gates. Rendered artifacts prove their captured source pins only: newer backend runtime checks do not silently refresh earlier full visual/composition evidence. The October3 ledger remains unchanged."
+}
