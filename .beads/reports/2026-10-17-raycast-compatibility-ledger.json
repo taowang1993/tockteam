@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After finite executing-command subtitle metadata, source/lifecycle review and current view/no-view owned visible verification; public launchCommand, actual native dialogs, full expanded scope and final gates remain open, not a complete requirement audit",
+  "checkpoint": "After finite subtitle metadata and private approved sibling-command snapshots; public launchCommand/source transport/coordinator, actual native dialogs, full expanded scope and final gates remain open, not a complete requirement audit",
   "goal": {
-    "id": "4ecedef6-c98c-4d24-9f48-2935877a2657",
+    "id": "4b0dc34e-1afa-4ef6-9578-ffae55d250f1",
     "objective": "Complete the plan.",
     "complete": false,
     "requirementAuditComplete": false
@@ -57,7 +57,7 @@
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "744edd2c6179d852070a7794f9d44589aa7410f0cbee3b58e8d87a5380645d18"
+      "sha256": "3ce2d68d9fe4da2eaceeddf1cd9b8d04f97b5c6db0bf9c42a166970b53af0101"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -89,7 +89,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "2826d08d4ba8abe761733b833ba407a7e7e479f3c9ad8d659075013421a92d91"
+      "sha256": "3a255f9b62ba9b7381b460c3137dbd9c5eba3420c419cf258deaaee8266398c9"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -105,6 +105,20 @@
     }
   ],
   "verification": {
+    "currentCommandTargetFoundation": {
+      "sourceCommit": "a2cc50ae",
+      "focusedPassed": 6,
+      "relatedPassed": 87,
+      "failed": 0,
+      "skipped": 0,
+      "countsAreAdditive": false,
+      "confirmedReviewFindings": 0,
+      "review": "Parent self-review; no separate independent review claimed",
+      "actualFirstPartyTargetGroups": 3,
+      "nativeEffects": 0,
+      "evidence": ".beads/reports/2026-10-17-raycast-command-targets.md",
+      "scope": "Private Host immutable approved sibling target plus actual view/no-view target environment/input/preferences/metadata and existing lifecycle checks; no public SDK transport, Main/UI handoff, inter-extension or installed proof"
+    },
     "currentCommandMetadata": {
       "sourceCommit": "d28b7039",
       "focusedPassed": 28,
@@ -706,13 +720,16 @@
       },
       "beads": "tockteam-qwzg.8",
       "metadataBeads": "tockteam-qwzg.8.12",
+      "dispatchBeads": "tockteam-qwzg.8.13",
+      "privateTargetBeads": "tockteam-qwzg.8.13.1",
       "completedMembers": [
+        "Private Host may snapshot a named built command from the same approved bundle only after authenticating saved selection/full digest; default selection and state/support/cache locations remain unchanged, with real view/no-view target proofs and no renderer target selector",
         "Public bounded own-data subtitle update, empty-object/undefined-subtitle no-op, empty custom value, null restoring manifest default and real private acknowledgements",
         "Current approved enabled extension/command/digest and session/revision/sequence admission; no field/native-action borrowing or retired trailing-packet commit",
         "Private command metadata survives cold reopen/update/recovery, remains separate from manifest and SDK LocalStorage/Cache bytes, and clears on explicit uninstall",
         "Current view/no-view selected Main/preload/IPC/guard/Manager/child and inert caption, draft/focus and repeated-startup behavior across all8 palettes; source-resolved fast success/failure receipt ordering"
       ],
-      "limitations": "Public launchCommand and own deep-link dispatch remain missing. Root-search publication, generic menu/background metadata, full Desktop/installed and third-party command coverage remain unverified; this leaf does not complete command dispatch"
+      "limitations": "Public launchCommand/source-session transport and command/lane coordinator, multiple installed identities, inter-extension approvals and own deep-link dispatch remain missing. Root-search publication, generic menu/background metadata, full Desktop/installed and third-party coverage remain unverified; private target snapshots do not complete command dispatch"
     },
     {
       "id": "menu-api",
