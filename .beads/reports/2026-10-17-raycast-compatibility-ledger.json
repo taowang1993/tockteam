@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After finite Form.FilePicker source and owned first-party visible verification; actual native dialogs, full expanded scope and final gates remain open, not a complete requirement audit",
+  "checkpoint": "After finite executing-command subtitle metadata, source/lifecycle review and current view/no-view owned visible verification; public launchCommand, actual native dialogs, full expanded scope and final gates remain open, not a complete requirement audit",
   "goal": {
-    "id": "c26fde6d-3b72-4edd-a7ea-c2bcbc496456",
+    "id": "4ecedef6-c98c-4d24-9f48-2935877a2657",
     "objective": "Complete the plan.",
     "complete": false,
     "requirementAuditComplete": false
@@ -21,7 +21,7 @@
     },
     {
       "path": "src/user-raycast-read.ts",
-      "sha256": "b0e1513bd8e036de37b85e8d2f59f8ed617c23bb75bb2f2482dece2d9e2ee73b"
+      "sha256": "7e35c43847316c739c8265e8ae18d8b0579c04dcd93acdb78cbc9b6321a77c8b"
     },
     {
       "path": "src/user-raycast-clipboard.ts",
@@ -33,7 +33,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "f0e8aed127442f3e42ae95d737f9167b31132ba878eff4df574acd78f49cc266"
+      "sha256": "1af5857ea85f162407d8089dc174729f7c41de6a87ab34f5aaa667b8a9e471d7"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -49,27 +49,27 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "7046c8d184359f6fe25b2ff8f6d96747858974d0a9074f0cd57cf8577b21f51a"
+      "sha256": "b428423c4a2de5aa2439cc96a0bfe17efcb85e35960a73dbad08a2e3b4682d61"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "a06f2bc4d377c631167849b61dbeb85913bae4c2485ffa1a54f24434c84da79a"
+      "sha256": "9a5c0a4dc916f12ded17786ff920b3c16bf8684be2cd641f5b475c04f21ff4fc"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "2279f2ccd6b32f6fe6efac0d7800542e5270fe294a6cbc3c516d4106c8e77ae6"
+      "sha256": "744edd2c6179d852070a7794f9d44589aa7410f0cbee3b58e8d87a5380645d18"
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "8d9d598c63d9f56baa161158b6df5f610a5e8b7ba73dacd6ffe589054302a12a"
+      "sha256": "fdf3e149702961138e64fcb7362c7dbe2c33e1b4aab7e38ad959e4cef0e5a5de"
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "5041af579d7bbcd0e4368dcc4649e7500ca79b5154da40136ff52c3977982cf4"
+      "sha256": "f14c3f5b29460721ee081739b4407d627a484ae8b5ec009704972c29b3d45da5"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
-      "sha256": "c678859c302da84f4d2d4af984b85d1fab8256fa8148172585701ebf919c8dcd"
+      "sha256": "627bc23b4917928b0601545b8c3d17c6e0107e8b9c94562a44e41293a1c987ac"
     },
     {
       "path": "src/user-raycast-files.ts",
@@ -88,6 +88,10 @@
       "sha256": "eb1caecf756ec4adc721edd3cc458af2dc615d1c8c06ce794b1fceb03179c024"
     },
     {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "2826d08d4ba8abe761733b833ba407a7e7e479f3c9ad8d659075013421a92d91"
+    },
+    {
       "path": "src/user-raycast-storage.ts",
       "sha256": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2"
     },
@@ -101,13 +105,41 @@
     }
   ],
   "verification": {
+    "currentCommandMetadata": {
+      "sourceCommit": "d28b7039",
+      "focusedPassed": 28,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "relatedPassed": 392,
+      "relatedFailed": 0,
+      "relatedSkipped": 7,
+      "countsAreAdditive": false,
+      "fixedConfirmedFindings": 4,
+      "unresolvedReviewFindings": 0,
+      "viewThemeVariants": 8,
+      "noViewThemeVariants": 8,
+      "actualFirstPartyCommands": 25,
+      "acceptedMetadataNotifications": 81,
+      "nativeEffects": 0,
+      "screenshots": 18,
+      "recordedProcessesStopped": 37,
+      "allChildBirthsReconciled": true,
+      "readonlySourcePinsPerRun": 312,
+      "minimumSubtitleContrast": 4.832895561154151,
+      "minimumFieldFocusContrast": 11.738037009519548,
+      "remaining": [],
+      "evidence": ".beads/reports/2026-10-17-raycast-command-metadata.md",
+      "scope": "Current selected Main/state/open/mutate, production preload/IPC/guard/Manager, actual private first-party child/persistence and inert renderer; not full Desktop, root search, launchCommand, generic menus/background, third-party, native effects, installed or human acceptance"
+    },
     "currentApiFixture": {
       "passed": 45,
       "failed": 0,
       "skipped": 0,
       "exactFirstPartyInputs": 12,
       "exactExternals": ["node:crypto", "node:http", "node:path", "node:url", "react"],
-      "productionChanged": false,
+      "productionChanged": true,
+      "reverifiedAt": "d28b7039",
+      "currentEvidence": ".beads/reports/2026-10-17-raycast-command-metadata.md",
       "evidence": ".beads/reports/2026-10-17-raycast-api-fixture.md",
       "scope": "Explicit current import census and 17 legacy aliases plus related pure SDK checks; not full API or release coverage"
     },
@@ -666,14 +698,21 @@
         "updateCommandMetadata changes only executing command subtitle",
         "own independent deep links, unknown-command errors"
       ],
-      "implementation": "missing",
+      "implementation": "partial",
       "verification": {
-        "source": "not-verified",
-        "ownedPreview": "not-verified",
+        "source": "tests/user-raycast-command-metadata-*.test.ts",
+        "ownedPreview": ".beads/reports/2026-10-17-raycast-command-metadata/proof.json",
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "No public launchCommand/updateCommandMetadata path"
+      "metadataBeads": "tockteam-qwzg.8.12",
+      "completedMembers": [
+        "Public bounded own-data subtitle update, empty-object/undefined-subtitle no-op, empty custom value, null restoring manifest default and real private acknowledgements",
+        "Current approved enabled extension/command/digest and session/revision/sequence admission; no field/native-action borrowing or retired trailing-packet commit",
+        "Private command metadata survives cold reopen/update/recovery, remains separate from manifest and SDK LocalStorage/Cache bytes, and clears on explicit uninstall",
+        "Current view/no-view selected Main/preload/IPC/guard/Manager/child and inert caption, draft/focus and repeated-startup behavior across all8 palettes; source-resolved fast success/failure receipt ordering"
+      ],
+      "limitations": "Public launchCommand and own deep-link dispatch remain missing. Root-search publication, generic menu/background metadata, full Desktop/installed and third-party command coverage remain unverified; this leaf does not complete command dispatch"
     },
     {
       "id": "menu-api",
