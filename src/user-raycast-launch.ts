@@ -1,4 +1,5 @@
 import { snapshotUserRaycastArgumentDefinitions } from './user-raycast-contract.ts'
+import { isUserRaycastCreatorName } from './user-raycast-environment.ts'
 
 export type UserRaycastLaunchType = 'userInitiated' | 'background'
 type JSONValue = null | boolean | number | string | readonly JSONValue[] | UserRaycastLaunchContext
@@ -14,6 +15,17 @@ export type UserRaycastLaunchProps = Readonly<{
   arguments: Readonly<Record<string, string>>
   launchContext?: UserRaycastLaunchContext
   fallbackText?: string
+}>
+
+export type UserRaycastCommandLaunchOptions = Readonly<{
+  name: string; type: UserRaycastLaunchType
+  arguments?: Readonly<Record<string, string>> | null
+  context?: Readonly<Record<string, unknown>> | null
+  fallbackText?: string | null
+}> & (Readonly<{ ownerOrAuthorName: string; extensionName: string }> | Readonly<{ ownerOrAuthorName?: never; extensionName?: never }>)
+export type UserRaycastCommandLaunch = Readonly<{
+  name: string; type: UserRaycastLaunchType; arguments?: Readonly<Record<string, string>>
+  context?: UserRaycastLaunchContext; fallbackText?: string; ownerOrAuthorName?: string; extensionName?: string
 }>
 
 const invalid = (): never => { throw new Error('Invalid command launch inputs') }
@@ -38,11 +50,27 @@ function array(value: unknown, max: number): unknown[] {
 }
 
 /** JSON-only private metadata: no getters, toJSON calls, shared aliases or prototype setters. */
-export function snapshotUserRaycastLaunchContext(value: unknown): UserRaycastLaunchContext {
+export function snapshotUserRaycastLaunchContext(value: unknown): UserRaycastLaunchContext { return snapshotLaunchContext(value, false) }
+function snapshotLaunchContext(value: unknown, serializeNodeValues: boolean): UserRaycastLaunchContext {
   let nodes = 0, bytes = 0
   const consume = (amount: number): void => { bytes += amount; if (bytes > 32768) invalid() }
   const snapshot = (entry: unknown, depth = 0): JSONValue => {
     if (++nodes > 512 || depth > 16) return invalid()
+    if (serializeNodeValues && entry && typeof entry === 'object') {
+      if (Object.getPrototypeOf(entry) === Date.prototype) {
+        if (Reflect.ownKeys(entry).length) return invalid()
+        entry = Date.prototype.toISOString.call(entry)
+      } else if (Buffer.isBuffer(entry) && Object.getPrototypeOf(entry) === Buffer.prototype) {
+        const keys = Reflect.ownKeys(entry)
+        if (keys.length > 512 || keys.some((key, index) => key !== String(index))) return invalid()
+        const data = keys.map(key => {
+          const property = Object.getOwnPropertyDescriptor(entry, key)
+          if (!property?.enumerable || !Object.hasOwn(property, 'value') || !Number.isInteger(property.value) || property.value < 0 || property.value > 255) return invalid()
+          return property.value as number
+        })
+        entry = { type: 'Buffer', data }
+      }
+    }
     if (entry === null || typeof entry === 'boolean' || typeof entry === 'number' && Number.isFinite(entry) || text(entry, 32768)) {
       consume(Buffer.byteLength(JSON.stringify(entry))); return entry as null | boolean | number | string
     }
@@ -61,6 +89,35 @@ export function snapshotUserRaycastLaunchContext(value: unknown): UserRaycastLau
   // Context itself is a record; arrays and primitives are only valid below it.
   record(value)
   return snapshot(value) as UserRaycastLaunchContext
+}
+
+/** SDK intent is inert data; target declarations and permission remain the Host's responsibility. */
+export function snapshotUserRaycastCommandLaunch(value: unknown, serializeNodeValues = false): UserRaycastCommandLaunch {
+  try {
+    const supplied = Object.fromEntries(record(value))
+    if (Object.keys(supplied).some(key => !['name', 'type', 'arguments', 'context', 'fallbackText', 'ownerOrAuthorName', 'extensionName'].includes(key))
+      || typeof supplied.name !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(supplied.name)
+      || supplied.type !== 'userInitiated' && supplied.type !== 'background'
+      || supplied.fallbackText != null && !text(supplied.fallbackText)
+      || (supplied.extensionName !== undefined || supplied.ownerOrAuthorName !== undefined)
+        && (typeof supplied.extensionName !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(supplied.extensionName) || !isUserRaycastCreatorName(supplied.ownerOrAuthorName))) return invalid()
+    const args = supplied.arguments == null ? undefined : record(supplied.arguments)
+    if (args && (args.length > 3 || args.some(([key, value]) => !key || !text(key, 128) || !text(value)))) return invalid()
+    const request: UserRaycastCommandLaunch = Object.freeze({ name: supplied.name, type: supplied.type,
+      ...(args === undefined ? {} : { arguments: Object.freeze(Object.fromEntries(args)) as Readonly<Record<string, string>> }),
+      ...(supplied.context == null ? {} : { context: snapshotLaunchContext(supplied.context, serializeNodeValues) }),
+      ...(supplied.fallbackText == null ? {} : { fallbackText: supplied.fallbackText as string }),
+      ...(supplied.extensionName === undefined ? {} : { extensionName: supplied.extensionName as string, ownerOrAuthorName: supplied.ownerOrAuthorName as string }),
+    })
+    if (Buffer.byteLength(JSON.stringify(request)) > 65536) return invalid()
+    return request
+  } catch { throw new Error('Invalid command launch options') }
+}
+
+/** Private frames carry only the normalized JSON form, never nullable or Node-valued SDK inputs. */
+export function isUserRaycastCommandLaunch(value: unknown): value is UserRaycastCommandLaunch {
+  try { return Object.keys(snapshotUserRaycastCommandLaunch(value)).length === Reflect.ownKeys(value as object).length }
+  catch { return false }
 }
 
 /** Declarations come from the approved command snapshot, never caller-supplied metadata. */

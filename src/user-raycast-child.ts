@@ -15,7 +15,7 @@ import { createUserRaycastCache } from './user-raycast-cache.ts'
 import { createUserRaycastApplicationLookup } from './user-raycast-application-lookup.ts'
 import { createUserRaycastClipboardLookup } from './user-raycast-clipboard.ts'
 import { createUserRaycastReadChannel } from './user-raycast-read.ts'
-import { prepareUserRaycastLaunch } from './user-raycast-launch.ts'
+import { isUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import { resolveUserRaycastImageAsset } from './user-raycast-image-assets.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
 import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
@@ -50,6 +50,10 @@ const applicationReads = createUserRaycastApplicationLookup({ extensionId, sessi
 const clipboardReads = createUserRaycastClipboardLookup({ extensionId, sessionId, revision: () => revision }, send)
 const metadataUpdates = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
   channel: 'metadata', label: 'Command metadata', isRequest: (value: unknown): value is UserRaycastCommandMetadata => snapshotUserRaycastCommandMetadata(value) !== undefined,
+  snapshot: (_request, value) => value === null ? null : undefined,
+})
+const commandLaunches = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
+  channel: 'launch', label: 'Command launch', isRequest: isUserRaycastCommandLaunch,
   snapshot: (_request, value) => value === null ? null : undefined,
 })
 const serialize = (value: Node | string): unknown => {
@@ -173,6 +177,7 @@ api.configureCompatibility({
   applicationLookup: applicationReads.lookup,
   clipboardRead: clipboardReads.lookup,
   updateCommandMetadata: async (metadata: UserRaycastCommandMetadata) => { await metadataUpdates.lookup(metadata) },
+  launchCommand: async (request: UserRaycastCommandLaunch) => { await commandLaunches.lookup(request) },
   native: (request: { kind: string; text?: string; url?: string; path?: string; paths?: readonly string[]; target?: string; application?: UserRaycastApplication }) => new Promise<void>((resolve, reject) => {
     if (request.kind !== 'copy' && request.kind !== 'openWeb' && request.kind !== 'showInFinder' && request.kind !== 'openFile' && request.kind !== 'trash' && request.kind !== 'openApplication') { reject(new Error(`Raycast native effect ${request.kind} is unsupported for user extensions`)); return }
     const copy = request.kind === 'copy', finder = request.kind === 'showInFinder', trash = request.kind === 'trash', app = request.kind === 'openApplication', filesystem = finder || request.kind === 'openFile', label = copy ? 'Copy' : finder ? 'Finder' : trash ? 'Trash' : app ? 'Application opening' : filesystem ? 'File opening' : 'Browser'
@@ -244,7 +249,7 @@ const readLines = createTrustedRaycastLineReader(TRUSTED_RAYCAST_INPUT_FRAME_BYT
 process.stdin.on('data', (chunk: string) => {
   for (const line of readLines(chunk)) {
     const event = JSON.parse(line) as { type?: string; revision?: number; eventId?: string; kind?: string; value?: UserRaycastFieldValue; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
-    if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event)) continue
+    if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event)) continue
     if (event.type === 'native-result') {
       const waiting = typeof event.requestId === 'string' ? nativePending.get(event.requestId) : undefined
       if (!waiting || event.revision !== activeAction?.revision || event.eventId !== activeAction?.eventId || typeof event.succeeded !== 'boolean') throw new Error('Stale native outcome')
@@ -313,7 +318,7 @@ process.stdin.on('data', (chunk: string) => {
     }).finally(() => { activeAction = undefined })
   }
 })
-process.stdin.on('end', () => { applicationReads.close(); clipboardReads.close(); metadataUpdates.close(); process.exit(0) })
+process.stdin.on('end', () => { applicationReads.close(); clipboardReads.close(); metadataUpdates.close(); commandLaunches.close(); process.exit(0) })
 // Every imported byte is from an approved digest snapshot. No build or source probe runs before approval.
 const imported = await import(pathToFileURL(join(process.cwd(), 'source', `${command}.js`)).href)
 const Command = typeof imported.default === 'function' ? imported.default : imported.default?.default

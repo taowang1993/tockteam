@@ -6,7 +6,7 @@ import { afterSucceededEffect } from './trusted-raycast-effect-callback.ts'
 export { AI, BrowserExtension, WindowManagement } from './user-raycast-unavailable-services.ts'
 import { isUserRaycastAppearance, isUserRaycastCreatorName } from './user-raycast-environment.ts'
 import { userRaycastCommonShortcuts } from './user-raycast-common-shortcuts.ts'
-import { snapshotUserRaycastLaunchContext, type UserRaycastLaunchContext } from './user-raycast-launch.ts'
+import { snapshotUserRaycastCommandLaunch, snapshotUserRaycastLaunchContext, type UserRaycastCommandLaunch, type UserRaycastCommandLaunchOptions, type UserRaycastLaunchContext } from './user-raycast-launch.ts'
 import { snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys } from './user-raycast-files.ts'
 import { snapshotUserRaycastClipboard, validateUserRaycastClipboardOptions, type UserRaycastClipboardRequest, type UserRaycastClipboardContent } from './user-raycast-clipboard.ts'
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
@@ -168,11 +168,12 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; hud?: (message: string) => void; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; hud?: (message: string) => void; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
 let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
 let commandMetadata: Compatibility['updateCommandMetadata']
+let commandLauncher: Compatibility['launchCommand']
 let compatibilityOwner = Symbol()
 let commandEnvironment: CommandEnvironment | undefined
 export let queryEpoch = 0
@@ -188,6 +189,9 @@ export function configureCompatibility(value: Compatibility): void {
   const metadata = Object.getOwnPropertyDescriptor(value, 'updateCommandMetadata')
   if (metadata && (!Object.hasOwn(metadata, 'value') || metadata.value !== undefined && typeof metadata.value !== 'function')
     || !metadata && 'updateCommandMetadata' in value) throw new Error('Invalid command metadata provider')
+  const launcher = Object.getOwnPropertyDescriptor(value, 'launchCommand')
+  if (launcher && (!Object.hasOwn(launcher, 'value') || launcher.value !== undefined && typeof launcher.value !== 'function')
+    || !launcher && 'launchCommand' in value) throw new Error('Invalid command launch provider')
   const creator = value.environment == null ? undefined : Object.getOwnPropertyDescriptor(value.environment, 'ownerOrAuthorName')
   // Validate this optional member before spreading any provider or replacing active delegates.
   if (creator && (!Object.hasOwn(creator, 'value') || creator.value !== undefined && !isUserRaycastCreatorName(creator.value))) throw new Error('Invalid command environment')
@@ -211,6 +215,7 @@ export function configureCompatibility(value: Compatibility): void {
   applicationLookup = applications?.value
   clipboardRead = clipboard?.value
   commandMetadata = metadata?.value
+  commandLauncher = launcher?.value
   compatibilityOwner = Symbol()
   commandEnvironment = snapshot
 }
@@ -733,6 +738,14 @@ export async function savePreferenceValues(next: Readonly<Record<string, boolean
 export async function getSelectedText(): Promise<string> {
   // The source handles optional auto-input failures and keeps manual input available.
   return compatibility.selection()
+}
+export async function launchCommand(options: UserRaycastCommandLaunchOptions): Promise<void> {
+  const provider = commandLauncher, owner = compatibilityOwner, request = snapshotUserRaycastCommandLaunch(options, true)
+  if (owner !== compatibilityOwner) throw new Error('Command launch is no longer current')
+  if (!provider) return unsupported('launchCommand')
+  try { await provider(request) }
+  catch (error) { if (owner !== compatibilityOwner) throw new Error('Command launch is no longer current'); throw error }
+  if (owner !== compatibilityOwner) throw new Error('Command launch is no longer current')
 }
 export async function updateCommandMetadata(metadata: { subtitle?: string | null }): Promise<void> {
   const provider = commandMetadata, owner = compatibilityOwner, request = snapshotUserRaycastCommandMetadata(metadata)
