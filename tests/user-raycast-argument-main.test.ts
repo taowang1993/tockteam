@@ -37,11 +37,12 @@ test('oversized implicit option labels keep installed management available with 
 })
 
 test('production Main dispatch passes only values and reviewed digest; active menu input changes are not silently ignored', async () => {
-  const calls: unknown[][] = [], context = { userRaycastSourceBusy: false, userRaycast: { menuActive: false, start: async (...args: unknown[]) => { calls.push(args) } } }
+  const calls: unknown[][] = [], context = { userRaycastInstall: { status: () => ({ mode: 'menu-bar' as string | undefined }) }, userRaycastSourceBusy: false, userRaycast: { menuActive: false, start: async (...args: unknown[]) => { calls.push(args) } } }
   const open = evaluate(argumentMainBindings().open, context), owner = { webContentsId: 31 }, digest = 'a'.repeat(64), request = { digest, arguments: { query: '  Étude 李 🙂  ' } }
   await open(owner, request)
   assert.deepEqual(JSON.parse(JSON.stringify(calls)), [[owner, { arguments: request.arguments }, digest]])
   context.userRaycastSourceBusy = true; await assert.rejects(open(owner, request), /unavailable or busy/); context.userRaycastSourceBusy = false
   context.userRaycast.menuActive = true; await assert.rejects(open(owner, request), /already active/); await open(owner); assert.equal(calls.length, 1)
   context.userRaycast.menuActive = false; await open(owner); assert.equal(calls.length, 2); assert.equal(calls[1]![1], undefined); assert.equal(calls[1]![2], undefined)
+  context.userRaycast.menuActive = true; context.userRaycastInstall.status = () => ({ mode: undefined }); await open(owner, request); assert.equal(calls.length, 3, 'A separate active menu cannot prevent opening a foreground primary')
 })

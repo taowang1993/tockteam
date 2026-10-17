@@ -6,7 +6,7 @@ import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.
 import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection } from './user-raycast-grid-content.ts'
 import { isUserRaycastBrowserImageSource } from './user-raycast-svg-content.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
-import { isUserRaycastViewMessage, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
+import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 
 type ActionShortcut = { key: string; modifiers: number; aria: string; label: string }
@@ -54,7 +54,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.setAttribute('aria-label', 'Raycast-Compatible Extensions')
   element.dataset.userRaycast = 'true'
   const title = document.createElement('h2')
-  title.className = 'm-0 text-base font-semibold'
+  title.className = 'm-0 min-w-0 break-words text-base font-semibold'
   title.textContent = 'Raycast-Compatible Extensions'
   const subtitle = document.createElement('p')
   subtitle.className = 'm-0 text-sm text-muted-foreground'
@@ -123,6 +123,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.append(close, title, subtitle, warning, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false
+  let operationRevision = 0
+  let running: { sessionId: string; launch: UserRaycastLaunchInfo; mode: 'view' | 'no-view' | 'menu-bar' } | undefined
+  const runtimeMode = () => running?.mode ?? state.mode
   let reviewed = false
   let reviewedSource = false
   let removing = false
@@ -173,17 +176,19 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const execute = async (action: () => Promise<unknown> | void): Promise<void> => {
     const argumentFocus = argumentInputs.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
-    const feedbackAtStart = feedbackRevision
+    const feedbackAtStart = feedbackRevision, operation = ++operationRevision
     busy = true; paint()
-    try { await action(); if (!disposed && feedbackRevision === feedbackAtStart && (!state.enabled || state.mode !== 'menu-bar') && !(state.mode === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error]')) setFeedback('') }
-    catch (error) { if (!disposed) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed', 'alert') }
-    finally { busy = false; if (!disposed) { paint(); if (argumentFocus?.isConnected && document.activeElement === document.body) argumentFocus.focus() } }
+    try { await action(); if (!disposed && operation === operationRevision && feedbackRevision === feedbackAtStart && (!state.enabled || runtimeMode() !== 'menu-bar') && !(runtimeMode() === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error]')) setFeedback('') }
+    catch (error) { if (!disposed && operation === operationRevision) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed', 'alert') }
+    finally { if (!disposed && operation === operationRevision) { busy = false; paint(); if (argumentFocus?.isConnected && document.activeElement === document.body) argumentFocus.focus() } }
   }
   const paintSubtitle = (): void => {
-    commandSubtitle.hidden = !state.installed || !state.launch?.subtitle
-    commandSubtitle.textContent = state.launch?.subtitle ?? ''
+    const launch = running?.launch ?? state.launch
+    commandSubtitle.hidden = !launch?.subtitle || !running && !state.installed
+    commandSubtitle.textContent = launch?.subtitle ?? ''
   }
   const paint = (): void => {
+    title.textContent = running?.launch.title ?? 'Raycast-Compatible Extensions'
     paintSubtitle()
     argumentInputs.update(state.launch, busy || !state.installed || !state.enabled, state.launchError)
     if (!state.enabled || !state.installed) argumentInputs.clearPasswords()
@@ -216,10 +221,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       label.append(checkbox, document.createTextNode('I reviewed the selected source and accept account-level access.'))
       controls.append(label, button('Review and Install', 'approve', async () => { state = await bridge.userRaycastApprove(candidate.digest); reviewed = false }, !reviewed))
     }
-    if (state.hasPrevious) controls.append(button('Restore Previous Version', 'recover', async () => { await bridge.userRaycastClose(); active = undefined; rendered.replaceChildren(); state = await bridge.userRaycastMutate('recover') }))
+    if (state.hasPrevious) controls.append(button('Restore Previous Version', 'recover', async () => { await bridge.userRaycastClose(); running = undefined; active = undefined; rendered.replaceChildren(); state = await bridge.userRaycastMutate('recover') }))
     if (!state.installed) return
     if (state.enabled) {
-      controls.append(button(state.mode === 'menu-bar' ? 'Activate Menu Bar' : state.mode === 'no-view' ? 'Run Command' : 'Open Command', 'open', async () => {
+      controls.append(button(running && running.launch.command !== state.launch?.command ? 'Open Primary Command' : state.mode === 'menu-bar' ? 'Activate Menu Bar' : state.mode === 'no-view' ? 'Run Command' : 'Open Command', 'open', async () => {
         const request = argumentInputs.collect(state.digest)
         if (!request) return
         try { await bridge.userRaycastOpen(request) }
@@ -233,11 +238,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         }
         if (!disposed) { argumentInputs.clearPasswords(); if (state.mode === 'menu-bar') setFeedback('Menu Bar Active') }
       }, state.launchError !== undefined))
-      controls.append(button('Disable', 'disable', async () => { await bridge.userRaycastClose(); active = undefined; rendered.replaceChildren(); state = await bridge.userRaycastMutate('disable') }))
+      controls.append(button('Disable', 'disable', async () => { await bridge.userRaycastClose(); running = undefined; active = undefined; rendered.replaceChildren(); state = await bridge.userRaycastMutate('disable') }))
     } else controls.append(button('Enable', 'enable', async () => { state = await bridge.userRaycastMutate('enable') }))
     controls.append(button(removing ? 'Confirm Remove' : 'Remove Extension', 'remove', async () => {
       if (!removing) { removing = true; setFeedback('Select Confirm Remove to remove this extension.'); return }
-      await bridge.userRaycastClose(); active = undefined; rendered.replaceChildren(); state = await bridge.userRaycastMutate('remove'); removing = false
+      await bridge.userRaycastClose(); running = undefined; active = undefined; rendered.replaceChildren(); state = await bridge.userRaycastMutate('remove'); removing = false
     }))
   }
   const collect = (node: Node | string, type: string, output: Node[], excludeType?: string): void => {
@@ -386,6 +391,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) throw new Error('Extension field is no longer open')
       const identity = { sessionId, revision: active.revision, eventId: id, requestId: `field-request-${++fieldSequence}` }
       await bridge.userRaycastEvent(kind === 'fileRequested' ? { ...identity, kind } : { ...identity, kind, value })
+      if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) return
       clearFieldFailure(`${id}:${kind}`)
       if (kind === 'fieldChanged') {
         if (field.dirty === version) { delete field.dirty; applyValue(field) }
@@ -482,7 +488,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     setActionPending(true)
     if (date && active.revision !== date.revision) { setActionPending(false); throw new Error('Date action changed. Open the picker again.') }
     try { await bridge.userRaycastEvent(date ? { sessionId, revision: date.revision, eventId: id, kind: 'datePicked', value: date.value } : { sessionId, revision: active.revision, eventId: id, kind: 'action' }) }
-    catch (error) { setActionPending(false); throw error }
+    catch (error) { if (!disposed && active?.sessionId === sessionId) { setActionPending(false); throw error } }
   }
   const activateAction = (action: Node, control: HTMLButtonElement, sessionId: string, submitForm?: string, isVisible?: () => boolean): Promise<void> | void => {
     if (disposed || actionPending || active?.sessionId !== sessionId || !control.isConnected || control.closest('[hidden], [inert], [aria-hidden="true"]') || isVisible && !isVisible()) return
@@ -694,8 +700,23 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (panel.childElementCount) region.append(panel)
     return region
   }
+  const retireView = (): void => {
+    closeDatePicker?.()
+    for (const field of fields.values()) retireField(field)
+    forms.clear(); formMode = false; actionPending = false; queuedFields = 0; fieldQueue = Promise.resolve(); navigationKey = navigationDepth = searchRequest = 0; navigationEventId = selectionEventId = undefined; reportedSelection = selectionSeed = collectionFailure = undefined; selectedItem = null; screenPositions.length = 0; searchText = ''; collectionPage = 0; rendered.replaceChildren()
+    close.textContent = 'Back to Search'; close.disabled = false; delete close.dataset.userRaycastAction
+  }
   const update = (message: UserRaycastMessage): void => {
     if (disposed) return
+    if (message.type === 'launching') {
+      if (!isUserRaycastViewMessage(message) || running?.sessionId === message.sessionId) return
+      retireView(); operationRevision++; busy = false
+      running = { sessionId: message.sessionId, launch: message.launch!, mode: message.mode! }
+      active = { extensionId: message.extensionId, sessionId: message.sessionId, revision: -1 }
+      argumentInputs.clearPasswords(); paint(); setFeedback('Starting Command')
+      return
+    }
+    if (running && message.sessionId !== running.sessionId) return
     if (message.type === 'auth-url') {
       if (message.extensionId !== 'linear' || !message.url) return
       active = { extensionId: message.extensionId, sessionId: message.sessionId, revision: message.revision }
@@ -717,29 +738,32 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (message.type !== 'ready' && active && message.sessionId !== active.sessionId) return
     if (message.type === 'metadata') {
-      if (!isUserRaycastViewMessage(message) || !state.installed || !state.enabled || !state.launch || message.digest !== state.digest || message.command !== state.launch.command
+      const current = running?.launch ?? state.launch
+      if (!isUserRaycastViewMessage(message) || !running && (!state.installed || !state.enabled) || !current || message.digest !== current.digest || message.command !== current.command
         || active && (message.extensionId !== active.extensionId || message.revision < active.revision)) return
-      const { subtitle: _previous, ...launch } = state.launch
-      state = { ...state, launch: message.subtitle === null ? launch : { ...launch, subtitle: message.subtitle! } }
+      const { subtitle: _previous, ...previous } = current, launch = message.subtitle === null ? previous : { ...previous, subtitle: message.subtitle! }
+      if (running) running.launch = launch
+      if (state.launch?.command === message.command && state.digest === message.digest) state = { ...state, launch }
       paintSubtitle(); return
     }
-    if (message.type === 'error') { closeDatePicker?.(); setActionPending(false); active = undefined; setFeedback(message.message ?? 'Extension failed', 'alert'); return }
+    if (message.type === 'error') { retireView(); active = undefined; setFeedback(message.message ?? 'Extension failed', 'alert'); return }
     if (message.type === 'outcome') {
-      if (message.eventId === 'run' && state.mode === 'no-view') active = undefined
+      if (message.eventId === 'run' && runtimeMode() === 'no-view') active = undefined
       setActionPending(false); applyFocusRequests(); setFeedback(message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', message.succeeded ? 'status' : 'alert'); return
     }
     if (message.type === 'toast') { setFeedback(message.title ?? ''); return }
     if (!message.root || typeof message.root !== 'object') return
     const detailFocus = captureDetailFocus()
     if (message.type === 'ready') {
-      if (active?.sessionId !== message.sessionId) { for (const field of fields.values()) retireField(field); forms.clear(); formMode = false; actionPending = false; queuedFields = 0; fieldQueue = Promise.resolve(); navigationKey = navigationDepth = searchRequest = 0; navigationEventId = selectionEventId = undefined; reportedSelection = selectionSeed = collectionFailure = undefined; selectedItem = null; screenPositions.length = 0; searchText = ''; collectionPage = 0; rendered.replaceChildren() }
+      if (active?.sessionId !== message.sessionId) retireView()
       active = { extensionId: message.extensionId, sessionId: message.sessionId, revision: message.revision }
     }
     else if (!active || active.extensionId !== message.extensionId || active.sessionId !== message.sessionId || message.revision <= active.revision) return
     else active.revision = message.revision
     closeDatePicker?.()
-    if (state.mode === 'menu-bar') { rendered.replaceChildren(); setFeedback('Menu Bar Active'); return }
-    if (state.mode === 'no-view') { rendered.replaceChildren(); setFeedback('Running Command'); return }
+    if (runtimeMode() === 'menu-bar') { rendered.replaceChildren(); setFeedback('Menu Bar Active'); return }
+    if (runtimeMode() === 'no-view') { rendered.replaceChildren(); setFeedback('Running Command'); return }
+    if (message.type === 'ready' && feedback.textContent === 'Starting Command') setFeedback('', 'status')
     const root = message.root as Node
     if (feedback.textContent === gridColorError && rendered.querySelector('[data-grid-color-error]')) setFeedback('', 'status')
     const nextKey = Number(root.props.navigationKey ?? 0), nextDepth = Number(root.props.navigationDepth ?? 0), nextRequest = Number(root.props.searchRequest ?? 0)
@@ -1092,5 +1116,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, focus: () => close.focus(), dispose: () => { disposed = true; argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

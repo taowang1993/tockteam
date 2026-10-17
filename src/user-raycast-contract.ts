@@ -245,6 +245,8 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
   if (value.type === 'metadata') return argumentRecord(value) && exact(value, ['type', 'extensionId', 'sessionId', 'revision', 'digest', 'command', 'subtitle'])
     && digest(value.digest) && commandIdentity(value.command) && typeof value.sessionId === 'string' && value.sessionId.length > 0
     && (value.subtitle === null || typeof value.subtitle === 'string' && snapshotUserRaycastCommandMetadata({ subtitle: value.subtitle }) !== undefined)
+  if (value.type === 'launching') return argumentRecord(value) && exact(value, ['type', 'extensionId', 'sessionId', 'revision', 'launch', 'mode'])
+    && value.sessionId.length > 0 && value.revision === 0 && isUserRaycastLaunchInfo(value.launch) && ['view', 'no-view', 'menu-bar'].includes(value.mode as string)
   if (value.type === 'auth-url') return value.extensionId === 'linear' && isUserRaycastAuthUrl(value.url)
   if (value.type === 'ready' || value.type === 'patch') return record(value.root) && value.root.type === 'root' && Array.isArray(value.root.children)
   if (value.type === 'outcome') return typeof value.eventId === 'string' && value.eventId.length <= 128 && typeof value.succeeded === 'boolean' && typeof value.message === 'string' && value.message.length <= 512

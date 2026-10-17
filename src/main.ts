@@ -21,6 +21,7 @@ import { UserRaycastInstall } from './user-raycast-install.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
 import { UserRaycastManager } from './user-raycast-manager.ts'
+import { UserRaycastCommandOwner } from './user-raycast-command-owner.ts'
 import { requestUserRaycastFinderReveal } from './user-raycast-finder.ts'
 import { requestUserRaycastFileOpen } from './user-raycast-open.ts'
 import { requestUserRaycastTrash } from './user-raycast-trash.ts'
@@ -601,7 +602,7 @@ let queuedPaths: string[] = []
 let queuedProtocolUrls: string[] = []
 let tockTutorPreviousThemeSource: 'system' | 'light' | 'dark' | undefined
 let trustedRaycast: TrustedRaycastManager | undefined
-let userRaycast: UserRaycastManager | undefined
+let userRaycast: UserRaycastCommandOwner | undefined
 let userRaycastMenuTray: Tray | undefined
 let userRaycastInstall: UserRaycastInstall | undefined
 let userRaycastRegistry: UserRaycastRegistry | undefined
@@ -2338,8 +2339,35 @@ function initializeLauncher(): void {
   if (process.platform === 'darwin') {
     userRaycastInstall = new UserRaycastInstall(join(app.getPath('userData'), 'launcher', 'user-raycast-install'))
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
-    userRaycast = new UserRaycastManager({
+    userRaycast = new UserRaycastCommandOwner({
       install: userRaycastInstall,
+      isOwnerCurrent: owner => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId),
+      foregroundOwner: async () => {
+        await launcherController?.show()
+        const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+        if (!window || quitting) throw new Error('Launcher owner is unavailable')
+        return Object.freeze({ webContentsId: window.webContents.id })
+      },
+      onMessage: (owner, message, command) => {
+        if (command.mode === 'menu-bar' && (message.type === 'ready' || message.type === 'patch')) {
+          if (message.extensionId !== 'color-picker') throw new Error('This menu-bar command is unsupported')
+          if (!userRaycastMenuTray) {
+            const icon = nativeImage.createFromBuffer(userRaycast!.menuIcon()).resize({ width: 18, height: 18 })
+            if (icon.isEmpty()) throw new Error('Approved menu icon is invalid')
+            userRaycastMenuTray = new Tray(icon)
+            userRaycastMenuTray.setToolTip('Color Picker')
+          }
+          userRaycastMenuTray.setContextMenu(Menu.buildFromTemplate(colorPickerMenu(message.root, eventId => {
+            try { userRaycast?.send(owner, { sessionId: message.sessionId, revision: message.revision, eventId, kind: 'action' }) }
+            catch (error) { appendLog('desktop', `Color Picker menu action failed: ${String(error).slice(0, 512)}`) }
+          })))
+        }
+        const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
+        if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
+      },
+      onError: (_owner, error, command) => { if (command.mode === 'menu-bar') destroyUserRaycastMenu(); appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
+      createManager: (command, callbacks) => new UserRaycastManager({
+      install: userRaycastInstall!,
       runtime: join(trustedCandidateRoot, 'user-raycast'),
       artifact: join(trustedCandidateRoot, 'trusted-raycast', 'artifact.tar'),
       nodePath: runtimePaths().nodeBinary,
@@ -2348,12 +2376,12 @@ function initializeLauncher(): void {
       applicationLookupForSession: (capturedOwner, mode) => {
         const read = userRaycastApplications.forSession(mode)
         return (owner, request, isCurrent, signal) => read(request, () => owner.webContentsId === capturedOwner.webContentsId
-          && !trustedRaycastDenyEffectsProofEnabled && isCurrent() && (userRaycast?.menuActive === true
+          && !trustedRaycastDenyEffectsProofEnabled && isCurrent() && (command.mode === 'menu-bar'
             || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal)
       },
       clipboardRead: (owner, request, readIsCurrent, signal) => readUserRaycastClipboard(request, {
         signal,
-        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && readIsCurrent() && (userRaycast?.menuActive === true
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && readIsCurrent() && (command.mode === 'menu-bar'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
         formats: () => clipboard.availableFormats(), text: () => clipboard.readText(), html: () => clipboard.readHTML(),
         fileURL: () => clipboard.read('public.file-url'),
@@ -2368,54 +2396,38 @@ function initializeLauncher(): void {
           return dialog.showOpenDialog(window, options)
         },
       }),
-      onMessage: (owner, message) => {
-        if (userRaycast?.menuActive && (message.type === 'ready' || message.type === 'patch')) {
-          if (message.extensionId !== 'color-picker') throw new Error('This menu-bar command is unsupported')
-          if (!userRaycastMenuTray) {
-            const icon = nativeImage.createFromBuffer(userRaycast.menuIcon()).resize({ width: 18, height: 18 })
-            if (icon.isEmpty()) throw new Error('Approved menu icon is invalid')
-            userRaycastMenuTray = new Tray(icon)
-            userRaycastMenuTray.setToolTip('Color Picker')
-          }
-          userRaycastMenuTray.setContextMenu(Menu.buildFromTemplate(colorPickerMenu(message.root, eventId => {
-            try { userRaycast?.send(owner, { revision: message.revision, eventId, kind: 'action' }) }
-            catch (error) { appendLog('desktop', `Color Picker menu action failed: ${String(error).slice(0, 512)}`) }
-          })))
-        }
-        const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
-        if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
-      },
-      onError: (_owner, error) => { destroyUserRaycastMenu(); appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
+      ...callbacks,
       copyText: (owner, text) => {
-        if (trustedRaycastDenyEffectsProofEnabled || !userRaycast?.menuActive && !BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && window.webContents.id === owner.webContentsId)) throw new Error('Copy is unavailable for this owner')
+        if (trustedRaycastDenyEffectsProofEnabled || command.mode !== 'menu-bar' && !BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && window.webContents.id === owner.webContentsId)) throw new Error('Copy is unavailable for this owner')
         clipboard.writeText(text)
         if (clipboard.readText() !== text) throw new Error('Copy was not accepted')
       },
       openWebURL: (owner, url) => {
-        if (trustedRaycastDenyEffectsProofEnabled || !userRaycast?.menuActive && !BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && window.webContents.id === owner.webContentsId)) throw new Error('Browser is unavailable for this owner')
+        if (trustedRaycastDenyEffectsProofEnabled || command.mode !== 'menu-bar' && !BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && window.webContents.id === owner.webContentsId)) throw new Error('Browser is unavailable for this owner')
         if (!isUserRaycastWebUrl(url)) throw new Error('Unsupported browser target')
         return shell.openExternal(url)
       },
       openFile: (owner, path, actionIsCurrent) => requestUserRaycastFileOpen(path, {
-        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (userRaycast?.menuActive === true
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (command.mode === 'menu-bar'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
         openPath: target => shell.openPath(target),
       }),
       openApplication: (owner, target, application, actionIsCurrent) => requestUserRaycastApplicationOpen(target, application, {
-        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (userRaycast?.menuActive === true
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (command.mode === 'menu-bar'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
         open: async (args, signal) => { await execFileAsync('/usr/bin/open', [...args], { shell: false, signal, timeout: 5000, maxBuffer: 4096 }) },
       }),
       trashPaths: (owner, paths, actionIsCurrent) => requestUserRaycastTrash(paths, {
-        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (userRaycast?.menuActive === true
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (command.mode === 'menu-bar'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
         trashItem: target => shell.trashItem(target),
       }),
       showInFinder: (owner, path, actionIsCurrent) => requestUserRaycastFinderReveal(path, {
-        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (userRaycast?.menuActive === true
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (command.mode === 'menu-bar'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
         showItemInFolder: target => shell.showItemInFolder(target),
       }),
+    }),
     })
   }
   const translatePreferencesPath = googleTrustedPaths.preferencesFile
@@ -2852,7 +2864,7 @@ function initializeLauncher(): void {
     guard: launcherGuard, ipcMain,
     getState: userRaycastState,
     choose: async owner => {
-      if (!userRaycastInstall || userRaycast?.childPid || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
+      if (!userRaycastInstall || userRaycast?.busy || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!window || window.isDestroyed()) throw new Error('Extension owner is unavailable')
       const result = await dialog.showOpenDialog(window, { title: 'Choose a Built Raycast Extension', properties: ['openDirectory', 'dontAddToRecent'] })
@@ -2860,7 +2872,7 @@ function initializeLauncher(): void {
       return userRaycastInstall.prepare(result.filePaths[0]!)
     },
     sourcePrepare: async (_owner, selection) => {
-      if (!userRaycastRegistry || userRaycast?.childPid || userRaycastSourceBusy) throw new Error('Public extensions are unavailable or busy')
+      if (!userRaycastRegistry || userRaycast?.busy || userRaycastSourceBusy) throw new Error('Public extensions are unavailable or busy')
       userRaycastSourceBusy = true
       const controller = new AbortController()
       userRaycastFetchAbort = controller
@@ -2870,7 +2882,7 @@ function initializeLauncher(): void {
       finally { userRaycastFetchAbort = undefined; userRaycastFetchDone = undefined; userRaycastSourceBusy = false }
     },
     sourceBuild: async (owner, digest) => {
-      if (!userRaycastRegistry || !userRaycastInstall || userRaycast?.childPid || userRaycastSourceBusy) throw new Error('Public extensions are unavailable or busy')
+      if (!userRaycastRegistry || !userRaycastInstall || userRaycast?.busy || userRaycastSourceBusy) throw new Error('Public extensions are unavailable or busy')
       const candidate = userRaycastRegistry.inspect()
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!candidate || candidate.digest !== digest || !window || window.isDestroyed()) throw new Error('Review the public source again')
@@ -2896,7 +2908,7 @@ function initializeLauncher(): void {
       } finally { userRaycastSourceBusy = false }
     },
     approve: async (owner, digest) => {
-      if (!userRaycastInstall || userRaycast?.childPid || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
+      if (!userRaycastInstall || userRaycast?.busy || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
       const candidate = userRaycastInstall.status().candidate
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!candidate || candidate.digest !== digest || !window || window.isDestroyed()) throw new Error('Review the selected extension again')
@@ -2920,7 +2932,7 @@ function initializeLauncher(): void {
     },
     open: async (owner, request) => {
       if (!userRaycast || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
-      if (userRaycast.menuActive) { if (request) throw new Error('The menu command is already active. Disable it before changing its inputs.'); return }
+      if (userRaycast.menuActive && userRaycastInstall?.status().mode === 'menu-bar') { if (request) throw new Error('The menu command is already active. Disable it before changing its inputs.'); return }
       await userRaycast.start(owner, request ? { arguments: request.arguments } : undefined, request?.digest)
     },
     send: (owner, event) => { if (!userRaycast) throw new Error('Local extension is unavailable'); return userRaycast.send(owner, event) },

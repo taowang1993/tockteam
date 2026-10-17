@@ -244,16 +244,16 @@ test('the isolated Main Finder factory denies proof mode, closed windows, stale 
     ts.forEachChild(node, visit)
   }
   visit(source); assert.equal(expressions.length, 1)
-  const compiled = ts.transpileModule(`(${expressions[0]})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
+  const compiled = ts.transpileModule(`(command => (${expressions[0]}))`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
   const root = mkdtempSync(join(tmpdir(), 'tockteam-finder-main-')), path = join(root, 'Private Note.txt')
   t.after(() => rmSync(root, { recursive: true, force: true })); writeFileSync(path, 'Private fixture only')
-  let windowClosed = false, contentsClosed = false, current = true, ownerId = 23, menuActive = false
+  let windowClosed = false, contentsClosed = false, current = true, ownerId = 23
   const dispatched: string[] = [], globals = { trustedRaycastDenyEffectsProofEnabled: false, requestUserRaycastFinderReveal,
-    userRaycast: { get menuActive() { return menuActive } },
+    userRaycast: { menuActive: true }, // A different menu runtime cannot authorize this foreground command.
     BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => windowClosed, webContents: { id: ownerId, isDestroyed: () => contentsClosed } }] },
     shell: { showItemInFolder: (target: string) => { dispatched.push(target) } },
   }
-  const adapter = runInNewContext(compiled, globals) as (owner: { webContentsId: number }, path: string, isCurrent: () => boolean) => Promise<void>
+  const adapter = runInNewContext(compiled, globals)(Object.freeze({ mode: 'view' })) as (owner: { webContentsId: number }, path: string, isCurrent: () => boolean) => Promise<void>
   const owner = { webContentsId: 23 }, lease = () => current
   globals.trustedRaycastDenyEffectsProofEnabled = true; await assert.rejects(adapter(owner, path, lease), /Finder is unavailable/); globals.trustedRaycastDenyEffectsProofEnabled = false
   windowClosed = true; await assert.rejects(adapter(owner, path, lease), /Finder is unavailable/); windowClosed = false
@@ -263,8 +263,8 @@ test('the isolated Main Finder factory denies proof mode, closed windows, stale 
   assert.deepEqual(dispatched, [])
   const pending = adapter(owner, path, lease); windowClosed = true; await assert.rejects(pending, /Finder action is no longer current/); windowClosed = false
   await adapter(owner, path, lease); assert.deepEqual(dispatched, [path])
-  windowClosed = true; menuActive = true; await adapter(owner, path, lease); assert.deepEqual(dispatched, [path, path])
-  current = false; await assert.rejects(adapter(owner, path, lease), /Finder is unavailable/); assert.deepEqual(dispatched, [path, path])
+  windowClosed = true; const menu = runInNewContext(compiled, globals)(Object.freeze({ mode: 'menu-bar' })) as typeof adapter; await menu(owner, path, lease); assert.deepEqual(dispatched, [path, path])
+  current = false; await assert.rejects(menu(owner, path, lease), /Finder is unavailable/); assert.deepEqual(dispatched, [path, path])
   assert.equal(readFileSync(path, 'utf8'), 'Private fixture only')
 })
 

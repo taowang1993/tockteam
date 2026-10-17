@@ -28,6 +28,21 @@ export type UserRaycastCommandLaunch = Readonly<{
   context?: UserRaycastLaunchContext; fallbackText?: string; ownerOrAuthorName?: string; extensionName?: string
 }>
 
+const launchFailureMessages = Object.freeze({
+  unavailable: 'Command launching is unavailable.', 'not-installed': 'The target command is not installed.',
+  'not-approved': 'The target extension is not approved.', disabled: 'The target extension is disabled.',
+  busy: 'Command launching is busy. Try again.', 'invalid-input': 'The target command inputs are invalid.',
+  changed: 'The installed command changed. Review its inputs again.', cancelled: 'Command launch was cancelled.',
+})
+export class UserRaycastCommandLaunchError extends Error {
+  readonly code: keyof typeof launchFailureMessages
+  constructor(code: keyof typeof launchFailureMessages) { super(launchFailureMessages[code]); this.code = code }
+}
+export function userRaycastCommandLaunchFailure(error: unknown): string {
+  const code = error instanceof UserRaycastCommandLaunchError ? Object.getOwnPropertyDescriptor(error, 'code')?.value : undefined
+  return typeof code === 'string' && Object.hasOwn(launchFailureMessages, code) ? launchFailureMessages[code as keyof typeof launchFailureMessages] : 'Command launch failed or is no longer current.'
+}
+
 const invalid = (): never => { throw new Error('Invalid command launch inputs') }
 const text = (value: unknown, max = 16384): value is string => typeof value === 'string' && value.length <= max && value.isWellFormed() && Buffer.byteLength(value) <= max
 function record(value: unknown): Array<[string, unknown]> {

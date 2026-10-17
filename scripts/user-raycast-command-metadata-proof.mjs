@@ -42,7 +42,7 @@ export async function prepareMetadataPreview(root, scope) {
   writeFileSync(join(root, 'prepared.json'), JSON.stringify(prepared, null, 2) + '\n', { mode: 0o600 }); check(scope)
 }
 
-function measureMetadata() {
+export function measureMetadata() {
   const label = document.querySelector('[data-user-raycast-command-subtitle]'), input = document.querySelector('input[aria-label="Draft"]'), canvas = document.createElement('canvas'), context = canvas.getContext('2d', { willReadFrequently: true }); canvas.width = canvas.height = 1
   const rgba = color => { context.clearRect(0, 0, 1, 1); context.fillStyle = 'transparent'; context.fillStyle = color; context.fillRect(0, 0, 1, 1); return [...context.getImageData(0, 0, 1, 1).data] }
   const over = (front, back) => front.slice(0, 3).map((value, index) => value * front[3] / 255 + back[index] * (1 - front[3] / 255)).concat(255)

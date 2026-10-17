@@ -6,6 +6,8 @@ import { validMenuIcon } from './user-raycast-menu.ts'
 import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo } from './user-raycast-contract.ts'
 import { createUserRaycastStorage } from './user-raycast-storage.ts'
 import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
+import { prepareUserRaycastLaunch, UserRaycastCommandLaunchError, type UserRaycastLaunchInput, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
+import { userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const COMMAND = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/
@@ -14,6 +16,7 @@ const MAX_FILES = 128
 const MAX_ENTRIES = MAX_FILES * 9
 const MAX_BYTES = 16 * 1024 * 1024
 export type UserRaycastCandidate = Readonly<{ command: string; digest: string; extensionId: string; title: string; mode?: 'no-view' | 'menu-bar'; version?: string; license?: string; source?: string }>
+export type UserRaycastPreparedCommand = Readonly<{ candidate: UserRaycastCandidate; launch: UserRaycastLaunchProps; info: UserRaycastLaunchInfo; ownerOrAuthorName?: string }>
 type Decision = { digest: string; enabled: boolean }
 export type UserRaycastCacheLocators = Readonly<{
   extensionId: string; supportPath: string; root: string; ownershipReceipt: string
@@ -155,6 +158,24 @@ export class UserRaycastInstall {
     const stored = this.commandMetadataStore(selected.extensionId)?.get(selected.command), subtitle = stored ?? command.subtitle
     if (subtitle !== undefined && (typeof subtitle !== 'string' || !snapshotUserRaycastCommandMetadata({ subtitle }))) throw new Error('Invalid command metadata')
     return Object.freeze({ digest: selected.digest, command: selected.command, title: typeof command.title === 'string' && command.title ? command.title : selected.command, ...(subtitle === undefined ? {} : { subtitle: subtitle as string }), arguments: definitions })
+  }
+  /** Admit a command intent before any old runtime is retired; execution still rechecks the pinned digest. */
+  prepareCommandLaunch(selectedCommand?: string, input?: UserRaycastLaunchInput, expectedDigest?: string): UserRaycastPreparedCommand {
+    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    if (!snapshot) throw new UserRaycastCommandLaunchError('not-installed')
+    if (snapshot.candidate.digest !== decision.digest) throw new UserRaycastCommandLaunchError('not-approved')
+    if (!decision.enabled) throw new UserRaycastCommandLaunchError('disabled')
+    if (expectedDigest !== undefined && expectedDigest !== snapshot.candidate.digest) throw new UserRaycastCommandLaunchError('changed')
+    let target: UserRaycastCandidate
+    try { target = selectedCommand === undefined ? snapshot.candidate : candidate(snapshot.files, selectedCommand) }
+    catch { throw new UserRaycastCommandLaunchError('not-installed') }
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: Array<{ name: string }> }
+    let launch: UserRaycastLaunchProps, info: UserRaycastLaunchInfo | undefined
+    try { launch = prepareUserRaycastLaunch(manifest.commands.find(item => item.name === target.command), input); info = this.launchInfo(target.command) }
+    catch { throw new UserRaycastCommandLaunchError('invalid-input') }
+    if (!info || info.digest !== target.digest) throw new UserRaycastCommandLaunchError('changed')
+    const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)
+    return Object.freeze({ candidate: target, launch, info, ...(ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName }) })
   }
   /** Called by the current approved child service; the caller never chooses its namespace. */
   updateCommandMetadata(extensionId: string, command: string, expectedDigest: string, value: unknown): string | null | undefined {

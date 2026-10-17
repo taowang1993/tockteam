@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { Script, runInNewContext } from 'node:vm'
+import { join } from 'node:path'
+import ts from 'typescript'
+import { test } from 'node:test'
+// @ts-expect-error First-party reusable owned proof helpers.
+import { commandOwnerCommands, commandOwnerMain, waitForCommandOwnerBackground } from '../scripts/user-raycast-command-owner-proof.mjs'
+// @ts-expect-error First-party unchanged production binding extractor.
+import { argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs'
+
+test('command ownership proof keeps the default Main extraction and builds only explicit offline first-party commands', () => {
+  assert.deepEqual(Object.keys(argumentMainBindings()).sort(), ['files', 'mutate', 'open', 'state'])
+  const owner = argumentMainBindings({ commandOwner: true }); assert.match(owner.owner, /^new UserRaycastCommandOwner/); assert.match(owner.close, /closeOwner/)
+  const commands = commandOwnerCommands(); assert.deepEqual(Object.keys(commands).sort(), ['background.js', 'show.js', 'target.js'])
+  for (const [name, source] of Object.entries(commands)) { assert.equal(typeof source, 'string'); new Script(source as string, { filename: name }); assert.match(source as string, /Network prohibited/) }
+})
+
+test('Host-backed proof waits never treat an unresolved Promise as a successful predicate', () => {
+  const source = ts.createSourceFile('proof.mjs', readFileSync(new URL('../scripts/user-raycast-command-owner-proof.mjs', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true), failures: string[] = []
+  const find = (node: ts.Node): void => { if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'waitForFunction') { const callback = node.arguments[0]; if (callback && ts.isArrowFunction(callback) && callback.modifiers?.some(modifier => modifier.kind === ts.SyntaxKind.AsyncKeyword)) failures.push(callback.getText(source)) }; ts.forEachChild(node, find) }; find(source)
+  assert.deepEqual(failures, [], 'Installed Playwright polls Promise truthiness, not asynchronous Host state')
+})
+
+test('background proof waits for a terminal successful outcome, not a merely pending or completed metadata request', async () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'window'); let reads = 0
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: { argumentProof: { snapshot: async () => ({ messages: [{ command: 'background', subtitle: 'Background Finished' }], completed: ++reads < 3 ? [] : [{ succeeded: true }] }) } } })
+  try { await waitForCommandOwnerBackground({ evaluate: (callback: (expected: number) => Promise<void>, value: number) => callback(value) }, 1); assert.equal(reads, 3) }
+  finally { if (previous) Object.defineProperty(globalThis, 'window', previous); else Reflect.deleteProperty(globalThis, 'window') }
+})
+
+test('the generated proof supplies the selected Main factory with a per-session application provider that denies native reads', async () => {
+  const text = commandOwnerMain('/private/owned-fixture', {}), source = ts.createSourceFile('entry.ts', text, ts.ScriptTarget.ES2024, true), dependencies: string[] = [], constructors: string[] = []
+  const find = (node: ts.Node): void => { if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastApplications') dependencies.push(node.initializer!.getText(source)); if (ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastCommandOwner') constructors.push(node.getText(source)); ts.forEachChild(node, find) }; find(source)
+  assert.equal(dependencies.length, 1, 'Generated Main is missing its application-read dependency'); assert.equal(constructors.length, 1)
+  let configuration: any, managerOptions: any
+  const context: Record<string, unknown> = { UserRaycastCommandOwner: class { constructor(options: unknown) { configuration = options } }, UserRaycastManager: class { constructor(options: unknown) { managerOptions = options } }, join, userRaycastInstall: {}, trustedCandidateRoot: '/private/owned-fixture', runtimePaths: () => ({ nodeBinary: process.execPath }), app: { isPackaged: true }, process: { env: {} } }
+  const evaluate = (code: string): any => runInNewContext(ts.transpileModule(`(${code})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
+  context.userRaycastApplications = evaluate(dependencies[0]!); evaluate(constructors[0]!)
+  configuration.createManager({ mode: 'view', launchType: 'userInitiated' }, { onMessage: () => {}, onError: () => {} })
+  const read = managerOptions.applicationLookupForSession({ webContentsId: 1 }, 'view')
+  await assert.rejects(Promise.resolve().then(() => read({ kind: 'all' }, () => true, new AbortController().signal)), /prohibited/)
+})

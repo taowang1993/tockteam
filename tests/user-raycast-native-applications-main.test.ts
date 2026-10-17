@@ -20,22 +20,23 @@ function mainFactory(name = 'applicationLookupForSession'): string {
   }
   visit(source)
   assert.equal(factories.length, 1, `Desktop must bind one finite ${name} reader`)
-  return ts.transpileModule(`(${factories[0]})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
+  return ts.transpileModule(`(command => (${factories[0]}))`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
 }
 
 test('Main binds private clipboard reads to a live owner, the fixed Electron APIs and proof-mode denial', () => {
-  let destroyed = false, contentsDestroyed = false, current = true, menuActive = false, calls = 0
+  let destroyed = false, contentsDestroyed = false, current = true, calls = 0
   const owner = { webContentsId: 31 }, signal = new AbortController().signal
   const context = {
     trustedRaycastDenyEffectsProofEnabled: false, readUserRaycastClipboard,
-    userRaycast: { get menuActive() { return menuActive } },
+    userRaycast: { menuActive: true }, // An unrelated menu must not lend its lifetime to this command.
     BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => destroyed, webContents: { id: 31, isDestroyed: () => contentsDestroyed } }] },
     clipboard: {
       availableFormats: () => { calls++; return ['text/plain', 'text/html'] }, readText: () => { calls++; return 'Private Fixture' },
       readHTML: () => { calls++; return '<p>Inert</p>' }, read: (format: string) => { calls++; assert.equal(format, 'public.file-url'); return 'file:///fixture/Private%20Note.md' },
     },
   }
-  const read = runInNewContext(mainFactory('clipboardRead'), context) as (owner: { webContentsId: number }, request: UserRaycastClipboardRequest, current: () => boolean, signal: AbortSignal) => unknown
+  const factory = runInNewContext(mainFactory('clipboardRead'), context)
+  const read = factory(Object.freeze({ mode: 'view' })) as (owner: { webContentsId: number }, request: UserRaycastClipboardRequest, current: () => boolean, signal: AbortSignal) => unknown
   const invoke = (actualOwner = owner, actualSignal = signal) => read(actualOwner, { kind: 'content' }, () => current, actualSignal)
   context.trustedRaycastDenyEffectsProofEnabled = true; assert.throws(invoke, /no longer current/); context.trustedRaycastDenyEffectsProofEnabled = false
   destroyed = true; assert.throws(invoke, /no longer current/); destroyed = false
@@ -45,14 +46,16 @@ test('Main binds private clipboard reads to a live owner, the fixed Electron API
   const aborted = new AbortController(); aborted.abort(); assert.throws(() => invoke(owner, aborted.signal), /no longer current/)
   assert.equal(calls, 0)
   assert.deepEqual(invoke(), { text: 'Private Fixture', html: '<p>Inert</p>', file: '/fixture/Private Note.md' }); assert.equal(calls, 4)
-  destroyed = true; menuActive = true
-  assert.deepEqual(invoke(), { text: 'Private Fixture', html: '<p>Inert</p>', file: '/fixture/Private Note.md' })
-  context.trustedRaycastDenyEffectsProofEnabled = true; assert.throws(invoke, /no longer current/)
+  destroyed = true; const menu = factory(Object.freeze({ mode: 'menu-bar' })) as typeof read
+  assert.throws(invoke, /no longer current/)
+  const invokeMenu = () => menu(owner, { kind: 'content' }, () => current, signal)
+  assert.deepEqual(invokeMenu(), { text: 'Private Fixture', html: '<p>Inert</p>', file: '/fixture/Private Note.md' })
+  context.trustedRaycastDenyEffectsProofEnabled = true; assert.throws(invokeMenu, /no longer current/)
   assert.equal(calls, 8)
 })
 
 test('Main binds app reads to the original live window/session and proof-mode denial', async () => {
-  let destroyed = false, contentsDestroyed = false, windowId = 31, current = true, menuActive = false
+  let destroyed = false, contentsDestroyed = false, windowId = 31, current = true
   const modes: string[] = [], calls: UserRaycastApplicationLookup[] = []
   const context = {
     trustedRaycastDenyEffectsProofEnabled: false,
@@ -63,12 +66,13 @@ test('Main binds app reads to the original live window/session and proof-mode de
         calls.push(request); return []
       }
     } },
-    userRaycast: { get menuActive() { return menuActive } },
+    userRaycast: { menuActive: true },
     BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => destroyed, webContents: { id: windowId, isDestroyed: () => contentsDestroyed } }] },
   }
   type Owner = { webContentsId: number }
   type Provider = (owner: Owner, request: UserRaycastApplicationLookup, current: () => boolean, signal: AbortSignal) => Promise<unknown>
-  const factory = runInNewContext(mainFactory(), context) as (owner: Owner, mode: 'view' | 'no-view' | 'menu-bar') => Provider
+  const bind = runInNewContext(mainFactory(), context)
+  const factory = bind(Object.freeze({ mode: 'view' })) as (owner: Owner, mode: 'view' | 'no-view' | 'menu-bar') => Provider
   const owner = { webContentsId: 31 }, read = factory(owner, 'view'), request = { kind: 'all' as const }, signal = new AbortController().signal
   const invoke = (actualOwner = owner) => read(actualOwner, request, () => current, signal)
   assert.deepEqual(modes, ['view'])
@@ -80,8 +84,9 @@ test('Main binds app reads to the original live window/session and proof-mode de
   await assert.rejects(invoke({ webContentsId: 99 }), /unavailable/)
   assert.deepEqual(calls, [])
   assert.deepEqual(await invoke(), []); assert.deepEqual(calls, [request])
-  destroyed = true; menuActive = true
-  await factory(owner, 'menu-bar')(owner, request, () => true, signal)
-  assert.equal(calls.length, 2)
+  destroyed = true
+  const menuFactory = bind(Object.freeze({ mode: 'menu-bar' })) as typeof factory
+  await menuFactory(owner, 'menu-bar')(owner, request, () => true, signal)
+  await assert.rejects(invoke(), /unavailable/); assert.equal(calls.length, 2)
   current = false; await assert.rejects(invoke(), /unavailable/); assert.equal(calls.length, 2)
 })

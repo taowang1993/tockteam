@@ -420,16 +420,22 @@ async function bootstrap(): Promise<void> {
     }
     trustedView?.update(message)
   })
-  const openUserRaycastTool = (): void => {
-    if (!isMac || activeLocalTool !== undefined || workflowInteractionBlocked()) return
+  const openUserRaycastTool = (hostHandoff = false): ReturnType<typeof createUserRaycastView> | undefined => {
+    if (!isMac || activeLocalTool !== undefined || !hostHandoff && workflowInteractionBlocked()) return
     userView = createUserRaycastView(document, bridge, closeLocalTool)
     activeLocalTool = userView.element
     activeLocalToolId = undefined
     hideLauncherControls()
     root.append(userView.element)
     userView.focus()
+    return userView
   }
-  localExtensions.addEventListener('click', openUserRaycastTool)
+  localExtensions.addEventListener('click', () => openUserRaycastTool())
+  bridge.onUserRaycastView(message => {
+    if (message.type !== 'launching' || userView) return
+    if (activeLocalTool !== undefined) closeLocalTool()
+    openUserRaycastTool(true)?.update(message)
+  })
   const openLocalTool = async (extensionId: LauncherLocalToolId): Promise<void> => {
     let localSettings: LauncherLocalExtensionSettings
     try { localSettings = await bridge.getLocalExtensionSettings() } catch { setStatus(messages().fileSearchUnavailable, 'error'); restoreSearchFocus(); return }

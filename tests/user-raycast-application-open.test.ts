@@ -87,17 +87,17 @@ test('the isolated Main application adapter denies proof mode, owner loss and st
     ts.forEachChild(node, visit)
   }
   visit(source); assert.equal(expressions.length, 1, 'The Desktop owner must provide one finite application-open adapter')
-  const compiled = ts.transpileModule(`(${expressions[0]})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
+  const compiled = ts.transpileModule(`(command => (${expressions[0]}))`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
   const root = mkdtempSync(join(tmpdir(), 'tockteam-application-main-')), path = join(root, 'Private Note.txt')
   t.after(() => rmSync(root, { recursive: true, force: true })); writeFileSync(path, 'Private fixture only')
-  let windowClosed = false, contentsClosed = false, current = true, ownerId = 29, menuActive = false
+  let windowClosed = false, contentsClosed = false, current = true, ownerId = 29
   const calls: Array<{ file: string; args: string[]; options: { shell: boolean; timeout: number; maxBuffer: number; signal: AbortSignal } }> = []
   const context = { trustedRaycastDenyEffectsProofEnabled: false, requestUserRaycastApplicationOpen,
-    userRaycast: { get menuActive() { return menuActive } },
+    userRaycast: { menuActive: true }, // Another runtime's menu must not authorize this foreground command.
     BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => windowClosed, webContents: { id: ownerId, isDestroyed: () => contentsClosed } }] },
     execFileAsync: async (file: string, args: string[], options: typeof calls[number]['options']) => { calls.push({ file, args, options }) },
   }
-  const adapter = runInNewContext(compiled, context) as (owner: { webContentsId: number }, target: string, application: Application, isCurrent: () => boolean) => Promise<void>
+  const adapter = runInNewContext(compiled, context)(Object.freeze({ mode: 'view' })) as (owner: { webContentsId: number }, target: string, application: Application, isCurrent: () => boolean) => Promise<void>
   const owner = { webContentsId: 29 }, lease = () => current, app: Application = { kind: 'bundleId', value: 'com.example.FakeApp' }
   context.trustedRaycastDenyEffectsProofEnabled = true; await assert.rejects(adapter(owner, path, app, lease), /unavailable/); context.trustedRaycastDenyEffectsProofEnabled = false
   windowClosed = true; await assert.rejects(adapter(owner, path, app, lease), /unavailable/); windowClosed = false
@@ -109,8 +109,8 @@ test('the isolated Main application adapter denies proof mode, owner loss and st
   await adapter(owner, path, app, lease); assert.equal(calls.length, 1)
   assert.equal(calls[0]!.file, '/usr/bin/open'); assert.deepEqual([...calls[0]!.args], ['-b', 'com.example.FakeApp', '--', path])
   assert.equal(calls[0]!.options.shell, false); assert.equal(calls[0]!.options.timeout, 5000); assert.equal(calls[0]!.options.maxBuffer, 4096); assert.ok(calls[0]!.options.signal instanceof AbortSignal)
-  windowClosed = true; menuActive = true; await adapter(owner, path, app, lease); assert.equal(calls.length, 2)
-  current = false; await assert.rejects(adapter(owner, path, app, lease), /unavailable/); assert.equal(calls.length, 2)
+  windowClosed = true; const menu = runInNewContext(compiled, context)(Object.freeze({ mode: 'menu-bar' })) as typeof adapter; await menu(owner, path, app, lease); assert.equal(calls.length, 2)
+  current = false; await assert.rejects(menu(owner, path, app, lease), /unavailable/); assert.equal(calls.length, 2)
   assert.equal(readFileSync(path, 'utf8'), 'Private fixture only')
 })
 

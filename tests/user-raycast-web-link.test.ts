@@ -27,17 +27,18 @@ test('the actual Desktop Web adapter denies proof effects, retired windows and u
   }
   visit(source); assert.ok(handler)
   const owner = { webContentsId: 17 }, calls: string[] = []
-  const context = { trustedRaycastDenyEffectsProofEnabled: true, userRaycast: { menuActive: false }, BrowserWindow: { getAllWindows: () => windows }, isUserRaycastWebUrl: (contract as unknown as { isUserRaycastWebUrl: (value: unknown) => boolean }).isUserRaycastWebUrl, shell: { openExternal: (url: string) => { calls.push(url); return pending } } }
+  const context = { trustedRaycastDenyEffectsProofEnabled: true, userRaycast: { menuActive: true }, BrowserWindow: { getAllWindows: () => windows }, isUserRaycastWebUrl: (contract as unknown as { isUserRaycastWebUrl: (value: unknown) => boolean }).isUserRaycastWebUrl, shell: { openExternal: (url: string) => { calls.push(url); return pending } } }
   let destroyed = false, windows = [{ isDestroyed: () => destroyed, webContents: { id: owner.webContentsId } }], release!: () => void
   const pending = new Promise<void>(resolve => { release = resolve })
-  const open = runInNewContext('(' + handler.getText(source) + ')', context) as (owner: { webContentsId: number }, url: string) => Promise<void>
+  const factory = runInNewContext('(command => (' + handler.getText(source) + '))', context)
+  const open = factory(Object.freeze({ mode: 'view' })) as (owner: { webContentsId: number }, url: string) => Promise<void>
   assert.throws(() => open(owner, 'https://example.invalid'), /unavailable/); assert.deepEqual(calls, [])
   context.trustedRaycastDenyEffectsProofEnabled = false
   assert.throws(() => open({ webContentsId: 18 }, 'https://example.invalid'), /unavailable/)
   destroyed = true; assert.throws(() => open(owner, 'https://example.invalid'), /unavailable/); destroyed = false
   for (const target of ['file:///tmp/file', 'javascript:alert(1)', 'https://user:secret@example.invalid']) assert.throws(() => open(owner, target), /Unsupported browser target/)
   assert.equal(open(owner, 'https://example.invalid'), pending); assert.deepEqual(calls, ['https://example.invalid']); release(); await pending
-  windows = []; context.userRaycast.menuActive = true; assert.equal(open(owner, 'http://example.invalid/menu'), pending)
-  context.trustedRaycastDenyEffectsProofEnabled = true; assert.throws(() => open(owner, 'https://example.invalid'), /unavailable/)
+  windows = []; const menu = factory(Object.freeze({ mode: 'menu-bar' })) as typeof open; assert.throws(() => open(owner, 'https://example.invalid'), /unavailable/); assert.equal(menu(owner, 'http://example.invalid/menu'), pending)
+  context.trustedRaycastDenyEffectsProofEnabled = true; assert.throws(() => menu(owner, 'https://example.invalid'), /unavailable/)
   assert.deepEqual(calls, ['https://example.invalid', 'http://example.invalid/menu'])
 })

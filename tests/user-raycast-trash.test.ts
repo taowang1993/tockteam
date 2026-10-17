@@ -74,16 +74,16 @@ test('the isolated Main Trash adapter denies proof mode, owner loss and stale le
   }
   visit(source); assert.equal(expressions.length, 1, 'The Desktop owner must provide one finite Trash adapter')
   const { requestUserRaycastTrash } = await import('../src/user-raycast-trash.ts')
-  const compiled = ts.transpileModule(`(${expressions[0]})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
+  const compiled = ts.transpileModule(`(command => (${expressions[0]}))`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
   const root = mkdtempSync(join(tmpdir(), 'tockteam-trash-main-')), path = join(root, 'Private Note.txt')
   t.after(() => rmSync(root, { recursive: true, force: true })); writeFileSync(path, 'Private fixture only')
-  let windowClosed = false, contentsClosed = false, current = true, ownerId = 31, menuActive = false
+  let windowClosed = false, contentsClosed = false, current = true, ownerId = 31
   const calls: string[] = [], context = { trustedRaycastDenyEffectsProofEnabled: false, requestUserRaycastTrash,
-    userRaycast: { get menuActive() { return menuActive } },
+    userRaycast: { menuActive: true }, // A different menu cannot keep a foreground owner alive.
     BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => windowClosed, webContents: { id: ownerId, isDestroyed: () => contentsClosed } }] },
     shell: { trashItem: async (target: string) => { calls.push(target) } },
   }
-  const adapter = runInNewContext(compiled, context) as (owner: { webContentsId: number }, paths: readonly string[], isCurrent: () => boolean) => Promise<void>
+  const adapter = runInNewContext(compiled, context)(Object.freeze({ mode: 'view' })) as (owner: { webContentsId: number }, paths: readonly string[], isCurrent: () => boolean) => Promise<void>
   const owner = { webContentsId: 31 }, lease = () => current
   context.trustedRaycastDenyEffectsProofEnabled = true; await assert.rejects(adapter(owner, [path], lease), /unavailable/); context.trustedRaycastDenyEffectsProofEnabled = false
   windowClosed = true; await assert.rejects(adapter(owner, [path], lease), /unavailable/); windowClosed = false
@@ -93,8 +93,8 @@ test('the isolated Main Trash adapter denies proof mode, owner loss and stale le
   assert.deepEqual(calls, [])
   const pending = adapter(owner, [path], lease); windowClosed = true; await assert.rejects(pending, /no longer current/); windowClosed = false
   await adapter(owner, [path], lease); assert.deepEqual(calls, [path])
-  windowClosed = true; menuActive = true; await adapter(owner, [path], lease); assert.deepEqual(calls, [path, path])
-  current = false; await assert.rejects(adapter(owner, [path], lease), /unavailable/)
+  windowClosed = true; const menu = runInNewContext(compiled, context)(Object.freeze({ mode: 'menu-bar' })) as typeof adapter; await menu(owner, [path], lease); assert.deepEqual(calls, [path, path])
+  current = false; await assert.rejects(menu(owner, [path], lease), /unavailable/)
   assert.deepEqual(calls, [path, path]); assert.equal(readFileSync(path, 'utf8'), 'Private fixture only')
 })
 
