@@ -7,6 +7,7 @@ export { AI, BrowserExtension, WindowManagement } from './user-raycast-unavailab
 import { isUserRaycastAppearance, isUserRaycastCreatorName } from './user-raycast-environment.ts'
 import { userRaycastCommonShortcuts } from './user-raycast-common-shortcuts.ts'
 import { snapshotUserRaycastLaunchContext, type UserRaycastLaunchContext } from './user-raycast-launch.ts'
+import { snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys } from './user-raycast-files.ts'
 import { snapshotUserRaycastClipboard, validateUserRaycastClipboardOptions, type UserRaycastClipboardRequest, type UserRaycastClipboardContent } from './user-raycast-clipboard.ts'
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
 import { authorizeUserRaycastPkce } from './user-raycast-oauth.ts'
@@ -410,13 +411,19 @@ const datePicker = (props: Record<string, unknown>) => {
     onBlur: (event: { target: { id: string; value: UserRaycastFieldValue }; type: string }) => typeof props.onBlur === 'function' ? props.onBlur({ ...event, target: { id: event.target.id, value: decodeFormDate(event.target.value, dateType) } }) : undefined,
   })
 }
+const fileField = basicFormField('file', [])
+const filePicker = (props: Record<string, unknown>) => {
+  const options = snapshotUserRaycastFilePickerOptions(Object.fromEntries(userRaycastFileOptionKeys.filter(key => props[key] !== undefined).map(key => [key, props[key]])))
+  if (!options) throw new Error('Invalid file picker options')
+  return React.createElement(fileField, { ...props, ...options })
+}
 const formDescription = (props: Record<string, unknown>) => {
   if (!isUserRaycastFieldValue('text', props.text) || props.title !== undefined && !isUserRaycastFieldValue('text', props.title)) throw new Error('Invalid form description')
   return element('raycast-form-description', { text: props.text, ...(props.title === undefined ? {} : { title: props.title }) })
 }
 const formSeparator = () => element('raycast-form-separator', {})
 export const Form = Object.assign(form, {
-  Description: formDescription, Separator: formSeparator,
+  Description: formDescription, Separator: formSeparator, FilePicker: filePicker,
   DatePicker: Object.assign(datePicker, { Type: Object.freeze({ Date: 'date', DateTime: 'date_time' }), isFullDay: isFullDayFormDate }),
   TextField: basicFormField('text', ''), PasswordField: basicFormField('password', ''),
   TextArea: basicFormField('textarea', ''), Checkbox: basicFormField('checkbox', false),

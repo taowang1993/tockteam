@@ -8,25 +8,27 @@ import { isAbsolute, join, resolve as resolvePath } from 'node:path'
 import { admitTrustedRaycastArtifact, readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { validMenuIcon } from './user-raycast-menu.ts'
 import { isUserRaycastAppearance, userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
+import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys, type UserRaycastFilePickerOptions } from './user-raycast-files.ts'
 import { prepareUserRaycastLaunch, type UserRaycastLaunchInput } from './user-raycast-launch.ts'
 import { isUserRaycastClipboardRequest, snapshotUserRaycastClipboard, type UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
 import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isUserRaycastRasterSource } from './user-raycast-grid-content.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
-import { isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
 import { createTrustedRaycastLineReader, inspectTrustedRaycastProjection } from './trusted-raycast-contract.ts'
 import type { UserRaycastCandidate, UserRaycastInstall } from './user-raycast-install.ts'
 
 export type UserRaycastOwner = Readonly<{ webContentsId: number }>
 export type UserRaycastMessage = Readonly<{ extensionId: string; sessionId: string; revision: number; type: 'ready' | 'patch' | 'error' | 'outcome' | 'toast' | 'auth-url'; root?: unknown; message?: string; eventId?: string; succeeded?: boolean; title?: string; style?: string; url?: string }>
-type PendingField = { requestId: string; eventId: string; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }
+type PendingField = { requestId: string; eventId: string; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; controller?: AbortController }
 type PendingRead = { revision: number; controller: AbortController; timer: ReturnType<typeof setTimeout> }
 type ReadIdentity = Readonly<{ extensionId: string; sessionId: string; revision: number; requestId: string }>
 type ReadMessage = ReadIdentity & ({ type: 'application-lookup'; request: UserRaycastApplicationLookup } | { type: 'clipboard-read'; request: UserRaycastClipboardRequest })
 type ReadCancelMessage = ReadIdentity & { type: 'application-cancel' | 'clipboard-cancel' }
+type FilePickerProvider = (owner: UserRaycastOwner, options: UserRaycastFilePickerOptions, isCurrent: () => boolean, signal: AbortSignal) => Promise<readonly string[] | null>
 type ApplicationLookupProvider = (owner: UserRaycastOwner, request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => unknown
 type ClipboardReadProvider = (owner: UserRaycastOwner, request: UserRaycastClipboardRequest, isCurrent: () => boolean, signal: AbortSignal) => unknown
-type Session = { applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; readSequences: { application: number; clipboard: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean }>; field?: PendingField; action?: { eventId: string; revision: number; nativeUsed: boolean }; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
+type Session = { applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; readSequences: { application: number; clipboard: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: { eventId: string; revision: number; nativeUsed: boolean }; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
 type FieldOutcome = { type: 'field-outcome'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string; succeeded: boolean; message: string }
 type NativeRequest = { type: 'native'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string } & ({ kind: 'copy'; text: string } | { kind: 'openWeb'; url: string } | { kind: 'showInFinder'; path: string } | { kind: 'openFile'; path: string } | { kind: 'trash'; paths: readonly string[] } | { kind: 'openApplication'; target: string; application: UserRaycastApplication })
 const frameBytes = 1024 * 1024
@@ -98,7 +100,8 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
     || !isUserRaycastFieldValue('text', props.tooltip) || typeof props.seedSelection !== 'boolean' || typeof props.filtering !== 'boolean' || typeof props.searchable !== 'boolean')) return false
   if ((node.type === 'raycast-text-field' || node.type === 'raycast-dropdown') && Object.hasOwn(props, 'fieldEventId')) {
     if (typeof props.fieldEventId !== 'string' || !props.fieldEventId || props.fieldEventId.length > 128 || state.fields.size >= 64 || state.fields.has(props.fieldEventId)
-      || !isUserRaycastFieldValue(props.fieldKind, props.value) || !Number.isSafeInteger(props.focusRequest) || (props.focusRequest as number) < 0) return false
+      || !(props.fieldKind === 'file' ? props.value === null : isUserRaycastFieldValue(props.fieldKind, props.value)) || !Number.isSafeInteger(props.focusRequest) || (props.focusRequest as number) < 0) return false
+    if (props.fieldKind === 'file' && (!isUserRaycastFileNames(props.fileNames) || !snapshotUserRaycastFilePickerOptions(Object.fromEntries(userRaycastFileOptionKeys.map(key => [key, props[key]]))))) return false
     if (props.fieldKind === 'date' && (props.dateType !== 'date' && props.dateType !== 'date_time'
       || Object.hasOwn(props, 'resetRequest') && (!Number.isSafeInteger(props.resetRequest) || (props.resetRequest as number) < 0)
       || ['min', 'max'].some(key => Object.hasOwn(props, key) && (props[key] === null || !isUserRaycastFieldValue('date', props[key]))))) return false
@@ -112,7 +115,7 @@ export class UserRaycastManager {
   private session: Session | undefined
   private cleanupSession: Session | undefined
   private stopping: Promise<void> | undefined
-  private readonly options: Readonly<{ install: UserRaycastInstall; runtime: string; nodePath: string; artifact: string; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError?: (owner: UserRaycastOwner, error: Error) => void; appearanceForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => 'light' | 'dark' | undefined; clipboardRead?: ClipboardReadProvider; applicationLookup?: ApplicationLookupProvider; applicationLookupForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => ApplicationLookupProvider | undefined; copyText?: (owner: UserRaycastOwner, text: string) => void | Promise<void>; openWebURL?: (owner: UserRaycastOwner, url: string) => void | Promise<void>; showInFinder?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openFile?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openApplication?: (owner: UserRaycastOwner, target: string, application: UserRaycastApplication, isCurrent: () => boolean) => void | Promise<void>; trashPaths?: (owner: UserRaycastOwner, paths: readonly string[], isCurrent: () => boolean) => void | Promise<void>; linearClientId?: string }>
+  private readonly options: Readonly<{ install: UserRaycastInstall; runtime: string; nodePath: string; artifact: string; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError?: (owner: UserRaycastOwner, error: Error) => void; appearanceForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => 'light' | 'dark' | undefined; clipboardRead?: ClipboardReadProvider; applicationLookup?: ApplicationLookupProvider; applicationLookupForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => ApplicationLookupProvider | undefined; copyText?: (owner: UserRaycastOwner, text: string) => void | Promise<void>; openWebURL?: (owner: UserRaycastOwner, url: string) => void | Promise<void>; showInFinder?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openFile?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openApplication?: (owner: UserRaycastOwner, target: string, application: UserRaycastApplication, isCurrent: () => boolean) => void | Promise<void>; trashPaths?: (owner: UserRaycastOwner, paths: readonly string[], isCurrent: () => boolean) => void | Promise<void>; chooseFiles?: FilePickerProvider; linearClientId?: string }>
   constructor(options: UserRaycastManager['options']) { this.options = options }
   get childPid(): number | undefined { return (this.session ?? this.cleanupSession)?.child.pid }
   get menuActive(): boolean { return this.session?.candidate.mode === 'menu-bar' }
@@ -269,7 +272,9 @@ export class UserRaycastManager {
                   session.actions.add(node.props.actionEventId)
                   if (node.props.pickDateType !== undefined) session.dateActions.set(node.props.actionEventId, { type: node.props.pickDateType, ...(typeof node.props.min === 'string' ? { min: node.props.min } : {}), ...(typeof node.props.max === 'string' ? { max: node.props.max } : {}) })
                 }
-                if ((node.type === 'raycast-text-field' || node.type === 'raycast-dropdown') && typeof node.props.fieldEventId === 'string') session.fields.set(node.props.fieldEventId, { kind: node.props.fieldKind, searchable: node.props.fieldKind === 'dropdown' && node.props.searchable === true })
+                if ((node.type === 'raycast-text-field' || node.type === 'raycast-dropdown') && typeof node.props.fieldEventId === 'string') session.fields.set(node.props.fieldEventId, { kind: node.props.fieldKind, searchable: node.props.fieldKind === 'dropdown' && node.props.searchable === true,
+                  ...(node.props.fieldKind === 'file' ? { fileOptions: snapshotUserRaycastFilePickerOptions(Object.fromEntries(userRaycastFileOptionKeys.map(key => [key, node.props[key]])))! } : {}),
+                })
                 for (const entry of node.children) if (typeof entry !== 'string') collect(entry)
               }
               collect(message.root)
@@ -283,7 +288,7 @@ export class UserRaycastManager {
             } else if (message.type === 'field-outcome') {
               const waiting = session.field
               if (Object.keys(message).sort().join(',') !== 'eventId,extensionId,message,requestId,revision,sessionId,succeeded,type' || !waiting || message.eventId !== waiting.eventId || message.requestId !== waiting.requestId || message.revision !== session.revision || typeof message.succeeded !== 'boolean' || typeof message.message !== 'string' || message.message.length > 512) throw new Error('Unowned field outcome')
-              clearTimeout(waiting.timer); delete session.field
+              clearTimeout(waiting.timer); delete session.field; waiting.controller?.abort()
               if (message.succeeded) waiting.resolve(); else waiting.reject(new Error(message.message))
             } else if (message.type === 'outcome' && message.revision === session.action?.revision && message.eventId === session.action.eventId && typeof message.succeeded === 'boolean' && typeof message.message === 'string' && message.message.length <= 512) {
               delete session.action
@@ -332,13 +337,15 @@ export class UserRaycastManager {
     if (!session || owner.webContentsId !== session.owner.webContentsId || event.sessionId !== undefined && event.sessionId !== session.id) throw new Error('Extension owner is stale')
     if (!isUserRaycastEvent(event) || event.revision !== session.revision || session.action || session.field) throw new Error('Extension event is stale or busy')
     if (session.child.stdin.writableLength > 32768) throw new Error('Extension input is busy')
+    if (event.kind === 'fileRequested') return this.chooseFiles(session, event)
     if (event.kind === 'selectionChanged' || event.kind === 'searchChanged' && event.requestId !== undefined || event.kind === 'fieldChanged' || event.kind === 'fieldFocused' || event.kind === 'fieldBlurred' || event.kind === 'fieldSearchChanged') {
       const selecting = event.kind === 'selectionChanged', field = session.fields.get(event.eventId)
       if (event.kind === 'searchChanged') {
         if (event.sessionId !== session.id || event.eventId !== 'search' || !session.searchable) throw new Error('Extension search is stale or invalid')
       } else if (selecting) {
         if (event.sessionId !== session.id || event.eventId !== session.selection?.eventId || !isUserRaycastSelectionId(event.value) || event.value !== null && !session.selection.ids.has(event.value)) throw new Error('Extension selection is stale or invalid')
-      } else if (event.sessionId !== session.id || !field || !(event.kind === 'fieldSearchChanged' ? field.searchable && isUserRaycastFieldValue('text', event.value) : isUserRaycastFieldValue(field.kind, event.value))) throw new Error('Extension field is stale or invalid')
+      } else if (event.sessionId !== session.id || !field || !(event.kind === 'fieldSearchChanged' ? field.searchable && isUserRaycastFieldValue('text', event.value)
+        : field.kind === 'file' ? event.kind !== 'fieldChanged' && event.value === null : isUserRaycastFieldValue(field.kind, event.value))) throw new Error('Extension field is stale or invalid')
       const completion = new Promise<void>((resolve, reject) => {
         const timer = setTimeout(() => {
           delete session.field; reject(new Error('Field callback timed out'))
@@ -359,6 +366,37 @@ export class UserRaycastManager {
     if (event.kind === 'action' || event.kind === 'datePicked') session.action = { eventId: event.eventId, revision: event.revision, nativeUsed: event.eventId === session.navigation }
     session.child.stdin.write(`${JSON.stringify({ type: 'event', ...event })}\n`)
   }
+  private chooseFiles(session: Session, event: UserRaycastFileEvent): Promise<void> {
+    const field = session.fields.get(event.eventId), choose = this.options.chooseFiles
+    if (!field || field.kind !== 'file' || !field.fileOptions || !choose) throw new Error('File selection is unavailable for this field')
+    const options = field.fileOptions, controller = new AbortController()
+    let resolve!: () => void, reject!: (error: Error) => void
+    const completion = new Promise<void>((yes, no) => { resolve = yes; reject = no })
+    const live = () => this.session === session && session.field === waiting
+    const current = () => live() && session.revision === event.revision && session.fields.get(event.eventId) === field && !controller.signal.aborted
+    const finish = (error?: Error): void => {
+      if (!live()) return
+      clearTimeout(waiting.timer); delete session.field; controller.abort(error)
+      if (error) reject(error); else resolve()
+    }
+    const waiting: PendingField = { requestId: event.requestId, eventId: event.eventId, resolve, reject, controller, timer: setTimeout(() => {
+      finish(new Error('File selection timed out'))
+      if (this.session === session) void this.close().catch(error => this.options.onError?.(session.owner, error))
+    }, 60000) }
+    session.field = waiting
+    void Promise.resolve().then(() => {
+      if (!current()) throw new Error('File field changed')
+      return choose(session.owner, options, current, controller.signal)
+    }).then(result => {
+      if (!current()) throw new Error('File field changed')
+      if (result === null) { finish(); return }
+      const paths = snapshotUserRaycastFilePaths(result)
+      if (!paths || !options.allowMultipleSelection && paths.length > 1 || session.child.stdin.writableLength > 32768) throw new Error('Invalid file selection')
+      // Only this Host-owned result becomes a private field edit; the renderer cannot supply paths.
+      session.child.stdin.write(`${JSON.stringify({ type: 'event', sessionId: session.id, revision: event.revision, eventId: event.eventId, requestId: event.requestId, kind: 'fieldChanged', value: paths })}\n`)
+    }).catch(() => finish(new Error('File selection is unavailable or no longer current.')))
+    return completion
+  }
   async closeOwner(owner: UserRaycastOwner): Promise<void> { if ((this.session ?? this.cleanupSession)?.owner.webContentsId === owner.webContentsId && !this.menuActive) await this.close() }
   async close(): Promise<void> {
     if (this.stopping) return this.stopping
@@ -369,7 +407,7 @@ export class UserRaycastManager {
     this.session = undefined
     for (const waiting of session.reads.values()) { clearTimeout(waiting.timer); waiting.controller.abort(new Error('Extension closed')) }
     session.reads.clear()
-    if (session.field) { clearTimeout(session.field.timer); session.field.reject(new Error('Extension closed before the field callback completed')); delete session.field }
+    if (session.field) { clearTimeout(session.field.timer); session.field.controller?.abort(new Error('Extension closed')); session.field.reject(new Error('Extension closed before the field callback completed')); delete session.field }
     if (!session.settled) { session.settled = true; session.reject(new Error('Extension was closed before readiness')) }
     this.stopping = (async () => {
       session.child.stdout.resume(); session.child.stderr.resume()

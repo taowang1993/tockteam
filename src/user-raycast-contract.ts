@@ -1,6 +1,8 @@
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
+import { isUserRaycastFilePath, snapshotUserRaycastFilePaths } from './user-raycast-files.ts'
+export { isUserRaycastFilePath } from './user-raycast-files.ts'
 
 export const USER_RAYCAST_IPC = Object.freeze({
   state: 'user-raycast:state', choose: 'user-raycast:choose', approve: 'user-raycast:approve',
@@ -13,14 +15,16 @@ export type UserRaycastLaunchInfo = Readonly<{ digest: string; command: string; 
 export type UserRaycastOpenRequest = Readonly<{ digest: string; arguments: Readonly<Record<string, string>> }>
 export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar' }>
 export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover'
-export type UserRaycastFieldKind = 'text' | 'password' | 'textarea' | 'checkbox' | 'dropdown' | 'tagpicker' | 'date'
+export type UserRaycastFieldKind = 'text' | 'password' | 'textarea' | 'checkbox' | 'dropdown' | 'tagpicker' | 'date' | 'file'
 export type UserRaycastFieldValue = string | boolean | readonly string[] | null
 export type UserRaycastFieldEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fieldChanged' | 'fieldFocused' | 'fieldBlurred' | 'fieldSearchChanged'; value: UserRaycastFieldValue }>
 export type UserRaycastSelectionEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'selectionChanged'; value: string | null }>
 export type UserRaycastDateEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'datePicked'; value: string | null }>
-export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent
+export type UserRaycastFileEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fileRequested'; value?: never }>
+export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent | UserRaycastFileEvent
 export const isUserRaycastSelectionId = (value: unknown): value is string | null => value === null || typeof value === 'string' && value.length > 0 && value.length <= 128
 export function isUserRaycastFieldValue(kind: unknown, value: unknown): value is UserRaycastFieldValue {
+  if (kind === 'file') return snapshotUserRaycastFilePaths(value) !== undefined
   if (kind === 'date') return value === null || typeof value === 'string' && value.length <= 27 && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value
   if (kind === 'tagpicker') return Array.isArray(value) && value.length <= 64 && Object.keys(value).length === value.length && !Object.hasOwn(value, 'toJSON')
     && Array.from(value).every(entry => typeof entry === 'string' && entry.length <= 16384) && new Set(value).size === value.length
@@ -139,10 +143,6 @@ export function isUserRaycastMutation(value: unknown): value is UserRaycastMutat
   return value === 'enable' || value === 'disable' || value === 'remove' || value === 'recover'
 }
 // Filesystem targets stay in private action requests, never in the inert view.
-export function isUserRaycastFilePath(value: unknown): value is string {
-  return typeof value === 'string' && value.startsWith('/') && value.length <= 4096 && value.isWellFormed() && !value.includes('\0')
-    && new TextEncoder().encode(value).byteLength <= 4096
-}
 export type UserRaycastApplication = Readonly<{ kind: 'name' | 'bundleId' | 'path'; value: string }>
 export function isUserRaycastApplication(value: unknown): value is UserRaycastApplication {
   if (!record(value) || !exact(value, ['kind', 'value']) || typeof value.value !== 'string' || !value.value.isWellFormed()) return false
@@ -241,6 +241,8 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
 export function isUserRaycastEvent(value: unknown): value is UserRaycastEvent {
   if (!record(value) || !Number.isSafeInteger(value.revision) || (value.revision as number) < 0 || typeof value.eventId !== 'string' || !value.eventId || value.eventId.length > 128) return false
   const session = typeof value.sessionId === 'string' && value.sessionId.length > 0 && value.sessionId.length <= 128
+  if (value.kind === 'fileRequested') return session && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind'])
+    && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128
   if (value.kind === 'datePicked') return session && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'value']) && isUserRaycastFieldValue('date', value.value)
   if (value.kind === 'selectionChanged') return session && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind', 'value'])
     && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128 && isUserRaycastSelectionId(value.value)

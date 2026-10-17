@@ -35,7 +35,7 @@ let selectionHandler: ((value: string | null) => unknown) | undefined
 let selectionIds = new Set<string>(), actionSequence = 0
 let viewKey = 0
 let collectionItems = 0
-let fields = new Map<string, { kind: unknown; change: ((value: UserRaycastFieldValue) => unknown) | undefined; focus: ((value: UserRaycastFieldValue) => unknown) | undefined; blur: ((value: UserRaycastFieldValue) => unknown) | undefined; search: ((value: string) => unknown) | undefined }>()
+let fields = new Map<string, { kind: unknown; value: UserRaycastFieldValue; change: ((value: UserRaycastFieldValue) => unknown) | undefined; focus: ((value: UserRaycastFieldValue) => unknown) | undefined; blur: ((value: UserRaycastFieldValue) => unknown) | undefined; search: ((value: string) => unknown) | undefined }>()
 let activeField = false
 type ActionContext = Readonly<{ eventId: string; revision: number }>
 const actionContext = new AsyncLocalStorage<ActionContext>()
@@ -54,7 +54,9 @@ const serialize = (value: Node | string): unknown => {
   const props: Record<string, string | number | boolean | null | readonly string[]> = {}
   // Tag callbacks acquire handles only through the private runtime, never caller props.
   if ((value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && Object.hasOwn(value.props, 'actionEventId')) throw new Error(`Invalid extension projection: caller-supplied Detail ${value.type === 'raycast-detail-tag' ? 'tag' : 'link'} handle`)
+  const fileField = value.type === 'raycast-text-field' && value.props.fieldKind === 'file'
   for (const [key, entry] of Object.entries(value.props)) {
+    if (fileField && ['value', 'defaultValue', 'fileNames'].includes(key)) continue
     if (value.type === 'raycast-grid-item' && ['contentLight', 'contentDark', 'contentFallbackLight', 'contentFallbackDark'].includes(key) && typeof entry === 'string') {
       props[key] = resolveUserRaycastImageAsset(entry, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
     } else if (key === 'keywords' && value.type === 'raycast-form-dropdown-item' && entry !== undefined) {
@@ -62,6 +64,11 @@ const serialize = (value: Node | string): unknown => {
       props[key] = JSON.stringify([...entry])
     } else if (key === 'value' && value.type === 'raycast-text-field' && value.props.fieldKind === 'tagpicker' && isUserRaycastFieldValue('tagpicker', entry)) props[key] = entry
     else if (key !== 'children' && (entry === null || typeof entry === 'string' || typeof entry === 'boolean' || typeof entry === 'number' && Number.isFinite(entry))) props[key] = entry
+  }
+  if (fileField) {
+    if (!isUserRaycastFieldValue('file', value.props.value)) throw new Error('Invalid private file field value')
+    props.value = null
+    props.fileNames = JSON.stringify((value.props.value as readonly string[]).map(path => path.split('/').filter(Boolean).at(-1) ?? 'Root Folder'))
   }
   if (value.type === 'raycast-list-item' || value.type === 'raycast-grid-item') {
     const id = value.props.id ?? value.selectionId
@@ -77,7 +84,7 @@ const serialize = (value: Node | string): unknown => {
     props.actionEventId = id
   }
   if ((value.type === 'raycast-text-field' || value.type === 'raycast-dropdown') && typeof value.props.fieldEventId === 'string') fields.set(value.props.fieldEventId, {
-    kind: value.props.fieldKind,
+    kind: value.props.fieldKind, value: value.props.value as UserRaycastFieldValue,
     change: typeof value.props.onChange === 'function' ? value.props.onChange as (next: UserRaycastFieldValue) => unknown : undefined,
     focus: typeof value.props.onFocus === 'function' ? value.props.onFocus as (next: UserRaycastFieldValue) => unknown : undefined,
     blur: typeof value.props.onBlur === 'function' ? value.props.onBlur as (next: UserRaycastFieldValue) => unknown : undefined,
@@ -248,7 +255,8 @@ process.stdin.on('data', (chunk: string) => {
       if (!isUserRaycastEvent(input) || input.sessionId !== sessionId || input.revision !== revision || activeAction || activeField
         || (selecting ? !selectionHandler || event.eventId !== root.props.selectionEventId || !isUserRaycastSelectionId(event.value) || event.value !== null && !selectionIds.has(event.value)
           : searching ? root.props.searchable !== true || event.eventId !== 'search' || !isUserRaycastFieldValue('text', event.value)
-            : !field || !(event.kind === 'fieldSearchChanged' ? field.search && isUserRaycastFieldValue('text', event.value) : isUserRaycastFieldValue(field.kind, event.value)))) {
+            : !field || !(event.kind === 'fieldSearchChanged' ? field.search && isUserRaycastFieldValue('text', event.value)
+              : field.kind === 'file' && event.kind !== 'fieldChanged' ? event.value === null : isUserRaycastFieldValue(field.kind, event.value)))) {
         respond(false, 'Field event is stale or busy'); continue
       }
       activeField = true
@@ -256,7 +264,8 @@ process.stdin.on('data', (chunk: string) => {
       const selection = selectionHandler, search = searchHandler, callback = event.kind === 'fieldChanged' ? field?.change : event.kind === 'fieldFocused' ? field?.focus : field?.blur
       Promise.resolve().then(() => actionContext.run(currentField, () => {
         if (searching) { if (event.value !== api.queryText) { api.advanceQuery(event.value as string); return search?.(event.value as string) } }
-        else return selecting ? selection!(event.value as string | null) : event.kind === 'fieldSearchChanged' ? field!.search!(event.value as string) : callback?.(event.value as UserRaycastFieldValue)
+        else return selecting ? selection!(event.value as string | null) : event.kind === 'fieldSearchChanged' ? field!.search!(event.value as string)
+          : callback?.(field?.kind === 'file' && event.kind !== 'fieldChanged' ? field.value : event.value as UserRaycastFieldValue)
       })).then(async () => {
         await settleNavigationReturns(currentField)
         renderer.flushSyncWork()

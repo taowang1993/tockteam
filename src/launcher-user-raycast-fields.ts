@@ -3,20 +3,24 @@ import type { UserRaycastFieldEvent } from './user-raycast-contract.ts'
 
 export type UserRaycastFieldNode = { type: string; props: Record<string, string | number | boolean | null | readonly string[]>; children: Array<UserRaycastFieldNode | string> }
 export type UserRaycastSearchAccessory = { update(): void; open(): void; dispose(): void }
-export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement; row: HTMLElement; title: HTMLElement; label: HTMLElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory }
+export type UserRaycastFieldInteraction = UserRaycastFieldEvent['kind'] | 'fileRequested'
+export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory }
 
 /** The same inert field controls back forms and collection accessories. */
-export function createUserRaycastField(document: Document, node: UserRaycastFieldNode, sessionId: string, dispatch: (field: UserRaycastField, kind: UserRaycastFieldEvent['kind']) => boolean, query: (field: UserRaycastField) => void): UserRaycastField {
+export function createUserRaycastField(document: Document, node: UserRaycastFieldNode, sessionId: string, dispatch: (field: UserRaycastField, kind: UserRaycastFieldInteraction) => boolean, query: (field: UserRaycastField) => void): UserRaycastField {
   const id = String(node.props.fieldEventId)
   const row = document.createElement('div'), title = document.createElement('span'), label = document.createElement('label'), info = document.createElement('p'), error = document.createElement('p')
-  const input = node.props.fieldKind === 'textarea' ? document.createElement('textarea') : node.props.fieldKind === 'dropdown' || node.props.fieldKind === 'tagpicker' ? document.createElement('select') : document.createElement('input')
+  const input = node.props.fieldKind === 'file' ? document.createElement('button') : node.props.fieldKind === 'textarea' ? document.createElement('textarea') : node.props.fieldKind === 'dropdown' || node.props.fieldKind === 'tagpicker' ? document.createElement('select') : document.createElement('input')
   row.className = 'flex min-w-0 flex-col gap-1'; row.dataset.slot = 'field'
   title.className = 'min-w-0 break-words text-sm font-medium'; label.className = node.props.fieldKind === 'checkbox' ? 'min-w-0 break-words text-sm' : 'min-w-0 break-words text-sm font-medium'
   input.id = `user-${sessionId}-${id}`; label.htmlFor = input.id
   if (input.tagName === 'INPUT') (input as HTMLInputElement).type = node.props.fieldKind === 'checkbox' ? 'checkbox' : node.props.fieldKind === 'password' ? 'password' : 'text'
   input.className = node.props.fieldKind === 'checkbox' ? 'm-0 box-border size-4 shrink-0 p-0 accent-primary focus-visible:outline-2 focus-visible:outline-ring' : 'box-border w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 font-[family-name:inherit] text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
   if (input.tagName === 'SELECT') (input as HTMLSelectElement).multiple = node.props.fieldKind === 'tagpicker'
-  else (input as HTMLInputElement | HTMLTextAreaElement).maxLength = 16384
+  else if (input.tagName === 'BUTTON') {
+    const button = input as HTMLButtonElement; button.type = 'button'; button.dataset.userRaycastFileField = 'true'; button.textContent = 'Choose Files'
+    button.classList.add('text-left'); button.classList.remove('focus-visible:outline-ring'); button.classList.add('focus-visible:outline-foreground')
+  } else (input as HTMLInputElement | HTMLTextAreaElement).maxLength = 16384
   info.className = 'm-0 min-w-0 break-words text-xs text-muted-foreground'; error.className = 'm-0 min-w-0 break-words text-sm text-destructive'
   info.id = `${input.id}-info`; error.id = `${input.id}-error`; error.setAttribute('role', 'alert')
   if (node.props.fieldKind === 'checkbox') {
@@ -24,7 +28,10 @@ export function createUserRaycastField(document: Document, node: UserRaycastFiel
     line.append(input, label); row.append(title, line, info, error)
   } else row.append(title, label, input, info, error)
   const field: UserRaycastField = { input, row, title, label, info, error, node, sessionId, version: 0, focused: 0, autoFocused: false }
-  input.addEventListener(input.tagName === 'SELECT' || node.props.fieldKind === 'checkbox' ? 'change' : 'input', () => dispatch(field, 'fieldChanged'))
+  if (node.props.fieldKind === 'file') {
+    const names = document.createElement('ul'); names.id = `${input.id}-files`; names.className = 'm-0 min-w-0 list-none space-y-1 p-0 text-sm text-muted-foreground'; names.setAttribute('aria-live', 'polite'); row.insertBefore(names, info); field.fileNames = names
+    input.addEventListener('click', () => { if (!input.disabled) dispatch(field, 'fileRequested') })
+  } else input.addEventListener(input.tagName === 'SELECT' || node.props.fieldKind === 'checkbox' ? 'change' : 'input', () => dispatch(field, 'fieldChanged'))
   row.addEventListener('focusin', event => { if (!row.contains(event.relatedTarget as globalThis.Node | null)) dispatch(field, 'fieldFocused') })
   row.addEventListener('focusout', event => { if (!row.contains(event.relatedTarget as globalThis.Node | null)) dispatch(field, 'fieldBlurred') })
   if (input.tagName === 'SELECT') {

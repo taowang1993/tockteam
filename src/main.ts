@@ -27,6 +27,7 @@ import { requestUserRaycastTrash } from './user-raycast-trash.ts'
 import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'
 import { createUserRaycastApplicationReader } from './user-raycast-applications.ts'
 import { readUserRaycastClipboard } from './user-raycast-clipboard.ts'
+import { requestUserRaycastFileSelection } from './user-raycast-file-picker.ts'
 import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
 import { registerUserRaycastIpcHandlers } from './user-raycast-ipc.ts'
@@ -2356,6 +2357,16 @@ function initializeLauncher(): void {
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
         formats: () => clipboard.availableFormats(), text: () => clipboard.readText(), html: () => clipboard.readHTML(),
         fileURL: () => clipboard.read('public.file-url'),
+      }),
+      chooseFiles: (owner, options, fieldIsCurrent, signal) => requestUserRaycastFileSelection(options, {
+        signal,
+        isCurrent: () => !trustedRaycastDenyEffectsProofEnabled && fieldIsCurrent()
+          && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId),
+        choose: async options => {
+          const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+          if (!window || !fieldIsCurrent() || signal.aborted || trustedRaycastDenyEffectsProofEnabled) throw new Error('File selection is unavailable')
+          return dialog.showOpenDialog(window, options)
+        },
       }),
       onMessage: (owner, message) => {
         if (userRaycast?.menuActive && (message.type === 'ready' || message.type === 'patch')) {

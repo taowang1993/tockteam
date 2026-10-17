@@ -1,6 +1,7 @@
 import fuzzysort from 'fuzzysort'
 import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts'
-import { createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node } from './launcher-user-raycast-fields.ts'
+import { createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
+import { isUserRaycastFileNames } from './user-raycast-files.ts'
 import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.ts'
 import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection } from './user-raycast-grid-content.ts'
 import { isUserRaycastBrowserImageSource } from './user-raycast-svg-content.ts'
@@ -287,7 +288,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
   }
   const applyValue = (field: Field): void => {
-    if (field.dirty !== undefined) return
+    if (field.dirty !== undefined || field.node.props.fieldKind === 'file') return
     const input = field.input
     if (input.tagName === 'SELECT') { syncChoices(field); return }
     if (field.node.props.fieldKind === 'checkbox') { (input as HTMLInputElement).checked = field.node.props.value === true; return }
@@ -324,6 +325,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     return value
   }
   const fieldValue = (field: Field): UserRaycastFieldValue => {
+    if (field.node.props.fieldKind === 'file') return null
     if (field.node.props.fieldKind === 'tagpicker') {
       const selected = Array.from((field.input as HTMLSelectElement).selectedOptions).map(option => option.value)
       const previous = field.selection ?? []
@@ -350,11 +352,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     field.error.textContent = field.dateError ?? String(field.node.props.error ?? ''); field.error.hidden = !field.error.textContent
     field.input.setAttribute('aria-invalid', field.error.textContent ? 'true' : 'false')
     field.row.toggleAttribute('data-invalid', Boolean(field.error.textContent))
-    const descriptions = [field.info, field.error].filter(item => !item.hidden).map(item => item.id)
+    const descriptions = [...(field.fileNames ? [field.fileNames] : []), field.info, field.error].filter(item => !item.hidden).map(item => item.id)
     if (descriptions.length) field.input.setAttribute('aria-describedby', descriptions.join(' ')); else field.input.removeAttribute('aria-describedby')
   }
-  const enqueueField = (field: Field, kind: UserRaycastFieldEvent['kind']): boolean => {
-    if (disposed || actionPending || queuedFields >= maxQueuedFields || !active || active.sessionId !== field.sessionId || fields.get(String(field.node.props.fieldEventId)) !== field) return false
+  const enqueueField = (field: Field, kind: UserRaycastFieldInteraction): boolean => {
+    if (disposed || actionPending || queuedFields >= maxQueuedFields || !active || active.sessionId !== field.sessionId || fields.get(String(field.node.props.fieldEventId)) !== field || kind === 'fileRequested' && field.filePending) return false
+    if (kind === 'fileRequested') field.filePending = true
     const version = ++field.version
     if (kind === 'fieldChanged') field.dirty = version
     if (field.node.props.fieldKind === 'date') {
@@ -369,7 +372,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const id = String(field.node.props.fieldEventId), sessionId = field.sessionId
     fieldQueue = fieldQueue.then(async () => {
       if (disposed || active?.sessionId !== sessionId || fields.get(id) !== field) throw new Error('Extension field is no longer open')
-      await bridge.userRaycastEvent({ sessionId, revision: active.revision, eventId: id, requestId: `field-request-${++fieldSequence}`, kind, value })
+      const identity = { sessionId, revision: active.revision, eventId: id, requestId: `field-request-${++fieldSequence}` }
+      await bridge.userRaycastEvent(kind === 'fileRequested' ? { ...identity, kind } : { ...identity, kind, value })
       clearFieldFailure(`${id}:${kind}`)
       if (kind === 'fieldChanged') {
         if (field.dirty === version) { delete field.dirty; applyValue(field) }
@@ -380,6 +384,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       setFeedback(failure.message.slice(0, 512), 'alert')
     }).finally(() => {
       if (disposed || active?.sessionId !== sessionId) return
+      if (kind === 'fileRequested') field.filePending = false
       queuedFields--; setFieldAvailability()
       for (const current of fields.values()) if (current.searchPending && !current.searchTimer) flushSearch(current)
       seedSearchAccessory()
@@ -397,12 +402,20 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const id = String(field.node.props.fieldEventId); fields.delete(id)
     for (const key of fieldFailures.keys()) if (key.slice(0, key.lastIndexOf(':')) === id) clearFieldFailure(key)
   }
+  const fieldDisabled = (field: Field): boolean => actionPending || queuedFields >= maxQueuedFields || field.filePending === true
+    || field.node.props.fieldKind === 'file' && field.node.props.canChooseFiles === false && field.node.props.canChooseDirectories === false
+  const paintFileStatus = (field: Field): void => {
+    if (field.node.props.fieldKind !== 'file') return
+    const target = field.node.props.canChooseFiles === false ? 'Folders' : field.node.props.canChooseDirectories === true ? 'Files or Folders' : 'Files'
+    field.input.textContent = field.filePending ? `Choosing ${target}…` : `Choose ${target}`
+    field.input.setAttribute('aria-busy', String(field.filePending === true))
+  }
   const setFieldAvailability = (): void => {
     const search = rendered.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')
     if (search) search.disabled = actionPending || queuedFields >= maxQueuedFields
     for (const page of rendered.querySelectorAll<HTMLButtonElement>('[aria-label="Result Pages"] button')) page.disabled = actionPending || queuedFields >= maxQueuedFields || page.dataset.boundary === 'true'
     for (const field of fields.values()) {
-      field.input.disabled = actionPending || queuedFields >= maxQueuedFields
+      field.input.disabled = fieldDisabled(field); paintFileStatus(field)
       if (field.search) field.search.disabled = field.input.disabled
       field.row.toggleAttribute('data-disabled', field.input.disabled); field.accessory?.update()
     }
@@ -563,8 +576,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           field.search.disabled = actionPending || queuedFields >= maxQueuedFields
         }
         if (field.input.tagName === 'SELECT') syncChoices(field)
-        else (field.input as HTMLInputElement | HTMLTextAreaElement).placeholder = String(node.props.placeholder ?? '')
-        field.input.disabled = actionPending || queuedFields >= maxQueuedFields
+        else if (node.props.fieldKind === 'file') {
+          paintFileStatus(field)
+          const names: string[] | undefined = isUserRaycastFileNames(node.props.fileNames) ? JSON.parse(node.props.fileNames) : undefined
+          const rows = (names?.length ? names : [names ? 'No Files Selected' : 'Files Unavailable']).map(name => { const row = document.createElement('li'); row.className = 'min-w-0 break-words'; row.textContent = name; return row })
+          field.fileNames?.replaceChildren(...rows)
+        } else (field.input as HTMLInputElement | HTMLTextAreaElement).placeholder = String(node.props.placeholder ?? '')
+        field.input.disabled = fieldDisabled(field)
         field.row.toggleAttribute('data-disabled', field.input.disabled)
         field.info.textContent = String(node.props.info ?? (node.props.fieldKind === 'tagpicker' ? (field.input as HTMLSelectElement).options.length === 0 ? 'No tags are available.' : 'Hold Command or Control to select more than one tag.' : '')); field.info.hidden = !field.info.textContent
         applyValue(field)
@@ -1013,7 +1031,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const keydown = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || disposed) return
     const target = event.target as HTMLElement | null
-    if (event.key !== 'Escape' && !(event.key === 'Backspace' && !target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) return
+    if (event.key !== 'Escape' && !(event.key === 'Backspace' && !target?.closest('input, textarea, select, [data-user-raycast-file-field], [contenteditable]:not([contenteditable="false"])'))) return
     event.preventDefault(); event.stopPropagation()
     if (event.key === 'Escape' && searchText && rendered.querySelector('input[aria-label="Search Extension"]') && active && !actionPending) {
       const search = rendered.querySelector<HTMLInputElement>('input[aria-label="Search Extension"]')!

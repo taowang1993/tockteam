@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After inherited command-argument management UI verification and two reproduced review fixes; full expanded scope and final gates remain open, not a complete requirement audit",
+  "checkpoint": "After finite Form.FilePicker source and owned first-party visible verification; actual native dialogs, full expanded scope and final gates remain open, not a complete requirement audit",
   "goal": {
     "id": "c26fde6d-3b72-4edd-a7ea-c2bcbc496456",
     "objective": "Complete the plan.",
@@ -33,7 +33,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "dcf3ea8d7ac804130e8e1eafbcdf605fe1441743713d2ea5bbc07ac09bdc88e7"
+      "sha256": "f0e8aed127442f3e42ae95d737f9167b31132ba878eff4df574acd78f49cc266"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -49,27 +49,35 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "9f85f3daf35f7134bfb1da52d4ee009f550cdc49aff947f11a56d2a3c07caf38"
+      "sha256": "7046c8d184359f6fe25b2ff8f6d96747858974d0a9074f0cd57cf8577b21f51a"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "30566840de36222962689d8396c354b74c0d8edae2a64dee7d90fa13595d4e61"
+      "sha256": "a06f2bc4d377c631167849b61dbeb85913bae4c2485ffa1a54f24434c84da79a"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "486783bfe456f601aea02f46637aacc10e06cae3d96326d8a647dd64089b6437"
+      "sha256": "2279f2ccd6b32f6fe6efac0d7800542e5270fe294a6cbc3c516d4106c8e77ae6"
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "5b9e713eab68812164b62641795266bb5f1b8245e5b081ba24cf6e67e9427348"
+      "sha256": "8d9d598c63d9f56baa161158b6df5f610a5e8b7ba73dacd6ffe589054302a12a"
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "6513b3251b534470f885085be49734c0bd0dea512e0bbfd6b7d083e2b1531ee3"
+      "sha256": "5041af579d7bbcd0e4368dcc4649e7500ca79b5154da40136ff52c3977982cf4"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
-      "sha256": "3f2e0c69d8794a1cd7591f9d76bc4c64860a664b809335e4cee26bfe232277f8"
+      "sha256": "c678859c302da84f4d2d4af984b85d1fab8256fa8148172585701ebf919c8dcd"
+    },
+    {
+      "path": "src/user-raycast-files.ts",
+      "sha256": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546"
+    },
+    {
+      "path": "src/user-raycast-file-picker.ts",
+      "sha256": "894abae4c883fa0639ef7ce79a5c2c8c04d63c4cab78015efb301d46de0e9829"
     },
     {
       "path": "src/user-raycast-menu.ts",
@@ -93,6 +101,26 @@
     }
   ],
   "verification": {
+    "currentFilePicker": {
+      "focusedPassed": 44,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "relatedPassed": 188,
+      "relatedFailed": 0,
+      "relatedSkipped": 7,
+      "countsAreAdditive": false,
+      "reviewConfirmedFindings": 0,
+      "themeVariants": 8,
+      "actualFirstPartyCommands": 9,
+      "simulatedSelections": 10,
+      "actualNativeDialogs": 0,
+      "screenshots": 10,
+      "recordedProcessesStopped": 15,
+      "remaining": [],
+      "runtime": "Exact reviewed Node 24.20.0 / SQLite 3.53.4; Cache gate retained",
+      "evidence": ".beads/reports/2026-10-17-raycast-file-picker.md",
+      "scope": "Private SDK values, finite selected Main/preload/IPC/guard/Manager/child and inert native controls with fake dialog replies; not actual native sheets, full Desktop/installed or full Forms"
+    },
     "currentCommandArguments": {
       "sourcePassed": 69,
       "sourceFailed": 0,
@@ -304,14 +332,21 @@
         "refs/change/focus/blur/typed submit and private paths",
         "owned user selection/cancel/close"
       ],
-      "implementation": "missing",
+      "implementation": "partial",
       "verification": {
-        "source": "not-verified",
-        "ownedPreview": "not-verified",
+        "source": "tests/user-raycast-{files,file-picker,file-picker-main,form-files,form-files-renderer}.test.ts",
+        "ownedPreview": ".beads/reports/2026-10-17-raycast-file-picker/proof.json",
+        "nativeDialog": "not-verified",
         "installed": "not-verified"
       },
-      "beads": "tockteam-qwzg.8.3",
-      "limitations": "No public FilePicker or owned native selection path yet"
+      "beads": "tockteam-qwzg.8.3.10",
+      "nativeVerificationBeads": "tockteam-qwzg.8.3.11",
+      "completedMembers": [
+        "Private immutable bounded string-array defaults/controlled values/ref reset/focus/callbacks/submission; only null and inert basename labels project",
+        "SDK-default and explicit finite selection flags; exact identity-only fileRequested, current owner/revision/field lease, cancellation and late-owner rejection",
+        "Native HTML button, accessible labels/busy/error states, Space/Enter/Meta+Enter, reset/retry, private accepted-only persistence and 320-CSS-pixel containment across all eight palettes"
+      ],
+      "limitations": "Actual native dialog behavior/dismissal/modality/focus and full Desktop/installed remain unverified. Wrapper abort rejects late paths but does not prove native sheet dismissal. The current guard forbids native dialogs; a supported separately authorized path or manual evidence is required"
     },
     {
       "id": "forms-presentation",
@@ -345,7 +380,7 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.3.5",
-      "limitations": "Stable mounted-order checkpoint only; dynamic identity and richer file/date values remain"
+      "limitations": "Stable mounted-order storage, canonical dates and private file arrays have source checks; dynamic navigation identity, richer calendar behavior and final full Desktop/installed persistence remain unproven"
     },
     {
       "id": "actions-variants",
