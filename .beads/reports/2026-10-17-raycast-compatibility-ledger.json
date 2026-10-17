@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After private approved sibling snapshots and source-owned SDK launch transport; production Main dispatch/lane coordination, installed inventory/inter-extension resolution, actual native dialogs, full expanded scope and final gates remain open, not a complete requirement audit",
+  "checkpoint": "After same-extension Desktop command ownership, actual foreground/background child dispatch and eight-palette selected Main/preload/IPC/guard/renderer proof; multiple installed identities/inter-extension permission, generic menu/refresh, remaining SDK/native behavior, root/full Desktop/installed/human gates and inherited async-proof auditing remain open; not a complete requirement audit",
   "goal": {
-    "id": "4b0dc34e-1afa-4ef6-9578-ffae55d250f1",
+    "active": false,
+    "id": null,
+    "lastActiveId": "4b0dc34e-1afa-4ef6-9578-ffae55d250f1",
     "objective": "Complete the plan.",
     "complete": false,
     "requirementAuditComplete": false
@@ -17,7 +19,7 @@
   "sourcePins": [
     {
       "path": "src/user-raycast-launch.ts",
-      "sha256": "cacebdd3a8107f9fcb49f5140401a08ce054ed0f615f5920a58ab8c83c3682bd"
+      "sha256": "b334ba2acfea7e8454f9a4ecf1fb42007080d615e67c472f27d1a1644da3498e"
     },
     {
       "path": "src/user-raycast-read.ts",
@@ -33,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "1af5857ea85f162407d8089dc174729f7c41de6a87ab34f5aaa667b8a9e471d7"
+      "sha256": "a5ead247e7738280730fed9fa9fa28a0939448e367031c586ceddab8b37dabad"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -57,15 +59,15 @@
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "2ba161a5f1af4edeaf3396885d9f6a78372a8a6aa692b64c414512f38446df45"
+      "sha256": "8db67357d2a34c57961af40d2db138b911717933ba5e7e4e24aa84e2bcccebde"
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "fdf3e149702961138e64fcb7362c7dbe2c33e1b4aab7e38ad959e4cef0e5a5de"
+      "sha256": "e676b31269ec22ae8dc3db3a539590e211632a97fffc5896104c1e701a3e9be7"
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "f14c3f5b29460721ee081739b4407d627a484ae8b5ec009704972c29b3d45da5"
+      "sha256": "6a425aaa2e99eadc9a7fa9c2c0f596e7ac0d5129c3e0971fd5c1854853e25416"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -89,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "3a255f9b62ba9b7381b460c3137dbd9c5eba3420c419cf258deaaee8266398c9"
+      "sha256": "15b1c315794ceca5039aa43e357e10663bb42ec6641358131ee7356beef77efa"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -102,9 +104,56 @@
     {
       "path": "scripts/build.mjs",
       "sha256": "d7dcf86bcfa2d3506cecc569232a19d9cd388a1ff7a8165074307c8079a31185"
+    },
+    {
+      "path": "src/user-raycast-command-owner.ts",
+      "sha256": "ac59162ec767143f3fe0becfacacf29ef0f3f833424ddfa42b8166dc6a6511cd"
+    },
+    {
+      "path": "src/launcher.ts",
+      "sha256": "d569318371a60af962b1ef5efdd81589f75f2b664f5a888d046d1a1e0fea8a42"
+    },
+    {
+      "path": "scripts/user-raycast-command-owner-proof.mjs",
+      "sha256": "ed7fea789af6c74307efa1058a35eb6f34c85336cb5fd1e529c138a72cd14237"
     }
   ],
   "verification": {
+    "currentCommandOwner": {
+      "sourceCommit": "a5e807b6",
+      "cancellationTestCommit": "bc991fd1",
+      "foregroundNoViewTestCommit": "39b6ea30",
+      "beads": "tockteam-qwzg.8.13.4",
+      "focusedPassed": 58,
+      "allUserRaycastPassed": 1178,
+      "allUserRaycastSkipped": 26,
+      "allUserRaycastTotal": 1204,
+      "failed": 0,
+      "countsAreAdditive": false,
+      "confirmedFindingsFixed": 9,
+      "independentFindingsFixed": 3,
+      "unresolvedReviewFindings": 0,
+      "review": "Three source-only independent passes, final OK with notes and zero new/unresolved findings; all three mandatory references applied. Later VM fixture/cancellation/no-view test changes and unused proof-flag deletion parent-reviewed, not retroactively independently reviewed",
+      "palettes": 8,
+      "screenshots": 16,
+      "actualFirstPartyChildGroups": 24,
+      "successfulBackgroundOutcomes": 8,
+      "maxUserInstalledCommandSlots": 2,
+      "pendingStartupTransactionsBound": 8,
+      "nativeEffects": 0,
+      "recordedProcessesStopped": 32,
+      "remainingProcesses": [],
+      "allChildBirthsReconciled": true,
+      "readonlySourcePinsMatchedAfterStop": 474,
+      "minimumSubtitleContrast": 4.832895561154151,
+      "minimumFocusContrast": 11.738037009519548,
+      "rootTypecheck": "Exit2, same15 unrelated diagnostics in six TockTutor/Graph test files; unwaived",
+      "reactDoctor": "Exit0,100/100, five selected files only; not whole-repository/imperative UI certification",
+      "evidence": ".beads/reports/2026-10-17-raycast-command-owner.md",
+      "proof": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
+      "scope": "Same approved extension, actual foreground/view/no-view/background ownership through selected production Main constructor/state/open/mutate/close, preload/IPC/guard, real child and inert UI; explicit inactive fixture window controller and native-deny substitution. No full Desktop, installed, inter-extension, generic menu, native effect or third-party acceptance",
+      "legacyProofAudit": "tockteam-qwzg.7.1 remains open; installed Playwright treats an asynchronous waitForFunction predicate Promise as truthy, so inherited Host waits require review/retest before release"
+    },
     "currentCommandLaunchTransport": {
       "sourceCommit": "11d1757d",
       "initialSourceCommit": "2ae31131",
@@ -121,7 +170,7 @@
       "nativeEffects": 0,
       "evidence": ".beads/reports/2026-10-17-raycast-command-launch-transport.md",
       "scope": "Public SDK bounded options plus private captured source lease and controlled actual sibling start, source menu/view/no-view identity, cancellation/retirement; no production Main/UI dispatch, inventory/inter-extension or installed proof",
-      "incompleteCheck": "All-user-raycast wildcard exceeded120s during long native Cache checks without terminal result; not passed/waived; narrower513-test selection completed"
+      "incompleteCheck": "Historical120s wildcard remains incomplete. A later bounded4-file-worker all-user selection completed at command-owner checkpoint:1178 pass/26 gated skips/0 failures,1204 total; no native gate or full root acceptance follows"
     },
     "currentCommandTargetFoundation": {
       "sourceCommit": "a2cc50ae",
@@ -720,7 +769,7 @@
         "Approved installed-command management exposes bounded text/password/dropdown entry; required/choice/Unicode/empty optional, retry/busy/stale digest/disable/dispose and ephemeral-password behavior verified in current owned first-party flow across all8 palettes",
         "Resolved dropdown label bounds and active-command filter shortcut isolation fixed after three reproduced regression failures; selected source69/69 and final owned preview pass"
       ],
-      "limitations": "Management entry is verified, not ordinary root-search inline arguments. Root-search field cycle and fallback prefill, draft values, public launchCommand and full Main/installed command dispatch remain missing"
+      "limitations": "Management entry and same-extension SDK dispatch are verified at finite selected-Main scope. Ordinary root-search inline fields/fallback prefill, draft values, multiple installed identities/inter-extension permission and full Desktop/installed dispatch remain missing or unverified"
     },
     {
       "id": "command-launch-metadata",
@@ -732,8 +781,9 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-command-metadata-*.test.ts",
+        "source": "tests/user-raycast-command-{launch,owner,target,metadata}-*.test.ts",
         "ownedPreview": ".beads/reports/2026-10-17-raycast-command-metadata/proof.json",
+        "ownedDispatchPreview": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8",
@@ -741,7 +791,11 @@
       "dispatchBeads": "tockteam-qwzg.8.13",
       "privateTargetBeads": "tockteam-qwzg.8.13.1",
       "sourceTransportBeads": "tockteam-qwzg.8.13.2",
+      "desktopOwnerBeads": "tockteam-qwzg.8.13.4",
       "completedMembers": [
+        "Actual Desktop same-extension SDK dispatch authenticates targets/declared values before source retirement, captures native/read policy per runtime, retains saved primary and limits startup/live/retiring command slots to two",
+        "Foreground view/user-initiated no-view handoff, actual target session/mode/subtitle, separately editable primary arguments/password clearing, explicit background start acknowledgement and real terminal completion, cancellation during retirement and whole-owner drains verified",
+        "Eleven independently ready command switches remain usable; separately, unresolved real ESM startup chains retain an eight-pending-transaction bound; failures remain finite and never fake caller acknowledgement",
         "Private Host may snapshot a named built command from the same approved bundle only after authenticating saved selection/full digest; default selection and state/support/cache locations remain unchanged, with real view/no-view target proofs and no renderer target selector",
         "Bounded public launchCommand option codec with nullable/Date/Buffer JSON semantics, captured SDK provider, source-owned private transport/Host origin and cancellation/approval checks; controlled actual sibling start acknowledges before completion, not production Main dispatch",
         "Public bounded own-data subtitle update, empty-object/undefined-subtitle no-op, empty custom value, null restoring manifest default and real private acknowledgements",
@@ -749,7 +803,7 @@
         "Private command metadata survives cold reopen/update/recovery, remains separate from manifest and SDK LocalStorage/Cache bytes, and clears on explicit uninstall",
         "Current view/no-view selected Main/preload/IPC/guard/Manager/child and inert caption, draft/focus and repeated-startup behavior across all8 palettes; source-resolved fast success/failure receipt ordering"
       ],
-      "limitations": "SDK/source-session transport is a finite foundation only; production Main command/lane coordination and foreground handoff, multiple installed identities, inter-extension approvals and own deep-link dispatch remain missing. Root-search publication, generic menu/background metadata, full Desktop/installed and third-party coverage remain unverified; no complete command dispatch claim"
+      "limitations": "Same-extension Desktop ownership and foreground/background dispatch are verified at selected production binding scope only. Multiple installed identities, explicit inter-extension permission/resolution, own deep links, root-search entry/publication, generic menu/scheduler lifecycle, full Desktop/installed and third-party coverage remain open; parent .8.13 is not complete"
     },
     {
       "id": "menu-api",
@@ -795,14 +849,15 @@
         "one due loop, deterministic phase, coalescing/backoff",
         "foreground preemption, deadlines and complete cancellation"
       ],
-      "implementation": "missing",
+      "implementation": "partial",
       "verification": {
-        "source": "not-verified",
-        "ownedPreview": "not-verified",
+        "source": "tests/user-raycast-command-owner-runtime.test.ts",
+        "ownedPreview": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "No scheduler or background dispatch implementation"
+      "completedMembers": ["Explicit same-extension SDK background no-view launch, real start-before-completion acknowledgement, source/target ownership, two-slot accounting and drains; no scheduler claim"],
+      "limitations": "No interval scheduler/floors/coalescing/backoff or generic menu snapshot lifecycle; on-demand SDK background execution is not automatic refresh"
     },
     {
       "id": "oauth-pkce",
