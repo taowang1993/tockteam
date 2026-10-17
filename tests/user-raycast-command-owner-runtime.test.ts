@@ -106,6 +106,23 @@ test('actual Desktop disable, removal and recovery entrypoints drain both comman
   })
 })
 
+test('owner loss, disable and application shutdown cancel committed handoffs while retirement still occupies its slot', { timeout: 20000 }, async t => {
+  for (const teardown of ['owner-loss', 'disable', 'application-close']) await t.test(teardown, async t => {
+    const f = await commandOwnerFixture(t, actionSource([backgroundAction, sourceAction('Open View', `await api.launchCommand(${commandIntent('view')})`)].join(','))), lookup = Promise.withResolvers<void>(), applications = Promise.withResolvers<unknown>(), retiring = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
+    f.holdApplications(() => { lookup.resolve(); return applications.promise }); await f.open(); await f.invoke('Start Background'); await lookup.promise; await f.wait(message => message.type === 'outcome' && message.eventId === 'action-0')
+    f.delayNextClose(() => { retiring.resolve(); return release.promise })
+    try {
+      await f.invoke('Open View'); await retiring.promise; assert.equal(f.owner.liveCommandCount, 2); assert.equal(f.managers.length, 2, 'No replacement may spawn while its old group is still retiring')
+      if (teardown === 'owner-loss') f.loseWindow()
+      const closing = teardown === 'disable' ? f.mutate('disable') : teardown === 'application-close' ? f.owner.close() : f.owner.closeOwner({ webContentsId: 61 })
+      release.resolve(); applications.resolve([]); await closing
+      assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.managers.length, 2); assert.equal(f.messages.some(message => message.type === 'launching' && message.launch?.command === 'view'), false)
+      if (teardown === 'disable') assert.equal(f.install.status().enabled, false)
+      assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
+    } finally { release.resolve(); applications.resolve([]) }
+  })
+})
+
 test('completed user-driven command switches do not accumulate a permanent startup-chain limit', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, actionSource(sourceAction('Switch Again', `await api.launchCommand({name:'source',type:api.LaunchType.UserInitiated})`)))
   await f.open(); let current = await f.ready(); const seen = new Set([current.sessionId])

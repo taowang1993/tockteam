@@ -30,10 +30,10 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
   writeFileSync(join(source, 'background.js'), `const api=require('@raycast/api');exports.default=async props=>{const name='background';${check}if(props.launchType!=='background')throw Error('Wrong background type');await api.getApplications();await api.updateCommandMetadata({subtitle:'Background Finished'})}`)
   writeFileSync(join(source, 'failure.js'), `throw Error('Controlled target import failure')`)
   const selected = install.prepare(source, 'source'); install.approve(selected.digest); install.enable()
-  let windowCurrent = true, nativeCalls = 0, lookups: (() => Promise<unknown>) | undefined, failClose = false
+  let windowCurrent = true, nativeCalls = 0, lookups: (() => Promise<unknown>) | undefined, beforeClose: (() => Promise<void>) | undefined, failClose = false
   class TrackedManager extends UserRaycastManager {
     override start(...args: Parameters<UserRaycastManager['start']>): Promise<void> { const pending = super.start(...args); if (this.childPid) pids.add(this.childPid); return pending }
-    override close(): Promise<void> { if (failClose) { failClose = false; return Promise.reject(Error('Injected owned stop failure')) } return super.close() }
+    override close(): Promise<void> { if (beforeClose) { const wait = beforeClose; beforeClose = undefined; return wait().then(() => super.close()) }; if (failClose) { failClose = false; return Promise.reject(Error('Injected owned stop failure')) } return super.close() }
   }
   const window = { isDestroyed: () => !windowCurrent, webContents: { id: 61, isDestroyed: () => !windowCurrent, send: (_channel: string, message: UserRaycastMessage) => receive(message) } }, deny = () => { nativeCalls++; throw Error('Native effects prohibited') }
   const context = { UserRaycastCommandOwner, UserRaycastManager: class extends TrackedManager { constructor(options: ConstructorParameters<typeof UserRaycastManager>[0]) { super(options); managers.push(this) } },
@@ -53,7 +53,7 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
   const ready = () => wait(message => message.type === 'ready')
   const actions = (message: UserRaycastMessage): Map<string, string> => { const result = new Map<string, string>(); const walk = (node: any): void => { if (!node || typeof node === 'string') return; if (node.props.actionEventId) result.set(node.props.title, node.props.actionEventId); for (const child of node.children) walk(child) }; walk(message.root); return result }
   const invoke = async (title: string) => { const source = await ready(), eventId = actions(source).get(title); assert.ok(eventId, title); return owner.send({ webContentsId: 61 }, { sessionId: source.sessionId, revision: source.revision, eventId, kind: 'action' }) }
-  return { root, install, selected, owner, managers, messages, errors, wait, open, ready, invoke, mutate, nativeCalls: () => nativeCalls, loseWindow: () => { windowCurrent = false }, holdApplications: (callback: () => Promise<unknown>) => { lookups = callback }, failNextClose: () => { failClose = true } }
+  return { root, install, selected, owner, managers, messages, errors, wait, open, ready, invoke, mutate, nativeCalls: () => nativeCalls, loseWindow: () => { windowCurrent = false }, holdApplications: (callback: () => Promise<unknown>) => { lookups = callback }, delayNextClose: (callback: () => Promise<void>) => { beforeClose = callback }, failNextClose: () => { failClose = true } }
 }
 
 export const commandIntent = (name: string, type = 'api.LaunchType.UserInitiated') => `{name:${JSON.stringify(name)},type:${type},arguments:{query:'  Target 李  '},context:{source:'Owned',nested:[false,0,null]},fallbackText:'Fallback 文'}`
