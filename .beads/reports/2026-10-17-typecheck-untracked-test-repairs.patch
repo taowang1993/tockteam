@@ -1,0 +1,38 @@
+diff --git a/tests/tocktutor-graph-prepare-copy.test.ts b/tests/tocktutor-graph-prepare-copy.test.ts
+index 72ff6bed..3ed872a0 100644
+--- a/tests/tocktutor-graph-prepare-copy.test.ts
++++ b/tests/tocktutor-graph-prepare-copy.test.ts
+@@ -18 +18 @@ function fixture(t: { after: (fn: () => void) => void }) {
+-  return { sourceRoot, privateRoot, entries: [{ path, kind: 'file', identity }], path }
++  return { sourceRoot, privateRoot, entries: [{ path, kind: 'file', identity }] as const, path }
+
+diff --git a/tests/tocktutor-graph-queries-proof.test.ts b/tests/tocktutor-graph-queries-proof.test.ts
+index d31ed614..fe7d54f0 100644
+--- a/tests/tocktutor-graph-queries-proof.test.ts
++++ b/tests/tocktutor-graph-queries-proof.test.ts
+@@ -74,0 +75,5 @@ test('query proof rejects stale or mismatched owned status before touching input
++  const processRow = (input: typeof plan, index: number) => {
++    const row = input.owned.status.processSnapshot.processes[index]
++    assert.ok(row, `Missing fixture process row ${index}`)
++    return row
++  }
+@@ -80 +85 @@ test('query proof rejects stale or mismatched owned status before touching input
+-  detached.owned.status.processSnapshot.processes[1].group = rootPid + 1
++  processRow(detached, 1).group = rootPid + 1
+@@ -119,8 +124,8 @@ test('query proof rejects stale or mismatched owned status before touching input
+-    ['duplicate root row', p => { p.owned.status.processSnapshot.processes.push(structuredClone(p.owned.status.processSnapshot.processes[0])) }],
+-    ['duplicate child PID', p => { p.owned.status.processSnapshot.processes.push(structuredClone(p.owned.status.processSnapshot.processes[1])) }],
+-    ['different root group', p => { p.owned.status.processSnapshot.processes[0].group++ }],
+-    ['invalid process PID', p => { p.owned.status.processSnapshot.processes[1].pid = 0 }],
+-    ['invalid process parent', p => { p.owned.status.processSnapshot.processes[1].parent = -1 }],
+-    ['invalid process group', p => { p.owned.status.processSnapshot.processes[1].group = 0 }],
+-    ['invalid process birth', p => { p.owned.status.processSnapshot.processes[1].birth = ' ' }],
+-    ['process birth control character', p => { p.owned.status.processSnapshot.processes[1].birth += '\n' }],
++    ['duplicate root row', p => { p.owned.status.processSnapshot.processes.push(structuredClone(processRow(p, 0))) }],
++    ['duplicate child PID', p => { p.owned.status.processSnapshot.processes.push(structuredClone(processRow(p, 1))) }],
++    ['different root group', p => { processRow(p, 0).group++ }],
++    ['invalid process PID', p => { processRow(p, 1).pid = 0 }],
++    ['invalid process parent', p => { processRow(p, 1).parent = -1 }],
++    ['invalid process group', p => { processRow(p, 1).group = 0 }],
++    ['invalid process birth', p => { processRow(p, 1).birth = ' ' }],
++    ['process birth control character', p => { processRow(p, 1).birth += '\n' }],

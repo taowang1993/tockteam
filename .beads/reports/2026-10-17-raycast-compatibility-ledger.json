@@ -119,6 +119,22 @@
     }
   ],
   "verification": {
+    "rootTypecheckRepair": {
+      "beads": "tockteam-qwzg.7.2",
+      "userApproved": true,
+      "typecheckExit": 0,
+      "previousDiagnostics": 15,
+      "focusedPassed": 52,
+      "focusedSkipped": 1,
+      "focusedFailed": 0,
+      "confirmedTestBuildFindingsFixed": 4,
+      "defaultAndSplashCssMatchOriginal": true,
+      "noGuiOrNativeOperations": true,
+      "untrackedOriginalsRemainUnstaged": true,
+      "evidence": ".beads/reports/2026-10-17-root-typecheck-repair.md",
+      "scope": "Current working checkout including user-owned untracked tests/helpers; only exact authorized repair deltas saved/staged, no clean-checkout/full-root/build/stage/Desktop/installed/third-party/human acceptance",
+      "rootSuiteCustody": "tockteam-qwzg.7.3 will isolate the existing test's real nested package install before running the full suite"
+    },
     "currentCommandOwner": {
       "sourceCommit": "a5e807b6",
       "cancellationTestCommit": "bc991fd1",
