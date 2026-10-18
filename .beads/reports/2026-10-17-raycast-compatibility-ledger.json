@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "f6bcf09d verifies bounded collection filter icons with closed API/Host/browser image packets and existing selection/search ownership. Root 52/52 and compiler exit 0; independent 106/106 with all three review references and 11 saved/current hashes. The 234-file wider selection has 1,947 passed, 27 skipped, 1,974 total, zero failed/cancelled and exit 0. Browser view grows 1,807 minified bytes; shared image helper and 22-input private API graph are preserved. Two confirmed findings fixed. All 246 source pins, 37 requirement groups and reference pins match. Full ImageLike, other surfaces, Brown/native color fidelity, guarded Desktop, signed/installed/human acceptance and full handoff remain open; Goal and audit completion flags remain false.",
+  "checkpoint": "7158dc89 saves bounded rich Form.Dropdown/TagPicker behavior through the existing picker and shared images. Root 147/147 and compiler 0; independent 77/77, ten saved/current hashes, all three review references. Wider 237-file selection: 1,962 passed/27 skipped/1,989 total/zero failed or cancelled/exit0. All 250 source pins and 37 requirement groups match. Six confirmed source findings fixed. Actual native/AT/guarded/signed/installed/human/full Forms and full handoff remain open; Goal/audit flags false.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,15 +51,15 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "f86db05cc1e8416447f0c7e078c7f2ea59e20e7dc6de311146cd95d3e7dfc5af"
+      "sha256": "c8fdaaffd6f4c016954eb543d897fb59011331a722fede917c1ee76a50fa33fb"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "52de8912d0938ba6410ded1297e29846f83c5594b415317449f100181e2b15de"
+      "sha256": "48743ad625ad3e05b806611ccc734995b6acbd9ce187db541b90fb8c2c7c7170"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "884240f76283422c25b0c6de396e3ad9c91f9efbbf6bf9f9f48aac5043648d46"
+      "sha256": "389ec7f5cf253f00f37bc41b3c213efa2c6476e54cfb36440faf2ab8dd90a3f3"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -67,11 +67,11 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "dce0065f66a74f9839c8cd15d056a71fbc32bb20ed46aa208835dcc3dcb32bf8"
+      "sha256": "da3e6413bd26728aeb81a065b9603e548740f6589bbb8c6f6317de4161554523"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
-      "sha256": "366c5df3f7f80d0c73be55c13a4107cbb0a5dbc65ae652d3f29475a27c71add7"
+      "sha256": "4d64e5337f6cc97afa125b37bfdbea57c032fa44fb0abc7482d97912772f1101"
     },
     {
       "path": "src/user-raycast-files.ts",
@@ -983,7 +983,7 @@
     },
     {
       "path": "src/user-raycast-dropdown-item.ts",
-      "sha256": "3a632bfc181dd370dbd0887360c86840994866b4aead276299763123ecbb6f6a"
+      "sha256": "287379bc5d0d778d3d6b7c7749b1ff7510540202bfb529a9866a182b60edb3e5"
     },
     {
       "path": "tests/user-raycast-dropdown-image-boundaries.test.ts",
@@ -1000,6 +1000,22 @@
     {
       "path": "tests/user-raycast-dropdown-images.test.ts",
       "sha256": "0e928df77aed63fbf1c5f579ed3f5388a39da4f0178ef2732465b82d60f7d529"
+    },
+    {
+      "path": "tests/user-raycast-form-choice-image-boundaries.test.ts",
+      "sha256": "1056fed8104e6da1b4a76bad2483acaa8fa8cf2cc7a5de7c6618a5d1f0fdaaa2"
+    },
+    {
+      "path": "tests/user-raycast-form-choice-images-child.test.ts",
+      "sha256": "bfe0881a1ba6aa91faa9ad75009a71979b4b7b214d353656ea2bf6d85cfa94af"
+    },
+    {
+      "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "sha256": "bd69bc98af96b23e49322e3e92d178df596c8fa80442d552aa9582418dc6b372"
+    },
+    {
+      "path": "tests/user-raycast-form-renderer.test.ts",
+      "sha256": "f890a4dae215838614ddb03870815a1e746c6fa9fae3a9754b5b01c52fe0abbc"
     }
   ],
   "verification": {
@@ -4415,6 +4431,121 @@
       "allSurfaceImagesImplemented": false,
       "handoffAcceptanceComplete": false,
       "evidence": ".beads/reports/2026-10-19-raycast-dropdown-images.md"
+    },
+    "formChoicePickers": {
+      "beads": "tockteam-qwzg.8.3.5.3",
+      "reviewedCommit": "7158dc89082ec9204dad4d34224902d46faa1994",
+      "reviewedTree": "b959421cf61d8d854e27f5ae73e5e1135d0637f1",
+      "reviewedPaths": 10,
+      "boundedSourceAcceptanceComplete": true,
+      "parentComplete": false,
+      "scope": "Rich Form.Dropdown/TagPicker source/JSDOM/offline first-party-child behavior through the existing picker and image machinery; actual painting, selected-value AT semantics, native panel/keyboard/accessibility, guarded/signed/installed/human/full Forms and Goal remain open",
+      "sharedFormAndCollectionChoiceControl": true,
+      "visibleFormComboboxAndOrderedRemovableTags": true,
+      "sharedImagePacketAndResourceResolver": true,
+      "closedPublicProjectionAndStrictHostChoiceAncestry": true,
+      "publicLegacyAliasesAndBundledOutputPreserved": true,
+      "allEightPalettes": true,
+      "templateTintMaskFallbackEmojiAndNull": true,
+      "staleResourceAndOwnedErrorRevisionFences": true,
+      "localFuzzyRanksAndKeepSectionOrder": true,
+      "customSearchOwner": true,
+      "queryCaretAndFocusRetention": true,
+      "imeAndEscapeOwnership": true,
+      "buttonEnterOwnership": true,
+      "focusExitCloses": true,
+      "pendingChangesPatchesSubmissionValidationRefsResetPersistence": true,
+      "disabledClearResetsLocalFilterAndRetriesOwnedSearch": true,
+      "maximumSelectedTags": 64,
+      "maximumValueBytes": 16384,
+      "optionPageSize": 64,
+      "newPublicChildTests": 1,
+      "newBoundaryTests": 2,
+      "newDomTests": 12,
+      "newFirstPartyGroups": 27,
+      "confirmedFindings": 6,
+      "fixedConfirmedFindings": 6,
+      "unresolvedConfirmedFindings": 0,
+      "rootFocusedPassed": 147,
+      "rootFocusedCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node --test --test-timeout=90000 tests/user-raycast-form-choice-images-child.test.ts tests/user-raycast-form-choice-image-boundaries.test.ts tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-form-renderer.test.ts tests/user-raycast-form-values.test.ts tests/user-raycast-form-editing.test.ts tests/user-raycast-form-persistence.test.ts tests/user-raycast-form-presentation.test.ts tests/user-raycast-search-dropdown-api.test.ts tests/user-raycast-search-dropdown-renderer.test.ts tests/user-raycast-dropdown-images.test.ts tests/user-raycast-dropdown-images-child.test.ts tests/user-raycast-dropdown-image-boundaries.test.ts tests/user-raycast-dropdown-images-renderer.test.ts tests/user-raycast-action-aliases.test.ts",
+      "rootFocusedLog": "/tmp/tockteam-raycast-form-choice-images-accepted-green.log",
+      "compilerCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+      "compilerExit": 0,
+      "compilerLog": "/tmp/tockteam-raycast-form-choice-images-typecheck-retained.log",
+      "independentReview": {
+        "agent": "/root/menu_deadline_review",
+        "allThreeReferencesApplied": true,
+        "reviewedCommit": "7158dc89082ec9204dad4d34224902d46faa1994",
+        "passed": 77,
+        "exit": 0,
+        "manifest": "/tmp/tockteam-raycast-form-choice-images-review-final-source-manifest.json",
+        "log": "/tmp/tockteam-raycast-form-choice-images-review-final.log",
+        "terminal": "/tmp/tockteam-raycast-form-choice-images-review-final-wrapper.log",
+        "cleanup": "/tmp/tockteam-raycast-form-choice-images-review-final-cleanup.json"
+      },
+      "broaderTotal": 1989,
+      "broaderPassed": 1962,
+      "broaderSkipped": 27,
+      "broaderFailed": 0,
+      "broaderCancelled": 0,
+      "broaderExit": 0,
+      "broaderFiles": 237,
+      "broaderLog": "/tmp/tockteam-raycast-form-choice-images-broader-final.log",
+      "broaderManifest": "/tmp/tockteam-raycast-form-choice-images-broader-final-manifest.json",
+      "countsAreAdditive": false,
+      "firstPartyApiInputs": 22,
+      "privateApiCompiledSha256": "e75b417e5ca085333f8786727cd496c59dcc16337553205ede6cea8eb83b495c",
+      "apiExternals": [
+        "node:crypto",
+        "node:http",
+        "node:path",
+        "node:url",
+        "react"
+      ],
+      "newRuntimeDependency": false,
+      "browserGraph": "/tmp/tockteam-raycast-form-choice-images-browser-graph.json",
+      "browserSourceMatchesFinal": true,
+      "browserMeasurements": [
+        {
+          "entry": "src/user-raycast-grid-image-renderer.ts",
+          "baselineBytes": 42464,
+          "bytes": 42464,
+          "deltaBytes": 0,
+          "inputs": 15,
+          "externals": []
+        },
+        {
+          "entry": "src/user-raycast-renderer.ts",
+          "baselineBytes": 212289,
+          "bytes": 218274,
+          "deltaBytes": 5985,
+          "inputs": 1648,
+          "externals": []
+        }
+      ],
+      "reactDoctorVersion": "0.9.18",
+      "reactDoctorProjects": 0,
+      "reactDoctorScoreEstablished": false,
+      "reactDoctorLog": "/tmp/tockteam-raycast-form-choice-images-doctor-retained.log",
+      "sourceAudit": "/tmp/tockteam-raycast-form-choice-images-source-audit.json",
+      "cleanup": "/tmp/tockteam-raycast-form-choice-images-cleanup.json",
+      "cleanupLogs": 804,
+      "recordedGroups": 35638,
+      "currentDiagnosticGroupsStopped": 2649,
+      "historicalNumericGroupReuses": 19,
+      "temporaryRootsAbsent": 415,
+      "selectedSingleValueCurrentlyUsesPlaceholder": true,
+      "actualAtAnnouncementVerified": false,
+      "guardedScreenshotProduced": false,
+      "nativeOrInstalledVerified": false,
+      "fullImageLikeImplemented": false,
+      "handoffAcceptanceComplete": false,
+      "evidence": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md",
+      "sourceCommits": [
+        "e0985a263155027f19bfb6c40302ce6143b4cf3e",
+        "7158dc89082ec9204dad4d34224902d46faa1994"
+      ],
+      "keyedRetainedTagButtons": true
     }
   },
   "requirements": [
@@ -4566,10 +4697,11 @@
       "verification": {
         "source": "tests/user-raycast-form-renderer.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "formChoicePickers": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md"
       },
       "beads": "tockteam-qwzg.8.3.5",
-      "limitations": "Native select popup keyboard remains unproven; full rich picker behavior unfinished"
+      "limitations": "Rich single/multi choice controls, shared icons, ranking/sections, keyboard/IME/focus/buttons/pending values/submission/validation and saturated-search reset have bounded source/JSDOM/offline first-party-child proof. Closed single selection is currently an input placeholder, so exact exposed selected-value and native/AT announcement remain concerns. Native separate-panel material, pixels, keyboard/accessibility, guarded screenshots, signed/installed and human acceptance remain open."
     },
     {
       "id": "forms-date",
@@ -5123,10 +5255,11 @@
         "actionImages": ".beads/reports/2026-10-19-raycast-action-images.md",
         "gridItemAccessory": ".beads/reports/2026-10-19-raycast-grid-accessory.md",
         "detailMetadataImages": ".beads/reports/2026-10-19-raycast-detail-images.md",
-        "collectionDropdownImages": ".beads/reports/2026-10-19-raycast-dropdown-images.md"
+        "collectionDropdownImages": ".beads/reports/2026-10-19-raycast-dropdown-images.md",
+        "formChoicePickers": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter item icons now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline; Form choice and EmptyView images remain open."
+      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter item icons now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline; EmptyView images and Form native/installed acceptance remain open. Form choice icons now have bounded shared-image source/JSDOM/offline first-party-child proof; EmptyView, full remote/Finder images and native/installed acceptance remain open."
     },
     {
       "id": "install-recovery",
