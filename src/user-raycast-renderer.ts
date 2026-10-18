@@ -175,6 +175,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const hint = document.createElement('kbd'); hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; hint.textContent = shortcut.label; control.append(hint)
   }
   const toasts = createUserRaycastToasts(document, {
+    dismiss: async (frame, current) => {
+      if (disposed || active?.sessionId !== frame.sessionId || !current()) throw new Error('Toast is no longer visible')
+      await bridge.userRaycastEvent({ sessionId: frame.sessionId, revision: active.revision, eventId: 'toast-dismiss', kind: 'toastDismiss', toastId: frame.toastId, toastRevision: frame.toastRevision })
+    },
+    restoreFocus: () => { (rendered.querySelector<HTMLElement>('[aria-label="Search Extension"]') ?? close).focus() },
     run: async (frame, action, current) => {
       // A reply must not wait behind the action or field callback that is awaiting it.
       if (disposed || active?.sessionId !== frame.sessionId || !current()) throw new Error('Toast action is no longer visible')
@@ -787,6 +792,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       paintSubtitle(); return
     }
     if (message.type === 'error') { retireView(); active = undefined; setFeedback(message.message ?? 'Extension failed', 'alert'); return }
+    if (message.type === 'toast-dismissed') {
+      if (isUserRaycastViewMessage(message) && active && message.extensionId === active.extensionId && message.sessionId === active.sessionId) toasts.dismissed(message)
+      return
+    }
     if (message.type === 'retired') {
       if (!isUserRaycastViewMessage(message) || !active || message.extensionId !== active.extensionId || message.sessionId !== active.sessionId || message.revision !== active.revision) return
       active = undefined; toasts.clear(); setActionPending(false)

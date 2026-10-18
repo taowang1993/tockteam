@@ -65,7 +65,7 @@ test('removing a shortcut and action revokes old controls without disturbing the
   assert.equal(control.hasAttribute('aria-keyshortcuts'), false)
   const { primaryAction: _action, ...withoutAction } = shown
   f.emit({ ...withoutAction, toastOperation: 'update', toastRevision: 3 }); control.click(); await flush(); assert.equal(f.events.length, 0)
-  assert.equal(f.document.querySelector('[data-toast-id] button'), null)
+  assert.equal(f.document.querySelector('[data-toast-id] button[data-toast-action]'), null)
   assert.ok(f.document.querySelector('[aria-label="Search Extension"]'))
 })
 test('a Toast shortcut does not replace native text editing gestures', async t => {
@@ -193,4 +193,33 @@ test('a Toast receipt retains its captured screen identity while a later same-se
   assert.equal(f.document.querySelectorAll('[data-toast-id="toast-1"]').length, 1)
   delivery.resolve(); await flush()
   assert.deepEqual(f.events, [])
+})
+
+test('Dismiss Notification confirms removal without invoking a Toast action or losing the command screen', async t => {
+  const f = await fixture(t); f.emit(shown)
+  const dismiss = f.document.querySelector<HTMLButtonElement>('[aria-label="Dismiss Notification"]')
+  assert.ok(dismiss, 'every notification needs a separate dismissal control')
+  dismiss.focus(); dismiss.click(); await flush()
+  assert.deepEqual(f.events, [{ sessionId: 'session', revision: 0, eventId: 'toast-dismiss', kind: 'toastDismiss', toastId: 'toast-1', toastRevision: 1 }])
+  assert.ok(f.document.querySelector('[data-toast-id="toast-1"]'), 'the row remains until its child confirms dismissal')
+  assert.equal(dismiss.disabled, true)
+  dismiss.click(); await flush(); assert.equal(f.events.length, 1)
+  f.emit({ ...identity, type: 'toast-dismissed', toastId: 'toast-1', toastRevision: 1, disposition: 'dismissed' })
+  assert.equal(f.document.querySelector('[data-toast-id]'), null)
+  assert.ok(f.document.querySelector('[aria-label="Search Extension"]'))
+  assert.notEqual(f.document.activeElement, f.document.body, 'removing the focused close control restores command focus')
+  dismiss.click(); await flush(); assert.equal(f.events.length, 1)
+})
+
+test('an update arriving before dismissal dispatch leaves its replacement dismissible', async t => {
+  const f = await fixture(t); f.emit(shown)
+  f.document.querySelector<HTMLButtonElement>('[aria-label="Dismiss Notification"]')!.click()
+  f.emit({ ...shown, toastOperation: 'update', toastRevision: 2, title: 'Replacement' })
+  await flush()
+  assert.equal(f.events.length, 0, 'the superseded request is not sent')
+  const dismiss = f.document.querySelector<HTMLButtonElement>('[aria-label="Dismiss Notification"]')!
+  assert.equal(dismiss.disabled, false, 'a skipped request must not leave the new row waiting for a nonexistent reply')
+  dismiss.click(); await flush()
+  const event = f.events.at(-1)!; assert.equal(event.kind, 'toastDismiss')
+  assert.ok(event.kind === 'toastDismiss'); assert.equal(event.toastRevision, 2)
 })
