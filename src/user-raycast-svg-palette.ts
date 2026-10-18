@@ -20,19 +20,21 @@ export function snapshotUserRaycastSVGPalette(value: unknown): UserRaycastSVGPal
 }
 
 const paintAttributes = new Set(['color', 'fill', 'stroke', 'stop-color'])
-const fragmentURL = String.raw`url\(\s*(?:"#[a-zA-Z_][\w.-]{0,127}"|'#[a-zA-Z_][\w.-]{0,127}'|#[a-zA-Z_][\w.-]{0,127})\s*\)`
-const paintToken = new RegExp(`^(\\s*(?:${fragmentURL}\\s+)?)(` + USER_RAYCAST_SVG_COLOR_NAMES.join('|') + ')(\\s*)$', 'u')
+const fragmentURL = String.raw`[uU][rR][lL]\(\s*(?:"#[a-zA-Z_][\w.-]{0,127}"|'#[a-zA-Z_][\w.-]{0,127}'|#[a-zA-Z_][\w.-]{0,127})\s*\)`
+const paintValue = `^(\\s*(?:${fragmentURL}\\s+)?)(` + USER_RAYCAST_SVG_COLOR_NAMES.join('|') + ')'
+const paintToken = new RegExp(paintValue + '(\\s*)$', 'u')
+const stylePaintToken = new RegExp(paintValue + String.raw`(\s*(?:!\s*[iI][mM][pP][oO][rR][tT][aA][nN][tT])?\s*)$`, 'u')
 
 /** Change paint values only. IDs, href fragments, text and unrelated attributes stay literal. */
 export function resolveUserRaycastSVGPaint(name: string, value: string, palette?: UserRaycastSVGPalette): Readonly<{ value: string; usesPalette: boolean }> {
   let usesPalette = false
-  const paint = (value: string): string => value.replace(paintToken, (_whole, before: string, token: UserRaycastSVGColorName, after: string) => {
+  const paint = (value: string, style = false): string => value.replace(style ? stylePaintToken : paintToken, (_whole, before: string, token: UserRaycastSVGColorName, after: string) => {
     usesPalette = true
     return before + (palette?.[token] ?? token) + after
   })
   const result = paintAttributes.has(name) ? paint(value) : name === 'style' ? value.split(';').map(part => {
     const colon = part.indexOf(':')
-    return colon >= 0 && paintAttributes.has(part.slice(0, colon).trim()) ? part.slice(0, colon + 1) + paint(part.slice(colon + 1)) : part
+    return colon >= 0 && paintAttributes.has(part.slice(0, colon).trim()) ? part.slice(0, colon + 1) + paint(part.slice(colon + 1), true) : part
   }).join(';') : value
   return { value: result, usesPalette }
 }

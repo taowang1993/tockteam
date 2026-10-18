@@ -112,3 +112,13 @@ test('invalid palettes cannot introduce resources or getters and palette substit
   for (const svg of unsafe) assert.throws(() => canonicalUserRaycastSVG(data(svg), palette))
   assert.equal(canonicalUserRaycastSVG(data(wrap('<rect fill="unknown-color"/>')), palette), canonicalUserRaycastSVG(data(wrap('<rect fill="unknown-color"/>'))))
 })
+
+test('palette paint replacement accepts case-insensitive local URL functions and CSS priority', () => {
+  for (const url of ['url', 'URL', 'Url']) for (const priority of ['!important', '! IMPORTANT']) {
+    const source = data(wrap(`<path fill="${url}(#missing) raycast-red" style="stroke:${url}('#missing') raycast-blue ${priority};fill:raycast-green ${priority}"/>`))
+    const result = decodeUserRaycastSVG(canonicalUserRaycastSVG(source, palette))!
+    assert.ok(result.includes(`fill="${url}(#missing) ${palette['raycast-red']}"`))
+    assert.ok(result.includes(`stroke:${url}('#missing') ${palette['raycast-blue']} ${priority}`))
+    assert.ok(result.includes(`fill:${palette['raycast-green']} ${priority}`))
+  }
+})
