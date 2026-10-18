@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useSyncExternalStore } from 'react'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { createVaultInspection } from '../../tockbot-note-vault/inspection.js'
 import { MAX_GRAPH_PAGES } from '../src/graph.ts'
 import { NoteGraphPanel } from '../src/note-graph.tsx'
@@ -302,6 +302,80 @@ it('changing graph settings leaves an in-flight note save intact', async () => {
   expect(await pending).toBe(true)
   expect(files.get('One.md')).toBe('# Saved Note\n[[Two]]\n')
   expect(controller.getSnapshot().saveStatus).toBe('saved')
+})
+
+it.each(['global', 'local'] as const)('refreshes an open %s graph after saving changed links', async mode => {
+  const { controller } = fixture(new Map([
+    ['One.md', '# One\n[[Two]]\n'], ['Two.md', '# Two\n'], ['Three.md', '# Three\n'],
+  ]))
+  await controller.syncLocation('/tocktutor/One.md')
+  await controller.loadGraph(mode)
+  render(<Graph controller={controller} />)
+  controller.edit('# One\n[[Three]]\n')
+  expect(await controller.save()).toBe(true)
+  await waitFor(() => {
+    const graph = screen.getByLabelText(`${mode === 'global' ? 'Global' : 'Local'} Graph Canvas`)
+    expect(graph.textContent).toContain('One.md links to Three.md')
+    expect(graph.textContent).not.toContain('One.md links to Two.md')
+  })
+  expect(controller.getSnapshot().path).toBe('One.md')
+  expect(controller.getSnapshot().saveStatus).toBe('saved')
+})
+
+it.each(['global', 'local'] as const)('refreshes an open %s graph after another note changes on disk', async mode => {
+  const { controller, files, emit } = fixture()
+  await controller.syncLocation('/tocktutor/One.md')
+  await controller.loadGraph(mode)
+  files.set('Two.md', '# Two\n[[One]]\n')
+  emit({ kind: 'entry', action: 'updated', path: 'Two.md', vault })
+  await waitFor(() => expect(controller.getSnapshot().graph?.edges.some(edge => edge.sourcePath === 'Two.md' && edge.targetPath === 'One.md')).toBe(true))
+})
+
+it('supersedes a pending graph when saved vault contents change', async () => {
+  const { controller, remote, files, emit } = fixture()
+  await controller.syncLocation('/tocktutor/One.md')
+  const graph = remote.tocktutorWorkbench.graph
+  const response = await graph({ expectedVault: vault, scope: 'global' })
+  let finish!: () => void
+  remote.tocktutorWorkbench.graph = () => new Promise(resolve => { finish = () => resolve(response) })
+  const pending = controller.loadGraph('global')
+  remote.tocktutorWorkbench.graph = graph
+  files.set('Two.md', '# Two\n[[One]]\n')
+  emit({ kind: 'entry', action: 'updated', path: 'Two.md', vault })
+  await waitFor(() => expect(controller.getSnapshot().graph?.edges).toHaveLength(2))
+  const current = controller.getSnapshot().graph
+  finish()
+  expect(await pending).toBe(false)
+  expect(controller.getSnapshot().graph).toBe(current)
+})
+
+it('does not scan an unopened graph when a note is saved', async () => {
+  const { controller, remote } = fixture()
+  await controller.syncLocation('/tocktutor/One.md')
+  remote.tocktutorWorkbench.graph = () => { throw new Error('An unopened graph must not scan') }
+  controller.edit('# Saved One\n[[Two]]\n')
+  expect(await controller.save()).toBe(true)
+  expect(controller.getSnapshot().graph).toBeNull()
+  expect(controller.getSnapshot().graphError).toBeNull()
+})
+
+it('renders distinct links on the same source line without duplicate identities', async () => {
+  const { controller } = fixture(new Map([
+    ['One.md', '# One\n[[Two#First]] [[Two#Second]] [Two](Two.md)\n'],
+    ['Two.md', '# Two\n## First\n## Second\n'],
+  ]))
+  await controller.syncLocation('/tocktutor/One.md')
+  await controller.loadGraph('global')
+  const errors = vi.spyOn(console, 'error').mockImplementation(() => {})
+  try {
+    render(<Graph controller={controller} />)
+    expect(screen.getByLabelText('Global Graph Canvas').querySelectorAll('[data-graph-edge]')).toHaveLength(3)
+    act(() => { controller.updateSettings({ graphQuery: 'One.md' }) })
+    expect(screen.getByLabelText('Global Graph Canvas').querySelectorAll('[data-graph-edge]')).toHaveLength(0)
+    act(() => { controller.updateSettings({ graphQuery: '' }) })
+    expect(screen.getByLabelText('Global Graph Canvas').querySelectorAll('[data-graph-edge]')).toHaveLength(3)
+    expect(errors).not.toHaveBeenCalled()
+  } finally { errors.mockRestore() }
 })
 
 it('does not publish a pending graph after controller disposal', async () => {

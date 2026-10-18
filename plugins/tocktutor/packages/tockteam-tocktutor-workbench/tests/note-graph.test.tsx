@@ -56,6 +56,11 @@ describe('Graph Toolbar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Local', exact: true }))
     expect(onLoadGraph).not.toHaveBeenCalled()
 
+    view.rerender(<NoteGraphPanel snapshot={snapshot({ path: 'Library.base' })} onLoadGraph={onLoadGraph} />)
+    expect((screen.getByRole('button', { name: 'Local', exact: true }) as HTMLButtonElement).disabled).toBe(true)
+    view.rerender(<NoteGraphPanel snapshot={snapshot({ path: 'Board.canvas' })} onLoadGraph={onLoadGraph} />)
+    expect((screen.getByRole('button', { name: 'Local', exact: true }) as HTMLButtonElement).disabled).toBe(false)
+
     view.rerender(<NoteGraphPanel localOnly snapshot={snapshot({ graphMode: 'local' })} />)
     expect(screen.queryByRole('button', { name: 'Global', exact: true })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Local', exact: true })).toBeNull()
@@ -82,5 +87,31 @@ describe('Graph Toolbar', () => {
     expect(layer.style.transform).toBe('translate(0px, 0px) scale(1)')
     fireEvent.click(settings)
     expect(settings.closest('details')!.open).toBe(false)
+  })
+
+  it('keeps tag and attachment nodes visible without offering unavailable note actions', () => {
+    const open = vi.fn(), copy = vi.fn()
+    render(<NoteGraphPanel snapshot={snapshot({ graphLayout: [
+      { path: 'Notes/One.md', depth: null, x: 0, y: 0 },
+      { path: 'tag:review', depth: null, x: 30, y: 30 },
+      { path: 'pic.png', depth: null, x: 60, y: 60 },
+    ] })} onOpenGraphNode={open} onCopyGraphPath={copy} />)
+    for (const path of ['tag:review', 'pic.png']) {
+      const node = screen.getByRole('button', { name: `${path} Graph Node` }) as HTMLButtonElement
+      expect(node.disabled).toBe(true)
+      fireEvent.click(node)
+    }
+    expect(open).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByText('Graph Nodes (3)', { selector: 'summary' }))
+    for (const path of ['tag:review', 'pic.png']) {
+      expect((screen.getByRole('button', { name: `Open Note ${path}` }) as HTMLButtonElement).disabled).toBe(true)
+      expect((screen.getByRole('button', { name: `Open Local Graph ${path}` }) as HTMLButtonElement).disabled).toBe(true)
+      fireEvent.click(screen.getByRole('button', { name: `Copy Graph Path ${path}` }))
+      expect(copy).toHaveBeenLastCalledWith(path)
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Notes/One.md Graph Node' }))
+    expect(open).toHaveBeenCalledWith('Notes/One.md', 'note')
+    fireEvent.click(screen.getByRole('button', { name: 'Open Local Graph Notes/One.md' }))
+    expect(open).toHaveBeenCalledWith('Notes/One.md', 'local')
   })
 })

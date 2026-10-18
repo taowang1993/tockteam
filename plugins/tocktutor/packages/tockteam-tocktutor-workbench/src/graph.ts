@@ -4,6 +4,10 @@ export const MAX_GRAPH_NODES = 180
 export const MAX_GRAPH_EDGES = 512
 export const MAX_GRAPH_PAGES = 32
 
+export function graphEdgeKey(edge: VaultGraphResult['edges'][number]): string {
+  return JSON.stringify([edge.sourcePath, edge.targetPath, edge.line, edge.kind, edge.fragment])
+}
+
 /** Collect the combined node/link stream without widening drawing or work limits. */
 export async function loadGraphPages(
   request: VaultGraphRequest,
@@ -41,7 +45,7 @@ export async function loadGraphPages(
     }
     for (const edge of page.edges) {
       if (!nodes.has(edge.sourcePath) || !nodes.has(edge.targetPath)) continue
-      const key = JSON.stringify([edge.sourcePath, edge.targetPath, edge.line, edge.kind, edge.fragment])
+      const key = graphEdgeKey(edge)
       if (edges.has(key)) continue
       if (edges.size < MAX_GRAPH_EDGES) edges.set(key, edge)
       else bounded = true

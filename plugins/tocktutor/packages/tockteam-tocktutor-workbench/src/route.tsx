@@ -2976,6 +2976,7 @@ export class WorkbenchRouteController {
   }
 
   private refreshRelationships(vault: VaultReference): void {
+    if (this.snapshot.graph || this.snapshot.graphLoading) void this.loadGraph(this.snapshot.graphMode ?? 'global')
     // Cache validity is vault-wide; live query ownership stays with each represented document.
     const paths = new Set(this.snapshot.panes.filter(pane => pane.linkedView).map(pane => pane.activePath))
     const active = this.snapshot.settings?.backlinksInDocument ? this.activeDocument() : undefined

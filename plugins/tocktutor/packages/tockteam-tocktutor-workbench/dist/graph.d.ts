@@ -2,6 +2,7 @@ import type { VaultGraphRequest, VaultGraphResult } from './types.ts';
 export declare const MAX_GRAPH_NODES = 180;
 export declare const MAX_GRAPH_EDGES = 512;
 export declare const MAX_GRAPH_PAGES = 32;
+export declare function graphEdgeKey(edge: VaultGraphResult['edges'][number]): string;
 /** Collect the combined node/link stream without widening drawing or work limits. */
 export declare function loadGraphPages(request: VaultGraphRequest, signal: AbortSignal, fetchPage: (request: VaultGraphRequest, signal: AbortSignal) => Promise<VaultGraphResult>): Promise<VaultGraphResult>;
 export declare const MAX_GRAPH_QUERY_LENGTH = 1000;

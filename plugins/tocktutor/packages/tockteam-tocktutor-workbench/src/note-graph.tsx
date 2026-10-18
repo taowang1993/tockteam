@@ -4,7 +4,7 @@ import { Checkbox } from '@tockteam/ui/checkbox'
 import { Label } from '@tockteam/ui/label'
 import { NativeSelect, NativeSelectOption } from '@tockteam/ui/native-select'
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
-import { compileGraphQuery, projectGraph } from './graph.ts'
+import { compileGraphQuery, graphEdgeKey, projectGraph } from './graph.ts'
 import { GraphColorGroups, GraphQueryField } from './graph-settings.tsx'
 import { isValidGraphColorGroup, MAX_GRAPH_COLOR_GROUPS } from './settings.ts'
 import type { TockTutorRouteViewProps } from './route.tsx'
@@ -22,6 +22,10 @@ function graphFolderColor(folder: string): string {
 function graphCoordinate(value: number, minimum: number, maximum: number): number {
   if (minimum === maximum) return 50
   return 12 + ((value - minimum) / (maximum - minimum)) * 76
+}
+
+function graphDocumentPath(path: string): boolean {
+  return /\.(?:canvas|markdown|md)$/iu.test(path)
 }
 
 export function NoteGraphPanel(props: Pick<TockTutorRouteViewProps, 'snapshot' | 'onLoadGraph' | 'onOpenGraphNode' | 'onCopyGraphPath' | 'onSettingsChange'> & { localOnly?: boolean; settingsOwnerKey?: string }): ReactNode {
@@ -70,7 +74,7 @@ export function NoteGraphPanel(props: Pick<TockTutorRouteViewProps, 'snapshot' |
             <div aria-label="Graph Toolbar" className="absolute top-3 right-3 z-10 flex items-center gap-1 rounded-md border-0 bg-[var(--tockteam-shell-chrome,var(--tt-panel))] p-1">
               <span hidden={props.localOnly} aria-label="Graph Scope" className="flex gap-1" role="group">
                 <Button unstyled aria-pressed={snapshot.graphMode === 'global'} className="m-0 cursor-pointer rounded border-0 bg-transparent px-2 py-1 text-xs hover:text-[var(--tt-accent)] aria-pressed:font-semibold aria-pressed:text-[var(--tt-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tt-accent)]" onClick={() => { props.onLoadGraph?.('global') }} type="button">Global</Button>
-                <Button unstyled aria-pressed={snapshot.graphMode === 'local'} className="m-0 cursor-pointer rounded border-0 bg-transparent px-2 py-1 text-xs hover:text-[var(--tt-accent)] aria-pressed:font-semibold aria-pressed:text-[var(--tt-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tt-accent)] disabled:cursor-default disabled:opacity-50" disabled={snapshot.path === null} onClick={() => { props.onLoadGraph?.('local') }} type="button">Local</Button>
+                <Button unstyled aria-pressed={snapshot.graphMode === 'local'} className="m-0 cursor-pointer rounded border-0 bg-transparent px-2 py-1 text-xs hover:text-[var(--tt-accent)] aria-pressed:font-semibold aria-pressed:text-[var(--tt-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tt-accent)] disabled:cursor-default disabled:opacity-50" disabled={snapshot.path === null || !graphDocumentPath(snapshot.path)} onClick={() => { props.onLoadGraph?.('local') }} type="button">Local</Button>
               </span>
               <details ref={settingsDisclosure} className="relative" onKeyDown={event => {
                 if (event.key !== 'Escape' || !settingsDisclosure.current?.open) return
@@ -116,7 +120,7 @@ export function NoteGraphPanel(props: Pick<TockTutorRouteViewProps, 'snapshot' |
                       const source = graphPoints.get(edge.sourcePath)
                       const target = graphPoints.get(edge.targetPath)
                       if (source === undefined || target === undefined) return null
-                      return <line data-graph-edge="true" key={`${edge.sourcePath}:${edge.targetPath}:${String(edge.line)}`} stroke="currentColor" strokeOpacity="0.4" strokeWidth="0.2" vectorEffect="non-scaling-stroke" x1={source.x} x2={target.x} y1={source.y} y2={target.y} />
+                      return <line data-graph-edge="true" key={graphEdgeKey(edge)} stroke="currentColor" strokeOpacity="0.4" strokeWidth="0.2" vectorEffect="non-scaling-stroke" x1={source.x} x2={target.x} y1={source.y} y2={target.y} />
                     })}
                   </svg>
                   {graphNodes.map(node => {
@@ -126,7 +130,7 @@ export function NoteGraphPanel(props: Pick<TockTutorRouteViewProps, 'snapshot' |
                     const active = node.path === snapshot.graph?.path
                     const group = colorGroup(node.path)
                     const color = active ? 'var(--tt-accent)' : group?.color ?? (snapshot.settings?.graphColorBy === 'folder' ? graphFolderColor(folder) : 'var(--tt-muted)')
-                    return <Button unstyled aria-current={active ? 'true' : undefined} aria-label={`${node.path} Graph Node`} aria-description={group ? `Color group: ${group.query}.` : undefined} className="group absolute z-1 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tt-accent)]" data-active={active} data-graph-group={snapshot.settings?.graphGroupBy === 'folder' ? folder : undefined} key={node.path} onClick={() => { props.onOpenGraphNode?.(node.path, 'note') }} style={{ left: `${String(point.x)}%`, top: `${String(point.y)}%` }} title={`Open ${node.path}`} type="button"><span aria-hidden="true" className="absolute inset-[5px] rounded-full ring-1 ring-foreground" style={{ backgroundColor: color }} /><span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-5 max-w-40 -translate-x-1/2 truncate whitespace-nowrap text-[10px] text-[var(--tt-muted)] opacity-80">{node.path}</span></Button>
+                    return <Button unstyled aria-current={active ? 'true' : undefined} aria-label={`${node.path} Graph Node`} aria-description={group ? `Color group: ${group.query}.` : undefined} className="group absolute z-1 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tt-accent)]" disabled={!graphDocumentPath(node.path)} data-active={active} data-graph-group={snapshot.settings?.graphGroupBy === 'folder' ? folder : undefined} key={node.path} onClick={() => { props.onOpenGraphNode?.(node.path, 'note') }} style={{ left: `${String(point.x)}%`, top: `${String(point.y)}%` }} title={graphDocumentPath(node.path) ? `Open ${node.path}` : node.path} type="button"><span aria-hidden="true" className="absolute inset-[5px] rounded-full ring-1 ring-foreground" style={{ backgroundColor: color }} /><span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-5 max-w-40 -translate-x-1/2 truncate whitespace-nowrap text-[10px] text-[var(--tt-muted)] opacity-80">{node.path}</span></Button>
                   })}
                   <span className="sr-only">{graphEdges.map(edge => `${edge.sourcePath} links to ${edge.targetPath}`).join('. ')}</span>
                 </div>
@@ -136,7 +140,7 @@ export function NoteGraphPanel(props: Pick<TockTutorRouteViewProps, 'snapshot' |
             <details className="absolute bottom-3 left-3 z-10 max-w-[min(22rem,calc(100%-24px))] rounded-md border border-[var(--tt-border)] bg-[color-mix(in_srgb,var(--tt-panel)_92%,transparent)] shadow-lg backdrop-blur-sm">
               <summary className="cursor-pointer list-none px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tt-accent)]">Graph Nodes ({String(graphNodes.length)})</summary>
               <div className="max-h-48 min-w-56 overflow-auto border-t border-[var(--tt-border)] p-2">
-                {graphGroups.map(([group, nodes]) => <section aria-label={`Graph Group ${group}`} key={group}><h3 className="m-0 text-xs">{group}</h3><div className="grid gap-1">{(nodes ?? []).map(node => <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-1" key={node.path}><span className="truncate text-xs">{node.path}</span><Button unstyled aria-label={`Open Note ${node.path}`} className="rounded border border-[var(--tt-border)] bg-transparent px-1 py-0.5 text-xs" onClick={() => { props.onOpenGraphNode?.(node.path, 'note') }} type="button">Open</Button>{!props.localOnly && <Button unstyled aria-label={`Open Local Graph ${node.path}`} className="rounded border border-[var(--tt-border)] bg-transparent px-1 py-0.5 text-xs" onClick={() => { props.onOpenGraphNode?.(node.path, 'local') }} type="button">Local</Button>}{props.onCopyGraphPath && <Button unstyled aria-label={`Copy Graph Path ${node.path}`} className="rounded border border-[var(--tt-border)] bg-transparent px-1 py-0.5 text-xs" onClick={() => { props.onCopyGraphPath?.(node.path) }} type="button">Copy</Button>}</div>)}</div></section>)}
+                {graphGroups.map(([group, nodes]) => <section aria-label={`Graph Group ${group}`} key={group}><h3 className="m-0 text-xs">{group}</h3><div className="grid gap-1">{(nodes ?? []).map(node => <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-1" key={node.path}><span className="truncate text-xs">{node.path}</span><Button unstyled aria-label={`Open Note ${node.path}`} disabled={!graphDocumentPath(node.path)} className="rounded border border-[var(--tt-border)] bg-transparent px-1 py-0.5 text-xs" onClick={() => { props.onOpenGraphNode?.(node.path, 'note') }} type="button">Open</Button>{!props.localOnly && <Button unstyled aria-label={`Open Local Graph ${node.path}`} disabled={!graphDocumentPath(node.path)} className="rounded border border-[var(--tt-border)] bg-transparent px-1 py-0.5 text-xs" onClick={() => { props.onOpenGraphNode?.(node.path, 'local') }} type="button">Local</Button>}{props.onCopyGraphPath && <Button unstyled aria-label={`Copy Graph Path ${node.path}`} className="rounded border border-[var(--tt-border)] bg-transparent px-1 py-0.5 text-xs" onClick={() => { props.onCopyGraphPath?.(node.path) }} type="button">Copy</Button>}</div>)}</div></section>)}
                 {(graphNodes.length === 0) && <span className="text-xs text-[var(--tt-muted)]">No graph nodes.</span>}
               </div>
             </details>
