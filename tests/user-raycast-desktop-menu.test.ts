@@ -11,13 +11,32 @@ const tree = (children: unknown[], props: Record<string, unknown> = {}) => node(
 const frame = (root: unknown, revision = 0, sessionId = 'menu-session'): UserRaycastMessage => ({ type: revision ? 'patch' : 'ready', extensionId: 'menu-fixture', sessionId, revision, root })
 function fixture() {
   const owner = { webContentsId: 71 }, snapshots: Array<Record<string, any>> = [], events: UserRaycastEvent[] = [], errors: string[] = []
+  const trackingEvents: Array<{ sessionId: string; open: boolean }> = []
+  let tracking: ((open: boolean) => void) | undefined
   let click: UserRaycastMacMenuClick | undefined, created = 0, stopped = 0, refuseClose = false, clickDuringClose = false, refuseUpdate = false, rejectSend = false
   const menu = createUserRaycastDesktopMenu({ icon: () => readFileSync(new URL('../assets/icon.png', import.meta.url)),
-    createNative: callback => { click = callback; created++; return { update: json => { if (refuseUpdate) throw Error('Native update refused'); snapshots.push(JSON.parse(json)) }, close: () => { if (clickDuringClose) { const held = snapshots.at(-1)!; click!(held.generation, 'action-0', 'left-click') }; if (refuseClose) throw Error('Native cleanup refused'); stopped++ } } },
+    createNative: (callback, track) => { click = callback; tracking = track; created++; return { update: json => { if (refuseUpdate) throw Error('Native update refused'); snapshots.push(JSON.parse(json)) }, close: () => { if (clickDuringClose) { const held = snapshots.at(-1)!; click!(held.generation, 'action-0', 'left-click') }; if (refuseClose) throw Error('Native cleanup refused'); stopped++ } } },
+    onTracking: (actual, sessionId, open) => { assert.deepEqual(actual, owner); trackingEvents.push({ sessionId, open }) },
     send: (actual, event) => { assert.deepEqual(actual, owner); if (rejectSend) return Promise.reject(Error('Menu send refused')); events.push(event) }, onError: error => errors.push(error.message),
   })
-  return { menu, owner, snapshots, events, errors, click: (...args: Parameters<UserRaycastMacMenuClick>) => { assert.ok(click); click(...args) }, created: () => created, stopped: () => stopped, refuseClose: (value: boolean) => { refuseClose = value }, clickDuringClose: () => { clickDuringClose = true }, refuseUpdate: () => { refuseUpdate = true }, rejectSend: () => { rejectSend = true } }
+  return { menu, owner, snapshots, events, errors, trackingEvents, tracking: () => { assert.ok(tracking, 'Native tracking must be wired'); return tracking }, click: (...args: Parameters<UserRaycastMacMenuClick>) => { assert.ok(click); click(...args) }, created: () => created, stopped: () => stopped, refuseClose: (value: boolean) => { refuseClose = value }, clickDuringClose: () => { clickDuringClose = true }, refuseUpdate: () => { refuseUpdate = true }, rejectSend: () => { rejectSend = true } }
 }
+
+test('native tracking stays bound to its native handle across renders and rejects a retired native handle', () => {
+  const f = fixture(), root = tree([item('Run', { actionEventId: 'action-0' })])
+  f.menu.accept(f.owner, frame(root)); const track = f.tracking()
+  track(true); track(true)
+  f.menu.accept(f.owner, frame(root, 1)); track(false)
+  assert.deepEqual(f.trackingEvents, [{ sessionId: 'menu-session', open: true }, { sessionId: 'menu-session', open: false }])
+  track(true)
+  f.menu.accept(f.owner, frame(node('root'), 2))
+  assert.deepEqual(f.trackingEvents.at(-1), { sessionId: 'menu-session', open: false }, 'Null revokes tracking before the native item closes')
+  f.menu.accept(f.owner, frame(root, 3))
+  track(true); assert.equal(f.trackingEvents.length, 4, 'An old native handle cannot borrow a replacement session')
+  f.tracking()(true); assert.equal(f.trackingEvents.length, 5)
+  f.menu.close(); assert.deepEqual(f.trackingEvents.at(-1), { sessionId: 'menu-session', open: false })
+  f.tracking()(true); assert.equal(f.trackingEvents.length, 6)
+})
 
 test('an explicitly rendered menu carries native Option alternates and current typed clicks without lending native authority', () => {
   const f = fixture(); assert.equal(f.created(), 0, 'Discovery and construction create no menu')

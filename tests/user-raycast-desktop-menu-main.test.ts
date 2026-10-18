@@ -72,3 +72,50 @@ test('accepted menu callbacks finish after a null render without restoring a sta
   assert.equal(f.menuSnapshots.length, published); assert.equal(f.owner.liveCommandCount, 1)
   assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })
+
+test('production native tracking exempts an open settled menu and closure expires its overdue action', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Open'},React.createElement(api.MenuBarExtra.Item,{title:'Wait',onAction:()=>new Promise(()=>{})}))`, 'menu-bar')
+  await f.open(); await f.ready()
+  const initial = f.menuSnapshots.at(-1)!, pid = f.managers[0]!.childPid!
+  let now = 0
+  t.mock.method(performance, 'now', () => now)
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  try {
+    f.menuTracking(true)
+    f.menuClick(initial.generation, initial.rows[0]!.eventId, 'left-click')
+    now = 120000; t.mock.timers.tick(120000)
+    assert.deepEqual(f.errors, []); assert.equal(f.owner.liveCommandCount, 1); assert.equal(f.menusClosed(), 0)
+    f.menuTracking(false); t.mock.timers.tick(0)
+    assert.ok(f.runtimeMessages.some(message => message.type === 'error' && message.message === 'Extension menu work timed out'))
+    assert.equal(f.managers[0]!.menuActive, false)
+  } finally { t.mock.timers.reset(); t.mock.restoreAll() }
+  await f.owner.close()
+  assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.menusClosed(), 1)
+  assert.equal(f.managers[0]!.childPid, undefined); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+  const retired = f.runtimeMessages.length
+  f.menuTracking(true); f.menuClick(initial.generation, initial.rows[0]!.eventId, 'left-click')
+  assert.equal(f.runtimeMessages.length, retired); assert.equal(f.nativeCalls(), 0)
+})
+
+test('the saved-color Electron menu forwards owned tracking without enabling the unsupported picker', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `exports.default=()=>{const[title,setTitle]=React.useState('Colors');return React.createElement(api.MenuBarExtra,{title},React.createElement(api.MenuBarExtra.Item,{title:'Pick Color',onAction:()=>{throw Error('Unsupported picker ran')}}),React.createElement(api.MenuBarExtra.Section,{title:'Favorites'},React.createElement(api.MenuBarExtra.Item,{title:'#FF6363',onAction:()=>{setTitle('Updated Colors');return new Promise(()=>{})}})))}`, 'menu-bar', {}, 'color-picker')
+  await f.open(); await f.ready()
+  const menu = f.colorMenus.at(-1)!
+  assert.equal(menu.template[0]!.enabled, false)
+  assert.equal(f.menuSnapshots.length, 0, 'Saved-color restrictions stay on their existing Electron path')
+  let now = 0
+  t.mock.method(performance, 'now', () => now)
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  try {
+    menu.emit('menu-will-show'); menu.template.find(row => row.label === 'Favorites')!.submenu![0]!.click!()
+    await f.waitRuntime(message => message.type === 'patch')
+    assert.equal(f.colorMenus.length, 2, 'A render may prepare another context menu while the old one is tracking')
+    now = 120000; t.mock.timers.tick(120000)
+    assert.deepEqual(f.errors, []); assert.equal(f.owner.liveCommandCount, 1)
+    menu.emit('menu-will-close'); t.mock.timers.tick(0)
+    assert.ok(f.runtimeMessages.some(message => message.type === 'error' && message.message === 'Extension menu work timed out'))
+  } finally { t.mock.timers.reset(); t.mock.restoreAll() }
+  await f.owner.close()
+  assert.equal(f.menusClosed(), 1); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0)
+  menu.emit('menu-will-show'); assert.equal(f.owner.liveCommandCount, 0)
+})

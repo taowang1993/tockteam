@@ -105,13 +105,34 @@ static void deliver(napi_env env, napi_value callback, void *, void *data) {
 @property(nonatomic, strong) NSImage *image;
 @property(nonatomic, copy) NSString *imageBytes;
 @property(nonatomic) napi_threadsafe_function dispatch;
+@property(nonatomic) napi_threadsafe_function trackingDispatch;
+@property(nonatomic) BOOL trackingQueued;
 @property(nonatomic) BOOL tracking;
 @property(nonatomic) BOOL closed;
 - (void)update:(NSDictionary *)snapshot;
 - (void)close;
 @end
 
+static void deliverTracking(napi_env env, napi_value callback, void *, void *data) {
+  TockTeamExtensionMenu *owner = (__bridge_transfer TockTeamExtensionMenu *)data;
+  owner.trackingQueued = NO;
+  if (!env || !callback || owner.closed) return;
+  napi_value open, receiver;
+  if (napi_get_undefined(env, &receiver) != napi_ok || napi_get_boolean(env, owner.tracking, &open) != napi_ok) return;
+  napi_call_function(env, receiver, callback, 1, &open, nullptr);
+}
+
 @implementation TockTeamExtensionMenu
+- (void)publishTracking {
+  if (self.closed || !self.trackingDispatch || self.trackingQueued) return;
+  // One coalesced lifecycle slot is independent of the bounded action queue, so a full
+  // click queue cannot drop closure and leave an expired action exempt indefinitely.
+  self.trackingQueued = YES;
+  void *data = (__bridge_retained void *)self;
+  if (napi_call_threadsafe_function(self.trackingDispatch, data, napi_tsfn_nonblocking) != napi_ok) {
+    self.trackingQueued = NO; CFBridgingRelease(data);
+  }
+}
 - (void)invoke:(NSMenuItem *)item {
   if (self.closed || !self.dispatch || [self.snapshot[@"busy"] boolValue]) return;
   NSDictionary *identity = item.representedObject;
@@ -174,10 +195,11 @@ static void deliver(napi_env env, napi_value callback, void *, void *data) {
   }
   self.snapshot = snapshot; self.status.menu = prepared; [self button:snapshot];
 }
-- (void)menuWillOpen:(NSMenu *)menu { if (menu == self.status.menu) self.tracking = YES; }
+- (void)menuWillOpen:(NSMenu *)menu { if (menu == self.status.menu) { self.tracking = YES; [self publishTracking]; } }
 - (void)menuDidClose:(NSMenu *)menu {
   if (menu != self.status.menu) return;
   self.tracking = NO;
+  [self publishTracking];
   if (!self.closed && self.deferred) {
     NSDictionary *next = self.deferred; NSMenu *prepared = self.deferredMenu; self.deferred = nil; self.deferredMenu = nil;
     self.snapshot = next; self.status.menu = prepared; [self button:next];
@@ -189,6 +211,7 @@ static void deliver(napi_env env, napi_value callback, void *, void *data) {
   @finally {
     self.snapshot = nil; self.deferred = nil; self.deferredMenu = nil;
     if (self.dispatch) { napi_release_threadsafe_function(self.dispatch, napi_tsfn_abort); self.dispatch = nullptr; }
+    if (self.trackingDispatch) { napi_release_threadsafe_function(self.trackingDispatch, napi_tsfn_abort); self.trackingDispatch = nullptr; }
   }
 }
 @end
@@ -223,13 +246,17 @@ static napi_value create(napi_env env, napi_callback_info info) {
   @autoreleasepool { @try {
     // Loading this module never creates NSApplication, an icon, a window or an input observer.
     if (!NSThread.isMainThread || !NSApp) return error(env, "Native menu requires an existing Desktop application");
-    size_t count = 1; napi_value args[1]; napi_valuetype type;
-    if (napi_get_cb_info(env, info, &count, args, nullptr, nullptr) != napi_ok || count != 1 || napi_typeof(env, args[0], &type) != napi_ok || type != napi_function) return error(env, "Invalid native menu callback");
+    size_t count = 2; napi_value args[2]; napi_valuetype type;
+    if (napi_get_cb_info(env, info, &count, args, nullptr, nullptr) != napi_ok || count != 2) return error(env, "Invalid native menu callbacks");
+    for (napi_value callback : args) if (napi_typeof(env, callback, &type) != napi_ok || type != napi_function) return error(env, "Invalid native menu callback");
     napi_value object, name; if (napi_create_object(env, &object) != napi_ok || napi_create_string_utf8(env, "TockTeam Extension Menu", NAPI_AUTO_LENGTH, &name) != napi_ok) return error(env, "Native menu is unavailable");
     auto state = std::make_unique<State>(State{[TockTeamExtensionMenu new], env, false});
     napi_threadsafe_function dispatch;
     if (napi_create_threadsafe_function(env, args[0], nullptr, name, 32, 1, nullptr, nullptr, nullptr, deliver, &dispatch) != napi_ok) return error(env, "Native menu is unavailable");
     state->owner.dispatch = dispatch; napi_unref_threadsafe_function(env, dispatch);
+    napi_threadsafe_function trackingDispatch;
+    if (napi_create_threadsafe_function(env, args[1], nullptr, name, 1, 1, nullptr, nullptr, nullptr, deliverTracking, &trackingDispatch) != napi_ok) { [state->owner close]; return error(env, "Native menu tracking is unavailable"); }
+    state->owner.trackingDispatch = trackingDispatch; napi_unref_threadsafe_function(env, trackingDispatch);
     napi_property_descriptor methods[] = {{"update", nullptr, update, nullptr, nullptr, nullptr, napi_default, nullptr}, {"close", nullptr, close, nullptr, nullptr, nullptr, napi_default, nullptr}};
     if (napi_define_properties(env, object, 2, methods) != napi_ok || napi_wrap(env, object, state.get(), finalize, nullptr, nullptr) != napi_ok) { [state->owner close]; return error(env, "Native menu is unavailable"); }
     State *owned = state.release();
@@ -240,6 +267,6 @@ static napi_value create(napi_env env, napi_callback_info info) {
 NAPI_MODULE_INIT() {
   napi_value factory, version;
   if (napi_create_function(env, "create", NAPI_AUTO_LENGTH, create, nullptr, &factory) != napi_ok || napi_set_named_property(env, exports, "create", factory) != napi_ok
-    || napi_create_int32(env, 1, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
+    || napi_create_int32(env, 2, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
   return exports;
 }

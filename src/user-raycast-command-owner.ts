@@ -51,6 +51,10 @@ export class UserRaycastCommandOwner {
     if (!slot || !event.sessionId) throw new Error('Extension owner is stale')
     return slot.manager.send(owner, event)
   }
+  setMenuTracking(owner: UserRaycastOwner, sessionId: string, open: boolean): void {
+    const slot = [...this.slots].find(slot => !slot.retirement && slot.context.mode === 'menu-bar' && slot.owner.webContentsId === owner.webContentsId && slot.sessionId === sessionId)
+    slot?.manager.setMenuTracking(owner, sessionId, open)
+  }
   private async fromSource(slot: Slot, owner: UserRaycastOwner, origin: UserRaycastCommandLaunchOrigin, request: UserRaycastCommandLaunch, current: () => boolean, signal: AbortSignal): Promise<void> {
     if (!this.slots.has(slot) || slot.retirement || signal.aborted || !current() || owner.webContentsId !== slot.owner.webContentsId
       || origin.extensionId !== slot.command.candidate.extensionId || origin.command !== slot.command.candidate.command || origin.digest !== slot.command.candidate.digest

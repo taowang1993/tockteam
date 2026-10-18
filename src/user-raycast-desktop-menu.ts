@@ -6,6 +6,7 @@ import type { UserRaycastMessage, UserRaycastOwner } from './user-raycast-manage
 
 export type UserRaycastMacMenu = { update: (snapshot: string) => void; close: () => void }
 export type UserRaycastMacMenuClick = (generation: string, eventId: string, clickType: string) => void
+export type UserRaycastMacMenuTracking = (open: boolean) => void
 export type UserRaycastMacMenuRow = {
   kind: 'item' | 'heading' | 'separator' | 'submenu'; title: string; subtitle: string; tooltip: string; symbol: string
   alternate: boolean; key: string; modifiers: number; eventId: string; children: UserRaycastMacMenuRow[]
@@ -43,17 +44,30 @@ function project(root: Node, image: string): UserRaycastMacMenuSnapshot | undefi
 
 /** The only native input is an admitted inert tree; callbacks retain their original Host identity. */
 export function createUserRaycastDesktopMenu(options: Readonly<{
-  createNative: (click: UserRaycastMacMenuClick) => UserRaycastMacMenu
+  createNative: (click: UserRaycastMacMenuClick, tracking: UserRaycastMacMenuTracking) => UserRaycastMacMenu
   icon: () => Buffer
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
+  onTracking?: (owner: UserRaycastOwner, sessionId: string, open: boolean) => void
   onError: (error: Error) => void
 }>) {
   let native: UserRaycastMacMenu | undefined, cleanupPending = false
+  let nativeIdentity: object | undefined, trackingOpen = false
   let current: { owner: UserRaycastOwner; sessionId: string; extensionId: string; revision: number; model?: UserRaycastMacMenuSnapshot } | undefined
   const pending: Array<{ sessionId: string; revision: number; eventId: string }> = []
   const report = (error: unknown) => { try { options.onError(error instanceof Error ? error : new Error('Menu action failed')) } catch { /* Native callbacks must not throw into AppKit. */ } }
   const fail = (error: unknown) => { try { close() } catch { /* Cleanup custody stays retryable. */ }; report(error) }
   const publish = () => { if (native && current?.model) native.update(JSON.stringify({ ...current.model, busy: pending.length >= USER_RAYCAST_MENU_ACTION_LIMIT })) }
+  const endTracking = () => {
+    if (!trackingOpen) return
+    trackingOpen = false
+    try { if (current) options.onTracking?.(current.owner, current.sessionId, false) } catch (error) { report(error) }
+  }
+  const tracking = (identity: object, open: boolean) => {
+    if (identity !== nativeIdentity || !current?.model || cleanupPending || typeof open !== 'boolean') return
+    if (trackingOpen === open) return
+    trackingOpen = open
+    try { options.onTracking?.(current.owner, current.sessionId, open) } catch (error) { fail(error) }
+  }
   const click: UserRaycastMacMenuClick = (generation, eventId, clickType) => {
     const captured = current
     if (!captured?.model || cleanupPending || pending.length >= USER_RAYCAST_MENU_ACTION_LIMIT || captured.model.generation !== generation || clickType !== 'left-click' && clickType !== 'right-click') return
@@ -71,7 +85,9 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     if (sessionId !== undefined && current?.sessionId !== sessionId) return
     // Revoke first; retain the native handle if its cleanup needs a retry.
     pending.length = 0
+    nativeIdentity = undefined
     if (current) delete current.model
+    endTracking()
     cleanupPending = native !== undefined
     native?.close(); native = undefined; current = undefined; cleanupPending = false
   }
@@ -91,7 +107,10 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     if (!image && (message.root as Node).children.length) { const icon = options.icon(); if (!validMenuIcon(icon)) throw new Error('Approved menu icon is invalid'); image = icon.toString('base64') }
     const model = project(message.root as Node, image)
     current = { owner: Object.freeze({ ...owner }), sessionId: message.sessionId, extensionId: message.extensionId, revision: message.revision, ...(model ? { model } : {}) }
-    if (!model) { cleanupPending = native !== undefined; native?.close(); native = undefined; cleanupPending = false }
-    else { native ??= options.createNative(click); publish() }
+    if (!model) { nativeIdentity = undefined; endTracking(); cleanupPending = native !== undefined; native?.close(); native = undefined; cleanupPending = false }
+    else {
+      if (!native) { const identity = {}; nativeIdentity = identity; native = options.createNative(click, open => tracking(identity, open)) }
+      publish()
+    }
   } }
 }

@@ -13,9 +13,9 @@ import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 after(() => stop())
-async function fixture(t: TestContext, source: string, mode: 'view' | 'menu-bar' = 'menu-bar', options: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'applicationLookup'> & { delayMenuClickUntilRender?: boolean } = {}) {
+async function fixture(t: TestContext, source: string, mode: 'view' | 'menu-bar' = 'menu-bar', options: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'applicationLookup'> & { delayMenuClickUntilRender?: boolean; beforeStart?: () => void } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-menu-api-')), runtime = join(root, 'runtime'), folder = join(root, 'source'), owner = { webContentsId: 73 }, install = new UserRaycastInstall(join(root, 'installed'))
-  const { delayMenuClickUntilRender, ...providers } = options
+  const { delayMenuClickUntilRender, beforeStart, ...providers } = options
   // A real pipe wrapper delays a previously admitted click until the child has rendered again.
   // It preserves input order: the held click is forwarded before the newer acknowledgement.
   const nodePath = delayMenuClickUntilRender ? join(root, 'delayed-input.cjs') : process.execPath
@@ -41,6 +41,7 @@ child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
   if (mode === 'menu-bar') writeFileSync(join(folder, 'icon.png'), readFileSync(resolve('assets/icon.png')))
   writeFileSync(join(folder, 'run.js'), `const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};\n${source}`)
   const selected = install.prepare(folder, 'run'); install.approve(selected.digest); install.enable()
+  beforeStart?.()
   await manager.start(owner); if (manager.childPid) groups.add(manager.childPid)
   const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
   const wait = async (predicate: () => boolean) => { const deadline = performance.now() + 4000; while (!predicate() && !errors.length && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 5)); assert.deepEqual(errors, []); assert.ok(predicate(), 'Menu fixture did not settle') }
@@ -114,6 +115,78 @@ test('a rejected queued callback releases only its own action and later accepted
   const outcomes = f.messages.filter(message => message.type === 'outcome')
   assert.deepEqual(outcomes.map(message => message.succeeded), [false, true]); assert.match(outcomes[0]!.message!, /Controlled queue rejection/)
   assert.deepEqual(copies, ['Later Action'])
+})
+
+test('a hung closed-menu action loses its authority after sixty seconds and stops its owned child', { timeout: 15000 }, async t => {
+  const f = await fixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Deadline'},React.createElement(api.MenuBarExtra.Item,{title:'Wait',onAction:()=>new Promise(()=>{})}))`)
+  const frame = f.latest(), pid = f.manager.childPid!
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  try {
+    f.send({ sessionId: frame.sessionId, revision: frame.revision, eventId: f.item('Wait').props.actionEventId, kind: 'menuAction', clickType: 'left-click' })
+    t.mock.timers.tick(59999)
+    assert.deepEqual(f.errors, []); assert.equal(f.manager.menuActive, true)
+    t.mock.timers.tick(1)
+    assert.deepEqual(f.errors, ['Extension menu work timed out'])
+    assert.equal(f.manager.menuActive, false, 'Timeout revokes input before waiting for teardown')
+    assert.throws(() => f.send({ sessionId: frame.sessionId, revision: frame.revision, eventId: f.item('Wait').props.actionEventId, kind: 'menuAction', clickType: 'left-click' }), /stale/)
+  } finally { t.mock.timers.reset() }
+  await f.manager.close()
+  assert.equal(f.manager.childPid, undefined); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+})
+
+test('a loading public menu expires even when open, while a settled idle public menu has no work deadline', { timeout: 15000 }, async t => {
+  const loading = await fixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Loading',isLoading:true})`, 'menu-bar', { beforeStart: () => t.mock.timers.enable({ apis: ['setTimeout'] }) })
+  try {
+    loading.manager.setMenuTracking(loading.owner, loading.latest().sessionId, true)
+    t.mock.timers.tick(59999); assert.deepEqual(loading.errors, [])
+    t.mock.timers.tick(1); assert.deepEqual(loading.errors, ['Extension menu work timed out'])
+  } finally { t.mock.timers.reset() }
+  await loading.manager.close()
+  const idle = await fixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Settled'})`, 'menu-bar', { beforeStart: () => t.mock.timers.enable({ apis: ['setTimeout'] }) })
+  try {
+    t.mock.timers.tick(120000); assert.deepEqual(idle.errors, []); assert.equal(idle.manager.menuActive, true)
+    idle.manager.setMenuTracking(idle.owner, idle.latest().sessionId, true)
+    t.mock.timers.tick(120000); assert.deepEqual(idle.errors, []); assert.equal(idle.manager.menuActive, true)
+  } finally { t.mock.timers.reset() }
+})
+
+test('foreign tracking and a queue of accepted clicks cannot postpone a running public action deadline', { timeout: 15000 }, async t => {
+  const f = await fixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Bounded'},React.createElement(api.MenuBarExtra.Item,{title:'Wait',onAction:()=>new Promise(()=>{})}))`)
+  const frame = f.latest(), event = { sessionId: frame.sessionId, revision: frame.revision, eventId: f.item('Wait').props.actionEventId, kind: 'menuAction', clickType: 'left-click' }
+  let now = 0
+  t.mock.method(performance, 'now', () => now)
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  try {
+    f.send(event)
+    now = 30000; t.mock.timers.tick(30000)
+    for (let i = 0; i < 31; i++) f.send(event)
+    f.manager.setMenuTracking({ webContentsId: 999 }, frame.sessionId, true)
+    f.manager.setMenuTracking(f.owner, 'retired-session', true)
+    f.manager.setMenuTracking(f.owner, frame.sessionId, 'true' as unknown as boolean)
+    now = 59999; t.mock.timers.tick(29999); assert.deepEqual(f.errors, [])
+    now = 60000; t.mock.timers.tick(1)
+    assert.deepEqual(f.errors, ['Extension menu work timed out']); assert.equal(f.manager.menuActive, false)
+  } finally { t.mock.timers.reset(); t.mock.restoreAll() }
+  await f.manager.close(); assert.equal(f.manager.childPid, undefined)
+})
+
+test('timed-out native work cannot settle a replacement menu action with the same callback handle', { timeout: 15000 }, async t => {
+  const native = Promise.withResolvers<void>(), started = Promise.withResolvers<void>()
+  let copies = 0
+  const f = await fixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Native'},React.createElement(api.MenuBarExtra.Item,{title:'Copy',onAction:()=>api.Clipboard.copy('Fixture Only')}))`, 'menu-bar', { copyText: () => { copies++; started.resolve(); return native.promise } })
+  const click = () => { const frame = f.latest(); f.send({ sessionId: frame.sessionId, revision: frame.revision, eventId: f.item('Copy').props.actionEventId, kind: 'menuAction', clickType: 'left-click' }) }
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  try { click(); await started.promise; t.mock.timers.tick(60000); assert.deepEqual(f.errors, ['Extension menu work timed out']) } finally { t.mock.timers.reset() }
+  await f.manager.close()
+  await f.manager.start(f.owner)
+  const before = f.messages.filter(message => message.type === 'outcome').length
+  native.resolve(); await new Promise(resolve => setImmediate(resolve))
+  assert.equal(f.messages.filter(message => message.type === 'outcome').length, before)
+  click()
+  const deadline = performance.now() + 4000
+  while (f.messages.filter(message => message.type === 'outcome').length === before && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 5))
+  assert.equal(f.messages.filter(message => message.type === 'outcome').length, before + 1)
+  assert.equal(f.messages.at(-1)!.succeeded, true); assert.equal(copies, 2)
 })
 
 test('a click already admitted by the Host keeps its exact old callback when it crosses a newer render on the pipe', { timeout: 15000 }, async t => {

@@ -609,6 +609,8 @@ let trustedRaycast: TrustedRaycastManager | undefined
 let userRaycast: UserRaycastCommandOwner | undefined
 let userRaycastMenuTray: Tray | undefined
 let userRaycastMenuTraySession: string | undefined
+let userRaycastColorMenu: Menu | undefined
+let userRaycastColorTracking: Menu | undefined
 let userRaycastDesktopMenu: ReturnType<typeof createUserRaycastDesktopMenu> | undefined
 let userRaycastCatalog: UserRaycastInstallCatalog | undefined
 let userRaycastSelection: UserRaycastInstallSelection | undefined
@@ -2350,13 +2352,14 @@ function initializeLauncher(): void {
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     userRaycastDesktopMenu = createUserRaycastDesktopMenu({
-      createNative: click => createUserRaycastMacMenu(join(trustedCandidateRoot, 'user-raycast', 'menu-native.node'), click),
+      createNative: (click, tracking) => createUserRaycastMacMenu(join(trustedCandidateRoot, 'user-raycast', 'menu-native.node'), click, tracking),
       icon: () => {
         const image = nativeImage.createFromBuffer(userRaycast!.menuIcon()).resize({ width: 36, height: 36 })
         if (image.isEmpty()) throw new Error('Approved menu icon is invalid')
         return image.toPNG()
       },
       send: (owner, event) => { if (!userRaycast) throw new Error('Extension menu is unavailable'); return userRaycast.send(owner, event) },
+      onTracking: (owner, sessionId, open) => userRaycast?.setMenuTracking(owner, sessionId, open),
       onError: () => appendLog('desktop', 'Extension menu action failed. Reopen the menu and try again.'),
     })
     userRaycast = new UserRaycastCommandOwner({
@@ -2395,10 +2398,20 @@ function initializeLauncher(): void {
             userRaycastMenuTray.setToolTip('Color Picker')
             userRaycastMenuTraySession = message.sessionId
           }
-          userRaycastMenuTray.setContextMenu(Menu.buildFromTemplate(colorPickerMenu(message.root, eventId => {
+          const menu = Menu.buildFromTemplate(colorPickerMenu(message.root, eventId => {
             try { userRaycast?.send(owner, { sessionId: message.sessionId, revision: message.revision, eventId, kind: 'action' }) }
             catch (error) { appendLog('desktop', `Color Picker menu action failed: ${String(error).slice(0, 512)}`) }
-          })))
+          }))
+          userRaycastColorMenu = menu
+          menu.on('menu-will-show', () => {
+            if (userRaycastColorMenu !== menu || userRaycastMenuTraySession !== message.sessionId) return
+            userRaycastColorTracking = menu; userRaycast?.setMenuTracking(owner, message.sessionId, true)
+          })
+          menu.on('menu-will-close', () => {
+            if (userRaycastColorTracking !== menu || userRaycastMenuTraySession !== message.sessionId) return
+            userRaycastColorTracking = undefined; userRaycast?.setMenuTracking(owner, message.sessionId, false)
+          })
+          userRaycastMenuTray.setContextMenu(menu)
         }
         const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
         if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
@@ -4054,6 +4067,7 @@ function setLauncherTrayVisible(visible: boolean): void {
 
 function destroyUserRaycastMenu(sessionId?: string): void {
   if (sessionId === undefined || userRaycastMenuTraySession === sessionId) {
+    userRaycastColorMenu = undefined; userRaycastColorTracking = undefined
     userRaycastMenuTray?.destroy()
     userRaycastMenuTray = undefined
     userRaycastMenuTraySession = undefined
