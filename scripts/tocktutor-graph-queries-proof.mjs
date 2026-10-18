@@ -104,7 +104,7 @@ async function graphQueryState(graph) {
   }))
 }
 
-// A selected scope can still be unloaded; request the map, then reopen its settings.
+// Reset each query case independently of the preceding scope and filter state.
 export async function establishGlobalQueryCase(graph) {
   await graph.getByRole('button', { name: 'Global', exact: true }).click()
   await settings(graph)
@@ -205,7 +205,9 @@ export async function runGraphQueryProof(plan) {
       const path = join(plan.privateRoot, file); writeFileSync(path, bytes, { mode: 0o600, flag: 'wx' }); proof.captures.push({ file, path, sha256: sha(bytes), pixels: pngDimensions(bytes), state,
         nodes: await graph.locator('[data-graph-layer] button[aria-label$=" Graph Node"]').count(), edges: await graph.locator('[data-graph-edge]').count() })
     }
-    await openNote('Hub.md'); let graph = await openGraph(); step = 'reload'; proof.initialQueryCase = await establishGlobalQueryCase(graph)
+    await openNote('Hub.md'); let graph = await openGraph()
+    await graph.getByRole('group', { name: 'Global Graph Canvas', exact: true }).waitFor()
+    step = 'reload'; proof.initialQueryCase = await establishGlobalQueryCase(graph)
     const query = () => graph.getByRole('searchbox', { name: 'Filter Graph Note Paths', exact: true })
     await query().fill('path:Folder'); await counts(graph, 1, 0); await capture('graph-path-query.png', graph, ['Filter Graph', 'path:Folder', 'Graph Nodes (1)'])
     await graph.getByRole('checkbox', { name: 'Orphans', exact: true }).click(); await counts(graph, 0, 0)

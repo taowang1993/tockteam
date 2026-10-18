@@ -271,7 +271,7 @@ export async function executeSurface(page, surface, { plan, capture, budget }) {
       await command('Bookmarks'); await shot(0, { ...note, mode: 'live-preview', text: ['Bookmarks'] })
       await command('Tags'); await shot(1, { ...note, mode: 'live-preview', text: ['Tags'] }); break
     case 'graph':
-      await command('Graph View'); await click('Global')
+      await command('Graph View')
       await shot(0, { ...note, mode: 'live-preview', text: ['Graph Nodes'] }, { graphMode: 'global' })
       await click('Local'); await shot(1, { ...note, mode: 'live-preview', text: ['Graph Nodes'] }, { graphMode: 'local' }); break
     case 'attachments':

@@ -104,7 +104,7 @@ export async function checkGraphControls(page, budget) {
   const graph = page.getByRole('region', { name: 'Graph View', exact: true }).filter({ visible: true }).first()
   const settings = graph.locator('details').filter({ has: page.locator('summary[aria-label="Graph Settings"]') })
   const ready = async mode => { budget(); await graph.getByRole('group', { name: `${mode} Graph Canvas`, exact: true }).waitFor(); await page.waitForFunction(() => [...document.querySelectorAll('[aria-label="Graph View"]')].every(el => el.getAttribute('aria-busy') !== 'true')) }
-  await graph.getByRole('button', { name: 'Global', exact: true }).click(); await ready('Global')
+  await ready('Global')
   if (await settings.getAttribute('open') === null) await settings.locator('summary').click()
   const orphan = () => graph.getByRole('button', { name: 'Orphan.md Graph Node', exact: true })
   await orphan().waitFor(); await graph.getByRole('checkbox', { name: 'Orphans', exact: true }).click(); await orphan().waitFor({ state: 'hidden' })
