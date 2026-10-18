@@ -24,6 +24,7 @@ function abortable<T>(work: Promise<T>, signal: AbortSignal, late?: (value: T) =
 }
 
 async function download(source: string, signal: AbortSignal, fetch: typeof globalThis.fetch, meter: { spent: number; limit: number }): Promise<string> {
+  const withoutFragment = (value: string): string => { const url = new URL(value); url.hash = ''; return url.href }
   let url = source
   for (let redirects = 0; ; redirects++) {
     signal.throwIfAborted()
@@ -31,7 +32,7 @@ async function download(source: string, signal: AbortSignal, fetch: typeof globa
     const response = await abortable(fetch(url, { signal, redirect: 'manual', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' }), signal,
       value => { void value.body?.cancel().catch(() => {}) })
     const cancel = (): void => { void response.body?.cancel().catch(() => {}) }
-    if (response.redirected || response.url && new URL(response.url).href !== new URL(url).href) { cancel(); throw Error('Unexpected Markdown image redirect') }
+    if (response.redirected || response.url && withoutFragment(response.url) !== withoutFragment(url)) { cancel(); throw Error('Unexpected Markdown image redirect') }
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       cancel()
       const location = response.headers.get('location')

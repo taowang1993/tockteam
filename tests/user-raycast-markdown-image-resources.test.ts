@@ -182,3 +182,20 @@ test('a valid remote image rejected by a partial reservation can retry after com
     resources.commit([last]); await wait(() => resources.read(last).status === 'ready')
   } finally { resources.close() }
 })
+
+test('a fragment in an image URL does not reject the matching fragment-free response URL', async () => {
+  for (const [url, redirected, ready] of [
+    ['https://image.invalid/hash.png', false, true], ['https://image.invalid/other.png', false, false],
+    ['https://name:secret@image.invalid/hash.png', false, false], ['https://image.invalid/hash.png', true, false],
+  ] as const) {
+    let changes = 0
+    const resources = createUserRaycastMarkdownImageResources('/not-read', () => changes++, { fetch: adapter(async () => {
+      const response = new Response(pixel)
+      Object.defineProperties(response, { url: { value: url }, redirected: { value: redirected } })
+      return response
+    }) })
+    const item = target('hash.png#fragment')
+    try { resources.read(item); resources.commit([item]); await wait(() => changes === 1); assert.deepEqual(resources.read(item), ready ? { status: 'ready', source: data } : { status: 'unavailable' }) }
+    finally { resources.close() }
+  }
+})
