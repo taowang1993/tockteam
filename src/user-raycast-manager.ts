@@ -358,7 +358,7 @@ export class UserRaycastManager {
                 const next = session.menuQueue.shift()
                 if (next) { session.action = next; session.menuLifetime?.beginAction() } else delete session.action
               }
-              const retained = message.eventId === 'run' && chosen.mode === 'no-view' && launch.launchType === 'userInitiated' && (session.action !== undefined || session.toastActions.size > 0 || session.toastPresentations.size > 0 || session.toastDismissals.size > 0 || [...session.toasts.values()].some(toast => toast.actions.size > 0))
+              const retained = message.eventId === 'run' && chosen.mode === 'no-view' && launch.launchType === 'userInitiated' && (session.action !== undefined || session.toastActions.size > 0 || session.toastPresentations.size > 0 || session.toastDismissals.size > 0 || session.toasts.size > 0)
               if (retained) session.feedbackTimer = this.setFeedbackTimer(() => {
                 if (this.session !== session) return
                 delete session.feedbackTimer
@@ -540,7 +540,7 @@ export class UserRaycastManager {
     this.finishFeedback(session)
   }
   private finishFeedback(session: Session): void {
-    if (this.session !== session || !session.runFinished || session.action || session.toastActions.size > 0 || session.toastPresentations.size > 0 || session.toastDismissals.size > 0 || !session.feedbackExpired && [...session.toasts.values()].some(toast => toast.actions.size > 0)) return
+    if (this.session !== session || !session.runFinished || session.action || session.toastActions.size > 0 || session.toastPresentations.size > 0 || session.toastDismissals.size > 0 || !session.feedbackExpired && session.toasts.size > 0) return
     this.clearFeedbackTimer(session.feedbackTimer); delete session.feedbackTimer
     this.options.onMessage(session.owner, { type: 'retired', extensionId: session.candidate.extensionId, sessionId: session.id, revision: session.revision })
     void this.close().catch(closeError => this.options.onError?.(session.owner, closeError))

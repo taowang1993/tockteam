@@ -223,3 +223,20 @@ test('an update arriving before dismissal dispatch leaves its replacement dismis
   const event = f.events.at(-1)!; assert.equal(event.kind, 'toastDismiss')
   assert.ok(event.kind === 'toastDismiss'); assert.equal(event.toastRevision, 2)
 })
+
+test('a superseded or failed dismissal leaves the current row available without reviving detached controls', async t => {
+  let reject = false
+  const f = await fixture(t, async event => { if (event.kind === 'toastDismiss' && reject) throw Error('Dismissal Refused') })
+  f.emit(shown)
+  const dismiss = f.document.querySelector<HTMLButtonElement>('[aria-label="Dismiss Notification"]')!
+  dismiss.click(); await flush()
+  f.emit({ ...shown, toastOperation: 'update', toastRevision: 2, title: 'Newer Message' })
+  f.emit({ ...identity, type: 'toast-dismissed', toastId: 'toast-1', toastRevision: 1, disposition: 'superseded' })
+  assert.equal(dismiss.disabled, false); assert.match(f.document.querySelector('[data-toast-id]')!.textContent!, /Newer Message/)
+  f.emit({ ...identity, type: 'toast-dismissed', toastId: 'toast-1', toastRevision: 1, disposition: 'dismissed' })
+  assert.ok(f.document.querySelector('[data-toast-id]'), 'a stale confirmation cannot remove the replacement')
+  reject = true; dismiss.click(); await flush()
+  assert.equal(dismiss.disabled, false); assert.match(f.view.element.textContent!, /Dismissal Refused/)
+  f.emit({ ...identity, type: 'error', message: 'Stopped' }); dismiss.click(); await flush()
+  assert.equal(f.events.length, 2)
+})
