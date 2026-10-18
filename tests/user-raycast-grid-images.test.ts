@@ -69,7 +69,13 @@ test('a selected approved command sends inert artwork from snapshot assets throu
         React.createElement(Grid.Item, {id:'palette-inline',title:'Palette Inline',content:${JSON.stringify(paletteSvgData)}}),
         React.createElement(Grid.Item, {id:'builtin-primary',title:'Built-in Primary',content:{source:{light:Icon.Star,dark:'🙂'},fallback:{light:'pixel.png',dark:Icon.Checkmark}}}),
         React.createElement(Grid.Item, {id:'builtin-fallback',title:'Built-in Fallback',content:{source:'pixel.png',fallback:Icon.Checkmark}}),
-        React.createElement(Grid.Item, {id:'emoji',title:'Emoji',content:'🙂'}));
+        React.createElement(Grid.Item, {id:'emoji',title:'Emoji',content:'🙂'}),
+        React.createElement(Grid.Item, {id:'raw-tint',title:'Raw Tint',content:{source:'pixel.png',tintColor:'raycast-primary-text'}}),
+        React.createElement(Grid.Item, {id:'dynamic-tint',title:'Dynamic Tint',content:{source:'pixel.png',tintColor:{light:'raycast-blue',dark:'raycast-red'}}}),
+        React.createElement(Grid.Item, {id:'dynamic-tint-false',title:'Dynamic Tint Contrast Off',content:{source:'pixel.png',tintColor:{light:'#eeeeee',dark:'#202020',adjustContrast:false}}}),
+        React.createElement(Grid.Item, {id:'tint-fallback',title:'Tint Fallback',content:{source:'pixel.png',fallback:'pixel.png',tintColor:{light:'raycast-green',dark:'raycast-orange'}}}),
+        React.createElement(Grid.Item, {id:'null-tint',title:'Null Tint',content:{source:'pixel.png',tintColor:null}}),
+        React.createElement(Grid.Item, {id:'undefined-tint',title:'Undefined Tint',content:{source:'pixel.png',tintColor:undefined}}));
     `)
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
@@ -80,7 +86,7 @@ test('a selected approved command sends inert artwork from snapshot assets throu
     const nodes: any[] = []
     const collect = (node: any): void => { if (node.type === 'raycast-grid-item') nodes.push(node); for (const child of node.children ?? []) if (typeof child === 'object') collect(child) }
     collect(ready.root)
-    assert.equal(nodes.length, 8); assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
+    assert.equal(nodes.length, 14); assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
     for (const node of nodes.slice(1, 3)) {
       assert.equal(isUserRaycastGridImageProjection(node.props), true)
       assert.equal(node.props.contentLight, canonicalUserRaycastSVG(svgData))
@@ -147,6 +153,62 @@ test('a selected approved command sends inert artwork from snapshot assets throu
     assert.equal(emoji.contentRenderingDark, undefined)
     assert.equal(emoji.contentFallbackRenderingLight, undefined)
     assert.equal(emoji.contentFallbackRenderingDark, undefined)
+    const rawTint = nodes[8].props
+    assert.equal(isUserRaycastGridImageProjection(rawTint), true)
+    assert.equal(rawTint.contentTintLight, 'raycast-primary-text')
+    assert.equal(rawTint.contentTintDark, 'raycast-primary-text')
+    assert.equal(rawTint.contentTintAdjustContrast, true)
+    const dynamicTint = nodes[9].props
+    assert.equal(dynamicTint.contentTintLight, 'raycast-blue')
+    assert.equal(dynamicTint.contentTintDark, 'raycast-red')
+    assert.equal(dynamicTint.contentTintAdjustContrast, true)
+    const noContrastTint = nodes[10].props
+    assert.equal(noContrastTint.contentTintLight, '#eeeeee')
+    assert.equal(noContrastTint.contentTintDark, '#202020')
+    assert.equal(noContrastTint.contentTintAdjustContrast, false)
+    const fallbackTint = nodes[11].props
+    assert.equal(fallbackTint.contentLight, data)
+    assert.equal(fallbackTint.contentDark, data)
+    assert.equal(fallbackTint.contentFallbackLight, data)
+    assert.equal(fallbackTint.contentFallbackDark, data)
+    assert.equal(fallbackTint.contentTintLight, 'raycast-green')
+    assert.equal(fallbackTint.contentTintDark, 'raycast-orange')
+    assert.equal(fallbackTint.contentTintAdjustContrast, true)
+    for (const props of [nodes[12].props, nodes[13].props]) {
+      assert.equal(isUserRaycastGridImageProjection(props), true)
+      assert.equal(Object.hasOwn(props, 'contentTintLight'), false)
+      assert.equal(Object.hasOwn(props, 'contentTintDark'), false)
+      assert.equal(Object.hasOwn(props, 'contentTintAdjustContrast'), false)
+    }
+    const tintedDom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true })
+    try {
+      const { document } = tintedDom.window
+      document.documentElement.style.cssText = 'color-scheme: dark; --dsw-alias-label-primary: #eeeeee; --dsw-alias-label-secondary: #aaaaaa; --dsw-alias-bg-overlay: #202020'
+      const palette = userRaycastBrowserImagePalette(document)
+      for (const [props, expectedTint] of [[rawTint, palette['raycast-primary-text']], [dynamicTint, palette['raycast-red']], [noContrastTint, '#202020ff'], [fallbackTint, palette['raycast-orange']]] as const) {
+        const frame = createUserRaycastGridImage(document, props, 'contain', () => true, () => assert.fail('tinted artwork failed'))
+        document.body.append(frame); paintUserRaycastGridImage(frame)
+        const image = frame.querySelector('img')!
+        const tintLayer = frame.querySelector<HTMLElement>('[data-grid-image-tint]')!
+        const normalizedTint = document.createElement('span'); normalizedTint.style.backgroundColor = expectedTint
+        assert.equal(image.style.objectFit, 'contain')
+        assert.equal(image.style.opacity, '0'); assert.equal(tintLayer.style.maskMode, 'alpha')
+        assert.equal(tintLayer.style.maskImage.includes('url('), true)
+        assert.equal(tintLayer.style.backgroundColor, normalizedTint.style.backgroundColor)
+        if (props === fallbackTint) {
+          image.dispatchEvent(new tintedDom.window.Event('error'))
+          const fallbackImage = frame.querySelector('img')!
+          assert.notEqual(fallbackImage, image)
+          assert.equal(frame.querySelector('img')!.getAttribute('src'), data)
+          assert.equal(frame.querySelector<HTMLElement>('[data-grid-image-tint]')!.style.backgroundColor, normalizedTint.style.backgroundColor)
+          document.documentElement.style.setProperty('--dsw-alias-bg-overlay', '#ffffff')
+          paintUserRaycastGridImage(frame)
+          normalizedTint.style.backgroundColor = userRaycastBrowserImagePalette(document)['raycast-orange']
+          assert.equal(frame.querySelector('img'), fallbackImage, 'A current palette repaint retains the actual child fallback')
+          assert.equal(frame.querySelector<HTMLElement>('[data-grid-image-tint]')!.style.backgroundColor, normalizedTint.style.backgroundColor)
+        }
+      }
+    } finally { tintedDom.window.close() }
     assert.equal(JSON.stringify(ready.root).includes(root), false)
   } finally {
     await manager.close()

@@ -175,6 +175,117 @@ test('a corrected color patch clears its own display error without clearing unre
   } finally { f.close() }
 })
 
+test('Grid image tint colors paint the source and fallback with the live theme color policy', async () => {
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+  const theme: LauncherThemeProjection = { mode: 'dark', skinId: null, revision: 0 }
+  const tint = { light: '#ffffff', dark: '#202020' }
+  const f = await setup(frame([tile('Tinted Image', { source: png, fallback: png, tintColor: tint })]), theme)
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Tinted Image"]')!
+    const first = row.querySelector<HTMLImageElement>('img')!, paint = row.querySelector<HTMLElement>('[data-grid-image-tint]')!
+    assert.ok(first); assert.ok(paint, 'An explicit tint must make raster content an alpha template')
+    const expected = f.document.createElement('span'); expected.style.backgroundColor = userRaycastImageTint(tint, theme)!
+    assert.equal(paint.style.backgroundColor, expected.style.backgroundColor)
+    assert.notEqual(paint.style.backgroundColor, 'rgb(32, 32, 32)', 'Omitted adjustContrast uses the shared automatic adjustment')
+    assert.equal(first.style.opacity, '0'); assert.equal(paint.style.maskMode, 'alpha')
+    row.focus(); first.dispatchEvent(new f.dom.window.Event('error'))
+    assert.notEqual(row.querySelector('img'), first)
+    assert.equal(row.querySelector<HTMLElement>('[data-grid-image-tint]')!.style.backgroundColor, expected.style.backgroundColor)
+    assert.equal(f.document.activeElement, row)
+    assert.equal(f.document.querySelector('[role="alert"]'), null)
+  } finally { f.close() }
+})
+
+test('Grid tints keep source identity, fallback and focus during palette-only changes across all appearances', async () => {
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+  const projections = (['dark', 'light'] as const).flatMap(mode => [null, ...TOCKTEAM_SKINS.map(skin => skin.id)].map(skinId => ({ mode, skinId, revision: 4 })))
+  const tints = ['#202020', api.Color.Red, api.Color.PrimaryText, api.Color.SecondaryText, 'rgba(40, 45, 50, 0.1)', 'transparent', '  HSL(200, 20%, 33%)  ',
+    { light: '#fff', dark: '#202020' }, { light: '#fff', dark: '#202020', adjustContrast: false },
+    { light: '#fff', dark: '#202020', adjustContrast: true }, { light: '#fff', dark: '#202020', adjustContrast: null }]
+  const f = await setup(frame(tints.map((tintColor, i) => tile(`Tint ${i}`, { source: png, fallback: png, tintColor }))), projections[0])
+  try {
+    const rows = [...f.document.querySelectorAll<HTMLElement>('[data-item-id]')]
+    rows[0]!.focus()
+    for (const projection of projections) {
+      const previousMode = f.document.documentElement.style.colorScheme, previousImages = rows.map(row => row.querySelector('img'))
+      f.applyTheme(projection); await flush()
+      const images = rows.map(row => row.querySelector('img'))
+      for (const [i, tint] of tints.entries()) {
+        const paint = rows[i]!.querySelector<HTMLElement>('[data-grid-image-tint]')!, expected = f.document.createElement('span')
+        expected.style.backgroundColor = userRaycastImageTint(tint, projection)!
+        assert.equal(paint.style.backgroundColor, expected.style.backgroundColor, `${projection.mode}/${projection.skinId}/${i}`)
+        if (projection.mode === previousMode) assert.equal(images[i], previousImages[i], 'A palette-only tint repaint must retain its pending image')
+      }
+      assert.equal(f.document.activeElement, rows[0])
+      images[0]!.dispatchEvent(new f.dom.window.Event('error'))
+      const fallback = rows[0]!.querySelector('img')!
+      assert.notEqual(fallback, images[0])
+      const alternate = projections.find(value => value.mode === projection.mode && value.skinId !== projection.skinId)!
+      f.applyTheme(alternate); await flush()
+      assert.equal(rows[0]!.querySelector('img'), fallback, 'Tint repaint must not restart the failed primary or current fallback')
+      const expected = f.document.createElement('span'); expected.style.backgroundColor = userRaycastImageTint(tints[0]!, alternate)!
+      assert.equal(rows[0]!.querySelector<HTMLElement>('[data-grid-image-tint]')!.style.backgroundColor, expected.style.backgroundColor)
+      images[0]!.dispatchEvent(new f.dom.window.Event('error'))
+      assert.equal(rows[0]!.querySelector('img'), fallback, 'A stale primary failure cannot replace the fallback')
+      // A new owned render provides an independent primary for the next appearance.
+      f.emit(frame(tints.map((tintColor, i) => tile(`Tint ${i}`, { source: png, fallback: png, tintColor })))); await flush()
+      rows.splice(0, rows.length, ...f.document.querySelectorAll<HTMLElement>('[data-item-id]')); rows[0]!.focus()
+    }
+    const retained = rows[0]!.querySelector<HTMLElement>('[data-grid-image-tint]')!, color = retained.style.backgroundColor
+    f.view.dispose(); f.applyTheme(projections[0]!); await flush()
+    assert.equal(retained.style.backgroundColor, color)
+  } finally { f.close() }
+})
+
+test('Grid tint data is complete, bounded and inert, with literal null and explicit false semantics', async () => {
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+  for (const tintColor of [null, undefined]) {
+    const projected = tile('Original', { source: png, tintColor }).props
+    assert.equal(Object.keys(projected).some(key => key.startsWith('contentTint')), false)
+    const f = await setup(frame([{ type: 'raycast-grid-item', props: projected, children: [] }]))
+    try { assert.ok(f.document.querySelector('img')); assert.equal(f.document.querySelector('[data-grid-image-tint]'), null) } finally { f.close() }
+  }
+  let reads = 0
+  const getterTint = Object.defineProperty({ dark: 'red' }, 'light', { enumerable: true, get: () => { reads++; return 'blue' } })
+  const invalid = ['url(https://example.invalid/)', 'var(--private)', 'red;background:url(https://example.invalid/)', 'x'.repeat(257), '\ud800', [], 4,
+    { light: 'red' }, { dark: 'red' }, { light: 'red', dark: 'blue', adjustContrast: 'false' }, { light: 'red', dark: 'blue', extra: true }, getterTint,
+    Object.assign(Object.create({ inherited: true }), { light: 'red', dark: 'blue' }), Object.assign({ light: 'red', dark: 'blue' }, { [Symbol('extra')]: true })]
+  for (const tintColor of invalid) assert.throws(() => tile('Invalid', { source: png, tintColor }), /Grid image/u)
+  assert.equal(reads, 0)
+  const dynamic = { light: 'red', dark: 'blue', adjustContrast: false }
+  const props = tile('Snapshot', { source: png, tintColor: dynamic }).props; dynamic.dark = 'green'
+  assert.equal(props.contentTintDark, 'blue'); assert.equal(props.contentTintAdjustContrast, false)
+  const valid = { contentLight: png, contentDark: png, contentTintLight: 'red', contentTintDark: 'blue', contentTintAdjustContrast: true }
+  assert.equal(isUserRaycastGridImageProjection(valid), true)
+  for (const extra of [{ contentTintLight: null }, { contentTintDark: 'url(https://example.invalid/)' }, { contentTintAdjustContrast: null },
+    { contentTintAdjustContrast: 'true' }, { contentTintAdjustContrast: undefined }]) assert.equal(isUserRaycastGridImageProjection({ ...valid, ...extra }), false)
+  for (const [key, value] of Object.entries(valid).filter(([key]) => key.startsWith('contentTint'))) {
+    assert.equal(isUserRaycastGridImageProjection({ contentLight: png, contentDark: png, [key]: value }), false)
+    assert.equal(isUserRaycastGridColorProjection({ contentColorLight: 'red', contentColorDark: 'blue', [key]: value }), false)
+  }
+})
+
+test('invalid live Grid tint palettes report bounded feedback and a valid current render recovers', async () => {
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+  const theme = { mode: 'dark' as const, skinId: null, revision: 0 }, root = frame([tile('Tint', { source: png, tintColor: 'red' })])
+  const f = await setup(root, theme), errors: string[] = []
+  f.dom.window.addEventListener('error', (event: ErrorEvent) => errors.push(event.message))
+  try {
+    const old = f.document.querySelector('img')!
+    f.document.documentElement.style.setProperty('--dsw-alias-bg-overlay', 'invalid'); await flush()
+    assert.deepEqual(errors, []); assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/u)
+    old.dispatchEvent(new f.dom.window.Event('error')); assert.equal(f.document.querySelector('img'), null)
+    f.applyTheme(theme); f.emit(root); await flush()
+    assert.ok(f.document.querySelector('[data-grid-image-tint]')); assert.equal(f.document.querySelector('[role="alert"]'), null)
+    for (const bad of ['notacolor', 'oklch(0.7 0.15 30)']) {
+      const props = tile('Unsupported', { source: png, tintColor: bad }).props
+      f.emit(frame([{ type: 'raycast-grid-item', props, children: [] }])); await flush()
+      assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/u)
+      assert.equal(f.document.querySelector('img'), null, 'Unsupported color formats fail before a resource is loaded')
+    }
+  } finally { f.close() }
+})
+
 test('Grid raster artwork fills its content region, respects fit, and keeps captions outside the inset', async () => {
   const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
   const f = await setup(frame([tile('Raster Tile', { value: { source: png, mask: 'circle' }, tooltip: 'Literal Artwork' }, { subtitle: 'Caption' })], { columns: 3, aspectRatio: '4/3', fit: 'contain', inset: 'md' }))
@@ -237,7 +348,7 @@ test('public image forms and masks normalize without changing bundled projection
   }
   for (const content of [
     'data:image/svg+xml,<svg onload="alert(1)"/>', 'data:image/png;base64,AA==', { source: rasterPNG, mask: 'unknown' },
-    { source: rasterPNG, tintColor: 'red' }, { source: rasterPNG, script: 'ignored' }, { source: { light: rasterPNG, extra: true } },
+    { source: rasterPNG, tintColor: 'url(https://example.invalid/)' }, { source: rasterPNG, script: 'ignored' }, { source: { light: rasterPNG, extra: true } },
     { value: rasterPNG, tooltip: '界'.repeat(171) }, { value: rasterPNG, tooltip: false }, { fileIcon: '/outside/file' },
   ]) assert.throws(() => tile('Invalid', content), /Grid image/)
   assert.equal(isUserRaycastRasterSource(rasterGIF), true)

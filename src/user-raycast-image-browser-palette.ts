@@ -1,24 +1,28 @@
 import { decodeUserRaycastSVG, isUserRaycastRasterSource, USER_RAYCAST_IMAGE_BYTES } from './user-raycast-grid-content.ts'
 import { parseUserRaycastBrowserSVG } from './user-raycast-svg-content.ts'
 import { resolveUserRaycastSVGPaint, snapshotUserRaycastSVGPalette, type UserRaycastSVGPalette } from './user-raycast-svg-palette.ts'
-import { userRaycastImagePalette } from './user-raycast-image-color.ts'
+import { userRaycastImageColor, userRaycastImagePalette, type UserRaycastImageColor, type UserRaycastImageColorContext } from './user-raycast-image-color.ts'
 
-const palettes = new WeakMap<Document, { key: string; palette: UserRaycastSVGPalette }>()
+const palettes = new WeakMap<Document, { key: string; context: UserRaycastImageColorContext; palette: UserRaycastSVGPalette }>()
 
 /** The app's existing theme owner writes these public tokens on the root. */
-export function userRaycastBrowserImagePalette(document: Document): UserRaycastSVGPalette {
+function imageColors(document: Document) {
   const root = document.documentElement, key = root.style.cssText + '\0' + (root.dataset.tockteamSkin ?? '')
   const previous = palettes.get(document)
-  if (previous?.key === key) return previous.palette
+  if (previous?.key === key) return previous
   const style = document.defaultView!.getComputedStyle(root)
-  const palette = userRaycastImagePalette({ mode: root.style.colorScheme === 'light' ? 'light' : 'dark',
+  const context: UserRaycastImageColorContext = Object.freeze({ mode: root.style.colorScheme === 'light' ? 'light' : 'dark',
     primary: style.getPropertyValue('--dsw-alias-label-primary').trim(),
     secondary: style.getPropertyValue('--dsw-alias-label-secondary').trim(),
     background: style.getPropertyValue('--dsw-alias-bg-overlay').trim(),
   })
-  palettes.set(document, { key, palette })
-  return palette
+  const colors = { key, context, palette: userRaycastImagePalette(context) }
+  palettes.set(document, colors)
+  return colors
 }
+
+export const userRaycastBrowserImagePalette = (document: Document): UserRaycastSVGPalette => imageColors(document).palette
+export const userRaycastBrowserImageTint = (document: Document, value: UserRaycastImageColor): string => userRaycastImageColor(value, imageColors(document).context)!
 
 const svgData = (svg: string): string => {
   const bytes = new TextEncoder().encode(svg)
