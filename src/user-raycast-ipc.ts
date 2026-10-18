@@ -22,6 +22,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   preferencesGet?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => UserRaycastPreferenceView
   preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
   preferencesPick?: (owner: UserRaycastOwner, request: UserRaycastPreferencePick) => Promise<UserRaycastPreferencePicked>
+  preferencesTarget?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => boolean
 }>): () => void {
   const noArgs = (name: string, extra: unknown[]): void => { if (extra.length) throw new Error(`${name} accepts no arguments`) }
   const readState = (): UserRaycastStatus => {
@@ -31,33 +32,37 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     if (!isUserRaycastStatus(result)) throw new Error('Invalid extension state')
     return result
   }
+  const preferenceTarget = (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest): boolean => {
+    const state = readState()
+    if (state.installed && state.selectedId === request.id && state.digest === request.digest) return true
+    try { return args.preferencesTarget?.(owner, request) === true } catch { return false }
+  }
   return registerLauncherOwnedIpcHandlers(args.ipcMain, [
     ...(['get', 'update'] as const).map((kind): [string, LauncherIpcHandler] => [USER_RAYCAST_PREFERENCE_IPC[kind], async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher')
       if (extra.length) throw Error('Invalid extension preference request')
       const request = kind === 'get' ? snapshotUserRaycastPreferenceRequest(raw) : snapshotUserRaycastPreferenceUpdate(raw)
-      const state = readState()
-      if (!state.installed || state.selectedId !== request.id || state.digest !== request.digest) throw Error('The installed selection changed. Reopen its settings.')
+      if (!preferenceTarget(owner, request)) throw Error('The installed selection changed. Reopen its settings.')
       let result: UserRaycastPreferenceView
       try {
         result = kind === 'get' ? args.preferencesGet!(owner, request) : await args.preferencesUpdate!(owner, request as UserRaycastPreferenceUpdate)
       } catch { throw Error('Extension preferences could not be read or saved. Reopen their settings and try again.') }
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId) throw Error('Extension preference owner changed')
       const next = snapshotUserRaycastPreferenceView(result)
-      if (next.id !== request.id || next.digest !== request.digest || next.command !== request.command) throw Error('Extension preference identity changed')
+      if (!preferenceTarget(owner, request) || next.id !== request.id || next.digest !== request.digest || next.command !== request.command) throw Error('Extension preference identity changed')
       return next
     }]),
     [USER_RAYCAST_PREFERENCE_IPC.pick, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher')
       if (extra.length) throw Error('Invalid preference chooser request')
-      const request = snapshotUserRaycastPreferencePick(raw), state = readState()
-      if (!state.installed || state.selectedId !== request.id || state.digest !== request.digest) throw Error('The installed selection changed. Reopen its settings.')
+      const request = snapshotUserRaycastPreferencePick(raw)
+      if (!preferenceTarget(owner, request)) throw Error('The installed selection changed. Reopen its settings.')
       let result: UserRaycastPreferencePicked
       try { result = await args.preferencesPick!(owner, request) }
       catch { throw Error('The file, folder or application could not be chosen. Your changes are still here.') }
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId) throw Error('Preference chooser owner changed')
-      const after = readState(), next = snapshotUserRaycastPreferencePicked(result)
-      if (!after.installed || after.selectedId !== request.id || after.digest !== request.digest || next.id !== request.id
+      const next = snapshotUserRaycastPreferencePicked(result)
+      if (!preferenceTarget(owner, request) || next.id !== request.id
         || next.digest !== request.digest || next.command !== request.command || next.revision !== request.revision || next.name !== request.name) throw Error('Preference chooser identity changed')
       return next
     }],
