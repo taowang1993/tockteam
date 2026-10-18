@@ -66,13 +66,13 @@ export const USER_RAYCAST_GRID_IMAGE_FIELDS: readonly string[] = Object.freeze([
 const imageError = (): never => { throw new Error('Invalid or unsupported Grid image') }
 const tintToken = (value: unknown): value is string => typeof value === 'string' && value.length <= 256 && value.isWellFormed() && !value.includes('\0')
   && trimColor(value) !== 'var(--dsw-alias-label-secondary)' && (Object.hasOwn(builtins, trimColor(value)) || isUserRaycastGridColor(trimColor(value)))
-const imageTint = (value: unknown): Record<string, string | boolean> => {
+export const projectUserRaycastImageTint = (value: unknown): Record<string, string | boolean> => {
   if (value === null || value === undefined) return {}
   const { light, dark, adjust } = colorVariants(value, imageError)
   if (!tintToken(light) || !tintToken(dark)) return imageError()
   return { contentTintLight: light, contentTintDark: dark, contentTintAdjustContrast: adjust }
 }
-const validTint = (props: Record<string, unknown>): boolean => !USER_RAYCAST_GRID_IMAGE_TINT_FIELDS.some(key => Object.hasOwn(props, key))
+export const isUserRaycastImageTintProjection = (props: Record<string, unknown>): boolean => !USER_RAYCAST_GRID_IMAGE_TINT_FIELDS.some(key => Object.hasOwn(props, key))
   || USER_RAYCAST_GRID_IMAGE_TINT_FIELDS.every(key => Object.hasOwn(props, key))
     && tintToken(props.contentTintLight) && tintToken(props.contentTintDark) && typeof props.contentTintAdjustContrast === 'boolean'
 const be32 = (bytes: Uint8Array, offset: number) => (bytes[offset]! * 0x1000000 + (bytes[offset + 1]! << 16) + (bytes[offset + 2]! << 8) + bytes[offset + 3]!)
@@ -160,7 +160,7 @@ export function projectUserRaycastGridImage(content: unknown): Record<string, st
     || image.mask != null && !['circle', 'roundedRectangle'].includes(String(image.mask))) return imageError()
   const source = imageVariants(image.source), fallback = image.fallback == null ? undefined : imageVariants(image.fallback)
   return { contentLight: source.light, contentDark: source.dark, ...(image.mask == null ? {} : { contentMask: String(image.mask) }),
-    ...(fallback ? { contentFallbackLight: fallback.light, contentFallbackDark: fallback.dark } : {}), ...imageTint(image.tintColor), ...(wrapped ? { contentTooltip: content.tooltip as string } : {}) }
+    ...(fallback ? { contentFallbackLight: fallback.light, contentFallbackDark: fallback.dark } : {}), ...projectUserRaycastImageTint(image.tintColor), ...(wrapped ? { contentTooltip: content.tooltip as string } : {}) }
 }
 export function isUserRaycastGridImageProjection(props: Record<string, unknown>): boolean {
   return imageData(props.contentLight) && imageData(props.contentDark)
@@ -168,7 +168,7 @@ export function isUserRaycastGridImageProjection(props: Record<string, unknown>)
     && (!Object.hasOwn(props, 'contentMask') || props.contentMask === 'circle' || props.contentMask === 'roundedRectangle')
     && USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS.every(([, key]) => !Object.hasOwn(props, key) || imageData(props[key]))
     && Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS).every(([source, mode]) => !Object.hasOwn(props, mode) || props[mode] === 'template' && imageData(props[source]))
-    && validTint(props) && (!Object.hasOwn(props, 'contentTooltip') || typeof props.contentTooltip === 'string' && textBytes(props.contentTooltip) <= 512)
+    && isUserRaycastImageTintProjection(props) && (!Object.hasOwn(props, 'contentTooltip') || typeof props.contentTooltip === 'string' && textBytes(props.contentTooltip) <= 512)
 }
 export function isUserRaycastGridColorProjection(props: Record<string, unknown>): boolean {
   return isUserRaycastGridColor(props.contentColorLight) && isUserRaycastGridColor(props.contentColorDark)

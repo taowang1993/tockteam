@@ -165,9 +165,10 @@ const serialize = (value: Node | string): unknown => {
   if ((value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && Object.hasOwn(value.props, 'actionEventId')) throw new Error(`Invalid extension projection: caller-supplied Detail ${value.type === 'raycast-detail-tag' ? 'tag' : 'link'} handle`)
   if (value.type === 'raycast-menu-item' && Object.hasOwn(value.props, 'actionEventId')) throw new Error('Invalid extension projection: caller-supplied menu handle')
   const fileField = value.type === 'raycast-text-field' && value.props.fieldKind === 'file'
+  const itemIcon = value.type === 'raycast-list-item' || value.type === 'raycast-list-accessory'
   const imageFields: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS
-    : value.type === 'raycast-list-item' ? USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS : undefined
-  const imagePairs = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS : value.type === 'raycast-list-item' ? USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS : undefined
+    : itemIcon ? USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS : undefined
+  const imagePairs = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS : itemIcon ? USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS : undefined
   if (imageFields && Object.values(imageFields).some(key => Object.hasOwn(value.props, key))) throw Error(`Invalid caller-supplied ${value.type === 'raycast-grid-item' ? 'Grid' : 'item icon'} image rendering mode`)
   const images: Record<string, UserRaycastResolvedImage> = {}
   if (imagePairs?.some(pair => pair.some(key => Object.hasOwn(value.props, key)))) for (const [primary, fallback] of imagePairs) {

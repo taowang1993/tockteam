@@ -9,6 +9,8 @@ import { USER_RAYCAST_GRID_COLOR_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from '
 import { createUserRaycastGridColor, paintUserRaycastGridColor } from './user-raycast-grid-color-renderer.ts'
 import { createUserRaycastGridImage, paintUserRaycastGridImage } from './user-raycast-grid-image-renderer.ts'
 import { hasUserRaycastItemIcon, userRaycastItemIconContent } from './user-raycast-item-icon.ts'
+import { USER_RAYCAST_LIST_ACCESSORY_LIMIT } from './user-raycast-list-accessories.ts'
+import { createUserRaycastListAccessory, paintUserRaycastListAccessory } from './user-raycast-list-accessory-renderer.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
@@ -70,10 +72,22 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const gridColorError = 'This Grid color cannot be displayed.'
   const gridImageError = 'This Grid image cannot be displayed.'
   const itemIconError = 'This item icon cannot be displayed.'
+  const listAccessoryError = 'These item accessories cannot be displayed.'
+  let accessoryClock: ReturnType<typeof setInterval> | undefined
+  const stopAccessoryClock = (): void => { clearInterval(accessoryClock); accessoryClock = undefined }
+  const syncAccessoryClock = (): void => {
+    const dated = !disposed && active !== undefined && rendered.isConnected && rendered.querySelector('[data-accessory-date]') !== null
+    if (!dated) stopAccessoryClock()
+    else if (accessoryClock === undefined) accessoryClock = setInterval(() => {
+      if (disposed || active === undefined || !rendered.isConnected) { stopAccessoryClock(); return }
+      for (const entry of rendered.querySelectorAll<HTMLElement>('[data-accessory-date]')) paintUserRaycastListAccessory(entry)
+    }, 60000)
+  }
   const themeObserver = new document.defaultView!.MutationObserver(() => {
     if (disposed) return
     for (const swatch of rendered.querySelectorAll<HTMLElement>('[data-grid-color-light]')) paintUserRaycastGridColor(swatch)
     for (const image of rendered.querySelectorAll<HTMLElement>('[data-grid-image-light]')) paintUserRaycastGridImage(image)
+    for (const entry of rendered.querySelectorAll<HTMLElement>('[data-slot="list-accessory"]')) paintUserRaycastListAccessory(entry)
   })
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
   const feedback = document.createElement('p')
@@ -729,6 +743,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     return region
   }
   const retireView = (): void => {
+    stopAccessoryClock()
     toasts.clear()
     completedRun = undefined
     closeDatePicker?.()
@@ -778,6 +793,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       hint.textContent = 'Select and copy this link into your browser to sign in. Return here afterward. This test does not open a browser for you.'
       const select = button('Select Sign-In Link', 'select-sign-in-link', () => { field.focus(); field.select() })
       select.disabled = false
+      stopAccessoryClock()
       rendered.replaceChildren(label, hint, select)
       setFeedback('Waiting for Linear sign-in.')
       return
@@ -803,7 +819,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (message.type === 'retired') {
       if (!isUserRaycastViewMessage(message) || !active || message.extensionId !== active.extensionId || message.sessionId !== active.sessionId || message.revision !== active.revision) return
-      active = undefined; toasts.clear(); setActionPending(false)
+      stopAccessoryClock(); active = undefined; toasts.clear(); setActionPending(false)
       if (completedRun) setFeedback(completedRun.text, completedRun.role)
       return
     }
@@ -826,6 +842,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     else if (!active || active.extensionId !== message.extensionId || active.sessionId !== message.sessionId || message.revision <= active.revision) return
     else active.revision = message.revision
+    stopAccessoryClock()
     closeDatePicker?.()
     if (runtimeMode() === 'menu-bar') { rendered.replaceChildren(); setFeedback('Menu Bar Active'); return }
     if (runtimeMode() === 'no-view') { rendered.replaceChildren(); setFeedback('Running Command'); return }
@@ -1045,8 +1062,23 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             } catch { fail() }
             row.append(content)
           }
-          const name = document.createElement('span'); name.dataset.slot = 'item-title'; name.setAttribute('role', 'gridcell'); name.className = `min-w-0 break-words text-sm${hasIcon ? ' flex-1' : ''}`; name.textContent = String(item.props.title ?? ''); row.append(name)
-          if (item.props.subtitle) { const subtitle = document.createElement('span'); subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; subtitle.textContent = String(item.props.subtitle); row.append(subtitle) }
+          const accessories = !isGrid ? item.children.filter((child): child is Node => typeof child !== 'string' && child.type === 'raycast-list-accessory') : []
+          const name = document.createElement('span'); name.dataset.slot = 'item-title'; name.setAttribute('role', 'gridcell'); name.className = `min-w-0 break-words text-sm${hasIcon || accessories.length ? ' flex-1' : ''}`; name.textContent = String(item.props.title ?? ''); row.append(name)
+          if (item.props.subtitle && !detailPane) { const subtitle = document.createElement('span'); subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; subtitle.textContent = String(item.props.subtitle); row.append(subtitle) }
+          if (accessories.length) {
+            const group = document.createElement('div'), sessionId = active!.sessionId
+            group.dataset.slot = 'item-accessories'; group.setAttribute('role', 'gridcell'); group.className = 'flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2'
+            const fail = (entry: HTMLElement): void => { entry.dataset.listAccessoryError = 'true'; setFeedback(listAccessoryError, 'alert') }
+            const unsupported = (): void => { const hint = document.createElement('span'); hint.textContent = 'Unsupported Accessory'; group.append(hint); fail(hint) }
+            if (accessories.length > USER_RAYCAST_LIST_ACCESSORY_LIMIT) unsupported()
+            else for (const entry of accessories) {
+              try {
+                if (entry.children.length !== 0) throw Error('Invalid List accessory children')
+                group.append(createUserRaycastListAccessory(document, entry.props, () => !disposed && active?.sessionId === sessionId, fail))
+              } catch { unsupported() }
+            }
+            row.append(group)
+          }
           const actions: Node[] = []; collect(item, 'raycast-action', actions, 'raycast-detail')
           const actionCell = document.createElement('div'); actionCell.setAttribute('role', 'gridcell'); actionCell.className = 'flex flex-wrap gap-2'
           for (const action of actions.slice(0, 4)) if (typeof action.props.actionEventId === 'string') {
@@ -1060,7 +1092,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
       if ((!results.querySelector('[data-grid-color-error]') && feedback.textContent === gridColorError)
         || (!results.querySelector('[data-grid-image-error]') && feedback.textContent === gridImageError)
-        || (!results.querySelector('[data-item-icon-error]') && feedback.textContent === itemIconError)) setFeedback('', 'status')
+        || (!results.querySelector('[data-item-icon-error]') && feedback.textContent === itemIconError)
+        || (!results.querySelector('[data-list-accessory-error]') && feedback.textContent === listAccessoryError)) setFeedback('', 'status')
       if (!total && collection?.props.isLoading !== true) {
         const empty: Node[] = []; collect(root, 'raycast-empty', empty)
         const hint = document.createElement('p'); hint.className = 'm-0 text-sm text-muted-foreground'; hint.textContent = String(empty[0]?.props.title ?? (query ? 'No Matching Items' : 'No items yet.')); results.append(hint)
@@ -1088,6 +1121,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
       if (focused) focusSelection()
       restoreDetailFocus(detailFocus)
+      syncAccessoryClock()
       if (selectedItem !== previous) scrollSelection()
       if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }
     }
@@ -1185,5 +1219,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }
