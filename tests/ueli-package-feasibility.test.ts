@@ -96,6 +96,21 @@ test('the feasibility audit rejects admitted Ueli-derived dependencies and launc
   )
 })
 
+test('the existing Markdown parser dependency is admitted at its exact version and remains part of the whole-package contract', async () => {
+  const inputs = await loadLauncherPackageFeasibilityInputs({ repoRoot })
+  assert.equal(inputs.packageJson.dependencies['mdast-util-from-markdown'], '2.0.3')
+  assert.deepEqual(inspectLauncherPackageFeasibility(inputs).failures, [])
+  for (const change of [
+    (dependencies: Record<string, string>) => { dependencies['mdast-util-from-markdown'] = '2.0.4' },
+    (dependencies: Record<string, string>) => { delete dependencies['mdast-util-from-markdown'] },
+    (dependencies: Record<string, string>) => { dependencies['unreviewed-parser'] = '1.0.0' },
+  ]) {
+    const mutation = structuredClone(inputs)
+    change(mutation.packageJson.dependencies)
+    assert.match(inspectLauncherPackageFeasibility(mutation).failures.join('\n'), /launcher dependencies differ from the approved direct search set/u)
+  }
+})
+
 test('the notice ledger keeps exact attribution for shipped launcher assets', async () => {
   const inputs = await loadLauncherPackageFeasibilityInputs({ repoRoot })
   const ledger = inputs.noticeLedger

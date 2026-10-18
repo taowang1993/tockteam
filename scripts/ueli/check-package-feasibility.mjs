@@ -29,6 +29,7 @@ const EXPECTED_LAUNCHER_DEPENDENCIES = Object.freeze({
   'fuse.js': '7.1.0',
   fuzzysort: '3.1.0',
   mathjs: '15.2.0',
+  'mdast-util-from-markdown': '2.0.3',
   uuid: '14.0.0',
 })
 const EXPECTED_LAUNCHER_DEPENDENCY_LIST = Object.freeze(['color@4.2.3', 'fast-xml-parser@5.7.0', 'mathjs@15.2.0', 'uuid@14.0.0', 'fuse.js@7.1.0', 'fuzzysort@3.1.0', 'electron-updater@6.8.3'])
