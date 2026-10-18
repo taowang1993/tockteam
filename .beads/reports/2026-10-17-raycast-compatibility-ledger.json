@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Running no-view Toast callbacksbf4a95b0 and pending-control preservation8702cfde: a default can await its Toast callback, exactly two fixed accepted contexts keep independent native effects/acks/outcomes, completed contexts cannot borrow authority, run result preserves hidden accepted callback and60s admission deadline. Previous fixed30s post-run policy preserved. PublicRED2busy failures and component8pass1fail→GREEN. Finalfocused46/46, retained70/70, native5/5, tsc0; independent11/11 zero remaining source findings. Two development findings fixed. Broaderfinal1540pass/27explicit skips/0failures,1567total. Cleanup65logs/4596diagnostic groups allESRCH, including separately retained preliminary diagnostics. Toast task/fullgoal OPEN for presentation completion, user expiry/dismissal/Animated policy, other running-view Toast interactions and guarded rendered/native/installed/human evidence; HUD/confirmAlert and full37-group audit incomplete.",
+  "checkpoint": "Independent Toast replies saved126872ab, native reply drain6100dccf, capacity coveragecd2a8297 and sealed native admissionbc656482. View actions, fields and nested Toasts can receive bounded independent replies (32 total, one per Toast ID), each with original native context and60s resource bound. Fixed30s no-view post-run policy preserved, all accepted callbacks awaited at expiry; hidden slots/stale timers/close covered. Public actual-child RED3busy failures, component RED7pass3fail, native lost-reply/late-timeout/admission-race REDs -> GREEN. Final focus24/24, renderer20/20, capacity2/2, retained49/49 and41/41, tsc0; independent final32/32 zero remaining source findings. Four confirmed development findings fixed. Broader final1554pass/27explicit skips/0failures,1581total. Cleanup101logs/6442diagnostic groups allESRCH. Toast task/fullgoal OPEN for presentation completion, user dismissal/expiry/Animated behavior, HUD/confirmAlert, guarded browser/native/installed/human proof and full37-group audit.",
   "goal": {
     "active": true,
     "id": null,
@@ -55,11 +55,11 @@
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "d37f4135f1f90dd476fd81d0c5929829c55d64eb5efc7f8d259cc5c6e29f7088"
+      "sha256": "1fb37646681cd94b8fdc607cac9808f89dbbdfbd350f10f90ffd3e46e69e58ea"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "278fdd12d9a9e8772f4080d25e832e6a088ad4fb4d9326d70027bbf807ed8c09"
+      "sha256": "02d6b03308368d7e47ca7b4fc0d521ad9ea30f77ebec051fa9542160b0a0542e"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "b620a4afccd80ea3671b7420b4405acabbf2bf05bcfcfb2978f53997e50c08d9"
+      "sha256": "fed82572f90da0edb6cf9009189873a2fd1e06fe3207b500d0f527784e9cf747"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -180,11 +180,11 @@
     { "path": "tests/user-raycast-startup-feedback-bounds.test.ts", "sha256": "a052586fe4164881b79224330b43c741b339ca63c937c829bb346e9e66a27f59" },
     { "path": "src/user-raycast-toast.ts", "sha256": "5becd148f3b33d57e7ef8e1a063a946852b8be75a4a20b928243af6e88e74595" },
     { "path": "src/user-raycast-toast-contract.ts", "sha256": "b2300b74d6f0366c609ff1be4d8d45a4d6411ea15d963bc3bab7d2506d1737ee" },
-    { "path": "src/user-raycast-toast-renderer.ts", "sha256": "b21733a1c32d0d4156bef7fa227ef7ea9893cee4fb6b484f36107ccbeea1151b" },
+    { "path": "src/user-raycast-toast-renderer.ts", "sha256": "3226247fc74d0f52324ba8c0ba1099612445f01a296ad863d3340fff0310df99" },
     { "path": "tests/user-raycast-toast-api.test.ts", "sha256": "6aab602b7803f6e33e996953008bfc3641c20baab20bec9837822112e3772f59" },
     { "path": "tests/user-raycast-toast-contract.test.ts", "sha256": "50f5156d6b3461f04155c450ff6c8b69d33f162d8e4a09b820030677a7d4faef" },
     { "path": "tests/user-raycast-toast-runtime.test.ts", "sha256": "46f2400a9a19e586c1f99dfd68feee79d68e672d590a37163c29bcbff46f1bc1" },
-    { "path": "tests/user-raycast-toast-renderer.test.ts", "sha256": "85cd6d0eec3bf434ceaae9aedf86c5527d9ab073c9d30f3c4e754b182f5fe09f" },
+    { "path": "tests/user-raycast-toast-renderer.test.ts", "sha256": "a48daffaa039da43dc3b56532bbfce6d7ebd78c3c8253be8f38ae84e62d19570" },
     { "path": "tests/user-raycast-toast-limits.test.ts", "sha256": "3c6ee663b86e4034f5f4cf4735f26cb885f8911cee0537c813c10a7c60b5903a" },
     { "path": "tests/user-raycast-action-aliases.test.ts", "sha256": "c45d309ca70dd5c4bb58e9667246710890cf11e3178403f7b679282bb3475aee" },
     {
@@ -210,6 +210,18 @@
     {
       "path": "tests/user-raycast-toast-concurrent-native.test.ts",
       "sha256": "0f45d0c48f1ddc75cb0f007868821ab03d7ad981417bd63abdf57c86fbe45a21"
+    },
+    {
+      "path": "tests/user-raycast-toast-independent.test.ts",
+      "sha256": "21b5657cf68cd67e01f39b98cbf56f57f279a3d0b82470e450b3c807dcbea264"
+    },
+    {
+      "path": "tests/user-raycast-toast-late-native.test.ts",
+      "sha256": "f1a41cb9c4783ff1b44e731bfb0c75bd7257d2bc8f897fcae1e0a46601362e4d"
+    },
+    {
+      "path": "tests/user-raycast-toast-independent-limits.test.ts",
+      "sha256": "c7d432bb00f53fae0967af2a492fda964df273313c3da4140782716746b9f281"
     }
   ],
   "verification": {
@@ -580,7 +592,7 @@
       "evidence": ".beads/reports/2026-10-17-raycast-api-fixture.md",
       "scope": "Explicit current import census and 17 legacy aliases plus related pure SDK checks; not full API or release coverage",
       "historicalCheckpoint": true,
-      "currentIntegration": "toastRunning"
+      "currentIntegration": "toastIndependent"
     },
     "currentFilePicker": {
       "focusedPassed": 44,
@@ -1077,7 +1089,7 @@
       "evidence": ".beads/reports/2026-10-18-raycast-startup-feedback.md",
       "scope": "Bounded truthful startup Toast/HUD transport, inert kind and menu/background silence, including suppression without idle renewal. Source/real offline first-party child/fake-native/pure and retained selected binding checks; no returned mutable Toast handle/update/hide/actions, full visible Toast/HUD/options/completion or confirmAlert. No actual AppKit/Electron/native/account/new third-party/product build/stage/installed/human acceptance.",
       "historicalCheckpoint": true,
-      "currentIntegration": "toastRunning"
+      "currentIntegration": "toastIndependent"
     },
     "toastHandles": {
       "beads": "tockteam-qwzg.8.2.12",
@@ -1140,7 +1152,7 @@
       "evidence": ".beads/reports/2026-10-18-raycast-toast-handles.md",
       "scope": "Public Toast API, first-party child/Host transport, exact typed accepted actions and DOM component progress only; legacy bundled one-way feedback retained explicitly. Real first-party offline child/fake-native/selected binding/DOM checks, not complete Toast acceptance. Completed no-view callbacks, actual presentation acknowledgement/promise completion, expiry/dismissal/Animated lifetime and guarded browser/native/installed/human acceptance remain open. HUD and confirmation dialogs remain parent work.",
       "historicalCheckpoint": true,
-      "currentIntegration": "toastRunning"
+      "currentIntegration": "toastIndependent"
     },
     "toastCompletion": {
       "beads": "tockteam-qwzg.8.2.12",
@@ -1203,7 +1215,7 @@
       "evidence": ".beads/reports/2026-10-18-raycast-toast-completion.md",
       "scope": "Source/actual first-party offline child/fake-native/selected production binding/injected-clock/DOM progress only. Does not establish actual browser/native/Desktop/installed/human acceptance, complete Toast/feedback or full handoff.",
       "historicalCheckpoint": true,
-      "currentIntegration": "toastRunning"
+      "currentIntegration": "toastIndependent"
     },
     "toastRunning": {
       "beads": "tockteam-qwzg.8.2.12",
@@ -1259,7 +1271,79 @@
       "rootBuildStageInstalledVerified": false,
       "screenshotsProduced": false,
       "evidence": ".beads/reports/2026-10-18-raycast-toast-running.md",
-      "scope": "Running no-view default plus one independently admitted Toast action source/actual-first-party-child/fake-native/injected-clock/DOM progress. Existing completed-run policy retained. Not full Toast/feedback, actual browser/native/Desktop/installed/human or handoff acceptance."
+      "scope": "Running no-view default plus one independently admitted Toast action source/actual-first-party-child/fake-native/injected-clock/DOM progress. Existing completed-run policy retained. Not full Toast/feedback, actual browser/native/Desktop/installed/human or handoff acceptance.",
+      "historicalCheckpoint": true,
+      "currentIntegration": "toastIndependent"
+    },
+    "toastIndependent": {
+      "beads": "tockteam-qwzg.8.2.12",
+      "runtimeAndViewCommit": "126872ab",
+      "nativeReplyCommit": "6100dccf",
+      "capacityCoverageCommit": "cd2a8297",
+      "nativeAdmissionCommit": "bc656482",
+      "taskAcceptanceComplete": false,
+      "parentComplete": false,
+      "viewActionCanAwaitToastReply": true,
+      "fieldCallbackCanAwaitToastReply": true,
+      "toastCallbackCanAwaitAnotherToast": true,
+      "maximumConcurrentToastCallbacks": 32,
+      "maximumCallbackPerToastId": 1,
+      "maximumPendingNativeRequests": 33,
+      "primaryActionDefaultAndFieldLanePreserved": true,
+      "originalCallbackNativeIdentityPreserved": true,
+      "ordinaryMenuQueueUnchanged": true,
+      "perToastPendingControls": true,
+      "toastReplyBypassesFieldQueue": true,
+      "toastOutcomeDoesNotReleaseOriginAction": true,
+      "hiddenAcceptedCallbacksRetainSlotsAndTimers": true,
+      "capacityRecoveryAndForeignOutcomeRefusalVerified": true,
+      "expiryWaitsForAllAcceptedCallbacks": true,
+      "everyCallbackTimerClearedOnClose": true,
+      "staleClearedTimerCannotCloseReplacement": true,
+      "callbackDeadlineFromAdmissionMs": 60000,
+      "fixedPostRunInteractionWindowMs": 30000,
+      "resourceDurationsAreTockTeamPolicyNotSdkLiterals": true,
+      "issuedNativeRequestDrainedBeforeActorOutcome": true,
+      "lateNativeReplyAfterLocalTimeoutDoesNotTerminateChild": true,
+      "nativeAdmissionClosedBeforeDrain": true,
+      "settledDescendantCannotIssueNewNativeEffect": true,
+      "originalSdkRejectionCatchSemanticsPreserved": true,
+      "publicInitialActualChildRedFailed": 3,
+      "initialComponentRedPassed": 7,
+      "initialComponentRedFailed": 3,
+      "retainedCorePassed": 49,
+      "firstNativeFocusPassed": 15,
+      "retainedNativeMenuRunPassed": 41,
+      "rendererAndRetirementPassed": 20,
+      "capacityAndExpiryPassed": 2,
+      "finalAdmissionNativeNavigationFocusPassed": 24,
+      "typecheckExit": 0,
+      "independentInitialExecutedPassed": 35,
+      "independentAdmissionExecutedPassed": 32,
+      "independentAdmissionReportedGroupsStopped": 39,
+      "independentFinalNewFindings": 0,
+      "independentReviewer": "/root/menu_deadline_review",
+      "confirmedDevelopmentFindingsFixed": 4,
+      "preliminaryDelegatedLimitsFailuresWereFixtureConstruction": true,
+      "allUserAndSelectedBundledContractsPassed": 1554,
+      "allUserAndSelectedBundledContractsFailed": 0,
+      "allUserAndSelectedBundledContractsSkipped": 27,
+      "allUserAndSelectedBundledContractsTotal": 1581,
+      "countsAreAdditive": false,
+      "cleanupAuditLogs": 101,
+      "recordedChildGroupsStopped": 6442,
+      "currentRecordedTestWrappersStopped": 2,
+      "recordedBroaderRootGroupsStopped": 5,
+      "cleanupEvidence": "/tmp/tockteam-raycast-toast-independent-cleanup.json",
+      "presentationAcknowledgementsAndPromiseCompletionComplete": false,
+      "userExpiryDismissalAndAnimatedLifetimeComplete": false,
+      "guardedBrowserRenderedUiVerified": false,
+      "actualNativeInteractionVerified": false,
+      "electronOrSignedPackageLoadingVerified": false,
+      "rootBuildStageInstalledVerified": false,
+      "screenshotsProduced": false,
+      "evidence": ".beads/reports/2026-10-18-raycast-toast-independent.md",
+      "scope": "Bounded independent Toast replies through source/actual first-party offline children/fake-native/injected-clock/DOM checks only. Not full Toast/feedback, guarded browser/native/Desktop/installed/human or handoff acceptance."
     }
   },
   "requirements": [
@@ -1631,13 +1715,13 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-toast-{api,contract,runtime,renderer,limits,completion,deadline,running,concurrent-native,retirement-renderer}.test.ts; retained startup/menu/owner/native/runtime/preload/IPC and preview checks",
+        "source": "tests/user-raycast-toast-{api,contract,runtime,renderer,limits,completion,deadline,running,concurrent-native,independent,independent-limits,late-native,retirement-renderer}.test.ts; retained startup/menu/owner/native/navigation/runtime/preload/IPC and preview checks",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-toast-running.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-toast-independent.md"
       },
       "beads": "tockteam-qwzg.8.2",
-      "limitations": "Toast task remains open: actual presentation acknowledgement/promise completion, user expiry/dismissal/Animated lifetime, general Toast interactivity during other running view actions and full guarded browser/native/installed/human acceptance. Running and completed user-initiated no-view callbacks have finite source/actual-first-party-child/fake-native/DOM evidence with explicit TockTeam resource deadlines and separate exact native ownership. Centered HUD/options/owned completion and confirmAlert/cancel/session preservation remain incomplete. No full feedback or release acceptance.",
+      "limitations": "Toast task remains open for actual presentation acknowledgement/promise completion, user dismissal/visual expiry/Animated lifetime and full guarded browser/native/installed/human acceptance. Bounded independent replies can unblock view actions, fields and other Toasts in source/actual-first-party-child/fake-native/DOM checks. Already-issued native requests drain with closed new-effect admission; no additional native allowance. Centered HUD/options/owned completion and session-preserving confirmAlert remain incomplete. No full feedback or release acceptance.",
       "startupFeedbackBeads": "tockteam-qwzg.8.2.11",
       "completedMembers": [
         "Bounded primitive startup feedback waits for actual ready ownership and retains order without Host guard relaxation",
@@ -1645,7 +1729,8 @@
         "Public Toast class/overloads/exact styles/legacy alias, owner-bound mutable handles and bounded inert child/Host show/update/hide actions with ordered callback acknowledgement",
         "Launcher literal title/message/status/action component with focus retention, shared shortcut policy and stale/hidden control revocation; source/DOM evidence only",
         "Completed user-initiated no-view commands retain actionable Toast callbacks within fixed post-run/action resource deadlines, preserve one original result, reject child-forged retention/retirement, and retire on hide/removal/expiry/close; source/actual first-party child/injected-clock/DOM evidence only",
-        "A no-view default can await one independently admitted Toast callback; both completion/acknowledgement orders preserve exact native permission, pending callback/deadline and original run result, stale continuations cannot borrow authority, and run outcome keeps callback controls blocked; source/actual first-party child/fake-native/injected-clock/DOM evidence only"
+        "A no-view default can await one independently admitted Toast callback; both completion/acknowledgement orders preserve exact native permission, pending callback/deadline and original run result, stale continuations cannot borrow authority, and run outcome keeps callback controls blocked; source/actual first-party child/fake-native/injected-clock/DOM evidence only",
+        "Bounded independent Toast replies unblock view actions, fields and other Toast callbacks with per-Toast UI pending state, exact native ownership, fixed per-callback deadlines, all-callback expiry retirement, issued-native reply drain and closed effect admission before completion; source/actual-first-party-child/fake-native/injected-clock/DOM evidence only"
       ],
       "toastHandlesBeads": "tockteam-qwzg.8.2.12"
     },
@@ -2046,7 +2131,7 @@
     "dispatchAndLifecycle": "Activated generic menu timer/floors/backoff/teardown now have finite source evidence in menuRefresh. Continue independent deep-link owner/slug/JSON/fallback/type/unknown-command behavior, no-view opt-in/settings/status and full SDK menu lifecycle without Raycast scheme takeover.",
     "runtime": "Audit concrete real-Node streaming/children/WebSocket/WASM/helper lifetimes, not import counts; do not deliberately regress working real Node to Tinycast exclusions",
     "custody": "Audit all per-extension/command preferences, support/assets, metadata, scheduler/menu records and uninstall cleanup; preserve existing compatibility IDs/data and user disablement",
-    "feedback": "Running and completed no-view callbacks have bounded source/first-party-child/fake-native/DOM evidence in toastRunning. Finish actual presentation acknowledgement/promise completion while preserving startup top-level await and failed-import ordering, user expiry/dismissal/Animated lifetime and Toast interactions during other running view actions; then centered HUD/options/owned completion and session-preserving confirmAlert, with guarded rendered/native/installed/human proof and no native-action widening."
+    "feedback": "Independent Toast callbacks have bounded source/first-party-child/fake-native/DOM evidence in toastIndependent. Finish actual presentation acknowledgement/promise completion while preserving startup top-level await and failed-import ordering, user dismissal/visual expiry/Animated lifetime, then centered HUD/options/owned completion and session-preserving confirmAlert, with guarded rendered/native/installed/human proof and no native-action widening."
   },
   "interpretation": "Current finite inventory and proving-scope map, not a completion claim. Missing or partial rows remain work under Beads; historical reports and closed leaves do not satisfy broader final gates. Rendered artifacts prove their captured source pins only: newer backend runtime checks do not silently refresh earlier full visual/composition evidence. The October3 ledger remains unchanged."
 }
