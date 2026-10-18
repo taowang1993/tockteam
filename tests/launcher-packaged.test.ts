@@ -17,14 +17,15 @@ const root = join(import.meta.dirname, '..')
 const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
   homepage?: string
   dependencies?: Record<string, string>
-  build?: { asar?: boolean; asarUnpack?: unknown; files?: unknown; extraResources?: unknown }
+  files?: readonly string[]
+  build?: { asar?: boolean; asarUnpack?: unknown; files?: readonly string[]; extraResources?: unknown }
 }
 const mainSource = readFileSync(join(root, 'src/main.ts'), 'utf8')
 const splashSource = readFileSync(join(root, 'src/splash.html'), 'utf8')
 const contract = JSON.parse(readFileSync(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8')) as {
   identity: { appId: string; displayName: string; executableName: string; packageName: string; productName: string }
   foundation: { launcherAssets: readonly { key: string; path: string; sha256: string }[]; launcherNotices: readonly unknown[] }
-  resources: { asar: boolean; builderFiles: readonly string[]; builderExtraResources: readonly unknown[] }
+  resources: { asar: boolean; npmFiles: readonly string[]; builderFiles: readonly string[]; builderExtraResources: readonly unknown[] }
 }
 
 const packagedSmoke = readFileSync(join(root, 'scripts/launcher-packaged-smoke.mjs'), 'utf8')
@@ -51,6 +52,7 @@ test('package contract admits the complete launcher resource inventory', () => {
     'dist/user-raycast/**',
   ])
   assert.equal(contract.resources.asar, true)
+  assert.deepEqual(packageJson.files, contract.resources.npmFiles)
   assert.deepEqual(packageJson.build?.files, contract.resources.builderFiles)
   assert.deepEqual(packageJson.build?.extraResources, contract.resources.builderExtraResources)
   assert.ok(contract.resources.builderFiles.includes('dist/main.js'))
@@ -59,6 +61,11 @@ test('package contract admits the complete launcher resource inventory', () => {
   assert.ok(contract.resources.builderFiles.includes('dist/launcher.js'))
   assert.ok(contract.resources.builderFiles.includes('dist/launcher.css'))
   assert.ok(contract.resources.builderFiles.includes('dist/launcher-preload.cjs'))
+  for (const resource of ['dist/user-raycast-alert-preload.cjs', 'dist/user-raycast-alert-preload.cjs.map']) {
+    assert.ok(packageJson.files?.includes(resource), `npm package omits ${resource}`)
+    assert.ok(packageJson.build?.files?.includes(resource), `Desktop builder omits ${resource}`)
+    assert.ok(contract.resources.builderFiles.includes(resource), `release contract omits ${resource}`)
+  }
   assert.ok(contract.resources.builderFiles.includes('dist/launcher-assets/**'))
   assert.ok(contract.resources.builderFiles.includes('THIRD_PARTY_NOTICES.md'))
   assert.equal(contract.foundation.launcherAssets.length, 65)
