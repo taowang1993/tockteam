@@ -44,13 +44,15 @@ let activeField = false
 type ActionContext = Readonly<{ eventId: string; revision: number }>
 const actionContext = new AsyncLocalStorage<ActionContext>()
 let activeAction: ActionContext | undefined
+// A no-view default can await one Toast action without lending it the run's native slot.
+let activeRun: ActionContext | undefined
 type ActionWork = { context: ActionContext; invoke: () => unknown }
 const menuQueue: ActionWork[] = []
 const menuProjections = new Map<number, Map<string, (value?: string | null) => unknown>>()
 let acknowledgedMenuRevision = -1
 let activeFieldContext: ActionContext | undefined
 let nativeSequence = 0
-const nativePending = new Map<string, { resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
+const nativePending = new Map<string, { context: ActionContext; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
 console.log = (...values: unknown[]) => console.error(...values)
 const send = (value: object): void => { process.stdout.write(`${JSON.stringify(value)}\n`) }
 type Feedback = Readonly<{ title: string; message: string; style: 'failure' | 'success' | 'animated'; feedbackKind: 'toast' | 'hud' }> & Partial<UserRaycastToastProjection>
@@ -239,11 +241,12 @@ api.configureCompatibility({
     if (request.kind !== 'copy' && request.kind !== 'openWeb' && request.kind !== 'showInFinder' && request.kind !== 'openFile' && request.kind !== 'trash' && request.kind !== 'openApplication') { reject(new Error(`Raycast native effect ${request.kind} is unsupported for user extensions`)); return }
     const copy = request.kind === 'copy', finder = request.kind === 'showInFinder', trash = request.kind === 'trash', app = request.kind === 'openApplication', filesystem = finder || request.kind === 'openFile', label = copy ? 'Copy' : finder ? 'Finder' : trash ? 'Trash' : app ? 'Application opening' : filesystem ? 'File opening' : 'Browser'
     const bounded = copy ? typeof request.text === 'string' && Buffer.byteLength(request.text) <= 131072 : trash ? isUserRaycastTrashPaths(request.paths) : app ? isUserRaycastApplicationOpenTarget(request.target) && isUserRaycastApplication(request.application) : filesystem ? isUserRaycastFilePath(request.path) : isUserRaycastWebUrl(request.url)
-    if (!activeAction || actionContext.getStore() !== activeAction || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
+    const currentAction = actionContext.getStore()
+    if (!currentAction || currentAction !== activeAction && currentAction !== activeRun || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
     const requestId = `native-${++nativeSequence}`
     const timer = setTimeout(() => { nativePending.delete(requestId); reject(new Error(`${label} timed out`)) }, 10000)
-    nativePending.set(requestId, { resolve, reject, timer })
-    send({ type: 'native', extensionId, sessionId, revision: activeAction.revision, eventId: activeAction.eventId, requestId, kind: request.kind, ...(copy ? { text: request.text } : trash ? { paths: request.paths } : app ? { target: request.target, application: request.application } : filesystem ? { path: request.path } : { url: request.url }) })
+    nativePending.set(requestId, { context: currentAction, resolve, reject, timer })
+    send({ type: 'native', extensionId, sessionId, revision: currentAction.revision, eventId: currentAction.eventId, requestId, kind: request.kind, ...(copy ? { text: request.text } : trash ? { paths: request.paths } : app ? { target: request.target, application: request.application } : filesystem ? { path: request.path } : { url: request.url }) })
   }),
   selection: async () => { throw new Error('Selected text is unsupported for user extensions') },
   toast: (toast: Omit<Feedback, 'feedbackKind'>) => sendFeedback({ ...toast, feedbackKind: 'toast' }),
@@ -341,7 +344,7 @@ process.stdin.on('data', (chunk: string) => {
     }
     if (event.type === 'native-result') {
       const waiting = typeof event.requestId === 'string' ? nativePending.get(event.requestId) : undefined
-      if (!waiting || event.revision !== activeAction?.revision || event.eventId !== activeAction?.eventId || typeof event.succeeded !== 'boolean') throw new Error('Stale native outcome')
+      if (!waiting || waiting.context !== activeAction && waiting.context !== activeRun || event.revision !== waiting.context.revision || event.eventId !== waiting.context.eventId || typeof event.succeeded !== 'boolean') throw new Error('Stale native outcome')
       clearTimeout(waiting.timer); nativePending.delete(event.requestId!)
       if (event.succeeded) waiting.resolve(); else waiting.reject(new Error(event.message ?? 'Copy failed'))
       continue
@@ -431,7 +434,7 @@ if (mode === 'view' || mode === 'menu-bar') {
   if (mode === 'view') api.registerNavigationRenderer(mount, runNavigationReturn)
   mount()
 } else {
-  const currentAction = activeAction = { eventId: 'run', revision: 0 }
+  const currentAction = activeRun = { eventId: 'run', revision: 0 }
   emit()
-  Promise.resolve().then(() => actionContext.run(currentAction, () => Command(launchProps))).then(() => send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: true, message: '' }), error => send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: false, message: String(error).slice(0, 512) })).finally(() => { activeAction = undefined })
+  Promise.resolve().then(() => actionContext.run(currentAction, () => Command(launchProps))).then(() => send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: true, message: '' }), error => send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: false, message: String(error).slice(0, 512) })).finally(() => { activeRun = undefined })
 }
