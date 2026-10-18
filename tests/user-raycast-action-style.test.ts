@@ -9,7 +9,8 @@ const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-
 const flush = () => new Promise(resolve => setImmediate(() => setImmediate(resolve)))
 type Node = { type: string; props: Record<string, unknown>; children: Node[] }
 const action = (style: unknown = 'destructive'): Node => ({ type: 'raycast-action', props: { title: 'Caution Action', style, actionEventId: 'caution', shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'k' }) }, children: [] })
-const detail = (style?: unknown): Node => ({ type: 'raycast-detail', props: { markdown: 'Action Styles' }, children: [action(style)] })
+const detail = (style?: unknown): Node => ({ type: 'raycast-detail', props: { markdown: 'Action Styles' }, children: [{ type: 'raycast-action-panel', props: {}, children: [action(style)] }] })
+const detailAction = (node: Node): Node => node.children[0]!.children[0]!
 async function fixture(t: TestContext, content: Node, run?: (event: unknown) => Promise<void>) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   let listener: ((message: UserRaycastMessage) => void) | undefined
@@ -43,7 +44,7 @@ for (const type of ['raycast-form', 'raycast-list', 'raycast-grid']) test(`${typ
 
 test('a selected List detail preserves caution presentation and literal labels', async t => {
   const content: Node = { type: 'raycast-list', props: { isShowingDetail: true, selectedItemId: 'item' }, children: [{ type: 'raycast-list-item', props: { id: 'item', title: 'Item' }, children: [detail()] }] }
-  const actionNode = content.children[0]!.children[0]!.children[0]!
+  const actionNode = detailAction(content.children[0]!.children[0]!)
   actionNode.props.title = '<img src=x> Caution'
   const f = await fixture(t, content)
   assert.equal(f.control().getAttribute('aria-label'), '<img src=x> Caution')
@@ -56,7 +57,7 @@ test('regular, omitted and malformed styles cannot inject styling or leave a sta
   const f = await fixture(t, detail()), previous = f.control()
   const styles: unknown[] = ['regular', undefined, null, 1, false, 'Destructive', '<style>body{display:none}</style>', 'red; background:url(file:///private)', 'var(--custom)', 'destructive '.repeat(1024)]
   for (const [index, style] of styles.entries()) {
-    const node = detail(); if (style === undefined) delete node.children[0]!.props.style; else node.children[0]!.props.style = style
+    const node = detail(); if (style === undefined) delete detailAction(node).props.style; else detailAction(node).props.style = style
     f.message(index + 1, node)
     assert.equal(f.control().style.color, '')
     assert.equal(f.control().getAttribute('aria-description'), null)

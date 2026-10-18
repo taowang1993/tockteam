@@ -77,7 +77,7 @@ test('a Toast shortcut does not replace native text editing gestures', async t =
 
 test('a Toast callback runs independently of a pending view action and cannot release that action', async t => {
   const f = await fixture(t)
-  const viewAction = { type: 'patch', ...identity, revision: 1, root: { type: 'root', props: {}, children: [{ type: 'raycast-detail', props: { markdown: 'Current View' }, children: [{ type: 'raycast-action', props: { title: 'Save View', actionEventId: 'view-action', shortcut: '{"key":"k","modifiers":["cmd"]}' }, children: [] }] }] } } as unknown as UserRaycastMessage
+  const viewAction = { type: 'patch', ...identity, revision: 1, root: { type: 'root', props: {}, children: [{ type: 'raycast-detail', props: { markdown: 'Current View' }, children: [{ type: 'raycast-action-panel', props: {}, children: [{ type: 'raycast-action', props: { title: 'Save View', actionEventId: 'view-action', shortcut: '{"key":"k","modifiers":["cmd"]}' }, children: [] }] }] }] } } as unknown as UserRaycastMessage
   f.emit(viewAction)
   const origin = f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="view-action"]')!
   origin.click(); await flush()
