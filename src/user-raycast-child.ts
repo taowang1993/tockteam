@@ -47,6 +47,7 @@ let activeAction: ActionContext | undefined
 // Toast replies may unblock existing work without borrowing its accepted native-effect context.
 let activeRun: ActionContext | undefined
 const activeToasts = new Map<ActionContext, string>()
+const nativeAdmissionClosed = new Set<ActionContext>()
 const isCurrentAction = (context: ActionContext | undefined): context is ActionContext => !!context && (context === activeAction || context === activeRun || activeToasts.has(context))
 type ActionWork = { context: ActionContext; invoke: () => unknown; toastId?: string }
 const menuQueue: ActionWork[] = []
@@ -56,6 +57,8 @@ let activeFieldContext: ActionContext | undefined
 let nativeSequence = 0
 const nativePending = new Map<string, { context: ActionContext; completion: Promise<void>; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
 const settleNativeRequests = async (context: ActionContext): Promise<void> => {
+  // Settled callback work may finish existing requests, but descendants cannot issue new ones.
+  nativeAdmissionClosed.add(context)
   for (;;) {
     const pending = [...nativePending.values()].filter(request => request.context === context)
     if (!pending.length) return
@@ -251,7 +254,7 @@ api.configureCompatibility({
     const copy = request.kind === 'copy', finder = request.kind === 'showInFinder', trash = request.kind === 'trash', app = request.kind === 'openApplication', filesystem = finder || request.kind === 'openFile', label = copy ? 'Copy' : finder ? 'Finder' : trash ? 'Trash' : app ? 'Application opening' : filesystem ? 'File opening' : 'Browser'
     const bounded = copy ? typeof request.text === 'string' && Buffer.byteLength(request.text) <= 131072 : trash ? isUserRaycastTrashPaths(request.paths) : app ? isUserRaycastApplicationOpenTarget(request.target) && isUserRaycastApplication(request.application) : filesystem ? isUserRaycastFilePath(request.path) : isUserRaycastWebUrl(request.url)
     const currentAction = actionContext.getStore()
-    if (!isCurrentAction(currentAction) || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
+    if (!isCurrentAction(currentAction) || nativeAdmissionClosed.has(currentAction) || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
     if (nativePending.size >= USER_RAYCAST_TOAST_LIMIT + 1 || nativeSequence >= Number.MAX_SAFE_INTEGER) { reject(new Error('Native requests are busy')); return }
     const requestId = `native-${++nativeSequence}`
     const completion = Promise.withResolvers<void>()
@@ -326,6 +329,7 @@ const runAction = (work: ActionWork): void => {
     renderer.flushSyncWork(); await Promise.resolve()
     send({ type: 'outcome', extensionId, sessionId, ...currentAction, succeeded: false, message: String(error).slice(0, 512) })
   }).finally(() => {
+    nativeAdmissionClosed.delete(currentAction)
     if (work.toastId) activeToasts.delete(currentAction)
     else {
       activeAction = undefined
@@ -468,5 +472,5 @@ if (mode === 'view' || mode === 'menu-bar') {
   }, async error => {
     await settleNativeRequests(currentAction)
     send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: false, message: String(error).slice(0, 512) })
-  }).finally(() => { activeRun = undefined })
+  }).finally(() => { nativeAdmissionClosed.delete(currentAction); activeRun = undefined })
 }

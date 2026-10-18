@@ -4,6 +4,21 @@ import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 
+test('a descendant microtask cannot issue a new native request after its callback work has settled', { timeout: 15000 }, async t => {
+  const copies: string[] = []
+  const f = await commandOwnerFixture(t,
+    `exports.default=function Root(){React.useEffect(()=>{void api.showToast({title:'Ready',primaryAction:{title:'Copy',onAction:()=>{queueMicrotask(()=>queueMicrotask(()=>queueMicrotask(()=>{void api.Clipboard.copy('Late').then(()=>api.updateCommandMetadata({subtitle:'Unexpected Copy'}),error=>api.updateCommandMetadata({subtitle:error.message.includes('requires a current approved action')?'Late Native Rejected':error.message}))})))}}})},[]);return React.createElement(api.List,null)}`,
+    'view', {}, 'toast-settled-native-admission', { native: { copyText: async (_owner, text) => { copies.push(text) } } })
+  await f.open()
+  const toast = await f.waitRuntime(message => message.type === 'toast')
+  f.owner.send({ webContentsId: 61 }, { sessionId: toast.sessionId, revision: toast.revision, kind: 'toastAction', eventId: toast.primaryAction!.eventId, toastId: toast.toastId!, toastRevision: toast.toastRevision! })
+  assert.equal((await f.waitRuntime(message => message.type === 'outcome' && message.eventId === toast.primaryAction!.eventId)).succeeded, true)
+  assert.equal((await f.wait(message => message.type === 'metadata' && message.subtitle === 'Late Native Rejected')).subtitle, 'Late Native Rejected')
+  assert.deepEqual(copies, [])
+  assert.equal(f.runtimeMessages.some(message => message.type === 'error'), false)
+  assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+})
+
 test('a Toast callback retains its already-issued native reply even when the callback returns without awaiting it', { timeout: 15000 }, async t => {
   let releaseNative!: () => void, nativeStarted!: () => void, turnFinished!: () => void
   const nativeGate = new Promise<void>(resolve => { releaseNative = resolve }), nativeReady = new Promise<void>(resolve => { nativeStarted = resolve })
