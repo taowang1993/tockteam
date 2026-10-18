@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After source-verified independent installation custody, authenticated command inventory and consent-gated Host-known dispatch, plus earlier eight-palette selected Main/preload/IPC/guard/renderer same-extension proof; production catalog/selection/resolver/permission UI, generic menu/refresh, remaining SDK/native behavior, root/full Desktop/installed/human gates and inherited async-proof auditing remain open; not a complete requirement audit",
+  "checkpoint": "After source-wired production catalog/installed selection/exact resolver/fresh consent, independent review fixes and current first-party source checks; new rendered selection/consent proof is blocked by unavailable secondary display. Historical same-extension eight-palette proofs remain limited to their recorded sources. Generic menu/refresh, root-search/deep links, remaining SDK/native behavior, root/full Desktop/installed/human gates and inherited async-proof auditing remain open; not a complete requirement audit",
   "goal": {
     "active": false,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "3398d3ad51939300957343dad4e4ac1dc96613d41a702852f004e83cbfa26407"
+      "sha256": "e2bc9ef658f67113679086540cccec4a6913100209853f07aba18988fc55b4fb"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -63,11 +63,11 @@
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "e676b31269ec22ae8dc3db3a539590e211632a97fffc5896104c1e701a3e9be7"
+      "sha256": "58b7c8c7e2dd3d3ebf090336464557e835dc956bdb495e4a4aa5ec79908bf8f2"
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "6a425aaa2e99eadc9a7fa9c2c0f596e7ac0d5129c3e0971fd5c1854853e25416"
+      "sha256": "0c590e2c62eea38458c9e8e54bf773678d4c464b654847ea9810e50fb719e2ba"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "3a2e5eceb523d92fb191d88d11fab1379b1daf3bab8858b6472560a367315779"
+      "sha256": "73fdc059f21e8f4ccd69a70907217859e0236de36d00422549949ea4afe620e0"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -115,7 +115,7 @@
     },
     {
       "path": "scripts/user-raycast-command-owner-proof.mjs",
-      "sha256": "ed7fea789af6c74307efa1058a35eb6f34c85336cb5fd1e529c138a72cd14237"
+      "sha256": "73dbf738b7ed15d2d6b0a3f9e2b3eb2e8ccac820b76af2285b2566629b9e5cb1"
     },
     { "path": "scripts/user-raycast-proof-waits.mjs", "sha256": "35bc55f2aeb7f585a87c5389dc020e48d9783a323914552196c2123c0cde590c" },
     { "path": "scripts/user-raycast-proof-waits.d.mts", "sha256": "5db19be95105e830d8257b09b7c64fecc86076826b48ece9882a4740086eba6a" },
@@ -128,13 +128,68 @@
     { "path": "scripts/launcher-extension-settings-proof.mts", "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc" },
     { "path": "tests/user-raycast-installed-inventory.test.ts", "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73" },
     { "path": "tests/user-raycast-cross-command.test.ts", "sha256": "13a8bc1db8f001027870d86da0414e1a6970ff7c7d7079ac5e94c02710f92438" },
-    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "c01d5517b716c369252768318aa959861d90c6a45ca98606bf42d8459635cc94" },
-    { "path": "src/user-raycast-catalog.ts", "sha256": "45c9b70d7a9b2af32d0e39ee84c140a79c7fd89c948100a44e44877718d908a9" },
-    { "path": "tests/user-raycast-catalog.test.ts", "sha256": "df9d76de24068a1515bf1b8c724d69333314c41d915d0e1c9e6fcde4f0607287" }
+    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "f0218c2fffb4455992a7eebb19c2a6b013282516db558450c72ec3733c01ea31" },
+    { "path": "src/user-raycast-catalog.ts", "sha256": "37add8c5756bd6845577fa080c32d29932f523599d90ec8418b58f792765128d" },
+    { "path": "tests/user-raycast-catalog.test.ts", "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4" },
+    { "path": "src/launcher-preload-bridge.ts", "sha256": "437940969b720c261245180cdd716fdffc3439ad54d78a9659000bf06c20ac26" },
+    { "path": "src/user-raycast-install-selection.ts", "sha256": "49af7b079513ee3cf5086bf8dc93a2cfbe6ee026a558be2c7915ddcbd94661e6" },
+    { "path": "src/launcher-user-raycast-installations.ts", "sha256": "75bc47c1a1f5cce33ba1a54e7d5add40cd592b067da73abe1dd6da9f9c142ac4" },
+    { "path": "src/user-raycast-ipc.ts", "sha256": "cbfa657e0145409f57294e5d72499b903afcade89050fa4f18b9afd23140799e" },
+    { "path": "scripts/user-raycast-argument-proof.mjs", "sha256": "810cc4711aa33b62f451874416cf73e6349b31f0088bac34dca59b7c86870124" },
+    { "path": "scripts/user-raycast-installation-proof.mjs", "sha256": "ee1eaab7286fc705f7376493c5ace93905243e7d36bacf9fa889c594825c68e0" },
+    { "path": "tests/user-raycast-installation-main.test.ts", "sha256": "e42ca9a23a6ca3bb3aacd423775f3dc443000a71107eb0d57247469488e21658" },
+    { "path": "tests/user-raycast-installation-renderer.test.ts", "sha256": "a4798474b34838e2a0ab00cdf238080f5e9d5c615816d69de81e5c8d8e3ce95f" },
+    { "path": "tests/user-raycast-installation-proof.test.ts", "sha256": "17aa9289f86aeb52f117a75724710b6448774e476acc32b3b0056a7d74dfd4bc" },
+    { "path": "tests/user-raycast-installation-ipc.test.ts", "sha256": "fbcd114ef4cf2a6768eb06e1dd0e6ccd110a2b1d4a6c49cddfa32de2aa13e697" },
+    { "path": "tests/user-raycast-argument-main.test.ts", "sha256": "8b74396fa3b295810cab3d003223f44062ba47eb6c9060e78cc39d8f8e5027b2" },
+    { "path": "tests/user-raycast-command-metadata-main.test.ts", "sha256": "fdfbd7d7258e9620dedf6683d499fa0a0629dd089a63b44df3c0751077d7b1f2" }
   ],
   "verification": {
+    "installedExtensionSelectionDesktop": {
+      "beads": "tockteam-qwzg.8.13.8",
+      "sourceCommit": "ae7a3386b1b0b473e904614655815e2077f55246",
+      "sourceWiringComplete": true,
+      "taskAcceptanceComplete": false,
+      "parentComplete": false,
+      "productionCatalogSelectionAndConsentWired": true,
+      "nativeConsentDefaultCancel": true,
+      "realNativeConsentDismissalVerified": false,
+      "legacyDataMoved": false,
+      "selectionEnablesOrExecutes": false,
+      "focusedPassed": 71,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "launcherBoundaryPassed": 15,
+      "allUserRaycastPassed": 1298,
+      "allUserRaycastFailed": 0,
+      "allUserRaycastSkipped": 26,
+      "allUserRaycastTotal": 1324,
+      "countsAreAdditive": false,
+      "typecheckExit": 0,
+      "confirmedFindings": 5,
+      "fixedFindings": 4,
+      "partiallyMitigatedPerformanceNotes": 1,
+      "performanceFollowUpBeads": "tockteam-qwzg.8.13.8.1",
+      "independentInitialFindings": 3,
+      "independentFinalNewFindings": 0,
+      "reviewModel": "openai-codex/gpt-6-astra:high",
+      "reviewRuns": ["4acd8ed3-15a0-4dfd-be9f-69de0d24db9c", "033a43d6-2c88-4619-8354-c3e71e6033d0"],
+      "reviewedCurrentAndSavedPinsMatched": 17,
+      "unrelatedPendingPinsPreserved": 291,
+      "currentSourcePrivateProofPrepared": true,
+      "guardedLaunchRefused": "No eligible extended display. Refusing to open on the main or mirrored display.",
+      "ownedGuiLaunched": false,
+      "screenshotsPublished": 0,
+      "renderedEightPaletteChecksVerified": false,
+      "rootBuildStageInstalledVerified": false,
+      "largeRosterResponsivenessVerified": false,
+      "scope": "Production catalog/preparation/approval, inert opaque ID+digest selection and scoped management/launch, exact resolver, fresh default-cancel parented consent provider, existing owner drains and failure reconciliation. First-party public-interface/selected-Main/IPC/JSDOM and controlled real-child source checks only. No new rendered/native-sheet/full Desktop/root/build/stage/installed/third-party/account/human acceptance or OS sandbox claim",
+      "evidence": ".beads/reports/2026-10-18-raycast-installation-desktop.md"
+    },
     "independentInstallationCatalog": {
       "beads": "tockteam-qwzg.8.13.7",
+      "historicalCheckpoint": true,
+      "currentIntegration": "installedExtensionSelectionDesktop",
       "sourceCommit": "e7131032",
       "coldStateCoverageCommit": "3ee16b32",
       "finitePersistenceApiComplete": true,
@@ -168,6 +223,8 @@
     },
     "knownCrossExtensionLaunches": {
       "beads": "tockteam-qwzg.8.13.6",
+      "historicalCheckpoint": true,
+      "currentIntegration": "installedExtensionSelectionDesktop",
       "sourceCommit": "05d8bf4f",
       "finiteOwnerApiComplete": true,
       "parentComplete": false,
@@ -920,7 +977,7 @@
         "Approved installed-command management exposes bounded text/password/dropdown entry; required/choice/Unicode/empty optional, retry/busy/stale digest/disable/dispose and ephemeral-password behavior verified in current owned first-party flow across all8 palettes",
         "Resolved dropdown label bounds and active-command filter shortcut isolation fixed after three reproduced regression failures; selected source69/69 and final owned preview pass"
       ],
-      "limitations": "Management entry and same-extension SDK dispatch are verified at finite selected-Main scope. Independent-install custody/inventory and consent-gated Host-known dispatch have separate source proofs, not production selection/resolver/consent wiring. Ordinary root-search inline fields/fallback prefill, draft values and full Desktop/installed dispatch remain missing or unverified"
+      "limitations": "Management entry and same-extension SDK dispatch have finite selected-Main rendered evidence. Independent selection/resolver/consent are now production-wired and source-verified in ae7a3386, but their new rendered/native-dialog checks are blocked by unavailable secondary display. Ordinary root-search inline fields/fallback prefill, draft values and full Desktop/installed dispatch remain missing or unverified"
     },
     {
       "id": "command-launch-metadata",
@@ -945,9 +1002,10 @@
       "desktopOwnerBeads": "tockteam-qwzg.8.13.4",
       "knownTargetConsentBeads": "tockteam-qwzg.8.13.6",
       "installedCatalogBeads": "tockteam-qwzg.8.13.7",
+      "installedSelectionDesktopBeads": "tockteam-qwzg.8.13.8",
       "completedMembers": [
         "Bounded Host-only persistent installation catalog preserves legacy roots and independent exact creator/extension decisions, selected/reviewed state, private data/subtitles and update/recovery/removal; interrupted approval retries retain the genuine previous version, with no read-triggered execution or enablement",
-        "Authenticated installed command inventory and exact consent-gated Host-known target dispatch with independently approved/enabled targets, immutable permission data, source/target rechecks and cancellation; production resolver and consent UI remain absent",
+        "Authenticated installed command inventory and exact consent-gated Host-known target dispatch with independently approved/enabled targets, immutable permission data, source/target rechecks and cancellation; production catalog/selection/resolver/default-cancel consent provider now source-wired, with explicit inert selection, scoped mutations and corrected private-fault/partial-publication behavior",
         "Actual Desktop same-extension SDK dispatch authenticates targets/declared values before source retirement, captures native/read policy per runtime, retains saved primary and limits startup/live/retiring command slots to two",
         "Foreground view/user-initiated no-view handoff, actual target session/mode/subtitle, separately editable primary arguments/password clearing, explicit background start acknowledgement and real terminal completion, cancellation during retirement and whole-owner drains verified",
         "Eleven independently ready command switches remain usable; separately, unresolved real ESM startup chains retain an eight-pending-transaction bound; failures remain finite and never fake caller acknowledgement",
@@ -958,7 +1016,7 @@
         "Private command metadata survives cold reopen/update/recovery, remains separate from manifest and SDK LocalStorage/Cache bytes, and clears on explicit uninstall",
         "Current view/no-view selected Main/preload/IPC/guard/Manager/child and inert caption, draft/focus and repeated-startup behavior across all8 palettes; source-resolved fast success/failure receipt ordering"
       ],
-      "limitations": "Same-extension Desktop ownership and foreground/background dispatch are verified at selected production binding scope only. Independent-install catalog/inventory and consent-gated Host-known dispatch are source-verified but not wired to production Main/selection/permission UI. Real permission-alert cancellation/dismissal, own deep links, root-search entry/publication, generic menu/scheduler lifecycle, full Desktop/installed and third-party coverage remain open; parent .8.13 is not complete"
+      "limitations": "Same-extension Desktop ownership and foreground/background dispatch have selected production binding evidence. Independent-install catalog/selection/resolver/fresh permission are now production-wired with source-only acceptance; new rendered proof is blocked by unavailable secondary display. Real permission-alert cancellation/dismissal, larger-roster responsiveness, own deep links, root-search entry/publication, generic menu/scheduler lifecycle, full Desktop/installed and third-party coverage remain open; parent .8.13 is not complete"
     },
     {
       "id": "menu-api",
