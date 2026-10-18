@@ -37,6 +37,7 @@ import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
 import { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'
 import { createUserRaycastMacMenu } from './user-raycast-mac-menu.ts'
+import { createUserRaycastDesktopHud, type UserRaycastHudWindow } from './user-raycast-desktop-hud.ts'
 import { registerUserRaycastIpcHandlers } from './user-raycast-ipc.ts'
 import { USER_RAYCAST_IPC, isUserRaycastWebUrl, type UserRaycastStatus } from './user-raycast-contract.ts'
 import { randomBytes } from 'node:crypto'
@@ -2340,6 +2341,30 @@ function initializeLauncher(): void {
   })
   launcherOs = os
   const trustedCandidateRoot = trustedRaycastCandidateRoot(app.getAppPath(), app.isPackaged)
+  const userRaycastHud = createUserRaycastDesktopHud({
+    createWindow: options => new BrowserWindow(options) as unknown as UserRaycastHudWindow,
+    theme: () => launcherThemeProjector.get(),
+    captureOwner: (owner, menu) => {
+      if (quitting || trustedRaycastDenyEffectsProofEnabled || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId === 0 || owner.webContentsId < -1) throw Error('HUD is unavailable for this owner')
+      if (menu) {
+        // A menu's session grants presentation, never authority over an unrelated launcher screen.
+        const workArea = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea
+        return { workArea, current: () => !quitting && !trustedRaycastDenyEffectsProofEnabled, hide: () => {} }
+      }
+      const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+        && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+      if (!window) throw Error('HUD launcher owner is unavailable')
+      const contents = window.webContents, frame = contents.mainFrame, url = contents.getURL()
+      const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !window.isDestroyed() && !contents.isDestroyed()
+        && window.webContents === contents && contents.mainFrame === frame && contents.getURL() === url
+        && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+      return { workArea: screen.getDisplayMatching(window.getBounds()).workArea, current, hide: () => {
+        if (!current() || !launcherController) throw Error('HUD launcher owner changed')
+        launcherController.hide()
+        if (window.isVisible()) throw Error('HUD launcher could not be hidden')
+      } }
+    },
+  })
   const userRaycastApplications = createUserRaycastApplicationReader({
     helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper'),
     roots: () => repository.getSetting('extension[ApplicationSearch].macOsFolders',
@@ -2441,6 +2466,7 @@ function initializeLauncher(): void {
       nodePath: runtimePaths().nodeBinary,
       ...(!app.isPackaged && process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID ? { linearClientId: process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID } : {}),
       appearanceForSession: () => launcherThemeProjector.get().mode,
+      presentHud: (owner, request, current, signal, applyCloseOptions) => userRaycastHud.present(owner, request, current, signal, applyCloseOptions, command.mode === 'menu-bar'),
       applicationLookupForSession: (capturedOwner, mode) => {
         const read = userRaycastApplications.forSession(mode)
         return (owner, request, isCurrent, signal) => read(request, () => owner.webContentsId === capturedOwner.webContentsId

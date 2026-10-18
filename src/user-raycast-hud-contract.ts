@@ -2,11 +2,13 @@ export const PopToRootType = Object.freeze({ Default: 'default', Immediate: 'imm
 // TockTeam resource policies, not SDK-specified literal limits or durations.
 export const USER_RAYCAST_HUD_LIMIT = 8
 export const USER_RAYCAST_HUD_PRESENTATION_MS = 10_000
+export const USER_RAYCAST_HUD_READING_MS = 2000
 export type UserRaycastHudOptions = Readonly<{ clearRootSearch: boolean; popToRootType: typeof PopToRootType[keyof typeof PopToRootType] }>
 export type UserRaycastHudInput = Readonly<{ clearRootSearch?: boolean; popToRootType?: UserRaycastHudOptions['popToRootType'] }>
 export type UserRaycastHudRequest = Readonly<{ title: string; options: UserRaycastHudOptions }>
-export type UserRaycastHudPresentation = Readonly<{ closed: Promise<void>; close: () => void | Promise<void> }>
-export type UserRaycastHudPresenter = (owner: Readonly<{ webContentsId: number }>, request: UserRaycastHudRequest & Readonly<{ origin: Readonly<{ extensionId: string; sessionId: string; revision: number; requestId: string }> }>, isCurrent: () => boolean, signal: AbortSignal) => Promise<UserRaycastHudPresentation>
+// A native provider can hand over cleanup custody before loading; other providers return only once shown.
+export type UserRaycastHudPresentation = Readonly<{ shown?: Promise<void>; readingMs?: number; closed: Promise<void>; close: () => void | Promise<void> }>
+export type UserRaycastHudPresenter = (owner: Readonly<{ webContentsId: number }>, request: UserRaycastHudRequest & Readonly<{ origin: Readonly<{ extensionId: string; sessionId: string; revision: number; requestId: string }> }>, isCurrent: () => boolean, signal: AbortSignal, applyCloseOptions: () => Promise<void>) => Promise<UserRaycastHudPresentation>
 
 export function snapshotUserRaycastHudRequest(value: unknown): UserRaycastHudRequest | undefined {
   if (!value || typeof value !== 'object' || Array.isArray(value) || ![null, Object.prototype].includes(Object.getPrototypeOf(value))) return

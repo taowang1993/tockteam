@@ -2,6 +2,7 @@ import { isLauncherExtensionId, launcherProviderAlerts } from './launcher-extens
 import { launcherCalculatorCaptions, launcherCalculatorDisplayAnswer } from './launcher-calculator-caption.ts'
 import { createTrustedRaycastView } from './trusted-raycast-renderer.ts'
 import { createUserRaycastView } from './user-raycast-renderer.ts'
+import { isUserRaycastViewMessage } from './user-raycast-contract.ts'
 import { createTrustedRaycastFirstUseView, createTrustedRaycastTrustView } from './trusted-raycast-trust-view.ts'
 import { trustedRaycastCommands, trustedRaycastSetupId, trustedRaycastAssetUrl, TRUSTED_RAYCAST_TRUST_RESULT_ID } from './trusted-raycast-catalog.ts'
 import {
@@ -288,6 +289,7 @@ async function bootstrap(): Promise<void> {
   let toolSequence = 0
   let trustedView: ReturnType<typeof createTrustedRaycastView> | undefined
   let userView: ReturnType<typeof createUserRaycastView> | undefined
+  let userHudOwner: { extensionId: string; sessionId: string; revision: number; suspended: boolean; popped: boolean } | undefined
   let activeLocalTool: HTMLElement | undefined
   let activeLocalToolId: LauncherLocalToolId | undefined
   let surfaceSettings: LauncherSurfaceSettings = Object.freeze({
@@ -382,6 +384,7 @@ async function bootstrap(): Promise<void> {
   const workflowInteractionBlocked = (): boolean => invokingWorkflow || activeCancellation !== undefined || cancellationPending
 
   const closeLocalTool = (): void => {
+    userHudOwner = undefined
     toolSequence++
     if (trustedInvocation) invoking = false
     trustManagement?.dispose(); trustManagement = undefined
@@ -425,6 +428,7 @@ async function bootstrap(): Promise<void> {
   })
   const openUserRaycastTool = (hostHandoff = false): ReturnType<typeof createUserRaycastView> | undefined => {
     if (!isMac || activeLocalTool !== undefined || !hostHandoff && workflowInteractionBlocked()) return
+    userHudOwner = undefined
     userView = createUserRaycastView(document, bridge, closeLocalTool)
     activeLocalTool = userView.element
     activeLocalToolId = undefined
@@ -435,9 +439,41 @@ async function bootstrap(): Promise<void> {
   }
   localExtensions.addEventListener('click', () => openUserRaycastTool())
   bridge.onUserRaycastView(message => {
-    if (message.type !== 'launching' || userView) return
-    if (activeLocalTool !== undefined) closeLocalTool()
-    openUserRaycastTool(true)?.update(message)
+    if (!isUserRaycastViewMessage(message)) return
+    if (message.type === 'hud-close') {
+      const owner = userHudOwner
+      const owned = owner && owner.extensionId === message.extensionId && owner.sessionId === message.sessionId && owner.revision >= message.revision
+        && (userView !== undefined || owner.popped && activeLocalTool === undefined)
+      let disposition: 'applied' | 'discarded' = 'discarded'
+      if (owned) {
+        const options = message.hudOptions!
+        if (options.clearRootSearch) { search.value = ''; results.scrollTop = 0; void renderSearch('') }
+        // Default preserves TockLauncher's existing return-to-search policy. Suspended explicitly keeps this screen.
+        owner.suspended = options.popToRootType === 'suspended' && userView !== undefined
+        if (!owner.suspended && userView) {
+          userView.dispose(); userView = undefined
+          activeLocalTool?.remove(); activeLocalTool = undefined; activeLocalToolId = undefined
+          owner.popped = true
+          for (const element of [searchForm, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
+          syncProviderStatuses()
+          historyOpen = false; historyPanel.hidden = true; historyToggle.setAttribute('aria-expanded', 'false'); historyToggle.hidden = !surfaceSettings.historyEnabled
+        }
+        disposition = 'applied'
+      }
+      void bridge.userRaycastEvent({ sessionId: message.sessionId, revision: message.revision, eventId: 'hud-close', kind: 'hudApplied', hudRequestId: message.hudRequestId!, disposition }).catch(() => undefined)
+      return
+    }
+    if (message.type === 'launching') {
+      if (!userView) {
+        if (activeLocalTool !== undefined) closeLocalTool()
+        if (!openUserRaycastTool(true)) return
+        userView!.update(message)
+      }
+      userHudOwner = { extensionId: message.extensionId, sessionId: message.sessionId, revision: 0, suspended: false, popped: false }
+    } else if (userHudOwner?.sessionId === message.sessionId && userHudOwner.extensionId === message.extensionId) {
+      if (message.type === 'ready' || message.type === 'patch') userHudOwner.revision = Math.max(userHudOwner.revision, message.revision)
+      else if (message.type === 'retired' || message.type === 'error') userHudOwner = undefined
+    }
   })
   const openLocalTool = async (extensionId: LauncherLocalToolId): Promise<void> => {
     let localSettings: LauncherLocalExtensionSettings
@@ -575,6 +611,7 @@ async function bootstrap(): Promise<void> {
   }
 
   focusSearchHandler = (): void => {
+    if (userView && userHudOwner?.suspended) { userView.focus(); return }
     // Hiding revoked the main-owned child; its old view cannot be resumed.
     if (trustedView || trustedOpening || trustedInvocation || firstUseView || userView) { closeLocalTool(); return }
     actionMenuOpen = false

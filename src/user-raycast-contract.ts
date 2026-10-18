@@ -3,6 +3,7 @@ import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import { isUserRaycastFilePath, snapshotUserRaycastFilePaths } from './user-raycast-files.ts'
 import { isUserRaycastToastProjection } from './user-raycast-toast-contract.ts'
+import { snapshotUserRaycastHudOptions } from './user-raycast-hud-contract.ts'
 export { isUserRaycastFilePath } from './user-raycast-files.ts'
 
 export const USER_RAYCAST_IPC = Object.freeze({
@@ -29,7 +30,8 @@ export type UserRaycastMenuEvent = Readonly<{ sessionId: string; revision: numbe
 export type UserRaycastToastEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'toastAction'; value?: never; toastId: string; toastRevision: number }>
 export type UserRaycastToastAppliedEvent = Readonly<{ sessionId: string; revision: number; eventId: 'toast-presentation'; kind: 'toastApplied'; value?: never; toastId: string; toastRevision: number; toastOperation: 'show' | 'update' | 'hide'; disposition: 'applied' | 'discarded' }>
 export type UserRaycastToastDismissEvent = Readonly<{ sessionId: string; revision: number; eventId: 'toast-dismiss'; kind: 'toastDismiss'; value?: never; toastId: string; toastRevision: number }>
-export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent | UserRaycastFileEvent | UserRaycastMenuEvent | UserRaycastToastEvent | UserRaycastToastAppliedEvent | UserRaycastToastDismissEvent
+export type UserRaycastHudAppliedEvent = Readonly<{ sessionId: string; revision: number; eventId: 'hud-close'; kind: 'hudApplied'; value?: never; hudRequestId: string; disposition: 'applied' | 'discarded' }>
+export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent | UserRaycastFileEvent | UserRaycastMenuEvent | UserRaycastToastEvent | UserRaycastToastAppliedEvent | UserRaycastToastDismissEvent | UserRaycastHudAppliedEvent
 export const isUserRaycastSelectionId = (value: unknown): value is string | null => value === null || typeof value === 'string' && value.length > 0 && value.length <= 128
 export function isUserRaycastFieldValue(kind: unknown, value: unknown): value is UserRaycastFieldValue {
   if (kind === 'file') return snapshotUserRaycastFilePaths(value) !== undefined
@@ -280,6 +282,12 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
   if (value.type === 'auth-url') return value.extensionId === 'linear' && isUserRaycastAuthUrl(value.url)
   if (value.type === 'ready' || value.type === 'patch') return record(value.root) && value.root.type === 'root' && Array.isArray(value.root.children)
   if (value.type === 'retired' || value.type === 'feedback-expired') return value.sessionId.length > 0 && exact(value, ['type', 'extensionId', 'sessionId', 'revision'])
+  if (value.type === 'hud-close') {
+    if (!argumentRecord(value) || !value.sessionId.length || !exact(value, ['type', 'extensionId', 'sessionId', 'revision', 'hudRequestId', 'hudOptions'])
+      || typeof value.hudRequestId !== 'string' || !/^hud-[1-9]\d{0,15}$/.test(value.hudRequestId) || !argumentRecord(value.hudOptions)
+      || !exact(value.hudOptions, ['clearRootSearch', 'popToRootType'])) return false
+    try { snapshotUserRaycastHudOptions(value.hudOptions); return true } catch { return false }
+  }
   if (value.type === 'toast-dismissed') return value.sessionId.length > 0 && exact(value, ['type', 'extensionId', 'sessionId', 'revision', 'toastId', 'toastRevision', 'disposition'])
     && typeof value.toastId === 'string' && /^toast-[1-9]\d{0,15}$/.test(value.toastId) && Number.isSafeInteger(value.toastRevision) && (value.toastRevision as number) > 0
     && (value.disposition === 'dismissed' || value.disposition === 'superseded')
@@ -293,6 +301,9 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
 export function isUserRaycastEvent(value: unknown): value is UserRaycastEvent {
   if (!record(value) || !Number.isSafeInteger(value.revision) || (value.revision as number) < 0 || typeof value.eventId !== 'string' || !value.eventId || value.eventId.length > 128) return false
   const session = typeof value.sessionId === 'string' && value.sessionId.length > 0 && value.sessionId.length <= 128
+  if (value.kind === 'hudApplied') return session && value.eventId === 'hud-close'
+    && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'hudRequestId', 'disposition'])
+    && typeof value.hudRequestId === 'string' && /^hud-[1-9]\d{0,15}$/.test(value.hudRequestId) && (value.disposition === 'applied' || value.disposition === 'discarded')
   if (value.kind === 'toastDismiss') return session && value.eventId === 'toast-dismiss' && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'toastId', 'toastRevision'])
     && typeof value.toastId === 'string' && /^toast-[1-9]\d{0,15}$/.test(value.toastId) && Number.isSafeInteger(value.toastRevision) && (value.toastRevision as number) > 0
   if (value.kind === 'toastApplied') return session && value.eventId === 'toast-presentation'

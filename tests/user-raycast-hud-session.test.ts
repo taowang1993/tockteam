@@ -46,7 +46,7 @@ const cancellation = (sequence: number, revision = 4, overrides: Record<string, 
   type: 'hud-cancel', extensionId: 'fixture-extension', sessionId: 'session-a', revision, requestId: `hud-${sequence}`, ...overrides,
 })
 
-function harness(options: { revision?: () => number; current?: () => boolean; visible?: () => boolean; present?: UserRaycastHudPresenter } = {}) {
+function harness(options: { revision?: () => number; current?: () => boolean; visible?: () => boolean; present?: UserRaycastHudPresenter; menu?: boolean; onPopToRoot?: () => void; onEnd?: () => void } = {}) {
   const owner = Object.freeze({ webContentsId: 73 }), clock = fakeClock()
   const sent: object[] = [], emitted: UserRaycastMessage[] = [], errors: unknown[] = []
   let begins = 0, ends = 0
@@ -54,7 +54,8 @@ function harness(options: { revision?: () => number; current?: () => boolean; vi
     extensionId: 'fixture-extension', sessionId: 'session-a', owner,
     revision: options.revision ?? (() => 4), current: options.current ?? (() => true), visible: options.visible ?? (() => true),
     ...(options.present ? { present: options.present } : {}), clock: clock.clock,
-    send: frame => sent.push(frame), emit: message => emitted.push(message), begin: () => { begins++ }, end: () => { ends++ }, onError: error => errors.push(error),
+    ...(options.menu !== undefined ? { menu: options.menu } : {}), ...(options.onPopToRoot ? { onPopToRoot: options.onPopToRoot } : {}),
+    send: frame => sent.push(frame), emit: message => emitted.push(message), begin: () => { begins++ }, end: () => { ends++; options.onEnd?.() }, onError: error => errors.push(error),
   })
   return { owner, clock, sent, emitted, errors, session, begins: () => begins, ends: () => ends }
 }
@@ -92,6 +93,133 @@ test('suppressed requests return null without presenting, emitting or acquiring 
   assert.equal(presentations, 0); assert.deepEqual(f.emitted, []); assert.equal(f.session.busy, false)
   assert.equal(f.begins(), 0); assert.equal(f.ends(), 0)
   await f.session.close()
+})
+
+test('early cleanup custody does not confirm a HUD before its shown promise resolves', async () => {
+  const shown = gate<void>(), handle = presentation()
+  const f = harness({ present: async () => ({ ...handle.value, shown: shown.promise }) })
+  f.session.receive(request(1))
+  try {
+    await flush()
+    assert.equal(f.sent.length, 0, 'An owned loading window is not a shown HUD')
+    assert.equal(f.session.busy, true)
+    shown.resolve(); await waitFor(() => f.sent[0])
+    assert.equal((f.sent[0] as { succeeded: boolean }).succeeded, true)
+  } finally { shown.resolve(); await f.session.close() }
+})
+
+test('close options require the exact renderer receipt and do not consume an action reply', async () => {
+  const handle = presentation(); let pops = 0
+  const f = harness({ present: async (_owner, _request, _current, _signal, apply) => { await apply(); return handle.value }, onPopToRoot: () => { pops++ } })
+  f.session.receive({ ...request(1), request: { title: 'Saved', options: { clearRootSearch: true, popToRootType: 'immediate' } } })
+  await flush()
+  assert.deepEqual(f.emitted[1], { type: 'hud-close', extensionId: 'fixture-extension', sessionId: 'session-a', revision: 4, hudRequestId: 'hud-1', hudOptions: { clearRootSearch: true, popToRootType: 'immediate' } })
+  assert.equal(f.sent.length, 0)
+  const receipt = { sessionId: 'session-a', revision: 4, eventId: 'hud-close', kind: 'hudApplied', hudRequestId: 'hud-1', disposition: 'applied' } as const
+  for (const patch of [{ sessionId: 'foreign' }, { revision: 5 }, { hudRequestId: 'hud-2' }]) assert.throws(() => f.session.receiveApplied({ ...receipt, ...patch }), /stale|invalid/)
+  f.session.receiveApplied(receipt); await waitFor(() => f.sent[0])
+  assert.equal((f.sent[0] as { succeeded: boolean }).succeeded, true); assert.equal(pops, 1)
+  assert.throws(() => f.session.receiveApplied(receipt), /stale|invalid/)
+  await f.session.close(); assert.equal(handle.closes(), 1)
+})
+
+test('discarded close options fail the SDK request and a menu never borrows a renderer root', async () => {
+  const handle = presentation()
+  const f = harness({ present: async (_owner, _request, _current, _signal, apply) => { await apply(); return handle.value } })
+  f.session.receive(request(1)); await flush()
+  f.session.receiveApplied({ sessionId: 'session-a', revision: 4, eventId: 'hud-close', kind: 'hudApplied', hudRequestId: 'hud-1', disposition: 'discarded' })
+  await waitFor(() => f.sent[0])
+  assert.equal((f.sent[0] as { succeeded: boolean }).succeeded, false); assert.equal(f.session.busy, false)
+  await f.session.close()
+  let pops = 0
+  const menu = harness({ menu: true, onPopToRoot: () => { pops++ }, present: async (_owner, _request, _current, _signal, apply) => { await apply(); return handle.value } })
+  menu.session.receive(request(1)); await waitFor(() => menu.sent[0])
+  assert.equal(menu.emitted.some(message => message.type === 'hud-close'), false); assert.equal(pops, 0)
+  await menu.session.close()
+})
+
+test('the Host owns the two-second reading timer and shares expiry cleanup with teardown', async () => {
+  const handle = presentation(), shown = gate<void>()
+  const f = harness({ present: async () => ({ ...handle.value, shown: shown.promise, readingMs: 2000 }) })
+  f.session.receive(request(1)); await flush()
+  assert.equal(f.clock.timers.length, 1); assert.equal(f.clock.timers[0]!.delay, 10_000)
+  shown.resolve(); await waitFor(() => f.sent[0])
+  assert.equal(f.clock.timers[0]!.cleared, true)
+  const reading = f.clock.timers[1]!
+  assert.equal(reading.delay, 2000)
+  f.clock.fire(reading); await f.session.close()
+  assert.equal(handle.closes(), 1); assert.equal(f.ends(), 1); assert.ok(f.clock.timers.every(timer => timer.cleared))
+  f.clock.fire(reading); assert.equal(handle.closes(), 1)
+})
+
+test('teardown of an early loading handle preserves the first failed close for explicit retry', async () => {
+  const shown = Promise.withResolvers<void>(), closed = Promise.withResolvers<void>(); let closes = 0
+  const f = harness({ present: async (_owner, _request, _current, signal) => {
+    signal.addEventListener('abort', () => shown.reject(Error('Loading Cancelled')), { once: true })
+    return { shown: shown.promise, closed: closed.promise, close: () => { if (++closes === 1) throw Error('First Native Close Refused'); closed.resolve() } }
+  } })
+  f.session.receive(request(1)); await flush()
+  await assert.rejects(f.session.close(), /HUD cleanup could not be confirmed/)
+  assert.equal(closes, 1); assert.equal(f.session.busy, true); assert.equal(f.ends(), 0)
+  await f.session.close(); assert.equal(closes, 2); assert.equal(f.ends(), 1); assert.equal(f.session.busy, false)
+})
+
+test('teardown can close an owned loading window whose shown promise ignores cancellation', async () => {
+  const shown = gate<void>(), handle = presentation()
+  const f = harness({ present: async () => ({ ...handle.value, shown: shown.promise }) })
+  f.session.receive(request(1)); await flush()
+  let settled = false
+  const closing = f.session.close().then(() => { settled = true })
+  try { await flush(); assert.equal(settled, true); assert.equal(handle.closes(), 1) }
+  finally { shown.resolve(); await closing }
+})
+
+test('a loading window closed before display rejects its SDK wait without losing cleanup custody', async () => {
+  const shown = gate<void>(), handle = presentation()
+  const f = harness({ present: async () => ({ ...handle.value, shown: shown.promise }) })
+  f.session.receive(request(1)); await flush(); handle.closed.resolve()
+  try {
+    await flush()
+    assert.equal((f.sent[0] as { succeeded?: boolean } | undefined)?.succeeded, false)
+  } finally { shown.resolve(); await f.session.close() }
+  assert.equal(f.ends(), 1)
+})
+
+test('an early native close sends failure before releasing the last activity can retire its session', async () => {
+  const shown = gate<void>(), handle = presentation(); let current = true
+  const f = harness({ current: () => current, onEnd: () => { current = false }, present: async () => ({ ...handle.value, shown: shown.promise }) })
+  f.session.receive(request(1)); await flush(); handle.closed.resolve()
+  try { await flush(); assert.equal((f.sent[0] as { succeeded?: boolean } | undefined)?.succeeded, false) }
+  finally { shown.resolve(); await f.session.close() }
+  assert.equal(f.ends(), 1)
+})
+
+test('cancelled presentation retains its dispatched root receipt until exact late reconciliation', async () => {
+  const handle = presentation(); let pops = 0
+  const f = harness({ present: async (_owner, _request, _current, _signal, apply) => ({ ...handle.value, shown: apply() }), onPopToRoot: () => { pops++ } })
+  f.session.receive({ ...request(1), request: { title: 'Saved', options: { clearRootSearch: false, popToRootType: 'immediate' } } }); await flush()
+  f.session.receive(cancellation(1)); await flush()
+  try {
+    assert.equal((f.sent[0] as { succeeded: boolean }).succeeded, false)
+    assert.equal(handle.closes(), 1)
+    assert.equal(f.session.busy, true, 'The already-dispatched renderer operation still owns its bounded slot')
+    f.session.receiveApplied({ sessionId: 'session-a', revision: 4, eventId: 'hud-close', kind: 'hudApplied', hudRequestId: 'hud-1', disposition: 'applied' })
+    assert.equal(pops, 1); assert.equal(f.session.busy, false); assert.equal(f.ends(), 1)
+  } finally { await f.session.close() }
+})
+
+test('a cancelled renderer operation still reaches its original deadline while a cleared presentation timer is inert', async () => {
+  const handle = presentation()
+  const waiting = harness({ present: async (_owner, _request, _current, _signal, apply) => ({ ...handle.value, shown: apply() }) })
+  waiting.session.receive(request(1)); await flush()
+  const deadline = waiting.clock.timers[0]!
+  waiting.session.receive(cancellation(1)); await flush()
+  try { waiting.clock.fire(deadline); assert.equal(waiting.errors.length, 1) }
+  finally { await waiting.session.close() }
+  const reading = presentation(), f = harness({ present: async () => ({ ...reading.value, readingMs: 2000 }) })
+  f.session.receive(request(1)); await waitFor(() => f.sent[0])
+  try { f.clock.fire(f.clock.timers[0]!); await flush(); assert.equal(reading.closes(), 0); assert.equal(f.session.busy, true) }
+  finally { await f.session.close() }
 })
 
 test('missing and refused presenters reject requests rather than reporting a successful presentation', { timeout: 5000 }, async () => {

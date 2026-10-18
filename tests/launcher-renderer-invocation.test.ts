@@ -17,7 +17,7 @@ for (const outcome of ['success', 'failure', 'cancel'] as const) {
     let invocations = 0
     let settle!: () => void
     dom.window.tockteamLauncher = {
-      onTheme() {}, onLocale() {}, onTrustedRaycastView() {},
+      onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastView() { return () => {} },
       getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }),
       getSurfaceSettings: async () => settings,
       recordSearch: async () => settings,

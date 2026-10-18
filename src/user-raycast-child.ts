@@ -98,6 +98,7 @@ const liveToasts = new Map<string, { revision: number; bytes: number; onDismiss:
 const toastProjections = new Map<number, { id: string; actions: Map<string, () => unknown> }>()
 const toastPresentations = new Map<number, { id: string; operation: ToastLifecycle['operation']; resolve: () => void; reject: (error: Error) => void }>()
 let toastPresentationFailed = false
+let feedbackPopped = false
 const toastLifecycle = (input: ToastLifecycle): void | Promise<void> => {
   const previous = liveToasts.get(input.id)
   if (input.operation === 'show' ? previous !== undefined || liveToasts.size >= USER_RAYCAST_TOAST_LIMIT : previous === undefined) throw new Error('Toast is stale or busy')
@@ -379,6 +380,15 @@ process.stdin.on('data', (chunk: string) => {
   for (const line of readLines(chunk)) {
     const event = JSON.parse(line) as { type?: string; revision?: number; toastId?: string; toastRevision?: number; toastOperation?: string; disposition?: string; eventId?: string; kind?: string; value?: UserRaycastFieldValue; clickType?: string; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
     if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || hudPresentations.receive(event)) continue
+    if (event.type === 'feedback-popped') {
+      if (Object.keys(event).sort().join(',') !== 'sessionId,type' || event.sessionId !== sessionId || feedbackPopped) throw new Error('Invalid feedback retirement')
+      feedbackPopped = true
+      const retiring = [...liveToasts.values()]
+      liveToasts.clear()
+      for (const toast of retiring) toast.onDismiss()
+      for (const version of toastProjections.keys()) if (!toastPresentations.has(version)) toastProjections.delete(version)
+      continue
+    }
     if (event.type === 'toast-dismiss') {
       if (Object.keys(event).sort().join(',') !== 'sessionId,toastId,toastRevision,type' || event.sessionId !== sessionId
         || typeof event.toastId !== 'string' || !/^toast-[1-9]\d{0,15}$/.test(event.toastId) || !Number.isSafeInteger(event.toastRevision)
@@ -398,8 +408,12 @@ process.stdin.on('data', (chunk: string) => {
         || event.disposition !== 'applied' && event.disposition !== 'suppressed') throw new Error('Invalid Toast acknowledgement')
       acknowledgedToast = event.toastRevision!
       toastPresentations.delete(acknowledgedToast); pending.resolve()
+      if (feedbackPopped && event.disposition === 'suppressed') {
+        const toast = liveToasts.get(pending.id)
+        if (toast?.revision === acknowledgedToast) { liveToasts.delete(pending.id); toast.onDismiss() }
+      }
       const live = new Set([...liveToasts.values()].map(value => value.revision))
-      for (const version of toastProjections.keys()) if (version < acknowledgedToast && !live.has(version)) toastProjections.delete(version)
+      for (const version of toastProjections.keys()) if ((version < acknowledgedToast || feedbackPopped && version === acknowledgedToast) && !live.has(version) && !toastPresentations.has(version)) toastProjections.delete(version)
       continue
     }
     if (event.type === 'menu-projection-ack') {
