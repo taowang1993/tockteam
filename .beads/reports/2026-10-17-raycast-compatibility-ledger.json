@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After bounded accepted-menu FIFO actions and source-wired 60-second loading/closed-action deadlines with private native-handle tracking. Focused first-party/runtime/compile checks and typecheck pass; independent source review reports0 findings; final broader run1352 pass/27 explicit skips/0 failures. Actual AppKit/Electron/package/installed/human acceptance, saved activation/runtime release/refresh, root-search/deep links and remaining SDK/native behavior stay open. Current user goal is active and incomplete; this is not a full requirement audit.",
+  "checkpoint": "After source-wired menu deadlines and command-owned explicit activation/settled button persistence. Focused79/79, typecheck0, independent re-review0 findings; final broader1370 pass/27 explicit skips/0 failures. Native cold restoration, idle runtime release/fresh handlers, cross-menu queue, opt-in refresh, actual AppKit/Electron/package/installed/human acceptance and remaining SDK/dispatch/provider/final matrix remain open. Active handoff goal is incomplete; this is not a full requirement audit.",
   "goal": {
     "active": true,
     "id": null,
@@ -83,7 +83,7 @@
     },
     {
       "path": "src/user-raycast-menu.ts",
-      "sha256": "194b5ba2153efce25a774edb2c56fc59df8ef592386c995e18a2c742acbdb4e2"
+      "sha256": "97635a8ec0532c3131e2caf52cbaf94c8c6ba7720242baa2c5c4848a7a8fa763"
     },
     {
       "path": "src/user-raycast-applications.ts",
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "73fdc059f21e8f4ccd69a70907217859e0236de36d00422549949ea4afe620e0"
+      "sha256": "ba2a31be8d43e37127e525aae1a31fd70d6139308cf2295d39535a55a0ddffc3"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -107,7 +107,7 @@
     },
     {
       "path": "src/user-raycast-command-owner.ts",
-      "sha256": "8859625cfa7aed6e11edfc09797fc506379e9e118271d1b97fda7b02253d9be0"
+      "sha256": "4a141f9b2297be4515ed96d94e82afe2d2d91959694a6968488908a5105d17a1"
     },
     {
       "path": "src/launcher.ts",
@@ -154,10 +154,12 @@
     { "path": "src/user-raycast-menu-native.mm", "sha256": "3c850c0c8035a21f83424be245ec03a99b105e560cfb942cc096dddc3374f8a1" },
     { "path": "scripts/user-raycast-menu-build.mjs", "sha256": "56d520ae257c07d9c2af3dadf425b7d1b3e81a11ec43c91b253f924a3c78e8dc" },
     { "path": "tests/user-raycast-desktop-menu.test.ts", "sha256": "08c555400dc96c8d610b30a773d887197a256c09688cc05f997e729a278bbb94" },
-    { "path": "tests/user-raycast-desktop-menu-main.test.ts", "sha256": "c13f4ba20e2e855cc502aa8aedba1e9e56e8b18f419cacf4ccb925290b490e66" },
+    { "path": "tests/user-raycast-desktop-menu-main.test.ts", "sha256": "e56f8f99df8351dae1228ab20376da1ff057129b176110276fae60b80fc210af" },
     { "path": "tests/user-raycast-menu-build.test.ts", "sha256": "daadd0a4d8a6b6a64dbdcae16fe0ac4d040b0d47c7b5691d9cf1fd132f0d994d" },
     { "path": "src/user-raycast-menu-lifetime.ts", "sha256": "3bad816b12ea02079e2f705ed11c07185fe6df5762ec60763a84da637a6d77a9" },
-    { "path": "tests/user-raycast-menu-lifetime.test.ts", "sha256": "3daeb15e14d0904072caa0d13e6d53c4bdbdf37a7ae4a5b0f694f4dd153bdf39" }
+    { "path": "tests/user-raycast-menu-lifetime.test.ts", "sha256": "3daeb15e14d0904072caa0d13e6d53c4bdbdf37a7ae4a5b0f694f4dd153bdf39" },
+    { "path": "src/user-raycast-menu-state.ts", "sha256": "8b0ab44864a58bff65fe941871f340c4324bea471197276ca3324edbbd564ce9" },
+    { "path": "tests/user-raycast-menu-state.test.ts", "sha256": "a84a9d701e47a8477e9d3b7b332a7bd581aa21c250de2475b42c989653b57d84" }
   ],
   "verification": {
     "macMenuDesktop": {
@@ -658,7 +660,47 @@
       "currentAllUserAndSelectedBundledContractsFailed": 0,
       "currentAllUserAndSelectedBundledContractsSkipped": 27,
       "currentAllUserAndSelectedBundledContractsTotal": 1379,
-      "sourceCommit": "2118cfbd"
+      "sourceCommit": "2118cfbd",
+      "historicalCheckpoint": true,
+      "currentIntegration": "menuState"
+    },
+    "menuState": {
+      "beads": "tockteam-qwzg.8.14.5",
+      "finitePersistenceAndProductionWritesComplete": true,
+      "sourceCommit": "c8dde996",
+      "parentComplete": false,
+      "explicitHostActivationOnly": true,
+      "sdkLaunchAutomaticallyActivates": false,
+      "discoveryEnablementOrColdReadExecutes": false,
+      "buttonContainsCallbacks": false,
+      "currentPreviousDigestRecordsPreserved": true,
+      "disabledOrUnapprovedRecordsVisible": false,
+      "maxFileBytes": 1048576,
+      "maxRecords": 256,
+      "loadingKeepsPriorButton": true,
+      "nullKeepsActivation": true,
+      "unchangedOrLoadingPatchBundleScans": 0,
+      "changedSettledButtonBundleScans": 1,
+      "focusedPassed": 79,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "typecheckExit": 0,
+      "independentFocusedPassed": 24,
+      "independentTypecheckExit": 0,
+      "independentFinalNewFindings": 0,
+      "confirmedInterimFindingsFixed": 2,
+      "finalBroaderVerificationPending": false,
+      "coldNativeRestorationWired": false,
+      "idleRuntimeReleaseWired": false,
+      "refreshSchedulerWired": false,
+      "actualNativeOrInstalledAcceptance": false,
+      "countsAreAdditive": false,
+      "evidence": ".beads/reports/2026-10-18-raycast-menu-state.md",
+      "scope": "Bounded Host activation/normalized launch/settled primitive button state and exact current/previous identity, cold inert reads, private atomic/no-follow file custody, real first-party child/selected-Main writes, public traversal counts. Not native cold restoration, fresh row callbacks, idle release, automatic refresh, actual native/Electron/full Desktop/root build/stage/installed/third-party/human acceptance.",
+      "currentAllUserAndSelectedBundledContractsPassed": 1370,
+      "currentAllUserAndSelectedBundledContractsFailed": 0,
+      "currentAllUserAndSelectedBundledContractsSkipped": 27,
+      "currentAllUserAndSelectedBundledContractsTotal": 1397
     }
   },
   "requirements": [
@@ -1203,7 +1245,7 @@
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
       "genericMenuRefreshBeads": "tockteam-qwzg.8.14",
       "macMenuBeads": "tockteam-qwzg.8.14.2",
-      "limitations": "Generic primitive/native bridge, FIFO accepted actions and menu deadlines are source-verified only. Actual AppKit presentation/shortcuts/Option/mouse/keyboard/tracking/accessibility and Electron/signed-package loading remain unverified. Complex icons, saved activation/runtime release, opt-in bounded/coalesced refresh and full Desktop/installed/human acceptance remain incomplete.",
+      "limitations": "Generic primitive/native bridge, FIFO accepted actions, menu deadlines and command-owned primitive button persistence are source-verified only. Actual AppKit presentation/shortcuts/Option/mouse/keyboard/tracking/accessibility and Electron/signed-package loading remain unverified. Complex icons, cold native restoration/runtime release, opt-in bounded/coalesced refresh and full Desktop/installed/human acceptance remain incomplete.",
       "completedMembers": [
         "Up to 32 accepted current clicks run FIFO with original callbacks/revisions and independently awaited fake-native outcomes; null and Disable ownership verified through selected Main and real first-party children",
         "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified"
@@ -1224,15 +1266,17 @@
         "source": "tests/user-raycast-{desktop-menu,desktop-menu-main,menu-api}.test.ts",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-deadlines.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-state.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Saved activation/snapshots, cold restoration without a child, fresh handlers on open, runtime release/reopening, cross-menu runtime queue, automatic refresh and actual native/installed acceptance remain missing or unverified.60s loading/closed-action policy has source/fake-native/first-party-child evidence only.",
+      "limitations": "Native cold button restoration, fresh handlers on open, idle runtime release/reopening, cross-menu runtime queue, automatic refresh and actual native/installed acceptance remain missing or unverified. Activation/launch/settled primitive button records and60s deadline policy have source/fake-native/first-party-child evidence only.",
       "completedMembers": [
         "Explicit activation remains separate from install/enablement; current transient menu ownership, accepted callback serialization, null removal and Disable cleanup have first-party source/runtime evidence",
-        "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified"
+        "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified",
+        "Command-owned explicit Host activation and last settled primitive button/normalized launch persist across cold inert reads with current/previous digest separation; production writes source-verified, native cold restoration not wired"
       ],
-      "menuDeadlineBeads": "tockteam-qwzg.8.14.4"
+      "menuDeadlineBeads": "tockteam-qwzg.8.14.4",
+      "savedActivationStateBeads": "tockteam-qwzg.8.14.5"
     },
     {
       "id": "background-refresh",
