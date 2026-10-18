@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "7158dc89 saves bounded rich Form.Dropdown/TagPicker behavior through the existing picker and shared images. Root 147/147 and compiler 0; independent 77/77, ten saved/current hashes, all three review references. Wider 237-file selection: 1,962 passed/27 skipped/1,989 total/zero failed or cancelled/exit0. All 250 source pins and 37 requirement groups match. Six confirmed source findings fixed. Actual native/AT/guarded/signed/installed/human/full Forms and full handoff remain open; Goal/audit flags false.",
+  "checkpoint": "8852f9fb saves bounded List/Grid EmptyView artwork, text and owned actions. Root 124/124 and compiler 0; independent 81/81, eleven saved/current hashes, all three review references. Wider 241-file selection: 1,980 passed/27 skipped/2,007 total/zero failed or cancelled/exit 0. All 256 source pins and 37 requirement groups match. Five confirmed source findings fixed. Actual painting, native/AT/guarded/signed/installed/human/full collections and full handoff remain open; Goal/audit flags false.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,15 +51,15 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "c8fdaaffd6f4c016954eb543d897fb59011331a722fede917c1ee76a50fa33fb"
+      "sha256": "365aea6a0aa06337e6f16cbfb57b1cd7855e137b17aa31c19c2bdcb629ac027e"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "48743ad625ad3e05b806611ccc734995b6acbd9ce187db541b90fb8c2c7c7170"
+      "sha256": "4d291fe6b5991cd21f15155a24ac3eb7879be10ceba76bc943e65d10215d851c"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "389ec7f5cf253f00f37bc41b3c213efa2c6476e54cfb36440faf2ab8dd90a3f3"
+      "sha256": "47a1d528413849e35f77cd8276fea0c7574147d9288f480e8190491a81b1ae82"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "da3e6413bd26728aeb81a065b9603e548740f6589bbb8c6f6317de4161554523"
+      "sha256": "a64363eab26afd8ae1ef920dcda00fe3b4dc966ced8e2c197e4be5cbd1c6cb25"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -395,7 +395,7 @@
     },
     {
       "path": "tests/user-raycast-action-aliases.test.ts",
-      "sha256": "29fd2534addcb8047835854f0d08f5678607876a76cde0b97b3c73a8dff9cb31"
+      "sha256": "e29891e96446ac38e533c6fc828119f3c20e002add9ee418736ef88ced3abee7"
     },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
@@ -1016,6 +1016,30 @@
     {
       "path": "tests/user-raycast-form-renderer.test.ts",
       "sha256": "f890a4dae215838614ddb03870815a1e746c6fa9fae3a9754b5b01c52fe0abbc"
+    },
+    {
+      "path": "src/user-raycast-empty-view-renderer.ts",
+      "sha256": "25d81e758c6a076f1a99fd997a4af23b9f9d8e5a599265b3c29930485264cba3"
+    },
+    {
+      "path": "src/user-raycast-empty-view.ts",
+      "sha256": "8200b7d883183d71d9dbc9213f044a5155c013d9ce5ed14019948cf00a9c947e"
+    },
+    {
+      "path": "tests/user-raycast-empty-image-boundaries.test.ts",
+      "sha256": "161f85baeaf1e4da2f657faf3cf56a058bf97795ef37cf0885f746722656a3b4"
+    },
+    {
+      "path": "tests/user-raycast-empty-images-child.test.ts",
+      "sha256": "63fdd4e6c034fbe38494b5a5f83df974359f623a5cfa8ef6929dc5131dcb89b8"
+    },
+    {
+      "path": "tests/user-raycast-empty-images-renderer.test.ts",
+      "sha256": "293de460cef17d09ffa4f57324b83c95c655e77a37ac2182ecff4f1d2ec2377d"
+    },
+    {
+      "path": "tests/user-raycast-empty-images.test.ts",
+      "sha256": "777c9bd12ec730225e6da91176e5bceccba6d1e211862a9a269348c0ad77f74c"
     }
   ],
   "verification": {
@@ -4546,6 +4570,114 @@
         "7158dc89082ec9204dad4d34224902d46faa1994"
       ],
       "keyedRetainedTagButtons": true
+    },
+    "emptyViewImages": {
+      "beads": "tockteam-qwzg.8.7.13",
+      "reviewedCommit": "8852f9fbd856ed8d4b0214f25d08822dc6805c2f",
+      "reviewedTree": "4e540dff3ac39df741ad5b947fa79eb05fa26cce",
+      "reviewedPaths": 11,
+      "sourceCommits": [
+        "21b6b33a454d30d506cd1dea2ea7f978677f5ef3",
+        "8852f9fbd856ed8d4b0214f25d08822dc6805c2f"
+      ],
+      "boundedSourceAcceptanceComplete": true,
+      "parentComplete": false,
+      "scope": "List.EmptyView/Grid.EmptyView artwork, text and owned actions through the existing shared images and action lane; source/JSDOM/offline first-party-child evidence only. Actual paint, native keyboard/AT, guarded/signed/installed/human and full collections/Goal remain open.",
+      "closedPublicProjectionAndIndependentHostBrowserAdmission": true,
+      "sharedImagePacketAndResourceResolver": true,
+      "omittedIconUsesOwnedMagnifyingGlass": true,
+      "explicitNullOmitsArtwork": true,
+      "artworkFrameCssPixels": 128,
+      "allEightPalettes": true,
+      "templateTintMaskFallbackEmojiAndNull": true,
+      "zeroFilteredRowsAndNotLoadingGate": true,
+      "actionSessionRevisionVisibilityAndPendingFieldGates": true,
+      "searchEnterUsesVisiblePrimaryAction": true,
+      "nativeButtonEnterOwnership": true,
+      "sameHandleActionFocusRetained": true,
+      "staleResourceAndOwnedErrorRevisionFences": true,
+      "bundledBehaviorPreserved": true,
+      "newPureTests": 3,
+      "newPublicChildTests": 1,
+      "newBoundaryTests": 2,
+      "newDomTests": 12,
+      "newFirstPartyGroups": 31,
+      "confirmedFindings": 5,
+      "fixedConfirmedFindings": 5,
+      "unresolvedConfirmedFindings": 0,
+      "rootFocusedPassed": 124,
+      "rootFocusedCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node --test --test-timeout=90000 tests/user-raycast-empty-images.test.ts tests/user-raycast-empty-images-child.test.ts tests/user-raycast-empty-image-boundaries.test.ts tests/user-raycast-empty-images-renderer.test.ts tests/user-raycast-action-aliases.test.ts tests/user-raycast-detail-renderer.test.ts tests/user-raycast-action-shortcuts.test.ts tests/user-raycast-action-style.test.ts tests/user-raycast-search-dropdown-renderer.test.ts tests/user-raycast-search-dropdown-api.test.ts tests/user-raycast-list-images.test.ts tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "rootFocusedLog": "/tmp/tockteam-raycast-empty-images-accepted-green.log",
+      "compilerCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+      "compilerExit": 0,
+      "compilerLog": "/tmp/tockteam-raycast-empty-images-typecheck-accepted.log",
+      "independentReview": {
+        "agent": "/root/menu_deadline_review",
+        "allThreeReferencesApplied": true,
+        "reviewedCommit": "8852f9fbd856ed8d4b0214f25d08822dc6805c2f",
+        "passed": 81,
+        "exit": 0,
+        "manifest": "/tmp/tockteam-raycast-empty-images-review-source-manifest.json",
+        "log": "/tmp/tockteam-raycast-empty-images-review.log",
+        "terminal": "/tmp/tockteam-raycast-empty-images-review-wrapper.log",
+        "cleanup": "/tmp/tockteam-raycast-empty-images-review-cleanup.json"
+      },
+      "broaderTotal": 2007,
+      "broaderPassed": 1980,
+      "broaderSkipped": 27,
+      "broaderFailed": 0,
+      "broaderCancelled": 0,
+      "broaderExit": 0,
+      "broaderFiles": 241,
+      "broaderLog": "/tmp/tockteam-raycast-empty-images-broader.log",
+      "broaderManifest": "/tmp/tockteam-raycast-empty-images-broader-manifest.json",
+      "countsAreAdditive": false,
+      "firstPartyApiInputs": 23,
+      "privateApiCompiledSha256": "2659ac3945d5e62bcae623ac630cf249f987af23237aa621a40b5baa19afc4ce",
+      "apiExternals": [
+        "node:crypto",
+        "node:http",
+        "node:path",
+        "node:url",
+        "react"
+      ],
+      "newRuntimeDependency": false,
+      "browserGraph": "/tmp/tockteam-raycast-empty-images-browser-graph.json",
+      "browserSourceMatchesFinal": true,
+      "browserMeasurements": [
+        {
+          "entry": "src/user-raycast-grid-image-renderer.ts",
+          "baselineBytes": 42464,
+          "bytes": 42464,
+          "deltaBytes": 0,
+          "inputs": 15,
+          "externals": []
+        },
+        {
+          "entry": "src/user-raycast-renderer.ts",
+          "baselineBytes": 218274,
+          "bytes": 220738,
+          "deltaBytes": 2464,
+          "inputs": 1650,
+          "externals": []
+        }
+      ],
+      "reactDoctorVersion": "0.9.18",
+      "reactDoctorProjects": 0,
+      "reactDoctorScoreEstablished": false,
+      "reactDoctorLog": "/tmp/tockteam-raycast-empty-images-doctor.log",
+      "sourceAudit": "/tmp/tockteam-raycast-empty-images-source-audit.json",
+      "cleanup": "/tmp/tockteam-raycast-empty-images-cleanup.json",
+      "cleanupLogs": 846,
+      "recordedGroups": 36761,
+      "currentDiagnosticGroupsStopped": 1186,
+      "historicalNumericGroupReuses": 43,
+      "temporaryRootsAbsent": 460,
+      "guardedScreenshotProduced": false,
+      "nativeOrInstalledVerified": false,
+      "fullImageLikeImplemented": false,
+      "handoffAcceptanceComplete": false,
+      "evidence": ".beads/reports/2026-10-19-raycast-empty-images.md"
     }
   },
   "requirements": [
@@ -4565,10 +4697,11 @@
         "ownedPreview": "historical-only",
         "installed": "not-verified",
         "listItemImages": ".beads/reports/2026-10-19-raycast-list-images.md",
-        "listItemAccessories": ".beads/reports/2026-10-19-raycast-list-accessories.md"
+        "listItemAccessories": ".beads/reports/2026-10-19-raycast-list-accessories.md",
+        "emptyViewImages": ".beads/reports/2026-10-19-raycast-empty-images.md"
       },
       "beads": "tockteam-qwzg.8.7",
-      "limitations": "List accessories and leading images have bounded source/DOM/first-party-child evidence; full ImageLike/icon fidelity and installed composition remain open."
+      "limitations": "List accessories, leading images and EmptyView artwork/text/actions have bounded source/JSDOM/offline first-party-child evidence. EmptyView actions appear only for zero filtered rows while not loading, using the existing owned action lane. Actual paint, native keyboard/accessibility, full ImageLike/icon fidelity and installed composition remain open."
     },
     {
       "id": "collection-dropdown",
@@ -5256,10 +5389,11 @@
         "gridItemAccessory": ".beads/reports/2026-10-19-raycast-grid-accessory.md",
         "detailMetadataImages": ".beads/reports/2026-10-19-raycast-detail-images.md",
         "collectionDropdownImages": ".beads/reports/2026-10-19-raycast-dropdown-images.md",
-        "formChoicePickers": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md"
+        "formChoicePickers": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md",
+        "emptyViewImages": ".beads/reports/2026-10-19-raycast-empty-images.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter item icons now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline; EmptyView images and Form native/installed acceptance remain open. Form choice icons now have bounded shared-image source/JSDOM/offline first-party-child proof; EmptyView, full remote/Finder images and native/installed acceptance remain open."
+      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter items, Form choices and List/Grid EmptyView images now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline. EmptyView actions reuse the existing owned lane; actual paint, full remote/Finder and markdown images, native/AT/installed and human acceptance remain open."
     },
     {
       "id": "install-recovery",
