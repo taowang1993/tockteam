@@ -1,5 +1,7 @@
 # Confirmation Artwork Source Integration
 
+Later source checkpoint: [Confirmation Image Transforms](2026-10-18-raycast-alert-transforms.md), commit `47165b29`, adds selected-theme fallback, masks, tint and contrast. The results and unsupported-transform statements below describe this earlier saved checkpoint.
+
 Confirmation images can now resolve from the approved command's assets through the existing child process. The Desktop keeps an owned hidden window while loading; a saved answer skips both presentation and image loading. The package now includes the confirmation preload. This is an offline source, DOM and fake-window checkpoint. **The confirmation task, full feedback contract and handoff goal remain incomplete.**
 
 Saved commits:
