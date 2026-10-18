@@ -1,0 +1,4939 @@
+{
+  "schemaVersion": 1,
+  "sdkSha256": "1784c5f2adec5676e34d75950ebe25c12c4615df0d91a4ed596903a18bf4a2b3",
+  "lucide": {
+    "version": "0.473.0",
+    "license": "ISC",
+    "licenseSha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+    "libraryEntrySha256": "489905cefbe4be599ec2100a478498d75711d3358235e678bd56f8807585eb05",
+    "sharedAttributesSha256": "02b014c05a82c5bbfc9b12e6af9c37eb89bb356a8c19c4b489ca2a4145cbe15c"
+  },
+  "mappingSha256": "725a8cadc8016cdb15385daef27fa4e0cc3241eb325bb24261c02fde8d3d724b",
+  "ownedShapesSha256": "39b524c305eec598d0e4b12e68ec764bedd4d562bbd1b28b4e182e8038e19f6f",
+  "iconDataSha256": "853c750f439d64d45c16bbe632f6789dd4911b0186ce1a491bb4c524926fb786",
+  "entries": [
+    {
+      "literal": "add-person-16",
+      "sdkNames": [
+        "AddPerson"
+      ],
+      "kind": "lucide",
+      "glyph": "UserRoundPlus",
+      "module": "dist/esm/icons/user-round-plus.js",
+      "moduleSha256": "84cb4b8ccc657ea4154144c3b59d7dba62f779985af1e9051cb0e1c2b4a36e40",
+      "dataSha256": "676bceaa4b79e8a7465166643a5404e27bddd1a7883074d6421fb1ebcae05d06"
+    },
+    {
+      "literal": "airplane-16",
+      "sdkNames": [
+        "Airplane"
+      ],
+      "kind": "lucide",
+      "glyph": "Plane",
+      "module": "dist/esm/icons/plane.js",
+      "moduleSha256": "9e3f5f9b04880e19c06ba84e207eae9117afbb479d2f2847a64b4e40e203a2b4",
+      "dataSha256": "72f5af72edd5a82567257433c6462831f3f387e50b477d0a8c38d40ffb1e787f"
+    },
+    {
+      "literal": "airplane-filled-16",
+      "sdkNames": [
+        "AirplaneFilled"
+      ],
+      "kind": "lucide",
+      "glyph": "Plane",
+      "variant": "filled",
+      "module": "dist/esm/icons/plane.js",
+      "moduleSha256": "9e3f5f9b04880e19c06ba84e207eae9117afbb479d2f2847a64b4e40e203a2b4",
+      "dataSha256": "3f7cd3f4e6cb67c13a1cdbe08bb5c52992acda6e5c5f9a6e94c15dc764445e6b"
+    },
+    {
+      "literal": "airplane-landing-16",
+      "sdkNames": [
+        "AirplaneLanding"
+      ],
+      "kind": "lucide",
+      "glyph": "PlaneLanding",
+      "module": "dist/esm/icons/plane-landing.js",
+      "moduleSha256": "0b857cc59682ffd556dc6fb7e141e6e9f7f1821c26fd4fa82c6e3135009dc84e",
+      "dataSha256": "ff061d3987b40b5a98bc59d910fae526e3a30c30924cfd797d3a284c8f8cdd75"
+    },
+    {
+      "literal": "airplane-takeoff-16",
+      "sdkNames": [
+        "AirplaneTakeoff"
+      ],
+      "kind": "lucide",
+      "glyph": "PlaneTakeoff",
+      "module": "dist/esm/icons/plane-takeoff.js",
+      "moduleSha256": "ffab9b4be8fc3057353f7d66b960630cdf90a1458f5dcb09c8d25dd6173f984e",
+      "dataSha256": "c95a6200c603640e187e044df92cfbf2130c24943bafaf19310f29263ac155ef"
+    },
+    {
+      "literal": "airpods-16",
+      "sdkNames": [
+        "Airpods"
+      ],
+      "kind": "owned",
+      "shape": "earbuds",
+      "dataSha256": "fa546604d58ade9a90d7f5ef149996885344069cb4cf2cbaace829ecd50fb18b"
+    },
+    {
+      "literal": "alarm-16",
+      "sdkNames": [
+        "Alarm"
+      ],
+      "kind": "lucide",
+      "glyph": "AlarmClock",
+      "module": "dist/esm/icons/alarm-clock.js",
+      "moduleSha256": "05ad8f251fe7e1ada4d619451f6a6d0fbf4d5b94724fb2b9c934c837607043dc",
+      "dataSha256": "ed9d62a721f5c99eaeb196a24b23d57010b83ffe80788e78f63947c2482b6943"
+    },
+    {
+      "literal": "alarm-ringing-16",
+      "sdkNames": [
+        "AlarmRinging"
+      ],
+      "kind": "lucide",
+      "glyph": "AlarmClock",
+      "variant": "ringing",
+      "module": "dist/esm/icons/alarm-clock.js",
+      "moduleSha256": "05ad8f251fe7e1ada4d619451f6a6d0fbf4d5b94724fb2b9c934c837607043dc",
+      "dataSha256": "8287f03b40ccc529bc75ef5a5cb94e3c703a1d2cd70bf723076e34ec4521163e"
+    },
+    {
+      "literal": "align-centre-16",
+      "sdkNames": [
+        "AlignCentre"
+      ],
+      "kind": "lucide",
+      "glyph": "AlignCenter",
+      "module": "dist/esm/icons/align-center.js",
+      "moduleSha256": "9848e2c20bf77e6be9b0983ac28f380659f852370d87ad11dd62cd67c78ca77b",
+      "dataSha256": "196fc43e909cbc14990606ab4a752013d21909a6e7887b6d9aacf92603aed2b2"
+    },
+    {
+      "literal": "align-left-16",
+      "sdkNames": [
+        "AlignLeft"
+      ],
+      "kind": "lucide",
+      "glyph": "AlignLeft",
+      "module": "dist/esm/icons/align-left.js",
+      "moduleSha256": "8da4dfb7ea0683a663115644282fd553bb223aa3f7371b5aa55391256e3d6408",
+      "dataSha256": "8b2fc063243914a6453aa81b990661a21ff8fb8bd84bacae46b6dc40b5f9424b"
+    },
+    {
+      "literal": "align-right-16",
+      "sdkNames": [
+        "AlignRight"
+      ],
+      "kind": "lucide",
+      "glyph": "AlignRight",
+      "module": "dist/esm/icons/align-right.js",
+      "moduleSha256": "1b74ba9139990b1d412010d156d8e161e5d186be4b7a94c298842a54b660e858",
+      "dataSha256": "b7c7c4b38a16a74c1b3d66d57ab03a7cb2f7c1f0f98cb928b24559610bfc1a09"
+    },
+    {
+      "literal": "american-football-16",
+      "sdkNames": [
+        "AmericanFootball"
+      ],
+      "kind": "owned",
+      "shape": "american-football",
+      "dataSha256": "e5c1fda18ed4d8a2aa7f2a618f21aa2683b242ecf505c2fd831f3e2d30ebc379"
+    },
+    {
+      "literal": "anchor-16",
+      "sdkNames": [
+        "Anchor"
+      ],
+      "kind": "lucide",
+      "glyph": "Anchor",
+      "module": "dist/esm/icons/anchor.js",
+      "moduleSha256": "ef41cbed9269da9954e7736056351688d3ea90c25e628ccfa7c112b7ccf291b4",
+      "dataSha256": "a0a0770432ec9c9a9fc26d5e6b3f0360f90a2949d945b937560c28137e192273"
+    },
+    {
+      "literal": "app-window-16",
+      "sdkNames": [
+        "AppWindow",
+        "Window"
+      ],
+      "kind": "lucide",
+      "glyph": "AppWindow",
+      "module": "dist/esm/icons/app-window.js",
+      "moduleSha256": "202243f25b91a5e8b21eba5213c3923fd9947a18d3c1fce8d2e40f1efd56f78f",
+      "dataSha256": "930219e1087a902d210c04c4c584c845b1c42f576bfdc3c83ffb26d3846c96e8"
+    },
+    {
+      "literal": "app-window-grid-2x2-16",
+      "sdkNames": [
+        "AppWindowGrid2x2"
+      ],
+      "kind": "owned",
+      "shape": "window-grid",
+      "value": 2,
+      "dataSha256": "f1c217bd6afb31da34e260a184d3e4361f84e48e9421f6e2b465a1bf7f8f7f80"
+    },
+    {
+      "literal": "app-window-grid-3x3-16",
+      "sdkNames": [
+        "AppWindowGrid3x3"
+      ],
+      "kind": "owned",
+      "shape": "window-grid",
+      "value": 3,
+      "dataSha256": "56634b0b3f86850fb0d363a9fa954e1e0ef3e0c83dfbc48b34f65331ccfa44b5"
+    },
+    {
+      "literal": "app-window-list-16",
+      "sdkNames": [
+        "AppWindowList",
+        "List"
+      ],
+      "kind": "owned",
+      "shape": "window-list",
+      "dataSha256": "c063a4437b07018832d4d41dc9f2ed9c946f3a55da651bc934913bb4f98e119e"
+    },
+    {
+      "literal": "app-window-sidebar-left-16",
+      "sdkNames": [
+        "AppWindowSidebarLeft"
+      ],
+      "kind": "lucide",
+      "glyph": "PanelLeft",
+      "module": "dist/esm/icons/panel-left.js",
+      "moduleSha256": "bcf5126cc6a7a92f6e49efc4a72623595c0b8b5117f0337429f92854c7f67755",
+      "dataSha256": "a659e9ad7aea5e267081c560e2749f9659833b032803cc97a205632c89fd592b"
+    },
+    {
+      "literal": "app-window-sidebar-right-16",
+      "sdkNames": [
+        "AppWindowSidebarRight",
+        "Sidebar"
+      ],
+      "kind": "lucide",
+      "glyph": "PanelRight",
+      "module": "dist/esm/icons/panel-right.js",
+      "moduleSha256": "73d3498a3eb0f8fa53849ca8f39be35c9d0e2e5aa5c2175557201cf22c25d449",
+      "dataSha256": "4f7a21bc850756fddc45609264b44ee725156c4e33207e0f184abab5266496c7"
+    },
+    {
+      "literal": "arrow-clockwise-16",
+      "sdkNames": [
+        "ArrowClockwise",
+        "TwoArrowsClockwise"
+      ],
+      "kind": "lucide",
+      "glyph": "RotateCw",
+      "module": "dist/esm/icons/rotate-cw.js",
+      "moduleSha256": "a6353a5c202fe7d8ffed31f47520760dd3bbdae35d45ac09008737c42771da2d",
+      "dataSha256": "95b138a3035a12d05eca9b5737463ce8678f8ecc365683d83b29623732daa303"
+    },
+    {
+      "literal": "arrow-counter-clockwise-16",
+      "sdkNames": [
+        "ArrowCounterClockwise"
+      ],
+      "kind": "lucide",
+      "glyph": "RotateCcw",
+      "module": "dist/esm/icons/rotate-ccw.js",
+      "moduleSha256": "abc3f2272ed33fe5bd38ec2ea7920ee1c68b229c28de8c7cc1e8a3a6435a2c3f",
+      "dataSha256": "aab414179b5e2045cbc047aa777ebeb82b8fe1f99badf053750325bd16149483"
+    },
+    {
+      "literal": "arrow-down-16",
+      "sdkNames": [
+        "ArrowDown"
+      ],
+      "kind": "lucide",
+      "glyph": "ArrowDown",
+      "module": "dist/esm/icons/arrow-down.js",
+      "moduleSha256": "29d85c8868cb66e6a4a299299b5428001c4a927501698d27844c1d399403f3c3",
+      "dataSha256": "b733b9354d1f9f859549d2988b71cb370f299e58fab3d7f3ae8a9122bc8061dd"
+    },
+    {
+      "literal": "arrow-down-circle-16",
+      "sdkNames": [
+        "ArrowDownCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "ArrowDownCircle",
+      "module": "dist/esm/icons/circle-arrow-down.js",
+      "moduleSha256": "7ac8c7ce159154422ce89df83ec6b6560873891799e256dfdb5f3475ce206918",
+      "dataSha256": "a4aeb129ef0410c7cf558b5abaf482104e5d4d0f6bd9ddebfe1049bad4caf8c8"
+    },
+    {
+      "literal": "arrow-down-circle-filled-16",
+      "sdkNames": [
+        "ArrowDownCircleFilled"
+      ],
+      "kind": "owned",
+      "shape": "filled-circle-symbol",
+      "value": "arrow-down",
+      "dataSha256": "715457d13e5ba7b7ba57f13bda2b411a42ac485807f2f3152755c37daaba5b56"
+    },
+    {
+      "literal": "arrow-left-16",
+      "sdkNames": [
+        "ArrowLeft"
+      ],
+      "kind": "lucide",
+      "glyph": "ArrowLeft",
+      "module": "dist/esm/icons/arrow-left.js",
+      "moduleSha256": "1393819edc70d72434d0efbdebecefa8a77c4682f679b63dc16a5b9b97eb6cfd",
+      "dataSha256": "6823a0aa561d2fe25dabb0e1a7e96e29d682582ccfedebd5b48148880e9b9457"
+    },
+    {
+      "literal": "arrow-left-circle-16",
+      "sdkNames": [
+        "ArrowLeftCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "ArrowLeftCircle",
+      "module": "dist/esm/icons/circle-arrow-left.js",
+      "moduleSha256": "28b41fc62764589115556da9cbf32deab08f76de65078ad6af13f27a52079bc3",
+      "dataSha256": "766f41d5b3b8bd548ce72d2a37da17fe17a088dddecd569ce8eb536fbead4d09"
+    },
+    {
+      "literal": "arrow-left-circle-filled-16",
+      "sdkNames": [
+        "ArrowLeftCircleFilled"
+      ],
+      "kind": "owned",
+      "shape": "filled-circle-symbol",
+      "value": "arrow-left",
+      "dataSha256": "b12f6474e4b1302c132b4bef02b6c94820b6b5b9ad863260f2e3165412faa89c"
+    },
+    {
+      "literal": "arrow-ne-16",
+      "sdkNames": [
+        "ArrowNe"
+      ],
+      "kind": "lucide",
+      "glyph": "ArrowUpRight",
+      "module": "dist/esm/icons/arrow-up-right.js",
+      "moduleSha256": "b73f5578eded07ba0452cbfc47250cde8916eabf2854d4513245d3290f18a691",
+      "dataSha256": "c954ea7be2d52a0fe1f95f2d54006e243f2ce0f53d150df4fbbca9aafe20a3fc"
+    },
+    {
+      "literal": "arrow-right-16",
+      "sdkNames": [
+        "ArrowRight"
+      ],
+      "kind": "lucide",
+      "glyph": "ArrowRight",
+      "module": "dist/esm/icons/arrow-right.js",
+      "moduleSha256": "9699ac907bccfb3d49f95c82e51fd7b1c836de9e2045b5fff072b3b1e9c5ee67",
+      "dataSha256": "e5ea77a8ac15dbf7b1b29db58be99efd8f98d4dcf71d559b51efaab08e7ba07f"
+    },
+    {
+      "literal": "arrow-right-circle-16",
+      "sdkNames": [
+        "ArrowRightCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "ArrowRightCircle",
+      "module": "dist/esm/icons/circle-arrow-right.js",
+      "moduleSha256": "4863ff88f5a4a143910e1848f7695cd201121e5140bb0cd41899ac268c59f51c",
+      "dataSha256": "d52796b57e107946fe124a8da595dbc81acc3ffb16b825b0487e0b5cd3e5b1a9"
+    },
+    {
+      "literal": "arrow-right-circle-filled-16",
+      "sdkNames": [
+        "ArrowRightCircleFilled"
+      ],
+      "kind": "owned",
+      "shape": "filled-circle-symbol",
+      "value": "arrow-right",
+      "dataSha256": "531b717349a57cbfd50fef5b73ba0211dd045536c19312dd7fe3228b80ac7eb0"
+    },
+    {
+      "literal": "arrow-up-16",
+      "sdkNames": [
+        "ArrowUp"
+      ],
+      "kind": "lucide",
+      "glyph": "ArrowUp",
+      "module": "dist/esm/icons/arrow-up.js",
+      "moduleSha256": "cc21fc83c8a4a6996ffc9ca1906be8c092808a8168f073adaf01ea8b307e4dcd",
+      "dataSha256": "4bfc9326d95e898ca349504f59893b88fc033ca1b13c243858165cd3368b2e4b"
+    },
+    {
+      "literal": "arrow-up-circle-16",
+      "sdkNames": [
+        "ArrowUpCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "ArrowUpCircle",
+      "module": "dist/esm/icons/circle-arrow-up.js",
+      "moduleSha256": "941a0d3f87fde111353d69b25256983bd6ad5d2e2939f88724e52f2390aefec4",
+      "dataSha256": "daf7f94971021536f147ad3b0b2277f2e47620d80e244ba04594d180d22c83ad"
+    },
+    {
+      "literal": "arrow-up-circle-filled-16",
+      "sdkNames": [
+        "ArrowUpCircleFilled"
+      ],
+      "kind": "owned",
+      "shape": "filled-circle-symbol",
+      "value": "arrow-up",
+      "dataSha256": "f34aaf964c47cbdab251fe236ac0c510acf7ee2ffdb6ac910c6d1fccc9e13d2c"
+    },
+    {
+      "literal": "arrows-contract-16",
+      "sdkNames": [
+        "ArrowsContract"
+      ],
+      "kind": "lucide",
+      "glyph": "Shrink",
+      "module": "dist/esm/icons/shrink.js",
+      "moduleSha256": "0b511b9dd49db4a4f89dd2f1c1b814a4fb6b4ab5e0ab06aac1e992edf8f1dc8f",
+      "dataSha256": "dbe591b55633f81ff5c66fcb2cfaf659bf81123640341d8ffba61c0bd8c7301b"
+    },
+    {
+      "literal": "arrows-expand-16",
+      "sdkNames": [
+        "ArrowsExpand"
+      ],
+      "kind": "lucide",
+      "glyph": "Expand",
+      "module": "dist/esm/icons/expand.js",
+      "moduleSha256": "59ec20d0d965fe6d99527fd14a4786433e9d58a78ac7b0bb13ced5663c023eca",
+      "dataSha256": "4b28df091715d5aeec0b3eb01b0c6ff3411e88b8838f421642e131844d53741d"
+    },
+    {
+      "literal": "at-symbol-16",
+      "sdkNames": [
+        "AtSymbol"
+      ],
+      "kind": "lucide",
+      "glyph": "AtSign",
+      "module": "dist/esm/icons/at-sign.js",
+      "moduleSha256": "148ef35e21f702e2bf4c8246f5393643cbd6ad28097bfff4a697a90340338c5d",
+      "dataSha256": "1e135e7f558012ae9d0c441b3dfd95efcbddf284df803ba8b55ff63496304c1f"
+    },
+    {
+      "literal": "band-aid-16",
+      "sdkNames": [
+        "BandAid"
+      ],
+      "kind": "lucide",
+      "glyph": "Bandage",
+      "module": "dist/esm/icons/bandage.js",
+      "moduleSha256": "05f9db54edbc00f94cad10975b760c203b6452f65e287e6c6d6157bbe57d3160",
+      "dataSha256": "b52293d67f9b5d5898b7fceb7ee89a4dfafa0882d23cf27f17361aea528ac86f"
+    },
+    {
+      "literal": "bank-note-16",
+      "sdkNames": [
+        "BankNote"
+      ],
+      "kind": "lucide",
+      "glyph": "Banknote",
+      "module": "dist/esm/icons/banknote.js",
+      "moduleSha256": "f3247cc6b272db94654d2fdfbcf0253a51de499489bfdb8453f6e3ed5922b33d",
+      "dataSha256": "c770f4e9fc6acdd24e9e1d69eb494259617b557328267045747472816f1b2b44"
+    },
+    {
+      "literal": "bar-chart-16",
+      "sdkNames": [
+        "BarChart"
+      ],
+      "kind": "lucide",
+      "glyph": "BarChart",
+      "module": "dist/esm/icons/chart-no-axes-column-increasing.js",
+      "moduleSha256": "e2480e83e1a8b7842973b70bb4e26848bcc31d0741c4d018f9c2babe7df2acd0",
+      "dataSha256": "a4aca2d45683e00d63828d4f8ba5907b8957826eb23317313dfbf18ed886bb0e"
+    },
+    {
+      "literal": "bar-code-16",
+      "sdkNames": [
+        "BarCode"
+      ],
+      "kind": "lucide",
+      "glyph": "Barcode",
+      "module": "dist/esm/icons/barcode.js",
+      "moduleSha256": "fec92b4a0da04f347e620059557bcc27247b8e059973276622397e3b65087030",
+      "dataSha256": "14f21252387cdb20c640ec7803e0e9665959c089f8bbc81d068f2fdae1e5b348"
+    },
+    {
+      "literal": "bath-tub-16",
+      "sdkNames": [
+        "BathTub"
+      ],
+      "kind": "lucide",
+      "glyph": "Bath",
+      "module": "dist/esm/icons/bath.js",
+      "moduleSha256": "5167b17ce512b4085f9a1a0636bcb62587a261f127644776829e83c666948806",
+      "dataSha256": "dc5b67fc31f241f6dbab1ea214847eab1b62dcea2fdc17a1170aaf8da2b5cf9f"
+    },
+    {
+      "literal": "battery-16",
+      "sdkNames": [
+        "Battery"
+      ],
+      "kind": "lucide",
+      "glyph": "Battery",
+      "module": "dist/esm/icons/battery.js",
+      "moduleSha256": "852916c52d0f0616f8f953907e8fb173af171e2bb83faa65780841bb69de5f1d",
+      "dataSha256": "ebdc073c744fb60c35cde4a01345d77dcc8865fe3bf28bd2703074b2db936af8"
+    },
+    {
+      "literal": "battery-charging-16",
+      "sdkNames": [
+        "BatteryCharging"
+      ],
+      "kind": "lucide",
+      "glyph": "BatteryCharging",
+      "module": "dist/esm/icons/battery-charging.js",
+      "moduleSha256": "b0ef2aeecd2dec280edb604c78067826d20f32136da8ebfaebbc4e4511b6f0ec",
+      "dataSha256": "cde6904c9c011601d8c7d18e0919e02f3bbb53dd5101e5523c9d5a244aa7ab7b"
+    },
+    {
+      "literal": "battery-disabled-16",
+      "sdkNames": [
+        "BatteryDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "Battery",
+      "variant": "disabled",
+      "module": "dist/esm/icons/battery.js",
+      "moduleSha256": "852916c52d0f0616f8f953907e8fb173af171e2bb83faa65780841bb69de5f1d",
+      "dataSha256": "e8121b7ad48d7e728943430d194017595764567a7e72206e8bb0cd24a6de586b"
+    },
+    {
+      "literal": "bell-16",
+      "sdkNames": [
+        "Bell"
+      ],
+      "kind": "lucide",
+      "glyph": "Bell",
+      "module": "dist/esm/icons/bell.js",
+      "moduleSha256": "3a35183d70845f014d362e6ed651f043ddf0188d2b5d6f439695232ceaab73fe",
+      "dataSha256": "23c1e95ab56dfc6a396b4fdf840fe747fc2552d97b57745e243a4ed35ae63350"
+    },
+    {
+      "literal": "bell-disabled-16",
+      "sdkNames": [
+        "BellDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "BellOff",
+      "module": "dist/esm/icons/bell-off.js",
+      "moduleSha256": "2f8b691df37fca98561860dfa1395427fa0e0b4ad0398ecb03a37b927eb84928",
+      "dataSha256": "600602453190e368002dec0bae08c3742f3fe3fef89c4369353b182e46acffc2"
+    },
+    {
+      "literal": "bike-16",
+      "sdkNames": [
+        "Bike"
+      ],
+      "kind": "lucide",
+      "glyph": "Bike",
+      "module": "dist/esm/icons/bike.js",
+      "moduleSha256": "ed8c9c585a8c467488525d08163be61657ca93d541bad6a6b9c97ce8bfd60022",
+      "dataSha256": "2a7d79204c6c6f978ea1f844394369f4d1d793272cfa6e9ec56dabf858c50165"
+    },
+    {
+      "literal": "binoculars-16",
+      "sdkNames": [
+        "Binoculars"
+      ],
+      "kind": "lucide",
+      "glyph": "Binoculars",
+      "module": "dist/esm/icons/binoculars.js",
+      "moduleSha256": "0d600f74897f86dbfb2e15be7659067d07d1f3f82dfeb91f4a39d1e8cd4f3eff",
+      "dataSha256": "c201cce7494239795549b07159eecb320a769d0c541fadba837bdb65b25fd731"
+    },
+    {
+      "literal": "bird-16",
+      "sdkNames": [
+        "Bird"
+      ],
+      "kind": "lucide",
+      "glyph": "Bird",
+      "module": "dist/esm/icons/bird.js",
+      "moduleSha256": "40b1609527e4b0a2077334ae5234f4e7b280987e6b1d474c7372c4d0e49a9b2f",
+      "dataSha256": "0bd6988831505d89f4cfe5fea112fe02461528a9d5d472d28769bc3d366c1f92"
+    },
+    {
+      "literal": "blank-document-16",
+      "sdkNames": [
+        "BlankDocument",
+        "Document",
+        "TextDocument"
+      ],
+      "kind": "lucide",
+      "glyph": "File",
+      "module": "dist/esm/icons/file.js",
+      "moduleSha256": "2b9e2e4bbae93437627fa93d2334da0a45288c8d5665a1964af371c20c7997c9",
+      "dataSha256": "28734fd424756535689811ef3891054cb4f35e9101d8120783c88e5d70789237"
+    },
+    {
+      "literal": "bluetooth-16",
+      "sdkNames": [
+        "Bluetooth"
+      ],
+      "kind": "lucide",
+      "glyph": "Bluetooth",
+      "module": "dist/esm/icons/bluetooth.js",
+      "moduleSha256": "bcbe98500474355e867832b423613abdffcda67b0510a95a4587b800c7a6b943",
+      "dataSha256": "cda57bcf4049376c87df104ff5f8a7ede337a54863f499de7833df578ab21673"
+    },
+    {
+      "literal": "boat-16",
+      "sdkNames": [
+        "Boat"
+      ],
+      "kind": "lucide",
+      "glyph": "Sailboat",
+      "module": "dist/esm/icons/sailboat.js",
+      "moduleSha256": "67832e266a60ec20d9f9cc193a5f3a03ac5dab692dcc4e602fe2629b336c8d37",
+      "dataSha256": "132b58d08b9ae092bd20a79b2123b0345fae7d1c7b91c9fa6dae644e71781d06"
+    },
+    {
+      "literal": "bold-16",
+      "sdkNames": [
+        "Bold"
+      ],
+      "kind": "lucide",
+      "glyph": "Bold",
+      "module": "dist/esm/icons/bold.js",
+      "moduleSha256": "958bb4fda3382af398169d6a98a8cbe24dbfbde6674a7e022140f651b8fc50b2",
+      "dataSha256": "f214f2907b702620cdf380044675a6c2434e3489c891f5f635c8889af37bdd2c"
+    },
+    {
+      "literal": "bolt-16",
+      "sdkNames": [
+        "Bolt"
+      ],
+      "kind": "lucide",
+      "glyph": "Bolt",
+      "module": "dist/esm/icons/bolt.js",
+      "moduleSha256": "5928d107babf11871136fde90b3a7863d668193c4238fe56fd57fd666922313b",
+      "dataSha256": "37a6917f63dc6124d00e485d3336d0ef5c1d970b3bf9ed67e39fbdff3729b2fb"
+    },
+    {
+      "literal": "bolt-disabled-16",
+      "sdkNames": [
+        "BoltDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "ZapOff",
+      "module": "dist/esm/icons/zap-off.js",
+      "moduleSha256": "364f69ef662bacc1e4999666971f18d3c7cfa0c99b3399d5f3748b96e8800781",
+      "dataSha256": "584559cf88270171d8352601fadaaf6ea00a65166225899338bd781bb452ee25"
+    },
+    {
+      "literal": "book-16",
+      "sdkNames": [
+        "Book"
+      ],
+      "kind": "lucide",
+      "glyph": "Book",
+      "module": "dist/esm/icons/book.js",
+      "moduleSha256": "3df771a5d414e9d43c414565268241c35e15b9436e8a341b9690150c4fa9e21f",
+      "dataSha256": "0260e27b9540a92a99104a71c3db73079dd8ebd6546a791ea3b3c3fbab68d790"
+    },
+    {
+      "literal": "bookmark-16",
+      "sdkNames": [
+        "Bookmark"
+      ],
+      "kind": "lucide",
+      "glyph": "Bookmark",
+      "module": "dist/esm/icons/bookmark.js",
+      "moduleSha256": "3a2ff6740accceff0fcc506fa0c89effe6704287130e795d0d4e3152d02bbc91",
+      "dataSha256": "f5b86a58fc813d9a050116e7ab2102c05183256d4d3d2a7076ea5064f45f22bb"
+    },
+    {
+      "literal": "box-16",
+      "sdkNames": [
+        "Box"
+      ],
+      "kind": "lucide",
+      "glyph": "Box",
+      "module": "dist/esm/icons/box.js",
+      "moduleSha256": "5b6c5fa5142edf526c13aab5ea6113fc126b1b7f9b24aff2e5c2c5230632b51b",
+      "dataSha256": "f936d1c5a83a4b9b26a96e9bdb3d3a61cf71589db6781ffc3d5ba422cd6e9224"
+    },
+    {
+      "literal": "brush-16",
+      "sdkNames": [
+        "Brush"
+      ],
+      "kind": "lucide",
+      "glyph": "Brush",
+      "module": "dist/esm/icons/brush.js",
+      "moduleSha256": "41f03e12dce06cd307bf8c563a34f818a00ad8049456e89fd095edc40e6507d9",
+      "dataSha256": "ccea97c9d34f377c37ac956054f89e181ace4aadf85ae8589020c08193d8e3ae"
+    },
+    {
+      "literal": "speech-bubble-16",
+      "sdkNames": [
+        "Bubble",
+        "Message",
+        "SpeechBubble"
+      ],
+      "kind": "lucide",
+      "glyph": "MessageCircle",
+      "module": "dist/esm/icons/message-circle.js",
+      "moduleSha256": "e97ed3054e8baa1c3d0cb99b99d460a4d10b231a0bc8e9d1d23a3e43c1100e39",
+      "dataSha256": "b55eff1218be9a38f072f81d0631b7125dcb35246087d03b848b62ada3140c42"
+    },
+    {
+      "literal": "bug-16",
+      "sdkNames": [
+        "Bug"
+      ],
+      "kind": "lucide",
+      "glyph": "Bug",
+      "module": "dist/esm/icons/bug.js",
+      "moduleSha256": "3d5bc9b6fbf0ef04f8d5b4e94d6b8cf7bcdfd6af5db896ef4abb6dc7f0f2de77",
+      "dataSha256": "b7aaa6c93275828e772b90d712df247f2be31786397a76444d70ff3a9ebe7707"
+    },
+    {
+      "literal": "building-16",
+      "sdkNames": [
+        "Building"
+      ],
+      "kind": "lucide",
+      "glyph": "Building",
+      "module": "dist/esm/icons/building.js",
+      "moduleSha256": "69912922001562c7399aa82f917656b7ee40d1685307b52bdcffe56bca9e3364",
+      "dataSha256": "284ac0a807d602e75458e2492ea9ba4e832f4fceabce73cc7cbf334979978d02"
+    },
+    {
+      "literal": "bullet-points-16",
+      "sdkNames": [
+        "BulletPoints"
+      ],
+      "kind": "lucide",
+      "glyph": "List",
+      "module": "dist/esm/icons/list.js",
+      "moduleSha256": "405184c7c4b1d662e8248b51664f70df53d93010b288bb33ffa7ed3df2f675fb",
+      "dataSha256": "ecf482d991fc492a728c4858a60aa9c3facae67a5f7b55b1dbf0877e19341a2c"
+    },
+    {
+      "literal": "bulls-eye-16",
+      "sdkNames": [
+        "BullsEye"
+      ],
+      "kind": "lucide",
+      "glyph": "Target",
+      "module": "dist/esm/icons/target.js",
+      "moduleSha256": "50cb6b50376de36e56e43b9b51dae16cc76cd9d955dcae3b76e10cd64e303682",
+      "dataSha256": "5b5c2540d3ae660969fe26918b0f0d60e696c3ce3437d17a6dab375f335ea837"
+    },
+    {
+      "literal": "bulls-eye-missed-16",
+      "sdkNames": [
+        "BullsEyeMissed"
+      ],
+      "kind": "lucide",
+      "glyph": "Target",
+      "variant": "missed",
+      "module": "dist/esm/icons/target.js",
+      "moduleSha256": "50cb6b50376de36e56e43b9b51dae16cc76cd9d955dcae3b76e10cd64e303682",
+      "dataSha256": "c72ff6d87d03dda2465dae855e0e7e5d22d32f33b16184eedf39f10efab68beb"
+    },
+    {
+      "literal": "buoy-16",
+      "sdkNames": [
+        "Buoy"
+      ],
+      "kind": "lucide",
+      "glyph": "LifeBuoy",
+      "module": "dist/esm/icons/life-buoy.js",
+      "moduleSha256": "f83c6ec4b91c66d5a995e751f4a73ee29e58481d3e2c4f2d7ad81ce8ff819015",
+      "dataSha256": "562193ae68c8e37f120fb7c617f0fba9a19e641edfcf8f936876f5f319da90e8"
+    },
+    {
+      "literal": "calculator-16",
+      "sdkNames": [
+        "Calculator"
+      ],
+      "kind": "lucide",
+      "glyph": "Calculator",
+      "module": "dist/esm/icons/calculator.js",
+      "moduleSha256": "b85bc6a74fbee6d877ac28c41023704ec33067f526f22bfe9d203274ae0a00e6",
+      "dataSha256": "3d689ea26a6f7567e66e7e5f0b9a0c7be98a8aefc2ed623085c821266b4e8297"
+    },
+    {
+      "literal": "calendar-16",
+      "sdkNames": [
+        "Calendar"
+      ],
+      "kind": "lucide",
+      "glyph": "Calendar",
+      "module": "dist/esm/icons/calendar.js",
+      "moduleSha256": "e6e0217aeacd51c63f0c2dc274111323ae1ec49b71ea8538283dcf7ae2560916",
+      "dataSha256": "65185c79494ccd83232d6dd7ccf4eea403b36a40c8aa594e659dba90991292e0"
+    },
+    {
+      "literal": "camera-16",
+      "sdkNames": [
+        "Camera"
+      ],
+      "kind": "lucide",
+      "glyph": "Camera",
+      "module": "dist/esm/icons/camera.js",
+      "moduleSha256": "7abebc1102cb6dcb476cf4a838012534f46d209bb16d548c38e97cd8c1348056",
+      "dataSha256": "c2a439621427a139265e026b8a4ecca8106443f72883df838322302d3b3d2f79"
+    },
+    {
+      "literal": "car-16",
+      "sdkNames": [
+        "Car"
+      ],
+      "kind": "lucide",
+      "glyph": "Car",
+      "module": "dist/esm/icons/car.js",
+      "moduleSha256": "1fce41f9ad52f3ed13a9f5b99c67ac93e04ca29040164f0a605b3e97560d0d6f",
+      "dataSha256": "f9f8ea83a061b606d0dded69edbc406fae99dd504f2354efa909c0626522c12b"
+    },
+    {
+      "literal": "cart-16",
+      "sdkNames": [
+        "Cart"
+      ],
+      "kind": "lucide",
+      "glyph": "ShoppingCart",
+      "module": "dist/esm/icons/shopping-cart.js",
+      "moduleSha256": "7685f5601e3cd83aa5244506f347ad2cfeced85cf031cdf7ff31f01b743570a0",
+      "dataSha256": "7e614593d8ab979e202379e22df81b8c1bb2a12b95443677ed40d0212ac23a5a"
+    },
+    {
+      "literal": "cd-16",
+      "sdkNames": [
+        "Cd"
+      ],
+      "kind": "lucide",
+      "glyph": "Disc3",
+      "module": "dist/esm/icons/disc-3.js",
+      "moduleSha256": "f1b9259748763d5d1638e697774fb43add5c9009e4d4add390579d6d4e1bcffe",
+      "dataSha256": "ce9812103147d720826cf9a7b62d38cfe53ba7c22c6f72370f7e317cfa768146"
+    },
+    {
+      "literal": "center-16",
+      "sdkNames": [
+        "Center"
+      ],
+      "kind": "lucide",
+      "glyph": "AlignCenterHorizontal",
+      "module": "dist/esm/icons/align-center-horizontal.js",
+      "moduleSha256": "ad959fc9513a0549ca8355694bdebe226372d73064b1bc519bf871bfe73371b9",
+      "dataSha256": "d0bfac12d6a2d4bb838777231f749ed96f4a7cfd1b023bb2a132ca003bf304e2"
+    },
+    {
+      "literal": "check-16",
+      "sdkNames": [
+        "Check"
+      ],
+      "kind": "lucide",
+      "glyph": "Check",
+      "module": "dist/esm/icons/check.js",
+      "moduleSha256": "e45f6c035745e3313cbea8b4715fbd6fd06e2acede683b0df0e629446032caf6",
+      "dataSha256": "a26313b42b355f22e0e0c74e4458642f450981949e02e2db326fb8b7a941ac6c"
+    },
+    {
+      "literal": "check-circle-16",
+      "sdkNames": [
+        "CheckCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "CheckCircle",
+      "module": "dist/esm/icons/circle-check-big.js",
+      "moduleSha256": "3c7e627315fb1b5b728a722499022dae32d40440c0ea7161059feee74a437766",
+      "dataSha256": "7b5e36e8fe3d82a33102d3a445eb454324301b01df63a18fa68da3fddc8afb16"
+    },
+    {
+      "literal": "check-list-16",
+      "sdkNames": [
+        "CheckList"
+      ],
+      "kind": "lucide",
+      "glyph": "ListChecks",
+      "module": "dist/esm/icons/list-checks.js",
+      "moduleSha256": "63118d1e8868b8aceedfdc1709ccd28125d179c7697f5ac75c8c4ec3d741b1f6",
+      "dataSha256": "9689924ecdead0e70c1dd3cffcc3f73b9a973e0b9552fb0423167ad8cbfd0d75"
+    },
+    {
+      "literal": "check-rosette-16",
+      "sdkNames": [
+        "CheckRosette"
+      ],
+      "kind": "lucide",
+      "glyph": "BadgeCheck",
+      "module": "dist/esm/icons/badge-check.js",
+      "moduleSha256": "ee5028ae79e2a503f3ee7423909d4ba2f0211643d1f0450f954d41a87ddfe45f",
+      "dataSha256": "bb8ff754a0ae31dcc2602de19e80f64c8e1c3b2b9ea2cfa42099779c785eb642"
+    },
+    {
+      "literal": "checkmark-16",
+      "sdkNames": [
+        "Checkmark"
+      ],
+      "kind": "lucide",
+      "glyph": "Check",
+      "module": "dist/esm/icons/check.js",
+      "moduleSha256": "e45f6c035745e3313cbea8b4715fbd6fd06e2acede683b0df0e629446032caf6",
+      "dataSha256": "a26313b42b355f22e0e0c74e4458642f450981949e02e2db326fb8b7a941ac6c"
+    },
+    {
+      "literal": "chess-piece-16",
+      "sdkNames": [
+        "ChessPiece"
+      ],
+      "kind": "owned",
+      "shape": "chess-knight",
+      "dataSha256": "061f18a5ab47b7f3e240e9fc080590e1ad7388621cbf9b457cd9d5fcb8dd28d5"
+    },
+    {
+      "literal": "chevron-down-16",
+      "sdkNames": [
+        "ChevronDown"
+      ],
+      "kind": "lucide",
+      "glyph": "ChevronDown",
+      "module": "dist/esm/icons/chevron-down.js",
+      "moduleSha256": "e30582d889eab8b859a2e75244a29097284493062513c01afbf85cc6a4a518bf",
+      "dataSha256": "a07cd72602194a2f23528630d7c5216a98fe88bbfe6bada04e638ab249b7e80f"
+    },
+    {
+      "literal": "chevron-down-small-16",
+      "sdkNames": [
+        "ChevronDownSmall"
+      ],
+      "kind": "lucide",
+      "glyph": "ChevronDown",
+      "module": "dist/esm/icons/chevron-down.js",
+      "moduleSha256": "e30582d889eab8b859a2e75244a29097284493062513c01afbf85cc6a4a518bf",
+      "dataSha256": "a07cd72602194a2f23528630d7c5216a98fe88bbfe6bada04e638ab249b7e80f"
+    },
+    {
+      "literal": "chevron-left-16",
+      "sdkNames": [
+        "ChevronLeft"
+      ],
+      "kind": "lucide",
+      "glyph": "ChevronLeft",
+      "module": "dist/esm/icons/chevron-left.js",
+      "moduleSha256": "29a035c969f6494199e12ed5ce4626ff3b0f8e0a0e0e7972fe8f619794625965",
+      "dataSha256": "10df096cf12ad94cb52f502036ca9900ca7ffbb032c2105493ae060aecdb9fdf"
+    },
+    {
+      "literal": "chevron-left-small-16",
+      "sdkNames": [
+        "ChevronLeftSmall"
+      ],
+      "kind": "lucide",
+      "glyph": "ChevronLeft",
+      "module": "dist/esm/icons/chevron-left.js",
+      "moduleSha256": "29a035c969f6494199e12ed5ce4626ff3b0f8e0a0e0e7972fe8f619794625965",
+      "dataSha256": "10df096cf12ad94cb52f502036ca9900ca7ffbb032c2105493ae060aecdb9fdf"
+    },
+    {
+      "literal": "chevron-right-16",
+      "sdkNames": [
+        "ChevronRight"
+      ],
+      "kind": "lucide",
+      "glyph": "ChevronRight",
+      "module": "dist/esm/icons/chevron-right.js",
+      "moduleSha256": "aee1ce142317291762c47dec33bbdb7c2a00c3ffee000627b77b3038ffc38bb4",
+      "dataSha256": "883644c7257d020bd9282217c778e10c0c62187c2bc13ac53a6b054e7c6e6b77"
+    },
+    {
+      "literal": "chevron-right-small-16",
+      "sdkNames": [
+        "ChevronRightSmall"
+      ],
+      "kind": "lucide",
+      "glyph": "ChevronRight",
+      "module": "dist/esm/icons/chevron-right.js",
+      "moduleSha256": "aee1ce142317291762c47dec33bbdb7c2a00c3ffee000627b77b3038ffc38bb4",
+      "dataSha256": "883644c7257d020bd9282217c778e10c0c62187c2bc13ac53a6b054e7c6e6b77"
+    },
+    {
+      "literal": "chevron-up-16",
+      "sdkNames": [
+        "ChevronUp"
+      ],
+      "kind": "lucide",
+      "glyph": "ChevronUp",
+      "module": "dist/esm/icons/chevron-up.js",
+      "moduleSha256": "512628f48775d7be7f77d243d3cb7d21c0e7a271a5a6cec7a3b33f22ad90207d",
+      "dataSha256": "9455ce0c331a246ddf5a1339c347b24eccc4001fc1bcac5f10a1ba20f0ccb624"
+    },
+    {
+      "literal": "chevron-up-down-16",
+      "sdkNames": [
+        "ChevronUpDown"
+      ],
+      "kind": "lucide",
+      "glyph": "ChevronsUpDown",
+      "module": "dist/esm/icons/chevrons-up-down.js",
+      "moduleSha256": "84f2b84e5da1e267db2843a331227e3224ea158c24c0d936ac8127a4f73f7b83",
+      "dataSha256": "5b60bcfaeed72c6e24c2d471a4d334a74d017707111a0e5e5577b1518b314050"
+    },
+    {
+      "literal": "chevron-up-small-16",
+      "sdkNames": [
+        "ChevronUpSmall"
+      ],
+      "kind": "lucide",
+      "glyph": "ChevronUp",
+      "module": "dist/esm/icons/chevron-up.js",
+      "moduleSha256": "512628f48775d7be7f77d243d3cb7d21c0e7a271a5a6cec7a3b33f22ad90207d",
+      "dataSha256": "9455ce0c331a246ddf5a1339c347b24eccc4001fc1bcac5f10a1ba20f0ccb624"
+    },
+    {
+      "literal": "circle-16",
+      "sdkNames": [
+        "Circle"
+      ],
+      "kind": "lucide",
+      "glyph": "Circle",
+      "module": "dist/esm/icons/circle.js",
+      "moduleSha256": "88daf4165da7b72e3fad3bc61f4a386b7ff602afbcee90dd533d7b82bdb9b94d",
+      "dataSha256": "2da0d44258aa9f88399c50a6ee77e4ff3fbc83b976f219a54f7900f14dbd3c5c"
+    },
+    {
+      "literal": "circle-disabled-16",
+      "sdkNames": [
+        "CircleDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "CircleOff",
+      "module": "dist/esm/icons/circle-off.js",
+      "moduleSha256": "4a75fa634b2f35009171eeed6b19b5ff2fd748872dc6ba211a86fb4901f39e1d",
+      "dataSha256": "68fe403d5bd51872a329b1fbbd9ec1980a38ceb0002a49c260a2abcb3aad7066"
+    },
+    {
+      "literal": "circle-ellipsis-16",
+      "sdkNames": [
+        "CircleEllipsis"
+      ],
+      "kind": "lucide",
+      "glyph": "CircleEllipsis",
+      "module": "dist/esm/icons/circle-ellipsis.js",
+      "moduleSha256": "a626f452a1fbeaaa418f997191af9c3270d34cd618fdf3a62e729777abb241d0",
+      "dataSha256": "151f87b7ff17995bfbf886a9229175de856664cabf9dd772c84df427070efe1b"
+    },
+    {
+      "literal": "circle-filled-16",
+      "sdkNames": [
+        "CircleFilled"
+      ],
+      "kind": "lucide",
+      "glyph": "Circle",
+      "variant": "filled",
+      "module": "dist/esm/icons/circle.js",
+      "moduleSha256": "88daf4165da7b72e3fad3bc61f4a386b7ff602afbcee90dd533d7b82bdb9b94d",
+      "dataSha256": "f9bd88d3267230515ddbb1bf4df123c60ebc00735f913bd24657f2df44fe9115"
+    },
+    {
+      "literal": "circle-progress-16",
+      "sdkNames": [
+        "CircleProgress"
+      ],
+      "kind": "owned",
+      "shape": "progress",
+      "value": 0,
+      "dataSha256": "fb94df74a95780671edb33ce37141f7042ac8c13a6a71814e51f0befd1ddbc2f"
+    },
+    {
+      "literal": "circle-progress-100-16",
+      "sdkNames": [
+        "CircleProgress100"
+      ],
+      "kind": "owned",
+      "shape": "progress",
+      "value": 100,
+      "dataSha256": "38a3f5f3bdbabdd380d675f63d99cada2d9bbfb574b80db454a56614b753b13b"
+    },
+    {
+      "literal": "circle-progress-25-16",
+      "sdkNames": [
+        "CircleProgress25"
+      ],
+      "kind": "owned",
+      "shape": "progress",
+      "value": 25,
+      "dataSha256": "1eca49385f45b190f22db25d516608a3f6cd103873b55486b21db55564b339b4"
+    },
+    {
+      "literal": "circle-progress-50-16",
+      "sdkNames": [
+        "CircleProgress50"
+      ],
+      "kind": "owned",
+      "shape": "progress",
+      "value": 50,
+      "dataSha256": "3d46290ebec467d11c86088373c54aaa3c4a3f7689d052a4333527a8064566c7"
+    },
+    {
+      "literal": "circle-progress-75-16",
+      "sdkNames": [
+        "CircleProgress75"
+      ],
+      "kind": "owned",
+      "shape": "progress",
+      "value": 75,
+      "dataSha256": "feaad2b64ee82d53ff1561e5abd4ec0abe5dbdcea6ed59cf5c75782917a44776"
+    },
+    {
+      "literal": "clear-formatting-16",
+      "sdkNames": [
+        "ClearFormatting"
+      ],
+      "kind": "lucide",
+      "glyph": "RemoveFormatting",
+      "module": "dist/esm/icons/remove-formatting.js",
+      "moduleSha256": "5b5ca6276454adf774597eb1175a3391884cc5da6f36e3c359d6a36724a95255",
+      "dataSha256": "2202e529c2d7074e2612a871d5d34417e9f65ec1c05b1920d172811a79150c81"
+    },
+    {
+      "literal": "copy-clipboard-16",
+      "sdkNames": [
+        "Clipboard",
+        "CopyClipboard"
+      ],
+      "kind": "lucide",
+      "glyph": "Clipboard",
+      "module": "dist/esm/icons/clipboard.js",
+      "moduleSha256": "0023c3e7807f9ec1515dc38e36699b41149d17e24b6748f1ce0e8cf4c04decad",
+      "dataSha256": "922beab8124bc8ae42c058f978523d48030f651559e6d361b7c3e0f3d6aaa1b1"
+    },
+    {
+      "literal": "clock-16",
+      "sdkNames": [
+        "Clock"
+      ],
+      "kind": "lucide",
+      "glyph": "Clock",
+      "module": "dist/esm/icons/clock.js",
+      "moduleSha256": "14f0786f9f482d00cf5475a5879b5c5bcf3b0db99aaaf4f4273648e8610ceebb",
+      "dataSha256": "14f78e53a5bcf933d1351c2567b76198a6b8adbb0e782c6cd241f48bf861f10c"
+    },
+    {
+      "literal": "cloud-16",
+      "sdkNames": [
+        "Cloud"
+      ],
+      "kind": "lucide",
+      "glyph": "Cloud",
+      "module": "dist/esm/icons/cloud.js",
+      "moduleSha256": "4b9347771626831204ac32519a11a8e488e10ccc3d211e921a45845d97365789",
+      "dataSha256": "3d877af1915ac0f83175044da1a04f8e1d0e4cf1e1be9c9462d41ab2f4717cd8"
+    },
+    {
+      "literal": "cloud-lightning-16",
+      "sdkNames": [
+        "CloudLightning"
+      ],
+      "kind": "lucide",
+      "glyph": "CloudLightning",
+      "module": "dist/esm/icons/cloud-lightning.js",
+      "moduleSha256": "5182f7a219fff343f0442a1ce90f004f29f89c08dc356b9e02bd2009428f60ad",
+      "dataSha256": "b23f3d0d6bc891cc4bc57527127105775eb6bbf3bede1ff7008ce5fda3f21aab"
+    },
+    {
+      "literal": "cloud-rain-16",
+      "sdkNames": [
+        "CloudRain"
+      ],
+      "kind": "lucide",
+      "glyph": "CloudRain",
+      "module": "dist/esm/icons/cloud-rain.js",
+      "moduleSha256": "48f8c10cec124b58ced907404473dee5535ddc4e1b79c2e6fa6d39378cd87d1d",
+      "dataSha256": "06d08369acb92b7ac8ff79fd142f55ef617dd4d58f76c4df651b8cdebaa06f78"
+    },
+    {
+      "literal": "cloud-snow-16",
+      "sdkNames": [
+        "CloudSnow"
+      ],
+      "kind": "lucide",
+      "glyph": "CloudSnow",
+      "module": "dist/esm/icons/cloud-snow.js",
+      "moduleSha256": "b5b22e5cf1cdd1c46ffa31968631a7cf7e9238bfa8bf195d7a73a0f733c9d6df",
+      "dataSha256": "f3226b9b940001c9145bd09c47c38679726e6d8befcaaf458dd8d26f812e8114"
+    },
+    {
+      "literal": "cloud-sun-16",
+      "sdkNames": [
+        "CloudSun"
+      ],
+      "kind": "lucide",
+      "glyph": "CloudSun",
+      "module": "dist/esm/icons/cloud-sun.js",
+      "moduleSha256": "e23a70da2cab6b64fd805ee85a5a2c8a198f36402e3d743439187c897d3c268c",
+      "dataSha256": "0848f061914d4b44100f89c87e76e55f340a52fb56204d873aa0f9902d8bdabf"
+    },
+    {
+      "literal": "code-16",
+      "sdkNames": [
+        "Code"
+      ],
+      "kind": "lucide",
+      "glyph": "Code",
+      "module": "dist/esm/icons/code.js",
+      "moduleSha256": "72f707a17b107c4aa59670b8b7a37f5cf754ef193218465c88cf1126e31a2179",
+      "dataSha256": "22756b823729f902f54760e43dca1d26ed5951c2215ca2334a4dc978517011a5"
+    },
+    {
+      "literal": "code-block-16",
+      "sdkNames": [
+        "CodeBlock"
+      ],
+      "kind": "lucide",
+      "glyph": "SquareCode",
+      "module": "dist/esm/icons/square-code.js",
+      "moduleSha256": "ef8034790961f9f473b26af6629772e28ef114f578df62fef1f740faa47e29ef",
+      "dataSha256": "df9861ae909be17983f1f120d005163a5fdb60da5de95ebdfa29fcd6a4d934ed"
+    },
+    {
+      "literal": "cog-16",
+      "sdkNames": [
+        "Cog",
+        "Gear"
+      ],
+      "kind": "lucide",
+      "glyph": "Cog",
+      "module": "dist/esm/icons/cog.js",
+      "moduleSha256": "9f5dd96dda7f21118241cc62478d1e24f1ccc030704f3e5d57d2d7e35e7e234e",
+      "dataSha256": "95cae1a136fbd5ba10ffe13ebd12bca112806b15cdc55669fc094b0db464778e"
+    },
+    {
+      "literal": "coin-16",
+      "sdkNames": [
+        "Coin"
+      ],
+      "kind": "lucide",
+      "glyph": "CircleDollarSign",
+      "module": "dist/esm/icons/circle-dollar-sign.js",
+      "moduleSha256": "fb4047cd4cf82a8cbb82d6f4eed0a425ab3b33a3d8ec0aa7546874dc0bf27b0a",
+      "dataSha256": "47f6aa408ef1fa84715f00f0f618b6e9af878d8f206eff32984f8030512b7961"
+    },
+    {
+      "literal": "coins-16",
+      "sdkNames": [
+        "Coins"
+      ],
+      "kind": "lucide",
+      "glyph": "Coins",
+      "module": "dist/esm/icons/coins.js",
+      "moduleSha256": "a01068f1076ed45b3807806f5a7cd7ee3f2d7f3be221205a89f1301dcb7105a1",
+      "dataSha256": "20ac2d2eb183b91f00371b266d9f86b57962f555c1d2167c43d3fac749264d7c"
+    },
+    {
+      "literal": "command-symbol-16",
+      "sdkNames": [
+        "CommandSymbol"
+      ],
+      "kind": "lucide",
+      "glyph": "Command",
+      "module": "dist/esm/icons/command.js",
+      "moduleSha256": "626733a5fe2f157a5bba14e08d63001a2401617a5c3fe4d226a32ed20802ab77",
+      "dataSha256": "7c405d7f66e8395ecf6201a9cd6077ac7e56687aecc47ddb6842f273e588e614"
+    },
+    {
+      "literal": "compass-16",
+      "sdkNames": [
+        "Compass"
+      ],
+      "kind": "lucide",
+      "glyph": "Compass",
+      "module": "dist/esm/icons/compass.js",
+      "moduleSha256": "9ebdf9efbb014f842124b07544d4fa595b6fe72c343b66a7ad79700eb09bc5f6",
+      "dataSha256": "0aba3d4c5db0444fe335fdd127951907a90fc099a6aff7c9850183ba6112c15e"
+    },
+    {
+      "literal": "computer-chip-16",
+      "sdkNames": [
+        "ComputerChip",
+        "MemoryChip"
+      ],
+      "kind": "lucide",
+      "glyph": "Cpu",
+      "module": "dist/esm/icons/cpu.js",
+      "moduleSha256": "ced9df60db8e5572a2a17baccf23b71fe533e1bf5521381a29b80c775fb6acc1",
+      "dataSha256": "53212ea4304f4c7c832107c327797f9e860e8b1b4232a22b424abee8a422efd2"
+    },
+    {
+      "literal": "contrast-16",
+      "sdkNames": [
+        "Contrast"
+      ],
+      "kind": "lucide",
+      "glyph": "Contrast",
+      "module": "dist/esm/icons/contrast.js",
+      "moduleSha256": "d4def3f09643a4a48da9f74e9ddcf0f7d9ebe36de25cfd3d68fb2c256195c5c4",
+      "dataSha256": "6f06248ebedf693458fde3a37449cd8b95e368e3a1c591208e1a58859f7cee42"
+    },
+    {
+      "literal": "credit-card-16",
+      "sdkNames": [
+        "CreditCard"
+      ],
+      "kind": "lucide",
+      "glyph": "CreditCard",
+      "module": "dist/esm/icons/credit-card.js",
+      "moduleSha256": "e3cf1ce43f19f0c9a47f07ed8e43733847263c65aacc44cc5cb3daf03f87d898",
+      "dataSha256": "d45717aaf49422f1408870d7ee2b7d5e9c5a340ec9e0369323abf89730058507"
+    },
+    {
+      "literal": "cricket-ball-16",
+      "sdkNames": [
+        "CricketBall"
+      ],
+      "kind": "owned",
+      "shape": "cricket-ball",
+      "dataSha256": "dd6dccaf455ee2c6f3ed76aa430d6fd4738ca255bcd4aeac88fe5406d2d3baee"
+    },
+    {
+      "literal": "crop-16",
+      "sdkNames": [
+        "Crop"
+      ],
+      "kind": "lucide",
+      "glyph": "Crop",
+      "module": "dist/esm/icons/crop.js",
+      "moduleSha256": "e60737573eb7cc366ebff2b119439b7caadb52fa2ca05b8c2adc71f565e98fa0",
+      "dataSha256": "356c25bce644f0de7ea45390519e7f7622b6a65ecb583ebf625dce97cdd43acc"
+    },
+    {
+      "literal": "crown-16",
+      "sdkNames": [
+        "Crown"
+      ],
+      "kind": "lucide",
+      "glyph": "Crown",
+      "module": "dist/esm/icons/crown.js",
+      "moduleSha256": "795293bbce89c75ef9864d54a4fdf3e345a0a479a53e9e13b8e4a187fd179a66",
+      "dataSha256": "2841e34cd92034dab0d8b895fc4aba741b412fc2ae1ec2fee24b918948c04c4e"
+    },
+    {
+      "literal": "crypto-16",
+      "sdkNames": [
+        "Crypto"
+      ],
+      "kind": "lucide",
+      "glyph": "Bitcoin",
+      "module": "dist/esm/icons/bitcoin.js",
+      "moduleSha256": "2c63ca58e6505d9c52874854b18ec00a96ed36ffcf7ea441daa2b4bfaf9294f2",
+      "dataSha256": "e750f01fcc67eebb539823b74766907b514a76af2dc1ad24d2d92652e988a5cc"
+    },
+    {
+      "literal": "delete-document-16",
+      "sdkNames": [
+        "DeleteDocument"
+      ],
+      "kind": "lucide",
+      "glyph": "FileX2",
+      "module": "dist/esm/icons/file-x-2.js",
+      "moduleSha256": "58823b53b2fe126217ec01f0efb3a19caa44cc0f7c8b17f799c019c2f2c8cb52",
+      "dataSha256": "57d88de11d257cac47f40c0a5910263ef9603730f47e40771279485826d1aa45"
+    },
+    {
+      "literal": "desktop-16",
+      "sdkNames": [
+        "Desktop"
+      ],
+      "kind": "lucide",
+      "glyph": "Monitor",
+      "module": "dist/esm/icons/monitor.js",
+      "moduleSha256": "9dbd21c8ec2a731d118a03f037cd136216bd59cb8b8ab850fce35f2fec96ba74",
+      "dataSha256": "9e3531405da6adc2d981ad6afb5a800ff0ce6f82baae85b4692c54900f09252d"
+    },
+    {
+      "literal": "devices-16",
+      "sdkNames": [
+        "Devices"
+      ],
+      "kind": "lucide",
+      "glyph": "MonitorSmartphone",
+      "module": "dist/esm/icons/monitor-smartphone.js",
+      "moduleSha256": "371ae7b2cc1a6203c2b904b415132240f685e5fe03b20cb38338bf8757e619af",
+      "dataSha256": "7d8af4e12ded0d7ee7666492ac25ce501259b60405b0bcc1b98d86ca45d1e696"
+    },
+    {
+      "literal": "dna-16",
+      "sdkNames": [
+        "Dna"
+      ],
+      "kind": "lucide",
+      "glyph": "Dna",
+      "module": "dist/esm/icons/dna.js",
+      "moduleSha256": "141aa36cb767817b71538a5a9b97455abe82f2e1c0b93d8a2262d55d4dbcd5ab",
+      "dataSha256": "d58354c044fa2b3aae45f0334d042819e47d5bb0a3fe91a02b202721fae58ca6"
+    },
+    {
+      "literal": "dot-16",
+      "sdkNames": [
+        "Dot"
+      ],
+      "kind": "lucide",
+      "glyph": "Dot",
+      "module": "dist/esm/icons/dot.js",
+      "moduleSha256": "328876dfd6f8efa5f3fbf7ded1b852a7fda86fb27530f19a1dc4616a01ba42a4",
+      "dataSha256": "804928856213c27b4c32071151e03f129edc2d9369c8ce2d039e8c5c78e2f6b7"
+    },
+    {
+      "literal": "download-16",
+      "sdkNames": [
+        "Download"
+      ],
+      "kind": "lucide",
+      "glyph": "Download",
+      "module": "dist/esm/icons/download.js",
+      "moduleSha256": "8dcc315811e2959bb5f80bba84170ba9d1327f63445dbc4bc742700c71ed35d8",
+      "dataSha256": "9830685453bccfb9aec437df1c28753b704da604f0554860b988bfd6c5fa8f47"
+    },
+    {
+      "literal": "droplets-16",
+      "sdkNames": [
+        "Droplets"
+      ],
+      "kind": "lucide",
+      "glyph": "Droplets",
+      "module": "dist/esm/icons/droplets.js",
+      "moduleSha256": "5c865398a3ed13e0820793a3c7934a995720c0fb291fece6249f9d6305e95c37",
+      "dataSha256": "43e1dc35c80b272f3f1203f572060a60ec73197eb8631d4623a5f33e6d12ec70"
+    },
+    {
+      "literal": "duplicate-16",
+      "sdkNames": [
+        "Duplicate"
+      ],
+      "kind": "lucide",
+      "glyph": "Copy",
+      "module": "dist/esm/icons/copy.js",
+      "moduleSha256": "031230730e09b0371394dbe62f82e42c336d73bb7bef61aad17e96d597bb82c6",
+      "dataSha256": "072bd35d1f1a813e20abf7500e3176f3bda7dd93eb6b26bdf26b7cdab006b901"
+    },
+    {
+      "literal": "edit-shape-16",
+      "sdkNames": [
+        "EditShape"
+      ],
+      "kind": "lucide",
+      "glyph": "Spline",
+      "module": "dist/esm/icons/spline.js",
+      "moduleSha256": "551c10c0aefdf6284041f15498277c1b5f8904bfcdebddd87e961940c4b10a1b",
+      "dataSha256": "5d0d46cc6c4820030efd9eea60584bb19ea0a6ee03605a9dc26361f53465576f"
+    },
+    {
+      "literal": "eject-16",
+      "sdkNames": [
+        "Eject"
+      ],
+      "kind": "owned",
+      "shape": "eject",
+      "dataSha256": "e57bac66dc2e98e054b8d8823a1f05119e57667db920403b06eca6d40f7a0e60"
+    },
+    {
+      "literal": "ellipsis-16",
+      "sdkNames": [
+        "Ellipsis"
+      ],
+      "kind": "lucide",
+      "glyph": "Ellipsis",
+      "module": "dist/esm/icons/ellipsis.js",
+      "moduleSha256": "c2ec948b9a0ede46cd7c3bfc4eec5dda57e200cd4c5098383c4967c633a1625d",
+      "dataSha256": "bd547eee8b850c776ca17ee56de01fcd8c8f6514fa99ff4ba9f30349ae43af3f"
+    },
+    {
+      "literal": "ellipsis-vertical-16",
+      "sdkNames": [
+        "EllipsisVertical"
+      ],
+      "kind": "lucide",
+      "glyph": "EllipsisVertical",
+      "module": "dist/esm/icons/ellipsis-vertical.js",
+      "moduleSha256": "bcad464bf1a35558112b4931666dde9a2c41442efa35ac9a471622d84ead2193",
+      "dataSha256": "8413095d565b505b38907e207d4a2e2679b68e542da2cf3135e3c0c477f463a8"
+    },
+    {
+      "literal": "emoji-16",
+      "sdkNames": [
+        "Emoji"
+      ],
+      "kind": "lucide",
+      "glyph": "Smile",
+      "module": "dist/esm/icons/smile.js",
+      "moduleSha256": "8511efaec352b7bce3ca79bd473560962aac8a01c0ec3ac2673868a821724578",
+      "dataSha256": "c37744947f088b8b53eb97927f832818722b8af366b4ede7ce0d0aef5f848928"
+    },
+    {
+      "literal": "emoji-sad-16",
+      "sdkNames": [
+        "EmojiSad"
+      ],
+      "kind": "lucide",
+      "glyph": "Frown",
+      "module": "dist/esm/icons/frown.js",
+      "moduleSha256": "7afc146b01c74f8338f89d661b87f5a415f758b5182df15a1d21ab99e91b0646",
+      "dataSha256": "1485233046b44bfa75232dcdcbcdb6213c255c46fb46ef5c793e4be262c02956"
+    },
+    {
+      "literal": "envelope-16",
+      "sdkNames": [
+        "Envelope"
+      ],
+      "kind": "lucide",
+      "glyph": "Mail",
+      "module": "dist/esm/icons/mail.js",
+      "moduleSha256": "45f4d515b2d7bb5f64b3843dff468383f73fa2cd6c470f871acd9a54dd692111",
+      "dataSha256": "8bec730ef7ee1269882978e96cb8c953ae0a9d75309014ae57648112128a7525"
+    },
+    {
+      "literal": "eraser-16",
+      "sdkNames": [
+        "Eraser"
+      ],
+      "kind": "lucide",
+      "glyph": "Eraser",
+      "module": "dist/esm/icons/eraser.js",
+      "moduleSha256": "8e867614c1e137fd5dbd9bf5838e952b7c2d9866f7056d100278ba5cbeebfbc3",
+      "dataSha256": "19e1795823a0f4e2d39524e2a8cbec305b1940a1d06f7b1a8c49b499ca48559a"
+    },
+    {
+      "literal": "important-01-16",
+      "sdkNames": [
+        "ExclamationMark",
+        "Important"
+      ],
+      "kind": "owned",
+      "shape": "exclamation",
+      "value": 1,
+      "dataSha256": "5789990db97c482127a4b08382dc22bee2001a11dda3f6c95b3dc2767fbe0ddd"
+    },
+    {
+      "literal": "exclamationmark-16",
+      "sdkNames": [
+        "Exclamationmark"
+      ],
+      "kind": "owned",
+      "shape": "exclamation",
+      "value": 1,
+      "dataSha256": "5789990db97c482127a4b08382dc22bee2001a11dda3f6c95b3dc2767fbe0ddd"
+    },
+    {
+      "literal": "exclamationmark-2-16",
+      "sdkNames": [
+        "Exclamationmark2"
+      ],
+      "kind": "owned",
+      "shape": "exclamation",
+      "value": 2,
+      "dataSha256": "422a14fd2ac6901145cd3c5197e6525c5fae10f6609e583145e048d3391a34fe"
+    },
+    {
+      "literal": "exclamationmark-3-16",
+      "sdkNames": [
+        "Exclamationmark3"
+      ],
+      "kind": "owned",
+      "shape": "exclamation",
+      "value": 3,
+      "dataSha256": "3e0e1734e006e72d5af553e12c95cad2ef19e734758193f827d7f7d64e67bb99"
+    },
+    {
+      "literal": "eye-16",
+      "sdkNames": [
+        "Eye"
+      ],
+      "kind": "lucide",
+      "glyph": "Eye",
+      "module": "dist/esm/icons/eye.js",
+      "moduleSha256": "cc90045dbed832724677147388ad10826bb5e93a112fcc89a9729ee84adb87e0",
+      "dataSha256": "5fff6b4268566a0d92a650b7ceaa7b414d8c61fb49a83ec486bfb7aedcaddf00"
+    },
+    {
+      "literal": "eye-disabled-16",
+      "sdkNames": [
+        "EyeDisabled",
+        "EyeSlash"
+      ],
+      "kind": "lucide",
+      "glyph": "EyeOff",
+      "module": "dist/esm/icons/eye-off.js",
+      "moduleSha256": "e2d2542d09aeb083115b32969668d53bca7377361aaae3e6f0409e81e03290e4",
+      "dataSha256": "7bf91fd9d1c98c203c2f411908e356f4a13c4b5a81b739f4d0fd45e696001546"
+    },
+    {
+      "literal": "eye-dropper-16",
+      "sdkNames": [
+        "EyeDropper"
+      ],
+      "kind": "lucide",
+      "glyph": "Pipette",
+      "module": "dist/esm/icons/pipette.js",
+      "moduleSha256": "a0e8577e1dd6587e524904e522331733b12a1cb99c12b42c9d2f35a73dfb304c",
+      "dataSha256": "1b94786d91eaad1cf3b07c4601190c2e39689365264d496da04f076601d8e46f"
+    },
+    {
+      "literal": "female-16",
+      "sdkNames": [
+        "Female"
+      ],
+      "kind": "owned",
+      "shape": "gender",
+      "value": "female",
+      "dataSha256": "8b7d4d85baf68220613a4c4a442cb98dfe8e704db794714580969bec050a5117"
+    },
+    {
+      "literal": "film-strip-16",
+      "sdkNames": [
+        "FilmStrip"
+      ],
+      "kind": "lucide",
+      "glyph": "Film",
+      "module": "dist/esm/icons/film.js",
+      "moduleSha256": "38ce94f3f482af275746ee920fc926a4126fccd57f87c2860db2be4da6551c74",
+      "dataSha256": "7d808e12594816150eb7bb5dc5a9baf462b6047a823868d914d42da073a55f96"
+    },
+    {
+      "literal": "filter-16",
+      "sdkNames": [
+        "Filter"
+      ],
+      "kind": "lucide",
+      "glyph": "Filter",
+      "module": "dist/esm/icons/filter.js",
+      "moduleSha256": "20532fb07ca85aa75f8f06cc9d704c8e08dfc0e2aac6dcef6e3d7811f634bbcf",
+      "dataSha256": "7c8e509bde25801047867e89e6cf0e8918cc7d9d8640615f7f0b7d374ae95a56"
+    },
+    {
+      "literal": "finder-16",
+      "sdkNames": [
+        "Finder"
+      ],
+      "kind": "lucide",
+      "glyph": "FolderSearch",
+      "module": "dist/esm/icons/folder-search.js",
+      "moduleSha256": "380b31045bac9d24b0cd3458004514ccd29d8ca4ca286f7986c5fa0939f0a9a8",
+      "dataSha256": "c7f0ade63cc14f86829de7c0a606a172d89e029b9e866ef25d03d536c47dba2b"
+    },
+    {
+      "literal": "fingerprint-16",
+      "sdkNames": [
+        "Fingerprint"
+      ],
+      "kind": "lucide",
+      "glyph": "Fingerprint",
+      "module": "dist/esm/icons/fingerprint.js",
+      "moduleSha256": "a3ae9d0c7d499a938c6aaca7d6e36e2e6f2a3738f17ecc7e3c53c553f9c55a33",
+      "dataSha256": "ea7da8e2ca91e4fbd1d2220fab24c2a89b155b90361c702fdc2f29c8954adaa0"
+    },
+    {
+      "literal": "flag-16",
+      "sdkNames": [
+        "Flag"
+      ],
+      "kind": "lucide",
+      "glyph": "Flag",
+      "module": "dist/esm/icons/flag.js",
+      "moduleSha256": "86800cfadb8dd51947dd4f05eac3d09167fcb251f87d5f65a341e3e4046f9769",
+      "dataSha256": "2369488225765bb6df057b3bc0dd3015b2ff72aa35678d8bba3b8874deb778b6"
+    },
+    {
+      "literal": "folder-16",
+      "sdkNames": [
+        "Folder"
+      ],
+      "kind": "lucide",
+      "glyph": "Folder",
+      "module": "dist/esm/icons/folder.js",
+      "moduleSha256": "279184f6c52f57bf86f8cee4071420dc5402fb79684d580a358b528d9d58ddab",
+      "dataSha256": "abe62e8ebc8fdcf6751d49d7085214dabe56e12809f70e6574c18a04fb6ab183"
+    },
+    {
+      "literal": "footprints-16",
+      "sdkNames": [
+        "Footprints"
+      ],
+      "kind": "lucide",
+      "glyph": "Footprints",
+      "module": "dist/esm/icons/footprints.js",
+      "moduleSha256": "a79958398d29c32eab4aac9f3f35a4b8f6d67099fdf92ab3e1a4039ec71310d6",
+      "dataSha256": "13428e5fb735d414e33c3d5a4c3d2be350381e1a049c533715d4f6eed54a2da4"
+    },
+    {
+      "literal": "forward-16",
+      "sdkNames": [
+        "Forward"
+      ],
+      "kind": "lucide",
+      "glyph": "FastForward",
+      "module": "dist/esm/icons/fast-forward.js",
+      "moduleSha256": "e8c5bc5958ca0ec713b1daf5e740524dbef4cc8b3311fdf7acc7e6ba82bf96ea",
+      "dataSha256": "60a5e8b1a0004aaa049c4cf33bd6ee4ac6157b0cace39a554804c82fdfc05c3d"
+    },
+    {
+      "literal": "forward-filled-16",
+      "sdkNames": [
+        "ForwardFilled"
+      ],
+      "kind": "lucide",
+      "glyph": "FastForward",
+      "variant": "filled",
+      "module": "dist/esm/icons/fast-forward.js",
+      "moduleSha256": "e8c5bc5958ca0ec713b1daf5e740524dbef4cc8b3311fdf7acc7e6ba82bf96ea",
+      "dataSha256": "7875cdebe106b0313b03dc39b22db491a9ba232f02f77c63f552172640aae80b"
+    },
+    {
+      "literal": "fountain-tip-16",
+      "sdkNames": [
+        "FountainTip"
+      ],
+      "kind": "lucide",
+      "glyph": "PenTool",
+      "module": "dist/esm/icons/pen-tool.js",
+      "moduleSha256": "7fe69e15701fc16c082920f782e5c89790655bc4c48b7abb52794be238d9b954",
+      "dataSha256": "277b63065b5316f3379c50580f1a814f09d16159c0f07766a6b31a6266baa7a2"
+    },
+    {
+      "literal": "full-signal-16",
+      "sdkNames": [
+        "FullSignal"
+      ],
+      "kind": "lucide",
+      "glyph": "Signal",
+      "module": "dist/esm/icons/signal.js",
+      "moduleSha256": "376c1d8b5f45e75870df337482434ef9ae90cd6b31fcc8564db8a3bdf72bc517",
+      "dataSha256": "314373dbfa8f70e4d4475cc04940052d5d0070506f52c6ffa0f44e7f0975bbd6"
+    },
+    {
+      "literal": "game-controller-16",
+      "sdkNames": [
+        "GameController"
+      ],
+      "kind": "lucide",
+      "glyph": "Gamepad2",
+      "module": "dist/esm/icons/gamepad-2.js",
+      "moduleSha256": "70ac97360512b09d018f0ffa0643d3d5a3f4a73ad0aed8100fb8430191ac3cde",
+      "dataSha256": "6522a78cdc656a2011c5eb7fe49bd8ba1dbf385c21fc84e225b7f3c5db5009f4"
+    },
+    {
+      "literal": "gauge-16",
+      "sdkNames": [
+        "Gauge"
+      ],
+      "kind": "lucide",
+      "glyph": "Gauge",
+      "module": "dist/esm/icons/gauge.js",
+      "moduleSha256": "4a4471b54d32113ebf203a14116e0939438ee4b1d53d7cc41dd30f51c449053e",
+      "dataSha256": "e68ad218c5cad8d751d8189e96f57b457c6f145cfc527fc63160edee525d42a2"
+    },
+    {
+      "literal": "geopin-16",
+      "sdkNames": [
+        "Geopin"
+      ],
+      "kind": "lucide",
+      "glyph": "MapPin",
+      "module": "dist/esm/icons/map-pin.js",
+      "moduleSha256": "c08699ac66890356180a8073dc9a6060df68b7417a15576fd44546aeafd7bce0",
+      "dataSha256": "f4f1dfe966b84c4b21ec59322a6b387036dfeb0c1f49a19c28e0bc146fb07b0f"
+    },
+    {
+      "literal": "germ-16",
+      "sdkNames": [
+        "Germ"
+      ],
+      "kind": "owned",
+      "shape": "germ",
+      "dataSha256": "2255b9e2dc7c9a21ccd03facdb081390912b5199b2bfe6e0fdbeba24bd9d47c3"
+    },
+    {
+      "literal": "gift-16",
+      "sdkNames": [
+        "Gift"
+      ],
+      "kind": "lucide",
+      "glyph": "Gift",
+      "module": "dist/esm/icons/gift.js",
+      "moduleSha256": "4ef42c49e0f841adec1f1e60b5bb896fc6da781b3727d56bb66d70dacf2607d5",
+      "dataSha256": "f010baa7f15e18ab8483522dbe1fd50b7868b5d5190e45166add7cf6a4419d6c"
+    },
+    {
+      "literal": "glasses-16",
+      "sdkNames": [
+        "Glasses"
+      ],
+      "kind": "lucide",
+      "glyph": "Glasses",
+      "module": "dist/esm/icons/glasses.js",
+      "moduleSha256": "65eca755efb5ae5fd45ada85a15e822615760fe39117864747b7c70fa3650698",
+      "dataSha256": "0dc3433bbf9199b74d79eb9275a4e87657ec4137f533ff566eee646a41c32ad4"
+    },
+    {
+      "literal": "globe-01-16",
+      "sdkNames": [
+        "Globe"
+      ],
+      "kind": "lucide",
+      "glyph": "Globe",
+      "module": "dist/esm/icons/globe.js",
+      "moduleSha256": "40877b8b4067aa53eed0fd500a21704e2ee9bc01d57adf4a2817afff735dc2ec",
+      "dataSha256": "e027d14d38cc0d9f4dcd3bd0501124a0b3a7bf501ef1e13f51a89260038d52b4"
+    },
+    {
+      "literal": "goal-16",
+      "sdkNames": [
+        "Goal"
+      ],
+      "kind": "lucide",
+      "glyph": "Goal",
+      "module": "dist/esm/icons/goal.js",
+      "moduleSha256": "6982adcc94972e52c2f18609c9888262e5752c784d35d00c3d5f8b02ea8cfefd",
+      "dataSha256": "a2347d889e926ab241c587ad9412b931dde34702d15269fc75cc61fa50a7d9ba"
+    },
+    {
+      "literal": "hammer-16",
+      "sdkNames": [
+        "Hammer"
+      ],
+      "kind": "lucide",
+      "glyph": "Hammer",
+      "module": "dist/esm/icons/hammer.js",
+      "moduleSha256": "010d5e323911618fd60b55363503f7f103ed8c1f40bcb7b64d679f3633ff9180",
+      "dataSha256": "2ee05adafdc4645424fd377bea8f3f2776945e544376e3005ee812a464312c38"
+    },
+    {
+      "literal": "hard-drive-16",
+      "sdkNames": [
+        "HardDrive"
+      ],
+      "kind": "lucide",
+      "glyph": "HardDrive",
+      "module": "dist/esm/icons/hard-drive.js",
+      "moduleSha256": "4f89dbee735f21b33cfbc7709b25076c6a23e7bc2d90548f61687b632a101d0f",
+      "dataSha256": "1751c276b26e8b82391fe6b69ebfe3043507d256b772c72612e0a366b951fa21"
+    },
+    {
+      "literal": "hashtag-16",
+      "sdkNames": [
+        "Hashtag"
+      ],
+      "kind": "lucide",
+      "glyph": "Hash",
+      "module": "dist/esm/icons/hash.js",
+      "moduleSha256": "2a3803ee29b9bb371ddaf014c815835f3003b116f729f5b2d38e609136b376e5",
+      "dataSha256": "4603ac2333c0896aad3c18191477734ae75a6c81f47d030b16d1daa041d6d200"
+    },
+    {
+      "literal": "heading-16",
+      "sdkNames": [
+        "Heading"
+      ],
+      "kind": "lucide",
+      "glyph": "Heading",
+      "module": "dist/esm/icons/heading.js",
+      "moduleSha256": "72ee1ecf667476c6bf114443c11d4f108f5a91cef7d3fa92e705490fa8be1ca5",
+      "dataSha256": "4ab60bc797cbc83fb7f5193287f50e9643fb2ba355b4a4d63e37d0b11e2641fc"
+    },
+    {
+      "literal": "headphones-16",
+      "sdkNames": [
+        "Headphones"
+      ],
+      "kind": "lucide",
+      "glyph": "Headphones",
+      "module": "dist/esm/icons/headphones.js",
+      "moduleSha256": "d82dafb81e5ba1211922ace793a75624795b4a6d0c2c4cfa28066b0add39909c",
+      "dataSha256": "6e6e6e0365c6ecad4e32b7b3a9edbadd044d83ac44c5e5777dcfc7a52888b95e"
+    },
+    {
+      "literal": "heart-16",
+      "sdkNames": [
+        "Heart"
+      ],
+      "kind": "lucide",
+      "glyph": "Heart",
+      "module": "dist/esm/icons/heart.js",
+      "moduleSha256": "78e6e35b8a1516c7aa0bc2c2ee6c28cb7f1ba226c3505f0bbfe1a5418d7a3046",
+      "dataSha256": "de51aeb04ef66416ad861e3741e07ff87c7fa1fef2df3e8dd6a4a366f87930de"
+    },
+    {
+      "literal": "heart-disabled-16",
+      "sdkNames": [
+        "HeartDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "HeartOff",
+      "module": "dist/esm/icons/heart-off.js",
+      "moduleSha256": "fa3035ef263609fa8dcf6659f86d54414b13dc281194c06138533f50a2e600a4",
+      "dataSha256": "31cc2880f14cbd29267bad76f8cd43f07e7e7243158230b2626deb180f645422"
+    },
+    {
+      "literal": "heartbeat-16",
+      "sdkNames": [
+        "Heartbeat"
+      ],
+      "kind": "lucide",
+      "glyph": "HeartPulse",
+      "module": "dist/esm/icons/heart-pulse.js",
+      "moduleSha256": "860911b1377e215a671739990e82b529049a1f45585dbcc4ee9db099a92b267d",
+      "dataSha256": "b83f5dc371971dbb9eeb45cd55345366076992aed04fd0c275ab96f83ca9f471"
+    },
+    {
+      "literal": "highlight-16",
+      "sdkNames": [
+        "Highlight"
+      ],
+      "kind": "lucide",
+      "glyph": "Highlighter",
+      "module": "dist/esm/icons/highlighter.js",
+      "moduleSha256": "ce3b283952fdbcf69c87c22c1dba522c978f5824b837d481e806b8d4c3069bcb",
+      "dataSha256": "24ac79fb837a0fbbdd8b6ed5a797fdf34f399635815d9eceaef1adeadead5e2b"
+    },
+    {
+      "literal": "hourglass-16",
+      "sdkNames": [
+        "Hourglass"
+      ],
+      "kind": "lucide",
+      "glyph": "Hourglass",
+      "module": "dist/esm/icons/hourglass.js",
+      "moduleSha256": "01d6c78923f3d2ba0ea27dc0b4948fd88b7a4a8cd40a8b5597b3a173970f03df",
+      "dataSha256": "3f65cda29567414cbb27c5ecb387915848ffaba667c9e45434779dc9af46456b"
+    },
+    {
+      "literal": "house-16",
+      "sdkNames": [
+        "House"
+      ],
+      "kind": "lucide",
+      "glyph": "House",
+      "module": "dist/esm/icons/house.js",
+      "moduleSha256": "57ebeca4f7a9b23b3d711fd2542052f738eb9b4f6d464949759769fb354e546f",
+      "dataSha256": "d3578819260ebc8d281b2b01492f0474615a189fb1e20f70fe95e4f57c2ed43b"
+    },
+    {
+      "literal": "humidity-16",
+      "sdkNames": [
+        "Humidity"
+      ],
+      "kind": "lucide",
+      "glyph": "Droplets",
+      "module": "dist/esm/icons/droplets.js",
+      "moduleSha256": "5c865398a3ed13e0820793a3c7934a995720c0fb291fece6249f9d6305e95c37",
+      "dataSha256": "43e1dc35c80b272f3f1203f572060a60ec73197eb8631d4623a5f33e6d12ec70"
+    },
+    {
+      "literal": "image-16",
+      "sdkNames": [
+        "Image"
+      ],
+      "kind": "lucide",
+      "glyph": "Image",
+      "module": "dist/esm/icons/image.js",
+      "moduleSha256": "9efcc4311a7de301fc43f3c3d1567d10d918ce0975dd54701869c36f0852c5fb",
+      "dataSha256": "97ec314eb7cef1faabae3d894a6bacac400e8448369f5e6073cd394ef9c53e86"
+    },
+    {
+      "literal": "info-01-16",
+      "sdkNames": [
+        "Info"
+      ],
+      "kind": "lucide",
+      "glyph": "Info",
+      "module": "dist/esm/icons/info.js",
+      "moduleSha256": "84ed2fd4e8517adf4d88992a8119e75ddd089436e9969eb614537ffe6aff86b1",
+      "dataSha256": "df3704b54f3a659202b8d1bbc2e8a927c62d53d38af46cdc77571a77279f97e5"
+    },
+    {
+      "literal": "italics-16",
+      "sdkNames": [
+        "Italics"
+      ],
+      "kind": "lucide",
+      "glyph": "Italic",
+      "module": "dist/esm/icons/italic.js",
+      "moduleSha256": "11c2222fff9cbeda8b58e32d54f3149c4716ea4d843358e428890f85f09a4e14",
+      "dataSha256": "556a1d6d8349593a2d87f677f0c433777eed644be328b0db22929415f0ceed1f"
+    },
+    {
+      "literal": "key-16",
+      "sdkNames": [
+        "Key"
+      ],
+      "kind": "lucide",
+      "glyph": "Key",
+      "module": "dist/esm/icons/key.js",
+      "moduleSha256": "2a80523e13d9b3fb94104617b97f5e3ef167297867ebb6df0685802d6ffe84ab",
+      "dataSha256": "355bd7ba60e908536ef878cc4fa6c19918cdc28086b81ae63275054986ad4875"
+    },
+    {
+      "literal": "keyboard-16",
+      "sdkNames": [
+        "Keyboard"
+      ],
+      "kind": "lucide",
+      "glyph": "Keyboard",
+      "module": "dist/esm/icons/keyboard.js",
+      "moduleSha256": "a6c40ac85208973a6468710e49fd22763997c1e3888d80668dc87120dbc41879",
+      "dataSha256": "85cac248a8aa2d279748db6c4bf5272c6dcc611f6bb0fca6e54aa0fef39a4888"
+    },
+    {
+      "literal": "layers-16",
+      "sdkNames": [
+        "Layers"
+      ],
+      "kind": "lucide",
+      "glyph": "Layers",
+      "module": "dist/esm/icons/layers.js",
+      "moduleSha256": "facd7d29f0600a79bad43e232dd7c02cd1afe3292f7f9f99aa6cc85917042984",
+      "dataSha256": "0f983b2f8d1f3c481fd3e4e09dc70001b8ff7d9cfc6cd283f9c37aa075d464a7"
+    },
+    {
+      "literal": "leaderboard-16",
+      "sdkNames": [
+        "Leaderboard"
+      ],
+      "kind": "lucide",
+      "glyph": "ChartNoAxesColumnIncreasing",
+      "module": "dist/esm/icons/chart-no-axes-column-increasing.js",
+      "moduleSha256": "e2480e83e1a8b7842973b70bb4e26848bcc31d0741c4d018f9c2babe7df2acd0",
+      "dataSha256": "a4aca2d45683e00d63828d4f8ba5907b8957826eb23317313dfbf18ed886bb0e"
+    },
+    {
+      "literal": "leaf-16",
+      "sdkNames": [
+        "Leaf"
+      ],
+      "kind": "lucide",
+      "glyph": "Leaf",
+      "module": "dist/esm/icons/leaf.js",
+      "moduleSha256": "c9648a849417fa17b742435830b5414acc8ab65a223926f6f7c5746221f854cd",
+      "dataSha256": "7e37c928516dacd21521934ef4c77583887993cb58d3a415c7e2940b9a7cad8d"
+    },
+    {
+      "literal": "signal-2-16",
+      "sdkNames": [
+        "LevelMeter",
+        "Signal2"
+      ],
+      "kind": "lucide",
+      "glyph": "SignalMedium",
+      "module": "dist/esm/icons/signal-medium.js",
+      "moduleSha256": "a2523194879f53748f35130f5deefaca2f2d3335b013e9b0dc339e45acaabcb1",
+      "dataSha256": "fcaf8c6391f029e80b05d97308aff9c84308ce143be64a99849c5c01104179da"
+    },
+    {
+      "literal": "light-bulb-16",
+      "sdkNames": [
+        "LightBulb"
+      ],
+      "kind": "lucide",
+      "glyph": "Lightbulb",
+      "module": "dist/esm/icons/lightbulb.js",
+      "moduleSha256": "5afd8360739bdba47c185fdea2efa9d8769eb85650594c6c91f797ce5379b8ee",
+      "dataSha256": "fffca0c5449af749929cfbc992f3b05072a146b7f90b3aac326fd468faab148b"
+    },
+    {
+      "literal": "light-bulb-off-16",
+      "sdkNames": [
+        "LightBulbOff"
+      ],
+      "kind": "lucide",
+      "glyph": "LightbulbOff",
+      "module": "dist/esm/icons/lightbulb-off.js",
+      "moduleSha256": "11e5b3c520329decb1054e92e85a67cc2767254608b32c32032079151581807a",
+      "dataSha256": "e8837c227f8a7d3e7832aae3bd935bb836bfea0155501e456aa5a73f2b5280a0"
+    },
+    {
+      "literal": "line-chart-16",
+      "sdkNames": [
+        "LineChart"
+      ],
+      "kind": "lucide",
+      "glyph": "LineChart",
+      "module": "dist/esm/icons/chart-line.js",
+      "moduleSha256": "703aa3e269fd95a2f01a60021a043d870df95ccdc4fb0c02c1b9df0e647ac339",
+      "dataSha256": "7b753f3650daabfbca21a37f52451de7dcbab3aa08cfce03ea9087a0a8a186fb"
+    },
+    {
+      "literal": "link-16",
+      "sdkNames": [
+        "Link"
+      ],
+      "kind": "lucide",
+      "glyph": "Link",
+      "module": "dist/esm/icons/link.js",
+      "moduleSha256": "c1637a3c12abe2a97ef562a8170f63b7fb97723260f3407bef8454cc6fce6979",
+      "dataSha256": "f81dc6fdf443645e17d540b5df034d494acb39da4af7105b9332e7e24fa6613b"
+    },
+    {
+      "literal": "livestream-01-16",
+      "sdkNames": [
+        "Livestream"
+      ],
+      "kind": "lucide",
+      "glyph": "Radio",
+      "module": "dist/esm/icons/radio.js",
+      "moduleSha256": "38f2ae6f260192a1a4e97fc42dcd711a7ab4aa82e1709bdb2047c236c4ff9c91",
+      "dataSha256": "bc31cad7a3860f1b94ca4ba846ce71123ad90ec12aea078d793813876fb1e6bb"
+    },
+    {
+      "literal": "livestream-disabled-01-16",
+      "sdkNames": [
+        "LivestreamDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "Radio",
+      "variant": "disabled",
+      "module": "dist/esm/icons/radio.js",
+      "moduleSha256": "38f2ae6f260192a1a4e97fc42dcd711a7ab4aa82e1709bdb2047c236c4ff9c91",
+      "dataSha256": "766d2552c222d352f3a4eac6d1d465bc84fa087346f14d4352be15b3945310ad"
+    },
+    {
+      "literal": "lock-16",
+      "sdkNames": [
+        "Lock"
+      ],
+      "kind": "lucide",
+      "glyph": "Lock",
+      "module": "dist/esm/icons/lock.js",
+      "moduleSha256": "c07d74b051cce54221f0b00c42375785f3d05d0c774ae794c3a6a4143f79fca8",
+      "dataSha256": "28e4ba74c3f80697cbea2b5191a6646af9d40b4569adfb818f2efb113365949c"
+    },
+    {
+      "literal": "lock-disabled-16",
+      "sdkNames": [
+        "LockDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "Lock",
+      "variant": "disabled",
+      "module": "dist/esm/icons/lock.js",
+      "moduleSha256": "c07d74b051cce54221f0b00c42375785f3d05d0c774ae794c3a6a4143f79fca8",
+      "dataSha256": "995811f1329822d42fa25976dbf0ef2ba510f6a6b6dbc23f6849bfbcc3595fba"
+    },
+    {
+      "literal": "lock-unlocked-16",
+      "sdkNames": [
+        "LockUnlocked"
+      ],
+      "kind": "lucide",
+      "glyph": "LockOpen",
+      "module": "dist/esm/icons/lock-open.js",
+      "moduleSha256": "318a9568bc6573af4101e6536c25aeb37104ae3b883e9cb1c090f79f48f33560",
+      "dataSha256": "9acb4061f4cc4feaa97ae02fb07873e89cd32555a45cf069760a81018154fc04"
+    },
+    {
+      "literal": "logout-16",
+      "sdkNames": [
+        "Logout"
+      ],
+      "kind": "lucide",
+      "glyph": "LogOut",
+      "module": "dist/esm/icons/log-out.js",
+      "moduleSha256": "24e77ad932293e67886d8f549c543e42b3fd5ab89a70bcd2deebdc30506ea42f",
+      "dataSha256": "2a410b015895e43ac573c1f6fa4ab1f072ec50556801713bb470e75156b971c7"
+    },
+    {
+      "literal": "lorry-16",
+      "sdkNames": [
+        "Lorry"
+      ],
+      "kind": "lucide",
+      "glyph": "Truck",
+      "module": "dist/esm/icons/truck.js",
+      "moduleSha256": "8895cef67de99ffaf60e000e31312057e17e92462907125e0590e729a37cdd3d",
+      "dataSha256": "c1f9e69eecca9cbc40827d6f87db8d67f8d7ae1d57b41db91245e00993d8c7ae"
+    },
+    {
+      "literal": "lowercase-16",
+      "sdkNames": [
+        "Lowercase"
+      ],
+      "kind": "lucide",
+      "glyph": "CaseLower",
+      "module": "dist/esm/icons/case-lower.js",
+      "moduleSha256": "458ac3692318264ea3b065bd6259461e74b8f0c1bf57bded6872970e3dce35f3",
+      "dataSha256": "17a6941d731a69d3f845c4b5e25680ab3506057f397e24cbf694bf980d320ef0"
+    },
+    {
+      "literal": "magnifying-glass-16",
+      "sdkNames": [
+        "MagnifyingGlass"
+      ],
+      "kind": "lucide",
+      "glyph": "Search",
+      "module": "dist/esm/icons/search.js",
+      "moduleSha256": "bdb4fa6621508fbc23a7d406e2fb9b09a0db2dc67f0160a72ddbbe74945aa379",
+      "dataSha256": "00173fd7ced0099452f4a848121f5197ef4dab5d5ee2c5f39bb5c12a51a678b8"
+    },
+    {
+      "literal": "male-16",
+      "sdkNames": [
+        "Male"
+      ],
+      "kind": "owned",
+      "shape": "gender",
+      "value": "male",
+      "dataSha256": "bcb3803b84dfe9269cefd6f891556f261195b47e37c2bbf276ff3b353d03002b"
+    },
+    {
+      "literal": "map-16",
+      "sdkNames": [
+        "Map"
+      ],
+      "kind": "lucide",
+      "glyph": "Map",
+      "module": "dist/esm/icons/map.js",
+      "moduleSha256": "39385ac96cda554726484b69e9bcf50967677693cf2c1850466a1fcddaa9a36a",
+      "dataSha256": "e08968ee9861a07337824f0c1149b62540ff409b7e4a2d9801407fbb4a704595"
+    },
+    {
+      "literal": "mask-16",
+      "sdkNames": [
+        "Mask"
+      ],
+      "kind": "lucide",
+      "glyph": "Drama",
+      "module": "dist/esm/icons/drama.js",
+      "moduleSha256": "68b258063fbd2502bc22844913693b66aff9bd6398a01a7bc39d3e8c3bd052d8",
+      "dataSha256": "579927274d379a5f05cfe6260a60d9960c1ec5dd25baf80c5d4f8175bb66d818"
+    },
+    {
+      "literal": "maximize-16",
+      "sdkNames": [
+        "Maximize"
+      ],
+      "kind": "lucide",
+      "glyph": "Maximize",
+      "module": "dist/esm/icons/maximize.js",
+      "moduleSha256": "98a076030b76f31bba9d10de084aaeff12a0d41ce9dd2265cf20156508b35a83",
+      "dataSha256": "4b445aca107212ef87ad3b6b55a33d63c999da02d54e1f7224c51241630bc1a4"
+    },
+    {
+      "literal": "medical-support-16",
+      "sdkNames": [
+        "MedicalSupport"
+      ],
+      "kind": "lucide",
+      "glyph": "Cross",
+      "module": "dist/esm/icons/cross.js",
+      "moduleSha256": "814b9a85d2de3b680af83f2fddb500a59e5239692ffbab24040de8ec4686fa4e",
+      "dataSha256": "606cfc00f2ba9ca7350d239aa03bb01668bf9145075a1fb225b8328401fee0c2"
+    },
+    {
+      "literal": "megaphone-16",
+      "sdkNames": [
+        "Megaphone"
+      ],
+      "kind": "lucide",
+      "glyph": "Megaphone",
+      "module": "dist/esm/icons/megaphone.js",
+      "moduleSha256": "3c958b61d2c249109ac59c88e29e8a5ae03d27657f5a1ba87823f85c81858446",
+      "dataSha256": "341e59d1e2fed3a22a288d98a274be232bc0da77aef0526c58eee70961c8d450"
+    },
+    {
+      "literal": "memory-stick-16",
+      "sdkNames": [
+        "MemoryStick"
+      ],
+      "kind": "lucide",
+      "glyph": "MemoryStick",
+      "module": "dist/esm/icons/memory-stick.js",
+      "moduleSha256": "f40cabff1ab779cab2d05ab65e4d48ba41d1222c85ba6586275cccd0e4021d9c",
+      "dataSha256": "2a32d8c3955bf8af95df36d5e462ca8c1b4f8206f082c848b8cef795a11e8cdf"
+    },
+    {
+      "literal": "microphone-16",
+      "sdkNames": [
+        "Microphone"
+      ],
+      "kind": "lucide",
+      "glyph": "Mic",
+      "module": "dist/esm/icons/mic.js",
+      "moduleSha256": "a4b777cb482d24e5439b2c51aa230435e77c67dfa9384cd0ef1815e54ac02511",
+      "dataSha256": "66fd03a782b838fa53a25e1a7cc8d09016a6e3d0d3ec62e47d3cfc20e33cc92f"
+    },
+    {
+      "literal": "microphone-disabled-16",
+      "sdkNames": [
+        "MicrophoneDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "MicOff",
+      "module": "dist/esm/icons/mic-off.js",
+      "moduleSha256": "cd6873d824063214a386e3fb7fe697d01f4e9a3e54969feb49117b4a8de8a66c",
+      "dataSha256": "8f54e95f3bf0d8f8587fc891a854489335002a9193c08e7abbd3278aa7302d45"
+    },
+    {
+      "literal": "minimize-16",
+      "sdkNames": [
+        "Minimize"
+      ],
+      "kind": "lucide",
+      "glyph": "Minimize",
+      "module": "dist/esm/icons/minimize.js",
+      "moduleSha256": "fe8916a9c09e9b64d6d3a33de91978bdc8e6e2269830f6dd8575c88153a72582",
+      "dataSha256": "0a424a3f4be9321937ab529e5519143d677dbe1baa614e57e00908ae554070fe"
+    },
+    {
+      "literal": "minus-16",
+      "sdkNames": [
+        "Minus"
+      ],
+      "kind": "lucide",
+      "glyph": "Minus",
+      "module": "dist/esm/icons/minus.js",
+      "moduleSha256": "5dd3ac5c06dedb8421b504656dd000e463a5eaab9472a8e204ebfa415be9d8e6",
+      "dataSha256": "1aa32f09de04d6d157b745230d08fba2cacd58c5e1ae4d0596f79a9bb99a5c47"
+    },
+    {
+      "literal": "minus-circle-16",
+      "sdkNames": [
+        "MinusCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "MinusCircle",
+      "module": "dist/esm/icons/circle-minus.js",
+      "moduleSha256": "98de43c39fa099c6617b23157f78fd6d31aabe1e591708435c2f2d20684e1f7f",
+      "dataSha256": "0976d3bee974ad1e8ebe99c8f9c303cca0dad6b7dfbc60e8bca2ed10c35fe672"
+    },
+    {
+      "literal": "minus-circle-filled-16",
+      "sdkNames": [
+        "MinusCircleFilled"
+      ],
+      "kind": "owned",
+      "shape": "filled-circle-symbol",
+      "value": "minus",
+      "dataSha256": "b0e2ef0d2f075e21e5f8a6acc4938320b218047f441c7d5004a141f2a0569b58"
+    },
+    {
+      "literal": "mobile-16",
+      "sdkNames": [
+        "Mobile"
+      ],
+      "kind": "lucide",
+      "glyph": "Smartphone",
+      "module": "dist/esm/icons/smartphone.js",
+      "moduleSha256": "69daf9e76b5241f2f54a41e69b4aa9dd55162b68b25275536b66f17d7e97ef78",
+      "dataSha256": "01fdd3275bd6f620f553a6629382ea733086591f174222dd64c087dcf9006abb"
+    },
+    {
+      "literal": "monitor-16",
+      "sdkNames": [
+        "Monitor"
+      ],
+      "kind": "lucide",
+      "glyph": "Monitor",
+      "module": "dist/esm/icons/monitor.js",
+      "moduleSha256": "9dbd21c8ec2a731d118a03f037cd136216bd59cb8b8ab850fce35f2fec96ba74",
+      "dataSha256": "9e3531405da6adc2d981ad6afb5a800ff0ce6f82baae85b4692c54900f09252d"
+    },
+    {
+      "literal": "moon-16",
+      "sdkNames": [
+        "Moon"
+      ],
+      "kind": "lucide",
+      "glyph": "Moon",
+      "module": "dist/esm/icons/moon.js",
+      "moduleSha256": "a3df06df8c550c05fd09918499c23ed4dbc14d0598649a368e134ee28e62be31",
+      "dataSha256": "c7b4132241a235802d94371146b832775881af096361980acdaa1ac057523d43"
+    },
+    {
+      "literal": "moon-down-16",
+      "sdkNames": [
+        "MoonDown"
+      ],
+      "kind": "lucide",
+      "glyph": "Moon",
+      "variant": "badge-down",
+      "module": "dist/esm/icons/moon.js",
+      "moduleSha256": "a3df06df8c550c05fd09918499c23ed4dbc14d0598649a368e134ee28e62be31",
+      "dataSha256": "993e699f010c3a83a82ee03e1906d541c686c4c9171d51537d5164aae5f192a0"
+    },
+    {
+      "literal": "moon-up-16",
+      "sdkNames": [
+        "MoonUp"
+      ],
+      "kind": "lucide",
+      "glyph": "Moon",
+      "variant": "badge-up",
+      "module": "dist/esm/icons/moon.js",
+      "moduleSha256": "a3df06df8c550c05fd09918499c23ed4dbc14d0598649a368e134ee28e62be31",
+      "dataSha256": "08629312f23d060b6b2405c86d894546955d38fd6deaa90e164ef80d6aa9e15f"
+    },
+    {
+      "literal": "moonrise-16",
+      "sdkNames": [
+        "Moonrise"
+      ],
+      "kind": "lucide",
+      "glyph": "Moon",
+      "variant": "rise",
+      "module": "dist/esm/icons/moon.js",
+      "moduleSha256": "a3df06df8c550c05fd09918499c23ed4dbc14d0598649a368e134ee28e62be31",
+      "dataSha256": "bb743fc1148b7d0f06d2f431f8e0f3f81a1bdef194ba763780ac8d8d6645a687"
+    },
+    {
+      "literal": "mountain-16",
+      "sdkNames": [
+        "Mountain"
+      ],
+      "kind": "lucide",
+      "glyph": "Mountain",
+      "module": "dist/esm/icons/mountain.js",
+      "moduleSha256": "b0bab77ac50d0df8e5c36db61b0117ab5c56694bfe338b13ce5050db7c98affe",
+      "dataSha256": "175d5f1e962a0d82ee5ecd06a58cc45c4a87a0bff5ace93f97f2704850ccfe18"
+    },
+    {
+      "literal": "mouse-16",
+      "sdkNames": [
+        "Mouse"
+      ],
+      "kind": "lucide",
+      "glyph": "Mouse",
+      "module": "dist/esm/icons/mouse.js",
+      "moduleSha256": "bfd147476b207be01b5cb7379aec501633041fdd5c3f8768d4328af47069357d",
+      "dataSha256": "540257a6db87a18711013ee18adc6770fac15894284943c55d858064dcaf02c1"
+    },
+    {
+      "literal": "move-16",
+      "sdkNames": [
+        "Move"
+      ],
+      "kind": "lucide",
+      "glyph": "Move",
+      "module": "dist/esm/icons/move.js",
+      "moduleSha256": "94f232f6fbd2094df4ae137bb117d2a7b5c9dd2afc03c92279f61d04f0edb74e",
+      "dataSha256": "24afcf7af64f59e7ad1836c52619bc354fc78c29caf9efe43c56483f9c8ee160"
+    },
+    {
+      "literal": "mug-16",
+      "sdkNames": [
+        "Mug"
+      ],
+      "kind": "owned",
+      "shape": "mug",
+      "value": "plain",
+      "dataSha256": "44feb50df6dd48526b3e593c9ac171cee813fb7b0f4c7abceec81a30c2462ec3"
+    },
+    {
+      "literal": "mug-steam-16",
+      "sdkNames": [
+        "MugSteam"
+      ],
+      "kind": "owned",
+      "shape": "mug",
+      "value": "steam",
+      "dataSha256": "6d20b5fb003a84d1d65abc11a5214e9fa517864c39faa722f363ba4d20d70149"
+    },
+    {
+      "literal": "multiply-16",
+      "sdkNames": [
+        "Multiply"
+      ],
+      "kind": "lucide",
+      "glyph": "X",
+      "module": "dist/esm/icons/x.js",
+      "moduleSha256": "262198abd77d9666d1912014ab1096605f9ce1ab3ba1db00084e57fa6df9d8e4",
+      "dataSha256": "4f71c015866b6971f2f8ead5562bfd65ded0e5b57f88d0cdfdba9ce4c2841b7a"
+    },
+    {
+      "literal": "music-16",
+      "sdkNames": [
+        "Music"
+      ],
+      "kind": "lucide",
+      "glyph": "Music",
+      "module": "dist/esm/icons/music.js",
+      "moduleSha256": "01614ea3f0faa80b93f412b58eb7bbcb60c32dc0c0dbab8d119df89c43c60db1",
+      "dataSha256": "be29a5e069f06ddb3191a057f1fe7a2b108acefa49df635d59055025556fb5a5"
+    },
+    {
+      "literal": "network-16",
+      "sdkNames": [
+        "Network"
+      ],
+      "kind": "lucide",
+      "glyph": "Network",
+      "module": "dist/esm/icons/network.js",
+      "moduleSha256": "082389b2548b13671aa6d2248910acd560dfb63040be6984614bde92275d4576",
+      "dataSha256": "f3aae89dd772f4434839aba7b6f33c425f6301a989ed59cf5560e5ceba7d5ff5"
+    },
+    {
+      "literal": "new-document-16",
+      "sdkNames": [
+        "NewDocument"
+      ],
+      "kind": "lucide",
+      "glyph": "FilePlus2",
+      "module": "dist/esm/icons/file-plus-2.js",
+      "moduleSha256": "1692608fe0e5543f979188f8dc5f645739866e2905c4245a372e72eae62e729d",
+      "dataSha256": "d2e2a4e1811c70c1d10af1138510dd958d9314b85e02ea9fce492317b285a5fa"
+    },
+    {
+      "literal": "new-folder-16",
+      "sdkNames": [
+        "NewFolder"
+      ],
+      "kind": "lucide",
+      "glyph": "FolderPlus",
+      "module": "dist/esm/icons/folder-plus.js",
+      "moduleSha256": "45a8e63a138eaa650fe1b10dd7ff6793f9e60d9381d0798148da97aea6f36ec8",
+      "dataSha256": "25208d5efa541db47769b09937b26201ecfd8808d0e827fdabc6a43e6ce235ff"
+    },
+    {
+      "literal": "number-00-16",
+      "sdkNames": [
+        "Number00"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 0,
+      "dataSha256": "5a3e7e75ea4a70aa76789faaaafc29668bab72ba2c94ed471573b0b0bbc4303e"
+    },
+    {
+      "literal": "number-01-16",
+      "sdkNames": [
+        "Number01"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 1,
+      "dataSha256": "8d3c8f213c37f163d34eecf6c1ec04612a8ab263b07f67847a15f31d2821bf1f"
+    },
+    {
+      "literal": "number-02-16",
+      "sdkNames": [
+        "Number02"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 2,
+      "dataSha256": "e284d9fc65ccd15af7bb1a48ee269b5f38c6eebf5f5614d3cc12c4e62a84288d"
+    },
+    {
+      "literal": "number-03-16",
+      "sdkNames": [
+        "Number03"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 3,
+      "dataSha256": "806313853f16402d0eb4309c3ff81a7ccb2b93a0e1732eaa2675536293da9cec"
+    },
+    {
+      "literal": "number-04-16",
+      "sdkNames": [
+        "Number04"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 4,
+      "dataSha256": "5dd6ef6841640ea54c50402cc37c10680d2cba3508061afc1dfcb4a3a5e0d335"
+    },
+    {
+      "literal": "number-05-16",
+      "sdkNames": [
+        "Number05"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 5,
+      "dataSha256": "47bffd244292cd96ca30a42e395e2ab2bd0a3328f25e804c16f31ccc40bb74c7"
+    },
+    {
+      "literal": "number-06-16",
+      "sdkNames": [
+        "Number06"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 6,
+      "dataSha256": "2d107640062b3ee1f51c8c8c9002b18a311201cc14bb92bbbfdfe3c739586c6c"
+    },
+    {
+      "literal": "number-07-16",
+      "sdkNames": [
+        "Number07"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 7,
+      "dataSha256": "f1329befc832a6dc8642e231911f8f0ff1ad9d7bf0203d82f6ff79dd6cd669c9"
+    },
+    {
+      "literal": "number-08-16",
+      "sdkNames": [
+        "Number08"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 8,
+      "dataSha256": "72d946bb92d334e4018793a138cbee8bcc9ff3832d1ceef6e9c52df52f278d64"
+    },
+    {
+      "literal": "number-09-16",
+      "sdkNames": [
+        "Number09"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 9,
+      "dataSha256": "c4b914987d51a1f52dd05ecfd93e4345ac985d94a2185ac39848b1475c1b966c"
+    },
+    {
+      "literal": "number-10-16",
+      "sdkNames": [
+        "Number10"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 10,
+      "dataSha256": "701e2e396bfa23eaa8dd71cd48c3eb2f016029f5a37c12562113f02d27a47b79"
+    },
+    {
+      "literal": "number-11-16",
+      "sdkNames": [
+        "Number11"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 11,
+      "dataSha256": "1cf9aca5f0ca0506fdb973b3a1c2d78589203d31c12055cb4ff0283a3b14efc7"
+    },
+    {
+      "literal": "number-12-16",
+      "sdkNames": [
+        "Number12"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 12,
+      "dataSha256": "e69fdf35955738dcfc3a55dbbb405f682066b7b058f0bdb201c567fd90f8dfc3"
+    },
+    {
+      "literal": "number-13-16",
+      "sdkNames": [
+        "Number13"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 13,
+      "dataSha256": "d98b02eb35728c6321c2f6df8366ac96683a3de1be0472e713baf8e50ecd4e43"
+    },
+    {
+      "literal": "number-14-16",
+      "sdkNames": [
+        "Number14"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 14,
+      "dataSha256": "28cac0fb753f3c0232550e64d58a36c06d7dc7fd59bbd2800919f0924bd59527"
+    },
+    {
+      "literal": "number-15-16",
+      "sdkNames": [
+        "Number15"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 15,
+      "dataSha256": "36b39dd06c3effe60267a0419a78dd86ae6321ebcaf23258eaf5bf95351940e2"
+    },
+    {
+      "literal": "number-16-16",
+      "sdkNames": [
+        "Number16"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 16,
+      "dataSha256": "63caacf805debd86e498e273b5111fae59608de5c0845355c91485a04ea94973"
+    },
+    {
+      "literal": "number-17-16",
+      "sdkNames": [
+        "Number17"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 17,
+      "dataSha256": "bf22fb8ac6864bae7f718f9cd4c3d9316abc6cf8b2e1db1164dfc9fea995ee69"
+    },
+    {
+      "literal": "number-18-16",
+      "sdkNames": [
+        "Number18"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 18,
+      "dataSha256": "e004b3857a5c9d5777837e22ef5f39e487186564b358e2f7d8fa69d1d72ed40a"
+    },
+    {
+      "literal": "number-19-16",
+      "sdkNames": [
+        "Number19"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 19,
+      "dataSha256": "c93c2359a485edee3dd08a68fc7b67a10616a5012df69b5e4339c60324587c37"
+    },
+    {
+      "literal": "number-20-16",
+      "sdkNames": [
+        "Number20"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 20,
+      "dataSha256": "84f813e6ed9d3533c02e68486f01341ae1b18e749b07eea180bd826bf7dd304a"
+    },
+    {
+      "literal": "number-21-16",
+      "sdkNames": [
+        "Number21"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 21,
+      "dataSha256": "89ee9b3df65321b8abb4d32b9566fd2feaa0c516dd4e4047530ebfe6703f37cd"
+    },
+    {
+      "literal": "number-22-16",
+      "sdkNames": [
+        "Number22"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 22,
+      "dataSha256": "83628ee73273a72236794f89c7752827b51e95c84adc1a647ee0998b01f09090"
+    },
+    {
+      "literal": "number-23-16",
+      "sdkNames": [
+        "Number23"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 23,
+      "dataSha256": "143d6ae322c21f44fb5d904ef8272d34f56c130312d96c0e79ead8c785e1de4c"
+    },
+    {
+      "literal": "number-24-16",
+      "sdkNames": [
+        "Number24"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 24,
+      "dataSha256": "5bc91fa8f16d10dd5bc02fba65fa95d33aceb49556d850e30b5c6cb8981a78db"
+    },
+    {
+      "literal": "number-25-16",
+      "sdkNames": [
+        "Number25"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 25,
+      "dataSha256": "2bd8f3836023cfa85383cb560be2bd1fc3c41b75fc4a407a1b06083a210e2093"
+    },
+    {
+      "literal": "number-26-16",
+      "sdkNames": [
+        "Number26"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 26,
+      "dataSha256": "feadbb9f1d85382d712d933b9ff4574843d5ae966c8b03ff982f7c523026dd1e"
+    },
+    {
+      "literal": "number-27-16",
+      "sdkNames": [
+        "Number27"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 27,
+      "dataSha256": "a6d992a5fe95b5c2ba61a1d49eee1c4ced6bbfd01911a2e0a111a9404b595b25"
+    },
+    {
+      "literal": "number-28-16",
+      "sdkNames": [
+        "Number28"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 28,
+      "dataSha256": "b586a0e7155ddb283c1e23e1f9cba8c8b68bfa6f9042790f8dc9434d78fda9a4"
+    },
+    {
+      "literal": "number-29-16",
+      "sdkNames": [
+        "Number29"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 29,
+      "dataSha256": "0e874b53ab14234a9b9d205d5cee84476626f50e299e9d65e5d260e799484a56"
+    },
+    {
+      "literal": "number-30-16",
+      "sdkNames": [
+        "Number30"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 30,
+      "dataSha256": "8081fe62dd109e2fff5bd4c6815ee1bc7ceb4bff1e5798d27e952eeb169d45ec"
+    },
+    {
+      "literal": "number-31-16",
+      "sdkNames": [
+        "Number31"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 31,
+      "dataSha256": "5865e0516e142130acf36a222941844c032abd7f3f60b301615d5e357b9140d8"
+    },
+    {
+      "literal": "number-32-16",
+      "sdkNames": [
+        "Number32"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 32,
+      "dataSha256": "332bacc6e66c5dcce7ca2b24ecadb9d2b00790e25aa1fd11d00aa4c8db7e7664"
+    },
+    {
+      "literal": "number-33-16",
+      "sdkNames": [
+        "Number33"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 33,
+      "dataSha256": "5456ec84c216a28aa1ef9961738abc70e898d432e66897add427ea56fb408938"
+    },
+    {
+      "literal": "number-34-16",
+      "sdkNames": [
+        "Number34"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 34,
+      "dataSha256": "f02c41e9388f91d1a5dd60e937497c994b611972b6fcc0dae54b1f45a4ce0255"
+    },
+    {
+      "literal": "number-35-16",
+      "sdkNames": [
+        "Number35"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 35,
+      "dataSha256": "02c119702aa2181f9da631c94708076daf230339a9386332c6dd36a8ebc07c7a"
+    },
+    {
+      "literal": "number-36-16",
+      "sdkNames": [
+        "Number36"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 36,
+      "dataSha256": "6cdc3a1913d232c06d6922a2a0f4864c8eb87b79e3e16399b89de802d623782d"
+    },
+    {
+      "literal": "number-37-16",
+      "sdkNames": [
+        "Number37"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 37,
+      "dataSha256": "2315af26942aabbc4b4fa95f47b981a4a5a57cebf7c902f1ea0286764b20b8cc"
+    },
+    {
+      "literal": "number-38-16",
+      "sdkNames": [
+        "Number38"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 38,
+      "dataSha256": "ab0c79505b9680e9f354ac728ae9d7be1a051f7c14b0f1660927f1145fa03e08"
+    },
+    {
+      "literal": "number-39-16",
+      "sdkNames": [
+        "Number39"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 39,
+      "dataSha256": "bfa344db550812f57193d0a1ed070ce0b99e42191793225a721f706f92788008"
+    },
+    {
+      "literal": "number-40-16",
+      "sdkNames": [
+        "Number40"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 40,
+      "dataSha256": "e259089a90957aaf72de7cb8111e98db7a9093668b47fb361b481769db85fbee"
+    },
+    {
+      "literal": "number-41-16",
+      "sdkNames": [
+        "Number41"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 41,
+      "dataSha256": "4c18c60f3776434f09d41b927e15a510322de0d8de9ef615de01bb3fba02fd94"
+    },
+    {
+      "literal": "number-42-16",
+      "sdkNames": [
+        "Number42"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 42,
+      "dataSha256": "629e3d8029f064d9a856142c39c7cc82f337cb537c737f065f1f11c31a46201b"
+    },
+    {
+      "literal": "number-43-16",
+      "sdkNames": [
+        "Number43"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 43,
+      "dataSha256": "1f3c614965164f843578b71a8b090ba460031bbe6f89b48309c6bf54a9c942d6"
+    },
+    {
+      "literal": "number-44-16",
+      "sdkNames": [
+        "Number44"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 44,
+      "dataSha256": "cf9a46c13515574d6471cec4891708535794cde7b9dbc5073c1c4969474842bc"
+    },
+    {
+      "literal": "number-45-16",
+      "sdkNames": [
+        "Number45"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 45,
+      "dataSha256": "dd70e5eb20fab05821c19c67dd0c028e42a3254b470985a02af0efc46c0288c0"
+    },
+    {
+      "literal": "number-46-16",
+      "sdkNames": [
+        "Number46"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 46,
+      "dataSha256": "c77baaa6d0f07be7e24a5db837eb30b81dc1a7bd7e398d9b6b87aee832c8d12a"
+    },
+    {
+      "literal": "number-47-16",
+      "sdkNames": [
+        "Number47"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 47,
+      "dataSha256": "6d8132798ef25630fde14c9c5baac559f49afc9a0e3467b64b23a214d7f49f23"
+    },
+    {
+      "literal": "number-48-16",
+      "sdkNames": [
+        "Number48"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 48,
+      "dataSha256": "95313cab6d5ab10d670e1f19d5a4b95c5a2bd68dd2e38049da05dcfe3bdaae9f"
+    },
+    {
+      "literal": "number-49-16",
+      "sdkNames": [
+        "Number49"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 49,
+      "dataSha256": "13f8142f7d11c507844259a89d6cfc6220df7508e7a1ad48146af9bad2c87d5c"
+    },
+    {
+      "literal": "number-50-16",
+      "sdkNames": [
+        "Number50"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 50,
+      "dataSha256": "25a9c0dade0fdfbdace40c5cfd48b9306e9e32871c42969a8ea5fe3b1a3527fa"
+    },
+    {
+      "literal": "number-51-16",
+      "sdkNames": [
+        "Number51"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 51,
+      "dataSha256": "e00e81f84b95ea8b9fda72823573cb6c9b099432d3190a4a3a60f69c7b0bef75"
+    },
+    {
+      "literal": "number-52-16",
+      "sdkNames": [
+        "Number52"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 52,
+      "dataSha256": "0fd18dff0f6372cd76f756eb3c83b4b4f5834205713cc38d861ff10124a9870f"
+    },
+    {
+      "literal": "number-53-16",
+      "sdkNames": [
+        "Number53"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 53,
+      "dataSha256": "2898be45e3af0197fa2470d0743f52bc45663442511aebd46dcca0cfa606a181"
+    },
+    {
+      "literal": "number-54-16",
+      "sdkNames": [
+        "Number54"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 54,
+      "dataSha256": "40645c3d91c85e4ffc2e04b0143e0fbfdc3caf8649c037e906cb53f58163f99d"
+    },
+    {
+      "literal": "number-55-16",
+      "sdkNames": [
+        "Number55"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 55,
+      "dataSha256": "44e8a4368f9720ba10abb9e95e78fec0e163c088714580d5259365368e1ee171"
+    },
+    {
+      "literal": "number-56-16",
+      "sdkNames": [
+        "Number56"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 56,
+      "dataSha256": "58a29e37def06ac3b47e00b2bbf09d5201c0b64f55130a1f8ac6e217facc9b75"
+    },
+    {
+      "literal": "number-57-16",
+      "sdkNames": [
+        "Number57"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 57,
+      "dataSha256": "9c0d7ba19e133f0af52ac9cd680d151e7e91a905c138688a8070fd99373ed6f7"
+    },
+    {
+      "literal": "number-58-16",
+      "sdkNames": [
+        "Number58"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 58,
+      "dataSha256": "ae7f54ef47baaac29fb0971074c44cf465f8297cf31de59449f1faa8f4547330"
+    },
+    {
+      "literal": "number-59-16",
+      "sdkNames": [
+        "Number59"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 59,
+      "dataSha256": "edff58416d414067bb655bf343dabb31a0384714614c19efa2623868ca8660bc"
+    },
+    {
+      "literal": "number-60-16",
+      "sdkNames": [
+        "Number60"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 60,
+      "dataSha256": "ca1e64ed84c38ca89d34af77d4892abe11266a9885c40109ef403d8b5311bb6b"
+    },
+    {
+      "literal": "number-61-16",
+      "sdkNames": [
+        "Number61"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 61,
+      "dataSha256": "612f34903a349c9fa555483c5f37dddf69fd454d23f52db41a3051ff6ba9b61e"
+    },
+    {
+      "literal": "number-62-16",
+      "sdkNames": [
+        "Number62"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 62,
+      "dataSha256": "1c3b2bf0c450b717063b4c89d55c8333f172e908708fc48b63f6e7e9fd4409c8"
+    },
+    {
+      "literal": "number-63-16",
+      "sdkNames": [
+        "Number63"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 63,
+      "dataSha256": "8e58bd761651e6f08a37798ee23e96d29f490b1a033bffc27d20b894e6a4a6c1"
+    },
+    {
+      "literal": "number-64-16",
+      "sdkNames": [
+        "Number64"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 64,
+      "dataSha256": "35b698bbe06f502ae5429c7185bc4c2fe8a32f28dfebc5d2ada878ccb16b36c5"
+    },
+    {
+      "literal": "number-65-16",
+      "sdkNames": [
+        "Number65"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 65,
+      "dataSha256": "afd11823c4441438612806a26b65ccdb32513b5e2dd2072ea6a27f899cb3ea40"
+    },
+    {
+      "literal": "number-66-16",
+      "sdkNames": [
+        "Number66"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 66,
+      "dataSha256": "ad1d9c867c12af8d171c77959b177da29a954e0e3acfd123055fbb1715d656fe"
+    },
+    {
+      "literal": "number-67-16",
+      "sdkNames": [
+        "Number67"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 67,
+      "dataSha256": "17e5daeef7a9f0bea7c0d2b66c53cce4424597351b97e7dca0862db2fc7db6ef"
+    },
+    {
+      "literal": "number-68-16",
+      "sdkNames": [
+        "Number68"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 68,
+      "dataSha256": "4144067a816c1d1108c19a940ecb4a486a1ca11fdac6c012f11e29c1ce7aa62a"
+    },
+    {
+      "literal": "number-69-16",
+      "sdkNames": [
+        "Number69"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 69,
+      "dataSha256": "013799d39987f6381d378e734386599c5579b4b3ee4b7a7af227693d5e5816fd"
+    },
+    {
+      "literal": "number-70-16",
+      "sdkNames": [
+        "Number70"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 70,
+      "dataSha256": "1d43a25521bafdad3b96c7088fc072bb929cede0b113b6e5814d809e4593ab4f"
+    },
+    {
+      "literal": "number-71-16",
+      "sdkNames": [
+        "Number71"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 71,
+      "dataSha256": "abab0053ecc1934eda3f8ae6ac80eba9fefcc38b2696bec866a0795049c01610"
+    },
+    {
+      "literal": "number-72-16",
+      "sdkNames": [
+        "Number72"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 72,
+      "dataSha256": "bb6eb23ac3f22a783972df91a98d36be31c04184c987478633586acb19e8797d"
+    },
+    {
+      "literal": "number-73-16",
+      "sdkNames": [
+        "Number73"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 73,
+      "dataSha256": "7ae2b73bacc759d978365ffbfd8126098b7b3aae1fcc5fe6b040a70b50bbb4f4"
+    },
+    {
+      "literal": "number-74-16",
+      "sdkNames": [
+        "Number74"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 74,
+      "dataSha256": "7c61e04149257a77db93fb97dc7c34219d6eae51f65c9d58137af5aaee96b976"
+    },
+    {
+      "literal": "number-75-16",
+      "sdkNames": [
+        "Number75"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 75,
+      "dataSha256": "e53d199f83f8741d77bc1239db513124d103ba3730eba035dc0564aa4e5b3edb"
+    },
+    {
+      "literal": "number-76-16",
+      "sdkNames": [
+        "Number76"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 76,
+      "dataSha256": "02d6faba594db702747b1a577f7bf97429dd50ed8cdf358301b97e54834bdeb7"
+    },
+    {
+      "literal": "number-77-16",
+      "sdkNames": [
+        "Number77"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 77,
+      "dataSha256": "00dd9f271e9ba943d5e8e2b5b71d3faec3220508a2c5a54a6948a5fd3693f05a"
+    },
+    {
+      "literal": "number-78-16",
+      "sdkNames": [
+        "Number78"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 78,
+      "dataSha256": "4fc52c0f7f632c5baaeb6ec71022dd0417bcad3d9bc5da31e362c7ec357bfe3d"
+    },
+    {
+      "literal": "number-79-16",
+      "sdkNames": [
+        "Number79"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 79,
+      "dataSha256": "5d353c0b7e74d6ba5e0f7e0e1468630962ff34db69f4a239eb4787e4f57df25d"
+    },
+    {
+      "literal": "number-80-16",
+      "sdkNames": [
+        "Number80"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 80,
+      "dataSha256": "6b712c1452f93e675bb3f21398101e8882ff5bc5ae6f206d8e76f991aadbc344"
+    },
+    {
+      "literal": "number-81-16",
+      "sdkNames": [
+        "Number81"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 81,
+      "dataSha256": "3948e980722da2dd89b6e5fe011917933866d9bebba25630973504319dc87ab7"
+    },
+    {
+      "literal": "number-82-16",
+      "sdkNames": [
+        "Number82"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 82,
+      "dataSha256": "1db700f7eee6a922397c23bc5645788b2e764c49f257e5552b288a1f5213c32a"
+    },
+    {
+      "literal": "number-83-16",
+      "sdkNames": [
+        "Number83"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 83,
+      "dataSha256": "c86910a44b9b029262c7219eb50a6b637e0ba5861593a9188fe13f2c9d3b44b7"
+    },
+    {
+      "literal": "number-84-16",
+      "sdkNames": [
+        "Number84"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 84,
+      "dataSha256": "d7ba4dfa69342b2672b90b04dfb8ea4f1f92ca1a2d88bc77933e426651403b3d"
+    },
+    {
+      "literal": "number-85-16",
+      "sdkNames": [
+        "Number85"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 85,
+      "dataSha256": "730fdf56b1232ea02909b52c23d2a68c65ffe6fe2320651cfa26bf32fca09cca"
+    },
+    {
+      "literal": "number-86-16",
+      "sdkNames": [
+        "Number86"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 86,
+      "dataSha256": "a1a9e0ff6bd1ae08ecde555acdbee39ef4fd79ceeff5763fb56c0b3c10672cad"
+    },
+    {
+      "literal": "number-87-16",
+      "sdkNames": [
+        "Number87"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 87,
+      "dataSha256": "87c9989d9abae530fc3afb18ed29d158429193b8e4e52add0bf12a27e32c33fe"
+    },
+    {
+      "literal": "number-88-16",
+      "sdkNames": [
+        "Number88"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 88,
+      "dataSha256": "d87996a1accbfab02225511e25a16ab376876f3a95dc56f5a1a5298be0c9fb09"
+    },
+    {
+      "literal": "number-89-16",
+      "sdkNames": [
+        "Number89"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 89,
+      "dataSha256": "7787ecb1e36b5d0309a25f2a9d47b29d5abd40b32d91b685d17e94cf967fdfe7"
+    },
+    {
+      "literal": "number-90-16",
+      "sdkNames": [
+        "Number90"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 90,
+      "dataSha256": "fc7788f0aa07bb20c3c656bf847ce8db4f7e3c79b4b436e22f226467080e3224"
+    },
+    {
+      "literal": "number-91-16",
+      "sdkNames": [
+        "Number91"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 91,
+      "dataSha256": "30392f3058309bc3f5b9fff9b934442365400f68978ba05e06be1f4388839e21"
+    },
+    {
+      "literal": "number-92-16",
+      "sdkNames": [
+        "Number92"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 92,
+      "dataSha256": "3bd5c03a03c678652fd91a1325be81e993721d17450f8cb1840da4003fb0c9cb"
+    },
+    {
+      "literal": "number-93-16",
+      "sdkNames": [
+        "Number93"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 93,
+      "dataSha256": "50961c48c8043b54a48d855dd46c9cffcd2af40e12a16b0ef40ca483c38c1a2e"
+    },
+    {
+      "literal": "number-94-16",
+      "sdkNames": [
+        "Number94"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 94,
+      "dataSha256": "d4df18d648674fa9c23c597c62bf84cd5b697fa1288547248f37e1fd8d80b4d4"
+    },
+    {
+      "literal": "number-95-16",
+      "sdkNames": [
+        "Number95"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 95,
+      "dataSha256": "9c438fa4d3270ba7518b112379285d7a1838f4fb7e709e744aa9b9f411e1cc55"
+    },
+    {
+      "literal": "number-96-16",
+      "sdkNames": [
+        "Number96"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 96,
+      "dataSha256": "cc3a01edf61614414c532f4ba483af403ee2c448b79e73664ce83cb165258f2b"
+    },
+    {
+      "literal": "number-97-16",
+      "sdkNames": [
+        "Number97"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 97,
+      "dataSha256": "c807cc565df1ca2d4958b178c9d8e18209abac019a722ab5bdec8b9159c3f283"
+    },
+    {
+      "literal": "number-98-16",
+      "sdkNames": [
+        "Number98"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 98,
+      "dataSha256": "d283cb6b0820e657b9f753d6319684c80bbcf188cdd38e53cb3d4fc81e0fd59a"
+    },
+    {
+      "literal": "number-99-16",
+      "sdkNames": [
+        "Number99"
+      ],
+      "kind": "owned",
+      "shape": "number",
+      "value": 99,
+      "dataSha256": "439467a9ef3d88ebebbfe318f7f0f55e38fb4924a13d6a08fc9d642d57b21759"
+    },
+    {
+      "literal": "number-list-16",
+      "sdkNames": [
+        "NumberList"
+      ],
+      "kind": "lucide",
+      "glyph": "ListOrdered",
+      "module": "dist/esm/icons/list-ordered.js",
+      "moduleSha256": "4ea8047e7c9a95141a6aaa35973dedbd6abd8ac496215c47ccceccaa5a584a3a",
+      "dataSha256": "539737bc8438bd8d415636f4c42aae91d8db6ea4da6f84125f70b7b7c5438208"
+    },
+    {
+      "literal": "paperclip-16",
+      "sdkNames": [
+        "Paperclip"
+      ],
+      "kind": "lucide",
+      "glyph": "Paperclip",
+      "module": "dist/esm/icons/paperclip.js",
+      "moduleSha256": "fd0530f9e9d1778be33f5e92ddbc110cb71883d7e9bd0ec5de446f738a01c11c",
+      "dataSha256": "bc82685f292aafb6c8fc133e77095bf2ee6630ddccc89c7238a63dc7eb5eaf2a"
+    },
+    {
+      "literal": "paragraph-16",
+      "sdkNames": [
+        "Paragraph"
+      ],
+      "kind": "owned",
+      "shape": "text-lines",
+      "value": 4,
+      "dataSha256": "238278b750a30543cd44f6831e45d10d90c1ca2c8f32cdee39a812cb2f7db7f3"
+    },
+    {
+      "literal": "patch-16",
+      "sdkNames": [
+        "Patch"
+      ],
+      "kind": "lucide",
+      "glyph": "Badge",
+      "module": "dist/esm/icons/badge.js",
+      "moduleSha256": "31b1b0c230aaa1fd1876bc7d0ae23c05b9804acc1fb3a572e41f1b72dd785ac9",
+      "dataSha256": "4f3420497848840255df622868a31e45bf9d97919d2f888b2be4f66b4d1cefa8"
+    },
+    {
+      "literal": "pause-16",
+      "sdkNames": [
+        "Pause"
+      ],
+      "kind": "lucide",
+      "glyph": "Pause",
+      "module": "dist/esm/icons/pause.js",
+      "moduleSha256": "1516b8fcdc505058d33ef883fab0a38457c9299c2dd2eaddfa080a739da2673b",
+      "dataSha256": "bc0a007bef5ae3921187833f13e92be92a4090d25aab0df73818e55c17c5d8cc"
+    },
+    {
+      "literal": "pause-filled-16",
+      "sdkNames": [
+        "PauseFilled"
+      ],
+      "kind": "lucide",
+      "glyph": "Pause",
+      "variant": "filled",
+      "module": "dist/esm/icons/pause.js",
+      "moduleSha256": "1516b8fcdc505058d33ef883fab0a38457c9299c2dd2eaddfa080a739da2673b",
+      "dataSha256": "41c8ae2576cbd441a669f71cfa8becd1344cb6acca956caa4b3a41d36b81a8ec"
+    },
+    {
+      "literal": "pencil-16",
+      "sdkNames": [
+        "Pencil"
+      ],
+      "kind": "lucide",
+      "glyph": "Pencil",
+      "module": "dist/esm/icons/pencil.js",
+      "moduleSha256": "6d975eaf01e27e89cef85b109ded113e8bfdaa0b3de35de96f1137c6f4c3db69",
+      "dataSha256": "4d5ce1c938172237f0aa5f1a92a331fba1712a6d6b5ba70fe2097ce660719ab4"
+    },
+    {
+      "literal": "person-16",
+      "sdkNames": [
+        "Person"
+      ],
+      "kind": "lucide",
+      "glyph": "UserRound",
+      "module": "dist/esm/icons/user-round.js",
+      "moduleSha256": "148c0f0d4acda93970cd8d841c5f05017507870c3a37df250050c84b3e637172",
+      "dataSha256": "9d149cb3773648f44d7fbe5bcb65671a8b3c1ba1cb0ae89536a493a8095d7f17"
+    },
+    {
+      "literal": "person-circle-16",
+      "sdkNames": [
+        "PersonCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "CircleUserRound",
+      "module": "dist/esm/icons/circle-user-round.js",
+      "moduleSha256": "c6bc557c73ce9fa42c670348d8a5b2a8de9f34ad6770fb9474aa17347e10bf2d",
+      "dataSha256": "743deb4c2537cf2748ef294f81154ed2ce92cca9aa8f4d2b2067e4448b9f0ac9"
+    },
+    {
+      "literal": "person-lines-16",
+      "sdkNames": [
+        "PersonLines"
+      ],
+      "kind": "lucide",
+      "glyph": "ContactRound",
+      "module": "dist/esm/icons/contact-round.js",
+      "moduleSha256": "38987a025ed7eb09ff0df18ebca2a39b4e9385ff150b99f4474dffddcbc3bb48",
+      "dataSha256": "f5c1ab2d1c7ff840f2071a30c47f20314478c13ec627a18fd8badfda5d2bf4a9"
+    },
+    {
+      "literal": "phone-16",
+      "sdkNames": [
+        "Phone"
+      ],
+      "kind": "lucide",
+      "glyph": "Phone",
+      "module": "dist/esm/icons/phone.js",
+      "moduleSha256": "d518ce2536adac58d1ba8e51c4e594267f726b72bbcc38098762b9514588913b",
+      "dataSha256": "7b7ad95bbc3f5f3e53813d70c6d5fe067985337b0692dc6cc47187a02b363360"
+    },
+    {
+      "literal": "phone-ringing-16",
+      "sdkNames": [
+        "PhoneRinging"
+      ],
+      "kind": "lucide",
+      "glyph": "PhoneCall",
+      "module": "dist/esm/icons/phone-call.js",
+      "moduleSha256": "2b6f6cbf7b7f565987a8fd317b434bc824b44e8fdb79180544c0ae880b09594b",
+      "dataSha256": "560da0263bb76e538c113e035aaf93a649a60dd89c575ddac64b064830de0774"
+    },
+    {
+      "literal": "pie-chart-16",
+      "sdkNames": [
+        "PieChart"
+      ],
+      "kind": "lucide",
+      "glyph": "PieChart",
+      "module": "dist/esm/icons/chart-pie.js",
+      "moduleSha256": "ef0148160cec71e1ceabd0799b6d094b7c04af64b4bb0d52166f4085da30b97b",
+      "dataSha256": "8e2f461c31c015f57f59abb92a88996744616d09c621684d23d80f5a4151d28e"
+    },
+    {
+      "literal": "pill-16",
+      "sdkNames": [
+        "Pill"
+      ],
+      "kind": "lucide",
+      "glyph": "Pill",
+      "module": "dist/esm/icons/pill.js",
+      "moduleSha256": "864235ac2649934edab18306a5b557f02334ff3512b16aa684ded8ee905da4ca",
+      "dataSha256": "a4b235b08e321fc9a65121ad774b4d97583bb29b4831d12212318d4fab5ee296"
+    },
+    {
+      "literal": "pin-16",
+      "sdkNames": [
+        "Pin"
+      ],
+      "kind": "lucide",
+      "glyph": "Pin",
+      "module": "dist/esm/icons/pin.js",
+      "moduleSha256": "8228052cef3a5d4e7b86a4c4236d63d32019a6550d6660781d7459626f86a85c",
+      "dataSha256": "e5a32c143cf55c07b391b798f04377bd47d9ee684c3c9f646a25e77066f116c0"
+    },
+    {
+      "literal": "pin-disabled-16",
+      "sdkNames": [
+        "PinDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "PinOff",
+      "module": "dist/esm/icons/pin-off.js",
+      "moduleSha256": "58a21551804b18e8d0d80d1bd9d569f545f6448ba0c3abe4d7088480e66470f3",
+      "dataSha256": "44559362f7ab7b89abe9755c63a9ac745694894eb981b53e181fce34989da2b1"
+    },
+    {
+      "literal": "play-16",
+      "sdkNames": [
+        "Play"
+      ],
+      "kind": "lucide",
+      "glyph": "Play",
+      "module": "dist/esm/icons/play.js",
+      "moduleSha256": "dfceefcd11e2b7a72c4072785fdcc78ca69b566fd961b4961ce7081fef97ca00",
+      "dataSha256": "5bf96f800adb5cb7c16f9bd390b427245425faaaea39ad933db3369088da8973"
+    },
+    {
+      "literal": "play-filled-16",
+      "sdkNames": [
+        "PlayFilled"
+      ],
+      "kind": "lucide",
+      "glyph": "Play",
+      "variant": "filled",
+      "module": "dist/esm/icons/play.js",
+      "moduleSha256": "dfceefcd11e2b7a72c4072785fdcc78ca69b566fd961b4961ce7081fef97ca00",
+      "dataSha256": "c8f5c3002b40a147a64f85451b3b8c41e1de6a5d79f7e9169b13d40dd6b49a3b"
+    },
+    {
+      "literal": "plug-16",
+      "sdkNames": [
+        "Plug"
+      ],
+      "kind": "lucide",
+      "glyph": "Plug",
+      "module": "dist/esm/icons/plug.js",
+      "moduleSha256": "35365d16b425409424fad76cc3203defcd42c156a9ed559fedae00e6ffabec97",
+      "dataSha256": "d91dec551a61242c0f4e0397e42dd21723768e96b7c24c1ac41f8a704b9c2130"
+    },
+    {
+      "literal": "plus-16",
+      "sdkNames": [
+        "Plus"
+      ],
+      "kind": "lucide",
+      "glyph": "Plus",
+      "module": "dist/esm/icons/plus.js",
+      "moduleSha256": "a0a5f46aa66b3ef71a0ad9e59e04801d5b01df167a27a39a7be64d4d01e88465",
+      "dataSha256": "c7bcb5113d5dbbfdc37c83e23f039aa733bff64a4936ded7782ea016618b65bd"
+    },
+    {
+      "literal": "plus-circle-16",
+      "sdkNames": [
+        "PlusCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "PlusCircle",
+      "module": "dist/esm/icons/circle-plus.js",
+      "moduleSha256": "3c34b68f09b6c8803de1aedb2048d33dcf05ef0c4beea70e1b5d8ecae76f4087",
+      "dataSha256": "9fd0a25c497d99068ae3d87a5d0745a3557cbcae7c37f7226e639eaeb2a85394"
+    },
+    {
+      "literal": "plus-circle-filled-16",
+      "sdkNames": [
+        "PlusCircleFilled"
+      ],
+      "kind": "owned",
+      "shape": "filled-circle-symbol",
+      "value": "plus",
+      "dataSha256": "7ef0aefdaaf59105910a37db2555f3b520f0502300cd9a35daa367d67e837097"
+    },
+    {
+      "literal": "plus-minus-divide-multiply-16",
+      "sdkNames": [
+        "PlusMinusDivideMultiply"
+      ],
+      "kind": "lucide",
+      "glyph": "Calculator",
+      "module": "dist/esm/icons/calculator.js",
+      "moduleSha256": "b85bc6a74fbee6d877ac28c41023704ec33067f526f22bfe9d203274ae0a00e6",
+      "dataSha256": "3d689ea26a6f7567e66e7e5f0b9a0c7be98a8aefc2ed623085c821266b4e8297"
+    },
+    {
+      "literal": "plus-square-16",
+      "sdkNames": [
+        "PlusSquare"
+      ],
+      "kind": "lucide",
+      "glyph": "PlusSquare",
+      "module": "dist/esm/icons/square-plus.js",
+      "moduleSha256": "f6208adfc292e6dc5c86604d1db15f91d58c8fbc3afdf466f422bc5bf42816b1",
+      "dataSha256": "b20a143366883594d87866e549aedc88082f2480c9a24ef396da7d2222b3c05a"
+    },
+    {
+      "literal": "plus-top-right-square-16",
+      "sdkNames": [
+        "PlusTopRightSquare"
+      ],
+      "kind": "lucide",
+      "glyph": "Square",
+      "variant": "badge-plus",
+      "module": "dist/esm/icons/square.js",
+      "moduleSha256": "56eb63768272b4da1a05ef25f11cb22d93cd99de74634f09b5dc1eaeb0f2f508",
+      "dataSha256": "31caa61e7fe44368bbe39c0d5dc9c64256fc806aa96c1de3b1d4217911eaa538"
+    },
+    {
+      "literal": "power-16",
+      "sdkNames": [
+        "Power"
+      ],
+      "kind": "lucide",
+      "glyph": "Power",
+      "module": "dist/esm/icons/power.js",
+      "moduleSha256": "5c279aae7700273f367a18248ed59d9db58faf8e1825fb8095934fbd33a99b54",
+      "dataSha256": "85bca2f48de483b443bf2aa4d9fe6909c0281a086ffe6883faed38e79ae01a67"
+    },
+    {
+      "literal": "print-16",
+      "sdkNames": [
+        "Print"
+      ],
+      "kind": "lucide",
+      "glyph": "Printer",
+      "module": "dist/esm/icons/printer.js",
+      "moduleSha256": "58752ff51ee657e05383eb729d7d7f5308c3e1f7adc512f0951b1dd82ef94eba",
+      "dataSha256": "c3f0676d1c61924d66674bee3d75c37b8f5700f140df4dc0e2dd92d0bbe64b00"
+    },
+    {
+      "literal": "question-mark-circle-16",
+      "sdkNames": [
+        "QuestionMark",
+        "QuestionMarkCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "CircleHelp",
+      "module": "dist/esm/icons/circle-help.js",
+      "moduleSha256": "c4a431ae798ede827d59312378093eeb6e6105b8cb451a297397dcb220e23011",
+      "dataSha256": "f4e8c1a920817e17a130e28302f454b271c4ecf277b4398c5a48ad0d43885a12"
+    },
+    {
+      "literal": "quotation-marks-16",
+      "sdkNames": [
+        "QuotationMarks"
+      ],
+      "kind": "lucide",
+      "glyph": "Quote",
+      "module": "dist/esm/icons/quote.js",
+      "moduleSha256": "f7754173810aed04642ce656b69a0aa2d4bc2376843679c3b0691faec1eddd25",
+      "dataSha256": "6d7fb85cf899630885ece1e43f4323a0ac96a23ae0c6bfdbd4f0010837efe104"
+    },
+    {
+      "literal": "quote-block-16",
+      "sdkNames": [
+        "QuoteBlock"
+      ],
+      "kind": "lucide",
+      "glyph": "TextQuote",
+      "module": "dist/esm/icons/text-quote.js",
+      "moduleSha256": "ff3bba0819488c333d24c398658efdc236a7a3dafb5cf6a45dd40569df07a090",
+      "dataSha256": "eb3f015a4756b52d7fefb2cc0e230a87b218d3e57b716c8dec338f28988239b9"
+    },
+    {
+      "literal": "racket-16",
+      "sdkNames": [
+        "Racket"
+      ],
+      "kind": "owned",
+      "shape": "racket",
+      "dataSha256": "d306c0ad0710258ffc6b402f9df632eb9822f47a6ed570fb99c41794856d9db1"
+    },
+    {
+      "literal": "raindrop-16",
+      "sdkNames": [
+        "Raindrop"
+      ],
+      "kind": "lucide",
+      "glyph": "Droplet",
+      "module": "dist/esm/icons/droplet.js",
+      "moduleSha256": "9d6fedffb09b34107d715cb72d87906e38d8d776a8f36e580f5ee2c073892785",
+      "dataSha256": "5a3a5d29dff3099741faae45edf0cd172e045559fde7cc8dffd7730bebc4bf48"
+    },
+    {
+      "literal": "raycast-logo-neg-16",
+      "sdkNames": [
+        "RaycastLogoNeg"
+      ],
+      "kind": "owned",
+      "shape": "raycast-monogram",
+      "value": "negative",
+      "dataSha256": "b035a038bbb850f41d559555c06b7ddce0fb0a8e103657ca5e67c5572759d67e"
+    },
+    {
+      "literal": "raycast-logo-pos-16",
+      "sdkNames": [
+        "RaycastLogoPos"
+      ],
+      "kind": "owned",
+      "shape": "raycast-monogram",
+      "value": "positive",
+      "dataSha256": "d298c100a102b8cf93d458b83006e278a0bfb84df7e3fee3dbe5461ebd3f5923"
+    },
+    {
+      "literal": "receipt-16",
+      "sdkNames": [
+        "Receipt"
+      ],
+      "kind": "lucide",
+      "glyph": "Receipt",
+      "module": "dist/esm/icons/receipt.js",
+      "moduleSha256": "b19f86286136620c62a42a79fd2a031342f8e580ffb52150c67bcd2bffc48184",
+      "dataSha256": "e607e25b1ca908d2790dd0ffb0cfe20623d1abdc2d03701b7a5e61efdf7c599b"
+    },
+    {
+      "literal": "redo-16",
+      "sdkNames": [
+        "Redo"
+      ],
+      "kind": "lucide",
+      "glyph": "Redo",
+      "module": "dist/esm/icons/redo.js",
+      "moduleSha256": "1cea443f5c6401efcc2673ed3e94946fb5af4c15bb57669403506b0bf51306ac",
+      "dataSha256": "d4d02982bb7333a17d4149fe1ad206cb3bbaa759020565dcfdf262204fa41e52"
+    },
+    {
+      "literal": "remove-person-16",
+      "sdkNames": [
+        "RemovePerson"
+      ],
+      "kind": "lucide",
+      "glyph": "UserRoundMinus",
+      "module": "dist/esm/icons/user-round-minus.js",
+      "moduleSha256": "892e629e441296c2f7aba708e6f8b22d0a0b89b7bd6391456262847709ae0f06",
+      "dataSha256": "a668e7f77776caf3ccadfcaca7f18a2038dc520a93d652b8964d9cabec05839d"
+    },
+    {
+      "literal": "repeat-16",
+      "sdkNames": [
+        "Repeat"
+      ],
+      "kind": "lucide",
+      "glyph": "Repeat",
+      "module": "dist/esm/icons/repeat.js",
+      "moduleSha256": "cb963dce69173e8eac2a42c062fb33dfc2239145e8a817ee46529f420f369d1b",
+      "dataSha256": "f445f1093e1fe17e32ea54fbc225d336bca76501ae92ed8bcfc589c381d06426"
+    },
+    {
+      "literal": "replace-16",
+      "sdkNames": [
+        "Replace"
+      ],
+      "kind": "lucide",
+      "glyph": "Replace",
+      "module": "dist/esm/icons/replace.js",
+      "moduleSha256": "4e3d2f5d272100a2a31d70990cd37849ad6cfaa23264e25b7354a228e5d9b491",
+      "dataSha256": "5068a6ccf7a91b8e5734b809c06f9f8ef2dbd164febf74b70fcc53dfee436234"
+    },
+    {
+      "literal": "replace-one-16",
+      "sdkNames": [
+        "ReplaceOne"
+      ],
+      "kind": "lucide",
+      "glyph": "Replace",
+      "module": "dist/esm/icons/replace.js",
+      "moduleSha256": "4e3d2f5d272100a2a31d70990cd37849ad6cfaa23264e25b7354a228e5d9b491",
+      "dataSha256": "5068a6ccf7a91b8e5734b809c06f9f8ef2dbd164febf74b70fcc53dfee436234"
+    },
+    {
+      "literal": "reply-16",
+      "sdkNames": [
+        "Reply"
+      ],
+      "kind": "lucide",
+      "glyph": "Reply",
+      "module": "dist/esm/icons/reply.js",
+      "moduleSha256": "fe9e27e18ce16ed2f445bcc6923e5826f0e237b8ffa7cd4abaf9d997d7d6d5ce",
+      "dataSha256": "7ee4bc6dbe1af25cdf0ac3b574e877f5e8b30b668b2fdfebeef96651492806a7"
+    },
+    {
+      "literal": "rewind-16",
+      "sdkNames": [
+        "Rewind"
+      ],
+      "kind": "lucide",
+      "glyph": "Rewind",
+      "module": "dist/esm/icons/rewind.js",
+      "moduleSha256": "822f5aedcb463a724fca4b09cfb68b969dcffbe6e20f60ad8026d280ed932fe1",
+      "dataSha256": "863e42eaad9ba3ad5c643ffbb294bd5da9ba2fbfbfaa54cadb8f7f4e4b214ce9"
+    },
+    {
+      "literal": "rewind-filled-16",
+      "sdkNames": [
+        "RewindFilled"
+      ],
+      "kind": "lucide",
+      "glyph": "Rewind",
+      "variant": "filled",
+      "module": "dist/esm/icons/rewind.js",
+      "moduleSha256": "822f5aedcb463a724fca4b09cfb68b969dcffbe6e20f60ad8026d280ed932fe1",
+      "dataSha256": "95ebcc0687b1a6399fe4344ee17e9576a77345acb7619b7d668e51cd640c81e3"
+    },
+    {
+      "literal": "rocket-16",
+      "sdkNames": [
+        "Rocket"
+      ],
+      "kind": "lucide",
+      "glyph": "Rocket",
+      "module": "dist/esm/icons/rocket.js",
+      "moduleSha256": "41c632c73355a70a222d2bcac23d253c7c59b9e9c44fe10e7b1f7efa1c4dad17",
+      "dataSha256": "649b53eb362ea29b9c31ddff082a8f37f60e48f5cfb324ba139f88b5932bd35e"
+    },
+    {
+      "literal": "rosette-16",
+      "sdkNames": [
+        "Rosette"
+      ],
+      "kind": "lucide",
+      "glyph": "Badge",
+      "module": "dist/esm/icons/badge.js",
+      "moduleSha256": "31b1b0c230aaa1fd1876bc7d0ae23c05b9804acc1fb3a572e41f1b72dd785ac9",
+      "dataSha256": "4f3420497848840255df622868a31e45bf9d97919d2f888b2be4f66b4d1cefa8"
+    },
+    {
+      "literal": "rotate-anti-clockwise-16",
+      "sdkNames": [
+        "RotateAntiClockwise"
+      ],
+      "kind": "lucide",
+      "glyph": "RotateCcw",
+      "module": "dist/esm/icons/rotate-ccw.js",
+      "moduleSha256": "abc3f2272ed33fe5bd38ec2ea7920ee1c68b229c28de8c7cc1e8a3a6435a2c3f",
+      "dataSha256": "aab414179b5e2045cbc047aa777ebeb82b8fe1f99badf053750325bd16149483"
+    },
+    {
+      "literal": "rotate-clockwise-16",
+      "sdkNames": [
+        "RotateClockwise"
+      ],
+      "kind": "lucide",
+      "glyph": "RotateCw",
+      "module": "dist/esm/icons/rotate-cw.js",
+      "moduleSha256": "a6353a5c202fe7d8ffed31f47520760dd3bbdae35d45ac09008737c42771da2d",
+      "dataSha256": "95b138a3035a12d05eca9b5737463ce8678f8ecc365683d83b29623732daa303"
+    },
+    {
+      "literal": "rss-16",
+      "sdkNames": [
+        "Rss"
+      ],
+      "kind": "lucide",
+      "glyph": "Rss",
+      "module": "dist/esm/icons/rss.js",
+      "moduleSha256": "32d0f33a65e483b298f20d1825f8aacc465651d1549f514f97bea228e0782462",
+      "dataSha256": "2ac118e86fc06a04b14a80bee1ee7470393b00446fb26b05b6260984a6bd6a44"
+    },
+    {
+      "literal": "ruler-16",
+      "sdkNames": [
+        "Ruler"
+      ],
+      "kind": "lucide",
+      "glyph": "Ruler",
+      "module": "dist/esm/icons/ruler.js",
+      "moduleSha256": "44b02f48f1e0826128a66f84ae48caa6c72608e8069e8cc2a874e61e08392e4c",
+      "dataSha256": "2473e3965832c6e225c6475f8c8dff22c227b1813b8af42093cbda26b08f7098"
+    },
+    {
+      "literal": "save-document-16",
+      "sdkNames": [
+        "SaveDocument"
+      ],
+      "kind": "lucide",
+      "glyph": "Save",
+      "module": "dist/esm/icons/save.js",
+      "moduleSha256": "bf4d06c6fdd7b031b23f2d6bbb6be7e9c4f1dbc388e904693b8eb50dba29118e",
+      "dataSha256": "4aa5234ab873b26814cfea4f457d6b3783a1c08200eea3f23405cee18eabe701"
+    },
+    {
+      "literal": "shield-01-16",
+      "sdkNames": [
+        "Shield"
+      ],
+      "kind": "lucide",
+      "glyph": "Shield",
+      "module": "dist/esm/icons/shield.js",
+      "moduleSha256": "b182e6df70b3489e7b9f994b8411de80b2c05a08ea3b43d6bc60f63381f21b4f",
+      "dataSha256": "3de16bb214911dc85072a7fd4f1310838465350de4fdc7f49a3b302a6942b747"
+    },
+    {
+      "literal": "short-paragraph-16",
+      "sdkNames": [
+        "ShortParagraph"
+      ],
+      "kind": "owned",
+      "shape": "text-lines",
+      "value": 2,
+      "dataSha256": "13c03e46d479979a6251d3c3230f1e6403831e6140234f427724c2c704146dd8"
+    },
+    {
+      "literal": "shuffle-16",
+      "sdkNames": [
+        "Shuffle"
+      ],
+      "kind": "lucide",
+      "glyph": "Shuffle",
+      "module": "dist/esm/icons/shuffle.js",
+      "moduleSha256": "c1ce7d83ad0cd48cf5bf64a5a53b2f8487a16efda702a41b29f16cd56290e65d",
+      "dataSha256": "439e4422354b1ad7f489f1f6f4a6dfd130e548120243edc3f8064d52be54ced5"
+    },
+    {
+      "literal": "signal-0-16",
+      "sdkNames": [
+        "Signal0"
+      ],
+      "kind": "lucide",
+      "glyph": "SignalZero",
+      "module": "dist/esm/icons/signal-zero.js",
+      "moduleSha256": "a21d40b53fa3434ef3051c6b0bee14d9761524ea03b4ac852776ddc34515d38c",
+      "dataSha256": "ede7a7c96df1a731f5b40edb7b66e46385cc10d143b19924fd0cba2d6bffde7d"
+    },
+    {
+      "literal": "signal-1-16",
+      "sdkNames": [
+        "Signal1"
+      ],
+      "kind": "lucide",
+      "glyph": "SignalLow",
+      "module": "dist/esm/icons/signal-low.js",
+      "moduleSha256": "ad232efc1b53d998dcce052cb268b899f3cc333f849553023157f0344c1ec155",
+      "dataSha256": "0f96be02c7cbf7dd6bb1b9c975eaf8c455858dd999b4e85593ae510bdbaae759"
+    },
+    {
+      "literal": "signal-3-16",
+      "sdkNames": [
+        "Signal3"
+      ],
+      "kind": "lucide",
+      "glyph": "SignalHigh",
+      "module": "dist/esm/icons/signal-high.js",
+      "moduleSha256": "43422cc39c0183faebd8ac8c50d8cd0eb9b51a22a3d1c946e9d43af6b4aa4e49",
+      "dataSha256": "485ef1f7a1788b343d06eca27588fe6cab7f3b51082bbae41a96896fb2e3b069"
+    },
+    {
+      "literal": "snippets-16",
+      "sdkNames": [
+        "Snippets"
+      ],
+      "kind": "lucide",
+      "glyph": "ClipboardType",
+      "module": "dist/esm/icons/clipboard-type.js",
+      "moduleSha256": "c2ca0d9dec4691013ee9942b0c91a38fa64abe8a370b1d1dd4d6fff83e1a834d",
+      "dataSha256": "8c2a4429826a05ab3d521e8cf82e30fca82d6f631e1f000baf5d0f2bce57721e"
+    },
+    {
+      "literal": "snowflake-16",
+      "sdkNames": [
+        "Snowflake"
+      ],
+      "kind": "lucide",
+      "glyph": "Snowflake",
+      "module": "dist/esm/icons/snowflake.js",
+      "moduleSha256": "0434ae7f975620df98a3f6cf957fe013d8fdf5fb5e564e4fb39554b3e189d4c2",
+      "dataSha256": "a1fe4480fb75da4ba87b4ddb04532ffcf60c9ff158e5814252279a57a4927d01"
+    },
+    {
+      "literal": "soccer-ball-16",
+      "sdkNames": [
+        "SoccerBall"
+      ],
+      "kind": "owned",
+      "shape": "soccer-ball",
+      "dataSha256": "4ca946434f850d65bd524c318980f8b95e6e83a3a80100fe794e4bac3f9a28d5"
+    },
+    {
+      "literal": "speaker-16",
+      "sdkNames": [
+        "Speaker"
+      ],
+      "kind": "lucide",
+      "glyph": "Speaker",
+      "module": "dist/esm/icons/speaker.js",
+      "moduleSha256": "0bde06483ce11a6b519e86621473bc018ff1033671891d468ab8744846e4216d",
+      "dataSha256": "6cda8cb80b278a2cb275a3ff50bc8fc84e49545e28fb1b73d62444eb39fdc23a"
+    },
+    {
+      "literal": "speaker-down-16",
+      "sdkNames": [
+        "SpeakerDown",
+        "SpeakerArrowDown"
+      ],
+      "kind": "lucide",
+      "glyph": "Volume",
+      "variant": "badge-down",
+      "module": "dist/esm/icons/volume.js",
+      "moduleSha256": "a97dd4c2fbdc217cd2155c14d19e3d18003c0ba86617c20097f26d2dec617676",
+      "dataSha256": "f436aa85e14dd9a6fef5a22699414f2baa6fd09680d39abbc517380cfa8b35e7"
+    },
+    {
+      "literal": "speaker-high-16",
+      "sdkNames": [
+        "SpeakerHigh"
+      ],
+      "kind": "lucide",
+      "glyph": "Volume2",
+      "module": "dist/esm/icons/volume-2.js",
+      "moduleSha256": "8b27a019e6b924426a9f04999aa33ed11497a5b7d2ae529a24ceded67e18b738",
+      "dataSha256": "40eb638c6a6062bde8669ac1f24431c1349f067d95213e88ba040023fd2f905f"
+    },
+    {
+      "literal": "speaker-low-16",
+      "sdkNames": [
+        "SpeakerLow"
+      ],
+      "kind": "lucide",
+      "glyph": "Volume1",
+      "module": "dist/esm/icons/volume-1.js",
+      "moduleSha256": "4b55c686028db1067e89de445e5490d9590251a8cef522a9ba992c3a3b08a298",
+      "dataSha256": "10741f7b1dfff7594c94ec25003b04dea32e941a0f8120e358476064a8998578"
+    },
+    {
+      "literal": "speaker-off-16",
+      "sdkNames": [
+        "SpeakerOff",
+        "SpeakerSlash"
+      ],
+      "kind": "lucide",
+      "glyph": "VolumeX",
+      "module": "dist/esm/icons/volume-x.js",
+      "moduleSha256": "3b00960351d96f9348d2e2058949916e608908b01ec8a0385f5392d28be87cf4",
+      "dataSha256": "330a82be61ed99b6e4a95bd628164af1e4427af10156f88821fb878466075db7"
+    },
+    {
+      "literal": "speaker-on-16",
+      "sdkNames": [
+        "SpeakerOn"
+      ],
+      "kind": "lucide",
+      "glyph": "Volume",
+      "module": "dist/esm/icons/volume.js",
+      "moduleSha256": "a97dd4c2fbdc217cd2155c14d19e3d18003c0ba86617c20097f26d2dec617676",
+      "dataSha256": "8bcee4571f21492b59b42181473bca2f67fc6f2597c3ce1a44c6bd068e69c59e"
+    },
+    {
+      "literal": "speaker-up-16",
+      "sdkNames": [
+        "SpeakerUp",
+        "SpeakerArrowUp"
+      ],
+      "kind": "lucide",
+      "glyph": "Volume",
+      "variant": "badge-up",
+      "module": "dist/esm/icons/volume.js",
+      "moduleSha256": "a97dd4c2fbdc217cd2155c14d19e3d18003c0ba86617c20097f26d2dec617676",
+      "dataSha256": "645264a99fffc476b7aec10a46c3707870e38bd87db5d013b719f052c2ac344b"
+    },
+    {
+      "literal": "speech-bubble-active-16",
+      "sdkNames": [
+        "SpeechBubbleActive"
+      ],
+      "kind": "lucide",
+      "glyph": "MessageCircleMore",
+      "module": "dist/esm/icons/message-circle-more.js",
+      "moduleSha256": "ac0b7fcad3e916d85aa1112de97eb88b778f9a6c661b1d4afba456e3705cbb6d",
+      "dataSha256": "365e5917a384b2875291749f75237e834aa0596b4c8f5fb2e331957e6b200c4c"
+    },
+    {
+      "literal": "speech-bubble-important-16",
+      "sdkNames": [
+        "SpeechBubbleImportant"
+      ],
+      "kind": "lucide",
+      "glyph": "MessageCircleWarning",
+      "module": "dist/esm/icons/message-circle-warning.js",
+      "moduleSha256": "31cbcc97359e39c67ac4490b991a56c03049252b5d41ff4ac6f0f07bf03afb40",
+      "dataSha256": "6ae13eea8e0d67edb42ba8584ba2461af202904b4b994c4d8335d5b9e57baac6"
+    },
+    {
+      "literal": "square-ellipsis-16",
+      "sdkNames": [
+        "SquareEllipsis"
+      ],
+      "kind": "lucide",
+      "glyph": "Square",
+      "variant": "ellipsis",
+      "module": "dist/esm/icons/square.js",
+      "moduleSha256": "56eb63768272b4da1a05ef25f11cb22d93cd99de74634f09b5dc1eaeb0f2f508",
+      "dataSha256": "9cdef38517c65eb972a3548f5e188fcba39686ffce8dd6afd20a0ef6a3d8d9ad"
+    },
+    {
+      "literal": "stacked-bars-1-16",
+      "sdkNames": [
+        "StackedBars1"
+      ],
+      "kind": "owned",
+      "shape": "stacked-bars",
+      "value": 1,
+      "dataSha256": "e9b4b4a94b8651e474633e335eb859a03a9bbd51e8759c7a778bcb230839a61b"
+    },
+    {
+      "literal": "stacked-bars-2-16",
+      "sdkNames": [
+        "StackedBars2"
+      ],
+      "kind": "owned",
+      "shape": "stacked-bars",
+      "value": 2,
+      "dataSha256": "507833083d52c903da1513ac856fe6b9343d9caf44d29a1d1f2d1639e78e918e"
+    },
+    {
+      "literal": "stacked-bars-3-16",
+      "sdkNames": [
+        "StackedBars3"
+      ],
+      "kind": "owned",
+      "shape": "stacked-bars",
+      "value": 3,
+      "dataSha256": "db8b430b73cdc6ec5b68c994d62735e29920de3a697ebb7a67a2241a5bee9870"
+    },
+    {
+      "literal": "stacked-bars-4-16",
+      "sdkNames": [
+        "StackedBars4"
+      ],
+      "kind": "owned",
+      "shape": "stacked-bars",
+      "value": 4,
+      "dataSha256": "19960fd2cff5bc278e5cbe63b87dbc65da393206055615f87265e0c25d9f0ea3"
+    },
+    {
+      "literal": "star-16",
+      "sdkNames": [
+        "Star"
+      ],
+      "kind": "lucide",
+      "glyph": "Star",
+      "module": "dist/esm/icons/star.js",
+      "moduleSha256": "152ce473fa4838ced9ffc86432fdef7fb0e1f2345207a22b42eda11c48a9e0ad",
+      "dataSha256": "a66d77186bb4fafa6ecdb40cdbbd0f2f834516007488b6a96026795672376bd6"
+    },
+    {
+      "literal": "star-circle-16",
+      "sdkNames": [
+        "StarCircle"
+      ],
+      "kind": "owned",
+      "shape": "star-circle",
+      "dataSha256": "4868460e47738841352cfd9a1dcf7a463e91495f911faaa50249f010f8aea669"
+    },
+    {
+      "literal": "star-disabled-16",
+      "sdkNames": [
+        "StarDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "StarOff",
+      "module": "dist/esm/icons/star-off.js",
+      "moduleSha256": "a197a4fd43b0935beb9bee213d51695c554158dfd5af1c7987dc0c96eb9e1562",
+      "dataSha256": "3d9df1e77c914a57e73ac4526b83a08f9a6b304ccc78ed0faa23070e1c8c2371"
+    },
+    {
+      "literal": "stars-16",
+      "sdkNames": [
+        "Stars"
+      ],
+      "kind": "lucide",
+      "glyph": "Stars",
+      "module": "dist/esm/icons/sparkles.js",
+      "moduleSha256": "6934fcb247b4db391035b715b579f08ccc37e029e3380e76e5d59b75b2ca9991",
+      "dataSha256": "57eba08a4de2b8f4641f2ca3f499e478f4b25434e51dd5eda03efa55ec694986"
+    },
+    {
+      "literal": "stop-16",
+      "sdkNames": [
+        "Stop"
+      ],
+      "kind": "lucide",
+      "glyph": "Square",
+      "module": "dist/esm/icons/square.js",
+      "moduleSha256": "56eb63768272b4da1a05ef25f11cb22d93cd99de74634f09b5dc1eaeb0f2f508",
+      "dataSha256": "0ba7c73f2870c60dd17237322b16c5013b9956817213a8afccb5741b32d7554c"
+    },
+    {
+      "literal": "stop-filled-16",
+      "sdkNames": [
+        "StopFilled"
+      ],
+      "kind": "lucide",
+      "glyph": "Square",
+      "variant": "filled",
+      "module": "dist/esm/icons/square.js",
+      "moduleSha256": "56eb63768272b4da1a05ef25f11cb22d93cd99de74634f09b5dc1eaeb0f2f508",
+      "dataSha256": "23f91bd65fded7c2e1da269b9cf08f1bc16f333c2a400697d404f0126e93a83d"
+    },
+    {
+      "literal": "stopwatch-16",
+      "sdkNames": [
+        "Stopwatch"
+      ],
+      "kind": "lucide",
+      "glyph": "Timer",
+      "module": "dist/esm/icons/timer.js",
+      "moduleSha256": "168ee9782bcaa5f4cadcdc4f4a96e6aef5c2dec4d2ffc25fc2f73f8e62ec2fc9",
+      "dataSha256": "eb0b31046809d7e3303d748d7fd3a207c936fbcf25cce011b649b452ea9e079f"
+    },
+    {
+      "literal": "store-16",
+      "sdkNames": [
+        "Store"
+      ],
+      "kind": "lucide",
+      "glyph": "Store",
+      "module": "dist/esm/icons/store.js",
+      "moduleSha256": "694b26995d69faf1d380bc5ec6d70fc0100924a94c993a31c7bc12af9c43e08b",
+      "dataSha256": "1deef2835f66c89f7aaae84eefaec07b26b8a52f55e3a5873c6cc500ad92fd57"
+    },
+    {
+      "literal": "strike-through-16",
+      "sdkNames": [
+        "StrikeThrough"
+      ],
+      "kind": "lucide",
+      "glyph": "Strikethrough",
+      "module": "dist/esm/icons/strikethrough.js",
+      "moduleSha256": "33c068e78319a19e260db90714622737c8d201ae7d94f084e7c8703aaa41c496",
+      "dataSha256": "20adafa2406c40842a0220a127ac0b5833297787234944ac03f07d9b1947d5e2"
+    },
+    {
+      "literal": "sun-16",
+      "sdkNames": [
+        "Sun"
+      ],
+      "kind": "lucide",
+      "glyph": "Sun",
+      "module": "dist/esm/icons/sun.js",
+      "moduleSha256": "ab06e56838b3996420b4ce8ffc05e104dc2b9199d740c1c10dd4e6388cdaaa13",
+      "dataSha256": "af3d9482c81e0660b98fefeb0fd1673d0a6098094598b4a22b3aa5111d872932"
+    },
+    {
+      "literal": "sunrise-16",
+      "sdkNames": [
+        "Sunrise"
+      ],
+      "kind": "lucide",
+      "glyph": "Sunrise",
+      "module": "dist/esm/icons/sunrise.js",
+      "moduleSha256": "e7af00f52b5390dfbf017e99037bb49fb068aadeed4ed78079ff51cab297a05c",
+      "dataSha256": "cd3b1398aa84f0d03594ff8bb782b49e233c07588af2bc5e2316e0d7145c7d28"
+    },
+    {
+      "literal": "swatch-16",
+      "sdkNames": [
+        "Swatch"
+      ],
+      "kind": "lucide",
+      "glyph": "SwatchBook",
+      "module": "dist/esm/icons/swatch-book.js",
+      "moduleSha256": "ab373071017032d15215e42bc9317d530bae8b7a400bc35de1d4281a1f871744",
+      "dataSha256": "271999a14d864c49763f5bf90ff002ad5258fc42594d4f168a8bba2c2b83c92b"
+    },
+    {
+      "literal": "switch-16",
+      "sdkNames": [
+        "Switch"
+      ],
+      "kind": "lucide",
+      "glyph": "ToggleLeft",
+      "module": "dist/esm/icons/toggle-left.js",
+      "moduleSha256": "a993c8af3f677480e1420af5be160565004a90a1973821510d739e6c78e686a0",
+      "dataSha256": "d63df0afb681d420de3b164c34733ee54eef4b6d5c92056be3ca14d243a2dd1d"
+    },
+    {
+      "literal": "syringe-16",
+      "sdkNames": [
+        "Syringe"
+      ],
+      "kind": "lucide",
+      "glyph": "Syringe",
+      "module": "dist/esm/icons/syringe.js",
+      "moduleSha256": "1cf7b40ba03a96f6ccdc37d080219e2515ae130ad9823f83af0a34293a81b138",
+      "dataSha256": "3dbb25831f0d88fcbee3795e74ede3ae23841f6c6b1cb54975b569ec46f0d7a5"
+    },
+    {
+      "literal": "tack-16",
+      "sdkNames": [
+        "Tack"
+      ],
+      "kind": "lucide",
+      "glyph": "Pin",
+      "module": "dist/esm/icons/pin.js",
+      "moduleSha256": "8228052cef3a5d4e7b86a4c4236d63d32019a6550d6660781d7459626f86a85c",
+      "dataSha256": "e5a32c143cf55c07b391b798f04377bd47d9ee684c3c9f646a25e77066f116c0"
+    },
+    {
+      "literal": "tack-disabled-16",
+      "sdkNames": [
+        "TackDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "PinOff",
+      "module": "dist/esm/icons/pin-off.js",
+      "moduleSha256": "58a21551804b18e8d0d80d1bd9d569f545f6448ba0c3abe4d7088480e66470f3",
+      "dataSha256": "44559362f7ab7b89abe9755c63a9ac745694894eb981b53e181fce34989da2b1"
+    },
+    {
+      "literal": "tag-16",
+      "sdkNames": [
+        "Tag"
+      ],
+      "kind": "lucide",
+      "glyph": "Tag",
+      "module": "dist/esm/icons/tag.js",
+      "moduleSha256": "97e99037af81b921e267d97cfcc281e22e22f3feae3b0d5333ac331d4f57257b",
+      "dataSha256": "559c281c68956eb8526a6a470637f97441bd9b22f1001d4a360bef1b40792dbe"
+    },
+    {
+      "literal": "temperature-16",
+      "sdkNames": [
+        "Temperature"
+      ],
+      "kind": "lucide",
+      "glyph": "Thermometer",
+      "module": "dist/esm/icons/thermometer.js",
+      "moduleSha256": "fbdf84844523bd4043c7abd4c6cd4a07e800b76a12ff604412f8b688dc98c01c",
+      "dataSha256": "d3eb05b6bd9e3dfca429af1145b4283acb3a161d5368460fea51e3a077c47682"
+    },
+    {
+      "literal": "tennis-ball-16",
+      "sdkNames": [
+        "TennisBall"
+      ],
+      "kind": "owned",
+      "shape": "tennis-ball",
+      "dataSha256": "27959cc0fbc6711d9476468248eca02c715cf4963b50e21d70a26b84b71846f0"
+    },
+    {
+      "literal": "terminal-16",
+      "sdkNames": [
+        "Terminal"
+      ],
+      "kind": "lucide",
+      "glyph": "Terminal",
+      "module": "dist/esm/icons/terminal.js",
+      "moduleSha256": "ed2bbbd6187c7b66f05fe4222ce1d39a467e85ad9f53808212508483b9744d52",
+      "dataSha256": "0df7d79886d6a56404b4c7fda90401e397723cb9e41e3f0a5f2af06bd4be2207"
+    },
+    {
+      "literal": "text-16",
+      "sdkNames": [
+        "Text"
+      ],
+      "kind": "lucide",
+      "glyph": "Text",
+      "module": "dist/esm/icons/text.js",
+      "moduleSha256": "3c966ef948602db57cf37ebada018330b72cff4dc5ccaa78236de30a48f5e4d8",
+      "dataSha256": "e981efe86468901e914f4659d1cd49ab24e7fa83004f744a5a2d6cf06714aff7"
+    },
+    {
+      "literal": "text-cursor-16",
+      "sdkNames": [
+        "TextCursor"
+      ],
+      "kind": "lucide",
+      "glyph": "TextCursor",
+      "module": "dist/esm/icons/text-cursor.js",
+      "moduleSha256": "9262fcf252e2ef092f028ee8b545ae0ef390a30fad6b5bc154998f3f0bc60207",
+      "dataSha256": "de530c26b631e3abd616c70392ba844437c56ae570b7462601fab42981ac8a19"
+    },
+    {
+      "literal": "text-input-16",
+      "sdkNames": [
+        "TextInput"
+      ],
+      "kind": "lucide",
+      "glyph": "TextCursorInput",
+      "module": "dist/esm/icons/text-cursor-input.js",
+      "moduleSha256": "48711291b8a04579aa8abf30ae86e035a890391213d0be18c47461809edb135b",
+      "dataSha256": "09fd46193e722e1e5df8b48a1382317497f59789dc3dd0b124f424f3e206b790"
+    },
+    {
+      "literal": "text-selection-16",
+      "sdkNames": [
+        "TextSelection"
+      ],
+      "kind": "lucide",
+      "glyph": "TextSelection",
+      "module": "dist/esm/icons/text-select.js",
+      "moduleSha256": "62941e0244947a0737220743826244805b7890c142cfbcb7333982bfdb9de9b5",
+      "dataSha256": "c3fdada24d53976b04cf34d54e55af79809ba23fce335b1fe70b9d4226c7bd11"
+    },
+    {
+      "literal": "thumbs-down-16",
+      "sdkNames": [
+        "ThumbsDown"
+      ],
+      "kind": "lucide",
+      "glyph": "ThumbsDown",
+      "module": "dist/esm/icons/thumbs-down.js",
+      "moduleSha256": "93144559450c6633b41d679f861edaee9a3f02912b467f8d53102abd3240479e",
+      "dataSha256": "554ba1c289c82ec6b61bcfd026469330cf44dae999265d9449eeffc8d2dd3923"
+    },
+    {
+      "literal": "thumbs-down-filled-16",
+      "sdkNames": [
+        "ThumbsDownFilled"
+      ],
+      "kind": "lucide",
+      "glyph": "ThumbsDown",
+      "variant": "filled",
+      "module": "dist/esm/icons/thumbs-down.js",
+      "moduleSha256": "93144559450c6633b41d679f861edaee9a3f02912b467f8d53102abd3240479e",
+      "dataSha256": "7027601dfcfdaf0f662eb77533a97c8b26fc5ed889d7286d13cdc8aba23e4ac2"
+    },
+    {
+      "literal": "thumbs-up-16",
+      "sdkNames": [
+        "ThumbsUp"
+      ],
+      "kind": "lucide",
+      "glyph": "ThumbsUp",
+      "module": "dist/esm/icons/thumbs-up.js",
+      "moduleSha256": "2aa1300b1f33a4298a4b8e44175b5882367bbf75a9480aa93d8b903e39426ee8",
+      "dataSha256": "25878d8e3638a00593b43249f38a99c1f132172b6c373bbf2372bffabb63905d"
+    },
+    {
+      "literal": "thumbs-up-filled-16",
+      "sdkNames": [
+        "ThumbsUpFilled"
+      ],
+      "kind": "lucide",
+      "glyph": "ThumbsUp",
+      "variant": "filled",
+      "module": "dist/esm/icons/thumbs-up.js",
+      "moduleSha256": "2aa1300b1f33a4298a4b8e44175b5882367bbf75a9480aa93d8b903e39426ee8",
+      "dataSha256": "9660ba3994d1f25ced05c5f6455740f40ec50acac541a3f7780ffa494043b7a0"
+    },
+    {
+      "literal": "ticket-16",
+      "sdkNames": [
+        "Ticket"
+      ],
+      "kind": "lucide",
+      "glyph": "Ticket",
+      "module": "dist/esm/icons/ticket.js",
+      "moduleSha256": "8aa0b5bebd5be7525552be41cae96c0a308ac89270531f4f573ee78d157b3dfd",
+      "dataSha256": "9379234e185b5f182195764ff8bc129ce46c023d65ce68dbd2eb4eacfac6af47"
+    },
+    {
+      "literal": "torch-16",
+      "sdkNames": [
+        "Torch"
+      ],
+      "kind": "lucide",
+      "glyph": "Flashlight",
+      "module": "dist/esm/icons/flashlight.js",
+      "moduleSha256": "44e7a0c10d91e6f1d962d5a74e912ffffba9fed097f563cb739d4beba600c4c1",
+      "dataSha256": "70a91974ba4518629316b253308a6780fc1aad62376c1692033f182304c7288a"
+    },
+    {
+      "literal": "train-16",
+      "sdkNames": [
+        "Train"
+      ],
+      "kind": "lucide",
+      "glyph": "Train",
+      "module": "dist/esm/icons/tram-front.js",
+      "moduleSha256": "d48c4f0100e3b8a4511bbb685ceb7059accb59bd5860c1359923317794609e71",
+      "dataSha256": "f476bfe6667ea903566b89ee8ec801a71b59032521057e8ed1d8cf35054dbc33"
+    },
+    {
+      "literal": "trash-16",
+      "sdkNames": [
+        "Trash"
+      ],
+      "kind": "lucide",
+      "glyph": "Trash",
+      "module": "dist/esm/icons/trash.js",
+      "moduleSha256": "c19c61d694f01fae6dfa08f5bb16df60f27b87015b0b56ebb1c6984a603f0450",
+      "dataSha256": "fd14b3456f27e6693807a52b8ecd8f5bb48512b7c5a6b4b396ee829ea498f315"
+    },
+    {
+      "literal": "tray-16",
+      "sdkNames": [
+        "Tray"
+      ],
+      "kind": "lucide",
+      "glyph": "Inbox",
+      "module": "dist/esm/icons/inbox.js",
+      "moduleSha256": "9af991b82108416f15b08b49c20187bf285f0ba6eb6f905e34ab0828bba04f5a",
+      "dataSha256": "416201a93a1555353858d62e1b17f9d970dd80fa66b2efffc436bf0ad8c19aa4"
+    },
+    {
+      "literal": "tree-16",
+      "sdkNames": [
+        "Tree"
+      ],
+      "kind": "lucide",
+      "glyph": "TreeDeciduous",
+      "module": "dist/esm/icons/tree-deciduous.js",
+      "moduleSha256": "737bd5a045854cc2053a9d53a024fc46235eba3f8a51e55e20e7bcfc618ac4e1",
+      "dataSha256": "12cac4eb40decceb8c2b7a961479bdfd71352d4be8f714efdeb5e50857cb9f31"
+    },
+    {
+      "literal": "trophy-16",
+      "sdkNames": [
+        "Trophy"
+      ],
+      "kind": "lucide",
+      "glyph": "Trophy",
+      "module": "dist/esm/icons/trophy.js",
+      "moduleSha256": "71aa7f2f462478144d9b73be54cf79e6ab62eb873508afbbf082ff614847c8ee",
+      "dataSha256": "a5123469f00d390e04d64446c40be72e9f1cd67b45799aef3be7a3ced6371d39"
+    },
+    {
+      "literal": "two-people-16",
+      "sdkNames": [
+        "TwoPeople"
+      ],
+      "kind": "lucide",
+      "glyph": "UsersRound",
+      "module": "dist/esm/icons/users-round.js",
+      "moduleSha256": "03f63d38e3827d33269e4f1c60e594fe435f746255349ed4d609e7039b1b3b33",
+      "dataSha256": "1a9e5af98820e7add3bbabe57891ac076d9bee053c71a8512b8456a50ca0f00f"
+    },
+    {
+      "literal": "umbrella-16",
+      "sdkNames": [
+        "Umbrella"
+      ],
+      "kind": "lucide",
+      "glyph": "Umbrella",
+      "module": "dist/esm/icons/umbrella.js",
+      "moduleSha256": "1f64187860a3eee8ee3e644f047f5de2d2473782098651b95e3b5ac49c2d4aa1",
+      "dataSha256": "7c43a8c0b6b1c35be675d2c9e88adba2808822e11faff9a797d37a4e55b4c29b"
+    },
+    {
+      "literal": "underline-16",
+      "sdkNames": [
+        "Underline"
+      ],
+      "kind": "lucide",
+      "glyph": "Underline",
+      "module": "dist/esm/icons/underline.js",
+      "moduleSha256": "10bcc70597eca5c324b1e90b7ec55e5a0dca5bb661d1c804c94cde214bc18d91",
+      "dataSha256": "4e6c3779352a1fd5357054cf54185a952f01ca074942fac401d58d6a6ff36023"
+    },
+    {
+      "literal": "undo-16",
+      "sdkNames": [
+        "Undo"
+      ],
+      "kind": "lucide",
+      "glyph": "Undo",
+      "module": "dist/esm/icons/undo.js",
+      "moduleSha256": "53e176d9e9f1a290fc076e8e3c23c66527d44c306d9c49d6315d7e706c79d56c",
+      "dataSha256": "fe66a5e139e0b896951fd085b512facb0643a9d42bb9c6d44cb51b4a5022e5d9"
+    },
+    {
+      "literal": "upload-16",
+      "sdkNames": [
+        "Upload"
+      ],
+      "kind": "lucide",
+      "glyph": "Upload",
+      "module": "dist/esm/icons/upload.js",
+      "moduleSha256": "72f8574fc51e6dc1421c54c5f907761a95bc4fc26be90ce4d88f39cb42975094",
+      "dataSha256": "36b48402dc2193fcb142f208525783dc91f6c142e072a38828ade7e548430c7c"
+    },
+    {
+      "literal": "uppercase-16",
+      "sdkNames": [
+        "Uppercase"
+      ],
+      "kind": "lucide",
+      "glyph": "CaseUpper",
+      "module": "dist/esm/icons/case-upper.js",
+      "moduleSha256": "4794c16df24f01b6d40306fbabab0dc38865700d0b22eb044de6adeb74bc940f",
+      "dataSha256": "168f1096157adbca0177bb958a6656912ee47ce5939e03082d405ac1c9ae9a82"
+    },
+    {
+      "literal": "video-16",
+      "sdkNames": [
+        "Video"
+      ],
+      "kind": "lucide",
+      "glyph": "Video",
+      "module": "dist/esm/icons/video.js",
+      "moduleSha256": "1465f2df6af96d5c015a28deec701816d35e228ce4f2515c55091b5d668f024b",
+      "dataSha256": "c9a2d6fe93fe3e18e144ca8b65e0fa72c853dffc40645b884a7d60bbbe685586"
+    },
+    {
+      "literal": "video-disabled-16",
+      "sdkNames": [
+        "VideoDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "VideoOff",
+      "module": "dist/esm/icons/video-off.js",
+      "moduleSha256": "1c2fa699e38f1a63c36efa600c0a12f8b69a056db498be2c23f721efd60825bf",
+      "dataSha256": "bf25c56b4cd7e674470d9223ae9204e8370a2339a390dc24ad5066891ad3ad70"
+    },
+    {
+      "literal": "wallet-16",
+      "sdkNames": [
+        "Wallet"
+      ],
+      "kind": "lucide",
+      "glyph": "Wallet",
+      "module": "dist/esm/icons/wallet.js",
+      "moduleSha256": "444da67cdd9f44bd1ac0a077128810413df0cab6bf7b182abbbcad6ebfec61cc",
+      "dataSha256": "3bb59547bbf407fb73332e0b4bbe6cdcf7b24f84aad043d36bc31ff99e8dac8f"
+    },
+    {
+      "literal": "wand-16",
+      "sdkNames": [
+        "Wand"
+      ],
+      "kind": "lucide",
+      "glyph": "Wand",
+      "module": "dist/esm/icons/wand.js",
+      "moduleSha256": "05e0224b3f9a0c9a89c0f84d7cf5e285a4caab2ef7446013b31369b38e055f09",
+      "dataSha256": "b75efbb4fa14fb368233de3244c3dc302137e3a27f747910fe6aa4fa8d6dc5f0"
+    },
+    {
+      "literal": "warning-16",
+      "sdkNames": [
+        "Warning"
+      ],
+      "kind": "lucide",
+      "glyph": "TriangleAlert",
+      "module": "dist/esm/icons/triangle-alert.js",
+      "moduleSha256": "04b96872d7017fe8fabd04d8ebd7bcd73a4c12699fef6a3f906f870935d1846e",
+      "dataSha256": "50365200907aae7ce68e0a0614163529c78cd20de0ee92d3d89798102714994d"
+    },
+    {
+      "literal": "waveform-16",
+      "sdkNames": [
+        "Waveform"
+      ],
+      "kind": "lucide",
+      "glyph": "AudioLines",
+      "module": "dist/esm/icons/audio-lines.js",
+      "moduleSha256": "f3cd75b01fbf867f746d28b31815dc671675ddb3f9b326ee52c1cc34c7848bc2",
+      "dataSha256": "31ca472141370829c58d6e55f51b2050eee879866e030dc80d4a5c2062dd472a"
+    },
+    {
+      "literal": "weights-16",
+      "sdkNames": [
+        "Weights"
+      ],
+      "kind": "lucide",
+      "glyph": "Dumbbell",
+      "module": "dist/esm/icons/dumbbell.js",
+      "moduleSha256": "5ed8166aff09b1016f224ff71ddb3c8d90818031d93db0cee178cee429550462",
+      "dataSha256": "95bc0e92a189025620119af98f94d312c7a1acf849197d6f808035bec37ba6c5"
+    },
+    {
+      "literal": "wifi-16",
+      "sdkNames": [
+        "Wifi"
+      ],
+      "kind": "lucide",
+      "glyph": "Wifi",
+      "module": "dist/esm/icons/wifi.js",
+      "moduleSha256": "13e3af609047084dfe3b721b3be4addaf27c26939cf7591578385db2e04e4840",
+      "dataSha256": "f7f2d7fd300744d86bff37f74be25de72751ee7f537c2cc5bc5e90586c2654e0"
+    },
+    {
+      "literal": "wifi-disabled-16",
+      "sdkNames": [
+        "WifiDisabled"
+      ],
+      "kind": "lucide",
+      "glyph": "WifiOff",
+      "module": "dist/esm/icons/wifi-off.js",
+      "moduleSha256": "f818a628b198fc7b8aa2488238d5c232bfe624ecc9bab79281e20bbf78849651",
+      "dataSha256": "324aa6281a7be36a31d1917d1e0cd0a84602d4c7db17ed244b5f79a6215fac03"
+    },
+    {
+      "literal": "wind-16",
+      "sdkNames": [
+        "Wind"
+      ],
+      "kind": "lucide",
+      "glyph": "Wind",
+      "module": "dist/esm/icons/wind.js",
+      "moduleSha256": "b06158aa91c72556a14ef472c82310a6fcc020387cd10815a6828fdd8a23c428",
+      "dataSha256": "1d16852d388a883cb76d828c33e7eb82c4f1087f89d20f4471d8000595449aee"
+    },
+    {
+      "literal": "windsock-16",
+      "sdkNames": [
+        "Windsock"
+      ],
+      "kind": "owned",
+      "shape": "windsock",
+      "dataSha256": "078fe60432ab168a49353e2f815df09a6214325eed2672bfe4f740963110b3a7"
+    },
+    {
+      "literal": "wrench-screwdriver-16",
+      "sdkNames": [
+        "WrenchScrewdriver"
+      ],
+      "kind": "owned",
+      "shape": "crossed-tools",
+      "dataSha256": "3087716e9187ad511ac285ae837d8c7576a3840930d42b42b9f4a39efed4e6e9"
+    },
+    {
+      "literal": "wrist-watch-16",
+      "sdkNames": [
+        "WristWatch"
+      ],
+      "kind": "lucide",
+      "glyph": "Watch",
+      "module": "dist/esm/icons/watch.js",
+      "moduleSha256": "097ab4a454a4b6a9f093ff40e210088721e39ccdc0ab6b6bd31072177b58ca36",
+      "dataSha256": "726da7e36e57712601793d703db4ddbf76c54e36954e17ad8098f48e4a3f7e21"
+    },
+    {
+      "literal": "x-mark-circle-16",
+      "sdkNames": [
+        "XMarkCircle",
+        "XmarkCircle"
+      ],
+      "kind": "lucide",
+      "glyph": "CircleX",
+      "module": "dist/esm/icons/circle-x.js",
+      "moduleSha256": "3df1a8d7ee28af35e5a89175dc7330ced1dc5c88350c8910ac583ddd04555d8f",
+      "dataSha256": "8894863d83039f2ba67be64725ef51d2a585ea18d300c29e028da9d88f55fdd9"
+    },
+    {
+      "literal": "x-mark-circle-filled-16",
+      "sdkNames": [
+        "XMarkCircleFilled"
+      ],
+      "kind": "owned",
+      "shape": "filled-circle-symbol",
+      "value": "x",
+      "dataSha256": "7aa9e34e1a361a543de43cf7f377aefe7dd351c51d35890fbcf0536fe9cb8d6f"
+    },
+    {
+      "literal": "x-mark-circle-half-dash-16",
+      "sdkNames": [
+        "XMarkCircleHalfDash"
+      ],
+      "kind": "lucide",
+      "glyph": "CircleDashed",
+      "module": "dist/esm/icons/circle-dashed.js",
+      "moduleSha256": "bd6c19777c71e8fd6f000c1e38d28627d30a5b3e952c25c6d03559f9c967be7e",
+      "dataSha256": "28cc9de6a0225356309e5bb2436256185e98b69bd048f28baa39329dc88cc525"
+    },
+    {
+      "literal": "x-mark-top-right-square-16",
+      "sdkNames": [
+        "XMarkTopRightSquare"
+      ],
+      "kind": "lucide",
+      "glyph": "Square",
+      "variant": "badge-x",
+      "module": "dist/esm/icons/square.js",
+      "moduleSha256": "56eb63768272b4da1a05ef25f11cb22d93cd99de74634f09b5dc1eaeb0f2f508",
+      "dataSha256": "a95ee103a4160003555d78c038a926c4c83f8d1a5cdfd80ab77ee598ebf5a3f1"
+    },
+    {
+      "literal": "xmark-16",
+      "sdkNames": [
+        "Xmark"
+      ],
+      "kind": "lucide",
+      "glyph": "X",
+      "module": "dist/esm/icons/x.js",
+      "moduleSha256": "262198abd77d9666d1912014ab1096605f9ce1ab3ba1db00084e57fa6df9d8e4",
+      "dataSha256": "4f71c015866b6971f2f8ead5562bfd65ded0e5b57f88d0cdfdba9ce4c2841b7a"
+    }
+  ]
+}

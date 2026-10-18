@@ -5,9 +5,19 @@ import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { decodeUserRaycastSVG, isUserRaycastRasterSource, USER_RAYCAST_IMAGE_BYTES, userRaycastRasterMime } from './user-raycast-grid-content.ts'
 import { canonicalUserRaycastSVG } from './user-raycast-svg.ts'
 import { userRaycastEmojiSVG } from './user-raycast-image-emoji.ts'
+import { USER_RAYCAST_BUILTIN_IMAGE_DATA } from './user-raycast-builtin-image-data.ts'
+
+export type UserRaycastResolvedImage = Readonly<{ source: string; rendering?: 'template' }>
+
+/** The private rendering mode is assigned only after recognizing a pinned built-in. */
+export function resolveUserRaycastImageSource(source: string, assets: string): UserRaycastResolvedImage {
+  return Object.freeze({ source: resolveUserRaycastImageAsset(source, assets),
+    ...(Object.hasOwn(USER_RAYCAST_BUILTIN_IMAGE_DATA, source) ? { rendering: 'template' as const } : {}) })
+}
 
 /** Resolve artwork only inside the approved child's snapshot; never forward paths to the browser. */
 export function resolveUserRaycastImageAsset(source: string, assets: string): string {
+  if (Object.hasOwn(USER_RAYCAST_BUILTIN_IMAGE_DATA, source)) return USER_RAYCAST_BUILTIN_IMAGE_DATA[source]!
   if (isUserRaycastRasterSource(source)) return source
   if (decodeUserRaycastSVG(source) !== undefined) return canonicalUserRaycastSVG(source)
   const emoji = userRaycastEmojiSVG(source)

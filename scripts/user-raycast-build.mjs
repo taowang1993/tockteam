@@ -14,13 +14,13 @@ function packageInfo(name, entry) {
     if (dirname(folder) === folder) throw new Error(`Missing first-party runtime dependency metadata: ${name}`)
   }
 }
-function retainNotices(output, entries) {
+function retainNotices(output, entries, retainedOnly = {}) {
   const directory = join(output, 'third-party-notices'); mkdirSync(directory, { recursive: true })
   const parser = packageInfo('fast-xml-parser', entries['fast-xml-parser'])
   const terms = readFileSync(join(parser.folder, 'LICENSE'), 'utf8').split('Permission is hereby granted')[1]
   if (!terms) throw new Error('Missing MIT permission text')
   const inventory = []
-  for (const [name, entry] of Object.entries(entries)) {
+  for (const [name, entry] of Object.entries({ ...entries, ...retainedOnly })) {
     const { folder, metadata } = packageInfo(name, entry), source = join(folder, 'LICENSE')
     const file = `${name.replace(/[^\w.-]/g, '_')}.LICENSE`
     const supplemental = !existsSync(source)
@@ -30,6 +30,7 @@ function retainNotices(output, entries) {
     } else copyFileSync(source, join(directory, file))
     inventory.push({ name, version: metadata.version, file, supplemental, ...(supplemental ? {} : { source }) })
   }
+  copyFileSync(fileURLToPath(new URL('../assets/raycast/builtin-image-provenance.json', import.meta.url)), join(directory, 'raycast-builtin-image-provenance.json'))
   writeFileSync(join(directory, 'inventory.json'), JSON.stringify(inventory, null, 2) + '\n')
 }
 /** Build first-party host code, never a selected extension, during product packaging. */
@@ -45,5 +46,6 @@ export async function buildUserRaycast(output) {
     build({ entryPoints: [join(root, 'src/user-raycast-child.ts')], outfile: join(output, 'child.mjs'), bundle: true, packages: 'external', external: ['./api.mjs'], alias: aliases, format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
     build({ entryPoints: [join(root, 'src/trusted-raycast-compat-api.ts')], outfile: join(output, 'api.mjs'), bundle: true, packages: 'external', format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
   ])
-  retainNotices(output, aliases)
+  // Retain the exact source license for generated Lucide vectors without adding Lucide to the runtime bundle.
+  retainNotices(output, aliases, { lucide: fileURLToPath(import.meta.resolve('lucide')) })
 }
