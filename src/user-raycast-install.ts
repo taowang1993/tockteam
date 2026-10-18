@@ -135,6 +135,7 @@ function save(path: string, value: unknown): void {
 export class UserRaycastInstall {
   private readonly root: string
   constructor(root: string) { if (!isAbsolute(root)) throw new Error('Install root must be absolute'); this.root = root }
+  sameInstallation(other: UserRaycastInstall): boolean { return this.root === other.root }
   private path(name: string): string { return join(this.root, name) }
   private ensureRoot(): void {
     if (existsSync(this.root) && !lstatSync(this.root).isDirectory()) throw new Error('Install root is not a real directory')
@@ -185,6 +186,13 @@ export class UserRaycastInstall {
       if (!command || candidate(snapshot.files, entry.command).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
       return entry
     }))
+  }
+  /** Authenticated inert artwork for cold native buttons; never reads or imports a module. */
+  menuIcon(command: string, expectedDigest: string): Buffer {
+    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    if (!snapshot || !decision.enabled || decision.digest !== expectedDigest || snapshot.candidate.digest !== expectedDigest
+      || candidate(snapshot.files, command, snapshot.candidate.digest).mode !== 'menu-bar' || !validMenuIcon(snapshot.files.get('icon.png'))) throw new Error('Saved menu icon changed')
+    return Buffer.from(snapshot.files.get('icon.png')!)
   }
   /** Explicit Host activation only; enablement and discovery never call this method. */
   activateMenu(command: string, input: UserRaycastLaunchInput, expectedDigest: string): void {

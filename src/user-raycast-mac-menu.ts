@@ -11,7 +11,7 @@ export function createUserRaycastMacMenu(path: string, click: UserRaycastMacMenu
     const file = lstatSync(path)
     if (!file.isFile() || file.isSymbolicLink() || file.size <= 0 || file.size > 8 * 1024 * 1024) throw new Error()
     const module = createRequire(import.meta.url)(path) as { abiVersion?: unknown; create?: unknown }
-    if (module.abiVersion !== 2 || typeof module.create !== 'function') throw new Error()
+    if (module.abiVersion !== 3 || typeof module.create !== 'function') throw new Error()
     return module.create(click, tracking) as UserRaycastMacMenu
   } catch { throw new Error('The packaged native menu could not be loaded.') }
 }

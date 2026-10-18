@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict'
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test, type TestContext } from 'node:test'
+import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
+import type { UserRaycastMacMenuClick, UserRaycastMacMenuSnapshot, UserRaycastMacMenuTracking } from '../src/user-raycast-desktop-menu.ts'
+import { createUserRaycastDesktopMenus } from '../src/user-raycast-desktop-menus.ts'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import type { UserRaycastOwner, UserRaycastMessage } from '../src/user-raycast-manager.ts'
+
+const button = (title: string) => ({ type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title, tooltip: 'Saved Help', icon: 'Circle' }, children: [] }] })
+
+function fixture(t: TestContext) {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-desktop-menus-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const source = join(root, 'source'); mkdirSync(source)
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'menu-fixture', author: 'Fixture Author', title: 'Menu Fixture', commands: [
+    { name: 'run', mode: 'menu-bar', arguments: [{ name: 'query', type: 'text', required: true }] },
+    { name: 'other', mode: 'menu-bar' },
+  ] }))
+  for (const name of ['run', 'other']) writeFileSync(join(source, `${name}.js`), "throw Error('Cold menu restoration must not import command code')")
+  writeFileSync(join(source, 'icon.png'), readFileSync('assets/icon.png'))
+  const catalog = new UserRaycastInstallCatalog({ root: join(root, 'catalog'), legacyRoot: join(root, 'legacy') })
+  return { root, source, catalog }
+}
+
+async function installed(t: TestContext, options: { command?: string; buttonTitle?: string } = {}) {
+  const f = fixture(t), candidate = await f.catalog.prepare(f.source, options.command ?? 'run'), applied = await f.catalog.approve(candidate.digest)
+  applied.install.enable()
+  if (options.buttonTitle) {
+    const launch = { arguments: { query: 'Saved query 李' } }
+    applied.install.activateMenu(options.command ?? 'run', launch, candidate.digest)
+    applied.install.updateMenuButton(candidate.extensionId, options.command ?? 'run', candidate.digest, launch, button(options.buttonTitle))
+  }
+  return { ...f, install: applied.install, candidate, id: applied.id }
+}
+
+type NativeRecord = { click: UserRaycastMacMenuClick; tracking: UserRaycastMacMenuTracking; snapshots: UserRaycastMacMenuSnapshot[]; closes: number; failClose: boolean }
+function roster(catalog: UserRaycastInstallCatalog, extras: Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]> = {}) {
+  const natives: NativeRecord[] = [], opens: Array<{ install: UserRaycastInstall; command: string; digest: string; saved: unknown }> = [], sends: unknown[] = [], errors: Error[] = [], tracks: unknown[] = []
+  const menus = createUserRaycastDesktopMenus({ catalog, createNative: (click, tracking) => {
+    const record: NativeRecord = { click, tracking, snapshots: [], closes: 0, failClose: false }; natives.push(record)
+    return { update: snapshot => record.snapshots.push(JSON.parse(snapshot) as UserRaycastMacMenuSnapshot), close: () => { record.closes++; if (record.failClose) { record.failClose = false; throw new Error('close failed') } } }
+  }, icon: bytes => bytes, open: async (target, saved) => { opens.push({ install: target.install, command: target.command, digest: target.digest, saved }) },
+  send: (_owner, event) => { sends.push(event) }, onTracking: (_owner, sessionId, open) => tracks.push([sessionId, open]), onError: error => errors.push(error), ...extras })
+  return { menus, natives, opens, sends, errors, tracks }
+}
+
+test('restores only saved buttons from enabled current installs and leaves command code and launch callbacks cold', async t => {
+  const saved = await installed(t, { buttonTitle: 'Saved Run' }), disabled = await installed(t, { buttonTitle: 'Disabled' }), inactive = await installed(t), nullButton = await installed(t, { buttonTitle: 'Removed' })
+  disabled.install.disable()
+  nullButton.install.activateMenu('run', { arguments: { query: 'Saved query 李' } }, nullButton.candidate.digest)
+  nullButton.install.updateMenuButton('menu-fixture', 'run', nullButton.candidate.digest, { arguments: { query: 'Saved query 李' } }, { type: 'root', props: {}, children: [] })
+  const f = roster(saved.catalog); f.menus.restore()
+  assert.equal(f.natives.length, 1); assert.equal(f.natives[0]!.snapshots.at(-1)!.title, 'Saved Run')
+  assert.deepEqual(f.opens, []); assert.deepEqual(f.sends, []); assert.deepEqual(f.errors, [])
+  for (const inert of [disabled, inactive, nullButton]) {
+    const view = roster(inert.catalog); view.menus.restore()
+    assert.equal(view.natives.length, 0)
+  }
+  assert.equal(inactive.install.menuRecords().length, 0)
+})
+
+test('restored tracking launches the saved install, command, digest, and exact launch once while pending', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), pending = Promise.withResolvers<void>(), opened: unknown[] = []
+  let openCount = 0
+  const view = roster(f.catalog, { open: (target, saved) => { openCount++; opened.push({ install: target.install, command: target.command, digest: target.digest, saved }); return pending.promise } })
+  view.menus.restore(); const native = view.natives[0]!
+  native.tracking(true); native.tracking(true)
+  await Promise.resolve()
+  assert.equal(openCount, 1)
+  const captured = opened[0] as { install: UserRaycastInstall; command: string; digest: string; saved: unknown }
+  assert.equal(captured.install.sameInstallation(f.install), true)
+  assert.equal(captured.command, 'run'); assert.equal(captured.digest, f.candidate.digest)
+  assert.deepEqual(captured.saved, { command: 'run', digest: f.candidate.digest, launch: { launchType: 'userInitiated', arguments: { query: 'Saved query 李' } }, button: { title: 'Saved Run', tooltip: 'Saved Help', icon: 'Circle' } })
+  pending.resolve(); await pending.promise
+})
+
+test('a same-command and digest target from another install cannot borrow a restored menu', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), twin = new UserRaycastInstall(join(f.root, 'twin'))
+  const candidate = twin.prepare(f.source, 'run'); twin.approve(candidate.digest); twin.enable()
+  assert.equal(candidate.digest, f.candidate.digest)
+  const view = roster(f.catalog); view.menus.restore()
+  const owner: UserRaycastOwner = { webContentsId: 7 }, message: UserRaycastMessage = { type: 'patch', extensionId: 'menu-fixture', sessionId: 'foreign', revision: 1, root: button('Borrowed') }
+  view.menus.accept(owner, message, { install: twin, command: 'run', digest: candidate.digest })
+  assert.equal(view.natives.length, 2)
+  assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'Saved Run')
+  assert.equal(view.natives[1]!.snapshots.at(-1)!.title, 'Borrowed')
+  assert.deepEqual(view.sends, [])
+})
+
+test('close revokes cold callbacks, closes every handle, and keeps failed cleanup retryable', async t => {
+  const first = await installed(t, { buttonTitle: 'One' })
+  first.install.activateMenu('other', {}, first.candidate.digest)
+  first.install.updateMenuButton('menu-fixture', 'other', first.candidate.digest, {}, button('Two'))
+  const view = roster(first.catalog)
+  view.menus.restore(); assert.equal(view.natives.length, 2)
+  const openedBeforeClose = view.opens.length
+  const coldTracking = view.natives[0]!.tracking
+  view.natives[0]!.failClose = true
+  assert.throws(() => view.menus.close(), /close failed/)
+  assert.equal(view.natives[0]!.closes, 1); assert.equal(view.natives[1]!.closes, 1)
+  coldTracking(true); await Promise.resolve(); assert.equal(view.opens.length, openedBeforeClose)
+  view.menus.close()
+  assert.equal(view.natives[0]!.closes, 2); assert.equal(view.natives[1]!.closes, 1)
+})
+
+test('unsupported restored artwork reports an error without allocating native custody', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), view = roster(f.catalog, { icon: () => Buffer.from('unsupported') })
+  view.menus.restore()
+  assert.equal(view.natives.length, 0)
+  assert.match(view.errors[0]?.message ?? '', /icon|artwork/i)
+  // The color-picker keeps its existing dedicated adapter and is outside this roster contract.
+})

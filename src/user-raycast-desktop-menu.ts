@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
+import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT, type UserRaycastMenuButton } from './user-raycast-menu.ts'
 import { userRaycastShortcut } from './user-raycast-shortcut.ts'
 import type { UserRaycastEvent } from './user-raycast-contract.ts'
 import type { UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
@@ -11,7 +11,7 @@ export type UserRaycastMacMenuRow = {
   kind: 'item' | 'heading' | 'separator' | 'submenu'; title: string; subtitle: string; tooltip: string; symbol: string
   alternate: boolean; key: string; modifiers: number; eventId: string; children: UserRaycastMacMenuRow[]
 }
-export type UserRaycastMacMenuSnapshot = { generation: string; title: string; tooltip: string; symbol: string; image: string; loading: boolean; busy: boolean; rows: UserRaycastMacMenuRow[] }
+export type UserRaycastMacMenuSnapshot = { generation: string; title: string; tooltip: string; symbol: string; image: string; loading: boolean; busy: boolean; placeholder: boolean; rows: UserRaycastMacMenuRow[] }
 type Node = { type: string; props: Record<string, string | boolean | null>; children: Node[] }
 // Closed named symbols, never filenames, URLs, selectors or native roles.
 const symbols: Readonly<Record<string, string>> = Object.freeze({ Circle: 'circle', Star: 'star', Checkmark: 'checkmark', XMark: 'xmark', Plus: 'plus', Minus: 'minus', Ellipsis: 'ellipsis',
@@ -39,7 +39,7 @@ function project(root: Node, image: string): UserRaycastMacMenuSnapshot | undefi
     return type === 'raycast-menu-section' ? children.length ? [...(row.title ? [row] : []), ...children] : [] : [row]
   })
   return { generation: randomUUID(), title: String(menu.props.title ?? ''), tooltip: String(menu.props.tooltip ?? ''), symbol: symbol(menu.props.icon), image,
-    loading: menu.props.isLoading === true, busy: false, rows: visit(menu.children) }
+    loading: menu.props.isLoading === true, busy: false, placeholder: false, rows: visit(menu.children) }
 }
 
 /** The only native input is an admitted inert tree; callbacks retain their original Host identity. */
@@ -47,26 +47,39 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
   createNative: (click: UserRaycastMacMenuClick, tracking: UserRaycastMacMenuTracking) => UserRaycastMacMenu
   icon: () => Buffer
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
+  open?: () => Promise<void>
   onTracking?: (owner: UserRaycastOwner, sessionId: string, open: boolean) => void
   onError: (error: Error) => void
 }>) {
   let native: UserRaycastMacMenu | undefined, cleanupPending = false
   let nativeIdentity: object | undefined, trackingOpen = false
   let current: { owner: UserRaycastOwner; sessionId: string; extensionId: string; revision: number; model?: UserRaycastMacMenuSnapshot } | undefined
+  let cold: { model: UserRaycastMacMenuSnapshot; starting: boolean } | undefined
   const pending: Array<{ sessionId: string; revision: number; eventId: string }> = []
   const report = (error: unknown) => { try { options.onError(error instanceof Error ? error : new Error('Menu action failed')) } catch { /* Native callbacks must not throw into AppKit. */ } }
   const fail = (error: unknown) => { try { close() } catch { /* Cleanup custody stays retryable. */ }; report(error) }
-  const publish = () => { if (native && current?.model) native.update(JSON.stringify({ ...current.model, busy: pending.length >= USER_RAYCAST_MENU_ACTION_LIMIT })) }
+  const publish = () => { const model = current?.model ?? cold?.model; if (native && model) native.update(JSON.stringify({ ...model, busy: pending.length >= USER_RAYCAST_MENU_ACTION_LIMIT })) }
   const endTracking = () => {
     if (!trackingOpen) return
     trackingOpen = false
     try { if (current) options.onTracking?.(current.owner, current.sessionId, false) } catch (error) { report(error) }
   }
   const tracking = (identity: object, open: boolean) => {
-    if (identity !== nativeIdentity || !current?.model || cleanupPending || typeof open !== 'boolean') return
+    if (identity !== nativeIdentity || !(current?.model ?? cold?.model) || cleanupPending || typeof open !== 'boolean') return
     if (trackingOpen === open) return
     trackingOpen = open
-    try { options.onTracking?.(current.owner, current.sessionId, open) } catch (error) { fail(error) }
+    if (current) {
+      try { options.onTracking?.(current.owner, current.sessionId, open) } catch (error) { fail(error) }
+    } else if (open && cold && !cold.starting) {
+      const captured = cold; captured.starting = true
+      try {
+        if (!options.open) throw new Error('Saved menu launch is unavailable')
+        Promise.resolve(options.open()).catch(error => {
+          if (cold !== captured || nativeIdentity !== identity) return
+          captured.starting = false; report(error)
+        })
+      } catch (error) { captured.starting = false; report(error) }
+    }
   }
   const click: UserRaycastMacMenuClick = (generation, eventId, clickType) => {
     const captured = current
@@ -85,13 +98,25 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     if (sessionId !== undefined && current?.sessionId !== sessionId) return
     // Revoke first; retain the native handle if its cleanup needs a retry.
     pending.length = 0
+    cold = undefined
     nativeIdentity = undefined
     if (current) delete current.model
     endTracking()
     cleanupPending = native !== undefined
     native?.close(); native = undefined; current = undefined; cleanupPending = false
   }
-  return { close, accept: (owner: UserRaycastOwner, message: UserRaycastMessage): void => {
+  const ensureNative = () => { if (!native) { const identity = {}; nativeIdentity = identity; native = options.createNative(click, open => tracking(identity, open)) } }
+  return { close, get sessionId() { return current?.sessionId }, restore: (button: UserRaycastMenuButton): void => {
+    if (cleanupPending || native || current || cold) throw new Error('Native menu is already owned or awaiting cleanup')
+    const root = { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: button, children: [] }] }
+    if (!isUserRaycastMenuTree(root)) throw new Error('Invalid saved menu projection')
+    const icon = options.icon(); if (!validMenuIcon(icon)) throw new Error('Approved menu icon is invalid')
+    const model = project(root, icon.toString('base64'))!
+    model.placeholder = true
+    // Prepared before AppKit sizes the first menu; no saved handler ever crosses a restart.
+    model.rows = [{ kind: 'item', title: 'Loading…', subtitle: '', tooltip: '', symbol: '', alternate: false, key: '', modifiers: 0, eventId: '', children: [] }]
+    cold = { model, starting: false }; ensureNative(); publish()
+  }, accept: (owner: UserRaycastOwner, message: UserRaycastMessage): void => {
     if (message.type !== 'ready' && message.type !== 'patch') {
       if (!current || current.sessionId !== message.sessionId || current.extensionId !== message.extensionId || current.owner.webContentsId !== owner.webContentsId) return
       if (message.type === 'error') { close(message.sessionId); return }
@@ -103,14 +128,16 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     if (!Number.isSafeInteger(owner.webContentsId) || !message.sessionId || message.sessionId.length > 128 || !Number.isSafeInteger(message.revision) || message.revision < 0 || !isUserRaycastMenuTree(message.root)) throw new Error('Invalid native menu projection')
     if (current && (current.sessionId !== message.sessionId || current.extensionId !== message.extensionId || current.owner.webContentsId !== owner.webContentsId)) throw new Error('Another native menu is still active')
     if (current && message.revision <= current.revision) return
-    let image = current?.model?.image ?? ''
+    let image = current?.model?.image ?? cold?.model.image ?? ''
     if (!image && (message.root as Node).children.length) { const icon = options.icon(); if (!validMenuIcon(icon)) throw new Error('Approved menu icon is invalid'); image = icon.toString('base64') }
     const model = project(message.root as Node, image)
+    const wasCold = cold !== undefined; cold = undefined
     current = { owner: Object.freeze({ ...owner }), sessionId: message.sessionId, extensionId: message.extensionId, revision: message.revision, ...(model ? { model } : {}) }
     if (!model) { nativeIdentity = undefined; endTracking(); cleanupPending = native !== undefined; native?.close(); native = undefined; cleanupPending = false }
     else {
-      if (!native) { const identity = {}; nativeIdentity = identity; native = options.createNative(click, open => tracking(identity, open)) }
+      ensureNative()
       publish()
+      if (wasCold && trackingOpen) options.onTracking?.(current.owner, current.sessionId, true)
     }
   } }
 }

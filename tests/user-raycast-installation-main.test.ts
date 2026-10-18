@@ -13,8 +13,9 @@ import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
 
 function productionBindings() {
   const source = ts.createSourceFile('main.ts', readFileSync(resolve('src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true)
-  const constructors = new Map<string, string[]>(), callbacks = new Map<string, string>(), states: string[] = []
+  const constructors = new Map<string, string[]>(), callbacks = new Map<string, string>(), states: string[] = [], restores: string[] = []
   const visit = (node: ts.Node): void => {
+    if (ts.isFunctionDeclaration(node) && node.name?.getText(source) === 'restoreUserRaycastMenus') restores.push(node.getText(source))
     if (ts.isNewExpression(node) && ['UserRaycastInstallCatalog', 'UserRaycastInstallSelection', 'UserRaycastCommandOwner'].includes(node.expression.getText(source))) {
       const name = node.expression.getText(source), values = constructors.get(name) ?? []; values.push(node.getText(source)); constructors.set(name, values)
     }
@@ -26,8 +27,8 @@ function productionBindings() {
   }
   visit(source)
   for (const name of ['UserRaycastInstallCatalog', 'UserRaycastInstallSelection', 'UserRaycastCommandOwner']) assert.equal(constructors.get(name)?.length, 1, `Production Main does not own exactly one ${name}`)
-  assert.equal(states.length, 1)
-  return { catalog: constructors.get('UserRaycastInstallCatalog')![0]!, selection: constructors.get('UserRaycastInstallSelection')![0]!, owner: constructors.get('UserRaycastCommandOwner')![0]!, state: states[0]!, callbacks }
+  assert.equal(states.length, 1); assert.equal(restores.length, 1)
+  return { catalog: constructors.get('UserRaycastInstallCatalog')![0]!, selection: constructors.get('UserRaycastInstallSelection')![0]!, owner: constructors.get('UserRaycastCommandOwner')![0]!, state: states[0]!, restore: restores[0]!, callbacks }
 }
 function fixture(t: TestContext) {
   const binding = productionBindings(), root = mkdtempSync(join(tmpdir(), 'tockteam-installation-main-')), launcher = join(root, 'launcher'), marker = join(root, 'executed')
@@ -41,10 +42,12 @@ function fixture(t: TestContext) {
     app: { getPath: (name: string) => { assert.equal(name, 'userData'); return root } }, quitting: false, trustedRaycastDenyEffectsProofEnabled: false, userRaycastSourceBusy: false, userRaycastRegistry: undefined,
     userRaycastCatalog: undefined as UserRaycastInstallCatalog | undefined, userRaycastSelection: undefined as UserRaycastInstallSelection | undefined, userRaycastState: undefined as (() => any) | undefined,
     userRaycast: { busy: false, menuActive: false, close: async () => { closes++; await stop() }, start: async (...args: unknown[]) => { starts.push(args) } },
-    BrowserWindow: { getAllWindows: () => current ? [window] : [] }, destroyUserRaycastMenu: () => {},
+    BrowserWindow: { getAllWindows: () => current ? [window] : [] }, destroyUserRaycastMenu: () => {}, userRaycastDesktopMenu: undefined,
+    restoreUserRaycastMenus: undefined as (() => void) | undefined, appendLog: () => {},
     dialog: { showOpenDialog: async () => { chooseCount++; return { canceled: false, filePaths: [secondSource] } }, showMessageBox: async (actual: unknown, options: any) => { assert.equal(actual, window); warnings.push(options); return reply(options) } },
   }
   const evaluate = (value: string): any => runInNewContext(ts.transpileModule(`(${value})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, Object.assign(context, { Error }))
+  context.restoreUserRaycastMenus = evaluate(binding.restore)
   const catalog = evaluate(binding.catalog) as UserRaycastInstallCatalog; context.userRaycastCatalog = catalog
   const selection = evaluate(binding.selection) as UserRaycastInstallSelection; context.userRaycastSelection = selection
   const state = evaluate(binding.state) as (snapshot?: UserRaycastStatus) => any; context.userRaycastState = state

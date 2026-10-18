@@ -8,6 +8,53 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 import { actionSource, sourceAction } from './fixtures/user-raycast-command-owner.ts'
 
+const savedRoot = { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title: 'Saved Button', tooltip: 'Saved Help', icon: 'Circle' }, children: [] }] }
+
+test('production restoration is cold and native opening starts a fresh owned session with the saved launch unchanged', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `exports.default=props=>{if(props.arguments.query!==' Saved 李 '||props.launchType!=='background'||props.fallbackText!=='Saved Fallback'||props.launchContext.nested[0]!=='文'||!Object.isFrozen(props.launchContext.nested))throw Error('Saved launch changed');return React.createElement(api.MenuBarExtra,{title:'Fresh '+props.arguments.query},React.createElement(api.MenuBarExtra.Item,{title:'Fresh Action',onAction:async event=>api.updateCommandMetadata({subtitle:event.type+':'+props.launchType})}))}`, 'menu-bar')
+  const source = join(f.root, 'source'), manifest = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'))
+  manifest.commands[0].arguments = [{ name: 'query', type: 'text', required: true }]
+  writeFileSync(join(source, 'package.json'), JSON.stringify(manifest))
+  const installed = f.install.prepare(source, 'source'); f.install.approve(installed.digest); f.install.enable()
+  const launch = { launchType: 'background' as const, arguments: { query: ' Saved 李 ' }, launchContext: { nested: ['文'] }, fallbackText: 'Saved Fallback' }
+  f.install.activateMenu('source', launch, installed.digest)
+  f.install.updateMenuButton(installed.extensionId, 'source', installed.digest, launch, savedRoot)
+  f.restoreMenus(); f.restoreMenus()
+  assert.equal(f.menuSnapshots.length, 1); assert.equal(f.menuSnapshots[0]!.title, 'Saved Button')
+  assert.equal(f.menuSnapshots[0]!.rows[0]!.eventId, ''); assert.equal(f.managers.length, 0); assert.equal(f.owner.busy, false); assert.deepEqual(f.runtimeMessages, [])
+  f.loseWindow(); f.menuTracking(true); f.menuTracking(false); f.menuTracking(true)
+  await f.waitRuntime(message => message.type === 'ready')
+  assert.equal(f.managers.length, 1); assert.equal(f.owner.liveCommandCount, 1); assert.equal(f.menusClosed(), 0)
+  const live = f.menuSnapshots.at(-1)!; assert.equal(live.title, 'Fresh  Saved 李 ')
+  f.menuClick(live.generation, live.rows[0]!.eventId, 'right-click')
+  await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'right-click:background')
+  await f.waitRuntime(message => message.type === 'outcome')
+  assert.deepEqual(f.install.menuRecords()[0]!.launch, launch)
+  await f.owner.close(); f.destroyMenus(); assert.equal(f.managers[0]!.childPid, undefined)
+  f.menuTracking(true); assert.equal(f.managers.length, 1); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+})
+
+test('Disable removes a restored cold button and re-enabling restores it without starting code', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `throw Error('Cold restore must never import this module')`, 'menu-bar')
+  const launch = { launchType: 'userInitiated' as const, arguments: {} }
+  f.install.activateMenu('source', launch, f.selected.digest); f.install.updateMenuButton(f.selected.extensionId, 'source', f.selected.digest, launch, savedRoot)
+  f.restoreMenus(); assert.equal(f.menuSnapshots.length, 1)
+  await f.mutate('disable'); assert.equal(f.menusClosed(), 1); assert.equal(f.owner.busy, false)
+  f.menuTracking(true); assert.equal(f.managers.length, 0)
+  await f.mutate('enable'); assert.equal(f.menuSnapshots.length, 2); assert.equal(f.managers.length, 0)
+  assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+})
+
+test('a saved launch changed after restoration cannot start or silently reactivate its old command', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `throw Error('Stale restore must never import this module')`, 'menu-bar')
+  const launch = { launchType: 'userInitiated' as const, arguments: {} }
+  f.install.activateMenu('source', launch, f.selected.digest); f.install.updateMenuButton(f.selected.extensionId, 'source', f.selected.digest, launch, savedRoot)
+  f.restoreMenus(); f.install.activateMenu('source', { ...launch, fallbackText: 'Changed' }, f.selected.digest)
+  f.menuTracking(true); await Promise.resolve(); await Promise.resolve()
+  assert.equal(f.managers.length, 0); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.errors.length, 1)
+  assert.equal(f.install.menuRecords()[0]!.launch.fallbackText, 'Changed'); assert.equal(f.nativeCalls(), 0)
+})
+
 test('production Main routes an explicitly activated generic menu into current native alternate rows and drains it on Disable', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, `exports.default=()=>{const[state,setState]=React.useState('Ready');return React.createElement(api.MenuBarExtra,{title:state,tooltip:'Menu Fixture'},React.createElement(api.MenuBarExtra.Item,{title:'Primary',shortcut:{modifiers:['cmd'],key:'r'},onAction:async()=>{setState('left-click')}}),React.createElement(api.MenuBarExtra.Item,{title:'Alternate',isAlternate:true,shortcut:{modifiers:['cmd','opt'],key:'r'},onAction:async event=>{await new Promise(resolve=>setTimeout(resolve,20));setState(event.type)}}))}`, 'menu-bar')
   assert.equal(f.menuSnapshots.length, 0, 'Approval and enablement cannot create a native menu')

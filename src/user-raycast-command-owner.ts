@@ -2,10 +2,12 @@ import type { UserRaycastEvent } from './user-raycast-contract.ts'
 import type { UserRaycastInstall, UserRaycastPreparedCommand } from './user-raycast-install.ts'
 import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch, type UserRaycastLaunchInput } from './user-raycast-launch.ts'
 import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
+import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, UserRaycastManager, UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
 
 type Lane = 'foreground' | 'transient'
-export type UserRaycastCommandContext = Readonly<{ mode: 'view' | 'no-view' | 'menu-bar'; launchType: 'userInitiated' | 'background' }>
+export type UserRaycastMenuCommand = Readonly<{ install: UserRaycastInstall; command: string; digest: string }>
+export type UserRaycastCommandContext = Readonly<{ mode: 'view' | 'no-view' | 'menu-bar'; launchType: 'userInitiated' | 'background'; menu?: UserRaycastMenuCommand }>
 export type UserRaycastCommandLaunchApproval = Readonly<{
   source: Readonly<{ extensionId: string; command: string; digest: string; sessionId: string; ownerOrAuthorName?: string }>
   target: Readonly<{ extensionId: string; command: string; digest: string; title: string; ownerOrAuthorName?: string } & UserRaycastCommandContext>
@@ -47,6 +49,13 @@ export class UserRaycastCommandOwner {
     const install = this.options.install
     return this.launch(owner, { install, command: install.prepareCommandLaunch(undefined, input, expectedDigest) })
   }
+  async startSavedMenu(owner: UserRaycastOwner, install: UserRaycastInstall, saved: UserRaycastSavedMenu): Promise<void> {
+    const active = install.menuRecords().find(entry => entry.command === saved.command && entry.digest === saved.digest)
+    if (!active || JSON.stringify(active.launch) !== JSON.stringify(saved.launch)) throw new Error('Saved menu activation changed')
+    const command = install.prepareCommandLaunch(active.command, active.launch, active.digest)
+    if (command.candidate.mode !== 'menu-bar') throw new Error('Saved menu command changed')
+    return this.launch(owner, { install, command }, undefined, true)
+  }
   send(owner: UserRaycastOwner, event: UserRaycastEvent): void | Promise<void> {
     const slot = [...this.slots].find(slot => !slot.retirement && slot.owner.webContentsId === owner.webContentsId && slot.sessionId === event.sessionId)
     if (!slot || !event.sessionId) throw new Error('Extension owner is stale')
@@ -77,7 +86,7 @@ export class UserRaycastCommandOwner {
     return pending
   }
   private lane(command: UserRaycastPreparedCommand): Lane { return command.candidate.mode === 'menu-bar' || command.candidate.mode === 'no-view' && command.launch.launchType === 'background' ? 'transient' : 'foreground' }
-  private async launch(owner: UserRaycastOwner, target: Target, source?: Source): Promise<void> {
+  private async launch(owner: UserRaycastOwner, target: Target, source?: Source, restored = false): Promise<void> {
     const { install } = target
     let prepared = target.command
     if (this.closing || [...this.slots].some(slot => slot.cleanupFailed) || this.transition && (!source || this.transition.slot !== source.slot) || this.transactions.size >= 8) throw new UserRaycastCommandLaunchError('busy')
@@ -120,8 +129,9 @@ export class UserRaycastCommandOwner {
       if (previous) await this.retire(previous)
       if (!current() || this.slots.size >= 2) throw new UserRaycastCommandLaunchError(current() ? 'busy' : 'cancelled')
       const savedMenu = !source && prepared.candidate.mode === 'menu-bar'
-      if (savedMenu) install.activateMenu(prepared.candidate.command, prepared.launch, prepared.candidate.digest)
-      const context: UserRaycastCommandContext = Object.freeze({ mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType })
+      if (savedMenu && !restored) install.activateMenu(prepared.candidate.command, prepared.launch, prepared.candidate.digest)
+      const context: UserRaycastCommandContext = Object.freeze({ mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType,
+        ...(prepared.candidate.mode === 'menu-bar' ? { menu: Object.freeze({ install, command: prepared.candidate.command, digest: prepared.candidate.digest }) } : {}) })
       const manager = this.options.createManager(context, {
         onSession: (actual, sessionId) => {
           if (!slot || slot.retirement || !current() || actual.webContentsId !== slot.owner.webContentsId) return

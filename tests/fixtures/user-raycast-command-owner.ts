@@ -14,7 +14,8 @@ import { UserRaycastInstall } from '../../src/user-raycast-install.ts'
 import { UserRaycastInstallCatalog } from '../../src/user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from '../../src/user-raycast-install-selection.ts'
 import { UserRaycastCommandOwner } from '../../src/user-raycast-command-owner.ts'
-import { createUserRaycastDesktopMenu, type UserRaycastMacMenuClick, type UserRaycastMacMenuTracking, type UserRaycastMacMenuSnapshot } from '../../src/user-raycast-desktop-menu.ts'
+import type { UserRaycastMacMenuClick, UserRaycastMacMenuTracking, UserRaycastMacMenuSnapshot } from '../../src/user-raycast-desktop-menu.ts'
+import { createUserRaycastDesktopMenus } from '../../src/user-raycast-desktop-menus.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../../src/user-raycast-manager.ts'
 import { colorPickerMenu } from '../../src/user-raycast-menu.ts'
 
@@ -54,28 +55,29 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
     userRaycast: undefined as UserRaycastCommandOwner | undefined, userRaycastCatalog: catalog, userRaycastSelection: selection, userRaycastSourceBusy: false, userRaycastRegistry: undefined, userRaycastState: undefined as (() => unknown) | undefined, trustedCandidateRoot: root, runtimePaths: () => ({ nodeBinary: process.execPath }), join, app: { isPackaged: true }, process: { env: {} }, quitting: false,
     launcherThemeProjector: { get: () => ({ mode: 'dark' }) }, launcherController: { show: async () => {} }, launcherWindowRegistry: { roleOf: () => 'launcher' }, BrowserWindow: { getAllWindows: () => windowCurrent ? [window] : [] },
     trustedRaycastDenyEffectsProofEnabled: false, userRaycastApplications: { forSession: () => () => lookups?.() ?? Promise.resolve([]) },
-    USER_RAYCAST_IPC: { view: 'fixture-view' }, appendLog: (_channel: string, message: string) => errors.push(message), createUserRaycastDesktopMenu,
-    userRaycastDesktopMenu: undefined as ReturnType<typeof createUserRaycastDesktopMenu> | undefined, userRaycastMenuTray: undefined, userRaycastMenuTraySession: undefined,
+    USER_RAYCAST_IPC: { view: 'fixture-view' }, appendLog: (_channel: string, message: string) => errors.push(message), createUserRaycastDesktopMenus,
+    userRaycastDesktopMenu: undefined as ReturnType<typeof createUserRaycastDesktopMenus> | undefined, userRaycastMenuTray: undefined, userRaycastMenuTraySession: undefined,
     userRaycastColorMenu: undefined, userRaycastColorTracking: undefined, colorPickerMenu,
     Menu: { buildFromTemplate: (template: ReturnType<typeof colorPickerMenu>) => { const menu = Object.assign(new EventEmitter(), { template }); colorMenus.push(menu); return menu } },
     Tray: class { setToolTip() {} setContextMenu() {} destroy() { menusClosed++ } },
     destroyUserRaycastMenu: undefined as ((sessionId?: string) => void) | undefined,
+    restoreUserRaycastMenus: undefined as (() => void) | undefined,
     createUserRaycastMacMenu: (path: string, click: UserRaycastMacMenuClick, tracking: UserRaycastMacMenuTracking) => { assert.equal(path, join(root, 'user-raycast', 'menu-native.node')); menuClick = click; menuTracking = tracking; return { update: (json: string) => menuSnapshots.push(JSON.parse(json)), close: () => { menusClosed++ } } },
     nativeImage: { createFromBuffer: (bytes: Buffer) => ({ resize: () => ({ isEmpty: () => false, toPNG: () => bytes }) }) },
     clipboard: { writeText: deny, readText: deny, availableFormats: deny }, shell: { openExternal: deny, openPath: deny, trashItem: deny, showItemInFolder: deny },
   }
   const bindings = argumentMainBindings({ commandOwner: true, nativeMenu: true })
   const evaluate = (source: string): any => runInNewContext(ts.transpileModule(`(${source})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, Object.assign(context, { Error }))
-  context.userRaycastDesktopMenu = evaluate(bindings.menuSetup); context.destroyUserRaycastMenu = evaluate(bindings.destroyMenu)
-  const owner = evaluate(bindings.owner) as UserRaycastCommandOwner; context.userRaycast = owner; context.userRaycastState = evaluate(bindings.state); stopInstalled = () => owner.close()
+  context.userRaycastDesktopMenu = evaluate(bindings.menuSetup); context.destroyUserRaycastMenu = evaluate(bindings.destroyMenu); context.restoreUserRaycastMenus = evaluate(bindings.restoreMenus)
+  const owner = evaluate(bindings.owner) as UserRaycastCommandOwner; context.userRaycast = owner; context.userRaycastState = evaluate(bindings.state); stopInstalled = async () => { await owner.close(); context.destroyUserRaycastMenu!() }
   const mutateMain = evaluate(bindings.mutate), mutate = (action: string): Promise<unknown> => mutateMain(action, { id: catalog.selected().id, digest: selection.install.status().digest }, { webContentsId: 61 }), openMain = evaluate(bindings.open) as (owner: { webContentsId: number }) => Promise<void>
-  t.after(async () => { try { for (const entry of waiting) { clearTimeout(entry.timer); entry.reject(Error('Fixture closed')) }; waiting.clear(); await owner.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped command-owner groups: ' + [...pids].join(',')) } finally { rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => { try { for (const entry of waiting) { clearTimeout(entry.timer); entry.reject(Error('Fixture closed')) }; waiting.clear(); await owner.close(); context.destroyUserRaycastMenu!(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped command-owner groups: ' + [...pids].join(',')) } finally { rmSync(root, { recursive: true, force: true }) } })
   await buildUserRaycast(join(root, 'user-raycast'))
   const open = () => openMain({ webContentsId: 61 })
   const ready = () => wait(message => message.type === 'ready')
   const actions = (message: UserRaycastMessage): Map<string, string> => { const result = new Map<string, string>(); const walk = (node: any): void => { if (!node || typeof node === 'string') return; if (node.props.actionEventId) result.set(node.props.title, node.props.actionEventId); for (const child of node.children) walk(child) }; walk(message.root); return result }
   const invoke = async (title: string) => { const source = await ready(), eventId = actions(source).get(title); assert.ok(eventId, title); return owner.send({ webContentsId: 61 }, { sessionId: source.sessionId, revision: source.revision, eventId, kind: 'action' }) }
-  return { root, install, selected, owner, managers, messages, runtimeMessages, errors, menuSnapshots, colorMenus, menuTracking: (open: boolean) => { assert.ok(menuTracking); menuTracking(open) }, menusClosed: () => menusClosed, menuClick: (...args: Parameters<UserRaycastMacMenuClick>) => { assert.ok(menuClick); menuClick(...args) }, wait, waitRuntime: (predicate: (message: UserRaycastMessage) => boolean, timeoutMs = 5000) => wait(predicate, true, timeoutMs), open, ready, actions, invoke, mutate, nativeCalls: () => nativeCalls, loseWindow: () => { windowCurrent = false }, holdApplications: (callback: () => Promise<unknown>) => { lookups = callback }, delayNextClose: (callback: () => Promise<void>) => { beforeClose = callback }, failNextClose: () => { failClose = true } }
+  return { root, install, selected, owner, managers, messages, runtimeMessages, errors, menuSnapshots, colorMenus, restoreMenus: () => context.restoreUserRaycastMenus!(), destroyMenus: () => context.destroyUserRaycastMenu!(), menuTracking: (open: boolean) => { assert.ok(menuTracking); menuTracking(open) }, menusClosed: () => menusClosed, menuClick: (...args: Parameters<UserRaycastMacMenuClick>) => { assert.ok(menuClick); menuClick(...args) }, wait, waitRuntime: (predicate: (message: UserRaycastMessage) => boolean, timeoutMs = 5000) => wait(predicate, true, timeoutMs), open, ready, actions, invoke, mutate, nativeCalls: () => nativeCalls, loseWindow: () => { windowCurrent = false }, holdApplications: (callback: () => Promise<unknown>) => { lookups = callback }, delayNextClose: (callback: () => Promise<void>) => { beforeClose = callback }, failNextClose: () => { failClose = true } }
 }
 
 export const commandIntent = (name: string, type = 'api.LaunchType.UserInitiated') => `{name:${JSON.stringify(name)},type:${type},arguments:{query:'  Target 李  '},context:{source:'Owned',nested:[false,0,null]},fallbackText:'Fallback 文'}`

@@ -49,9 +49,9 @@ static NSDictionary *decode(NSString *wire) {
   NSData *data = [wire dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
   if (!data || data.length > WireBytes) return nil;
   id snapshot = [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
-  if (!exact(snapshot, @[@"generation", @"title", @"tooltip", @"symbol", @"image", @"loading", @"busy", @"rows"])) return nil;
+  if (!exact(snapshot, @[@"generation", @"title", @"tooltip", @"symbol", @"image", @"loading", @"busy", @"placeholder", @"rows"])) return nil;
   NSUInteger count = 0, items = 0, bytes = 0;
-  if (!text(snapshot[@"generation"], 128, NULL) || !match(snapshot[@"generation"], @"^[a-f0-9-]{36}$") || !boolean(snapshot[@"loading"]) || !boolean(snapshot[@"busy"])) return nil;
+  if (!text(snapshot[@"generation"], 128, NULL) || !match(snapshot[@"generation"], @"^[a-f0-9-]{36}$") || !boolean(snapshot[@"loading"]) || !boolean(snapshot[@"busy"]) || !boolean(snapshot[@"placeholder"])) return nil;
   for (NSString *key in @[@"title", @"tooltip", @"symbol"]) if (!text(snapshot[key], [key isEqualToString:@"tooltip"] ? 4096 : 512, &bytes)) return nil;
   if ([snapshot[@"symbol"] length] && !match(snapshot[@"symbol"], @"^[a-z0-9.]{1,128}$")) return nil;
   if (!text(snapshot[@"image"], 1398104, NULL) || !rows(snapshot[@"rows"], 0, 0, &count, &items, &bytes, [NSMutableSet set])) return nil;
@@ -190,6 +190,13 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
   if (!self.status) self.status = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
   if (!self.status || !self.status.button) @throw [NSException exceptionWithName:@"UnavailableMenu" reason:@"Native menu is unavailable" userInfo:nil];
   if (self.tracking) {
+    // A restored menu only has an inert loading row. Keep its tracked NSMenu identity while
+    // replacing that placeholder with the first fresh rows; there are no old callbacks to retarget.
+    if ([self.snapshot[@"placeholder"] boolValue]) {
+      [self.status.menu removeAllItems];
+      for (NSMenuItem *item in prepared.itemArray.copy) { [prepared removeItem:item]; [self.status.menu addItem:item]; }
+      self.snapshot = snapshot; self.deferred = snapshot; self.deferredMenu = self.status.menu; return;
+    }
     // Do not move an open anchor or retarget a row beneath the pointer. Reopen for changed content.
     self.deferred = snapshot; self.deferredMenu = prepared; [self disable:self.status.menu]; return;
   }
@@ -267,6 +274,6 @@ static napi_value create(napi_env env, napi_callback_info info) {
 NAPI_MODULE_INIT() {
   napi_value factory, version;
   if (napi_create_function(env, "create", NAPI_AUTO_LENGTH, create, nullptr, &factory) != napi_ok || napi_set_named_property(env, exports, "create", factory) != napi_ok
-    || napi_create_int32(env, 2, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
+    || napi_create_int32(env, 3, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
   return exports;
 }

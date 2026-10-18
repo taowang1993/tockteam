@@ -9,18 +9,60 @@ const node = (type: string, props: Record<string, unknown> = {}, children: unkno
 const item = (title: string, props: Record<string, unknown> = {}) => node('raycast-menu-item', { title, ...props })
 const tree = (children: unknown[], props: Record<string, unknown> = {}) => node('root', {}, [node('raycast-menu-bar', { title: 'Tools', ...props }, children)])
 const frame = (root: unknown, revision = 0, sessionId = 'menu-session'): UserRaycastMessage => ({ type: revision ? 'patch' : 'ready', extensionId: 'menu-fixture', sessionId, revision, root })
-function fixture() {
+function fixture(open?: () => Promise<void>) {
   const owner = { webContentsId: 71 }, snapshots: Array<Record<string, any>> = [], events: UserRaycastEvent[] = [], errors: string[] = []
   const trackingEvents: Array<{ sessionId: string; open: boolean }> = []
   let tracking: ((open: boolean) => void) | undefined
   let click: UserRaycastMacMenuClick | undefined, created = 0, stopped = 0, refuseClose = false, clickDuringClose = false, refuseUpdate = false, rejectSend = false
-  const menu = createUserRaycastDesktopMenu({ icon: () => readFileSync(new URL('../assets/icon.png', import.meta.url)),
+  const menu = createUserRaycastDesktopMenu({ ...(open ? { open } : {}), icon: () => readFileSync(new URL('../assets/icon.png', import.meta.url)),
     createNative: (callback, track) => { click = callback; tracking = track; created++; return { update: json => { if (refuseUpdate) throw Error('Native update refused'); snapshots.push(JSON.parse(json)) }, close: () => { if (clickDuringClose) { const held = snapshots.at(-1)!; click!(held.generation, 'action-0', 'left-click') }; if (refuseClose) throw Error('Native cleanup refused'); stopped++ } } },
     onTracking: (actual, sessionId, open) => { assert.deepEqual(actual, owner); trackingEvents.push({ sessionId, open }) },
     send: (actual, event) => { assert.deepEqual(actual, owner); if (rejectSend) return Promise.reject(Error('Menu send refused')); events.push(event) }, onError: error => errors.push(error.message),
   })
   return { menu, owner, snapshots, events, errors, trackingEvents, tracking: () => { assert.ok(tracking, 'Native tracking must be wired'); return tracking }, click: (...args: Parameters<UserRaycastMacMenuClick>) => { assert.ok(click); click(...args) }, created: () => created, stopped: () => stopped, refuseClose: (value: boolean) => { refuseClose = value }, clickDuringClose: () => { clickDuringClose = true }, refuseUpdate: () => { refuseUpdate = true }, rejectSend: () => { rejectSend = true } }
 }
+
+test('a saved button is restored without running code and its first native opening coalesces a fresh launch', async () => {
+  const gate = Promise.withResolvers<void>(); let starts = 0
+  const f = fixture(() => { starts++; return gate.promise })
+  f.menu.restore({ title: 'Saved Status', tooltip: 'Saved Help', icon: 'Circle' })
+  const saved = f.snapshots.at(-1)!
+  assert.equal(saved.title, 'Saved Status'); assert.equal(saved.tooltip, 'Saved Help'); assert.equal(saved.symbol, 'circle')
+  assert.equal(saved.loading, false); assert.equal(starts, 0); assert.deepEqual(f.events, [])
+  assert.equal(saved.placeholder, true, 'Only a restored Host placeholder allows the first in-place native row replacement')
+  assert.equal(saved.rows.length, 1); assert.equal(saved.rows[0].eventId, '')
+  const track = f.tracking(); track(true); track(false); track(true)
+  assert.equal(starts, 1); assert.deepEqual(f.trackingEvents, [])
+  f.click(saved.generation, 'action-0', 'left-click'); assert.deepEqual(f.events, [])
+  f.menu.accept(f.owner, frame(tree([item('Fresh Action', { actionEventId: 'action-7' })])))
+  assert.equal(f.created(), 1, 'The live session takes over its original saved button')
+  assert.deepEqual(f.trackingEvents, [{ sessionId: 'menu-session', open: true }])
+  const fresh = f.snapshots.at(-1)!; assert.equal(fresh.placeholder, false); f.click(fresh.generation, 'action-7', 'right-click')
+  assert.deepEqual(f.events, [{ sessionId: 'menu-session', revision: 0, eventId: 'action-7', kind: 'menuAction', clickType: 'right-click' }])
+  gate.resolve(); await Promise.resolve(); f.menu.close(); track(true)
+  assert.equal(starts, 1); assert.deepEqual(f.trackingEvents.at(-1), { sessionId: 'menu-session', open: false })
+})
+
+test('ordinary disabled and busy projections never acquire cold placeholder provenance', () => {
+  const f = fixture()
+  f.menu.accept(f.owner, frame(tree([item('Unavailable')]))); assert.equal(f.snapshots.at(-1)!.placeholder, false)
+  f.menu.accept(f.owner, frame(tree([item('Run', { actionEventId: 'action-0' })]), 1))
+  const live = f.snapshots.at(-1)!
+  for (let index = 0; index < 32; index++) f.click(live.generation, 'action-0', 'left-click')
+  assert.equal(f.snapshots.at(-1)!.busy, true); assert.equal(f.snapshots.at(-1)!.placeholder, false)
+  f.menu.close()
+})
+
+test('failed cold openings can be retried but a retired native callback cannot launch code', async () => {
+  let starts = 0
+  const f = fixture(() => { starts++; return Promise.reject(Error('Saved activation changed')) })
+  f.menu.restore({ title: 'Saved', tooltip: '', icon: '' }); const track = f.tracking()
+  track(true); await Promise.resolve(); await Promise.resolve()
+  assert.equal(f.stopped(), 0); assert.equal(f.errors.length, 1)
+  track(false); track(true); await Promise.resolve(); await Promise.resolve()
+  assert.equal(starts, 2); assert.equal(f.errors.length, 2)
+  f.menu.close(); track(false); track(true); assert.equal(starts, 2)
+})
 
 test('native tracking stays bound to its native handle across renders and rejects a retired native handle', () => {
   const f = fixture(), root = tree([item('Run', { actionEventId: 'action-0' })])
