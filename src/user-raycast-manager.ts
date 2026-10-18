@@ -19,7 +19,7 @@ import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRayca
 import { UserRaycastCommandLaunchError, userRaycastCommandLaunchFailure, isUserRaycastCommandLaunch, snapshotUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchType } from './user-raycast-launch.ts'
 import { isUserRaycastClipboardRequest, snapshotUserRaycastClipboard, type UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
 import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isUserRaycastRasterSource, USER_RAYCAST_GRID_COLOR_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
-import { hasUserRaycastItemIcon, userRaycastItemIconContent } from './user-raycast-item-icon.ts'
+import { hasUserRaycastItemIcon, userRaycastItemIconContent, USER_RAYCAST_ITEM_ICON_FIELDS } from './user-raycast-item-icon.ts'
 import { isUserRaycastListAccessoryProjection, USER_RAYCAST_LIST_ACCESSORY_LIMIT } from './user-raycast-list-accessories.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
 import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
@@ -77,7 +77,7 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
   const props = node.props as Record<string, unknown>
   if (Object.hasOwn(props, 'pickDateType') && (node.type !== 'raycast-action' || node.children.length !== 0
     || props.pickDateType !== 'date' && props.pickDateType !== 'date_time' || !isDetailText(props.title) || !props.title || typeof props.actionEventId !== 'string'
-    || Object.keys(props).some(key => !['title', 'icon', 'shortcut', 'pickDateType', 'min', 'max', 'actionEventId'].includes(key))
+    || Object.keys(props).some(key => !['title', 'icon', 'shortcut', 'pickDateType', 'min', 'max', 'actionEventId', ...USER_RAYCAST_ITEM_ICON_FIELDS].includes(key))
     || ['min', 'max'].some(key => Object.hasOwn(props, key) && (props[key] === null || !isUserRaycastFieldValue('date', props[key]))))) return false
   if (props.pickDateType !== undefined && typeof props.min === 'string' && typeof props.max === 'string') {
     if (dateActionKey(props.min, props.pickDateType) > dateActionKey(props.max, props.pickDateType)) return false
@@ -96,7 +96,7 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
   }
   if (node.type === 'raycast-grid-item' && [...USER_RAYCAST_GRID_COLOR_FIELDS, ...USER_RAYCAST_GRID_IMAGE_FIELDS].some(key => Object.hasOwn(props, key))
     && !isUserRaycastGridColorProjection(props) && !validImage(props)) return false
-  if (node.type === 'raycast-list-item' && hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props))) return false
+  if ((node.type === 'raycast-list-item' || node.type === 'raycast-action') && hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props))) return false
   if (node.type === 'raycast-list-item' && node.children.filter(child => child?.type === 'raycast-list-accessory').length > USER_RAYCAST_LIST_ACCESSORY_LIMIT) return false
   if (node.type === 'raycast-list-accessory' && (parent !== 'raycast-list-item' || node.children.length !== 0 || !isUserRaycastListAccessoryProjection(props)
     || hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props)))) return false

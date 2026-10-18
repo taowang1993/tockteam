@@ -5,7 +5,7 @@ const painters = new WeakMap<HTMLElement, () => void>()
 export const paintUserRaycastGridImage = (frame: HTMLElement): void => painters.get(frame)?.()
 
 /** Independently validate all resources before any load or CSS assignment. */
-export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, fail: () => void): HTMLElement {
+export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, fail: () => void, tagName: 'div' | 'span' = 'div'): HTMLElement {
   if (!isUserRaycastGridImageProjection(props)) throw Error('Invalid Grid image projection')
   const sources: Record<string, ReturnType<typeof prepareUserRaycastBrowserImage>> = {}, templates = new Set<string>()
   for (const [key, rendering] of Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS)) {
@@ -13,7 +13,7 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
     sources[key] = prepareUserRaycastBrowserImage(document, props[key])
     if (props[rendering] === 'template') templates.add(key)
   }
-  const frame = document.createElement('div'), mask = props.contentMask
+  const frame = document.createElement(tagName), mask = props.contentMask
   const tint = Object.hasOwn(props, 'contentTintLight') ? { light: props.contentTintLight as string, dark: props.contentTintDark as string, adjustContrast: props.contentTintAdjustContrast as boolean } : undefined
   frame.dataset.gridImageLight = ''; frame.style.position = 'relative'; frame.style.width = frame.style.height = '100%'
   if (mask === 'circle') { frame.style.borderRadius = '50%'; frame.style.clipPath = 'circle(closest-side)' }

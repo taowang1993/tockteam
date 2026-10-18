@@ -72,6 +72,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const gridColorError = 'This Grid color cannot be displayed.'
   const gridImageError = 'This Grid image cannot be displayed.'
   const itemIconError = 'This item icon cannot be displayed.'
+  const actionIconError = 'This action icon cannot be displayed.'
   const listAccessoryError = 'These item accessories cannot be displayed.'
   let accessoryClock: ReturnType<typeof setInterval> | undefined
   const stopAccessoryClock = (): void => { clearInterval(accessoryClock); accessoryClock = undefined }
@@ -95,6 +96,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   feedback.setAttribute('role', 'status')
   feedback.setAttribute('aria-live', 'polite')
   let feedbackRevision = 0
+  let actionIconFeedbackRevision: number | undefined
   const setFeedback = (text: string, role?: 'status' | 'alert'): void => {
     feedbackRevision++
     const row = rendered.querySelector<HTMLElement>('[aria-selected="true"]'), bounds = row?.getBoundingClientRect(), viewport = rendered.getBoundingClientRect()
@@ -102,6 +104,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     feedback.textContent = text
     if (role) feedback.setAttribute('role', role)
     if (visible) row?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  }
+  const clearActionIconFeedback = (): void => {
+    if (actionIconFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-action-icon-error]')) setFeedback('', 'status')
   }
   const close = document.createElement('button')
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
@@ -175,13 +180,27 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const actionShortcuts = new WeakMap<HTMLButtonElement, ActionShortcut>()
   const setActionPresentation = (control: HTMLButtonElement, props: Node['props']): void => {
+    const label = control.textContent ?? ''
+    if (hasUserRaycastItemIcon(props)) {
+      const icon = document.createElement('span'), sessionId = active?.sessionId
+      icon.dataset.slot = 'action-icon'; icon.setAttribute('aria-hidden', 'true')
+      icon.style.width = icon.style.height = '16px'; icon.className = 'inline-flex shrink-0 items-center justify-center'
+      const fail = (): void => {
+        icon.dataset.actionIconError = 'true'; icon.textContent = '?'
+        setFeedback(actionIconError, 'alert'); actionIconFeedbackRevision = feedbackRevision
+      }
+      try {
+        icon.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail, 'span'))
+      } catch { fail() }
+      control.classList.add('inline-flex', 'items-center', 'gap-2'); control.prepend(icon); control.setAttribute('aria-label', label)
+    }
     if (props.style === 'destructive') {
       control.style.color = 'var(--dsw-alias-state-error-primary)'
       control.setAttribute('aria-description', 'Destructive Action')
     }
     const shortcut = actionShortcut(props.shortcut, /^Win/.test(document.defaultView!.navigator.platform))
     if (!shortcut) return
-    actionShortcuts.set(control, shortcut); control.setAttribute('aria-keyshortcuts', shortcut.aria); control.setAttribute('aria-label', control.textContent ?? '')
+    actionShortcuts.set(control, shortcut); control.setAttribute('aria-keyshortcuts', shortcut.aria); control.setAttribute('aria-label', label)
     const hint = document.createElement('kbd'); hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; hint.textContent = shortcut.label; control.append(hint)
   }
   const toasts = createUserRaycastToasts(document, {
@@ -204,7 +223,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const installationFocus = installations.element.contains(document.activeElement)
     const feedbackAtStart = feedbackRevision, operation = ++operationRevision
     busy = true; paint()
-    try { await action(); if (!disposed && operation === operationRevision && feedbackRevision === feedbackAtStart && (!state.enabled || runtimeMode() !== 'menu-bar') && !(runtimeMode() === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error], [data-item-icon-error]')) setFeedback('') }
+    try { await action(); if (!disposed && operation === operationRevision && feedbackRevision === feedbackAtStart && (!state.enabled || runtimeMode() !== 'menu-bar') && !(runtimeMode() === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error], [data-item-icon-error], [data-action-icon-error]')) setFeedback('') }
     catch (error) { if (!disposed && operation === operationRevision) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed', 'alert') }
     finally { if (!disposed && operation === operationRevision) { busy = false; paint(); if (document.activeElement === document.body) { if (argumentFocus?.isConnected) argumentFocus.focus(); else if (installationFocus) installations.focus() } } }
   }
@@ -661,6 +680,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     for (const [id, field] of fields) if (!liveFields.has(id)) retireField(field)
     for (const [id] of forms) if (!liveForms.has(id)) forms.delete(id)
     reorder(rendered, [...liveForms].map(id => forms.get(id)!.element))
+    clearActionIconFeedback()
     applyFocusRequests()
   }
   const captureDetailFocus = () => {
@@ -888,7 +908,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (!collection) {
       const details: Node[] = []; collect(root, 'raycast-detail', details)
-      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
+      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
     }
     const isGrid = collection?.type === 'raycast-grid'
     const gridLayout = (section?: Node) => {
@@ -1122,6 +1142,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (focused) focusSelection()
       restoreDetailFocus(detailFocus)
       syncAccessoryClock()
+      clearActionIconFeedback()
       if (selectedItem !== previous) scrollSelection()
       if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }
     }
@@ -1170,6 +1191,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       rendered.append(hint)
     }
     rendered.scrollTop = scroll
+    clearActionIconFeedback()
     if (!restoringScreen && selectedItem !== previousSelection) scrollSelection()
   }
   const goBack = (): void => {

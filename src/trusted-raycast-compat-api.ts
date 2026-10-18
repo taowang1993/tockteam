@@ -611,7 +611,12 @@ function OpenWithChooser({ path, original, owner, onOpen }: OpenWithChoice): Rea
         current(); await open(path, app); current()
       }, onOpen, original) })) })))
 }
-const action = (props: Record<string, unknown>) => element('raycast-action', { ...props, shortcut: JSON.stringify(props.shortcut ?? null) })
+const actionElement = (props: Record<string, unknown>, selectedIcon: unknown = props.icon) => {
+  if (process.env.TOCKTEAM_USER_RAYCAST_ID === undefined) return element('raycast-action', props)
+  const values = { ...props }; delete values.icon
+  return element('raycast-action', { ...values, ...projectUserRaycastItemIcon(selectedIcon) })
+}
+const action = (props: Record<string, unknown>) => actionElement({ ...props, shortcut: JSON.stringify(props.shortcut ?? null) })
 export const Action = Object.assign(action, {
   Style: { Regular: 'regular', Destructive: 'destructive' },
   PickDate: Object.assign((props: Record<string, unknown>) => {
@@ -619,41 +624,41 @@ export const Action = Object.assign(action, {
     if (!isDetailText(props.title) || !props.title || typeof callback !== 'function' || dateType !== 'date' && dateType !== 'date_time') throw new Error('Invalid date action')
     const min = props.min === undefined ? undefined : encodeFormDate(props.min), max = props.max === undefined ? undefined : encodeFormDate(props.max)
     if (min === null || max === null || min !== undefined && max !== undefined && formDateKey(min, dateType) > formDateKey(max, dateType)) throw new Error('Invalid date action range')
-    return element('raycast-action', { title: props.title, icon: props.icon ?? Icon.Calendar, shortcut: JSON.stringify(props.shortcut ?? null), pickDateType: dateType, ...(min === undefined ? {} : { min }), ...(max === undefined ? {} : { max }), onAction: async (value: unknown) => {
+    return actionElement({ title: props.title, icon: props.icon ?? Icon.Calendar, shortcut: JSON.stringify(props.shortcut ?? null), pickDateType: dateType, ...(min === undefined ? {} : { min }), ...(max === undefined ? {} : { max }), onAction: async (value: unknown) => {
       if (!isUserRaycastFieldValue('date', value)) throw new Error('Invalid date action selection')
       if (typeof value === 'string' && (min !== undefined && formDateKey(value, dateType) < formDateKey(min, dateType) || max !== undefined && formDateKey(value, dateType) > formDateKey(max, dateType))) throw new Error('Date action selection is outside the allowed range')
       await callback(decodeFormDate(value, dateType))
     } })
   }, { Type: Object.freeze({ Date: 'date', DateTime: 'date_time' } as const), isFullDay: isFullDayFormDate }),
-  CopyToClipboard: (props: Record<string, unknown>) => element('raycast-action', { icon: props.icon, title: props.title ?? 'Copy to Clipboard', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => Clipboard.copy(props.content as string), props.onCopy, props.content) }),
-  Open: (props: Record<string, unknown>) => element('raycast-action', { title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => open(props.target as string, props.application), props.onOpen, props.target) }),
-  OpenWith: (props: Record<string, unknown>) => element('raycast-action', { title: props.title ?? 'Open With', icon: props.icon ?? Icon.Upload, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
+  CopyToClipboard: (props: Record<string, unknown>) => actionElement({ icon: props.icon, title: props.title ?? 'Copy to Clipboard', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => Clipboard.copy(props.content as string), props.onCopy, props.content) }),
+  Open: (props: Record<string, unknown>) => actionElement({ title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => open(props.target as string, props.application), props.onOpen, props.target) }, props.icon),
+  OpenWith: (props: Record<string, unknown>) => actionElement({ title: props.title ?? 'Open With', icon: props.icon ?? Icon.Upload, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
     const original = props.path
     if (typeof original !== 'string' || !original || original.length > 4096 || Buffer.byteLength(original) > 4096 || !original.isWellFormed() || original.includes('\0')
       || /^\s*[a-z][a-z\d+.-]*:/i.test(original) && !/^file:/i.test(original)) throw new Error('Invalid Open With path')
     const path = applicationLookupPath(/^file:/i.test(original) ? new URL(original) : original)
     pushView(React.createElement(OpenWithChooser, { path, original, owner: compatibilityOwner, onOpen: props.onOpen }))
   } }),
-  ShowInFinder: (props: Record<string, unknown>) => element('raycast-action', { title: props.title ?? 'Show in Finder', icon: props.icon ?? Icon.Finder, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
+  ShowInFinder: (props: Record<string, unknown>) => actionElement({ title: props.title ?? 'Show in Finder', icon: props.icon ?? Icon.Finder, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
     // Retain the requested value if a mutable URL/Buffer changes while the Host acknowledgement waits.
     const path = props.path instanceof URL ? new URL(props.path.href) : Buffer.isBuffer(props.path) ? Buffer.from(props.path) : props.path as PathLike
     return afterSucceededEffect(() => showInFinder(path), props.onShow, path)
   } }),
-  Trash: (props: Record<string, unknown>) => element('raycast-action', { title: props.title ?? 'Move to Trash', icon: props.icon ?? Icon.Trash, style: 'destructive', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
+  Trash: (props: Record<string, unknown>) => actionElement({ title: props.title ?? 'Move to Trash', icon: props.icon ?? Icon.Trash, style: 'destructive', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
     const paths = snapshotTrashPaths(props.paths as PathLike | PathLike[])
     return afterSucceededEffect(() => trash(paths), props.onTrash, paths)
   } }),
-  OpenInBrowser: (props: Record<string, unknown>) => element('raycast-action', { title: props.title ?? 'Open in Browser', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => {
+  OpenInBrowser: (props: Record<string, unknown>) => actionElement({ title: props.title ?? 'Open in Browser', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => {
     if (process.env.TOCKTEAM_USER_RAYCAST_ID === undefined) return compatibility.native({ kind: 'openGoogleTranslate', url: props.url as string })
     // Expanding open() to files must not turn a browser action into a filesystem action.
     if (!isUserRaycastWebUrl(props.url)) throw new Error('Only bounded HTTP(S) browser targets are supported')
     return open(props.url as string)
-  }, props.onOpen, props.url) }),
-  Paste: (props: Record<string, unknown>) => element('raycast-action', { icon: props.icon, title: props.title ?? 'Paste', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => compatibility.native({ kind: 'paste', text: props.content as string }), props.onPaste, props.content) }),
-  Push: (props: Record<string, unknown>) => element('raycast-action', { title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), ...(process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'can-i-use' ? { canIUsePush: true } : {}), onAction: async () => { pushView(props.target, props.onPop as (() => unknown) | undefined); if (typeof props.onPush === 'function') await props.onPush() } }),
+  }, props.onOpen, props.url) }, props.icon),
+  Paste: (props: Record<string, unknown>) => actionElement({ icon: props.icon, title: props.title ?? 'Paste', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => compatibility.native({ kind: 'paste', text: props.content as string }), props.onPaste, props.content) }),
+  Push: (props: Record<string, unknown>) => actionElement({ title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), ...(process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'can-i-use' ? { canIUsePush: true } : {}), onAction: async () => { pushView(props.target, props.onPop as (() => unknown) | undefined); if (typeof props.onPush === 'function') await props.onPush() } }, props.icon),
   SubmitForm: (props: Record<string, unknown>) => {
     const collected = React.useContext(FormContext)
-    return element('raycast-action', { title: props.title ?? 'Submit', ...(process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? {} : { submitForm: true }), shortcut: JSON.stringify(props.shortcut ?? null), onAction: async () => {
+    return actionElement({ title: props.title ?? 'Submit', ...(process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? {} : { submitForm: true }), shortcut: JSON.stringify(props.shortcut ?? null), onAction: async () => {
       const values = Object.fromEntries(Array.from(collected?.values ?? [], ([id, value]) => [id, collected?.dates.has(id) ? decodeFormDate(value, collected.dates.get(id)) : copyFormValue(value)]))
       const stored = collected?.save && collected.stored.size ? new Map(collected.load()) : undefined
       if (stored) for (const [id, kind] of collected!.stored) stored.set(id, [kind, copyFormValue(collected!.values.get(id)!)])
@@ -665,7 +670,7 @@ export const Action = Object.assign(action, {
       }
       if (typeof props.onSubmit === 'function' && await props.onSubmit(values) === false) throw new Error('Form submission was not accepted')
       if (snapshot !== undefined) collected!.save!(snapshot)
-    } })
+    } }, props.icon)
   },
 })
 export const OpenAction = Action.Open, OpenWithAction = Action.OpenWith, ShowInFinderAction = Action.ShowInFinder, TrashAction = Action.Trash
