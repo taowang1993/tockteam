@@ -73,3 +73,16 @@ export function snapshotUserRaycastAlertOptions(value: unknown): Readonly<{ requ
   return Object.freeze({ request,
     ...(primary.callback ? { primary: primary.callback } : {}), ...(dismiss.callback ? { dismiss: dismiss.callback } : {}) })
 }
+
+/** The private wire accepts only complete display data, never callbacks or public defaults. */
+export function snapshotUserRaycastAlertRequest(value: unknown): UserRaycastAlertRequest {
+  const options = data(value, ['title', 'icon', 'message', 'primaryAction', 'dismissAction', 'rememberUserChoice'])
+  if (!['title', 'message', 'primaryAction', 'dismissAction', 'rememberUserChoice'].every(key => Object.hasOwn(options, key))
+    || Object.hasOwn(options, 'icon') && options.icon === undefined) throw Error('Invalid alert request')
+  for (const key of ['primaryAction', 'dismissAction'] as const) {
+    const entry = data(options[key], ['title', 'style'])
+    if (Object.keys(entry).length !== 2 || entry.title === undefined || entry.style === undefined) throw Error('Invalid alert request action')
+  }
+  if (options.message === undefined || options.rememberUserChoice === undefined) throw Error('Invalid alert request')
+  return snapshotUserRaycastAlertOptions(options).request
+}

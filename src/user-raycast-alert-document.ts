@@ -1,0 +1,33 @@
+import { createHash } from 'node:crypto'
+import { tockTeamSkin } from '../plugins/skins/src/skins.ts'
+import { launcherOriginalThemeTokens, parseLauncherThemeProjection, type LauncherThemeProjection } from './launcher-theme.ts'
+import { snapshotUserRaycastAlertRequest, type UserRaycastAlertRequest } from './user-raycast-alert-contract.ts'
+import { isUserRaycastRasterSource } from './user-raycast-grid-content.ts'
+import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
+
+export const USER_RAYCAST_ALERT_DOCUMENT_WIDTH = 520
+export const USER_RAYCAST_ALERT_DOCUMENT_HEIGHT = 420
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/gu, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!)
+}
+
+function style(theme: LauncherThemeProjection): string {
+  const tokens = theme.skinId === null
+    ? launcherOriginalThemeTokens(theme.mode)
+    : tockTeamSkin(theme.skinId)!.palettes[theme.mode].tokens
+  return `:root{color-scheme:${theme.mode};--dsw-alias-bg-overlay:${tokens['--dsw-alias-bg-overlay']};--dsw-alias-label-primary:${tokens['--dsw-alias-label-primary']};--dsw-alias-border-l1:${tokens['--dsw-alias-border-l1']};--dsw-alias-state-error-primary:${tokens['--dsw-alias-state-error-primary']}}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{display:grid;place-items:center;padding:16px;background:transparent;color:var(--dsw-alias-label-primary);font:14px/20px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.alert{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;width:min(100%,488px);max-height:calc(100% - 8px);padding:24px;border:1px solid var(--dsw-alias-border-l1);border-radius:16px;background:var(--dsw-alias-bg-overlay);box-shadow:0 8px 28px rgb(0 0 0 / .18)}.alert__heading{display:flex;align-items:center;gap:12px;min-width:0}.alert__art{width:48px;height:48px;object-fit:contain;flex:none}.alert__title{min-width:0;margin:0;font-size:18px;line-height:24px;font-weight:650;overflow-wrap:anywhere}.alert__message{min-height:0;max-height:min(50vh,240px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-label-primary)}.alert__actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.alert__dismiss{margin-right:auto}.alert button{min-height:36px;max-width:100%;padding:7px 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:600;white-space:normal;overflow-wrap:anywhere;cursor:pointer}.alert button[data-style="default"]{background:var(--dsw-alias-label-primary);color:var(--dsw-alias-bg-overlay)}.alert button[data-style="destructive"]{border-color:var(--dsw-alias-state-error-primary);color:var(--dsw-alias-state-error-primary)}.alert button:focus-visible,.alert input:focus-visible{outline:2px solid currentColor;outline-offset:2px}.alert button:disabled,.alert input:disabled{opacity:.55;cursor:default}.alert__remember{display:flex;align-items:center;gap:8px;flex:1 0 100%;font-size:12px}.alert__status{min-height:0;color:var(--dsw-alias-state-error-primary);font-size:12px}.alert__status:empty{display:none}`
+}
+
+export function userRaycastAlertDocument(value: UserRaycastAlertRequest, theme: LauncherThemeProjection, art?: string): string {
+  const request = snapshotUserRaycastAlertRequest(value), projection = parseLauncherThemeProjection(theme)
+  if (art !== undefined && !isUserRaycastRasterSource(art) && !isUserRaycastSVGSource(art)) throw new Error('Invalid alert artwork')
+  const css = style(projection), hash = createHash('sha256').update(css).digest('base64')
+  const policy = `default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'none'; img-src data:; style-src 'sha256-${hash}'`
+  const skin = projection.skinId === null ? '' : ` data-tockteam-skin="${escapeHtml(projection.skinId)}"`
+  const artNode = art === undefined ? '' : `<img id="alert-art" class="alert__art" alt="" src="${escapeHtml(art)}">`
+  const remember = request.rememberUserChoice
+    ? '<label id="alert-remember-label" class="alert__remember" for="alert-remember"><input id="alert-remember" type="checkbox">Do Not Show This Message Again</label>' : ''
+  const aria = (title: string, fallback: string): string => title ? '' : ` aria-label="${fallback}"`
+  return `<!doctype html><html lang="en"${skin}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${escapeHtml(policy)}"><title>${escapeHtml(request.title)}</title><style>${css}</style></head><body data-alert-primary-style="${request.primaryAction.style}"><main class="alert" role="dialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-message"><header class="alert__heading">${artNode}<h1 id="alert-title" class="alert__title">${escapeHtml(request.title)}</h1></header><div id="alert-message" class="alert__message">${escapeHtml(request.message)}</div><footer class="alert__actions"><button id="alert-dismiss" class="alert__dismiss" type="button" data-style="${request.dismissAction.style}"${aria(request.dismissAction.title, 'Cancel')}>${escapeHtml(request.dismissAction.title)}</button><button id="alert-primary" type="button" data-style="${request.primaryAction.style}"${aria(request.primaryAction.title, 'Confirm')}>${escapeHtml(request.primaryAction.title)}</button>${remember}<p id="alert-status" class="alert__status" role="status" aria-live="polite"></p></footer></main></body></html>`
+}
