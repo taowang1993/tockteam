@@ -91,7 +91,7 @@ before(async () => {
     const built = await build({ absWorkingDir: repository, entryPoints: [join(repository, 'src/trusted-raycast-compat-api.ts')], outfile: path, bundle: true, packages: 'external', format: 'esm', platform: 'node', target: 'node24', write: false, metafile: true, logLevel: 'silent' })
     assert.equal(built.outputFiles!.length, 1); assert.ok(built.outputFiles![0]!.contents.length <= 1048576)
     const graph = Object.keys(built.metafile!.inputs).map(p => relative(repository, resolve(repository, p)).split(sep).join('/')).sort()
-    assert.deepEqual(graph, inputNames, 'Only the current eighteen explicit first-party API inputs are bundled')
+    assert.deepEqual(graph, inputNames, 'Only the current nineteen explicit first-party API inputs are bundled')
     const externals = [...new Set(Object.values(built.metafile!.outputs).flatMap(out => out.imports.filter(i => i.external).map(i => i.path)))].sort()
     assert.deepEqual(externals, ['node:crypto', 'node:http', 'node:path', 'node:url', 'react'])
     assert.deepEqual(inputNames.map(inputSnapshot), inputs, 'Source changed during build')
