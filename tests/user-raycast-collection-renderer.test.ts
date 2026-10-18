@@ -191,7 +191,7 @@ test('matching sections disappear when empty, rank by matching items, and can pr
   const children = [section('First Section', [item('Windows Terminal')]), section('Second Section', [item('win')]), section('No Match', [item('Banana')])]
   const f = await setup(frame(children))
   try {
-    const headings = () => [...f.document.querySelectorAll('h3')].map(node => node.textContent)
+    const headings = () => [...f.document.querySelectorAll('[data-slot="collection-section"]')].map(node => node.textContent)
     assert.deepEqual(headings(), ['First Section', 'Second Section', 'No Match'])
     f.search('win'); assert.deepEqual(headings(), ['Second Section', 'First Section']); assert.deepEqual(f.names(), ['win', 'Windows Terminal'])
     f.emit(frame(children, { keepSectionOrder: true })); assert.deepEqual(headings(), ['First Section', 'Second Section'])

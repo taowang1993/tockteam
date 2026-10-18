@@ -6,6 +6,8 @@ import { test, type TestContext } from 'node:test'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from '../src/user-raycast-install-selection.ts'
 import { snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, USER_RAYCAST_PREFERENCE_IPC, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from '../src/user-raycast-preference-contract.ts'
+import { redactUserRaycastPreferences } from '../src/user-raycast-preference-contract.ts'
+import { userRaycastInvalidPreferences, userRaycastPreferenceDefinitions, userRaycastPreferenceValues } from '../src/user-raycast-preferences.ts'
 import type { UserRaycastOwner } from '../src/user-raycast-manager.ts'
 import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
 import { createLauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
@@ -221,6 +223,33 @@ test('guarded IPC reads and updates preferences through the selected Host contro
   assert.equal(f.selection.state().enabled, false)
   ownerCurrent = false
   await assert.rejects(invoke(USER_RAYCAST_PREFERENCE_IPC.get, f.request), /owner/i)
+})
+
+test('large valid settings snapshots retain all invalid and missing names within the core schema bound', () => {
+  const raw = Array.from({ length: 128 }, (_, index) => ({ name: String(index).padStart(3, '0') + '\\'.repeat(125),
+    type: 'appPicker', required: true, description: '' }))
+  const manifest = { preferences: raw, commands: [{ name: 'run' }] }
+  const baseline = userRaycastPreferenceDefinitions(manifest, 'run')
+  const room = Math.floor((65536 - Buffer.byteLength(JSON.stringify(baseline))) / raw.length)
+  for (const entry of raw) entry.description = 'x'.repeat(room)
+  const definitions = userRaycastPreferenceDefinitions(manifest, 'run')
+  assert.ok(Buffer.byteLength(JSON.stringify(definitions)) <= 65536)
+  assert.ok(Buffer.byteLength(JSON.stringify(definitions)) > 64 * 1024 - 256)
+  const names = definitions.map(entry => entry.name), overrides = Object.fromEntries(names.map(name => [name, true]))
+  const values = userRaycastPreferenceValues(definitions, overrides), invalidSaved = userRaycastInvalidPreferences(definitions, overrides)
+  assert.equal(invalidSaved.length, 128)
+  assert.deepEqual(values, {})
+  const view = redactUserRaycastPreferences('legacy', { extensionId: 'large-fixture', digest, command: 'run', revision: 'b'.repeat(64), definitions, values, missingRequired: names, invalidSaved })
+  assert.ok(Buffer.byteLength(JSON.stringify(view)) > 128 * 1024)
+  assert.equal(view.missingRequired.length, 128)
+  assert.equal(view.invalidSaved.length, 128)
+})
+
+test('redacted response rejects aggregate values above the 16 KiB value budget', () => {
+  const definitions = Array.from({ length: 5 }, (_, index) => ({ name: `field-${index}`, kind: 'textfield', required: false, options: [] }))
+  const values = Object.fromEntries(definitions.map(definition => [definition.name, 'x'.repeat(4096)]))
+  assert.throws(() => snapshotUserRaycastPreferenceView({ id: 'legacy', digest, command: 'run', revision: null, definitions, values,
+    passwords: [], missingRequired: [], invalidSaved: [] }))
 })
 
 test('preload snapshots preference requests before invoke and rejects identity or secret-bearing responses', async () => {

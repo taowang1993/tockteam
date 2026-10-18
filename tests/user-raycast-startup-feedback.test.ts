@@ -64,7 +64,8 @@ test('actual startup feedback wire frames never contain a negative render revisi
   let f: Awaited<ReturnType<typeof commandOwnerFixture>> | undefined
   try {
     f = await commandOwnerFixture(t, `const fs=require('node:fs'),write=process.stdout.write.bind(process.stdout);process.stdout.write=(chunk,...args)=>{const frame=JSON.parse(String(chunk));if(frame.type==='toast'||frame.type==='ready')fs.appendFileSync(${JSON.stringify(path)},JSON.stringify({type:frame.type,revision:frame.revision})+'\\n');return write(chunk,...args)};void ${toast};exports.default=()=>React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Ready'}))`)
-    await f.open().catch(() => {})
+    await f.open()
+    await f.waitRuntime(message => message.type === 'toast' && message.title === 'Startup 李')
     const frames = readFileSync(path, 'utf8').trim().split('\n').map(line => JSON.parse(line) as { type: string; revision: number })
     assert.ok(frames.length > 0); assert.ok(frames.every(frame => frame.revision >= 0), JSON.stringify(frames))
     assert.equal(frames[0]!.type, 'ready'); assert.equal(frames[1]!.type, 'toast')

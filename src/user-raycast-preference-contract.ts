@@ -68,13 +68,14 @@ export function snapshotUserRaycastPreferenceView(value: unknown): UserRaycastPr
     if (!definition || definition.kind === 'password' || !isUserRaycastPreferenceValue(entry)) return invalid()
     return [name, entry]
   })))
+  if (new TextEncoder().encode(JSON.stringify(values)).length > 16384) return invalid()
   const names = (input: unknown, passwordOnly = false): readonly string[] => {
     const values = array(input)
     if (values.some(name => typeof name !== 'string' || !byName.has(name) || passwordOnly && byName.get(name)!.kind !== 'password') || new Set(values).size !== values.length) return invalid()
     return Object.freeze(values) as readonly string[]
   }
   const result = Object.freeze({ ...target, revision: value.revision, definitions, values, passwords: names(value.passwords, true), missingRequired: names(value.missingRequired), invalidSaved: names(value.invalidSaved) })
-  if (new TextEncoder().encode(JSON.stringify(result)).length > 96 * 1024) return invalid()
+  if (new TextEncoder().encode(JSON.stringify(result)).length > 192 * 1024) return invalid()
   return result
 }
 
