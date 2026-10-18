@@ -24,6 +24,7 @@ import { isUserRaycastListAccessoryProjection, USER_RAYCAST_LIST_ACCESSORY_LIMIT
 import { isUserRaycastGridAccessoryProjection } from './user-raycast-grid-accessory.ts'
 import { isUserRaycastDetailMetadataProjection } from './user-raycast-detail-metadata.ts'
 import { isUserRaycastDropdownItemProjection } from './user-raycast-dropdown-item.ts'
+import { isUserRaycastEmptyViewProjection } from './user-raycast-empty-view.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
 import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
@@ -93,6 +94,10 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
     || Object.hasOwn(props, 'searchRequest') && (!Number.isSafeInteger(props.searchRequest) || (props.searchRequest as number) < 0)
     || Object.hasOwn(props, 'searchScrollToTop') && typeof props.searchScrollToTop !== 'boolean')) return false
   if ((node.type === 'raycast-list' || node.type === 'raycast-grid') && Object.hasOwn(props, 'selectedItemId') && (props.selectedItemId === null || !isUserRaycastSelectionId(props.selectedItemId))) return false
+  if ((node.type === 'raycast-list' || node.type === 'raycast-grid') && node.children.filter(child => child?.type === 'raycast-empty').length > 1) return false
+  if (node.type === 'raycast-empty' && (parent !== 'raycast-list' && parent !== 'raycast-grid' || !isUserRaycastEmptyViewProjection(props)
+    || hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props)) || node.children.length > 1
+    || node.children.some(child => !child || typeof child !== 'object' || child.type !== 'raycast-action-panel'))) return false
   if ((node.type === 'raycast-list-item' || node.type === 'raycast-grid-item') && Object.hasOwn(props, 'id')) {
     if (props.id === null || !isUserRaycastSelectionId(props.id) || state.items.size >= 256 || state.items.has(props.id)) return false
     state.items.add(props.id)

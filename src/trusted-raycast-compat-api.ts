@@ -17,6 +17,7 @@ import { snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys } from 
 import { snapshotUserRaycastClipboard, validateUserRaycastClipboardOptions, type UserRaycastClipboardRequest, type UserRaycastClipboardContent } from './user-raycast-clipboard.ts'
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
 import { projectUserRaycastItemIcon } from './user-raycast-item-icon.ts'
+import { projectUserRaycastEmptyView } from './user-raycast-empty-view.ts'
 import { projectUserRaycastListAccessories } from './user-raycast-list-accessories.ts'
 import { projectUserRaycastGridAccessory } from './user-raycast-grid-accessory.ts'
 import { projectUserRaycastDetailLabel, projectUserRaycastDetailTag } from './user-raycast-detail-metadata.ts'
@@ -156,6 +157,11 @@ const searchDropdown = Object.assign((props: Record<string, unknown>) => process
   : element('raycast-dropdown', { value: String(props.value ?? ''), fieldEventId: `dropdown-${++handleSequence}`, ...(typeof props.onChange === 'function' ? { onChange: props.onChange as (value: string) => void } : {}) }, React.Children.toArray(props.children as React.ReactNode)), {
   Item: (props: Record<string, unknown>) => process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined ? React.createElement(SearchDropdownOption, props) : component('raycast-dropdown-item')(props), Section: section,
 })
+const emptyView = (props: Record<string, unknown>) => {
+  if (process.env.TOCKTEAM_USER_RAYCAST_ID === undefined) return component('raycast-empty')(props)
+  if (React.Children.count(props.children as React.ReactNode) > 0) throw Error('Invalid empty view children')
+  return element('raycast-empty', projectUserRaycastEmptyView({ ...props, icon: props.icon === undefined ? Icon.MagnifyingGlass : props.icon }), [props.actions as React.ReactNode])
+}
 export const List = Object.assign(list, {
   Item: Object.assign((props: Record<string, unknown>) => {
     const user = process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined
@@ -168,7 +174,7 @@ export const List = Object.assign(list, {
     }, [props.detail as React.ReactNode, ...accessories, props.actions as React.ReactNode])
   }, { Detail }),
   Section: section,
-  EmptyView: component('raycast-empty'),
+  EmptyView: emptyView,
   Dropdown: searchDropdown,
 })
 export const ListItem = List.Item, ListSection = List.Section
@@ -190,7 +196,7 @@ export const Grid = Object.assign(searchableCollection('raycast-grid'), {
     return element('raycast-grid-item', { title: props.title, ...(user ? { ...userCollectionIdentity(props.id), subtitle: String(props.subtitle ?? ''), keywords: userCollectionKeywords(props.keywords), ...projectUserRaycastGridColor(props.content), ...projectUserRaycastGridImage(props.content) } : { contentDark: source.dark, contentLight: source.light }) }, [...(accessory ? [element('raycast-grid-accessory', { ...accessory })] : []), props.actions as React.ReactNode])
   },
   Section: section,
-  EmptyView: component('raycast-empty'),
+  EmptyView: emptyView,
   Dropdown: searchDropdown,
 })
 export const Image = Object.freeze({ Mask: Object.freeze({ Circle: 'circle', RoundedRectangle: 'roundedRectangle' } as const) })

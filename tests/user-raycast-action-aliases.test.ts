@@ -29,7 +29,7 @@ const inputNames = [
   'src/trusted-raycast-compat-api.ts', 'src/trusted-raycast-effect-callback.ts',
   'src/user-raycast-alert-contract.ts',
   'src/user-raycast-clipboard.ts', 'src/user-raycast-common-shortcuts.ts', 'src/user-raycast-contract.ts',
-  'src/user-raycast-environment.ts', 'src/user-raycast-files.ts', 'src/user-raycast-grid-accessory.ts', 'src/user-raycast-grid-content.ts', 'src/user-raycast-detail-metadata.ts',
+  'src/user-raycast-environment.ts', 'src/user-raycast-files.ts', 'src/user-raycast-grid-accessory.ts', 'src/user-raycast-grid-content.ts', 'src/user-raycast-detail-metadata.ts', 'src/user-raycast-empty-view.ts',
   'src/user-raycast-hud-contract.ts',
   'src/user-raycast-image-constants.ts',
   'src/user-raycast-item-icon.ts',
