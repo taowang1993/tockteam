@@ -51,6 +51,30 @@ test('a separately approved extension survives cold selection without replacing 
   assert.equal(existsSync(f.marker), false)
 })
 
+test('cold selection preserves each installation’s enabled decision, private state, support and command subtitle', async t => {
+  const f = fixture(t), catalog = f.catalog()
+  f.legacy.updateCommandMetadata(f.first.extensionId, 'run', f.first.digest, { subtitle: 'Legacy Caption 李' })
+  const second = await catalog.prepare(f.secondSource, 'run'), applied = await catalog.approve(second.digest)
+  applied.install.enable()
+  const state = applied.install.statePath(second.extensionId), support = applied.install.prepareSupportDirectory(second.extensionId, second.digest).path
+  writeFileSync(state, '{"private":"Independent Second State"}'); writeFileSync(join(support, 'user-data'), 'Independent Second Support')
+  applied.install.updateCommandMetadata(second.extensionId, 'run', second.digest, { subtitle: 'Second Caption 文' })
+  const legacyBefore = f.pins(f.legacyRoot), secondBefore = f.pins(join(f.catalogRoot, applied.id)), cold = f.catalog()
+  assert.equal(cold.selected().id, applied.id)
+  for (const [id, digest, caption] of [['legacy', f.first.digest, 'Legacy Caption 李'], [applied.id, second.digest, 'Second Caption 文']] as const) {
+    const install = cold.installation(id)
+    assert.equal(install.status().enabled, true); assert.equal(install.status().digest, digest)
+    assert.equal(install.launchInfo()!.subtitle, caption)
+    assert.equal(cold.entries().find(entry => entry.id === id)!.inventory!.commands[0]!.launch!.subtitle, caption)
+    await cold.select(id, digest)
+    assert.equal(f.catalog().selected().id, id)
+  }
+  assert.equal(readFileSync(f.state, 'utf8'), '{"private":"Preserve Legacy Bytes"}')
+  assert.equal(readFileSync(state, 'utf8'), '{"private":"Independent Second State"}')
+  assert.deepEqual(f.pins(f.legacyRoot), legacyBefore); assert.deepEqual(f.pins(join(f.catalogRoot, applied.id)), secondBefore)
+  assert.equal(existsSync(f.marker), false)
+})
+
 test('updating, recovering and removing one catalog member never touches another install or the legacy capsule', async t => {
   const f = fixture(t), catalog = f.catalog(), legacyBefore = f.pins(f.legacyRoot)
   const second = await catalog.prepare(f.secondSource, 'run'), applied = await catalog.approve(second.digest)
