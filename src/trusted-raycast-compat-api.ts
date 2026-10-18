@@ -16,6 +16,8 @@ import { snapshotUserRaycastCommandLaunch, snapshotUserRaycastLaunchContext, typ
 import { snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys } from './user-raycast-files.ts'
 import { snapshotUserRaycastClipboard, validateUserRaycastClipboardOptions, type UserRaycastClipboardRequest, type UserRaycastClipboardContent } from './user-raycast-clipboard.ts'
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
+import { UserRaycastIcon as Icon, UserRaycastColor as Color } from './user-raycast-image-constants.ts'
+export { Icon, Color }
 import { authorizeUserRaycastPkce } from './user-raycast-oauth.ts'
 import type { UserRaycastLocalStorageValue } from './user-raycast-storage.ts'
 import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldKind, type UserRaycastFieldValue, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
@@ -566,8 +568,6 @@ export const environment = Object.freeze({
   get commandName(): string { return environment.entryPointName },
   get commandMode(): CommandEnvironment['entryPointMode'] { return environment.entryPointMode },
 })
-export const Icon = new Proxy({}, { get: (_target, key) => String(key) }) as Record<string, string>
-export const Color = new Proxy({}, { get: (_target, key) => String(key) }) as Record<string, string>
 export const Keyboard = { Shortcut: { Common: process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? { Copy: { modifiers: ['cmd'], key: 'c' }, MoveUp: { modifiers: ['cmd', 'shift'], key: 'arrowup' }, MoveDown: { modifiers: ['cmd', 'shift'], key: 'arrowdown' }, New: { modifiers: ['cmd'], key: 'n' }, Pin: { modifiers: ['cmd', 'shift'], key: 'p' }, RemoveAll: { modifiers: ['cmd', 'shift'], key: 'backspace' } } : userRaycastCommonShortcuts } }
 export const { Toast, showToast } = createUserRaycastToastApi(() => ({ owner: compatibilityOwner, legacy: compatibility.toast, lifecycle: toastLifecycle }))
 export type Toast = InstanceType<typeof Toast>

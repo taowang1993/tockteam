@@ -384,7 +384,7 @@ export function createTrustedRaycastView(document: Document, bridge: LauncherPre
     }
     if (items.length === 0) {
       const empty = document.createElement('li'); empty.className = 'launcher-command-empty'; empty.tabIndex = -1
-      const emptyIcon = icon(emptyProjection?.props.icon === 'Hourglass' ? Hourglass : SearchX)
+      const emptyIcon = icon(emptyProjection?.props.icon === 'Hourglass' || emptyProjection?.props.icon === 'hourglass-16' ? Hourglass : SearchX)
       const emptyText = document.createElement('p'); emptyText.className = 'm-0 text-sm font-medium'; emptyText.textContent = emptyTitle || (zh ? '无结果' : 'No Results'); empty.append(emptyIcon, emptyText)
       if (typeof emptyProjection?.props.description === 'string') { const description = document.createElement('p'); description.className = 'm-0 max-w-md text-center text-xs text-[var(--dsw-alias-label-secondary,CanvasText)]'; description.textContent = emptyProjection.props.description; empty.append(description) }
       results.append(empty)

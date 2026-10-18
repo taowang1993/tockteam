@@ -393,7 +393,7 @@ test('empty results stay centered and retain root language-set actions', () => {
   assert.equal(menu.open, true)
 })
 
-test('EmptyView renders explicit Hourglass and neutral implicit search icons', () => {
+for (const namedIcon of ['Hourglass', 'hourglass-16']) test(`EmptyView renders ${namedIcon} and neutral implicit search icons`, () => {
   const nodes: Element[] = []
   const document = {
     createElement() { const node = new Element(); nodes.push(node); return node },
@@ -402,7 +402,7 @@ test('EmptyView renders explicit Hourglass and neutral implicit search icons', (
   const view = createTrustedRaycastView(document, { trustedRaycastEvent: async () => {} } as unknown as LauncherPreloadBridge, () => {})
   const chromePaths = nodes.filter(node => node.getAttribute('tag') === 'path').length
   const chromeCircles = nodes.filter(node => node.getAttribute('tag') === 'circle').length
-  view.update({ ...projection(0), root: { type: 'raycast-list', props: { searchEventId: 'search' }, children: [{ type: 'raycast-empty', props: { title: 'Translating…', icon: 'Hourglass' }, children: [] }] } })
+  view.update({ ...projection(0), root: { type: 'raycast-list', props: { searchEventId: 'search' }, children: [{ type: 'raycast-empty', props: { title: 'Translating…', icon: namedIcon }, children: [] }] } })
   assert.equal(nodes.filter(node => node.getAttribute('tag') === 'path').length - chromePaths, 4)
   assert.equal(nodes.filter(node => node.getAttribute('tag') === 'circle').length, chromeCircles)
   view.update({ ...projection(1), root: { type: 'raycast-list', props: { searchEventId: 'search-1' }, children: [{ type: 'raycast-empty', props: { title: 'No Results' }, children: [] }] } })

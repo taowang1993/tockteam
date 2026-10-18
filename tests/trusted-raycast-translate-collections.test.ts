@@ -49,7 +49,7 @@ test('reviewed Translate manager admits all 128 sets and supports paging, search
     await buildTrustedRaycast(work, join(resolve('.'), 'plugins/trusted-raycast/vendor/google-translate.tar'))
     await manager.start(owner, { extensionId: 'google-translate', sessionId: 'collections', generation: '1', command: 'translate', preferences: { ...TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, autoInput: false } })
     pid = Reflect.get(manager, 'session')?.child.pid
-    await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass'))
+    await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass' || node.props.icon === 'hourglass-16'))
     field('manage')
     await wait(() => latest().root?.props.navigationDepth === 1)
     assert.equal(latest().root!.props.languageCollection, true)
@@ -111,7 +111,7 @@ test('near-limit legacy collections stay readable and selectable through normal 
     await buildTrustedRaycast(work, join(resolve('.'), 'plugins/trusted-raycast/vendor/google-translate.tar'))
     await manager.start(owner, { extensionId: 'google-translate', sessionId: 'large', generation: '1', command: 'translate', preferences: { ...TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, autoInput: false } })
     pid = Reflect.get(manager, 'session')?.child.pid
-    await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass'))
+    await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass' || node.props.icon === 'hourglass-16'))
     const original = latest()
     const select = nodes(original.root!, 'raycast-dropdown')[0]!
     const saved = select.children.filter((child): child is TrustedRaycastViewNode => typeof child !== 'string')
@@ -140,7 +140,7 @@ test('near-limit legacy collections stay readable and selectable through normal 
     navigate(); await wait(() => latest().root!.props.navigationDepth === 1)
     assert.equal(latest().root!.props.collectionPage, 6)
     navigate(); await wait(() => latest().root!.props.navigationDepth === 0)
-    await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass'))
+    await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass' || node.props.icon === 'hourglass-16'))
     field(String(saved[1]!.props.value))
     await wait(() => JSON.stringify(JSON.parse(readFileSync(stateFile, 'utf8')).selectedLanguageSet) === JSON.stringify({ langFrom: 'auto', langTo: ['en', 'en'] }))
     assert.deepEqual(JSON.parse(readFileSync(stateFile, 'utf8')).languages, languages)
@@ -182,7 +182,7 @@ registerHooks({resolve(specifier,context,next){return specifier==='undici'?{url:
     await buildTrustedRaycast(work, join(resolve('.'), 'plugins/trusted-raycast/vendor/google-translate.tar'))
     await manager.start(owner, { extensionId: 'google-translate', sessionId: 'results', generation: '1', command: 'translate', preferences: { ...TRUSTED_RAYCAST_PREFERENCE_DEFAULTS, autoInput: false } })
     pid = Reflect.get(manager, 'session')?.child.pid
-    await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass'))
+    await wait(() => !nodes(latest().root!, 'raycast-empty').some(node => node.props.icon === 'Hourglass' || node.props.icon === 'hourglass-16'))
     manager.send(owner, { extensionId: 'google-translate', sessionId: 'results', generation: '1', revision: latest().revision, kind: 'searchChanged', eventId: String(latest().root!.props.searchEventId), value: 'hello' })
     await wait(() => nodes(latest().root!, 'raycast-empty').some(node => node.props.title === 'Translation Results Exceed the Display Limit'))
     assert.equal(readFileSync(stateFile, 'utf8'), contents)

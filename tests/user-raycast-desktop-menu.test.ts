@@ -23,6 +23,25 @@ function fixture(open?: (opening: UserRaycastMenuOpen) => Promise<void>, commitB
   return { menu, owner, snapshots, events, errors, trackingEvents, tracking: () => { assert.ok(tracking, 'Native tracking must be wired'); return tracking }, click: (...args: Parameters<UserRaycastMacMenuClick>) => { assert.ok(click); click(...args) }, created: () => created, stopped: () => stopped, refuseClose: (value: boolean) => { refuseClose = value }, clickDuringClose: () => { clickDuringClose = true }, refuseUpdate: () => { refuseUpdate = true }, rejectSend: () => { rejectSend = true } }
 }
 
+test('pinned SDK icon values reach native menus while saved legacy names retain their symbols', () => {
+  const canonical = fixture()
+  try {
+    canonical.menu.restore({ title: 'Saved SDK Icon', tooltip: '', icon: 'circle-16' })
+    assert.equal(canonical.snapshots.at(-1)!.symbol, 'circle')
+    canonical.menu.accept(canonical.owner, frame(tree([
+      item('Document Alias', { icon: 'blank-document-16' }),
+      item('Clipboard Alias', { icon: 'copy-clipboard-16' }),
+      item('Legacy Clipboard', { icon: 'Clipboard' }),
+      item('Legacy X Mark', { icon: 'XMark' }),
+      item('SDK X Mark', { icon: 'xmark-16' }),
+    ], { icon: 'cog-16' })))
+    const snapshot = canonical.snapshots.at(-1)!
+    assert.equal(snapshot.symbol, 'gearshape')
+    assert.deepEqual(snapshot.rows.map((row: { symbol: string }) => row.symbol), ['doc', 'doc.on.clipboard', 'clipboard', 'xmark', 'xmark'])
+    assert.deepEqual(canonical.errors, [])
+  } finally { canonical.menu.close() }
+})
+
 test('a saved button is restored without running code and its first native opening coalesces a fresh launch', async () => {
   const gate = Promise.withResolvers<void>(); let starts = 0
   const f = fixture(() => { starts++; return gate.promise })

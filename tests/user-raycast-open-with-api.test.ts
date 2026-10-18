@@ -19,12 +19,12 @@ afterEach(() => api.configureCompatibility({ native: prohibited, selection: proh
 
 test('modern and legacy Open With expose the documented defaults without projecting private paths', () => {
   const make = component(), action = make({ path: '/private/Fixture Note.txt', onOpen: () => {} })
-  assert.equal(action.type, 'raycast-action'); assert.equal(action.props.title, 'Open With'); assert.equal(action.props.icon, 'Upload')
+  assert.equal(action.type, 'raycast-action'); assert.equal(action.props.title, 'Open With'); assert.equal(action.props.icon, 'upload-16')
   assert.equal(action.props.shortcut, 'null'); assert.equal(typeof action.props.onAction, 'function')
   assert.equal(JSON.stringify(action.props).includes('/private/'), false)
   const shortcut = { modifiers: ['cmd', 'shift'], key: 'o' }
   const custom = make({ path: '/private/Fixture Note.txt', title: 'Choose an Editor', icon: api.Icon.Folder, shortcut })
-  assert.equal(custom.props.title, 'Choose an Editor'); assert.equal(custom.props.icon, 'Folder'); assert.deepEqual(JSON.parse(custom.props.shortcut), shortcut)
+  assert.equal(custom.props.title, 'Choose an Editor'); assert.equal(custom.props.icon, 'folder-16'); assert.deepEqual(JSON.parse(custom.props.shortcut), shortcut)
 })
 
 test('invalid Open With paths fail before looking up apps or invoking success callbacks', async () => {

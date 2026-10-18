@@ -3,6 +3,7 @@ import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT, t
 import { userRaycastShortcut } from './user-raycast-shortcut.ts'
 import { UserRaycastCommandLaunchError } from './user-raycast-launch.ts'
 import { userRaycastMenuActionKeys } from './user-raycast-menu-action-keys.ts'
+import { UserRaycastIcon } from './user-raycast-image-constants.ts'
 import type { UserRaycastEvent } from './user-raycast-contract.ts'
 import type { UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
 
@@ -23,10 +24,21 @@ const symbols: Readonly<Record<string, string>> = Object.freeze({ Circle: 'circl
   ArrowUp: 'arrow.up', ArrowDown: 'arrow.down', ArrowLeft: 'arrow.left', ArrowRight: 'arrow.right', CopyClipboard: 'doc.on.clipboard', Clipboard: 'clipboard',
   Eye: 'eye', EyeDropper: 'eyedropper', Gear: 'gearshape', Clock: 'clock', Bolt: 'bolt', Warning: 'exclamationmark.triangle', Document: 'doc', Folder: 'folder',
   Link: 'link', Trash: 'trash', Heart: 'heart', Sun: 'sun.max', Moon: 'moon', House: 'house', MagnifyingGlass: 'magnifyingglass', ArrowClockwise: 'arrow.clockwise' })
+// Saved key names remain valid. SDK aliases share their declared literal value.
+// The old Clipboard key keeps its symbol; its SDK value uses the copy symbol.
+const sdkSymbols: Readonly<Record<string, string>> = Object.freeze({
+  ...Object.fromEntries(Object.entries(symbols).flatMap(([key, image]) => {
+    const value = Object.getOwnPropertyDescriptor(UserRaycastIcon, key)?.value as string | undefined
+    return value ? [[value, image]] : []
+  })),
+  [UserRaycastIcon.CopyClipboard]: 'doc.on.clipboard', [UserRaycastIcon.Xmark]: 'xmark',
+})
 const symbol = (value: unknown): string => {
   if (value == null || value === '') return ''
-  if (typeof value !== 'string' || !Object.hasOwn(symbols, value)) throw new Error('This menu icon is unsupported; use a supported named symbol.')
-  return symbols[value]!
+  if (typeof value !== 'string') throw new Error('This menu icon is unsupported; use a supported named symbol.')
+  if (Object.hasOwn(symbols, value)) return symbols[value]!
+  if (Object.hasOwn(sdkSymbols, value)) return sdkSymbols[value]!
+  throw new Error('This menu icon is unsupported; use a supported named symbol.')
 }
 function project(root: Node, image: string): UserRaycastMacMenuSnapshot | undefined {
   const menu = root.children[0]
