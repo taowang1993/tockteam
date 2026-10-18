@@ -21,26 +21,29 @@ const waitFor = async (check: () => boolean, label: string): Promise<void> => {
 }
 after(() => stop())
 
-async function fixture(t: TestContext, source: string, options: { mockFetch?: boolean } = {}) {
+async function fixture(t: TestContext, source: string, options: { mockFetch?: boolean; largeSvg?: string } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-markdown-images-child-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed')), owner = { webContentsId: 83 }
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
+  let manager: UserRaycastManager | undefined
+  t.after(async () => {
+    try { await manager?.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped Markdown-image child groups: ${[...groups].join(', ')}`) }
+    finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Markdown-image child root: ${root}`) }
+  })
   await buildUserRaycast(runtime); mkdirSync(join(folder, 'assets'), { recursive: true })
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'markdown-image-child', title: 'Markdown Image Child', commands: [{ name: 'show', mode: 'view' }] }))
   writeFileSync(join(folder, 'assets', 'pixel.png'), Buffer.from(pixelDataURI.slice(pixelDataURI.indexOf(',') + 1), 'base64'))
+  if (options.largeSvg !== undefined) writeFileSync(join(folder, 'assets', 'large.svg'), options.largeSvg)
   let nodePath = process.execPath
   if (options.mockFetch) {
     const receipt = join(root, 'fetch.jsonl'), preload = join(root, 'fetch-preload.mjs'), launcher = join(root, 'node-with-fetch-mock')
     writeFileSync(preload, `import { appendFileSync } from 'node:fs';\nconst receipt=${JSON.stringify(receipt)};\nconst image=Buffer.from(${JSON.stringify(pixelDataURI.slice(pixelDataURI.indexOf(',') + 1))},'base64');\nglobalThis.fetch=(input,init={})=>{const url=String(input);appendFileSync(receipt,JSON.stringify({kind:'fetch',url,redirect:init.redirect,credentials:init.credentials,referrerPolicy:init.referrerPolicy,cache:init.cache})+'\\n');if(url.endsWith('/hold'))return new Promise((resolve,reject)=>init.signal?.addEventListener('abort',()=>{appendFileSync(receipt,JSON.stringify({kind:'abort',url})+'\\n');reject(init.signal.reason)},{once:true}));return Promise.resolve(new Response(image,{status:200,headers:{'content-type':'image/png','content-length':String(image.byteLength)}}))};\n`)
-    writeFileSync(launcher, `#!/bin/sh\nexec ${JSON.stringify(process.execPath)} --import ${JSON.stringify(preload)} "$@"\n`)
+    const quote = (word: string): string => `'${word.replace(/'/g, "'\\''")}'`
+    writeFileSync(launcher, `#!/bin/sh\nexec ${quote(process.execPath)} --import ${quote(preload)} "$@"\n`)
     chmodSync(launcher, 0o755); nodePath = launcher
   }
-  const manager = new UserRaycastManager({ install, runtime, nodePath, artifact,
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message) })
-  t.after(async () => {
-    try { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped Markdown-image child groups: ${[...groups].join(', ')}`) }
-    finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed Markdown-image child root: ${root}`) }
-  })
+  manager = new UserRaycastManager({ install, runtime, nodePath, artifact,
+    onMessage: (_owner, message) => { const pid = manager?.childPid; if (pid) groups.add(pid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message) })
   const commandSource = `global.fetch=()=>{throw Error('Network prohibited')};const React=require('react');const{Detail,List,Action,ActionPanel}=require('@raycast/api');\n${source}`
   new Script(commandSource, { filename: 'markdown-image.js' }); writeFileSync(join(folder, 'show.js'), commandSource)
   const chosen = install.prepare(folder, 'show'); install.approve(chosen.digest); install.enable()
@@ -110,4 +113,32 @@ test('a source update aborts an obsolete remote image and admits only the offlin
 
 test('the public Detail caller cannot forge a private Markdown-image projection row', { timeout: 15000 }, async t => {
   await assert.rejects(fixture(t, `exports.default=()=>React.createElement(Detail,{markdown:'![Alt](assets/pixel.png)'},React.createElement('raycast-detail-markdown-image',{index:0,status:'ready',source:${JSON.stringify(pixelDataURI)}}))`))
+})
+
+test('optional Markdown image payloads preserve the document and actions within shared projection budgets', { timeout: 20000 }, async t => {
+  const prefix = '<svg xmlns="http://www.w3.org/2000/svg">', suffix = '</svg>'
+  const largeSvg = `${prefix}<text>${'x'.repeat(45 * 1024)}</text>${suffix}`
+  assert.ok(Buffer.byteLength(largeSvg) > 40 * 1024 && Buffer.byteLength(largeSvg) < 64 * 1024)
+  const markdown = `${Array.from({ length: 6 }, (_, index) => `![Image ${index}](assets/large.svg)`).join('\n\n')}\n\nOrdinary text stays readable.`
+  const f = await fixture(t, `exports.default=()=>React.createElement(Detail,{markdown:${JSON.stringify(markdown)},actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Keep Action',onAction:()=>{}}))})`, { largeSvg })
+  const ready = f.latest(), rows = f.images(ready)
+  assert.equal(ready.type, 'ready')
+  assert.equal(rows.length, 6)
+  const admitted = rows.filter(row => row.props.status === 'ready'), unavailable = rows.filter(row => row.props.status === 'unavailable')
+  assert.ok(admitted.length >= 1 && admitted.length < rows.length, 'The optional image queue admits some large images and marks the rest unavailable')
+  assert.ok(unavailable.length >= 1)
+  assert.ok(admitted.every(row => typeof row.props.source === 'string' && row.props.source.startsWith('data:image/svg+xml;base64,')))
+  const tree = ready.root as Node
+  const serializedStringBytes = (value: unknown): number => typeof value === 'string' ? Buffer.byteLength(value)
+    : Array.isArray(value) ? value.reduce((sum, entry) => sum + serializedStringBytes(entry), 0)
+      : value && typeof value === 'object' ? Object.values(value).reduce((sum, entry) => sum + serializedStringBytes(entry), 0) : 0
+  assert.ok(serializedStringBytes(tree) <= 256 * 1024, 'All projected strings fit the shared 256 KiB allowance')
+  assert.ok(Buffer.byteLength(JSON.stringify(ready)) <= 1024 * 1024, 'The complete ready frame fits the 1 MiB allowance')
+  assert.equal(nodes(tree).find(node => node.type === 'raycast-detail')?.props.markdown, markdown, 'The complete Markdown remains available')
+  const action = nodes(tree).find(node => node.type === 'raycast-action' && node.props.title === 'Keep Action')
+  assert.ok(action, 'The real Action remains in the ready frame')
+  assert.equal(f.messages.some(message => message.type === 'error'), false)
+  await f.manager.send({ webContentsId: 83 }, { kind: 'action', revision: ready.revision, eventId: String(action!.props.actionEventId), sessionId: ready.sessionId })
+  await waitFor(() => f.messages.some(message => message.type === 'outcome' && message.eventId === action!.props.actionEventId && message.revision === ready.revision), 'The retained action did not receive its acknowledgement')
+  assert.equal(f.messages.find(message => message.type === 'outcome' && message.eventId === action!.props.actionEventId && message.revision === ready.revision)?.succeeded, true)
 })
