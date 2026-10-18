@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { build, stop } from 'esbuild'
 import {
   isUserRaycastDetailMetadataProjection,
   projectUserRaycastDetailLabel,
@@ -48,6 +50,7 @@ test('Detail label wrappers accept only exact plain data records and enum text c
     { title: 'Missing wrapper value', text: { color: 'raycast-red' } },
     { title: 'Extra wrapper field', text: { value: 'x', extra: true } },
     { title: 'Invalid enum', text: { value: 'x', color: '#123456' } },
+    { title: 'Legacy tint alias is not an enum', text: { value: 'x', color: 'PrimaryText' } },
     { title: 'Text is not a string', text: { value: 7 } },
     { title: 'Getter wrapper', text: getter },
     { title: 'Hidden wrapper field', text: Object.defineProperty({ value: 'x' }, 'color', { value: 'raycast-red' }) },
@@ -56,6 +59,18 @@ test('Detail label wrappers accept only exact plain data records and enum text c
   ]
   for (const value of invalid) assert.throws(() => projectUserRaycastDetailLabel(value as Record<string, unknown>), /invalid/iu)
   assert.equal(reads, 0, 'A wrapper getter is rejected without invocation')
+})
+
+test('the metadata browser helper excludes icon metadata and Host image/resource code', async () => {
+  try {
+    const result = await build({ absWorkingDir: fileURLToPath(new URL('../', import.meta.url)), entryPoints: ['src/user-raycast-detail-metadata-renderer.ts'],
+      bundle: true, format: 'esm', platform: 'browser', target: 'es2022', minify: true, metafile: true, write: false, logLevel: 'silent' })
+    const inputs = Object.keys(result.metafile!.inputs)
+    for (const path of ['src/user-raycast-image-constants.ts', 'src/user-raycast-image-assets.ts', 'src/user-raycast-image-tint.ts', 'src/user-raycast-builtin-image-data.ts']) {
+      assert.equal(inputs.includes(path), false, `The browser metadata helper must not bundle ${path}`)
+    }
+    assert.deepEqual(Object.values(result.metafile!.outputs).flatMap(output => output.imports.filter(entry => entry.external)), [])
+  } finally { stop() }
 })
 
 test('Detail tags snapshot optional text, icon, ColorLike, and no callback data', () => {

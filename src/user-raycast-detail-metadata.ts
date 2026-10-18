@@ -1,9 +1,7 @@
-import { UserRaycastColor } from './user-raycast-image-constants.ts'
-import { isUserRaycastGridImageProjection, isUserRaycastImageTintProjection, projectUserRaycastImageTint } from './user-raycast-grid-content.ts'
+import { isUserRaycastNamedColor, isUserRaycastGridImageProjection, isUserRaycastImageTintProjection, projectUserRaycastImageTint } from './user-raycast-grid-content.ts'
 import { hasUserRaycastItemIcon, projectUserRaycastItemIcon, userRaycastItemIconContent, USER_RAYCAST_ITEM_ICON_FIELDS } from './user-raycast-item-icon.ts'
 
 type Projection = Readonly<Record<string, string | boolean>>
-const named = new Set<string>(Object.values(UserRaycastColor))
 const invalid = (): never => { throw Error('Invalid Detail metadata value') }
 const text = (value: unknown): value is string => typeof value === 'string' && new TextEncoder().encode(value).byteLength <= 16_384
 const colors: Readonly<Record<string, string>> = Object.freeze({ contentTintLight: 'colorLight', contentTintDark: 'colorDark', contentTintAdjustContrast: 'colorAdjustContrast' })
@@ -27,7 +25,7 @@ function labelText(value: unknown): { value: string; color?: unknown } {
     if (typeof key !== 'string' || !['value', 'color'].includes(key) || !descriptor?.enumerable || !Object.hasOwn(descriptor, 'value')) return invalid()
     fields[key] = descriptor.value
   }
-  if (!text(fields.value) || fields.color != null && (typeof fields.color !== 'string' || !named.has(fields.color))) return invalid()
+  if (!text(fields.value) || fields.color != null && !isUserRaycastNamedColor(fields.color)) return invalid()
   return { value: fields.value, color: fields.color }
 }
 
@@ -62,7 +60,7 @@ export function isUserRaycastDetailMetadataProjection(kind: 'label' | 'tag', val
     if (icon && !isUserRaycastGridImageProjection(userRaycastItemIconContent(props))) return false
     if (!isUserRaycastImageTintProjection(userRaycastDetailMetadataTint(props))) return false
     if (kind === 'label' && USER_RAYCAST_DETAIL_METADATA_COLOR_FIELDS.some(key => Object.hasOwn(props, key))
-      && (typeof props.colorLight !== 'string' || !named.has(props.colorLight) || props.colorDark !== props.colorLight || props.colorAdjustContrast !== true)) return false
+      && (!isUserRaycastNamedColor(props.colorLight) || props.colorDark !== props.colorLight || props.colorAdjustContrast !== true)) return false
     return true
   } catch { return false }
 }

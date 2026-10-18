@@ -8,6 +8,8 @@ const builtins: Readonly<Record<string, string>> = Object.freeze({
   PrimaryText: 'currentColor', SecondaryText: 'var(--dsw-alias-label-secondary)',
   'raycast-primary-text': 'currentColor', 'raycast-secondary-text': 'var(--dsw-alias-label-secondary)',
 })
+/** Canonical SDK Color enum values, excluding legacy aliases and raw CSS colors. */
+export const isUserRaycastNamedColor = (value: unknown): value is string => typeof value === 'string' && value.startsWith('raycast-') && Object.hasOwn(builtins, value)
 // Only color tokens, never CSS declarations, resources, variable expressions or executable markup.
 // The pure color parser or browser native parser performs final semantic validation.
 const trimColor = (value: string): string => value.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/gu, '')
