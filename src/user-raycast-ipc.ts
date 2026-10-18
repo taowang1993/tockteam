@@ -5,6 +5,7 @@ import type { UserRaycastOwner } from './user-raycast-manager.ts'
 import type { LauncherIpcGuard, LauncherIpcMain, LauncherIpcHandler } from './launcher-window-ipc.ts'
 import { registerLauncherOwnedIpcHandlers } from './launcher-window-ipc.ts'
 import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
+import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
   guard: LauncherIpcGuard
@@ -23,6 +24,8 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
   preferencesPick?: (owner: UserRaycastOwner, request: UserRaycastPreferencePick) => Promise<UserRaycastPreferencePicked>
   preferencesTarget?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => boolean
+  preferencesPresented?: (owner: UserRaycastOwner, request: UserRaycastPreferencePresented) => void
+  preferencesDismiss?: (owner: UserRaycastOwner, request: UserRaycastPreferenceDismiss) => void | Promise<void>
 }>): () => void {
   const noArgs = (name: string, extra: unknown[]): void => { if (extra.length) throw new Error(`${name} accepts no arguments`) }
   const readState = (): UserRaycastStatus => {
@@ -38,6 +41,22 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     try { return args.preferencesTarget?.(owner, request) === true } catch { return false }
   }
   return registerLauncherOwnedIpcHandlers(args.ipcMain, [
+    ...(['applied', 'dismiss'] as const).map((kind): [string, LauncherIpcHandler] => [USER_RAYCAST_PREFERENCE_IPC[kind], async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher')
+      if (extra.length) throw Error('Invalid extension preference presentation')
+      const request = kind === 'applied' ? snapshotUserRaycastPreferencePresented(raw) : snapshotUserRaycastPreferenceDismiss(raw)
+      try {
+        if (kind === 'applied') {
+          if (!args.preferencesPresented) throw Error('Unavailable')
+          args.preferencesPresented(owner, request as UserRaycastPreferencePresented)
+        } else {
+          if (!args.preferencesDismiss) throw Error('Unavailable')
+          await args.preferencesDismiss(owner, request)
+        }
+      } catch { throw Error('Extension preference presentation could not be confirmed') }
+      if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId) throw Error('Extension preference owner changed')
+      return Object.freeze({ ok: true as const })
+    }]),
     ...(['get', 'update'] as const).map((kind): [string, LauncherIpcHandler] => [USER_RAYCAST_PREFERENCE_IPC[kind], async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher')
       if (extra.length) throw Error('Invalid extension preference request')

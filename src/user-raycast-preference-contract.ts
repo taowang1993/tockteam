@@ -2,13 +2,16 @@ import { isUserRaycastApplicationLookup, snapshotUserRaycastSelection } from './
 import { isUserRaycastPreferenceValue, userRaycastPreferenceDefinitions, type UserRaycastPreferenceDefinition, type UserRaycastPreferenceValue } from './user-raycast-preferences.ts'
 import type { UserRaycastInstall } from './user-raycast-install.ts'
 
-export const USER_RAYCAST_PREFERENCE_IPC = Object.freeze({ get: 'user-raycast:preferences-get', update: 'user-raycast:preferences-update', pick: 'user-raycast:preferences-pick' })
+export const USER_RAYCAST_PREFERENCE_IPC = Object.freeze({ get: 'user-raycast:preferences-get', update: 'user-raycast:preferences-update', pick: 'user-raycast:preferences-pick',
+  view: 'user-raycast:preferences-view', applied: 'user-raycast:preferences-applied', dismiss: 'user-raycast:preferences-dismiss' })
 export type UserRaycastPreferenceRequest = Readonly<{ id: string; digest: string; command: string }>
 export type UserRaycastPreferenceUpdate = Readonly<UserRaycastPreferenceRequest & { revision: string | null; patch: Readonly<Record<string, UserRaycastPreferenceValue | null>> }>
 export type UserRaycastPreferencePick = Readonly<UserRaycastPreferenceRequest & { revision: string | null; name: string }>
 export type UserRaycastPreferencePicked = Readonly<UserRaycastPreferencePick & { path: string | null }>
 export type UserRaycastPreferencePresentation = Readonly<UserRaycastPreferenceRequest & { type: 'open'; editorId: string; title: string }>
 export type UserRaycastPreferencePresented = Readonly<{ editorId: string; applied: boolean }>
+export type UserRaycastPreferenceDismiss = Readonly<{ editorId: string }>
+export type UserRaycastPreferenceViewEvent = UserRaycastPreferencePresentation | Readonly<UserRaycastPreferenceDismiss & { type: 'close' }>
 export type UserRaycastPreferenceView = Readonly<UserRaycastPreferenceRequest & {
   revision: string | null; definitions: readonly UserRaycastPreferenceDefinition[]; values: Readonly<Record<string, UserRaycastPreferenceValue>>
   passwords: readonly string[]; missingRequired: readonly string[]; invalidSaved: readonly string[]
@@ -53,6 +56,16 @@ export function snapshotUserRaycastPreferencePresentation(value: unknown): UserR
     || new TextEncoder().encode(value.title).length > 8192) return invalid()
   const { editorId } = snapshotUserRaycastPreferencePresented({ editorId: value.editorId, applied: true })
   return Object.freeze({ ...identity(value), type: 'open', editorId, title: value.title })
+}
+export function snapshotUserRaycastPreferenceDismiss(value: unknown): UserRaycastPreferenceDismiss {
+  if (!record(value, ['editorId']) || Object.keys(value).length !== 1 || typeof value.editorId !== 'string' || !/^[a-f0-9]{32}$/.test(value.editorId)) return invalid()
+  return Object.freeze({ editorId: value.editorId })
+}
+export function snapshotUserRaycastPreferenceViewEvent(value: unknown): UserRaycastPreferenceViewEvent {
+  if (!record(value)) return invalid()
+  if (value.type === 'open') return snapshotUserRaycastPreferencePresentation(value)
+  if (value.type !== 'close' || !record(value, ['type', 'editorId']) || Object.keys(value).length !== 2) return invalid()
+  return Object.freeze({ type: 'close', ...snapshotUserRaycastPreferenceDismiss({ editorId: value.editorId }) })
 }
 function pick(value: Record<string, unknown>): UserRaycastPreferencePick {
   if (!revision(value.revision) || typeof value.name !== 'string' || !value.name || !value.name.isWellFormed()

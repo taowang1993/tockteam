@@ -28,6 +28,7 @@ import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
+import { snapshotUserRaycastPreferenceDismiss, snapshotUserRaycastPreferencePresented, snapshotUserRaycastPreferenceViewEvent, type UserRaycastPreferenceDismiss, type UserRaycastPreferencePresented, type UserRaycastPreferenceViewEvent } from './user-raycast-preference-contract.ts'
 
 type IpcInvoker = Readonly<{
   invoke: (channel: string, args?: unknown) => Promise<unknown>
@@ -66,6 +67,9 @@ export type LauncherPreloadBridge = Readonly<{
   userRaycastPreferencesGet: (request: UserRaycastPreferenceRequest) => Promise<UserRaycastPreferenceView>
   userRaycastPreferencesUpdate: (request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
   userRaycastPreferencesPick: (request: UserRaycastPreferencePick) => Promise<UserRaycastPreferencePicked>
+  userRaycastPreferencesPresented: (request: UserRaycastPreferencePresented) => Promise<void>
+  userRaycastPreferencesDismiss: (request: UserRaycastPreferenceDismiss) => Promise<void>
+  onUserRaycastPreferencesView: (listener: (message: UserRaycastPreferenceViewEvent) => void) => () => void
   onUserRaycastView: (listener: (message: UserRaycastMessage) => void) => () => void
 }>
 
@@ -82,6 +86,8 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
   const themeListeners = new Set<(projection: LauncherThemeProjection) => void>()
   const trustedRaycastListeners = new Set<(message: TrustedRaycastViewMessage) => void>()
   const userRaycastListeners = new Set<(message: UserRaycastMessage) => void>()
+  const preferenceListeners = new Set<(message: UserRaycastPreferenceViewEvent) => void>()
+  let latestPreferenceView: UserRaycastPreferenceViewEvent | undefined
   let latestLocale: import('./launcher-contract.ts').LauncherLocale | undefined
   let latestTheme: LauncherThemeProjection | undefined
   const receiveLocale = (_event: unknown, raw: unknown): void => {
@@ -114,9 +120,16 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
     if (!isUserRaycastViewMessage(raw)) return
     for (const listener of userRaycastListeners) listener(raw)
   })
+  ipcRenderer.on?.(USER_RAYCAST_PREFERENCE_IPC.view, (_event: unknown, raw: unknown) => {
+    let message: UserRaycastPreferenceViewEvent
+    try { message = snapshotUserRaycastPreferenceViewEvent(raw) } catch { return }
+    latestPreferenceView = message
+    for (const listener of preferenceListeners) { try { listener(message) } catch { /* One view cannot prevent another subscriber from observing revocation. */ } }
+  })
   const acknowledge = async (channel: string, args?: unknown): Promise<void> => {
     const result = await ipcRenderer.invoke(channel, args)
-    if (!isRecord(result) || Object.keys(result).length !== 1 || result.ok !== true) throw new Error('Invalid extension acknowledgement')
+    if (!isRecord(result) || ![Object.prototype, null].includes(Object.getPrototypeOf(result)) || Reflect.ownKeys(result).length !== 1
+      || Object.getOwnPropertyDescriptor(result, 'ok')?.enumerable !== true || Object.getOwnPropertyDescriptor(result, 'ok')?.value !== true) throw new Error('Invalid extension acknowledgement')
   }
   return Object.freeze({
     dismiss: async (...args: unknown[]): Promise<void> => {
@@ -284,6 +297,24 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       const request = snapshotUserRaycastPreferencePick(value), result = snapshotUserRaycastPreferencePicked(await ipcRenderer.invoke(USER_RAYCAST_PREFERENCE_IPC.pick, request))
       if (result.id !== request.id || result.digest !== request.digest || result.command !== request.command || result.revision !== request.revision || result.name !== request.name) throw Error('Preference chooser identity changed')
       return result
+    },
+    userRaycastPreferencesPresented: async (value: UserRaycastPreferencePresented, ...extra: unknown[]): Promise<void> => {
+      assertArity('userRaycastPreferencesPresented', [value, ...extra], 1)
+      await acknowledge(USER_RAYCAST_PREFERENCE_IPC.applied, snapshotUserRaycastPreferencePresented(value))
+    },
+    userRaycastPreferencesDismiss: async (value: UserRaycastPreferenceDismiss, ...extra: unknown[]): Promise<void> => {
+      assertArity('userRaycastPreferencesDismiss', [value, ...extra], 1)
+      await acknowledge(USER_RAYCAST_PREFERENCE_IPC.dismiss, snapshotUserRaycastPreferenceDismiss(value))
+    },
+    onUserRaycastPreferencesView: (listener: (message: UserRaycastPreferenceViewEvent) => void, ...extra: unknown[]): (() => void) => {
+      assertArity('onUserRaycastPreferencesView', [listener, ...extra], 1)
+      if (typeof listener !== 'function') throw Error('Invalid extension preference listener')
+      preferenceListeners.add(listener)
+      const pending = latestPreferenceView
+      if (pending) queueMicrotask(() => {
+        if (preferenceListeners.has(listener) && latestPreferenceView === pending) { try { listener(pending) } catch { /* Match live delivery isolation. */ } }
+      })
+      return () => { preferenceListeners.delete(listener) }
     },
     onUserRaycastView: (listener: (message: UserRaycastMessage) => void): (() => void) => {
       if (typeof listener !== 'function') throw new Error('Invalid extension view listener')
