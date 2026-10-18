@@ -1,5 +1,5 @@
-import { decodeUserRaycastSVG, isUserRaycastGridImageProjection, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS } from './user-raycast-grid-content.ts'
-import { isUserRaycastBrowserImageSource } from './user-raycast-svg-content.ts'
+import { isUserRaycastGridImageProjection, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS } from './user-raycast-grid-content.ts'
+import { prepareUserRaycastBrowserImage, userRaycastBrowserImagePalette } from './user-raycast-image-browser-palette.ts'
 
 const painters = new WeakMap<HTMLElement, () => void>()
 export const paintUserRaycastGridImage = (frame: HTMLElement): void => painters.get(frame)?.()
@@ -7,14 +7,10 @@ export const paintUserRaycastGridImage = (frame: HTMLElement): void => painters.
 /** Independently validate all resources before any load or CSS assignment. */
 export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, fail: () => void): HTMLElement {
   if (!isUserRaycastGridImageProjection(props)) throw Error('Invalid Grid image projection')
-  const sources: Record<string, string> = {}, templates = new Set<string>()
+  const sources: Record<string, ReturnType<typeof prepareUserRaycastBrowserImage>> = {}, templates = new Set<string>()
   for (const [key, rendering] of Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS)) {
     if (!Object.hasOwn(props, key)) continue
-    const source = props[key]
-    if (typeof source !== 'string' || !isUserRaycastBrowserImageSource(document, source)) throw Error('Invalid Grid image resource')
-    const svg = decodeUserRaycastSVG(source)
-    // A valid raw SVG URL may contain CSS delimiters. Only base64 enters mask-image.
-    sources[key] = svg === undefined ? source : `data:image/svg+xml;base64,${btoa(Array.from(new TextEncoder().encode(svg), byte => String.fromCharCode(byte)).join(''))}`
+    sources[key] = prepareUserRaycastBrowserImage(document, props[key])
     if (props[rendering] === 'template') templates.add(key)
   }
   const frame = document.createElement('div'), mask = props.contentMask
@@ -23,9 +19,15 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
   else if (mask === 'roundedRectangle') frame.style.borderRadius = '12%'
   if (mask) frame.style.overflow = 'hidden'
   const alt = String(props.contentTooltip ?? props.title ?? 'Image Content'), title = String(props.contentTooltip ?? '')
-  let mode: 'light' | 'dark' | undefined, generation = 0
+  let mode: 'light' | 'dark' | undefined, generation = 0, shownKey: string | undefined, shownFallback = false, shownSource: string | undefined
+  const resolve = (key: string): string => {
+    const image = sources[key]!
+    return image.resolve(image.usesPalette ? userRaycastBrowserImagePalette(document) : undefined)
+  }
+  const reportFailure = (): void => { generation++; fail() }
   const show = (key: string, fallback: boolean): void => {
-    const version = ++generation, image = document.createElement('img'), source = sources[key]!
+    const source = resolve(key), version = ++generation, image = document.createElement('img')
+    shownKey = key; shownFallback = fallback; shownSource = source
     image.alt = alt; image.title = title
     image.style.width = image.style.height = '100%'; image.style.objectFit = fit; image.style.display = 'block'
     if (mask === 'circle') { image.style.borderRadius = '50%'; image.style.clipPath = 'circle(closest-side)' }
@@ -43,8 +45,9 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
     const failed = (): void => {
       if (!alive()) return
       const next = mode === 'light' ? 'contentFallbackLight' : 'contentFallbackDark'
-      if (!fallback && sources[next]) show(next, true)
-      else { generation++; fail() }
+      if (!fallback && sources[next]) {
+        try { show(next, true) } catch { reportFailure() }
+      } else reportFailure()
     }
     image.addEventListener('error', failed, { once: true })
     image.src = source
@@ -54,10 +57,13 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
   const paint = (): void => {
     if (!current()) return
     const selected = document.documentElement.style.colorScheme === 'light' ? 'light' : 'dark'
-    if (selected === mode) return
+    if (selected === mode) {
+      if (shownKey && sources[shownKey]!.usesPalette && resolve(shownKey) !== shownSource) show(shownKey, shownFallback)
+      return
+    }
     mode = selected
     show(selected === 'light' ? 'contentLight' : 'contentDark', false)
   }
-  painters.set(frame, paint); paint()
+  painters.set(frame, () => { try { paint() } catch { reportFailure() } }); paint()
   return frame
 }

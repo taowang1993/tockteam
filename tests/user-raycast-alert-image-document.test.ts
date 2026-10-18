@@ -6,6 +6,9 @@ import { AlertActionStyle, snapshotUserRaycastAlertOptions, type UserRaycastAler
 import type { LauncherThemeProjection } from '../src/launcher-theme.ts'
 import { userRaycastAlertDocument } from '../src/user-raycast-alert-document.ts'
 import { bindUserRaycastAlert } from '../src/user-raycast-alert-renderer.ts'
+import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
+import { TOCKTEAM_SKINS } from '../plugins/skins/src/skins.ts'
+import { decodeUserRaycastSVG } from '../src/user-raycast-grid-content.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom') as {
   JSDOM: new (html: string, options?: { pretendToBeVisual?: boolean }) => { window: Window & typeof globalThis & { close(): void } }
@@ -104,6 +107,24 @@ test('template rendering follows the captured text color independently from a fu
     fallback.dispatchEvent(new dom.window.Event('error'))
     assert.equal(paint.hidden, true)
     dispose(); dom.window.close()
+  }
+})
+
+test('embedded SVG paint names use the captured confirmation palette across all eight appearances', () => {
+  const svg = `data:image/svg+xml,${encodeURIComponent('<svg width="24" height="24"><title>raycast-red</title><rect width="24" height="24" fill="raycast-primary-text" stroke="raycast-red"/></svg>')}`
+  const projections: LauncherThemeProjection[] = [null, ...TOCKTEAM_SKINS.map(skin => skin.id)].flatMap(skinId => ['light', 'dark'].map(mode => ({ mode, skinId, revision: 3 } as LauncherThemeProjection)))
+  for (const projection of projections) {
+    const dom = new JSDOM(userRaycastAlertDocument(request({ source: svg, fallback: svg }), projection, { source: svg, fallback: svg }))
+    try {
+      for (const id of ['alert-art', 'alert-art-fallback']) {
+        const source = dom.window.document.querySelector<HTMLImageElement>(`#${id}`)!.dataset.source!
+        const decoded = decodeUserRaycastSVG(source)!
+        assert.ok(decoded.includes(`fill="${userRaycastImageTint('raycast-primary-text', projection)}"`))
+        assert.ok(decoded.includes(`stroke="${userRaycastImageTint('raycast-red', projection)}"`))
+        assert.match(decoded, /<title>raycast-red<\/title>/u)
+      }
+      assert.equal(dom.window.document.querySelector('#alert-art-tint'), null, 'Paint colors in ordinary SVG artwork do not turn it into a monochrome template')
+    } finally { dom.window.close() }
   }
 })
 

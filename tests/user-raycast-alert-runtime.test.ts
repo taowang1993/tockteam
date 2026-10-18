@@ -7,6 +7,7 @@ import { bindUserRaycastAlertArtwork } from '../src/user-raycast-alert-art-rende
 import { snapshotUserRaycastAlertOptions } from '../src/user-raycast-alert-contract.ts'
 import type { LauncherThemeProjection } from '../src/launcher-theme.ts'
 import { canonicalUserRaycastSVG } from '../src/user-raycast-svg.ts'
+import { userRaycastImageThemePalette } from '../src/user-raycast-image-tint.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom') as {
   JSDOM: new (html: string, options?: { pretendToBeVisual?: boolean }) => { window: Window & typeof globalThis & { close(): void } }
@@ -84,8 +85,13 @@ test('startup artwork resolves through the existing child and a remembered answe
 
 test('child startup artwork resolves the selected dark fallback, preserving transforms in the desktop document before answer', { timeout: 15000 }, async t => {
   let captured: any, artwork: unknown, answerSent = false
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><circle cx="8" cy="8" r="6" fill="#258754"/></svg>'
-  const fallbackData = canonicalUserRaycastSVG(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`)
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><defs><linearGradient id="captured-gradient"><stop offset="0" stop-color="raycast-primary-text"/><stop offset="1" style="stop-color:raycast-red"/></linearGradient></defs><circle id="captured-shape" cx="8" cy="8" r="6" fill="url(#captured-gradient)"/></svg>'
+  const theme: LauncherThemeProjection = { mode: 'dark', skinId: null, revision: 3 }
+  const sourceData = canonicalUserRaycastSVG(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`)
+  const fallbackData = canonicalUserRaycastSVG(sourceData, userRaycastImageThemePalette(theme))
+  const childBytes = Buffer.from(sourceData.split(',')[1]!, 'base64').toString()
+  assert.match(childBytes, /raycast-primary-text/u)
+  assert.match(childBytes, /raycast-red/u)
   const f = await commandOwnerFixture(t, { module: `const answer=await api.confirmAlert({title:'Theme-Aware Startup Artwork',icon:{source:{light:'light-primary.svg',dark:'missing-dark-primary.svg'},fallback:{light:'missing-unused-fallback.svg',dark:'dark-fallback.svg'},mask:'roundedRectangle',tintColor:{light:'#ffffff',dark:'#123456',adjustContrast:false}}});if(answer!==true)throw Error('Wrong Artwork Answer');export default()=>React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Artwork Fallback Finished'}))` }, 'view', {}, 'alert-theme-owned-artwork', {
     assets: { 'light-primary.svg': svg, 'dark-fallback.svg': svg },
     alert: async (_owner, request) => {
@@ -94,7 +100,7 @@ test('child startup artwork resolves the selected dark fallback, preserving tran
       const resolved = await request.resolveArtwork!('dark')
       artwork = resolved
       assert.deepEqual(resolved, {
-        source: fallbackData,
+        source: sourceData,
         mask: 'roundedRectangle', tintColor: { light: '#ffffff', dark: '#123456', adjustContrast: false },
       }, 'the selected missing primary uses its selected fallback and preserves transforms')
       assert.equal(JSON.stringify(resolved).includes('missing-dark-primary.svg'), false)
@@ -102,7 +108,6 @@ test('child startup artwork resolves the selected dark fallback, preserving tran
       assert.equal(JSON.stringify(resolved).includes('light-primary.svg'), false)
 
       const { origin: _origin, resolveArtwork: _resolve, ...display } = request
-      const theme: LauncherThemeProjection = { mode: 'dark', skinId: null, revision: 3 }
       const dom = new JSDOM(userRaycastAlertDocument(display, theme, resolved), { pretendToBeVisual: true })
       const { document } = dom.window
       const frame = document.querySelector<HTMLElement>('#alert-art-frame')!
@@ -111,6 +116,12 @@ test('child startup artwork resolves the selected dark fallback, preserving tran
       const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]')!.getAttribute('content')!
       assert.equal(frame.dataset.mask, 'roundedRectangle')
       assert.equal(image.getAttribute('data-source'), fallbackData)
+      const decoded = Buffer.from(fallbackData.split(',')[1]!, 'base64').toString()
+      assert.match(decoded, /id="captured-gradient"/u)
+      assert.match(decoded, /id="captured-shape"/u)
+      assert.match(decoded, new RegExp(`stop-color="${userRaycastImageThemePalette(theme)['raycast-primary-text']}"`, 'u'))
+      assert.match(decoded, new RegExp(`style="stop-color:${userRaycastImageThemePalette(theme)['raycast-red']}"`, 'u'))
+      assert.equal(document.querySelector('#alert-title')!.textContent, 'Theme-Aware Startup Artwork')
       assert.equal(image.hasAttribute('src'), false, 'the browser binder assigns the inert data source after installing errors')
       assert.ok(style.includes('--dsw-alias-bg-overlay:#1B1B1B'))
       assert.ok(style.includes('mask-image:url("data:image/svg+xml;base64,'))

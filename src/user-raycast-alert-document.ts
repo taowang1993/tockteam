@@ -5,7 +5,8 @@ import { snapshotUserRaycastAlertRequest, type UserRaycastAlertRequest } from '.
 import { snapshotUserRaycastAlertArtwork, type UserRaycastAlertArtwork } from './user-raycast-alert-artwork-contract.ts'
 import { isUserRaycastRasterSource } from './user-raycast-grid-content.ts'
 import { canonicalUserRaycastSVG } from './user-raycast-svg.ts'
-import { userRaycastImageTint } from './user-raycast-image-tint.ts'
+import { userRaycastImageThemePalette, userRaycastImageTint } from './user-raycast-image-tint.ts'
+import type { UserRaycastSVGPalette } from './user-raycast-svg-palette.ts'
 
 export const USER_RAYCAST_ALERT_DOCUMENT_WIDTH = 520
 export const USER_RAYCAST_ALERT_DOCUMENT_HEIGHT = 420
@@ -24,10 +25,11 @@ function style(theme: LauncherThemeProjection): string {
 function artwork(value: UserRaycastAlertArtwork | undefined, theme: LauncherThemeProjection): { node: string; css: string } {
   if (value === undefined) return { node: '', css: '' }
   const icon = snapshotUserRaycastAlertArtwork(value)
+  let palette: UserRaycastSVGPalette | undefined
   // Only canonical base64 URLs enter CSS, including validated passive SVG.
   const source = (input: string | Readonly<{ light: string; dark: string }>): string => {
     const selected = typeof input === 'string' ? input : input[theme.mode]
-    return isUserRaycastRasterSource(selected) ? selected : canonicalUserRaycastSVG(selected)
+    return isUserRaycastRasterSource(selected) ? selected : canonicalUserRaycastSVG(selected, palette ??= userRaycastImageThemePalette(theme))
   }
   const primary = source(typeof icon === 'string' ? icon : icon.source)
   const fallback = typeof icon === 'object' && icon.fallback != null ? source(icon.fallback) : undefined

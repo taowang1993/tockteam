@@ -6,6 +6,10 @@ import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isUserRaycastRasterSource } from '../src/user-raycast-grid-content.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { launcherOriginalThemeTokens, type LauncherThemeProjection } from '../src/launcher-theme.ts'
+import { TOCKTEAM_SKINS, tockTeamSkin } from '../plugins/skins/src/skins.ts'
+import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
+import { decodeUserRaycastSVG } from '../src/user-raycast-grid-content.ts'
 
 const require = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
 const react = pathToFileURL(require.resolve('react')).href
@@ -28,9 +32,15 @@ const tile = (id: string, content: unknown, extra = {}): Node => {
   }
 }
 const frame = (items: Node[], props = {}): Node => ({ type: 'root', props: {}, children: [{ type: 'raycast-grid', props, children: items }] })
-async function setup(root: Node) {
+async function setup(root: Node, appearance?: LauncherThemeProjection) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   document.documentElement.style.colorScheme = 'dark'
+  const applyTheme = (projection: LauncherThemeProjection): void => {
+    const tokens = projection.skinId === null ? launcherOriginalThemeTokens(projection.mode) : tockTeamSkin(projection.skinId)!.palettes[projection.mode].tokens
+    document.documentElement.style.colorScheme = projection.mode
+    for (const [name, value] of Object.entries(tokens)) document.documentElement.style.setProperty(name, value)
+  }
+  if (appearance) applyTheme(appearance)
   let listener: ((message: UserRaycastMessage) => void) | undefined, revision = -1
   const emit = (tree: Node) => listener?.({ type: ++revision ? 'patch' : 'ready', extensionId: 'grid-colors', sessionId: 'grid-session', revision, root: tree })
   const bridge = { userRaycastState: async () => ({ installed: true, enabled: true, digest: 'a'.repeat(64), hasPrevious: false }),
@@ -40,7 +50,7 @@ async function setup(root: Node) {
   const view = createUserRaycastView(document, bridge, () => {})
   document.body.append(view.element); await flush()
   document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
-  return { dom, document, view, emit,
+  return { dom, document, view, emit, applyTheme,
     outcome: (message: string) => listener?.({ type: 'outcome', extensionId: 'grid-colors', sessionId: 'grid-session', revision, eventId: 'fixture-action', succeeded: false, message }),
     close: () => { view.dispose(); dom.window.close() } }
 }
@@ -290,6 +300,64 @@ test('template image modes remain independent during fallback and live theme cha
     assert.equal(row.querySelector('img'), colorful, 'A token-only appearance change must not restart a failed primary')
     f.view.dispose(); colorful.dispatchEvent(new f.dom.window.Event('error'))
     assert.equal(f.document.querySelector('[data-grid-image-error]'), null)
+  } finally { f.close() }
+})
+
+test('SVG palette changes repaint the current Grid fallback across all eight appearances without losing focus', async () => {
+  const primary = `data:image/svg+xml,${encodeURIComponent('<svg width="24" height="24"><rect width="24" height="24" fill="raycast-primary-text"/></svg>')}`
+  const fallback = `data:image/svg+xml,${encodeURIComponent('<svg width="24" height="24"><circle cx="12" cy="12" r="8" fill="raycast-secondary-text" stroke="raycast-red"/><title>raycast-red</title></svg>')}`
+  const projections: LauncherThemeProjection[] = ['light', 'dark'].flatMap(mode => [null, ...TOCKTEAM_SKINS.map(skin => skin.id)].map(skinId => ({ mode, skinId, revision: 3 } as LauncherThemeProjection)))
+  const f = await setup(frame([tile('Palette', { source: primary, fallback })]), projections[0])
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Palette"]')!
+    row.focus()
+    const first = row.querySelector<HTMLImageElement>('img')!
+    assert.ok(decodeUserRaycastSVG(first.src)!.includes(`fill="${userRaycastImageTint('raycast-primary-text', projections[0]!)}"`))
+    first.dispatchEvent(new f.dom.window.Event('error'))
+    let previousMode = projections[0]!.mode
+    for (const projection of projections) {
+      f.applyTheme(projection); await flush()
+      const image = row.querySelector<HTMLImageElement>('img')!
+      const decoded = decodeUserRaycastSVG(image.src)!
+      // A different light/dark source starts its own primary. Fail it to test the same selected fallback.
+      if (decoded.includes('<rect')) {
+        assert.notEqual(previousMode, projection.mode, 'A palette-only change must keep the selected fallback')
+        image.dispatchEvent(new f.dom.window.Event('error'))
+      }
+      const selected = row.querySelector<HTMLImageElement>('img')!
+      const selectedSVG = decodeUserRaycastSVG(selected.src)!
+      assert.ok(selectedSVG.includes('<circle'))
+      assert.ok(selectedSVG.includes(`fill="${userRaycastImageTint('raycast-secondary-text', projection)}"`))
+      assert.ok(selectedSVG.includes(`stroke="${userRaycastImageTint('raycast-red', projection)}"`))
+      assert.match(selectedSVG, /<title>raycast-red<\/title>/u)
+      assert.equal(f.document.activeElement, row)
+      assert.equal(row.querySelector('[data-grid-image-tint]'), null)
+      previousMode = projection.mode
+    }
+    const current = row.querySelector('img')!
+    f.document.documentElement.style.setProperty('--irrelevant-token', '1'); await flush()
+    assert.equal(row.querySelector('img'), current, 'An unchanged resolved palette retains the selected fallback request')
+    first.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(f.document.querySelector('[data-grid-image-error]'), null)
+    f.view.dispose(); f.applyTheme(projections[0]!); await flush()
+    assert.equal(row.querySelector('img'), current)
+  } finally { f.close() }
+})
+
+test('a malformed live palette reports a bounded image failure without an uncaught view error', async () => {
+  const source = `data:image/svg+xml,${encodeURIComponent('<svg width="24" height="24"><rect width="24" height="24" fill="raycast-primary-text"/></svg>')}`
+  const f = await setup(frame([tile('Palette Failure', source)]), { mode: 'dark', skinId: null, revision: 0 })
+  const errors: string[] = []
+  f.dom.window.addEventListener('error', (event: ErrorEvent) => { errors.push(event.message); event.preventDefault() })
+  try {
+    f.document.documentElement.style.setProperty('--dsw-alias-label-primary', 'url(https://example.invalid/)'); await flush()
+    assert.deepEqual(errors, [])
+    assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /image cannot be displayed/iu)
+    assert.equal(f.document.querySelector('img, svg, iframe, script'), null)
+    f.applyTheme({ mode: 'dark', skinId: null, revision: 1 })
+    f.emit(frame([tile('Palette Failure', source)])); await flush()
+    assert.equal(f.document.querySelector('[role="alert"]'), null)
+    assert.ok(f.document.querySelector('img'))
   } finally { f.close() }
 })
 
