@@ -3,7 +3,7 @@ import type { UserRaycastInstall, UserRaycastPreparedCommand } from './user-rayc
 import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
 import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
 import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
-import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, UserRaycastManager, UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
+import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, UserRaycastPreferenceOpenProvider, UserRaycastManager, UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
 
 type Lane = 'foreground' | 'transient'
 export type UserRaycastMenuCommand = Readonly<{ install: UserRaycastInstall; command: string; digest: string; launch: UserRaycastLaunchProps }>
@@ -13,7 +13,7 @@ export type UserRaycastCommandLaunchApproval = Readonly<{
   target: Readonly<{ extensionId: string; command: string; digest: string; title: string; ownerOrAuthorName?: string } & UserRaycastCommandContext>
 }>
 type Target = Readonly<{ install: UserRaycastInstall; command: UserRaycastPreparedCommand; savedLaunch?: UserRaycastLaunchProps; refresh?: { signal?: AbortSignal; started?: () => void } }>
-type Callbacks = Readonly<{ onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; onSession: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand: UserRaycastCommandLaunchProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
+type Callbacks = Readonly<{ onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; onSession: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand: UserRaycastCommandLaunchProvider; openPreferences: UserRaycastPreferenceOpenProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
 type Transaction = { owner: UserRaycastOwner; controller: AbortController; slot?: Slot }
 type Slot = { finishMenuRun?: (error?: unknown) => void; starting?: Promise<void>; completion?: ReturnType<typeof Promise.withResolvers<void>>; failure?: Error; savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
 type Source = { slot: Slot; origin: UserRaycastCommandLaunchOrigin; crossExtension: boolean; current: () => boolean; signal: AbortSignal }
@@ -27,13 +27,15 @@ export class UserRaycastCommandOwner {
   private pumpingMenus = false
   private transition: Transaction | undefined
   private closing: Promise<void> | undefined
+  private preferencesOpening = false
   private readonly options: Readonly<{
     install: UserRaycastInstall
     createManager: (command: UserRaycastCommandContext, callbacks: Callbacks, install: UserRaycastInstall) => UserRaycastManager
     resolveInstall?: (namespace: Readonly<{ extensionName: string; ownerOrAuthorName: string }>) => UserRaycastInstall | undefined
     approveLaunch?: (owner: UserRaycastOwner, approval: UserRaycastCommandLaunchApproval, isCurrent: () => boolean, signal: AbortSignal) => Promise<boolean>
     isOwnerCurrent: (owner: UserRaycastOwner) => boolean
-    foregroundOwner?: (owner: UserRaycastOwner) => Promise<UserRaycastOwner>
+    foregroundOwner?: (owner: UserRaycastOwner, isCurrent?: () => boolean, signal?: AbortSignal) => Promise<UserRaycastOwner>
+    openPreferences?: (owner: UserRaycastOwner, install: UserRaycastInstall, origin: UserRaycastCommandLaunchOrigin, isCurrent: () => boolean, signal: AbortSignal) => Promise<void>
     onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage, command: UserRaycastCommandContext) => void
     onError?: (owner: UserRaycastOwner, error: Error, command: UserRaycastCommandContext) => void
     onMenuRun?: (command: UserRaycastMenuCommand) => ((error?: unknown) => void) | undefined
@@ -128,6 +130,33 @@ export class UserRaycastCommandOwner {
     const slot = [...this.slots].find(slot => !slot.retirement && slot.context.mode === 'menu-bar' && slot.owner.webContentsId === owner.webContentsId && slot.sessionId === sessionId)
     slot?.manager.setMenuTracking(owner, sessionId, open)
   }
+  private async preferencesFromSource(slot: Slot, owner: UserRaycastOwner, value: UserRaycastCommandLaunchOrigin, current: () => boolean, signal: AbortSignal): Promise<void> {
+    const origin = Object.freeze({ ...value })
+    const sourceCurrent = (): boolean => {
+      if (!this.slots.has(slot) || slot.retirement || this.closing || slot.transaction.controller.signal.aborted || signal.aborted || !current()
+        || owner.webContentsId !== slot.owner.webContentsId || origin.extensionId !== slot.command.candidate.extensionId || origin.command !== slot.command.candidate.command
+        || origin.digest !== slot.command.candidate.digest || origin.mode !== slot.context.mode || origin.launchType !== slot.context.launchType
+        || slot.sessionId !== undefined && origin.sessionId !== slot.sessionId || slot.context.mode !== 'menu-bar' && !this.options.isOwnerCurrent(owner)) return false
+      const status = slot.install.status()
+      return status.installed && status.enabled && status.digest === origin.digest
+    }
+    if (!sourceCurrent()) throw Error('Extension preference caller is no longer current')
+    slot.sessionId ??= origin.sessionId
+    const open = this.options.openPreferences
+    if (!open) throw Error('Extension preferences are unavailable')
+    if (this.preferencesOpening) throw Error('Extension preferences are already opening or busy')
+    this.preferencesOpening = true
+    const cancelled = Promise.withResolvers<never>(), abort = () => cancelled.reject(Error('Extension preference caller is no longer current'))
+    signal.addEventListener('abort', abort, { once: true })
+    try {
+      if (signal.aborted) throw Error('Extension preference caller is no longer current')
+      const destination = await Promise.race([this.options.foregroundOwner ? this.options.foregroundOwner(owner, sourceCurrent, signal) : owner, cancelled.promise])
+      const live = (): boolean => sourceCurrent() && this.options.isOwnerCurrent(destination)
+      if (!live()) throw Error('Extension preference caller is no longer current')
+      await Promise.race([open(destination, slot.install, origin, live, signal), cancelled.promise])
+      if (!live()) throw Error('Extension preference caller is no longer current')
+    } finally { signal.removeEventListener('abort', abort); this.preferencesOpening = false }
+  }
   private async fromSource(slot: Slot, owner: UserRaycastOwner, origin: UserRaycastCommandLaunchOrigin, request: UserRaycastCommandLaunch, current: () => boolean, signal: AbortSignal): Promise<void> {
     if (!this.slots.has(slot) || slot.retirement || signal.aborted || !current() || owner.webContentsId !== slot.owner.webContentsId
       || origin.extensionId !== slot.command.candidate.extensionId || origin.command !== slot.command.candidate.command || origin.digest !== slot.command.candidate.digest
@@ -208,6 +237,7 @@ export class UserRaycastCommandOwner {
           if (lane === 'foreground') this.options.onMessage(actual, { type: 'launching', extensionId: prepared.candidate.extensionId, sessionId, revision: 0, launch: prepared.info, mode: context.mode }, context)
         },
         launchCommand: (actual, origin, request, live, signal) => this.fromSource(slot!, actual, origin, request, live, signal),
+        openPreferences: (actual, origin, live, signal) => this.preferencesFromSource(slot!, actual, origin, live, signal),
         onMessage: (actual, message) => {
           if (!slot || !this.slots.has(slot) || slot.retirement || actual.webContentsId !== slot.owner.webContentsId) return
           slot.sessionId ??= message.sessionId
