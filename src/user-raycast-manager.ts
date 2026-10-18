@@ -43,13 +43,14 @@ export type UserRaycastCommandLaunchProvider = (owner: UserRaycastOwner, origin:
 export type UserRaycastPreferenceOpenProvider = (owner: UserRaycastOwner, origin: UserRaycastCommandLaunchOrigin, isCurrent: () => boolean, signal: AbortSignal) => void | Promise<void>
 export type UserRaycastMessage = Readonly<{ extensionId: string; sessionId: string; revision: number; type: 'ready' | 'patch' | 'error' | 'outcome' | 'toast' | 'auth-url' | 'metadata' | 'launching' | 'retired' | 'feedback-expired' | 'toast-dismissed' | 'hud-close' | 'window-close'; windowRequestId?: string; windowOptions?: import('./user-raycast-hud-contract.ts').UserRaycastHudOptions; hudRequestId?: string; hudOptions?: import('./user-raycast-hud-contract.ts').UserRaycastHudOptions; disposition?: 'dismissed' | 'superseded'; feedbackPending?: true; launch?: UserRaycastLaunchInfo; mode?: 'view' | 'no-view' | 'menu-bar'; digest?: string; command?: string; subtitle?: string | null; root?: unknown; message?: string; eventId?: string; succeeded?: boolean; title?: string; style?: string; url?: string; feedbackKind?: 'toast' | 'hud' }> & Partial<UserRaycastToastProjection>
 type PendingField = { requestId: string; eventId: string; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; controller?: AbortController }
-type PendingRead = { revision: number; controller: AbortController; timer: ReturnType<typeof setTimeout> }
+type PendingRead = { revision: number; controller: AbortController; timer: ReturnType<typeof setTimeout>; completed?: true }
 type PendingWindowReceipt = { receipt: ReturnType<typeof createUserRaycastCloseReceipt>; timer: ReturnType<typeof setTimeout> }
 type ReadIdentity = Readonly<{ extensionId: string; sessionId: string; revision: number; requestId: string }>
 // Renderer transitions are Host output; the child's same-named frame is the private, fully validated RPC below.
 type ChildViewMessage = Omit<UserRaycastMessage, 'type' | 'windowOptions' | 'windowRequestId'> & { type: Exclude<UserRaycastMessage['type'], 'window-close'> }
 type ReadMessage = ReadIdentity & ({ type: 'application-lookup'; request: UserRaycastApplicationLookup } | { type: 'clipboard-read'; request: UserRaycastClipboardRequest } | { type: 'command-launch'; request: UserRaycastCommandLaunch } | { type: 'preferences-open'; request: Record<string, never> } | { type: 'window-close'; request: UserRaycastHudOptions })
 type ReadCancelMessage = ReadIdentity & { type: 'application-cancel' | 'clipboard-cancel' | 'launch-cancel' | 'preferences-cancel' | 'window-cancel' }
+type WindowResultAck = ReadIdentity & { type: 'window-result-ack' }
 type MetadataMessage = ReadIdentity & ({ type: 'command-metadata'; request: UserRaycastCommandMetadata } | { type: 'metadata-cancel' })
 type FilePickerProvider = (owner: UserRaycastOwner, options: UserRaycastFilePickerOptions, isCurrent: () => boolean, signal: AbortSignal) => Promise<readonly string[] | null>
 type ApplicationLookupProvider = (owner: UserRaycastOwner, request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => unknown
@@ -305,7 +306,7 @@ export class UserRaycastManager {
             if (this.session !== session) return
             const raw: unknown = JSON.parse(line)
             if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid extension message')
-            const message = raw as ChildViewMessage | NativeRequest | FieldOutcome | ReadMessage | ReadCancelMessage | MetadataMessage | ToastDismissAck
+            const message = raw as ChildViewMessage | NativeRequest | FieldOutcome | ReadMessage | ReadCancelMessage | WindowResultAck | MetadataMessage | ToastDismissAck
             if (message.extensionId !== chosen.extensionId || message.sessionId !== id || !Number.isSafeInteger(message.revision) || message.revision < 0) throw new Error('Invalid extension message identity')
             if (session.hud?.receive(raw)) continue
             if (session.alerts?.receive(raw)) continue
@@ -327,6 +328,13 @@ export class UserRaycastManager {
               if (child.stdin.writableLength > frameBytes) { fail(new Error('Extension input is busy')); return }
               child.stdin.write(`${JSON.stringify({ type: 'metadata-result', extensionId: chosen.extensionId, sessionId: id, revision: message.revision, requestId: message.requestId, succeeded, ...(succeeded ? { result: null } : { message: 'Command metadata update failed or is no longer current.' }) })}\n`)
               if (succeeded && Object.hasOwn(request, 'subtitle')) this.options.onMessage(owner, { type: 'metadata', extensionId: chosen.extensionId, sessionId: id, revision: message.revision, digest: chosen.digest, command: chosen.command, subtitle: subtitle ?? null })
+            } else if (message.type === 'window-result-ack') {
+              const sequence = readRequestSequence('window', message.requestId), waiting = session.reads.get(message.requestId)
+              if (Object.keys(message).sort().join(',') !== 'extensionId,requestId,revision,sessionId,type' || !Number.isSafeInteger(sequence)
+                || sequence > session.readSequences.window || message.revision > Math.max(0, session.revision)
+                || waiting && (!waiting.completed || waiting.revision !== message.revision)) throw Error('Unowned window result acknowledgement')
+              if (waiting) { clearTimeout(waiting.timer); session.reads.delete(message.requestId) }
+              this.finishFeedback(session)
             } else if (message.type === 'application-cancel' || message.type === 'clipboard-cancel' || message.type === 'launch-cancel' || message.type === 'preferences-cancel' || message.type === 'window-cancel') {
               const channel = readChannels[message.type], label = readLabels[channel]
               const sequence = readRequestSequence(channel, message.requestId), waiting = session.reads.get(message.requestId)
@@ -352,7 +360,7 @@ export class UserRaycastManager {
               const waiting: PendingRead = { revision: message.revision, controller, timer: setTimeout(() => complete(false, undefined, `${label} timed out`), 10000) }
               const live = () => this.session === session && session.reads.get(message.requestId) === waiting
               const isCurrent = () => {
-                if (!live()) return false
+                if (!live() || waiting.completed) return false
                 if (message.type === 'preferences-open' && !preferencesInteractive()) return false
                 if (message.type === 'window-close' && (owner.webContentsId <= 0 || chosen.mode === 'menu-bar' || launch.launchType !== 'userInitiated' || this.options.backgroundRefresh || !interactive())) return false
                 if (message.type !== 'command-launch' && message.type !== 'preferences-open' && message.type !== 'window-close') return true
@@ -360,8 +368,13 @@ export class UserRaycastManager {
                 return status.installed && status.enabled && status.digest === chosen.digest
               }
               const complete = (succeeded: boolean, result?: unknown, error?: string): void => {
-                if (!live()) return
-                clearTimeout(waiting.timer); session.reads.delete(message.requestId)
+                if (!live() || waiting.completed) return
+                clearTimeout(waiting.timer)
+                if (channel === 'window') {
+                  // Keep a finished no-view actor until the child has received this result and drained its Promise continuations.
+                  waiting.completed = true
+                  waiting.timer = setTimeout(() => this.failFeedbackSession(session, 'Window close result was not confirmed'), 10000)
+                } else session.reads.delete(message.requestId)
                 if (!succeeded) controller.abort(new Error(error))
                 respond(succeeded, result, error)
                 if (channel === 'window') this.finishFeedback(session)

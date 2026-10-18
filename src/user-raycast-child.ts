@@ -516,7 +516,12 @@ const readLines = createTrustedRaycastLineReader(TRUSTED_RAYCAST_INPUT_FRAME_BYT
 process.stdin.on('data', (chunk: string) => {
   for (const line of readLines(chunk)) {
     const event = JSON.parse(line) as { type?: string; revision?: number; toastId?: string; toastRevision?: number; toastOperation?: string; disposition?: string; eventId?: string; kind?: string; value?: UserRaycastFieldValue; clickType?: string; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
-    if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || preferenceOpens.receive(event) || windowCloses.receive(event) || hudPresentations.receive(event) || alertPresentations.receive(event)) continue
+    if (windowCloses.receive(event)) {
+      // A result can finish an unawaited no-view call. Drain SDK/caller microtasks before the Host retires that source.
+      setImmediate(() => send({ type: 'window-result-ack', extensionId, sessionId, revision: event.revision, requestId: event.requestId }))
+      continue
+    }
+    if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || preferenceOpens.receive(event) || hudPresentations.receive(event) || alertPresentations.receive(event)) continue
     if (event.type === 'feedback-popped') {
       if (Object.keys(event).sort().join(',') !== 'sessionId,type' || event.sessionId !== sessionId || feedbackPopped) throw new Error('Invalid feedback retirement')
       feedbackPopped = true
