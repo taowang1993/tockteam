@@ -110,6 +110,14 @@ test('missing and refused presenters reject requests rather than reporting a suc
   await refused.session.close()
 })
 
+test('a presenter rejection with undefined is still a failed presentation', async () => {
+  const f = harness({ present: async () => { throw undefined } })
+  f.session.receive(request(1))
+  await waitFor(() => f.sent[0])
+  assert.deepEqual(f.sent[0], { type: 'hud-result', extensionId: 'fixture-extension', sessionId: 'session-a', revision: 4, requestId: 'hud-1', succeeded: false, message: 'HUD presentation failed' })
+  assert.equal(f.session.busy, false); await f.session.close()
+})
+
 test('malformed and foreign requests are refused; exact cancellation aborts and closes a late presenter', { timeout: 5000 }, async () => {
   const delayed = gate<UserRaycastHudPresentation>(), started = gate<{ signal: AbortSignal }>(), shown = presentation()
   const f = harness({ present: async (_owner, _request, _current, signal) => { started.resolve({ signal }); return delayed.promise } })
@@ -205,6 +213,20 @@ test('failed close keeps custody busy until a retry confirms cleanup', { timeout
   assert.equal(closeCount, 1); assert.equal(f.session.busy, true); assert.equal(f.ends(), 0)
   await f.session.close()
   assert.equal(closeCount, 2); assert.equal(f.session.busy, false); assert.equal(f.ends(), 1)
+})
+
+test('a close begun before the presenter resolves retains a late failed handle for an explicit retry', { timeout: 5000 }, async () => {
+  const delayed = gate<UserRaycastHudPresentation>(), started = gate<void>(), closed = Promise.withResolvers<void>()
+  let closes = 0
+  const f = harness({ present: async () => { started.resolve(); return delayed.promise } })
+  f.session.receive(request(1)); await started.promise
+  const closing = f.session.close()
+  delayed.resolve({ closed: closed.promise, close: () => { if (++closes === 1) throw Error('Late Close Refused'); closed.resolve() } })
+  try {
+    await assert.rejects(closing, /HUD cleanup could not be confirmed/)
+    assert.equal(closes, 1); assert.equal(f.session.busy, true); assert.equal(f.ends(), 0)
+  } finally { await f.session.close() }
+  assert.equal(closes, 2); assert.equal(f.session.busy, false); assert.equal(f.ends(), 1)
 })
 
 test('a stale cleared timeout cannot close a replacement HUD lifetime', { timeout: 5000 }, async () => {

@@ -70,6 +70,17 @@ test('a refused HUD rejects its original API await without creating a successful
   await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0)
 })
 
+test('an undefined presenter rejection cannot continue the real command as though the HUD was shown', { timeout: 15000 }, async t => {
+  const f = await commandOwnerFixture(t, `exports.default=async()=>{await api.showHUD('Refused');await api.updateCommandMetadata({subtitle:'Must Not Run'})}`, 'no-view', {}, 'hud-undefined-refusal', {
+    hud: async () => { throw undefined },
+  })
+  await f.open()
+  const run = await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'run')
+  assert.equal(run.succeeded, false); assert.match(run.message!, /HUD presentation failed/)
+  assert.equal(f.messages.some(message => message.type === 'metadata' && message.subtitle === 'Must Not Run'), false)
+  await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0)
+})
+
 test('failed HUD cleanup still stops the real child and retains owner custody until retry succeeds', { timeout: 15000 }, async t => {
   const closed = Promise.withResolvers<void>(); let closes = 0
   const f = await commandOwnerFixture(t, `exports.default=async()=>{await api.showHUD('Held Cleanup')}`, 'no-view', {}, 'hud-cleanup-retry', {

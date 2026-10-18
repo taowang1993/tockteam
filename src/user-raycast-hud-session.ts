@@ -19,12 +19,12 @@ export function createUserRaycastHudSession(options: {
     if (entries.get(entry.requestId) !== entry) return
     clearDeadline(entry); entries.delete(entry.requestId); options.end()
   }
-  const reply = (entry: Entry, error?: unknown): void => {
+  const reply = (entry: Entry, succeeded: boolean, error?: unknown): void => {
     if (entry.replied || closed || !options.current()) return
     entry.replied = true
     try {
-      options.send({ type: 'hud-result', extensionId: options.extensionId, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId, succeeded: error === undefined,
-        ...(error === undefined ? { result: null } : { message: error instanceof Error ? error.message.slice(0, 512) : 'HUD presentation failed' }) })
+      options.send({ type: 'hud-result', extensionId: options.extensionId, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId, succeeded,
+        ...(succeeded ? { result: null } : { message: error instanceof Error ? error.message.slice(0, 512) : 'HUD presentation failed' }) })
     } catch (error) { options.onError(error) }
   }
   const stop = async (entry: Entry): Promise<void> => {
@@ -32,7 +32,7 @@ export function createUserRaycastHudSession(options: {
     if (entry.presentation) { await entry.presentation.close(); finish(entry) }
   }
   const cancel = (entry: Entry, error: Error): void => {
-    reply(entry, error)
+    reply(entry, false, error)
     void stop(entry).catch(options.onError)
   }
   const receive = (value: any): boolean => {
@@ -50,8 +50,8 @@ export function createUserRaycastHudSession(options: {
     if (Object.keys(value).sort().join(',') !== 'extensionId,request,requestId,revision,sessionId,type' || !request || requestSequence !== sequence + 1 || value.revision !== Math.max(0, options.revision())) throw Error('Unowned HUD request')
     sequence = requestSequence
     const entry: Entry = { revision: value.revision, requestId: value.requestId, controller: new AbortController(), replied: false }
-    if (!options.visible()) { reply(entry); return true }
-    if (entries.size >= USER_RAYCAST_HUD_LIMIT) { reply(entry, Error('HUD presentation is busy')); return true }
+    if (!options.visible()) { reply(entry, true); return true }
+    if (entries.size >= USER_RAYCAST_HUD_LIMIT) { reply(entry, false, Error('HUD presentation is busy')); return true }
     entries.set(entry.requestId, entry); options.begin()
     // This inert admission frame preserves feedback ordering; only the presenter can confirm display.
     options.emit({ type: 'toast', extensionId: options.extensionId, sessionId: options.sessionId, revision: entry.revision, title: request.title, message: '', style: 'success', feedbackKind: 'hud' })
@@ -63,12 +63,16 @@ export function createUserRaycastHudSession(options: {
       const presentation = await options.present(options.owner, Object.freeze({ ...request, origin: Object.freeze({ extensionId: options.extensionId, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId }) }), current, entry.controller.signal)
       if (!presentation || typeof presentation.close !== 'function' || !presentation.closed || typeof presentation.closed.then !== 'function') throw Error('Invalid HUD presentation')
       entry.presentation = presentation
-      if (!current()) { await stop(entry); return }
+      if (!current()) {
+        // close() waits for this work and owns its one cleanup attempt, including failure custody.
+        if (!closed) { try { await stop(entry) } catch (error) { options.onError(error) } }
+        return
+      }
       clearDeadline(entry)
       void presentation.closed.then(() => finish(entry), error => { options.onError(error) })
-      reply(entry)
+      reply(entry, true)
     }).catch(async error => {
-      reply(entry, error)
+      reply(entry, false, error)
       if (entry.presentation) { try { await stop(entry) } catch (cleanupError) { options.onError(cleanupError) } }
       else finish(entry)
     })

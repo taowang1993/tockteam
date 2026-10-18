@@ -625,6 +625,7 @@ export class UserRaycastManager {
         this.options.onError?.(session.owner, error)
       }
       const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
+      if (errors.length === 1) throw errors[0]
       if (errors.length) throw new AggregateError(errors, 'Extension cleanup could not be confirmed')
       rmSync(session.workspace, { recursive: true, force: true })
       this.cleanupSession = undefined
