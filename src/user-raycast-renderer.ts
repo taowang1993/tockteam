@@ -325,7 +325,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }))
   }
   const collect = (node: Node | string, type: string, output: Node[], excludeType?: string): void => {
-    if (typeof node === 'string' || node.type === excludeType) return
+    // Private Markdown link rows are data leaves, including malformed packets.
+    if (typeof node === 'string' || node.type === excludeType || node.type === 'raycast-detail-markdown-link') return
     if (node.type === type) output.push(node)
     for (const child of node.children) collect(child, type, output, excludeType)
   }
@@ -812,7 +813,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
       content.append(panel)
     }
-    const actions: Node[] = []; collect(node, 'raycast-action', actions)
+    const actions: Node[] = []
+    for (const child of node.children) if (typeof child !== 'string' && child.type === 'raycast-action-panel') collect(child, 'raycast-action', actions)
     const panel = document.createElement('div'); panel.className = 'flex flex-wrap gap-2 border-t border-border pt-3'
     for (const action of actions.slice(0, 16)) if (typeof action.props.actionEventId === 'string') {
       const id = action.props.actionEventId, screen = navigationKey

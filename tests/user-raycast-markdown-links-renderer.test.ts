@@ -158,7 +158,7 @@ test('Markdown link controls reject missing, extra, mismatched and malformed pri
     ['wrong index', [link(0), link(4)]],
     ['duplicate action id', [link(0), link(1, 'action-0')]],
     ['extra private field', [link(0), node('raycast-detail-markdown-link', { index: 1, actionEventId: 'action-1', url: 'https://example.test/two' })]],
-    ['link has children', [link(0), node('raycast-detail-markdown-link', { index: 1, actionEventId: 'action-1' }, [node('raycast-action', { title: 'Injected' })])]],
+    ['link has children', [link(0), node('raycast-detail-markdown-link', { index: 1, actionEventId: 'action-1' }, [node('raycast-action', { title: 'Injected', actionEventId: 'action-77' })])]],
   ]
   const f = await setup(root(detail(markdown, ...valid)))
   try {
@@ -167,6 +167,7 @@ test('Markdown link controls reject missing, extra, mismatched and malformed pri
       const region = f.document.querySelector<HTMLElement>('[aria-label="Extension Detail"]')!
       assert.equal(region.querySelectorAll('[role="link"][data-user-raycast-action]').length, 0, `${name}: reject the complete malformed link payload`)
       assert.equal(region.querySelectorAll('a, [href], iframe, script').length, 0, `${name}: reject cannot expose URL authority`)
+      assert.equal(region.querySelector('[data-user-raycast-action="action-77"]'), null, `${name}: invalid private rows cannot expose descendant actions`)
     }
   } finally { f.close() }
 })
@@ -227,4 +228,24 @@ test('empty Markdown link labels remain visible and named for keyboard readers',
     controls[1]!.click(); await flush()
     assert.equal(f.events.at(-1)?.eventId, 'action-1')
   } finally { f.close() }
+})
+
+test('private Markdown link descendants cannot become ordinary Detail actions', async () => {
+  const markdown = '[Site](https://example.test/page)'
+  const injected = node('raycast-detail-markdown-link', { index: 0, actionEventId: 'action-0' }, [node('raycast-action', { title: 'Injected', actionEventId: 'action-77' })])
+  const legitimate = node('raycast-action', { title: 'Legitimate Action', actionEventId: 'action-2' })
+  for (const owner of ['detail-direct', 'detail-panel', 'collection-panel']) {
+    const panel = node('raycast-action-panel', {}, owner === 'detail-direct' ? [legitimate] : [legitimate, injected])
+    const content = owner === 'collection-panel' ? root(node('raycast-list', { isShowingDetail: true, selectedItemId: 'row' }, [
+      node('raycast-list-item', { id: 'row', title: 'Row' }, [detail(markdown, link(0))]), panel,
+    ])) : root(detail(markdown, owner === 'detail-direct' ? injected : link(0), panel))
+    const f = await setup(content)
+    try {
+      assert.equal(f.document.querySelector('[data-user-raycast-action="action-77"]'), null, 'a private data row never owns ordinary action children')
+      const control = f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="action-2"]')!
+      assert.ok(control, 'valid direct ActionPanel children remain available')
+      control.click(); await flush()
+      assert.equal(f.events.at(-1)?.eventId, 'action-2')
+    } finally { f.close() }
+  }
 })
