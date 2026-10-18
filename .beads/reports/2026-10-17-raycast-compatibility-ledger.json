@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After source-wired production catalog/installed selection/exact resolver/fresh consent and bounded generic menu data/typed-click foundation. New rendered selection/consent proof is blocked by unavailable secondary display; historical eight-palette proofs remain limited to recorded sources. Generic native menu/refresh, root-search/deep links, remaining SDK/native behavior, root/full Desktop/installed/human gates and inherited async-proof auditing remain open; not a complete requirement audit",
+  "checkpoint": "After source-wired catalog/selection/exact resolver/fresh consent and independently reviewed in-process Mac menu bridge for generic inert menus/Option-alternate flags/typed actions. Real AppKit presentation and keyboard/mouse, Electron/signed-package loading, saved menu activation/refresh, root-search/deep links, remaining SDK/native behavior and root/full Desktop/installed/human gates remain open. Secondary-display/native-driver constraints persist; historical screenshots certify only recorded sources. Goal inactive; not a complete requirement audit",
   "goal": {
     "active": false,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "e2bc9ef658f67113679086540cccec4a6913100209853f07aba18988fc55b4fb"
+      "sha256": "5150a70479c036d071c8744578dd51d4272d77943797093d27c0825dad5780aa"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "0c590e2c62eea38458c9e8e54bf773678d4c464b654847ea9810e50fb719e2ba"
+      "sha256": "612ba916d2001502e71d730e2b2de5edc43d4f5db61e40e3c35be99ca5d54e87"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -103,11 +103,11 @@
     },
     {
       "path": "scripts/build.mjs",
-      "sha256": "d7dcf86bcfa2d3506cecc569232a19d9cd388a1ff7a8165074307c8079a31185"
+      "sha256": "6b7c287413dd0dcf7882d8e7ac3affc2bad5fcca92e61defd2a807193f70e941"
     },
     {
       "path": "src/user-raycast-command-owner.ts",
-      "sha256": "83ef87ea004f18ec32aabfda87327b6c7c86b1ecbaf35a911bb9092ccd5a9d6a"
+      "sha256": "1036eaaed3f7e4dea7321f038d5c335c2fb84b2e1f08c17c8acce0f798cbf991"
     },
     {
       "path": "src/launcher.ts",
@@ -128,14 +128,14 @@
     { "path": "scripts/launcher-extension-settings-proof.mts", "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc" },
     { "path": "tests/user-raycast-installed-inventory.test.ts", "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73" },
     { "path": "tests/user-raycast-cross-command.test.ts", "sha256": "13a8bc1db8f001027870d86da0414e1a6970ff7c7d7079ac5e94c02710f92438" },
-    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "f0218c2fffb4455992a7eebb19c2a6b013282516db558450c72ec3733c01ea31" },
+    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "27836a9d197c6eb27469f3707b1ca9cf6f59388d8a41827aa8bcccfdb79e463f" },
     { "path": "src/user-raycast-catalog.ts", "sha256": "37add8c5756bd6845577fa080c32d29932f523599d90ec8418b58f792765128d" },
     { "path": "tests/user-raycast-catalog.test.ts", "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4" },
     { "path": "src/launcher-preload-bridge.ts", "sha256": "437940969b720c261245180cdd716fdffc3439ad54d78a9659000bf06c20ac26" },
     { "path": "src/user-raycast-install-selection.ts", "sha256": "49af7b079513ee3cf5086bf8dc93a2cfbe6ee026a558be2c7915ddcbd94661e6" },
     { "path": "src/launcher-user-raycast-installations.ts", "sha256": "75bc47c1a1f5cce33ba1a54e7d5add40cd592b067da73abe1dd6da9f9c142ac4" },
     { "path": "src/user-raycast-ipc.ts", "sha256": "cbfa657e0145409f57294e5d72499b903afcade89050fa4f18b9afd23140799e" },
-    { "path": "scripts/user-raycast-argument-proof.mjs", "sha256": "810cc4711aa33b62f451874416cf73e6349b31f0088bac34dca59b7c86870124" },
+    { "path": "scripts/user-raycast-argument-proof.mjs", "sha256": "2b0a7d2be4f95fc8ed3878e0e8c679842f8c86cd989fc3bf796ff868163c7d2b" },
     { "path": "scripts/user-raycast-installation-proof.mjs", "sha256": "ee1eaab7286fc705f7376493c5ace93905243e7d36bacf9fa889c594825c68e0" },
     { "path": "tests/user-raycast-installation-main.test.ts", "sha256": "e42ca9a23a6ca3bb3aacd423775f3dc443000a71107eb0d57247469488e21658" },
     { "path": "tests/user-raycast-installation-renderer.test.ts", "sha256": "a4798474b34838e2a0ab00cdf238080f5e9d5c615816d69de81e5c8d8e3ce95f" },
@@ -145,11 +145,63 @@
     { "path": "tests/user-raycast-command-metadata-main.test.ts", "sha256": "fdfbd7d7258e9620dedf6683d499fa0a0629dd089a63b44df3c0751077d7b1f2" },
     { "path": "tests/user-raycast-menu-api.test.ts", "sha256": "8db23743ca150f7682a2cdb51ce2413e9a5fe34602cf8703ead284156049ccd0" },
     { "path": "tests/user-raycast-menu-event.test.ts", "sha256": "a4fc3ca9e68eb010650be4518571c1517d1d00aa911c4833b1dc750354fdccda" },
-    { "path": "tests/user-raycast-menu-projection.test.ts", "sha256": "ec3cf69b8039b6d8a50d5b860c1dd753de8c1ad7d255dd98ac0b2b06605eb74c" }
+    { "path": "tests/user-raycast-menu-projection.test.ts", "sha256": "ec3cf69b8039b6d8a50d5b860c1dd753de8c1ad7d255dd98ac0b2b06605eb74c" },
+    { "path": "scripts/user-raycast-applications-build.mjs", "sha256": "af6b006a6f66096cba305d41c3dcc34c168ad7d1bb3ae0391361f9a2f9b54209" },
+    { "path": "tests/user-raycast-command-owner-runtime.test.ts", "sha256": "2bfbfd3519a583dc70d879de5f7811dffa7007018252ec06b044f17a103d7ec5" },
+    { "path": "src/user-raycast-desktop-menu.ts", "sha256": "46db6b8f0638ae5a0d57adf6ab0ff0b340078487cd576d72bfeb6cdc94a9207f" },
+    { "path": "src/user-raycast-shortcut.ts", "sha256": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6" },
+    { "path": "src/user-raycast-mac-menu.ts", "sha256": "1ba51f792ecda43749cee940ae869e4ae199ab83ad53f57854fe293e53b00d26" },
+    { "path": "src/user-raycast-menu-native.mm", "sha256": "22cddced9b00153ed8e9df420626d4a8cd7481bab37fe2a221c4a3c5d5b56575" },
+    { "path": "scripts/user-raycast-menu-build.mjs", "sha256": "56d520ae257c07d9c2af3dadf425b7d1b3e81a11ec43c91b253f924a3c78e8dc" },
+    { "path": "tests/user-raycast-desktop-menu.test.ts", "sha256": "dbe6cc7ffec1ec6d3278330800305ac435e5795d34b45fb00120d580ed7530dd" },
+    { "path": "tests/user-raycast-desktop-menu-main.test.ts", "sha256": "b6991e84d30e2e9cc49b5e91504fb925b257cb09c6af27ee2abb08614b0ab774" },
+    { "path": "tests/user-raycast-menu-build.test.ts", "sha256": "4793dfbde45312d015a796833cfd00b7e2cb8e6475e3712840a15441e07f2479" }
   ],
   "verification": {
+    "macMenuDesktop": {
+      "beads": "tockteam-qwzg.8.14.2",
+      "nativeAcceptanceBeads": "tockteam-qwzg.8.14.2.1",
+      "sourceCommit": "8c5adaec",
+      "sourceWiringComplete": true,
+      "taskAcceptanceComplete": false,
+      "parentComplete": false,
+      "mainPolicyRemainsColorPickerOnly": false,
+      "colorPickerRestrictionPreserved": true,
+      "inProcessPublicAppKitBridge": true,
+      "newRuntimeAppDependencyOrGlobalInputHook": false,
+      "nativeAlternatePropertyWired": true,
+      "actualNativeAlternateBehaviorVerified": false,
+      "actualNativeMouseKeyboardAccessibilityVerified": false,
+      "specialKeyMappingsVerified": false,
+      "specialKeyMappingConfirmedBug": false,
+      "isolatedUniversalCompileVerified": true,
+      "actualPlainNodeConstructorRefusalVerified": true,
+      "electronOrSignedPackageLoadingVerified": false,
+      "focusedPassed": 46,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "focusedPredatesOnlyPrivateConvertedTextBudgetChange": true,
+      "currentAllUserAndSelectedBundledContractsPassed": 1334,
+      "currentAllUserAndSelectedBundledContractsFailed": 0,
+      "currentAllUserAndSelectedBundledContractsSkipped": 27,
+      "currentAllUserAndSelectedBundledContractsTotal": 1361,
+      "countsAreAdditive": false,
+      "typecheckExit": 0,
+      "confirmedDevelopmentSafetyFindingsFixed": 3,
+      "independentFinalNewFindings": 0,
+      "reviewModel": "openai-codex/gpt-6-astra:high",
+      "reviewRun": "195f4b73-55d4-44b4-9d4c-fd1f65d25352",
+      "reviewedCurrentAndSavedPinsMatched": 16,
+      "unrelatedPendingPinsPreserved": 291,
+      "nativeMenuOrScreenshotsProduced": false,
+      "rootBuildStageInstalledVerified": false,
+      "scope": "Original first-party public-AppKit Node-API bridge and selected production Main/CommandOwner lifetime, inert named-symbol/primitive menu model, alternate masks and typed owned events, real first-party children with fake image/menu boundaries, actual universal compile/plain-Node refusal. Not real AppKit presentation/keyboard/mouse/tracking/accessibility, Electron/signed-package loading, complex icons, saved activation/coalesced refresh/accepted-action queue/deadline policy, full Desktop/root/build/stage/installed/third-party/account/human acceptance",
+      "evidence": ".beads/reports/2026-10-18-raycast-mac-menu.md"
+    },
     "genericMenuTransport": {
       "beads": "tockteam-qwzg.8.14.1",
+      "historicalCheckpoint": true,
+      "currentIntegration": "macMenuDesktop",
       "sourceCommit": "ef4fa159",
       "finiteApiTransportComplete": true,
       "parentComplete": false,
@@ -1064,7 +1116,8 @@
       "beads": "tockteam-qwzg.8",
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
       "genericMenuRefreshBeads": "tockteam-qwzg.8.14",
-      "limitations": "Bounded generic menu data and exact typed clicks are source-verified through real first-party children; Main still admits only the Color Picker saved-color projection. Generic native title/icon/tooltip/shortcut/Option alternate behavior, saved activation, queued native interactions and bounded/coalesced refresh remain missing or unverified"
+      "macMenuBeads": "tockteam-qwzg.8.14.2",
+      "limitations": "Generic inert data/typed clicks and the original first-party Mac native bridge are source-verified with selected Main/real children/fake native boundaries, universal compile and actual plain-Node refusal; Color Picker restrictions remain unchanged. Real AppKit title/icon/tooltip/shortcut/Option alternates/mouse/keyboard/tracking/accessibility and Electron/signed-package loading remain unverified. Complex icons, saved activation, queued accepted actions, bounded/coalesced refresh/deadlines and full Desktop/installed/human acceptance remain incomplete"
     },
     {
       "id": "menu-lifecycle",
