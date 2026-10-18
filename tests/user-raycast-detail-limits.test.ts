@@ -55,7 +55,9 @@ for (const [name, tree] of [
   ['callback tag list outside metadata', node('root', {}, [node('raycast-detail-tag-list', { title: 'Tags' }, [node('raycast-detail-tag', { text: 'Tag', actionEventId: 'action-0' })])])],
   ['aggregate text overflow', detail([metadata(Array.from({ length: 17 }, () => label('x'.repeat(16384))))])],
 ] as const) test(`owned projection rejects ${name} before a usable Detail frame`, { timeout: 10000 }, async t => {
-  await assert.rejects(open(t, tree), /Invalid extension projection/)
+  await assert.rejects(open(t, tree), name === 'aggregate text overflow'
+    ? { message: 'Error: Extension projection text exceeds limit' }
+    : /Invalid extension projection/)
 })
 
 for (const [name, tree] of [
@@ -66,6 +68,7 @@ for (const [name, tree] of [
   ['aggregate tag callback overflow', detail([metadata(Array.from({ length: 17 }, (_, row) => node('raycast-detail-tag-list', { title: 'Tags' }, Array.from({ length: 16 }, (_, tag) => node('raycast-detail-tag', { text: 'Tag', actionEventId: `action-${row * 16 + tag}` })))))])],
   ['duplicate tag handle', detail([metadata([node('raycast-detail-tag-list', { title: 'Tags' }, [node('raycast-detail-tag', { text: 'First', actionEventId: 'action-0' }), node('raycast-detail-tag', { text: 'Second', actionEventId: 'action-0' })])])])],
   ['tag handle outside Detail metadata', node('root', {}, [node('raycast-detail-tag-list', { title: 'Tags' }, [node('raycast-detail-tag', { text: 'Tag', actionEventId: 'action-0' })])])],
+  ['aggregate text overflow', detail([metadata(Array.from({ length: 17 }, () => label('x'.repeat(16384))))])],
 ] as const) test(`Host independently rejects forged ${name} before forwarding a Detail frame`, { timeout: 10000 }, async t => {
   const packet = node('root', {}, tree.type === 'root' ? tree.children : [tree])
   await assert.rejects(open(t, detail(), `(() => { process.stdout.write(JSON.stringify({ type: 'ready', extensionId: process.env.TOCKTEAM_USER_RAYCAST_ID, sessionId: process.env.TOCKTEAM_USER_RAYCAST_SESSION, revision: 0, root: ${JSON.stringify(packet)} }) + '\\n'); return React.createElement(Detail, { markdown: 'Must not become usable' }); })()`), /Invalid extension projection/)
