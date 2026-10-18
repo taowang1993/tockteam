@@ -1,20 +1,13 @@
-import { fromMarkdown } from 'mdast-util-from-markdown'
+import { parseUserRaycastDetailContent, readUserRaycastMarkdownLinkHandles, type UserRaycastMarkdownNode as MarkdownNode } from './user-raycast-detail-content.ts'
 
-type MarkdownNode = { type: string; value?: string | undefined; alt?: string | null | undefined; depth?: number | undefined; ordered?: boolean | null | undefined; start?: number | null | undefined; spread?: boolean | null | undefined; children?: MarkdownNode[] | undefined }
 const tags: Readonly<Record<string, string>> = { paragraph: 'p', strong: 'strong', emphasis: 'em', break: 'br', inlineCode: 'code', blockquote: 'blockquote', listItem: 'li', thematicBreak: 'hr' }
 const classes: Readonly<Record<string, string>> = { heading: 'my-2 font-semibold', paragraph: 'my-2', inlineCode: 'rounded bg-muted px-1 font-mono text-sm', blockquote: 'my-2 border-l-2 border-border pl-3', listItem: 'my-1', thematicBreak: 'my-3 border-0 border-t border-border' }
 const headingSizes: Readonly<Record<number, string>> = { 1: 'text-xl', 2: 'text-lg', 3: 'text-base', 4: 'text-sm', 5: 'text-sm', 6: 'text-sm' }
 
-/** Text-only CommonMark: raw HTML stays literal; links and images stay visibly unavailable. */
-export function renderUserRaycastDetailMarkdown(document: Document, markdown: string): HTMLElement {
-  if (typeof markdown !== 'string' || markdown.length > 16384 || new TextEncoder().encode(markdown).byteLength > 16384) throw new Error('Markdown exceeds the byte limit.')
-  const tree = fromMarkdown(markdown), pending: Array<{ node: MarkdownNode; depth: number }> = [{ node: tree, depth: 0 }]
-  let nodes = 0
-  while (pending.length) {
-    const current = pending.pop()!
-    if (++nodes > 2048 || current.depth > 32) throw new Error('Markdown exceeds the structure limit.')
-    for (const child of current.node.children ?? []) pending.push({ node: child, depth: current.depth + 1 })
-  }
+/** CommonMark with literal HTML and links that activate only through owned private handles. */
+export function renderUserRaycastDetailMarkdown(document: Document, markdown: string, actions?: { links: unknown; createLink: (id: string) => HTMLButtonElement }): HTMLElement {
+  const { tree, links, linkIndexes } = parseUserRaycastDetailContent(markdown)
+  const handles = actions && readUserRaycastMarkdownLinkHandles(actions.links, links.length)
   const content = document.createElement('div')
   content.className = 'min-w-0 break-words text-sm'
   const append = (parent: Node, node: MarkdownNode, tightItem = false): void => {
@@ -22,6 +15,17 @@ export function renderUserRaycastDetailMarkdown(document: Document, markdown: st
     if (node.type === 'root' || node.type === 'paragraph' && tightItem) { for (const child of node.children ?? []) append(parent, child); return }
     if (node.type === 'definition') return
     if (node.type === 'link' || node.type === 'linkReference' || node.type === 'image' || node.type === 'imageReference') {
+      const index = linkIndexes.get(node)
+      if (index !== undefined && handles && actions) {
+        const control = actions.createLink(handles[index]!)
+        control.type = 'button'; control.setAttribute('role', 'link'); control.dataset.slot = 'detail-markdown-link'
+        control.className = 'inline max-w-full whitespace-normal break-words rounded-sm border-0 bg-transparent p-0 text-left text-inherit [font:inherit] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
+        const title = links[index]!.title
+        if (typeof title === 'string') control.title = title
+        for (const child of node.children ?? []) append(control, child)
+        if (!control.textContent?.trim()) control.append(document.createTextNode('Open Link'))
+        parent.appendChild(control); return
+      }
       const label = document.createElement('span'), notice = document.createElement('span'), image = node.type === 'image' || node.type === 'imageReference'
       if (image) label.appendChild(document.createTextNode(node.alt ?? ''))
       else for (const child of node.children ?? []) append(label, child)

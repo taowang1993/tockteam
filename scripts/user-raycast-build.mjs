@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 
@@ -20,9 +20,13 @@ function retainNotices(output, entries, retainedOnly = []) {
   const terms = readFileSync(join(parser.folder, 'LICENSE'), 'utf8').split('Permission is hereby granted')[1]
   if (!terms) throw new Error('Missing MIT permission text')
   const inventory = []
+  const retained = new Set()
   const allEntries = [...Object.entries(entries).map(([name, entry]) => ({ name, entry })), ...retainedOnly]
   for (const { name, entry, versioned = false } of allEntries) {
-    const { folder, metadata } = packageInfo(name, entry), source = join(folder, 'LICENSE')
+    const { folder, metadata } = packageInfo(name, entry), key = `${name}@${metadata.version}`
+    if (retained.has(key)) continue
+    retained.add(key)
+    const source = ['LICENSE', 'license', 'LICENSE.md', 'license.md'].map(name => join(folder, name)).find(existsSync) ?? join(folder, 'LICENSE')
     const file = `${name.replace(/[^\w.-]/g, '_')}${versioned ? `@${metadata.version}` : ''}.LICENSE`
     const supplemental = !existsSync(source)
     if (supplemental) {
@@ -33,6 +37,16 @@ function retainNotices(output, entries, retainedOnly = []) {
   }
   copyFileSync(fileURLToPath(new URL('../assets/raycast/builtin-image-provenance.json', import.meta.url)), join(directory, 'raycast-builtin-image-provenance.json'))
   writeFileSync(join(directory, 'inventory.json'), JSON.stringify(inventory, null, 2) + '\n')
+}
+function bundledRuntimePackages(root, metafile) {
+  const packages = new Map()
+  for (const input of Object.keys(metafile.inputs)) {
+    const entry = resolve(root, input)
+    if (!entry.includes(`${sep}node_modules${sep}`)) continue
+    const metadata = JSON.parse(readFileSync(packageInfoFromEntry(entry), 'utf8'))
+    packages.set(`${metadata.name}@${metadata.version}`, { name: metadata.name, entry, versioned: true })
+  }
+  return [...packages.values()]
 }
 function installedRuntimePackages(rootEntry) {
   const pending = [rootEntry], found = new Map()
@@ -62,13 +76,14 @@ export async function buildUserRaycast(output) {
   const { metadata } = packageInfo('fast-xml-parser', xml)
   const dependencies = Object.fromEntries(Object.keys(metadata.dependencies).map(name => [name, require.resolve(name)]))
   const aliases = { 'fast-xml-parser': xml, ...dependencies }
-  await Promise.all([
-    build({ entryPoints: [join(root, 'src/user-raycast-child.ts')], outfile: join(output, 'child.mjs'), bundle: true, packages: 'external', external: ['./api.mjs'], alias: aliases, format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
+  const [child] = await Promise.all([
+    build({ absWorkingDir: root, entryPoints: [join(root, 'src/user-raycast-child.ts')], outfile: join(output, 'child.mjs'), bundle: true, packages: 'bundle', external: ['react', 'react-reconciler', './api.mjs'], alias: aliases, format: 'esm', platform: 'node', target: 'node24', metafile: true, logLevel: 'silent' }),
     build({ entryPoints: [join(root, 'src/trusted-raycast-compat-api.ts')], outfile: join(output, 'api.mjs'), bundle: true, packages: 'external', format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
   ])
   // Retain the exact source license for generated Lucide vectors without adding Lucide to the runtime bundle.
   retainNotices(output, aliases, [
     { name: 'lucide', entry: fileURLToPath(import.meta.resolve('lucide')) },
     ...installedRuntimePackages(fileURLToPath(import.meta.resolve('color'))),
+    ...bundledRuntimePackages(root, child.metafile),
   ])
 }

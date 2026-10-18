@@ -752,14 +752,22 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const renderDetail = (node: Node, sessionId: string, selected = false): HTMLElement => {
     const region = document.createElement('section'), format = document.createElement('span'), loading = document.createElement('p')
     let text: HTMLElement
-    try { text = renderUserRaycastDetailMarkdown(document, String(node.props.markdown ?? '')) }
+    try { text = renderUserRaycastDetailMarkdown(document, String(node.props.markdown ?? ''), {
+      links: node.children.filter(child => typeof child !== 'string' && child?.type === 'raycast-detail-markdown-link'),
+      createLink: id => {
+        const screen = navigationKey, revision = active?.revision
+        const control = button('', id, () => runAction(id, sessionId, undefined, () => control.isConnected && !control.closest('[hidden], [inert], [aria-hidden="true"]') && navigationKey === screen && active?.revision === revision))
+        control.disabled = actionPending
+        return control
+      },
+    }) }
     catch {
       text = document.createElement('p'); text.className = 'm-0 min-w-0 break-words text-sm'; text.setAttribute('role', 'alert')
       text.textContent = 'This Markdown could not be displayed.'
     }
     region.setAttribute('aria-label', 'Extension Detail'); region.setAttribute('aria-busy', String(node.props.isLoading === true))
     region.className = 'flex min-w-0 flex-col gap-3 rounded-md border border-border p-3'
-    format.dataset.slot = 'detail-format'; format.className = 'text-xs font-medium text-muted-foreground'; format.textContent = 'Markdown (Text Only)'
+    format.dataset.slot = 'detail-format'; format.className = 'text-xs font-medium text-muted-foreground'; format.textContent = 'Markdown'
     text.dataset.slot = 'detail-text'
     loading.className = 'm-0 text-sm text-muted-foreground'; loading.setAttribute('role', 'status'); loading.textContent = 'Loading…'; loading.hidden = node.props.isLoading !== true
     const content = document.createElement('div'), body = document.createElement('div')

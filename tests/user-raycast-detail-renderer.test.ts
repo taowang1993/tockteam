@@ -34,7 +34,7 @@ test('standalone Detail displays labeled CommonMark text, loading and session-ow
   const region = f.document.querySelector<HTMLElement>('[aria-label="Extension Detail"]')!
   assert.ok(region, 'Standalone Detail must not become an empty collection')
   assert.equal(region.getAttribute('aria-busy'), 'true')
-  assert.equal(region.querySelector('[data-slot="detail-format"]')?.textContent, 'Markdown (Text Only)')
+  assert.equal(region.querySelector('[data-slot="detail-format"]')?.textContent, 'Markdown')
   assert.equal(region.querySelector('h1')?.textContent, 'Heading')
   assert.equal(region.querySelector('strong')?.textContent, 'Bold syntax')
   assert.ok(region.querySelector('[data-slot="detail-text"]')?.textContent?.includes('<script>alert(1)</script>'))

@@ -25,11 +25,14 @@ import { isUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastC
 import { resolveUserRaycastImagePair, type UserRaycastResolvedImage } from './user-raycast-image-assets.ts'
 import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS } from './user-raycast-grid-content.ts'
 import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS, USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS } from './user-raycast-item-icon.ts'
+import { parseUserRaycastDetailContent } from './user-raycast-detail-content.ts'
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
 import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string>; selectionId?: string; actionId?: string }
+const markdownLinkNodes = new WeakSet<Node>()
+const markdownLinkOwners = new WeakMap<Node, { markdown: string; links: Array<{ url: string; node: Node }> }>()
 const root: Node = { type: 'root', props: {}, children: [] }
 const extensionId = process.env.TOCKTEAM_USER_RAYCAST_ID!
 const sessionId = process.env.TOCKTEAM_USER_RAYCAST_SESSION!
@@ -178,6 +181,7 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   if (++projectionBudget.nodes > USER_RAYCAST_PROJECTION_NODE_LIMIT) throw Error('Extension projection node limit exceeded')
   if (depth > 32 || typeof value.type !== 'string' || value.type.length > 128) throw Error('Invalid extension projection')
   const props: Record<string, string | number | boolean | null | readonly string[]> = {}
+  if (value.type === 'raycast-detail-markdown-link' && !markdownLinkNodes.has(value)) throw new Error('Invalid caller-supplied Markdown link')
   // Tag callbacks acquire handles only through the private runtime, never caller props.
   if ((value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && Object.hasOwn(value.props, 'actionEventId')) throw new Error(`Invalid extension projection: caller-supplied Detail ${value.type === 'raycast-detail-tag' ? 'tag' : 'link'} handle`)
   if (value.type === 'raycast-menu-item' && Object.hasOwn(value.props, 'actionEventId')) throw new Error('Invalid extension projection: caller-supplied menu handle')
@@ -222,7 +226,7 @@ const serialize = (value: Node | string, depth = 0): unknown => {
     if (id === null || !isUserRaycastSelectionId(id) || selectionIds.has(id)) throw new Error('Invalid or duplicate collection item ID')
     props.id = id; selectionIds.add(id)
   }
-  if ((value.type === 'raycast-action' || value.type === 'raycast-menu-item' || value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && typeof value.props.onAction === 'function') {
+  if ((value.type === 'raycast-action' || value.type === 'raycast-menu-item' || value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link' || value.type === 'raycast-detail-markdown-link') && typeof value.props.onAction === 'function') {
     const id = value.actionId!
     const action = value.props.onAction as (event?: { type: 'left-click' | 'right-click' }) => unknown
     if (value.type === 'raycast-action' && (value.props.pickDateType === 'date' || value.props.pickDateType === 'date_time')) {
@@ -240,6 +244,23 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   })
   const children = value.children.flatMap(child => typeof child !== 'string' && child.type === 'raycast-navigation-screen'
     ? child.props.active === true ? child.children : [] : [child])
+  if (value.type === 'raycast-detail') {
+    const markdown = value.props.markdown ?? ''
+    if (typeof markdown !== 'string' || Buffer.byteLength(markdown) > 16384) throw new Error('Invalid extension projection')
+    let owner = markdownLinkOwners.get(value)
+    if (!owner || owner.markdown !== markdown) {
+      const previous = owner
+      const links = parseUserRaycastDetailContent(markdown).links.map((link, index) => {
+        const retained = previous?.links[index]
+        if (retained?.url === link.url) return retained
+        const node: Node = { type: 'raycast-detail-markdown-link', props: { index, onAction: () => api.open(link.url) }, children: [], actionId: `action-${actionSequence++}` }
+        markdownLinkNodes.add(node)
+        return { url: link.url, node }
+      })
+      owner = { markdown, links }; markdownLinkOwners.set(value, owner)
+    }
+    children.push(...owner.links.map(link => link.node))
+  }
   if (Object.keys(props).length > 64 || Object.keys(props).some(key => key.length > 128)) throw Error('Invalid extension projection')
   for (const entry of Object.values(props)) {
     if (typeof entry === 'string') countProjectionText(entry)
