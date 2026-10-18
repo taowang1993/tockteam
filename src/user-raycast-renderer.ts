@@ -175,7 +175,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const hint = document.createElement('kbd'); hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; hint.textContent = shortcut.label; control.append(hint)
   }
   const toasts = createUserRaycastToasts(document, {
-    run: (frame, action, current) => runAction(action.eventId, frame.sessionId, undefined, current, undefined, { id: frame.toastId, revision: frame.toastRevision }),
+    run: async (frame, action, current) => {
+      // A reply must not wait behind the action or field callback that is awaiting it.
+      if (disposed || active?.sessionId !== frame.sessionId || !current()) throw new Error('Toast action is no longer visible')
+      await bridge.userRaycastEvent({ sessionId: frame.sessionId, revision: active.revision, eventId: action.eventId, kind: 'toastAction', toastId: frame.toastId, toastRevision: frame.toastRevision })
+    },
     decorate: (control, action) => setActionPresentation(control, { title: action.title, ...(action.shortcut === undefined ? {} : { shortcut: action.shortcut }) }),
     error: error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') },
   })
@@ -481,7 +485,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const setActionPending = (pending: boolean): void => {
     actionPending = pending
-    toasts.setBlocked(pending || !active)
+    toasts.setBlocked(!active)
     close.disabled = Boolean(navigationEventId && pending)
     const search = rendered.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')
     if (search) search.disabled = pending
@@ -491,7 +495,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (!pending) seedSearchAccessory()
   }
   let closeDatePicker: (() => void) | undefined
-  const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }, toast?: { id: string; revision: number }): Promise<void> => {
+  const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {
     for (const field of fields.values()) flushSearch(field)
     let pending: Promise<void>
     do { pending = fieldQueue; await pending } while (pending !== fieldQueue)
@@ -501,11 +505,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (fieldFailures.size) throw fieldFailures.values().next().value
     if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')
-    if (isCurrent && !isCurrent()) throw new Error(toast ? 'Toast action is no longer visible' : 'Detail action is no longer visible')
+    if (isCurrent && !isCurrent()) throw new Error('Detail action is no longer visible')
     if (actionPending) return
     setActionPending(true)
     if (date && active.revision !== date.revision) { setActionPending(false); throw new Error('Date action changed. Open the picker again.') }
-    try { await bridge.userRaycastEvent(toast ? { sessionId, revision: active.revision, eventId: id, kind: 'toastAction', toastId: toast.id, toastRevision: toast.revision } : date ? { sessionId, revision: date.revision, eventId: id, kind: 'datePicked', value: date.value } : { sessionId, revision: active.revision, eventId: id, kind: 'action' }) }
+    try { await bridge.userRaycastEvent(date ? { sessionId, revision: date.revision, eventId: id, kind: 'datePicked', value: date.value } : { sessionId, revision: active.revision, eventId: id, kind: 'action' }) }
     catch (error) { if (!disposed && active?.sessionId === sessionId) { setActionPending(false); throw error } }
   }
   const activateAction = (action: Node, control: HTMLButtonElement, sessionId: string, submitForm?: string, isVisible?: () => boolean): Promise<void> | void => {
@@ -778,16 +782,17 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       return
     }
     if (message.type === 'outcome') {
-      if (!isUserRaycastViewMessage(message)) return
+      if (!isUserRaycastViewMessage(message) || !active || message.extensionId !== active.extensionId || message.sessionId !== active.sessionId) return
+      const toastOutcome = toasts.complete(message.eventId!)
       const text = message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', role = message.succeeded ? 'status' : 'alert'
       if (message.eventId === 'run' && runtimeMode() === 'no-view') { completedRun = { text, role }; if (!message.feedbackPending) active = undefined }
-      if (message.eventId !== 'run' || !message.feedbackPending) setActionPending(false)
+      if (!toastOutcome && (message.eventId !== 'run' || !message.feedbackPending)) setActionPending(false)
       applyFocusRequests(); setFeedback(text, role); return
     }
     if (message.type === 'toast') {
       if (message.toastId !== undefined) {
         if (!active || message.extensionId !== active.extensionId || message.revision !== active.revision || !isUserRaycastViewMessage(message)) return
-        toasts.update(message as UserRaycastMessage & { toastId: string; toastRevision: number }); toasts.setBlocked(actionPending); return
+        toasts.update(message as UserRaycastMessage & { toastId: string; toastRevision: number }); toasts.setBlocked(!active); return
       }
       setFeedback(message.title ?? ''); return
     }
@@ -1125,10 +1130,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     } else goBack()
   }
   const shortcutKeydown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || event.isComposing || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || actionPending || !active) return
+    if (event.defaultPrevented || event.isComposing || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || !active) return
     const target = event.target as HTMLElement | null
     if (target?.closest('[data-user-raycast-arguments]')) return
-    if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'p' && searchAccessory?.row.isConnected) { event.preventDefault(); event.stopPropagation(); searchAccessory.accessory?.open(); return }
+    if (!actionPending && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'p' && searchAccessory?.row.isConnected) { event.preventDefault(); event.stopPropagation(); searchAccessory.accessory?.open(); return }
     const modifiers = Number(event.metaKey) | Number(event.ctrlKey) << 1 | Number(event.altKey) << 2 | Number(event.shiftKey) << 3
     if (!modifiers) return
     const key = event.key.toLowerCase(), editable = target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')

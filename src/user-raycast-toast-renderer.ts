@@ -13,13 +13,19 @@ export function createUserRaycastToasts(document: Document, options: {
   element.setAttribute('aria-label', 'Extension Notifications'); element.hidden = true
   element.className = 'sticky bottom-0 z-20 flex min-w-0 flex-col gap-2 bg-background py-2'
   const rows = new Map<string, { frame: Frame; card: HTMLElement; title: HTMLElement; message: HTMLElement; status: HTMLElement; actions: HTMLElement; controls: Map<string, HTMLButtonElement> }>()
+  const pending = new Map<string, { eventId: string }>()
   let blocked = false
-  const available = () => { for (const row of rows.values()) for (const control of row.controls.values()) control.disabled = blocked }
-  const clear = (): void => { for (const row of rows.values()) for (const control of row.controls.values()) control.disabled = true; rows.clear(); element.replaceChildren(); element.hidden = true }
+  const available = () => { for (const row of rows.values()) for (const control of row.controls.values()) control.disabled = blocked || pending.has(row.frame.toastId) || pending.size >= USER_RAYCAST_TOAST_LIMIT }
+  const clear = (): void => { for (const row of rows.values()) for (const control of row.controls.values()) control.disabled = true; rows.clear(); pending.clear(); element.replaceChildren(); element.hidden = true }
+  const complete = (eventId: string): boolean => {
+    const entry = [...pending].find(([, action]) => action.eventId === eventId)
+    if (!entry) return false
+    pending.delete(entry[0]); available(); return true
+  }
   const update = (frame: Frame): void => {
     let row = rows.get(frame.toastId)
     if (row && (row.frame.sessionId !== frame.sessionId || frame.toastRevision <= row.frame.toastRevision)) return
-    if (frame.toastOperation === 'hide') { row?.card.remove(); rows.delete(frame.toastId); element.hidden = rows.size === 0; return }
+    if (frame.toastOperation === 'hide') { for (const control of row?.controls.values() ?? []) control.disabled = true; row?.card.remove(); rows.delete(frame.toastId); element.hidden = rows.size === 0; return }
     if (!row) {
       if (frame.toastOperation !== 'show' || rows.size >= USER_RAYCAST_TOAST_LIMIT) return
       const card = document.createElement('article'), title = document.createElement('p'), message = document.createElement('p'), status = document.createElement('span'), actions = document.createElement('div')
@@ -40,9 +46,13 @@ export function createUserRaycastToasts(document: Document, options: {
         control = document.createElement('button'); control.type = 'button'; control.className = 'rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
         control.addEventListener('click', () => {
           const currentRow = rows.get(frame.toastId), accepted = currentRow?.frame, action = accepted?.[role]
-          if (blocked || !accepted || !action || !control!.isConnected || control!.closest('[hidden], [inert], [aria-hidden="true"]')) return
+          if (blocked || !accepted || !action || pending.has(accepted.toastId) || pending.size >= USER_RAYCAST_TOAST_LIMIT || !control!.isConnected || control!.closest('[hidden], [inert], [aria-hidden="true"]')) return
           const current = () => rows.get(accepted.toastId)?.frame === accepted && control!.isConnected
-          void options.run(accepted, action, current).catch(options.error)
+          const entry = { eventId: action.eventId }; pending.set(accepted.toastId, entry); available()
+          void Promise.resolve().then(() => { if (pending.get(accepted.toastId) === entry) return options.run(accepted, action, current) }).catch(error => {
+            if (pending.get(accepted.toastId) !== entry) return
+            pending.delete(accepted.toastId); available(); options.error(error)
+          })
         })
         row.controls.set(role, control); row.actions.append(control)
       }
@@ -50,5 +60,5 @@ export function createUserRaycastToasts(document: Document, options: {
     }
     row.actions.hidden = row.controls.size === 0; element.hidden = false; available()
   }
-  return { element, update, clear, setBlocked: (value: boolean) => { blocked = value; available() } }
+  return { element, update, clear, complete, setBlocked: (value: boolean) => { blocked = value; available() } }
 }

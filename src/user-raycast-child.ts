@@ -44,9 +44,11 @@ let activeField = false
 type ActionContext = Readonly<{ eventId: string; revision: number }>
 const actionContext = new AsyncLocalStorage<ActionContext>()
 let activeAction: ActionContext | undefined
-// A no-view default can await one Toast action without lending it the run's native slot.
+// Toast replies may unblock existing work without borrowing its accepted native-effect context.
 let activeRun: ActionContext | undefined
-type ActionWork = { context: ActionContext; invoke: () => unknown }
+const activeToasts = new Map<ActionContext, string>()
+const isCurrentAction = (context: ActionContext | undefined): context is ActionContext => !!context && (context === activeAction || context === activeRun || activeToasts.has(context))
+type ActionWork = { context: ActionContext; invoke: () => unknown; toastId?: string }
 const menuQueue: ActionWork[] = []
 const menuProjections = new Map<number, Map<string, (value?: string | null) => unknown>>()
 let acknowledgedMenuRevision = -1
@@ -198,7 +200,7 @@ const navigationReturns = new Map<ActionContext, { count: number; pending: Promi
 const runNavigationReturn = (callback: () => unknown): void => {
   const context = actionContext.getStore()
   let owned: { count: number; pending: Promise<ReturnOutcome>[] } | undefined
-  if (context && (context === activeAction || context === activeFieldContext)) {
+  if (context && (isCurrentAction(context) || context === activeFieldContext)) {
     owned = navigationReturns.get(context) ?? { count: 0, pending: [] }
     if (owned.count >= 256) throw new Error('Navigation return callback limit exceeded')
     owned.count++; navigationReturns.set(context, owned)
@@ -242,7 +244,7 @@ api.configureCompatibility({
     const copy = request.kind === 'copy', finder = request.kind === 'showInFinder', trash = request.kind === 'trash', app = request.kind === 'openApplication', filesystem = finder || request.kind === 'openFile', label = copy ? 'Copy' : finder ? 'Finder' : trash ? 'Trash' : app ? 'Application opening' : filesystem ? 'File opening' : 'Browser'
     const bounded = copy ? typeof request.text === 'string' && Buffer.byteLength(request.text) <= 131072 : trash ? isUserRaycastTrashPaths(request.paths) : app ? isUserRaycastApplicationOpenTarget(request.target) && isUserRaycastApplication(request.application) : filesystem ? isUserRaycastFilePath(request.path) : isUserRaycastWebUrl(request.url)
     const currentAction = actionContext.getStore()
-    if (!currentAction || currentAction !== activeAction && currentAction !== activeRun || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
+    if (!isCurrentAction(currentAction) || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
     const requestId = `native-${++nativeSequence}`
     const timer = setTimeout(() => { nativePending.delete(requestId); reject(new Error(`${label} timed out`)) }, 10000)
     nativePending.set(requestId, { context: currentAction, resolve, reject, timer })
@@ -300,7 +302,8 @@ const hostConfig: any = {
 const renderer = Reconciler(hostConfig)
 const container = renderer.createContainer(root, 0, null, false, null, '', reportError, reportError, reportError)
 const runAction = (work: ActionWork): void => {
-  const currentAction = activeAction = work.context
+  const currentAction = work.context
+  if (work.toastId) activeToasts.set(currentAction, work.toastId); else activeAction = currentAction
   Promise.resolve().then(() => actionContext.run(currentAction, work.invoke)).then(async () => {
     await settleNavigationReturns(currentAction)
     renderer.flushSyncWork(); await Promise.resolve()
@@ -310,9 +313,12 @@ const runAction = (work: ActionWork): void => {
     renderer.flushSyncWork(); await Promise.resolve()
     send({ type: 'outcome', extensionId, sessionId, ...currentAction, succeeded: false, message: String(error).slice(0, 512) })
   }).finally(() => {
-    activeAction = undefined
-    const next = menuQueue.shift()
-    if (next) runAction(next)
+    if (work.toastId) activeToasts.delete(currentAction)
+    else {
+      activeAction = undefined
+      const next = menuQueue.shift()
+      if (next) runAction(next)
+    }
   })
 }
 const apiUrl = pathToFileURL(join(process.cwd(), 'api.mjs')).href
@@ -344,7 +350,7 @@ process.stdin.on('data', (chunk: string) => {
     }
     if (event.type === 'native-result') {
       const waiting = typeof event.requestId === 'string' ? nativePending.get(event.requestId) : undefined
-      if (!waiting || waiting.context !== activeAction && waiting.context !== activeRun || event.revision !== waiting.context.revision || event.eventId !== waiting.context.eventId || typeof event.succeeded !== 'boolean') throw new Error('Stale native outcome')
+      if (!waiting || !isCurrentAction(waiting.context) || event.revision !== waiting.context.revision || event.eventId !== waiting.context.eventId || typeof event.succeeded !== 'boolean') throw new Error('Stale native outcome')
       clearTimeout(waiting.timer); nativePending.delete(event.requestId!)
       if (event.succeeded) waiting.resolve(); else waiting.reject(new Error(event.message ?? 'Copy failed'))
       continue
@@ -353,8 +359,8 @@ process.stdin.on('data', (chunk: string) => {
     if (event.kind === 'toastAction') {
       const { type: _type, ...input } = event, projection = toastProjections.get(event.toastRevision!)
       const invoke = projection && projection.id === event.toastId ? projection.actions.get(event.eventId!) : undefined
-      if (!isUserRaycastEvent(input) || input.sessionId !== sessionId || !invoke || activeAction || activeField) throw new Error('Invalid or stale Toast action')
-      runAction({ context: { eventId: event.eventId!, revision: input.revision }, invoke }); continue
+      if (!isUserRaycastEvent(input) || input.kind !== 'toastAction' || input.sessionId !== sessionId || !invoke || activeToasts.size >= USER_RAYCAST_TOAST_LIMIT || [...activeToasts.values()].includes(input.toastId)) throw new Error('Invalid or stale Toast action')
+      runAction({ context: { eventId: input.eventId, revision: input.revision }, invoke, toastId: input.toastId }); continue
     }
     if (event.kind === 'selectionChanged' || event.kind === 'searchChanged' && event.requestId !== undefined || event.kind === 'fieldChanged' || event.kind === 'fieldFocused' || event.kind === 'fieldBlurred' || event.kind === 'fieldSearchChanged') {
       const selecting = event.kind === 'selectionChanged', searching = event.kind === 'searchChanged'
