@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After explicitly activated generic menu refresh scheduling through one Desktop nearest timer and the existing Owner/Manager lane. Metadata/policy4eef7e35; integration4f325591. Focused167/167, typecheck0, independent33/33 with zero remaining findings; broader1452 pass/27 explicit skips/0failures,1479total. Four confirmed product/harness findings fixed, including isolated unreadable-install discovery and stale queued tick cancellation after a newer manual run. Cleanup31logs/2093distinct diagnostic child groups all ESRCH. No-view opt-in/settings/status, SDK/Color Picker parity, full feedback/provider flows, native live reconciliation/icons, actual AppKit/Electron/package/installed/human and remaining SDK/dispatch/provider/final matrix open. Full goal active/incomplete; not full requirement audit.",
+  "checkpoint": "After startup feedback transport and silence-policy fix78b3a56e: bounded32message/64KiB child snapshots wait for real ready; no Host revision relaxation. Menu Toast/background feedback suppressed without renewing idle lifetime. Focused131/131, typecheck0, independent26/26 zero remaining; broader1478pass/27explicit skips/0failures,1505total. Two confirmed bugs fixed. Cleanup19logs/1685distinct diagnostic child groups all ESRCH. Full Toast handles/update/hide/actions, stacked Toast/centered HUD/options/completion and confirmation dialogs remain incomplete, alongside remaining menu/SDK/dispatch/provider/native/Desktop/package/installed/human acceptance. Full goal active/incomplete; not full requirement audit.",
   "goal": {
     "active": true,
     "id": null,
@@ -55,15 +55,15 @@
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "0a8c265e9ce2f35a225bc8988e946c85018529891a7759e28f52a14d863e2f09"
+      "sha256": "1bc99b05df7d408a994d9665436cf4c44511ccad0ba710ac328434e1afd4c147"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "f788d4dd2a093ce8cc3071492a838be1ef6bc838fc99ad4396b19e70948b856a"
+      "sha256": "1585d972ef9155b237335cc0f6fd0a9c7000c3f40b674bb1c3ac971a9bfaae83"
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "ff5a9afe392d9b6a0b7bb2391ba46860c1757a2699ee41dc0c90b78176e9f217"
+      "sha256": "0de0b7d4dde26443a418dc8c1636582096462fbe2d51c4413b34c651d8f65b48"
     },
     {
       "path": "src/user-raycast-renderer.ts",
@@ -175,7 +175,9 @@
     { "path": "tests/user-raycast-menu-refresh-queue.test.ts", "sha256": "26abad80c26675e908c90f55485d6692e8b540a767251e86cafa95db6d2b0b4d" },
     { "path": "tests/user-raycast-menu-refresh-scheduler.test.ts", "sha256": "bd221a94e6856c8543f4a654d2a1d26fea943a6fa78ab82c7382f03841947ce3" },
     { "path": "tests/user-raycast-menu-refresh-state.test.ts", "sha256": "18794d3ea9107e6d4eabcf0979b892ecdcde97d9453af9207629785aaf942dc7" },
-    { "path": "tests/user-raycast-refresh-policy.test.ts", "sha256": "e4d1a4a8f725766f6d6bcf8f93f0eb191cc035c31a02d8a09053c5512dc7baa5" }
+    { "path": "tests/user-raycast-refresh-policy.test.ts", "sha256": "e4d1a4a8f725766f6d6bcf8f93f0eb191cc035c31a02d8a09053c5512dc7baa5" },
+    { "path": "tests/user-raycast-startup-feedback.test.ts", "sha256": "c1c29ad6b438d8a27da97516147017278ac0d549b5d205a3967ce5483c632014" },
+    { "path": "tests/user-raycast-startup-feedback-bounds.test.ts", "sha256": "a052586fe4164881b79224330b43c741b339ca63c937c829bb346e9e66a27f59" }
   ],
   "verification": {
     "macMenuDesktop": {
@@ -984,7 +986,61 @@
       "rootBuildStageInstalledVerified": false,
       "screenshotsProduced": false,
       "evidence": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
-      "scope": "Explicitly activated generic menu refreshes only: authenticated bounded intervals/history, one phased coalescing/backoff timer, low-priority existing Owner lane, unchanged saved inputs with actual background props, live opening adoption, full runtime completion, manual tick consumption, per-install fault isolation and cancellation. Source/selected production Main/real first-party offline child/fake-native/mock-clock checks. No no-view opt-in/status UI or automatic no-view execution, SDK/Color Picker lifecycle parity, full interactive feedback/provider flows, native live reconciliation/icons, actual AppKit/Electron/package/full-root/build/stage/installed/third-party/account/human acceptance."
+      "scope": "Explicitly activated generic menu refreshes only: authenticated bounded intervals/history, one phased coalescing/backoff timer, low-priority existing Owner lane, unchanged saved inputs with actual background props, live opening adoption, full runtime completion, manual tick consumption, per-install fault isolation and cancellation. Source/selected production Main/real first-party offline child/fake-native/mock-clock checks. No no-view opt-in/status UI or automatic no-view execution, SDK/Color Picker lifecycle parity, full interactive feedback/provider flows, native live reconciliation/icons, actual AppKit/Electron/package/full-root/build/stage/installed/third-party/account/human acceptance.",
+      "historicalCheckpoint": true,
+      "currentIntegration": "startupFeedback"
+    },
+    "startupFeedback": {
+      "beads": "tockteam-qwzg.8.2.11",
+      "sourceCommit": "78b3a56e",
+      "finiteStartupAndSilenceSourceWiringComplete": true,
+      "parentComplete": false,
+      "actualReadyBeforeQueuedFeedback": true,
+      "maximumQueuedMessages": 32,
+      "maximumQueuedEncodedJsonBytes": 65536,
+      "awaitedModuleInitializationDoesNotDeadlock": true,
+      "testedModuleAndRenderFailurePublishNoQueuedToast": true,
+      "hostSessionAndRevisionGuardsPreserved": true,
+      "optionalInertToastHudKind": true,
+      "legacyMissingKindRemainsToast": true,
+      "allMenuToastsSuppressed": true,
+      "manualMenuHudRemainsDistinguishable": true,
+      "backgroundNoViewFeedbackSuppressed": true,
+      "unopenedAutomaticMenuFeedbackSuppressed": true,
+      "suppressedFeedbackDoesNotRenewIdleLifetime": true,
+      "returnedToastHandleUpdateHideActionsComplete": false,
+      "stackedToastUiComplete": false,
+      "centeredHudOptionsAndOwnedCompletionComplete": false,
+      "confirmAlertAndSessionPreservationComplete": false,
+      "focusedPassed": 131,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "typecheckExit": 0,
+      "independentFocusedPassed": 26,
+      "independentFinalNewFindings": 0,
+      "independentReviewer": "/root/menu_deadline_review",
+      "confirmedInterimFindingsFixed": 2,
+      "allUserAndSelectedBundledContractsPassed": 1478,
+      "allUserAndSelectedBundledContractsFailed": 0,
+      "allUserAndSelectedBundledContractsSkipped": 27,
+      "allUserAndSelectedBundledContractsTotal": 1505,
+      "countsAreAdditive": false,
+      "cleanupAuditLogs": 19,
+      "recordedChildGroupsStopped": 1685,
+      "cleanupEvidence": "/tmp/tockteam-raycast-startup-feedback-cleanup.json",
+      "sdkReference": {
+        "version": "2.0.3",
+        "bytes": 317955,
+        "sha256": "1784c5f2adec5676e34d75950ebe25c12c4615df0d91a4ed596903a18bf4a2b3",
+        "installed": false,
+        "executed": false
+      },
+      "actualNativeInteractionVerified": false,
+      "electronOrSignedPackageLoadingVerified": false,
+      "rootBuildStageInstalledVerified": false,
+      "screenshotsProduced": false,
+      "evidence": ".beads/reports/2026-10-18-raycast-startup-feedback.md",
+      "scope": "Bounded truthful startup Toast/HUD transport, inert kind and menu/background silence, including suppression without idle renewal. Source/real offline first-party child/fake-native/pure and retained selected binding checks; no returned mutable Toast handle/update/hide/actions, full visible Toast/HUD/options/completion or confirmAlert. No actual AppKit/Electron/native/account/new third-party/product build/stage/installed/human acceptance."
     }
   },
   "requirements": [
@@ -1356,12 +1412,18 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "not-verified",
+        "source": "tests/user-raycast-startup-feedback.test.ts; tests/user-raycast-startup-feedback-bounds.test.ts; retained menu/runtime/contract checks",
         "ownedPreview": "not-verified",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-startup-feedback.md"
       },
-      "beads": "tockteam-qwzg.8",
-      "limitations": "Only bounded toast/HUD messages exist; confirmAlert and full lifecycle absent"
+      "beads": "tockteam-qwzg.8.2",
+      "limitations": "Transport/silence leaf only. Returned mutable Toast handle, public uppercase styles/legacy aliases, show/hide/update/actions, stacked Toast and centered HUD/options/owned completion, confirmAlert/cancel/session preservation remain incomplete. No actual native/Desktop/installed/human feedback acceptance.",
+      "startupFeedbackBeads": "tockteam-qwzg.8.2.11",
+      "completedMembers": [
+        "Bounded primitive startup feedback waits for actual ready ownership and retains order without Host guard relaxation",
+        "Inert Toast/HUD distinction, menu/background silence and hidden-feedback idle release in first-party child/source checks"
+      ]
     },
     {
       "id": "environment",
@@ -1759,7 +1821,8 @@
     "detailAndActions": "Audit inline markup, safe sized images/tables, metadata placement, rowless primary/panel actions and section/loose/submenu boundaries with empty sections suppressed",
     "dispatchAndLifecycle": "Activated generic menu timer/floors/backoff/teardown now have finite source evidence in menuRefresh. Continue independent deep-link owner/slug/JSON/fallback/type/unknown-command behavior, no-view opt-in/settings/status and full SDK menu lifecycle without Raycast scheme takeover.",
     "runtime": "Audit concrete real-Node streaming/children/WebSocket/WASM/helper lifetimes, not import counts; do not deliberately regress working real Node to Tinycast exclusions",
-    "custody": "Audit all per-extension/command preferences, support/assets, metadata, scheduler/menu records and uninstall cleanup; preserve existing compatibility IDs/data and user disablement"
+    "custody": "Audit all per-extension/command preferences, support/assets, metadata, scheduler/menu records and uninstall cleanup; preserve existing compatibility IDs/data and user disablement",
+    "feedback": "Startup ownership, bounds and silence/idle policy have finite evidence in startupFeedback. Continue exact pinned public Toast class/overloads/styles/legacy aliases, handle show/hide/update/actions, centered HUD/options/owned completion and session-preserving confirmAlert without granting native effects outside accepted actions."
   },
   "interpretation": "Current finite inventory and proving-scope map, not a completion claim. Missing or partial rows remain work under Beads; historical reports and closed leaves do not satisfy broader final gates. Rendered artifacts prove their captured source pins only: newer backend runtime checks do not silently refresh earlier full visual/composition evidence. The October3 ledger remains unchanged."
 }
