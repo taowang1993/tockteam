@@ -10,6 +10,8 @@ import { createUserRaycastStorage } from './user-raycast-storage.ts'
 import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
 import { prepareUserRaycastLaunch, UserRaycastCommandLaunchError, type UserRaycastLaunchInput, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
 import { userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
+import { createUserRaycastAlertChoices } from './user-raycast-alert-choices.ts'
+import type { UserRaycastAlertChoices } from './user-raycast-alert-presentation.ts'
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const COMMAND = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/
@@ -176,6 +178,23 @@ export class UserRaycastInstall {
     const state = this.path('state')
     if (!existsSync(state)) return
     return createUserRaycastMenuState(join(state, `${extensionId}.json.menu-commands.v1.json`), extensionId)
+  }
+  confirmationChoices(extensionId: string, command: string, expectedDigest: string): UserRaycastAlertChoices {
+    const current = (): void => {
+      this.requireSupportIdentity(extensionId, expectedDigest)
+      const snapshot = this.inspectSnapshot(this.path('current'))!
+      if (candidate(snapshot.files, command).extensionId !== extensionId) throw Error('Confirmation command identity changed')
+    }
+    current(); this.statePath(extensionId)
+    return createUserRaycastAlertChoices(join(this.path('state'), `${extensionId}.json.confirmation-dialogs.v1.json`), extensionId).bind(command, expectedDigest, current)
+  }
+  /** An explicit command-settings operation; disabled commands remain manageable. */
+  resetConfirmationDialogs(command: string, expectedDigest: string): void {
+    const snapshot = this.inspectSnapshot(this.path('current')), trust = this.readDecision()
+    if (!snapshot || snapshot.candidate.digest !== expectedDigest || trust.digest !== expectedDigest) throw Error('Confirmation installation changed')
+    const selected = candidate(snapshot.files, command)
+    this.statePath(selected.extensionId)
+    createUserRaycastAlertChoices(join(this.path('state'), `${selected.extensionId}.json.confirmation-dialogs.v1.json`), selected.extensionId).reset(command, expectedDigest)
   }
   /** Inert cold reads never activate a command, create files, or import its JavaScript. */
   menuRecords(): readonly UserRaycastSavedMenu[] {
