@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "75527289 saves bounded Detail Markdown images. Final root/independent 30/30 and both compilers 0; broader 253 files, 2,048 passed, 27 skipped, 2,075 total, zero failed/cancelled. All 14 saved/current/reviewed hashes and 275 pins/37 groups match. Six confirmed source findings fixed. Superseded reviewer receipts with missing OS IDs are excluded; current process scans clear. Visual/native/network/AT/installed/human and full handoff remain open; Goal/audit flags false.",
+  "checkpoint": "e648c0c8 saves the declared-preference schema, private Host overrides and actual child injection. Root/independent 43/43 and compilers 0; broader 257 files, 2,079 passed, 27 skipped, 2,106 total, zero failed/cancelled. All eight saved/reviewed/current paths and 281 pins/37 groups match. Three confirmed review findings fixed. Preferences editor, native pickers/Application projection, openExtensionPreferences, Desktop/installed/human and full handoff remain open; Goal/audit flags false.",
   "goal": {
     "active": true,
     "id": null,
@@ -59,7 +59,7 @@
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "55d949a4d7acc9f3383bd5e7fc53bd283d981de3c81f31fd2d1e891bf3be8994"
+      "sha256": "9ea52f7a3cde16b00b9cb34cb343be3f2489f68db9938eb3d7a6b4b2627bc220"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "a2f68a34304054ef3309b3a1362751d32f1dafb9d62d33c36977ffb174599f59"
+      "sha256": "303db63789692ecc68d0a0dc600fa7f78037d9271e59219e5e4abb99e61b083c"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -1116,6 +1116,30 @@
     {
       "path": "tests/user-raycast-markdown-images.test.ts",
       "sha256": "27523b9c37a32e2249c2ef58f40d4bab386b7fdfc1b0ff6587f2fb85c84cede9"
+    },
+    {
+      "path": "src/user-raycast-preference-store.ts",
+      "sha256": "22bf1bbd866afaca5f4bcb7b88bcf1bff87b037bc5a92d1f7d3fdd051c91799e"
+    },
+    {
+      "path": "src/user-raycast-preferences.ts",
+      "sha256": "aa6fee410a48b1515ab4e466e179afcbb8ffbeec902f531642776f863373bfd7"
+    },
+    {
+      "path": "tests/user-raycast-preference-store.test.ts",
+      "sha256": "638bef94fe33416b73d4b7a4fd8100f9d481eccf15b46a1d36944bbff5267be6"
+    },
+    {
+      "path": "tests/user-raycast-preferences-child.test.ts",
+      "sha256": "6775e6bc049d5d6b7846c2ccf166b1a66188833e7e5d049a31156b34c62689a3"
+    },
+    {
+      "path": "tests/user-raycast-preferences-install.test.ts",
+      "sha256": "39b3e438fafb713442758bd2a62ceb9800de4d35736d0799bac09f2d57902859"
+    },
+    {
+      "path": "tests/user-raycast-preferences.test.ts",
+      "sha256": "eafd94234ba96f9d64f71076c1244b268ae076205eca19d8bc5c882dbbcd261e"
     }
   ],
   "verification": {
@@ -5168,6 +5192,107 @@
       "fullMarkdownImplemented": false,
       "handoffAcceptanceComplete": false,
       "evidence": ".beads/reports/2026-10-19-raycast-markdown-images.md"
+    },
+    "declaredPreferences": {
+      "beads": "tockteam-qwzg.8.2.17",
+      "reviewedCommit": "e648c0c85a46187f5271316edbd25c3dc9626786",
+      "reviewedTree": "7525cd726838c16eacb18f060ca7736734baf8d2",
+      "reviewedPaths": 8,
+      "sourceCommits": [
+        "10173106",
+        "e648c0c85a46187f5271316edbd25c3dc9626786"
+      ],
+      "boundedSourceAcceptanceComplete": true,
+      "parentComplete": false,
+      "scope": "Seven-kind declarative schema, approved exact-command private Host persistence and actual getPreferenceValues child injection; source/offline first-party/fake effects only. Full editor/settings IPC/native pickers/Application projection/openExtensionPreferences/installed/human remain required.",
+      "mergedDefinitions": 128,
+      "optionsPerDefinition": 128,
+      "patchFields": 128,
+      "retainedOverrides": 256,
+      "scalarUtf8Bytes": 4096,
+      "nameUtf8Bytes": 128,
+      "metadataBytes": 65536,
+      "patchAndRuntimeBytes": 16384,
+      "savedFileBytes": 65536,
+      "coldReadCreatesState": false,
+      "coldReadImportsCode": false,
+      "disabledApprovedSettingsEditable": true,
+      "singleDesktopHostWriter": true,
+      "crossProcessLockingClaimed": false,
+      "universalFilesystemOrPowerLossGuarantee": false,
+      "noNewBrowserIpc": true,
+      "noSelectedSdkSaveAuthority": true,
+      "revisionHashesPreferenceValues": false,
+      "exactFileAndAncestorRevision": true,
+      "private0600Publication": true,
+      "requiredAndInvalidSavedBlockImport": true,
+      "nonemptyApplicationPreferencesSupported": false,
+      "newTests": 31,
+      "actualFirstPartyChildTests": 4,
+      "confirmedFindings": 3,
+      "fixedConfirmedFindings": 3,
+      "unresolvedConfirmedFindings": 0,
+      "rootFocusedPassed": 43,
+      "rootFocusedFailed": 0,
+      "rootFocusedSkipped": 0,
+      "rootFocusedLog": "/tmp/tockteam-raycast-preferences-final-focus.log",
+      "rootFocusedManifest": "/tmp/tockteam-raycast-preferences-final-focus-manifest.json",
+      "compilerCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node --no-warnings node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "compilerExit": 0,
+      "compilerLog": "/tmp/tockteam-raycast-preferences-typecheck-recorded.log",
+      "compilerTerminal": "/tmp/tockteam-raycast-preferences-typecheck-recorded-wrapper.log",
+      "independentReview": {
+        "agent": "/root/preferences_review",
+        "allThreeReferencesApplied": true,
+        "passed": 43,
+        "compilerExit": 0,
+        "manifest": "/tmp/raycast-prefs-independent-7f3c2a-20261019-manifest.json",
+        "log": "/tmp/raycast-prefs-independent-7f3c2a-20261019.log",
+        "receipt": "/tmp/raycast-prefs-independent-7f3c2a-20261019-receipt.json",
+        "compilerOsIdUnavailable": true
+      },
+      "broaderFiles": 257,
+      "broaderTotal": 2106,
+      "broaderPassed": 2079,
+      "broaderSkipped": 27,
+      "broaderFailed": 0,
+      "broaderCancelled": 0,
+      "broaderExit": 0,
+      "broaderManifest": "/tmp/tockteam-raycast-preferences-broader-final-manifest.json",
+      "broaderLog": "/tmp/tockteam-raycast-preferences-broader-final.log",
+      "countsAreAdditive": false,
+      "sourceAudit": "/tmp/tockteam-raycast-preferences-source-audit.json",
+      "graph": "/tmp/tockteam-raycast-preferences-graphs-complete.json",
+      "apiGraphUnchanged": true,
+      "privateApiCompiledSha256": "2659ac3945d5e62bcae623ac630cf249f987af23237aa621a40b5baa19afc4ce",
+      "firstPartyApiInputs": 23,
+      "childGraphUnchanged": true,
+      "childBytes": 704791,
+      "childInputs": 165,
+      "browserGraphUnchanged": true,
+      "browserBytes": 234775,
+      "browserInputs": 1720,
+      "hostInstallBytes": 102935,
+      "hostInstallDeltaBytes": 14321,
+      "hostInstallInputs": 21,
+      "newDependencies": 0,
+      "dependencyOperations": false,
+      "cleanup": "/tmp/tockteam-raycast-preferences-cleanup.json",
+      "cleanupLogs": 39,
+      "availableRecordedGroupsStopped": 1177,
+      "availableRecordedWrappersStopped": 24,
+      "availableRecordedWorkersStopped": 1,
+      "ownedBroaderApplicationFixtureRootsRemoved": 14,
+      "currentScopedProcesses": 0,
+      "preferenceFixtureRootsRemaining": 0,
+      "allStartedOsIdsRecorded": false,
+      "supersededBaselineUnexpectedChildOsIdUnavailable": true,
+      "finalBaselineCapturesAllThreeChildren": true,
+      "guardedScreenshotProduced": false,
+      "nativeOrInstalledVerified": false,
+      "humanAcceptance": false,
+      "handoffAcceptanceComplete": false,
+      "evidence": ".beads/reports/2026-10-19-raycast-declared-preferences.md"
     }
   },
   "requirements": [
@@ -5540,12 +5665,12 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "not-verified",
+        "source": "Core only: tests/user-raycast-preferences{,-install,-child}.test.ts and tests/user-raycast-preference-store.test.ts; .beads/reports/2026-10-19-raycast-declared-preferences.md",
         "ownedPreview": "not-verified",
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.2",
-      "limitations": "Defaults only; save request is rejected and open callback absent"
+      "limitations": "Declared defaults, bounded Host overrides/cold reopen, stale revision and file checks, required/invalid-saved import gates verified in source/private first-party children. Full settings editor and production IPC, redacted password UI, native file/directory/app pickers, nonempty appPicker Application projection, SDK openExtensionPreferences Promise/routing, Desktop/installed/human acceptance remain open. Selected custom savePreferenceValues remains rejected; it is not a pinned SDK setter."
     },
     {
       "id": "feedback",
