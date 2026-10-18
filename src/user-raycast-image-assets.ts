@@ -4,11 +4,14 @@ import { fileURLToPath } from 'node:url'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { decodeUserRaycastSVG, isUserRaycastRasterSource, USER_RAYCAST_IMAGE_BYTES, userRaycastRasterMime } from './user-raycast-grid-content.ts'
 import { canonicalUserRaycastSVG } from './user-raycast-svg.ts'
+import { userRaycastEmojiSVG } from './user-raycast-image-emoji.ts'
 
 /** Resolve artwork only inside the approved child's snapshot; never forward paths to the browser. */
 export function resolveUserRaycastImageAsset(source: string, assets: string): string {
   if (isUserRaycastRasterSource(source)) return source
   if (decodeUserRaycastSVG(source) !== undefined) return canonicalUserRaycastSVG(source)
+  const emoji = userRaycastEmojiSVG(source)
+  if (emoji !== undefined) return canonicalUserRaycastSVG(`data:image/svg+xml;base64,${Buffer.from(emoji).toString('base64')}`)
   if (!source || Buffer.byteLength(source) > 4096 || source.includes('\0') || !isAbsolute(assets)) throw new Error('Invalid Grid image source')
   let file = source
   if (source.startsWith('file:')) {
