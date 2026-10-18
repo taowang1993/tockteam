@@ -3011,6 +3011,16 @@ function initializeLauncher(): void {
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     getState: userRaycastState,
+    preferencesGet: (owner, request) => {
+      if (!userRaycastSelection) throw Error('Local extension preferences are unavailable')
+      return userRaycastSelection.preferences(request, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
+    },
+    preferencesUpdate: async (owner, request) => {
+      if (!userRaycastSelection) throw Error('Local extension preferences are unavailable')
+      const result = await userRaycastSelection.updatePreferences(request, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
+      restoreUserRaycastMenus()
+      return result
+    },
     choose: async owner => {
       if (!userRaycastCatalog || !userRaycastSelection || userRaycastSelection.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Local extensions are unavailable or busy')
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)

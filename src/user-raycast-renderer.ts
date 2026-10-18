@@ -2,6 +2,7 @@ import fuzzysort from 'fuzzysort'
 import { createUserRaycastToasts } from './user-raycast-toast-renderer.ts'
 import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts'
 import { createUserRaycastInstallations } from './launcher-user-raycast-installations.ts'
+import { createUserRaycastPreferencesEditor } from './launcher-user-raycast-preferences.ts'
 import { createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
 import { isUserRaycastFileNames } from './user-raycast-files.ts'
 import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.ts'
@@ -17,6 +18,7 @@ import { decorateUserRaycastDetailMetadataValue, paintUserRaycastDetailMetadataV
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
+import type { UserRaycastPreferenceRequest } from './user-raycast-preference-contract.ts'
 
 import { userRaycastShortcut as actionShortcut, type UserRaycastShortcut as ActionShortcut } from './user-raycast-shortcut.ts'
 const dateControlValue = (raw: unknown, type: unknown): { value: string; number: number } => {
@@ -132,8 +134,21 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
   close.addEventListener('click', () => goBack())
   const argumentInputs = createUserRaycastArguments(document, () => controls.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')?.click())
+  let preferencesBusy = false
+  let preferenceRequest: UserRaycastPreferenceRequest | undefined
+  const preferenceControl = document.createElement('button')
+  preferenceControl.type = 'button'; preferenceControl.textContent = 'Edit Preferences'; preferenceControl.dataset.userRaycastAction = 'preferences'
+  preferenceControl.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
+  preferenceControl.addEventListener('click', () => {
+    if (!disposed && !busy && !preferencesBusy && preferenceRequest && preferenceControl.isConnected) void preferences.open(preferenceRequest)
+  })
+  const preferences = createUserRaycastPreferencesEditor(document, bridge, {
+    busy: (value, operation) => { preferencesBusy = value && operation === 'save'; if (!disposed) paint() },
+    closed: () => { if (!disposed) { paint(); controls.querySelector<HTMLButtonElement>('[data-user-raycast-action="preferences"]')?.focus() } },
+    saved: () => { if (!disposed) { running = active = undefined; acceptViews = false; retireView(); argumentInputs.clearPasswords() } },
+  })
   const installations = createUserRaycastInstallations(document, request => {
-    if (busy || disposed) return
+    if (busy || preferencesBusy || disposed) return
     void execute(async () => {
       selecting = true
       try {
@@ -154,7 +169,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       } finally { selecting = false }
     })
   })
-  element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, feedback, rendered)
+  element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, preferences.element, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false, selecting = false, acceptViews = true
   let operationRevision = 0
@@ -194,8 +209,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const result = document.createElement('button')
     result.type = 'button'; result.textContent = text; result.dataset.userRaycastAction = action
     result.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
-    result.disabled = disabled || busy
-    result.addEventListener('click', () => { if (busy || disposed || !result.isConnected) return; void execute(run) })
+    result.disabled = disabled || busy || preferencesBusy
+    result.addEventListener('click', () => { if (busy || preferencesBusy || disposed || !result.isConnected) return; void execute(run) })
     return result
   }
   const actionShortcuts = new WeakMap<HTMLButtonElement, ActionShortcut>()
@@ -254,9 +269,14 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const paint = (): void => {
     title.textContent = running?.launch.title ?? 'Raycast-Compatible Extensions'
-    installations.update(state, busy)
+    installations.update(state, busy || preferencesBusy)
+    preferences.setBlocked(busy)
+    rendered.hidden = preferences.opened
+    toasts.setBlocked(!active || preferences.opened)
     paintSubtitle()
-    argumentInputs.update(state.launch, busy || !state.installed || !state.enabled, state.launchError)
+    argumentInputs.update(state.launch, busy || preferencesBusy || !state.installed || !state.enabled, state.launchError)
+    if (preferences.opened) argumentInputs.element.hidden = true
+    argumentInputs.element.style.display = argumentInputs.element.hidden ? 'none' : ''
     if (!state.enabled || !state.installed) argumentInputs.clearPasswords()
     argumentInputs.element.setAttribute('aria-busy', String(busy))
     controls.replaceChildren()
@@ -315,6 +335,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       controls.append(button('Disable', 'disable', () => mutate('disable')))
     } else controls.append(button('Enable', 'enable', () => mutate('enable')))
     const confirmationCommand = running?.launch ?? state.launch ?? state.installations?.find(entry => entry.id === selected?.id)?.extension
+    preferenceRequest = selected && confirmationCommand?.digest === selected.digest ? Object.freeze({ ...selected, command: confirmationCommand.command }) : undefined
+    preferenceControl.disabled = busy || preferencesBusy
+    if (preferenceRequest) controls.append(preferenceControl)
     if (selected && confirmationCommand?.digest === selected.digest) controls.append(button('Reset Confirmation Dialogs', 'reset-confirmations', async () => {
       const next = await bridge.userRaycastMutate('reset-confirmations', selected, confirmationCommand.command)
       if (!disposed) { applyInstallation(next); setFeedback('Saved confirmation choices were reset for this command.') }
@@ -559,7 +582,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const setActionPending = (pending: boolean): void => {
     actionPending = pending
-    toasts.setBlocked(!active)
+    toasts.setBlocked(!active || preferences.opened)
     close.disabled = Boolean(navigationEventId && pending)
     const search = rendered.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')
     if (search) search.disabled = pending
@@ -845,6 +868,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     close.textContent = 'Back to Search'; close.disabled = false; delete close.dataset.userRaycastAction
   }
   const applyInstallation = (next: UserRaycastStatus): void => {
+    preferences.close()
     state = next; running = active = undefined; acceptViews = false
     retireView(); argumentInputs.clearPasswords()
   }
@@ -853,7 +877,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!isUserRaycastViewMessage(message)) return
       let disposition: 'applied' | 'discarded' = 'discarded'
       if (!disposed && !selecting && acceptViews && active && message.extensionId === active.extensionId && message.sessionId === active.sessionId && message.revision === active.revision) {
-        try { disposition = toasts.update(message as UserRaycastMessage & { toastId: string; toastRevision: number }); toasts.setBlocked(!active) }
+        try { disposition = toasts.update(message as UserRaycastMessage & { toastId: string; toastRevision: number }); toasts.setBlocked(!active || preferences.opened) }
         catch { setFeedback('Could not display the extension notification.', 'alert') }
       }
       void bridge.userRaycastEvent({ sessionId: message.sessionId, revision: message.revision, eventId: 'toast-presentation', kind: 'toastApplied', toastId: message.toastId, toastRevision: message.toastRevision!, toastOperation: message.toastOperation!, disposition }).catch(() => {
@@ -1315,6 +1339,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const goBack = (): void => {
     if (disposed) return
+    if (preferences.opened) { if (!preferencesBusy && !busy) preferences.close(); return }
     if (navigationEventId && active) { if (!busy && !actionPending) void runAction(navigationEventId, active.sessionId) }
     else void bridge.userRaycastClose().then(onClose).catch(error => { setFeedback(String(error).slice(0, 512), 'alert') })
   }
@@ -1323,7 +1348,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const target = event.target as HTMLElement | null
     if (event.key !== 'Escape' && !(event.key === 'Backspace' && !target?.closest('input, textarea, select, [data-user-raycast-file-field], [contenteditable]:not([contenteditable="false"])'))) return
     event.preventDefault(); event.stopPropagation()
-    if (event.key === 'Escape' && searchText && rendered.querySelector('input[aria-label="Search Extension"]') && active && !actionPending) {
+    if (preferences.opened) goBack()
+    else if (event.key === 'Escape' && searchText && rendered.querySelector('input[aria-label="Search Extension"]') && active && !actionPending) {
       const search = rendered.querySelector<HTMLInputElement>('input[aria-label="Search Extension"]')!
       searchText = search.value = ''; rendered.scrollTop = 0
       search.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true }))
@@ -1332,7 +1358,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const shortcutKeydown = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || event.isComposing || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || !active) return
     const target = event.target as HTMLElement | null
-    if (target?.closest('[data-user-raycast-arguments]')) return
+    if (preferences.opened || target?.closest('[data-user-raycast-arguments]')) return
     if (!actionPending && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'p' && searchAccessory?.row.isConnected) { event.preventDefault(); event.stopPropagation(); searchAccessory.accessory?.open(); return }
     const modifiers = Number(event.metaKey) | Number(event.ctrlKey) << 1 | Number(event.altKey) << 2 | Number(event.shiftKey) << 3
     if (!modifiers) return
@@ -1360,5 +1386,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

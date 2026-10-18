@@ -1,5 +1,7 @@
 import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import { isUserRaycastMutation, snapshotUserRaycastSelection, type UserRaycastInstallation, type UserRaycastMutation, type UserRaycastSelection, type UserRaycastStatus } from './user-raycast-contract.ts'
+import { redactUserRaycastPreferences, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
+import { userRaycastPreferencePatch } from './user-raycast-preferences.ts'
 
 /** One Desktop mutation owner over the catalog; no runtime, import or enablement on selection. */
 export class UserRaycastInstallSelection {
@@ -39,6 +41,29 @@ export class UserRaycastInstallSelection {
   }
   private current(isCurrent: () => boolean): void {
     if (this.options.blocked() || !isCurrent()) throw new Error('Installation selection is no longer current')
+  }
+  preferences(value: UserRaycastPreferenceRequest, isCurrent: () => boolean): UserRaycastPreferenceView {
+    const request = snapshotUserRaycastPreferenceRequest(value)
+    if (this.changing) throw Error('Local extensions are unavailable or busy')
+    this.current(isCurrent)
+    const { install } = this.target({ id: request.id, digest: request.digest }, true)
+    const snapshot = install.preferences(request.command, request.digest)
+    this.current(isCurrent)
+    return redactUserRaycastPreferences(request.id, snapshot)
+  }
+  updatePreferences(value: UserRaycastPreferenceUpdate, isCurrent: () => boolean): Promise<UserRaycastPreferenceView> {
+    const request = snapshotUserRaycastPreferenceUpdate(value)
+    return this.change(async () => {
+      this.current(isCurrent)
+      const { install } = this.target({ id: request.id, digest: request.digest }, true)
+      const before = install.preferences(request.command, request.digest)
+      if (before.revision !== request.revision) throw Error('Extension preferences changed. Reopen their settings.')
+      userRaycastPreferencePatch(before.definitions, request.patch)
+      await this.options.close()
+      this.current(isCurrent)
+      const target = this.target({ id: request.id, digest: request.digest }, true)
+      return redactUserRaycastPreferences(request.id, target.install.updatePreferences(request.command, request.digest, request.revision, request.patch))
+    })
   }
   select(value: UserRaycastSelection, isCurrent: () => boolean): Promise<UserRaycastStatus> {
     const request = snapshotUserRaycastSelection(value)

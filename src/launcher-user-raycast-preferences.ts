@@ -1,0 +1,158 @@
+import { snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferenceRequest, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
+import { userRaycastPreferencePatch, type UserRaycastPreferenceValue } from './user-raycast-preferences.ts'
+import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
+
+/** A persistent settings form. Extension modules and saved password values never enter this renderer. */
+export function createUserRaycastPreferencesEditor(document: Document, bridge: LauncherPreloadBridge, options: Readonly<{
+  busy: (busy: boolean, operation: 'load' | 'save') => void; saved: () => void; closed: () => void
+}>) {
+  const element = document.createElement('section')
+  element.dataset.userRaycastPreferences = 'true'; element.hidden = true
+  element.style.display = 'none'
+  element.className = 'flex min-w-0 flex-col gap-3 rounded-md border border-border p-4 text-sm'
+  element.setAttribute('aria-label', 'Extension Preferences')
+  const heading = document.createElement('h3'); heading.textContent = 'Extension Preferences'; heading.className = 'm-0 text-base font-semibold'; heading.tabIndex = -1
+  const content = document.createElement('div'); content.className = 'flex min-w-0 flex-col gap-4'
+  const feedback = document.createElement('p'); feedback.className = 'm-0 text-sm text-muted-foreground'; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite')
+  element.append(heading, feedback, content)
+  let generation = 0, disposed = false, pending = false, blocked = false
+  let operation: 'load' | 'save' = 'load'
+  let target: UserRaycastPreferenceRequest | undefined, snapshot: UserRaycastPreferenceView | undefined
+  const edits = new Map<string, UserRaycastPreferenceValue | null>()
+  const fields = new Map<string, HTMLInputElement | HTMLSelectElement>()
+  let save: HTMLButtonElement | undefined
+  const status = (message: string, alert = false): void => { feedback.textContent = message; feedback.setAttribute('role', alert ? 'alert' : 'status') }
+  const controls = (): void => {
+    for (const control of content.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('input,select,button')) control.disabled = pending || blocked
+    if (save) save.disabled ||= edits.size === 0
+    element.setAttribute('aria-busy', String(pending))
+  }
+  const busy = (value: boolean, kind = operation): void => { operation = kind; pending = value; controls(); options.busy(value, kind) }
+  const clear = (): void => {
+    for (const field of fields.values()) if (field instanceof document.defaultView!.HTMLInputElement && field.type === 'password') field.value = ''
+    edits.clear(); fields.clear(); snapshot = undefined; target = undefined; save = undefined; content.replaceChildren()
+  }
+  const close = (): void => { generation++; clear(); element.hidden = true; element.style.display = 'none'; status(''); busy(false); options.closed() }
+  const button = (title: string, action: () => void): HTMLButtonElement => {
+    const control = document.createElement('button'); control.type = 'button'; control.textContent = title
+    control.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+    control.addEventListener('click', () => { if (!disposed && !pending && !blocked && control.isConnected) action() })
+    return control
+  }
+  const current = (request: UserRaycastPreferenceRequest, token: number): boolean => !disposed && token === generation && target?.id === request.id && target.digest === request.digest && target.command === request.command
+  const checked = (value: UserRaycastPreferenceValue | undefined): boolean => value === true || value === 'true' || typeof value === 'number' && value !== 0
+  const draw = (view: UserRaycastPreferenceView): void => {
+    for (const field of fields.values()) if (field instanceof document.defaultView!.HTMLInputElement && field.type === 'password') field.value = ''
+    fields.clear(); content.replaceChildren(); edits.clear(); snapshot = view
+    const form = document.createElement('form'); form.className = 'flex min-w-0 flex-col gap-4'; form.setAttribute('aria-label', 'Edit Extension Preferences')
+    form.addEventListener('submit', event => { event.preventDefault(); if (!pending && !blocked && edits.size) void submit() })
+    form.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && !event.isComposing) { event.preventDefault(); event.stopPropagation(); void submit() }
+    })
+    const caption = document.createElement('p'); caption.textContent = `Command: ${view.command}`; caption.className = 'm-0 text-sm text-muted-foreground'; form.append(caption)
+    if (!view.definitions.length) { const empty = document.createElement('p'); empty.textContent = 'This command has no declared preferences.'; empty.className = 'm-0 text-sm text-muted-foreground'; form.append(empty) }
+    for (const [index, definition] of view.definitions.entries()) {
+      const row = document.createElement('div'); row.className = 'flex min-w-0 flex-col gap-1'
+      const label = document.createElement('label'); label.className = 'font-medium'; label.htmlFor = `user-preference-${generation}-${index}`
+      const name = (definition.kind === 'checkbox' ? definition.label || definition.title : definition.title || definition.label) || definition.name
+      label.textContent = name
+      if (definition.required) { const badge = document.createElement('span'); badge.textContent = 'Required'; badge.className = 'ml-2 text-xs text-muted-foreground'; label.append(badge) }
+      const value = Object.hasOwn(view.values, definition.name) ? view.values[definition.name] : undefined
+      let field: HTMLInputElement | HTMLSelectElement
+      if (definition.kind === 'dropdown') {
+        const select = document.createElement('select'); field = select
+        const add = (title: string, value: string, disabled = false): void => { const option = document.createElement('option'); option.value = value; option.textContent = title; option.disabled = disabled; select.append(option) }
+        if (!definition.options.some(option => option.value === '')) add('Not Set', '')
+        for (const option of definition.options) add(option.title, option.value)
+        const initial = value === undefined ? '' : String(value)
+        if (initial && !definition.options.some(option => option.value === initial)) add(`Current Value: ${initial}`, initial, true)
+        select.value = initial
+      } else {
+        const input = document.createElement('input'); field = input
+        input.type = definition.kind === 'checkbox' ? 'checkbox' : definition.kind === 'password' ? 'password' : 'text'
+        input.readOnly = definition.kind === 'appPicker'
+        if (definition.kind === 'checkbox') input.checked = checked(value)
+        else if (definition.kind === 'password') { input.autocomplete = 'new-password'; input.placeholder = view.passwords.includes(definition.name) ? 'Saved Password' : definition.placeholder ?? 'Not Set' }
+        else { input.value = value === undefined ? '' : String(value); input.placeholder = definition.placeholder ?? '' }
+        input.maxLength = 4096
+      }
+      field.id = label.htmlFor; field.name = definition.name; field.setAttribute('aria-label', name); field.setAttribute('aria-required', String(definition.required))
+      field.dataset.preferenceName = definition.name
+      field.className = definition.kind === 'checkbox' ? 'size-4 accent-primary' : 'min-w-0 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
+      fields.set(definition.name, field)
+      const change = (): void => {
+        if (pending || blocked || disposed || !field.isConnected || definition.kind === 'appPicker') return
+        edits.set(definition.name, definition.kind === 'checkbox' ? (field as HTMLInputElement).checked : field.value)
+        field.removeAttribute('data-preference-reset'); controls(); status('Unsaved Changes')
+      }
+      field.addEventListener(definition.kind === 'checkbox' || definition.kind === 'dropdown' ? 'change' : 'input', change)
+      const inputRow = document.createElement('div'); inputRow.className = 'flex min-w-0 items-center gap-2'
+      const reset = button('Reset to Default', () => {
+        edits.set(definition.name, null); field.dataset.preferenceReset = 'true'
+        if (field instanceof document.defaultView!.HTMLInputElement && definition.kind === 'checkbox') field.checked = checked(definition.defaultValue)
+        else {
+          const initial = definition.kind === 'password' ? '' : String(definition.defaultValue ?? '')
+          if (field instanceof document.defaultView!.HTMLSelectElement && initial && !Array.from(field.options).some(option => option.value === initial)) {
+            const option = document.createElement('option'); option.value = initial; option.textContent = `Current Value: ${initial}`; option.disabled = true; field.append(option)
+          }
+          field.value = initial
+        }
+        if (definition.kind === 'password') field.setAttribute('placeholder', 'Default Password')
+        controls(); status('Unsaved Changes')
+      })
+      reset.setAttribute('aria-label', `Reset ${name} to Default`); reset.dataset.userRaycastPreferenceReset = definition.name
+      inputRow.append(field, reset)
+      if (definition.kind === 'checkbox' && definition.title && definition.title !== name) { const title = document.createElement('p'); title.textContent = definition.title; title.className = 'm-0 font-medium'; row.append(title) }
+      row.append(label, inputRow)
+      const descriptions = [definition.label && definition.kind === 'checkbox' && definition.label !== name ? definition.label : undefined, definition.description,
+        ['file', 'directory'].includes(definition.kind) ? 'Enter the full path.' : undefined,
+        definition.kind === 'appPicker' ? 'Choosing an application is not available yet. Commands with an application selected cannot open yet. Reset restores the extension’s default.' : undefined,
+        view.invalidSaved.includes(definition.name) ? 'This saved value no longer matches the extension. Choose a value or reset it.' : undefined,
+        view.missingRequired.includes(definition.name) ? 'Enter a value before opening this command.' : undefined].filter((text): text is string => typeof text === 'string' && text.length > 0)
+      if (descriptions.length) { const description = document.createElement('p'); description.id = `${field.id}-description`; description.textContent = descriptions.join(' '); description.className = 'm-0 whitespace-pre-wrap break-words text-sm text-muted-foreground'; field.setAttribute('aria-describedby', description.id); row.append(description) }
+      form.append(row)
+    }
+    const actions = document.createElement('div'); actions.className = 'flex flex-wrap gap-2'
+    save = button('Save Preferences', () => {}); save.type = 'submit'; save.dataset.userRaycastPreferenceAction = 'save'
+    actions.append(save, button('Close Preferences', close)); form.append(actions); content.append(form); controls()
+  }
+  const submit = async (): Promise<void> => {
+    const request = target, previous = snapshot, token = generation
+    if (!request || !previous || !edits.size || pending || blocked) return
+    let update
+    try { update = snapshotUserRaycastPreferenceUpdate({ ...request, revision: previous.revision, patch: userRaycastPreferencePatch(previous.definitions, Object.fromEntries(edits)) }) }
+    catch { status('Check the edited values. File and application settings need a full path.', true); return }
+    const focused = document.activeElement as HTMLElement | null
+    busy(true, 'save'); status('Saving Preferences…')
+    try {
+      const result = snapshotUserRaycastPreferenceView(await bridge.userRaycastPreferencesUpdate(update))
+      if (!current(request, token)) return
+      if (result.id !== request.id || result.digest !== request.digest || result.command !== request.command) throw Error('Changed preference result')
+      draw(result); options.saved(); heading.focus()
+      status(result.missingRequired.length || result.invalidSaved.length ? 'Saved. Complete the required settings before opening this command.' : 'Saved. Open the command again to use these settings.')
+    } catch { if (current(request, token)) status('Preferences could not be saved. Your changes are still here. Close and reopen preferences to load the latest settings.', true) }
+    finally { if (current(request, token)) { busy(false); if (document.activeElement === document.body && focused?.isConnected) focused.focus() } }
+  }
+  return {
+    element,
+    open: async (value: UserRaycastPreferenceRequest): Promise<void> => {
+      if (disposed) return
+      const request = snapshotUserRaycastPreferenceRequest(value)
+      if (!element.hidden && target?.id === request.id && target.digest === request.digest && target.command === request.command) { heading.focus(); return }
+      close()
+      const token = generation
+      target = request; element.hidden = false; element.style.display = ''; busy(true, 'load'); status('Loading Preferences…'); heading.focus()
+      try {
+        const view = snapshotUserRaycastPreferenceView(await bridge.userRaycastPreferencesGet(request))
+        if (!current(request, token)) return
+        if (view.id !== request.id || view.digest !== request.digest || view.command !== request.command) throw Error('Changed preference result')
+        draw(view); status(view.missingRequired.length || view.invalidSaved.length ? 'Review the marked settings before opening this command.' : '')
+      } catch { if (current(request, token)) status('Preferences could not be loaded. Close and reopen them to try again.', true) }
+      finally { if (current(request, token)) busy(false) }
+    },
+    close,
+    setBlocked: (value: boolean): void => { blocked = value; controls() },
+    get opened(): boolean { return !element.hidden },
+    dispose: (): void => { disposed = true; close() },
+  }
+}

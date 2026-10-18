@@ -2,8 +2,9 @@ import { USER_RAYCAST_IPC, isUserRaycastApproval, isUserRaycastCandidate, isUser
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import type { UserRaycastOwner } from './user-raycast-manager.ts'
-import type { LauncherIpcGuard, LauncherIpcMain } from './launcher-window-ipc.ts'
+import type { LauncherIpcGuard, LauncherIpcMain, LauncherIpcHandler } from './launcher-window-ipc.ts'
 import { registerLauncherOwnedIpcHandlers } from './launcher-window-ipc.ts'
+import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 
 export function registerUserRaycastIpcHandlers(args: Readonly<{
   guard: LauncherIpcGuard
@@ -18,6 +19,8 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   open: (owner: UserRaycastOwner, request?: UserRaycastOpenRequest) => Promise<void>
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
   close: (owner: UserRaycastOwner) => Promise<void>
+  preferencesGet?: (owner: UserRaycastOwner, request: UserRaycastPreferenceRequest) => UserRaycastPreferenceView
+  preferencesUpdate?: (owner: UserRaycastOwner, request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
 }>): () => void {
   const noArgs = (name: string, extra: unknown[]): void => { if (extra.length) throw new Error(`${name} accepts no arguments`) }
   const readState = (): UserRaycastStatus => {
@@ -28,6 +31,21 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     return result
   }
   return registerLauncherOwnedIpcHandlers(args.ipcMain, [
+    ...Object.entries(USER_RAYCAST_PREFERENCE_IPC).map(([kind, channel]): [string, LauncherIpcHandler] => [channel, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher')
+      if (extra.length) throw Error('Invalid extension preference request')
+      const request = kind === 'get' ? snapshotUserRaycastPreferenceRequest(raw) : snapshotUserRaycastPreferenceUpdate(raw)
+      const state = readState()
+      if (!state.installed || state.selectedId !== request.id || state.digest !== request.digest) throw Error('The installed selection changed. Reopen its settings.')
+      let result: UserRaycastPreferenceView
+      try {
+        result = kind === 'get' ? args.preferencesGet!(owner, request) : await args.preferencesUpdate!(owner, request as UserRaycastPreferenceUpdate)
+      } catch { throw Error('Extension preferences could not be read or saved. Reopen their settings and try again.') }
+      if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId) throw Error('Extension preference owner changed')
+      const next = snapshotUserRaycastPreferenceView(result)
+      if (next.id !== request.id || next.digest !== request.digest || next.command !== request.command) throw Error('Extension preference identity changed')
+      return next
+    }]),
     [USER_RAYCAST_IPC.state, (event: unknown, ...extra: unknown[]) => {
       args.guard.assert(event, 'launcher'); noArgs('Extension state', extra)
       return readState()
