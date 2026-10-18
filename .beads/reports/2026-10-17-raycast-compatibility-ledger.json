@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "47165b29 adds selected-theme confirmation assets/fallback recovery, data-only document masks/tint, automatic TockTeam 3:1 contrast policy and fenced browser decode fallback. Theme is copied at admission and bound to the original child/Host request. Final root157/157, independent96/96 with all three review references and zero remaining actionable source findings; direct compiler0. Final broader1811 passed/27 skipped/1838 total/205 files/zero failed or cancelled; API graph18 with the same five externals, preload6 first-party inputs with only Electron external. 184 matching source pins and 37 requirements; cleanup424 available logs/19664 recorded groups/23 roots/17 wrappers/10 workers all ESRCH. Prior unexpected pnpm setup/upstream-build incident remains historical and excluded from captured-root proof. Full ImageLike/Brown, guarded Desktop/native/installed/human acceptance and the handoff goal remain open; no screenshot or push.",
+  "checkpoint": "0b4ed6cf connects independently sourced built-in and emoji data to confirmation and Grid primary/fallback rendering; foundation ceed142e and emoji658debec. All477 SDK keys/458 literals, exact reproducibility and retained Lucide0.473.0 ISC/provenance source checks pass. Root133/133/compiler0; independent59/59 with all three review references and zero remaining actionable source findings. Final broader1832 passed/27 skipped/1859 total/208 files/zero failed or cancelled. 202 matching pins and37 requirement groups; all available recorded cleanup evidence stopped. Full ImageLike/Color/Brown/cross-surface, guarded Desktop/native/signed/installed/human acceptance and full handoff remain incomplete. No screenshot, product build/install or push.",
   "goal": {
     "active": true,
     "id": null,
@@ -55,11 +55,11 @@
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "ec59f290fb053f1e27cdbe4edd6535e723738b5bed93671ff0284304f1713296"
+      "sha256": "b54f6931d4089a5d6e9f125ee39ea590e3c0431518b46e74f6c922e92b4e948a"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "81506a0e762b9271b884b38485f3452ec07f35b98979bd29b9c14c013d51f932"
+      "sha256": "357a9e28a0d560b164332618b1d18d9552bbdb4fa951ee7bdc99d254e6161111"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "290349c775c3b2b3b1b3e95d02752eebaa93d1919ee1ab1971c4ebfa385a3b9f"
+      "sha256": "3bc68de9e32e7f8f1c25283d3844a4af5ac7cbf1e44d65a19e53962e01305655"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -611,7 +611,7 @@
     },
     {
       "path": "src/user-raycast-alert-document.ts",
-      "sha256": "b5fcead3712d80c5b63fea5799d5561b81f6da383771594033632d1d6b8507fd"
+      "sha256": "655fc0f8846ab4e7f1c724044579187e29dadd44873b53d2bcef9b7bd806dd3a"
     },
     {
       "path": "src/user-raycast-alert-preload.ts",
@@ -619,7 +619,7 @@
     },
     {
       "path": "src/user-raycast-alert-presentation.ts",
-      "sha256": "8b2c904e9368d774e816356363152d6d6249fbad1ddeecab6a1691bd17786406"
+      "sha256": "846dcb8aaec54f07e23ce4e8948e96f2688ada2031b7b09dcaa19453e228c399"
     },
     {
       "path": "src/user-raycast-alert-renderer.ts",
@@ -627,11 +627,11 @@
     },
     {
       "path": "src/user-raycast-alert-session.ts",
-      "sha256": "488e9da03d41a3e7491fea58813d672d38571f666e26e12d5116611ba398eda9"
+      "sha256": "9b6562b0706ff13c9671b7293398c60e8e0a886566191e4b272ee66ab04e7750"
     },
     {
       "path": "src/user-raycast-desktop-alert.ts",
-      "sha256": "d0ab8ce53e002d92a4b51bbdfbcc9fb9ea1fce387e092c0b5565da6f2c395cef"
+      "sha256": "2d89f6374a346ca92c89ca9f59efb1008027159c96a2a50be4043d5c5e043de2"
     },
     {
       "path": "src/user-raycast-readiness-deadline.ts",
@@ -667,7 +667,7 @@
     },
     {
       "path": "tests/user-raycast-alert-runtime.test.ts",
-      "sha256": "8e77e63d40d2db9666bf461bf7f4ab0c83b6ba89f2890a4ecb81198996a405ce"
+      "sha256": "8689ce41cc075a123abe430442abccd4a70fe018457df8f210888e9b47d9753f"
     },
     {
       "path": "tests/user-raycast-alert-session.test.ts",
@@ -695,7 +695,7 @@
     },
     {
       "path": "src/user-raycast-alert-artwork.ts",
-      "sha256": "9a8145e9143bec3d7313263c540bf954f70e1401693216f14d998150046b7d10"
+      "sha256": "68a197a38b81941d092d22380d54ee2f802b6c492c5bacdf421e302f59aa52d3"
     },
     {
       "path": "src/user-raycast-image-constants.ts",
@@ -723,7 +723,7 @@
     },
     {
       "path": "tests/user-raycast-alert-artwork.test.ts",
-      "sha256": "1d2f62b2535f46c11a01b5452137daa03f310816b30d725e41db9f9cebedee75"
+      "sha256": "b541feb6ce2d9b007d936aa6a7ddc123fc807dacdc04507c08ac8e1983550ba9"
     },
     {
       "path": "tests/user-raycast-image-api.test.ts",
@@ -747,11 +747,83 @@
     },
     {
       "path": "tests/user-raycast-alert-image-document.test.ts",
-      "sha256": "6dbc2496c5cec07bae1b01a284c20018273a7646c58463a1bbed5b571eb1b779"
+      "sha256": "a5ba7a349474192fc8e0e56de65a144db8ce63eccdd77d18fad1f78aa72375ae"
     },
     {
       "path": "tests/user-raycast-image-tint.test.ts",
       "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "16830038b0c143278d12242df991b8f95e8e497bd4d5aa895e323d12469964d3"
+    },
+    {
+      "path": "assets/raycast/builtin-image-provenance.json",
+      "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "sha256": "ae74f7d20a8629df1e8cb85c3e162c82e80c64fc0c5d2d7801e2c923308fa13e"
+    },
+    {
+      "path": "scripts/user-raycast-icon-build.mjs",
+      "sha256": "729b7cca65deade1d2253e8da0056a352b5f79d67022b4f817b11a4267b4f80d"
+    },
+    {
+      "path": "scripts/user-raycast-icon-mapping.mjs",
+      "sha256": "725a8cadc8016cdb15385daef27fa4e0cc3241eb325bb24261c02fde8d3d724b"
+    },
+    {
+      "path": "scripts/user-raycast-owned-glyphs.mjs",
+      "sha256": "39b524c305eec598d0e4b12e68ec764bedd4d562bbd1b28b4e182e8038e19f6f"
+    },
+    {
+      "path": "src/user-raycast-alert-artwork-contract.ts",
+      "sha256": "bf75262d3f5d609499c7534310a8066a4f9c9b85ab8028aae6d32d0b85f7ddc8"
+    },
+    {
+      "path": "src/user-raycast-builtin-image-data.ts",
+      "sha256": "dd50314a2e1644ab60ed2f06a4b5e34a0a6a35cb7ed7dac7630bbd863b2ff5b1"
+    },
+    {
+      "path": "src/user-raycast-grid-content.ts",
+      "sha256": "75161784aa71ee9d313112aed775b595bfde59d6d6aad6b7de995b6270d3d385"
+    },
+    {
+      "path": "src/user-raycast-grid-image-renderer.ts",
+      "sha256": "43aca645207cbe99313f396bbe6adf2b988665690db13e127d36c5e7b460890c"
+    },
+    {
+      "path": "src/user-raycast-image-assets.ts",
+      "sha256": "9445cf4adb3290543485a086edf26f578a0417f10c475ad0996191f7647b051f"
+    },
+    {
+      "path": "src/user-raycast-image-emoji.ts",
+      "sha256": "acd306f76a05cff3f9d2c0bba0e97c567696c7d97b4f0c5784e57dcd17cde1ba"
+    },
+    {
+      "path": "tests/user-raycast-build.test.ts",
+      "sha256": "5a2cc01b06cb7750dfe4ef9e7a592e3496f73744ddddb341ebaf26110ffb11e2"
+    },
+    {
+      "path": "tests/user-raycast-builtin-images.test.ts",
+      "sha256": "4ce36f3659f8380cbf004030adbe14b2d4ff7cd253ec66ad92ad4d61ff7b8263"
+    },
+    {
+      "path": "tests/user-raycast-emoji-images.test.ts",
+      "sha256": "c3aea3da51a2cca2200b399ef8e591a5a0b87f053f617259853713fc31d4b028"
+    },
+    {
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "sha256": "2dc7225da2655b604cc454ce249a032f54aeab94ff28076108695e09007c96ea"
+    },
+    {
+      "path": "tests/user-raycast-grid-images.test.ts",
+      "sha256": "a7f6e49eaa024234d6c90b84e6450cf9db7756b1f0486eadce1adc4cad8b66bb"
+    },
+    {
+      "path": "tests/user-raycast-owned-glyphs.test.ts",
+      "sha256": "8722d382861098851c7e2b697921dfc6182d9f01dc511fdd1aa8532b78ee871d"
     }
   ],
   "verification": {
@@ -2686,6 +2758,95 @@
       "screenshotsProduced": false,
       "evidence": ".beads/reports/2026-10-18-raycast-alert-transforms.md",
       "scope": "Current first-party source, document/JSDOM, actual isolated preload bundle, fake-window/Main and offline first-party child proof. Full image forms, cross-surface rendering and guarded native/installed/human/full-handoff acceptance remain incomplete."
+    },
+    "builtinImages": {
+      "beads": "tockteam-qwzg.8.15",
+      "sourceCommits": [
+        "658debec",
+        "ceed142e",
+        "0b4ed6cf"
+      ],
+      "taskAcceptanceScope": "bounded image-source/confirmation/Grid first-party source and simulated-view checks; visual/native/installed acceptance retained by parent",
+      "sourceAcceptanceComplete": true,
+      "parentComplete": false,
+      "sdkNames": 477,
+      "distinctLiterals": 458,
+      "aliasGroups": 17,
+      "lucideDerivedEntries": 315,
+      "originalEntries": 143,
+      "generatedData": "src/user-raycast-builtin-image-data.ts",
+      "provenance": "assets/raycast/builtin-image-provenance.json",
+      "exactRegenerationVerified": true,
+      "lucideVersion": "0.473.0",
+      "lucideLicenseSha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "exactLicenseAndProvenanceRetained": true,
+      "runtimeLucideImported": false,
+      "newDependency": false,
+      "rawSdkRejectsPrivateModes": true,
+      "hostContractExcludesChildResolver": true,
+      "independentPrimaryFallbackModes": true,
+      "templateUsesActualThemeTextColor": true,
+      "nullTransformsRetained": true,
+      "gridPerThemeModeValidation": true,
+      "sourceReplacementErrorsFenced": true,
+      "themeChangesPreserveFocus": true,
+      "tokenOnlyChangeDoesNotRestartFallback": true,
+      "canonicalBase64BeforeCss": true,
+      "singleRgiAndTextEmojiVerified": true,
+      "nonEmojiStringsRetainAssetPathBehavior": true,
+      "actualOfflineFirstPartyGridAndStartupDialogs": true,
+      "exactFirstPartyApiInputs": 18,
+      "apiExternals": [
+        "node:crypto",
+        "node:http",
+        "node:path",
+        "node:url",
+        "react"
+      ],
+      "exactFirstPartyPreloadInputs": 6,
+      "preloadExternals": [
+        "electron"
+      ],
+      "confirmationHostInputs": 8,
+      "gridBrowserInputs": 3,
+      "boundaryGraphs": "/tmp/tockteam-raycast-builtin-boundary-graphs.json",
+      "rootFocusedPassed": 133,
+      "rootFocusedLog": "/tmp/tockteam-raycast-builtin-final-focused-root.log",
+      "typecheckExit": 0,
+      "typecheckCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+      "typecheckLog": "/tmp/tockteam-raycast-builtin-final-typecheck-root.log",
+      "independentPassed": 59,
+      "independentRemainingActionableSourceFindings": 0,
+      "independentLog": "/tmp/tockteam-raycast-alert-icons-review-01.log",
+      "independentSourceHashes": "/tmp/tockteam-raycast-alert-icons-review-files.sha256",
+      "allThreeReviewReferencesApplied": true,
+      "broaderTotal": 1859,
+      "broaderPassed": 1832,
+      "broaderSkipped": 27,
+      "broaderFailed": 0,
+      "broaderCancelled": 0,
+      "broaderExit": 0,
+      "manifestFiles": 208,
+      "broaderLog": "/tmp/tockteam-raycast-builtin-images-final-broader.log",
+      "manifest": "/tmp/tockteam-raycast-builtin-images-final-broader-manifest.json",
+      "countsAreAdditive": false,
+      "preliminaryBroaderSupersededBecauseUnreleasedFixtureExpectation": true,
+      "confirmedDevelopmentSourceFindingsFixed": 2,
+      "cleanupLogs": 459,
+      "recordedDiagnosticGroupsStopped": 21390,
+      "recordedRootGroupsStopped": 26,
+      "recordedWrappersStopped": 20,
+      "recordedWorkersStopped": 35,
+      "cleanupEvidence": "/tmp/tockteam-raycast-builtin-images-cleanup.json",
+      "fullImageLikeImplemented": false,
+      "semanticAndPixelParityEstablished": false,
+      "deprecatedBrownImplemented": false,
+      "inlineSvgPaletteImplemented": false,
+      "actualGuardedDesktopPresented": false,
+      "actualNativePaintFocusAccessibilityVerified": false,
+      "actualElectronSignedInstalledVerified": false,
+      "screenshotsProduced": false,
+      "evidence": ".beads/reports/2026-10-18-raycast-builtin-images.md"
     }
   },
   "requirements": [
@@ -2757,10 +2918,11 @@
       "verification": {
         "source": "tests/user-raycast-{grid-content,grid-images,svg}.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "builtinAndEmojiImages": ".beads/reports/2026-10-18-raycast-builtin-images.md"
       },
       "beads": "tockteam-qwzg.8.7",
-      "limitations": "Historical finite asset proofs; full ImageLike and final theme/matrix recheck remain"
+      "limitations": "Current bounded approved asset/data/built-in/emoji sources and independent per-theme template/fallback rendering have source/DOM/actual first-party-child evidence. Tint/full ImageLike and final actual painting/theme/installed matrix remain open."
     },
     {
       "id": "detail-markdown",
@@ -3064,7 +3226,8 @@
         "confirmationApi": ".beads/reports/2026-10-18-raycast-alert-api.md",
         "confirmationDialogs": ".beads/reports/2026-10-18-raycast-alert-dialogs.md",
         "confirmationArtwork": ".beads/reports/2026-10-18-raycast-alert-artwork.md",
-        "confirmationTransforms": ".beads/reports/2026-10-18-raycast-alert-transforms.md"
+        "confirmationTransforms": ".beads/reports/2026-10-18-raycast-alert-transforms.md",
+        "builtinAndEmojiImages": ".beads/reports/2026-10-18-raycast-builtin-images.md"
       },
       "beads": "tockteam-qwzg.8.2",
       "limitations": "Confirmation child/Host/Main/preload/shared-window, remembered choices/reset and selected approved-asset/data fallback/mask/tint with TockTeam automatic contrast have offline source/DOM/fake-native/first-party-child proof. Full named glyph/file-icon/emoji/remote/Brown and cross-surface image rendering plus guarded browser/native/signed/installed/human acceptance remain incomplete; exact enum identifiers are not full artwork proof.",
@@ -3362,14 +3525,15 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-{grid-images,svg}.test.ts",
+        "source": "tests/user-raycast-{grid-images,svg}.test.ts; tests/user-raycast-{builtin-images,emoji-images,owned-glyphs,grid-content,grid-images,build}.test.ts and alert artwork/document/runtime checks",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
         "imageConstants": ".beads/reports/2026-10-18-raycast-alert-artwork.md",
-        "confirmationTransforms": ".beads/reports/2026-10-18-raycast-alert-transforms.md"
+        "confirmationTransforms": ".beads/reports/2026-10-18-raycast-alert-transforms.md",
+        "builtinAndEmojiImages": ".beads/reports/2026-10-18-raycast-builtin-images.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Exact477Icon/9Color enum metadata and finite saved/native symbol compatibility are source verified. Confirmation approved assets/data now have selected-theme fallback, masks, canonical tint and TockTeam automatic contrast source/DOM/first-party-child proof. Full glyph/emoji/file-icon/remote/Brown and other surface ImageLike behavior, exact Raycast pixel parity and final guarded theme/native/installed matrix remain incomplete."
+      "limitations": "Exact477Icon/9Color enum metadata and458 independently sourced built-in glyph data entries, single emoji and confirmation/Grid independent template/fallback/theme behavior have source/DOM/actual first-party-child evidence with retained Lucide ISC/provenance. Full file-icon/remote/Color.Brown/inline-SVG palette and other surface ImageLike behavior, semantic/artwork/pixel parity and final guarded theme/native/installed/human matrix remain incomplete."
     },
     {
       "id": "install-recovery",
