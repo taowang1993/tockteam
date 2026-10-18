@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import type { WriteDocumentResult } from 'tockbot-note-runtime'
-import type { PublicImageResult, PublicTextResult } from './fetch.ts'
+import type { VaultReference, WriteDocumentResult } from 'tockbot-note-runtime'
+import type { PublicAttachmentResult, PublicImageResult, PublicTextResult } from './fetch.ts'
 import type { ReaderViewResult } from './reader.ts'
 import type { ClipApproval, ClipPreview } from './review.ts'
 import {
@@ -19,6 +19,12 @@ export {
   WEB_CLIP_VIEWER_API_PATH,
 }
 export const WEB_CLIP_IMAGE_API_PATH = '/web-clip/api/image'
+export const WEB_CLIP_ATTACHMENT_API_PATH = '/web-clip/api/attachment'
+
+export interface AttachmentDownloadRequest {
+  url: string
+  expectedVault: VaultReference
+}
 const MAX_VIEWER_REQUEST_BYTES = 8192
 const DEFAULT_REQUEST_BODY_TIMEOUT_MS = 5_000
 
@@ -127,6 +133,17 @@ function urlRequest(value: unknown): string {
   return url
 }
 
+function attachmentRequest(value: unknown): AttachmentDownloadRequest {
+  const input = record(value)
+  const vault = record(input.expectedVault)
+  if (Object.keys(input).some(key => key !== 'url' && key !== 'expectedVault')
+    || Object.keys(vault).some(key => key !== 'id' && key !== 'generation')
+    || typeof input.url !== 'string' || !input.url || Buffer.byteLength(input.url) > 4096
+    || typeof vault.id !== 'string' || !vault.id || Buffer.byteLength(vault.id) > 256
+    || !Number.isSafeInteger(vault.generation) || (vault.generation as number) < 0) throw new Error('request body is invalid')
+  return { url: input.url, expectedVault: { id: vault.id, generation: vault.generation as number } }
+}
+
 function reviewRequest(value: unknown): ClipReviewRequest {
   const input = record(value)
   if (typeof input.url !== 'string'
@@ -218,6 +235,10 @@ function createApiHandler<Input, Output>(
       response.removeListener('close', abortClosed)
     }
   }
+}
+
+export function createAttachmentHandler(load: (input: AttachmentDownloadRequest, signal: AbortSignal) => Promise<PublicAttachmentResult>, options: ApiHandlerOptions = {}) {
+  return createApiHandler(attachmentRequest, load, options)
 }
 
 export function createImageHandler(load: (url: string, signal: AbortSignal) => Promise<PublicImageResult>, options: ApiHandlerOptions = {}) {

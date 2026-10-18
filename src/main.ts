@@ -11,6 +11,7 @@ import { loadTrustedRaycastPreferenceState, loadTrustedRaycastPreferences, saveT
 import { DesktopTrustedRaycastChannel } from './trusted-raycast-channel.ts'
 import { createTrustedRaycastMutex } from './trusted-raycast-mutex.ts'
 import { registerTrustedRaycastIpcHandlers } from './trusted-raycast-ipc.ts'
+import { getDesktopWindowCommands, runDesktopWindowCommand, parseDesktopWindowCommand } from './desktop-window-commands.ts'
 import { trustedRaycastCommands, trustedRaycastCatalog, isTrustedTranslateProofUrl, TRUSTED_RAYCAST_CAN_I_USE_HANDLER, TRUSTED_RAYCAST_KAOMOJI_HANDLER, TRUSTED_RAYCAST_TRANSLATE_HANDLER, TRUSTED_RAYCAST_TRUST_HANDLER } from './trusted-raycast-catalog.ts'
 import { TRUSTED_RAYCAST_IPC_CHANNELS, type TrustedRaycastTrustState } from './trusted-raycast-contract.ts'
 import { trustedRaycastDescriptors } from './trusted-raycast-descriptors.ts'
@@ -4278,6 +4279,16 @@ function assertTrustedMainIpc(event: Electron.IpcMainInvokeEvent): void {
 }
 
 function installIpc(): void {
+  ipcMain.handle('desktop:window-commands:list', (event, ...args: unknown[]) => {
+    assertTrustedMainIpc(event)
+    assertNoLauncherIpcArguments(args)
+    return getDesktopWindowCommands(mainWindow)
+  })
+  ipcMain.handle('desktop:window-commands:run', (event, raw: unknown, ...extra: unknown[]) => {
+    assertTrustedMainIpc(event)
+    assertNoLauncherIpcArguments(extra)
+    return runDesktopWindowCommand(mainWindow, parseDesktopWindowCommand(raw))
+  })
   ipcMain.handle('desktop:choose-workspace', async event => {
     assertTrustedMainIpc(event)
     return await selectWorkspacePaths()

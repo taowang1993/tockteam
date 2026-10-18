@@ -138,7 +138,7 @@ function MergeReviewContent(props) {
                     event.preventDefault();
                     returnFocus.current.focus();
                 }
-            }, children: [_jsx(DialogTitle, { children: "Merge Entire File With" }), _jsxs(DialogDescription, { className: "whitespace-pre-wrap break-words", children: [prepared ? `Review merging ${props.sourcePath} into ${prepared.destination.path}.` : `Choose where to merge ${props.sourcePath}.`, " No merge changes are written during review; any unsaved changes are saved first."] }), _jsx("div", { className: "min-h-0 flex-1 overflow-y-auto", children: !prepared ? _jsxs(Command, { shouldFilter: false, onKeyDownCapture: event => {
+            }, children: [_jsx(DialogTitle, { children: "Merge Entire Note With" }), _jsxs(DialogDescription, { className: "whitespace-pre-wrap break-words", children: [prepared ? `Review merging ${props.sourcePath} into ${prepared.destination.path}.` : `Choose where to merge ${props.sourcePath}.`, " No merge changes are written during review; any unsaved changes are saved first."] }), _jsx("div", { className: "min-h-0 flex-1 overflow-y-auto", children: !prepared ? _jsxs(Command, { shouldFilter: false, onKeyDownCapture: event => {
                             if (event.key === 'Enter' && event.shiftKey) {
                                 const path = event.currentTarget.querySelector('[cmdk-item][data-selected="true"]')?.getAttribute('data-merge-path');
                                 if (path && candidates.includes(path)) {

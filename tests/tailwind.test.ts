@@ -74,7 +74,7 @@ test('browser Tailwind utilities compile against DSH tokens without a global res
   }
   assert.match(css, /\.tocktutor-crepe-editor \.milkdown \.ProseMirror a\{color:var\(--dsw-specific-markdown-accent\);font-weight:500/, 'Live Preview links use the checked-box purple with enough ink to look equally bright')
   const quoteBar = css.match(/\.tocktutor-crepe-editor \.milkdown \.ProseMirror blockquote:before\{([^}]*)\}/u)?.[1] ?? ''
-  assert.equal(quoteBar, 'background-color:var(--dsw-specific-markdown-accent)', 'Live Preview quote bars use the same purple accent as Reading View without recoloring selection backgrounds')
+  assert.deepEqual(quoteBar.split(';').sort(), ['background-color:var(--dsw-specific-markdown-accent)', 'width:2px'], 'Live Preview quote bars match Obsidian’s 2px width and the purple link/checked-icon accent without recoloring selection backgrounds')
   assert.match(css, /\.tocktutor-crepe-editor \.milkdown \.ProseMirror table\{[^}]*table-layout:auto;[^}]*width:max-content;[^}]*max-width:100%/, 'Live Preview tables take their content width instead of filling the note')
   assert.match(css, /\.tocktutor-crepe-editor \.milkdown \.milkdown-table-block :is\(th,td\)\{border-color:color-mix\(in srgb, var\(--dsw-alias-label-secondary\) 60%, var\(--tt-panel\)\)/, 'table cell borders remain visible on the dark canvas')
   assert.match(css, /\.tocktutor-crepe-editor \.milkdown \.milkdown-code-block :is\(\.cm-activeLine,\.cm-activeLineGutter\)\{background:0 0\}/, 'syntax colors are readable without a permanent selected-line stripe')
@@ -155,6 +155,13 @@ test('TockTutor interface icons and folder guides match navigation without recol
     const source = readFileSync(join(root, `plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/${name}.tsx`), 'utf8')
     assert.match(source, /\btocktutor-icons\b/u, `${name} defines the recipe on its own portaled controls`)
   }
+})
+
+test('Note Actions Trash keeps its label and icon red without recoloring other icons or skins', async () => {
+  const css = await buildTailwindCss()
+  assert.match(css, /\.tocktutor-icons \.tocktutor-note-trash>svg\{color:inherit!important\}/u, 'the trash icon inherits the destructive label rather than the neutral navigation ink')
+  assert.match(css, /body\[data-ds-dark-theme\]:not\(\[data-tockteam-skin\]\) \.tocktutor-icons \.tocktutor-note-trash(?:,body\[data-ds-dark-theme\]:not\(\[data-tockteam-skin\]\) \.tocktutor-icons \.tocktutor-note-trash\[data-highlighted\])?\{color:#fb464c!important\}/u, 'only built-in dark matches the pinned Obsidian Delete File reference')
+  assert.match(css, /body\[data-ds-dark-theme\]:not\(\[data-tockteam-skin\]\) \.tocktutor-icons \.tocktutor-note-trash\[data-highlighted\]\{color:color-mix\(in srgb, #fb464c, var\(--dsw-alias-label-primary\) 20%\)!important\}/u, 'pointer and keyboard highlights retain enough text contrast')
 })
 
 test('shared browser controls use a quieter two-pixel keyboard focus ring', async () => {

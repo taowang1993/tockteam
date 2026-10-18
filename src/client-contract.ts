@@ -7,6 +7,7 @@ export {
   resolveTockTutorNavigation,
   TOCKTUTOR_ROUTE_PREFIX,
   TOCKTUTOR_ROUTE_SLOT,
+  TOCKTUTOR_PALETTE_COMMANDS_SLOT,
 } from '../plugins/sidebar/src/client/tocktutor-route.ts'
 export type { DesktopCallerOperation } from './host-contract.ts'
 export type {
@@ -18,4 +19,6 @@ export type {
   TockTutorNavigationMode,
   TockTutorRouteLocation,
   TockTutorRouteOwnerProps,
+  TockTutorPaletteCommand,
+  TockTutorPaletteOwnerProps,
 } from '../plugins/sidebar/src/client/tocktutor-route.ts'

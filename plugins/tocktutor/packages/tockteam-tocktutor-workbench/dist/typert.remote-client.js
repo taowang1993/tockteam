@@ -93,6 +93,18 @@ const _tockteam_tocktutor_workbench_tocktutorWorkbench_createDocument_result$sch
   'snapshotId': z.string(),
   'status': z.literal("saved"),
 })])
+const _tockteam_tocktutor_workbench_tocktutorWorkbench_createFolder_parameter_0$schema = z.object({
+  'expectedVault': z.object({
+  'generation': z.number(),
+  'id': z.string(),
+}),
+  'path': z.string(),
+})
+const _tockteam_tocktutor_workbench_tocktutorWorkbench_createFolder_result$schema = z.object({
+  'generation': z.number(),
+  'path': z.string(),
+  'status': z.literal("created"),
+})
 const _tockteam_tocktutor_workbench_tocktutorWorkbench_createManagedVault_parameter_0$schema = z.object({
   'name': z.string(),
   'expectedGeneration': z.number(),
@@ -809,7 +821,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#MergeResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_applyMerge_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":589,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":601,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/captureSnapshot',
@@ -835,7 +847,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#SnapshotMutationResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_captureSnapshot_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":672,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":684,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/clearDraft',
@@ -861,7 +873,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#DraftMutationResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_clearDraft_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":665,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":677,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/clearSnapshots',
@@ -887,7 +899,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#SnapshotMutationResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_clearSnapshots_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":679,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":691,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/createDocument',
@@ -913,7 +925,33 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#WriteDocumentResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_createDocument_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":517,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":529,"column":9},
+    },
+    {
+      id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/createFolder',
+      service: 'tocktutorWorkbench',
+      namespace: 'tocktutorWorkbench',
+      method: 'createFolder',
+      invocation: { kind: 'direct' },
+      parameters: [
+        {
+          name: 'request',
+          wire: 'request',
+          source: 'json',
+          codec: {
+            mode: 'strict',
+            typeSymbol: '@tockteam/tocktutor-workbench/client#CreateFolderRequest',
+            schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_createFolder_parameter_0$schema,
+          },
+        },
+      ],
+      cancellation: { parameter: 'signal' },
+      result: {
+        mode: 'strict',
+        typeSymbol: '@tockteam/tocktutor-workbench/client#CreateFolderResult',
+        schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_createFolder_result$schema,
+      },
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":520,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/createManagedVault',
@@ -939,7 +977,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#VaultReference',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_createManagedVault_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":453,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":456,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/currentVault',
@@ -955,7 +993,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#ActiveVaultResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_currentVault_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":394,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":397,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/duplicateDocument',
@@ -981,7 +1019,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#DuplicateDocumentResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_duplicateDocument_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":549,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":561,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/facets',
@@ -1007,7 +1045,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#VaultFacetsResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_facets_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":619,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":631,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/getObsidianPropertyRegistry',
@@ -1033,7 +1071,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#ObsidianPropertyRegistry',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_getObsidianPropertyRegistry_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":438,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":441,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/getObsidianPropertyTypes',
@@ -1059,7 +1097,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#ObsidianPropertyTypes',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_getObsidianPropertyTypes_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":406,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":409,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/graph',
@@ -1085,7 +1123,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#VaultGraphResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_graph_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":611,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":623,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/inspectAttachment',
@@ -1121,7 +1159,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#AttachmentMetadataResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_inspectAttachment_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":471,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":474,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/links',
@@ -1147,7 +1185,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#VaultLinksResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_links_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":635,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":647,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/listMerges',
@@ -1173,7 +1211,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#MergeListResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_listMerges_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":597,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":609,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/listSnapshots',
@@ -1199,7 +1237,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#SnapshotListResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_listSnapshots_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":686,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":698,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/listTrash',
@@ -1225,7 +1263,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#TrashListResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_listTrash_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":736,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":748,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/listTree',
@@ -1251,7 +1289,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#VaultTreePage',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_listTree_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":510,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":513,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/openDocument',
@@ -1287,7 +1325,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#OpenDocumentResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_openDocument_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":498,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":501,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/openSandboxVault',
@@ -1313,7 +1351,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#VaultReference',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_openSandboxVault_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":462,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":465,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/outline',
@@ -1339,7 +1377,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#VaultOutlineResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_outline_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":627,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":639,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/prepareMerge',
@@ -1365,7 +1403,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#PreparedMergeResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_prepareMerge_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":576,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":588,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/previewAttachment',
@@ -1401,7 +1439,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#AttachmentPreviewResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_previewAttachment_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":479,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":482,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/previewMergeLinks',
@@ -1427,7 +1465,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#MergeLinkPreviewResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_previewMergeLinks_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":558,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":570,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/readDraft',
@@ -1453,7 +1491,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#DraftResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_readDraft_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":651,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":663,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/readSnapshot',
@@ -1479,7 +1517,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#SnapshotContentResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_readSnapshot_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":696,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":708,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/recoverMerge',
@@ -1505,7 +1543,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#MergeResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_recoverMerge_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":605,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":617,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/renameDocument',
@@ -1531,7 +1569,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#RenameDocumentResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_renameDocument_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":537,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":549,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/restoreSnapshot',
@@ -1557,7 +1595,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#WriteDocumentResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_restoreSnapshot_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":706,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":718,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/restoreSnapshotAsNew',
@@ -1583,7 +1621,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#WriteDocumentResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_restoreSnapshotAsNew_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":716,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":728,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/restoreTrash',
@@ -1609,7 +1647,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#RestoreTrashResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_restoreTrash_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":743,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":755,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/saveDocument',
@@ -1635,7 +1673,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#WriteDocumentResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_saveDocument_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":527,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":539,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/saveDraft',
@@ -1661,7 +1699,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#DraftMutationResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_saveDraft_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":658,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":670,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/search',
@@ -1687,7 +1725,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#VaultSearchResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_search_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":643,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":655,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/setObsidianPropertyType',
@@ -1713,7 +1751,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#ObsidianPropertyRegistry',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_setObsidianPropertyType_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":445,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":448,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/storeAttachment',
@@ -1739,7 +1777,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#StoreAttachmentResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_storeAttachment_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":489,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":492,"column":9},
     },
     {
       id: '@tockteam/tocktutor-workbench#tocktutorWorkbench/trashEntry',
@@ -1765,7 +1803,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@tockteam/tocktutor-workbench/client#TrashMutationResult',
         schema: _tockteam_tocktutor_workbench_tocktutorWorkbench_trashEntry_result$schema,
       },
-      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":726,"column":9},
+      sourceLocation: {"file":"packages/workbench/src/host-read.ts","line":738,"column":9},
     },
   ],
 }

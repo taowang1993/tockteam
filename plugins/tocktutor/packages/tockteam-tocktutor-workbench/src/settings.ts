@@ -48,6 +48,7 @@ export interface TockTutorSettings {
   attachmentFolder: string
   backlinksInDocument: boolean
   defaultEditingMode: 'live-preview' | 'source'
+  defaultViewMode: 'editing' | 'reading'
   graphDepth: 1 | 2 | 3
   graphLocalDirection: 'both' | 'backlinks' | 'outgoing'
   graphIncludeNeighborLinks: boolean
@@ -59,11 +60,14 @@ export interface TockTutorSettings {
   graphColorBy: 'folder' | 'none'
   graphColorGroups: readonly GraphColorGroup[]
   journalFolder: string
+  lineNumbers: boolean
   newNoteLocation: 'vault' | 'current' | 'folder'
   newNoteFolder: string
   pagePreview: boolean
   recoveryIntervalMinutes: number
+  readableLineLength: boolean
   snapshotRetentionDays: number
+  spellCheck: boolean
   templateFolder: string
   webClipFolder: string
 }
@@ -86,6 +90,7 @@ const DEFAULT_SETTINGS: TockTutorSettings = Object.freeze({
   attachmentFolder: 'Attachments',
   backlinksInDocument: false,
   defaultEditingMode: 'live-preview',
+  defaultViewMode: 'editing',
   graphDepth: 2,
   graphLocalDirection: 'both',
   graphIncludeNeighborLinks: true,
@@ -97,11 +102,14 @@ const DEFAULT_SETTINGS: TockTutorSettings = Object.freeze({
   graphColorBy: 'none',
   graphColorGroups: Object.freeze([]),
   journalFolder: 'Journals',
+  lineNumbers: false,
   newNoteLocation: 'vault',
   newNoteFolder: 'Notes',
   pagePreview: true,
   recoveryIntervalMinutes: 5,
+  readableLineLength: true,
   snapshotRetentionDays: 7,
+  spellCheck: true,
   templateFolder: 'Templates',
   webClipFolder: 'Clips',
 })
@@ -135,6 +143,7 @@ function normalizeSettings(value: unknown): TockTutorSettings {
     attachmentFolder: safeFolder(record.attachmentFolder, DEFAULT_SETTINGS.attachmentFolder),
     backlinksInDocument: record.backlinksInDocument === true,
     defaultEditingMode: record.defaultEditingMode === 'source' ? 'source' : 'live-preview',
+    defaultViewMode: record.defaultViewMode === 'reading' ? 'reading' : 'editing',
     graphDepth: record.graphDepth === 1 || record.graphDepth === 3 ? record.graphDepth : 2,
     graphLocalDirection: record.graphLocalDirection === 'backlinks' || record.graphLocalDirection === 'outgoing' ? record.graphLocalDirection : 'both',
     graphIncludeNeighborLinks: record.graphIncludeNeighborLinks !== false,
@@ -146,11 +155,14 @@ function normalizeSettings(value: unknown): TockTutorSettings {
     graphColorBy: record.graphColorBy === 'folder' ? 'folder' : 'none',
     graphColorGroups: restoredGraphColorGroups(record.graphColorGroups),
     journalFolder: safeFolder(record.journalFolder, DEFAULT_SETTINGS.journalFolder),
+    lineNumbers: record.lineNumbers === true,
     newNoteLocation: record.newNoteLocation === 'current' || record.newNoteLocation === 'folder' ? record.newNoteLocation : 'vault',
     newNoteFolder: safeFolder(record.newNoteFolder, DEFAULT_SETTINGS.newNoteFolder),
     pagePreview: record.pagePreview !== false,
     recoveryIntervalMinutes: typeof record.recoveryIntervalMinutes === 'number' && Number.isSafeInteger(record.recoveryIntervalMinutes) && record.recoveryIntervalMinutes >= 1 && record.recoveryIntervalMinutes <= 1_440 ? record.recoveryIntervalMinutes : DEFAULT_SETTINGS.recoveryIntervalMinutes,
+    readableLineLength: record.readableLineLength !== false,
     snapshotRetentionDays: typeof record.snapshotRetentionDays === 'number' && Number.isSafeInteger(record.snapshotRetentionDays) && record.snapshotRetentionDays >= 1 && record.snapshotRetentionDays <= 365 ? record.snapshotRetentionDays : DEFAULT_SETTINGS.snapshotRetentionDays,
+    spellCheck: record.spellCheck !== false,
     templateFolder: safeFolder(record.templateFolder, DEFAULT_SETTINGS.templateFolder),
     webClipFolder: safeFolder(record.webClipFolder, DEFAULT_SETTINGS.webClipFolder),
   }

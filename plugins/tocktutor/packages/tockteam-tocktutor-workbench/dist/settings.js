@@ -1,24 +1,57 @@
+import { compileGraphQuery, MAX_GRAPH_QUERY_LENGTH } from "./graph.js";
 import { createWorkbenchSession, hydrateWorkbenchSession, isSafeVaultRelativePath, } from "./session.js";
 export const MAX_TOCKTUTOR_SETTINGS_BYTES = 1_048_576;
 export const MAX_TOCKTUTOR_WORKSPACES = 32;
 export const MAX_TOCKTUTOR_CSS_BYTES = 524_288;
+export const MAX_GRAPH_COLOR_GROUPS = 16;
+export function isValidGraphColorGroup(value) {
+    if (typeof value !== 'object' || value === null || Array.isArray(value))
+        return false;
+    const group = value;
+    return typeof group.id === 'string' && group.id.length > 0 && group.id.length <= 64
+        && typeof group.query === 'string' && group.query.trim().length > 0 && group.query.length <= MAX_GRAPH_QUERY_LENGTH
+        && compileGraphQuery(group.query).error === null
+        && typeof group.color === 'string' && /^#[0-9a-f]{6}$/iu.test(group.color);
+}
+export function isValidGraphColorGroups(value) {
+    return Array.isArray(value) && value.length <= MAX_GRAPH_COLOR_GROUPS
+        && value.every(isValidGraphColorGroup) && new Set(value.map(group => group.id)).size === value.length;
+}
+function restoredGraphColorGroups(value) {
+    if (!Array.isArray(value))
+        return [];
+    const seen = new Set();
+    return value.slice(0, MAX_GRAPH_COLOR_GROUPS).filter(group => {
+        if (!isValidGraphColorGroup(group) || seen.has(group.id))
+            return false;
+        seen.add(group.id);
+        return true;
+    }).map(({ id, query, color }) => ({ id, query, color }));
+}
 const DEFAULT_SETTINGS = Object.freeze({
     attachmentFolder: 'Attachments',
     backlinksInDocument: false,
     defaultEditingMode: 'live-preview',
+    defaultViewMode: 'editing',
     graphDepth: 2,
+    graphLocalDirection: 'both',
+    graphIncludeNeighborLinks: true,
     graphIncludeAttachments: false,
     graphIncludeOrphans: true,
     graphIncludeTags: false,
     graphQuery: '',
     graphGroupBy: 'none',
     graphColorBy: 'none',
+    graphColorGroups: Object.freeze([]),
     journalFolder: 'Journals',
+    lineNumbers: false,
     newNoteLocation: 'vault',
     newNoteFolder: 'Notes',
     pagePreview: true,
     recoveryIntervalMinutes: 5,
+    readableLineLength: true,
     snapshotRetentionDays: 7,
+    spellCheck: true,
     templateFolder: 'Templates',
     webClipFolder: 'Clips',
 });
@@ -47,19 +80,26 @@ function normalizeSettings(value) {
         attachmentFolder: safeFolder(record.attachmentFolder, DEFAULT_SETTINGS.attachmentFolder),
         backlinksInDocument: record.backlinksInDocument === true,
         defaultEditingMode: record.defaultEditingMode === 'source' ? 'source' : 'live-preview',
+        defaultViewMode: record.defaultViewMode === 'reading' ? 'reading' : 'editing',
         graphDepth: record.graphDepth === 1 || record.graphDepth === 3 ? record.graphDepth : 2,
+        graphLocalDirection: record.graphLocalDirection === 'backlinks' || record.graphLocalDirection === 'outgoing' ? record.graphLocalDirection : 'both',
+        graphIncludeNeighborLinks: record.graphIncludeNeighborLinks !== false,
         graphIncludeAttachments: record.graphIncludeAttachments === true,
         graphIncludeOrphans: record.graphIncludeOrphans !== false,
         graphIncludeTags: record.graphIncludeTags === true,
-        graphQuery: typeof record.graphQuery === 'string' ? record.graphQuery.slice(0, 1_000) : '',
+        graphQuery: typeof record.graphQuery === 'string' ? record.graphQuery.slice(0, MAX_GRAPH_QUERY_LENGTH + 1) : '',
         graphGroupBy: record.graphGroupBy === 'folder' ? 'folder' : 'none',
         graphColorBy: record.graphColorBy === 'folder' ? 'folder' : 'none',
+        graphColorGroups: restoredGraphColorGroups(record.graphColorGroups),
         journalFolder: safeFolder(record.journalFolder, DEFAULT_SETTINGS.journalFolder),
+        lineNumbers: record.lineNumbers === true,
         newNoteLocation: record.newNoteLocation === 'current' || record.newNoteLocation === 'folder' ? record.newNoteLocation : 'vault',
         newNoteFolder: safeFolder(record.newNoteFolder, DEFAULT_SETTINGS.newNoteFolder),
         pagePreview: record.pagePreview !== false,
         recoveryIntervalMinutes: typeof record.recoveryIntervalMinutes === 'number' && Number.isSafeInteger(record.recoveryIntervalMinutes) && record.recoveryIntervalMinutes >= 1 && record.recoveryIntervalMinutes <= 1_440 ? record.recoveryIntervalMinutes : DEFAULT_SETTINGS.recoveryIntervalMinutes,
+        readableLineLength: record.readableLineLength !== false,
         snapshotRetentionDays: typeof record.snapshotRetentionDays === 'number' && Number.isSafeInteger(record.snapshotRetentionDays) && record.snapshotRetentionDays >= 1 && record.snapshotRetentionDays <= 365 ? record.snapshotRetentionDays : DEFAULT_SETTINGS.snapshotRetentionDays,
+        spellCheck: record.spellCheck !== false,
         templateFolder: safeFolder(record.templateFolder, DEFAULT_SETTINGS.templateFolder),
         webClipFolder: safeFolder(record.webClipFolder, DEFAULT_SETTINGS.webClipFolder),
     };
@@ -95,7 +135,12 @@ export function loadTockTutorSettings(storage, vaultId) {
 export function saveTockTutorSettings(storage, vaultId, change) {
     if (!validVaultId(vaultId))
         return { ...DEFAULT_SETTINGS };
-    const settings = normalizeSettings({ ...loadTockTutorSettings(storage, vaultId), ...change });
+    const previous = loadTockTutorSettings(storage, vaultId);
+    if ('graphQuery' in change && (typeof change.graphQuery !== 'string' || compileGraphQuery(change.graphQuery).error))
+        return previous;
+    if ('graphColorGroups' in change && !isValidGraphColorGroups(change.graphColorGroups))
+        return previous;
+    const settings = normalizeSettings({ ...previous, ...change });
     writeJson(storage, settingsKey(vaultId), settings);
     return settings;
 }

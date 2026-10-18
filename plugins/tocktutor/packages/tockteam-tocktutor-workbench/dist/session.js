@@ -41,8 +41,9 @@ function tabDirty(revision, savedRevision) {
 function makeTab(input) {
     return {
         ...input,
+        ...(input.path === null ? { kind: 'blank', revision: 0, savedRevision: 0 } : {}),
         get dirty() {
-            return tabDirty(this.revision, this.savedRevision);
+            return this.path !== null && tabDirty(this.revision, this.savedRevision);
         },
     };
 }
@@ -91,7 +92,9 @@ function normalizeVault(value) {
     return { id: value.id, generation };
 }
 function parseTab(value, ids) {
-    if (!isRecord(value) || !isSafeId(value.id) || ids.has(value.id) || !isSafeVaultRelativePath(value.path))
+    if (!isRecord(value) || !isSafeId(value.id) || ids.has(value.id))
+        return null;
+    if (value.kind === 'blank' ? value.path !== null : !isSafeVaultRelativePath(value.path))
         return null;
     const mode = isEditorMode(value.mode) ? value.mode : DEFAULT_MODE;
     const lastEditingMode = isEditingMode(value.lastEditingMode)
@@ -118,9 +121,10 @@ function parseGroup(value, groupIds, tabIds) {
     const paths = new Set();
     for (const item of value.tabs.slice(0, MAX_NOTE_TABS)) {
         const tab = parseTab(item, tabIds);
-        if (tab === null || paths.has(tab.path))
+        if (tab === null || (tab.path !== null && paths.has(tab.path)))
             continue;
-        paths.add(tab.path);
+        if (tab.path !== null)
+            paths.add(tab.path);
         tabs.push(tab);
     }
     const requestedActive = typeof value.activeTabId === 'string' ? value.activeTabId : null;
@@ -237,7 +241,8 @@ export function splitPaneGroup(source, owner, axis) {
     added.session.layout = replace(source.layout);
     const tab = group.tabs.find(tab => tab.id === group.activeTabId);
     if (tab) {
-        added.session = openNoteTab(added.session, added.groupId, tab.path, tab);
+        added.session = tab.path === null ? openBlankTab(added.session, added.groupId, tab)
+            : openNoteTab(added.session, added.groupId, tab.path, tab);
         const copy = added.session.groups.find(group => group.id === added.groupId)?.tabs[0];
         if (copy) {
             copy.revision = tab.revision;
@@ -280,6 +285,21 @@ export function closePaneGroup(source, groupId) {
 function groupOf(session, groupId) {
     return session.groups.find(group => group.id === groupId);
 }
+export function openBlankTab(source, groupId, options = {}) {
+    const session = cloneSession(source);
+    const group = groupOf(session, groupId);
+    if (!group || group.linkedView || group.tabs.length >= MAX_NOTE_TABS)
+        return session;
+    const ids = new Set(session.groups.flatMap(candidate => candidate.tabs.map(tab => tab.id)));
+    const mode = isEditorMode(options.mode) ? options.mode : DEFAULT_MODE;
+    const lastEditingMode = isEditingMode(options.lastEditingMode) ? options.lastEditingMode : mode === 'reading' ? DEFAULT_EDITING_MODE : mode;
+    const tab = makeTab({ id: nextId('tab', ids), path: null, pinned: false, mode,
+        lastEditingMode, revision: 0, savedRevision: 0 });
+    group.tabs.push(tab);
+    group.activeTabId = tab.id;
+    session.focusedGroupId = groupId;
+    return syncLinkedViews(session);
+}
 export function openNoteTab(source, groupId, path, options = {}) {
     if (!isSafeVaultRelativePath(path))
         return cloneSession(source);
@@ -297,8 +317,8 @@ export function openNoteTab(source, groupId, path, options = {}) {
     const lastEditingMode = isEditingMode(options.lastEditingMode)
         ? options.lastEditingMode
         : mode === 'reading' ? DEFAULT_EDITING_MODE : mode;
-    const activeIndex = options.replaceActive === true
-        ? group.tabs.findIndex(tab => tab.id === group.activeTabId && !tab.pinned)
+    const activeIndex = options.replaceActive
+        ? group.tabs.findIndex(tab => tab.id === group.activeTabId && (!tab.pinned || options.replaceActive === 'always'))
         : -1;
     const ids = new Set(session.groups.flatMap(candidate => candidate.tabs.map(tab => tab.id)));
     const tab = makeTab({
@@ -388,7 +408,7 @@ export function markTabDirty(source, groupId, path, dirty) {
 export function captureOperation(session, groupId, path) {
     const group = groupOf(session, groupId);
     const tab = group?.tabs.find(candidate => candidate.path === path);
-    if (group === undefined || tab === undefined || session.vault === null)
+    if (group === undefined || tab === undefined || tab.path === null || session.vault === null)
         return null;
     return {
         routeId: session.routeId,
@@ -414,14 +434,14 @@ export function isCurrentOperation(session, identity) {
         && tab?.path === identity.path
         && tab.revision === identity.tabRevision;
 }
-export function setActiveNoteTab(source, groupId, path) {
+export function setActiveNoteTab(source, groupId, path, tabId) {
     const session = cloneSession(source);
     const group = groupOf(session, groupId);
     if (group === undefined)
         return syncLinkedViews(session);
-    group.activeTabId = path === null
-        ? null
-        : group.tabs.find(tab => tab.path === path)?.id ?? group.activeTabId;
+    group.activeTabId = tabId !== undefined
+        ? group.tabs.find(tab => tab.id === tabId)?.id ?? group.activeTabId
+        : path === null ? null : group.tabs.find(tab => tab.path === path)?.id ?? group.activeTabId;
     return syncLinkedViews(session);
 }
 export function focusPaneGroup(source, groupId) {
@@ -448,12 +468,12 @@ export function setTabPinned(source, groupId, path, pinned) {
         tab.pinned = pinned ?? !tab.pinned;
     return syncLinkedViews(session);
 }
-export function moveNoteTab(source, groupId, path, direction) {
+export function moveNoteTab(source, groupId, path, direction, tabId) {
     const session = cloneSession(source);
     const tabs = groupOf(session, groupId)?.tabs;
     if (tabs === undefined)
         return syncLinkedViews(session);
-    const index = tabs.findIndex(tab => tab.path === path);
+    const index = tabs.findIndex(tab => tabId === undefined ? tab.path === path : tab.id === tabId);
     const destination = index + direction;
     if (index < 0 || destination < 0 || destination >= tabs.length)
         return syncLinkedViews(session);
@@ -462,12 +482,12 @@ export function moveNoteTab(source, groupId, path, direction) {
         tabs.splice(destination, 0, tab);
     return syncLinkedViews(session);
 }
-export function closeNoteTab(source, groupId, path) {
+export function closeNoteTab(source, groupId, path, tabId) {
     const session = cloneSession(source);
     const group = groupOf(session, groupId);
     if (group === undefined)
         return { closed: null, nextPath: null, session };
-    const index = group.tabs.findIndex(tab => tab.path === path);
+    const index = group.tabs.findIndex(tab => tabId === undefined ? tab.path === path : tab.id === tabId);
     if (index < 0)
         return { closed: null, nextPath: group.tabs.find(tab => tab.id === group.activeTabId)?.path ?? null, session };
     const [closed] = group.tabs.splice(index, 1);
@@ -547,7 +567,7 @@ export function syncLinkedViews(session) {
 export function openLinkedPane(source, owner, kind) {
     const group = source.groups.find(group => group.id === owner && !group.linkedView);
     const tab = group?.tabs.find(tab => tab.id === group.activeTabId);
-    if (!tab || !LINKED_VIEW_KINDS.includes(kind))
+    if (!tab || tab.path === null || !LINKED_VIEW_KINDS.includes(kind))
         return { session: cloneSession(source), groupId: owner };
     const existing = kind === 'properties' && source.groups.find(group => group.linkedView?.kind === kind
         && group.linkedView.sourceGroupId === owner && group.linkedView.sourceTabId === tab.id);

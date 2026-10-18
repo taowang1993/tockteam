@@ -388,6 +388,7 @@ test('registers only the accepted read/tree Remote methods and delegates exact r
       { invocation: { kind: 'direct' }, method: 'storeAttachment' },
       { invocation: { kind: 'direct' }, method: 'openDocument' },
       { invocation: { kind: 'direct' }, method: 'listTree' },
+      { invocation: { kind: 'direct' }, method: 'createFolder' },
       { invocation: { kind: 'direct' }, method: 'createDocument' },
       { invocation: { kind: 'direct' }, method: 'saveDocument' },
       { invocation: { kind: 'direct' }, method: 'renameDocument' },

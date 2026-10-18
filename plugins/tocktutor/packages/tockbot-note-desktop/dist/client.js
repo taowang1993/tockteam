@@ -15320,7 +15320,7 @@ var typert_remote_client_default = TYPERT_REMOTE;
 // ../../../ui/src/alert.tsx
 var React = __toESM(require("react"), 1);
 
-// ../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
+// ../../../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
 function r(e) {
   var t, f, n = "";
   if ("string" == typeof e || "number" == typeof e) n += e;
@@ -15335,7 +15335,7 @@ function clsx() {
   return n;
 }
 
-// ../../node_modules/.pnpm/class-variance-authority@0.7.1/node_modules/class-variance-authority/dist/index.mjs
+// ../../../../node_modules/.pnpm/class-variance-authority@0.7.1/node_modules/class-variance-authority/dist/index.mjs
 var falsyToString = (value) => typeof value === "boolean" ? `${value}` : value === 0 ? "0" : value;
 var cx = clsx;
 var cva = (base, config2) => (props) => {
@@ -15785,8 +15785,13 @@ function resultMessage(result) {
   }
 }
 async function openFolderAsVault(owner, bridge, remote, signal) {
+  signal?.throwIfAborted();
   if (!await saveCurrent(owner)) return void 0;
-  return await nativeCall(bridge, "activate-vault", signal, (authorization, ownerSignal) => remote.tocktutorDesktop.activateVault(authorization, ownerSignal));
+  signal?.throwIfAborted();
+  return await nativeCall(bridge, "activate-vault", signal, (authorization, ownerSignal) => {
+    ownerSignal?.throwIfAborted();
+    return remote.tocktutorDesktop.activateVault(authorization, ownerSignal);
+  });
 }
 async function revealVault(owner, bridge, remote, signal) {
   if (owner.vault === null) return void 0;
@@ -15935,6 +15940,7 @@ function TockTutorNativeActions(props) {
   const activeRecording = (0, import_react.useRef)();
   const noteLifetime = (0, import_react.useRef)();
   const pendingNote = (0, import_react.useRef)();
+  const folderPickerPending = (0, import_react.useRef)(false);
   const recordingStarting = (0, import_react.useRef)(false);
   const [busy, setBusy] = (0, import_react.useState)(null);
   const [recording, setRecording] = (0, import_react.useState)(false);
@@ -16036,6 +16042,22 @@ function TockTutorNativeActions(props) {
     "open-window": withNote("Opening Pop-Out", "popout-open", (authorization, path, vault, signal) => props.remote.tocktutorDesktop.openPopOut(authorization, path, vault, signal), true),
     "export-pdf": withNote("Exporting PDF", "export-pdf", (authorization, path, vault, signal) => props.remote.tocktutorDesktop.exportNote(authorization, "pdf", path, vault, signal), true)
   }), [props.remote, withNote]);
+  const openFolder = (0, import_react.useCallback)(async () => {
+    const signal = lifetime.current?.signal;
+    if (!signal || signal.aborted || folderPickerPending.current || busy !== null || recording || recordingStarting.current) return;
+    folderPickerPending.current = true;
+    setBusy("Opening Folder Picker");
+    setMessage("Opening folder picker\u2026");
+    try {
+      const result = await openFolderAsVault(owner.current, props.bridge, props.remote, signal);
+      if (!signal.aborted) setMessage(result ? resultMessage(result) : "The current work could not be saved.");
+    } catch {
+      if (!signal.aborted) setMessage("The folder picker could not be opened.");
+    } finally {
+      folderPickerPending.current = false;
+      if (!signal.aborted) setBusy(null);
+    }
+  }, [props.bridge, props.remote, busy, recording]);
   const vaultId = props.vault?.id;
   const vaultGeneration = props.vault?.generation;
   (0, import_react.useEffect)(() => {
@@ -16043,6 +16065,9 @@ function TockTutorNativeActions(props) {
       activePath: props.activePath,
       disabled: busy !== null || props.vault === null,
       message,
+      vaultPicker: { disabled: busy !== null || recording, open: () => {
+        void openFolder();
+      } },
       run: (action) => {
         void noteActions[action]();
       },
@@ -16063,7 +16088,7 @@ function TockTutorNativeActions(props) {
     return () => {
       props.publishNoteActions?.(null);
     };
-  }, [props.publishNoteActions, props.activePath, vaultId, vaultGeneration, busy, hasNote, message, noteActions, !!props.withNoteTarget, props.bridge, props.remote]);
+  }, [props.publishNoteActions, props.activePath, vaultId, vaultGeneration, busy, hasNote, message, noteActions, openFolder, recording, !!props.withNoteTarget, props.bridge, props.remote]);
   const startRecording = async () => {
     const signal = lifetime.current?.signal;
     if (signal === void 0 || signal.aborted || props.activePath === null || props.vault === null || props.storeAudio === void 0 || recordingStarting.current || activeRecording.current) return;

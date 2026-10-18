@@ -65,6 +65,7 @@ function renderRoute(overrides: Partial<WorkbenchRouteSnapshot> = {}, props: {
   onEditBookmark?(id: string, title: string, group: string | null): boolean | void
   onRevealFile?(): boolean | void | Promise<boolean>
   onOpenRecovery?(): void
+  onRefreshRecovery?(): void
   onOpenSearch?(): void
   onOpenSidebarSearch?(): void
   onReadSnapshot?(id: string): void
@@ -238,13 +239,13 @@ describe('TockTutor titlebar panel controls', () => {
     expect(labels).toEqual(expect.arrayContaining([
       'Open in New Window', 'Rename Note…', 'Move Note…', 'Bookmark Note…',
       'Add Property', 'Export PDF…', 'Find…', 'Replace…', 'Copy Path', 'Reveal in Finder',
-      'Reveal File in Navigation', 'Move File to Trash',
+      'Reveal Note in Navigation', 'Move Note to Trash',
     ]))
     expect(labels).toEqual(expect.arrayContaining(['Split Right', 'Split Down']))
-    expect(labels).not.toContain('Merge Entire File With…')
+    expect(labels).not.toContain('Merge Entire Note With…')
     expect(labels).not.toContain('Open in Default App')
     expect(labels.indexOf('Open in New Window')).toBeLessThan(labels.indexOf('Rename Note…'))
-    expect(labels.indexOf('Copy Path')).toBeLessThan(labels.indexOf('Reveal File in Navigation'))
+    expect(labels.indexOf('Copy Path')).toBeLessThan(labels.indexOf('Reveal Note in Navigation'))
   })
 
   it('keeps workspace views out of note actions without hiding note-bound commands', () => {
@@ -258,7 +259,74 @@ describe('TockTutor titlebar panel controls', () => {
     expect(labels.length).toBeLessThanOrEqual(20)
     expect(within(menu).getByRole('menuitemcheckbox', { name: 'Backlinks in Document' })).toBeTruthy()
     expect(within(menu).getByRole('menuitem', { name: 'Open Linked View' })).toBeTruthy()
-    expect(within(menu).getByRole('menuitem', { name: 'Move File to Trash' })).toBeTruthy()
+    expect(within(menu).getByRole('menuitem', { name: 'Move Note to Trash' })).toBeTruthy()
+  })
+
+  it('uses the requested Lucide icons in note actions and the Reading toolbar', async () => {
+    const path = 'Notes/Welcome.md'
+    const vault = { generation: 7, id: `vault:${'a'.repeat(64)}` }
+    renderRoute({
+      documentKind: 'markdown', mode: 'live-preview', path, phase: 'ready',
+      settings: { ...DEFAULT_TOCKTUTOR_SETTINGS, backlinksInDocument: true }, vault,
+    }, {
+      nativeNoteActions: { activePath: path, disabled: false, message: 'Ready.', run: vi.fn(), vault },
+      onCopyGraphPath: vi.fn(), onRevealFile: vi.fn(() => true), onTrashCurrent: vi.fn(),
+    })
+
+    expect(screen.getByRole('button', { name: 'Switch to Reading View' }).querySelector('svg')?.classList.contains('lucide-book-open')).toBe(true)
+    openNoteActions()
+    const menu = await screen.findByRole('menu', { name: 'More Note Actions' })
+    const icons: Array<[HTMLElement, string]> = [
+      [within(menu).getByRole('menuitemcheckbox', { name: 'Backlinks in Document' }), 'lucide-link'],
+      [within(menu).getByRole('menuitem', { name: 'Reading View', exact: true }), 'lucide-book-open'],
+      [within(menu).getByRole('menuitemcheckbox', { name: 'Source Mode' }), 'lucide-code-xml'],
+      [within(menu).getByRole('menuitem', { name: 'Split Right', exact: true }), 'lucide-square-split-horizontal'],
+      [within(menu).getByRole('menuitem', { name: 'Split Down', exact: true }), 'lucide-square-split-vertical'],
+      [within(menu).getByRole('menuitem', { name: 'Open in New Window', exact: true }), 'lucide-picture-in-picture2'],
+      [within(menu).getByRole('menuitem', { name: 'Rename Note', exact: true }), 'lucide-pen-line'],
+      [within(menu).getByRole('menuitem', { name: 'Move Note', exact: true }), 'lucide-folder-tree'],
+      [within(menu).getByRole('menuitem', { name: 'Bookmark Note…', exact: true }), 'lucide-bookmark'],
+      [within(menu).getByRole('menuitem', { name: 'Add Property', exact: true }), 'lucide-circle-plus'],
+      [within(menu).getByRole('menuitem', { name: 'Find…', exact: true }), 'lucide-file-search'],
+      [within(menu).getByRole('menuitem', { name: 'Replace…', exact: true }), 'lucide-replace'],
+      [within(menu).getByRole('menuitem', { name: 'Copy Path', exact: true }), 'lucide-clipboard'],
+      [within(menu).getByRole('menuitem', { name: 'Open Linked View', exact: true }), 'lucide-link'],
+      [within(menu).getByRole('menuitem', { name: 'Reveal in Finder', exact: true }), 'lucide-external-link'],
+      [within(menu).getByRole('menuitem', { name: 'Reveal Note in Navigation', exact: true }), 'lucide-folder-open'],
+    ]
+    for (const [item, iconClass] of icons) expect(item.querySelector('svg')?.classList.contains(iconClass), `${item.textContent} should use ${iconClass}`).toBe(true)
+
+    await openCopyPath()
+    for (const label of ['Copy Relative Path', 'Copy Absolute Path']) {
+      expect(screen.getByRole('menuitem', { name: label, exact: true }).querySelector('svg')?.classList.contains('lucide-clipboard')).toBe(true)
+    }
+  })
+
+  it('keeps More Note Actions open styling and restores focus after Escape', async () => {
+    renderRoute({ documentKind: 'markdown', path: 'Note.md', phase: 'ready' })
+    const trigger = screen.getByRole('button', { name: 'More Note Actions' })
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+    openNoteActions()
+    await screen.findByRole('menu', { name: 'More Note Actions' })
+    expect(trigger.getAttribute('aria-expanded')).toBe('true')
+    const escapeTarget = screen.getByRole('menuitemcheckbox', { name: 'Backlinks in Document' })
+    escapeTarget.focus()
+    fireEvent.keyDown(escapeTarget, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('menu', { name: 'More Note Actions' })).toBeNull())
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+    await waitFor(() => expect(document.activeElement).toBe(trigger))
+    expect(trigger.className).toContain('aria-expanded:bg-[var(--tockteam-shell-chrome,var(--tt-panel))]')
+  })
+
+  it('uses theme-aware error colors for the note Trash action', () => {
+    renderRoute({ documentKind: 'markdown', path: 'Note.md', phase: 'ready' }, { onTrashCurrent: vi.fn() })
+    openNoteActions()
+    const trash = screen.getByRole('menuitem', { name: 'Move Note to Trash', exact: true })
+    expect(trash.className)
+      .toContain('text-[color:color-mix(in_srgb,var(--dsw-alias-state-error-primary),var(--dsw-alias-label-primary)_20%)]!')
+    expect(trash.classList.contains('tocktutor-note-trash')).toBe(true)
+    expect(trash.querySelector('svg')?.getAttribute('stroke')).toBe('currentColor')
+    expect(trash.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
   })
 
   it('exposes all right-sidebar views and remembers a non-Assistant choice after reopening', () => {
@@ -419,7 +487,7 @@ describe('TockTutor titlebar panel controls', () => {
         ],
       }, { onRevealFile })
       openNoteActions()
-      fireEvent.click(screen.getByRole('menuitem', { name: 'Reveal File in Navigation', exact: true }))
+      fireEvent.click(screen.getByRole('menuitem', { name: 'Reveal Note in Navigation', exact: true }))
       expect(onRevealFile).toHaveBeenCalledOnce()
       await waitFor(() => expect(screen.getByRole('navigation', { name: 'Vault Notes' })).toBeTruthy())
       const row = screen.getByRole('button', { name: path, exact: true })
@@ -699,8 +767,9 @@ describe('TockTutor titlebar panel controls', () => {
     expect(dialog.contains(query)).toBe(true)
     expect(dialog.className).toContain('[--tt-panel:var(--tockteam-shell-chrome,var(--dsw-alias-bg-base,#fff))]')
     const overlay = document.querySelector('[data-slot="dialog-overlay"]')
-    expect(overlay?.className).toContain('bg-[color-mix(in_srgb,var(--tt-text)_28%,transparent)]')
-    expect(overlay?.className).not.toContain('!bg-transparent')
+    expect(overlay?.className).toContain('bg-black/35')
+    expect(overlay?.className).not.toContain('!bg-')
+    expect(dialog.className).toContain('shadow-2xl')
     expect(query.getAttribute('placeholder')).toBe('Search notes...')
     expect(document.querySelector('aside[aria-label="Files"]')?.contains(query)).toBe(false)
     expect(screen.queryByRole('list', { name: 'Matching Note Paths' })).toBeNull()
@@ -732,22 +801,26 @@ describe('TockTutor titlebar panel controls', () => {
     expect(selected).toEqual(['Second.md'])
   })
 
-  it('keeps result shortcuts truthful and lets users restore the preview pane', () => {
-    const onSearchActiveSet = vi.fn()
+  it('keeps search editable and the preview visible without clear or close controls', () => {
+    const onSearchChange = vi.fn()
     renderRoute({
       searchActiveIndex: 0,
       searchMatches: [{ kind: 'content', line: 3, path: 'Notes/Lesson.md', preview: 'A matching lesson' }],
       searchOpen: true,
       searchQuery: 'lesson',
-    }, { onSearchActiveSet })
+    }, { onSearchChange })
 
     expect(screen.getByText('Navigate')).toBeTruthy()
     expect(screen.getByText('Open')).toBeTruthy()
     expect(screen.getByText('New Tab')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Hide Preview' }))
-    expect(screen.getByText('Preview is hidden.')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Show Preview' }))
-    expect(onSearchActiveSet).toHaveBeenCalledWith(0)
+    expect(screen.queryByRole('button', { name: 'Hide Preview' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Show Preview' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Close', exact: true })).toBeNull()
+    expect(within(screen.getByRole('region', { name: 'Note Preview' })).getByText('Notes/Lesson.md')).toBeTruthy()
+    const query = screen.getByRole('combobox', { name: 'Search Notes Query' })
+    expect(query.className).toContain('[&::-webkit-search-cancel-button]:appearance-none')
+    fireEvent.change(query, { target: { value: 'lesso' } })
+    expect(onSearchChange).toHaveBeenCalledExactlyOnceWith('lesso')
   })
 
   it('does not label unrelated note paths as query matches', () => {
@@ -967,7 +1040,7 @@ describe('TockTutor titlebar panel controls', () => {
     openNoteActions()
     expect(screen.getByRole('menuitem', { name: 'Rename Note' })).toBeTruthy()
     expect(screen.getByRole('menuitem', { name: 'Move Note' })).toBeTruthy()
-    expect(screen.getByRole('menuitem', { name: 'Move File to Trash' })).toBeTruthy()
+    expect(screen.getByRole('menuitem', { name: 'Move Note to Trash' })).toBeTruthy()
     fireEvent.click(screen.getByRole('menuitem', { name: 'Rename Note' }))
     const renameDialog = screen.getByRole('dialog', { name: 'Rename Note' })
     fireEvent.change(screen.getByRole('textbox', { name: 'Note Title' }), { target: { value: 'Renamed' } })
@@ -984,7 +1057,7 @@ describe('TockTutor titlebar panel controls', () => {
     expect(screen.queryByRole('dialog', { name: 'Move Note' })).toBeNull()
 
     openNoteActions()
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Move File to Trash' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Move Note to Trash' }))
     expect(onTrashCurrent).toHaveBeenCalledOnce()
   })
 
@@ -1027,7 +1100,7 @@ describe('TockTutor titlebar panel controls', () => {
     expect(onForward).not.toHaveBeenCalled()
     const firstTab = screen.getByRole('tab', { name: 'First.md' })
     fireEvent.keyDown(firstTab, { altKey: true, key: 'ArrowRight' })
-    expect(onMoveTab).toHaveBeenCalledWith('main', 'First.md', 1)
+    expect(onMoveTab).toHaveBeenCalledWith('main', 'First.md', 1, undefined)
     expect(screen.queryByRole('button', { name: 'Pin First.md' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Unpin Second.md' })).toBeNull()
     const closeTab = screen.getByRole('button', { name: 'Close First.md' })
@@ -1538,10 +1611,10 @@ describe('TockTutor titlebar panel controls', () => {
     expect(onAttachFiles).toHaveBeenNthCalledWith(3, files)
   })
 
-  it('renders bounded File Recovery and Trash actions', () => {
+  it('renders bounded File Recovery and Trash actions in a dialog', () => {
     const snapshotId = '2026-08-22T18-00-00-000Z-deadbeef'
     const trashId = 'trash-123e4567-e89b-42d3-a456-426614174000'
-    const onOpenRecovery = vi.fn()
+    const onRefreshRecovery = vi.fn()
     const onReadSnapshot = vi.fn()
     const onRestoreSnapshot = vi.fn()
     const onRestoreTrash = vi.fn()
@@ -1549,6 +1622,7 @@ describe('TockTutor titlebar panel controls', () => {
     renderRoute({
       draftRecovered: true,
       path: 'Note.md',
+      recoveryOpen: true,
       selectedSnapshot: {
         content: '# Before\n',
         generation: 1,
@@ -1556,17 +1630,13 @@ describe('TockTutor titlebar panel controls', () => {
       },
       snapshots: [{ createdAt: 1, digest: `sha256:${'a'.repeat(64)}`, id: snapshotId, path: 'Note.md', reason: 'save', size: 9 }],
       trash: [{ createdAt: 2, id: trashId, kind: 'document', originalPath: 'Deleted.md' }],
-    }, { onOpenRecovery, onReadSnapshot, onRestoreSnapshot, onRestoreTrash, onTrashCurrent })
+    }, { onRefreshRecovery, onReadSnapshot, onRestoreSnapshot, onRestoreTrash, onTrashCurrent })
 
-    openView('File Recovery')
-    const recoveryPanel = screen.getByLabelText('Workbench Utilities')
-    expect(recoveryPanel.getAttribute('data-view')).toBe('recovery')
-    expect(recoveryPanel.className).toContain('data-[view=recovery]:w-[min(560px,calc(100vw-262px))]')
-    expect(recoveryPanel.className).toContain('overflow-x-hidden')
-    expect(onOpenRecovery).toHaveBeenCalledOnce()
+    const dialog = screen.getByRole('dialog', { name: 'File Recovery', exact: true })
+    expect(dialog.getAttribute('aria-modal')).toBe('true')
     expect(screen.queryByRole('heading', { name: 'Web Viewer' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Refresh' }))
-    expect(onOpenRecovery).toHaveBeenCalledTimes(2)
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Refresh Recovery' }))
+    expect(onRefreshRecovery).toHaveBeenCalledOnce()
     fireEvent.click(screen.getByRole('option', { name: /Snapshot 1/u }))
     expect(onReadSnapshot).toHaveBeenCalledWith(snapshotId)
     fireEvent.click(screen.getByRole('button', { name: 'Restore as New' }))
@@ -1582,6 +1652,7 @@ describe('TockTutor titlebar panel controls', () => {
     const onRestoreSnapshot = vi.fn()
     renderRoute({
       path: 'Note.md',
+      recoveryOpen: true,
       selectedSnapshot: {
         content: '# Stale\n',
         generation: 1,
@@ -1590,7 +1661,6 @@ describe('TockTutor titlebar panel controls', () => {
       snapshots: [{ createdAt: 1, digest: `sha256:${'a'.repeat(64)}`, id: 'stale', path: 'Other.md', reason: 'save', size: 8 }],
     }, { onRestoreSnapshot })
 
-    openView('File Recovery')
     expect(screen.getByRole('region', { name: 'Selected Snapshot Content' }).textContent).toContain('Select a snapshot')
     expect(screen.queryByLabelText('Snapshot Preview')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Restore as New' })).toBeNull()
@@ -1603,6 +1673,7 @@ describe('TockTutor titlebar panel controls', () => {
     const onReadSnapshot = vi.fn()
     renderRoute({
       path: 'Note.md',
+      recoveryOpen: true,
       selectedSnapshot: {
         content: '# Second snapshot\\n',
         generation: 1,
@@ -1614,7 +1685,6 @@ describe('TockTutor titlebar panel controls', () => {
       ],
     }, { onReadSnapshot })
 
-    openView('File Recovery')
     const selector = screen.getByRole('listbox', { name: 'Recovery Snapshots' })
     const options = within(selector).getAllByRole('option')
     expect(options).toHaveLength(2)
@@ -1637,6 +1707,7 @@ describe('TockTutor titlebar panel controls', () => {
     const onReadSnapshot = vi.fn()
     renderRoute({
       path: 'Note.md',
+      recoveryOpen: true,
       selectedSnapshot: null,
       snapshots: [
         { createdAt: 1, digest: `sha256:${'a'.repeat(64)}`, id: firstId, path: 'Note.md', reason: 'save', size: 15 },
@@ -1644,7 +1715,6 @@ describe('TockTutor titlebar panel controls', () => {
       ],
     }, { onReadSnapshot })
 
-    openView('File Recovery')
     const options = within(screen.getByRole('listbox', { name: 'Recovery Snapshots' })).getAllByRole('option')
     expect(options[0]?.getAttribute('tabindex')).toBe('0')
     expect(options[1]?.getAttribute('tabindex')).toBe('-1')
@@ -1768,6 +1838,66 @@ describe('TockTutor titlebar panel controls', () => {
     expect(screen.getByRole('menuitem', { name: 'Open in New Window' }).getAttribute('aria-disabled')).toBe('true')
   })
 
+  it('BI1 Backlinks: rejects stale sidebar generation and preserves other headings', async () => {
+    const { WorkbenchSidebarViews } = await import('../src/utility-panel.tsx')
+    const onLoadRelationships = vi.fn(), onSelect = vi.fn()
+    const links: NonNullable<WorkbenchRouteSnapshot['links']> = {
+      backlinkDetails: [{ authoredTarget: 'Note', displayText: 'Note', fragment: null, kind: 'wiki', line: 2, normalizedTarget: 'Note', resolvedPath: 'Note.md', sourcePath: 'Other.md', status: 'resolved' }],
+      backlinks: ['Other.md'], complete: true, cursor: null, generation: 1, outgoing: ['Else.md'],
+      outgoingDetails: [{ authoredTarget: 'Else', displayText: 'Else', fragment: null, kind: 'wiki', line: 3, normalizedTarget: 'Else', resolvedPath: 'Else.md', sourcePath: 'Note.md', status: 'resolved' }],
+      path: 'Note.md', scan: { bytes: 10, entries: 3, files: 3 }, tagRelations: [], truncated: false, truncationReason: null, unlinkedMentions: [], warnings: [],
+    }
+    const state: WorkbenchRouteSnapshot = { ...snapshot, documentKind: 'markdown', path: 'Note.md', phase: 'ready', vault: { id: `vault:${'a'.repeat(64)}`, generation: 2 }, links }
+    const props = { onEdit: () => {}, onMode: () => {}, onSave: () => {}, onSelect, onMoveCanvas: () => {}, onToggleTask: () => false, onLoadRelationships }
+    const view = render(<WorkbenchSidebarViews {...props} snapshot={state} view="backlinks" />)
+    const backlinks = screen.getByRole('region', { name: 'Backlinks' })
+    expect(within(backlinks).queryByRole('button', { name: 'Open Linked Mention Other.md' })).toBeNull()
+    fireEvent.click(within(backlinks).getByRole('button', { name: 'Retry' }))
+    expect(onLoadRelationships).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('heading', { name: 'Backlinks', exact: true })).toBeNull()
+    view.rerender(<WorkbenchSidebarViews {...props} snapshot={state} view="outgoing-links" />)
+    expect(screen.getByRole('heading', { name: 'Outgoing Links', exact: true })).toBeDefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Else · Else.md' }))
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith('Else.md')
+    view.rerender(<WorkbenchSidebarViews {...props} snapshot={state} view="outline" />)
+    expect(screen.getByRole('heading', { name: 'Outline', exact: true })).toBeDefined()
+    view.rerender(<WorkbenchSidebarViews {...props} snapshot={state} view="properties" />)
+    expect(screen.getByRole('heading', { name: 'All Properties', exact: true })).toBeDefined()
+    view.rerender(<WorkbenchSidebarViews {...props} snapshot={{ ...state, vault: { ...state.vault!, generation: 1 } }} view="backlinks" />)
+    expect(screen.getByRole('button', { name: 'Open Linked Mention Other.md' })).toBeDefined()
+  })
+
+  it('BI1 Backlinks: resets sidebar and footer for exact owners while retaining ready same-owner state', async () => {
+    const { WorkbenchSidebarViews } = await import('../src/utility-panel.tsx')
+    const links: NonNullable<WorkbenchRouteSnapshot['links']> = {
+      backlinkDetails: [{ authoredTarget: 'Note', displayText: 'Note', fragment: null, kind: 'wiki', line: 2, normalizedTarget: 'Note', resolvedPath: 'Note.md', sourcePath: 'Other.md', status: 'resolved' }],
+      backlinks: ['Other.md'], complete: true, cursor: null, generation: 1, outgoing: [], outgoingDetails: [], path: 'Note.md',
+      scan: { bytes: 10, entries: 2, files: 2 }, tagRelations: [], truncated: false, truncationReason: null, unlinkedMentions: [], warnings: [],
+    }
+    const pane = (id: string, activeTabId: string) => ({ id, activePath: 'Note.md', activeTabId, tabs: [{ id: 'tab-one', path: 'Note.md', dirty: false }, { id: 'tab-two', path: 'Note.md', dirty: false }] })
+    const state: WorkbenchRouteSnapshot = { ...snapshot, documentKind: 'markdown', path: 'Note.md', phase: 'ready', revision: 'r1', source: '# Note\n', linksLoading: false, vault: { id: `vault:${'a'.repeat(64)}`, generation: 1 }, links, panes: [pane('main', 'tab-one')], settings: { ...DEFAULT_TOCKTUTOR_SETTINGS, backlinksInDocument: true } }
+    const props = { onEdit: () => {}, onMode: () => {}, onSave: () => {}, onSelect: () => {}, onMoveCanvas: () => {}, onToggleTask: () => false }
+    const pair = (value: WorkbenchRouteSnapshot) => <><WorkbenchSidebarViews {...props} snapshot={value} view="backlinks" /><TockTutorRouteView {...props} snapshot={value} paneOnly /></>
+    const view = render(pair(state))
+    const groups = () => ['Backlinks', 'Backlinks in Document'].map(name => within(screen.getByRole('region', { name })).getByRole('button', { name: 'Mentions from Other.md (1)' }))
+    const collapse = () => { for (const group of groups()) fireEvent.click(group) }
+    const assertOpen = (open: boolean) => { for (const group of groups()) expect(group.getAttribute('aria-expanded')).toBe(String(open)) }
+    collapse()
+    assertOpen(false)
+    view.rerender(pair({ ...state, links: { ...links, backlinkDetails: [...links.backlinkDetails] } }))
+    assertOpen(false)
+    const nextTab = { ...state, panes: [pane('main', 'tab-two')] }
+    view.rerender(pair(nextTab))
+    assertOpen(true)
+    collapse()
+    const nextGroup = { ...nextTab, focusedPaneId: 'other', panes: [pane('main', 'tab-two'), pane('other', 'tab-two')] }
+    view.rerender(pair(nextGroup))
+    assertOpen(true)
+    collapse()
+    view.rerender(pair({ ...nextGroup, vault: { id: `vault:${'b'.repeat(64)}`, generation: 1 } }))
+    assertOpen(true)
+  })
+
   it('shows document backlinks only when enabled, with safe navigation and bounded-result feedback', () => {
     const onSelect = vi.fn()
     const state: Partial<WorkbenchRouteSnapshot> = {
@@ -1783,7 +1913,7 @@ describe('TockTutor titlebar panel controls', () => {
     }
     renderRoute(state, { onSelect })
     const backlinks = screen.getByRole('region', { name: 'Backlinks in Document' })
-    expect(backlinks.textContent).toContain('Linked Mentions (1)')
+    expect(within(backlinks).getByRole('button', { name: 'Linked Mentions (1)' }).getAttribute('aria-expanded')).toBe('true')
     expect(backlinks.textContent).toContain('Results are incomplete')
     fireEvent.click(within(backlinks).getByRole('button', { name: 'Open Linked Mention Other.md' }))
     expect(onSelect).toHaveBeenCalledExactlyOnceWith('Other.md')
@@ -1829,6 +1959,7 @@ describe('TockTutor titlebar panel controls', () => {
         warnings: [],
       },
       path: 'Note.md',
+      vault: { id: `vault:${'a'.repeat(64)}`, generation: 1 },
     }, { onLoadRelationships, onSelect })
 
     const statusBar = screen.getByLabelText('TockTutor Status Bar')
@@ -1837,16 +1968,22 @@ describe('TockTutor titlebar panel controls', () => {
     openView('Backlinks')
     expect(onLoadRelationships).toHaveBeenCalledOnce()
     const backlinks = screen.getByRole('region', { name: 'Backlinks' })
-    const linkedMentions = screen.getByText('Linked Mentions (1)', { selector: 'summary' }).parentElement as HTMLDetailsElement
-    const unlinkedMentions = screen.getByText('Unlinked Mentions (1)', { selector: 'summary' }).parentElement as HTMLDetailsElement
-    expect(linkedMentions.tagName).toBe('DETAILS')
+    const linkedSummary = within(backlinks).getByRole('button', { name: 'Linked Mentions (1)' })
+    const unlinkedSummary = within(backlinks).getByRole('button', { name: 'Unlinked Mentions (1)' })
+    const linkedMentions = linkedSummary.closest('details')!
+    const unlinkedMentions = unlinkedSummary.closest('details')!
     expect(linkedMentions.open).toBe(true)
-    expect(unlinkedMentions.tagName).toBe('DETAILS')
+    expect(linkedSummary.getAttribute('aria-expanded')).toBe('true')
     expect(unlinkedMentions.open).toBe(false)
-    expect(backlinks.textContent).toContain('Other.md')
-    expect(backlinks.textContent).toContain('Mention.md')
+    expect(unlinkedSummary.getAttribute('aria-expanded')).toBe('false')
+    expect(within(backlinks).getByRole('toolbar', { name: 'Backlinks Controls' })).toBeDefined()
+    expect(within(backlinks).getByRole('button', { name: 'Mentions from Other.md (1)' })).toBeDefined()
+    expect(within(backlinks).queryByRole('button', { name: 'Open Unlinked Mention Mention.md' })).toBeNull()
+    fireEvent.click(unlinkedSummary)
+    expect(unlinkedMentions.open).toBe(true)
+    expect(within(backlinks).getByRole('button', { name: 'Mentions from Mention.md (1)' })).toBeDefined()
     expect(backlinks.textContent).toContain('The note appears in this context.')
-    fireEvent.click(screen.getByRole('button', { name: 'Open Unlinked Mention Mention.md' }))
+    fireEvent.click(within(backlinks).getByRole('button', { name: 'Open Unlinked Mention Mention.md' }))
     expect(onSelect).toHaveBeenCalledWith('Mention.md')
     expect(within(backlinks).queryByRole('heading', { name: 'Backlinks' })).toBeNull()
     expect(backlinks.textContent).not.toContain('Outline')
@@ -1881,7 +2018,7 @@ describe('TockTutor titlebar panel controls', () => {
         renderSlot={(name, owner) => name === TOCKTUTOR_WEB_VIEWER_PANEL_SLOT
           ? <output aria-label="Viewer Navigation Request">{`${(owner as TockTutorWebViewerOwnerProps).externalUrl ?? ''}#${String((owner as TockTutorWebViewerOwnerProps).externalUrlRequestId ?? 0)}`}</output>
           : null} />)
-      await screen.findByText('No supported notes found.')
+      await screen.findByText('No supported files found.')
       for (const id of [1, 2]) {
         openView('Bookmarks')
         fireEvent.click(within(screen.getByRole('region', { name: 'Bookmarks' })).getByRole('button', { name: 'Saved Page · link' }))

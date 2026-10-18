@@ -529,15 +529,18 @@ function resultMessage(result: NativeActionResult): string {
 }
 
 export async function openFolderAsVault(
-  owner: TockTutorVaultActionsOwnerProps,
+  owner: Pick<TockTutorNativeActionsOwnerProps, 'saveCurrent'>,
   bridge: DesktopCallerBridge,
   remote: DesktopActionRemote,
   signal?: AbortSignal,
 ): Promise<NativeActionResult | undefined> {
+  signal?.throwIfAborted()
   if (!await saveCurrent(owner)) return undefined
-  return await nativeCall(bridge, 'activate-vault', signal, (authorization, ownerSignal) => (
-    remote.tocktutorDesktop.activateVault(authorization, ownerSignal)
-  ))
+  signal?.throwIfAborted()
+  return await nativeCall(bridge, 'activate-vault', signal, (authorization, ownerSignal) => {
+    ownerSignal?.throwIfAborted()
+    return remote.tocktutorDesktop.activateVault(authorization, ownerSignal)
+  })
 }
 
 export async function revealVault(
@@ -746,6 +749,7 @@ export function TockTutorNativeActions(props: TockTutorNativeActionsProps): Reac
   const activeRecording = useRef<AudioRecording>()
   const noteLifetime = useRef<AbortController>()
   const pendingNote = useRef<AbortSignal>()
+  const folderPickerPending = useRef(false)
   const recordingStarting = useRef(false)
   const [busy, setBusy] = useState<string | null>(null)
   const [recording, setRecording] = useState(false)
@@ -877,6 +881,22 @@ export function TockTutorNativeActions(props: TockTutorNativeActionsProps): Reac
       props.remote.tocktutorDesktop.exportNote(authorization, 'pdf', path, vault, signal)
     ), true),
   }), [props.remote, withNote])
+  const openFolder = useCallback(async (): Promise<void> => {
+    const signal = lifetime.current?.signal
+    if (!signal || signal.aborted || folderPickerPending.current || busy !== null || recording || recordingStarting.current) return
+    folderPickerPending.current = true
+    setBusy('Opening Folder Picker')
+    setMessage('Opening folder picker…')
+    try {
+      const result = await openFolderAsVault(owner.current, props.bridge, props.remote, signal)
+      if (!signal.aborted) setMessage(result ? resultMessage(result) : 'The current work could not be saved.')
+    } catch {
+      if (!signal.aborted) setMessage('The folder picker could not be opened.')
+    } finally {
+      folderPickerPending.current = false
+      if (!signal.aborted) setBusy(null)
+    }
+  }, [props.bridge, props.remote, busy, recording])
   const vaultId = props.vault?.id
   const vaultGeneration = props.vault?.generation
   useEffect(() => {
@@ -884,6 +904,7 @@ export function TockTutorNativeActions(props: TockTutorNativeActionsProps): Reac
       activePath: props.activePath,
       disabled: busy !== null || props.vault === null,
       message,
+      vaultPicker: { disabled: busy !== null || recording, open: () => { void openFolder() } },
       run: action => { void noteActions[action]() },
       ...(props.withNoteTarget ? { runTarget: (action: 'open-default' | 'copy-absolute' | 'open-window' | 'reveal', target: { path: string; vault: VaultReference }) => {
         const signal = lifetime.current?.signal
@@ -897,7 +918,7 @@ export function TockTutorNativeActions(props: TockTutorNativeActionsProps): Reac
       vault: vaultId === undefined || vaultGeneration === undefined ? null : { id: vaultId, generation: vaultGeneration },
     })
     return () => { props.publishNoteActions?.(null) }
-  }, [props.publishNoteActions, props.activePath, vaultId, vaultGeneration, busy, hasNote, message, noteActions, !!props.withNoteTarget, props.bridge, props.remote])
+  }, [props.publishNoteActions, props.activePath, vaultId, vaultGeneration, busy, hasNote, message, noteActions, openFolder, recording, !!props.withNoteTarget, props.bridge, props.remote])
 
   const startRecording = async (): Promise<void> => {
     const signal = lifetime.current?.signal

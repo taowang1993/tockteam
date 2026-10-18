@@ -43,6 +43,7 @@ import { launcherWorkflowAssetUrl } from './launcher-workflow-assets.ts'
 import { isLauncherImageUrl } from './launcher-image-url.ts'
 import type { LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'
 import { tockTeamSkin } from '../plugins/skins/src/skins.ts'
+import { installButtonHintPolicy } from '../plugins/shared/button-hints.ts'
 
 type LauncherBridge = LauncherPreloadBridge
 
@@ -245,6 +246,8 @@ async function bootstrap(): Promise<void> {
     throw new Error('TockLauncher renderer is missing its required controls')
   }
 
+  const stopButtonHints = installButtonHintPolicy(document)
+  window.addEventListener('pagehide', stopButtonHints, { once: true })
   searchIcon.append(icon(Search))
   historyToggle.prepend(icon(HistoryIcon))
   bridge.onTheme(applyLauncherTheme)

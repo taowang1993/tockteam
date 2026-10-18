@@ -23,14 +23,14 @@ it('offers indexed and imported names without duplicate fields and accepts free-
 })
 
 it('keeps suggestion controls within the owning workbench overlay layer', async () => {
-  render(<div data-tockteam-tocktutor-route="true"><MarkdownDocumentHeader editableProperties onAddProperty={() => true} source="" suggestions={suggestions} /></div>)
+  render(<div data-tockteam-tocktutor-route="true"><MarkdownDocumentHeader compact editableProperties onAddProperty={() => true} source="" suggestions={suggestions} /></div>)
   fireEvent.click(screen.getByRole('button', { name: 'Add Property' }))
   fireEvent.click(screen.getByRole('button', { name: 'Property Name Suggestions' }))
   expect((await screen.findByRole('option', { name: 'course name' })).closest('[data-tockteam-tocktutor-route]')).toBeTruthy()
 })
 
 it('shows recoverable error and incomplete states without losing free-form input', async () => {
-  render(<MarkdownDocumentHeader editableProperties onAddProperty={() => true} source="" suggestions={{ ...suggestions, incomplete: true, status: 'error' }} />)
+  render(<MarkdownDocumentHeader compact editableProperties onAddProperty={() => true} source="" suggestions={{ ...suggestions, incomplete: true, status: 'error' }} />)
   fireEvent.click(screen.getByRole('button', { name: 'Add Property' }))
   fireEvent.change(screen.getByLabelText('Property Name'), { target: { value: 'unfinished' } })
   fireEvent.click(screen.getByRole('button', { name: 'Property Name Suggestions' }))
@@ -42,7 +42,7 @@ it('shows recoverable error and incomplete states without losing free-form input
 
 it('supports arrow/Enter selection and dismisses without cancelling the unfinished name', async () => {
   const add = vi.fn(() => true)
-  render(<MarkdownDocumentHeader editableProperties onAddProperty={add} source="" suggestions={suggestions} />)
+  render(<MarkdownDocumentHeader compact editableProperties onAddProperty={add} source="" suggestions={suggestions} />)
   fireEvent.click(screen.getByRole('button', { name: 'Add Property' }))
   fireEvent.change(screen.getByLabelText('Property Name'), { target: { value: 'unfinished' } })
   fireEvent.click(screen.getByRole('button', { name: 'Property Name Suggestions' }))

@@ -340,9 +340,11 @@ function requestedVault(
     return match === undefined ? null : match
   }
   if (selector === undefined) return null
-  const matches = isAbsolute(selector)
-    ? known.filter(vault => vault.path === canonicalizePath(selector))
-    : known.filter(vault => vault.name.toLocaleLowerCase() === selector.toLocaleLowerCase())
+  const matches = /^vault:[0-9a-f]{64}$/u.test(selector)
+    ? known.filter(vault => vault.id === selector)
+    : isAbsolute(selector)
+      ? known.filter(vault => vault.path === canonicalizePath(selector))
+      : known.filter(vault => vault.name.toLocaleLowerCase() === selector.toLocaleLowerCase())
   return matches.length === 1 ? { vault: matches[0]! } : null
 }
 

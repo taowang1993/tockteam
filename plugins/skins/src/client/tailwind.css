@@ -28,6 +28,15 @@
 @source '../../../plugin-marketplace/src/**/*.{ts,tsx}';
 @source '../../../tocktutor/packages/*/src/**/*.{ts,tsx}';
 @source '../../../ui/src/**/*.{ts,tsx}';
+@source '../../../shared/button-hints.ts';
+
+/* One browser policy covers both pinned DSH and first-party portaled hints. */
+@utility tockteam-no-button-hints {
+  & [role='tooltip'],
+  & [data-slot='tooltip-content'] {
+    display: none !important;
+  }
+}
 
 /* Pinned DSH 0.1.2-rc.1 model-seat compatibility: Synara's compact picker
    layout, scoped to our adapted seat. DSH still supplies Host model state. */
@@ -173,6 +182,17 @@
     [role='checkbox'] *, [role='radio'] *,
     [role='menuitemcheckbox'] > span > [data-state] *, [role='menuitemradio'] > span > [data-state] *
   )) { color: var(--tt-icon); }
+
+  /* Destructive ink is shared by the marked label and its Lucide icon, not navigation icons. */
+  & .tocktutor-note-trash > svg { color: inherit !important; }
+
+  /* Pinned Obsidian built-in dark Delete File parity: #fb464c in sRGB.
+     The Gallery reference is ICC-tagged; light and named skins retain DSH's error recipe. */
+  body[data-ds-dark-theme]:not([data-tockteam-skin]) & .tocktutor-note-trash {
+    color: #fb464c !important;
+    /* Radix owns this state for both pointer and keyboard focus; keep text contrast on its fill. */
+    &[data-highlighted] { color: color-mix(in srgb, #fb464c, var(--dsw-alias-label-primary) 20%) !important; }
+  }
 }
 
 /* Decorative only: keep the outbound cue out of editable Markdown and link names. */
@@ -1281,7 +1301,7 @@
   & .milkdown .ProseMirror > :is(h1, h2, h3, h4, h5, h6):first-child { margin-top: 0; }
   & .milkdown .ProseMirror > p { margin: 0 0 16px; padding: 0; }
   & .milkdown .ProseMirror a { color: var(--dsw-specific-markdown-accent); font-weight: 500; }
-  & .milkdown .ProseMirror blockquote::before { background-color: var(--dsw-specific-markdown-accent); }
+  & .milkdown .ProseMirror blockquote::before { width: 2px; background-color: var(--dsw-specific-markdown-accent); }
   /* Keep Crepe's Markdown images in document flow, like the wiki embeds. */
   & .milkdown .milkdown-image-block > .image-wrapper { margin: 0; min-width: 0; }
   & .milkdown .milkdown-image-block > .image-wrapper img { min-height: 0; object-fit: contain; }
@@ -1322,4 +1342,28 @@
   & .tocktutor-find-match { background: var(--dsw-specific-markdown-highlight); }
   & .tocktutor-find-current { outline: 1px solid var(--dsw-specific-markdown-accent); }
   @media (prefers-reduced-motion: reduce) { & .milkdown * { transition: none !important; animation: none !important; } }
+}
+
+/* Native disclosures share one interruptible, reduced-motion-aware reveal. */
+@utility tockteam-details-disclosure {
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    block-size: auto;
+    overflow: clip;
+    opacity: 1;
+    transition-property: block-size, opacity, content-visibility;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  &:not([open])::details-content { block-size: 0; opacity: 0; }
+  & > summary .tockteam-disclosure-chevron { transform: rotate(0deg); transition: transform 200ms ease-out; }
+  &[open] > summary .tockteam-disclosure-chevron { transform: rotate(90deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::details-content,
+    & > summary .tockteam-disclosure-chevron { transition: none; }
+  }
 }

@@ -23,6 +23,43 @@ function setClipboard(writeText: (value: string) => Promise<void>): void {
 }
 
 describe('editable document properties', () => {
+  it.each(['', '\n \n', '# Existing Note\n\nSome writing.\n', '---\n---\n'])('hides empty in-note Properties without hiding the title: %j', source => {
+    renderEditableHeader({ source, title: 'Untitled', onAddProperty: vi.fn(() => true) })
+    expect(screen.getByRole('heading', { name: 'Untitled' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Properties', exact: true })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Add Property' })).toBeNull()
+    expect(screen.queryByText('No properties.')).toBeNull()
+  })
+
+  it('shows blank-valued properties in an otherwise empty note and hides the section after the last property is removed', () => {
+    const view = renderEditableHeader({ source: '---\nstatus:\n---\n', title: 'Untitled', onSetProperty: vi.fn(() => true) })
+    expect(screen.getByRole('button', { name: 'Properties', exact: true })).toBeTruthy()
+    expect((screen.getByRole('textbox', { name: 'Property status' }) as HTMLInputElement).value).toBe('')
+    view.rerender(<MarkdownDocumentHeader editableProperties source="" title="Untitled" />)
+    expect(screen.getByRole('heading', { name: 'Untitled' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Properties', exact: true })).toBeNull()
+    expect(screen.queryByText('No properties.')).toBeNull()
+  })
+
+  it('keeps Add Property available in the empty Properties sidebar', () => {
+    renderEditableHeader({ compact: true, source: '', onAddProperty: vi.fn(() => true) })
+    expect(screen.getByText('No properties.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Add Property' }))
+    expect(screen.getByRole('textbox', { name: 'Property Name' })).toBeTruthy()
+  })
+
+  it('retains an unfinished in-note Add Property draft even if no saved properties remain', () => {
+    renderEditableHeader({
+      source: '',
+      propertyDrafts: new Map([['tocktutor:properties:add-property', 'unfinished']]),
+      onAddProperty: vi.fn(() => false),
+    })
+    expect((screen.getByRole('textbox', { name: 'Property Name' }) as HTMLInputElement).value).toBe('unfinished')
+    expect(screen.queryByText('No properties.')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel Adding Property' }))
+    expect(screen.queryByRole('button', { name: 'Properties', exact: true })).toBeNull()
+  })
+
   it('keeps inline Properties compact and borderless without losing editing or its disclosure', () => {
     const set = vi.fn(() => true)
     renderEditableHeader({ onSetProperty: set, source: '---\nstatus: active\ntags: [one]\n---\n' })

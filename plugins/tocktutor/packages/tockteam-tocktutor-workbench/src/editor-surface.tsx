@@ -338,6 +338,7 @@ export function LivePreviewView(props: {
   declaredTypes?: ObsidianPropertyTypes | undefined
   commandRef?: LivePreviewEditorProps['commandRef']
   insertTextRef?: LivePreviewEditorProps['insertTextRef']
+  paletteActionsRef?: LivePreviewEditorProps['paletteActionsRef']
   slashLinks?: LivePreviewEditorProps['slashLinks']
   onUploadImage?: LivePreviewEditorProps['onUploadImage']
   onOpenInternalLink?: LivePreviewEditorProps['onOpenInternalLink']
@@ -357,6 +358,7 @@ export function LivePreviewView(props: {
   propertyDrafts?: LivePreviewEditorProps['propertyDrafts']
   suggestions?: LivePreviewEditorProps['suggestions']
   onChangePropertyType?: LivePreviewEditorProps['onChangePropertyType']
+  spellCheck?: boolean
   onToggleTask(index: number): void
   searchCurrentIndex?: number | null
   searchQuery?: string
@@ -371,8 +373,10 @@ export function LivePreviewView(props: {
         className="min-h-[20rem]"
         content={props.source}
         declaredTypes={props.declaredTypes}
+        spellCheck={props.spellCheck !== false}
         {...(props.commandRef === undefined ? {} : { commandRef: props.commandRef })}
         {...(props.insertTextRef === undefined ? {} : { insertTextRef: props.insertTextRef })}
+        {...(props.paletteActionsRef === undefined ? {} : { paletteActionsRef: props.paletteActionsRef })}
         slashLinks={props.slashLinks}
         {...(props.onUploadImage === undefined ? {} : { onUploadImage: props.onUploadImage })}
         {...(props.onOpenInternalLink === undefined ? {} : { onOpenInternalLink: props.onOpenInternalLink })}

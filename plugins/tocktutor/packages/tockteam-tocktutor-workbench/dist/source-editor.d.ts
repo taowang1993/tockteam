@@ -1,5 +1,6 @@
 import { type MutableRefObject, type ReactNode } from 'react';
 import type { EditorSearchRequest, EditorSearchState } from './editor-search.ts';
+export type SourceEditorCursorDirection = 'above' | 'below';
 export type SourceEditorFoldAction = 'foldAll' | 'unfoldAll' | 'foldMore' | 'foldLess';
 export interface SourceEditorFoldRequest {
     action: SourceEditorFoldAction;
@@ -25,6 +26,8 @@ export interface SourceEditorProps {
     ariaLabel?: string;
     className?: string;
     content: string;
+    cursorCommandRef?: MutableRefObject<((direction: SourceEditorCursorDirection) => boolean) | null>;
+    captureReplacementRef?: MutableRefObject<import('./markdown-palette.ts').MarkdownPaletteActions['captureReplacement'] | null>;
     localEditRevision?: number | undefined;
     editable?: boolean;
     livePreview?: boolean;
@@ -45,6 +48,7 @@ export interface SourceEditorProps {
     placeholder?: string;
     resolvedEmbeds?: readonly import('./embeds.ts').ResolvedEmbedNode[];
     showFoldGutter?: boolean;
+    showLineNumbers?: boolean;
     spellCheck?: boolean;
     title?: string;
     editorViewRef?: MutableRefObject<unknown | null>;

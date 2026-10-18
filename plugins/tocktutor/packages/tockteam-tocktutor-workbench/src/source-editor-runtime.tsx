@@ -1,15 +1,16 @@
 // @ts-nocheck -- CodeMirror's declaration graph is not consumable by the pinned Typert NodeNext analyzer; the public adapter remains runtime-typed by CodeMirror.
 import { minimalSetup } from 'codemirror'
-import { invertedEffects, isolateHistory } from '@codemirror/commands'
+import { addCursorAbove, addCursorBelow, invertedEffects, isolateHistory } from '@codemirror/commands'
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown'
 import { yamlFrontmatter } from '@codemirror/lang-yaml'
 import { Tag, tags } from '@lezer/highlight'
 import { defaultHighlightStyle, foldAll, foldCode, foldGutter, HighlightStyle, syntaxHighlighting, syntaxTree, unfoldAll, unfoldCode } from '@codemirror/language'
-import { EditorSelection, EditorState, StateEffect, StateField, type Extension, type Range } from '@codemirror/state'
+import { Compartment, EditorSelection, EditorState, StateEffect, StateField, type Extension, type Range } from '@codemirror/state'
 import {
   Decoration,
   EditorView,
   keymap,
+  lineNumbers,
   rectangularSelection,
   scrollPastEnd,
   type DecorationSet,
@@ -255,7 +256,8 @@ function buildEditorExtensions(props: {
   searchQueryRef: { current: string }
   showFoldGutter: boolean
   sourceRef: { current: string }
-  spellCheck: boolean
+  spellCheck: Compartment
+  lineNumberGutter: Compartment
 }): Extension[] {
   const hardBreak = (view: EditorView): boolean => {
     if (view.state.readOnly) return false
@@ -316,9 +318,8 @@ function buildEditorExtensions(props: {
       ]),
     ] : []),
     EditorView.lineWrapping,
-    EditorView.contentAttributes.of({
-      spellcheck: props.spellCheck ? 'true' : 'false',
-    }),
+    props.spellCheck.of(EditorView.contentAttributes.of({ spellcheck: 'true' })),
+    props.lineNumberGutter.of([]),
     ...(props.livePreview ? [] : [EditorView.decorations.compute(['doc'], sourceDecorations)]),
     EditorView.updateListener.of((update: ViewUpdate) => {
       if (update.docChanged && props.sourceRef.current !== update.state.field(authoredSource)) {
@@ -387,6 +388,8 @@ function buildEditorExtensions(props: {
 export function SourceEditorRuntime(props: SourceEditorProps): ReactNode {
   const parentRef = useRef<HTMLDivElement | null>(null)
   const editorRef = useRef<EditorView | null>(null)
+  const spellCheck = useRef(new Compartment()).current
+  const lineNumberGutter = useRef(new Compartment()).current
   const sourceRef = useRef(props.content)
   const localEditRevisionRef = useRef(props.localEditRevision)
   const embedsRef = useRef(props.resolvedEmbeds ?? [])
@@ -441,8 +444,9 @@ export function SourceEditorRuntime(props: SourceEditorProps): ReactNode {
     searchQueryRef,
     showFoldGutter,
     sourceRef,
-    spellCheck: props.spellCheck !== false,
-  }), [editable, livePreview, extraExtensions, showFoldGutter, props.spellCheck])
+    spellCheck,
+    lineNumberGutter,
+  }), [editable, livePreview, extraExtensions, showFoldGutter, spellCheck, lineNumberGutter])
 
   useEffect(() => {
     const parent = parentRef.current
@@ -456,6 +460,29 @@ export function SourceEditorRuntime(props: SourceEditorProps): ReactNode {
     })
     editorRef.current = view
     if (props.editorViewRef) props.editorViewRef.current = view
+    const cursorCommand = direction => {
+      if (editorRef.current !== view || view.state.readOnly || livePreview || (direction !== 'above' && direction !== 'below')) return false
+      const added = (direction === 'above' ? addCursorAbove : addCursorBelow)(view)
+      view.focus()
+      return added
+    }
+    if (props.cursorCommandRef) props.cursorCommandRef.current = cursorCommand
+    const captureReplacement = () => {
+      if (editorRef.current !== view || view.state.readOnly) return null
+      const state = view.state, authored = sourceRef.current
+      return next => {
+        if (editorRef.current !== view || view.state !== state || sourceRef.current !== authored || typeof next !== 'string'
+          || new TextEncoder().encode(next).byteLength > 2_000_000) return false
+        if (next === authored) return true
+        const changes = buildSourceChange(state.doc.toString(), normalizeEditorSource(next))
+        if (!changes) return false
+        view.dispatch({ changes, effects: restoreSeparators.of(separators(next)), annotations: isolateHistory.of('full') })
+        if (sourceRef.current !== next) return false
+        view.focus()
+        return true
+      }
+    }
+    if (props.captureReplacementRef) props.captureReplacementRef.current = captureReplacement
     appliedSelectionViewRef.current = null
     const selectionRequest = selectionRequestRef.current
     if (selectionRequest !== null && selectionRequest !== undefined
@@ -472,8 +499,10 @@ export function SourceEditorRuntime(props: SourceEditorProps): ReactNode {
       view.destroy()
       if (editorRef.current === view) editorRef.current = null
       if (props.editorViewRef?.current === view) props.editorViewRef.current = null
+      if (props.cursorCommandRef?.current === cursorCommand) props.cursorCommandRef.current = null
+      if (props.captureReplacementRef?.current === captureReplacement) props.captureReplacementRef.current = null
     }
-  }, [extensions, livePreview, props.editorViewRef, showFoldGutter])
+  }, [extensions, livePreview, props.editorViewRef, props.cursorCommandRef, props.captureReplacementRef, showFoldGutter])
 
   const publishSearch = (view: EditorView, query: string, requestedIndex: number | null, error?: string): EditorSearchState => {
     const result = searchEditorMatches(view.state.doc.toString(), query)
@@ -520,6 +549,14 @@ export function SourceEditorRuntime(props: SourceEditorProps): ReactNode {
     view.dispatch({ effects: searchDecorationsEffect.of({ query: searchQueryRef.current, current: searchCurrentIndexRef.current }) })
     publishSearch(view, searchQueryRef.current, searchCurrentIndexRef.current)
   }, [extensions, livePreview, props.content, props.localEditRevision])
+
+  useEffect(() => {
+    editorRef.current?.dispatch({ effects: spellCheck.reconfigure(EditorView.contentAttributes.of({ spellcheck: String(props.spellCheck !== false) })) })
+  }, [extensions, props.content, props.localEditRevision, props.spellCheck, spellCheck])
+
+  useEffect(() => {
+    editorRef.current?.dispatch({ effects: lineNumberGutter.reconfigure(props.showLineNumbers === true && !livePreview ? lineNumbers() : []) })
+  }, [extensions, livePreview, props.content, props.localEditRevision, props.showLineNumbers, lineNumberGutter])
 
   useEffect(() => {
     const view = editorRef.current
@@ -642,5 +679,5 @@ export function SourceEditorRuntime(props: SourceEditorProps): ReactNode {
     view.focus()
   }, [props.foldRequest])
 
-  return <div aria-label={props.ariaLabel ?? 'Markdown Source Editor'} className={`tocktutor-source-editor flex min-h-0 min-w-0 flex-1 overflow-hidden focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-[var(--tt-accent)] [&_.cm-editor]:h-full [&_.cm-editor]:bg-[var(--tt-panel)] [&_.cm-editor]:text-[var(--tt-text)] [&_.cm-editor]:[font:16px/1.5_'Fira_Code_VF','Fira_Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation_Mono','Courier_New',monospace] [&_.cm-scroller]:overflow-auto [&_.cm-scroller]:leading-6 [&_.cm-gutters]:hidden [&_.cm-content]:mx-auto [&_.cm-content]:w-[calc(100%-48px)] [&_.cm-content]:max-w-3xl [&_.cm-content]:pt-[18px] [&_.cm-content]:pb-[72px] [&_.cm-line.cm-tock-heading-1]:text-[22px] [&_.cm-line.cm-tock-heading-1]:leading-[1.35] [&_.cm-line.cm-tock-heading-2]:text-[20px] [&_.cm-line.cm-tock-heading-2]:leading-[1.35] [&_.cm-line.cm-tock-heading-3]:text-[18px] [&_.cm-line.cm-tock-heading-3]:leading-[1.4] [&_.cm-tock-heading-mark]:[color:light-dark(var(--tt-text),#fff)] [&_.cm-tock-heading-mark_*]:!text-inherit [&_.cm-tock-heading-mark]:[font-size:inherit] [&_.cm-tock-heading-line_*]:no-underline [&_.cm-activeLine]:bg-transparent [&_.cm-tock-code-line]:text-[var(--tt-muted)] [&_.cm-tock-comment]:text-[var(--tt-muted)] [&_.cm-tock-find-match]:bg-[color-mix(in_srgb,var(--dsw-specific-markdown-highlight)_70%,transparent)] [&_.cm-tock-find-current]:outline [&_.cm-tock-find-current]:outline-1 [&_.cm-tock-find-current]:outline-[var(--dsw-specific-markdown-accent)] ${props.className ?? ''}`} id={props.id}><div className="min-h-0 min-w-0 flex-1" ref={parentRef} /></div>
+  return <div aria-label={props.ariaLabel ?? 'Markdown Source Editor'} className={`tocktutor-source-editor flex min-h-0 min-w-0 flex-1 overflow-hidden focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-[var(--tt-accent)] [&_.cm-editor]:h-full [&_.cm-editor]:bg-[var(--tt-panel)] [&_.cm-editor]:text-[var(--tt-text)] [&_.cm-editor]:[font:16px/1.5_'Fira_Code_VF','Fira_Code',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation_Mono','Courier_New',monospace] [&_.cm-scroller]:overflow-auto [&_.cm-scroller]:leading-6 [&[data-line-numbers=false]_.cm-gutters]:hidden [&_.cm-gutters]:border-[var(--tt-border)] [&_.cm-gutters]:bg-[var(--tt-panel)] [&_.cm-gutters]:text-[var(--tt-muted)] [&_.cm-content]:mx-auto [&_.cm-content]:w-[calc(100%-48px)] [&_.cm-content]:max-w-3xl [&_.cm-content]:pt-[18px] [&_.cm-content]:pb-[72px] [&_.cm-line.cm-tock-heading-1]:text-[22px] [&_.cm-line.cm-tock-heading-1]:leading-[1.35] [&_.cm-line.cm-tock-heading-2]:text-[20px] [&_.cm-line.cm-tock-heading-2]:leading-[1.35] [&_.cm-line.cm-tock-heading-3]:text-[18px] [&_.cm-line.cm-tock-heading-3]:leading-[1.4] [&_.cm-tock-heading-mark]:[color:light-dark(var(--tt-text),#fff)] [&_.cm-tock-heading-mark_*]:!text-inherit [&_.cm-tock-heading-mark]:[font-size:inherit] [&_.cm-tock-heading-line_*]:no-underline [&_.cm-activeLine]:bg-transparent [&_.cm-tock-code-line]:text-[var(--tt-muted)] [&_.cm-tock-comment]:text-[var(--tt-muted)] [&_.cm-tock-find-match]:bg-[color-mix(in_srgb,var(--dsw-specific-markdown-highlight)_70%,transparent)] [&_.cm-tock-find-current]:outline [&_.cm-tock-find-current]:outline-1 [&_.cm-tock-find-current]:outline-[var(--dsw-specific-markdown-accent)] ${props.className ?? ''}`} data-line-numbers={props.showLineNumbers === true && !livePreview} id={props.id}><div className="min-h-0 min-w-0 flex-1" ref={parentRef} /></div>
 }

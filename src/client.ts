@@ -1,6 +1,11 @@
 /** Browser face for the native TockTeam Desktop bridge. */
 
 import type { DesktopBridge, DesktopCommand } from './contracts.ts'
+import { createElement, Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { TockTutorDiagnosticsCommand } from './tocktutor-diagnostics-command.tsx'
+import type { DesktopWindowCommand } from './desktop-window-commands.ts'
+import { TockTutorPaletteContribution } from '../plugins/shared/tocktutor-palette.ts'
+import { TOCKTUTOR_PALETTE_COMMANDS_SLOT, type TockTutorPaletteOwnerProps } from '../plugins/sidebar/src/client/tocktutor-route.ts'
 import { installDesktopOnboarding, type DesktopOnboardingCredentials } from './desktop-onboarding.ts'
 import { localeTag, type LocaleService } from '../plugins/shared/i18n.ts'
 import type { LauncherExtensionId } from './launcher-extension-settings.ts'
@@ -44,11 +49,14 @@ export {
   resolveTockTutorNavigation,
   TOCKTUTOR_ROUTE_PREFIX,
   TOCKTUTOR_ROUTE_SLOT,
+  TOCKTUTOR_PALETTE_COMMANDS_SLOT,
 } from '../plugins/sidebar/src/client/tocktutor-route.ts'
 export type {
   TockTutorNavigationMode,
   TockTutorRouteLocation,
   TockTutorRouteOwnerProps,
+  TockTutorPaletteCommand,
+  TockTutorPaletteOwnerProps,
 } from '../plugins/sidebar/src/client/tocktutor-route.ts'
 
 interface WorkspaceView {
@@ -388,6 +396,30 @@ function dispatch(
   }
 }
 
+function DesktopPaletteCommands(props: TockTutorPaletteOwnerProps & { bridge: DesktopBridge; readAppearance(): { colorScheme: string; skinId: string | null } }): ReactNode {
+  const { bridge } = props
+  const [available, setAvailable] = useState<readonly DesktopWindowCommand[]>([])
+  useEffect(() => {
+    let current = true
+    void bridge.windowCommands?.list().then(commands => { if (current) setAvailable(commands) }, () => {})
+    return () => { current = false }
+  }, [bridge])
+  const commands = useMemo(() => [
+    { handoff: true, label: 'Open Settings', run: () => { findSettingsButton()?.click() } },
+    ...([
+      ['zoom-in', 'Zoom In'], ['zoom-out', 'Zoom Out'], ['reset-zoom', 'Reset Zoom'],
+      ['minimize', 'Minimize Window'], ['toggle-maximize', 'Toggle Maximize'],
+      ['toggle-full-screen', 'Toggle Full Screen'], ['close', 'Close Window'],
+    ] as const).map(([command, label]) => ({ label, run: available.includes(command) ? () => {
+      void bridge.windowCommands?.run(command).catch(error => console.error('tockteam-desktop: window command failed', error))
+    } : undefined })),
+  ], [bridge, available])
+  return createElement(Fragment, null,
+    createElement(TockTutorPaletteContribution, { ...props, commands, provider: 'desktop' }),
+    createElement(TockTutorDiagnosticsCommand, props),
+  )
+}
+
 /** Enroll the isolated Electron bridge and map native actions to DSH services. */
 export function apply(ctx: ClientContext): void {
   const bridge = window.dshDesktop
@@ -399,6 +431,15 @@ export function apply(ctx: ClientContext): void {
   const panels = ctx.get('desktopPanels') as DesktopPanels
   const pinnedSummary = ctx.get('pinnedSummary') as PinnedSummary
   applyLauncherSettings(ctx)
+  if (bridge.windowKind === 'workbench') {
+    const slots = ctx.get('slots') as { inject(name: string, register: () => unknown): () => void; register(options: object, component: unknown): unknown }
+    ctx.effect(() => slots.inject(TOCKTUTOR_PALETTE_COMMANDS_SLOT, () => slots.register({
+      id: 'tockteam-desktop-palette-commands', name: TOCKTUTOR_PALETTE_COMMANDS_SLOT, inject: () => ({ bridge, readAppearance: () => ({
+        colorScheme: (ctx.get('theme') as ThemeService).getTheme().active.colorScheme,
+        skinId: (ctx.get('desktopSkins') as DesktopSkins).getSnapshot().activeId,
+      }) }),
+    }, DesktopPaletteCommands)), 'tockteam-desktop: existing shared palette controls')
+  }
   ctx.effect(() => {
     const removeShell = ctx.reflect.provide('desktopShell', bridge, undefined)
     // The unified three-surface contract, client plane: the desktop shell.

@@ -33,6 +33,7 @@ import {
 } from 'react'
 import type { EditorWidgetTarget } from './editor-widgets.ts'
 import type { EditorCommandId } from './editor-commands.ts'
+import type { MarkdownPaletteActions } from './markdown-palette.ts'
 import type { EditorSearchRequest, EditorSearchState } from './editor-search.ts'
 import type { LivePreviewTableAction } from './milkdown-editor-commands.ts'
 import { NoteTitleEditor } from './source-editor.tsx'
@@ -62,6 +63,7 @@ export interface LivePreviewEditorProps {
   localEditRevision?: number | undefined
   commandRef?: MutableRefObject<((command: EditorCommandId) => boolean) | null>
   insertTextRef?: MutableRefObject<((text: string) => boolean) | null>
+  paletteActionsRef?: MutableRefObject<MarkdownPaletteActions | null>
   onUploadImage?: (file: File) => Promise<string>
   slashLinks?: import('./markdown-links.ts').SlashLinkContext | undefined
   onOpenInternalLink?: (target: string, kind?: 'markdown') => void
@@ -85,6 +87,7 @@ export interface LivePreviewEditorProps {
   onTableAction?: (action: LivePreviewTableAction) => void
   onToggleTask?: (index: number) => void
   onWidgetState?: (widgets: readonly EditorWidgetTarget[]) => void
+  spellCheck?: boolean
   title?: string
 }
 
@@ -115,7 +118,7 @@ function propertyDraftKey(kind: PropertyDraftKind, property?: string, index?: nu
   return `${propertyDraftPrefix}${kind}${property === undefined ? '' : `:${encodeURIComponent(property)}`}${index === undefined ? '' : `:${index}`}`
 }
 
-function PropertyListEditor(props: { name: string; values: string[]; onSet: (values: string[]) => boolean | undefined; propertyDrafts?: Map<string, string> | undefined; suggestions?: PropertySuggestions | undefined }): ReactNode {
+export function PropertyListEditor(props: { autoFocus?: boolean; name: string; values: string[]; onSet: (values: string[]) => boolean | undefined; propertyDrafts?: Map<string, string> | undefined; suggestions?: PropertySuggestions | undefined }): ReactNode {
   const addKey = propertyDraftKey('list-add', props.name)
   const findEditingIndex = (): number => props.values.findIndex((_value, index) => props.propertyDrafts?.has(propertyDraftKey('list-edit', props.name, index)) === true)
   const [draft, setDraft] = useState(() => props.propertyDrafts?.get(addKey) ?? '')
@@ -219,7 +222,7 @@ function PropertyListEditor(props: { name: string; values: string[]; onSet: (val
       }
     }}>
       {props.name.toLowerCase() === 'tags' && props.suggestions && <PropertySuggestionMenu items={props.suggestions.tags.filter(tag => !props.values.includes(normalizePropertyListValue(props.name, tag)))} label={`${props.name} Value Suggestions`} onSelect={value => { if (!update([...props.values, normalizePropertyListValue(props.name, value)])) return false; props.propertyDrafts?.delete(addKey); setDraft(''); return true }} suggestions={props.suggestions} value={draft} />}
-      <Input unstyled aria-label={`New ${props.name} Value`} className="h-6 min-w-6 w-6 flex-1 rounded border-0 bg-transparent px-1 py-0 text-inherit shadow-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" onChange={event => { setAddDraft(event.currentTarget.value); setError('') }} value={draft} />
+      <Input unstyled autoFocus={props.autoFocus} aria-label={`New ${props.name} Value`} className="h-6 min-w-6 w-6 flex-1 rounded border-0 bg-transparent px-1 py-0 text-inherit shadow-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" onChange={event => { setAddDraft(event.currentTarget.value); setError('') }} value={draft} />
       <Button aria-label={`Add ${props.name} Value`} className="size-6 shrink-0 p-0 opacity-0 group-hover/property:opacity-100 group-focus-within/property:opacity-100" disabled={props.onSet === undefined} size="icon-xs" type="submit" variant="ghost"><Plus aria-hidden="true" /></Button>
     </form>
     {error && <span className="basis-full text-xs text-destructive" role="alert">{error}</span>}
@@ -508,7 +511,7 @@ export function MarkdownDocumentHeader(props: {
     queueMicrotask(() => addButton.current?.focus())
   }
   if (props.editableProperties && new TextEncoder().encode(props.source).byteLength > MAX_FRONTMATTER_BYTES) return <p role="status">This note is too large to edit properties. Use Source Mode.</p>
-  const showProperties = properties.length > 0 || props.editableProperties === true
+  const showProperties = properties.length > 0 || (props.editableProperties === true && (props.compact === true || adding))
   const title = props.onRenameTitle === undefined ? fallbackDocumentTitle(props.source, props.title) : props.title
   if (title === undefined && !showProperties) return null
   return (
@@ -518,7 +521,7 @@ export function MarkdownDocumentHeader(props: {
         : <NoteTitleEditor compact onRenameTitle={props.onRenameTitle} title={title} />)}
       {props.editableProperties && error && !adding && <p role="alert">{error}</p>}
       {props.editableProperties && properties.length >= MAX_PROPERTIES && <p role="status">The property limit was reached; this list may be incomplete. Use Source Mode.</p>}
-      {props.editableProperties && properties.length === 0 && <p className="text-xs text-[var(--tt-muted)]">No properties.</p>}
+      {props.compact && props.editableProperties && properties.length === 0 && <p className="text-xs text-[var(--tt-muted)]">No properties.</p>}
       {showProperties && (
         <section>
           {props.compact ? <h2 className="sr-only">Properties</h2> : <h2 className="m-0 mb-1 text-[13px] leading-5 font-normal text-[var(--tt-muted)]">

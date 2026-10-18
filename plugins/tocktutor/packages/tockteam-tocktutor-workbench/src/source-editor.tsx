@@ -11,6 +11,7 @@ import {
 import { Input } from '@tockteam/ui/input'
 import type { EditorSearchRequest, EditorSearchState } from './editor-search.ts'
 
+export type SourceEditorCursorDirection = 'above' | 'below'
 export type SourceEditorFoldAction = 'foldAll' | 'unfoldAll' | 'foldMore' | 'foldLess'
 export interface SourceEditorFoldRequest { action: SourceEditorFoldAction; id: number }
 export interface SourceEditorInsertTextRequest { cursorOffset?: number; id: number; text: string }
@@ -25,6 +26,8 @@ export interface SourceEditorProps {
   ariaLabel?: string
   className?: string
   content: string
+  cursorCommandRef?: MutableRefObject<((direction: SourceEditorCursorDirection) => boolean) | null>
+  captureReplacementRef?: MutableRefObject<import('./markdown-palette.ts').MarkdownPaletteActions['captureReplacement'] | null>
   localEditRevision?: number | undefined
   editable?: boolean
   livePreview?: boolean
@@ -45,6 +48,7 @@ export interface SourceEditorProps {
   placeholder?: string
   resolvedEmbeds?: readonly import('./embeds.ts').ResolvedEmbedNode[]
   showFoldGutter?: boolean
+  showLineNumbers?: boolean
   spellCheck?: boolean
   title?: string
   editorViewRef?: MutableRefObject<unknown | null>
@@ -200,7 +204,7 @@ export function NoteTitleEditor(props: { compact?: boolean; onRenameTitle?: (tit
         value={value}
       />
   return (
-    <div className={props.compact ? 'mb-5 min-w-0' : 'mx-auto w-[calc(100%-48px)] max-w-3xl pt-[18px]'}>
+    <div className={`tocktutor-source-title ${props.compact ? 'mb-5 min-w-0' : 'mx-auto w-[calc(100%-48px)] max-w-3xl pt-[18px]'}`}>
       {props.compact ? <h1 aria-label={value} className="m-0">{input}</h1> : input}
       {error !== null && <p className="mt-1 text-xs text-[var(--dsw-alias-state-error-primary)]" id={errorId} role="alert">{error}</p>}
     </div>

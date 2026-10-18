@@ -18,12 +18,13 @@ import {
 import { Input } from '@tockteam/ui/input'
 import { Label } from '@tockteam/ui/label'
 import { Copy, Ellipsis, FolderOpen, FolderTree, PencilLine, Plus, X } from 'lucide-react'
-import { useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import type { TockTutorVaultMenuItem } from './native-actions.ts'
 import type { VaultReference } from './types.ts'
 import { WorkbenchGlyph } from './workbench-glyph.tsx'
 
 export interface WorkbenchVaultDialogProps {
+  openRequest?: number
   onCreateManagedVault?: ((name: string) => void) | undefined
   renderVaultActions?: ((
     placement: 'actions' | 'menu',
@@ -81,6 +82,7 @@ export function WorkbenchVaultDialog(props: WorkbenchVaultDialogProps): ReactNod
   const [menuOpen, setMenuOpen] = useState(false)
   const [name, setName] = useState('')
   const [open, setOpen] = useState(false)
+  useEffect(() => { if (props.openRequest) setOpen(true) }, [props.openRequest])
   const [rename, setRename] = useState<((name: string, signal: AbortSignal) => Promise<boolean>) | null>(null)
   const renameOperation = useRef<AbortController>()
   const [renameError, setRenameError] = useState(false)

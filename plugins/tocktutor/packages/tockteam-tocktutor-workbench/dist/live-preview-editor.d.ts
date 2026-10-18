@@ -1,6 +1,7 @@
 import { type MutableRefObject, type ReactNode } from 'react';
 import type { EditorWidgetTarget } from './editor-widgets.ts';
 import type { EditorCommandId } from './editor-commands.ts';
+import type { MarkdownPaletteActions } from './markdown-palette.ts';
 import type { EditorSearchRequest, EditorSearchState } from './editor-search.ts';
 import type { LivePreviewTableAction } from './milkdown-editor-commands.ts';
 import { type EditablePropertyType, type PropertyValue } from './properties.ts';
@@ -22,6 +23,7 @@ export interface LivePreviewEditorProps {
     localEditRevision?: number | undefined;
     commandRef?: MutableRefObject<((command: EditorCommandId) => boolean) | null>;
     insertTextRef?: MutableRefObject<((text: string) => boolean) | null>;
+    paletteActionsRef?: MutableRefObject<MarkdownPaletteActions | null>;
     onUploadImage?: (file: File) => Promise<string>;
     slashLinks?: import('./markdown-links.ts').SlashLinkContext | undefined;
     onOpenInternalLink?: (target: string, kind?: 'markdown') => void;
@@ -45,8 +47,17 @@ export interface LivePreviewEditorProps {
     onTableAction?: (action: LivePreviewTableAction) => void;
     onToggleTask?: (index: number) => void;
     onWidgetState?: (widgets: readonly EditorWidgetTarget[]) => void;
+    spellCheck?: boolean;
     title?: string;
 }
+export declare function PropertyListEditor(props: {
+    autoFocus?: boolean;
+    name: string;
+    values: string[];
+    onSet: (values: string[]) => boolean | undefined;
+    propertyDrafts?: Map<string, string> | undefined;
+    suggestions?: PropertySuggestions | undefined;
+}): ReactNode;
 export declare function MarkdownDocumentHeader(props: {
     compact?: boolean;
     editableProperties?: boolean;

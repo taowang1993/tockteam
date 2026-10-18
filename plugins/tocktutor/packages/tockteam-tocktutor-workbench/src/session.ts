@@ -14,7 +14,9 @@ export interface VaultIdentity {
 
 export interface NoteTab {
   id: string
-  path: string
+  /** Blank tabs have no filesystem target; the persisted marker distinguishes legacy invalid paths. */
+  kind?: 'blank'
+  path: string | null
   pinned: boolean
   mode: EditorMode
   lastEditingMode: EditingMode
@@ -111,7 +113,7 @@ function tabDirty(revision: number, savedRevision: number): boolean {
 
 function makeTab(input: {
   id: string
-  path: string
+  path: string | null
   pinned: boolean
   mode: EditorMode
   lastEditingMode: EditingMode
@@ -120,8 +122,9 @@ function makeTab(input: {
 }): NoteTab {
   return {
     ...input,
+    ...(input.path === null ? { kind: 'blank' as const, revision: 0, savedRevision: 0 } : {}),
     get dirty() {
-      return tabDirty(this.revision, this.savedRevision)
+      return this.path !== null && tabDirty(this.revision, this.savedRevision)
     },
   }
 }
@@ -174,7 +177,8 @@ function normalizeVault(value: unknown): VaultIdentity | null {
 }
 
 function parseTab(value: unknown, ids: Set<string>): NoteTab | null {
-  if (!isRecord(value) || !isSafeId(value.id) || ids.has(value.id) || !isSafeVaultRelativePath(value.path)) return null
+  if (!isRecord(value) || !isSafeId(value.id) || ids.has(value.id)) return null
+  if (value.kind === 'blank' ? value.path !== null : !isSafeVaultRelativePath(value.path)) return null
   const mode = isEditorMode(value.mode) ? value.mode : DEFAULT_MODE
   const lastEditingMode = isEditingMode(value.lastEditingMode)
     ? value.lastEditingMode
@@ -184,7 +188,7 @@ function parseTab(value: unknown, ids: Set<string>): NoteTab | null {
   ids.add(value.id)
   return makeTab({
     id: value.id,
-    path: value.path,
+    path: value.path as string | null,
     pinned: value.pinned === true,
     mode,
     lastEditingMode,
@@ -200,8 +204,8 @@ function parseGroup(value: unknown, groupIds: Set<string>, tabIds: Set<string>):
   const paths = new Set<string>()
   for (const item of value.tabs.slice(0, MAX_NOTE_TABS)) {
     const tab = parseTab(item, tabIds)
-    if (tab === null || paths.has(tab.path)) continue
-    paths.add(tab.path)
+    if (tab === null || (tab.path !== null && paths.has(tab.path))) continue
+    if (tab.path !== null) paths.add(tab.path)
     tabs.push(tab)
   }
   const requestedActive = typeof value.activeTabId === 'string' ? value.activeTabId : null
@@ -321,7 +325,8 @@ export function splitPaneGroup(source: WorkbenchSession, owner: string, axis: 'h
   added.session.layout = replace(source.layout)
   const tab = group.tabs.find(tab => tab.id === group.activeTabId)
   if (tab) {
-    added.session = openNoteTab(added.session, added.groupId, tab.path, tab)
+    added.session = tab.path === null ? openBlankTab(added.session, added.groupId, tab)
+      : openNoteTab(added.session, added.groupId, tab.path, tab)
     const copy = added.session.groups.find(group => group.id === added.groupId)?.tabs[0]
     if (copy) { copy.revision = tab.revision; copy.savedRevision = tab.savedRevision }
   }
@@ -368,11 +373,26 @@ function groupOf(session: WorkbenchSession, groupId: string): PaneGroup | undefi
   return session.groups.find(group => group.id === groupId)
 }
 
+export function openBlankTab(source: WorkbenchSession, groupId: string, options: Partial<Pick<NoteTab, 'mode' | 'lastEditingMode'>> = {}): WorkbenchSession {
+  const session = cloneSession(source)
+  const group = groupOf(session, groupId)
+  if (!group || group.linkedView || group.tabs.length >= MAX_NOTE_TABS) return session
+  const ids = new Set(session.groups.flatMap(candidate => candidate.tabs.map(tab => tab.id)))
+  const mode = isEditorMode(options.mode) ? options.mode : DEFAULT_MODE
+  const lastEditingMode = isEditingMode(options.lastEditingMode) ? options.lastEditingMode : mode === 'reading' ? DEFAULT_EDITING_MODE : mode
+  const tab = makeTab({ id: nextId('tab', ids), path: null, pinned: false, mode,
+    lastEditingMode, revision: 0, savedRevision: 0 })
+  group.tabs.push(tab)
+  group.activeTabId = tab.id
+  session.focusedGroupId = groupId
+  return syncLinkedViews(session)
+}
+
 export function openNoteTab(
   source: WorkbenchSession,
   groupId: string,
   path: string,
-  options: Partial<Pick<NoteTab, 'pinned' | 'mode' | 'lastEditingMode'>> & { replaceActive?: boolean } = {},
+  options: Partial<Pick<NoteTab, 'pinned' | 'mode' | 'lastEditingMode'>> & { replaceActive?: boolean | 'always' } = {},
 ): WorkbenchSession {
   if (!isSafeVaultRelativePath(path)) return cloneSession(source)
   const session = cloneSession(source)
@@ -388,8 +408,8 @@ export function openNoteTab(
   const lastEditingMode = isEditingMode(options.lastEditingMode)
     ? options.lastEditingMode
     : mode === 'reading' ? DEFAULT_EDITING_MODE : mode
-  const activeIndex = options.replaceActive === true
-    ? group.tabs.findIndex(tab => tab.id === group.activeTabId && !tab.pinned)
+  const activeIndex = options.replaceActive
+    ? group.tabs.findIndex(tab => tab.id === group.activeTabId && (!tab.pinned || options.replaceActive === 'always'))
     : -1
   const ids = new Set(session.groups.flatMap(candidate => candidate.tabs.map(tab => tab.id)))
   const tab = makeTab({
@@ -478,7 +498,7 @@ export function captureOperation(
 ): OperationIdentity | null {
   const group = groupOf(session, groupId)
   const tab = group?.tabs.find(candidate => candidate.path === path)
-  if (group === undefined || tab === undefined || session.vault === null) return null
+  if (group === undefined || tab === undefined || tab.path === null || session.vault === null) return null
   return {
     routeId: session.routeId,
     vaultId: session.vault.id,
@@ -509,13 +529,14 @@ export function setActiveNoteTab(
   source: WorkbenchSession,
   groupId: string,
   path: string | null,
+  tabId?: string,
 ): WorkbenchSession {
   const session = cloneSession(source)
   const group = groupOf(session, groupId)
   if (group === undefined) return syncLinkedViews(session)
-  group.activeTabId = path === null
-    ? null
-    : group.tabs.find(tab => tab.path === path)?.id ?? group.activeTabId
+  group.activeTabId = tabId !== undefined
+    ? group.tabs.find(tab => tab.id === tabId)?.id ?? group.activeTabId
+    : path === null ? null : group.tabs.find(tab => tab.path === path)?.id ?? group.activeTabId
   return syncLinkedViews(session)
 }
 
@@ -557,11 +578,12 @@ export function moveNoteTab(
   groupId: string,
   path: string,
   direction: -1 | 1,
+  tabId?: string,
 ): WorkbenchSession {
   const session = cloneSession(source)
   const tabs = groupOf(session, groupId)?.tabs
   if (tabs === undefined) return syncLinkedViews(session)
-  const index = tabs.findIndex(tab => tab.path === path)
+  const index = tabs.findIndex(tab => tabId === undefined ? tab.path === path : tab.id === tabId)
   const destination = index + direction
   if (index < 0 || destination < 0 || destination >= tabs.length) return syncLinkedViews(session)
   const [tab] = tabs.splice(index, 1)
@@ -579,11 +601,12 @@ export function closeNoteTab(
   source: WorkbenchSession,
   groupId: string,
   path: string,
+  tabId?: string,
 ): CloseNoteTabResult {
   const session = cloneSession(source)
   const group = groupOf(session, groupId)
   if (group === undefined) return { closed: null, nextPath: null, session }
-  const index = group.tabs.findIndex(tab => tab.path === path)
+  const index = group.tabs.findIndex(tab => tabId === undefined ? tab.path === path : tab.id === tabId)
   if (index < 0) return { closed: null, nextPath: group.tabs.find(tab => tab.id === group.activeTabId)?.path ?? null, session }
   const [closed] = group.tabs.splice(index, 1)
   if (closed === undefined) return { closed: null, nextPath: null, session }
@@ -655,7 +678,7 @@ export function syncLinkedViews(session: WorkbenchSession): WorkbenchSession {
 export function openLinkedPane(source: WorkbenchSession, owner: string, kind: LinkedViewKind): { session: WorkbenchSession; groupId: string } {
   const group = source.groups.find(group => group.id === owner && !group.linkedView)
   const tab = group?.tabs.find(tab => tab.id === group.activeTabId)
-  if (!tab || !LINKED_VIEW_KINDS.includes(kind)) return { session: cloneSession(source), groupId: owner }
+  if (!tab || tab.path === null || !LINKED_VIEW_KINDS.includes(kind)) return { session: cloneSession(source), groupId: owner }
   const existing = kind === 'properties' && source.groups.find(group => group.linkedView?.kind === kind
     && group.linkedView.sourceGroupId === owner && group.linkedView.sourceTabId === tab.id)
   if (existing) return { session: { ...cloneSession(source), propertiesGroupId: existing.id }, groupId: existing.id }

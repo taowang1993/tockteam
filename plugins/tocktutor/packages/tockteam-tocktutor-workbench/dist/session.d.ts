@@ -11,7 +11,9 @@ export interface VaultIdentity {
 }
 export interface NoteTab {
     id: string;
-    path: string;
+    /** Blank tabs have no filesystem target; the persisted marker distinguishes legacy invalid paths. */
+    kind?: 'blank';
+    path: string | null;
     pinned: boolean;
     mode: EditorMode;
     lastEditingMode: EditingMode;
@@ -86,8 +88,9 @@ export interface ClosePaneGroupResult {
     session: WorkbenchSession;
 }
 export declare function closePaneGroup(source: WorkbenchSession, groupId: string): ClosePaneGroupResult;
+export declare function openBlankTab(source: WorkbenchSession, groupId: string, options?: Partial<Pick<NoteTab, 'mode' | 'lastEditingMode'>>): WorkbenchSession;
 export declare function openNoteTab(source: WorkbenchSession, groupId: string, path: string, options?: Partial<Pick<NoteTab, 'pinned' | 'mode' | 'lastEditingMode'>> & {
-    replaceActive?: boolean;
+    replaceActive?: boolean | 'always';
 }): WorkbenchSession;
 export declare function renameNoteTabPath(source: WorkbenchSession, fromPath: string, toPath: string): WorkbenchSession;
 /** Retire a merged source without duplicating an already-open destination tab. */
@@ -95,17 +98,17 @@ export declare function mergeNoteTabPath(source: WorkbenchSession, fromPath: str
 export declare function markTabDirty(source: WorkbenchSession, groupId: string, path: string, dirty: boolean): WorkbenchSession;
 export declare function captureOperation(session: WorkbenchSession, groupId: string, path: string): OperationIdentity | null;
 export declare function isCurrentOperation(session: WorkbenchSession, identity: OperationIdentity | null): boolean;
-export declare function setActiveNoteTab(source: WorkbenchSession, groupId: string, path: string | null): WorkbenchSession;
+export declare function setActiveNoteTab(source: WorkbenchSession, groupId: string, path: string | null, tabId?: string): WorkbenchSession;
 export declare function focusPaneGroup(source: WorkbenchSession, groupId: string): WorkbenchSession;
 export declare function setNoteTabMode(source: WorkbenchSession, groupId: string, path: string, mode: EditorMode): WorkbenchSession;
 export declare function setTabPinned(source: WorkbenchSession, groupId: string, path: string, pinned?: boolean): WorkbenchSession;
-export declare function moveNoteTab(source: WorkbenchSession, groupId: string, path: string, direction: -1 | 1): WorkbenchSession;
+export declare function moveNoteTab(source: WorkbenchSession, groupId: string, path: string, direction: -1 | 1, tabId?: string): WorkbenchSession;
 export interface CloseNoteTabResult {
     closed: NoteTab | null;
     nextPath: string | null;
     session: WorkbenchSession;
 }
-export declare function closeNoteTab(source: WorkbenchSession, groupId: string, path: string): CloseNoteTabResult;
+export declare function closeNoteTab(source: WorkbenchSession, groupId: string, path: string, tabId?: string): CloseNoteTabResult;
 export declare function createDirtySaveGate(currentTab: () => NoteTab | undefined, save: (tab: NoteTab) => Promise<SaveResult>): () => Promise<SaveGateDecision>;
 /** Normalize bindings in an owned session copy; callers must not pass user-owned state. */
 export declare function syncLinkedViews(session: WorkbenchSession): WorkbenchSession;

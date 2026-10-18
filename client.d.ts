@@ -59,6 +59,19 @@ export declare const SETTINGS_ROUTE_PREFIX: '/settings'
 export declare const TOCKCODER_ROUTE_PREFIX: '/tockcoder'
 export declare const TOCKTUTOR_ROUTE_PREFIX: '/tocktutor'
 export declare const TOCKTUTOR_ROUTE_SLOT: 'tockteam.tocktutor.route'
+export declare const TOCKTUTOR_PALETTE_COMMANDS_SLOT: 'tockteam.tocktutor.workbench.palette-commands'
+export interface TockTutorPaletteCommand {
+  close?: boolean
+  disabled?: boolean
+  handoff?: boolean
+  label: string
+  run: (() => void) | undefined
+}
+export interface TockTutorPaletteOwnerProps {
+  publishCommands(provider: string, commands: readonly TockTutorPaletteCommand[]): () => void
+  /** Return focus through the existing workbench editor owner after a command dialog closes. */
+  focusEditor?(): void
+}
 export type TockTutorNavigationMode = 'push' | 'replace'
 export interface TockTutorRouteLocation {
   hash: string

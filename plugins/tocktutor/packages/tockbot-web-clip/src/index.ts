@@ -9,8 +9,11 @@ import type {
 import {
   defaultPublicFetchLimits,
   defaultPublicImageMaxBytes,
+  defaultPublicAttachmentMaxBytes,
   fetchPublicText,
   fetchPublicImage,
+  fetchPublicAttachment,
+  type PublicAttachmentResult,
   type PublicImageResult,
   readBoundedText,
   responseHeaderBytes,
@@ -42,6 +45,8 @@ import {
   WEB_CLIP_REVIEW_API_PATH,
   WEB_CLIP_VIEWER_API_PATH,
   WEB_CLIP_IMAGE_API_PATH,
+  WEB_CLIP_ATTACHMENT_API_PATH,
+  createAttachmentHandler,
   createImageHandler,
   createClipApplyHandler,
   createClipCancelHandler,
@@ -202,6 +207,11 @@ export class WebClipHost extends Service {
           if (errors.length > 0) throw new AggregateError(errors, 'Web Clip routes could not be removed')
         }
         try {
+          removers.push(webServer.register({
+            handler: createAttachmentHandler(async (input, signal) => await this.fetchAttachment(input.url, { expectedVault: input.expectedVault, signal })),
+            kind: 'exact',
+            path: WEB_CLIP_ATTACHMENT_API_PATH,
+          }))
           removers.push(webServer.register({
             handler: createImageHandler(async (url, signal) => await this.fetchImage(url, { signal })),
             kind: 'exact',
@@ -443,6 +453,28 @@ export class WebClipHost extends Service {
           throw new ClipRuntimeError('stale-vault', 'The active vault changed while loading the image')
         }
         return image
+      })
+    } finally {
+      this.activeFetches -= 1
+    }
+  }
+
+  async fetchAttachment(url: string, options: { expectedVault: VaultReference, signal?: AbortSignal }): Promise<PublicAttachmentResult> {
+    const expectedVault = { id: options.expectedVault.id, generation: options.expectedVault.generation }
+    if (this.activeFetches >= this.maxConcurrentRequests) throw new ClipRuntimeError('capacity', 'Too many Web Clip requests are active')
+    this.activeFetches += 1
+    try {
+      return await this.trackOperation(options.signal, async signal => {
+        const { epoch, runtime, vault } = this.activeRuntime()
+        if (vault.id !== expectedVault.id || vault.generation !== expectedVault.generation) {
+          throw new ClipRuntimeError('stale-vault', 'The active vault changed before downloading the attachment')
+        }
+        const attachment = await fetchPublicAttachment(url, { limits: { ...this.fetchLimits, maxResponseBytes: defaultPublicAttachmentMaxBytes }, signal })
+        signal.throwIfAborted()
+        if (epoch !== this.runtimeEpoch || !runtime.state.active || runtime.state.id !== vault.id || runtime.state.generation !== vault.generation) {
+          throw new ClipRuntimeError('stale-vault', 'The active vault changed while downloading the attachment')
+        }
+        return attachment
       })
     } finally {
       this.activeFetches -= 1

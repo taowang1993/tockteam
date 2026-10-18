@@ -9,6 +9,8 @@ import type {
   AttachmentMetadataResult,
   AttachmentPreviewResult,
   CreateDocumentRequest,
+  CreateFolderRequest,
+  CreateFolderResult,
   CreateManagedVaultRequest,
   CaptureSnapshotRequest,
   DraftMutationResult,
@@ -72,6 +74,7 @@ export type NoteVaultCapability = Pick<
   | 'clearDraft'
   | 'clearSnapshots'
   | 'createDocument'
+  | 'createFolder'
   | 'createManagedVault'
   | 'facets'
   | 'graph'
@@ -511,6 +514,15 @@ export class TockTutorWorkbenchGateway extends TypertRemoteService {
     assertTreeRequest(request)
     signal.throwIfAborted()
     return this.ctx.noteVault.listTree(request, signal)
+  }
+
+  @Remote
+  async createFolder(request: CreateFolderRequest, signal: AbortSignal): Promise<CreateFolderResult> {
+    assertRecord(request, 'Folder request')
+    assertVaultReference(request.expectedVault)
+    assertEntryPath(request.path)
+    signal.throwIfAborted()
+    return this.ctx.noteVault.createFolder(request, signal)
   }
 
   @Remote

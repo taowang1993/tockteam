@@ -1,5 +1,102 @@
 export const MAX_GRAPH_NODES = 180;
 export const MAX_GRAPH_EDGES = 512;
+export const MAX_GRAPH_PAGES = 32;
+/** Collect the combined node/link stream without widening drawing or work limits. */
+export async function loadGraphPages(request, signal, fetchPage) {
+    const nodes = new Map();
+    const edges = new Map();
+    const missing = [];
+    const orphans = new Set();
+    const warnings = new Set();
+    const cursors = new Set();
+    let cursor = null;
+    let bounded = false;
+    let scanReason = null;
+    for (let index = 0; index < MAX_GRAPH_PAGES; index += 1) {
+        signal.throwIfAborted();
+        const page = await fetchPage({ ...request, limit: MAX_GRAPH_NODES, ...(cursor ? { cursor } : {}) }, signal);
+        signal.throwIfAborted();
+        if (page.generation !== request.expectedVault.generation || page.path !== (request.path ?? null)
+            || !Array.isArray(page.nodes) || page.nodes.length > MAX_GRAPH_NODES
+            || !Array.isArray(page.edges) || page.edges.length > MAX_GRAPH_EDGES
+            || !Array.isArray(page.missing) || page.missing.length > MAX_GRAPH_NODES
+            || !Array.isArray(page.orphans) || page.orphans.length > MAX_GRAPH_NODES
+            || !Array.isArray(page.warnings))
+            throw new Error('Graph returned an invalid result.');
+        const next = request.scope === 'global' ? page.cursor ?? null : null;
+        if (next !== null && (typeof next !== 'string' || next.length === 0 || next.length > 4_096 || cursors.has(next))) {
+            throw new Error('Graph returned an invalid cursor.');
+        }
+        for (const node of page.nodes) {
+            if (typeof node.path !== 'string' || !safePath(node.path))
+                throw new Error('Graph returned an invalid node.');
+            if (nodes.has(node.path))
+                continue;
+            if (nodes.size < MAX_GRAPH_NODES)
+                nodes.set(node.path, node);
+            else
+                bounded = true;
+        }
+        for (const edge of page.edges) {
+            if (!nodes.has(edge.sourcePath) || !nodes.has(edge.targetPath))
+                continue;
+            const key = JSON.stringify([edge.sourcePath, edge.targetPath, edge.line, edge.kind, edge.fragment]);
+            if (edges.has(key))
+                continue;
+            if (edges.size < MAX_GRAPH_EDGES)
+                edges.set(key, edge);
+            else
+                bounded = true;
+        }
+        for (const record of page.missing) {
+            if (missing.length < MAX_GRAPH_NODES)
+                missing.push(record);
+            else
+                bounded = true;
+        }
+        for (const path of page.orphans)
+            if (nodes.has(path))
+                orphans.add(path);
+        for (const warning of page.warnings.slice(0, 20))
+            if (warnings.size < 20)
+                warnings.add(warning.slice(0, 240));
+        if (page.truncationReason && page.truncationReason !== 'result-limit')
+            scanReason ??= page.truncationReason;
+        if (next === null || index + 1 === MAX_GRAPH_PAGES) {
+            const complete = next === null && page.complete === true && !page.truncated && !bounded && scanReason === null;
+            return { ...page, nodes: [...nodes.values()], edges: [...edges.values()], missing, orphans: [...orphans], warnings: [...warnings],
+                complete, truncated: !complete, truncationReason: scanReason ?? (complete ? null : 'result-limit') };
+        }
+        cursors.add(next);
+        cursor = next;
+    }
+    throw new Error('Graph page limit exceeded.');
+}
+export const MAX_GRAPH_QUERY_LENGTH = 1_000;
+/** The same bounded path matcher serves filtering and color groups. Invalid restored filters are neutral. */
+export function compileGraphQuery(query) {
+    const invalid = (error) => ({ error, matches: (_path) => true });
+    if (typeof query !== 'string' || query.length > MAX_GRAPH_QUERY_LENGTH)
+        return invalid('Use a query of at most 1,000 characters.');
+    let value = query.trim();
+    if (/^path:/iu.test(value)) {
+        value = value.slice(5);
+        if (value.startsWith('"')) {
+            try {
+                value = JSON.parse(value);
+            }
+            catch {
+                return invalid('Finish the quoted path, for example path:"Research Notes".');
+            }
+        }
+        else if (/[\s"]/u.test(value))
+            return invalid('Use one path term. Put paths containing spaces in double quotes.');
+        if (!value.trim())
+            return invalid('Enter a path after path:.');
+    }
+    const term = value.toLocaleLowerCase();
+    return { error: null, matches: path => path.toLocaleLowerCase().includes(term) };
+}
 function safePath(path) {
     return path.length > 0 && path.length <= 4_096 && !path.startsWith('/') && !path.includes('\\') && !path.split('/').some(segment => segment === '' || segment === '.' || segment === '..');
 }
@@ -8,19 +105,31 @@ export function projectGraph(result, options) {
         throw new Error('Graph node limit exceeded.');
     if (!Array.isArray(result.edges) || result.edges.length > MAX_GRAPH_EDGES)
         throw new Error('Graph edge limit exceeded.');
-    const query = options.query.trim().toLocaleLowerCase().slice(0, 1_000);
-    const orphanSet = new Set(result.orphans);
-    const nodes = result.nodes
+    const query = compileGraphQuery(options.query);
+    const local = options.local;
+    if (local && (!Number.isInteger(local.depth) || local.depth < 1 || local.depth > 3
+        || result.nodes.some(node => !Number.isInteger(node.depth) || node.depth < 0 || node.depth > local.depth
+            || (node.path === result.path ? node.depth !== 0 : node.depth === 0))))
+        throw new Error('Graph returned an invalid local depth.');
+    const depths = new Map(result.nodes.map(node => [node.path, node.depth]));
+    let nodes = result.nodes
         .filter(node => safePath(node.path)
-        && (options.includeOrphans || !orphanSet.has(node.path))
-        && (query === '' || node.path.toLocaleLowerCase().includes(query)))
+        && query.matches(node.path))
         .toSorted((left, right) => left.path.localeCompare(right.path));
     const paths = new Set(nodes.map(node => node.path));
     const edges = result.edges
-        .filter(edge => paths.has(edge.sourcePath) && paths.has(edge.targetPath) && safePath(edge.sourcePath) && safePath(edge.targetPath))
+        .filter(edge => paths.has(edge.sourcePath) && paths.has(edge.targetPath) && safePath(edge.sourcePath) && safePath(edge.targetPath)
+        && (!local || (local.direction !== 'backlinks' && depths.get(edge.sourcePath) < local.depth)
+            || (local.direction !== 'outgoing' && depths.get(edge.targetPath) < local.depth)
+            || (local.includeNeighborLinks && edge.sourcePath !== result.path && edge.targetPath !== result.path)))
         .toSorted((left, right) => left.sourcePath.localeCompare(right.sourcePath)
         || left.targetPath.localeCompare(right.targetPath)
         || left.line - right.line);
+    // Capped scans cannot establish isolation: absent links may simply be omitted.
+    if (!options.includeOrphans && result.complete === true && !result.truncated && !result.truncationReason && !result.cursor) {
+        const connected = new Set(edges.flatMap(edge => [edge.sourcePath, edge.targetPath]));
+        nodes = nodes.filter(node => connected.has(node.path));
+    }
     return { activePath: result.path, edges, nodes };
 }
 function hash(value) {

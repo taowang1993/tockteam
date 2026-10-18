@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { TockTutorPaletteOwnerProps } from '@tockteam/desktop/client'
 import type { VaultReference } from './types.ts'
 
 /** Ordered UI seat for optional Desktop-native actions owned by the Workbench route. */
@@ -6,6 +7,9 @@ export const TOCKTUTOR_NATIVE_ACTIONS_SLOT = 'tockteam.tocktutor.workbench.nativ
 
 /** Ordered UI seat for vault-management actions supplied by the active surface. */
 export const TOCKTUTOR_VAULT_ACTIONS_SLOT = 'tockteam.tocktutor.workbench.vault-actions'
+
+/** Shared controls are contributed by their owners through the existing DSH slot graph. */
+export const TOCKTUTOR_PALETTE_COMMANDS_SLOT = 'tockteam.tocktutor.workbench.palette-commands'
 
 export type TockTutorProtocolRequest = {
   action: 'open' | 'new' | 'daily' | 'unique' | 'search' | 'choose-vault'
@@ -43,6 +47,8 @@ export interface TockTutorNativeNoteActions {
   runTarget?(action: 'open-default' | 'copy-absolute' | 'open-window' | 'reveal', target: { path: string; vault: VaultReference }): void
   disabled: boolean
   message: string
+  /** Vault selection is available even when no note or vault is open. */
+  vaultPicker?: { disabled: boolean; open(): void }
   run(action: 'open-default' | 'copy-absolute' | 'open-window' | 'export-pdf' | 'reveal'): void
   vault: VaultReference | null
 }
@@ -87,6 +93,11 @@ export interface TockTutorVaultActionsOwnerProps {
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface SlotMap {
+    'tockteam.tocktutor.workbench.palette-commands': {
+      kind: 'list'
+      scope: 'root'
+      owner: TockTutorPaletteOwnerProps
+    }
     'tockteam.tocktutor.workbench.native-actions': {
       kind: 'list'
       scope: 'root'

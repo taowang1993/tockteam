@@ -2,7 +2,9 @@ import { Alert } from '@tockteam/ui/alert'
 import { Button } from '@tockteam/ui/button'
 import { Checkbox } from '@tockteam/ui/checkbox'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@tockteam/ui/command'
-import { Dialog, DialogContent, DialogTitle } from '@tockteam/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@tockteam/ui/dialog'
+import type { EditorView } from '@codemirror/view'
+import { isolateHistory } from '@codemirror/commands'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@tockteam/ui/dropdown-menu'
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@tockteam/ui/empty'
 import { Input } from '@tockteam/ui/input'
@@ -32,36 +34,45 @@ import { createPortal } from 'react-dom'
 import {
   Archive,
   ArrowUpRight,
-  BookmarkPlus,
+  Bookmark,
+  BookOpen,
   Merge,
   ChevronLeft,
   ChevronRight,
-  Copy,
+  CirclePlus,
+  Clipboard,
+  CodeXml,
   FileClock,
-  FileCode2,
+  FileSearch,
   FileText,
   FileDown,
   ExternalLink,
-  FolderInput,
+  FolderTree,
   FolderOpen,
   Globe2,
+  Link,
   Link2,
   ListTree,
   MessageSquare,
   Network,
   PanelsTopLeft,
   Paperclip,
+  PenLine,
   Pencil,
+  PictureInPicture2,
   Plus,
+  Replace,
   Search,
   SlidersHorizontal,
+  SquareSplitHorizontal,
+  SquareSplitVertical,
   Tags,
   Trash2,
   Wrench,
   X,
   type LucideIcon,
 } from 'lucide-react'
-import type { TockTutorRouteOwnerProps } from '@tockteam/desktop/client'
+import type { TockTutorPaletteCommand, TockTutorPaletteOwnerProps, TockTutorRouteOwnerProps } from '@tockteam/desktop/client'
 import type { PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots'
 import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
 
@@ -77,6 +88,7 @@ import { CanvasBoard } from './canvas-board.tsx'
 import type { CanvasChange } from './canvas-change.ts'
 import {
   TOCKTUTOR_NATIVE_ACTIONS_SLOT,
+  TOCKTUTOR_PALETTE_COMMANDS_SLOT,
   TOCKTUTOR_VAULT_ACTIONS_SLOT,
   type TockTutorNativeActionsDispatchEvent,
   type TockTutorNativeActionsDispatchResult,
@@ -84,18 +96,26 @@ import {
   type TockTutorNativeNoteActions,
   type TockTutorVaultActionsOwnerProps,
 } from './native-actions.ts'
+import { tockTutorNoteLink } from './note-link.ts'
 import { TOCKTUTOR_REVIEW_PANEL_SLOT } from './review-panel.ts'
 import { TOCKTUTOR_WEB_VIEWER_PANEL_SLOT } from './web-viewer-panel.ts'
 import { LivePreviewView, RichReadingView, type ReadingLinkResult } from './editor-surface.tsx'
+import { PropertyListEditor } from './live-preview-editor.tsx'
+import { blockAtMarkdownCursor, findMarkdownBlock, headingAtMarkdownCursor, markdownHeadings, vaultEmbedMarkdown, withMarkdownBlockId, type MarkdownPaletteActions, type MarkdownPaletteBlock, type MarkdownPaletteHeading } from './markdown-palette.ts'
 import { MAX_EDITOR_SEARCH_QUERY_LENGTH, type EditorSearchAction, type EditorSearchRequest, type EditorSearchState } from './editor-search.ts'
-import { SourceEditor, type SourceEditorSelectionRequest } from './source-editor.tsx'
+import { SourceEditor, type SourceEditorCursorDirection, type SourceEditorSelectionRequest } from './source-editor.tsx'
+import { AttachmentPreviewDialog, attachmentPreviewDataUrl } from './attachment-preview.tsx'
+import { AttachmentDownloadDialog } from './attachment-download-dialog.tsx'
+import { REMOTE_ATTACHMENT_LIMITS, downloadedAttachmentName, fetchReviewedAttachment, replaceReviewedAttachmentUrls, reviewRemoteAttachments, type AttachmentDownloadResult, type RemoteAttachmentReview } from './remote-attachments.ts'
 import { WorkbenchBookmarks, WorkbenchSidebarViews, WorkbenchUtilities, type WorkbenchUtilityView } from './utility-panel.tsx'
+import { FileRecoveryDialog } from './file-recovery-dialog.tsx'
 import { LinkedNotePane, LINKED_VIEW_TITLES } from './linked-note-pane.tsx'
 import { PaneLayoutView, paneLayoutEntries } from './pane-layout.tsx'
-import { PaneTabs } from './pane-tabs.tsx'
+import { adjacentTab, tabArguments, PaneTabs } from './pane-tabs.tsx'
 import { NoteBacklinks } from './note-backlinks.tsx'
 import { WorkbenchVaultDialog } from './vault-dialog.tsx'
 import { WorkbenchGlyph } from './workbench-glyph.tsx'
+import { TockTutorSupportDialog, type TockTutorSupportPage } from './support-dialog.tsx'
 import {
   parseCanvasDocument,
   updateCanvasNodePosition,
@@ -105,7 +125,7 @@ import {
   replaceLivePreviewLine,
 } from './live-preview.ts'
 import { renderMarkdownHtml } from './rich-markdown.ts'
-import { isValidPropertyName, parseFrontmatterProperties, removeFrontmatterProperty, renameFrontmatterProperty, setFrontmatterProperty, preparePropertyTypeChange, obsidianPropertyType, type EditablePropertyType, type PropertyValue } from './properties.ts'
+import { clearFrontmatterProperties, isValidPropertyName, parseFrontmatterProperties, removeFrontmatterProperty, renameFrontmatterProperty, setFrontmatterProperty, preparePropertyTypeChange, obsidianPropertyType, type EditablePropertyType, type PropertyValue } from './properties.ts'
 import { addBookmark, editBookmark as updateBookmark, getBookmark, loadBookmarks, remapBookmarks, removeBookmark as removeStoredBookmark, saveBookmarks, type Bookmark as TockTutorBookmark } from './bookmarks.ts'
 import { compileGraphQuery, layoutGraph, loadGraphPages, projectGraph, type GraphPosition, type GraphProjection } from './graph.ts'
 import { BUILTIN_TEMPLATES, buildCaptureNote, buildJournalNote, expandTemplate, uniqueNotePath } from './capture.ts'
@@ -155,6 +175,7 @@ import {
   MAX_NOTE_TABS,
   MAX_PANE_GROUPS,
   moveNoteTab,
+  openBlankTab,
   openNoteTab,
   renameNoteTabPath,
   mergeNoteTabPath,
@@ -162,6 +183,7 @@ import {
   setNoteTabMode,
   setTabPinned,
   hydrateWorkbenchSession,
+  type NoteTab,
   type WorkbenchSession,
 } from './session.ts'
 import { isNoteVaultChangeEvent, type NoteVaultEventRemote } from './vault-events.ts'
@@ -169,6 +191,8 @@ import type {
   ActiveVaultResult,
   AttachmentPreviewResult,
   CreateDocumentRequest,
+  CreateFolderRequest,
+  CreateFolderResult,
   CreateManagedVaultRequest,
   CaptureSnapshotRequest,
   DraftMutationResult,
@@ -271,6 +295,7 @@ export interface WorkbenchRouteRemote extends NoteVaultEventRemote {
     createManagedVault(request: CreateManagedVaultRequest, signal?: AbortSignal): Promise<RemoteResult<VaultReference>>
     openSandboxVault(request: VaultGenerationRequest, signal?: AbortSignal): Promise<RemoteResult<VaultReference>>
     listTree(request: ListTreeRequest, signal?: AbortSignal): Promise<RemoteResult<VaultTreePage>>
+    createFolder?(request: CreateFolderRequest, signal?: AbortSignal): Promise<RemoteResult<CreateFolderResult>>
     createDocument(
       request: CreateDocumentRequest,
       signal?: AbortSignal,
@@ -319,13 +344,15 @@ export type RouteDocumentKind = 'markdown' | 'canvas' | 'base'
 
 export interface RouteTabSummary {
   dirty: boolean
+  id?: string
   mode?: RouteEditorMode
-  path: string
+  path: string | null
   pinned?: boolean
 }
 
 export interface RoutePaneSummary {
   linkedView?: LinkedView
+  activeTabId?: string | null
   activePath: string | null
   id: string
   tabs: readonly RouteTabSummary[]
@@ -357,6 +384,9 @@ export interface WorkbenchRouteSnapshot {
   propertiesPaneId?: string | undefined
   editorReset?: number
   attachmentPreview?: AttachmentPreviewResult | null
+  attachmentPreviewPath?: string | null
+  attachmentPreviewStatus?: 'idle' | 'loading' | 'ready' | 'error'
+  attachmentPreviewError?: string | null
   baseFiles?: readonly BaseHydratedFile[]
   baseStatus?: 'loading' | 'ready' | 'error'
   bookmarks?: readonly TockTutorBookmark[]
@@ -369,6 +399,7 @@ export interface WorkbenchRouteSnapshot {
   draftRecovered?: boolean
   embeds?: readonly ResolvedEmbed[]
   entries: readonly VaultTreeEntry[]
+  treeComplete?: boolean
   facets?: VaultFacetsResult | null
   facetsStatus?: 'idle' | 'loading' | 'ready' | 'error'
   focusedPaneId: string
@@ -756,6 +787,9 @@ function routeForPath(path: string): string {
 function initialSnapshot(): WorkbenchRouteSnapshot {
   return Object.freeze({
     attachmentPreview: null,
+    attachmentPreviewPath: null,
+    attachmentPreviewStatus: 'idle',
+    attachmentPreviewError: null,
     baseFiles: Object.freeze([]),
     baseStatus: 'ready',
     bookmarks: Object.freeze([]),
@@ -767,6 +801,7 @@ function initialSnapshot(): WorkbenchRouteSnapshot {
     draftRecovered: false,
     embeds: Object.freeze([]),
     entries: Object.freeze([]),
+    treeComplete: false,
     facets: null,
     facetsStatus: 'idle',
     focusedPaneId: 'pane-1',
@@ -871,6 +906,7 @@ export class WorkbenchRouteController {
   private readonly propertyInputDrafts = new Map<string, Map<string, string>>()
   private shellSession: WorkbenchSession = createWorkbenchSession(ROUTE_PREFIX, null, 'pane-1')
   private readonly recentlyClosed: RouteTabSummary[] = []
+  private noteFocusHistory: Array<NoteTarget & { paneId: string; tabId: string }> = []
   private readonly historyBack: string[] = []
   private readonly historyForward: string[] = []
   private bookmarks: TockTutorBookmark[] = []
@@ -884,6 +920,8 @@ export class WorkbenchRouteController {
   private treeComplete = false
   private treeAbort: AbortController | null = null
   private treeGeneration = 0
+  private attachmentPreviewAbort: AbortController | null = null
+  private attachmentDownloadAbort: AbortController | null = null
   private dispatchRevision = 0
   private operationAbort: AbortController | null = null
   private mergeReviewAbort: AbortController | null = null
@@ -1083,7 +1121,7 @@ export class WorkbenchRouteController {
       this.update({
         documentKind: 'markdown',
         message: `${path} ${operation}.`,
-        mode: this.snapshot.settings?.defaultEditingMode ?? 'live-preview',
+        mode: this.defaultNewTabMode(),
         path,
         revision: result.revision,
         saveStatus: 'saved',
@@ -1937,14 +1975,45 @@ export class WorkbenchRouteController {
       for (const field of VIEW_FIELDS) Object.assign(view, { [field]: this.snapshot[field] })
       this.paneViews.set(this.snapshot.focusedPaneId, view)
     }
+    this.rememberNoteFocus()
     for (const listener of this.listeners) listener()
+  }
+
+  private focusTargetCurrent(target: NoteTarget & { paneId: string; tabId: string }): boolean {
+    const pane = this.pane(target.paneId)
+    return this.noteTargetCurrent(target) && !pane?.linkedView
+      && pane?.tabs.some(tab => tab.id === target.tabId && tab.path === target.path) === true
+  }
+
+  private rememberNoteFocus(): void {
+    this.noteFocusHistory = this.noteFocusHistory.filter(target => this.focusTargetCurrent(target))
+    const { vault, path, focusedPaneId: paneId, revision } = this.snapshot
+    const pane = this.pane(paneId), tab = pane?.tabs.find(tab => tab.id === pane.activeTabId)
+    if (!vault || !path || !revision || !tab?.id || tab.path !== path || documentKind(path) !== 'markdown' || pane?.linkedView) return
+    const target = { vault, path, paneId, tabId: tab.id }
+    if (!this.focusTargetCurrent(target)) return
+    this.noteFocusHistory = [...this.noteFocusHistory.filter(other => other.paneId !== paneId || other.tabId !== tab.id), target]
+      .slice(-MAX_PANE_GROUPS * MAX_NOTE_TABS)
+  }
+
+  private lastNoteTarget(): (NoteTarget & { paneId: string; tabId: string }) | undefined {
+    const pane = this.pane()
+    return this.noteFocusHistory.findLast(target => this.focusTargetCurrent(target)
+      && !(target.paneId === pane?.id && target.tabId === pane.activeTabId && target.path === this.snapshot.path))
+  }
+
+  canFocusLastNote(): boolean { return this.lastNoteTarget() !== undefined }
+
+  async focusLastNote(): Promise<boolean> {
+    const target = this.lastNoteTarget()
+    return !!target && this.activateTab(target.paneId, target.path, target.tabId, () => this.focusTargetCurrent(target))
   }
 
   getPaneSnapshot(id: string): WorkbenchRouteSnapshot {
     const pane = this.pane(id)
     const path = pane?.activePath ?? null
     const document = path && this.snapshot.vault ? this.documents.get(this.documentKey(this.snapshot.vault, path)) : undefined
-    const mode = pane?.tabs.find(tab => tab.path === path)?.mode ?? 'live-preview'
+    const mode = pane?.tabs.find(tab => pane.activeTabId === undefined ? tab.path === path : tab.id === pane.activeTabId)?.mode ?? 'live-preview'
     const empty = pane?.linkedView ? initialSnapshot() : null
     return { ...this.snapshot, ...(empty ? { ...Object.fromEntries(DOCUMENT_FIELDS.map(field => [field, empty[field]])), graph: null, graphProjection: null, graphError: null, graphLayout: [], graphLoading: false, graphMode: 'local' as const } : {}), source: '', revision: null, documentKind: null, documentUnavailable: false, saveStatus: 'saved',
       ...document?.state, ...this.paneViews.get(id), ...(pane?.linkedView ? this.linkedLoads.get(id)?.state : {}), localEditRevision: this.paneViews.get(id)?.localEditRevision ?? 0, mode, path, focusedPaneId: id }
@@ -2016,10 +2085,15 @@ export class WorkbenchRouteController {
     }
   }
 
-  async openSidebarNote(target: NoteTarget, placement: 'tab' | 'right'): Promise<boolean> {
+  private defaultNewTabMode(): RouteEditorMode {
+    return this.snapshot.settings?.defaultViewMode === 'reading' ? 'reading' : this.snapshot.settings?.defaultEditingMode ?? 'live-preview'
+  }
+
+  async openSidebarNote(target: NoteTarget, placement: 'tab' | 'right' | 'current', ownerCurrent: () => boolean = () => true): Promise<boolean> {
+    if (!ownerCurrent()) return false
     const owner = this.snapshot.focusedPaneId, lifetime = this.paneLifetimeFor(owner)
     return this.withNoteDocument(target, async document => {
-      if (this.snapshot.focusedPaneId !== owner || this.paneLifetimeFor(owner) !== lifetime) return false
+      if (!ownerCurrent() || this.snapshot.focusedPaneId !== owner || this.paneLifetimeFor(owner) !== lifetime) return false
       let groupId = owner
       const group = this.shellSession.groups.find(group => group.id === owner && !group.linkedView)
       if (!group) return false
@@ -2031,12 +2105,14 @@ export class WorkbenchRouteController {
         // The split helper clones the source tab; this command opens the clicked note instead.
         const created = this.shellSession.groups.find(group => group.id === groupId)!
         created.tabs = []; created.activeTabId = null
-      } else if (group.tabs.length >= MAX_NOTE_TABS && !group.tabs.some(tab => tab.path === target.path)) {
+      } else if (group.tabs.length >= MAX_NOTE_TABS && !group.tabs.some(tab => tab.path === target.path) && !(placement === 'current' && group.activeTabId)) {
         this.update({ message: `This pane is limited to ${String(MAX_NOTE_TABS)} note tabs.` })
         return false
       }
-      const mode = this.snapshot.settings?.defaultEditingMode ?? 'live-preview'
-      this.shellSession = openNoteTab(this.shellSession, groupId, target.path, { mode: sessionModeFromRoute(mode) })
+      const active = group.tabs.find(tab => tab.id === group.activeTabId)
+      const mode = placement === 'current' && active?.path === null ? routeModeFromSession(active.mode) : this.defaultNewTabMode()
+      this.shellSession = openNoteTab(this.shellSession, groupId, target.path, { mode: sessionModeFromRoute(mode), lastEditingMode: this.snapshot.settings?.defaultEditingMode === 'source' ? 'source' : 'wysiwyg',
+        ...(placement === 'current' ? { replaceActive: 'always' as const, pinned: active?.pinned === true } : {}) })
       this.cancelRecoveryOperations()
       this.syncShell({ ...document.state, path: target.path, mode: routeModeFromSession(this.shellSession.groups.find(group => group.id === groupId)!.tabs.find(tab => tab.path === target.path)!.mode),
         recoveryOpen: false, selectedSnapshot: null, snapshots: [], selectionStart: 0, selectionEnd: 0, selectionRequest: null })
@@ -2256,7 +2332,7 @@ export class WorkbenchRouteController {
       this.syncShell()
       target = this.shellSession.groups.find(group => group.id === added.groupId)
     }
-    if (!target || !await this.focusPane(target.id, sourceTab?.path, ownerCurrent)) return false
+    if (!target || !await this.focusPane(target.id, sourceTab?.path ?? undefined, ownerCurrent)) return false
     if (this.disposed || this.paneLifetimeFor(id) !== lifetime || !sameVault(this.snapshot.vault, vault)) return false
     if (!await this.select(path, true, undefined, true, false, false, ownerCurrent)) return false
     return true
@@ -2312,9 +2388,11 @@ export class WorkbenchRouteController {
   private shellPanes(): readonly RoutePaneSummary[] {
     return Object.freeze(this.shellSession.groups.map(group => Object.freeze({
       ...(group.linkedView ? { linkedView: Object.freeze({ ...group.linkedView }) } : {}),
+      activeTabId: group.activeTabId,
       activePath: group.linkedView?.path ?? group.tabs.find(tab => tab.id === group.activeTabId)?.path ?? null,
       id: group.id,
       tabs: Object.freeze(group.tabs.map(tab => Object.freeze({
+        id: tab.id,
         dirty: tab.dirty,
         mode: routeModeFromSession(tab.mode),
         path: tab.path,
@@ -2390,7 +2468,7 @@ export class WorkbenchRouteController {
       this.shellSession,
       this.shellSession.focusedGroupId,
       path,
-      { mode: sessionModeFromRoute(this.snapshot.mode), replaceActive: true },
+      { mode: sessionModeFromRoute(this.snapshot.mode), lastEditingMode: this.snapshot.settings?.defaultEditingMode === 'source' ? 'source' : 'wysiwyg', replaceActive: true },
     )
     this.shellSession = markTabDirty(this.shellSession, this.shellSession.focusedGroupId, path, false)
     this.syncShell()
@@ -2627,11 +2705,13 @@ export class WorkbenchRouteController {
   }
 
   async reload(): Promise<void> {
+    this.closeAttachmentPreview()
     try { await this.flushPendingDraft() } catch (error) {
       this.update({ message: this.failureMessage(error, 'Unresolved drafts prevent changing vaults.') })
       return
     }
     if (this.disposed) return
+    this.treeComplete = false
     this.propertyTypes = null
     this.propertyTypesRevision = undefined
     this.propertyTypeWrite?.abort()
@@ -2675,6 +2755,7 @@ export class WorkbenchRouteController {
       draftRecovered: false,
       embeds: Object.freeze([]),
       entries: Object.freeze([]),
+      treeComplete: false,
       facets: null,
       facetsStatus: 'idle',
       focusedPaneId: 'pane-1',
@@ -2745,7 +2826,7 @@ export class WorkbenchRouteController {
           vault,
           groups: restored.session.groups.map(group => ({
             ...group,
-            tabs: group.tabs.filter(tab => supportedDocument(tab.path) && (tree.truncated || openable.has(tab.path))),
+            tabs: group.tabs.filter(tab => tab.path === null || (supportedDocument(tab.path) && (tree.truncated || openable.has(tab.path)))),
           })),
         })
         this.bookmarks = loadBookmarks(this.storage, vault.id)
@@ -2756,6 +2837,7 @@ export class WorkbenchRouteController {
       this.update({
         bookmarks: Object.freeze(this.bookmarks.map(bookmark => Object.freeze({ ...bookmark }))),
         entries: Object.freeze(tree.entries.toSorted((left, right) => left.path.localeCompare(right.path))),
+        treeComplete: this.treeComplete,
         layout: this.shellSession.layout,
         focusedPaneId: this.shellSession.focusedGroupId,
         focusMode: restoredFocusMode,
@@ -3054,6 +3136,7 @@ export class WorkbenchRouteController {
       const searchQuery = this.snapshot.searchQuery.trim()
       this.update({
         entries,
+        treeComplete: this.treeComplete,
         warnings: background && tree.truncated
           ? Object.freeze([...tree.warnings, 'The vault tree is truncated to a bounded result.'].slice(-32)) : tree.warnings,
         ...(!background && tree.truncated ? { message: 'The vault tree is truncated to a bounded result.' } : {}),
@@ -3091,7 +3174,7 @@ export class WorkbenchRouteController {
           this.publishDocument(document, { baseFiles: Object.freeze([]), baseStatus: 'error' })
         }
         const message = this.failureMessage(error, 'The vault tree could not be refreshed.')
-        this.update(background ? { warnings: Object.freeze([...this.snapshot.warnings, message].slice(-32)) } : { message })
+        this.update(background ? { treeComplete: false, warnings: Object.freeze([...this.snapshot.warnings, message].slice(-32)) } : { treeComplete: false, message })
       }
       return false
     } finally {
@@ -3377,7 +3460,7 @@ export class WorkbenchRouteController {
     this.invalidateDispatch()
     this.nextOperation()
     this.shellSession = focusPaneGroup(this.shellSession, id)
-    if (path === null) this.shellSession = setActiveNoteTab(this.shellSession, id, null)
+    // A blank tab still owns its active ID; only its document target is null.
     // Switch the projection atomically; never write the old source into the new document.
     this.snapshot = Object.freeze({ ...projection, focusedPaneId: id })
     this.syncShell()
@@ -3404,7 +3487,7 @@ export class WorkbenchRouteController {
     }
     for (const tab of target.tabs) {
       if (this.shellSession.groups.some(group => group.id !== id && group.tabs.some(other => other.path === tab.path))) continue
-      const document = vault && this.documents.get(this.documentKey(vault, tab.path))
+      const document = vault && tab.path !== null && this.documents.get(this.documentKey(vault, tab.path))
       if (document && !await this.saveDocumentRecord(document)) return false
     }
     if (this.paneLifetimeFor(id) !== lifetime || vault === null || !sameVault(this.snapshot.vault, vault) || !this.shellSession.groups.some(group => group.id === id && group.activeTabId === target.activeTabId)) return false
@@ -3429,10 +3512,23 @@ export class WorkbenchRouteController {
     return this.focusPane(this.shellSession.focusedGroupId)
   }
 
-  async activateTab(paneId: string, path: string): Promise<boolean> {
+  newTab(paneId = this.snapshot.focusedPaneId): boolean {
     const pane = this.pane(paneId)
-    if (pane === undefined || !pane.tabs.some(tab => tab.path === path)) return false
-    return this.focusPane(paneId, path)
+    if (this.disposed || this.snapshot.phase !== 'ready' || !this.snapshot.vault || !pane || pane.linkedView || pane.tabs.length >= MAX_NOTE_TABS) return false
+    const mode = this.defaultNewTabMode()
+    this.shellSession = openBlankTab(this.shellSession, paneId, { mode: sessionModeFromRoute(mode), lastEditingMode: this.snapshot.settings?.defaultEditingMode === 'source' ? 'source' : 'wysiwyg' })
+    this.clearDocument()
+    this.syncShell({ mode })
+    this.navigate(ROUTE_PREFIX)
+    return true
+  }
+
+  async activateTab(paneId: string, path: string, tabId?: string, ownerCurrent?: () => boolean): Promise<boolean> {
+    const tab = this.pane(paneId)?.tabs.find(tab => tabId === undefined ? tab.path === path : tab.id === tabId)
+    if (!tab || ownerCurrent?.() === false) return false
+    this.shellSession = setActiveNoteTab(this.shellSession, paneId, tab.path, tab.id)
+    this.syncShell()
+    return this.focusPane(paneId, tab.path ?? undefined, ownerCurrent)
   }
 
   togglePinTab(paneId: string, path: string): void {
@@ -3441,40 +3537,29 @@ export class WorkbenchRouteController {
     this.syncShell()
   }
 
-  moveTab(paneId: string, path: string, direction: -1 | 1): void {
-    this.shellSession = moveNoteTab(this.shellSession, paneId, path, direction)
+  moveTab(paneId: string, path: string, direction: -1 | 1, tabId?: string): void {
+    this.shellSession = moveNoteTab(this.shellSession, paneId, path, direction, tabId)
     this.syncShell()
   }
 
-  async closeTab(paneId: string, path: string): Promise<boolean> {
+  async closeTab(paneId: string, path: string, tabId?: string): Promise<boolean> {
     const pane = this.pane(paneId)
-    const tab = pane?.tabs.find(candidate => candidate.path === path)
-    if (tab === undefined) return false
+    const tab = pane?.tabs.find(tab => tabId === undefined ? tab.path === path : tab.id === tabId)
+    if (!tab) return false
     const lifetime = this.paneLifetimeFor(paneId)
     const vault = this.snapshot.vault
-    const document = vault && this.documents.get(this.documentKey(vault, path))
-    const shared = this.shellSession.groups.some(group => group.id !== paneId && group.tabs.some(tab => tab.path === path))
+    const document = vault && tab.path !== null && this.documents.get(this.documentKey(vault, tab.path))
+    const shared = this.shellSession.groups.some(group => group.id !== paneId && group.tabs.some(other => other.path === tab.path))
     if (!shared && document && !await this.saveDocumentRecord(document)) return false
-    if (this.paneLifetimeFor(paneId) !== lifetime || vault === null || !sameVault(this.snapshot.vault, vault) || this.pane(paneId)?.tabs.some(tab => tab.path === path) !== true) return false
-    const active = paneId === this.snapshot.focusedPaneId && path === this.snapshot.path
-    const result = closeNoteTab(this.shellSession, paneId, path)
+    if (this.paneLifetimeFor(paneId) !== lifetime || vault === null || !sameVault(this.snapshot.vault, vault) || this.pane(paneId)?.tabs.some(other => other.id === tab.id) !== true) return false
+    const active = paneId === this.snapshot.focusedPaneId && pane?.activeTabId === tab.id
+    const result = closeNoteTab(this.shellSession, paneId, tab.path ?? '', tab.id)
     if (result.closed === null) return false
     this.shellSession = result.session
     if (this.shellSession.groups.length > 1 && this.shellSession.groups.find(group => group.id === paneId)?.tabs.length === 0) {
       this.shellSession = closePaneGroup(this.shellSession, paneId).session
     }
-    this.recentlyClosed.splice(
-      0,
-      this.recentlyClosed.length,
-      {
-        dirty: false,
-        mode: routeModeFromSession(result.closed.mode),
-        path: result.closed.path,
-        pinned: result.closed.pinned,
-      },
-      ...this.recentlyClosed.filter(candidate => candidate.path !== result.closed?.path),
-    )
-    this.recentlyClosed.length = Math.min(this.recentlyClosed.length, MAX_NOTE_TABS)
+    this.rememberClosedTab(result.closed)
     if (active && this.shellSession.focusedGroupId !== paneId) return this.focusPane(this.shellSession.focusedGroupId)
     this.syncShell()
     if (!active) return true
@@ -3486,9 +3571,56 @@ export class WorkbenchRouteController {
     return await this.select(result.nextPath)
   }
 
+  private rememberClosedTab(tab: NoteTab): void {
+    if (tab.path === null) return
+    this.recentlyClosed.splice(0, this.recentlyClosed.length,
+      { dirty: false, mode: routeModeFromSession(tab.mode), path: tab.path, pinned: tab.pinned },
+      ...this.recentlyClosed.filter(candidate => candidate.path !== tab.path))
+    this.recentlyClosed.length = Math.min(this.recentlyClosed.length, MAX_NOTE_TABS)
+  }
+
+  async closeOtherTabs(paneId: string, activeTabId: string): Promise<boolean> {
+    const pane = this.pane(paneId), vault = this.snapshot.vault
+    if (!pane || pane.linkedView || !vault || pane.activeTabId !== activeTabId || !pane.tabs.some(tab => tab.id === activeTabId)) return false
+    const lifetime = this.paneLifetimeFor(paneId)
+    const signature = (pane: RoutePaneSummary | undefined) => JSON.stringify(pane?.tabs.map(tab => [tab.id, tab.path]))
+    const tabs = signature(pane)
+    const current = (): boolean => !this.disposed && this.snapshot.phase === 'ready' && sameVault(this.snapshot.vault, vault)
+      && this.snapshot.focusedPaneId === paneId && this.paneLifetimeFor(paneId) === lifetime
+      && this.pane(paneId)?.activeTabId === activeTabId && signature(this.pane(paneId)) === tabs
+    const closing = pane.tabs.filter(tab => tab.id !== activeTabId)
+    const retained = (tab: RouteTabSummary): boolean => this.shellSession.groups.some(group => group.id !== paneId && group.tabs.some(other => other.path === tab.path))
+    if (!current()) return false
+    // Save first; a failed or stale batch must not partially remove its tabs.
+    for (const tab of closing) {
+      if (!current()) return false
+      const document = tab.path !== null && this.documents.get(this.documentKey(vault, tab.path))
+      if (!retained(tab) && document && !await this.saveDocumentRecord(document)) {
+        if (current()) this.update({ message: document.state.message ?? 'Other tabs could not be closed. Save your changes and try again.' })
+        return false
+      }
+    }
+    if (!current()) return false
+    if (closing.some(tab => {
+      const document = tab.path !== null && this.documents.get(this.documentKey(vault, tab.path))
+      return !retained(tab) && (document ? document.state.saveStatus !== 'saved' : tab.dirty)
+    })) {
+      this.update({ message: 'Other tabs were not closed because a note has newer unsaved changes. Try again.' })
+      return false
+    }
+    // No await between the final ownership/save checks and the session commit.
+    for (const tab of closing) {
+      const result = closeNoteTab(this.shellSession, paneId, tab.path ?? '', tab.id)
+      this.shellSession = result.session
+      if (result.closed) this.rememberClosedTab(result.closed)
+    }
+    this.syncShell({ message: 'Other tabs closed.' })
+    return true
+  }
+
   async reopenClosedTab(): Promise<boolean> {
     const candidate = this.recentlyClosed.shift()
-    if (candidate === undefined) return false
+    if (candidate === undefined || candidate.path === null) return false
     this.shellSession = openNoteTab(
       this.shellSession,
       this.shellSession.focusedGroupId,
@@ -3551,9 +3683,19 @@ export class WorkbenchRouteController {
         return false
       }
     }
-    // Graph preferences must not cancel unrelated note navigation or saves.
-    if (!Object.keys(change).every(key => key.startsWith('graph'))) this.nextOperation()
-    this.update({ searchAnswer: { status: 'idle', answer: '', citations: [] }, settings })
+    if ('spellCheck' in change || 'readableLineLength' in change || 'lineNumbers' in change || 'defaultViewMode' in change) {
+      const persisted = loadTockTutorSettings(this.storage, vault.id)
+      if (persisted.spellCheck !== settings.spellCheck || persisted.readableLineLength !== settings.readableLineLength || persisted.lineNumbers !== settings.lineNumbers || persisted.defaultViewMode !== settings.defaultViewMode) {
+        this.update({ message: 'This editor preference could not be remembered. Your previous choice and note are unchanged.' })
+        return false
+      }
+    }
+    // Graph and view-only preferences must not cancel unrelated note navigation or saves.
+    if (!Object.keys(change).every(key => key.startsWith('graph') || key === 'lineNumbers' || key === 'defaultViewMode')) this.nextOperation()
+    this.update({ searchAnswer: { status: 'idle', answer: '', citations: [] }, settings,
+      ...('defaultViewMode' in change ? { message: `New tabs will open in ${settings.defaultViewMode === 'reading' ? 'Reading' : settings.defaultEditingMode === 'source' ? 'Source' : 'Live Preview'}.` }
+        : 'lineNumbers' in change ? { message: `Line numbers are ${settings.lineNumbers ? 'on' : 'off'} in Source.` } : {}),
+    })
     if (settings.backlinksInDocument) void this.loadRelationships()
     const localChanged = previous?.graphDepth !== settings.graphDepth || previous?.graphLocalDirection !== settings.graphLocalDirection
     const projectionChanged = previous?.graphIncludeOrphans !== settings.graphIncludeOrphans || previous?.graphQuery !== settings.graphQuery
@@ -3609,6 +3751,47 @@ export class WorkbenchRouteController {
     }
   }
 
+  addHeadingBookmark(heading: MarkdownPaletteHeading, title = heading.text, groupId: string | null = null, target?: NoteTarget): boolean {
+    const path = target?.path ?? this.snapshot.path
+    if (path === null || path !== this.snapshot.path || this.snapshot.documentKind !== 'markdown' || this.snapshot.mode === 'reading'
+      || target && !this.noteTargetCurrent(target)) return false
+    if (!markdownHeadings(this.snapshot.source).some(current => current.line === heading.line && current.level === heading.level && current.text === heading.text)) return false
+    return this.saveNewBookmark({ id: this.nextBookmarkId('heading'), kind: 'heading', line: heading.line, path, title: title.trim() }, groupId)
+  }
+
+  addBlockBookmark(block: MarkdownPaletteBlock, title: string, groupId: string | null, replace: (source: string) => boolean, target: NoteTarget): boolean {
+    const { vault, path } = target, before = this.snapshot.source, pane = this.snapshot.focusedPaneId
+    const lifetime = this.paneLifetimeFor(pane), mode = this.snapshot.mode, revision = this.snapshot.localEditRevision ?? 0
+    if (!this.noteTargetCurrent(target) || this.snapshot.path !== path || this.snapshot.documentKind !== 'markdown' || mode === 'reading' || !this.storage) return false
+    const blockId = block.id ?? `tt-${crypto.randomUUID()}`, source = withMarkdownBlockId(before, block, blockId)
+    if (source === null || this.bookmarks.flatMap(bookmark => bookmark.kind === 'group' ? bookmark.children : [bookmark])
+      .some(bookmark => bookmark.kind === 'block' && bookmark.path === path && bookmark.blockId === blockId)) return false
+    const previous = this.bookmarks
+    try {
+      const bookmark = { id: this.nextBookmarkId('block'), blockId, kind: 'block' as const, path, title: title.trim() }
+      let next = addBookmark(previous, bookmark)
+      if (groupId) next = updateBookmark(next, bookmark.id, bookmark.title, groupId)
+      // Store before editing, so unavailable bookmark storage cannot leave an unwanted note mutation.
+      if (!saveBookmarks(this.storage, vault.id, next)) return false
+      let applied = false
+      try {
+        applied = this.noteTargetCurrent(target) && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime
+          && this.snapshot.mode === mode && this.snapshot.source === before && (this.snapshot.localEditRevision ?? 0) === revision
+          && replace(source) && this.snapshot.source === source
+      } catch { /* Restore the staged bookmark below; the native edit remains undoable. */ }
+      if (!applied) {
+        if (!saveBookmarks(this.storage, vault.id, previous)) {
+          this.bookmarks = next
+          this.update({ bookmarks: Object.freeze(next.map(bookmark => Object.freeze({ ...bookmark }))), message: 'The bookmark could not be completed. A bookmark record remains; check it before retrying.' })
+        }
+        return false
+      }
+      this.bookmarks = next
+      this.update({ bookmarks: Object.freeze(next.map(bookmark => Object.freeze({ ...bookmark }))), message: 'Bookmarked this block. Save the note to keep a newly added block ID.' })
+      return true
+    } catch { return false }
+  }
+
   editActiveBookmark(id: string, title: string, groupId: string | null): boolean {
     const vault = this.snapshot.vault
     if (vault === null || this.storage === null || getBookmark(this.bookmarks, id) === null) return false
@@ -3621,6 +3804,40 @@ export class WorkbenchRouteController {
     } catch {
       return false
     }
+  }
+
+  private nextBookmarkId(kind: string, ids = bookmarkIds(this.bookmarks)): string {
+    const base = `${kind}-${this.now().getTime().toString(36)}`
+    let id = base, suffix = 1
+    while (ids.has(id)) id = `${base}-${String(suffix++)}`
+    ids.add(id)
+    return id
+  }
+
+  private saveNewBookmark(bookmark: TockTutorBookmark, groupId: string | null = null): boolean {
+    const vault = this.snapshot.vault
+    if (this.disposed || this.snapshot.phase !== 'ready' || !vault || !this.storage) return false
+    try {
+      let next = addBookmark(this.bookmarks, bookmark)
+      if (groupId) next = updateBookmark(next, bookmark.id, bookmark.title, groupId)
+      if (!saveBookmarks(this.storage, vault.id, next)) return false
+      this.bookmarks = next
+      this.update({ bookmarks: Object.freeze(next.map(bookmark => Object.freeze({ ...bookmark }))) })
+      return true
+    } catch { return false }
+  }
+
+  bookmarkAllTabs(title: string): boolean {
+    const paths = [...new Set(this.shellSession.groups.filter(group => !group.linkedView).flatMap(group => group.tabs.flatMap(tab => tab.path === null ? [] : [tab.path])))]
+    if (!paths.length) return false
+    const ids = bookmarkIds(this.bookmarks)
+    return this.saveNewBookmark({ id: this.nextBookmarkId('group', ids), kind: 'group', title: title.trim(),
+      children: paths.map(path => ({ id: this.nextBookmarkId('note', ids), kind: 'note', path, title: noteTitle(path) })) })
+  }
+
+  bookmarkSearch(title: string, query = this.snapshot.searchQuery): boolean {
+    if (!query.trim()) return false
+    return this.saveNewBookmark({ id: this.nextBookmarkId('search'), kind: 'search', query, title: title.trim() })
   }
 
   addLinkBookmark(title: string, url: string): boolean {
@@ -3660,8 +3877,22 @@ export class WorkbenchRouteController {
     const bookmark = getBookmark(this.bookmarks, id)
     if (bookmark === null) return false
     if (bookmark.kind === 'note' || bookmark.kind === 'heading' || bookmark.kind === 'block') {
-      if (!await this.select(bookmark.path)) return false
+      const vault = this.snapshot.vault, pane = this.snapshot.focusedPaneId, lifetime = this.paneLifetimeFor(pane)
+      const ownerCurrent = (): boolean => !this.disposed && vault !== null && sameVault(this.snapshot.vault, vault)
+        && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime
+      if (!vault || !await this.select(bookmark.path, true, undefined, true, false, false, bookmark.kind === 'block' ? ownerCurrent : undefined)) return false
       if (bookmark.kind === 'heading') this.jumpToLine(bookmark.line)
+      if (bookmark.kind === 'block') {
+        // Selecting a different note intentionally changes the pane lifetime; fence the load, not its own commit.
+        if (this.disposed || this.snapshot.path !== bookmark.path || !sameVault(this.snapshot.vault, vault)
+          || this.snapshot.focusedPaneId !== pane || getBookmark(this.bookmarks, id) !== bookmark) return false
+        const block = findMarkdownBlock(this.snapshot.source, bookmark.blockId)
+        if (!block) { this.update({ message: 'The bookmarked block is missing or ambiguous. The block ID may have been undone, removed, or copied.' }); return false }
+        const from = this.snapshot.source.slice(0, block.from).replace(/\r\n?/gu, '\n').length, to = this.snapshot.source.slice(0, block.to).replace(/\r\n?/gu, '\n').length
+        this.setMode('source')
+        this.setSelection(block.from, block.to)
+        this.update({ selectionRequest: Object.freeze({ from, id: this.selectionRequestId += 1, to }) })
+      }
       return true
     }
     if (bookmark.kind === 'folder') {
@@ -3686,7 +3917,7 @@ export class WorkbenchRouteController {
     this.shellSession = hydrateWorkbenchSession({
       ...workspace.session,
       vault,
-      groups: workspace.session.groups.map(group => ({ ...group, tabs: group.tabs.filter(tab => supportedDocument(tab.path) && (!this.treeComplete || openable.has(tab.path))) })),
+      groups: workspace.session.groups.map(group => ({ ...group, tabs: group.tabs.filter(tab => tab.path === null || (supportedDocument(tab.path) && (!this.treeComplete || openable.has(tab.path)))) })),
     })
     this.syncShell({ focusMode: workspace.focusMode })
     const path = this.pane()?.activePath ?? null
@@ -3868,7 +4099,7 @@ export class WorkbenchRouteController {
     }
     if (ownerCurrent?.() === false) return false
     if (newTab && path !== this.snapshot.path && !pane.tabs.some(tab => tab.path === path)) {
-      this.shellSession = openNoteTab(this.shellSession, this.shellSession.focusedGroupId, path)
+      this.shellSession = openNoteTab(this.shellSession, this.shellSession.focusedGroupId, path, { mode: sessionModeFromRoute(this.defaultNewTabMode()), lastEditingMode: this.snapshot.settings?.defaultEditingMode === 'source' ? 'source' : 'wysiwyg' })
       this.syncShell()
     }
     const operation = this.nextOperation()
@@ -3887,7 +4118,7 @@ export class WorkbenchRouteController {
       }
       if (this.documents.get(document.key) !== document || document.state.revision == null) return false
       const mode = pane.tabs.find(tab => tab.path === path)?.mode
-        ?? (documentKind(path) === 'markdown' ? this.snapshot.settings?.defaultEditingMode ?? 'live-preview' : 'reading')
+        ?? (documentKind(path) === 'markdown' ? !newTab && activeTab?.path === null ? activeTab.mode ?? this.defaultNewTabMode() : this.defaultNewTabMode() : 'reading')
       this.embedTargets = embedTargetSources(document.state.source ?? '', path)
       this.update({ ...document.state, path, mode, selectionStart: 0, selectionEnd: 0, selectionRequest: null })
       this.recordOpen(path, recordHistory, previousPath)
@@ -4070,28 +4301,118 @@ export class WorkbenchRouteController {
     }
   }
 
-  async createBase(folder = ''): Promise<boolean> {
+  async copyNoteLink(writeText: (text: string) => Promise<void>): Promise<boolean> {
+    const { vault, path, focusedPaneId: pane } = this.snapshot
+    if (this.disposed || this.snapshot.phase !== 'ready' || !vault || !path || this.snapshot.documentUnavailable || this.pane(pane)?.linkedView) return false
+    const link = tockTutorNoteLink(vault, path)
+    if (!link) return false
+    const lifetime = this.paneLifetimeFor(pane)
+    const current = () => !this.disposed && sameVault(this.snapshot.vault, vault) && this.snapshot.path === path
+      && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime
+    try {
+      await writeText(link)
+      if (!current()) return false
+      this.update({ message: 'Note link copied. It opens this note on this computer.' })
+      return true
+    } catch {
+      if (current()) this.update({ message: 'The note link could not be copied. Your note is unchanged.' })
+      return false
+    }
+  }
+
+  async createFolder(path: string): Promise<boolean> {
     const vault = this.snapshot.vault
-    if (!vault || this.snapshot.phase !== 'ready' || (folder !== ''
-      && (!isSafeVaultRelativePath(folder) || !this.snapshot.entries.some(entry => entry.kind === 'directory' && entry.path === folder)))) return false
-    if (this.snapshot.saveStatus !== 'saved' && !await this.save()) return false
+    const create = this.remote.tocktutorWorkbench.createFolder
+    if (!create || this.disposed || this.snapshot.phase !== 'ready' || !vault || !isSafeVaultRelativePath(path)
+      || path.split('/').some(part => part.startsWith('.'))) return false
     const operation = this.operation
+    const current = () => !this.disposed && this.operation === operation && sameVault(this.snapshot.vault, vault)
+    try {
+      const result = remoteValue(await create.call(this.remote.tocktutorWorkbench, { expectedVault: vault, path }, this.operationAbort?.signal))
+      if (!current()) return false
+      if (result.status !== 'created' || result.path !== path || result.generation !== vault.generation) throw new Error('The folder creation could not be confirmed.')
+      const refreshed = await this.refreshTree(vault)
+      if (!current()) return false
+      this.update({ message: refreshed ? `${path} created.` : `${path} created. Refresh Files to see it.` })
+      return true
+    } catch (error) {
+      if (current()) this.update({ message: this.failureMessage(error, 'The folder could not be created. Check Files before retrying.') })
+      return false
+    }
+  }
+
+  async createPaletteDocument(kind: 'canvas' | 'note-right' | 'note-current', path: string): Promise<boolean> {
+    const { vault, focusedPaneId: owner, path: previousPath } = this.snapshot
+    const pane = this.pane(owner)
+    if (this.disposed || this.snapshot.phase !== 'ready' || !vault || !pane || pane.linkedView || !isSafeVaultRelativePath(path)
+      || (kind === 'canvas' ? !/\.canvas$/iu.test(path) : !/\.(?:md|markdown)$/iu.test(path))
+      || (kind === 'canvas' ? pane.tabs.length >= MAX_NOTE_TABS : kind === 'note-right' ? this.shellSession.groups.length >= MAX_PANE_GROUPS : !pane.activeTabId && pane.tabs.length >= MAX_NOTE_TABS)) return false
+    if (this.snapshot.entries.some(entry => entry.path === path)) { this.update({ message: `${path} already exists.` }); return false }
+    const sourceDocument = this.activeDocument()
+    let savedEpoch: number | undefined
+    const operation = this.operation, lifetime = this.paneLifetimeFor(owner), tabId = pane.activeTabId
+    const current = () => !this.disposed && this.operation === operation && sameVault(this.snapshot.vault, vault)
+      && this.snapshot.focusedPaneId === owner && this.snapshot.path === previousPath
+      && this.paneLifetimeFor(owner) === lifetime && this.pane(owner)?.activeTabId === tabId
+      && (savedEpoch === undefined || sourceDocument?.epoch === savedEpoch && sourceDocument.state.saveStatus === 'saved')
+    try {
+      if (kind === 'note-current') {
+        if (this.snapshot.saveStatus !== 'saved' && !await this.save() || !current()) return false
+        savedEpoch = sourceDocument?.epoch
+      }
+      const result = remoteValue(await this.remote.tocktutorWorkbench.createDocument({
+        content: kind === 'canvas' ? '{"nodes":[],"edges":[]}\n' : '', expectedVault: vault, path,
+      }, this.operationAbort?.signal))
+      if (result.status !== 'created' || result.path !== path || result.generation !== vault.generation) throw new Error('The new file creation could not be confirmed.')
+      if (!current()) return false
+      if (!await this.refreshTree(vault) || !current()) {
+        if (current()) this.update({ message: `${path} created. Refresh Files before opening it.` })
+        return false
+      }
+      const opened = await this.openSidebarNote({ path, vault }, kind === 'canvas' ? 'tab' : kind === 'note-current' ? 'current' : 'right', current)
+      if (opened && kind === 'canvas' && sameVault(this.snapshot.vault, vault) && this.snapshot.path === path) this.setMode('live-preview')
+      return opened
+    } catch (error) {
+      if (current()) this.update({ message: this.failureMessage(error, 'The file could not be created. Check Files before retrying.') })
+      return false
+    }
+  }
+
+  async createBase(folder = '', insert?: (path: string) => boolean): Promise<boolean> {
+    const vault = this.snapshot.vault
+    if (this.disposed || !vault || this.snapshot.phase !== 'ready' || (folder !== ''
+      && (!isSafeVaultRelativePath(folder) || !this.snapshot.entries.some(entry => entry.kind === 'directory' && entry.path === folder)))) return false
+    if (insert && (this.snapshot.documentKind !== 'markdown' || this.snapshot.mode === 'reading' || !this.snapshot.path
+      || this.snapshot.documentUnavailable || this.pane(this.snapshot.focusedPaneId)?.linkedView)) return false
+    // Inserting an embed is an editor edit, not a navigation or a save of the current draft.
+    if (!insert && this.snapshot.saveStatus !== 'saved' && !await this.save()) return false
+    const operation = this.operation, owner = this.nativeNoteOwnerKey(), origin = this.snapshot.path, mode = this.snapshot.mode
+    const current = () => !this.disposed && sameVault(this.snapshot.vault, vault) && this.operation === operation
+      && (!insert || this.nativeNoteOwnerKey() === owner && this.snapshot.path === origin && this.snapshot.mode === mode)
     const content = 'views:\n  - type: table\n    name: Table\n'
     for (let index = 1; index <= 100; index += 1) {
-      if (!sameVault(this.snapshot.vault, vault) || this.operation !== operation) return false
+      if (!current()) return false
       const path = `${folder === '' ? '' : `${folder}/`}Untitled${index === 1 ? '' : ` ${String(index)}`}.base`
       try {
         const created = remoteValue(await this.remote.tocktutorWorkbench.createDocument({ content, expectedVault: vault, path }))
-        if (created.status !== 'created' || created.generation !== vault.generation || created.path !== path) return false
-        if (!sameVault(this.snapshot.vault, vault) || this.operation !== operation) {
+        if (created.status !== 'created' || created.generation !== vault.generation || created.path !== path) {
+          if (current()) this.update({ message: 'Could not confirm whether the Base was created. Refresh Files before retrying.' })
+          return false
+        }
+        if (!current()) {
           if (sameVault(this.snapshot.vault, vault)) this.update({ message: `${path} created; your current page was left untouched.` })
           return false
         }
-        await this.refreshTree(vault)
-        return this.operation === operation && sameVault(this.snapshot.vault, vault) && await this.select(path)
+        const refreshed = await this.refreshTree(vault)
+        if (!current()) return false
+        if (!insert) return await this.select(path)
+        const inserted = refreshed && insert(path)
+        this.update({ message: inserted ? `${path} created and embedded. Save the note to keep the reference.`
+          : `${path} created, but the embed could not be inserted. Your note is unchanged; find the Base in Files.` })
+        return inserted
       } catch (error) {
-        if (error instanceof RemoteCallError && error.code === 'exists' && sameVault(this.snapshot.vault, vault) && this.operation === operation) continue
-        if (sameVault(this.snapshot.vault, vault)) this.update({ message: `Could not confirm whether the Base was created. Refresh Files before retrying.` })
+        if (error instanceof RemoteCallError && error.code === 'exists' && current()) continue
+        if (sameVault(this.snapshot.vault, vault)) this.update({ message: 'Could not confirm whether the Base was created. Refresh Files before retrying.' })
         return false
       }
     }
@@ -4144,15 +4465,39 @@ export class WorkbenchRouteController {
     }
   }
 
-  insertCurrentDateTime(kind: 'date' | 'time', insertRichText?: (text: string) => boolean): boolean {
-    if (this.snapshot.path === null || this.snapshot.documentKind !== 'markdown' || this.snapshot.mode === 'reading') return false
-    const value = expandTemplate(kind === 'date' ? '{{date}}' : '{{time}}', { now: this.now(), title: noteTitle(this.snapshot.path) })
-    if (this.snapshot.mode === 'live-preview') return insertRichText?.(value) ?? false
+  async insertTemplate(path: string, insertRichText?: (text: string) => boolean): Promise<boolean> {
+    const { vault, path: target, focusedPaneId: pane, mode } = this.snapshot
+    const folder = (this.snapshot.settings?.templateFolder ?? 'Templates').replace(/\/$/u, '')
+    if (!vault || !target || this.snapshot.documentKind !== 'markdown' || this.snapshot.documentUnavailable || mode === 'reading'
+      || !isSafeVaultRelativePath(folder) || !path.startsWith(`${folder}/`) || !/\.(?:md|markdown)$/iu.test(path)
+      || !this.snapshot.entries.some(entry => entry.kind === 'document' && entry.path === path)) return false
+    const lifetime = this.paneLifetimeFor(pane)
+    const current = () => !this.disposed && this.snapshot.phase === 'ready' && sameVault(this.snapshot.vault, vault)
+      && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime && this.snapshot.path === target
+      && this.snapshot.mode === mode && !this.snapshot.documentUnavailable
+    try {
+      const template = remoteValue(await this.remote.tocktutorWorkbench.openDocument(path, vault))
+      if (!current() || template.generation !== vault.generation || template.path !== path || typeof template.content !== 'string') return false
+      return this.insertText(expandTemplate(template.content, { now: this.now(), title: noteTitle(target) }), insertRichText)
+    } catch { return false }
+  }
+
+  insertText(value: string, insertEditorText?: (text: string) => boolean): boolean {
+    if (this.disposed || this.snapshot.phase !== 'ready' || this.snapshot.documentUnavailable || this.snapshot.path === null
+      || this.snapshot.documentKind !== 'markdown' || this.snapshot.mode === 'reading') return false
     const start = this.snapshot.selectionStart ?? this.snapshot.source.length
     const end = this.snapshot.selectionEnd ?? start
-    this.edit(`${this.snapshot.source.slice(0, start)}${value}${this.snapshot.source.slice(end)}`)
+    const source = `${this.snapshot.source.slice(0, start)}${value}${this.snapshot.source.slice(end)}`
+    if (!boundedSource(source)) return false
+    if (insertEditorText) return insertEditorText(value)
+    if (this.snapshot.mode === 'live-preview') return false
+    this.edit(source)
     this.setSelection(start + value.length, start + value.length)
     return true
+  }
+
+  insertCurrentDateTime(kind: 'date' | 'time', insertRichText?: (text: string) => boolean): boolean {
+    return this.insertText(expandTemplate(kind === 'date' ? '{{date}}' : '{{time}}', { now: this.now(), title: noteTitle(this.snapshot.path) }), insertRichText)
   }
 
   async prepareOrganization(): Promise<boolean> {
@@ -4356,6 +4701,88 @@ export class WorkbenchRouteController {
     return flight
   }
 
+  /** Opening a review has no network or storage effects; its owner cannot be rebound later. */
+  captureAttachmentDownload() {
+    const document = this.activeDocument(), initial = this.snapshot
+    if (!document || this.disposed || initial.phase !== 'ready' || initial.documentKind !== 'markdown' || initial.documentUnavailable
+      || initial.revision === null || initial.mode === 'reading') return null
+    const epoch = document.epoch, operation = this.operation, owner = this.nativeNoteOwnerKey()
+    const folder = initial.settings?.attachmentFolder ?? 'Attachments'
+    attachmentTargetPath(folder, 'attachment.pdf', new Set())
+    const current = () => this.documentCurrent(document, epoch) && this.operation === operation && this.nativeNoteOwnerKey() === owner
+      && this.snapshot.phase === 'ready' && this.snapshot.path === initial.path && this.snapshot.mode === initial.mode
+      && this.snapshot.source === initial.source && this.snapshot.revision === initial.revision
+      && (this.snapshot.localEditRevision ?? 0) === (initial.localEditRevision ?? 0) && !this.snapshot.documentUnavailable
+      && (this.snapshot.settings?.attachmentFolder ?? 'Attachments') === folder
+    const review = reviewRemoteAttachments(initial.source)
+    return { review, folder, notePath: document.path, current, run: (signal: AbortSignal, replace: (source: string) => boolean, progress?: (done: number, total: number, stage: 'download' | 'store') => void) =>
+      this.downloadReviewedAttachments(document, review, current, signal, replace, progress) }
+  }
+
+  private async downloadReviewedAttachments(document: RouteDocument, review: RemoteAttachmentReview, current: () => boolean, signal: AbortSignal,
+    replace: (source: string) => boolean, progress?: (done: number, total: number, stage: 'download' | 'store') => void): Promise<AttachmentDownloadResult> {
+    const storedPaths: string[] = [], uncertainPaths: string[] = []
+    if (this.attachmentDownloadAbort || !current() || !review.targets.length) return { status: 'failed', message: 'This review is unavailable. Links remain unchanged.', storedPaths, uncertainPaths }
+    const abort = new AbortController(), combined = AbortSignal.any([signal, abort.signal])
+    this.attachmentDownloadAbort = abort
+    const timeout = setTimeout(() => abort.abort(new Error('The download time limit was reached.')), REMOTE_ATTACHMENT_LIMITS.timeoutMs)
+    const check = () => { combined.throwIfAborted(); if (!current()) throw new Error('The note or vault changed.') }
+    let result: AttachmentDownloadResult, nativeUpdateUncertain = false
+    try {
+      let totalBytes = 0
+      const staged = []
+      for (const target of review.targets) {
+        check(); progress?.(staged.length, review.targets.length, 'download')
+        const data = await fetchReviewedAttachment(target, document.vault, combined); check()
+        totalBytes += data.byteLength
+        if (totalBytes > REMOTE_ATTACHMENT_LIMITS.totalBytes) throw new Error('The combined download size limit was reached.')
+        staged.push({ target, data })
+      }
+      // Reserve every destination before storage. Existing files/directories and in-batch collisions are never overwritten.
+      const reserved = new Set(this.snapshot.entries.map(entry => entry.path))
+      const folder = this.snapshot.settings?.attachmentFolder ?? 'Attachments'
+      const plan = staged.map(item => {
+        const path = attachmentTargetPath(folder, downloadedAttachmentName(item.target, item.data.extension), reserved)
+        reserved.add(path); return { ...item, path }
+      })
+      const paths = new Map(plan.map(item => [item.target.url, item.path]))
+      const source = replaceReviewedAttachmentUrls(review, paths, document.path)
+      if (!boundedSource(source)) throw new Error('The updated note exceeds the editor size limit.')
+      for (const item of plan) {
+        check(); progress?.(storedPaths.length, plan.length, 'store')
+        uncertainPaths.push(item.path)
+        const stored = await this.storeAttachmentBytes(document.vault, item.path, item.data.dataBase64, combined)
+        if (stored.size !== item.data.byteLength) throw new Error('The stored byte count could not be verified.')
+        uncertainPaths.pop(); storedPaths.push(item.path); check()
+      }
+      check()
+      // Capture the current native transaction only here: metadata-only tree changes must not invalidate it.
+      // The review's monotonic edit/owner/revision fence still prevents edit-and-undo and navigation races.
+      nativeUpdateUncertain = true
+      const replaced = replace(source)
+      if (replaced && (!this.documentCurrent(document) || document.state.source !== source)) throw new Error('The native edit could not be verified.')
+      nativeUpdateUncertain = !replaced && (!this.documentCurrent(document) || document.state.source !== review.source)
+      if (!replaced) throw new Error('The native editor changed or is unavailable.')
+      result = { status: 'downloaded', message: `Downloaded ${plan.length} attachment${plan.length === 1 ? '' : 's'}. Undo restores the links, not the stored files.`, storedPaths, uncertainPaths }
+    } catch {
+      const message = nativeUpdateUncertain ? 'The link update could not be verified. Check the note before retrying.' : 'The download stopped or could not be completed. Links remain unchanged.'
+      result = { status: 'failed', message: message + (storedPaths.length || uncertainPaths.length ? ' Some files were stored or may have been stored; review the paths below.' : ' No attachments were stored.'), storedPaths, uncertainPaths }
+    } finally {
+      clearTimeout(timeout)
+      if (this.attachmentDownloadAbort === abort) this.attachmentDownloadAbort = null
+      // No per-file refresh/save. Retained files are discoverable even after a partial result; never delete uncertain files.
+      if ((storedPaths.length || uncertainPaths.length) && !this.disposed && sameVault(this.snapshot.vault, document.vault)) await this.refreshTree(document.vault)
+    }
+    this.publishDocument(document, { message: result.message })
+    return result
+  }
+
+  private async storeAttachmentBytes(vault: VaultReference, path: string, dataBase64: string, signal?: AbortSignal) {
+    const stored = remoteValue(await this.remote.tocktutorWorkbench.storeAttachment({ dataBase64, expectedVault: vault, path }, signal))
+    if (stored.status !== 'stored' || stored.generation !== vault.generation || stored.path !== path) throw new Error('The stored attachment could not be verified.')
+    return stored
+  }
+
   async attachFiles(files: readonly File[]): Promise<boolean> {
     if (files.length === 0 || files.length > 16 || this.snapshot.path === null || this.snapshot.vault === null
       || this.snapshot.revision === null || this.snapshot.documentKind !== 'markdown') return false
@@ -4420,8 +4847,7 @@ export class WorkbenchRouteController {
     }
     const operation = this.operation
     try {
-      const stored = remoteValue(await this.remote.tocktutorWorkbench.storeAttachment({ dataBase64, expectedVault: vault, path }))
-      if (stored.status !== 'stored' || stored.generation !== vault.generation || stored.path !== path) return null
+      await this.storeAttachmentBytes(vault, path, dataBase64)
       if (this.operation !== operation || !sameVault(this.snapshot.vault, vault) || this.snapshot.path !== notePath || this.snapshot.source !== source || this.snapshot.revision !== revision) return null
       await this.refreshTree(vault)
       if (!sameVault(this.snapshot.vault, vault) || this.snapshot.path !== notePath) return null
@@ -4433,20 +4859,36 @@ export class WorkbenchRouteController {
 
   async previewAttachment(path: string): Promise<boolean> {
     const vault = this.snapshot.vault
-    if (vault === null || this.snapshot.entries.some(entry => entry.kind === 'attachment' && entry.path === path) !== true) return false
-    const operation = this.nextOperation()
+    if (this.disposed || this.snapshot.phase !== 'ready' || vault === null
+      || !this.snapshot.entries.some(entry => entry.kind === 'attachment' && entry.path === path)) return false
+    this.attachmentPreviewAbort?.abort()
+    const abort = new AbortController()
+    this.attachmentPreviewAbort = abort
+    const current = (): boolean => !this.disposed && !abort.signal.aborted
+      && this.attachmentPreviewAbort === abort && sameVault(this.snapshot.vault, vault)
+      && this.snapshot.attachmentPreviewPath === path
+    this.update({ attachmentPreview: null, attachmentPreviewPath: path, attachmentPreviewStatus: 'loading', attachmentPreviewError: null })
     try {
-      const preview = remoteValue(await this.remote.tocktutorWorkbench.previewAttachment(path, vault, operation.signal))
-      if (!this.current(operation.id, vault) || preview.generation !== vault.generation || preview.path !== path || preview.dataBase64.length > 35_000_000) return false
-      this.update({ attachmentPreview: preview })
+      const preview = remoteValue(await this.remote.tocktutorWorkbench.previewAttachment(path, vault, abort.signal))
+      if (!current()) return false
+      if (preview.generation !== vault.generation || preview.path !== path || attachmentPreviewDataUrl(preview) === null) {
+        throw new Error('The attachment has no available preview.')
+      }
+      this.update({ attachmentPreview: preview, attachmentPreviewStatus: 'ready' })
       return true
-    } catch {
+    } catch (error) {
+      if (current()) this.update({ attachmentPreviewStatus: 'error', attachmentPreviewError: this.failureMessage(error, 'The attachment preview is unavailable.') })
       return false
+    } finally {
+      if (this.attachmentPreviewAbort === abort) this.attachmentPreviewAbort = null
     }
   }
 
   closeAttachmentPreview(): void {
-    this.update({ attachmentPreview: null })
+    this.attachmentPreviewAbort?.abort()
+    this.attachmentPreviewAbort = null
+    if (this.snapshot.attachmentPreview == null && this.snapshot.attachmentPreviewPath == null) return
+    this.update({ attachmentPreview: null, attachmentPreviewPath: null, attachmentPreviewStatus: 'idle', attachmentPreviewError: null })
   }
 
   async applyCanvasChange(change: CanvasChange): Promise<boolean> {
@@ -4714,6 +5156,8 @@ export class WorkbenchRouteController {
     this.settlePendingDispatch('stale')
     if (this.searchTimer !== null) clearTimeout(this.searchTimer)
     this.searchTimer = null
+    this.closeAttachmentPreview()
+    this.attachmentDownloadAbort?.abort()
     this.disposed = true
     this.cancelTreeRefresh()
     this.sidebarSearchAbort?.abort()
@@ -4751,7 +5195,11 @@ export interface BookmarkDraft {
   title: string
 }
 
+type PaneEditorActions = MarkdownPaletteActions & { find(): void; command(command: EditorCommandId): void; insertText(text: string): boolean; canAddCursor?(): boolean; addCursor?(direction: SourceEditorCursorDirection): boolean }
+
 export interface TockTutorRouteViewProps {
+  sharedCommands?: readonly TockTutorPaletteCommand[]
+  editorActionsRef?: { current: PaneEditorActions | null }
   paneController?: WorkbenchRouteController
   paneOnly?: boolean
   paneTabs?: boolean
@@ -4767,7 +5215,7 @@ export interface TockTutorRouteViewProps {
   onRevealFile?(): Promise<boolean> | boolean
   onAttachFiles?(files: FileList): void
   onUploadImage?(file: File): Promise<string>
-  onActivateTab(paneId: string, path: string): void
+  onActivateTab(paneId: string, path: string, tabId?: string): void
   onApplyOrganization?(): void
   onBack?(): void
   onNewBase?(folder: string): void
@@ -4786,9 +5234,14 @@ export interface TockTutorRouteViewProps {
   onCloseCommandPalette?(): void
   onClosePane?(paneId: string): void
   onCloseSearch?(): void
-  onCloseTab?(paneId: string, path: string): void
+  onCloseTab?(paneId: string, path: string, tabId?: string): void
   onConvertActiveNote?(): void
   onCopyGraphPath?(path: string): void
+  onCopyNoteLink?(): Promise<boolean>
+  onCreateFolder?(path: string): Promise<boolean>
+  onCreateCanvas?(path: string): Promise<boolean>
+  onCreateNoteToRight?(path: string): Promise<boolean>
+  onCreateNoteInCurrentTab?(path: string): Promise<boolean>
   onCreateBuiltinTemplate?(name: keyof typeof BUILTIN_TEMPLATES): void
   onCreateManagedVault?(name: string): void
   onAddPane(): void
@@ -4805,18 +5258,24 @@ export interface TockTutorRouteViewProps {
   onLoadRelationships?(): void
   onLoadWorkspace?(id: string): void
   onMoveCanvas(nodeId: string, deltaX: number, deltaY: number): void
-  onMoveTab?(paneId: string, path: string, direction: -1 | 1): void
+  onMoveTab?(paneId: string, path: string, direction: -1 | 1, tabId?: string): void
   onMode(mode: RouteEditorMode): void
   onMoveNote?(folder: string): Promise<boolean> | boolean
   onPrepareNoteMerge?(path: string, signal: AbortSignal): Promise<PreparedNoteMerge>
   onListMergeRecovery?(signal: AbortSignal, cursor?: string): Promise<import('./types.ts').MergeListResult>
   onRecoverNoteMerge?(id: string, signal: AbortSignal): Promise<import('./types.ts').MergeResult>
   onNewNote?(): void
+  onNewTab?(paneId?: string): void
+  onInsertTemplate?(path: string, insertRichText?: (text: string) => boolean): Promise<boolean>
+  onBookmarkAllTabs?(title: string): boolean
+  onBookmarkSearch?(title: string, query: string): boolean
   onOpenBookmark?(id: string): void
   onOpenCommandPalette?(): void
   onOpenGraphNode?(path: string, mode: 'local' | 'note'): boolean | void | Promise<boolean>
   onOpenInternalLink?(target: string, kind?: 'markdown'): void | Promise<ReadingLinkResult | null>
+  onCloseRecovery?(): void
   onOpenRecovery?(): void
+  onRefreshRecovery?(): void
   onOpenSmartView?(kind: 'recent' | 'tasks' | 'journals' | 'favorites' | 'collections' | 'tags'): void
   onOpenExternalUrl?(url: string): void
   onOpenSearch?(): void
@@ -4921,6 +5380,9 @@ function NativeDispatchDialog(props: {
 }
 
 function BookmarkDialog(props: {
+  heading?: MarkdownPaletteHeading
+  block?: MarkdownPaletteBlock
+  onCloseAutoFocus?: (event: Event) => void
   bookmarks: readonly TockTutorBookmark[]
   groups: readonly TockTutorBookmark[]
   initialBookmarkId: string | null
@@ -4932,7 +5394,7 @@ function BookmarkDialog(props: {
 }): ReactNode {
   const initial = props.bookmarks.find(bookmark => bookmark.id === props.initialBookmarkId) ?? props.bookmarks[0]
   const [selectedId, setSelectedId] = useState<string | null>(initial?.id ?? null)
-  const [title, setTitle] = useState(initial?.title ?? noteTitle(props.path))
+  const [title, setTitle] = useState(initial?.title ?? props.block?.title ?? props.heading?.text.slice(0, 200) ?? noteTitle(props.path))
   const [groupId, setGroupId] = useState(() => {
     const group = initial === undefined ? null : props.groups.find(candidate => candidate.kind === 'group' && candidate.children.some(child => child.id === initial.id))
     return group?.id ?? ''
@@ -4977,7 +5439,7 @@ function BookmarkDialog(props: {
       }, () => { setError('The bookmark could not be removed.') })
       .finally(() => { setPending(false) })
   }
-  const label = props.mode === 'create' ? 'Bookmark Note' : 'Edit Bookmark'
+  const label = props.mode === 'create' ? props.block ? 'Bookmark Block' : props.heading ? 'Bookmark Heading' : 'Bookmark Note' : 'Edit Bookmark'
   return (
     <Dialog open onOpenChange={open => { if (!open && !pending) props.onCancel() }}>
       <DialogContent
@@ -4985,9 +5447,11 @@ function BookmarkDialog(props: {
         className="tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid w-[calc(100%-48px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 gap-3.5 overflow-hidden rounded-lg border border-[var(--tt-border)] bg-[var(--tt-panel)] p-5 text-[var(--tt-text)] shadow-xl [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-text:var(--dsw-alias-label-primary,#27272a)]"
         overlayClassName="z-[2147483646] !bg-[color-mix(in_srgb,var(--dsw-alias-label-primary,#27272a)_28%,transparent)]"
         showCloseButton={false}
+        {...(props.onCloseAutoFocus === undefined ? {} : { onCloseAutoFocus: props.onCloseAutoFocus })}
       >
         <form className="grid gap-3" onSubmit={submit}>
           <DialogTitle className="m-0 text-[17px]">{label}</DialogTitle>
+          {props.heading && <DialogDescription>Save a shortcut to this heading. Your note will not be changed.</DialogDescription>}
           {props.bookmarks.length > 1 && (
             <Label unstyled className="grid gap-1.5 text-sm font-[650]">
               Bookmark
@@ -5000,6 +5464,9 @@ function BookmarkDialog(props: {
             Path
             <Input unstyled aria-label="Bookmark Path" disabled value={props.path} />
           </Label>
+          {props.heading && <Label unstyled className="grid gap-1.5 text-sm font-[650]">Heading
+            <Input unstyled aria-label="Heading to Bookmark" readOnly value={`${props.heading.text} (Line ${props.heading.line})`} />
+          </Label>}
           <Label unstyled className="grid gap-1.5 text-sm font-[650]">
             Title
             <Input unstyled aria-label="Bookmark Title" autoFocus disabled={pending} maxLength={200} onChange={event => { setTitle(event.target.value); setError(null) }} value={title} />
@@ -5042,8 +5509,9 @@ const SEARCH_OPTIONS = [
 
 function NoteValueDialog(props: {
   initialValue: string
-  kind: 'move' | 'rename' | 'property'
+  kind: 'move' | 'rename' | 'property' | 'bookmark-tabs' | 'bookmark-search' | 'folder' | 'canvas' | 'note-right' | 'note-current'
   onCancel(): void
+  onCloseAutoFocus?(event: Event): void
   onSubmit(value: string): Promise<boolean> | boolean
   validate?(value: string): string | null
 }): ReactNode {
@@ -5054,11 +5522,18 @@ function NoteValueDialog(props: {
     setValue(props.initialValue)
     setError(null)
   }, [props.initialValue])
-  const rename = props.kind === 'rename'
-  const property = props.kind === 'property'
-  const label = property ? 'Add Property' : rename ? 'Rename Note' : 'Move Note'
-  const fieldLabel = property ? 'Property Name' : rename ? 'Note Title' : 'Note Folder'
-  const failure = property ? 'That property could not be added.' : `The note could not be ${rename ? 'renamed' : 'moved'}.`
+  const creationFailure = 'The entry could not be created. Check the path and Files before retrying.'
+  const [label, fieldLabel, failure] = ({
+    move: ['Move Note', 'Note Folder', 'The note could not be moved.'],
+    rename: ['Rename Note', 'Note Title', 'The note could not be renamed.'],
+    property: ['Add Property', 'Property Name', 'That property could not be added.'],
+    'bookmark-tabs': ['Bookmark All Tabs', 'Bookmark Group Name', 'The bookmarks could not be saved.'],
+    'bookmark-search': ['Bookmark Current Search', 'Bookmark Name', 'The bookmarks could not be saved.'],
+    folder: ['New Folder', 'Folder Path', creationFailure],
+    canvas: ['New Canvas', 'Canvas Path', creationFailure],
+    'note-right': ['New Note to the Right', 'Note Path', creationFailure],
+    'note-current': ['New Note in Current Tab', 'Note Path', creationFailure],
+  } as const)[props.kind]
   const submit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault()
     if (pending) return
@@ -5083,6 +5558,7 @@ function NoteValueDialog(props: {
         unstyled
         className="tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid w-[calc(100%-48px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 gap-3.5 overflow-hidden rounded-lg border border-[var(--tt-border)] bg-[var(--tt-panel)] p-5 text-[var(--tt-text)] shadow-xl [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-text:var(--dsw-alias-label-primary,#27272a)]"
         overlayClassName="z-[2147483646] !bg-[color-mix(in_srgb,var(--dsw-alias-label-primary,#27272a)_28%,transparent)]"
+        onCloseAutoFocus={props.onCloseAutoFocus}
         showCloseButton={false}
       >
         <form className="grid gap-3" onSubmit={submit}>
@@ -5114,11 +5590,8 @@ function NoteValueDialog(props: {
 
 function NoteSearchPreview(props: {
   error: string | null | undefined
-  hidden: boolean
   loading: boolean
   match: VaultSearchMatch | undefined
-  onHide(): void
-  onShow(): void
   path: string | null
   preview: WorkbenchSearchPreview | null | undefined
 }): ReactNode {
@@ -5134,18 +5607,12 @@ function NoteSearchPreview(props: {
   }, [props.preview])
   return (
     <aside aria-label="Note Preview" className="min-h-0 p-3" role="region">
-      {props.hidden ? (
-        <div className="flex h-full min-h-40 flex-col items-center justify-center gap-2 rounded-lg border border-[var(--tt-border)] px-6 text-center text-sm text-[var(--tt-muted)]">
-          <span>Preview is hidden.</span>
-          <Button unstyled className="rounded-md border border-[var(--tt-border)] bg-transparent px-2.5 py-1.5 text-xs hover:bg-[var(--tt-selected)] hover:text-[var(--tt-text)]" onClick={props.onShow} type="button">Show Preview</Button>
-        </div>
-      ) : props.path === null ? (
+      {props.path === null ? (
         <div className="flex h-full items-center justify-center rounded-lg border border-[var(--tt-border)] px-6 text-center text-sm text-[var(--tt-muted)]">Select a result to preview it.</div>
       ) : (
         <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-lg border border-[var(--tt-border)] bg-[var(--tt-panel)]">
-          <div className="flex items-center justify-between gap-2 border-b border-[var(--tt-border)] px-4 py-2">
+          <div className="flex items-center justify-between gap-2 px-4 py-2">
             <span className="truncate text-xs text-[var(--tt-muted)]">{props.path}</span>
-            <Button unstyled aria-label="Hide Preview" className="shrink-0 rounded-md border-0 bg-transparent p-1 text-[var(--tt-muted)] hover:bg-[var(--tt-selected)] hover:text-[var(--tt-text)]" onClick={props.onHide} type="button"><X aria-hidden="true" className="size-4" /></Button>
           </div>
           <div className="min-h-0 overflow-auto p-5">
             <strong className="block truncate text-xl font-semibold tracking-[-0.01em]">{noteTitle(props.path)}</strong>
@@ -5154,7 +5621,7 @@ function NoteSearchPreview(props: {
                 : props.preview === null || props.preview === undefined ? <p className="mt-3 mb-0 text-sm text-[var(--tt-muted)]">Preview unavailable.</p>
                   : <>
                     {props.match !== undefined && props.preview.line !== null && <p className="mt-2 mb-3 text-xs text-[var(--tt-muted)]">Match at line {String(props.preview.line)}{props.preview.lineEnd !== props.preview.line ? `–${String(props.preview.lineEnd)}` : ''}</p>}
-                    {matchedHtml !== '' && <div aria-label="Matched Lines" className="mb-4 rounded-md border border-[var(--tt-border)] bg-[var(--tt-selected)] p-2 text-sm" dangerouslySetInnerHTML={{ __html: matchedHtml }} />}
+                    {matchedHtml !== '' && <div aria-label="Matched Lines" className="mb-4 rounded-md bg-[var(--tt-selected)] p-2 text-sm" dangerouslySetInnerHTML={{ __html: matchedHtml }} />}
                     <div className="tocktutor-search-preview prose text-sm" dangerouslySetInnerHTML={{ __html: html }} />
                   </>}
           </div>
@@ -5299,7 +5766,7 @@ function NoteSearchAnswer(props: {
     const index = Number(id.slice(3)) - 1
     return /^qa-[1-9][0-9]*$/u.test(id) ? props.matches[index] : undefined
   }
-  return <section aria-label="Quick Answer" className="border-b border-[var(--tt-border)] px-3 py-2 text-sm" aria-live="polite">
+  return <section aria-label="Quick Answer" className="px-3 py-2 text-sm" aria-live="polite">
     <div className="flex items-center gap-2">
       <strong className="text-xs font-semibold">Quick Answer</strong>
       {answer.status === 'idle' && <Button unstyled className="rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs hover:bg-[var(--tt-selected)] disabled:opacity-40" disabled={props.matches.length === 0} onClick={props.onStart} type="button">Ask</Button>}
@@ -5325,7 +5792,6 @@ function WorkbenchNoteSearchPalette(props: {
   onClose(navigation?: boolean): void
   onCloseAutoFocus(event: Event): void
   onCommands(): void
-  onHidePreview?: () => void
   onOpenAutoFocus(): void
   onLoadMoreSearch: (() => void) | undefined
   onRunSearch: (() => void) | undefined
@@ -5358,10 +5824,6 @@ function WorkbenchNoteSearchPalette(props: {
     : 0
   const previewMatch = matches[previewMatchIndex]
   const previewResultPath = previewMatch?.path ?? null
-  const [previewHidden, setPreviewHidden] = useState(false)
-  useEffect(() => {
-    setPreviewHidden(false)
-  }, [previewResultPath, snapshot.searchQuery])
   const insertSearchOption = (value: string): void => {
     const input = searchInputContainer.current?.querySelector('input')
     const start = input?.selectionStart ?? snapshot.searchQuery.length
@@ -5379,10 +5841,10 @@ function WorkbenchNoteSearchPalette(props: {
     <Dialog open onOpenChange={open => { if (!open) props.onClose() }}>
       <DialogContent
         unstyled
-        className="tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid h-[640px] max-h-[calc(100vh-48px)] w-[calc(100%-32px)] max-w-[960px] -translate-1/2 grid-rows-[56px_42px_auto_minmax(0,1fr)_40px] overflow-hidden rounded-[14px] border border-[var(--tt-border)] bg-[var(--tt-panel)] text-[var(--tt-text)] shadow-xl outline-none [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--tockteam-shell-chrome,var(--dsw-alias-bg-base,#fff))] [--tt-selected:color-mix(in_srgb,var(--tt-text)_6%,var(--tt-panel))] [--tt-text:var(--dsw-alias-label-primary,#27272a)]"
+        className="tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid h-[640px] max-h-[calc(100vh-48px)] w-[calc(100%-32px)] max-w-[960px] -translate-1/2 grid-rows-[56px_42px_auto_minmax(0,1fr)_40px] overflow-hidden rounded-[14px] border border-[var(--tt-border)] bg-[var(--tt-panel)] text-[var(--tt-text)] shadow-2xl outline-none [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--tockteam-shell-chrome,var(--dsw-alias-bg-base,#fff))] [--tt-selected:color-mix(in_srgb,var(--tt-text)_6%,var(--tt-panel))] [--tt-text:var(--dsw-alias-label-primary,#27272a)]"
         onCloseAutoFocus={props.onCloseAutoFocus}
         onOpenAutoFocus={props.onOpenAutoFocus}
-        overlayClassName="z-[2147483646] !bg-[color-mix(in_srgb,var(--tt-text)_28%,transparent)]"
+        overlayClassName="z-[2147483646]"
         showCloseButton={false}
       >
         <DialogTitle className="sr-only">Search Notes</DialogTitle>
@@ -5395,7 +5857,7 @@ function WorkbenchNoteSearchPalette(props: {
             aria-expanded="true"
             aria-label="Search Notes Query"
             role="combobox"
-            className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] font-medium text-[var(--tt-text)] outline-none placeholder:text-[var(--tt-muted)]"
+            className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] font-medium text-[var(--tt-text)] outline-none placeholder:text-[var(--tt-muted)] [&::-webkit-search-cancel-button]:appearance-none"
             maxLength={1_000}
             onChange={event => { props.onSearchChange?.(event.target.value) }}
             onKeyDown={event => {
@@ -5478,7 +5940,7 @@ function WorkbenchNoteSearchPalette(props: {
               </PopoverContent>
             </Popover>
         </div>
-        <header className="flex items-center justify-between gap-3 border-b border-[var(--tt-border)] px-3 text-xs font-medium text-[var(--tt-muted)]">
+        <header className="flex items-center justify-between gap-3 px-3 text-xs font-medium text-[var(--tt-muted)]">
           <div className="flex items-center gap-0.5">
             <ToggleGroup unstyled type="single" aria-label="Search Mode" className="flex items-center gap-0.5" value={snapshot.searchMode ?? 'query'} onValueChange={value => { if (value === 'query' || value === 'related') props.onSearchMode?.(value) }}>
               <ToggleGroupItem unstyled className="rounded-md border-0 bg-transparent px-2.5 py-1.5 hover:bg-[var(--tt-selected)] data-[state=on]:bg-[var(--tt-selected)] data-[state=on]:text-[var(--tt-text)]" value="query">Keyword</ToggleGroupItem>
@@ -5490,7 +5952,7 @@ function WorkbenchNoteSearchPalette(props: {
         </header>
         <NoteSearchAnswer answer={snapshot.searchAnswer} matches={matches} onCancel={() => { props.onCancelQuickAnswer?.() }} onRetry={() => { props.onRetryQuickAnswer?.() }} onSelect={match => { void selectSearchMatch(match) }} onStart={() => { props.onQuickAnswer?.() }} />
         <section className="grid min-h-0 grid-cols-[minmax(0,3fr)_minmax(260px,2fr)] max-sm:grid-cols-1" aria-label="Search Results">
-          <div className="grid min-h-0 grid-rows-[36px_minmax(0,1fr)] border-r border-[var(--tt-border)] px-3 pb-3 max-sm:border-r-0">
+          <div className="grid min-h-0 grid-rows-[36px_minmax(0,1fr)] px-3 pb-3">
             <div className="flex items-end px-2 pb-1 text-[11px] font-medium text-[var(--tt-muted)]">Results</div>
             <NoteSearchResultList
               canLoadMore={snapshot.searchCursor !== null}
@@ -5506,11 +5968,8 @@ function WorkbenchNoteSearchPalette(props: {
           </div>
           <NoteSearchPreview
             error={snapshot.searchPreviewError}
-            hidden={previewHidden}
             loading={snapshot.searchPreviewLoading === true}
             match={previewMatch}
-            onHide={() => { setPreviewHidden(true); props.onHidePreview?.() }}
-            onShow={() => { setPreviewHidden(false); props.onSearchActiveSet?.(previewMatchIndex) }}
             path={previewResultPath}
             preview={snapshot.searchPreview}
           />
@@ -5529,7 +5988,10 @@ function WorkbenchNoteSearchPalette(props: {
   )
 }
 
+type WorkbenchPaletteCommand = TockTutorPaletteCommand
+
 function WorkbenchCommandPalette(props: {
+  commands: readonly WorkbenchPaletteCommand[]
   canGoBack: boolean
   onCloseAutoFocus(event: Event): void
   onOpenAutoFocus(): void
@@ -5537,7 +5999,7 @@ function WorkbenchCommandPalette(props: {
   canReopen: boolean
   editorEnabled: boolean
   onBack: (() => void) | undefined
-  onClose(): void
+  onClose(handoff?: boolean): void
   onEditorCommand: ((command: EditorCommandId) => void) | undefined
   onForward: (() => void) | undefined
   onNewNote: (() => void) | undefined
@@ -5547,12 +6009,12 @@ function WorkbenchCommandPalette(props: {
   onOpenView(view: WorkbenchNavigationView): void
   canMergeRecovery: boolean
 }): ReactNode {
-  const [query, setQuery] = useState('')
   const editor = (command: EditorCommandId): (() => void) | undefined => props.onEditorCommand === undefined
     ? undefined
     : () => { props.onEditorCommand?.(command) }
-  const commands: Array<{ close?: boolean; disabled?: boolean; label: string; run: (() => void) | undefined }> = [
-    { label: 'New Note', run: props.onNewNote },
+  const commands: WorkbenchPaletteCommand[] = [
+    ...props.commands,
+    { handoff: true, label: 'New Note', run: props.onNewNote },
     { close: false, label: 'Search Notes', run: props.onSearch },
     { label: 'Toggle Focus Mode', run: props.onToggleFocus },
     { disabled: !props.canGoBack, label: 'Go Back', run: props.onBack },
@@ -5572,6 +6034,24 @@ function WorkbenchCommandPalette(props: {
     { label: 'File Recovery', run: () => props.onOpenView('recovery') },
     { disabled: !props.canMergeRecovery, label: 'Merge Recovery', run: () => props.onOpenView('merge-recovery') },
   ]
+  return <WorkbenchCommandPicker commands={commands} onClose={props.onClose} onCloseAutoFocus={props.onCloseAutoFocus} onOpenAutoFocus={props.onOpenAutoFocus} />
+}
+
+function WorkbenchCommandPicker(props: {
+  commands: readonly WorkbenchPaletteCommand[]
+  error?: string | null
+  emptyMessage?: string
+  resultsLabel?: string
+  searchLabel?: string
+  onClose(handoff?: boolean): void
+  onCloseAutoFocus?(event: Event): void
+  onOpenAutoFocus?(): void
+  title?: string
+}): ReactNode {
+  const [query, setQuery] = useState('')
+  const templates = props.title !== undefined
+  const searchLabel = props.searchLabel ?? (templates ? 'Search Templates' : 'Search Commands')
+  const commands = props.commands
   return (
     <Dialog open onOpenChange={open => { if (!open) props.onClose() }}>
       <DialogContent
@@ -5582,13 +6062,13 @@ function WorkbenchCommandPalette(props: {
         overlayClassName="z-[2147483646] !bg-transparent"
         showCloseButton={false}
       >
-        <DialogTitle className="sr-only">Command Palette</DialogTitle>
-        <Command unstyled className="contents" label="Search Commands">
+        <DialogTitle className="sr-only">{props.title ?? 'Command Palette'}</DialogTitle>
+        <Command unstyled className="contents" label={searchLabel}>
           <Label unstyled className="flex min-w-0 items-center gap-3 border-b border-[var(--tt-border)] px-4 text-[var(--tt-muted)] [&>svg]:size-[18px]">
             <Search aria-hidden="true" />
             <CommandInput
               unstyled
-              aria-label="Search Commands"
+              aria-label={searchLabel}
               className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] font-medium text-[var(--tt-text)] outline-none placeholder:text-[var(--tt-muted)]"
               maxLength={200}
               onValueChange={setQuery}
@@ -5598,19 +6078,20 @@ function WorkbenchCommandPalette(props: {
           </Label>
           <div className="min-h-0 px-3 pb-3">
             <section className="grid h-full min-h-0 grid-rows-[42px_minmax(0,1fr)]" aria-label="Command Results">
-              <header className="flex items-end px-2 pb-1.5 text-[11px] font-medium text-[var(--tt-muted)]">Commands</header>
+              <header className="flex items-end px-2 pb-1.5 text-[11px] font-medium text-[var(--tt-muted)]">{props.resultsLabel ?? (templates ? 'Templates' : 'Commands')}</header>
               <CommandList unstyled className="overflow-auto" label="Command Search Results">
-                <CommandEmpty unstyled className="px-2.5 py-2 text-sm text-[var(--tt-muted)]">No matching commands.</CommandEmpty>
+                <CommandEmpty unstyled className="px-2.5 py-2 text-sm text-[var(--tt-muted)]">{props.emptyMessage ?? (templates ? 'No matching templates. Add a Markdown template to the configured templates folder.' : 'No matching commands.')}</CommandEmpty>
                 <CommandGroup unstyled className="grid auto-rows-max gap-0">
-                  {commands.map(command => (
+                  {commands.toSorted((left, right) => left.label.localeCompare(right.label)).map(command => (
                     <CommandItem
                       unstyled
                       className="box-border h-7 cursor-default rounded-md border-0 bg-transparent px-2.5 py-1 text-left text-sm text-[var(--tt-text)] outline-none hover:bg-[var(--tt-selected)] data-[selected=true]:bg-[var(--tt-selected)] data-[disabled=true]:opacity-40"
                       disabled={command.disabled === true || command.run === undefined}
                       key={command.label}
                       onSelect={() => {
-                        command.run?.()
-                        if (command.close !== false) props.onClose()
+                        if (command.disabled === true || command.run === undefined) return
+                        if (command.close !== false) props.onClose(command.handoff === true)
+                        command.run()
                       }}
                       value={command.label}
                     >{command.label}</CommandItem>
@@ -5620,6 +6101,7 @@ function WorkbenchCommandPalette(props: {
             </section>
           </div>
           <footer className="flex items-center justify-center gap-3 px-3 text-xs text-[var(--tt-muted)]">
+            {props.error && <span className="text-destructive" role="alert">{props.error}</span>}
             <span className="flex items-center gap-1"><kbd aria-label="Up and Down Arrows" className="font-[inherit] font-semibold">↑↓</kbd> to navigate</span>
             <span className="flex items-center gap-1"><kbd aria-label="Enter" className="font-[inherit] font-semibold">↵</kbd> to use</span>
             <span className="flex items-center gap-1"><kbd aria-label="Escape" className="font-[inherit] font-semibold">esc</kbd> to dismiss</span>
@@ -5683,6 +6165,7 @@ function TreeEntries(props: {
   menuPath?: string | undefined
   onContextMenu?: ((path: string, anchor: NoteMenuAnchor) => void) | undefined
   onFolderContextMenu?: ((folder: string, anchor: NoteMenuAnchor) => void) | undefined
+  onPreviewAttachment?: ((path: string, trigger: HTMLButtonElement) => void) | undefined
   onSelect(path: string): void
   path: string | null
   prefix?: string
@@ -5692,9 +6175,9 @@ function TreeEntries(props: {
   const children = props.entries
     .filter(entry => entry.path.startsWith(prefix)
       && !entry.path.slice(prefix.length).includes('/')
-      && (entry.kind === 'directory' || entry.kind === 'document'))
+      && (entry.kind === 'directory' || entry.kind === 'document' || entry.kind === 'attachment'))
     .toSorted((left, right) => {
-      if (left.kind !== right.kind) return left.kind === 'directory' ? -1 : 1
+      if ((left.kind === 'directory') !== (right.kind === 'directory')) return left.kind === 'directory' ? -1 : 1
       return left.path.localeCompare(right.path, undefined, { sensitivity: 'base' })
     })
   return children.map(entry => entry.kind === 'directory' ? (
@@ -5707,7 +6190,7 @@ function TreeEntries(props: {
           <span className="truncate">{fileName(entry.path)}</span>
         </summary>
         <ul className="my-0 mr-0 ml-[11px] list-none border-l border-[var(--tt-icon)] py-0 pr-0 pl-1">
-          <TreeEntries entries={props.entries} menuPath={props.menuPath} onContextMenu={props.onContextMenu} onFolderContextMenu={props.onFolderContextMenu} onSelect={props.onSelect} path={props.path} prefix={`${entry.path}/`} revealPath={props.revealPath} />
+          <TreeEntries entries={props.entries} menuPath={props.menuPath} onContextMenu={props.onContextMenu} onFolderContextMenu={props.onFolderContextMenu} onPreviewAttachment={props.onPreviewAttachment} onSelect={props.onSelect} path={props.path} prefix={`${entry.path}/`} revealPath={props.revealPath} />
         </ul>
       </details>
     </li>
@@ -5717,15 +6200,21 @@ function TreeEntries(props: {
         aria-current={entry.path === props.path ? 'page' : undefined}
         aria-label={entry.path}
         data-tree-path={entry.path}
+        data-tree-kind={entry.kind}
+        disabled={entry.kind === 'attachment' && !props.onPreviewAttachment}
         className="tocktutor-tree-row grid min-h-7 w-full grid-cols-[12px_minmax(0,1fr)_auto] items-center gap-[7px] rounded border-0 bg-transparent px-[5px] py-1 text-left text-[13px] font-medium text-inherit group-hover/note:bg-[var(--tt-row-fill)] group-focus-within/note:bg-[var(--tt-row-fill)] group-data-[menu-open=true]/note:bg-[var(--tt-row-fill)] aria-[current=page]:bg-[var(--tt-row-fill)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--tt-accent)]"
-        onClick={event => { if (!event.ctrlKey) props.onSelect(entry.path) }}
+        onClick={event => {
+          if (event.ctrlKey) return
+          if (entry.kind === 'attachment') props.onPreviewAttachment?.(entry.path, event.currentTarget)
+          else props.onSelect(entry.path)
+        }}
         onContextMenu={event => {
-          if (!props.onContextMenu) return
+          if (entry.kind === 'attachment' || !props.onContextMenu) return
           event.preventDefault(); event.stopPropagation()
           props.onContextMenu(entry.path, { x: event.clientX, y: event.clientY, row: event.currentTarget })
         }}
         onKeyDown={event => {
-          if (!props.onContextMenu || !(event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10'))) return
+          if (entry.kind === 'attachment' || !props.onContextMenu || !(event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10'))) return
           event.preventDefault(); event.stopPropagation()
           const box = event.currentTarget.getBoundingClientRect()
           props.onContextMenu(entry.path, { x: box.left, y: box.bottom, row: event.currentTarget })
@@ -5733,11 +6222,11 @@ function TreeEntries(props: {
         title={entry.path}
         type="button"
       >
-        <span className="tocktutor-tree-indent w-3" />
-        <span className="truncate">{noteTitle(entry.path)}</span>
-        {/\.(?:base|canvas)$/iu.test(entry.path) && <span aria-hidden="true" className="text-[10px] font-medium tracking-wide text-[var(--tt-muted)]">{entry.path.split('.').at(-1)?.toUpperCase()}</span>}
+        {entry.kind === 'attachment' ? <Paperclip aria-hidden="true" className="!size-3 text-muted-foreground" /> : <span className="tocktutor-tree-indent w-3" />}
+        <span className="truncate">{entry.kind === 'attachment' ? fileName(entry.path) : noteTitle(entry.path)}</span>
+        {(entry.kind === 'attachment' || /\.(?:base|canvas)$/iu.test(entry.path)) && <span aria-hidden="true" className="text-[10px] font-medium tracking-wide text-[var(--tt-muted)]">{entry.path.split('.').at(-1)?.toUpperCase()}</span>}
       </Button>
-      {props.onContextMenu && <Button unstyled type="button"
+      {entry.kind === 'document' && props.onContextMenu && <Button unstyled type="button"
         aria-label={`Note Actions for ${entry.path}`} aria-haspopup="menu" aria-expanded={props.menuPath === entry.path}
         title="Note Actions"
         className="tocktutor-tree-menu pointer-events-none absolute top-1/2 right-0.5 flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border-[3px] border-solid border-transparent bg-[var(--tt-row-fill)] bg-clip-padding p-0 hover:bg-[color-mix(in_srgb,var(--tt-text)_8%,var(--tt-row-fill))] focus-visible:bg-[color-mix(in_srgb,var(--tt-text)_8%,var(--tt-row-fill))] text-inherit opacity-0 group-hover/note:pointer-events-auto group-hover/note:opacity-100 group-focus-within/note:pointer-events-auto group-focus-within/note:opacity-100 group-data-[menu-open=true]/note:pointer-events-auto group-data-[menu-open=true]/note:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--tt-accent)] [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"
@@ -5859,7 +6348,7 @@ function boundPaneProps(props: TockTutorRouteViewProps, id: string): TockTutorRo
       if (focused && controller.paneLifetimeFor(id) === lifetime) void controller[direction]()
     })
   }
-  return { ...bound, onBack: () => navigateHistory('goBack'), onForward: () => navigateHistory('goForward'), onEdit: controller.bindPaneEdit(id), onSplitPane: (owner, axis) => { if (owns()) void controller.splitPane(owner, axis) } }
+  return { ...bound, onNewTab: () => { if (owns()) controller.newTab(id) }, onBack: () => navigateHistory('goBack'), onForward: () => navigateHistory('goForward'), onEdit: controller.bindPaneEdit(id), onSplitPane: (owner, axis) => { if (owns()) void controller.splitPane(owner, axis) } }
 }
 
 /** Semantic, authority-free view for the route state machine. */
@@ -5867,9 +6356,29 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
   const { snapshot } = props
   const active = props.active !== false
   const liveCommandRef = useRef<((command: EditorCommandId) => boolean) | null>(null)
+  const livePaletteRef = useRef<MarkdownPaletteActions | null>(null)
   const liveInsertTextRef = useRef<((text: string) => boolean) | null>(null)
+  const sourceEditorViewRef = useRef<unknown | null>(null)
+  const sourceCursorCommandRef = useRef<((direction: SourceEditorCursorDirection) => boolean) | null>(null)
+  const sourceReplacementRef = useRef<MarkdownPaletteActions['captureReplacement'] | null>(null)
+  const attachmentPreviewOpener = useRef<HTMLElement | null>(null)
+  const [attachmentPreviewFromFiles, setAttachmentPreviewFromFiles] = useState(false)
+  useEffect(() => {
+    if (snapshot.attachmentPreviewPath == null && snapshot.attachmentPreview == null) {
+      attachmentPreviewOpener.current = null
+      setAttachmentPreviewFromFiles(false)
+    }
+  }, [snapshot.attachmentPreviewPath, snapshot.attachmentPreview])
+  const previewFromFiles = (path: string, trigger: HTMLButtonElement): void => {
+    attachmentPreviewOpener.current = trigger
+    setAttachmentPreviewFromFiles(true)
+    if (props.onPreviewAttachment) props.onPreviewAttachment(path)
+    else void props.paneController?.previewAttachment(path)
+  }
+  const focusedEditorActions = useRef<PaneEditorActions | null>(null)
   const runEditorCommand = (command: EditorCommandId): void => {
-    if (snapshot.mode === 'live-preview') liveCommandRef.current?.(command)
+    if (props.paneController && !props.paneOnly) focusedEditorActions.current?.command(command)
+    else if (snapshot.mode === 'live-preview') liveCommandRef.current?.(command)
     else props.onEditorCommand?.(command)
   }
   const ownerLifetime = props.paneController?.paneLifetimeFor(snapshot.focusedPaneId)
@@ -5889,7 +6398,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
     const entry = snapshot.entries.find(entry => entry.path === snapshot.path && entry.kind === 'document')
     return { relativePath: snapshot.path, ...(entry?.kind === 'document' ? { createdAt: entry.createdAt, modifiedAt: entry.modifiedAt, sizeBytes: entry.size } : {}) }
   }, [snapshot.documentKind, snapshot.path, snapshot.entries])
-  const visibleTreeEntries = snapshot.entries.filter(entry => entry.kind === 'directory'
+  const visibleTreeEntries = snapshot.entries.filter(entry => entry.kind === 'directory' || entry.kind === 'attachment'
     || (entry.kind === 'document' && supportedDocument(entry.path)))
   const propertyPanes = snapshot.panes.filter(pane => pane.linkedView?.kind === 'properties')
   const propertyPaneId = snapshot.propertiesPaneId ?? propertyPanes.at(-1)?.id
@@ -5910,13 +6419,47 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
     setPanel('file-properties')
     if (!propertyPaneId && props.paneController) void props.paneController.openLinkedView(snapshot.focusedPaneId, 'properties')
   }
+  const [supportPage, setSupportPage] = useState<TockTutorSupportPage | null>(null)
   const [noteAction, setNoteAction] = useState<'move' | 'rename' | 'property' | null>(null)
+  const [creationKind, setCreationKind] = useState<'folder' | 'canvas' | 'note-right' | 'note-current' | null>(null)
+  const [templateOpen, setTemplateOpen] = useState<string | null>(null)
+  const templateIdentity = JSON.stringify([snapshot.vault, snapshot.focusedPaneId, snapshot.path, ownerLifetime, snapshot.mode])
+  const [listPropertyOpen, setListPropertyOpen] = useState<{ name: 'tags' | 'aliases'; owner: string } | null>(null)
+  const listProperties = useMemo(() => parseFrontmatterProperties(snapshot.source), [snapshot.source])
+  const listPropertyFor = (name: 'tags' | 'aliases') => listProperties.find(property => property.key.toLocaleLowerCase() === name)
+  const canEditList = (name: 'tags' | 'aliases'): boolean => {
+    const property = listPropertyFor(name)
+    return property === undefined || property.type !== 'mixed' && (Array.isArray(property.value) || typeof property.value === 'string' || property.value === null)
+  }
+  const listProperty = listPropertyOpen && listPropertyFor(listPropertyOpen.name)
+  const listValues = Array.isArray(listProperty?.value) ? listProperty.value : typeof listProperty?.value === 'string' && listProperty.value !== '' ? [listProperty.value] : []
+  const [embedPicker, setEmbedPicker] = useState<{ owner: string; source: string; insert(markdown: string): boolean } | null>(null)
+  const [embedError, setEmbedError] = useState<string | null>(null)
+  const [headingBookmark, setHeadingBookmark] = useState<{ owner: string; source: string; heading: MarkdownPaletteHeading } | null>(null)
+  const [clearProperties, setClearProperties] = useState<{ owner: string; source: string; next: string | null; replace(source: string): boolean; error: string | null } | null>(null)
+  const [blockBookmark, setBlockBookmark] = useState<{ owner: string; source: string; block: MarkdownPaletteBlock; replace(source: string): boolean } | null>(null)
+  const [attachmentDownload, setAttachmentDownload] = useState<ReturnType<WorkbenchRouteController['captureAttachmentDownload']>>(null)
+  const [attachmentDownloadError, setAttachmentDownloadError] = useState<string | null>(null)
+  useEffect(() => { setClearProperties(null); setBlockBookmark(null) }, [templateIdentity, snapshot.source])
+  useEffect(() => { setListPropertyOpen(null); setEmbedPicker(null); setEmbedError(null); setHeadingBookmark(null) }, [templateIdentity])
+  const [templatePending, setTemplatePending] = useState(false)
+  const [templateError, setTemplateError] = useState<string | null>(null)
+  const [vaultDialogRequest, setVaultDialogRequest] = useState(0)
+  const [bookmarkBatch, setBookmarkBatch] = useState<{ kind: 'bookmark-tabs' | 'bookmark-search'; vault: VaultReference; query: string; tabs: string } | null>(null)
+  const bookmarkTabSignature = JSON.stringify([...new Set(snapshot.panes.filter(pane => !pane.linkedView).flatMap(pane => pane.tabs.flatMap(tab => tab.path === null ? [] : [tab.path])))])
   const [bookmarkDialog, setBookmarkDialog] = useState<{ mode: 'create' } | { id: string; mode: 'edit' } | null>(null)
   const [sidebarMenu, setSidebarMenu] = useState<{ target: NoteTarget; anchor: NoteMenuAnchor } | null>(null)
   const [folderMenu, setFolderMenu] = useState<{ folder: string; anchor: NoteMenuAnchor } | null>(null)
   const [sidebarDialog, setSidebarDialog] = useState<{ target: NoteTarget; action: 'rename' | 'move' | 'bookmark' | 'merge' } | null>(null)
   const [mergeOpen, setMergeOpen] = useState(false)
   const [mergeRecoveryOpen, setMergeRecoveryOpen] = useState(false)
+  const recoveryOpener = useRef<HTMLElement | null>(null)
+  const workspaceTriggerRef = useRef<HTMLButtonElement>(null)
+  const recoveryActive = useRef(props.active !== false)
+  useLayoutEffect(() => {
+    recoveryActive.current = props.active !== false
+    return () => { recoveryActive.current = false; recoveryOpener.current = null }
+  }, [props.active])
   const [revealPath, setRevealPath] = useState<string | null>(null)
   const [paletteView, setPaletteView] = useState<'commands' | 'notes' | null>(null)
   const [leftSidebarView, setLeftSidebarView] = useState<'files' | 'search' | 'bookmarks'>('search')
@@ -5937,10 +6480,14 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
       return
     }
     if (view === 'file-properties') { openProperties(); return }
+    if (view === 'recovery') {
+      recoveryOpener.current = visiblePalette !== null ? paletteOpener.current : workspaceTriggerRef.current
+      props.onOpenRecovery?.()
+      return
+    }
     setPanel(view)
     if (view === 'properties' || view === 'tags') props.onLoadFacets?.()
     if (view === 'backlinks' || view === 'outgoing-links') props.onLoadRelationships?.()
-    if (view === 'recovery') props.onOpenRecovery?.()
   }
   useEffect(() => {
     const query = window.matchMedia?.('(max-width: 760px)')
@@ -5999,7 +6546,10 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
     else if (action === 'tab' || action === 'right') void controller.openSidebarNote(target, action)
     else if (action === 'duplicate') void controller.duplicateNote(target)
     else if (action === 'trash') void controller.trashNote(target)
-    else if (action === 'recovery') void controller.openNoteRecovery(target).then(opened => { if (opened) setPanel('recovery') })
+    else if (action === 'recovery') {
+      recoveryOpener.current = sidebarMenu?.anchor.row ?? null
+      void controller.openNoteRecovery(target)
+    }
     else if (action === 'copy-relative') void globalThis.navigator?.clipboard?.writeText(target.path).catch(() => {})
     else props.nativeNoteActions?.runTarget?.(action, target)
   }
@@ -6013,6 +6563,85 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
     setNoteSearchMode(mode)
     setNoteSearchTransition(undefined)
   }
+  const captureInsertion = (block = false): ((markdown: string) => boolean) | null => {
+    if (props.paneController && !props.paneOnly) return focusedEditorActions.current?.captureInsertion(block) ?? null
+    const ownsSource = (): boolean => {
+      const current = props.paneController?.getSnapshot()
+      return ownsPaletteContext() && (!current || current.mode === snapshot.mode && current.source === snapshot.source && (current.localEditRevision ?? 0) === (snapshot.localEditRevision ?? 0))
+    }
+    if (snapshot.mode === 'live-preview') {
+      const insert = livePaletteRef.current?.captureInsertion(block)
+      return insert ? markdown => ownsSource() && insert(markdown) : null
+    }
+    const view = sourceEditorViewRef.current as EditorView | null
+    if (snapshot.mode !== 'source' || !view || view.state.readOnly) return null
+    const { doc, selection } = view.state
+    return markdown => {
+      if (!ownsSource() || sourceEditorViewRef.current !== view || !view.state.doc.eq(doc) || !view.state.selection.eq(selection)) return false
+      const from = authoredSourceOffset(snapshot.source, selection.main.from), to = authoredSourceOffset(snapshot.source, selection.main.to)
+      const text = block ? `${view.state.doc.lineAt(selection.main.from).from < selection.main.from ? '\n' : ''}${markdown}\n` : markdown
+      if (!boundedSource(snapshot.source.slice(0, from) + text + snapshot.source.slice(to))) return false
+      view.dispatch({ changes: { from: selection.main.from, to: selection.main.to, insert: text }, selection: { anchor: selection.main.from + text.length }, scrollIntoView: true,
+        ...(block ? { annotations: isolateHistory.of('full') } : {}) })
+      view.focus()
+      return true
+    }
+  }
+  const captureReplacement = (): ((source: string) => boolean) | null => {
+    if (props.paneController && !props.paneOnly) return focusedEditorActions.current?.captureReplacement() ?? null
+    if (snapshot.mode === 'reading') return null
+    const replace = snapshot.mode === 'live-preview' ? livePaletteRef.current?.captureReplacement() : sourceReplacementRef.current?.()
+    if (!replace) return null
+    return source => {
+      const current = props.paneController?.getSnapshot()
+      return ownsPaletteContext() && (!current || current.mode === snapshot.mode && current.source === snapshot.source
+        && (current.localEditRevision ?? 0) === (snapshot.localEditRevision ?? 0)) && replace(source)
+    }
+  }
+  const headingAtCursor = (): MarkdownPaletteHeading | null => {
+    if (props.paneController && !props.paneOnly) return focusedEditorActions.current?.headingAtCursor() ?? null
+    if (!ownsPaletteContext()) return null
+    if (snapshot.mode === 'live-preview') return livePaletteRef.current?.headingAtCursor() ?? null
+    const view = sourceEditorViewRef.current as EditorView | null
+    return snapshot.mode === 'source' && view ? headingAtMarkdownCursor(snapshot.source, authoredSourceOffset(snapshot.source, view.state.selection.main.head)) : null
+  }
+  const blockAtCursor = (): MarkdownPaletteBlock | null => {
+    if (props.paneController && !props.paneOnly) return focusedEditorActions.current?.blockAtCursor() ?? null
+    if (!ownsPaletteContext()) return null
+    if (snapshot.mode === 'live-preview') return livePaletteRef.current?.blockAtCursor() ?? null
+    const view = sourceEditorViewRef.current as EditorView | null
+    return snapshot.mode === 'source' && view ? blockAtMarkdownCursor(snapshot.source, authoredSourceOffset(snapshot.source, view.state.selection.main.head)) : null
+  }
+  const canAddCursor = (): boolean => {
+    if (props.paneController && !props.paneOnly) return focusedEditorActions.current?.canAddCursor?.() === true
+    const view = sourceEditorViewRef.current as EditorView | null
+    const current = props.paneController?.getSnapshot()
+    return active && ownsPaletteContext() && snapshot.phase === 'ready' && snapshot.path !== null && snapshot.vault !== null
+      && snapshot.documentKind === 'markdown' && snapshot.mode === 'source' && snapshot.revision != null
+      && snapshot.documentUnavailable !== true && !focusedPane?.linkedView && !!view && !view.state.readOnly && sourceCursorCommandRef.current !== null
+      && (!current || current.mode === 'source' && current.source === snapshot.source && (current.localEditRevision ?? 0) === (snapshot.localEditRevision ?? 0))
+  }
+  const addCursor = (direction: SourceEditorCursorDirection): boolean => {
+    if (props.paneController && !props.paneOnly) return focusedEditorActions.current?.addCursor?.(direction) ?? false
+    if (!canAddCursor()) return false
+    const view = sourceEditorViewRef.current as EditorView, command = sourceCursorCommandRef.current!
+    const { doc, selection } = view.state
+    // Close the palette first; never apply a delayed command to a different note or selection.
+    requestAnimationFrame(() => {
+      if (canAddCursor() && sourceEditorViewRef.current === view && sourceCursorCommandRef.current === command
+        && view.state.doc.eq(doc) && view.state.selection.eq(selection)) command(direction)
+    })
+    return true
+  }
+  useLayoutEffect(() => {
+    const ref = props.editorActionsRef
+    if (!ref) return
+    const actions: PaneEditorActions = { canAddCursor, addCursor, captureInsertion, captureReplacement, headingAtCursor, blockAtCursor, find: () => openNoteSearch('find'), command: runEditorCommand, insertText: text => snapshot.mode === 'source'
+      ? sourceEditorViewRef.current !== null && (props.paneController?.insertText(text) ?? false)
+      : liveInsertTextRef.current?.(text) ?? false }
+    ref.current = actions
+    return () => { if (ref.current === actions) ref.current = null }
+  })
   const closeNoteSearch = (): void => {
     pendingNoteSearchRequestRef.current = null
     noteSearchRequestIdRef.current += 1
@@ -6076,6 +6705,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
   useEffect(() => { activePalette.current = visiblePalette }, [visiblePalette])
   const paletteOpener = useRef<HTMLElement | null>(null)
   const paletteNavigating = useRef(false)
+  const paletteHandingOff = useRef(false)
   const rememberPaletteOpener = (): void => {
     if (paletteOpener.current?.isConnected === true) return
     const activeElement = document.activeElement
@@ -6089,6 +6719,11 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
     }
     const opener = paletteOpener.current
     paletteOpener.current = null
+    if (paletteHandingOff.current) {
+      paletteHandingOff.current = false
+      event.preventDefault()
+      return
+    }
     if (paletteNavigating.current) {
       paletteNavigating.current = false
       event.preventDefault()
@@ -6106,6 +6741,16 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
     props.onOpenSearch?.()
   }
   useEffect(() => {
+    setSupportPage(null)
+    setNoteAction(null)
+    setCreationKind(null)
+    setListPropertyOpen(null)
+    setEmbedPicker(null)
+    setEmbedError(null)
+    setHeadingBookmark(null)
+    setTemplateOpen(null)
+    setTemplateError(null)
+    setBookmarkBatch(null)
     setBaseView(null)
     setBaseNoteOpen(false)
     setBaseSearches({})
@@ -6113,7 +6758,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
     setBookmarkDialog(null)
     setMergeOpen(false)
     setMergeRecoveryOpen(false)
-  }, [snapshot.path, snapshot.vault?.id, snapshot.vault?.generation])
+  }, [snapshot.path, snapshot.focusedPaneId, snapshot.vault?.id, snapshot.vault?.generation, ownerLifetime])
   useEffect(() => {
     if (snapshot.mode === 'source' || snapshot.mode === 'live-preview') lastEditingModeRef.current = snapshot.mode
   }, [snapshot.mode])
@@ -6161,6 +6806,124 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
     return () => { window.clearTimeout(timer) }
   }, [revealPath, snapshot.entries])
   const effectiveSidebarOpen = sidebarOpen && snapshot.focusMode !== true && !(compactWindow && rightSidebarOpen)
+  const toggleLeftSidebar = (): void => { setSidebarOpen(open => !open) }
+  const showFiles = (): void => { setSidebarOpen(true); setLeftSidebarView('files') }
+  const toggleRightSidebar = (): void => {
+    if (rightSidebarOpen) { lastSidebarView.current = sidebarView; setPanel(null) }
+    else openNavigation(lastSidebarView.current ?? (propertyPaneId ? 'file-properties' : 'assistant'))
+  }
+  const activeTab = focusedPane?.tabs.find(tab => focusedPane.activeTabId === undefined ? tab.path === snapshot.path : tab.id === focusedPane.activeTabId)
+  const ownsActiveTab = focusedPane !== undefined && !focusedPane.linkedView && activeTab !== undefined
+    && snapshot.phase === 'ready' && snapshot.vault !== null && focusedPane.activePath === snapshot.path
+  const activatePaletteTab = (tab: RouteTabSummary | undefined): (() => void) | undefined => !ownsActiveTab || tab === undefined ? undefined
+    : () => { props.onActivateTab(focusedPane!.id, ...tabArguments(tab)) }
+  const ownsPaletteContext = (): boolean => {
+    const controller = props.paneController
+    if (!controller) return true
+    const current = controller.getSnapshot()
+    return current.focusedPaneId === snapshot.focusedPaneId && current.path === snapshot.path
+      && controller.paneLifetimeFor(snapshot.focusedPaneId) === ownerLifetime
+      && (snapshot.vault === null ? current.vault === null : sameVault(current.vault, snapshot.vault))
+  }
+  const noteAvailable = snapshot.phase === 'ready' && snapshot.path !== null && snapshot.vault !== null
+    && snapshot.documentUnavailable !== true && !focusedPane?.linkedView
+  const markdownAvailable = noteAvailable && snapshot.documentKind === 'markdown'
+  const openLinkedNoteView = (kind: LinkedViewKind): void => {
+    if (!ownsPaletteContext() || !props.paneController) return
+    void props.paneController.openLinkedView(snapshot.focusedPaneId, kind)
+    if (kind === 'properties') setPanel('file-properties')
+  }
+  const headingUnderCursor = snapshot.commandPaletteOpen ? headingAtCursor() : null
+  const blockUnderCursor = snapshot.commandPaletteOpen ? blockAtCursor() : null
+  const paletteCommands: WorkbenchPaletteCommand[] = [
+    { handoff: true, label: 'Open Help', run: () => setSupportPage('help') },
+    { handoff: true, label: 'Show Release Notes', run: () => setSupportPage('release-notes') },
+    { disabled: snapshot.phase === 'loading' || props.nativeNoteActions?.vaultPicker?.disabled !== false, handoff: true, label: 'Open Folder as Vault', run: props.nativeNoteActions?.vaultPicker?.open },
+    ...([
+      ['copy-absolute', 'Copy Absolute Path'], ['open-default', 'Open in Default App'], ['reveal', 'Reveal in Finder'], ['open-window', 'Open Current Note in New Window'],
+    ] as const).map(([action, label]) => ({ disabled: !nativeNoteActionAvailable || !noteAvailable, label, run: props.nativeNoteActions ? () => props.nativeNoteActions!.run(action) : undefined })),
+    ...([['above', 'Add Cursor Above'], ['below', 'Add Cursor Below']] as const).map(([direction, label]) => ({ disabled: !canAddCursor(), handoff: true, label, run: () => { addCursor(direction) } })),
+    { disabled: !markdownAvailable || snapshot.mode === 'reading', handoff: true, label: 'Insert Template', run: props.onInsertTemplate ? () => { setTemplateError(null); setTemplateOpen(templateIdentity) } : undefined },
+    { disabled: snapshot.phase !== 'ready' || !snapshot.vault || bookmarkTabSignature === '[]', handoff: true, label: 'Bookmark All Tabs', run: props.onBookmarkAllTabs ? () => setBookmarkBatch({ kind: 'bookmark-tabs', vault: snapshot.vault!, query: snapshot.searchQuery, tabs: bookmarkTabSignature }) : undefined },
+    { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.searchQuery.trim(), handoff: true, label: 'Bookmark Current Search', run: props.onBookmarkSearch ? () => setBookmarkBatch({ kind: 'bookmark-search', vault: snapshot.vault!, query: snapshot.searchQuery, tabs: bookmarkTabSignature }) : undefined },
+    { disabled: snapshot.phase !== 'ready' || snapshot.vault === null, label: 'Toggle Backlinks in Document', run: props.onSettingsChange ? () => props.onSettingsChange!({ backlinksInDocument: snapshot.settings?.backlinksInDocument !== true }) : undefined },
+    { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.settings, label: 'Toggle Spellcheck', run: props.onSettingsChange ? () => props.onSettingsChange!({ spellCheck: snapshot.settings?.spellCheck === false }) : undefined },
+    { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.settings, label: 'Toggle Default Mode for New Tabs', run: props.onSettingsChange ? () => props.onSettingsChange!({ defaultViewMode: snapshot.settings?.defaultViewMode === 'reading' ? 'editing' : 'reading' }) : undefined },
+    { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.settings, label: 'Toggle Line Numbers', run: props.onSettingsChange ? () => props.onSettingsChange!({ lineNumbers: snapshot.settings?.lineNumbers !== true }) : undefined },
+    { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.settings, label: 'Toggle Readable Line Length', run: props.onSettingsChange ? () => props.onSettingsChange!({ readableLineLength: snapshot.settings?.readableLineLength === false }) : undefined },
+    { disabled: !props.paneController?.canFocusLastNote?.(), handoff: true, label: 'Focus on Last Note', run: props.paneController ? () => {
+      void props.paneController!.focusLastNote().then(focused => {
+        if (!focused) return
+        const target = props.paneController!.nativeNoteOwnerKey()
+        requestAnimationFrame(() => { if (props.paneController!.nativeNoteOwnerKey() === target && props.paneController!.getSnapshot().commandPaletteOpen !== true) props.onFocusEditor?.() })
+      }).catch(() => undefined)
+    } : undefined },
+    ...([['tags', 'Add Tag'], ['aliases', 'Add Alias']] as const).map(([name, label]) => ({ disabled: !markdownAvailable || snapshot.mode === 'reading' || !canEditList(name), handoff: true, label, run: props.onSetProperty ? () => setListPropertyOpen({ name, owner: templateIdentity }) : undefined })),
+    { disabled: !markdownAvailable || snapshot.mode === 'reading', handoff: true, label: 'Add Embed', run: () => {
+      const insert = captureInsertion()
+      if (insert) { setEmbedError(null); setEmbedPicker({ owner: templateIdentity, source: snapshot.source, insert }) }
+    } },
+    { disabled: !markdownAvailable || snapshot.mode === 'reading' || headingUnderCursor === null, handoff: true, label: 'Bookmark Heading Under Cursor', run: props.paneController ? () => {
+      const heading = headingAtCursor()
+      if (heading) setHeadingBookmark({ owner: templateIdentity, source: snapshot.source, heading })
+    } : undefined },
+    { disabled: !markdownAvailable || snapshot.mode === 'reading' || blockUnderCursor === null, handoff: true, label: 'Bookmark Block Under Cursor', run: props.paneController ? () => {
+      const block = blockAtCursor(), replace = captureReplacement()
+      if (block && replace) setBlockBookmark({ owner: templateIdentity, source: snapshot.source, block, replace })
+    } : undefined },
+    { disabled: !markdownAvailable || snapshot.mode === 'reading' || listProperties.length === 0, handoff: true, label: 'Clear Note Properties', run: () => {
+      const replace = captureReplacement()
+      if (!replace) return
+      try { setClearProperties({ owner: templateIdentity, source: snapshot.source, next: clearFrontmatterProperties(snapshot.source), replace, error: null }) }
+      catch (error) { setClearProperties({ owner: templateIdentity, source: snapshot.source, next: null, replace, error: error instanceof Error ? error.message : 'These properties must be edited in Source Mode.' }) }
+    } },
+    { disabled: !markdownAvailable || snapshot.mode === 'reading', handoff: true, label: 'Download Attachments for Current Note', run: props.paneController ? () => {
+      try { setAttachmentDownloadError(null); setAttachmentDownload(props.paneController!.captureAttachmentDownload()) }
+      catch { setAttachmentDownloadError('These attachment destinations cannot be reviewed safely. Check the note in Source Mode.') }
+    } : undefined },
+    { disabled: !markdownAvailable, handoff: true, label: 'Add Property', run: props.onSetProperty ? () => setNoteAction('property') : undefined },
+    { disabled: !markdownAvailable, handoff: true, label: 'Rename Note…', run: props.onRenameTitle ? () => setNoteAction('rename') : undefined },
+    { disabled: !markdownAvailable, handoff: true, label: 'Move Note…', run: props.onMoveNote ? () => setNoteAction('move') : undefined },
+    { disabled: !noteAvailable, label: 'Duplicate Current Note', run: props.paneController ? () => { void props.paneController!.duplicateNote({ path: snapshot.path!, vault: snapshot.vault! }) } : undefined },
+    { disabled: !noteAvailable, label: 'Move Note to Trash', run: props.onTrashCurrent },
+    { disabled: !markdownAvailable, handoff: true, label: 'Merge Entire Note With…', run: props.onPrepareNoteMerge ? () => setMergeOpen(true) : undefined },
+    { disabled: !markdownAvailable, handoff: true, label: 'Find in Current Note…', run: () => { if (props.paneController) focusedEditorActions.current?.find(); else openNoteSearch('find') } },
+    { disabled: !noteAvailable || (activeBookmarks.length === 0 ? !props.onAddBookmark : !props.onEditBookmark), handoff: true, label: bookmarkActionLabel, run: openBookmarkEditor },
+    { disabled: snapshot.phase !== 'ready' || snapshot.vault === null, handoff: true, label: 'New Folder', run: props.onCreateFolder ? () => setCreationKind('folder') : undefined },
+    { disabled: snapshot.phase !== 'ready' || snapshot.vault === null || focusedPane?.linkedView !== undefined || (focusedPane?.tabs.length ?? 0) >= MAX_NOTE_TABS, handoff: true, label: 'New Canvas', run: props.onCreateCanvas ? () => setCreationKind('canvas') : undefined },
+    { disabled: snapshot.phase !== 'ready' || snapshot.vault === null || focusedPane?.linkedView !== undefined || snapshot.panes.length >= MAX_PANE_GROUPS, handoff: true, label: 'New Note to the Right', run: props.onCreateNoteToRight ? () => setCreationKind('note-right') : undefined },
+    { disabled: snapshot.phase !== 'ready' || snapshot.vault === null || !focusedPane || focusedPane.linkedView !== undefined || !focusedPane.activeTabId && focusedPane.tabs.length >= MAX_NOTE_TABS, handoff: true, label: 'New Note in Current Tab', run: props.onCreateNoteInCurrentTab ? () => setCreationKind('note-current') : undefined },
+    { disabled: !markdownAvailable || snapshot.mode === 'reading', handoff: true, label: 'Insert New Base', run: props.paneController ? () => {
+      const insert = captureInsertion(true)
+      if (!insert) return
+      void props.paneController!.createBase('', path => {
+        const markdown = vaultEmbedMarkdown(path)
+        return markdown !== null && insert(markdown)
+      })
+    } : undefined },
+    { disabled: snapshot.phase !== 'ready' || snapshot.vault === null, label: 'New Base', run: props.onNewBase ? () => props.onNewBase!('') : undefined },
+    { disabled: snapshot.phase !== 'ready' || snapshot.vault === null, label: "Open Today's Daily Note", run: props.paneController ? () => { void props.paneController!.handleDispatch({ kind: 'quick-action', action: 'daily', operationId: crypto.randomUUID() }) } : undefined },
+    { disabled: snapshot.phase === 'loading', label: 'Open Sandbox Vault', run: props.paneController ? () => { void props.paneController!.openSandboxVault() } : undefined },
+    ...([
+      ['backlinks', 'Open Backlinks for Current Note'], ['outgoing-links', 'Open Outgoing Links for Current Note'],
+      ['outline', 'Open Outline for Current Note'], ['graph', 'Open Local Graph'],
+    ] as const).map(([kind, label]) => ({ disabled: !markdownAvailable || snapshot.panes.length >= MAX_PANE_GROUPS, label, run: props.paneController ? () => openLinkedNoteView(kind) : undefined })),
+    { disabled: snapshot.phase !== 'ready' || snapshot.vault === null || focusedPane?.linkedView !== undefined || (focusedPane?.tabs.length ?? 0) >= MAX_NOTE_TABS, label: 'New Tab', run: props.onNewTab ? () => props.onNewTab!() : undefined },
+    { label: 'Close Current Tab', run: ownsActiveTab && props.onCloseTab ? () => { props.onCloseTab!(focusedPane!.id, ...tabArguments(activeTab!)) } : undefined },
+    { label: 'Close Other Tabs', run: ownsActiveTab && focusedPane!.tabs.length > 1 && props.paneController ? () => { void props.paneController!.closeOtherTabs(focusedPane!.id, activeTab!.id!) } : undefined },
+    { label: 'Go to Next Tab', run: focusedPane && focusedPane.tabs.length > 1 && activeTab ? activatePaletteTab(adjacentTab(focusedPane, activeTab, 1)) : undefined },
+    { label: 'Go to Previous Tab', run: focusedPane && focusedPane.tabs.length > 1 && activeTab ? activatePaletteTab(adjacentTab(focusedPane, activeTab, -1)) : undefined },
+    { label: 'Go to Last Tab', run: activatePaletteTab(focusedPane?.tabs.at(-1)) },
+    ...[0, 1, 2].map(index => ({ label: `Go to Tab #${String(index + 1)}`, run: activatePaletteTab(focusedPane?.tabs[index]) })),
+    { disabled: snapshot.focusMode === true || (compactWindow && rightSidebarOpen), handoff: true, label: 'Show File Explorer', run: showFiles },
+    { disabled: snapshot.path === null || props.onRevealFile === undefined || snapshot.focusMode === true || (compactWindow && rightSidebarOpen), handoff: true, label: 'Reveal Current Note in Navigation', run: requestReveal },
+    { label: 'Copy Relative Path', run: snapshot.path !== null && props.onCopyGraphPath ? () => { props.onCopyGraphPath!(snapshot.path!) } : undefined },
+    { disabled: !noteAvailable || (snapshot.vault !== null && snapshot.path !== null && tockTutorNoteLink(snapshot.vault, snapshot.path) === null), label: 'Copy TockTutor Note Link', run: props.onCopyNoteLink ? () => { void props.onCopyNoteLink!() } : undefined },
+    { disabled: snapshot.focusMode === true || (compactWindow && rightSidebarOpen), label: 'Toggle Left Sidebar', run: toggleLeftSidebar },
+    { label: 'Toggle Right Sidebar', run: toggleRightSidebar },
+    { handoff: true, label: 'Manage Vaults', run: props.paneOnly ? undefined : () => { setVaultDialogRequest(request => request + 1) } },
+    ...(props.sharedCommands ?? []),
+  ]
   const previousSidebarOpen = useRef(effectiveSidebarOpen)
   const shouldAnimateSidebarColumns = previousSidebarOpen.current !== effectiveSidebarOpen
   const contentColumns = `${String(effectiveSidebarOpen ? sidebarWidth : 0)}px minmax(0, 1fr) auto auto`
@@ -6244,7 +7007,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
       <div className="tocktutor-titlebar-sidebar flex min-w-0 items-center justify-start gap-2 shadow-[inset_0_-1px_var(--tt-border)] border-r border-[var(--tt-border)] pr-1 pl-[46px] [&>button]:inline-flex [&>button]:items-center [&>button]:justify-center [&>button]:border-0 [&>button]:bg-transparent [&>button]:p-0 [&>button]:text-[var(--tt-muted)] [&>span]:inline-flex [&>span]:h-7 [&>span]:w-[22px] [&>span]:items-center [&>span]:justify-center [&>span]:border-0 [&>span]:bg-transparent [&>span]:p-0 [&>span]:text-[var(--tt-muted)]">
         {effectiveSidebarOpen && (
           <>
-            <Button unstyled aria-label="Show Files" aria-pressed={!showSidebarSearch && !showSidebarBookmarks} className="h-7 w-[22px] rounded-[5px] aria-pressed:bg-[color-mix(in_srgb,var(--tt-text)_8%,transparent)]" onClick={() => { setLeftSidebarView('files') }} title="Files" type="button"><FolderOpen aria-hidden="true" /></Button>
+            <Button unstyled aria-label="Show Files" aria-pressed={!showSidebarSearch && !showSidebarBookmarks} className="h-7 w-[22px] rounded-[5px] aria-pressed:bg-[color-mix(in_srgb,var(--tt-text)_8%,transparent)]" onClick={showFiles} title="Files" type="button"><FolderOpen aria-hidden="true" /></Button>
             <Button unstyled aria-label="Search Vault" aria-pressed={showSidebarSearch} className="h-7 w-[22px] rounded-[5px] aria-pressed:bg-[color-mix(in_srgb,var(--tt-text)_8%,transparent)]" disabled={props.onOpenSidebarSearch === undefined} onClick={() => { setLeftSidebarView('search'); props.onOpenSidebarSearch?.() }} title="Search Vault" type="button"><Search aria-hidden="true" /></Button>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -6263,7 +7026,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
               aria-expanded={effectiveSidebarOpen}
               aria-label="Toggle Files Sidebar"
               className="tocktutor-panel-icon ml-auto size-9 border-0 bg-transparent p-1.5 text-[var(--tt-muted)]"
-              onClick={() => { setSidebarOpen(open => !open) }}
+              onClick={toggleLeftSidebar}
               type="button"
             ><WorkbenchGlyph kind="panel" /></Button>
           </TooltipTrigger>
@@ -6279,10 +7042,10 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
         <Tooltip>
           <TooltipTrigger asChild>
             <span className="inline-flex">
-              <Button unstyled aria-label="New Note" className="tocktutor-new-tab border-0 bg-transparent p-1.5 text-[var(--tt-muted)]" disabled={props.onNewNote === undefined} onClick={props.onNewNote} type="button"><WorkbenchGlyph kind="new" /></Button>
+              <Button unstyled aria-label="New Tab" className="tocktutor-new-tab border-0 bg-transparent p-1.5 text-[var(--tt-muted)]" disabled={props.onNewTab === undefined || snapshot.phase !== 'ready' || snapshot.vault === null || (focusedPane?.tabs.length ?? 0) >= MAX_NOTE_TABS} onClick={() => props.onNewTab?.()} type="button"><WorkbenchGlyph kind="new" /></Button>
             </span>
           </TooltipTrigger>
-          <TooltipContent>New Note</TooltipContent>
+          <TooltipContent>New Tab</TooltipContent>
         </Tooltip>
 
         <Tooltip>
@@ -6291,7 +7054,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
               aria-expanded={rightSidebarOpen}
               aria-label="Toggle Right Sidebar"
               className="tocktutor-panel-icon border-0 bg-transparent p-1.5 text-[var(--tt-muted)]"
-              onClick={() => { if (rightSidebarOpen) { lastSidebarView.current = sidebarView; setPanel(null) } else openNavigation(lastSidebarView.current ?? (propertyPaneId ? 'file-properties' : 'assistant')) }}
+              onClick={toggleRightSidebar}
               type="button"
             ><WorkbenchGlyph kind="panel-right" /></Button>
           </TooltipTrigger>
@@ -6314,6 +7077,104 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
   const sidebarTarget = sidebarDialog?.target
   const sidebarBookmarks = noteBookmarksForPath(snapshot.bookmarks ?? [], sidebarTarget?.path ?? null)
   const noteDialogs = <>
+    {supportPage && <TockTutorSupportDialog page={supportPage} onClose={() => setSupportPage(null)}
+      onCloseAutoFocus={event => { event.preventDefault(); if (ownsPaletteContext()) props.onFocusEditor?.() }} />}
+    {creationKind && <NoteValueDialog kind={creationKind} initialValue={creationKind === 'canvas' ? 'Untitled.canvas' : creationKind === 'note-right' || creationKind === 'note-current' ? 'Untitled.md' : ''}
+      onCancel={() => setCreationKind(null)}
+      onCloseAutoFocus={event => { event.preventDefault(); if (ownsPaletteContext()) props.onFocusEditor?.() }}
+      validate={value => !isSafeVaultRelativePath(value.trim()) ? 'Enter a vault-relative path.'
+        : creationKind === 'canvas' ? /\.canvas$/iu.test(value.trim()) ? null : 'Use a .canvas file extension.'
+          : creationKind === 'note-right' || creationKind === 'note-current' ? /\.(?:md|markdown)$/iu.test(value.trim()) ? null : 'Use a .md or .markdown file extension.'
+            : value.trim().split('/').some(part => part.startsWith('.')) ? 'Use visible folder names.' : null}
+      onSubmit={value => ownsPaletteContext() && (creationKind === 'canvas' ? props.onCreateCanvas?.(value.trim())
+        : creationKind === 'note-right' ? props.onCreateNoteToRight?.(value.trim()) : creationKind === 'note-current' ? props.onCreateNoteInCurrentTab?.(value.trim()) : props.onCreateFolder?.(value.trim())) || false} />}
+    {headingBookmark && headingBookmark.owner === templateIdentity && headingBookmark.source === snapshot.source && snapshot.path && snapshot.vault && props.paneController && <BookmarkDialog
+      bookmarks={[]} groups={bookmarkGroupOptions} heading={headingBookmark.heading} initialBookmarkId={null} mode="create" path={snapshot.path}
+      onCancel={() => setHeadingBookmark(null)} onRemove={() => false}
+      onCloseAutoFocus={event => { event.preventDefault(); if (ownsPaletteContext()) props.onFocusEditor?.() }}
+      onSubmit={(_id, title, group) => ownsPaletteContext() && props.paneController!.addHeadingBookmark(headingBookmark.heading, title, group, { path: snapshot.path!, vault: snapshot.vault! })} />}
+    {blockBookmark && blockBookmark.owner === templateIdentity && blockBookmark.source === snapshot.source && snapshot.path && snapshot.vault && props.paneController && <BookmarkDialog
+      bookmarks={[]} groups={bookmarkGroupOptions} block={blockBookmark.block} initialBookmarkId={null} mode="create" path={snapshot.path}
+      onCancel={() => setBlockBookmark(null)} onRemove={() => false}
+      onCloseAutoFocus={event => { event.preventDefault(); if (ownsPaletteContext()) props.onFocusEditor?.() }}
+      onSubmit={(_id, title, group) => ownsPaletteContext() && props.paneController!.addBlockBookmark(blockBookmark.block, title, group, blockBookmark.replace, { path: snapshot.path!, vault: snapshot.vault! })} />}
+    {attachmentDownload && <AttachmentDownloadDialog review={attachmentDownload.review} folder={attachmentDownload.folder} notePath={attachmentDownload.notePath} current={attachmentDownload.current()}
+      onClose={() => setAttachmentDownload(null)} onReturnFocus={() => props.onFocusEditor?.()}
+      onDownload={(signal, progress) => attachmentDownload.run(signal, source => {
+        if (!attachmentDownload.current()) return false
+        const replace = captureReplacement()
+        return replace !== null && replace(source)
+      }, progress)} />}
+    {attachmentDownloadError && <Dialog open onOpenChange={open => { if (!open) setAttachmentDownloadError(null) }}>
+      <DialogContent className="tocktutor-icons max-w-md" onCloseAutoFocus={event => { event.preventDefault(); props.onFocusEditor?.() }}>
+        <DialogTitle>Download Attachments</DialogTitle><DialogDescription>{attachmentDownloadError}</DialogDescription>
+        <Button variant="outline" onClick={() => setAttachmentDownloadError(null)}>Close</Button>
+      </DialogContent>
+    </Dialog>}
+    {clearProperties && clearProperties.owner === templateIdentity && clearProperties.source === snapshot.source && <Dialog open onOpenChange={open => { if (!open) setClearProperties(null) }}>
+      <DialogContent className="tocktutor-icons max-w-md" onCloseAutoFocus={event => { event.preventDefault(); if (ownsPaletteContext()) props.onFocusEditor?.() }}>
+        <DialogTitle>Clear Note Properties</DialogTitle>
+        <DialogDescription>Remove all properties from {snapshot.path}? The note's text stays unchanged. You can undo this before saving.</DialogDescription>
+        {clearProperties.error && <Alert role="alert">{clearProperties.error}</Alert>}
+        <div className="flex justify-end gap-2">
+          <Button onClick={() => setClearProperties(null)} variant="outline">Cancel</Button>
+          <Button disabled={clearProperties.next === null || clearProperties.error !== null} variant="destructive" onClick={() => {
+            if (clearProperties.next !== null && ownsPaletteContext() && clearProperties.replace(clearProperties.next)) setClearProperties(null)
+            else setClearProperties(current => current && { ...current, error: 'The note or cursor changed. Run this command again.' })
+          }}>Clear Properties</Button>
+        </div>
+      </DialogContent>
+    </Dialog>}
+    {listPropertyOpen?.owner === templateIdentity && <Dialog open onOpenChange={open => { if (!open) setListPropertyOpen(null) }}>
+      <DialogContent className="tocktutor-icons max-w-md bg-[var(--tockteam-shell-chrome,var(--dsw-alias-bg-layer-1))] [--tt-accent:var(--dsw-alias-brand-primary)] [--tt-border:var(--dsw-alias-border-l1)] [--tt-muted:var(--dsw-alias-label-secondary)] [--tt-panel:var(--dsw-alias-bg-layer-1)] [--tt-text:var(--dsw-alias-label-primary)] [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-offset-2 [&_input:focus-visible]:outline-[var(--tt-accent)] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[var(--tt-accent)]" onCloseAutoFocus={event => { event.preventDefault(); if (ownsPaletteContext()) props.onFocusEditor?.() }}>
+        <DialogTitle>{listPropertyOpen.name === 'aliases' ? 'Add Alias' : 'Add Tag'}</DialogTitle>
+        <DialogDescription>{listPropertyOpen.name === 'aliases' ? 'Add alternative names to this note. Save the note to keep your changes.' : "Add tags to this note's properties. Save the note to keep your changes."}</DialogDescription>
+        <div aria-label={listPropertyOpen.name === 'aliases' ? 'Aliases' : 'Tags'} className="group/property min-w-0" role="group">
+          <PropertyListEditor autoFocus name={listProperty?.key ?? listPropertyOpen.name} values={listValues}
+            propertyDrafts={props.paneController?.getPropertyDrafts(snapshot.focusedPaneId)} suggestions={props.paneController?.getPropertySuggestions()}
+            onSet={values => {
+              if (!ownsPaletteContext()) return false
+              const current = props.paneController?.getSnapshot()
+              if (current && (current.source !== snapshot.source || current.mode !== snapshot.mode)) return false
+              return props.onSetProperty?.(listProperty?.key ?? listPropertyOpen.name, values) ?? false
+            }} />
+        </div>
+        <Button className="justify-self-end" onClick={() => setListPropertyOpen(null)} variant="outline">Done</Button>
+      </DialogContent>
+    </Dialog>}
+    {embedPicker && embedPicker.owner === templateIdentity && embedPicker.source === snapshot.source && <WorkbenchCommandPicker
+      title="Add Embed" searchLabel="Search Notes and Files" resultsLabel="Notes and Files" emptyMessage="No embeddable files found in this vault." error={embedError}
+      onClose={() => setEmbedPicker(null)} onCloseAutoFocus={event => { event.preventDefault(); if (ownsPaletteContext()) props.onFocusEditor?.() }}
+      commands={snapshot.entries.filter(entry => entry.kind !== 'directory' && vaultEmbedMarkdown(entry.path) !== null).map(entry => ({
+        close: false, label: entry.path, run: () => {
+          const markdown = vaultEmbedMarkdown(entry.path)
+          if (!ownsPaletteContext() || markdown === null || !embedPicker.insert(markdown)) { setEmbedError('The embed could not be inserted. Close this window and try again.'); return }
+          setEmbedPicker(null)
+        },
+      }))} />}
+    {templateOpen !== null && templateOpen === templateIdentity && <WorkbenchCommandPicker title="Insert Template" error={templateError}
+      onClose={() => setTemplateOpen(null)} onCloseAutoFocus={event => { event.preventDefault(); if (ownsPaletteContext()) props.onFocusEditor?.() }}
+      commands={snapshot.entries.filter(entry => entry.kind === 'document' && /\.(?:md|markdown)$/iu.test(entry.path) && entry.path.startsWith(`${(snapshot.settings?.templateFolder ?? 'Templates').replace(/\/$/u, '')}/`)).map(entry => ({
+        close: false, disabled: templatePending, label: entry.path, run: () => {
+          if (templatePending || !ownsPaletteContext()) return
+          setTemplatePending(true)
+          setTemplateError(null)
+          const insert = props.paneController && !props.paneOnly ? (text: string) => focusedEditorActions.current?.insertText(text) ?? false : liveInsertTextRef.current ?? undefined
+          void props.onInsertTemplate?.(entry.path, insert).then(success => {
+            if (success) setTemplateOpen(null)
+            else setTemplateError('The template could not be inserted. Your note is unchanged.')
+          }, () => setTemplateError('The template could not be inserted. Your note is unchanged.')).finally(() => setTemplatePending(false))
+        },
+      }))} />}
+    {bookmarkBatch && <NoteValueDialog kind={bookmarkBatch.kind}
+      initialValue={bookmarkBatch.kind === 'bookmark-tabs' ? 'Open Tabs' : bookmarkBatch.query.slice(0, 200)}
+      onCancel={() => setBookmarkBatch(null)}
+      validate={title => title.trim().length > 0 && title.trim().length <= 200 ? null : 'Enter a name of up to 200 characters.'}
+      onSubmit={title => {
+        if (!sameVault(snapshot.vault, bookmarkBatch.vault) || !ownsPaletteContext()) return false
+        return bookmarkBatch.kind === 'bookmark-tabs' ? bookmarkTabSignature === bookmarkBatch.tabs && (props.onBookmarkAllTabs?.(title) ?? false)
+          : snapshot.searchQuery === bookmarkBatch.query && (props.onBookmarkSearch?.(title, bookmarkBatch.query) ?? false)
+      }} />}
     {baseNoteOpen && snapshot.documentKind === 'base' && snapshot.path && props.onBaseNewNote && <BaseNewNoteDialog
       basePath={snapshot.path}
       defaultFolder={snapshot.settings?.newNoteFolder ?? 'Notes'}
@@ -6395,7 +7256,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
                       disabled={snapshot.path === null}
                       onClick={toggleReadingView}
                       type="button"
-                    >{snapshot.mode === 'reading' ? <Pencil aria-hidden="true" /> : <FileText aria-hidden="true" />}</Button>
+                    >{snapshot.mode === 'reading' ? <Pencil aria-hidden="true" /> : <BookOpen aria-hidden="true" />}</Button>
                   </TooltipTrigger>
                   <TooltipContent>{snapshot.mode === 'reading' ? 'Switch to Editing View' : 'Switch to Reading View'}</TooltipContent>
                 </Tooltip>
@@ -6413,7 +7274,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
                       <Button
                         unstyled
                         aria-label="More Note Actions"
-                        className="inline-flex h-7 w-[26px] items-center justify-center border-0 bg-transparent p-0 text-[var(--tt-muted)]"
+                        className="inline-flex h-7 w-[26px] items-center justify-center border-0 bg-transparent p-0 text-[var(--tt-muted)] aria-expanded:bg-[var(--tockteam-shell-chrome,var(--tt-panel))]"
                         type="button"
                       ><WorkbenchGlyph kind="more" /></Button>
                     </DropdownMenuTrigger>
@@ -6436,61 +7297,57 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
                 >
                   {snapshot.documentKind === 'markdown' && (
                     <>
-                      <DropdownMenuCheckboxItem checked={snapshot.settings?.backlinksInDocument ?? false} className={NOTE_ACTION_CLASS} disabled={snapshot.settings === undefined} onSelect={() => { props.onSettingsChange?.({ backlinksInDocument: !(snapshot.settings?.backlinksInDocument ?? false) }) }}><Link2 aria-hidden="true" /><span>Backlinks in Document</span></DropdownMenuCheckboxItem>
+                      <DropdownMenuCheckboxItem checked={snapshot.settings?.backlinksInDocument ?? false} className={NOTE_ACTION_CLASS} disabled={snapshot.settings === undefined} onSelect={() => { props.onSettingsChange?.({ backlinksInDocument: !(snapshot.settings?.backlinksInDocument ?? false) }) }}><Link aria-hidden="true" /><span>Backlinks in Document</span></DropdownMenuCheckboxItem>
                       <DropdownMenuGroup aria-label="Editor Mode">
-                        <DropdownMenuItem className={NOTE_ACTION_CLASS} onSelect={toggleReadingView}>{snapshot.mode === 'reading' ? <Pencil aria-hidden="true" /> : <FileText aria-hidden="true" />}<span>{snapshot.mode === 'reading' ? 'Editing View' : 'Reading View'}</span></DropdownMenuItem>
-                        <DropdownMenuCheckboxItem checked={snapshot.mode === 'source'} className={NOTE_ACTION_CLASS} onSelect={() => { props.onMode(snapshot.mode === 'source' ? 'live-preview' : 'source') }}><FileCode2 aria-hidden="true" /><span>Source Mode</span></DropdownMenuCheckboxItem>
+                        <DropdownMenuItem className={NOTE_ACTION_CLASS} onSelect={toggleReadingView}>{snapshot.mode === 'reading' ? <Pencil aria-hidden="true" /> : <BookOpen aria-hidden="true" />}<span>{snapshot.mode === 'reading' ? 'Editing View' : 'Reading View'}</span></DropdownMenuItem>
+                        <DropdownMenuCheckboxItem checked={snapshot.mode === 'source'} className={NOTE_ACTION_CLASS} onSelect={() => { props.onMode(snapshot.mode === 'source' ? 'live-preview' : 'source') }}><CodeXml aria-hidden="true" /><span>Source Mode</span></DropdownMenuCheckboxItem>
                       </DropdownMenuGroup>
                       <DropdownMenuSeparator />
                     </>
                   )}
                   <DropdownMenuGroup>
-                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || snapshot.panes.length >= MAX_PANE_GROUPS || props.onSplitPane === undefined} onSelect={() => { props.onSplitPane?.(snapshot.focusedPaneId, 'horizontal') }}><PanelsTopLeft aria-hidden="true" /><span>Split Right</span></DropdownMenuItem>
-                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || snapshot.panes.length >= MAX_PANE_GROUPS || props.onSplitPane === undefined} onSelect={() => { props.onSplitPane?.(snapshot.focusedPaneId, 'vertical') }}><PanelsTopLeft aria-hidden="true" /><span>Split Down</span></DropdownMenuItem>
+                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || snapshot.panes.length >= MAX_PANE_GROUPS || props.onSplitPane === undefined} onSelect={() => { props.onSplitPane?.(snapshot.focusedPaneId, 'horizontal') }}><SquareSplitHorizontal aria-hidden="true" /><span>Split Right</span></DropdownMenuItem>
+                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || snapshot.panes.length >= MAX_PANE_GROUPS || props.onSplitPane === undefined} onSelect={() => { props.onSplitPane?.(snapshot.focusedPaneId, 'vertical') }}><SquareSplitVertical aria-hidden="true" /><span>Split Down</span></DropdownMenuItem>
                     {snapshot.panes.length > 1 && <DropdownMenuItem className={NOTE_ACTION_CLASS} onSelect={() => { props.onClosePane?.(snapshot.focusedPaneId) }}><X aria-hidden="true" /><span>Close Pane</span></DropdownMenuItem>}
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   {props.nativeNoteActions != null && <>
                     <DropdownMenuGroup>
-                      <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault)} onSelect={() => { props.nativeNoteActions?.run('open-window') }}><ExternalLink aria-hidden="true" /><span>Open in New Window</span></DropdownMenuItem>
+                      <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault)} onSelect={() => { props.nativeNoteActions?.run('open-window') }}><PictureInPicture2 aria-hidden="true" /><span>Open in New Window</span></DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
                   </>}
                   <DropdownMenuGroup>
-                    <DropdownMenuItem aria-label="Rename Note" className={NOTE_ACTION_CLASS} disabled={snapshot.documentKind !== 'markdown' || props.onRenameTitle === undefined} onSelect={() => { setNoteAction('rename') }}><Pencil aria-hidden="true" /><span>Rename Note…</span></DropdownMenuItem>
-                    <DropdownMenuItem aria-label="Move Note" className={NOTE_ACTION_CLASS} disabled={snapshot.documentKind !== 'markdown' || props.onMoveNote === undefined} onSelect={() => { setNoteAction('move') }}><FolderInput aria-hidden="true" /><span>Move Note…</span></DropdownMenuItem>
-                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || (activeBookmarks.length === 0 ? props.onAddBookmark === undefined : props.onEditBookmark === undefined)} onSelect={openBookmarkEditor}><BookmarkPlus aria-hidden="true" /><span>{bookmarkActionLabel}</span></DropdownMenuItem>
-                    {props.onPrepareNoteMerge && <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || snapshot.documentKind !== 'markdown'} onSelect={() => setMergeOpen(true)}><Merge aria-hidden="true" /><span>Merge Entire File With…</span></DropdownMenuItem>}
-                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.documentKind !== 'markdown' || snapshot.path === null || props.onSetProperty === undefined} onSelect={() => { setNoteAction('property') }}><Plus aria-hidden="true" /><span>Add Property</span></DropdownMenuItem>
+                    <DropdownMenuItem aria-label="Rename Note" className={NOTE_ACTION_CLASS} disabled={snapshot.documentKind !== 'markdown' || props.onRenameTitle === undefined} onSelect={() => { setNoteAction('rename') }}><PenLine aria-hidden="true" /><span>Rename Note…</span></DropdownMenuItem>
+                    <DropdownMenuItem aria-label="Move Note" className={NOTE_ACTION_CLASS} disabled={snapshot.documentKind !== 'markdown' || props.onMoveNote === undefined} onSelect={() => { setNoteAction('move') }}><FolderTree aria-hidden="true" /><span>Move Note…</span></DropdownMenuItem>
+                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || (activeBookmarks.length === 0 ? props.onAddBookmark === undefined : props.onEditBookmark === undefined)} onSelect={openBookmarkEditor}><Bookmark aria-hidden="true" /><span>{bookmarkActionLabel}</span></DropdownMenuItem>
+                    {props.onPrepareNoteMerge && <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || snapshot.documentKind !== 'markdown'} onSelect={() => setMergeOpen(true)}><Merge aria-hidden="true" /><span>Merge Entire Note With…</span></DropdownMenuItem>}
+                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.documentKind !== 'markdown' || snapshot.path === null || props.onSetProperty === undefined} onSelect={() => { setNoteAction('property') }}><CirclePlus aria-hidden="true" /><span>Add Property</span></DropdownMenuItem>
                     {props.nativeNoteActions != null && <DropdownMenuItem aria-label="Export PDF" className={NOTE_ACTION_CLASS} disabled={props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault)} onSelect={() => { props.nativeNoteActions?.run('export-pdf') }}><FileDown aria-hidden="true" /><span>Export PDF…</span></DropdownMenuItem>}
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={!noteSearchAvailable} onSelect={() => { openNoteSearch('find') }}><Search aria-hidden="true" /><span>Find…</span></DropdownMenuItem>
-                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={!noteSearchAvailable} onSelect={() => { openNoteSearch('replace') }}><Pencil aria-hidden="true" /><span>Replace…</span></DropdownMenuItem>
+                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={!noteSearchAvailable} onSelect={() => { openNoteSearch('find') }}><FileSearch aria-hidden="true" /><span>Find…</span></DropdownMenuItem>
+                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={!noteSearchAvailable} onSelect={() => { openNoteSearch('replace') }}><Replace aria-hidden="true" /><span>Replace…</span></DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
                     <DropdownMenuSub>
-                      <DropdownMenuSubTrigger className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || (props.onCopyGraphPath === undefined && !nativeNoteActionAvailable)}><Copy aria-hidden="true" /><span>Copy Path</span></DropdownMenuSubTrigger>
+                      <DropdownMenuSubTrigger className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || (props.onCopyGraphPath === undefined && !nativeNoteActionAvailable)}><Clipboard aria-hidden="true" /><span>Copy Path</span></DropdownMenuSubTrigger>
                       <DropdownMenuSubContent unstyled className={NOTE_SUBMENU_CLASS}>
-                        <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || props.onCopyGraphPath === undefined} onSelect={() => { if (snapshot.path !== null) props.onCopyGraphPath?.(snapshot.path) }}><Copy aria-hidden="true" /><span>Copy Relative Path</span></DropdownMenuItem>
-                        <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={!nativeNoteActionAvailable} onSelect={() => { props.nativeNoteActions?.run('copy-absolute') }}><Copy aria-hidden="true" /><span>Copy Absolute Path</span></DropdownMenuItem>
+                        <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || props.onCopyGraphPath === undefined} onSelect={() => { if (snapshot.path !== null) props.onCopyGraphPath?.(snapshot.path) }}><Clipboard aria-hidden="true" /><span>Copy Relative Path</span></DropdownMenuItem>
+                        <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={!nativeNoteActionAvailable} onSelect={() => { props.nativeNoteActions?.run('copy-absolute') }}><Clipboard aria-hidden="true" /><span>Copy Absolute Path</span></DropdownMenuItem>
                       </DropdownMenuSubContent>
                     </DropdownMenuSub>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
                     <DropdownMenuSub>
-                      <DropdownMenuSubTrigger className={NOTE_ACTION_CLASS} disabled={snapshot.documentKind !== 'markdown' || !props.paneController || (snapshot.panes.length >= MAX_PANE_GROUPS && propertyPanes.length === 0)}><Link2 aria-hidden="true" /><span>Open Linked View</span></DropdownMenuSubTrigger>
+                      <DropdownMenuSubTrigger className={NOTE_ACTION_CLASS} disabled={snapshot.documentKind !== 'markdown' || !props.paneController || (snapshot.panes.length >= MAX_PANE_GROUPS && propertyPanes.length === 0)}><Link aria-hidden="true" /><span>Open Linked View</span></DropdownMenuSubTrigger>
                       <DropdownMenuSubContent unstyled className={NOTE_SUBMENU_CLASS} collisionPadding={{ top: 48, bottom: 8, left: 8, right: 8 }}>
                         <DropdownMenuGroup>
                           {LINKED_VIEW_KINDS.map(kind => <DropdownMenuItem key={kind} className={NOTE_ACTION_CLASS} disabled={snapshot.panes.length >= MAX_PANE_GROUPS && (kind !== 'properties' || !propertyPanes.some(pane => pane.linkedView?.sourceGroupId === snapshot.focusedPaneId && pane.activePath === snapshot.path))} onSelect={() => {
-                            const controller = props.paneController
-                            if (controller && controller.paneLifetimeFor(snapshot.focusedPaneId) === ownerLifetime && snapshot.vault && sameVault(controller.getSnapshot().vault, snapshot.vault) && controller.getPaneSnapshot(snapshot.focusedPaneId).path === snapshot.path) {
-                              void controller.openLinkedView(snapshot.focusedPaneId, kind)
-                              if (kind === 'properties') setPanel('file-properties')
-                            }
+                            openLinkedNoteView(kind)
                           }}>{kind === 'graph' ? <Network aria-hidden="true" /> : kind === 'outline' || kind === 'properties' ? <ListTree aria-hidden="true" /> : <Link2 aria-hidden="true" />}<span>{LINKED_VIEW_TITLES[kind]}</span></DropdownMenuItem>)}
                         </DropdownMenuGroup>
                       </DropdownMenuSubContent>
@@ -6498,12 +7355,12 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    {props.nativeNoteActions != null && <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault)} onSelect={() => { props.nativeNoteActions?.run('reveal') }}><FolderOpen aria-hidden="true" /><span>Reveal in Finder</span></DropdownMenuItem>}
-                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || props.onRevealFile === undefined} onSelect={requestReveal}><FolderOpen aria-hidden="true" /><span>Reveal File in Navigation</span></DropdownMenuItem>
+                    {props.nativeNoteActions != null && <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault)} onSelect={() => { props.nativeNoteActions?.run('reveal') }}><ExternalLink aria-hidden="true" /><span>Reveal in Finder</span></DropdownMenuItem>}
+                    <DropdownMenuItem className={NOTE_ACTION_CLASS} disabled={snapshot.path === null || props.onRevealFile === undefined} onSelect={requestReveal}><FolderOpen aria-hidden="true" /><span>Reveal Note in Navigation</span></DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem className={`${NOTE_ACTION_CLASS} text-[color:var(--dsw-alias-state-error-primary,#dc2626)]!`} disabled={snapshot.path === null || props.onTrashCurrent === undefined} onSelect={() => { props.onTrashCurrent?.() }}><Trash2 aria-hidden="true" /><span>Move File to Trash</span></DropdownMenuItem>
+                    <DropdownMenuItem className={`${NOTE_ACTION_CLASS} tocktutor-note-trash text-[color:color-mix(in_srgb,var(--dsw-alias-state-error-primary),var(--dsw-alias-label-primary)_20%)]!`} disabled={snapshot.path === null || props.onTrashCurrent === undefined} onSelect={() => { props.onTrashCurrent?.() }}><Trash2 aria-hidden="true" /><span>Move Note to Trash</span></DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -6531,7 +7388,8 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
           <div
             aria-label="Editor Attachment Drop Zone"
             data-document-backlinks={snapshot.settings?.backlinksInDocument === true}
-            className="tocktutor-editor-body relative min-h-0 overflow-auto pb-[var(--tt-footer-height)] data-[document-backlinks=true]:[&>section]:min-h-0"
+            data-readable-line-length={snapshot.settings?.readableLineLength !== false}
+            className="tocktutor-editor-body relative min-h-0 overflow-auto pb-[var(--tt-footer-height)] data-[document-backlinks=true]:[&>section]:min-h-0 data-[readable-line-length=false]:[&_.cm-content]:max-w-none! data-[readable-line-length=false]:[&_.milkdown_.ProseMirror]:max-w-none! data-[readable-line-length=false]:[&_.tocktutor-reading]:max-w-none! data-[readable-line-length=false]:[&_.tocktutor-properties-compact]:max-w-none! data-[readable-line-length=false]:[&_.tocktutor-source-title]:max-w-none!"
             onDrop={event => {
               if (event.defaultPrevented || event.dataTransfer.files.length === 0) return
               event.preventDefault()
@@ -6549,14 +7407,21 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
               <Empty unstyled className="tocktutor-empty absolute top-[45%] left-1/2 w-full max-w-[420px] -translate-1/2 p-8 text-center">
                 <EmptyHeader unstyled>
                   <p className="tocktutor-kicker mb-0.5 text-[11px] font-[650] tracking-[.08em] text-[var(--tt-muted)] uppercase">Ready When You Are</p>
-                  <EmptyTitle unstyled aria-level={2} className="text-xl font-bold" role="heading">Select a Note</EmptyTitle>
-                  <EmptyDescription unstyled className="text-[var(--tt-muted)]">Choose a Markdown note from the vault to read or edit its exact source.</EmptyDescription>
+                  <EmptyTitle unstyled aria-level={2} className="text-xl font-bold" role="heading">No File Is Open</EmptyTitle>
+                  <EmptyDescription unstyled className="text-[var(--tt-muted)]">Open a note or create a new one to get started.</EmptyDescription>
                 </EmptyHeader>
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  <Button disabled={!props.onOpenSearch} onClick={() => openSearch()} variant="outline">Open Note</Button>
+                  <Button disabled={!props.onNewNote} onClick={props.onNewNote} variant="outline">Create Note</Button>
+                </div>
               </Empty>
             ) : props.paneOnly && snapshot.revision === null ? <Alert unstyled>Loading this note…</Alert> : snapshot.mode === 'source' ? (
               <div className="flex h-full min-h-0 flex-col">
                 <SourceEditor
                   ariaLabel={sourceLabel}
+                  editorViewRef={sourceEditorViewRef}
+                  cursorCommandRef={sourceCursorCommandRef}
+                  captureReplacementRef={sourceReplacementRef}
                   className="h-full"
                   content={snapshot.source}
                   localEditRevision={snapshot.localEditRevision}
@@ -6568,7 +7433,8 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
                   {...(noteSearchMode === null ? {} : { searchCurrentIndex: noteSearchState.current, searchQuery: noteSearchQuery, searchRequest: activeNoteSearchRequest })}
                   selectionRequest={snapshot.selectionRequest}
                   {...(snapshot.embeds === undefined ? {} : { resolvedEmbeds: snapshot.embeds })}
-                  spellCheck
+                  showLineNumbers={snapshot.settings?.lineNumbers === true}
+                  spellCheck={snapshot.settings?.spellCheck !== false}
                   title={noteTitle(snapshot.path)}
                 />
               </div>
@@ -6577,6 +7443,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
                 key={`${snapshot.path}:${snapshot.editorReset ?? 0}`}
                 documentKey={snapshot.path}
                 commandRef={liveCommandRef}
+                paletteActionsRef={livePaletteRef}
                 insertTextRef={liveInsertTextRef}
                 {...(props.onUploadImage === undefined ? {} : { onUploadImage: props.onUploadImage })}
                 slashLinks={props.paneController?.slashLinkContext(snapshot.focusedPaneId)}
@@ -6600,6 +7467,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
                 {...(noteSearchMode === null ? {} : { searchCurrentIndex: noteSearchState.current, searchQuery: noteSearchQuery, searchRequest: activeNoteSearchRequest })}
                 onToggleTask={props.onToggleTask}
                 source={snapshot.source}
+                spellCheck={snapshot.settings?.spellCheck !== false}
                 title={noteTitle(snapshot.path)}
               />
             ) : snapshot.documentKind === 'canvas' ? (
@@ -6647,7 +7515,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
             {snapshot.path !== null && snapshot.documentKind === 'markdown' && snapshot.settings?.backlinksInDocument && (
               <section aria-label="Backlinks in Document" className="mx-auto mt-6 w-[calc(100%-48px)] max-w-[700px] border-t border-[var(--tt-border)] py-6 text-[var(--tt-text)]">
                 <h2 className="mb-3 text-sm font-medium">Backlinks</h2>
-                <NoteBacklinks key={`${snapshot.vault?.id}:${snapshot.vault?.generation}:${snapshot.path}`} links={snapshot.links?.path === snapshot.path && snapshot.links?.generation === snapshot.vault?.generation ? snapshot.links : null} loading={snapshot.linksLoading === true} onRetry={props.onLoadRelationships} onSelect={props.onSelect} />
+                <NoteBacklinks key={`${snapshot.vault?.id}:${snapshot.vault?.generation}:${snapshot.focusedPaneId}:${focusedPane?.activeTabId ?? ''}:${snapshot.path}`} links={snapshot.links?.path === snapshot.path && snapshot.links?.generation === snapshot.vault?.generation ? snapshot.links : null} loading={snapshot.linksLoading === true} onRetry={props.onLoadRelationships} onSelect={props.onSelect} />
               </section>
             )}
           </div>
@@ -6690,15 +7558,40 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
           onSubmit={draft => { props.onSubmitDispatch?.(draft) }}
         />
       )}
+      {props.active !== false && attachmentPreviewFromFiles && <AttachmentPreviewDialog
+        path={snapshot.attachmentPreviewPath ?? snapshot.attachmentPreview?.path ?? null}
+        status={snapshot.attachmentPreviewStatus ?? (snapshot.attachmentPreview ? 'ready' : 'idle')}
+        error={snapshot.attachmentPreviewError ?? null}
+        preview={snapshot.attachmentPreview ?? null} onClose={() => {
+        if (props.onCloseAttachmentPreview) props.onCloseAttachmentPreview()
+        else props.paneController?.closeAttachmentPreview()
+      }} returnFocusRef={attachmentPreviewOpener} />}
       {noteDialogs}
+      {snapshot.recoveryOpen === true && props.active !== false && (
+        <FileRecoveryDialog
+          {...props}
+          snapshot={props.paneController?.getRecoverySnapshot() ?? snapshot}
+          onClose={() => { if (props.onCloseRecovery) props.onCloseRecovery(); else void props.paneController?.setRecoveryOpen(false) }}
+          onRefresh={() => { if (props.onRefreshRecovery) props.onRefreshRecovery(); else void props.paneController?.setRecoveryOpen(true) }}
+          onCloseAutoFocus={event => {
+            event.preventDefault()
+            const opener = recoveryOpener.current
+            recoveryOpener.current = null
+            if (!recoveryActive.current || !ownsPaletteContext()) return
+            if (opener?.isConnected === true && opener.closest('[aria-hidden="true"], [inert]') === null) opener.focus()
+            else props.onFocusEditor?.()
+          }}
+        />
+      )}
       {visiblePalette === 'commands' && (
         <WorkbenchCommandPalette
+          commands={paletteCommands.map(command => ({ ...command, run: command.run === undefined ? undefined : () => { if (ownsPaletteContext()) command.run!() } }))}
           canGoBack={snapshot.canGoBack === true}
           canGoForward={snapshot.canGoForward === true}
           canReopen={(snapshot.recentlyClosed?.length ?? 0) > 0}
           editorEnabled={snapshot.documentKind === 'markdown' && snapshot.mode !== 'reading'}
           onBack={props.onBack}
-          onClose={() => { setPaletteView(null); props.onCloseCommandPalette?.() }}
+          onClose={handoff => { paletteHandingOff.current = handoff === true; setPaletteView(null); props.onCloseCommandPalette?.() }}
           onCloseAutoFocus={restorePaletteOpener}
           onOpenAutoFocus={rememberPaletteOpener}
           onEditorCommand={runEditorCommand}
@@ -6717,7 +7610,6 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
           onCloseAutoFocus={restorePaletteOpener}
           onCommands={() => { setPaletteView('commands'); props.onOpenCommandPalette?.(); props.onCloseSearch?.() }}
           onOpenAutoFocus={rememberPaletteOpener}
-          {...(props.onHideSearchPreview === undefined ? {} : { onHidePreview: props.onHideSearchPreview })}
           onLoadMoreSearch={props.onLoadMoreSearch}
           onQuickAnswer={props.onQuickAnswer}
           onCancelQuickAnswer={props.onCancelQuickAnswer}
@@ -6763,14 +7655,16 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
               {snapshot.phase === 'loading' && <p className="mx-1 my-[7px] text-xs text-[var(--tt-muted)]">Loading notes…</p>}
               {snapshot.phase === 'inactive' && <Alert unstyled className="mx-1 my-[7px] text-xs text-[color-mix(in_srgb,var(--tt-muted)_90%,var(--tt-text))]">No Active Vault</Alert>}
               {snapshot.phase === 'error' && <Alert unstyled className="mx-1 my-[7px] text-xs text-[color-mix(in_srgb,var(--tt-muted)_90%,var(--tt-text))]">{snapshot.message}</Alert>}
-              {snapshot.phase === 'ready' && documents.length === 0 && <p className="mx-1 my-[7px] text-xs text-[var(--tt-muted)]">No supported notes found.</p>}
+              {snapshot.phase === 'ready' && snapshot.treeComplete === false && <p className="mx-1 my-[7px] text-xs text-muted-foreground" role="status">This file list is incomplete. Some files may be missing.</p>}
+              {snapshot.phase === 'ready' && snapshot.treeComplete !== false && !visibleTreeEntries.some(entry => entry.kind !== 'directory') && <p className="mx-1 my-[7px] text-xs text-[var(--tt-muted)]">No supported files found.</p>}
               <ul className="tocktutor-tree m-0 list-none p-0">
-                <TreeEntries menuPath={sidebarMenu?.target.path} onContextMenu={props.paneController ? (path, anchor) => { if (snapshot.vault) setSidebarMenu({ target: { path, vault: snapshot.vault }, anchor }) } : undefined} onFolderContextMenu={props.onNewBase ? (folder, anchor) => setFolderMenu({ folder, anchor }) : undefined} entries={visibleTreeEntries} onSelect={props.onSelect} path={snapshot.path} revealPath={revealPath} />
+                <TreeEntries menuPath={sidebarMenu?.target.path} onContextMenu={props.paneController ? (path, anchor) => { if (snapshot.vault) setSidebarMenu({ target: { path, vault: snapshot.vault }, anchor }) } : undefined} onFolderContextMenu={props.onNewBase ? (folder, anchor) => setFolderMenu({ folder, anchor }) : undefined} entries={visibleTreeEntries} onPreviewAttachment={props.onPreviewAttachment || props.paneController ? previewFromFiles : undefined} onSelect={props.onSelect} path={snapshot.path} revealPath={revealPath} />
               </ul>
             </nav>}
           </div>
           <div className="flex min-w-0 items-center">
             <div className="min-w-0 flex-1"><WorkbenchVaultDialog
+              openRequest={vaultDialogRequest}
               onCreateManagedVault={props.onCreateManagedVault}
               renderVaultActions={props.renderVaultActions}
               vault={snapshot.vault}
@@ -6778,7 +7672,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
               vaultName={snapshot.vaultName ?? null}
             /></div>
             <DropdownMenu modal={false}>
-              <Tooltip><TooltipTrigger asChild><DropdownMenuTrigger asChild><Button unstyled aria-label="Workspace" className="flex size-7 shrink-0 items-center justify-center rounded border-0 bg-transparent p-0 text-muted-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-[18px]" type="button"><PanelsTopLeft aria-hidden="true" /></Button></DropdownMenuTrigger></TooltipTrigger><TooltipContent>Workspace</TooltipContent></Tooltip>
+              <Tooltip><TooltipTrigger asChild><DropdownMenuTrigger asChild><Button unstyled aria-label="Workspace" ref={workspaceTriggerRef} className="flex size-7 shrink-0 items-center justify-center rounded border-0 bg-transparent p-0 text-muted-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-[18px]" type="button"><PanelsTopLeft aria-hidden="true" /></Button></DropdownMenuTrigger></TooltipTrigger><TooltipContent>Workspace</TooltipContent></Tooltip>
               <DropdownMenuContent unstyled aria-label="Workspace" side="top" align="end" className={NOTE_SUBMENU_CLASS} collisionPadding={{ top: 48, bottom: 8, left: 8, right: 8 }}>
                 <DropdownMenuGroup>
                   {WORKSPACE_VIEWS.map(([view, label, Icon]) => <DropdownMenuItem key={view} className={NOTE_ACTION_CLASS} onSelect={() => openNavigation(view)}><Icon aria-hidden="true" /><span>{label}</span></DropdownMenuItem>)}
@@ -6806,7 +7700,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
           type="button"
         />
         {props.paneController && snapshot.layout ? <PaneLayoutView layout={snapshot.layout} onResize={(path, ratio) => { props.paneController!.resizeSplit(path, ratio) }} renderPane={(id, topRow) => (
-          snapshot.panes.find(pane => pane.id === id)?.linkedView?.kind === 'properties' ? <Empty><EmptyHeader><EmptyTitle>No Note Selected</EmptyTitle></EmptyHeader></Empty> : snapshot.panes.find(pane => pane.id === id)?.linkedView ? <LinkedNotePane controller={props.paneController!} id={id} /> : <TockTutorRouteView {...boundPaneProps(props, id)} paneOnly paneTabs={!topRow} panePanel={panel} onPanePanel={setPanel} onPaneReveal={path => { setSidebarOpen(true); setLeftSidebarView('files'); setRevealPath(path) }} />
+          snapshot.panes.find(pane => pane.id === id)?.linkedView?.kind === 'properties' ? <Empty><EmptyHeader><EmptyTitle>No Note Selected</EmptyTitle></EmptyHeader></Empty> : snapshot.panes.find(pane => pane.id === id)?.linkedView ? <LinkedNotePane controller={props.paneController!} id={id} /> : <TockTutorRouteView {...boundPaneProps(props, id)} {...(id === snapshot.focusedPaneId ? { editorActionsRef: focusedEditorActions } : {})} paneOnly paneTabs={!topRow} panePanel={panel} onPanePanel={setPanel} onPaneReveal={path => { setSidebarOpen(true); setLeftSidebarView('files'); setRevealPath(path) }} />
         )} /> : editor}
         <aside
           aria-hidden={!rightSidebarOpen}
@@ -6841,7 +7735,7 @@ export function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode {
             <WorkbenchSidebarViews {...props} view={panel === 'assistant' || panel === 'file-properties' ? null : panel ?? null} />
           </div>
         </aside>
-        <WorkbenchUtilities {...props} onOpenBookmark={openBookmark} snapshot={panel === 'recovery' ? props.paneController?.getRecoverySnapshot() ?? snapshot : snapshot} onInsertCurrentDateTime={kind => { props.onInsertCurrentDateTime?.(kind, snapshot.mode === 'live-preview' ? liveInsertTextRef.current ?? undefined : undefined) }} onClose={() => { if (panel === 'recovery') void props.paneController?.setRecoveryOpen(false); setPanel(null) }} onOpenGraphNode={(path, mode) => {
+        <WorkbenchUtilities {...props} onOpenBookmark={openBookmark} onInsertCurrentDateTime={kind => { props.onInsertCurrentDateTime?.(kind, snapshot.mode === 'live-preview' ? liveInsertTextRef.current ?? undefined : undefined) }} onClose={() => { setPanel(null) }} onOpenGraphNode={(path, mode) => {
           const result = props.onOpenGraphNode?.(path, mode)
           if (mode !== 'note' || result === undefined) return
           void Promise.resolve(result).then(success => { if (success === true) setPanel(null) })
@@ -6884,6 +7778,7 @@ export type TockTutorRouteProps = TockTutorRouteOwnerProps &
   PropsRenderSlots<
     | typeof TOCKTUTOR_ASSISTANT_PANEL_SLOT
     | typeof TOCKTUTOR_NATIVE_ACTIONS_SLOT
+    | typeof TOCKTUTOR_PALETTE_COMMANDS_SLOT
     | typeof TOCKTUTOR_REVIEW_PANEL_SLOT
     | typeof TOCKTUTOR_VAULT_ACTIONS_SLOT
     | typeof TOCKTUTOR_WEB_VIEWER_PANEL_SLOT
@@ -7005,6 +7900,16 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
   const root = useRef<HTMLDivElement>(null)
   const [externalRequest, setExternalRequest] = useState<{ id: number; url: string } | null>(null)
   const [nativeNoteActions, publishNoteActions] = useState<TockTutorNativeNoteActions | null>(null)
+  const [sharedContributions, setSharedContributions] = useState(new Map<string, readonly TockTutorPaletteCommand[]>())
+  const publishCommands = useCallback<TockTutorPaletteOwnerProps['publishCommands']>((provider, commands) => {
+    const contribution = [...commands]
+    setSharedContributions(previous => new Map(previous).set(provider, contribution))
+    return () => { setSharedContributions(previous => {
+      if (previous.get(provider) !== contribution) return previous
+      const next = new Map(previous); next.delete(provider); return next
+    }) }
+  }, [])
+  const sharedCommands = useMemo(() => [...sharedContributions.values()].flat(), [sharedContributions])
   useEffect(() => {
     if (!active) return
     void controller.syncLocation(props.location.pathname)
@@ -7054,7 +7959,7 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
     const node = root.current
     if (node === null) return
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.defaultPrevented) return
+      if (!active || event.defaultPrevented) return
       // This native listener runs before the linked leaf's delegated React handler.
       const linkedOrigin = event.target instanceof Element && event.target.closest('[data-linked-kind]') !== null
       const isMac = /Mac|iPhone|iPad/u.test(globalThis.navigator?.platform ?? '')
@@ -7062,6 +7967,11 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
       if (primary && !event.altKey && event.key.toLocaleLowerCase() === 'p') {
         event.preventDefault()
         if (!linkedOrigin) controller.setCommandPaletteOpen(true)
+        return
+      }
+      if (primary && !event.shiftKey && !event.altKey && event.key.toLocaleLowerCase() === 't') {
+        event.preventDefault()
+        if (!linkedOrigin) controller.newTab()
         return
       }
       if (primary && event.shiftKey && !event.altKey && event.key.toLocaleLowerCase() === 't') {
@@ -7082,10 +7992,12 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
     }
     node.addEventListener('keydown', onKeyDown)
     return () => { node.removeEventListener('keydown', onKeyDown) }
-  }, [controller])
+  }, [active, controller])
   return (
     <div className="tocktutor-root h-full min-h-0" ref={root}>
+      {props.renderSlot(TOCKTUTOR_PALETTE_COMMANDS_SLOT, { publishCommands, focusEditor } satisfies TockTutorPaletteOwnerProps)}
       <TockTutorRouteView
+        sharedCommands={sharedCommands}
         paneController={controller}
         onSplitPane={(id, axis) => { void controller.splitPane(id, axis) }}
         assistantPanel={(
@@ -7114,7 +8026,7 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
             vault={snapshot.vault}
           />
         )}
-        onActivateTab={(paneId, path) => { void controller.activateTab(paneId, path) }}
+        onActivateTab={(paneId, path, tabId) => { void controller.activateTab(paneId, path, tabId) }}
         onAddBookmark={(title, group) => controller.addActiveBookmark(title, group ?? null)}
         onEditBookmark={(id, title, group) => controller.editActiveBookmark(id, title, group)}
         onAttachFiles={files => { void controller.attachFiles(Array.from(files).slice(0, 16)) }}
@@ -7144,9 +8056,14 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
         onCloseCommandPalette={() => { controller.setCommandPaletteOpen(false) }}
         onClosePane={paneId => { void controller.closePane(paneId) }}
         onCloseSearch={() => { controller.closeSearch() }}
-        onCloseTab={(paneId, path) => { void controller.closeTab(paneId, path) }}
+        onCloseTab={(paneId, path, tabId) => { void controller.closeTab(paneId, path, tabId) }}
         onConvertActiveNote={() => { controller.convertActiveNote() }}
         onCopyGraphPath={path => { void globalThis.navigator?.clipboard?.writeText(path) }}
+        {...(typeof globalThis.navigator?.clipboard?.writeText === 'function' ? { onCopyNoteLink: () => controller.copyNoteLink(text => globalThis.navigator.clipboard.writeText(text)) } : {})}
+        onCreateCanvas={path => controller.createPaletteDocument('canvas', path)}
+        onCreateNoteToRight={path => controller.createPaletteDocument('note-right', path)}
+        onCreateNoteInCurrentTab={path => controller.createPaletteDocument('note-current', path)}
+        {...(props.remote.tocktutorWorkbench.createFolder ? { onCreateFolder: (path: string) => controller.createFolder(path) } : {})}
         onCreateBuiltinTemplate={name => { void controller.createBuiltinTemplateNote(name) }}
         onCreateManagedVault={name => { void controller.createManagedVault(name) }}
         onEdit={source => { controller.edit(source) }}
@@ -7164,7 +8081,11 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
         onMode={mode => { controller.setMode(mode) }}
         onMoveNote={folder => controller.moveActiveNote(folder)}
         onMoveCanvas={(nodeId, deltaX, deltaY) => { controller.moveCanvasNode(nodeId, deltaX, deltaY) }}
-        onMoveTab={(paneId, path, direction) => { controller.moveTab(paneId, path, direction) }}
+        onMoveTab={(paneId, path, direction, tabId) => { controller.moveTab(paneId, path, direction, tabId) }}
+        onNewTab={paneId => { controller.newTab(paneId) }}
+        onInsertTemplate={(path, insert) => controller.insertTemplate(path, insert)}
+        onBookmarkAllTabs={title => controller.bookmarkAllTabs(title)}
+        onBookmarkSearch={(title, query) => controller.bookmarkSearch(title, query)}
         onNewNote={() => { void controller.handleDispatch({ action: 'new', kind: 'quick-action', operationId: crypto.randomUUID() }) }}
         onNewBase={folder => { void controller.createBase(folder) }}
         onOpenBookmark={id => { void controller.openBookmark(id) }}
@@ -7172,7 +8093,9 @@ export function TockTutorRoute(props: TockTutorRouteProps): ReactNode {
         onOpenExternalUrl={url => { setExternalRequest(current => ({ id: (current?.id ?? 0) + 1, url })) }}
         onOpenGraphNode={(path, mode) => controller.openGraphNode(path, mode)}
         onOpenInternalLink={(target, kind) => controller.openInternalLink(target, kind)}
+        onCloseRecovery={() => { void controller.setRecoveryOpen(false) }}
         onOpenRecovery={() => { void controller.setRecoveryOpen(true, null) }}
+        onRefreshRecovery={() => { void controller.setRecoveryOpen(true) }}
         onOpenSearch={() => { controller.openSearch(snapshot.searchQuery) }}
         onOpenSidebarSearch={() => { controller.openSidebarSearch() }}
         onOpenSmartView={kind => { void controller.openSmartView(kind) }}

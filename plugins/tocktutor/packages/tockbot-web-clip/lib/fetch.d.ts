@@ -50,5 +50,32 @@ export interface PublicImageResult {
     mimeType: string;
     url: string;
 }
+export declare const defaultPublicAttachmentMaxBytes: number;
+declare const attachmentExtensions: {
+    readonly 'application/pdf': "pdf";
+    readonly 'image/png': "png";
+    readonly 'image/jpeg': "jpg";
+    readonly 'image/gif': "gif";
+    readonly 'image/webp': "webp";
+    readonly 'image/avif': "avif";
+    readonly 'audio/mpeg': "mp3";
+    readonly 'audio/wav': "wav";
+    readonly 'audio/ogg': "ogg";
+    readonly 'audio/mp4': "m4a";
+    readonly 'audio/webm': "weba";
+    readonly 'video/mp4': "mp4";
+    readonly 'video/quicktime': "mov";
+    readonly 'video/ogg': "ogg";
+    readonly 'video/webm': "webm";
+};
+export type PublicAttachmentMimeType = keyof typeof attachmentExtensions;
+export interface PublicAttachmentResult extends PublicImageResult {
+    byteLength: number;
+    extension: (typeof attachmentExtensions)[PublicAttachmentMimeType];
+    mimeType: PublicAttachmentMimeType;
+}
+/** Explicit downloads use the existing public transport, never renderer credentials or private addresses. */
+export declare function fetchPublicAttachment(value: string, options?: FetchPublicTextOptions): Promise<PublicAttachmentResult>;
 /** Public raster bytes only: no cookies, active SVG, renderer network access, or private redirects. */
 export declare function fetchPublicImage(value: string, options?: FetchPublicTextOptions): Promise<PublicImageResult>;
+export {};

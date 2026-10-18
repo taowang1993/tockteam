@@ -118,7 +118,7 @@ function MergeReviewContent(props: NoteMergeReviewProps): ReactNode {
     <DialogContent unstyled className="tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] box-border flex max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-lg border border-border bg-surface p-5 text-sm text-foreground shadow-xl" overlayClassName="z-[2147483646]" showCloseButton={false} onCloseAutoFocus={event => {
       if (returnFocus.current instanceof HTMLElement && returnFocus.current.isConnected) { event.preventDefault(); returnFocus.current.focus() }
     }}>
-      <DialogTitle>Merge Entire File With</DialogTitle>
+      <DialogTitle>Merge Entire Note With</DialogTitle>
       <DialogDescription className="whitespace-pre-wrap break-words">{prepared ? `Review merging ${props.sourcePath} into ${prepared.destination.path}.` : `Choose where to merge ${props.sourcePath}.`} No merge changes are written during review; any unsaved changes are saved first.</DialogDescription>
       <div className="min-h-0 flex-1 overflow-y-auto">
         {!prepared ? <Command shouldFilter={false} onKeyDownCapture={event => {

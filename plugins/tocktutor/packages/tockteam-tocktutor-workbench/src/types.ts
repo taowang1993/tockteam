@@ -63,6 +63,17 @@ export interface CreateDocumentRequest {
   path: string
 }
 
+export interface CreateFolderRequest {
+  expectedVault: VaultReference
+  path: string
+}
+
+export interface CreateFolderResult {
+  generation: number
+  path: string
+  status: 'created'
+}
+
 export interface SaveDocumentRequest extends CreateDocumentRequest {
   expectedRevision: string
 }

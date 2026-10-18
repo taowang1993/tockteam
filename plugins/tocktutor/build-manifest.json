@@ -11,19 +11,19 @@
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client-actions.d.ts",
-      "sha256": "b71c95d952adfcf88812773b6b9fb93390b42ddf90b21f3020833d0f423025b0"
+      "sha256": "b49f8dddd0d6f273397db03e3058156aa77d619c4c338e7bab44922fc2adc86c"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client-actions.d.ts.map",
-      "sha256": "d47a2b8bbeb09877ad1a3913ea2eb4ed0fd21533c9d4839801a6f6d3afceada2"
+      "sha256": "2f684b3ea9621b77b6264f9f182b6556ee3a726483825f759caa439ea4db1e34"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client-actions.js",
-      "sha256": "91e4fe4814b0b8843a66b22270ad41b39434410ae7b3866ae5b85da22ce9e284"
+      "sha256": "3d086c6ba1a36a6c5427b53c2c70e97c21ff192e4b831473c2a0d067743e68fd"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client-actions.js.map",
-      "sha256": "4dbd20909f829a5a1230c729c4b071639e964cc2577e192af068108a709d47c2"
+      "sha256": "78a9d833610da22f72b8e39dc146958bf63d04a9f274196d8e9352e9c172f2e4"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client-api.d.ts",
@@ -51,11 +51,11 @@
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client.js",
-      "sha256": "bb7cd73febb18159fabf5b21fad8ffd5c6770a3d4c9e5ccd5c2b14957f1e8a7b"
+      "sha256": "8b51464fb19994146a8c267373d4f8fed526f6e2bb29aa36ae9f9910c7829881"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client.js.map",
-      "sha256": "a44bdcf77c061eccffa8278696d99e9e867476731ac8d2591f27d018007cd31e"
+      "sha256": "9fc8282df48431382aec5dc3f1e4a3f255219bdbbfdda0102635185d503d855e"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/guard.d.ts",
@@ -155,7 +155,7 @@
     },
     {
       "path": "packages/tockbot-note-desktop/src/client-actions.tsx",
-      "sha256": "388e34ad87f2239ab2eb336e32c03a61457b5c23a6aa37951838efca5b64a0d6"
+      "sha256": "474325988855d824369caa899d57e379d182261b10ceaee51be36b224257f68a"
     },
     {
       "path": "packages/tockbot-note-desktop/src/client-api.ts",
@@ -195,11 +195,11 @@
     },
     {
       "path": "packages/tockbot-note-runtime/lib/index.d.ts",
-      "sha256": "56c813ba59aee9825e180279800859e062e16038c2261c7887c8a0881fccba82"
+      "sha256": "3de0051110def079d1e1ad587b212d6db96a8f9b10a0f7a34671eca997fdb309"
     },
     {
       "path": "packages/tockbot-note-runtime/lib/index.js",
-      "sha256": "a6402d68d8d43dd35bf001f6246d808cd9e22de86343462c0fabd249013a58d1"
+      "sha256": "cd80215c283ec76ca641b327b816dcaf951f7557d52dc17563e219cb20676c95"
     },
     {
       "path": "packages/tockbot-note-runtime/lib/owned-process-windows.d.ts",
@@ -291,7 +291,7 @@
     },
     {
       "path": "packages/tockbot-note-runtime/src/index.ts",
-      "sha256": "59340a03ee2f7108510da0221521d2628c74d4ef618117e50355e2a27acdcf2a"
+      "sha256": "c31e24532077272decc0f919e095e51763d07f35ece0f5b3e384f50797857ede"
     },
     {
       "path": "packages/tockbot-note-runtime/src/owned-process-windows.ts",
@@ -379,27 +379,27 @@
     },
     {
       "path": "packages/tockbot-web-clip/lib/client.js",
-      "sha256": "9ece108cec5f61083bf7a7f3249ea7ce92d38931d3954767677b10ff7976a8ae"
+      "sha256": "092e4b6c34736c506824d1c87ecce501ee819b303e772855c4b4cffadba79092"
     },
     {
       "path": "packages/tockbot-web-clip/lib/client.js.map",
-      "sha256": "9f6bd5ec1beba1b3db6489b087666d38a258c0777b26d8bdf23422b149787560"
+      "sha256": "17320414028b1da1a9a85a2a01422994852d9a3f96b6b94d26abf1d35e04e033"
     },
     {
       "path": "packages/tockbot-web-clip/lib/fetch.d.ts",
-      "sha256": "c533f16d5f9e50f819645b08c57f3e79caaffd412013a0c4f87b871284000742"
+      "sha256": "194fbb66bfe460c166420047194497b810329c6a639077061c0c51dc54b3f0cf"
     },
     {
       "path": "packages/tockbot-web-clip/lib/fetch.js",
-      "sha256": "2e4f8cb358fa1d01fafa1ddd50bcab9e4e5f925530d4a02bd836ab49607d5e26"
+      "sha256": "b8d1094a3e631bda3f94ac5275f4c23a72ee5e676a88baff4ce5f8a1e75863f8"
     },
     {
       "path": "packages/tockbot-web-clip/lib/index.d.ts",
-      "sha256": "d958f992aff738f3e5154f95ba092a1ea8e9d39c1b846e37228ec4f6640e366b"
+      "sha256": "34b720136272696cabd988883f9070583d76c82aeeebde696f60c53b82f7c67d"
     },
     {
       "path": "packages/tockbot-web-clip/lib/index.js",
-      "sha256": "9e6f5656597fd7c892ec37102d44cc4a75cc85e702074feb9e0af05b4ee62c81"
+      "sha256": "3c53c809e86bf22c8ed09dbd02f33a7d6829075d4cb6948f02b0c380fefabc7f"
     },
     {
       "path": "packages/tockbot-web-clip/lib/reader.d.ts",
@@ -419,11 +419,11 @@
     },
     {
       "path": "packages/tockbot-web-clip/lib/server.d.ts",
-      "sha256": "9d0ccdec6f6b8bad4943818c80d8c55edae97b572b1f4d25aeaff9bf18f8a3ee"
+      "sha256": "333b8f9a26cd52281df09ac2b00ee11ccbc628aab24231b75a06c111dd78f712"
     },
     {
       "path": "packages/tockbot-web-clip/lib/server.js",
-      "sha256": "a9fbb37fc432750cba2a4c525a512cac6a018c331cd7e23ea5abfe2a814513bb"
+      "sha256": "980be5b1136e2d1dfbbab58d7d0ea8bcd92cd9dfa19caef477a38f392a7a5fe1"
     },
     {
       "path": "packages/tockbot-web-clip/lib/viewer.d.ts",
@@ -451,11 +451,11 @@
     },
     {
       "path": "packages/tockbot-web-clip/src/fetch.ts",
-      "sha256": "1cca2893890b091e8a5b807d3ded4d8f226445c56de3a03e3690e7a74a44d0cc"
+      "sha256": "fba1e019dd4bc917505f994b6486e17f0345fc69f75b32c55bce4cbfae600f9a"
     },
     {
       "path": "packages/tockbot-web-clip/src/index.ts",
-      "sha256": "ba02bbfa1d97c3cc72a216808bb3421f2028780f5e5bef2330a7eb5e54aa0edc"
+      "sha256": "64376460a007157d290aecf07160f4e740412c2ce61007bbd82f24fc14939585"
     },
     {
       "path": "packages/tockbot-web-clip/src/reader.ts",
@@ -467,7 +467,7 @@
     },
     {
       "path": "packages/tockbot-web-clip/src/server.ts",
-      "sha256": "b6a0fbb134ed8ce682a2a76dd2cbf9b4ed3510b3d8d1bc8ec27e186911d04f65"
+      "sha256": "a78e76df86fc49973a118ba5c63c3e9423d0f33c3db722f49a04d9cc00c5879a"
     },
     {
       "path": "packages/tockbot-web-clip/src/viewer.ts",
@@ -563,11 +563,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-assistant/lib/client-bundle.js",
-      "sha256": "547aaa7479296151d3dcc1bb04171db99b1c137f76aa14969ddcfe5926aa7f29"
+      "sha256": "be7315061af9c5073fe620ceead155ab4d361db9d05579f79336d6f65706ee77"
     },
     {
       "path": "packages/tockteam-tocktutor-assistant/lib/client-bundle.js.map",
-      "sha256": "5b54f3410ec412b78366ee7892a620ece1abc88a28195abdd9f8da6843e1c951"
+      "sha256": "efb0c658af0b3ed8b0c22a4e7935058c78e08c75b4a00a04a38d4297dbeafbab"
     },
     {
       "path": "packages/tockteam-tocktutor-assistant/lib/client.d.ts",
@@ -1027,11 +1027,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-import-export/dist/client.js",
-      "sha256": "0c6f00a818753e1bfb8f7d9d172477cb516fdd290d38b736588cc808be4b1185"
+      "sha256": "5645fd238e451948f19bb3b62c3ea5482b220f48df9b53381722b59819c0adbb"
     },
     {
       "path": "packages/tockteam-tocktutor-import-export/dist/client.js.map",
-      "sha256": "32c61f12dd65f5906c1a87b291364de63e2c4ae42305cec169fc894aa8c78a72"
+      "sha256": "c7ad224066d44665e432e299ca30e89d84bc070a9142d2d0d38674c13bedbb93"
     },
     {
       "path": "packages/tockteam-tocktutor-import-export/dist/core.d.ts",
@@ -1256,6 +1256,38 @@
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/assistant-panel.js.map",
       "sha256": "77088de02f34f0c01afcf9acdc16e4ce72cdca9da37692d65f5f12cbbfe6ffc6"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/attachment-download-dialog.d.ts",
+      "sha256": "656bda804de214ca4c9982eef85d568268ca5ed7bc76109b665b1fb030196302"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/attachment-download-dialog.d.ts.map",
+      "sha256": "4344182ad8a45d749130b068e100c09efc26d68289734cef5169a93bcd134ef3"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/attachment-download-dialog.js",
+      "sha256": "ead5775ff82a9fe32d2c6edc4203f264c09a0b183000d507f7fd2e29dcb7df35"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/attachment-download-dialog.js.map",
+      "sha256": "612c85f17a1ce31e1f6b1e7dbaecdf75e965424ffaae236f3a6a5b9e6c07de57"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/attachment-preview.d.ts",
+      "sha256": "8a8325fd167bd586f943b050b4f8c5406c864e0d35ddc68a2aecfa3fdab0f82f"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/attachment-preview.d.ts.map",
+      "sha256": "c60d9d13ccf9a44b08707704c1fe29e56598f93823039593a506ecd8c937613a"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/attachment-preview.js",
+      "sha256": "46581598c44a7940cd2c32bf754dda1e83ce670261e9e18963af73895c63eb4b"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/attachment-preview.js.map",
+      "sha256": "bd257308e66ea2a630fdbd3ffce245a45ab8a7bdd1a67517cba58994b9576780"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/attachments.d.ts",
@@ -1663,15 +1695,15 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client-api.d.ts.map",
-      "sha256": "4f19cd82819240b08af92c43d7dc44901a34bc80568c077ec2b9515a69d2800f"
+      "sha256": "08dc73be0f69223899c9fec4bc5efda70e4d88999954c70594a1520519957e58"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client-api.js",
-      "sha256": "1fe33db7de3f78ed979429394e637f136307b2f1b4a52879713a550aa9926e34"
+      "sha256": "9bbe4a155dbc02eeea9f97f5a7455bb7b07aadd275b3e289bfc3ba5a890634f3"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client-api.js.map",
-      "sha256": "39581baedb06351d6de4af5c59a5d0998f6c895d4593d10aab2329214eae409e"
+      "sha256": "f15603a9b43f3018d730f50e18427cda2f9024541ff6b690771e28ac900bf2ab"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client.d.ts",
@@ -1683,11 +1715,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client.js",
-      "sha256": "27efae7edf007c224475f1f072b1a44a585a51ca3a05b4bc7c54a71d17552854"
+      "sha256": "771a66fa5f62e8f25340d0607c0ba36bb8148f03397f19e42598b2ca9175a3c6"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client.js.map",
-      "sha256": "c60f9f98e6519221ccd26b258dadeda2169e126c8502ae2ea8c7b232a8457830"
+      "sha256": "bf0ef883540716320f11d36905365eac5ac91061263c74865518dc86aeda5725"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/composer.d.ts",
@@ -1739,19 +1771,19 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/editor-surface.d.ts",
-      "sha256": "c33243803e61450e418a1172dea17ce0396a3ef0482b50ab91865225cec9a639"
+      "sha256": "f75e8f078e5c1e1c4f1894e36797b588827ed24edb375984cc903f4db8a6c177"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/editor-surface.d.ts.map",
-      "sha256": "a4ae0db715fe2b3d8584b53b2fb8e2ee146350a1d3ad1bb9231a9b41990fb3cd"
+      "sha256": "11228db4905ebf358a6670c99e40db6cb86c3b1afdf8e8179d3dc3aecc7e2cdd"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/editor-surface.js",
-      "sha256": "719e033a7f3897972e22c1485351a327ef80302e1b7bf7db134d2d9081b80905"
+      "sha256": "12502b269e5c80df547cbe685d27c8d9e0e392fa8289679032a99ee134f66a4c"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/editor-surface.js.map",
-      "sha256": "084c2aa2dbf6813a7eaf8d28b2e9cbbfd4383487ab6f0991ccedbe0811606394"
+      "sha256": "b5c131eae6a7dbac6917cbf954cf59250c1437fd88ce93529a2b04e1b332363a"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/editor-widgets.d.ts",
@@ -1802,6 +1834,22 @@
       "sha256": "d9c54ae8446c2025132ce54dd441e98263197bf646b5f21ad72bb775f4bbd539"
     },
     {
+      "path": "packages/tockteam-tocktutor-workbench/dist/file-recovery-dialog.d.ts",
+      "sha256": "c98f6db6a6eed57bd9356d8075915652ba246c20238004fdf77403a11a571b32"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/file-recovery-dialog.d.ts.map",
+      "sha256": "1178b5830eed412d01ae63466eb4b3e051956524e21f9b42f453b86e4b8ebe0d"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/file-recovery-dialog.js",
+      "sha256": "e6c1f5c0d01636200d9117cc86f755fbf80dc8090b942cb9693b3224be8e932f"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/file-recovery-dialog.js.map",
+      "sha256": "be3c2a65e54b4c42ab4e065abff197de15a119ac342e3397c56ee3372d800e86"
+    },
+    {
       "path": "packages/tockteam-tocktutor-workbench/dist/fonts/FiraCode-VF.woff2",
       "sha256": "408e876a202f15ea6ee307a70a65cf40ceb222c589a0b17e0a3a371db96dd49f"
     },
@@ -1810,36 +1858,52 @@
       "sha256": "1d41e10031ab125302780a05ec4c91d218e47db0c7e37cf315cce5e608cdc25c"
     },
     {
+      "path": "packages/tockteam-tocktutor-workbench/dist/graph-settings.d.ts",
+      "sha256": "76e1f1e8132f87e1e5c0b1bd1de30aa1ac5dfb984622f612046c856950f2573d"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/graph-settings.d.ts.map",
+      "sha256": "9bb0c49446eb4a5faba3b2b570d996132070dc7882f644196870c84e86d05ca6"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/graph-settings.js",
+      "sha256": "ae1c70a862f2d74d067d1e8cbd7ed3eab24f9e1d8162cb0ae315a2b6a59c0ec6"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/graph-settings.js.map",
+      "sha256": "239ceb0702ec063abac6b5aac1031b30d5b18ca3ff6f8f5c8c84ba5497ff4f4d"
+    },
+    {
       "path": "packages/tockteam-tocktutor-workbench/dist/graph.d.ts",
-      "sha256": "c4b2ba71865da02539bc61f495dc5210c5193d7f9a2d53bbeb88b27fe589a9ea"
+      "sha256": "5bb8a7d241ff8f4a9fe1002e8fc393a171a02322cb73ce287f5d83ced8a7fe71"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/graph.d.ts.map",
-      "sha256": "9f76b78394fed312d41f8edb2a626086e9c1608292f68fda97118918ce6c835c"
+      "sha256": "e34c8a4b4af9ed69431ffc9ec640382b3b7cf8362265be24d0de91acc56b08c5"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/graph.js",
-      "sha256": "72b459c35f11bf374f52f709140598c8a0028f50d8eb3c6db4cff0e982546b15"
+      "sha256": "36a114d14e1d0252c25c7d1cece51e7b27657c32647c9b74000a574848140aa1"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/graph.js.map",
-      "sha256": "b36e28a5a7ea30f5646f5c4f92bf1a40f49b121f6ffae3f66df6b99e32666502"
+      "sha256": "87292fc7b3a0daa69d805ec91775c9dc8ab692c32f5879e13be143485355bcdd"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/host-read.d.ts",
-      "sha256": "92f1b7e6d71edf44295a4b669c22db7577b07519a244fafa3476c932352e210c"
+      "sha256": "3883bbdfaace3d7ab469f710e4bd6c8a7fb144f1a5b0bd9270848aecde6ee740"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/host-read.d.ts.map",
-      "sha256": "39c27abf66c5e8f4d2e611f030c5af96e1c1877a286131fe18991812c9210c04"
+      "sha256": "0505394033ccf43a3f987276d5b3d3e0970b84c2a8563e114e4035e943e86dc6"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/host-read.js",
-      "sha256": "3f35735c7094ca4b21148814d6b3491676906db4f9c33def4f8842eb6ea045e4"
+      "sha256": "ae929cb98ac16a27e420a7638d51705d02c0ff00da55c041d2d9f7a5b95e50dd"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/host-read.js.map",
-      "sha256": "3d0efebc46a4b14e191d4191ef8a6f72b11afca880b731e7b251ae46bdd4c4f4"
+      "sha256": "0eec4fd8deca61a90869f0bd9e7ff6207e915197ddce4419163313a5da69cf2d"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/image-resize.d.ts",
@@ -1911,15 +1975,15 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/linked-note-pane.d.ts.map",
-      "sha256": "4be629c777823972b3376f98eb01d8a048d6f456081586aeeafbf5fc3d2ac074"
+      "sha256": "2e690bf5c42005e1117a030cd6f0aba934234c4de8b8c3fd2d60082debcbc50d"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/linked-note-pane.js",
-      "sha256": "15af1538a8526ca836db608cf6e7306df0133052d61d7f9924d0c7ee3f17b280"
+      "sha256": "808d48de4ecd7e731d17d0959ba2539cc6fcf096cb035ce55282edcff7962aba"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/linked-note-pane.js.map",
-      "sha256": "b71a7bf0dd09239c941b0c9c07dd0a5a606345eff3fac52eba789f5e1fdc67c0"
+      "sha256": "c324bd6ff5be862182809bd8175ac4329755b8b5bb261be5085e887436f2d65d"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/live-preview-authored-history.d.ts",
@@ -1991,31 +2055,31 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.d.ts.map",
-      "sha256": "223876f4a132e969d33c8f3b061b5398ae71c376697969cf5faf5876a475bc0a"
+      "sha256": "5d09e4978f114d44059e80330aa7578cb552ce292779a5774700cc2eddba7eee"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.js",
-      "sha256": "501ed6d21e9465fc5786df29d6d6ef0b144f7d1bb46dc0a6800c96e90a618691"
+      "sha256": "8864ae9c3448076fe9c67994ea0b1e44ec3adae00b24f27304b04bd8e9f4c0b1"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.js.map",
-      "sha256": "7674d8e3f340c560f2b68e36b542041a1e2c6e2b9f901370d702099a9d54b207"
+      "sha256": "5c4ac2b68ce4d2521b4f586cb86f036bdc45d25be8aa9aa613177d5678ede89b"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/live-preview-editor.d.ts",
-      "sha256": "f54ea01811af1446469d27330dfd89d916595aa458b15cd7231a8566de33044c"
+      "sha256": "7a8c2aa937fb9dc5547a3f98a2cebbb87eca74adb55482834385b48d1a7a8d1a"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/live-preview-editor.d.ts.map",
-      "sha256": "76f087b7fb2735fc0dfa50d67f8698a498e42243aa0a8ec909240910aa98c6b2"
+      "sha256": "5f0360bdc071ce4bb42122ff1e2dcf0d2c60d23400472f75d90b0c622ae80571"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/live-preview-editor.js",
-      "sha256": "cbfc396af71f8be90334582de91d4f688c037946593998b329633d8ba69e5c86"
+      "sha256": "c9161408ae4b31250eff83086a8c212a9653076e2fd50e2e7ec95d4e6ea41da5"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/live-preview-editor.js.map",
-      "sha256": "e964331896585a6d384f07be4d3967441d18370cd96fb8fff5b7a1f1422fbbe8"
+      "sha256": "5ae6b334d935f44f5d59beda13bdf47dcd5fd148157c5371a96ff27866a422c3"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/live-preview-embed-widgets.d.ts",
@@ -2082,6 +2146,22 @@
       "sha256": "b655831c364645a52b03b1c47dc803f2c92de08406fb7babf6288f36d9c521b9"
     },
     {
+      "path": "packages/tockteam-tocktutor-workbench/dist/markdown-palette.d.ts",
+      "sha256": "ec78a56a9a8b9cbb347568a322a7d06dce72b8b964baa450345a2c22497c1397"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/markdown-palette.d.ts.map",
+      "sha256": "edd6d238d1b5a0537e5380451195a5bfa46a2510620f4056cef4f5798e09e535"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/markdown-palette.js",
+      "sha256": "30e70055d1bca91956ac26a24be32a1247aafdeb8f0c964e0afa8aa5a426d88f"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/markdown-palette.js.map",
+      "sha256": "25e12cd2e7a812ecae1e45c58b988c06da802e299836678bd4b1c40285610c2c"
+    },
+    {
       "path": "packages/tockteam-tocktutor-workbench/dist/markdown.d.ts",
       "sha256": "6edcea19cc7058002797104fa87e1510ae81b554a514a26a485d7a6ce2add0ba"
     },
@@ -2123,7 +2203,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/merge-review.js",
-      "sha256": "618e4f7b69d5b5431b692ff2f628441c5b5dd8d2711d5e2d2f7cbfdcce3b286e"
+      "sha256": "6f79e7be4cb76c5ea29d008c7ef6ef85bac3ecc43796941ff2a4ab8d7d96844a"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/merge-review.js.map",
@@ -2231,51 +2311,67 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/native-actions.d.ts",
-      "sha256": "0bc842d08f082225cdcb9c860aeb79778551b2fb81f5ec9824e3889266b178a3"
+      "sha256": "21ca2a59f85f5ff2f10bff21e4ac6892ba746431e0726ba42d1e4fb540e7a7e6"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/native-actions.d.ts.map",
-      "sha256": "b406357fdef30055fe7b2f26b365d4d0c341d231dad290004d7955009c9e5610"
+      "sha256": "f31fd2c1e80d25066c2c99265f94eb00132cebc347bb42b33a8f09aac5ccf6cf"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/native-actions.js",
-      "sha256": "bf723568f17cf760a69dd87b6cb6cf58beec29a88df85f348df20674dadee1e6"
+      "sha256": "86121eaa295ab9acb5f2c23c9dcda55751fede7401e18b48114094459fc3b3a8"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/native-actions.js.map",
-      "sha256": "c3fe8bd21a237288035c5e9e0176dcd7c7b530b8b14789655d98350a058bb29f"
+      "sha256": "bdc51b5db9b4a1fee8ff3f3d58789fb4b964e2cfd91fa362deb4a434598c8357"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/note-backlinks.d.ts",
-      "sha256": "41fe477d1607e172a22e44f15726410c1ac4db13f27a67edae6d36e4452ba56a"
+      "sha256": "6b17459d9cef8afffe3f70d6cf929411a5fa58b58c0dc19f84acfc1d0f1f2257"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/note-backlinks.d.ts.map",
-      "sha256": "1789272839e08112ef4d55035cbe4995f36290a9dbfd6cf26b995c389ac4f1ad"
+      "sha256": "ba9ca0345868f933bf9c1c5e9603a7eb58f4095772bc18a41ab556aa4567aa72"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/note-backlinks.js",
-      "sha256": "b1d9ff9087169921686cd104e9fdd803579687aaac66d4f8631ac90de341182f"
+      "sha256": "ffe6ed3f106220258c6bdd3ed2ea000254f21637b3be8299a04732db95b1c8a9"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/note-backlinks.js.map",
-      "sha256": "6be610470bf7f8cc582e3e0ac04ee60b6c36515cb4ab5d0f6e1cd1cef0743bf8"
+      "sha256": "b5a5e06a1f9c36e162b1e2bb593174c9dd460714c759b107852c508db49dc0a5"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/note-graph.d.ts",
-      "sha256": "d28f66f0cde236cca219dedd576bb685d943cce962110dd63395e4a57a92a3eb"
+      "sha256": "55401a29265b6611ca33905084c5a549996bc19d753020545698d9d18f8d5bc4"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/note-graph.d.ts.map",
-      "sha256": "3264503a40707f171c9b9331751ae5af5f597a816fe190385431fd6e2c08e6f2"
+      "sha256": "daa39e59d43a93a8c90f7d9134d3077527b3b9054eafa69d25ee51b851c61350"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/note-graph.js",
-      "sha256": "f252e62f1e3b233b928ce1fe257172d39ab802b0b85d5b20a9f890f55882b99f"
+      "sha256": "7d8072fa15af4774674428442979ef9ee12e7be02a309e64450b4e71507faa6e"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/note-graph.js.map",
-      "sha256": "0ad999dce8e6f9fa9c9801e76923c5ef91d2ad19b771a26c4fef83ad9e7bcfb4"
+      "sha256": "2e398002e674acde70ea1e154d317c03c6e10572d7baf9d27e79fad4e69d677e"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/note-link.d.ts",
+      "sha256": "e1678ba2191ccfdbc96e9f3b371e10d3864b018f9dcd2c81a449a6d5bea406f3"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/note-link.d.ts.map",
+      "sha256": "ea80edb58ea2703931b048e3fca406b976a0a70f3f0c7ef23cb97ecb973ea50d"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/note-link.js",
+      "sha256": "95c83df6a04fb130c1743ca5fa50ef945e68f3a457b9da9ae981f115997e5a28"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/note-link.js.map",
+      "sha256": "552f874fe5ad0f2142777b817bf240822a546fac30eaaa38c8a4b26b500f9b99"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/note-outline.d.ts",
@@ -2599,35 +2695,35 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/pane-tabs.d.ts",
-      "sha256": "b1721e7f8cef18baf8edf843e65040850a4ca48ec4c5d43958625e0533876d98"
+      "sha256": "8598549225e7a9beb2306096f263186b2c0084e8a59588ad489b8f157b806f1e"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/pane-tabs.d.ts.map",
-      "sha256": "b20c33e1e68f2d85537bc2a48380db8ea950ab7c6afae944ea6ebb7e7cd8209b"
+      "sha256": "f79533168cda49c6cd76727d2354ce34e12e206ff72da99dd5b1d9f9e29eb9fa"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/pane-tabs.js",
-      "sha256": "7ba45b42314ee723f1d03fed65435a154826f81031c956c765eb19ffa34a3266"
+      "sha256": "561e562a3f379c38c6e07e1c24868935a4d228173b4ae5fad7a3bc9c9e142f3e"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/pane-tabs.js.map",
-      "sha256": "4c377d003a41c5f789d15eb497278d23e3422d937cd5dcdfc0c393d45eaebf39"
+      "sha256": "8374fc4dfbe49066c4a6f0af2e49d8365b3fc0896ac11a8020a2b0e6b968ffeb"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/properties.d.ts",
-      "sha256": "e639c282a2053e5ed034e22bfe9094caf642ba906cf9ddf1af4048543cb0f747"
+      "sha256": "2b014d84050ee7203809bbe622365a018e7f638329dbb477bf9e803cfaa51c5a"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/properties.d.ts.map",
-      "sha256": "7eab036a315455fa97fe1d9eedee6f4b509214e96c8f2fd7f7bafc71e85b7eb2"
+      "sha256": "ac67c0cb20bc8af5f428c217965e07322e6b71460dee77eea72d795cd5996b59"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/properties.js",
-      "sha256": "e360c6a205835610a1cffcd0ad4ee32c297e13d9cdf1c4ec42aba92411101ad6"
+      "sha256": "1f83608b91254a40f6924bede81f99aa0b539a9b901410fb9cef626b51283a93"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/properties.js.map",
-      "sha256": "64e61cbcbd06bc6f20055fbaa9a7d66a53ff1a32882ff69a8b409e7a01acf678"
+      "sha256": "65046dde60f52d4a2cf4120182fdd87f40a19ecb07bd771bde942d7a22372b8a"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/property-suggestions.d.ts",
@@ -2644,6 +2740,22 @@
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/property-suggestions.js.map",
       "sha256": "4f9bafb46cb756f7429e7fbccff2128e0b051f845e234d1e9a054e9b23d767ca"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/remote-attachments.d.ts",
+      "sha256": "ba43a7081a86223256b8bb26aa76e4585c187fefe0ac7958dfe02d8ded9d2e50"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/remote-attachments.d.ts.map",
+      "sha256": "9da0dc7f0bfbd0e96637316b85b0ac5a0d222126f066b84dd90b4196de328a8c"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/remote-attachments.js",
+      "sha256": "c3d487afb9b3109e84e8c978dd4cc972943a5e934ece938ad2b7196dd8123b5c"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/remote-attachments.js.map",
+      "sha256": "52e901fcaf56e2a20b5acdc3107b259d3add46f9a6c3a685103ae5c8c73aa8bf"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/review-panel.d.ts",
@@ -2679,19 +2791,19 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/route.d.ts",
-      "sha256": "ab06dc3decde32c1c2bd139a162584f9983077ab4147f443819e338dd8138591"
+      "sha256": "5cee044858df2618dfd0d414e76107fd037be207b469b4ae6433e823b1573818"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/route.d.ts.map",
-      "sha256": "7efd71897036c2ee1044de658243a9f5137f47691e43cfc7d2b48022aedfc32b"
+      "sha256": "7030c0cf0e8162f873ae3ae065926fb3d887ddf6e3e0683458007aeba823cc22"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/route.js",
-      "sha256": "b752a42bae1cd790cc07554d908fe012fb7b10f59c8235e25d49fece69c5f8cc"
+      "sha256": "0e95fbb6f5da88907cdfceb93d0981a2a51299b051a5f6185b4c4931f0eb1996"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/route.js.map",
-      "sha256": "2fe2de01b268b9b7ef3d4e72c90c2f07f259168c0ddee9ecf55043b61e67c19c"
+      "sha256": "deb16780c436f6aba0dc2b7396b5e2e96b7f81bf48f9b9a479e47efb21ed3410"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/search-intelligence.d.ts",
@@ -2711,35 +2823,35 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/session.d.ts",
-      "sha256": "8d69acec9a4062c24b4cd58f9ca44c269325021fee8b4083638378fc5f11d0b2"
+      "sha256": "1fdf551d9d0c40250c08ba90efbdd7b38d5154a33369933d5eb7869eceee6b3a"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/session.d.ts.map",
-      "sha256": "c1091424cb230e940af58342ecaf05cf79baebbd5fc465e5dedb1ba934803485"
+      "sha256": "83f23066ccae6cc4540e98ff33eed4bc7da4d9536cb455c1a1d51688a49b4caa"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/session.js",
-      "sha256": "d0add73eca2b1ec6209218df7d9011f153c4df8b5912ca783b5446897cab97e8"
+      "sha256": "1c154d51be821f4b1762dfe130c962e5606fd601244e1e2c8b25a30f95cc7723"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/session.js.map",
-      "sha256": "4e7222d92cc2fe2e39598599880e897804ace02ffd4092db98769ec6164dd316"
+      "sha256": "f5274ea564d7e3e6429beeb9e292cf13ab59d7879b341f6837738d43128c23e4"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/settings.d.ts",
-      "sha256": "05e3e287f5bc9da01e9b39196062ed37a15bee86cd0b45cb1c9e0388252ad62c"
+      "sha256": "b1cccd815e2bfe3a2e6f2694d4d5e85cc31a3a6494539e061d69916d7b96b0a2"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/settings.d.ts.map",
-      "sha256": "e6bd097f4e4c2b883c363f97d0f64508fe4eb5d08262caf6209565503c819ed7"
+      "sha256": "20c52f7433ebf1fbae544077cc8eb36303df52e21d7aae0bf0f0427d0e2bac34"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/settings.js",
-      "sha256": "e59f1a7121f3922dc2b465f4fd7a9feecafbc99e20bf97a7774966ab8482363c"
+      "sha256": "a618481b616c57592e4a0bce6610665580e27c596b783740bc2b8109d526b8dd"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/settings.js.map",
-      "sha256": "cb8063e43f1bdfe24f28eee03cc960eb2d0ab13977ff0d8b89990f0bdb7c9296"
+      "sha256": "4ce6735ef5a5ad7ee7f01886a41624b317b612972beb7c8db0d9b21ae5af9896"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/sidebar-note-menu.d.ts",
@@ -2779,31 +2891,31 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.d.ts.map",
-      "sha256": "8b7c5c1a472f0b24c268b80d72fa8e4dd7b27b659b2b565dcf14012da2c4bfe9"
+      "sha256": "8e3f021bbff22bca7dea2fd3f6bd32d0965427d08033c72887665b2324a5f5b7"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.js",
-      "sha256": "435ca93fd51da6e280bc8b7967bfd08639c0b5a6cc699ce0dfc424f9dcb386d3"
+      "sha256": "c6640cce33a2b2cf5ba55ecafee3e5bf41f2cfc433aa81a081e63240be1778d6"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.js.map",
-      "sha256": "2d08106d6f4bd769687f22238b51df46cee79c22fddfd7251745dbc6ce5caa0e"
+      "sha256": "9dccb6be77113dddb04e42b52a819b83a73b2ea325ff6106f1461045dd518543"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/source-editor.d.ts",
-      "sha256": "4ddeb0a5aad13cac805df9d4d2a261b62c7e462d6bfc628298fb72450527461a"
+      "sha256": "22a746f04919d0dac40f22f9aeb9518b7ba08db9e21d519771fae2ea4a3922ff"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/source-editor.d.ts.map",
-      "sha256": "41c9995fd09fb64d7d5c80d424cc9283fde39bc1a960191bf7a4e28b7d7f2bbd"
+      "sha256": "f5e02823abb16d653e46fbc509394808a5cddd8105749dae1b540d9dca348e59"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/source-editor.js",
-      "sha256": "1fcad217e299e1dc2d41bfb138b67cc79dce2df0ff940cd4e41706b24cc8715a"
+      "sha256": "c7f5988455cce4719c51349e88045653556ab712a4f634214d21cb9a3492c107"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/source-editor.js.map",
-      "sha256": "9b2acbefe46f2d51564785bcfc9b5c96e0834e2ef90e8405c6fcf60bf17166c5"
+      "sha256": "7eb822bd8c19fd0fa3dbe30003a4b8c5f354abbeb16b20da1813f77cbbf3cd8d"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/source-embed-widgets.d.ts",
@@ -2838,32 +2950,48 @@
       "sha256": "ddaeaea32ff617669cd58cdfee204e91939c8851386f1ece2fb1550b7eff3469"
     },
     {
+      "path": "packages/tockteam-tocktutor-workbench/dist/support-dialog.d.ts",
+      "sha256": "91d2b6b33d81c2f2d2587f9e3c325a619d2e772b7be38c3094a60c03b1dafe29"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/support-dialog.d.ts.map",
+      "sha256": "c878c1f5c535e9449f7c5b4bc9f9e1b47367814828336971ba782ded5a1ca126"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/support-dialog.js",
+      "sha256": "9e0aeb9060ddf4b012f7042115dbe9605dbf4a9e55ea6117410e5ccf5cfd4f41"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/dist/support-dialog.js.map",
+      "sha256": "4e7bc9f16fa0f031c5c5a437b2c1a709dad690a2cd430535fd5c7a498f12bb2d"
+    },
+    {
       "path": "packages/tockteam-tocktutor-workbench/dist/typert.host.d.ts",
       "sha256": "5e2d26ee86d0fe170dac8cd3f5854e67bdea334c57f40a5766ace57b8304c17d"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/typert.host.js",
-      "sha256": "6bf90dfcc7146375bf509faf04ba8800bbceb31a0ec5a038f169a88a529af8c3"
+      "sha256": "eaf743570faa254cb375e59685da147759d2cd4ed12bd6dd513f45e1bd016842"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/typert.remote-client.d.ts",
-      "sha256": "43794d31eb32095a5fa3a860254f6e50ebc68b3a6a68f8b3e903b458d5f8c41b"
+      "sha256": "57759ad4dbce11a1484eebff65457db8d7d8b77cbe583fba4a94c82973e59e99"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/typert.remote-client.d.ts.map",
-      "sha256": "df8404969f6dc6830420068c20585412fa63a56d7860c649d1ad24b429627c6b"
+      "sha256": "4c30ef0960c12d3419097b3424fc3bdb41b6fe9c57c04ca9769253d122862dfb"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/typert.remote-client.js",
-      "sha256": "6f11c9845e7f7a1ba252535131fcd673f5bae5095583e12d7f1e8c7ac10a3b57"
+      "sha256": "6e8f44c4a759df4d8ce55b47d39605f5789274b4d5f5b8ba2a5920e6ca07540c"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/types.d.ts",
-      "sha256": "f937bdba590d7bb7cab0f20c981cbe248db4b7ecf61fdf84c1da255252b2c7cb"
+      "sha256": "8fdc883433434490dd9887f8cf77b312f96611c101a9b1ff4d582753284cbb99"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/types.d.ts.map",
-      "sha256": "3536398480ffc706aa172838cca2e334f55f9c2a5e5f014304d5fa9f0b35578e"
+      "sha256": "0883ccdd7bd5a39eb58fdbfaf2798d1651a9ef04985cc73c5a02aef150a56cd9"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/types.js",
@@ -2875,35 +3003,35 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/utility-panel.d.ts",
-      "sha256": "e492c90fdd6ba1e5668a6ea556bb48b3a978e0237a468d08aa684cdebc536aa7"
+      "sha256": "2cf60976bcffe7f0140f281b00734ef16daba2b00fb65d0f88c0554eae0b556d"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/utility-panel.d.ts.map",
-      "sha256": "2cd919e8778acef88f6ae45b3b4a05be110e23b81170f93d56bca455ae908d50"
+      "sha256": "dbf7c3b6a241f3b8f1b43ad5bfa74fc91086b3d4a116ec943e79166e63e49ecf"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/utility-panel.js",
-      "sha256": "3420a8a2e9f97e5ee542993bad10277e1c811d747ee8412d5282acd454ed3dfb"
+      "sha256": "6739f1acd192985cf1d8ffcd9c8a7a1d450a919e82dbf950d8be071b0560b4d8"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/utility-panel.js.map",
-      "sha256": "4fc32c64cd50343478b118f2cade222d4d2dec285d59443acec1fddeb1e1a6c6"
+      "sha256": "8c572224109f63bfe13983793b1d4417ee8bf9abd8b92c43c6416ef69a53fbe4"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/vault-dialog.d.ts",
-      "sha256": "afa5dec1382dd06c0ae46793615d5f29487cd09d57a7d88507e3e4d57f1f7702"
+      "sha256": "9a46337a549efbd694cf3bc87df3802a46fa69c65babe4349d09d0c507303bb1"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/vault-dialog.d.ts.map",
-      "sha256": "2e31fd3363ed758563901dd5993be253cea81ce6d11f5dcac5adf7ce2409b78b"
+      "sha256": "93894380efa5c3a30c3ca2da9065eb5a3244fa0c42d41454c0516dbf91c42de5"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/vault-dialog.js",
-      "sha256": "cdb8e9180d9f07e3eb0cf88cea045c0943e1ec9d12688a5ded97547d99f3e701"
+      "sha256": "ca45cb3d7f72da01e721f2e885bbee34a69a58349c452ed9b9c49204c1067ead"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/vault-dialog.js.map",
-      "sha256": "9d83bfe6f0859d26286f8ab3bfea106f145e22dfdba514ca70ca2e3898a7be68"
+      "sha256": "33f30fb3d87ebfb05a0e54bac456175326b160241a07284b0075beb89d83c142"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/vault-events.d.ts",
@@ -2927,15 +3055,15 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/vault-properties.d.ts.map",
-      "sha256": "f5e04018bc700575764128dd772f4bf8e784bc24d17168efa4389a495dce51fa"
+      "sha256": "c7b8cb6acce2fb6114bd7c72eb440af675c12e928e25879cd725c8dd472a5e47"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/vault-properties.js",
-      "sha256": "620531904e0314a7e85ca57e48acabe2d28ae8ce52ee706e422c4da2f26e01a1"
+      "sha256": "0c4c2ebc3d5f552830a8bf32b4c9b27d1a72af8bf013e135d0b0933858517a11"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/vault-properties.js.map",
-      "sha256": "6b34bbf72b85c14be6db8cdd3f925150e09556454f674a910506cd8e186d2e32"
+      "sha256": "e6799dc2fbbaaf6ee80e7b6b1101b7919ff36e3aa8a43d8fb12001260f8efb21"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/vault-tags.d.ts",
@@ -2995,7 +3123,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/scripts/generate-typert.mjs",
-      "sha256": "8b28594c44d02f52f4425555727f9a41addb92ccb49613016efe6893a0ae9b0f"
+      "sha256": "73ab9366bff26551aa1cafe718ef49ac34112c17fc81d971671373fea507eeaa"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/scripts/mermaid-frame.mjs",
@@ -3008,6 +3136,14 @@
     {
       "path": "packages/tockteam-tocktutor-workbench/src/assistant-panel.ts",
       "sha256": "2aa19cfdc562cbe3cbd4225910d4dada1b4e65e857c455d355b08a160f93f732"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/src/attachment-download-dialog.tsx",
+      "sha256": "1081cd7b391f0cf27c4c436ace7ed263d1dbd0bdcffe052e5e9070193ce3538d"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/src/attachment-preview.tsx",
+      "sha256": "0476d1f17b674ab8cd891f27d4fa96fc7668ada359a25a855cd2fa8b0ec8229c"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/attachments.ts",
@@ -3111,7 +3247,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/client-api.ts",
-      "sha256": "5cdb0f250af74226ff8fe8aff5a2400bac6ff83f6657d4ca02477eade75fb799"
+      "sha256": "fb24b83a2427ed3aa771353b67bd8143d790b98d8b8346bb980d9d8360a48911"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/client.ts",
@@ -3131,7 +3267,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/editor-surface.tsx",
-      "sha256": "0d7d24fbcb42078f1dc0f1c0a6b1ab0f4cb9fb2adad992c38cade21de4636ef4"
+      "sha256": "53e4e0cd543a79f27e81f5653174b4e063b5736c3351291303934fd98eb02a7f"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/editor-widgets.ts",
@@ -3146,6 +3282,10 @@
       "sha256": "a7d10875f41bc9ed02179082e62f13a5724e8237b72538cc6a0a1e735770455b"
     },
     {
+      "path": "packages/tockteam-tocktutor-workbench/src/file-recovery-dialog.tsx",
+      "sha256": "ad5fac1856b518407830d4491eb2755f611f438083bcf02a4671f7090de965bc"
+    },
+    {
       "path": "packages/tockteam-tocktutor-workbench/src/fonts/FiraCode-VF.woff2",
       "sha256": "408e876a202f15ea6ee307a70a65cf40ceb222c589a0b17e0a3a371db96dd49f"
     },
@@ -3154,12 +3294,16 @@
       "sha256": "1d41e10031ab125302780a05ec4c91d218e47db0c7e37cf315cce5e608cdc25c"
     },
     {
+      "path": "packages/tockteam-tocktutor-workbench/src/graph-settings.tsx",
+      "sha256": "b378a4dfbe3516a218f9f89fd3a7161cbe693208abd0ac6503c9cb85241da833"
+    },
+    {
       "path": "packages/tockteam-tocktutor-workbench/src/graph.ts",
-      "sha256": "0f4ab604364efe9f4e7d035101885040c386d2f05f06883d296c2cffdf9ec60b"
+      "sha256": "76e1f4d0680861349f766305931d563b83157117f89a418ba5aa113a51d07445"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/host-read.ts",
-      "sha256": "f4ca0dda583bd05e51b97e8eb9ecf468669c4d53e3e7c0c50c2a6034fb60d86f"
+      "sha256": "2c3490250518fd48a366bceacee757992f71bc35d85c6a0d78d95c4347b9442b"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/image-resize.ts",
@@ -3179,7 +3323,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx",
-      "sha256": "b39fb4d6420c436429d95a91ebac4b7020d50f4170ff3fc7a10570b7a9b617e3"
+      "sha256": "20ef83d428ca419b8081d728f381dc80985d82a57e9398eb6a32d9feed0805b8"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/live-preview-authored-history.ts",
@@ -3195,11 +3339,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx",
-      "sha256": "077c1e25cc94dc469452cafa98ee488c73770fe2f1ad08d820711544f09a1dd7"
+      "sha256": "9d0dd82a5ab51fb810e71cc40a4a8cd1a99cb6bfec8ff001271779b6fcb029c9"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx",
-      "sha256": "c19f3900486275f8e37d5f9622bdcadec199b8c92b8312d7b646a09f3a9a3295"
+      "sha256": "b8e3371f252c6b8cfac4a63c2c5cef8bf2783e14cb955120b4c917a097753098"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/live-preview-embed-widgets.ts",
@@ -3218,6 +3362,10 @@
       "sha256": "c0d28577b88758329ef7e9b4e6aa14bca9f7f13ee7b088644cde77dc92511710"
     },
     {
+      "path": "packages/tockteam-tocktutor-workbench/src/markdown-palette.ts",
+      "sha256": "0e469a44c97356a9db7d4969ef47a80126c5a1813d4d78e2459e2318c3892ef9"
+    },
+    {
       "path": "packages/tockteam-tocktutor-workbench/src/markdown.ts",
       "sha256": "2c38ca016b8d463e1933d4ff956dcfc5f22aee9eba9ae539c31c767e9d40f883"
     },
@@ -3227,7 +3375,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/merge-review.tsx",
-      "sha256": "d28c1b529df5b12aed5956104bd70c1b91f96aef3bf228749351e58a00b732b8"
+      "sha256": "fe6e714dc6386c13fdbbe89311b824690b41a600a0c8ab95e2b4669fd9e30699"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/mermaid-asset.ts",
@@ -3259,15 +3407,19 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/native-actions.ts",
-      "sha256": "8a1a8b316e74d1d74ba64f891c32120c482b584f7563e40ae6686dc2a6028d81"
+      "sha256": "c2491f7256d560631056524c24eabd564a28ea0d28cd90acb96a4a67bbedf83b"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/note-backlinks.tsx",
-      "sha256": "c440b76a55bf0beeeabd91652a536f40a3946f5d36cd40d2ff1547f354ac58a0"
+      "sha256": "eaf37cbd522b08e3f7af9d787ed8d0a3428a8ab66651108b2e019ba49ccc1671"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/note-graph.tsx",
-      "sha256": "12a1cc6543260300ba57da7e58ade7d71159d2796ce18f17b4c3b97dd9d57e7a"
+      "sha256": "7ba7d430de2b1d953a5f7416d2770e19e417527076410ab046b47fcc0e44ff8e"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/src/note-link.ts",
+      "sha256": "819a0b52c3cfcf039eba9c524bedb1dd9e0fff1749950de5ff0a49a12a27ab9c"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/note-outline.tsx",
@@ -3351,15 +3503,19 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/pane-tabs.tsx",
-      "sha256": "e8cd960433abc284afbfe7db25f19910303f5dd6dcac7c7e331ee2b2aefdcb6f"
+      "sha256": "d2c4f335806630cede015bad4e27e8a493ee8fc4c9e48aacd2f6cd70dca32167"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/properties.ts",
-      "sha256": "f204e8ed63e935845763b718e0fd21806303933faf427149731e19b563223570"
+      "sha256": "9760e3c48053bb9acbfac54377acc444c303c951bec18f42e4a6d7e1cd2ce7ef"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/property-suggestions.tsx",
       "sha256": "202e2d1a8a3714481d32e4d9db545f168a7dba16098946146b9f45c27384dc42"
+    },
+    {
+      "path": "packages/tockteam-tocktutor-workbench/src/remote-attachments.ts",
+      "sha256": "818b24c790dbc2abb9d694e641d4765e74017ad27ef4707a7575b5086b23adde"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/review-panel.ts",
@@ -3371,7 +3527,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/route.tsx",
-      "sha256": "27a63b2453fdff86a81140d64265d5884351e2e06beb3c82ed12acdf96672e32"
+      "sha256": "359941f577c219fb31123c8e400bce91917ebb3bf6538586073170aed62117f9"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/search-intelligence.ts",
@@ -3379,11 +3535,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/session.ts",
-      "sha256": "5343e3ec391cc750c80f63ca5c37250df29f9dc6725e0f6c34715f9da81b5670"
+      "sha256": "7163a6baa813c131186ccb9381b29d6107a50edc75be7fdbc7d634ac3d9ec6b6"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/settings.ts",
-      "sha256": "f17c54d5e93c59b7f16eebb61207627defa014f02b196d211a106f8ead847308"
+      "sha256": "df2c5da78680e3055184d204407d594cfc9818b9ec8bd148922e9a504f69a179"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/sidebar-note-menu.tsx",
@@ -3395,11 +3551,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx",
-      "sha256": "fc5fbedc866c582019b5447de914c3783fc765348d46917933d25d7aa8a1c91f"
+      "sha256": "81fd1c5a559594b67ecf4d35d406ca02fa92de6bde0e525d92ff61ac08c385b4"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/source-editor.tsx",
-      "sha256": "8ed58e261b2f551a4ff46fabc5dd7333473b0e2bba18d6cdde49c4c717b71756"
+      "sha256": "978edbf8056366bbdf5b4712f0edd4be7eab7c2451ff0a6d1b8552d9216d668d"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/source-embed-widgets.ts",
@@ -3410,16 +3566,20 @@
       "sha256": "e10f6b852eefcdb3d34fc422d5ce992a93254d1773dabe6d7c124362063fc71f"
     },
     {
+      "path": "packages/tockteam-tocktutor-workbench/src/support-dialog.tsx",
+      "sha256": "dcd7340e709947e3afc8c6d43c70bd4ca03c00b9baeef21c5d8fd6b06bb7bf8c"
+    },
+    {
       "path": "packages/tockteam-tocktutor-workbench/src/types.ts",
-      "sha256": "2fb98748824d4cb6e2dbf39d00128e5749eb04ad5108881285d0cbd500f3125f"
+      "sha256": "ae258a7c77e5cbac71d749e7be447e7b782b7ce2b4aea3e5f0203b0ed965aa22"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/utility-panel.tsx",
-      "sha256": "878343af7c1150a500dfcffcf183ba65907fa272450d61af38d4b205f1d45b38"
+      "sha256": "560f311de4481adafc4efa4bce5afd0f686d29a8f5d730f602aab08b697f965a"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/vault-dialog.tsx",
-      "sha256": "336474beb1e77001645a8bbf94184a735fdd30024814c880af3b9dfcd80ce3ad"
+      "sha256": "1f64b2ac2da653d68db1371a1977f63ec3d731aa98e4e9d8f71b5560a52e3f06"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/vault-events.ts",
@@ -3427,7 +3587,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/vault-properties.tsx",
-      "sha256": "d700592ae8a6998221045755fa81ef45672cb291c7b14e568957840a9d6ad1c4"
+      "sha256": "5916c0b27b11aaf7e2e7f8fc99178269898ab44c61a9d5af55741f72bdb59d83"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/vault-tags.tsx",

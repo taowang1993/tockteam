@@ -162,9 +162,9 @@ it.each([
 
 it('normalizes unknown directions without changing existing depth or editor preferences', () => {
   const { storage } = fixture()
-  storage.setItem(`tocktutor.settings.v1.${vault.id}`, JSON.stringify({ graphLocalDirection: 'incoming', graphDepth: 3, pagePreview: false }))
-  expect(loadTockTutorSettings(storage, vault.id)).toMatchObject({ graphLocalDirection: 'both', graphDepth: 3, pagePreview: false })
-  expect(saveTockTutorSettings(storage, vault.id, { graphLocalDirection: 'outgoing' })).toMatchObject({ graphLocalDirection: 'outgoing', graphDepth: 3, pagePreview: false })
+  storage.setItem(`tocktutor.settings.v1.${vault.id}`, JSON.stringify({ graphLocalDirection: 'incoming', graphDepth: 3, spellCheck: false, readableLineLength: false }))
+  expect(loadTockTutorSettings(storage, vault.id)).toMatchObject({ graphLocalDirection: 'both', graphDepth: 3, spellCheck: false, readableLineLength: false })
+  expect(saveTockTutorSettings(storage, vault.id, { graphLocalDirection: 'outgoing' })).toMatchObject({ graphLocalDirection: 'outgoing', graphDepth: 3, spellCheck: false })
   expect(loadTockTutorSettings(storage, vault.id).graphLocalDirection).toBe('outgoing')
 })
 
@@ -263,10 +263,10 @@ it('uses service depths to keep depth-two traversal and return cycles without bo
 it('defaults missing or malformed Neighbor Links to on and remembers off without unrelated changes', () => {
   const { storage } = fixture()
   expect(loadTockTutorSettings(storage, vault.id).graphIncludeNeighborLinks).toBe(true)
-  storage.setItem(`tocktutor.settings.v1.${vault.id}`, JSON.stringify({ graphIncludeNeighborLinks: 'false', graphDepth: 1, pagePreview: false }))
+  storage.setItem(`tocktutor.settings.v1.${vault.id}`, JSON.stringify({ graphIncludeNeighborLinks: 'false', graphDepth: 1, spellCheck: false }))
   expect(loadTockTutorSettings(storage, vault.id).graphIncludeNeighborLinks).toBe(true)
   saveTockTutorSettings(storage, vault.id, { graphIncludeNeighborLinks: false })
-  expect(loadTockTutorSettings(storage, vault.id)).toMatchObject({ graphIncludeNeighborLinks: false, graphDepth: 1, pagePreview: false })
+  expect(loadTockTutorSettings(storage, vault.id)).toMatchObject({ graphIncludeNeighborLinks: false, graphDepth: 1, spellCheck: false })
 })
 
 it('keeps the newest main and linked directions when superseded graph replies arrive late', async () => {

@@ -1,8 +1,12 @@
 import { ToggleGroup, ToggleGroupItem } from '@tockteam/ui/toggle-group'
+import { Dialog, DialogContent, DialogTitle } from '@tockteam/ui/dialog'
 import { defineStore } from '@deepseek-ai/dsh-client-store'
 import { Check } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { TockTutorPaletteContribution } from '../../../shared/tocktutor-palette.ts'
+import { TOCKTUTOR_PALETTE_COMMANDS_SLOT, type TockTutorPaletteOwnerProps } from '../../../sidebar/src/client/tocktutor-route.ts'
 import type { LocaleService, Translate } from '../../../shared/i18n.ts'
+import { installButtonHintPolicy } from '../../../shared/button-hints.ts'
 import {
   DESKTOP_SKINS_MESSAGES,
   type DesktopSkinsMessage,
@@ -42,12 +46,12 @@ interface SlotsService {
   inject(name: string, register: () => unknown): void
   register<Props>(options: {
     id: string
-    inject?(actions: BoundSkinActions): { setSkin(id: string | null): void }
+    inject?(actions: BoundSkinActions): object
     locale: string
     name: string
     order: number
     store?: unknown
-  }, component: (props: Props) => JSX.Element): unknown
+  }, component: (props: Props) => ReactNode): unknown
 }
 
 interface ClientContext {
@@ -151,6 +155,45 @@ function syncActions(
   actions?.sync(snapshot.activeId ?? '', ready, snapshot.revision, mode)
 }
 
+function SkinPaletteCommands(props: TockTutorPaletteOwnerProps & SkinRowProps & {
+  setTheme(id: 'dark' | 'light' | 'system'): void
+  toggleTheme(): void
+  useStore<T>(selector: (state: SkinRowState) => T): T
+}): ReactNode {
+  const ready = props.useStore(state => state.ready)
+  const [pickerOpen, setPickerOpen] = useState(false)
+  const pickerOpener = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    // The command palette disappears on handoff; retain its still-mounted opener.
+    const rememberFocus = (): void => {
+      const target = document.activeElement
+      if (target instanceof HTMLElement && target !== document.body && !target.closest('[role="dialog"]')) pickerOpener.current = target
+    }
+    rememberFocus()
+    document.addEventListener('focusin', rememberFocus)
+    return () => document.removeEventListener('focusin', rememberFocus)
+  }, [])
+  const commands = useMemo(() => [
+    { handoff: true, label: 'Change Theme…', run: ready ? () => setPickerOpen(true) : undefined },
+    ...([['dark', 'Use Dark Theme'], ['light', 'Use Light Theme'], ['system', 'Use System Theme']] as const)
+      .map(([id, label]) => ({ label, run: ready ? () => props.setTheme(id) : undefined })),
+    { label: 'Toggle Theme', run: ready ? props.toggleTheme : undefined },
+  ], [ready, props.setTheme, props.toggleTheme])
+  return <>
+    <TockTutorPaletteContribution {...props} commands={commands} provider="skins" />
+    <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
+      <DialogContent aria-describedby={undefined} onCloseAutoFocus={event => {
+        event.preventDefault()
+        const opener = pickerOpener.current
+        if (opener?.isConnected && !opener.closest('[aria-hidden="true"], [inert]')) opener.focus()
+      }}>
+        <DialogTitle>Change Theme</DialogTitle>
+        <SkinSettingsRow setSkin={props.setSkin} t={props.t} useStore={props.useStore} />
+      </DialogContent>
+    </Dialog>
+  </>
+}
+
 export function apply(ctx: ClientContext): void {
   const locale = ctx.get('locale') as LocaleService
   const slots = ctx.get('slots') as SlotsService
@@ -163,6 +206,11 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(
     () => typeof document === 'undefined' ? undefined : installSettingsStyles(),
     'tockteam-skins: Tailwind utilities',
+  )
+
+  ctx.effect(
+    () => typeof document === 'undefined' ? undefined : installButtonHintPolicy(document),
+    'tockteam-skins: button hover hints',
   )
 
   const storage = typeof fetch === 'undefined'
@@ -186,7 +234,11 @@ export function apply(ctx: ClientContext): void {
     },
   })
   let bound: BoundSkinActions | undefined
+  let paletteBound: BoundSkinActions | undefined
   let ready = false
+  const syncOwners = (snapshot: DesktopSkinsSnapshot, ready: boolean, mode: 'light' | 'dark'): void => {
+    for (const actions of [bound, paletteBound]) syncActions(actions, snapshot, ready, mode)
+  }
 
   ctx.effect(() => {
     let disposed = false
@@ -218,12 +270,12 @@ export function apply(ctx: ClientContext): void {
       ready = true
       stopTheme = ctx.on('theme/change', snapshot => {
         controller.adopt(snapshot)
-        syncActions(bound, controller.getSnapshot(), true, snapshot.active.colorScheme)
+        syncOwners(controller.getSnapshot(), true, snapshot.active.colorScheme)
       })
       stopController = controller.subscribe(() => {
-        syncActions(bound, controller.getSnapshot(), true, theme.getTheme().active.colorScheme)
+        syncOwners(controller.getSnapshot(), true, theme.getTheme().active.colorScheme)
       })
-      syncActions(bound, controller.getSnapshot(), true, theme.getTheme().active.colorScheme)
+      syncOwners(controller.getSnapshot(), true, theme.getTheme().active.colorScheme)
     }
     void boot()
     return () => {
@@ -236,6 +288,16 @@ export function apply(ctx: ClientContext): void {
       void removeService?.()
     }
   }, 'tockteam-skins: controller')
+
+  slots.inject(TOCKTUTOR_PALETTE_COMMANDS_SLOT, () => slots.register({
+    id: 'tockteam-skins-palette-commands', name: TOCKTUTOR_PALETTE_COMMANDS_SLOT, order: 0,
+    locale: SETTINGS_NAMESPACE, store,
+    inject: actions => {
+      paletteBound = actions
+      syncActions(actions, controller.getSnapshot(), ready, theme.getTheme().active.colorScheme)
+      return { setTheme: (id: 'dark' | 'light' | 'system') => { if (ready) theme.setTheme(id) }, toggleTheme: () => { if (ready) controller.toggleTheme() }, setSkin: (id: string | null) => { if (ready) controller.setSkin(id) } }
+    },
+  }, SkinPaletteCommands))
 
   // The pinned General section has no heading; use its own localized nav label.
   slots.inject('settings.general.item', () => slots.register({
@@ -256,7 +318,7 @@ export function apply(ctx: ClientContext): void {
     inject: actions => {
       bound = actions
       syncActions(bound, controller.getSnapshot(), ready, theme.getTheme().active.colorScheme)
-      return { setSkin: id => { if (ready) controller.setSkin(id) } }
+      return { setSkin: (id: string | null) => { if (ready) controller.setSkin(id) } }
     },
   }, SkinSettingsRow))
 }

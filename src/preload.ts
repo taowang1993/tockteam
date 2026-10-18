@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron'
+import { parseDesktopWindowCommand, parseDesktopWindowCommands, type DesktopWindowCommand } from './desktop-window-commands.ts'
 import { isLauncherExtensionId } from './launcher-extension-settings.ts'
 import { TRUSTED_SETTINGS_CHANNELS, parseTrustedSettingsId, parseTrustedSettingsUpdate, parseTrustedSettingsSnapshot, parseTrustedSettingsResult } from './trusted-raycast-settings-contract.ts'
 import type { TrustedSettingsUpdate } from './trusted-raycast-settings-contract.ts'
@@ -111,6 +112,18 @@ void workbenchReady.catch(() => {})
 
 const bridge: DesktopBridge = Object.freeze({
   windowKind: process.argv.includes('--tockteam-note-popout') ? 'note-popout' : 'workbench',
+  ...(process.argv.includes('--tockteam-note-popout') ? {} : { windowCommands: Object.freeze({
+    list: async (...args: unknown[]) => {
+      assertNoLauncherIpcArguments(args)
+      return parseDesktopWindowCommands(await ipcRenderer.invoke('desktop:window-commands:list'))
+    },
+    run: async (command: DesktopWindowCommand, ...extra: unknown[]) => {
+      assertNoLauncherIpcArguments(extra)
+      const value: unknown = await ipcRenderer.invoke('desktop:window-commands:run', parseDesktopWindowCommand(command))
+      if (typeof value !== 'boolean') throw new Error('Invalid Desktop window command response')
+      return value
+    },
+  }) }),
   chooseWorkspace: async (): Promise<string[]> => {
     return await ipcRenderer.invoke('desktop:choose-workspace') as string[]
   },

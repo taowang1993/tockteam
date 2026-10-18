@@ -15,7 +15,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<'div'>): React
   return <div data-slot="field-group" className={cn('flex w-full flex-col gap-5', className)} {...props} />
 }
 
-const fieldVariants = cva('group/field flex w-full gap-2 data-[invalid=true]:text-destructive', {
+const fieldVariants = cva('group/field flex w-full gap-2 data-[invalid=true]:text-[color:color-mix(in_srgb,var(--dsw-alias-state-error-primary),var(--dsw-alias-label-primary)_20%)]', {
   variants: {
     orientation: {
       horizontal: 'flex-row items-center has-[>[data-slot=field-content]]:items-start',
@@ -58,7 +58,7 @@ function FieldError({ className, children, errors, ...props }: React.ComponentPr
   const messages = [...new Set(errors?.flatMap(error => error?.message === undefined ? [] : [error.message]) ?? [])]
   const content = children ?? (messages.length === 1 ? messages[0] : messages.length > 1 ? <ul className="ml-4 list-disc">{messages.map(message => <li key={message}>{message}</li>)}</ul> : null)
   if (content === null || content === undefined) return null
-  return <div role="alert" data-slot="field-error" className={cn('text-sm text-destructive', className)} {...props}>{content}</div>
+  return <div role="alert" data-slot="field-error" className={cn('text-sm text-[color:color-mix(in_srgb,var(--dsw-alias-state-error-primary),var(--dsw-alias-label-primary)_20%)]', className)} {...props}>{content}</div>
 }
 
 export {

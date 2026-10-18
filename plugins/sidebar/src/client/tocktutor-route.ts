@@ -1,6 +1,23 @@
 /** Stable Desktop route seat contributed by the TockTeam shell. */
 export const TOCKTUTOR_ROUTE_SLOT = 'tockteam.tocktutor.route' as const
 
+export const TOCKTUTOR_PALETTE_COMMANDS_SLOT = 'tockteam.tocktutor.workbench.palette-commands' as const
+
+export interface TockTutorPaletteCommand {
+  close?: boolean
+  disabled?: boolean
+  handoff?: boolean
+  label: string
+  run: (() => void) | undefined
+}
+
+/** DSH slot contributions keep shared actions with their existing surface owners. */
+export interface TockTutorPaletteOwnerProps {
+  publishCommands(provider: string, commands: readonly TockTutorPaletteCommand[]): () => void
+  /** Return focus through the existing workbench editor owner after a command dialog closes. */
+  focusEditor?(): void
+}
+
 export type TockTutorNavigationMode = 'push' | 'replace'
 
 export interface TockTutorRouteLocation {

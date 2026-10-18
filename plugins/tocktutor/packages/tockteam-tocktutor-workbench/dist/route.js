@@ -3,7 +3,8 @@ import { Alert } from '@tockteam/ui/alert';
 import { Button } from '@tockteam/ui/button';
 import { Checkbox } from '@tockteam/ui/checkbox';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@tockteam/ui/command';
-import { Dialog, DialogContent, DialogTitle } from '@tockteam/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@tockteam/ui/dialog';
+import { isolateHistory } from '@codemirror/commands';
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@tockteam/ui/dropdown-menu';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@tockteam/ui/empty';
 import { Input } from '@tockteam/ui/input';
@@ -15,7 +16,7 @@ import { ToggleGroup, ToggleGroupItem } from '@tockteam/ui/toggle-group';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@tockteam/ui/tooltip';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, } from 'react';
 import { createPortal } from 'react-dom';
-import { Archive, ArrowUpRight, BookmarkPlus, Merge, ChevronLeft, ChevronRight, Copy, FileClock, FileCode2, FileText, FileDown, ExternalLink, FolderInput, FolderOpen, Globe2, Link2, ListTree, MessageSquare, Network, PanelsTopLeft, Paperclip, Pencil, Plus, Search, SlidersHorizontal, Tags, Trash2, Wrench, X, } from 'lucide-react';
+import { Archive, ArrowUpRight, Bookmark, BookOpen, Merge, ChevronLeft, ChevronRight, CirclePlus, Clipboard, CodeXml, FileClock, FileSearch, FileText, FileDown, ExternalLink, FolderTree, FolderOpen, Globe2, Link, Link2, ListTree, MessageSquare, Network, PanelsTopLeft, Paperclip, PenLine, Pencil, PictureInPicture2, Plus, Replace, Search, SlidersHorizontal, SquareSplitHorizontal, SquareSplitVertical, Tags, Trash2, Wrench, X, } from 'lucide-react';
 import { TOCKTUTOR_ASSISTANT_PANEL_SLOT } from "./assistant-panel.js";
 import { ExecutableBaseView } from "./base-executable-view.js";
 import { executableBasePropertyIdentity } from "./base-edit.js";
@@ -24,25 +25,33 @@ import { newBaseNotePath } from "./base-note.js";
 import { BaseNewNoteDialog } from "./base-new-note-dialog.js";
 import { MAX_EXECUTABLE_BASE_FILES, MAX_EXECUTABLE_BASE_FILE_BYTES, MAX_EXECUTABLE_BASE_TOTAL_BYTES } from "./base-query.js";
 import { CanvasBoard } from "./canvas-board.js";
-import { TOCKTUTOR_NATIVE_ACTIONS_SLOT, TOCKTUTOR_VAULT_ACTIONS_SLOT, } from "./native-actions.js";
+import { TOCKTUTOR_NATIVE_ACTIONS_SLOT, TOCKTUTOR_PALETTE_COMMANDS_SLOT, TOCKTUTOR_VAULT_ACTIONS_SLOT, } from "./native-actions.js";
+import { tockTutorNoteLink } from "./note-link.js";
 import { TOCKTUTOR_REVIEW_PANEL_SLOT } from "./review-panel.js";
 import { TOCKTUTOR_WEB_VIEWER_PANEL_SLOT } from "./web-viewer-panel.js";
 import { LivePreviewView, RichReadingView } from "./editor-surface.js";
+import { PropertyListEditor } from "./live-preview-editor.js";
+import { blockAtMarkdownCursor, findMarkdownBlock, headingAtMarkdownCursor, markdownHeadings, vaultEmbedMarkdown, withMarkdownBlockId } from "./markdown-palette.js";
 import { MAX_EDITOR_SEARCH_QUERY_LENGTH } from "./editor-search.js";
 import { SourceEditor } from "./source-editor.js";
+import { AttachmentPreviewDialog, attachmentPreviewDataUrl } from "./attachment-preview.js";
+import { AttachmentDownloadDialog } from "./attachment-download-dialog.js";
+import { REMOTE_ATTACHMENT_LIMITS, downloadedAttachmentName, fetchReviewedAttachment, replaceReviewedAttachmentUrls, reviewRemoteAttachments } from "./remote-attachments.js";
 import { WorkbenchBookmarks, WorkbenchSidebarViews, WorkbenchUtilities } from "./utility-panel.js";
+import { FileRecoveryDialog } from "./file-recovery-dialog.js";
 import { LinkedNotePane, LINKED_VIEW_TITLES } from "./linked-note-pane.js";
 import { PaneLayoutView, paneLayoutEntries } from "./pane-layout.js";
-import { PaneTabs } from "./pane-tabs.js";
+import { adjacentTab, tabArguments, PaneTabs } from "./pane-tabs.js";
 import { NoteBacklinks } from "./note-backlinks.js";
 import { WorkbenchVaultDialog } from "./vault-dialog.js";
 import { WorkbenchGlyph } from "./workbench-glyph.js";
+import { TockTutorSupportDialog } from "./support-dialog.js";
 import { parseCanvasDocument, updateCanvasNodePosition, } from "./canvas.js";
 import { projectLivePreview, replaceLivePreviewLine, } from "./live-preview.js";
 import { renderMarkdownHtml } from "./rich-markdown.js";
-import { isValidPropertyName, parseFrontmatterProperties, removeFrontmatterProperty, renameFrontmatterProperty, setFrontmatterProperty, preparePropertyTypeChange, obsidianPropertyType } from "./properties.js";
+import { clearFrontmatterProperties, isValidPropertyName, parseFrontmatterProperties, removeFrontmatterProperty, renameFrontmatterProperty, setFrontmatterProperty, preparePropertyTypeChange, obsidianPropertyType } from "./properties.js";
 import { addBookmark, editBookmark as updateBookmark, getBookmark, loadBookmarks, remapBookmarks, removeBookmark as removeStoredBookmark, saveBookmarks } from "./bookmarks.js";
-import { layoutGraph, projectGraph } from "./graph.js";
+import { compileGraphQuery, layoutGraph, loadGraphPages, projectGraph } from "./graph.js";
 import { BUILTIN_TEMPLATES, buildCaptureNote, buildJournalNote, expandTemplate, uniqueNotePath } from "./capture.js";
 import { buildOrganizationProposal } from "./organize.js";
 import { convertMarkdownFormats, extractSelectionToNote } from "./composer.js";
@@ -52,10 +61,10 @@ import { NoteMergeReview, MergeRecoveryDialog } from "./merge-review.js";
 import { appendAttachmentMarkdown, attachmentTargetPath, isSupportedAttachment } from "./attachments.js";
 import { markdownLinkHref, resolveMarkdownLink, SlashWriteUncertainError } from "./markdown-links.js";
 import { collectEmbedTargets, resolveEmbedGraph } from "./embeds.js";
-import { createNamedWorkspace, loadTockTutorSettings, loadWorkbenchState, saveTockTutorSettings, saveWorkbenchState, } from "./settings.js";
+import { createNamedWorkspace, isValidGraphColorGroups, loadTockTutorSettings, loadWorkbenchState, saveTockTutorSettings, saveWorkbenchState, } from "./settings.js";
 import { applyEditorCommand, resolvePlatformEditorCommand, } from "./editor-commands.js";
 import { editorStatusLabel, resolveEditorShortcut, toggleMarkdownTask, } from "./markdown.js";
-import { addPaneGroup, openLinkedPane, syncLinkedViews, unlinkPane, toggleLinkedPanePin, LINKED_VIEW_KINDS, splitPaneGroup, resizePaneSplit, closeNoteTab, closePaneGroup, createWorkbenchSession, focusPaneGroup, isSafeVaultRelativePath, markTabDirty, MAX_NOTE_TABS, MAX_PANE_GROUPS, moveNoteTab, openNoteTab, renameNoteTabPath, mergeNoteTabPath, setActiveNoteTab, setNoteTabMode, setTabPinned, hydrateWorkbenchSession, } from "./session.js";
+import { addPaneGroup, openLinkedPane, syncLinkedViews, unlinkPane, toggleLinkedPanePin, LINKED_VIEW_KINDS, splitPaneGroup, resizePaneSplit, closeNoteTab, closePaneGroup, createWorkbenchSession, focusPaneGroup, isSafeVaultRelativePath, markTabDirty, MAX_NOTE_TABS, MAX_PANE_GROUPS, moveNoteTab, openBlankTab, openNoteTab, renameNoteTabPath, mergeNoteTabPath, setActiveNoteTab, setNoteTabMode, setTabPinned, hydrateWorkbenchSession, } from "./session.js";
 import { isNoteVaultChangeEvent } from "./vault-events.js";
 const ROUTE_PREFIX = '/tocktutor';
 const TREE_LIMIT = 200;
@@ -375,6 +384,9 @@ function routeForPath(path) {
 function initialSnapshot() {
     return Object.freeze({
         attachmentPreview: null,
+        attachmentPreviewPath: null,
+        attachmentPreviewStatus: 'idle',
+        attachmentPreviewError: null,
         baseFiles: Object.freeze([]),
         baseStatus: 'ready',
         bookmarks: Object.freeze([]),
@@ -386,12 +398,16 @@ function initialSnapshot() {
         draftRecovered: false,
         embeds: Object.freeze([]),
         entries: Object.freeze([]),
+        treeComplete: false,
         facets: null,
         facetsStatus: 'idle',
         focusedPaneId: 'pane-1',
         focusMode: false,
         graph: null,
+        graphProjection: null,
+        graphError: null,
         graphLayout: Object.freeze([]),
+        graphLoading: false,
         graphMode: 'global',
         links: null,
         message: 'Loading the active vault.',
@@ -466,9 +482,11 @@ export class WorkbenchRouteController {
     propertyTypesRevision;
     propertyTypeWrite = null;
     facetsAbort = null;
+    graphAbort = null;
     propertyInputDrafts = new Map();
     shellSession = createWorkbenchSession(ROUTE_PREFIX, null, 'pane-1');
     recentlyClosed = [];
+    noteFocusHistory = [];
     historyBack = [];
     historyForward = [];
     bookmarks = [];
@@ -482,6 +500,8 @@ export class WorkbenchRouteController {
     treeComplete = false;
     treeAbort = null;
     treeGeneration = 0;
+    attachmentPreviewAbort = null;
+    attachmentDownloadAbort = null;
     dispatchRevision = 0;
     operationAbort = null;
     mergeReviewAbort = null;
@@ -684,7 +704,7 @@ export class WorkbenchRouteController {
             this.update({
                 documentKind: 'markdown',
                 message: `${path} ${operation}.`,
-                mode: this.snapshot.settings?.defaultEditingMode ?? 'live-preview',
+                mode: this.defaultNewTabMode(),
                 path,
                 revision: result.revision,
                 saveStatus: 'saved',
@@ -1271,41 +1291,57 @@ export class WorkbenchRouteController {
             return false;
         }
     }
+    graphView(graph) {
+        const settings = this.snapshot.settings;
+        const graphProjection = Object.freeze(projectGraph(graph, {
+            includeOrphans: settings?.graphIncludeOrphans ?? true,
+            query: settings?.graphQuery ?? '',
+            ...(graph.path !== null ? { local: { depth: settings?.graphDepth ?? 2, direction: settings?.graphLocalDirection ?? 'both', includeNeighborLinks: settings?.graphIncludeNeighborLinks ?? true } } : {}),
+        }));
+        return { graphProjection, graphLayout: Object.freeze(layoutGraph(graphProjection, {
+                centerForce: 0.1, iterations: 32, linkDistance: 120, linkForce: 0.08, repelForce: 1_800,
+            }).map(node => Object.freeze(node))) };
+    }
     async loadGraph(mode) {
         const vault = this.snapshot.vault;
-        if (vault === null || (mode === 'local' && this.snapshot.path === null))
+        const path = mode === 'local' ? this.snapshot.path : null;
+        if (this.disposed || this.snapshot.phase !== 'ready' || vault === null || (mode === 'local' && path === null))
             return false;
-        const operation = this.nextOperation();
+        const pane = this.snapshot.focusedPaneId, lifetime = this.paneLifetimeFor(pane);
+        const document = this.activeDocument(), epoch = document?.epoch;
+        this.graphAbort?.abort();
+        const abort = new AbortController();
+        this.graphAbort = abort;
+        const current = () => !this.disposed && !abort.signal.aborted && this.graphAbort === abort && sameVault(this.snapshot.vault, vault)
+            && (mode === 'global' || this.snapshot.path === path && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime
+                && (!document || this.documentCurrent(document, epoch)));
+        this.update({ graph: null, graphProjection: null, graphError: null, graphLayout: Object.freeze([]), graphLoading: true, graphMode: mode });
         try {
-            const graph = remoteValue(await this.remote.tocktutorWorkbench.graph({
+            const graph = await loadGraphPages({
                 ...(mode === 'local'
-                    ? { depth: this.snapshot.settings?.graphDepth ?? 2, direction: 'both', path: this.snapshot.path, scope: 'local' }
+                    ? { depth: this.snapshot.settings?.graphDepth ?? 2, direction: this.snapshot.settings?.graphLocalDirection ?? 'both', path: path, scope: 'local' }
                     : {
                         includeAttachments: this.snapshot.settings?.graphIncludeAttachments ?? false,
                         includeTags: this.snapshot.settings?.graphIncludeTags ?? false,
-                        limit: 180,
                         scope: 'global',
                     }),
                 expectedVault: vault,
-            }, operation.signal));
-            if (!this.current(operation.id, vault)
-                || graph.generation !== vault.generation
-                || !Array.isArray(graph.nodes)
-                || !Array.isArray(graph.edges))
+            }, abort.signal, async (request, signal) => remoteValue(await this.remote.tocktutorWorkbench.graph(request, signal)));
+            if (!current())
                 return false;
-            const projected = projectGraph(graph, { includeOrphans: this.snapshot.settings?.graphIncludeOrphans ?? true, query: '' });
-            const graphLayout = layoutGraph(projected, {
-                centerForce: 0.1,
-                iterations: 32,
-                linkDistance: 120,
-                linkForce: 0.08,
-                repelForce: 1_800,
-            });
-            this.update({ graph, graphLayout: Object.freeze(graphLayout.map(node => Object.freeze(node))), graphMode: mode });
+            this.update({ graph, ...this.graphView(graph) });
             return true;
         }
         catch {
+            if (current())
+                this.update({ graphError: 'Graph could not be loaded. Retry to refresh the map.' });
             return false;
+        }
+        finally {
+            if (this.graphAbort === abort) {
+                this.graphAbort = null;
+                this.update({ graphLoading: false });
+            }
         }
     }
     async openGraphNode(path, mode) {
@@ -1578,16 +1614,44 @@ export class WorkbenchRouteController {
                 Object.assign(view, { [field]: this.snapshot[field] });
             this.paneViews.set(this.snapshot.focusedPaneId, view);
         }
+        this.rememberNoteFocus();
         for (const listener of this.listeners)
             listener();
+    }
+    focusTargetCurrent(target) {
+        const pane = this.pane(target.paneId);
+        return this.noteTargetCurrent(target) && !pane?.linkedView
+            && pane?.tabs.some(tab => tab.id === target.tabId && tab.path === target.path) === true;
+    }
+    rememberNoteFocus() {
+        this.noteFocusHistory = this.noteFocusHistory.filter(target => this.focusTargetCurrent(target));
+        const { vault, path, focusedPaneId: paneId, revision } = this.snapshot;
+        const pane = this.pane(paneId), tab = pane?.tabs.find(tab => tab.id === pane.activeTabId);
+        if (!vault || !path || !revision || !tab?.id || tab.path !== path || documentKind(path) !== 'markdown' || pane?.linkedView)
+            return;
+        const target = { vault, path, paneId, tabId: tab.id };
+        if (!this.focusTargetCurrent(target))
+            return;
+        this.noteFocusHistory = [...this.noteFocusHistory.filter(other => other.paneId !== paneId || other.tabId !== tab.id), target]
+            .slice(-MAX_PANE_GROUPS * MAX_NOTE_TABS);
+    }
+    lastNoteTarget() {
+        const pane = this.pane();
+        return this.noteFocusHistory.findLast(target => this.focusTargetCurrent(target)
+            && !(target.paneId === pane?.id && target.tabId === pane.activeTabId && target.path === this.snapshot.path));
+    }
+    canFocusLastNote() { return this.lastNoteTarget() !== undefined; }
+    async focusLastNote() {
+        const target = this.lastNoteTarget();
+        return !!target && this.activateTab(target.paneId, target.path, target.tabId, () => this.focusTargetCurrent(target));
     }
     getPaneSnapshot(id) {
         const pane = this.pane(id);
         const path = pane?.activePath ?? null;
         const document = path && this.snapshot.vault ? this.documents.get(this.documentKey(this.snapshot.vault, path)) : undefined;
-        const mode = pane?.tabs.find(tab => tab.path === path)?.mode ?? 'live-preview';
+        const mode = pane?.tabs.find(tab => pane.activeTabId === undefined ? tab.path === path : tab.id === pane.activeTabId)?.mode ?? 'live-preview';
         const empty = pane?.linkedView ? initialSnapshot() : null;
-        return { ...this.snapshot, ...(empty ? { ...Object.fromEntries(DOCUMENT_FIELDS.map(field => [field, empty[field]])), graph: null, graphLayout: [], graphMode: 'local' } : {}), source: '', revision: null, documentKind: null, documentUnavailable: false, saveStatus: 'saved',
+        return { ...this.snapshot, ...(empty ? { ...Object.fromEntries(DOCUMENT_FIELDS.map(field => [field, empty[field]])), graph: null, graphProjection: null, graphError: null, graphLayout: [], graphLoading: false, graphMode: 'local' } : {}), source: '', revision: null, documentKind: null, documentUnavailable: false, saveStatus: 'saved',
             ...document?.state, ...this.paneViews.get(id), ...(pane?.linkedView ? this.linkedLoads.get(id)?.state : {}), localEditRevision: this.paneViews.get(id)?.localEditRevision ?? 0, mode, path, focusedPaneId: id };
     }
     paneLifetimeFor(id) { return this.paneLifetimes.get(id)?.epoch; }
@@ -1661,10 +1725,15 @@ export class WorkbenchRouteController {
             this.pruneDocuments();
         }
     }
-    async openSidebarNote(target, placement) {
+    defaultNewTabMode() {
+        return this.snapshot.settings?.defaultViewMode === 'reading' ? 'reading' : this.snapshot.settings?.defaultEditingMode ?? 'live-preview';
+    }
+    async openSidebarNote(target, placement, ownerCurrent = () => true) {
+        if (!ownerCurrent())
+            return false;
         const owner = this.snapshot.focusedPaneId, lifetime = this.paneLifetimeFor(owner);
         return this.withNoteDocument(target, async (document) => {
-            if (this.snapshot.focusedPaneId !== owner || this.paneLifetimeFor(owner) !== lifetime)
+            if (!ownerCurrent() || this.snapshot.focusedPaneId !== owner || this.paneLifetimeFor(owner) !== lifetime)
                 return false;
             let groupId = owner;
             const group = this.shellSession.groups.find(group => group.id === owner && !group.linkedView);
@@ -1681,12 +1750,14 @@ export class WorkbenchRouteController {
                 created.tabs = [];
                 created.activeTabId = null;
             }
-            else if (group.tabs.length >= MAX_NOTE_TABS && !group.tabs.some(tab => tab.path === target.path)) {
+            else if (group.tabs.length >= MAX_NOTE_TABS && !group.tabs.some(tab => tab.path === target.path) && !(placement === 'current' && group.activeTabId)) {
                 this.update({ message: `This pane is limited to ${String(MAX_NOTE_TABS)} note tabs.` });
                 return false;
             }
-            const mode = this.snapshot.settings?.defaultEditingMode ?? 'live-preview';
-            this.shellSession = openNoteTab(this.shellSession, groupId, target.path, { mode: sessionModeFromRoute(mode) });
+            const active = group.tabs.find(tab => tab.id === group.activeTabId);
+            const mode = placement === 'current' && active?.path === null ? routeModeFromSession(active.mode) : this.defaultNewTabMode();
+            this.shellSession = openNoteTab(this.shellSession, groupId, target.path, { mode: sessionModeFromRoute(mode), lastEditingMode: this.snapshot.settings?.defaultEditingMode === 'source' ? 'source' : 'wysiwyg',
+                ...(placement === 'current' ? { replaceActive: 'always', pinned: active?.pinned === true } : {}) });
             this.cancelRecoveryOperations();
             this.syncShell({ ...document.state, path: target.path, mode: routeModeFromSession(this.shellSession.groups.find(group => group.id === groupId).tabs.find(tab => tab.path === target.path).mode),
                 recoveryOpen: false, selectedSnapshot: null, snapshots: [], selectionStart: 0, selectionEnd: 0, selectionRequest: null });
@@ -1957,7 +2028,7 @@ export class WorkbenchRouteController {
             this.syncShell();
             target = this.shellSession.groups.find(group => group.id === added.groupId);
         }
-        if (!target || !await this.focusPane(target.id, sourceTab?.path, ownerCurrent))
+        if (!target || !await this.focusPane(target.id, sourceTab?.path ?? undefined, ownerCurrent))
             return false;
         if (this.disposed || this.paneLifetimeFor(id) !== lifetime || !sameVault(this.snapshot.vault, vault))
             return false;
@@ -1972,7 +2043,7 @@ export class WorkbenchRouteController {
         if (!pane?.linkedView || !path || !vault || this.disposed)
             return false;
         this.linkedLoads.get(id)?.abort.abort();
-        const load = { abort: new AbortController(), lifetime: this.paneLifetimeFor(id), state: { linkedLoading: true, linkedError: null, graph: null, graphLayout: [] } };
+        const load = { abort: new AbortController(), lifetime: this.paneLifetimeFor(id), state: { linkedLoading: true, linkedError: null, graph: null, graphProjection: null, graphLayout: [] } };
         this.linkedLoads.set(id, load);
         const current = () => !this.disposed && !load.abort.signal.aborted && this.linkedLoads.get(id) === load && this.paneLifetimeFor(id) === load.lifetime && sameVault(this.snapshot.vault, vault) && this.pane(id)?.activePath === path;
         this.update({});
@@ -1995,15 +2066,14 @@ export class WorkbenchRouteController {
                 throw new Error('Open a Markdown note to use this linked view.');
             if (pane.linkedView.kind === 'graph') {
                 const epoch = document.epoch;
-                const graph = remoteValue(await this.remote.tocktutorWorkbench.graph({ expectedVault: vault, path, scope: 'local', direction: 'both', depth: this.snapshot.settings?.graphDepth ?? 2, limit: 180 }, load.abort.signal));
+                const graph = remoteValue(await this.remote.tocktutorWorkbench.graph({ expectedVault: vault, path, scope: 'local', direction: this.snapshot.settings?.graphLocalDirection ?? 'both', depth: this.snapshot.settings?.graphDepth ?? 2, limit: 180 }, load.abort.signal));
                 if (!current())
                     return false;
                 if (!this.documentCurrent(document, epoch))
                     throw new Error('This note changed while its graph was loading. Retry against the current note.');
                 if (graph.generation !== vault.generation || graph.path !== path)
                     throw new Error('The graph response no longer matches this note.');
-                const graphLayout = layoutGraph(projectGraph(graph, { includeOrphans: true, query: '' }), { centerForce: .1, iterations: 32, linkDistance: 120, linkForce: .08, repelForce: 1800 });
-                load.state = { ...load.state, graph, graphLayout, graphMode: 'local' };
+                load.state = { ...load.state, graph, ...this.graphView(graph), graphMode: 'local' };
             }
             else if (pane.linkedView.kind === 'backlinks' || pane.linkedView.kind === 'outgoing-links') {
                 await this.hydrateDocument(document);
@@ -2031,9 +2101,11 @@ export class WorkbenchRouteController {
     shellPanes() {
         return Object.freeze(this.shellSession.groups.map(group => Object.freeze({
             ...(group.linkedView ? { linkedView: Object.freeze({ ...group.linkedView }) } : {}),
+            activeTabId: group.activeTabId,
             activePath: group.linkedView?.path ?? group.tabs.find(tab => tab.id === group.activeTabId)?.path ?? null,
             id: group.id,
             tabs: Object.freeze(group.tabs.map(tab => Object.freeze({
+                id: tab.id,
                 dirty: tab.dirty,
                 mode: routeModeFromSession(tab.mode),
                 path: tab.path,
@@ -2105,7 +2177,7 @@ export class WorkbenchRouteController {
                 this.historyBack.shift();
             this.historyForward.length = 0;
         }
-        this.shellSession = openNoteTab(this.shellSession, this.shellSession.focusedGroupId, path, { mode: sessionModeFromRoute(this.snapshot.mode), replaceActive: true });
+        this.shellSession = openNoteTab(this.shellSession, this.shellSession.focusedGroupId, path, { mode: sessionModeFromRoute(this.snapshot.mode), lastEditingMode: this.snapshot.settings?.defaultEditingMode === 'source' ? 'source' : 'wysiwyg', replaceActive: true });
         this.shellSession = markTabDirty(this.shellSession, this.shellSession.focusedGroupId, path, false);
         this.syncShell();
     }
@@ -2332,6 +2404,7 @@ export class WorkbenchRouteController {
         this.clearDocument();
     }
     async reload() {
+        this.closeAttachmentPreview();
         try {
             await this.flushPendingDraft();
         }
@@ -2341,6 +2414,7 @@ export class WorkbenchRouteController {
         }
         if (this.disposed)
             return;
+        this.treeComplete = false;
         this.propertyTypes = null;
         this.propertyTypesRevision = undefined;
         this.propertyTypeWrite?.abort();
@@ -2348,6 +2422,8 @@ export class WorkbenchRouteController {
         this.propertyTypesAbort = null;
         this.facetsAbort?.abort();
         this.facetsAbort = null;
+        this.graphAbort?.abort();
+        this.graphAbort = null;
         this.cancelTreeRefresh();
         for (const load of this.linkedLoads.values())
             load.abort.abort();
@@ -2385,11 +2461,15 @@ export class WorkbenchRouteController {
             draftRecovered: false,
             embeds: Object.freeze([]),
             entries: Object.freeze([]),
+            treeComplete: false,
             facets: null,
             facetsStatus: 'idle',
             focusedPaneId: 'pane-1',
             graph: null,
+            graphProjection: null,
+            graphError: null,
             graphLayout: Object.freeze([]),
+            graphLoading: false,
             graphMode: 'global',
             links: null,
             message: 'Loading the active vault.',
@@ -2455,7 +2535,7 @@ export class WorkbenchRouteController {
                     vault,
                     groups: restored.session.groups.map(group => ({
                         ...group,
-                        tabs: group.tabs.filter(tab => supportedDocument(tab.path) && (tree.truncated || openable.has(tab.path))),
+                        tabs: group.tabs.filter(tab => tab.path === null || (supportedDocument(tab.path) && (tree.truncated || openable.has(tab.path)))),
                     })),
                 });
                 this.bookmarks = loadBookmarks(this.storage, vault.id);
@@ -2466,6 +2546,7 @@ export class WorkbenchRouteController {
             this.update({
                 bookmarks: Object.freeze(this.bookmarks.map(bookmark => Object.freeze({ ...bookmark }))),
                 entries: Object.freeze(tree.entries.toSorted((left, right) => left.path.localeCompare(right.path))),
+                treeComplete: this.treeComplete,
                 layout: this.shellSession.layout,
                 focusedPaneId: this.shellSession.focusedGroupId,
                 focusMode: restoredFocusMode,
@@ -2604,7 +2685,7 @@ export class WorkbenchRouteController {
             if (!pane.linkedView || pane.activePath !== path)
                 continue;
             this.linkedLoads.get(pane.id)?.abort.abort();
-            this.linkedLoads.set(pane.id, { abort: new AbortController(), lifetime: this.paneLifetimeFor(pane.id), state: { linkedLoading: false, linkedError: 'This note is unavailable. Any local draft has been retained.', graph: null, graphLayout: [] } });
+            this.linkedLoads.set(pane.id, { abort: new AbortController(), lifetime: this.paneLifetimeFor(pane.id), state: { linkedLoading: false, linkedError: 'This note is unavailable. Any local draft has been retained.', graph: null, graphProjection: null, graphLayout: [] } });
         }
         this.update({});
     }
@@ -2804,6 +2885,7 @@ export class WorkbenchRouteController {
             const searchQuery = this.snapshot.searchQuery.trim();
             this.update({
                 entries,
+                treeComplete: this.treeComplete,
                 warnings: background && tree.truncated
                     ? Object.freeze([...tree.warnings, 'The vault tree is truncated to a bounded result.'].slice(-32)) : tree.warnings,
                 ...(!background && tree.truncated ? { message: 'The vault tree is truncated to a bounded result.' } : {}),
@@ -2849,7 +2931,7 @@ export class WorkbenchRouteController {
                     this.publishDocument(document, { baseFiles: Object.freeze([]), baseStatus: 'error' });
                 }
                 const message = this.failureMessage(error, 'The vault tree could not be refreshed.');
-                this.update(background ? { warnings: Object.freeze([...this.snapshot.warnings, message].slice(-32)) } : { message });
+                this.update(background ? { treeComplete: false, warnings: Object.freeze([...this.snapshot.warnings, message].slice(-32)) } : { treeComplete: false, message });
             }
             return false;
         }
@@ -3176,8 +3258,7 @@ export class WorkbenchRouteController {
         this.invalidateDispatch();
         this.nextOperation();
         this.shellSession = focusPaneGroup(this.shellSession, id);
-        if (path === null)
-            this.shellSession = setActiveNoteTab(this.shellSession, id, null);
+        // A blank tab still owns its active ID; only its document target is null.
         // Switch the projection atomically; never write the old source into the new document.
         this.snapshot = Object.freeze({ ...projection, focusedPaneId: id });
         this.syncShell();
@@ -3211,7 +3292,7 @@ export class WorkbenchRouteController {
         for (const tab of target.tabs) {
             if (this.shellSession.groups.some(group => group.id !== id && group.tabs.some(other => other.path === tab.path)))
                 continue;
-            const document = vault && this.documents.get(this.documentKey(vault, tab.path));
+            const document = vault && tab.path !== null && this.documents.get(this.documentKey(vault, tab.path));
             if (document && !await this.saveDocumentRecord(document))
                 return false;
         }
@@ -3241,11 +3322,24 @@ export class WorkbenchRouteController {
         }
         return this.focusPane(this.shellSession.focusedGroupId);
     }
-    async activateTab(paneId, path) {
+    newTab(paneId = this.snapshot.focusedPaneId) {
         const pane = this.pane(paneId);
-        if (pane === undefined || !pane.tabs.some(tab => tab.path === path))
+        if (this.disposed || this.snapshot.phase !== 'ready' || !this.snapshot.vault || !pane || pane.linkedView || pane.tabs.length >= MAX_NOTE_TABS)
             return false;
-        return this.focusPane(paneId, path);
+        const mode = this.defaultNewTabMode();
+        this.shellSession = openBlankTab(this.shellSession, paneId, { mode: sessionModeFromRoute(mode), lastEditingMode: this.snapshot.settings?.defaultEditingMode === 'source' ? 'source' : 'wysiwyg' });
+        this.clearDocument();
+        this.syncShell({ mode });
+        this.navigate(ROUTE_PREFIX);
+        return true;
+    }
+    async activateTab(paneId, path, tabId, ownerCurrent) {
+        const tab = this.pane(paneId)?.tabs.find(tab => tabId === undefined ? tab.path === path : tab.id === tabId);
+        if (!tab || ownerCurrent?.() === false)
+            return false;
+        this.shellSession = setActiveNoteTab(this.shellSession, paneId, tab.path, tab.id);
+        this.syncShell();
+        return this.focusPane(paneId, tab.path ?? undefined, ownerCurrent);
     }
     togglePinTab(paneId, path) {
         if (this.pane(paneId)?.tabs.some(tab => tab.path === path) !== true)
@@ -3253,38 +3347,32 @@ export class WorkbenchRouteController {
         this.shellSession = setTabPinned(this.shellSession, paneId, path);
         this.syncShell();
     }
-    moveTab(paneId, path, direction) {
-        this.shellSession = moveNoteTab(this.shellSession, paneId, path, direction);
+    moveTab(paneId, path, direction, tabId) {
+        this.shellSession = moveNoteTab(this.shellSession, paneId, path, direction, tabId);
         this.syncShell();
     }
-    async closeTab(paneId, path) {
+    async closeTab(paneId, path, tabId) {
         const pane = this.pane(paneId);
-        const tab = pane?.tabs.find(candidate => candidate.path === path);
-        if (tab === undefined)
+        const tab = pane?.tabs.find(tab => tabId === undefined ? tab.path === path : tab.id === tabId);
+        if (!tab)
             return false;
         const lifetime = this.paneLifetimeFor(paneId);
         const vault = this.snapshot.vault;
-        const document = vault && this.documents.get(this.documentKey(vault, path));
-        const shared = this.shellSession.groups.some(group => group.id !== paneId && group.tabs.some(tab => tab.path === path));
+        const document = vault && tab.path !== null && this.documents.get(this.documentKey(vault, tab.path));
+        const shared = this.shellSession.groups.some(group => group.id !== paneId && group.tabs.some(other => other.path === tab.path));
         if (!shared && document && !await this.saveDocumentRecord(document))
             return false;
-        if (this.paneLifetimeFor(paneId) !== lifetime || vault === null || !sameVault(this.snapshot.vault, vault) || this.pane(paneId)?.tabs.some(tab => tab.path === path) !== true)
+        if (this.paneLifetimeFor(paneId) !== lifetime || vault === null || !sameVault(this.snapshot.vault, vault) || this.pane(paneId)?.tabs.some(other => other.id === tab.id) !== true)
             return false;
-        const active = paneId === this.snapshot.focusedPaneId && path === this.snapshot.path;
-        const result = closeNoteTab(this.shellSession, paneId, path);
+        const active = paneId === this.snapshot.focusedPaneId && pane?.activeTabId === tab.id;
+        const result = closeNoteTab(this.shellSession, paneId, tab.path ?? '', tab.id);
         if (result.closed === null)
             return false;
         this.shellSession = result.session;
         if (this.shellSession.groups.length > 1 && this.shellSession.groups.find(group => group.id === paneId)?.tabs.length === 0) {
             this.shellSession = closePaneGroup(this.shellSession, paneId).session;
         }
-        this.recentlyClosed.splice(0, this.recentlyClosed.length, {
-            dirty: false,
-            mode: routeModeFromSession(result.closed.mode),
-            path: result.closed.path,
-            pinned: result.closed.pinned,
-        }, ...this.recentlyClosed.filter(candidate => candidate.path !== result.closed?.path));
-        this.recentlyClosed.length = Math.min(this.recentlyClosed.length, MAX_NOTE_TABS);
+        this.rememberClosedTab(result.closed);
         if (active && this.shellSession.focusedGroupId !== paneId)
             return this.focusPane(this.shellSession.focusedGroupId);
         this.syncShell();
@@ -3297,9 +3385,59 @@ export class WorkbenchRouteController {
         }
         return await this.select(result.nextPath);
     }
+    rememberClosedTab(tab) {
+        if (tab.path === null)
+            return;
+        this.recentlyClosed.splice(0, this.recentlyClosed.length, { dirty: false, mode: routeModeFromSession(tab.mode), path: tab.path, pinned: tab.pinned }, ...this.recentlyClosed.filter(candidate => candidate.path !== tab.path));
+        this.recentlyClosed.length = Math.min(this.recentlyClosed.length, MAX_NOTE_TABS);
+    }
+    async closeOtherTabs(paneId, activeTabId) {
+        const pane = this.pane(paneId), vault = this.snapshot.vault;
+        if (!pane || pane.linkedView || !vault || pane.activeTabId !== activeTabId || !pane.tabs.some(tab => tab.id === activeTabId))
+            return false;
+        const lifetime = this.paneLifetimeFor(paneId);
+        const signature = (pane) => JSON.stringify(pane?.tabs.map(tab => [tab.id, tab.path]));
+        const tabs = signature(pane);
+        const current = () => !this.disposed && this.snapshot.phase === 'ready' && sameVault(this.snapshot.vault, vault)
+            && this.snapshot.focusedPaneId === paneId && this.paneLifetimeFor(paneId) === lifetime
+            && this.pane(paneId)?.activeTabId === activeTabId && signature(this.pane(paneId)) === tabs;
+        const closing = pane.tabs.filter(tab => tab.id !== activeTabId);
+        const retained = (tab) => this.shellSession.groups.some(group => group.id !== paneId && group.tabs.some(other => other.path === tab.path));
+        if (!current())
+            return false;
+        // Save first; a failed or stale batch must not partially remove its tabs.
+        for (const tab of closing) {
+            if (!current())
+                return false;
+            const document = tab.path !== null && this.documents.get(this.documentKey(vault, tab.path));
+            if (!retained(tab) && document && !await this.saveDocumentRecord(document)) {
+                if (current())
+                    this.update({ message: document.state.message ?? 'Other tabs could not be closed. Save your changes and try again.' });
+                return false;
+            }
+        }
+        if (!current())
+            return false;
+        if (closing.some(tab => {
+            const document = tab.path !== null && this.documents.get(this.documentKey(vault, tab.path));
+            return !retained(tab) && (document ? document.state.saveStatus !== 'saved' : tab.dirty);
+        })) {
+            this.update({ message: 'Other tabs were not closed because a note has newer unsaved changes. Try again.' });
+            return false;
+        }
+        // No await between the final ownership/save checks and the session commit.
+        for (const tab of closing) {
+            const result = closeNoteTab(this.shellSession, paneId, tab.path ?? '', tab.id);
+            this.shellSession = result.session;
+            if (result.closed)
+                this.rememberClosedTab(result.closed);
+        }
+        this.syncShell({ message: 'Other tabs closed.' });
+        return true;
+    }
     async reopenClosedTab() {
         const candidate = this.recentlyClosed.shift();
-        if (candidate === undefined)
+        if (candidate === undefined || candidate.path === null)
             return false;
         this.shellSession = openNoteTab(this.shellSession, this.shellSession.focusedGroupId, candidate.path, {
             ...(candidate.mode === undefined ? {} : { mode: sessionModeFromRoute(candidate.mode) }),
@@ -3346,13 +3484,59 @@ export class WorkbenchRouteController {
     }
     updateSettings(change) {
         const vault = this.snapshot.vault;
-        if (vault === null || this.storage === null)
+        if (this.disposed || vault === null || this.storage === null)
+            return false;
+        const previous = this.snapshot.settings;
+        if ('graphQuery' in change && (typeof change.graphQuery !== 'string' || compileGraphQuery(change.graphQuery).error))
+            return false;
+        if ('graphColorGroups' in change && !isValidGraphColorGroups(change.graphColorGroups))
             return false;
         const settings = saveTockTutorSettings(this.storage, vault.id, change);
-        this.nextOperation();
-        this.update({ searchAnswer: { status: 'idle', answer: '', citations: [] }, settings });
+        if (Object.keys(change).some(key => key.startsWith('graph'))) {
+            const persisted = loadTockTutorSettings(this.storage, vault.id);
+            if (Object.keys(change).filter(key => key.startsWith('graph')).some(key => JSON.stringify(persisted[key]) !== JSON.stringify(settings[key]))) {
+                this.update({ message: 'This graph preference could not be remembered. Your previous graph and note are unchanged.' });
+                return false;
+            }
+        }
+        if ('spellCheck' in change || 'readableLineLength' in change || 'lineNumbers' in change || 'defaultViewMode' in change) {
+            const persisted = loadTockTutorSettings(this.storage, vault.id);
+            if (persisted.spellCheck !== settings.spellCheck || persisted.readableLineLength !== settings.readableLineLength || persisted.lineNumbers !== settings.lineNumbers || persisted.defaultViewMode !== settings.defaultViewMode) {
+                this.update({ message: 'This editor preference could not be remembered. Your previous choice and note are unchanged.' });
+                return false;
+            }
+        }
+        // Graph and view-only preferences must not cancel unrelated note navigation or saves.
+        if (!Object.keys(change).every(key => key.startsWith('graph') || key === 'lineNumbers' || key === 'defaultViewMode'))
+            this.nextOperation();
+        this.update({ searchAnswer: { status: 'idle', answer: '', citations: [] }, settings,
+            ...('defaultViewMode' in change ? { message: `New tabs will open in ${settings.defaultViewMode === 'reading' ? 'Reading' : settings.defaultEditingMode === 'source' ? 'Source' : 'Live Preview'}.` }
+                : 'lineNumbers' in change ? { message: `Line numbers are ${settings.lineNumbers ? 'on' : 'off'} in Source.` } : {}),
+        });
         if (settings.backlinksInDocument)
             void this.loadRelationships();
+        const localChanged = previous?.graphDepth !== settings.graphDepth || previous?.graphLocalDirection !== settings.graphLocalDirection;
+        const projectionChanged = previous?.graphIncludeOrphans !== settings.graphIncludeOrphans || previous?.graphQuery !== settings.graphQuery
+            || previous?.graphIncludeNeighborLinks !== settings.graphIncludeNeighborLinks;
+        const globalChanged = previous?.graphIncludeTags !== settings.graphIncludeTags || previous?.graphIncludeAttachments !== settings.graphIncludeAttachments;
+        const mode = this.snapshot.graphMode ?? 'global';
+        if ((this.snapshot.graph || this.snapshot.graphLoading) && (mode === 'global' ? globalChanged : localChanged))
+            void this.loadGraph(mode);
+        else if (projectionChanged && this.snapshot.graph)
+            this.update(this.graphView(this.snapshot.graph));
+        for (const pane of this.snapshot.panes) {
+            if (pane.linkedView?.kind !== 'graph')
+                continue;
+            if (localChanged)
+                void this.loadLinkedView(pane.id);
+            else if (projectionChanged) {
+                const load = this.linkedLoads.get(pane.id);
+                if (load?.state.graph) {
+                    load.state = { ...load.state, ...this.graphView(load.state.graph) };
+                    this.update({});
+                }
+            }
+        }
         return true;
     }
     saveCurrentWorkspace(name) {
@@ -3391,6 +3575,55 @@ export class WorkbenchRouteController {
             return false;
         }
     }
+    addHeadingBookmark(heading, title = heading.text, groupId = null, target) {
+        const path = target?.path ?? this.snapshot.path;
+        if (path === null || path !== this.snapshot.path || this.snapshot.documentKind !== 'markdown' || this.snapshot.mode === 'reading'
+            || target && !this.noteTargetCurrent(target))
+            return false;
+        if (!markdownHeadings(this.snapshot.source).some(current => current.line === heading.line && current.level === heading.level && current.text === heading.text))
+            return false;
+        return this.saveNewBookmark({ id: this.nextBookmarkId('heading'), kind: 'heading', line: heading.line, path, title: title.trim() }, groupId);
+    }
+    addBlockBookmark(block, title, groupId, replace, target) {
+        const { vault, path } = target, before = this.snapshot.source, pane = this.snapshot.focusedPaneId;
+        const lifetime = this.paneLifetimeFor(pane), mode = this.snapshot.mode, revision = this.snapshot.localEditRevision ?? 0;
+        if (!this.noteTargetCurrent(target) || this.snapshot.path !== path || this.snapshot.documentKind !== 'markdown' || mode === 'reading' || !this.storage)
+            return false;
+        const blockId = block.id ?? `tt-${crypto.randomUUID()}`, source = withMarkdownBlockId(before, block, blockId);
+        if (source === null || this.bookmarks.flatMap(bookmark => bookmark.kind === 'group' ? bookmark.children : [bookmark])
+            .some(bookmark => bookmark.kind === 'block' && bookmark.path === path && bookmark.blockId === blockId))
+            return false;
+        const previous = this.bookmarks;
+        try {
+            const bookmark = { id: this.nextBookmarkId('block'), blockId, kind: 'block', path, title: title.trim() };
+            let next = addBookmark(previous, bookmark);
+            if (groupId)
+                next = updateBookmark(next, bookmark.id, bookmark.title, groupId);
+            // Store before editing, so unavailable bookmark storage cannot leave an unwanted note mutation.
+            if (!saveBookmarks(this.storage, vault.id, next))
+                return false;
+            let applied = false;
+            try {
+                applied = this.noteTargetCurrent(target) && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime
+                    && this.snapshot.mode === mode && this.snapshot.source === before && (this.snapshot.localEditRevision ?? 0) === revision
+                    && replace(source) && this.snapshot.source === source;
+            }
+            catch { /* Restore the staged bookmark below; the native edit remains undoable. */ }
+            if (!applied) {
+                if (!saveBookmarks(this.storage, vault.id, previous)) {
+                    this.bookmarks = next;
+                    this.update({ bookmarks: Object.freeze(next.map(bookmark => Object.freeze({ ...bookmark }))), message: 'The bookmark could not be completed. A bookmark record remains; check it before retrying.' });
+                }
+                return false;
+            }
+            this.bookmarks = next;
+            this.update({ bookmarks: Object.freeze(next.map(bookmark => Object.freeze({ ...bookmark }))), message: 'Bookmarked this block. Save the note to keep a newly added block ID.' });
+            return true;
+        }
+        catch {
+            return false;
+        }
+    }
     editActiveBookmark(id, title, groupId) {
         const vault = this.snapshot.vault;
         if (vault === null || this.storage === null || getBookmark(this.bookmarks, id) === null)
@@ -3406,6 +3639,45 @@ export class WorkbenchRouteController {
         catch {
             return false;
         }
+    }
+    nextBookmarkId(kind, ids = bookmarkIds(this.bookmarks)) {
+        const base = `${kind}-${this.now().getTime().toString(36)}`;
+        let id = base, suffix = 1;
+        while (ids.has(id))
+            id = `${base}-${String(suffix++)}`;
+        ids.add(id);
+        return id;
+    }
+    saveNewBookmark(bookmark, groupId = null) {
+        const vault = this.snapshot.vault;
+        if (this.disposed || this.snapshot.phase !== 'ready' || !vault || !this.storage)
+            return false;
+        try {
+            let next = addBookmark(this.bookmarks, bookmark);
+            if (groupId)
+                next = updateBookmark(next, bookmark.id, bookmark.title, groupId);
+            if (!saveBookmarks(this.storage, vault.id, next))
+                return false;
+            this.bookmarks = next;
+            this.update({ bookmarks: Object.freeze(next.map(bookmark => Object.freeze({ ...bookmark }))) });
+            return true;
+        }
+        catch {
+            return false;
+        }
+    }
+    bookmarkAllTabs(title) {
+        const paths = [...new Set(this.shellSession.groups.filter(group => !group.linkedView).flatMap(group => group.tabs.flatMap(tab => tab.path === null ? [] : [tab.path])))];
+        if (!paths.length)
+            return false;
+        const ids = bookmarkIds(this.bookmarks);
+        return this.saveNewBookmark({ id: this.nextBookmarkId('group', ids), kind: 'group', title: title.trim(),
+            children: paths.map(path => ({ id: this.nextBookmarkId('note', ids), kind: 'note', path, title: noteTitle(path) })) });
+    }
+    bookmarkSearch(title, query = this.snapshot.searchQuery) {
+        if (!query.trim())
+            return false;
+        return this.saveNewBookmark({ id: this.nextBookmarkId('search'), kind: 'search', query, title: title.trim() });
     }
     addLinkBookmark(title, url) {
         const vault = this.snapshot.vault;
@@ -3449,10 +3721,28 @@ export class WorkbenchRouteController {
         if (bookmark === null)
             return false;
         if (bookmark.kind === 'note' || bookmark.kind === 'heading' || bookmark.kind === 'block') {
-            if (!await this.select(bookmark.path))
+            const vault = this.snapshot.vault, pane = this.snapshot.focusedPaneId, lifetime = this.paneLifetimeFor(pane);
+            const ownerCurrent = () => !this.disposed && vault !== null && sameVault(this.snapshot.vault, vault)
+                && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime;
+            if (!vault || !await this.select(bookmark.path, true, undefined, true, false, false, bookmark.kind === 'block' ? ownerCurrent : undefined))
                 return false;
             if (bookmark.kind === 'heading')
                 this.jumpToLine(bookmark.line);
+            if (bookmark.kind === 'block') {
+                // Selecting a different note intentionally changes the pane lifetime; fence the load, not its own commit.
+                if (this.disposed || this.snapshot.path !== bookmark.path || !sameVault(this.snapshot.vault, vault)
+                    || this.snapshot.focusedPaneId !== pane || getBookmark(this.bookmarks, id) !== bookmark)
+                    return false;
+                const block = findMarkdownBlock(this.snapshot.source, bookmark.blockId);
+                if (!block) {
+                    this.update({ message: 'The bookmarked block is missing or ambiguous. The block ID may have been undone, removed, or copied.' });
+                    return false;
+                }
+                const from = this.snapshot.source.slice(0, block.from).replace(/\r\n?/gu, '\n').length, to = this.snapshot.source.slice(0, block.to).replace(/\r\n?/gu, '\n').length;
+                this.setMode('source');
+                this.setSelection(block.from, block.to);
+                this.update({ selectionRequest: Object.freeze({ from, id: this.selectionRequestId += 1, to }) });
+            }
             return true;
         }
         if (bookmark.kind === 'folder') {
@@ -3480,7 +3770,7 @@ export class WorkbenchRouteController {
         this.shellSession = hydrateWorkbenchSession({
             ...workspace.session,
             vault,
-            groups: workspace.session.groups.map(group => ({ ...group, tabs: group.tabs.filter(tab => supportedDocument(tab.path) && (!this.treeComplete || openable.has(tab.path))) })),
+            groups: workspace.session.groups.map(group => ({ ...group, tabs: group.tabs.filter(tab => tab.path === null || (supportedDocument(tab.path) && (!this.treeComplete || openable.has(tab.path)))) })),
         });
         this.syncShell({ focusMode: workspace.focusMode });
         const path = this.pane()?.activePath ?? null;
@@ -3679,7 +3969,7 @@ export class WorkbenchRouteController {
         if (ownerCurrent?.() === false)
             return false;
         if (newTab && path !== this.snapshot.path && !pane.tabs.some(tab => tab.path === path)) {
-            this.shellSession = openNoteTab(this.shellSession, this.shellSession.focusedGroupId, path);
+            this.shellSession = openNoteTab(this.shellSession, this.shellSession.focusedGroupId, path, { mode: sessionModeFromRoute(this.defaultNewTabMode()), lastEditingMode: this.snapshot.settings?.defaultEditingMode === 'source' ? 'source' : 'wysiwyg' });
             this.syncShell();
         }
         const operation = this.nextOperation();
@@ -3699,7 +3989,7 @@ export class WorkbenchRouteController {
             if (this.documents.get(document.key) !== document || document.state.revision == null)
                 return false;
             const mode = pane.tabs.find(tab => tab.path === path)?.mode
-                ?? (documentKind(path) === 'markdown' ? this.snapshot.settings?.defaultEditingMode ?? 'live-preview' : 'reading');
+                ?? (documentKind(path) === 'markdown' ? !newTab && activeTab?.path === null ? activeTab.mode ?? this.defaultNewTabMode() : this.defaultNewTabMode() : 'reading');
             this.embedTargets = embedTargetSources(document.state.source ?? '', path);
             this.update({ ...document.state, path, mode, selectionStart: 0, selectionEnd: 0, selectionRequest: null });
             this.recordOpen(path, recordHistory, previousPath);
@@ -3893,36 +4183,148 @@ export class WorkbenchRouteController {
             return false;
         }
     }
-    async createBase(folder = '') {
-        const vault = this.snapshot.vault;
-        if (!vault || this.snapshot.phase !== 'ready' || (folder !== ''
-            && (!isSafeVaultRelativePath(folder) || !this.snapshot.entries.some(entry => entry.kind === 'directory' && entry.path === folder))))
+    async copyNoteLink(writeText) {
+        const { vault, path, focusedPaneId: pane } = this.snapshot;
+        if (this.disposed || this.snapshot.phase !== 'ready' || !vault || !path || this.snapshot.documentUnavailable || this.pane(pane)?.linkedView)
             return false;
-        if (this.snapshot.saveStatus !== 'saved' && !await this.save())
+        const link = tockTutorNoteLink(vault, path);
+        if (!link)
+            return false;
+        const lifetime = this.paneLifetimeFor(pane);
+        const current = () => !this.disposed && sameVault(this.snapshot.vault, vault) && this.snapshot.path === path
+            && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime;
+        try {
+            await writeText(link);
+            if (!current())
+                return false;
+            this.update({ message: 'Note link copied. It opens this note on this computer.' });
+            return true;
+        }
+        catch {
+            if (current())
+                this.update({ message: 'The note link could not be copied. Your note is unchanged.' });
+            return false;
+        }
+    }
+    async createFolder(path) {
+        const vault = this.snapshot.vault;
+        const create = this.remote.tocktutorWorkbench.createFolder;
+        if (!create || this.disposed || this.snapshot.phase !== 'ready' || !vault || !isSafeVaultRelativePath(path)
+            || path.split('/').some(part => part.startsWith('.')))
             return false;
         const operation = this.operation;
+        const current = () => !this.disposed && this.operation === operation && sameVault(this.snapshot.vault, vault);
+        try {
+            const result = remoteValue(await create.call(this.remote.tocktutorWorkbench, { expectedVault: vault, path }, this.operationAbort?.signal));
+            if (!current())
+                return false;
+            if (result.status !== 'created' || result.path !== path || result.generation !== vault.generation)
+                throw new Error('The folder creation could not be confirmed.');
+            const refreshed = await this.refreshTree(vault);
+            if (!current())
+                return false;
+            this.update({ message: refreshed ? `${path} created.` : `${path} created. Refresh Files to see it.` });
+            return true;
+        }
+        catch (error) {
+            if (current())
+                this.update({ message: this.failureMessage(error, 'The folder could not be created. Check Files before retrying.') });
+            return false;
+        }
+    }
+    async createPaletteDocument(kind, path) {
+        const { vault, focusedPaneId: owner, path: previousPath } = this.snapshot;
+        const pane = this.pane(owner);
+        if (this.disposed || this.snapshot.phase !== 'ready' || !vault || !pane || pane.linkedView || !isSafeVaultRelativePath(path)
+            || (kind === 'canvas' ? !/\.canvas$/iu.test(path) : !/\.(?:md|markdown)$/iu.test(path))
+            || (kind === 'canvas' ? pane.tabs.length >= MAX_NOTE_TABS : kind === 'note-right' ? this.shellSession.groups.length >= MAX_PANE_GROUPS : !pane.activeTabId && pane.tabs.length >= MAX_NOTE_TABS))
+            return false;
+        if (this.snapshot.entries.some(entry => entry.path === path)) {
+            this.update({ message: `${path} already exists.` });
+            return false;
+        }
+        const sourceDocument = this.activeDocument();
+        let savedEpoch;
+        const operation = this.operation, lifetime = this.paneLifetimeFor(owner), tabId = pane.activeTabId;
+        const current = () => !this.disposed && this.operation === operation && sameVault(this.snapshot.vault, vault)
+            && this.snapshot.focusedPaneId === owner && this.snapshot.path === previousPath
+            && this.paneLifetimeFor(owner) === lifetime && this.pane(owner)?.activeTabId === tabId
+            && (savedEpoch === undefined || sourceDocument?.epoch === savedEpoch && sourceDocument.state.saveStatus === 'saved');
+        try {
+            if (kind === 'note-current') {
+                if (this.snapshot.saveStatus !== 'saved' && !await this.save() || !current())
+                    return false;
+                savedEpoch = sourceDocument?.epoch;
+            }
+            const result = remoteValue(await this.remote.tocktutorWorkbench.createDocument({
+                content: kind === 'canvas' ? '{"nodes":[],"edges":[]}\n' : '', expectedVault: vault, path,
+            }, this.operationAbort?.signal));
+            if (result.status !== 'created' || result.path !== path || result.generation !== vault.generation)
+                throw new Error('The new file creation could not be confirmed.');
+            if (!current())
+                return false;
+            if (!await this.refreshTree(vault) || !current()) {
+                if (current())
+                    this.update({ message: `${path} created. Refresh Files before opening it.` });
+                return false;
+            }
+            const opened = await this.openSidebarNote({ path, vault }, kind === 'canvas' ? 'tab' : kind === 'note-current' ? 'current' : 'right', current);
+            if (opened && kind === 'canvas' && sameVault(this.snapshot.vault, vault) && this.snapshot.path === path)
+                this.setMode('live-preview');
+            return opened;
+        }
+        catch (error) {
+            if (current())
+                this.update({ message: this.failureMessage(error, 'The file could not be created. Check Files before retrying.') });
+            return false;
+        }
+    }
+    async createBase(folder = '', insert) {
+        const vault = this.snapshot.vault;
+        if (this.disposed || !vault || this.snapshot.phase !== 'ready' || (folder !== ''
+            && (!isSafeVaultRelativePath(folder) || !this.snapshot.entries.some(entry => entry.kind === 'directory' && entry.path === folder))))
+            return false;
+        if (insert && (this.snapshot.documentKind !== 'markdown' || this.snapshot.mode === 'reading' || !this.snapshot.path
+            || this.snapshot.documentUnavailable || this.pane(this.snapshot.focusedPaneId)?.linkedView))
+            return false;
+        // Inserting an embed is an editor edit, not a navigation or a save of the current draft.
+        if (!insert && this.snapshot.saveStatus !== 'saved' && !await this.save())
+            return false;
+        const operation = this.operation, owner = this.nativeNoteOwnerKey(), origin = this.snapshot.path, mode = this.snapshot.mode;
+        const current = () => !this.disposed && sameVault(this.snapshot.vault, vault) && this.operation === operation
+            && (!insert || this.nativeNoteOwnerKey() === owner && this.snapshot.path === origin && this.snapshot.mode === mode);
         const content = 'views:\n  - type: table\n    name: Table\n';
         for (let index = 1; index <= 100; index += 1) {
-            if (!sameVault(this.snapshot.vault, vault) || this.operation !== operation)
+            if (!current())
                 return false;
             const path = `${folder === '' ? '' : `${folder}/`}Untitled${index === 1 ? '' : ` ${String(index)}`}.base`;
             try {
                 const created = remoteValue(await this.remote.tocktutorWorkbench.createDocument({ content, expectedVault: vault, path }));
-                if (created.status !== 'created' || created.generation !== vault.generation || created.path !== path)
+                if (created.status !== 'created' || created.generation !== vault.generation || created.path !== path) {
+                    if (current())
+                        this.update({ message: 'Could not confirm whether the Base was created. Refresh Files before retrying.' });
                     return false;
-                if (!sameVault(this.snapshot.vault, vault) || this.operation !== operation) {
+                }
+                if (!current()) {
                     if (sameVault(this.snapshot.vault, vault))
                         this.update({ message: `${path} created; your current page was left untouched.` });
                     return false;
                 }
-                await this.refreshTree(vault);
-                return this.operation === operation && sameVault(this.snapshot.vault, vault) && await this.select(path);
+                const refreshed = await this.refreshTree(vault);
+                if (!current())
+                    return false;
+                if (!insert)
+                    return await this.select(path);
+                const inserted = refreshed && insert(path);
+                this.update({ message: inserted ? `${path} created and embedded. Save the note to keep the reference.`
+                        : `${path} created, but the embed could not be inserted. Your note is unchanged; find the Base in Files.` });
+                return inserted;
             }
             catch (error) {
-                if (error instanceof RemoteCallError && error.code === 'exists' && sameVault(this.snapshot.vault, vault) && this.operation === operation)
+                if (error instanceof RemoteCallError && error.code === 'exists' && current())
                     continue;
                 if (sameVault(this.snapshot.vault, vault))
-                    this.update({ message: `Could not confirm whether the Base was created. Refresh Files before retrying.` });
+                    this.update({ message: 'Could not confirm whether the Base was created. Refresh Files before retrying.' });
                 return false;
             }
         }
@@ -3988,17 +4390,46 @@ export class WorkbenchRouteController {
             return false;
         }
     }
-    insertCurrentDateTime(kind, insertRichText) {
-        if (this.snapshot.path === null || this.snapshot.documentKind !== 'markdown' || this.snapshot.mode === 'reading')
+    async insertTemplate(path, insertRichText) {
+        const { vault, path: target, focusedPaneId: pane, mode } = this.snapshot;
+        const folder = (this.snapshot.settings?.templateFolder ?? 'Templates').replace(/\/$/u, '');
+        if (!vault || !target || this.snapshot.documentKind !== 'markdown' || this.snapshot.documentUnavailable || mode === 'reading'
+            || !isSafeVaultRelativePath(folder) || !path.startsWith(`${folder}/`) || !/\.(?:md|markdown)$/iu.test(path)
+            || !this.snapshot.entries.some(entry => entry.kind === 'document' && entry.path === path))
             return false;
-        const value = expandTemplate(kind === 'date' ? '{{date}}' : '{{time}}', { now: this.now(), title: noteTitle(this.snapshot.path) });
-        if (this.snapshot.mode === 'live-preview')
-            return insertRichText?.(value) ?? false;
+        const lifetime = this.paneLifetimeFor(pane);
+        const current = () => !this.disposed && this.snapshot.phase === 'ready' && sameVault(this.snapshot.vault, vault)
+            && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime && this.snapshot.path === target
+            && this.snapshot.mode === mode && !this.snapshot.documentUnavailable;
+        try {
+            const template = remoteValue(await this.remote.tocktutorWorkbench.openDocument(path, vault));
+            if (!current() || template.generation !== vault.generation || template.path !== path || typeof template.content !== 'string')
+                return false;
+            return this.insertText(expandTemplate(template.content, { now: this.now(), title: noteTitle(target) }), insertRichText);
+        }
+        catch {
+            return false;
+        }
+    }
+    insertText(value, insertEditorText) {
+        if (this.disposed || this.snapshot.phase !== 'ready' || this.snapshot.documentUnavailable || this.snapshot.path === null
+            || this.snapshot.documentKind !== 'markdown' || this.snapshot.mode === 'reading')
+            return false;
         const start = this.snapshot.selectionStart ?? this.snapshot.source.length;
         const end = this.snapshot.selectionEnd ?? start;
-        this.edit(`${this.snapshot.source.slice(0, start)}${value}${this.snapshot.source.slice(end)}`);
+        const source = `${this.snapshot.source.slice(0, start)}${value}${this.snapshot.source.slice(end)}`;
+        if (!boundedSource(source))
+            return false;
+        if (insertEditorText)
+            return insertEditorText(value);
+        if (this.snapshot.mode === 'live-preview')
+            return false;
+        this.edit(source);
         this.setSelection(start + value.length, start + value.length);
         return true;
+    }
+    insertCurrentDateTime(kind, insertRichText) {
+        return this.insertText(expandTemplate(kind === 'date' ? '{{date}}' : '{{time}}', { now: this.now(), title: noteTitle(this.snapshot.path) }), insertRichText);
     }
     async prepareOrganization() {
         const path = this.snapshot.path;
@@ -4235,6 +4666,102 @@ export class WorkbenchRouteController {
         void flight.finally(() => { document.baseEdits.delete(flight); this.pruneDocuments(); }).catch(() => undefined);
         return flight;
     }
+    /** Opening a review has no network or storage effects; its owner cannot be rebound later. */
+    captureAttachmentDownload() {
+        const document = this.activeDocument(), initial = this.snapshot;
+        if (!document || this.disposed || initial.phase !== 'ready' || initial.documentKind !== 'markdown' || initial.documentUnavailable
+            || initial.revision === null || initial.mode === 'reading')
+            return null;
+        const epoch = document.epoch, operation = this.operation, owner = this.nativeNoteOwnerKey();
+        const folder = initial.settings?.attachmentFolder ?? 'Attachments';
+        attachmentTargetPath(folder, 'attachment.pdf', new Set());
+        const current = () => this.documentCurrent(document, epoch) && this.operation === operation && this.nativeNoteOwnerKey() === owner
+            && this.snapshot.phase === 'ready' && this.snapshot.path === initial.path && this.snapshot.mode === initial.mode
+            && this.snapshot.source === initial.source && this.snapshot.revision === initial.revision
+            && (this.snapshot.localEditRevision ?? 0) === (initial.localEditRevision ?? 0) && !this.snapshot.documentUnavailable
+            && (this.snapshot.settings?.attachmentFolder ?? 'Attachments') === folder;
+        const review = reviewRemoteAttachments(initial.source);
+        return { review, folder, notePath: document.path, current, run: (signal, replace, progress) => this.downloadReviewedAttachments(document, review, current, signal, replace, progress) };
+    }
+    async downloadReviewedAttachments(document, review, current, signal, replace, progress) {
+        const storedPaths = [], uncertainPaths = [];
+        if (this.attachmentDownloadAbort || !current() || !review.targets.length)
+            return { status: 'failed', message: 'This review is unavailable. Links remain unchanged.', storedPaths, uncertainPaths };
+        const abort = new AbortController(), combined = AbortSignal.any([signal, abort.signal]);
+        this.attachmentDownloadAbort = abort;
+        const timeout = setTimeout(() => abort.abort(new Error('The download time limit was reached.')), REMOTE_ATTACHMENT_LIMITS.timeoutMs);
+        const check = () => { combined.throwIfAborted(); if (!current())
+            throw new Error('The note or vault changed.'); };
+        let result, nativeUpdateUncertain = false;
+        try {
+            let totalBytes = 0;
+            const staged = [];
+            for (const target of review.targets) {
+                check();
+                progress?.(staged.length, review.targets.length, 'download');
+                const data = await fetchReviewedAttachment(target, document.vault, combined);
+                check();
+                totalBytes += data.byteLength;
+                if (totalBytes > REMOTE_ATTACHMENT_LIMITS.totalBytes)
+                    throw new Error('The combined download size limit was reached.');
+                staged.push({ target, data });
+            }
+            // Reserve every destination before storage. Existing files/directories and in-batch collisions are never overwritten.
+            const reserved = new Set(this.snapshot.entries.map(entry => entry.path));
+            const folder = this.snapshot.settings?.attachmentFolder ?? 'Attachments';
+            const plan = staged.map(item => {
+                const path = attachmentTargetPath(folder, downloadedAttachmentName(item.target, item.data.extension), reserved);
+                reserved.add(path);
+                return { ...item, path };
+            });
+            const paths = new Map(plan.map(item => [item.target.url, item.path]));
+            const source = replaceReviewedAttachmentUrls(review, paths, document.path);
+            if (!boundedSource(source))
+                throw new Error('The updated note exceeds the editor size limit.');
+            for (const item of plan) {
+                check();
+                progress?.(storedPaths.length, plan.length, 'store');
+                uncertainPaths.push(item.path);
+                const stored = await this.storeAttachmentBytes(document.vault, item.path, item.data.dataBase64, combined);
+                if (stored.size !== item.data.byteLength)
+                    throw new Error('The stored byte count could not be verified.');
+                uncertainPaths.pop();
+                storedPaths.push(item.path);
+                check();
+            }
+            check();
+            // Capture the current native transaction only here: metadata-only tree changes must not invalidate it.
+            // The review's monotonic edit/owner/revision fence still prevents edit-and-undo and navigation races.
+            nativeUpdateUncertain = true;
+            const replaced = replace(source);
+            if (replaced && (!this.documentCurrent(document) || document.state.source !== source))
+                throw new Error('The native edit could not be verified.');
+            nativeUpdateUncertain = !replaced && (!this.documentCurrent(document) || document.state.source !== review.source);
+            if (!replaced)
+                throw new Error('The native editor changed or is unavailable.');
+            result = { status: 'downloaded', message: `Downloaded ${plan.length} attachment${plan.length === 1 ? '' : 's'}. Undo restores the links, not the stored files.`, storedPaths, uncertainPaths };
+        }
+        catch {
+            const message = nativeUpdateUncertain ? 'The link update could not be verified. Check the note before retrying.' : 'The download stopped or could not be completed. Links remain unchanged.';
+            result = { status: 'failed', message: message + (storedPaths.length || uncertainPaths.length ? ' Some files were stored or may have been stored; review the paths below.' : ' No attachments were stored.'), storedPaths, uncertainPaths };
+        }
+        finally {
+            clearTimeout(timeout);
+            if (this.attachmentDownloadAbort === abort)
+                this.attachmentDownloadAbort = null;
+            // No per-file refresh/save. Retained files are discoverable even after a partial result; never delete uncertain files.
+            if ((storedPaths.length || uncertainPaths.length) && !this.disposed && sameVault(this.snapshot.vault, document.vault))
+                await this.refreshTree(document.vault);
+        }
+        this.publishDocument(document, { message: result.message });
+        return result;
+    }
+    async storeAttachmentBytes(vault, path, dataBase64, signal) {
+        const stored = remoteValue(await this.remote.tocktutorWorkbench.storeAttachment({ dataBase64, expectedVault: vault, path }, signal));
+        if (stored.status !== 'stored' || stored.generation !== vault.generation || stored.path !== path)
+            throw new Error('The stored attachment could not be verified.');
+        return stored;
+    }
     async attachFiles(files) {
         if (files.length === 0 || files.length > 16 || this.snapshot.path === null || this.snapshot.vault === null
             || this.snapshot.revision === null || this.snapshot.documentKind !== 'markdown')
@@ -4305,9 +4832,7 @@ export class WorkbenchRouteController {
         }
         const operation = this.operation;
         try {
-            const stored = remoteValue(await this.remote.tocktutorWorkbench.storeAttachment({ dataBase64, expectedVault: vault, path }));
-            if (stored.status !== 'stored' || stored.generation !== vault.generation || stored.path !== path)
-                return null;
+            await this.storeAttachmentBytes(vault, path, dataBase64);
             if (this.operation !== operation || !sameVault(this.snapshot.vault, vault) || this.snapshot.path !== notePath || this.snapshot.source !== source || this.snapshot.revision !== revision)
                 return null;
             await this.refreshTree(vault);
@@ -4321,22 +4846,42 @@ export class WorkbenchRouteController {
     }
     async previewAttachment(path) {
         const vault = this.snapshot.vault;
-        if (vault === null || this.snapshot.entries.some(entry => entry.kind === 'attachment' && entry.path === path) !== true)
+        if (this.disposed || this.snapshot.phase !== 'ready' || vault === null
+            || !this.snapshot.entries.some(entry => entry.kind === 'attachment' && entry.path === path))
             return false;
-        const operation = this.nextOperation();
+        this.attachmentPreviewAbort?.abort();
+        const abort = new AbortController();
+        this.attachmentPreviewAbort = abort;
+        const current = () => !this.disposed && !abort.signal.aborted
+            && this.attachmentPreviewAbort === abort && sameVault(this.snapshot.vault, vault)
+            && this.snapshot.attachmentPreviewPath === path;
+        this.update({ attachmentPreview: null, attachmentPreviewPath: path, attachmentPreviewStatus: 'loading', attachmentPreviewError: null });
         try {
-            const preview = remoteValue(await this.remote.tocktutorWorkbench.previewAttachment(path, vault, operation.signal));
-            if (!this.current(operation.id, vault) || preview.generation !== vault.generation || preview.path !== path || preview.dataBase64.length > 35_000_000)
+            const preview = remoteValue(await this.remote.tocktutorWorkbench.previewAttachment(path, vault, abort.signal));
+            if (!current())
                 return false;
-            this.update({ attachmentPreview: preview });
+            if (preview.generation !== vault.generation || preview.path !== path || attachmentPreviewDataUrl(preview) === null) {
+                throw new Error('The attachment has no available preview.');
+            }
+            this.update({ attachmentPreview: preview, attachmentPreviewStatus: 'ready' });
             return true;
         }
-        catch {
+        catch (error) {
+            if (current())
+                this.update({ attachmentPreviewStatus: 'error', attachmentPreviewError: this.failureMessage(error, 'The attachment preview is unavailable.') });
             return false;
+        }
+        finally {
+            if (this.attachmentPreviewAbort === abort)
+                this.attachmentPreviewAbort = null;
         }
     }
     closeAttachmentPreview() {
-        this.update({ attachmentPreview: null });
+        this.attachmentPreviewAbort?.abort();
+        this.attachmentPreviewAbort = null;
+        if (this.snapshot.attachmentPreview == null && this.snapshot.attachmentPreviewPath == null)
+            return;
+        this.update({ attachmentPreview: null, attachmentPreviewPath: null, attachmentPreviewStatus: 'idle', attachmentPreviewError: null });
     }
     async applyCanvasChange(change) {
         const vault = this.snapshot.vault;
@@ -4658,6 +5203,8 @@ export class WorkbenchRouteController {
         if (this.searchTimer !== null)
             clearTimeout(this.searchTimer);
         this.searchTimer = null;
+        this.closeAttachmentPreview();
+        this.attachmentDownloadAbort?.abort();
         this.disposed = true;
         this.cancelTreeRefresh();
         this.sidebarSearchAbort?.abort();
@@ -4667,6 +5214,7 @@ export class WorkbenchRouteController {
         this.propertyTypesAbort?.abort();
         this.propertyTypeWrite?.abort();
         this.facetsAbort?.abort();
+        this.graphAbort?.abort();
         this.propertyInputDrafts.clear();
         this.cancelRecoveryOperations();
         this.cancelEmbedOperation();
@@ -4710,7 +5258,7 @@ function NativeDispatchDialog(props) {
 function BookmarkDialog(props) {
     const initial = props.bookmarks.find(bookmark => bookmark.id === props.initialBookmarkId) ?? props.bookmarks[0];
     const [selectedId, setSelectedId] = useState(initial?.id ?? null);
-    const [title, setTitle] = useState(initial?.title ?? noteTitle(props.path));
+    const [title, setTitle] = useState(initial?.title ?? props.block?.title ?? props.heading?.text.slice(0, 200) ?? noteTitle(props.path));
     const [groupId, setGroupId] = useState(() => {
         const group = initial === undefined ? null : props.groups.find(candidate => candidate.kind === 'group' && candidate.children.some(child => child.id === initial.id));
         return group?.id ?? '';
@@ -4762,9 +5310,9 @@ function BookmarkDialog(props) {
         }, () => { setError('The bookmark could not be removed.'); })
             .finally(() => { setPending(false); });
     };
-    const label = props.mode === 'create' ? 'Bookmark Note' : 'Edit Bookmark';
+    const label = props.mode === 'create' ? props.block ? 'Bookmark Block' : props.heading ? 'Bookmark Heading' : 'Bookmark Note' : 'Edit Bookmark';
     return (_jsx(Dialog, { open: true, onOpenChange: open => { if (!open && !pending)
-            props.onCancel(); }, children: _jsx(DialogContent, { unstyled: true, className: "tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid w-[calc(100%-48px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 gap-3.5 overflow-hidden rounded-lg border border-[var(--tt-border)] bg-[var(--tt-panel)] p-5 text-[var(--tt-text)] shadow-xl [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-text:var(--dsw-alias-label-primary,#27272a)]", overlayClassName: "z-[2147483646] !bg-[color-mix(in_srgb,var(--dsw-alias-label-primary,#27272a)_28%,transparent)]", showCloseButton: false, children: _jsxs("form", { className: "grid gap-3", onSubmit: submit, children: [_jsx(DialogTitle, { className: "m-0 text-[17px]", children: label }), props.bookmarks.length > 1 && (_jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: ["Bookmark", _jsx(NativeSelect, { unstyled: true, "aria-label": "Bookmark", disabled: pending, onChange: event => { selectBookmark(event.target.value); }, value: selectedId ?? '', children: props.bookmarks.map(bookmark => _jsx(NativeSelectOption, { value: bookmark.id, children: bookmark.title }, bookmark.id)) })] })), _jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: ["Path", _jsx(Input, { unstyled: true, "aria-label": "Bookmark Path", disabled: true, value: props.path })] }), _jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: ["Title", _jsx(Input, { unstyled: true, "aria-label": "Bookmark Title", autoFocus: true, disabled: pending, maxLength: 200, onChange: event => { setTitle(event.target.value); setError(null); }, value: title })] }), _jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: ["Bookmark Group", _jsxs(NativeSelect, { unstyled: true, "aria-label": "Bookmark Group", disabled: pending, onChange: event => { setGroupId(event.target.value); setError(null); }, value: groupId, children: [_jsx(NativeSelectOption, { value: "", children: "No Group" }), props.groups.filter((group) => group.kind === 'group').map(group => _jsx(NativeSelectOption, { value: group.id, children: group.title }, group.id))] })] }), error !== null && _jsx("p", { className: "m-0 text-xs text-[var(--dsw-alias-state-error-primary,#dc2626)]", role: "alert", children: error }), _jsxs("div", { className: "flex justify-end gap-2 [&_button]:cursor-pointer [&_button]:rounded-[5px] [&_button]:border [&_button]:border-[var(--tt-border)] [&_button]:bg-[var(--tt-panel)] [&_button]:px-2.5 [&_button]:py-[7px] [&_button]:text-inherit", children: [props.mode === 'edit' && _jsx(Button, { unstyled: true, disabled: pending, onClick: remove, type: "button", children: "Remove" }), _jsx("span", { className: "flex-1" }), _jsx(Button, { unstyled: true, disabled: pending, onClick: props.onCancel, type: "button", children: "Cancel" }), _jsx(Button, { unstyled: true, disabled: pending, type: "submit", children: "Save" })] })] }) }) }));
+            props.onCancel(); }, children: _jsx(DialogContent, { unstyled: true, className: "tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid w-[calc(100%-48px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 gap-3.5 overflow-hidden rounded-lg border border-[var(--tt-border)] bg-[var(--tt-panel)] p-5 text-[var(--tt-text)] shadow-xl [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-text:var(--dsw-alias-label-primary,#27272a)]", overlayClassName: "z-[2147483646] !bg-[color-mix(in_srgb,var(--dsw-alias-label-primary,#27272a)_28%,transparent)]", showCloseButton: false, ...(props.onCloseAutoFocus === undefined ? {} : { onCloseAutoFocus: props.onCloseAutoFocus }), children: _jsxs("form", { className: "grid gap-3", onSubmit: submit, children: [_jsx(DialogTitle, { className: "m-0 text-[17px]", children: label }), props.heading && _jsx(DialogDescription, { children: "Save a shortcut to this heading. Your note will not be changed." }), props.bookmarks.length > 1 && (_jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: ["Bookmark", _jsx(NativeSelect, { unstyled: true, "aria-label": "Bookmark", disabled: pending, onChange: event => { selectBookmark(event.target.value); }, value: selectedId ?? '', children: props.bookmarks.map(bookmark => _jsx(NativeSelectOption, { value: bookmark.id, children: bookmark.title }, bookmark.id)) })] })), _jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: ["Path", _jsx(Input, { unstyled: true, "aria-label": "Bookmark Path", disabled: true, value: props.path })] }), props.heading && _jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: ["Heading", _jsx(Input, { unstyled: true, "aria-label": "Heading to Bookmark", readOnly: true, value: `${props.heading.text} (Line ${props.heading.line})` })] }), _jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: ["Title", _jsx(Input, { unstyled: true, "aria-label": "Bookmark Title", autoFocus: true, disabled: pending, maxLength: 200, onChange: event => { setTitle(event.target.value); setError(null); }, value: title })] }), _jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: ["Bookmark Group", _jsxs(NativeSelect, { unstyled: true, "aria-label": "Bookmark Group", disabled: pending, onChange: event => { setGroupId(event.target.value); setError(null); }, value: groupId, children: [_jsx(NativeSelectOption, { value: "", children: "No Group" }), props.groups.filter((group) => group.kind === 'group').map(group => _jsx(NativeSelectOption, { value: group.id, children: group.title }, group.id))] })] }), error !== null && _jsx("p", { className: "m-0 text-xs text-[var(--dsw-alias-state-error-primary,#dc2626)]", role: "alert", children: error }), _jsxs("div", { className: "flex justify-end gap-2 [&_button]:cursor-pointer [&_button]:rounded-[5px] [&_button]:border [&_button]:border-[var(--tt-border)] [&_button]:bg-[var(--tt-panel)] [&_button]:px-2.5 [&_button]:py-[7px] [&_button]:text-inherit", children: [props.mode === 'edit' && _jsx(Button, { unstyled: true, disabled: pending, onClick: remove, type: "button", children: "Remove" }), _jsx("span", { className: "flex-1" }), _jsx(Button, { unstyled: true, disabled: pending, onClick: props.onCancel, type: "button", children: "Cancel" }), _jsx(Button, { unstyled: true, disabled: pending, type: "submit", children: "Save" })] })] }) }) }));
 }
 const SEARCH_OPTIONS = [
     { description: 'match path of the file', label: 'path:', value: 'path:' },
@@ -4789,11 +5337,18 @@ function NoteValueDialog(props) {
         setValue(props.initialValue);
         setError(null);
     }, [props.initialValue]);
-    const rename = props.kind === 'rename';
-    const property = props.kind === 'property';
-    const label = property ? 'Add Property' : rename ? 'Rename Note' : 'Move Note';
-    const fieldLabel = property ? 'Property Name' : rename ? 'Note Title' : 'Note Folder';
-    const failure = property ? 'That property could not be added.' : `The note could not be ${rename ? 'renamed' : 'moved'}.`;
+    const creationFailure = 'The entry could not be created. Check the path and Files before retrying.';
+    const [label, fieldLabel, failure] = {
+        move: ['Move Note', 'Note Folder', 'The note could not be moved.'],
+        rename: ['Rename Note', 'Note Title', 'The note could not be renamed.'],
+        property: ['Add Property', 'Property Name', 'That property could not be added.'],
+        'bookmark-tabs': ['Bookmark All Tabs', 'Bookmark Group Name', 'The bookmarks could not be saved.'],
+        'bookmark-search': ['Bookmark Current Search', 'Bookmark Name', 'The bookmarks could not be saved.'],
+        folder: ['New Folder', 'Folder Path', creationFailure],
+        canvas: ['New Canvas', 'Canvas Path', creationFailure],
+        'note-right': ['New Note to the Right', 'Note Path', creationFailure],
+        'note-current': ['New Note in Current Tab', 'Note Path', creationFailure],
+    }[props.kind];
     const submit = (event) => {
         event.preventDefault();
         if (pending)
@@ -4816,7 +5371,7 @@ function NoteValueDialog(props) {
             .finally(() => { setPending(false); });
     };
     return (_jsx(Dialog, { open: true, onOpenChange: open => { if (!open && !pending)
-            props.onCancel(); }, children: _jsx(DialogContent, { unstyled: true, className: "tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid w-[calc(100%-48px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 gap-3.5 overflow-hidden rounded-lg border border-[var(--tt-border)] bg-[var(--tt-panel)] p-5 text-[var(--tt-text)] shadow-xl [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-text:var(--dsw-alias-label-primary,#27272a)]", overlayClassName: "z-[2147483646] !bg-[color-mix(in_srgb,var(--dsw-alias-label-primary,#27272a)_28%,transparent)]", showCloseButton: false, children: _jsxs("form", { className: "grid gap-3", onSubmit: submit, children: [_jsx(DialogTitle, { className: "m-0 text-[17px]", children: label }), _jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: [fieldLabel, _jsx(Input, { unstyled: true, "aria-label": fieldLabel, autoFocus: true, disabled: pending, maxLength: 4_096, onChange: event => { setValue(event.target.value); setError(null); }, placeholder: props.kind === 'move' ? 'Folder/Subfolder (optional)' : undefined, value: value })] }), props.kind === 'move' && _jsx("p", { className: "m-0 text-xs text-[var(--dsw-alias-label-secondary,#71717a)]", children: "Leave the folder empty to move the note to the vault root." }), error !== null && _jsx("p", { className: "m-0 text-xs text-[var(--dsw-alias-state-error-primary,#dc2626)]", role: "alert", children: error }), _jsxs("div", { className: "flex justify-end gap-2 [&_button]:cursor-pointer [&_button]:rounded-[5px] [&_button]:border [&_button]:border-[var(--tt-border)] [&_button]:bg-[var(--tt-panel)] [&_button]:px-2.5 [&_button]:py-[7px] [&_button]:text-inherit", children: [_jsx(Button, { unstyled: true, disabled: pending, onClick: props.onCancel, type: "button", children: "Cancel" }), _jsx(Button, { unstyled: true, disabled: pending, type: "submit", children: label })] })] }) }) }));
+            props.onCancel(); }, children: _jsx(DialogContent, { unstyled: true, className: "tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid w-[calc(100%-48px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 gap-3.5 overflow-hidden rounded-lg border border-[var(--tt-border)] bg-[var(--tt-panel)] p-5 text-[var(--tt-text)] shadow-xl [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-text:var(--dsw-alias-label-primary,#27272a)]", overlayClassName: "z-[2147483646] !bg-[color-mix(in_srgb,var(--dsw-alias-label-primary,#27272a)_28%,transparent)]", onCloseAutoFocus: props.onCloseAutoFocus, showCloseButton: false, children: _jsxs("form", { className: "grid gap-3", onSubmit: submit, children: [_jsx(DialogTitle, { className: "m-0 text-[17px]", children: label }), _jsxs(Label, { unstyled: true, className: "grid gap-1.5 text-sm font-[650]", children: [fieldLabel, _jsx(Input, { unstyled: true, "aria-label": fieldLabel, autoFocus: true, disabled: pending, maxLength: 4_096, onChange: event => { setValue(event.target.value); setError(null); }, placeholder: props.kind === 'move' ? 'Folder/Subfolder (optional)' : undefined, value: value })] }), props.kind === 'move' && _jsx("p", { className: "m-0 text-xs text-[var(--dsw-alias-label-secondary,#71717a)]", children: "Leave the folder empty to move the note to the vault root." }), error !== null && _jsx("p", { className: "m-0 text-xs text-[var(--dsw-alias-state-error-primary,#dc2626)]", role: "alert", children: error }), _jsxs("div", { className: "flex justify-end gap-2 [&_button]:cursor-pointer [&_button]:rounded-[5px] [&_button]:border [&_button]:border-[var(--tt-border)] [&_button]:bg-[var(--tt-panel)] [&_button]:px-2.5 [&_button]:py-[7px] [&_button]:text-inherit", children: [_jsx(Button, { unstyled: true, disabled: pending, onClick: props.onCancel, type: "button", children: "Cancel" }), _jsx(Button, { unstyled: true, disabled: pending, type: "submit", children: label })] })] }) }) }));
 }
 function NoteSearchPreview(props) {
     const html = useMemo(() => props.preview === null || props.preview === undefined
@@ -4830,10 +5385,10 @@ function NoteSearchPreview(props) {
         const end = Math.min(lines.length, props.preview.lineEnd ?? props.preview.line);
         return renderMarkdownHtml(lines.slice(start, Math.max(start + 1, end)).join('\n'), { externalEmbedMode: 'inert' });
     }, [props.preview]);
-    return (_jsx("aside", { "aria-label": "Note Preview", className: "min-h-0 p-3", role: "region", children: props.hidden ? (_jsxs("div", { className: "flex h-full min-h-40 flex-col items-center justify-center gap-2 rounded-lg border border-[var(--tt-border)] px-6 text-center text-sm text-[var(--tt-muted)]", children: [_jsx("span", { children: "Preview is hidden." }), _jsx(Button, { unstyled: true, className: "rounded-md border border-[var(--tt-border)] bg-transparent px-2.5 py-1.5 text-xs hover:bg-[var(--tt-selected)] hover:text-[var(--tt-text)]", onClick: props.onShow, type: "button", children: "Show Preview" })] })) : props.path === null ? (_jsx("div", { className: "flex h-full items-center justify-center rounded-lg border border-[var(--tt-border)] px-6 text-center text-sm text-[var(--tt-muted)]", children: "Select a result to preview it." })) : (_jsxs("div", { className: "flex h-full min-h-0 flex-col overflow-hidden rounded-lg border border-[var(--tt-border)] bg-[var(--tt-panel)]", children: [_jsxs("div", { className: "flex items-center justify-between gap-2 border-b border-[var(--tt-border)] px-4 py-2", children: [_jsx("span", { className: "truncate text-xs text-[var(--tt-muted)]", children: props.path }), _jsx(Button, { unstyled: true, "aria-label": "Hide Preview", className: "shrink-0 rounded-md border-0 bg-transparent p-1 text-[var(--tt-muted)] hover:bg-[var(--tt-selected)] hover:text-[var(--tt-text)]", onClick: props.onHide, type: "button", children: _jsx(X, { "aria-hidden": "true", className: "size-4" }) })] }), _jsxs("div", { className: "min-h-0 overflow-auto p-5", children: [_jsx("strong", { className: "block truncate text-xl font-semibold tracking-[-0.01em]", children: noteTitle(props.path) }), props.loading ? _jsx("p", { className: "mt-3 mb-0 text-sm text-[var(--tt-muted)]", role: "status", children: "Loading preview\u2026" })
+    return (_jsx("aside", { "aria-label": "Note Preview", className: "min-h-0 p-3", role: "region", children: props.path === null ? (_jsx("div", { className: "flex h-full items-center justify-center rounded-lg border border-[var(--tt-border)] px-6 text-center text-sm text-[var(--tt-muted)]", children: "Select a result to preview it." })) : (_jsxs("div", { className: "flex h-full min-h-0 flex-col overflow-hidden rounded-lg border border-[var(--tt-border)] bg-[var(--tt-panel)]", children: [_jsx("div", { className: "flex items-center justify-between gap-2 px-4 py-2", children: _jsx("span", { className: "truncate text-xs text-[var(--tt-muted)]", children: props.path }) }), _jsxs("div", { className: "min-h-0 overflow-auto p-5", children: [_jsx("strong", { className: "block truncate text-xl font-semibold tracking-[-0.01em]", children: noteTitle(props.path) }), props.loading ? _jsx("p", { className: "mt-3 mb-0 text-sm text-[var(--tt-muted)]", role: "status", children: "Loading preview\u2026" })
                             : props.error !== null && props.error !== undefined ? _jsx("p", { className: "mt-3 mb-0 text-sm text-[var(--dsw-alias-state-error-primary,#dc2626)]", role: "alert", children: props.error })
                                 : props.preview === null || props.preview === undefined ? _jsx("p", { className: "mt-3 mb-0 text-sm text-[var(--tt-muted)]", children: "Preview unavailable." })
-                                    : _jsxs(_Fragment, { children: [props.match !== undefined && props.preview.line !== null && _jsxs("p", { className: "mt-2 mb-3 text-xs text-[var(--tt-muted)]", children: ["Match at line ", String(props.preview.line), props.preview.lineEnd !== props.preview.line ? `–${String(props.preview.lineEnd)}` : ''] }), matchedHtml !== '' && _jsx("div", { "aria-label": "Matched Lines", className: "mb-4 rounded-md border border-[var(--tt-border)] bg-[var(--tt-selected)] p-2 text-sm", dangerouslySetInnerHTML: { __html: matchedHtml } }), _jsx("div", { className: "tocktutor-search-preview prose text-sm", dangerouslySetInnerHTML: { __html: html } })] })] })] })) }));
+                                    : _jsxs(_Fragment, { children: [props.match !== undefined && props.preview.line !== null && _jsxs("p", { className: "mt-2 mb-3 text-xs text-[var(--tt-muted)]", children: ["Match at line ", String(props.preview.line), props.preview.lineEnd !== props.preview.line ? `–${String(props.preview.lineEnd)}` : ''] }), matchedHtml !== '' && _jsx("div", { "aria-label": "Matched Lines", className: "mb-4 rounded-md bg-[var(--tt-selected)] p-2 text-sm", dangerouslySetInnerHTML: { __html: matchedHtml } }), _jsx("div", { className: "tocktutor-search-preview prose text-sm", dangerouslySetInnerHTML: { __html: html } })] })] })] })) }));
 }
 function highlightSearchText(text, query) {
     const needle = query.trim().split(/\s+/u).find(token => token.length > 0 && !token.includes(':')) ?? '';
@@ -4895,7 +5450,7 @@ function NoteSearchAnswer(props) {
         const index = Number(id.slice(3)) - 1;
         return /^qa-[1-9][0-9]*$/u.test(id) ? props.matches[index] : undefined;
     };
-    return _jsxs("section", { "aria-label": "Quick Answer", className: "border-b border-[var(--tt-border)] px-3 py-2 text-sm", "aria-live": "polite", children: [_jsxs("div", { className: "flex items-center gap-2", children: [_jsx("strong", { className: "text-xs font-semibold", children: "Quick Answer" }), answer.status === 'idle' && _jsx(Button, { unstyled: true, className: "rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs hover:bg-[var(--tt-selected)] disabled:opacity-40", disabled: props.matches.length === 0, onClick: props.onStart, type: "button", children: "Ask" }), answer.status === 'thinking' && _jsxs(_Fragment, { children: [_jsx("span", { className: "text-xs text-[var(--tt-muted)]", children: "Thinking\u2026" }), _jsx(Button, { unstyled: true, className: "ml-auto rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs hover:bg-[var(--tt-selected)]", onClick: props.onCancel, type: "button", children: "Cancel" })] }), answer.status === 'unavailable' && _jsx("span", { className: "text-xs text-[var(--tt-muted)]", children: "Unavailable for the current assistant provider." }), answer.status === 'no-evidence' && _jsx("span", { className: "text-xs text-[var(--tt-muted)]", children: "No supporting note evidence." }), answer.status === 'cancelled' && _jsxs(_Fragment, { children: [_jsx("span", { className: "text-xs text-[var(--tt-muted)]", children: "Cancelled." }), _jsx(Button, { unstyled: true, className: "ml-auto rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs hover:bg-[var(--tt-selected)]", onClick: props.onRetry, type: "button", children: "Retry" })] }), (answer.status === 'error' || answer.status === 'invalid-output') && _jsxs(_Fragment, { children: [_jsx("span", { className: "text-xs text-[var(--dsw-alias-state-error-primary,#dc2626)]", children: "Quick Answer failed." }), _jsx(Button, { unstyled: true, className: "ml-auto rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs hover:bg-[var(--tt-selected)]", onClick: props.onRetry, type: "button", children: "Retry" })] })] }), answer.status === 'completed' && _jsxs(_Fragment, { children: [_jsx("p", { className: "mt-1.5 mb-1 whitespace-pre-wrap text-xs leading-5", children: answer.answer }), _jsx("div", { className: "flex flex-wrap gap-1", children: answer.citations.map(citation => {
+    return _jsxs("section", { "aria-label": "Quick Answer", className: "px-3 py-2 text-sm", "aria-live": "polite", children: [_jsxs("div", { className: "flex items-center gap-2", children: [_jsx("strong", { className: "text-xs font-semibold", children: "Quick Answer" }), answer.status === 'idle' && _jsx(Button, { unstyled: true, className: "rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs hover:bg-[var(--tt-selected)] disabled:opacity-40", disabled: props.matches.length === 0, onClick: props.onStart, type: "button", children: "Ask" }), answer.status === 'thinking' && _jsxs(_Fragment, { children: [_jsx("span", { className: "text-xs text-[var(--tt-muted)]", children: "Thinking\u2026" }), _jsx(Button, { unstyled: true, className: "ml-auto rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs hover:bg-[var(--tt-selected)]", onClick: props.onCancel, type: "button", children: "Cancel" })] }), answer.status === 'unavailable' && _jsx("span", { className: "text-xs text-[var(--tt-muted)]", children: "Unavailable for the current assistant provider." }), answer.status === 'no-evidence' && _jsx("span", { className: "text-xs text-[var(--tt-muted)]", children: "No supporting note evidence." }), answer.status === 'cancelled' && _jsxs(_Fragment, { children: [_jsx("span", { className: "text-xs text-[var(--tt-muted)]", children: "Cancelled." }), _jsx(Button, { unstyled: true, className: "ml-auto rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs hover:bg-[var(--tt-selected)]", onClick: props.onRetry, type: "button", children: "Retry" })] }), (answer.status === 'error' || answer.status === 'invalid-output') && _jsxs(_Fragment, { children: [_jsx("span", { className: "text-xs text-[var(--dsw-alias-state-error-primary,#dc2626)]", children: "Quick Answer failed." }), _jsx(Button, { unstyled: true, className: "ml-auto rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs hover:bg-[var(--tt-selected)]", onClick: props.onRetry, type: "button", children: "Retry" })] })] }), answer.status === 'completed' && _jsxs(_Fragment, { children: [_jsx("p", { className: "mt-1.5 mb-1 whitespace-pre-wrap text-xs leading-5", children: answer.answer }), _jsx("div", { className: "flex flex-wrap gap-1", children: answer.citations.map(citation => {
                             const match = citationMatch(citation.id);
                             return match === undefined ? null : _jsxs(Button, { unstyled: true, className: "rounded border border-[var(--tt-border)] bg-transparent px-1.5 py-0.5 text-[11px] text-[var(--tt-muted)] hover:bg-[var(--tt-selected)] hover:text-[var(--tt-text)]", onClick: () => { props.onSelect(match); }, type: "button", children: [citation.path, citation.line === null ? '' : `:${String(citation.line)}`] }, citation.id);
                         }) })] })] });
@@ -4919,10 +5474,6 @@ function WorkbenchNoteSearchPalette(props) {
         : 0;
     const previewMatch = matches[previewMatchIndex];
     const previewResultPath = previewMatch?.path ?? null;
-    const [previewHidden, setPreviewHidden] = useState(false);
-    useEffect(() => {
-        setPreviewHidden(false);
-    }, [previewResultPath, snapshot.searchQuery]);
     const insertSearchOption = (value) => {
         const input = searchInputContainer.current?.querySelector('input');
         const start = input?.selectionStart ?? snapshot.searchQuery.length;
@@ -4937,7 +5488,7 @@ function WorkbenchNoteSearchPalette(props) {
         setSearchOptionsOpen(false);
     };
     return (_jsx(Dialog, { open: true, onOpenChange: open => { if (!open)
-            props.onClose(); }, children: _jsxs(DialogContent, { unstyled: true, className: "tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid h-[640px] max-h-[calc(100vh-48px)] w-[calc(100%-32px)] max-w-[960px] -translate-1/2 grid-rows-[56px_42px_auto_minmax(0,1fr)_40px] overflow-hidden rounded-[14px] border border-[var(--tt-border)] bg-[var(--tt-panel)] text-[var(--tt-text)] shadow-xl outline-none [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--tockteam-shell-chrome,var(--dsw-alias-bg-base,#fff))] [--tt-selected:color-mix(in_srgb,var(--tt-text)_6%,var(--tt-panel))] [--tt-text:var(--dsw-alias-label-primary,#27272a)]", onCloseAutoFocus: props.onCloseAutoFocus, onOpenAutoFocus: props.onOpenAutoFocus, overlayClassName: "z-[2147483646] !bg-[color-mix(in_srgb,var(--tt-text)_28%,transparent)]", showCloseButton: false, children: [_jsx(DialogTitle, { className: "sr-only", children: "Search Notes" }), _jsxs("div", { ref: searchInputContainer, className: "flex min-w-0 items-center gap-3 px-4 text-[var(--tt-muted)] [&>svg]:size-[18px]", children: [_jsx(Search, { "aria-hidden": "true" }), _jsx(Input, { unstyled: true, "aria-activedescendant": matches[previewMatchIndex] === undefined ? undefined : `tocktutor-search-result-${String(matches.findIndex(match => match.path === matches[previewMatchIndex]?.path))}`, "aria-controls": "tocktutor-search-results", "aria-expanded": "true", "aria-label": "Search Notes Query", role: "combobox", className: "h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] font-medium text-[var(--tt-text)] outline-none placeholder:text-[var(--tt-muted)]", maxLength: 1_000, onChange: event => { props.onSearchChange?.(event.target.value); }, onKeyDown: event => {
+            props.onClose(); }, children: _jsxs(DialogContent, { unstyled: true, className: "tocktutor-icons fixed top-1/2 left-1/2 z-[2147483647] grid h-[640px] max-h-[calc(100vh-48px)] w-[calc(100%-32px)] max-w-[960px] -translate-1/2 grid-rows-[56px_42px_auto_minmax(0,1fr)_40px] overflow-hidden rounded-[14px] border border-[var(--tt-border)] bg-[var(--tt-panel)] text-[var(--tt-text)] shadow-2xl outline-none [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--tockteam-shell-chrome,var(--dsw-alias-bg-base,#fff))] [--tt-selected:color-mix(in_srgb,var(--tt-text)_6%,var(--tt-panel))] [--tt-text:var(--dsw-alias-label-primary,#27272a)]", onCloseAutoFocus: props.onCloseAutoFocus, onOpenAutoFocus: props.onOpenAutoFocus, overlayClassName: "z-[2147483646]", showCloseButton: false, children: [_jsx(DialogTitle, { className: "sr-only", children: "Search Notes" }), _jsxs("div", { ref: searchInputContainer, className: "flex min-w-0 items-center gap-3 px-4 text-[var(--tt-muted)] [&>svg]:size-[18px]", children: [_jsx(Search, { "aria-hidden": "true" }), _jsx(Input, { unstyled: true, "aria-activedescendant": matches[previewMatchIndex] === undefined ? undefined : `tocktutor-search-result-${String(matches.findIndex(match => match.path === matches[previewMatchIndex]?.path))}`, "aria-controls": "tocktutor-search-results", "aria-expanded": "true", "aria-label": "Search Notes Query", role: "combobox", className: "h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] font-medium text-[var(--tt-text)] outline-none placeholder:text-[var(--tt-muted)] [&::-webkit-search-cancel-button]:appearance-none", maxLength: 1_000, onChange: event => { props.onSearchChange?.(event.target.value); }, onKeyDown: event => {
                                 if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                                     event.preventDefault();
                                     props.onSearchActiveMove?.(event.key === 'ArrowDown' ? 1 : -1);
@@ -4964,16 +5515,16 @@ function WorkbenchNoteSearchPalette(props) {
                                             input?.focus();
                                             input?.setSelectionRange(caret, caret);
                                         });
-                                    }, role: "dialog", sideOffset: 8, children: [_jsxs(PopoverHeader, { className: "gap-0.5 px-1.5 pt-0.5", children: [_jsx(PopoverTitle, { className: "text-xs font-semibold", children: "Search Filters" }), _jsx(PopoverDescription, { className: "m-0 text-xs text-[var(--dsw-alias-label-secondary,#71717a)]", children: "Narrow local results before they are limited." })] }), _jsxs("div", { className: "grid gap-2 border-b border-[var(--dsw-alias-border-l1,#e1e3e7)] px-1.5 pb-2", children: [_jsxs(Label, { unstyled: true, className: "flex items-center justify-between gap-2 text-xs font-medium", children: ["Title Only", _jsx(Checkbox, { checked: snapshot.searchTitleOnly === true, onCheckedChange: checked => { props.onSearchFilters?.({ directory: snapshot.searchDirectory ?? '', modifiedFrom: snapshot.searchModifiedFrom ?? null, modifiedTo: snapshot.searchModifiedTo ?? null, titleOnly: checked === true }); } })] }), _jsxs(Label, { unstyled: true, className: "grid gap-1 text-xs font-medium", children: ["In Folder", _jsx(Input, { unstyled: true, "aria-label": "Search in Folder", maxLength: 1_000, onChange: event => { props.onSearchFilters?.({ directory: event.target.value, modifiedFrom: snapshot.searchModifiedFrom ?? null, modifiedTo: snapshot.searchModifiedTo ?? null, titleOnly: snapshot.searchTitleOnly ?? false }); }, placeholder: "Vault root", value: snapshot.searchDirectory ?? '' })] }), _jsxs("div", { className: "grid grid-cols-2 gap-2", children: [_jsxs(Label, { unstyled: true, className: "grid gap-1 text-xs font-medium", children: ["Modified From", _jsx(Input, { unstyled: true, "aria-label": "Modified From", onChange: event => { const value = event.target.value === '' ? null : Date.parse(event.target.value); props.onSearchFilters?.({ directory: snapshot.searchDirectory ?? '', modifiedFrom: value === null || Number.isNaN(value) ? null : value, modifiedTo: snapshot.searchModifiedTo ?? null, titleOnly: snapshot.searchTitleOnly ?? false }); }, type: "date", value: snapshot.searchModifiedFrom == null ? '' : new Date(snapshot.searchModifiedFrom).toISOString().slice(0, 10) })] }), _jsxs(Label, { unstyled: true, className: "grid gap-1 text-xs font-medium", children: ["Modified To", _jsx(Input, { unstyled: true, "aria-label": "Modified To", onChange: event => { const value = event.target.value === '' ? null : Date.parse(event.target.value) + 86_399_999; props.onSearchFilters?.({ directory: snapshot.searchDirectory ?? '', modifiedFrom: snapshot.searchModifiedFrom ?? null, modifiedTo: value === null || Number.isNaN(value) ? null : value, titleOnly: snapshot.searchTitleOnly ?? false }); }, type: "date", value: snapshot.searchModifiedTo == null ? '' : new Date(snapshot.searchModifiedTo).toISOString().slice(0, 10) })] })] })] }), (snapshot.searchMode ?? 'query') === 'query' && _jsxs(_Fragment, { children: [_jsxs(PopoverHeader, { className: "gap-0.5 px-1.5 pt-0.5", children: [_jsx(PopoverTitle, { className: "text-xs font-semibold", children: "Search Syntax" }), _jsx(PopoverDescription, { className: "m-0 text-xs text-[var(--dsw-alias-label-secondary,#71717a)]", children: "Insert an operator at the cursor." })] }), _jsx("ul", { className: "m-0 grid list-none gap-1 p-0", children: SEARCH_OPTIONS.map(option => (_jsx("li", { children: _jsxs(Button, { unstyled: true, className: "grid w-full cursor-pointer grid-cols-[76px_1fr] items-start gap-2 rounded-lg border-0 bg-transparent px-2.5 py-2 text-left hover:bg-[var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,0.05))] focus-visible:bg-[var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,0.05))] focus-visible:outline-none", onClick: () => { insertSearchOption(option.value); }, type: "button", children: [_jsx("code", { className: "font-mono text-xs font-semibold leading-4 text-[var(--dsw-alias-brand-primary,#533afd)]", children: option.label }), _jsx("span", { className: "text-xs leading-4 text-[var(--dsw-alias-label-secondary,#71717a)]", children: option.description })] }) }, option.label))) })] })] })] })] }), _jsxs("header", { className: "flex items-center justify-between gap-3 border-b border-[var(--tt-border)] px-3 text-xs font-medium text-[var(--tt-muted)]", children: [_jsxs("div", { className: "flex items-center gap-0.5", children: [_jsxs(ToggleGroup, { unstyled: true, type: "single", "aria-label": "Search Mode", className: "flex items-center gap-0.5", value: snapshot.searchMode ?? 'query', onValueChange: value => { if (value === 'query' || value === 'related')
-                                        props.onSearchMode?.(value); }, children: [_jsx(ToggleGroupItem, { unstyled: true, className: "rounded-md border-0 bg-transparent px-2.5 py-1.5 hover:bg-[var(--tt-selected)] data-[state=on]:bg-[var(--tt-selected)] data-[state=on]:text-[var(--tt-text)]", value: "query", children: "Keyword" }), _jsx(ToggleGroupItem, { unstyled: true, className: "rounded-md border-0 bg-transparent px-2.5 py-1.5 hover:bg-[var(--tt-selected)] data-[state=on]:bg-[var(--tt-selected)] data-[state=on]:text-[var(--tt-text)]", value: "related", children: "Related" })] }), _jsx(Button, { unstyled: true, className: "rounded-md border-0 bg-transparent px-2.5 py-1.5 hover:bg-[var(--tt-selected)] hover:text-[var(--tt-text)] disabled:opacity-40", disabled: snapshot.searchLoading === true || snapshot.searchQuery.trim() === '', onClick: props.onRunSearch, type: "button", children: snapshot.searchLoading === true ? 'Searching…' : 'Search' })] }), _jsxs(Alert, { unstyled: true, "aria-live": "polite", className: "text-xs font-normal text-[var(--tt-muted)]", role: snapshot.searchError === null || snapshot.searchError === undefined ? 'status' : 'alert', children: [snapshot.searchLoading === true ? 'Searching notes…' : snapshot.searchError ?? (snapshot.searchIntelligenceStatus !== null && snapshot.searchIntelligenceStatus !== undefined && snapshot.searchIntelligenceStatus !== 'applied' ? `AI Search ${snapshot.searchIntelligenceStatus}; showing local results.` : snapshot.searchQuery.trim() === '' ? `${String(resultCount)} recent note${resultCount === 1 ? '' : 's'}` : `${String(resultCount)} note${resultCount === 1 ? '' : 's'} · ${String(matches.length)} match${matches.length === 1 ? '' : 'es'}`), snapshot.searchIntelligenceProvider !== null && snapshot.searchIntelligenceProvider !== undefined && snapshot.searchIntelligenceModel !== null && snapshot.searchIntelligenceModel !== undefined ? ` · AI uses ${snapshot.searchIntelligenceProvider}/${snapshot.searchIntelligenceModel}` : ''] })] }), _jsx(NoteSearchAnswer, { answer: snapshot.searchAnswer, matches: matches, onCancel: () => { props.onCancelQuickAnswer?.(); }, onRetry: () => { props.onRetryQuickAnswer?.(); }, onSelect: match => { void selectSearchMatch(match); }, onStart: () => { props.onQuickAnswer?.(); } }), _jsxs("section", { className: "grid min-h-0 grid-cols-[minmax(0,3fr)_minmax(260px,2fr)] max-sm:grid-cols-1", "aria-label": "Search Results", children: [_jsxs("div", { className: "grid min-h-0 grid-rows-[36px_minmax(0,1fr)] border-r border-[var(--tt-border)] px-3 pb-3 max-sm:border-r-0", children: [_jsx("div", { className: "flex items-end px-2 pb-1 text-[11px] font-medium text-[var(--tt-muted)]", children: "Results" }), _jsx(NoteSearchResultList, { canLoadMore: snapshot.searchCursor !== null, error: snapshot.searchError, loading: snapshot.searchLoading === true, matches: matches, onLoadMore: () => { props.onLoadMoreSearch?.(); }, onPreview: choice => { props.onSearchActiveSet?.(choice); }, onSelect: selectSearchMatch, previewMatchIndex: previewMatchIndex, query: snapshot.searchQuery })] }), _jsx(NoteSearchPreview, { error: snapshot.searchPreviewError, hidden: previewHidden, loading: snapshot.searchPreviewLoading === true, match: previewMatch, onHide: () => { setPreviewHidden(true); props.onHidePreview?.(); }, onShow: () => { setPreviewHidden(false); props.onSearchActiveSet?.(previewMatchIndex); }, path: previewResultPath, preview: snapshot.searchPreview })] }), _jsxs("footer", { className: "flex flex-wrap items-center gap-3 border-t border-[var(--tt-border)] px-3 text-[11px] text-[var(--tt-muted)]", children: [_jsx(Button, { unstyled: true, className: "rounded-md border-0 bg-transparent px-2 py-1 hover:bg-[var(--tt-selected)] hover:text-[var(--tt-text)]", onClick: props.onCommands, type: "button", children: "Commands" }), matches.length > 0 ? _jsxs(_Fragment, { children: [_jsxs("span", { className: "ml-auto flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "\u2191\u2193" }), " Navigate"] }), _jsxs("span", { className: "flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "\u21B5" }), " Open"] }), _jsxs("span", { className: "flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "\u2318\u21B5" }), " New Tab"] })] }) : _jsxs("span", { className: "ml-auto flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "\u21B5" }), " ", snapshot.searchQuery.trim() === '' ? 'Open' : 'Search'] }), _jsxs("span", { className: "flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "Esc" }), " Dismiss"] })] })] }) }));
+                                    }, role: "dialog", sideOffset: 8, children: [_jsxs(PopoverHeader, { className: "gap-0.5 px-1.5 pt-0.5", children: [_jsx(PopoverTitle, { className: "text-xs font-semibold", children: "Search Filters" }), _jsx(PopoverDescription, { className: "m-0 text-xs text-[var(--dsw-alias-label-secondary,#71717a)]", children: "Narrow local results before they are limited." })] }), _jsxs("div", { className: "grid gap-2 border-b border-[var(--dsw-alias-border-l1,#e1e3e7)] px-1.5 pb-2", children: [_jsxs(Label, { unstyled: true, className: "flex items-center justify-between gap-2 text-xs font-medium", children: ["Title Only", _jsx(Checkbox, { checked: snapshot.searchTitleOnly === true, onCheckedChange: checked => { props.onSearchFilters?.({ directory: snapshot.searchDirectory ?? '', modifiedFrom: snapshot.searchModifiedFrom ?? null, modifiedTo: snapshot.searchModifiedTo ?? null, titleOnly: checked === true }); } })] }), _jsxs(Label, { unstyled: true, className: "grid gap-1 text-xs font-medium", children: ["In Folder", _jsx(Input, { unstyled: true, "aria-label": "Search in Folder", maxLength: 1_000, onChange: event => { props.onSearchFilters?.({ directory: event.target.value, modifiedFrom: snapshot.searchModifiedFrom ?? null, modifiedTo: snapshot.searchModifiedTo ?? null, titleOnly: snapshot.searchTitleOnly ?? false }); }, placeholder: "Vault root", value: snapshot.searchDirectory ?? '' })] }), _jsxs("div", { className: "grid grid-cols-2 gap-2", children: [_jsxs(Label, { unstyled: true, className: "grid gap-1 text-xs font-medium", children: ["Modified From", _jsx(Input, { unstyled: true, "aria-label": "Modified From", onChange: event => { const value = event.target.value === '' ? null : Date.parse(event.target.value); props.onSearchFilters?.({ directory: snapshot.searchDirectory ?? '', modifiedFrom: value === null || Number.isNaN(value) ? null : value, modifiedTo: snapshot.searchModifiedTo ?? null, titleOnly: snapshot.searchTitleOnly ?? false }); }, type: "date", value: snapshot.searchModifiedFrom == null ? '' : new Date(snapshot.searchModifiedFrom).toISOString().slice(0, 10) })] }), _jsxs(Label, { unstyled: true, className: "grid gap-1 text-xs font-medium", children: ["Modified To", _jsx(Input, { unstyled: true, "aria-label": "Modified To", onChange: event => { const value = event.target.value === '' ? null : Date.parse(event.target.value) + 86_399_999; props.onSearchFilters?.({ directory: snapshot.searchDirectory ?? '', modifiedFrom: snapshot.searchModifiedFrom ?? null, modifiedTo: value === null || Number.isNaN(value) ? null : value, titleOnly: snapshot.searchTitleOnly ?? false }); }, type: "date", value: snapshot.searchModifiedTo == null ? '' : new Date(snapshot.searchModifiedTo).toISOString().slice(0, 10) })] })] })] }), (snapshot.searchMode ?? 'query') === 'query' && _jsxs(_Fragment, { children: [_jsxs(PopoverHeader, { className: "gap-0.5 px-1.5 pt-0.5", children: [_jsx(PopoverTitle, { className: "text-xs font-semibold", children: "Search Syntax" }), _jsx(PopoverDescription, { className: "m-0 text-xs text-[var(--dsw-alias-label-secondary,#71717a)]", children: "Insert an operator at the cursor." })] }), _jsx("ul", { className: "m-0 grid list-none gap-1 p-0", children: SEARCH_OPTIONS.map(option => (_jsx("li", { children: _jsxs(Button, { unstyled: true, className: "grid w-full cursor-pointer grid-cols-[76px_1fr] items-start gap-2 rounded-lg border-0 bg-transparent px-2.5 py-2 text-left hover:bg-[var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,0.05))] focus-visible:bg-[var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,0.05))] focus-visible:outline-none", onClick: () => { insertSearchOption(option.value); }, type: "button", children: [_jsx("code", { className: "font-mono text-xs font-semibold leading-4 text-[var(--dsw-alias-brand-primary,#533afd)]", children: option.label }), _jsx("span", { className: "text-xs leading-4 text-[var(--dsw-alias-label-secondary,#71717a)]", children: option.description })] }) }, option.label))) })] })] })] })] }), _jsxs("header", { className: "flex items-center justify-between gap-3 px-3 text-xs font-medium text-[var(--tt-muted)]", children: [_jsxs("div", { className: "flex items-center gap-0.5", children: [_jsxs(ToggleGroup, { unstyled: true, type: "single", "aria-label": "Search Mode", className: "flex items-center gap-0.5", value: snapshot.searchMode ?? 'query', onValueChange: value => { if (value === 'query' || value === 'related')
+                                        props.onSearchMode?.(value); }, children: [_jsx(ToggleGroupItem, { unstyled: true, className: "rounded-md border-0 bg-transparent px-2.5 py-1.5 hover:bg-[var(--tt-selected)] data-[state=on]:bg-[var(--tt-selected)] data-[state=on]:text-[var(--tt-text)]", value: "query", children: "Keyword" }), _jsx(ToggleGroupItem, { unstyled: true, className: "rounded-md border-0 bg-transparent px-2.5 py-1.5 hover:bg-[var(--tt-selected)] data-[state=on]:bg-[var(--tt-selected)] data-[state=on]:text-[var(--tt-text)]", value: "related", children: "Related" })] }), _jsx(Button, { unstyled: true, className: "rounded-md border-0 bg-transparent px-2.5 py-1.5 hover:bg-[var(--tt-selected)] hover:text-[var(--tt-text)] disabled:opacity-40", disabled: snapshot.searchLoading === true || snapshot.searchQuery.trim() === '', onClick: props.onRunSearch, type: "button", children: snapshot.searchLoading === true ? 'Searching…' : 'Search' })] }), _jsxs(Alert, { unstyled: true, "aria-live": "polite", className: "text-xs font-normal text-[var(--tt-muted)]", role: snapshot.searchError === null || snapshot.searchError === undefined ? 'status' : 'alert', children: [snapshot.searchLoading === true ? 'Searching notes…' : snapshot.searchError ?? (snapshot.searchIntelligenceStatus !== null && snapshot.searchIntelligenceStatus !== undefined && snapshot.searchIntelligenceStatus !== 'applied' ? `AI Search ${snapshot.searchIntelligenceStatus}; showing local results.` : snapshot.searchQuery.trim() === '' ? `${String(resultCount)} recent note${resultCount === 1 ? '' : 's'}` : `${String(resultCount)} note${resultCount === 1 ? '' : 's'} · ${String(matches.length)} match${matches.length === 1 ? '' : 'es'}`), snapshot.searchIntelligenceProvider !== null && snapshot.searchIntelligenceProvider !== undefined && snapshot.searchIntelligenceModel !== null && snapshot.searchIntelligenceModel !== undefined ? ` · AI uses ${snapshot.searchIntelligenceProvider}/${snapshot.searchIntelligenceModel}` : ''] })] }), _jsx(NoteSearchAnswer, { answer: snapshot.searchAnswer, matches: matches, onCancel: () => { props.onCancelQuickAnswer?.(); }, onRetry: () => { props.onRetryQuickAnswer?.(); }, onSelect: match => { void selectSearchMatch(match); }, onStart: () => { props.onQuickAnswer?.(); } }), _jsxs("section", { className: "grid min-h-0 grid-cols-[minmax(0,3fr)_minmax(260px,2fr)] max-sm:grid-cols-1", "aria-label": "Search Results", children: [_jsxs("div", { className: "grid min-h-0 grid-rows-[36px_minmax(0,1fr)] px-3 pb-3", children: [_jsx("div", { className: "flex items-end px-2 pb-1 text-[11px] font-medium text-[var(--tt-muted)]", children: "Results" }), _jsx(NoteSearchResultList, { canLoadMore: snapshot.searchCursor !== null, error: snapshot.searchError, loading: snapshot.searchLoading === true, matches: matches, onLoadMore: () => { props.onLoadMoreSearch?.(); }, onPreview: choice => { props.onSearchActiveSet?.(choice); }, onSelect: selectSearchMatch, previewMatchIndex: previewMatchIndex, query: snapshot.searchQuery })] }), _jsx(NoteSearchPreview, { error: snapshot.searchPreviewError, loading: snapshot.searchPreviewLoading === true, match: previewMatch, path: previewResultPath, preview: snapshot.searchPreview })] }), _jsxs("footer", { className: "flex flex-wrap items-center gap-3 border-t border-[var(--tt-border)] px-3 text-[11px] text-[var(--tt-muted)]", children: [_jsx(Button, { unstyled: true, className: "rounded-md border-0 bg-transparent px-2 py-1 hover:bg-[var(--tt-selected)] hover:text-[var(--tt-text)]", onClick: props.onCommands, type: "button", children: "Commands" }), matches.length > 0 ? _jsxs(_Fragment, { children: [_jsxs("span", { className: "ml-auto flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "\u2191\u2193" }), " Navigate"] }), _jsxs("span", { className: "flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "\u21B5" }), " Open"] }), _jsxs("span", { className: "flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "\u2318\u21B5" }), " New Tab"] })] }) : _jsxs("span", { className: "ml-auto flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "\u21B5" }), " ", snapshot.searchQuery.trim() === '' ? 'Open' : 'Search'] }), _jsxs("span", { className: "flex items-center gap-1.5", children: [_jsx("kbd", { className: "font-[inherit] text-[var(--tt-text)]", children: "Esc" }), " Dismiss"] })] })] }) }));
 }
 function WorkbenchCommandPalette(props) {
-    const [query, setQuery] = useState('');
     const editor = (command) => props.onEditorCommand === undefined
         ? undefined
         : () => { props.onEditorCommand?.(command); };
     const commands = [
-        { label: 'New Note', run: props.onNewNote },
+        ...props.commands,
+        { handoff: true, label: 'New Note', run: props.onNewNote },
         { close: false, label: 'Search Notes', run: props.onSearch },
         { label: 'Toggle Focus Mode', run: props.onToggleFocus },
         { disabled: !props.canGoBack, label: 'Go Back', run: props.onBack },
@@ -4993,12 +5544,21 @@ function WorkbenchCommandPalette(props) {
         { label: 'File Recovery', run: () => props.onOpenView('recovery') },
         { disabled: !props.canMergeRecovery, label: 'Merge Recovery', run: () => props.onOpenView('merge-recovery') },
     ];
+    return _jsx(WorkbenchCommandPicker, { commands: commands, onClose: props.onClose, onCloseAutoFocus: props.onCloseAutoFocus, onOpenAutoFocus: props.onOpenAutoFocus });
+}
+function WorkbenchCommandPicker(props) {
+    const [query, setQuery] = useState('');
+    const templates = props.title !== undefined;
+    const searchLabel = props.searchLabel ?? (templates ? 'Search Templates' : 'Search Commands');
+    const commands = props.commands;
     return (_jsx(Dialog, { open: true, onOpenChange: open => { if (!open)
-            props.onClose(); }, children: _jsxs(DialogContent, { unstyled: true, className: "tocktutor-icons fixed top-[42%] left-1/2 -ml-[5px] z-[2147483647] grid h-[520px] max-h-[calc(100vh-48px)] w-[calc(100%-32px)] max-w-[640px] -translate-x-1/2 -translate-y-[42%] grid-rows-[60px_minmax(0,1fr)_32px] overflow-hidden rounded-[12px] border border-border bg-[var(--tt-panel)] text-[var(--tt-text)] shadow-xl outline-none [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--tockteam-shell-chrome,var(--dsw-alias-bg-base,#fff))] [--tt-selected:color-mix(in_srgb,var(--tt-accent)_14%,var(--tt-panel))] [--tt-text:var(--dsw-alias-label-primary,#27272a)]", onCloseAutoFocus: props.onCloseAutoFocus, onOpenAutoFocus: props.onOpenAutoFocus, overlayClassName: "z-[2147483646] !bg-transparent", showCloseButton: false, children: [_jsx(DialogTitle, { className: "sr-only", children: "Command Palette" }), _jsxs(Command, { unstyled: true, className: "contents", label: "Search Commands", children: [_jsxs(Label, { unstyled: true, className: "flex min-w-0 items-center gap-3 border-b border-[var(--tt-border)] px-4 text-[var(--tt-muted)] [&>svg]:size-[18px]", children: [_jsx(Search, { "aria-hidden": "true" }), _jsx(CommandInput, { unstyled: true, "aria-label": "Search Commands", className: "h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] font-medium text-[var(--tt-text)] outline-none placeholder:text-[var(--tt-muted)]", maxLength: 200, onValueChange: setQuery, placeholder: "Search", value: query })] }), _jsx("div", { className: "min-h-0 px-3 pb-3", children: _jsxs("section", { className: "grid h-full min-h-0 grid-rows-[42px_minmax(0,1fr)]", "aria-label": "Command Results", children: [_jsx("header", { className: "flex items-end px-2 pb-1.5 text-[11px] font-medium text-[var(--tt-muted)]", children: "Commands" }), _jsxs(CommandList, { unstyled: true, className: "overflow-auto", label: "Command Search Results", children: [_jsx(CommandEmpty, { unstyled: true, className: "px-2.5 py-2 text-sm text-[var(--tt-muted)]", children: "No matching commands." }), _jsx(CommandGroup, { unstyled: true, className: "grid auto-rows-max gap-0", children: commands.map(command => (_jsx(CommandItem, { unstyled: true, className: "box-border h-7 cursor-default rounded-md border-0 bg-transparent px-2.5 py-1 text-left text-sm text-[var(--tt-text)] outline-none hover:bg-[var(--tt-selected)] data-[selected=true]:bg-[var(--tt-selected)] data-[disabled=true]:opacity-40", disabled: command.disabled === true || command.run === undefined, onSelect: () => {
-                                                        command.run?.();
+            props.onClose(); }, children: _jsxs(DialogContent, { unstyled: true, className: "tocktutor-icons fixed top-[42%] left-1/2 -ml-[5px] z-[2147483647] grid h-[520px] max-h-[calc(100vh-48px)] w-[calc(100%-32px)] max-w-[640px] -translate-x-1/2 -translate-y-[42%] grid-rows-[60px_minmax(0,1fr)_32px] overflow-hidden rounded-[12px] border border-border bg-[var(--tt-panel)] text-[var(--tt-text)] shadow-xl outline-none [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--tockteam-shell-chrome,var(--dsw-alias-bg-base,#fff))] [--tt-selected:color-mix(in_srgb,var(--tt-accent)_14%,var(--tt-panel))] [--tt-text:var(--dsw-alias-label-primary,#27272a)]", onCloseAutoFocus: props.onCloseAutoFocus, onOpenAutoFocus: props.onOpenAutoFocus, overlayClassName: "z-[2147483646] !bg-transparent", showCloseButton: false, children: [_jsx(DialogTitle, { className: "sr-only", children: props.title ?? 'Command Palette' }), _jsxs(Command, { unstyled: true, className: "contents", label: searchLabel, children: [_jsxs(Label, { unstyled: true, className: "flex min-w-0 items-center gap-3 border-b border-[var(--tt-border)] px-4 text-[var(--tt-muted)] [&>svg]:size-[18px]", children: [_jsx(Search, { "aria-hidden": "true" }), _jsx(CommandInput, { unstyled: true, "aria-label": searchLabel, className: "h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] font-medium text-[var(--tt-text)] outline-none placeholder:text-[var(--tt-muted)]", maxLength: 200, onValueChange: setQuery, placeholder: "Search", value: query })] }), _jsx("div", { className: "min-h-0 px-3 pb-3", children: _jsxs("section", { className: "grid h-full min-h-0 grid-rows-[42px_minmax(0,1fr)]", "aria-label": "Command Results", children: [_jsx("header", { className: "flex items-end px-2 pb-1.5 text-[11px] font-medium text-[var(--tt-muted)]", children: props.resultsLabel ?? (templates ? 'Templates' : 'Commands') }), _jsxs(CommandList, { unstyled: true, className: "overflow-auto", label: "Command Search Results", children: [_jsx(CommandEmpty, { unstyled: true, className: "px-2.5 py-2 text-sm text-[var(--tt-muted)]", children: props.emptyMessage ?? (templates ? 'No matching templates. Add a Markdown template to the configured templates folder.' : 'No matching commands.') }), _jsx(CommandGroup, { unstyled: true, className: "grid auto-rows-max gap-0", children: commands.toSorted((left, right) => left.label.localeCompare(right.label)).map(command => (_jsx(CommandItem, { unstyled: true, className: "box-border h-7 cursor-default rounded-md border-0 bg-transparent px-2.5 py-1 text-left text-sm text-[var(--tt-text)] outline-none hover:bg-[var(--tt-selected)] data-[selected=true]:bg-[var(--tt-selected)] data-[disabled=true]:opacity-40", disabled: command.disabled === true || command.run === undefined, onSelect: () => {
+                                                        if (command.disabled === true || command.run === undefined)
+                                                            return;
                                                         if (command.close !== false)
-                                                            props.onClose();
-                                                    }, value: command.label, children: command.label }, command.label))) })] })] }) }), _jsxs("footer", { className: "flex items-center justify-center gap-3 px-3 text-xs text-[var(--tt-muted)]", children: [_jsxs("span", { className: "flex items-center gap-1", children: [_jsx("kbd", { "aria-label": "Up and Down Arrows", className: "font-[inherit] font-semibold", children: "\u2191\u2193" }), " to navigate"] }), _jsxs("span", { className: "flex items-center gap-1", children: [_jsx("kbd", { "aria-label": "Enter", className: "font-[inherit] font-semibold", children: "\u21B5" }), " to use"] }), _jsxs("span", { className: "flex items-center gap-1", children: [_jsx("kbd", { "aria-label": "Escape", className: "font-[inherit] font-semibold", children: "esc" }), " to dismiss"] })] })] })] }) }));
+                                                            props.onClose(command.handoff === true);
+                                                        command.run();
+                                                    }, value: command.label, children: command.label }, command.label))) })] })] }) }), _jsxs("footer", { className: "flex items-center justify-center gap-3 px-3 text-xs text-[var(--tt-muted)]", children: [props.error && _jsx("span", { className: "text-destructive", role: "alert", children: props.error }), _jsxs("span", { className: "flex items-center gap-1", children: [_jsx("kbd", { "aria-label": "Up and Down Arrows", className: "font-[inherit] font-semibold", children: "\u2191\u2193" }), " to navigate"] }), _jsxs("span", { className: "flex items-center gap-1", children: [_jsx("kbd", { "aria-label": "Enter", className: "font-[inherit] font-semibold", children: "\u21B5" }), " to use"] }), _jsxs("span", { className: "flex items-center gap-1", children: [_jsx("kbd", { "aria-label": "Escape", className: "font-[inherit] font-semibold", children: "esc" }), " to dismiss"] })] })] })] }) }));
 }
 function fileName(path) {
     return path.split('/').at(-1) ?? path;
@@ -5049,29 +5609,35 @@ function TreeEntries(props) {
     const children = props.entries
         .filter(entry => entry.path.startsWith(prefix)
         && !entry.path.slice(prefix.length).includes('/')
-        && (entry.kind === 'directory' || entry.kind === 'document'))
+        && (entry.kind === 'directory' || entry.kind === 'document' || entry.kind === 'attachment'))
         .toSorted((left, right) => {
-        if (left.kind !== right.kind)
+        if ((left.kind === 'directory') !== (right.kind === 'directory'))
             return left.kind === 'directory' ? -1 : 1;
         return left.path.localeCompare(right.path, undefined, { sensitivity: 'base' });
     });
     return children.map(entry => entry.kind === 'directory' ? (_jsx("li", { className: "tocktutor-tree-directory", children: _jsxs("details", { className: "group/folder", "data-tree-directory": entry.path, open: true, children: [_jsxs("summary", { className: "tocktutor-tree-row grid min-h-7 w-full cursor-pointer list-none grid-cols-[12px_minmax(0,1fr)] items-center gap-[7px] rounded bg-transparent px-[5px] py-1 text-left text-[13px] font-medium text-inherit hover:bg-[var(--tt-selected)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--tt-accent)] [&::-webkit-details-marker]:hidden [&>svg]:size-3 group-open/folder:[&>svg]:rotate-90", title: entry.path, onContextMenu: event => { if (!props.onFolderContextMenu)
                         return; event.preventDefault(); props.onFolderContextMenu(entry.path, { x: event.clientX, y: event.clientY, row: event.currentTarget }); }, onKeyDown: event => { if (!props.onFolderContextMenu || !(event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')))
-                        return; event.preventDefault(); const box = event.currentTarget.getBoundingClientRect(); props.onFolderContextMenu(entry.path, { x: box.left, y: box.bottom, row: event.currentTarget }); }, tabIndex: 0, children: [_jsx(WorkbenchGlyph, { kind: "collapse" }), _jsx("span", { className: "truncate", children: fileName(entry.path) })] }), _jsx("ul", { className: "my-0 mr-0 ml-[11px] list-none border-l border-[var(--tt-icon)] py-0 pr-0 pl-1", children: _jsx(TreeEntries, { entries: props.entries, menuPath: props.menuPath, onContextMenu: props.onContextMenu, onFolderContextMenu: props.onFolderContextMenu, onSelect: props.onSelect, path: props.path, prefix: `${entry.path}/`, revealPath: props.revealPath }) })] }) }, entry.path)) : (_jsxs("li", { className: "group/note relative [--tt-row-fill:var(--tt-selected)] data-[active=true]:[--tt-row-fill:light-dark(var(--tt-selected),color-mix(in_srgb,var(--tt-selected)_75%,var(--tt-panel)))]", "data-active": entry.path === props.path, "data-menu-open": props.menuPath === entry.path, children: [_jsxs(Button, { unstyled: true, "aria-current": entry.path === props.path ? 'page' : undefined, "aria-label": entry.path, "data-tree-path": entry.path, className: "tocktutor-tree-row grid min-h-7 w-full grid-cols-[12px_minmax(0,1fr)_auto] items-center gap-[7px] rounded border-0 bg-transparent px-[5px] py-1 text-left text-[13px] font-medium text-inherit group-hover/note:bg-[var(--tt-row-fill)] group-focus-within/note:bg-[var(--tt-row-fill)] group-data-[menu-open=true]/note:bg-[var(--tt-row-fill)] aria-[current=page]:bg-[var(--tt-row-fill)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--tt-accent)]", onClick: event => { if (!event.ctrlKey)
-                    props.onSelect(entry.path); }, onContextMenu: event => {
-                    if (!props.onContextMenu)
+                        return; event.preventDefault(); const box = event.currentTarget.getBoundingClientRect(); props.onFolderContextMenu(entry.path, { x: box.left, y: box.bottom, row: event.currentTarget }); }, tabIndex: 0, children: [_jsx(WorkbenchGlyph, { kind: "collapse" }), _jsx("span", { className: "truncate", children: fileName(entry.path) })] }), _jsx("ul", { className: "my-0 mr-0 ml-[11px] list-none border-l border-[var(--tt-icon)] py-0 pr-0 pl-1", children: _jsx(TreeEntries, { entries: props.entries, menuPath: props.menuPath, onContextMenu: props.onContextMenu, onFolderContextMenu: props.onFolderContextMenu, onPreviewAttachment: props.onPreviewAttachment, onSelect: props.onSelect, path: props.path, prefix: `${entry.path}/`, revealPath: props.revealPath }) })] }) }, entry.path)) : (_jsxs("li", { className: "group/note relative [--tt-row-fill:var(--tt-selected)] data-[active=true]:[--tt-row-fill:light-dark(var(--tt-selected),color-mix(in_srgb,var(--tt-selected)_75%,var(--tt-panel)))]", "data-active": entry.path === props.path, "data-menu-open": props.menuPath === entry.path, children: [_jsxs(Button, { unstyled: true, "aria-current": entry.path === props.path ? 'page' : undefined, "aria-label": entry.path, "data-tree-path": entry.path, "data-tree-kind": entry.kind, disabled: entry.kind === 'attachment' && !props.onPreviewAttachment, className: "tocktutor-tree-row grid min-h-7 w-full grid-cols-[12px_minmax(0,1fr)_auto] items-center gap-[7px] rounded border-0 bg-transparent px-[5px] py-1 text-left text-[13px] font-medium text-inherit group-hover/note:bg-[var(--tt-row-fill)] group-focus-within/note:bg-[var(--tt-row-fill)] group-data-[menu-open=true]/note:bg-[var(--tt-row-fill)] aria-[current=page]:bg-[var(--tt-row-fill)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--tt-accent)]", onClick: event => {
+                    if (event.ctrlKey)
+                        return;
+                    if (entry.kind === 'attachment')
+                        props.onPreviewAttachment?.(entry.path, event.currentTarget);
+                    else
+                        props.onSelect(entry.path);
+                }, onContextMenu: event => {
+                    if (entry.kind === 'attachment' || !props.onContextMenu)
                         return;
                     event.preventDefault();
                     event.stopPropagation();
                     props.onContextMenu(entry.path, { x: event.clientX, y: event.clientY, row: event.currentTarget });
                 }, onKeyDown: event => {
-                    if (!props.onContextMenu || !(event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')))
+                    if (entry.kind === 'attachment' || !props.onContextMenu || !(event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')))
                         return;
                     event.preventDefault();
                     event.stopPropagation();
                     const box = event.currentTarget.getBoundingClientRect();
                     props.onContextMenu(entry.path, { x: box.left, y: box.bottom, row: event.currentTarget });
-                }, title: entry.path, type: "button", children: [_jsx("span", { className: "tocktutor-tree-indent w-3" }), _jsx("span", { className: "truncate", children: noteTitle(entry.path) }), /\.(?:base|canvas)$/iu.test(entry.path) && _jsx("span", { "aria-hidden": "true", className: "text-[10px] font-medium tracking-wide text-[var(--tt-muted)]", children: entry.path.split('.').at(-1)?.toUpperCase() })] }), props.onContextMenu && _jsx(Button, { unstyled: true, type: "button", "aria-label": `Note Actions for ${entry.path}`, "aria-haspopup": "menu", "aria-expanded": props.menuPath === entry.path, title: "Note Actions", className: "tocktutor-tree-menu pointer-events-none absolute top-1/2 right-0.5 flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border-[3px] border-solid border-transparent bg-[var(--tt-row-fill)] bg-clip-padding p-0 hover:bg-[color-mix(in_srgb,var(--tt-text)_8%,var(--tt-row-fill))] focus-visible:bg-[color-mix(in_srgb,var(--tt-text)_8%,var(--tt-row-fill))] text-inherit opacity-0 group-hover/note:pointer-events-auto group-hover/note:opacity-100 group-focus-within/note:pointer-events-auto group-focus-within/note:opacity-100 group-data-[menu-open=true]/note:pointer-events-auto group-data-[menu-open=true]/note:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--tt-accent)] [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100", onClick: event => {
+                }, title: entry.path, type: "button", children: [entry.kind === 'attachment' ? _jsx(Paperclip, { "aria-hidden": "true", className: "!size-3 text-muted-foreground" }) : _jsx("span", { className: "tocktutor-tree-indent w-3" }), _jsx("span", { className: "truncate", children: entry.kind === 'attachment' ? fileName(entry.path) : noteTitle(entry.path) }), (entry.kind === 'attachment' || /\.(?:base|canvas)$/iu.test(entry.path)) && _jsx("span", { "aria-hidden": "true", className: "text-[10px] font-medium tracking-wide text-[var(--tt-muted)]", children: entry.path.split('.').at(-1)?.toUpperCase() })] }), entry.kind === 'document' && props.onContextMenu && _jsx(Button, { unstyled: true, type: "button", "aria-label": `Note Actions for ${entry.path}`, "aria-haspopup": "menu", "aria-expanded": props.menuPath === entry.path, title: "Note Actions", className: "tocktutor-tree-menu pointer-events-none absolute top-1/2 right-0.5 flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border-[3px] border-solid border-transparent bg-[var(--tt-row-fill)] bg-clip-padding p-0 hover:bg-[color-mix(in_srgb,var(--tt-text)_8%,var(--tt-row-fill))] focus-visible:bg-[color-mix(in_srgb,var(--tt-text)_8%,var(--tt-row-fill))] text-inherit opacity-0 group-hover/note:pointer-events-auto group-hover/note:opacity-100 group-focus-within/note:pointer-events-auto group-focus-within/note:opacity-100 group-data-[menu-open=true]/note:pointer-events-auto group-data-[menu-open=true]/note:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--tt-accent)] [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100", onClick: event => {
                     event.stopPropagation();
                     const box = event.currentTarget.getBoundingClientRect();
                     props.onContextMenu?.(entry.path, { x: box.left, y: box.bottom, row: event.currentTarget });
@@ -5144,7 +5710,8 @@ function boundPaneProps(props, id) {
                 void controller[direction]();
         });
     };
-    return { ...bound, onBack: () => navigateHistory('goBack'), onForward: () => navigateHistory('goForward'), onEdit: controller.bindPaneEdit(id), onSplitPane: (owner, axis) => { if (owns())
+    return { ...bound, onNewTab: () => { if (owns())
+            controller.newTab(id); }, onBack: () => navigateHistory('goBack'), onForward: () => navigateHistory('goForward'), onEdit: controller.bindPaneEdit(id), onSplitPane: (owner, axis) => { if (owns())
             void controller.splitPane(owner, axis); } };
 }
 /** Semantic, authority-free view for the route state machine. */
@@ -5152,9 +5719,32 @@ export function TockTutorRouteView(props) {
     const { snapshot } = props;
     const active = props.active !== false;
     const liveCommandRef = useRef(null);
+    const livePaletteRef = useRef(null);
     const liveInsertTextRef = useRef(null);
+    const sourceEditorViewRef = useRef(null);
+    const sourceCursorCommandRef = useRef(null);
+    const sourceReplacementRef = useRef(null);
+    const attachmentPreviewOpener = useRef(null);
+    const [attachmentPreviewFromFiles, setAttachmentPreviewFromFiles] = useState(false);
+    useEffect(() => {
+        if (snapshot.attachmentPreviewPath == null && snapshot.attachmentPreview == null) {
+            attachmentPreviewOpener.current = null;
+            setAttachmentPreviewFromFiles(false);
+        }
+    }, [snapshot.attachmentPreviewPath, snapshot.attachmentPreview]);
+    const previewFromFiles = (path, trigger) => {
+        attachmentPreviewOpener.current = trigger;
+        setAttachmentPreviewFromFiles(true);
+        if (props.onPreviewAttachment)
+            props.onPreviewAttachment(path);
+        else
+            void props.paneController?.previewAttachment(path);
+    };
+    const focusedEditorActions = useRef(null);
     const runEditorCommand = (command) => {
-        if (snapshot.mode === 'live-preview')
+        if (props.paneController && !props.paneOnly)
+            focusedEditorActions.current?.command(command);
+        else if (snapshot.mode === 'live-preview')
             liveCommandRef.current?.(command);
         else
             props.onEditorCommand?.(command);
@@ -5177,7 +5767,7 @@ export function TockTutorRouteView(props) {
         const entry = snapshot.entries.find(entry => entry.path === snapshot.path && entry.kind === 'document');
         return { relativePath: snapshot.path, ...(entry?.kind === 'document' ? { createdAt: entry.createdAt, modifiedAt: entry.modifiedAt, sizeBytes: entry.size } : {}) };
     }, [snapshot.documentKind, snapshot.path, snapshot.entries]);
-    const visibleTreeEntries = snapshot.entries.filter(entry => entry.kind === 'directory'
+    const visibleTreeEntries = snapshot.entries.filter(entry => entry.kind === 'directory' || entry.kind === 'attachment'
         || (entry.kind === 'document' && supportedDocument(entry.path)));
     const propertyPanes = snapshot.panes.filter(pane => pane.linkedView?.kind === 'properties');
     const propertyPaneId = snapshot.propertiesPaneId ?? propertyPanes.at(-1)?.id;
@@ -5202,13 +5792,47 @@ export function TockTutorRouteView(props) {
         if (!propertyPaneId && props.paneController)
             void props.paneController.openLinkedView(snapshot.focusedPaneId, 'properties');
     };
+    const [supportPage, setSupportPage] = useState(null);
     const [noteAction, setNoteAction] = useState(null);
+    const [creationKind, setCreationKind] = useState(null);
+    const [templateOpen, setTemplateOpen] = useState(null);
+    const templateIdentity = JSON.stringify([snapshot.vault, snapshot.focusedPaneId, snapshot.path, ownerLifetime, snapshot.mode]);
+    const [listPropertyOpen, setListPropertyOpen] = useState(null);
+    const listProperties = useMemo(() => parseFrontmatterProperties(snapshot.source), [snapshot.source]);
+    const listPropertyFor = (name) => listProperties.find(property => property.key.toLocaleLowerCase() === name);
+    const canEditList = (name) => {
+        const property = listPropertyFor(name);
+        return property === undefined || property.type !== 'mixed' && (Array.isArray(property.value) || typeof property.value === 'string' || property.value === null);
+    };
+    const listProperty = listPropertyOpen && listPropertyFor(listPropertyOpen.name);
+    const listValues = Array.isArray(listProperty?.value) ? listProperty.value : typeof listProperty?.value === 'string' && listProperty.value !== '' ? [listProperty.value] : [];
+    const [embedPicker, setEmbedPicker] = useState(null);
+    const [embedError, setEmbedError] = useState(null);
+    const [headingBookmark, setHeadingBookmark] = useState(null);
+    const [clearProperties, setClearProperties] = useState(null);
+    const [blockBookmark, setBlockBookmark] = useState(null);
+    const [attachmentDownload, setAttachmentDownload] = useState(null);
+    const [attachmentDownloadError, setAttachmentDownloadError] = useState(null);
+    useEffect(() => { setClearProperties(null); setBlockBookmark(null); }, [templateIdentity, snapshot.source]);
+    useEffect(() => { setListPropertyOpen(null); setEmbedPicker(null); setEmbedError(null); setHeadingBookmark(null); }, [templateIdentity]);
+    const [templatePending, setTemplatePending] = useState(false);
+    const [templateError, setTemplateError] = useState(null);
+    const [vaultDialogRequest, setVaultDialogRequest] = useState(0);
+    const [bookmarkBatch, setBookmarkBatch] = useState(null);
+    const bookmarkTabSignature = JSON.stringify([...new Set(snapshot.panes.filter(pane => !pane.linkedView).flatMap(pane => pane.tabs.flatMap(tab => tab.path === null ? [] : [tab.path])))]);
     const [bookmarkDialog, setBookmarkDialog] = useState(null);
     const [sidebarMenu, setSidebarMenu] = useState(null);
     const [folderMenu, setFolderMenu] = useState(null);
     const [sidebarDialog, setSidebarDialog] = useState(null);
     const [mergeOpen, setMergeOpen] = useState(false);
     const [mergeRecoveryOpen, setMergeRecoveryOpen] = useState(false);
+    const recoveryOpener = useRef(null);
+    const workspaceTriggerRef = useRef(null);
+    const recoveryActive = useRef(props.active !== false);
+    useLayoutEffect(() => {
+        recoveryActive.current = props.active !== false;
+        return () => { recoveryActive.current = false; recoveryOpener.current = null; };
+    }, [props.active]);
     const [revealPath, setRevealPath] = useState(null);
     const [paletteView, setPaletteView] = useState(null);
     const [leftSidebarView, setLeftSidebarView] = useState('search');
@@ -5237,13 +5861,16 @@ export function TockTutorRouteView(props) {
             openProperties();
             return;
         }
+        if (view === 'recovery') {
+            recoveryOpener.current = visiblePalette !== null ? paletteOpener.current : workspaceTriggerRef.current;
+            props.onOpenRecovery?.();
+            return;
+        }
         setPanel(view);
         if (view === 'properties' || view === 'tags')
             props.onLoadFacets?.();
         if (view === 'backlinks' || view === 'outgoing-links')
             props.onLoadRelationships?.();
-        if (view === 'recovery')
-            props.onOpenRecovery?.();
     };
     useEffect(() => {
         const query = window.matchMedia?.('(max-width: 760px)');
@@ -5309,9 +5936,10 @@ export function TockTutorRouteView(props) {
             void controller.duplicateNote(target);
         else if (action === 'trash')
             void controller.trashNote(target);
-        else if (action === 'recovery')
-            void controller.openNoteRecovery(target).then(opened => { if (opened)
-                setPanel('recovery'); });
+        else if (action === 'recovery') {
+            recoveryOpener.current = sidebarMenu?.anchor.row ?? null;
+            void controller.openNoteRecovery(target);
+        }
         else if (action === 'copy-relative')
             void globalThis.navigator?.clipboard?.writeText(target.path).catch(() => { });
         else
@@ -5330,6 +5958,104 @@ export function TockTutorRouteView(props) {
         setNoteSearchMode(mode);
         setNoteSearchTransition(undefined);
     };
+    const captureInsertion = (block = false) => {
+        if (props.paneController && !props.paneOnly)
+            return focusedEditorActions.current?.captureInsertion(block) ?? null;
+        const ownsSource = () => {
+            const current = props.paneController?.getSnapshot();
+            return ownsPaletteContext() && (!current || current.mode === snapshot.mode && current.source === snapshot.source && (current.localEditRevision ?? 0) === (snapshot.localEditRevision ?? 0));
+        };
+        if (snapshot.mode === 'live-preview') {
+            const insert = livePaletteRef.current?.captureInsertion(block);
+            return insert ? markdown => ownsSource() && insert(markdown) : null;
+        }
+        const view = sourceEditorViewRef.current;
+        if (snapshot.mode !== 'source' || !view || view.state.readOnly)
+            return null;
+        const { doc, selection } = view.state;
+        return markdown => {
+            if (!ownsSource() || sourceEditorViewRef.current !== view || !view.state.doc.eq(doc) || !view.state.selection.eq(selection))
+                return false;
+            const from = authoredSourceOffset(snapshot.source, selection.main.from), to = authoredSourceOffset(snapshot.source, selection.main.to);
+            const text = block ? `${view.state.doc.lineAt(selection.main.from).from < selection.main.from ? '\n' : ''}${markdown}\n` : markdown;
+            if (!boundedSource(snapshot.source.slice(0, from) + text + snapshot.source.slice(to)))
+                return false;
+            view.dispatch({ changes: { from: selection.main.from, to: selection.main.to, insert: text }, selection: { anchor: selection.main.from + text.length }, scrollIntoView: true,
+                ...(block ? { annotations: isolateHistory.of('full') } : {}) });
+            view.focus();
+            return true;
+        };
+    };
+    const captureReplacement = () => {
+        if (props.paneController && !props.paneOnly)
+            return focusedEditorActions.current?.captureReplacement() ?? null;
+        if (snapshot.mode === 'reading')
+            return null;
+        const replace = snapshot.mode === 'live-preview' ? livePaletteRef.current?.captureReplacement() : sourceReplacementRef.current?.();
+        if (!replace)
+            return null;
+        return source => {
+            const current = props.paneController?.getSnapshot();
+            return ownsPaletteContext() && (!current || current.mode === snapshot.mode && current.source === snapshot.source
+                && (current.localEditRevision ?? 0) === (snapshot.localEditRevision ?? 0)) && replace(source);
+        };
+    };
+    const headingAtCursor = () => {
+        if (props.paneController && !props.paneOnly)
+            return focusedEditorActions.current?.headingAtCursor() ?? null;
+        if (!ownsPaletteContext())
+            return null;
+        if (snapshot.mode === 'live-preview')
+            return livePaletteRef.current?.headingAtCursor() ?? null;
+        const view = sourceEditorViewRef.current;
+        return snapshot.mode === 'source' && view ? headingAtMarkdownCursor(snapshot.source, authoredSourceOffset(snapshot.source, view.state.selection.main.head)) : null;
+    };
+    const blockAtCursor = () => {
+        if (props.paneController && !props.paneOnly)
+            return focusedEditorActions.current?.blockAtCursor() ?? null;
+        if (!ownsPaletteContext())
+            return null;
+        if (snapshot.mode === 'live-preview')
+            return livePaletteRef.current?.blockAtCursor() ?? null;
+        const view = sourceEditorViewRef.current;
+        return snapshot.mode === 'source' && view ? blockAtMarkdownCursor(snapshot.source, authoredSourceOffset(snapshot.source, view.state.selection.main.head)) : null;
+    };
+    const canAddCursor = () => {
+        if (props.paneController && !props.paneOnly)
+            return focusedEditorActions.current?.canAddCursor?.() === true;
+        const view = sourceEditorViewRef.current;
+        const current = props.paneController?.getSnapshot();
+        return active && ownsPaletteContext() && snapshot.phase === 'ready' && snapshot.path !== null && snapshot.vault !== null
+            && snapshot.documentKind === 'markdown' && snapshot.mode === 'source' && snapshot.revision != null
+            && snapshot.documentUnavailable !== true && !focusedPane?.linkedView && !!view && !view.state.readOnly && sourceCursorCommandRef.current !== null
+            && (!current || current.mode === 'source' && current.source === snapshot.source && (current.localEditRevision ?? 0) === (snapshot.localEditRevision ?? 0));
+    };
+    const addCursor = (direction) => {
+        if (props.paneController && !props.paneOnly)
+            return focusedEditorActions.current?.addCursor?.(direction) ?? false;
+        if (!canAddCursor())
+            return false;
+        const view = sourceEditorViewRef.current, command = sourceCursorCommandRef.current;
+        const { doc, selection } = view.state;
+        // Close the palette first; never apply a delayed command to a different note or selection.
+        requestAnimationFrame(() => {
+            if (canAddCursor() && sourceEditorViewRef.current === view && sourceCursorCommandRef.current === command
+                && view.state.doc.eq(doc) && view.state.selection.eq(selection))
+                command(direction);
+        });
+        return true;
+    };
+    useLayoutEffect(() => {
+        const ref = props.editorActionsRef;
+        if (!ref)
+            return;
+        const actions = { canAddCursor, addCursor, captureInsertion, captureReplacement, headingAtCursor, blockAtCursor, find: () => openNoteSearch('find'), command: runEditorCommand, insertText: text => snapshot.mode === 'source'
+                ? sourceEditorViewRef.current !== null && (props.paneController?.insertText(text) ?? false)
+                : liveInsertTextRef.current?.(text) ?? false };
+        ref.current = actions;
+        return () => { if (ref.current === actions)
+            ref.current = null; };
+    });
     const closeNoteSearch = () => {
         pendingNoteSearchRequestRef.current = null;
         noteSearchRequestIdRef.current += 1;
@@ -5402,6 +6128,7 @@ export function TockTutorRouteView(props) {
     useEffect(() => { activePalette.current = visiblePalette; }, [visiblePalette]);
     const paletteOpener = useRef(null);
     const paletteNavigating = useRef(false);
+    const paletteHandingOff = useRef(false);
     const rememberPaletteOpener = () => {
         if (paletteOpener.current?.isConnected === true)
             return;
@@ -5417,6 +6144,11 @@ export function TockTutorRouteView(props) {
         }
         const opener = paletteOpener.current;
         paletteOpener.current = null;
+        if (paletteHandingOff.current) {
+            paletteHandingOff.current = false;
+            event.preventDefault();
+            return;
+        }
         if (paletteNavigating.current) {
             paletteNavigating.current = false;
             event.preventDefault();
@@ -5437,6 +6169,16 @@ export function TockTutorRouteView(props) {
         props.onOpenSearch?.();
     };
     useEffect(() => {
+        setSupportPage(null);
+        setNoteAction(null);
+        setCreationKind(null);
+        setListPropertyOpen(null);
+        setEmbedPicker(null);
+        setEmbedError(null);
+        setHeadingBookmark(null);
+        setTemplateOpen(null);
+        setTemplateError(null);
+        setBookmarkBatch(null);
         setBaseView(null);
         setBaseNoteOpen(false);
         setBaseSearches({});
@@ -5444,7 +6186,7 @@ export function TockTutorRouteView(props) {
         setBookmarkDialog(null);
         setMergeOpen(false);
         setMergeRecoveryOpen(false);
-    }, [snapshot.path, snapshot.vault?.id, snapshot.vault?.generation]);
+    }, [snapshot.path, snapshot.focusedPaneId, snapshot.vault?.id, snapshot.vault?.generation, ownerLifetime]);
     useEffect(() => {
         if (snapshot.mode === 'source' || snapshot.mode === 'live-preview')
             lastEditingModeRef.current = snapshot.mode;
@@ -5501,6 +6243,152 @@ export function TockTutorRouteView(props) {
         return () => { window.clearTimeout(timer); };
     }, [revealPath, snapshot.entries]);
     const effectiveSidebarOpen = sidebarOpen && snapshot.focusMode !== true && !(compactWindow && rightSidebarOpen);
+    const toggleLeftSidebar = () => { setSidebarOpen(open => !open); };
+    const showFiles = () => { setSidebarOpen(true); setLeftSidebarView('files'); };
+    const toggleRightSidebar = () => {
+        if (rightSidebarOpen) {
+            lastSidebarView.current = sidebarView;
+            setPanel(null);
+        }
+        else
+            openNavigation(lastSidebarView.current ?? (propertyPaneId ? 'file-properties' : 'assistant'));
+    };
+    const activeTab = focusedPane?.tabs.find(tab => focusedPane.activeTabId === undefined ? tab.path === snapshot.path : tab.id === focusedPane.activeTabId);
+    const ownsActiveTab = focusedPane !== undefined && !focusedPane.linkedView && activeTab !== undefined
+        && snapshot.phase === 'ready' && snapshot.vault !== null && focusedPane.activePath === snapshot.path;
+    const activatePaletteTab = (tab) => !ownsActiveTab || tab === undefined ? undefined
+        : () => { props.onActivateTab(focusedPane.id, ...tabArguments(tab)); };
+    const ownsPaletteContext = () => {
+        const controller = props.paneController;
+        if (!controller)
+            return true;
+        const current = controller.getSnapshot();
+        return current.focusedPaneId === snapshot.focusedPaneId && current.path === snapshot.path
+            && controller.paneLifetimeFor(snapshot.focusedPaneId) === ownerLifetime
+            && (snapshot.vault === null ? current.vault === null : sameVault(current.vault, snapshot.vault));
+    };
+    const noteAvailable = snapshot.phase === 'ready' && snapshot.path !== null && snapshot.vault !== null
+        && snapshot.documentUnavailable !== true && !focusedPane?.linkedView;
+    const markdownAvailable = noteAvailable && snapshot.documentKind === 'markdown';
+    const openLinkedNoteView = (kind) => {
+        if (!ownsPaletteContext() || !props.paneController)
+            return;
+        void props.paneController.openLinkedView(snapshot.focusedPaneId, kind);
+        if (kind === 'properties')
+            setPanel('file-properties');
+    };
+    const headingUnderCursor = snapshot.commandPaletteOpen ? headingAtCursor() : null;
+    const blockUnderCursor = snapshot.commandPaletteOpen ? blockAtCursor() : null;
+    const paletteCommands = [
+        { handoff: true, label: 'Open Help', run: () => setSupportPage('help') },
+        { handoff: true, label: 'Show Release Notes', run: () => setSupportPage('release-notes') },
+        { disabled: snapshot.phase === 'loading' || props.nativeNoteActions?.vaultPicker?.disabled !== false, handoff: true, label: 'Open Folder as Vault', run: props.nativeNoteActions?.vaultPicker?.open },
+        ...[
+            ['copy-absolute', 'Copy Absolute Path'], ['open-default', 'Open in Default App'], ['reveal', 'Reveal in Finder'], ['open-window', 'Open Current Note in New Window'],
+        ].map(([action, label]) => ({ disabled: !nativeNoteActionAvailable || !noteAvailable, label, run: props.nativeNoteActions ? () => props.nativeNoteActions.run(action) : undefined })),
+        ...[['above', 'Add Cursor Above'], ['below', 'Add Cursor Below']].map(([direction, label]) => ({ disabled: !canAddCursor(), handoff: true, label, run: () => { addCursor(direction); } })),
+        { disabled: !markdownAvailable || snapshot.mode === 'reading', handoff: true, label: 'Insert Template', run: props.onInsertTemplate ? () => { setTemplateError(null); setTemplateOpen(templateIdentity); } : undefined },
+        { disabled: snapshot.phase !== 'ready' || !snapshot.vault || bookmarkTabSignature === '[]', handoff: true, label: 'Bookmark All Tabs', run: props.onBookmarkAllTabs ? () => setBookmarkBatch({ kind: 'bookmark-tabs', vault: snapshot.vault, query: snapshot.searchQuery, tabs: bookmarkTabSignature }) : undefined },
+        { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.searchQuery.trim(), handoff: true, label: 'Bookmark Current Search', run: props.onBookmarkSearch ? () => setBookmarkBatch({ kind: 'bookmark-search', vault: snapshot.vault, query: snapshot.searchQuery, tabs: bookmarkTabSignature }) : undefined },
+        { disabled: snapshot.phase !== 'ready' || snapshot.vault === null, label: 'Toggle Backlinks in Document', run: props.onSettingsChange ? () => props.onSettingsChange({ backlinksInDocument: snapshot.settings?.backlinksInDocument !== true }) : undefined },
+        { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.settings, label: 'Toggle Spellcheck', run: props.onSettingsChange ? () => props.onSettingsChange({ spellCheck: snapshot.settings?.spellCheck === false }) : undefined },
+        { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.settings, label: 'Toggle Default Mode for New Tabs', run: props.onSettingsChange ? () => props.onSettingsChange({ defaultViewMode: snapshot.settings?.defaultViewMode === 'reading' ? 'editing' : 'reading' }) : undefined },
+        { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.settings, label: 'Toggle Line Numbers', run: props.onSettingsChange ? () => props.onSettingsChange({ lineNumbers: snapshot.settings?.lineNumbers !== true }) : undefined },
+        { disabled: snapshot.phase !== 'ready' || !snapshot.vault || !snapshot.settings, label: 'Toggle Readable Line Length', run: props.onSettingsChange ? () => props.onSettingsChange({ readableLineLength: snapshot.settings?.readableLineLength === false }) : undefined },
+        { disabled: !props.paneController?.canFocusLastNote?.(), handoff: true, label: 'Focus on Last Note', run: props.paneController ? () => {
+                void props.paneController.focusLastNote().then(focused => {
+                    if (!focused)
+                        return;
+                    const target = props.paneController.nativeNoteOwnerKey();
+                    requestAnimationFrame(() => { if (props.paneController.nativeNoteOwnerKey() === target && props.paneController.getSnapshot().commandPaletteOpen !== true)
+                        props.onFocusEditor?.(); });
+                }).catch(() => undefined);
+            } : undefined },
+        ...[['tags', 'Add Tag'], ['aliases', 'Add Alias']].map(([name, label]) => ({ disabled: !markdownAvailable || snapshot.mode === 'reading' || !canEditList(name), handoff: true, label, run: props.onSetProperty ? () => setListPropertyOpen({ name, owner: templateIdentity }) : undefined })),
+        { disabled: !markdownAvailable || snapshot.mode === 'reading', handoff: true, label: 'Add Embed', run: () => {
+                const insert = captureInsertion();
+                if (insert) {
+                    setEmbedError(null);
+                    setEmbedPicker({ owner: templateIdentity, source: snapshot.source, insert });
+                }
+            } },
+        { disabled: !markdownAvailable || snapshot.mode === 'reading' || headingUnderCursor === null, handoff: true, label: 'Bookmark Heading Under Cursor', run: props.paneController ? () => {
+                const heading = headingAtCursor();
+                if (heading)
+                    setHeadingBookmark({ owner: templateIdentity, source: snapshot.source, heading });
+            } : undefined },
+        { disabled: !markdownAvailable || snapshot.mode === 'reading' || blockUnderCursor === null, handoff: true, label: 'Bookmark Block Under Cursor', run: props.paneController ? () => {
+                const block = blockAtCursor(), replace = captureReplacement();
+                if (block && replace)
+                    setBlockBookmark({ owner: templateIdentity, source: snapshot.source, block, replace });
+            } : undefined },
+        { disabled: !markdownAvailable || snapshot.mode === 'reading' || listProperties.length === 0, handoff: true, label: 'Clear Note Properties', run: () => {
+                const replace = captureReplacement();
+                if (!replace)
+                    return;
+                try {
+                    setClearProperties({ owner: templateIdentity, source: snapshot.source, next: clearFrontmatterProperties(snapshot.source), replace, error: null });
+                }
+                catch (error) {
+                    setClearProperties({ owner: templateIdentity, source: snapshot.source, next: null, replace, error: error instanceof Error ? error.message : 'These properties must be edited in Source Mode.' });
+                }
+            } },
+        { disabled: !markdownAvailable || snapshot.mode === 'reading', handoff: true, label: 'Download Attachments for Current Note', run: props.paneController ? () => {
+                try {
+                    setAttachmentDownloadError(null);
+                    setAttachmentDownload(props.paneController.captureAttachmentDownload());
+                }
+                catch {
+                    setAttachmentDownloadError('These attachment destinations cannot be reviewed safely. Check the note in Source Mode.');
+                }
+            } : undefined },
+        { disabled: !markdownAvailable, handoff: true, label: 'Add Property', run: props.onSetProperty ? () => setNoteAction('property') : undefined },
+        { disabled: !markdownAvailable, handoff: true, label: 'Rename Note…', run: props.onRenameTitle ? () => setNoteAction('rename') : undefined },
+        { disabled: !markdownAvailable, handoff: true, label: 'Move Note…', run: props.onMoveNote ? () => setNoteAction('move') : undefined },
+        { disabled: !noteAvailable, label: 'Duplicate Current Note', run: props.paneController ? () => { void props.paneController.duplicateNote({ path: snapshot.path, vault: snapshot.vault }); } : undefined },
+        { disabled: !noteAvailable, label: 'Move Note to Trash', run: props.onTrashCurrent },
+        { disabled: !markdownAvailable, handoff: true, label: 'Merge Entire Note With…', run: props.onPrepareNoteMerge ? () => setMergeOpen(true) : undefined },
+        { disabled: !markdownAvailable, handoff: true, label: 'Find in Current Note…', run: () => { if (props.paneController)
+                focusedEditorActions.current?.find();
+            else
+                openNoteSearch('find'); } },
+        { disabled: !noteAvailable || (activeBookmarks.length === 0 ? !props.onAddBookmark : !props.onEditBookmark), handoff: true, label: bookmarkActionLabel, run: openBookmarkEditor },
+        { disabled: snapshot.phase !== 'ready' || snapshot.vault === null, handoff: true, label: 'New Folder', run: props.onCreateFolder ? () => setCreationKind('folder') : undefined },
+        { disabled: snapshot.phase !== 'ready' || snapshot.vault === null || focusedPane?.linkedView !== undefined || (focusedPane?.tabs.length ?? 0) >= MAX_NOTE_TABS, handoff: true, label: 'New Canvas', run: props.onCreateCanvas ? () => setCreationKind('canvas') : undefined },
+        { disabled: snapshot.phase !== 'ready' || snapshot.vault === null || focusedPane?.linkedView !== undefined || snapshot.panes.length >= MAX_PANE_GROUPS, handoff: true, label: 'New Note to the Right', run: props.onCreateNoteToRight ? () => setCreationKind('note-right') : undefined },
+        { disabled: snapshot.phase !== 'ready' || snapshot.vault === null || !focusedPane || focusedPane.linkedView !== undefined || !focusedPane.activeTabId && focusedPane.tabs.length >= MAX_NOTE_TABS, handoff: true, label: 'New Note in Current Tab', run: props.onCreateNoteInCurrentTab ? () => setCreationKind('note-current') : undefined },
+        { disabled: !markdownAvailable || snapshot.mode === 'reading', handoff: true, label: 'Insert New Base', run: props.paneController ? () => {
+                const insert = captureInsertion(true);
+                if (!insert)
+                    return;
+                void props.paneController.createBase('', path => {
+                    const markdown = vaultEmbedMarkdown(path);
+                    return markdown !== null && insert(markdown);
+                });
+            } : undefined },
+        { disabled: snapshot.phase !== 'ready' || snapshot.vault === null, label: 'New Base', run: props.onNewBase ? () => props.onNewBase('') : undefined },
+        { disabled: snapshot.phase !== 'ready' || snapshot.vault === null, label: "Open Today's Daily Note", run: props.paneController ? () => { void props.paneController.handleDispatch({ kind: 'quick-action', action: 'daily', operationId: crypto.randomUUID() }); } : undefined },
+        { disabled: snapshot.phase === 'loading', label: 'Open Sandbox Vault', run: props.paneController ? () => { void props.paneController.openSandboxVault(); } : undefined },
+        ...[
+            ['backlinks', 'Open Backlinks for Current Note'], ['outgoing-links', 'Open Outgoing Links for Current Note'],
+            ['outline', 'Open Outline for Current Note'], ['graph', 'Open Local Graph'],
+        ].map(([kind, label]) => ({ disabled: !markdownAvailable || snapshot.panes.length >= MAX_PANE_GROUPS, label, run: props.paneController ? () => openLinkedNoteView(kind) : undefined })),
+        { disabled: snapshot.phase !== 'ready' || snapshot.vault === null || focusedPane?.linkedView !== undefined || (focusedPane?.tabs.length ?? 0) >= MAX_NOTE_TABS, label: 'New Tab', run: props.onNewTab ? () => props.onNewTab() : undefined },
+        { label: 'Close Current Tab', run: ownsActiveTab && props.onCloseTab ? () => { props.onCloseTab(focusedPane.id, ...tabArguments(activeTab)); } : undefined },
+        { label: 'Close Other Tabs', run: ownsActiveTab && focusedPane.tabs.length > 1 && props.paneController ? () => { void props.paneController.closeOtherTabs(focusedPane.id, activeTab.id); } : undefined },
+        { label: 'Go to Next Tab', run: focusedPane && focusedPane.tabs.length > 1 && activeTab ? activatePaletteTab(adjacentTab(focusedPane, activeTab, 1)) : undefined },
+        { label: 'Go to Previous Tab', run: focusedPane && focusedPane.tabs.length > 1 && activeTab ? activatePaletteTab(adjacentTab(focusedPane, activeTab, -1)) : undefined },
+        { label: 'Go to Last Tab', run: activatePaletteTab(focusedPane?.tabs.at(-1)) },
+        ...[0, 1, 2].map(index => ({ label: `Go to Tab #${String(index + 1)}`, run: activatePaletteTab(focusedPane?.tabs[index]) })),
+        { disabled: snapshot.focusMode === true || (compactWindow && rightSidebarOpen), handoff: true, label: 'Show File Explorer', run: showFiles },
+        { disabled: snapshot.path === null || props.onRevealFile === undefined || snapshot.focusMode === true || (compactWindow && rightSidebarOpen), handoff: true, label: 'Reveal Current Note in Navigation', run: requestReveal },
+        { label: 'Copy Relative Path', run: snapshot.path !== null && props.onCopyGraphPath ? () => { props.onCopyGraphPath(snapshot.path); } : undefined },
+        { disabled: !noteAvailable || (snapshot.vault !== null && snapshot.path !== null && tockTutorNoteLink(snapshot.vault, snapshot.path) === null), label: 'Copy TockTutor Note Link', run: props.onCopyNoteLink ? () => { void props.onCopyNoteLink(); } : undefined },
+        { disabled: snapshot.focusMode === true || (compactWindow && rightSidebarOpen), label: 'Toggle Left Sidebar', run: toggleLeftSidebar },
+        { label: 'Toggle Right Sidebar', run: toggleRightSidebar },
+        { handoff: true, label: 'Manage Vaults', run: props.paneOnly ? undefined : () => { setVaultDialogRequest(request => request + 1); } },
+        ...(props.sharedCommands ?? []),
+    ];
     const previousSidebarOpen = useRef(effectiveSidebarOpen);
     const shouldAnimateSidebarColumns = previousSidebarOpen.current !== effectiveSidebarOpen;
     const contentColumns = `${String(effectiveSidebarOpen ? sidebarWidth : 0)}px minmax(0, 1fr) auto auto`;
@@ -5580,19 +6468,74 @@ export function TockTutorRouteView(props) {
     const titlebar = active ? (_jsxs("section", { "aria-label": "TockTutor Title Bar", className: "tocktutor-titlebar tocktutor-icons box-border absolute top-0 right-0 left-0 z-[2147483647] grid h-[var(--tockteam-titlebar-height,40px)] grid-cols-[var(--tockteam-primary-sidebar-width,280px)_minmax(0,1fr)] bg-[var(--tockteam-shell-chrome,var(--tt-panel))] text-[var(--tt-text)] transition-[grid-template-columns] duration-300 ease-out [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-text:var(--dsw-alias-label-primary,#27272a)] [-webkit-app-region:drag] [font:14px/1.45_ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe_UI',sans-serif] [&_*]:box-border [&_*::after]:box-border [&_*::before]:box-border [&_button]:text-inherit [&_button]:[font:inherit] [&_button]:[-webkit-app-region:no-drag] [&_svg]:block [&_svg]:size-[18px]", style: {
             gridTemplateColumns: titlebarColumns,
             transitionDuration: shouldAnimateSidebarColumns ? undefined : '0ms',
-        }, children: [_jsxs("div", { className: "tocktutor-titlebar-sidebar flex min-w-0 items-center justify-start gap-2 shadow-[inset_0_-1px_var(--tt-border)] border-r border-[var(--tt-border)] pr-1 pl-[46px] [&>button]:inline-flex [&>button]:items-center [&>button]:justify-center [&>button]:border-0 [&>button]:bg-transparent [&>button]:p-0 [&>button]:text-[var(--tt-muted)] [&>span]:inline-flex [&>span]:h-7 [&>span]:w-[22px] [&>span]:items-center [&>span]:justify-center [&>span]:border-0 [&>span]:bg-transparent [&>span]:p-0 [&>span]:text-[var(--tt-muted)]", children: [effectiveSidebarOpen && (_jsxs(_Fragment, { children: [_jsx(Button, { unstyled: true, "aria-label": "Show Files", "aria-pressed": !showSidebarSearch && !showSidebarBookmarks, className: "h-7 w-[22px] rounded-[5px] aria-pressed:bg-[color-mix(in_srgb,var(--tt-text)_8%,transparent)]", onClick: () => { setLeftSidebarView('files'); }, title: "Files", type: "button", children: _jsx(FolderOpen, { "aria-hidden": "true" }) }), _jsx(Button, { unstyled: true, "aria-label": "Search Vault", "aria-pressed": showSidebarSearch, className: "h-7 w-[22px] rounded-[5px] aria-pressed:bg-[color-mix(in_srgb,var(--tt-text)_8%,transparent)]", disabled: props.onOpenSidebarSearch === undefined, onClick: () => { setLeftSidebarView('search'); props.onOpenSidebarSearch?.(); }, title: "Search Vault", type: "button", children: _jsx(Search, { "aria-hidden": "true" }) }), _jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx("span", { className: "inline-flex", children: _jsx(Button, { unstyled: true, "aria-label": "Search Notes", className: "border-0 bg-transparent p-0", disabled: props.onOpenSearch === undefined, onClick: event => { openSearch(event.currentTarget); }, type: "button", children: _jsx(SlidersHorizontal, { "aria-hidden": "true" }) }) }) }), _jsx(TooltipContent, { children: "Search Notes" })] }), _jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": "Show Bookmarks", "aria-pressed": showSidebarBookmarks, className: "h-7 w-[22px] rounded-[5px] border-0 bg-transparent p-0 aria-pressed:bg-[color-mix(in_srgb,var(--tt-text)_8%,transparent)]", onClick: () => openNavigation('bookmarks'), type: "button", children: _jsx(WorkbenchGlyph, { kind: "bookmark" }) }) }), _jsx(TooltipContent, { children: "Bookmarks" })] })] })), _jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-expanded": effectiveSidebarOpen, "aria-label": "Toggle Files Sidebar", className: "tocktutor-panel-icon ml-auto size-9 border-0 bg-transparent p-1.5 text-[var(--tt-muted)]", onClick: () => { setSidebarOpen(open => !open); }, type: "button", children: _jsx(WorkbenchGlyph, { kind: "panel" }) }) }), _jsx(TooltipContent, { children: "Toggle Files Sidebar" })] })] }), _jsxs("div", { className: "tocktutor-titlebar-main relative min-w-0", style: { marginRight: rightSidebarOpen ? assistantPanelWidth : 0 }, children: [(snapshot.layout || focusedPane ? paneLayoutEntries(snapshot.layout ?? { groupId: focusedPane.id }) : []).filter(entry => 'groupId' in entry.node && entry.y === 0).map(({ node, x, width }) => {
+        }, children: [_jsxs("div", { className: "tocktutor-titlebar-sidebar flex min-w-0 items-center justify-start gap-2 shadow-[inset_0_-1px_var(--tt-border)] border-r border-[var(--tt-border)] pr-1 pl-[46px] [&>button]:inline-flex [&>button]:items-center [&>button]:justify-center [&>button]:border-0 [&>button]:bg-transparent [&>button]:p-0 [&>button]:text-[var(--tt-muted)] [&>span]:inline-flex [&>span]:h-7 [&>span]:w-[22px] [&>span]:items-center [&>span]:justify-center [&>span]:border-0 [&>span]:bg-transparent [&>span]:p-0 [&>span]:text-[var(--tt-muted)]", children: [effectiveSidebarOpen && (_jsxs(_Fragment, { children: [_jsx(Button, { unstyled: true, "aria-label": "Show Files", "aria-pressed": !showSidebarSearch && !showSidebarBookmarks, className: "h-7 w-[22px] rounded-[5px] aria-pressed:bg-[color-mix(in_srgb,var(--tt-text)_8%,transparent)]", onClick: showFiles, title: "Files", type: "button", children: _jsx(FolderOpen, { "aria-hidden": "true" }) }), _jsx(Button, { unstyled: true, "aria-label": "Search Vault", "aria-pressed": showSidebarSearch, className: "h-7 w-[22px] rounded-[5px] aria-pressed:bg-[color-mix(in_srgb,var(--tt-text)_8%,transparent)]", disabled: props.onOpenSidebarSearch === undefined, onClick: () => { setLeftSidebarView('search'); props.onOpenSidebarSearch?.(); }, title: "Search Vault", type: "button", children: _jsx(Search, { "aria-hidden": "true" }) }), _jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx("span", { className: "inline-flex", children: _jsx(Button, { unstyled: true, "aria-label": "Search Notes", className: "border-0 bg-transparent p-0", disabled: props.onOpenSearch === undefined, onClick: event => { openSearch(event.currentTarget); }, type: "button", children: _jsx(SlidersHorizontal, { "aria-hidden": "true" }) }) }) }), _jsx(TooltipContent, { children: "Search Notes" })] }), _jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": "Show Bookmarks", "aria-pressed": showSidebarBookmarks, className: "h-7 w-[22px] rounded-[5px] border-0 bg-transparent p-0 aria-pressed:bg-[color-mix(in_srgb,var(--tt-text)_8%,transparent)]", onClick: () => openNavigation('bookmarks'), type: "button", children: _jsx(WorkbenchGlyph, { kind: "bookmark" }) }) }), _jsx(TooltipContent, { children: "Bookmarks" })] })] })), _jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-expanded": effectiveSidebarOpen, "aria-label": "Toggle Files Sidebar", className: "tocktutor-panel-icon ml-auto size-9 border-0 bg-transparent p-1.5 text-[var(--tt-muted)]", onClick: toggleLeftSidebar, type: "button", children: _jsx(WorkbenchGlyph, { kind: "panel" }) }) }), _jsx(TooltipContent, { children: "Toggle Files Sidebar" })] })] }), _jsxs("div", { className: "tocktutor-titlebar-main relative min-w-0", style: { marginRight: rightSidebarOpen ? assistantPanelWidth : 0 }, children: [(snapshot.layout || focusedPane ? paneLayoutEntries(snapshot.layout ?? { groupId: focusedPane.id }) : []).filter(entry => 'groupId' in entry.node && entry.y === 0).map(({ node, x, width }) => {
                         const pane = 'groupId' in node ? snapshot.panes.find(pane => pane.id === node.groupId) : undefined;
                         return pane && _jsx("div", { "data-pane-tabs": pane.id, className: "absolute inset-y-0 flex min-w-0 items-center overflow-hidden pr-16 pl-2", style: { left: `${x}%`, width: `${width}%` }, children: _jsx(PaneTabs, { ...props, pane: pane }) }, pane.id);
-                    }), _jsxs("div", { className: "absolute inset-y-0 right-2 flex items-center gap-1", children: [_jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx("span", { className: "inline-flex", children: _jsx(Button, { unstyled: true, "aria-label": "New Note", className: "tocktutor-new-tab border-0 bg-transparent p-1.5 text-[var(--tt-muted)]", disabled: props.onNewNote === undefined, onClick: props.onNewNote, type: "button", children: _jsx(WorkbenchGlyph, { kind: "new" }) }) }) }), _jsx(TooltipContent, { children: "New Note" })] }), _jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-expanded": rightSidebarOpen, "aria-label": "Toggle Right Sidebar", className: "tocktutor-panel-icon border-0 bg-transparent p-1.5 text-[var(--tt-muted)]", onClick: () => { if (rightSidebarOpen) {
-                                                lastSidebarView.current = sidebarView;
-                                                setPanel(null);
-                                            }
-                                            else
-                                                openNavigation(lastSidebarView.current ?? (propertyPaneId ? 'file-properties' : 'assistant')); }, type: "button", children: _jsx(WorkbenchGlyph, { kind: "panel-right" }) }) }), _jsx(TooltipContent, { children: "Toggle Right Sidebar" })] })] })] }), rightSidebarOpen && _jsx("div", { className: "absolute inset-y-0 right-0 flex items-center border-l border-[var(--tt-border)] px-2", style: { width: assistantPanelWidth }, children: _jsx(ToggleGroup, { unstyled: true, "aria-label": "Right Sidebar View", className: "tocktutor-sidebar-view-buttons flex min-w-0 items-center gap-1 [-webkit-app-region:no-drag]", "data-view": sidebarView, orientation: "horizontal", type: "single", value: sidebarView, onValueChange: value => { const view = RIGHT_SIDEBAR_VIEWS.find(([id]) => id === value)?.[0]; if (view !== undefined)
+                    }), _jsxs("div", { className: "absolute inset-y-0 right-2 flex items-center gap-1", children: [_jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx("span", { className: "inline-flex", children: _jsx(Button, { unstyled: true, "aria-label": "New Tab", className: "tocktutor-new-tab border-0 bg-transparent p-1.5 text-[var(--tt-muted)]", disabled: props.onNewTab === undefined || snapshot.phase !== 'ready' || snapshot.vault === null || (focusedPane?.tabs.length ?? 0) >= MAX_NOTE_TABS, onClick: () => props.onNewTab?.(), type: "button", children: _jsx(WorkbenchGlyph, { kind: "new" }) }) }) }), _jsx(TooltipContent, { children: "New Tab" })] }), _jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-expanded": rightSidebarOpen, "aria-label": "Toggle Right Sidebar", className: "tocktutor-panel-icon border-0 bg-transparent p-1.5 text-[var(--tt-muted)]", onClick: toggleRightSidebar, type: "button", children: _jsx(WorkbenchGlyph, { kind: "panel-right" }) }) }), _jsx(TooltipContent, { children: "Toggle Right Sidebar" })] })] })] }), rightSidebarOpen && _jsx("div", { className: "absolute inset-y-0 right-0 flex items-center border-l border-[var(--tt-border)] px-2", style: { width: assistantPanelWidth }, children: _jsx(ToggleGroup, { unstyled: true, "aria-label": "Right Sidebar View", className: "tocktutor-sidebar-view-buttons flex min-w-0 items-center gap-1 [-webkit-app-region:no-drag]", "data-view": sidebarView, orientation: "horizontal", type: "single", value: sidebarView, onValueChange: value => { const view = RIGHT_SIDEBAR_VIEWS.find(([id]) => id === value)?.[0]; if (view !== undefined)
                         openNavigation(view); }, children: RIGHT_SIDEBAR_VIEWS.map(([view, label, Icon]) => _jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(ToggleGroupItem, { unstyled: true, "aria-label": label, className: "flex size-7 shrink-0 items-center justify-center rounded-[5px] border-0 bg-transparent p-0 text-muted-foreground hover:bg-muted aria-checked:bg-accent aria-checked:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring", value: view, children: _jsx(Icon, { "aria-hidden": "true" }) }) }), _jsx(TooltipContent, { children: label })] }, view)) }) })] })) : null;
     const sidebarTarget = sidebarDialog?.target;
     const sidebarBookmarks = noteBookmarksForPath(snapshot.bookmarks ?? [], sidebarTarget?.path ?? null);
-    const noteDialogs = _jsxs(_Fragment, { children: [baseNoteOpen && snapshot.documentKind === 'base' && snapshot.path && props.onBaseNewNote && _jsx(BaseNewNoteDialog, { basePath: snapshot.path, defaultFolder: snapshot.settings?.newNoteFolder ?? 'Notes', defaultLocation: snapshot.settings?.newNoteLocation ?? 'vault', folders: snapshot.entries.filter(entry => entry.kind === 'directory').map(entry => entry.path), onClose: () => setBaseNoteOpen(false), onCreate: props.onBaseNewNote }), folderMenu && _jsxs(DropdownMenu, { open: true, modal: false, onOpenChange: open => { if (!open)
+    const noteDialogs = _jsxs(_Fragment, { children: [supportPage && _jsx(TockTutorSupportDialog, { page: supportPage, onClose: () => setSupportPage(null), onCloseAutoFocus: event => { event.preventDefault(); if (ownsPaletteContext())
+                    props.onFocusEditor?.(); } }), creationKind && _jsx(NoteValueDialog, { kind: creationKind, initialValue: creationKind === 'canvas' ? 'Untitled.canvas' : creationKind === 'note-right' || creationKind === 'note-current' ? 'Untitled.md' : '', onCancel: () => setCreationKind(null), onCloseAutoFocus: event => { event.preventDefault(); if (ownsPaletteContext())
+                    props.onFocusEditor?.(); }, validate: value => !isSafeVaultRelativePath(value.trim()) ? 'Enter a vault-relative path.'
+                    : creationKind === 'canvas' ? /\.canvas$/iu.test(value.trim()) ? null : 'Use a .canvas file extension.'
+                        : creationKind === 'note-right' || creationKind === 'note-current' ? /\.(?:md|markdown)$/iu.test(value.trim()) ? null : 'Use a .md or .markdown file extension.'
+                            : value.trim().split('/').some(part => part.startsWith('.')) ? 'Use visible folder names.' : null, onSubmit: value => ownsPaletteContext() && (creationKind === 'canvas' ? props.onCreateCanvas?.(value.trim())
+                    : creationKind === 'note-right' ? props.onCreateNoteToRight?.(value.trim()) : creationKind === 'note-current' ? props.onCreateNoteInCurrentTab?.(value.trim()) : props.onCreateFolder?.(value.trim())) || false }), headingBookmark && headingBookmark.owner === templateIdentity && headingBookmark.source === snapshot.source && snapshot.path && snapshot.vault && props.paneController && _jsx(BookmarkDialog, { bookmarks: [], groups: bookmarkGroupOptions, heading: headingBookmark.heading, initialBookmarkId: null, mode: "create", path: snapshot.path, onCancel: () => setHeadingBookmark(null), onRemove: () => false, onCloseAutoFocus: event => { event.preventDefault(); if (ownsPaletteContext())
+                    props.onFocusEditor?.(); }, onSubmit: (_id, title, group) => ownsPaletteContext() && props.paneController.addHeadingBookmark(headingBookmark.heading, title, group, { path: snapshot.path, vault: snapshot.vault }) }), blockBookmark && blockBookmark.owner === templateIdentity && blockBookmark.source === snapshot.source && snapshot.path && snapshot.vault && props.paneController && _jsx(BookmarkDialog, { bookmarks: [], groups: bookmarkGroupOptions, block: blockBookmark.block, initialBookmarkId: null, mode: "create", path: snapshot.path, onCancel: () => setBlockBookmark(null), onRemove: () => false, onCloseAutoFocus: event => { event.preventDefault(); if (ownsPaletteContext())
+                    props.onFocusEditor?.(); }, onSubmit: (_id, title, group) => ownsPaletteContext() && props.paneController.addBlockBookmark(blockBookmark.block, title, group, blockBookmark.replace, { path: snapshot.path, vault: snapshot.vault }) }), attachmentDownload && _jsx(AttachmentDownloadDialog, { review: attachmentDownload.review, folder: attachmentDownload.folder, notePath: attachmentDownload.notePath, current: attachmentDownload.current(), onClose: () => setAttachmentDownload(null), onReturnFocus: () => props.onFocusEditor?.(), onDownload: (signal, progress) => attachmentDownload.run(signal, source => {
+                    if (!attachmentDownload.current())
+                        return false;
+                    const replace = captureReplacement();
+                    return replace !== null && replace(source);
+                }, progress) }), attachmentDownloadError && _jsx(Dialog, { open: true, onOpenChange: open => { if (!open)
+                    setAttachmentDownloadError(null); }, children: _jsxs(DialogContent, { className: "tocktutor-icons max-w-md", onCloseAutoFocus: event => { event.preventDefault(); props.onFocusEditor?.(); }, children: [_jsx(DialogTitle, { children: "Download Attachments" }), _jsx(DialogDescription, { children: attachmentDownloadError }), _jsx(Button, { variant: "outline", onClick: () => setAttachmentDownloadError(null), children: "Close" })] }) }), clearProperties && clearProperties.owner === templateIdentity && clearProperties.source === snapshot.source && _jsx(Dialog, { open: true, onOpenChange: open => { if (!open)
+                    setClearProperties(null); }, children: _jsxs(DialogContent, { className: "tocktutor-icons max-w-md", onCloseAutoFocus: event => { event.preventDefault(); if (ownsPaletteContext())
+                        props.onFocusEditor?.(); }, children: [_jsx(DialogTitle, { children: "Clear Note Properties" }), _jsxs(DialogDescription, { children: ["Remove all properties from ", snapshot.path, "? The note's text stays unchanged. You can undo this before saving."] }), clearProperties.error && _jsx(Alert, { role: "alert", children: clearProperties.error }), _jsxs("div", { className: "flex justify-end gap-2", children: [_jsx(Button, { onClick: () => setClearProperties(null), variant: "outline", children: "Cancel" }), _jsx(Button, { disabled: clearProperties.next === null || clearProperties.error !== null, variant: "destructive", onClick: () => {
+                                        if (clearProperties.next !== null && ownsPaletteContext() && clearProperties.replace(clearProperties.next))
+                                            setClearProperties(null);
+                                        else
+                                            setClearProperties(current => current && { ...current, error: 'The note or cursor changed. Run this command again.' });
+                                    }, children: "Clear Properties" })] })] }) }), listPropertyOpen?.owner === templateIdentity && _jsx(Dialog, { open: true, onOpenChange: open => { if (!open)
+                    setListPropertyOpen(null); }, children: _jsxs(DialogContent, { className: "tocktutor-icons max-w-md bg-[var(--tockteam-shell-chrome,var(--dsw-alias-bg-layer-1))] [--tt-accent:var(--dsw-alias-brand-primary)] [--tt-border:var(--dsw-alias-border-l1)] [--tt-muted:var(--dsw-alias-label-secondary)] [--tt-panel:var(--dsw-alias-bg-layer-1)] [--tt-text:var(--dsw-alias-label-primary)] [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-offset-2 [&_input:focus-visible]:outline-[var(--tt-accent)] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[var(--tt-accent)]", onCloseAutoFocus: event => { event.preventDefault(); if (ownsPaletteContext())
+                        props.onFocusEditor?.(); }, children: [_jsx(DialogTitle, { children: listPropertyOpen.name === 'aliases' ? 'Add Alias' : 'Add Tag' }), _jsx(DialogDescription, { children: listPropertyOpen.name === 'aliases' ? 'Add alternative names to this note. Save the note to keep your changes.' : "Add tags to this note's properties. Save the note to keep your changes." }), _jsx("div", { "aria-label": listPropertyOpen.name === 'aliases' ? 'Aliases' : 'Tags', className: "group/property min-w-0", role: "group", children: _jsx(PropertyListEditor, { autoFocus: true, name: listProperty?.key ?? listPropertyOpen.name, values: listValues, propertyDrafts: props.paneController?.getPropertyDrafts(snapshot.focusedPaneId), suggestions: props.paneController?.getPropertySuggestions(), onSet: values => {
+                                    if (!ownsPaletteContext())
+                                        return false;
+                                    const current = props.paneController?.getSnapshot();
+                                    if (current && (current.source !== snapshot.source || current.mode !== snapshot.mode))
+                                        return false;
+                                    return props.onSetProperty?.(listProperty?.key ?? listPropertyOpen.name, values) ?? false;
+                                } }) }), _jsx(Button, { className: "justify-self-end", onClick: () => setListPropertyOpen(null), variant: "outline", children: "Done" })] }) }), embedPicker && embedPicker.owner === templateIdentity && embedPicker.source === snapshot.source && _jsx(WorkbenchCommandPicker, { title: "Add Embed", searchLabel: "Search Notes and Files", resultsLabel: "Notes and Files", emptyMessage: "No embeddable files found in this vault.", error: embedError, onClose: () => setEmbedPicker(null), onCloseAutoFocus: event => { event.preventDefault(); if (ownsPaletteContext())
+                    props.onFocusEditor?.(); }, commands: snapshot.entries.filter(entry => entry.kind !== 'directory' && vaultEmbedMarkdown(entry.path) !== null).map(entry => ({
+                    close: false, label: entry.path, run: () => {
+                        const markdown = vaultEmbedMarkdown(entry.path);
+                        if (!ownsPaletteContext() || markdown === null || !embedPicker.insert(markdown)) {
+                            setEmbedError('The embed could not be inserted. Close this window and try again.');
+                            return;
+                        }
+                        setEmbedPicker(null);
+                    },
+                })) }), templateOpen !== null && templateOpen === templateIdentity && _jsx(WorkbenchCommandPicker, { title: "Insert Template", error: templateError, onClose: () => setTemplateOpen(null), onCloseAutoFocus: event => { event.preventDefault(); if (ownsPaletteContext())
+                    props.onFocusEditor?.(); }, commands: snapshot.entries.filter(entry => entry.kind === 'document' && /\.(?:md|markdown)$/iu.test(entry.path) && entry.path.startsWith(`${(snapshot.settings?.templateFolder ?? 'Templates').replace(/\/$/u, '')}/`)).map(entry => ({
+                    close: false, disabled: templatePending, label: entry.path, run: () => {
+                        if (templatePending || !ownsPaletteContext())
+                            return;
+                        setTemplatePending(true);
+                        setTemplateError(null);
+                        const insert = props.paneController && !props.paneOnly ? (text) => focusedEditorActions.current?.insertText(text) ?? false : liveInsertTextRef.current ?? undefined;
+                        void props.onInsertTemplate?.(entry.path, insert).then(success => {
+                            if (success)
+                                setTemplateOpen(null);
+                            else
+                                setTemplateError('The template could not be inserted. Your note is unchanged.');
+                        }, () => setTemplateError('The template could not be inserted. Your note is unchanged.')).finally(() => setTemplatePending(false));
+                    },
+                })) }), bookmarkBatch && _jsx(NoteValueDialog, { kind: bookmarkBatch.kind, initialValue: bookmarkBatch.kind === 'bookmark-tabs' ? 'Open Tabs' : bookmarkBatch.query.slice(0, 200), onCancel: () => setBookmarkBatch(null), validate: title => title.trim().length > 0 && title.trim().length <= 200 ? null : 'Enter a name of up to 200 characters.', onSubmit: title => {
+                    if (!sameVault(snapshot.vault, bookmarkBatch.vault) || !ownsPaletteContext())
+                        return false;
+                    return bookmarkBatch.kind === 'bookmark-tabs' ? bookmarkTabSignature === bookmarkBatch.tabs && (props.onBookmarkAllTabs?.(title) ?? false)
+                        : snapshot.searchQuery === bookmarkBatch.query && (props.onBookmarkSearch?.(title, bookmarkBatch.query) ?? false);
+                } }), baseNoteOpen && snapshot.documentKind === 'base' && snapshot.path && props.onBaseNewNote && _jsx(BaseNewNoteDialog, { basePath: snapshot.path, defaultFolder: snapshot.settings?.newNoteFolder ?? 'Notes', defaultLocation: snapshot.settings?.newNoteLocation ?? 'vault', folders: snapshot.entries.filter(entry => entry.kind === 'directory').map(entry => entry.path), onClose: () => setBaseNoteOpen(false), onCreate: props.onBaseNewNote }), folderMenu && _jsxs(DropdownMenu, { open: true, modal: false, onOpenChange: open => { if (!open)
                     setFolderMenu(null); }, children: [_jsx(DropdownMenuTrigger, { "aria-hidden": true, tabIndex: -1, className: "pointer-events-none fixed size-0 border-0 p-0 opacity-0", style: { left: folderMenu.anchor.x, top: folderMenu.anchor.y } }), _jsx(DropdownMenuContent, { unstyled: true, portalled: false, "aria-label": "Folder Actions", className: "min-w-40 rounded-lg border border-border bg-[var(--tockteam-shell-chrome,var(--dsw-alias-bg-layer-1))] p-1.5 text-foreground shadow-xl", sideOffset: 0, collisionPadding: 8, onCloseAutoFocus: event => { event.preventDefault(); if (folderMenu.anchor.row.isConnected)
                             folderMenu.anchor.row.focus(); }, children: _jsxs(DropdownMenuItem, { onSelect: () => props.onNewBase?.(folderMenu.folder), children: [_jsx(Plus, { "aria-hidden": "true" }), _jsx("span", { children: "New Base" })] }) })] }), sidebarMenu && _jsx(SidebarNoteMenu, { anchor: sidebarMenu.anchor, bookmarked: hasNoteBookmark(snapshot.bookmarks ?? [], sidebarMenu.target.path), markdown: documentKind(sidebarMenu.target.path) === 'markdown', nativeAvailable: !!props.nativeNoteActions?.runTarget && !props.nativeNoteActions.disabled && sameVault(props.nativeNoteActions.vault, sidebarMenu.target.vault), onAction: sidebarAction, onClose: () => setSidebarMenu(null) }), sidebarTarget && sidebarDialog && props.paneController && (sidebarDialog.action === 'rename' || sidebarDialog.action === 'move') && _jsx(NoteValueDialog, { kind: sidebarDialog.action, initialValue: sidebarDialog.action === 'rename' ? noteTitle(sidebarTarget.path) : sidebarTarget.path.split('/').slice(0, -1).join('/'), onCancel: () => setSidebarDialog(null), onSubmit: value => sidebarDialog.action === 'rename' ? props.paneController.renameActiveTitle(value, sidebarTarget) : props.paneController.moveActiveNote(value, sidebarTarget) }, `${sidebarTarget.vault.id}:${sidebarTarget.vault.generation}:${sidebarTarget.path}:${sidebarDialog.action}`), sidebarTarget && sidebarDialog?.action === 'bookmark' && props.paneController && _jsx(BookmarkDialog, { path: sidebarTarget.path, bookmarks: sidebarBookmarks, groups: bookmarkGroupOptions, initialBookmarkId: sidebarBookmarks[0]?.id ?? null, mode: sidebarBookmarks.length ? 'edit' : 'create', onCancel: () => setSidebarDialog(null), onRemove: id => props.paneController.noteTargetCurrent(sidebarTarget) && props.paneController.removeBookmark(id), onSubmit: (id, title, group) => props.paneController.noteTargetCurrent(sidebarTarget) && (id ? props.paneController.editActiveBookmark(id, title, group) : props.paneController.addActiveBookmark(title, group, sidebarTarget)) }, `${sidebarTarget.vault.id}:${sidebarTarget.vault.generation}:${sidebarTarget.path}`), sidebarTarget && sidebarDialog?.action === 'merge' && props.paneController && _jsx(NoteMergeReview, { sourcePath: sidebarTarget.path, paths: documents.map(entry => entry.path), onPrepare: (path, signal) => props.paneController.prepareNoteMerge(path, signal, sidebarTarget), onClose: () => setSidebarDialog(null) }), noteAction !== null && snapshot.path !== null && (_jsx(NoteValueDialog, { initialValue: noteAction === 'property' ? '' : noteAction === 'rename'
                     ? noteTitle(snapshot.path)
@@ -5611,25 +6554,20 @@ export function TockTutorRouteView(props) {
                         : props.onMoveNote?.(value) ?? false }, `${snapshot.path}:${noteAction}`)), mergeOpen && snapshot.path && props.onPrepareNoteMerge && _jsx(NoteMergeReview, { sourcePath: snapshot.path, paths: documents.map(entry => entry.path), onPrepare: props.onPrepareNoteMerge, onClose: () => setMergeOpen(false) }, `${snapshot.vault?.id}:${snapshot.vault?.generation}:${snapshot.path}`), mergeRecoveryOpen && props.onListMergeRecovery && props.onRecoverNoteMerge && _jsx(MergeRecoveryDialog, { onList: props.onListMergeRecovery, onRecover: props.onRecoverNoteMerge, onClose: () => setMergeRecoveryOpen(false) }, `${snapshot.vault?.id}:${snapshot.vault?.generation}`), bookmarkDialog !== null && snapshot.path !== null && (_jsx(BookmarkDialog, { bookmarks: activeBookmarks, groups: bookmarkGroupOptions, initialBookmarkId: bookmarkDialog.mode === 'edit' ? bookmarkDialog.id : null, mode: bookmarkDialog.mode, path: snapshot.path, onCancel: () => { setBookmarkDialog(null); }, onRemove: id => props.onRemoveBookmark?.(id) ?? false, onSubmit: (id, title, group) => id === null
                     ? props.onAddBookmark?.(title, group) ?? false
                     : props.onEditBookmark?.(id, title, group) ?? false }, `${snapshot.path}:${bookmarkDialog.mode}:${bookmarkDialog.mode === 'edit' ? bookmarkDialog.id : 'new'}`))] });
-    const editor = (_jsxs("section", { "aria-label": "Note Editor", className: `tocktutor-editor relative grid h-full min-h-0 min-w-0 ${noteSearchMode === null ? 'grid-rows-[40px_minmax(0,1fr)]' : 'grid-rows-[40px_auto_minmax(0,1fr)]'} overflow-hidden bg-[var(--tt-panel)]`, id: props.paneOnly ? `tocktutor-note-editor-${snapshot.focusedPaneId}` : 'tocktutor-note-editor', role: "tabpanel", children: [_jsxs("header", { className: "tocktutor-editor-header relative flex min-w-0 items-center justify-center px-2.5", children: [_jsxs("nav", { "aria-label": "Note History", className: "tocktutor-history absolute left-2 flex items-center gap-1", children: [_jsx(Button, { unstyled: true, "aria-label": "Go Back", className: "size-7 border-0 bg-transparent p-1.5 text-[var(--tt-muted)] disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[var(--tt-accent)]", disabled: snapshot.canGoBack !== true, onClick: props.onBack, type: "button", children: _jsx(WorkbenchGlyph, { kind: "back" }) }), _jsx(Button, { unstyled: true, "aria-label": "Go Forward", className: "size-7 border-0 bg-transparent p-1.5 text-[var(--tt-muted)] disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[var(--tt-accent)]", disabled: snapshot.canGoForward !== true, onClick: props.onForward, type: "button", children: _jsx(WorkbenchGlyph, { kind: "forward" }) })] }), _jsx("h2", { className: "m-0 max-w-[calc(100%-152px)] truncate text-[13px] font-medium text-[var(--tt-muted)]", children: noteTitle(snapshot.path) }), _jsxs("div", { className: "tocktutor-editor-actions absolute right-2.5 flex items-center gap-1 [&>button]:inline-flex [&>button]:h-7 [&>button]:w-[26px] [&>button]:items-center [&>button]:justify-center [&>button]:border-0 [&>button]:bg-transparent [&>button]:p-0 [&>button]:text-[var(--tt-muted)]", children: [snapshot.documentKind === 'markdown' ? (_jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": snapshot.mode === 'reading' ? 'Switch to Editing View' : 'Switch to Reading View', disabled: snapshot.path === null, onClick: toggleReadingView, type: "button", children: snapshot.mode === 'reading' ? _jsx(Pencil, { "aria-hidden": "true" }) : _jsx(FileText, { "aria-hidden": "true" }) }) }), _jsx(TooltipContent, { children: snapshot.mode === 'reading' ? 'Switch to Editing View' : 'Switch to Reading View' })] })) : (_jsx(Button, { unstyled: true, "aria-label": snapshot.mode === 'source' ? previewLabel : sourceLabel, onClick: () => { props.onMode(snapshot.mode === 'source' ? 'reading' : 'source'); }, type: "button", children: _jsx(WorkbenchGlyph, { kind: "pencil" }) })), _jsxs(DropdownMenu, { modal: false, children: [_jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(DropdownMenuTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": "More Note Actions", className: "inline-flex h-7 w-[26px] items-center justify-center border-0 bg-transparent p-0 text-[var(--tt-muted)]", type: "button", children: _jsx(WorkbenchGlyph, { kind: "more" }) }) }) }), _jsx(TooltipContent, { children: "More Note Actions" })] }), _jsxs(DropdownMenuContent, { align: "end", alignOffset: 26, className: "max-h-(--radix-dropdown-menu-content-available-height) w-max min-w-[196px] max-w-[min(360px,calc(100vw-16px))] overflow-y-auto rounded-[8px] border border-[var(--dsw-alias-border-l2,CanvasText)] bg-[var(--tockteam-shell-chrome,var(--tt-panel))] p-1.5 text-[var(--dsw-alias-label-primary,#27272a)] shadow-xl [font:14px/1.45_ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe_UI',sans-serif]", collisionPadding: { bottom: 8, left: 8, right: 8, top: 48 }, onCloseAutoFocus: event => {
+    const editor = (_jsxs("section", { "aria-label": "Note Editor", className: `tocktutor-editor relative grid h-full min-h-0 min-w-0 ${noteSearchMode === null ? 'grid-rows-[40px_minmax(0,1fr)]' : 'grid-rows-[40px_auto_minmax(0,1fr)]'} overflow-hidden bg-[var(--tt-panel)]`, id: props.paneOnly ? `tocktutor-note-editor-${snapshot.focusedPaneId}` : 'tocktutor-note-editor', role: "tabpanel", children: [_jsxs("header", { className: "tocktutor-editor-header relative flex min-w-0 items-center justify-center px-2.5", children: [_jsxs("nav", { "aria-label": "Note History", className: "tocktutor-history absolute left-2 flex items-center gap-1", children: [_jsx(Button, { unstyled: true, "aria-label": "Go Back", className: "size-7 border-0 bg-transparent p-1.5 text-[var(--tt-muted)] disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[var(--tt-accent)]", disabled: snapshot.canGoBack !== true, onClick: props.onBack, type: "button", children: _jsx(WorkbenchGlyph, { kind: "back" }) }), _jsx(Button, { unstyled: true, "aria-label": "Go Forward", className: "size-7 border-0 bg-transparent p-1.5 text-[var(--tt-muted)] disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[var(--tt-accent)]", disabled: snapshot.canGoForward !== true, onClick: props.onForward, type: "button", children: _jsx(WorkbenchGlyph, { kind: "forward" }) })] }), _jsx("h2", { className: "m-0 max-w-[calc(100%-152px)] truncate text-[13px] font-medium text-[var(--tt-muted)]", children: noteTitle(snapshot.path) }), _jsxs("div", { className: "tocktutor-editor-actions absolute right-2.5 flex items-center gap-1 [&>button]:inline-flex [&>button]:h-7 [&>button]:w-[26px] [&>button]:items-center [&>button]:justify-center [&>button]:border-0 [&>button]:bg-transparent [&>button]:p-0 [&>button]:text-[var(--tt-muted)]", children: [snapshot.documentKind === 'markdown' ? (_jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": snapshot.mode === 'reading' ? 'Switch to Editing View' : 'Switch to Reading View', disabled: snapshot.path === null, onClick: toggleReadingView, type: "button", children: snapshot.mode === 'reading' ? _jsx(Pencil, { "aria-hidden": "true" }) : _jsx(BookOpen, { "aria-hidden": "true" }) }) }), _jsx(TooltipContent, { children: snapshot.mode === 'reading' ? 'Switch to Editing View' : 'Switch to Reading View' })] })) : (_jsx(Button, { unstyled: true, "aria-label": snapshot.mode === 'source' ? previewLabel : sourceLabel, onClick: () => { props.onMode(snapshot.mode === 'source' ? 'reading' : 'source'); }, type: "button", children: _jsx(WorkbenchGlyph, { kind: "pencil" }) })), _jsxs(DropdownMenu, { modal: false, children: [_jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(DropdownMenuTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": "More Note Actions", className: "inline-flex h-7 w-[26px] items-center justify-center border-0 bg-transparent p-0 text-[var(--tt-muted)] aria-expanded:bg-[var(--tockteam-shell-chrome,var(--tt-panel))]", type: "button", children: _jsx(WorkbenchGlyph, { kind: "more" }) }) }) }), _jsx(TooltipContent, { children: "More Note Actions" })] }), _jsxs(DropdownMenuContent, { align: "end", alignOffset: 26, className: "max-h-(--radix-dropdown-menu-content-available-height) w-max min-w-[196px] max-w-[min(360px,calc(100vw-16px))] overflow-y-auto rounded-[8px] border border-[var(--dsw-alias-border-l2,CanvasText)] bg-[var(--tockteam-shell-chrome,var(--tt-panel))] p-1.5 text-[var(--dsw-alias-label-primary,#27272a)] shadow-xl [font:14px/1.45_ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe_UI',sans-serif]", collisionPadding: { bottom: 8, left: 8, right: 8, top: 48 }, onCloseAutoFocus: event => {
                                             const current = props.paneController?.getSnapshot();
                                             if (current && current.focusedPaneId !== snapshot.focusedPaneId)
                                                 event.preventDefault();
-                                        }, portalled: false, sideOffset: 6, unstyled: true, children: [snapshot.documentKind === 'markdown' && (_jsxs(_Fragment, { children: [_jsxs(DropdownMenuCheckboxItem, { checked: snapshot.settings?.backlinksInDocument ?? false, className: NOTE_ACTION_CLASS, disabled: snapshot.settings === undefined, onSelect: () => { props.onSettingsChange?.({ backlinksInDocument: !(snapshot.settings?.backlinksInDocument ?? false) }); }, children: [_jsx(Link2, { "aria-hidden": "true" }), _jsx("span", { children: "Backlinks in Document" })] }), _jsxs(DropdownMenuGroup, { "aria-label": "Editor Mode", children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, onSelect: toggleReadingView, children: [snapshot.mode === 'reading' ? _jsx(Pencil, { "aria-hidden": "true" }) : _jsx(FileText, { "aria-hidden": "true" }), _jsx("span", { children: snapshot.mode === 'reading' ? 'Editing View' : 'Reading View' })] }), _jsxs(DropdownMenuCheckboxItem, { checked: snapshot.mode === 'source', className: NOTE_ACTION_CLASS, onSelect: () => { props.onMode(snapshot.mode === 'source' ? 'live-preview' : 'source'); }, children: [_jsx(FileCode2, { "aria-hidden": "true" }), _jsx("span", { children: "Source Mode" })] })] }), _jsx(DropdownMenuSeparator, {})] })), _jsxs(DropdownMenuGroup, { children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || snapshot.panes.length >= MAX_PANE_GROUPS || props.onSplitPane === undefined, onSelect: () => { props.onSplitPane?.(snapshot.focusedPaneId, 'horizontal'); }, children: [_jsx(PanelsTopLeft, { "aria-hidden": "true" }), _jsx("span", { children: "Split Right" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || snapshot.panes.length >= MAX_PANE_GROUPS || props.onSplitPane === undefined, onSelect: () => { props.onSplitPane?.(snapshot.focusedPaneId, 'vertical'); }, children: [_jsx(PanelsTopLeft, { "aria-hidden": "true" }), _jsx("span", { children: "Split Down" })] }), snapshot.panes.length > 1 && _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, onSelect: () => { props.onClosePane?.(snapshot.focusedPaneId); }, children: [_jsx(X, { "aria-hidden": "true" }), _jsx("span", { children: "Close Pane" })] })] }), _jsx(DropdownMenuSeparator, {}), props.nativeNoteActions != null && _jsxs(_Fragment, { children: [_jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault), onSelect: () => { props.nativeNoteActions?.run('open-window'); }, children: [_jsx(ExternalLink, { "aria-hidden": "true" }), _jsx("span", { children: "Open in New Window" })] }) }), _jsx(DropdownMenuSeparator, {})] }), _jsxs(DropdownMenuGroup, { children: [_jsxs(DropdownMenuItem, { "aria-label": "Rename Note", className: NOTE_ACTION_CLASS, disabled: snapshot.documentKind !== 'markdown' || props.onRenameTitle === undefined, onSelect: () => { setNoteAction('rename'); }, children: [_jsx(Pencil, { "aria-hidden": "true" }), _jsx("span", { children: "Rename Note\u2026" })] }), _jsxs(DropdownMenuItem, { "aria-label": "Move Note", className: NOTE_ACTION_CLASS, disabled: snapshot.documentKind !== 'markdown' || props.onMoveNote === undefined, onSelect: () => { setNoteAction('move'); }, children: [_jsx(FolderInput, { "aria-hidden": "true" }), _jsx("span", { children: "Move Note\u2026" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || (activeBookmarks.length === 0 ? props.onAddBookmark === undefined : props.onEditBookmark === undefined), onSelect: openBookmarkEditor, children: [_jsx(BookmarkPlus, { "aria-hidden": "true" }), _jsx("span", { children: bookmarkActionLabel })] }), props.onPrepareNoteMerge && _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || snapshot.documentKind !== 'markdown', onSelect: () => setMergeOpen(true), children: [_jsx(Merge, { "aria-hidden": "true" }), _jsx("span", { children: "Merge Entire File With\u2026" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.documentKind !== 'markdown' || snapshot.path === null || props.onSetProperty === undefined, onSelect: () => { setNoteAction('property'); }, children: [_jsx(Plus, { "aria-hidden": "true" }), _jsx("span", { children: "Add Property" })] }), props.nativeNoteActions != null && _jsxs(DropdownMenuItem, { "aria-label": "Export PDF", className: NOTE_ACTION_CLASS, disabled: props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault), onSelect: () => { props.nativeNoteActions?.run('export-pdf'); }, children: [_jsx(FileDown, { "aria-hidden": "true" }), _jsx("span", { children: "Export PDF\u2026" })] })] }), _jsx(DropdownMenuSeparator, {}), _jsxs(DropdownMenuGroup, { children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: !noteSearchAvailable, onSelect: () => { openNoteSearch('find'); }, children: [_jsx(Search, { "aria-hidden": "true" }), _jsx("span", { children: "Find\u2026" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: !noteSearchAvailable, onSelect: () => { openNoteSearch('replace'); }, children: [_jsx(Pencil, { "aria-hidden": "true" }), _jsx("span", { children: "Replace\u2026" })] })] }), _jsx(DropdownMenuSeparator, {}), _jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuSub, { children: [_jsxs(DropdownMenuSubTrigger, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || (props.onCopyGraphPath === undefined && !nativeNoteActionAvailable), children: [_jsx(Copy, { "aria-hidden": "true" }), _jsx("span", { children: "Copy Path" })] }), _jsxs(DropdownMenuSubContent, { unstyled: true, className: NOTE_SUBMENU_CLASS, children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || props.onCopyGraphPath === undefined, onSelect: () => { if (snapshot.path !== null)
-                                                                        props.onCopyGraphPath?.(snapshot.path); }, children: [_jsx(Copy, { "aria-hidden": "true" }), _jsx("span", { children: "Copy Relative Path" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: !nativeNoteActionAvailable, onSelect: () => { props.nativeNoteActions?.run('copy-absolute'); }, children: [_jsx(Copy, { "aria-hidden": "true" }), _jsx("span", { children: "Copy Absolute Path" })] })] })] }) }), _jsx(DropdownMenuSeparator, {}), _jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuSub, { children: [_jsxs(DropdownMenuSubTrigger, { className: NOTE_ACTION_CLASS, disabled: snapshot.documentKind !== 'markdown' || !props.paneController || (snapshot.panes.length >= MAX_PANE_GROUPS && propertyPanes.length === 0), children: [_jsx(Link2, { "aria-hidden": "true" }), _jsx("span", { children: "Open Linked View" })] }), _jsx(DropdownMenuSubContent, { unstyled: true, className: NOTE_SUBMENU_CLASS, collisionPadding: { top: 48, bottom: 8, left: 8, right: 8 }, children: _jsx(DropdownMenuGroup, { children: LINKED_VIEW_KINDS.map(kind => _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.panes.length >= MAX_PANE_GROUPS && (kind !== 'properties' || !propertyPanes.some(pane => pane.linkedView?.sourceGroupId === snapshot.focusedPaneId && pane.activePath === snapshot.path)), onSelect: () => {
-                                                                        const controller = props.paneController;
-                                                                        if (controller && controller.paneLifetimeFor(snapshot.focusedPaneId) === ownerLifetime && snapshot.vault && sameVault(controller.getSnapshot().vault, snapshot.vault) && controller.getPaneSnapshot(snapshot.focusedPaneId).path === snapshot.path) {
-                                                                            void controller.openLinkedView(snapshot.focusedPaneId, kind);
-                                                                            if (kind === 'properties')
-                                                                                setPanel('file-properties');
-                                                                        }
-                                                                    }, children: [kind === 'graph' ? _jsx(Network, { "aria-hidden": "true" }) : kind === 'outline' || kind === 'properties' ? _jsx(ListTree, { "aria-hidden": "true" }) : _jsx(Link2, { "aria-hidden": "true" }), _jsx("span", { children: LINKED_VIEW_TITLES[kind] })] }, kind)) }) })] }) }), _jsx(DropdownMenuSeparator, {}), _jsxs(DropdownMenuGroup, { children: [props.nativeNoteActions != null && _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault), onSelect: () => { props.nativeNoteActions?.run('reveal'); }, children: [_jsx(FolderOpen, { "aria-hidden": "true" }), _jsx("span", { children: "Reveal in Finder" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || props.onRevealFile === undefined, onSelect: requestReveal, children: [_jsx(FolderOpen, { "aria-hidden": "true" }), _jsx("span", { children: "Reveal File in Navigation" })] })] }), _jsx(DropdownMenuSeparator, {}), _jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuItem, { className: `${NOTE_ACTION_CLASS} text-[color:var(--dsw-alias-state-error-primary,#dc2626)]!`, disabled: snapshot.path === null || props.onTrashCurrent === undefined, onSelect: () => { props.onTrashCurrent?.(); }, children: [_jsx(Trash2, { "aria-hidden": "true" }), _jsx("span", { children: "Move File to Trash" })] }) })] })] })] })] }), noteSearchMode !== null && (_jsx(NoteFindReplaceStrip, { mode: noteSearchMode, onClose: closeNoteSearch, onQueryChange: query => {
+                                        }, portalled: false, sideOffset: 6, unstyled: true, children: [snapshot.documentKind === 'markdown' && (_jsxs(_Fragment, { children: [_jsxs(DropdownMenuCheckboxItem, { checked: snapshot.settings?.backlinksInDocument ?? false, className: NOTE_ACTION_CLASS, disabled: snapshot.settings === undefined, onSelect: () => { props.onSettingsChange?.({ backlinksInDocument: !(snapshot.settings?.backlinksInDocument ?? false) }); }, children: [_jsx(Link, { "aria-hidden": "true" }), _jsx("span", { children: "Backlinks in Document" })] }), _jsxs(DropdownMenuGroup, { "aria-label": "Editor Mode", children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, onSelect: toggleReadingView, children: [snapshot.mode === 'reading' ? _jsx(Pencil, { "aria-hidden": "true" }) : _jsx(BookOpen, { "aria-hidden": "true" }), _jsx("span", { children: snapshot.mode === 'reading' ? 'Editing View' : 'Reading View' })] }), _jsxs(DropdownMenuCheckboxItem, { checked: snapshot.mode === 'source', className: NOTE_ACTION_CLASS, onSelect: () => { props.onMode(snapshot.mode === 'source' ? 'live-preview' : 'source'); }, children: [_jsx(CodeXml, { "aria-hidden": "true" }), _jsx("span", { children: "Source Mode" })] })] }), _jsx(DropdownMenuSeparator, {})] })), _jsxs(DropdownMenuGroup, { children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || snapshot.panes.length >= MAX_PANE_GROUPS || props.onSplitPane === undefined, onSelect: () => { props.onSplitPane?.(snapshot.focusedPaneId, 'horizontal'); }, children: [_jsx(SquareSplitHorizontal, { "aria-hidden": "true" }), _jsx("span", { children: "Split Right" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || snapshot.panes.length >= MAX_PANE_GROUPS || props.onSplitPane === undefined, onSelect: () => { props.onSplitPane?.(snapshot.focusedPaneId, 'vertical'); }, children: [_jsx(SquareSplitVertical, { "aria-hidden": "true" }), _jsx("span", { children: "Split Down" })] }), snapshot.panes.length > 1 && _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, onSelect: () => { props.onClosePane?.(snapshot.focusedPaneId); }, children: [_jsx(X, { "aria-hidden": "true" }), _jsx("span", { children: "Close Pane" })] })] }), _jsx(DropdownMenuSeparator, {}), props.nativeNoteActions != null && _jsxs(_Fragment, { children: [_jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault), onSelect: () => { props.nativeNoteActions?.run('open-window'); }, children: [_jsx(PictureInPicture2, { "aria-hidden": "true" }), _jsx("span", { children: "Open in New Window" })] }) }), _jsx(DropdownMenuSeparator, {})] }), _jsxs(DropdownMenuGroup, { children: [_jsxs(DropdownMenuItem, { "aria-label": "Rename Note", className: NOTE_ACTION_CLASS, disabled: snapshot.documentKind !== 'markdown' || props.onRenameTitle === undefined, onSelect: () => { setNoteAction('rename'); }, children: [_jsx(PenLine, { "aria-hidden": "true" }), _jsx("span", { children: "Rename Note\u2026" })] }), _jsxs(DropdownMenuItem, { "aria-label": "Move Note", className: NOTE_ACTION_CLASS, disabled: snapshot.documentKind !== 'markdown' || props.onMoveNote === undefined, onSelect: () => { setNoteAction('move'); }, children: [_jsx(FolderTree, { "aria-hidden": "true" }), _jsx("span", { children: "Move Note\u2026" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || (activeBookmarks.length === 0 ? props.onAddBookmark === undefined : props.onEditBookmark === undefined), onSelect: openBookmarkEditor, children: [_jsx(Bookmark, { "aria-hidden": "true" }), _jsx("span", { children: bookmarkActionLabel })] }), props.onPrepareNoteMerge && _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || snapshot.documentKind !== 'markdown', onSelect: () => setMergeOpen(true), children: [_jsx(Merge, { "aria-hidden": "true" }), _jsx("span", { children: "Merge Entire Note With\u2026" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.documentKind !== 'markdown' || snapshot.path === null || props.onSetProperty === undefined, onSelect: () => { setNoteAction('property'); }, children: [_jsx(CirclePlus, { "aria-hidden": "true" }), _jsx("span", { children: "Add Property" })] }), props.nativeNoteActions != null && _jsxs(DropdownMenuItem, { "aria-label": "Export PDF", className: NOTE_ACTION_CLASS, disabled: props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault), onSelect: () => { props.nativeNoteActions?.run('export-pdf'); }, children: [_jsx(FileDown, { "aria-hidden": "true" }), _jsx("span", { children: "Export PDF\u2026" })] })] }), _jsx(DropdownMenuSeparator, {}), _jsxs(DropdownMenuGroup, { children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: !noteSearchAvailable, onSelect: () => { openNoteSearch('find'); }, children: [_jsx(FileSearch, { "aria-hidden": "true" }), _jsx("span", { children: "Find\u2026" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: !noteSearchAvailable, onSelect: () => { openNoteSearch('replace'); }, children: [_jsx(Replace, { "aria-hidden": "true" }), _jsx("span", { children: "Replace\u2026" })] })] }), _jsx(DropdownMenuSeparator, {}), _jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuSub, { children: [_jsxs(DropdownMenuSubTrigger, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || (props.onCopyGraphPath === undefined && !nativeNoteActionAvailable), children: [_jsx(Clipboard, { "aria-hidden": "true" }), _jsx("span", { children: "Copy Path" })] }), _jsxs(DropdownMenuSubContent, { unstyled: true, className: NOTE_SUBMENU_CLASS, children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || props.onCopyGraphPath === undefined, onSelect: () => { if (snapshot.path !== null)
+                                                                        props.onCopyGraphPath?.(snapshot.path); }, children: [_jsx(Clipboard, { "aria-hidden": "true" }), _jsx("span", { children: "Copy Relative Path" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: !nativeNoteActionAvailable, onSelect: () => { props.nativeNoteActions?.run('copy-absolute'); }, children: [_jsx(Clipboard, { "aria-hidden": "true" }), _jsx("span", { children: "Copy Absolute Path" })] })] })] }) }), _jsx(DropdownMenuSeparator, {}), _jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuSub, { children: [_jsxs(DropdownMenuSubTrigger, { className: NOTE_ACTION_CLASS, disabled: snapshot.documentKind !== 'markdown' || !props.paneController || (snapshot.panes.length >= MAX_PANE_GROUPS && propertyPanes.length === 0), children: [_jsx(Link, { "aria-hidden": "true" }), _jsx("span", { children: "Open Linked View" })] }), _jsx(DropdownMenuSubContent, { unstyled: true, className: NOTE_SUBMENU_CLASS, collisionPadding: { top: 48, bottom: 8, left: 8, right: 8 }, children: _jsx(DropdownMenuGroup, { children: LINKED_VIEW_KINDS.map(kind => _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.panes.length >= MAX_PANE_GROUPS && (kind !== 'properties' || !propertyPanes.some(pane => pane.linkedView?.sourceGroupId === snapshot.focusedPaneId && pane.activePath === snapshot.path)), onSelect: () => {
+                                                                        openLinkedNoteView(kind);
+                                                                    }, children: [kind === 'graph' ? _jsx(Network, { "aria-hidden": "true" }) : kind === 'outline' || kind === 'properties' ? _jsx(ListTree, { "aria-hidden": "true" }) : _jsx(Link2, { "aria-hidden": "true" }), _jsx("span", { children: LINKED_VIEW_TITLES[kind] })] }, kind)) }) })] }) }), _jsx(DropdownMenuSeparator, {}), _jsxs(DropdownMenuGroup, { children: [props.nativeNoteActions != null && _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: props.nativeNoteActions.disabled || snapshot.path === null || snapshot.vault === null || props.nativeNoteActions.activePath !== snapshot.path || !sameVault(props.nativeNoteActions.vault, snapshot.vault), onSelect: () => { props.nativeNoteActions?.run('reveal'); }, children: [_jsx(ExternalLink, { "aria-hidden": "true" }), _jsx("span", { children: "Reveal in Finder" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: snapshot.path === null || props.onRevealFile === undefined, onSelect: requestReveal, children: [_jsx(FolderOpen, { "aria-hidden": "true" }), _jsx("span", { children: "Reveal Note in Navigation" })] })] }), _jsx(DropdownMenuSeparator, {}), _jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuItem, { className: `${NOTE_ACTION_CLASS} tocktutor-note-trash text-[color:color-mix(in_srgb,var(--dsw-alias-state-error-primary),var(--dsw-alias-label-primary)_20%)]!`, disabled: snapshot.path === null || props.onTrashCurrent === undefined, onSelect: () => { props.onTrashCurrent?.(); }, children: [_jsx(Trash2, { "aria-hidden": "true" }), _jsx("span", { children: "Move Note to Trash" })] }) })] })] })] })] }), noteSearchMode !== null && (_jsx(NoteFindReplaceStrip, { mode: noteSearchMode, onClose: closeNoteSearch, onQueryChange: query => {
                     pendingNoteSearchRequestRef.current = null;
                     noteSearchRequestIdRef.current += 1;
                     setNoteSearchQuery(query);
                     setNoteSearchState({ current: null, query, total: 0 });
                     setNoteSearchRequest(null);
-                }, onRequest: requestNoteSearch, onReplacementChange: setNoteSearchReplacement, query: noteSearchQuery, replacement: noteSearchReplacement, state: noteSearchState, ...(noteSearchTransition === undefined ? {} : { transitionNotice: noteSearchTransition }) })), _jsxs("div", { "aria-label": "Editor Attachment Drop Zone", "data-document-backlinks": snapshot.settings?.backlinksInDocument === true, className: "tocktutor-editor-body relative min-h-0 overflow-auto pb-[var(--tt-footer-height)] data-[document-backlinks=true]:[&>section]:min-h-0", onDrop: event => {
+                }, onRequest: requestNoteSearch, onReplacementChange: setNoteSearchReplacement, query: noteSearchQuery, replacement: noteSearchReplacement, state: noteSearchState, ...(noteSearchTransition === undefined ? {} : { transitionNotice: noteSearchTransition }) })), _jsxs("div", { "aria-label": "Editor Attachment Drop Zone", "data-document-backlinks": snapshot.settings?.backlinksInDocument === true, "data-readable-line-length": snapshot.settings?.readableLineLength !== false, className: "tocktutor-editor-body relative min-h-0 overflow-auto pb-[var(--tt-footer-height)] data-[document-backlinks=true]:[&>section]:min-h-0 data-[readable-line-length=false]:[&_.cm-content]:max-w-none! data-[readable-line-length=false]:[&_.milkdown_.ProseMirror]:max-w-none! data-[readable-line-length=false]:[&_.tocktutor-reading]:max-w-none! data-[readable-line-length=false]:[&_.tocktutor-properties-compact]:max-w-none! data-[readable-line-length=false]:[&_.tocktutor-source-title]:max-w-none!", onDrop: event => {
                     if (event.defaultPrevented || event.dataTransfer.files.length === 0)
                         return;
                     event.preventDefault();
@@ -5639,7 +6577,7 @@ export function TockTutorRouteView(props) {
                         return;
                     event.preventDefault();
                     props.onAttachFiles?.(event.clipboardData.files);
-                }, children: [snapshot.mergeRecoveryPending && props.onListMergeRecovery && _jsxs(Alert, { children: [_jsx("p", { children: "Merge Recovery Needs Attention" }), _jsx(Button, { variant: "outline", onClick: () => setMergeRecoveryOpen(true), children: "Review Merge Recovery" })] }), snapshot.message.startsWith('This pane changed in another view.') && _jsx(Alert, { role: "alert", children: snapshot.message }), snapshot.path === null ? (_jsx(Empty, { unstyled: true, className: "tocktutor-empty absolute top-[45%] left-1/2 w-full max-w-[420px] -translate-1/2 p-8 text-center", children: _jsxs(EmptyHeader, { unstyled: true, children: [_jsx("p", { className: "tocktutor-kicker mb-0.5 text-[11px] font-[650] tracking-[.08em] text-[var(--tt-muted)] uppercase", children: "Ready When You Are" }), _jsx(EmptyTitle, { unstyled: true, "aria-level": 2, className: "text-xl font-bold", role: "heading", children: "Select a Note" }), _jsx(EmptyDescription, { unstyled: true, className: "text-[var(--tt-muted)]", children: "Choose a Markdown note from the vault to read or edit its exact source." })] }) })) : props.paneOnly && snapshot.revision === null ? _jsx(Alert, { unstyled: true, children: "Loading this note\u2026" }) : snapshot.mode === 'source' ? (_jsx("div", { className: "flex h-full min-h-0 flex-col", children: _jsx(SourceEditor, { ariaLabel: sourceLabel, className: "h-full", content: snapshot.source, localEditRevision: snapshot.localEditRevision, onContentChange: props.onEdit, ...(props.onRenameTitle === undefined ? {} : { onRenameTitle: props.onRenameTitle }), ...(noteSearchMode === null ? {} : { onSearchState: onNoteSearchState }), onSelectionChange: selection => { props.onSelectionChange?.(selection.main.from, selection.main.to); }, ...(noteSearchMode === null ? {} : { searchCurrentIndex: noteSearchState.current, searchQuery: noteSearchQuery, searchRequest: activeNoteSearchRequest }), selectionRequest: snapshot.selectionRequest, ...(snapshot.embeds === undefined ? {} : { resolvedEmbeds: snapshot.embeds }), spellCheck: true, title: noteTitle(snapshot.path) }, `${snapshot.path}:${snapshot.editorReset ?? 0}`) })) : snapshot.mode === 'live-preview' && snapshot.documentKind === 'markdown' ? (_jsx(LivePreviewView, { documentKey: snapshot.path, commandRef: liveCommandRef, insertTextRef: liveInsertTextRef, ...(props.onUploadImage === undefined ? {} : { onUploadImage: props.onUploadImage }), slashLinks: props.paneController?.slashLinkContext(snapshot.focusedPaneId), onOpenInternalLink: (target, kind) => { void props.onOpenInternalLink?.(target, kind); }, localEditRevision: snapshot.localEditRevision, embeds: snapshot.embeds, declaredTypes: props.paneController?.getObsidianPropertyTypes(), onAddProperty: key => props.onSetProperty?.(key, '') ?? false, onRenameProperty: propertyActions?.rename, onRemoveProperty: propertyActions?.remove, propertyDrafts: props.paneController?.getPropertyDrafts(snapshot.focusedPaneId), suggestions: props.paneController?.getPropertySuggestions(), onChangePropertyType: propertyActions?.changeType, onEdit: props.onEdit, onEditSource: () => { props.onMode('source'); }, ...(props.onRenameTitle === undefined ? {} : { onRenameTitle: props.onRenameTitle }), ...(props.onOpenExternalUrl === undefined ? {} : { onOpenExternalUrl: props.onOpenExternalUrl }), ...(noteSearchMode === null ? {} : { onSearchState: onNoteSearchState }), onSelectionChange: selection => { props.onSelectionChange?.(selection.from, selection.to); }, ...(props.onSetProperty === undefined ? {} : { onSetProperty: props.onSetProperty }), ...(noteSearchMode === null ? {} : { searchCurrentIndex: noteSearchState.current, searchQuery: noteSearchQuery, searchRequest: activeNoteSearchRequest }), onToggleTask: props.onToggleTask, source: snapshot.source, title: noteTitle(snapshot.path) }, `${snapshot.path}:${snapshot.editorReset ?? 0}`)) : snapshot.documentKind === 'canvas' ? (_jsx(CanvasBoard, { disabled: snapshot.revision === null || props.onCanvasChange === undefined, onChange: change => { props.onCanvasChange?.(change); }, revision: snapshot.revision ?? 'unavailable', source: snapshot.source })) : snapshot.documentKind === 'base' ? (_jsx(ExecutableBaseView, { activeView: baseView, ...(baseFile === undefined ? {} : { baseFile }), files: snapshot.baseFiles ?? [], loadStatus: snapshot.baseStatus, onRetry: props.onBaseRetry, onActiveViewChange: setBaseView, ...(props.onBaseSourceChange === undefined ? {} : { onSourceChange: props.onBaseSourceChange }), ...(props.onBaseNewNote === undefined ? {} : { onNewNote: () => setBaseNoteOpen(true) }), onSearchChange: (view, search) => { setBaseSearches(current => ({ ...current, [view]: search })); }, searches: baseSearches, ...(props.onBaseCopy === undefined ? {} : { onCopy: props.onBaseCopy }), ...(props.onBaseEdit === undefined ? {} : { onEdit: props.onBaseEdit }), ...(props.onBaseExport === undefined ? {} : { onExport: props.onBaseExport }), source: snapshot.source }, `${snapshot.vault?.id}:${snapshot.vault?.generation}:${snapshot.path}`)) : snapshot.documentKind === 'markdown' ? (_jsx(RichReadingView, { declaredTypes: props.paneController?.getObsidianPropertyTypes(), embeds: snapshot.embeds, onAddProperty: key => props.onSetProperty?.(key, '') ?? false, ...(props.onOpenExternalUrl === undefined ? {} : { onOpenExternalUrl: props.onOpenExternalUrl }), ...(props.onOpenInternalLink === undefined ? {} : { onOpenInternalLink: props.onOpenInternalLink }), ...(noteSearchMode === null ? {} : { onSearchState: onNoteSearchState, searchCurrentIndex: noteSearchState.current, searchQuery: noteSearchQuery, searchRequest: activeNoteSearchRequest }), ...(props.onSetProperty === undefined ? {} : { onSetProperty: props.onSetProperty }), onToggleTask: props.onToggleTask, source: snapshot.source, title: noteTitle(snapshot.path) }, snapshot.path)) : (_jsx(Alert, { unstyled: true, children: "Reading view is unavailable." })), snapshot.path !== null && snapshot.documentKind === 'markdown' && snapshot.settings?.backlinksInDocument && (_jsxs("section", { "aria-label": "Backlinks in Document", className: "mx-auto mt-6 w-[calc(100%-48px)] max-w-[700px] border-t border-[var(--tt-border)] py-6 text-[var(--tt-text)]", children: [_jsx("h2", { className: "mb-3 text-sm font-medium", children: "Backlinks" }), _jsx(NoteBacklinks, { links: snapshot.links?.path === snapshot.path && snapshot.links?.generation === snapshot.vault?.generation ? snapshot.links : null, loading: snapshot.linksLoading === true, onRetry: props.onLoadRelationships, onSelect: props.onSelect }, `${snapshot.vault?.id}:${snapshot.vault?.generation}:${snapshot.path}`)] }))] })] }));
+                }, children: [snapshot.mergeRecoveryPending && props.onListMergeRecovery && _jsxs(Alert, { children: [_jsx("p", { children: "Merge Recovery Needs Attention" }), _jsx(Button, { variant: "outline", onClick: () => setMergeRecoveryOpen(true), children: "Review Merge Recovery" })] }), snapshot.message.startsWith('This pane changed in another view.') && _jsx(Alert, { role: "alert", children: snapshot.message }), snapshot.path === null ? (_jsxs(Empty, { unstyled: true, className: "tocktutor-empty absolute top-[45%] left-1/2 w-full max-w-[420px] -translate-1/2 p-8 text-center", children: [_jsxs(EmptyHeader, { unstyled: true, children: [_jsx("p", { className: "tocktutor-kicker mb-0.5 text-[11px] font-[650] tracking-[.08em] text-[var(--tt-muted)] uppercase", children: "Ready When You Are" }), _jsx(EmptyTitle, { unstyled: true, "aria-level": 2, className: "text-xl font-bold", role: "heading", children: "No File Is Open" }), _jsx(EmptyDescription, { unstyled: true, className: "text-[var(--tt-muted)]", children: "Open a note or create a new one to get started." })] }), _jsxs("div", { className: "mt-4 flex flex-wrap justify-center gap-2", children: [_jsx(Button, { disabled: !props.onOpenSearch, onClick: () => openSearch(), variant: "outline", children: "Open Note" }), _jsx(Button, { disabled: !props.onNewNote, onClick: props.onNewNote, variant: "outline", children: "Create Note" })] })] })) : props.paneOnly && snapshot.revision === null ? _jsx(Alert, { unstyled: true, children: "Loading this note\u2026" }) : snapshot.mode === 'source' ? (_jsx("div", { className: "flex h-full min-h-0 flex-col", children: _jsx(SourceEditor, { ariaLabel: sourceLabel, editorViewRef: sourceEditorViewRef, cursorCommandRef: sourceCursorCommandRef, captureReplacementRef: sourceReplacementRef, className: "h-full", content: snapshot.source, localEditRevision: snapshot.localEditRevision, onContentChange: props.onEdit, ...(props.onRenameTitle === undefined ? {} : { onRenameTitle: props.onRenameTitle }), ...(noteSearchMode === null ? {} : { onSearchState: onNoteSearchState }), onSelectionChange: selection => { props.onSelectionChange?.(selection.main.from, selection.main.to); }, ...(noteSearchMode === null ? {} : { searchCurrentIndex: noteSearchState.current, searchQuery: noteSearchQuery, searchRequest: activeNoteSearchRequest }), selectionRequest: snapshot.selectionRequest, ...(snapshot.embeds === undefined ? {} : { resolvedEmbeds: snapshot.embeds }), showLineNumbers: snapshot.settings?.lineNumbers === true, spellCheck: snapshot.settings?.spellCheck !== false, title: noteTitle(snapshot.path) }, `${snapshot.path}:${snapshot.editorReset ?? 0}`) })) : snapshot.mode === 'live-preview' && snapshot.documentKind === 'markdown' ? (_jsx(LivePreviewView, { documentKey: snapshot.path, commandRef: liveCommandRef, paletteActionsRef: livePaletteRef, insertTextRef: liveInsertTextRef, ...(props.onUploadImage === undefined ? {} : { onUploadImage: props.onUploadImage }), slashLinks: props.paneController?.slashLinkContext(snapshot.focusedPaneId), onOpenInternalLink: (target, kind) => { void props.onOpenInternalLink?.(target, kind); }, localEditRevision: snapshot.localEditRevision, embeds: snapshot.embeds, declaredTypes: props.paneController?.getObsidianPropertyTypes(), onAddProperty: key => props.onSetProperty?.(key, '') ?? false, onRenameProperty: propertyActions?.rename, onRemoveProperty: propertyActions?.remove, propertyDrafts: props.paneController?.getPropertyDrafts(snapshot.focusedPaneId), suggestions: props.paneController?.getPropertySuggestions(), onChangePropertyType: propertyActions?.changeType, onEdit: props.onEdit, onEditSource: () => { props.onMode('source'); }, ...(props.onRenameTitle === undefined ? {} : { onRenameTitle: props.onRenameTitle }), ...(props.onOpenExternalUrl === undefined ? {} : { onOpenExternalUrl: props.onOpenExternalUrl }), ...(noteSearchMode === null ? {} : { onSearchState: onNoteSearchState }), onSelectionChange: selection => { props.onSelectionChange?.(selection.from, selection.to); }, ...(props.onSetProperty === undefined ? {} : { onSetProperty: props.onSetProperty }), ...(noteSearchMode === null ? {} : { searchCurrentIndex: noteSearchState.current, searchQuery: noteSearchQuery, searchRequest: activeNoteSearchRequest }), onToggleTask: props.onToggleTask, source: snapshot.source, spellCheck: snapshot.settings?.spellCheck !== false, title: noteTitle(snapshot.path) }, `${snapshot.path}:${snapshot.editorReset ?? 0}`)) : snapshot.documentKind === 'canvas' ? (_jsx(CanvasBoard, { disabled: snapshot.revision === null || props.onCanvasChange === undefined, onChange: change => { props.onCanvasChange?.(change); }, revision: snapshot.revision ?? 'unavailable', source: snapshot.source })) : snapshot.documentKind === 'base' ? (_jsx(ExecutableBaseView, { activeView: baseView, ...(baseFile === undefined ? {} : { baseFile }), files: snapshot.baseFiles ?? [], loadStatus: snapshot.baseStatus, onRetry: props.onBaseRetry, onActiveViewChange: setBaseView, ...(props.onBaseSourceChange === undefined ? {} : { onSourceChange: props.onBaseSourceChange }), ...(props.onBaseNewNote === undefined ? {} : { onNewNote: () => setBaseNoteOpen(true) }), onSearchChange: (view, search) => { setBaseSearches(current => ({ ...current, [view]: search })); }, searches: baseSearches, ...(props.onBaseCopy === undefined ? {} : { onCopy: props.onBaseCopy }), ...(props.onBaseEdit === undefined ? {} : { onEdit: props.onBaseEdit }), ...(props.onBaseExport === undefined ? {} : { onExport: props.onBaseExport }), source: snapshot.source }, `${snapshot.vault?.id}:${snapshot.vault?.generation}:${snapshot.path}`)) : snapshot.documentKind === 'markdown' ? (_jsx(RichReadingView, { declaredTypes: props.paneController?.getObsidianPropertyTypes(), embeds: snapshot.embeds, onAddProperty: key => props.onSetProperty?.(key, '') ?? false, ...(props.onOpenExternalUrl === undefined ? {} : { onOpenExternalUrl: props.onOpenExternalUrl }), ...(props.onOpenInternalLink === undefined ? {} : { onOpenInternalLink: props.onOpenInternalLink }), ...(noteSearchMode === null ? {} : { onSearchState: onNoteSearchState, searchCurrentIndex: noteSearchState.current, searchQuery: noteSearchQuery, searchRequest: activeNoteSearchRequest }), ...(props.onSetProperty === undefined ? {} : { onSetProperty: props.onSetProperty }), onToggleTask: props.onToggleTask, source: snapshot.source, title: noteTitle(snapshot.path) }, snapshot.path)) : (_jsx(Alert, { unstyled: true, children: "Reading view is unavailable." })), snapshot.path !== null && snapshot.documentKind === 'markdown' && snapshot.settings?.backlinksInDocument && (_jsxs("section", { "aria-label": "Backlinks in Document", className: "mx-auto mt-6 w-[calc(100%-48px)] max-w-[700px] border-t border-[var(--tt-border)] py-6 text-[var(--tt-text)]", children: [_jsx("h2", { className: "mb-3 text-sm font-medium", children: "Backlinks" }), _jsx(NoteBacklinks, { links: snapshot.links?.path === snapshot.path && snapshot.links?.generation === snapshot.vault?.generation ? snapshot.links : null, loading: snapshot.linksLoading === true, onRetry: props.onLoadRelationships, onSelect: props.onSelect }, `${snapshot.vault?.id}:${snapshot.vault?.generation}:${snapshot.focusedPaneId}:${focusedPane?.activeTabId ?? ''}:${snapshot.path}`)] }))] })] }));
     if (props.paneOnly)
         return _jsx(TooltipProvider, { children: _jsxs("div", { className: "flex h-full min-h-0 min-w-0 flex-col", "data-pane-id": snapshot.focusedPaneId, onPointerDownCapture: () => { props.onFocusPane?.(snapshot.focusedPaneId); }, onFocusCapture: () => { props.onFocusPane?.(snapshot.focusedPaneId); }, onKeyDown: event => {
                     const primary = /Mac|iPhone|iPad/u.test(globalThis.navigator?.platform ?? '') ? event.metaKey : event.ctrlKey;
@@ -5662,13 +6600,34 @@ export function TockTutorRouteView(props) {
                     return;
                 event.preventDefault();
                 openNoteSearch(key === 'h' ? 'replace' : 'find');
-            }, className: "tocktutor-workbench tocktutor-icons h-full min-h-0 box-border bg-[var(--tt-bg)] pt-0 text-[var(--tt-text)] [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-bg:var(--dsw-alias-bg-base,#fff)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-footer-height:28px] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-selected:color-mix(in_srgb,var(--tt-accent)_14%,var(--tt-panel))] [--tt-text:var(--dsw-alias-label-primary,#27272a)] [font:14px/1.45_ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe_UI',sans-serif] [&_*]:box-border [&_*::after]:box-border [&_*::before]:box-border [&_[hidden]]:!hidden [&_button]:text-inherit [&_button]:[font:inherit] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[var(--tt-accent)] [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-offset-2 [&_input:focus-visible]:outline-[var(--tt-accent)] [&_svg]:block [&_svg]:size-4 [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-offset-2 [&_textarea:focus-visible]:outline-[var(--tt-accent)] motion-reduce:[&_*]:!scroll-auto motion-reduce:[&_*]:!delay-0 motion-reduce:[&_*]:!duration-0 motion-reduce:[&_*::after]:!delay-0 motion-reduce:[&_*::after]:!duration-0 motion-reduce:[&_*::before]:!delay-0 motion-reduce:[&_*::before]:!duration-0", "data-focus-mode": snapshot.focusMode === true, "data-phase": snapshot.phase, tabIndex: -1, children: [titlebar !== null && (props.titlebarTarget === undefined ? titlebar : createPortal(titlebar, props.titlebarTarget)), snapshot.dispatchDialog !== null && (_jsx(NativeDispatchDialog, { kind: snapshot.dispatchDialog, onCancel: () => { props.onCancelDispatch?.(); }, onSubmit: draft => { props.onSubmitDispatch?.(draft); } })), noteDialogs, visiblePalette === 'commands' && (_jsx(WorkbenchCommandPalette, { canGoBack: snapshot.canGoBack === true, canGoForward: snapshot.canGoForward === true, canReopen: (snapshot.recentlyClosed?.length ?? 0) > 0, editorEnabled: snapshot.documentKind === 'markdown' && snapshot.mode !== 'reading', onBack: props.onBack, onClose: () => { setPaletteView(null); props.onCloseCommandPalette?.(); }, onCloseAutoFocus: restorePaletteOpener, onOpenAutoFocus: rememberPaletteOpener, onEditorCommand: runEditorCommand, onForward: props.onForward, onNewNote: props.onNewNote, onReopen: props.onReopenClosedTab, onSearch: () => { openSearch(); }, onToggleFocus: props.onToggleFocusMode, onOpenView: openNavigation, canMergeRecovery: !!(props.onListMergeRecovery && props.onRecoverNoteMerge && snapshot.vault) })), visiblePalette === 'notes' && (_jsx(WorkbenchNoteSearchPalette, { onClose: navigation => { paletteNavigating.current = navigation === true; setPaletteView(null); props.onCloseCommandPalette?.(); props.onCloseSearch?.(); }, onCloseAutoFocus: restorePaletteOpener, onCommands: () => { setPaletteView('commands'); props.onOpenCommandPalette?.(); props.onCloseSearch?.(); }, onOpenAutoFocus: rememberPaletteOpener, ...(props.onHideSearchPreview === undefined ? {} : { onHidePreview: props.onHideSearchPreview }), onLoadMoreSearch: props.onLoadMoreSearch, onQuickAnswer: props.onQuickAnswer, onCancelQuickAnswer: props.onCancelQuickAnswer, onRetryQuickAnswer: props.onRetryQuickAnswer, onRunSearch: props.onRunSearch, onSearchActiveMove: props.onSearchActiveMove, onSearchActiveSet: props.onSearchActiveSet, onSearchChange: props.onSearchChange, onSearchMode: props.onSearchMode, onSearchFilters: props.onSearchFilters, onSelect: props.onSelect, onSelectSearchMatch: props.onSelectSearchMatch, snapshot: snapshot })), _jsxs("div", { className: "tocktutor-grid relative grid h-full min-h-0 grid-cols-[var(--tockteam-primary-sidebar-width,280px)_minmax(0,1fr)_auto_auto] transition-[grid-template-columns] duration-300 ease-out [&>.tocktutor-right-panel]:pb-[var(--tt-footer-height)]", style: {
+            }, className: "tocktutor-workbench tocktutor-icons h-full min-h-0 box-border bg-[var(--tt-bg)] pt-0 text-[var(--tt-text)] [--tt-accent:var(--dsw-alias-brand-primary,#533afd)] [--tt-bg:var(--dsw-alias-bg-base,#fff)] [--tt-border:var(--dsw-alias-border-l1,var(--dsw-alias-border-subtle,#e1e3e7))] [--tt-footer-height:28px] [--tt-muted:var(--dsw-alias-label-secondary,#71717a)] [--tt-panel:var(--dsw-alias-bg-layer-1,#fff)] [--tt-selected:color-mix(in_srgb,var(--tt-accent)_14%,var(--tt-panel))] [--tt-text:var(--dsw-alias-label-primary,#27272a)] [font:14px/1.45_ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe_UI',sans-serif] [&_*]:box-border [&_*::after]:box-border [&_*::before]:box-border [&_[hidden]]:!hidden [&_button]:text-inherit [&_button]:[font:inherit] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[var(--tt-accent)] [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-offset-2 [&_input:focus-visible]:outline-[var(--tt-accent)] [&_svg]:block [&_svg]:size-4 [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-offset-2 [&_textarea:focus-visible]:outline-[var(--tt-accent)] motion-reduce:[&_*]:!scroll-auto motion-reduce:[&_*]:!delay-0 motion-reduce:[&_*]:!duration-0 motion-reduce:[&_*::after]:!delay-0 motion-reduce:[&_*::after]:!duration-0 motion-reduce:[&_*::before]:!delay-0 motion-reduce:[&_*::before]:!duration-0", "data-focus-mode": snapshot.focusMode === true, "data-phase": snapshot.phase, tabIndex: -1, children: [titlebar !== null && (props.titlebarTarget === undefined ? titlebar : createPortal(titlebar, props.titlebarTarget)), snapshot.dispatchDialog !== null && (_jsx(NativeDispatchDialog, { kind: snapshot.dispatchDialog, onCancel: () => { props.onCancelDispatch?.(); }, onSubmit: draft => { props.onSubmitDispatch?.(draft); } })), props.active !== false && attachmentPreviewFromFiles && _jsx(AttachmentPreviewDialog, { path: snapshot.attachmentPreviewPath ?? snapshot.attachmentPreview?.path ?? null, status: snapshot.attachmentPreviewStatus ?? (snapshot.attachmentPreview ? 'ready' : 'idle'), error: snapshot.attachmentPreviewError ?? null, preview: snapshot.attachmentPreview ?? null, onClose: () => {
+                        if (props.onCloseAttachmentPreview)
+                            props.onCloseAttachmentPreview();
+                        else
+                            props.paneController?.closeAttachmentPreview();
+                    }, returnFocusRef: attachmentPreviewOpener }), noteDialogs, snapshot.recoveryOpen === true && props.active !== false && (_jsx(FileRecoveryDialog, { ...props, snapshot: props.paneController?.getRecoverySnapshot() ?? snapshot, onClose: () => { if (props.onCloseRecovery)
+                        props.onCloseRecovery();
+                    else
+                        void props.paneController?.setRecoveryOpen(false); }, onRefresh: () => { if (props.onRefreshRecovery)
+                        props.onRefreshRecovery();
+                    else
+                        void props.paneController?.setRecoveryOpen(true); }, onCloseAutoFocus: event => {
+                        event.preventDefault();
+                        const opener = recoveryOpener.current;
+                        recoveryOpener.current = null;
+                        if (!recoveryActive.current || !ownsPaletteContext())
+                            return;
+                        if (opener?.isConnected === true && opener.closest('[aria-hidden="true"], [inert]') === null)
+                            opener.focus();
+                        else
+                            props.onFocusEditor?.();
+                    } })), visiblePalette === 'commands' && (_jsx(WorkbenchCommandPalette, { commands: paletteCommands.map(command => ({ ...command, run: command.run === undefined ? undefined : () => { if (ownsPaletteContext())
+                            command.run(); } })), canGoBack: snapshot.canGoBack === true, canGoForward: snapshot.canGoForward === true, canReopen: (snapshot.recentlyClosed?.length ?? 0) > 0, editorEnabled: snapshot.documentKind === 'markdown' && snapshot.mode !== 'reading', onBack: props.onBack, onClose: handoff => { paletteHandingOff.current = handoff === true; setPaletteView(null); props.onCloseCommandPalette?.(); }, onCloseAutoFocus: restorePaletteOpener, onOpenAutoFocus: rememberPaletteOpener, onEditorCommand: runEditorCommand, onForward: props.onForward, onNewNote: props.onNewNote, onReopen: props.onReopenClosedTab, onSearch: () => { openSearch(); }, onToggleFocus: props.onToggleFocusMode, onOpenView: openNavigation, canMergeRecovery: !!(props.onListMergeRecovery && props.onRecoverNoteMerge && snapshot.vault) })), visiblePalette === 'notes' && (_jsx(WorkbenchNoteSearchPalette, { onClose: navigation => { paletteNavigating.current = navigation === true; setPaletteView(null); props.onCloseCommandPalette?.(); props.onCloseSearch?.(); }, onCloseAutoFocus: restorePaletteOpener, onCommands: () => { setPaletteView('commands'); props.onOpenCommandPalette?.(); props.onCloseSearch?.(); }, onOpenAutoFocus: rememberPaletteOpener, onLoadMoreSearch: props.onLoadMoreSearch, onQuickAnswer: props.onQuickAnswer, onCancelQuickAnswer: props.onCancelQuickAnswer, onRetryQuickAnswer: props.onRetryQuickAnswer, onRunSearch: props.onRunSearch, onSearchActiveMove: props.onSearchActiveMove, onSearchActiveSet: props.onSearchActiveSet, onSearchChange: props.onSearchChange, onSearchMode: props.onSearchMode, onSearchFilters: props.onSearchFilters, onSelect: props.onSelect, onSelectSearchMatch: props.onSelectSearchMatch, snapshot: snapshot })), _jsxs("div", { className: "tocktutor-grid relative grid h-full min-h-0 grid-cols-[var(--tockteam-primary-sidebar-width,280px)_minmax(0,1fr)_auto_auto] transition-[grid-template-columns] duration-300 ease-out [&>.tocktutor-right-panel]:pb-[var(--tt-footer-height)]", style: {
                         gridTemplateColumns: contentColumns,
                         transitionDuration: shouldAnimateSidebarColumns ? undefined : '0ms',
                         '--tocktutor-sidebar-width': `${String(sidebarWidth)}px`,
-                    }, children: [_jsxs("aside", { "aria-hidden": !effectiveSidebarOpen, "aria-label": showSidebarBookmarks ? 'Bookmarks Sidebar' : showSidebarSearch ? 'Vault Search' : 'Files', className: "tocktutor-sidebar grid min-h-0 grid-rows-[40px_minmax(0,1fr)_var(--tt-footer-height)] overflow-hidden border-r border-[var(--tt-border)] bg-[var(--tockteam-shell-chrome,var(--tt-panel))] data-[open=false]:invisible data-[open=false]:[transition:visibility_0s_linear_300ms]", "data-open": effectiveSidebarOpen, ...(effectiveSidebarOpen ? {} : { inert: '' }), children: [_jsxs("header", { className: "tocktutor-sidebar-header flex items-center border-b border-[var(--tt-border)] px-2.5", children: [_jsx("h1", { className: "m-0 text-sm font-semibold", children: showSidebarBookmarks ? 'Bookmarks' : showSidebarSearch ? 'Search' : 'Files' }), !showSidebarSearch && !showSidebarBookmarks && _jsxs(DropdownMenu, { modal: false, children: [_jsx(DropdownMenuTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": "Add to Files", className: "ml-auto flex size-7 items-center justify-center rounded border-0 bg-transparent p-0 hover:bg-[var(--tt-selected)] [-webkit-app-region:no-drag]", disabled: !snapshot.vault, type: "button", children: _jsx(Plus, { "aria-hidden": "true" }) }) }), _jsxs(DropdownMenuContent, { align: "end", unstyled: true, portalled: false, className: "min-w-40 rounded-lg border border-border bg-[var(--tockteam-shell-chrome,var(--dsw-alias-bg-layer-1))] p-1.5 text-foreground shadow-xl", children: [_jsxs(DropdownMenuItem, { disabled: !props.onNewNote, onSelect: () => props.onNewNote?.(), children: [_jsx(FileText, { "aria-hidden": "true" }), _jsx("span", { children: "New Note" })] }), _jsxs(DropdownMenuItem, { disabled: !props.onNewBase, onSelect: () => props.onNewBase?.(''), children: [_jsx(Plus, { "aria-hidden": "true" }), _jsx("span", { children: "New Base" })] })] })] })] }), _jsx("div", { className: "tocktutor-sidebar-content min-h-0 overflow-auto px-[5px] py-[3px]", children: showSidebarBookmarks ? _jsx(WorkbenchBookmarks, { snapshot: snapshot, onOpenBookmark: openBookmark, onOpenExternalUrl: props.onOpenExternalUrl, onRemoveBookmark: props.onRemoveBookmark }) : showSidebarSearch ? _jsx(SidebarSearch, { snapshot: snapshot, onChange: props.onSearchChange, onRun: props.onRunSearch, onLoadMore: props.onLoadMoreSearch, onSelect: props.onSelectSearchMatch }) : _jsxs("nav", { "aria-label": "Vault Notes", ref: treeRef, children: [snapshot.phase === 'loading' && _jsx("p", { className: "mx-1 my-[7px] text-xs text-[var(--tt-muted)]", children: "Loading notes\u2026" }), snapshot.phase === 'inactive' && _jsx(Alert, { unstyled: true, className: "mx-1 my-[7px] text-xs text-[color-mix(in_srgb,var(--tt-muted)_90%,var(--tt-text))]", children: "No Active Vault" }), snapshot.phase === 'error' && _jsx(Alert, { unstyled: true, className: "mx-1 my-[7px] text-xs text-[color-mix(in_srgb,var(--tt-muted)_90%,var(--tt-text))]", children: snapshot.message }), snapshot.phase === 'ready' && documents.length === 0 && _jsx("p", { className: "mx-1 my-[7px] text-xs text-[var(--tt-muted)]", children: "No supported notes found." }), _jsx("ul", { className: "tocktutor-tree m-0 list-none p-0", children: _jsx(TreeEntries, { menuPath: sidebarMenu?.target.path, onContextMenu: props.paneController ? (path, anchor) => { if (snapshot.vault)
-                                                        setSidebarMenu({ target: { path, vault: snapshot.vault }, anchor }); } : undefined, onFolderContextMenu: props.onNewBase ? (folder, anchor) => setFolderMenu({ folder, anchor }) : undefined, entries: visibleTreeEntries, onSelect: props.onSelect, path: snapshot.path, revealPath: revealPath }) })] }) }), _jsxs("div", { className: "flex min-w-0 items-center", children: [_jsx("div", { className: "min-w-0 flex-1", children: _jsx(WorkbenchVaultDialog, { onCreateManagedVault: props.onCreateManagedVault, renderVaultActions: props.renderVaultActions, vault: snapshot.vault, vaultDisplayPath: snapshot.vaultDisplayPath ?? null, vaultName: snapshot.vaultName ?? null }) }), _jsxs(DropdownMenu, { modal: false, children: [_jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(DropdownMenuTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": "Workspace", className: "flex size-7 shrink-0 items-center justify-center rounded border-0 bg-transparent p-0 text-muted-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-[18px]", type: "button", children: _jsx(PanelsTopLeft, { "aria-hidden": "true" }) }) }) }), _jsx(TooltipContent, { children: "Workspace" })] }), _jsxs(DropdownMenuContent, { unstyled: true, "aria-label": "Workspace", side: "top", align: "end", className: NOTE_SUBMENU_CLASS, collisionPadding: { top: 48, bottom: 8, left: 8, right: 8 }, children: [_jsx(DropdownMenuGroup, { children: WORKSPACE_VIEWS.map(([view, label, Icon]) => _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, onSelect: () => openNavigation(view), children: [_jsx(Icon, { "aria-hidden": "true" }), _jsx("span", { children: label })] }, view)) }), _jsx(DropdownMenuSeparator, {}), _jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuSub, { children: [_jsxs(DropdownMenuSubTrigger, { className: NOTE_ACTION_CLASS, children: [_jsx(FileClock, { "aria-hidden": "true" }), _jsx("span", { children: "Recovery" })] }), _jsx(DropdownMenuSubContent, { unstyled: true, className: NOTE_SUBMENU_CLASS, collisionPadding: { top: 48, bottom: 8, left: 8, right: 8 }, children: _jsxs(DropdownMenuGroup, { children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, onSelect: () => openNavigation('recovery'), children: [_jsx(FileClock, { "aria-hidden": "true" }), _jsx("span", { children: "File Recovery" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: !props.onListMergeRecovery || !props.onRecoverNoteMerge || !snapshot.vault, onSelect: () => openNavigation('merge-recovery'), children: [_jsx(FileClock, { "aria-hidden": "true" }), _jsx("span", { children: "Merge Recovery" })] })] }) })] }) })] })] })] })] }), _jsx(Button, { unstyled: true, "aria-label": `Resize Files Sidebar, ${String(sidebarWidth)} Pixels`, className: "tocktutor-sidebar-resize absolute top-0 bottom-0 z-5 m-0 w-2 touch-none cursor-ew-resize border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [-webkit-app-region:no-drag]", hidden: !effectiveSidebarOpen, onKeyDown: resizeSidebarWithKeyboard, onPointerDown: beginSidebarResize, style: { left: sidebarWidth - 4 }, title: "Drag or Use Left and Right Arrow Keys", type: "button" }), props.paneController && snapshot.layout ? _jsx(PaneLayoutView, { layout: snapshot.layout, onResize: (path, ratio) => { props.paneController.resizeSplit(path, ratio); }, renderPane: (id, topRow) => (snapshot.panes.find(pane => pane.id === id)?.linkedView?.kind === 'properties' ? _jsx(Empty, { children: _jsx(EmptyHeader, { children: _jsx(EmptyTitle, { children: "No Note Selected" }) }) }) : snapshot.panes.find(pane => pane.id === id)?.linkedView ? _jsx(LinkedNotePane, { controller: props.paneController, id: id }) : _jsx(TockTutorRouteView, { ...boundPaneProps(props, id), paneOnly: true, paneTabs: !topRow, panePanel: panel, onPanePanel: setPanel, onPaneReveal: path => { setSidebarOpen(true); setLeftSidebarView('files'); setRevealPath(path); } })) }) : editor, _jsxs("aside", { "aria-hidden": !rightSidebarOpen, "aria-label": "Right Sidebar", className: "tocktutor-right-panel tocktutor-right-panel-assistant relative invisible grid min-h-0 min-w-0 w-0 max-w-[calc(100vw-var(--tockteam-rail-width,40px))] translate-x-6 grid-rows-[minmax(0,1fr)] overflow-hidden border-l-0 bg-[var(--tt-panel)] opacity-0 shadow-none transition-[width,opacity,transform,visibility] [transition-duration:420ms,300ms,460ms,0s] [transition-timing-function:cubic-bezier(.16,1,.3,1),cubic-bezier(.16,1,.3,1),linear] [transition-delay:0s,0s,0s,420ms] pointer-events-none data-[open=true]:visible data-[open=true]:translate-x-0 data-[open=true]:overflow-visible data-[open=true]:opacity-100 data-[open=true]:[transition-delay:0s] data-[open=true]:pointer-events-auto", "data-open": rightSidebarOpen, "data-view": panel ?? undefined, style: { width: rightSidebarOpen ? `${String(assistantPanelWidth)}px` : '0px' }, ...(rightSidebarOpen ? {} : { inert: '' }), children: [rightSidebarOpen && (_jsx(Button, { unstyled: true, "aria-label": "Resize Right Sidebar", "aria-orientation": "vertical", "aria-valuemax": MAX_ASSISTANT_PANEL_WIDTH, "aria-valuemin": MIN_ASSISTANT_PANEL_WIDTH, "aria-valuenow": assistantPanelWidth, className: "tocktutor-assistant-resize absolute top-0 bottom-0 left-0 z-3 m-0 w-4 -translate-x-1/2 touch-none cursor-col-resize border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [-webkit-app-region:no-drag]", onKeyDown: resizeAssistantPanelWithKeyboard, onPointerDown: beginAssistantPanelResize, role: "separator", title: "Drag or Use Left and Right Arrow Keys", type: "button" })), _jsxs("div", { className: "min-h-0 min-w-0 overflow-hidden", children: [_jsx("div", { "aria-label": "Assistant Panel", className: "tocktutor-assistant-content h-full min-h-0 min-w-0 overflow-hidden [&[hidden]]:hidden", hidden: panel !== 'assistant', ...(panel === 'assistant' ? {} : { inert: '' }), children: props.assistantPanel }), _jsxs("div", { className: "flex h-full min-h-0 min-w-0 flex-col overflow-hidden [&[hidden]]:hidden", hidden: panel !== 'file-properties', ...(panel === 'file-properties' ? {} : { inert: '' }), children: [propertyPanes.length > 1 && _jsx(NativeSelect, { "aria-label": "Properties Note", onChange: event => { props.paneController?.selectPropertiesPane(event.currentTarget.value); }, value: propertyPaneId, children: propertyPanes.map(pane => _jsxs(NativeSelectOption, { value: pane.id, children: [pane.activePath ?? 'No Active Note', " \u00B7 ", pane.id] }, pane.id)) }), props.paneController && propertyPaneId ? _jsx(LinkedNotePane, { controller: props.paneController, id: propertyPaneId }, propertyPaneId) : _jsxs(Empty, { children: [_jsxs(EmptyHeader, { children: [_jsx(EmptyTitle, { children: "No Properties Open" }), _jsx(EmptyDescription, { children: "Open a Markdown note to inspect its properties." })] }), snapshot.documentKind === 'markdown' && props.paneController && _jsx(Button, { variant: "outline", onClick: openProperties, children: "Open Properties" })] })] }), _jsx(WorkbenchSidebarViews, { ...props, view: panel === 'assistant' || panel === 'file-properties' ? null : panel ?? null })] })] }), _jsx(WorkbenchUtilities, { ...props, onOpenBookmark: openBookmark, snapshot: panel === 'recovery' ? props.paneController?.getRecoverySnapshot() ?? snapshot : snapshot, onInsertCurrentDateTime: kind => { props.onInsertCurrentDateTime?.(kind, snapshot.mode === 'live-preview' ? liveInsertTextRef.current ?? undefined : undefined); }, onClose: () => { if (panel === 'recovery')
-                                void props.paneController?.setRecoveryOpen(false); setPanel(null); }, onOpenGraphNode: (path, mode) => {
+                    }, children: [_jsxs("aside", { "aria-hidden": !effectiveSidebarOpen, "aria-label": showSidebarBookmarks ? 'Bookmarks Sidebar' : showSidebarSearch ? 'Vault Search' : 'Files', className: "tocktutor-sidebar grid min-h-0 grid-rows-[40px_minmax(0,1fr)_var(--tt-footer-height)] overflow-hidden border-r border-[var(--tt-border)] bg-[var(--tockteam-shell-chrome,var(--tt-panel))] data-[open=false]:invisible data-[open=false]:[transition:visibility_0s_linear_300ms]", "data-open": effectiveSidebarOpen, ...(effectiveSidebarOpen ? {} : { inert: '' }), children: [_jsxs("header", { className: "tocktutor-sidebar-header flex items-center border-b border-[var(--tt-border)] px-2.5", children: [_jsx("h1", { className: "m-0 text-sm font-semibold", children: showSidebarBookmarks ? 'Bookmarks' : showSidebarSearch ? 'Search' : 'Files' }), !showSidebarSearch && !showSidebarBookmarks && _jsxs(DropdownMenu, { modal: false, children: [_jsx(DropdownMenuTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": "Add to Files", className: "ml-auto flex size-7 items-center justify-center rounded border-0 bg-transparent p-0 hover:bg-[var(--tt-selected)] [-webkit-app-region:no-drag]", disabled: !snapshot.vault, type: "button", children: _jsx(Plus, { "aria-hidden": "true" }) }) }), _jsxs(DropdownMenuContent, { align: "end", unstyled: true, portalled: false, className: "min-w-40 rounded-lg border border-border bg-[var(--tockteam-shell-chrome,var(--dsw-alias-bg-layer-1))] p-1.5 text-foreground shadow-xl", children: [_jsxs(DropdownMenuItem, { disabled: !props.onNewNote, onSelect: () => props.onNewNote?.(), children: [_jsx(FileText, { "aria-hidden": "true" }), _jsx("span", { children: "New Note" })] }), _jsxs(DropdownMenuItem, { disabled: !props.onNewBase, onSelect: () => props.onNewBase?.(''), children: [_jsx(Plus, { "aria-hidden": "true" }), _jsx("span", { children: "New Base" })] })] })] })] }), _jsx("div", { className: "tocktutor-sidebar-content min-h-0 overflow-auto px-[5px] py-[3px]", children: showSidebarBookmarks ? _jsx(WorkbenchBookmarks, { snapshot: snapshot, onOpenBookmark: openBookmark, onOpenExternalUrl: props.onOpenExternalUrl, onRemoveBookmark: props.onRemoveBookmark }) : showSidebarSearch ? _jsx(SidebarSearch, { snapshot: snapshot, onChange: props.onSearchChange, onRun: props.onRunSearch, onLoadMore: props.onLoadMoreSearch, onSelect: props.onSelectSearchMatch }) : _jsxs("nav", { "aria-label": "Vault Notes", ref: treeRef, children: [snapshot.phase === 'loading' && _jsx("p", { className: "mx-1 my-[7px] text-xs text-[var(--tt-muted)]", children: "Loading notes\u2026" }), snapshot.phase === 'inactive' && _jsx(Alert, { unstyled: true, className: "mx-1 my-[7px] text-xs text-[color-mix(in_srgb,var(--tt-muted)_90%,var(--tt-text))]", children: "No Active Vault" }), snapshot.phase === 'error' && _jsx(Alert, { unstyled: true, className: "mx-1 my-[7px] text-xs text-[color-mix(in_srgb,var(--tt-muted)_90%,var(--tt-text))]", children: snapshot.message }), snapshot.phase === 'ready' && snapshot.treeComplete === false && _jsx("p", { className: "mx-1 my-[7px] text-xs text-muted-foreground", role: "status", children: "This file list is incomplete. Some files may be missing." }), snapshot.phase === 'ready' && snapshot.treeComplete !== false && !visibleTreeEntries.some(entry => entry.kind !== 'directory') && _jsx("p", { className: "mx-1 my-[7px] text-xs text-[var(--tt-muted)]", children: "No supported files found." }), _jsx("ul", { className: "tocktutor-tree m-0 list-none p-0", children: _jsx(TreeEntries, { menuPath: sidebarMenu?.target.path, onContextMenu: props.paneController ? (path, anchor) => { if (snapshot.vault)
+                                                        setSidebarMenu({ target: { path, vault: snapshot.vault }, anchor }); } : undefined, onFolderContextMenu: props.onNewBase ? (folder, anchor) => setFolderMenu({ folder, anchor }) : undefined, entries: visibleTreeEntries, onPreviewAttachment: props.onPreviewAttachment || props.paneController ? previewFromFiles : undefined, onSelect: props.onSelect, path: snapshot.path, revealPath: revealPath }) })] }) }), _jsxs("div", { className: "flex min-w-0 items-center", children: [_jsx("div", { className: "min-w-0 flex-1", children: _jsx(WorkbenchVaultDialog, { openRequest: vaultDialogRequest, onCreateManagedVault: props.onCreateManagedVault, renderVaultActions: props.renderVaultActions, vault: snapshot.vault, vaultDisplayPath: snapshot.vaultDisplayPath ?? null, vaultName: snapshot.vaultName ?? null }) }), _jsxs(DropdownMenu, { modal: false, children: [_jsxs(Tooltip, { children: [_jsx(TooltipTrigger, { asChild: true, children: _jsx(DropdownMenuTrigger, { asChild: true, children: _jsx(Button, { unstyled: true, "aria-label": "Workspace", ref: workspaceTriggerRef, className: "flex size-7 shrink-0 items-center justify-center rounded border-0 bg-transparent p-0 text-muted-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-[18px]", type: "button", children: _jsx(PanelsTopLeft, { "aria-hidden": "true" }) }) }) }), _jsx(TooltipContent, { children: "Workspace" })] }), _jsxs(DropdownMenuContent, { unstyled: true, "aria-label": "Workspace", side: "top", align: "end", className: NOTE_SUBMENU_CLASS, collisionPadding: { top: 48, bottom: 8, left: 8, right: 8 }, children: [_jsx(DropdownMenuGroup, { children: WORKSPACE_VIEWS.map(([view, label, Icon]) => _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, onSelect: () => openNavigation(view), children: [_jsx(Icon, { "aria-hidden": "true" }), _jsx("span", { children: label })] }, view)) }), _jsx(DropdownMenuSeparator, {}), _jsx(DropdownMenuGroup, { children: _jsxs(DropdownMenuSub, { children: [_jsxs(DropdownMenuSubTrigger, { className: NOTE_ACTION_CLASS, children: [_jsx(FileClock, { "aria-hidden": "true" }), _jsx("span", { children: "Recovery" })] }), _jsx(DropdownMenuSubContent, { unstyled: true, className: NOTE_SUBMENU_CLASS, collisionPadding: { top: 48, bottom: 8, left: 8, right: 8 }, children: _jsxs(DropdownMenuGroup, { children: [_jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, onSelect: () => openNavigation('recovery'), children: [_jsx(FileClock, { "aria-hidden": "true" }), _jsx("span", { children: "File Recovery" })] }), _jsxs(DropdownMenuItem, { className: NOTE_ACTION_CLASS, disabled: !props.onListMergeRecovery || !props.onRecoverNoteMerge || !snapshot.vault, onSelect: () => openNavigation('merge-recovery'), children: [_jsx(FileClock, { "aria-hidden": "true" }), _jsx("span", { children: "Merge Recovery" })] })] }) })] }) })] })] })] })] }), _jsx(Button, { unstyled: true, "aria-label": `Resize Files Sidebar, ${String(sidebarWidth)} Pixels`, className: "tocktutor-sidebar-resize absolute top-0 bottom-0 z-5 m-0 w-2 touch-none cursor-ew-resize border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [-webkit-app-region:no-drag]", hidden: !effectiveSidebarOpen, onKeyDown: resizeSidebarWithKeyboard, onPointerDown: beginSidebarResize, style: { left: sidebarWidth - 4 }, title: "Drag or Use Left and Right Arrow Keys", type: "button" }), props.paneController && snapshot.layout ? _jsx(PaneLayoutView, { layout: snapshot.layout, onResize: (path, ratio) => { props.paneController.resizeSplit(path, ratio); }, renderPane: (id, topRow) => (snapshot.panes.find(pane => pane.id === id)?.linkedView?.kind === 'properties' ? _jsx(Empty, { children: _jsx(EmptyHeader, { children: _jsx(EmptyTitle, { children: "No Note Selected" }) }) }) : snapshot.panes.find(pane => pane.id === id)?.linkedView ? _jsx(LinkedNotePane, { controller: props.paneController, id: id }) : _jsx(TockTutorRouteView, { ...boundPaneProps(props, id), ...(id === snapshot.focusedPaneId ? { editorActionsRef: focusedEditorActions } : {}), paneOnly: true, paneTabs: !topRow, panePanel: panel, onPanePanel: setPanel, onPaneReveal: path => { setSidebarOpen(true); setLeftSidebarView('files'); setRevealPath(path); } })) }) : editor, _jsxs("aside", { "aria-hidden": !rightSidebarOpen, "aria-label": "Right Sidebar", className: "tocktutor-right-panel tocktutor-right-panel-assistant relative invisible grid min-h-0 min-w-0 w-0 max-w-[calc(100vw-var(--tockteam-rail-width,40px))] translate-x-6 grid-rows-[minmax(0,1fr)] overflow-hidden border-l-0 bg-[var(--tt-panel)] opacity-0 shadow-none transition-[width,opacity,transform,visibility] [transition-duration:420ms,300ms,460ms,0s] [transition-timing-function:cubic-bezier(.16,1,.3,1),cubic-bezier(.16,1,.3,1),linear] [transition-delay:0s,0s,0s,420ms] pointer-events-none data-[open=true]:visible data-[open=true]:translate-x-0 data-[open=true]:overflow-visible data-[open=true]:opacity-100 data-[open=true]:[transition-delay:0s] data-[open=true]:pointer-events-auto", "data-open": rightSidebarOpen, "data-view": panel ?? undefined, style: { width: rightSidebarOpen ? `${String(assistantPanelWidth)}px` : '0px' }, ...(rightSidebarOpen ? {} : { inert: '' }), children: [rightSidebarOpen && (_jsx(Button, { unstyled: true, "aria-label": "Resize Right Sidebar", "aria-orientation": "vertical", "aria-valuemax": MAX_ASSISTANT_PANEL_WIDTH, "aria-valuemin": MIN_ASSISTANT_PANEL_WIDTH, "aria-valuenow": assistantPanelWidth, className: "tocktutor-assistant-resize absolute top-0 bottom-0 left-0 z-3 m-0 w-4 -translate-x-1/2 touch-none cursor-col-resize border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring [-webkit-app-region:no-drag]", onKeyDown: resizeAssistantPanelWithKeyboard, onPointerDown: beginAssistantPanelResize, role: "separator", title: "Drag or Use Left and Right Arrow Keys", type: "button" })), _jsxs("div", { className: "min-h-0 min-w-0 overflow-hidden", children: [_jsx("div", { "aria-label": "Assistant Panel", className: "tocktutor-assistant-content h-full min-h-0 min-w-0 overflow-hidden [&[hidden]]:hidden", hidden: panel !== 'assistant', ...(panel === 'assistant' ? {} : { inert: '' }), children: props.assistantPanel }), _jsxs("div", { className: "flex h-full min-h-0 min-w-0 flex-col overflow-hidden [&[hidden]]:hidden", hidden: panel !== 'file-properties', ...(panel === 'file-properties' ? {} : { inert: '' }), children: [propertyPanes.length > 1 && _jsx(NativeSelect, { "aria-label": "Properties Note", onChange: event => { props.paneController?.selectPropertiesPane(event.currentTarget.value); }, value: propertyPaneId, children: propertyPanes.map(pane => _jsxs(NativeSelectOption, { value: pane.id, children: [pane.activePath ?? 'No Active Note', " \u00B7 ", pane.id] }, pane.id)) }), props.paneController && propertyPaneId ? _jsx(LinkedNotePane, { controller: props.paneController, id: propertyPaneId }, propertyPaneId) : _jsxs(Empty, { children: [_jsxs(EmptyHeader, { children: [_jsx(EmptyTitle, { children: "No Properties Open" }), _jsx(EmptyDescription, { children: "Open a Markdown note to inspect its properties." })] }), snapshot.documentKind === 'markdown' && props.paneController && _jsx(Button, { variant: "outline", onClick: openProperties, children: "Open Properties" })] })] }), _jsx(WorkbenchSidebarViews, { ...props, view: panel === 'assistant' || panel === 'file-properties' ? null : panel ?? null })] })] }), _jsx(WorkbenchUtilities, { ...props, onOpenBookmark: openBookmark, onInsertCurrentDateTime: kind => { props.onInsertCurrentDateTime?.(kind, snapshot.mode === 'live-preview' ? liveInsertTextRef.current ?? undefined : undefined); }, onClose: () => { setPanel(null); }, onOpenGraphNode: (path, mode) => {
                                 const result = props.onOpenGraphNode?.(path, mode);
                                 if (mode !== 'note' || result === undefined)
                                     return;
@@ -5739,6 +6698,21 @@ export function TockTutorRoute(props) {
     const root = useRef(null);
     const [externalRequest, setExternalRequest] = useState(null);
     const [nativeNoteActions, publishNoteActions] = useState(null);
+    const [sharedContributions, setSharedContributions] = useState(new Map());
+    const publishCommands = useCallback((provider, commands) => {
+        const contribution = [...commands];
+        setSharedContributions(previous => new Map(previous).set(provider, contribution));
+        return () => {
+            setSharedContributions(previous => {
+                if (previous.get(provider) !== contribution)
+                    return previous;
+                const next = new Map(previous);
+                next.delete(provider);
+                return next;
+            });
+        };
+    }, []);
+    const sharedCommands = useMemo(() => [...sharedContributions.values()].flat(), [sharedContributions]);
     useEffect(() => {
         if (!active)
             return;
@@ -5794,7 +6768,7 @@ export function TockTutorRoute(props) {
         if (node === null)
             return;
         const onKeyDown = (event) => {
-            if (event.defaultPrevented)
+            if (!active || event.defaultPrevented)
                 return;
             // This native listener runs before the linked leaf's delegated React handler.
             const linkedOrigin = event.target instanceof Element && event.target.closest('[data-linked-kind]') !== null;
@@ -5804,6 +6778,12 @@ export function TockTutorRoute(props) {
                 event.preventDefault();
                 if (!linkedOrigin)
                     controller.setCommandPaletteOpen(true);
+                return;
+            }
+            if (primary && !event.shiftKey && !event.altKey && event.key.toLocaleLowerCase() === 't') {
+                event.preventDefault();
+                if (!linkedOrigin)
+                    controller.newTab();
                 return;
             }
             if (primary && event.shiftKey && !event.altKey && event.key.toLocaleLowerCase() === 't') {
@@ -5828,19 +6808,19 @@ export function TockTutorRoute(props) {
         };
         node.addEventListener('keydown', onKeyDown);
         return () => { node.removeEventListener('keydown', onKeyDown); };
-    }, [controller]);
-    return (_jsx("div", { className: "tocktutor-root h-full min-h-0", ref: root, children: _jsx(TockTutorRouteView, { paneController: controller, onSplitPane: (id, axis) => { void controller.splitPane(id, axis); }, assistantPanel: (_jsx(TockTutorAssistantPanelOutlet, { activePath: snapshot.path, renderSlot: props.renderSlot, ...((snapshot.selectionEnd ?? 0) > (snapshot.selectionStart ?? 0)
-                    ? { selectedText: snapshot.source.slice(snapshot.selectionStart, Math.min(snapshot.selectionEnd ?? 0, (snapshot.selectionStart ?? 0) + 10_000)) }
-                    : {}), vault: snapshot.vault })), nativeNoteActions: nativeNoteActions, nativeActions: (_jsx(TockTutorNativeActionsOutlet, { noteOwnerKey: controller.nativeNoteOwnerKey(), activePath: snapshot.path, noteSource: snapshot.source, saveNote: () => controller.save(), withNoteTarget: (target, save, run) => controller.withNoteTarget(target, save, run), handleDispatch: event => controller.handleDispatch(event), publishNoteActions: publishNoteActions, renderSlot: props.renderSlot, saveCurrent: () => controller.saveAll(), storeAudio: (fileName, dataBase64) => controller.storeActiveAttachment(fileName, dataBase64), vault: snapshot.vault })), onActivateTab: (paneId, path) => { void controller.activateTab(paneId, path); }, onAddBookmark: (title, group) => controller.addActiveBookmark(title, group ?? null), onEditBookmark: (id, title, group) => controller.editActiveBookmark(id, title, group), onAttachFiles: files => { void controller.attachFiles(Array.from(files).slice(0, 16)); }, onUploadImage: file => controller.uploadImage(file), onApplyOrganization: () => { void controller.applyOrganization(); }, onAddPane: () => { void controller.addPane(); }, onBack: () => { void controller.goBack(); }, onBaseCopy: request => { void globalThis.navigator?.clipboard?.writeText(request.text); }, onBaseEdit: (request, basePath) => controller.applyBaseEdit(request, basePath), onBaseSourceChange: (previous, next) => controller.updateBaseSource(previous, next), onBaseNewNote: request => controller.createBaseNote(request), onBaseRetry: basePath => { if (basePath)
-                void controller.retryBaseRows(basePath); }, onBaseExport: request => {
-                const url = URL.createObjectURL(new Blob([request.text], { type: 'text/csv;charset=utf-8' }));
-                const anchor = document.createElement('a');
-                anchor.href = url;
-                anchor.download = request.filename;
-                anchor.click();
-                URL.revokeObjectURL(url);
-            }, onCancelDispatch: () => { controller.cancelDispatchDialog(); }, onCancelOrganization: () => { controller.cancelOrganization(); }, onCanvasChange: change => { void controller.applyCanvasChange(change); }, onCaptureSnapshot: () => { void controller.captureRecoverySnapshot(); }, onClearSnapshots: () => { void controller.clearRecoverySnapshots(); }, onCloseAttachmentPreview: () => { controller.closeAttachmentPreview(); }, onCloseCommandPalette: () => { controller.setCommandPaletteOpen(false); }, onClosePane: paneId => { void controller.closePane(paneId); }, onCloseSearch: () => { controller.closeSearch(); }, onCloseTab: (paneId, path) => { void controller.closeTab(paneId, path); }, onConvertActiveNote: () => { controller.convertActiveNote(); }, onCopyGraphPath: path => { void globalThis.navigator?.clipboard?.writeText(path); }, onCreateBuiltinTemplate: name => { void controller.createBuiltinTemplateNote(name); }, onCreateManagedVault: name => { void controller.createManagedVault(name); }, onEdit: source => { controller.edit(source); }, onEditorCommand: command => { controller.runEditorCommand(command); }, onExtractSelection: () => { void controller.extractActiveSelection(); }, onFocusEditor: focusEditor, onFocusPane: paneId => { void controller.focusPane(paneId); }, onForward: () => { void controller.goForward(); }, onInsertCurrentDateTime: (kind, insert) => { controller.insertCurrentDateTime(kind, insert); }, onJumpToLine: line => { controller.jumpToLine(line); }, onLoadFacets: () => { void controller.loadFacets(); }, onLoadGraph: mode => { void controller.loadGraph(mode); }, onLoadRelationships: () => { void controller.loadRelationships(); }, onLoadWorkspace: id => { void controller.loadWorkspace(id); }, onMode: mode => { controller.setMode(mode); }, onMoveNote: folder => controller.moveActiveNote(folder), onMoveCanvas: (nodeId, deltaX, deltaY) => { controller.moveCanvasNode(nodeId, deltaX, deltaY); }, onMoveTab: (paneId, path, direction) => { controller.moveTab(paneId, path, direction); }, onNewNote: () => { void controller.handleDispatch({ action: 'new', kind: 'quick-action', operationId: crypto.randomUUID() }); }, onNewBase: folder => { void controller.createBase(folder); }, onOpenBookmark: id => { void controller.openBookmark(id); }, onOpenCommandPalette: () => { controller.setCommandPaletteOpen(true); }, onOpenExternalUrl: url => { setExternalRequest(current => ({ id: (current?.id ?? 0) + 1, url })); }, onOpenGraphNode: (path, mode) => controller.openGraphNode(path, mode), onOpenInternalLink: (target, kind) => controller.openInternalLink(target, kind), onOpenRecovery: () => { void controller.setRecoveryOpen(true, null); }, onOpenSearch: () => { controller.openSearch(snapshot.searchQuery); }, onOpenSidebarSearch: () => { controller.openSidebarSearch(); }, onOpenSmartView: kind => { void controller.openSmartView(kind); }, onPrepareNoteMerge: (path, signal) => controller.prepareNoteMerge(path, signal), onListMergeRecovery: (signal, cursor) => controller.listMergeRecovery(signal, cursor), onRecoverNoteMerge: (id, signal) => controller.recoverNoteMerge(id, signal), onPrepareOrganization: () => { void controller.prepareOrganization(); }, onPreviewAttachment: path => { void controller.previewAttachment(path); }, onReadSnapshot: id => { void controller.readRecoverySnapshot(id); }, onRenameTitle: title => controller.renameActiveTitle(title), onRemoveBookmark: id => controller.removeBookmark(id), onRevealFile: () => controller.revealActiveFile(), onReopenClosedTab: () => { void controller.reopenClosedTab(); }, onRestoreSnapshot: id => { void controller.restoreRecoverySnapshot(id); }, onRestoreSnapshotOverwrite: id => { void controller.restoreRecoverySnapshotOverwrite(id); }, onRestoreTrash: id => { void controller.restoreTrashEntry(id); }, onLoadMoreSearch: () => { void controller.loadMoreSearch(); }, onQuickAnswer: () => { void controller.runQuickAnswer(); }, onCancelQuickAnswer: () => { controller.cancelQuickAnswer(); }, onRetryQuickAnswer: () => { void controller.retryQuickAnswer(); }, onRunSearch: () => { void controller.runSearch(); }, onSave: () => { void controller.save(); }, onSaveWorkspace: () => { controller.saveCurrentWorkspace(); }, onSearchActiveMove: delta => { controller.moveSearchActive(delta); }, onSearchActiveSet: index => { controller.setSearchActiveIndex(index); }, onSearchChange: query => { controller.setSearchQuery(query); }, onSearchMode: mode => { controller.setSearchMode(mode); }, onSearchFilters: filters => { controller.setSearchFilters(filters); }, onSelectSearchMatch: (match, newTab) => controller.openSearchMatch(match, newTab), onHideSearchPreview: () => { controller.hideSearchPreview(); }, onSettingsChange: change => { controller.updateSettings(change); }, onSelect: path => { void controller.select(path); }, onSelectionChange: (start, end) => { controller.setSourceEditorSelection(start, end); }, onSetProperty: (key, value) => controller.setProperty(key, value), onStoreAttachment: (fileName, dataBase64) => { void controller.storeActiveAttachment(fileName, dataBase64); }, onSubmitDispatch: draft => { void controller.submitDispatchDialog(draft); }, onToggleFocusMode: () => { controller.toggleFocusMode(); }, onToggleTask: index => { controller.toggleTask(index); }, onTrashCurrent: () => { void controller.trashCurrent(); }, reviewPanel: (_jsx(TockTutorReviewPanelOutlet, { activePath: snapshot.path, renderSlot: props.renderSlot, vault: snapshot.vault })), active: active, renderVaultActions: (placement, close, closeMenu, beginRename, renderMenuItem) => (_jsx(TockTutorVaultActionsOutlet, { beginRename: beginRename, close: close, closeMenu: closeMenu, placement: placement, renderMenuItem: renderMenuItem, renderSlot: props.renderSlot, saveCurrent: () => controller.saveAll(), vault: snapshot.vault, vaultName: snapshot.vaultName ?? null })), snapshot: snapshot, webViewerPanel: (_jsx(TockTutorWebViewerOutlet, { activePath: snapshot.path, addLinkBookmark: (title, url) => controller.addLinkBookmark(title, url), externalUrl: externalRequest?.url, externalUrlRequestId: externalRequest?.id, renderSlot: props.renderSlot, vault: snapshot.vault, webClipFolder: snapshot.settings?.webClipFolder ?? 'Clips' })), ...(active && typeof document !== 'undefined'
-                ? { titlebarTarget: document.getElementById('tockteam-window-titlebar-slot') ?? document.body }
-                : {}) }) }));
+    }, [active, controller]);
+    return (_jsxs("div", { className: "tocktutor-root h-full min-h-0", ref: root, children: [props.renderSlot(TOCKTUTOR_PALETTE_COMMANDS_SLOT, { publishCommands, focusEditor }), _jsx(TockTutorRouteView, { sharedCommands: sharedCommands, paneController: controller, onSplitPane: (id, axis) => { void controller.splitPane(id, axis); }, assistantPanel: (_jsx(TockTutorAssistantPanelOutlet, { activePath: snapshot.path, renderSlot: props.renderSlot, ...((snapshot.selectionEnd ?? 0) > (snapshot.selectionStart ?? 0)
+                        ? { selectedText: snapshot.source.slice(snapshot.selectionStart, Math.min(snapshot.selectionEnd ?? 0, (snapshot.selectionStart ?? 0) + 10_000)) }
+                        : {}), vault: snapshot.vault })), nativeNoteActions: nativeNoteActions, nativeActions: (_jsx(TockTutorNativeActionsOutlet, { noteOwnerKey: controller.nativeNoteOwnerKey(), activePath: snapshot.path, noteSource: snapshot.source, saveNote: () => controller.save(), withNoteTarget: (target, save, run) => controller.withNoteTarget(target, save, run), handleDispatch: event => controller.handleDispatch(event), publishNoteActions: publishNoteActions, renderSlot: props.renderSlot, saveCurrent: () => controller.saveAll(), storeAudio: (fileName, dataBase64) => controller.storeActiveAttachment(fileName, dataBase64), vault: snapshot.vault })), onActivateTab: (paneId, path, tabId) => { void controller.activateTab(paneId, path, tabId); }, onAddBookmark: (title, group) => controller.addActiveBookmark(title, group ?? null), onEditBookmark: (id, title, group) => controller.editActiveBookmark(id, title, group), onAttachFiles: files => { void controller.attachFiles(Array.from(files).slice(0, 16)); }, onUploadImage: file => controller.uploadImage(file), onApplyOrganization: () => { void controller.applyOrganization(); }, onAddPane: () => { void controller.addPane(); }, onBack: () => { void controller.goBack(); }, onBaseCopy: request => { void globalThis.navigator?.clipboard?.writeText(request.text); }, onBaseEdit: (request, basePath) => controller.applyBaseEdit(request, basePath), onBaseSourceChange: (previous, next) => controller.updateBaseSource(previous, next), onBaseNewNote: request => controller.createBaseNote(request), onBaseRetry: basePath => { if (basePath)
+                    void controller.retryBaseRows(basePath); }, onBaseExport: request => {
+                    const url = URL.createObjectURL(new Blob([request.text], { type: 'text/csv;charset=utf-8' }));
+                    const anchor = document.createElement('a');
+                    anchor.href = url;
+                    anchor.download = request.filename;
+                    anchor.click();
+                    URL.revokeObjectURL(url);
+                }, onCancelDispatch: () => { controller.cancelDispatchDialog(); }, onCancelOrganization: () => { controller.cancelOrganization(); }, onCanvasChange: change => { void controller.applyCanvasChange(change); }, onCaptureSnapshot: () => { void controller.captureRecoverySnapshot(); }, onClearSnapshots: () => { void controller.clearRecoverySnapshots(); }, onCloseAttachmentPreview: () => { controller.closeAttachmentPreview(); }, onCloseCommandPalette: () => { controller.setCommandPaletteOpen(false); }, onClosePane: paneId => { void controller.closePane(paneId); }, onCloseSearch: () => { controller.closeSearch(); }, onCloseTab: (paneId, path, tabId) => { void controller.closeTab(paneId, path, tabId); }, onConvertActiveNote: () => { controller.convertActiveNote(); }, onCopyGraphPath: path => { void globalThis.navigator?.clipboard?.writeText(path); }, ...(typeof globalThis.navigator?.clipboard?.writeText === 'function' ? { onCopyNoteLink: () => controller.copyNoteLink(text => globalThis.navigator.clipboard.writeText(text)) } : {}), onCreateCanvas: path => controller.createPaletteDocument('canvas', path), onCreateNoteToRight: path => controller.createPaletteDocument('note-right', path), onCreateNoteInCurrentTab: path => controller.createPaletteDocument('note-current', path), ...(props.remote.tocktutorWorkbench.createFolder ? { onCreateFolder: (path) => controller.createFolder(path) } : {}), onCreateBuiltinTemplate: name => { void controller.createBuiltinTemplateNote(name); }, onCreateManagedVault: name => { void controller.createManagedVault(name); }, onEdit: source => { controller.edit(source); }, onEditorCommand: command => { controller.runEditorCommand(command); }, onExtractSelection: () => { void controller.extractActiveSelection(); }, onFocusEditor: focusEditor, onFocusPane: paneId => { void controller.focusPane(paneId); }, onForward: () => { void controller.goForward(); }, onInsertCurrentDateTime: (kind, insert) => { controller.insertCurrentDateTime(kind, insert); }, onJumpToLine: line => { controller.jumpToLine(line); }, onLoadFacets: () => { void controller.loadFacets(); }, onLoadGraph: mode => { void controller.loadGraph(mode); }, onLoadRelationships: () => { void controller.loadRelationships(); }, onLoadWorkspace: id => { void controller.loadWorkspace(id); }, onMode: mode => { controller.setMode(mode); }, onMoveNote: folder => controller.moveActiveNote(folder), onMoveCanvas: (nodeId, deltaX, deltaY) => { controller.moveCanvasNode(nodeId, deltaX, deltaY); }, onMoveTab: (paneId, path, direction, tabId) => { controller.moveTab(paneId, path, direction, tabId); }, onNewTab: paneId => { controller.newTab(paneId); }, onInsertTemplate: (path, insert) => controller.insertTemplate(path, insert), onBookmarkAllTabs: title => controller.bookmarkAllTabs(title), onBookmarkSearch: (title, query) => controller.bookmarkSearch(title, query), onNewNote: () => { void controller.handleDispatch({ action: 'new', kind: 'quick-action', operationId: crypto.randomUUID() }); }, onNewBase: folder => { void controller.createBase(folder); }, onOpenBookmark: id => { void controller.openBookmark(id); }, onOpenCommandPalette: () => { controller.setCommandPaletteOpen(true); }, onOpenExternalUrl: url => { setExternalRequest(current => ({ id: (current?.id ?? 0) + 1, url })); }, onOpenGraphNode: (path, mode) => controller.openGraphNode(path, mode), onOpenInternalLink: (target, kind) => controller.openInternalLink(target, kind), onCloseRecovery: () => { void controller.setRecoveryOpen(false); }, onOpenRecovery: () => { void controller.setRecoveryOpen(true, null); }, onRefreshRecovery: () => { void controller.setRecoveryOpen(true); }, onOpenSearch: () => { controller.openSearch(snapshot.searchQuery); }, onOpenSidebarSearch: () => { controller.openSidebarSearch(); }, onOpenSmartView: kind => { void controller.openSmartView(kind); }, onPrepareNoteMerge: (path, signal) => controller.prepareNoteMerge(path, signal), onListMergeRecovery: (signal, cursor) => controller.listMergeRecovery(signal, cursor), onRecoverNoteMerge: (id, signal) => controller.recoverNoteMerge(id, signal), onPrepareOrganization: () => { void controller.prepareOrganization(); }, onPreviewAttachment: path => { void controller.previewAttachment(path); }, onReadSnapshot: id => { void controller.readRecoverySnapshot(id); }, onRenameTitle: title => controller.renameActiveTitle(title), onRemoveBookmark: id => controller.removeBookmark(id), onRevealFile: () => controller.revealActiveFile(), onReopenClosedTab: () => { void controller.reopenClosedTab(); }, onRestoreSnapshot: id => { void controller.restoreRecoverySnapshot(id); }, onRestoreSnapshotOverwrite: id => { void controller.restoreRecoverySnapshotOverwrite(id); }, onRestoreTrash: id => { void controller.restoreTrashEntry(id); }, onLoadMoreSearch: () => { void controller.loadMoreSearch(); }, onQuickAnswer: () => { void controller.runQuickAnswer(); }, onCancelQuickAnswer: () => { controller.cancelQuickAnswer(); }, onRetryQuickAnswer: () => { void controller.retryQuickAnswer(); }, onRunSearch: () => { void controller.runSearch(); }, onSave: () => { void controller.save(); }, onSaveWorkspace: () => { controller.saveCurrentWorkspace(); }, onSearchActiveMove: delta => { controller.moveSearchActive(delta); }, onSearchActiveSet: index => { controller.setSearchActiveIndex(index); }, onSearchChange: query => { controller.setSearchQuery(query); }, onSearchMode: mode => { controller.setSearchMode(mode); }, onSearchFilters: filters => { controller.setSearchFilters(filters); }, onSelectSearchMatch: (match, newTab) => controller.openSearchMatch(match, newTab), onHideSearchPreview: () => { controller.hideSearchPreview(); }, onSettingsChange: change => controller.updateSettings(change), onSelect: path => { void controller.select(path); }, onSelectionChange: (start, end) => { controller.setSourceEditorSelection(start, end); }, onSetProperty: (key, value) => controller.setProperty(key, value), onStoreAttachment: (fileName, dataBase64) => { void controller.storeActiveAttachment(fileName, dataBase64); }, onSubmitDispatch: draft => { void controller.submitDispatchDialog(draft); }, onToggleFocusMode: () => { controller.toggleFocusMode(); }, onToggleTask: index => { controller.toggleTask(index); }, onTrashCurrent: () => { void controller.trashCurrent(); }, reviewPanel: (_jsx(TockTutorReviewPanelOutlet, { activePath: snapshot.path, renderSlot: props.renderSlot, vault: snapshot.vault })), active: active, renderVaultActions: (placement, close, closeMenu, beginRename, renderMenuItem) => (_jsx(TockTutorVaultActionsOutlet, { beginRename: beginRename, close: close, closeMenu: closeMenu, placement: placement, renderMenuItem: renderMenuItem, renderSlot: props.renderSlot, saveCurrent: () => controller.saveAll(), vault: snapshot.vault, vaultName: snapshot.vaultName ?? null })), snapshot: snapshot, webViewerPanel: (_jsx(TockTutorWebViewerOutlet, { activePath: snapshot.path, addLinkBookmark: (title, url) => controller.addLinkBookmark(title, url), externalUrl: externalRequest?.url, externalUrlRequestId: externalRequest?.id, renderSlot: props.renderSlot, vault: snapshot.vault, webClipFolder: snapshot.settings?.webClipFolder ?? 'Clips' })), ...(active && typeof document !== 'undefined'
+                    ? { titlebarTarget: document.getElementById('tockteam-window-titlebar-slot') ?? document.body }
+                    : {}) })] }));
 }
 //# sourceMappingURL=route.js.map

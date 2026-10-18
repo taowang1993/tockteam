@@ -134,7 +134,7 @@ export function NoteTitleEditor(props) {
                 commit(event.currentTarget.value);
             }
         }, ref: inputRef, spellCheck: false, type: "text", value: value });
-    return (_jsxs("div", { className: props.compact ? 'mb-5 min-w-0' : 'mx-auto w-[calc(100%-48px)] max-w-3xl pt-[18px]', children: [props.compact ? _jsx("h1", { "aria-label": value, className: "m-0", children: input }) : input, error !== null && _jsx("p", { className: "mt-1 text-xs text-[var(--dsw-alias-state-error-primary)]", id: errorId, role: "alert", children: error })] }));
+    return (_jsxs("div", { className: `tocktutor-source-title ${props.compact ? 'mb-5 min-w-0' : 'mx-auto w-[calc(100%-48px)] max-w-3xl pt-[18px]'}`, children: [props.compact ? _jsx("h1", { "aria-label": value, className: "m-0", children: input }) : input, error !== null && _jsx("p", { className: "mt-1 text-xs text-[var(--dsw-alias-state-error-primary)]", id: errorId, role: "alert", children: error })] }));
 }
 export function SourceEditor(props) {
     const { className, onRenameTitle, title, ...runtimeProps } = props;

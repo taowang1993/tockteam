@@ -1,0 +1,1 @@
+{"version":3,"file":"support-dialog.d.ts","sourceRoot":"","sources":["../src/support-dialog.tsx"],"names":[],"mappings":"AAGA,MAAM,MAAM,oBAAoB,GAAG,MAAM,GAAG,eAAe,CAAA;AAE3D,wBAAgB,sBAAsB,CAAC,KAAK,EAAE;IAAE,IAAI,EAAE,oBAAoB,CAAC;IAAC,OAAO,IAAI,IAAI,CAAC;IAAC,gBAAgB,CAAC,KAAK,EAAE,KAAK,GAAG,IAAI,CAAA;CAAE,+BAuBlI"}

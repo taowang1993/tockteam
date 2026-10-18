@@ -85,7 +85,7 @@ export type TockTutorVaultActionsProps = TockTutorVaultActionsOwnerProps & {
     bridge: DesktopCallerBridge;
     remote: DesktopActionRemote;
 };
-export declare function openFolderAsVault(owner: TockTutorVaultActionsOwnerProps, bridge: DesktopCallerBridge, remote: DesktopActionRemote, signal?: AbortSignal): Promise<NativeActionResult | undefined>;
+export declare function openFolderAsVault(owner: Pick<TockTutorNativeActionsOwnerProps, 'saveCurrent'>, bridge: DesktopCallerBridge, remote: DesktopActionRemote, signal?: AbortSignal): Promise<NativeActionResult | undefined>;
 export declare function revealVault(owner: TockTutorVaultActionsOwnerProps, bridge: DesktopCallerBridge, remote: DesktopActionRemote, signal?: AbortSignal): Promise<NativeActionResult | undefined>;
 export declare function renameVault(owner: TockTutorVaultActionsOwnerProps, name: string, bridge: DesktopCallerBridge, remote: DesktopActionRemote, signal?: AbortSignal): Promise<NativeActionResult | undefined>;
 export declare function moveVault(owner: TockTutorVaultActionsOwnerProps, bridge: DesktopCallerBridge, remote: DesktopActionRemote, signal?: AbortSignal): Promise<NativeActionResult | undefined>;

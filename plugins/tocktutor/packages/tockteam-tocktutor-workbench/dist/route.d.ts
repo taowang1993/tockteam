@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import type { TockTutorRouteOwnerProps } from '@tockteam/desktop/client';
+import type { TockTutorPaletteCommand, TockTutorRouteOwnerProps } from '@tockteam/desktop/client';
 import type { PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots';
 import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol';
 import { TOCKTUTOR_ASSISTANT_PANEL_SLOT } from './assistant-panel.ts';
@@ -9,15 +9,17 @@ import { type ExecutableBaseFrontmatterEditRequest } from './base-edit.ts';
 import { type BaseNewNoteRequest } from './base-new-note-dialog.tsx';
 import { type BaseHydratedFile } from './base-query.ts';
 import type { CanvasChange } from './canvas-change.ts';
-import { TOCKTUTOR_NATIVE_ACTIONS_SLOT, TOCKTUTOR_VAULT_ACTIONS_SLOT, type TockTutorNativeActionsDispatchEvent, type TockTutorNativeActionsDispatchResult, type TockTutorNativeNoteActions, type TockTutorVaultActionsOwnerProps } from './native-actions.ts';
+import { TOCKTUTOR_NATIVE_ACTIONS_SLOT, TOCKTUTOR_PALETTE_COMMANDS_SLOT, TOCKTUTOR_VAULT_ACTIONS_SLOT, type TockTutorNativeActionsDispatchEvent, type TockTutorNativeActionsDispatchResult, type TockTutorNativeNoteActions, type TockTutorVaultActionsOwnerProps } from './native-actions.ts';
 import { TOCKTUTOR_REVIEW_PANEL_SLOT } from './review-panel.ts';
 import { TOCKTUTOR_WEB_VIEWER_PANEL_SLOT } from './web-viewer-panel.ts';
 import { type ReadingLinkResult } from './editor-surface.tsx';
-import { type SourceEditorSelectionRequest } from './source-editor.tsx';
+import { type MarkdownPaletteActions, type MarkdownPaletteBlock, type MarkdownPaletteHeading } from './markdown-palette.ts';
+import { type SourceEditorCursorDirection, type SourceEditorSelectionRequest } from './source-editor.tsx';
+import { type AttachmentDownloadResult, type RemoteAttachmentReview } from './remote-attachments.ts';
 import { type WorkbenchUtilityView } from './utility-panel.tsx';
 import { type EditablePropertyType, type PropertyValue } from './properties.ts';
 import { type Bookmark as TockTutorBookmark } from './bookmarks.ts';
-import { type GraphPosition } from './graph.ts';
+import { type GraphPosition, type GraphProjection } from './graph.ts';
 import { BUILTIN_TEMPLATES } from './capture.ts';
 import { type OrganizationProposal } from './organize.ts';
 import { type PreparedNoteMerge } from './merge-preview.ts';
@@ -28,7 +30,7 @@ import { type EditorCommandId } from './editor-commands.ts';
 import { type EditorStatus } from './markdown.ts';
 import { type LinkedView, type LinkedViewKind, type PaneLayout } from './session.ts';
 import { type NoteVaultEventRemote } from './vault-events.ts';
-import type { ActiveVaultResult, AttachmentPreviewResult, CreateDocumentRequest, CreateManagedVaultRequest, CaptureSnapshotRequest, DraftMutationResult, DraftRequest, DraftResult, ListSnapshotsRequest, ListTrashRequest, ListTreeRequest, OpenDocumentResult, ObsidianPropertyTypes, ObsidianPropertyRegistry, SetObsidianPropertyTypeRequest, ReadSnapshotRequest, RenameDocumentRequest, RenameDocumentResult, RestoreSnapshotOverwriteRequest, RestoreSnapshotRequest, RestoreTrashRequest, SaveDocumentRequest, SaveDraftRequest, SnapshotContentResult, SnapshotInfo, SnapshotMutationResult, RestoreTrashResult, StoreAttachmentRequest, StoreAttachmentResult, TrashEntryInfo, TrashEntryRequest, TrashMutationResult, VaultFacetsRequest, VaultFacetsResult, VaultGenerationRequest, VaultGraphRequest, VaultGraphResult, VaultLinksRequest, VaultLinksResult, VaultOutlineRequest, VaultOutlineResult, VaultReference, VaultSearchMatch, VaultSearchRequest, VaultSearchResult, VaultTreeEntry, VaultTreePage, WriteDocumentResult } from './types.ts';
+import type { ActiveVaultResult, AttachmentPreviewResult, CreateDocumentRequest, CreateFolderRequest, CreateFolderResult, CreateManagedVaultRequest, CaptureSnapshotRequest, DraftMutationResult, DraftRequest, DraftResult, ListSnapshotsRequest, ListTrashRequest, ListTreeRequest, OpenDocumentResult, ObsidianPropertyTypes, ObsidianPropertyRegistry, SetObsidianPropertyTypeRequest, ReadSnapshotRequest, RenameDocumentRequest, RenameDocumentResult, RestoreSnapshotOverwriteRequest, RestoreSnapshotRequest, RestoreTrashRequest, SaveDocumentRequest, SaveDraftRequest, SnapshotContentResult, SnapshotInfo, SnapshotMutationResult, RestoreTrashResult, StoreAttachmentRequest, StoreAttachmentResult, TrashEntryInfo, TrashEntryRequest, TrashMutationResult, VaultFacetsRequest, VaultFacetsResult, VaultGenerationRequest, VaultGraphRequest, VaultGraphResult, VaultLinksRequest, VaultLinksResult, VaultOutlineRequest, VaultOutlineResult, VaultReference, VaultSearchMatch, VaultSearchRequest, VaultSearchResult, VaultTreeEntry, VaultTreePage, WriteDocumentResult } from './types.ts';
 export declare const MAX_ROUTE_SOURCE_BYTES = 2000000;
 export interface WorkbenchRouteRemote extends NoteVaultEventRemote {
     tocktutorAssistant?: WorkbenchSearchIntelligenceRemote | undefined;
@@ -45,6 +47,7 @@ export interface WorkbenchRouteRemote extends NoteVaultEventRemote {
         createManagedVault(request: CreateManagedVaultRequest, signal?: AbortSignal): Promise<RemoteResult<VaultReference>>;
         openSandboxVault(request: VaultGenerationRequest, signal?: AbortSignal): Promise<RemoteResult<VaultReference>>;
         listTree(request: ListTreeRequest, signal?: AbortSignal): Promise<RemoteResult<VaultTreePage>>;
+        createFolder?(request: CreateFolderRequest, signal?: AbortSignal): Promise<RemoteResult<CreateFolderResult>>;
         createDocument(request: CreateDocumentRequest, signal?: AbortSignal): Promise<RemoteResult<WriteDocumentResult>>;
         openDocument(path: string, expectedVault: VaultReference, signal?: AbortSignal): Promise<RemoteResult<OpenDocumentResult>>;
         duplicateDocument?(request: RenameDocumentRequest, signal?: AbortSignal): Promise<RemoteResult<import('./types.ts').DuplicateDocumentResult>>;
@@ -86,12 +89,14 @@ export type RouteEditorMode = 'source' | 'live-preview' | 'reading';
 export type RouteDocumentKind = 'markdown' | 'canvas' | 'base';
 export interface RouteTabSummary {
     dirty: boolean;
+    id?: string;
     mode?: RouteEditorMode;
-    path: string;
+    path: string | null;
     pinned?: boolean;
 }
 export interface RoutePaneSummary {
     linkedView?: LinkedView;
+    activeTabId?: string | null;
     activePath: string | null;
     id: string;
     tabs: readonly RouteTabSummary[];
@@ -120,6 +125,9 @@ export interface WorkbenchRouteSnapshot {
     propertiesPaneId?: string | undefined;
     editorReset?: number;
     attachmentPreview?: AttachmentPreviewResult | null;
+    attachmentPreviewPath?: string | null;
+    attachmentPreviewStatus?: 'idle' | 'loading' | 'ready' | 'error';
+    attachmentPreviewError?: string | null;
     baseFiles?: readonly BaseHydratedFile[];
     baseStatus?: 'loading' | 'ready' | 'error';
     bookmarks?: readonly TockTutorBookmark[];
@@ -132,12 +140,16 @@ export interface WorkbenchRouteSnapshot {
     draftRecovered?: boolean;
     embeds?: readonly ResolvedEmbed[];
     entries: readonly VaultTreeEntry[];
+    treeComplete?: boolean;
     facets?: VaultFacetsResult | null;
     facetsStatus?: 'idle' | 'loading' | 'ready' | 'error';
     focusedPaneId: string;
     focusMode?: boolean;
     graph?: VaultGraphResult | null;
+    graphProjection?: Readonly<GraphProjection> | null;
+    graphError?: string | null;
     graphLayout?: readonly GraphPosition[];
+    graphLoading?: boolean;
     graphMode?: 'global' | 'local';
     links?: VaultLinksResult | null;
     linksLoading?: boolean;
@@ -244,9 +256,11 @@ export declare class WorkbenchRouteController {
     private propertyTypesRevision;
     private propertyTypeWrite;
     private facetsAbort;
+    private graphAbort;
     private readonly propertyInputDrafts;
     private shellSession;
     private readonly recentlyClosed;
+    private noteFocusHistory;
     private readonly historyBack;
     private readonly historyForward;
     private bookmarks;
@@ -260,6 +274,8 @@ export declare class WorkbenchRouteController {
     private treeComplete;
     private treeAbort;
     private treeGeneration;
+    private attachmentPreviewAbort;
+    private attachmentDownloadAbort;
     private dispatchRevision;
     private operationAbort;
     private mergeReviewAbort;
@@ -317,6 +333,7 @@ export declare class WorkbenchRouteController {
         onRetry: () => void;
     };
     loadFacets(): Promise<boolean>;
+    private graphView;
     loadGraph(mode: 'global' | 'local'): Promise<boolean>;
     openGraphNode(path: string, mode: 'local' | 'note'): Promise<boolean>;
     slashLinkContext(pane?: string): SlashLinkContext | undefined;
@@ -335,6 +352,11 @@ export declare class WorkbenchRouteController {
     private documentKey;
     private activeDocument;
     private update;
+    private focusTargetCurrent;
+    private rememberNoteFocus;
+    private lastNoteTarget;
+    canFocusLastNote(): boolean;
+    focusLastNote(): Promise<boolean>;
     getPaneSnapshot(id: string): WorkbenchRouteSnapshot;
     paneLifetimeFor(id: string): number | undefined;
     nativeNoteOwnerKey(): string;
@@ -342,7 +364,8 @@ export declare class WorkbenchRouteController {
     private markDocumentDirty;
     noteTargetCurrent(target: NoteTarget): boolean;
     private withNoteDocument;
-    openSidebarNote(target: NoteTarget, placement: 'tab' | 'right'): Promise<boolean>;
+    private defaultNewTabMode;
+    openSidebarNote(target: NoteTarget, placement: 'tab' | 'right' | 'current', ownerCurrent?: () => boolean): Promise<boolean>;
     withNoteTarget(target: NoteTarget, save: boolean, run: (signal: AbortSignal) => Promise<void>): Promise<boolean>;
     duplicateNote(target: NoteTarget): Promise<boolean>;
     splitPane(id: string, axis: 'horizontal' | 'vertical'): Promise<boolean>;
@@ -416,10 +439,13 @@ export declare class WorkbenchRouteController {
     addPane(): Promise<boolean>;
     focusPane(id: string, pathOverride?: string, ownerCurrent?: () => boolean): Promise<boolean>;
     closePane(id: string): Promise<boolean>;
-    activateTab(paneId: string, path: string): Promise<boolean>;
+    newTab(paneId?: string): boolean;
+    activateTab(paneId: string, path: string, tabId?: string, ownerCurrent?: () => boolean): Promise<boolean>;
     togglePinTab(paneId: string, path: string): void;
-    moveTab(paneId: string, path: string, direction: -1 | 1): void;
-    closeTab(paneId: string, path: string): Promise<boolean>;
+    moveTab(paneId: string, path: string, direction: -1 | 1, tabId?: string): void;
+    closeTab(paneId: string, path: string, tabId?: string): Promise<boolean>;
+    private rememberClosedTab;
+    closeOtherTabs(paneId: string, activeTabId: string): Promise<boolean>;
     reopenClosedTab(): Promise<boolean>;
     goBack(): Promise<boolean>;
     goForward(): Promise<boolean>;
@@ -428,7 +454,13 @@ export declare class WorkbenchRouteController {
     updateSettings(change: Partial<TockTutorSettings>): boolean;
     saveCurrentWorkspace(name?: string): boolean;
     addActiveBookmark(title?: string, groupId?: string | null, target?: NoteTarget): boolean;
+    addHeadingBookmark(heading: MarkdownPaletteHeading, title?: string, groupId?: string | null, target?: NoteTarget): boolean;
+    addBlockBookmark(block: MarkdownPaletteBlock, title: string, groupId: string | null, replace: (source: string) => boolean, target: NoteTarget): boolean;
     editActiveBookmark(id: string, title: string, groupId: string | null): boolean;
+    private nextBookmarkId;
+    private saveNewBookmark;
+    bookmarkAllTabs(title: string): boolean;
+    bookmarkSearch(title: string, query?: string): boolean;
     addLinkBookmark(title: string, url: string): boolean;
     removeBookmark(id: string): boolean;
     openBookmark(id: string): Promise<boolean>;
@@ -449,7 +481,10 @@ export declare class WorkbenchRouteController {
     moveCanvasNode(nodeId: string, deltaX: number, deltaY: number): void;
     convertActiveNote(): boolean;
     extractActiveSelection(): Promise<boolean>;
-    createBase(folder?: string): Promise<boolean>;
+    copyNoteLink(writeText: (text: string) => Promise<void>): Promise<boolean>;
+    createFolder(path: string): Promise<boolean>;
+    createPaletteDocument(kind: 'canvas' | 'note-right' | 'note-current', path: string): Promise<boolean>;
+    createBase(folder?: string, insert?: (path: string) => boolean): Promise<boolean>;
     createBaseNote(request: {
         basePath: string;
         name: string;
@@ -457,6 +492,8 @@ export declare class WorkbenchRouteController {
         folder: string;
     }): Promise<boolean>;
     createBuiltinTemplateNote(name: keyof typeof BUILTIN_TEMPLATES): Promise<boolean>;
+    insertTemplate(path: string, insertRichText?: (text: string) => boolean): Promise<boolean>;
+    insertText(value: string, insertEditorText?: (text: string) => boolean): boolean;
     insertCurrentDateTime(kind: 'date' | 'time', insertRichText?: (text: string) => boolean): boolean;
     prepareOrganization(): Promise<boolean>;
     cancelOrganization(): void;
@@ -465,6 +502,16 @@ export declare class WorkbenchRouteController {
     hydrateBaseRows(basePath: string): Promise<boolean>;
     updateBaseSource(expectedSource: string, nextSource: string): Promise<boolean>;
     applyBaseEdit(request: ExecutableBaseFrontmatterEditRequest, basePath?: string | null): Promise<boolean>;
+    /** Opening a review has no network or storage effects; its owner cannot be rebound later. */
+    captureAttachmentDownload(): {
+        review: RemoteAttachmentReview;
+        folder: string;
+        notePath: string;
+        current: () => boolean;
+        run: (signal: AbortSignal, replace: (source: string) => boolean, progress?: (done: number, total: number, stage: "download" | "store") => void) => Promise<AttachmentDownloadResult>;
+    } | null;
+    private downloadReviewedAttachments;
+    private storeAttachmentBytes;
     attachFiles(files: readonly File[]): Promise<boolean>;
     uploadImage(file: File): Promise<string>;
     storeActiveAttachment(fileName: string, dataBase64: string): Promise<boolean>;
@@ -485,7 +532,18 @@ export interface BookmarkDraft {
     group: string | null;
     title: string;
 }
+type PaneEditorActions = MarkdownPaletteActions & {
+    find(): void;
+    command(command: EditorCommandId): void;
+    insertText(text: string): boolean;
+    canAddCursor?(): boolean;
+    addCursor?(direction: SourceEditorCursorDirection): boolean;
+};
 export interface TockTutorRouteViewProps {
+    sharedCommands?: readonly TockTutorPaletteCommand[];
+    editorActionsRef?: {
+        current: PaneEditorActions | null;
+    };
     paneController?: WorkbenchRouteController;
     paneOnly?: boolean;
     paneTabs?: boolean;
@@ -501,7 +559,7 @@ export interface TockTutorRouteViewProps {
     onRevealFile?(): Promise<boolean> | boolean;
     onAttachFiles?(files: FileList): void;
     onUploadImage?(file: File): Promise<string>;
-    onActivateTab(paneId: string, path: string): void;
+    onActivateTab(paneId: string, path: string, tabId?: string): void;
     onApplyOrganization?(): void;
     onBack?(): void;
     onNewBase?(folder: string): void;
@@ -520,9 +578,14 @@ export interface TockTutorRouteViewProps {
     onCloseCommandPalette?(): void;
     onClosePane?(paneId: string): void;
     onCloseSearch?(): void;
-    onCloseTab?(paneId: string, path: string): void;
+    onCloseTab?(paneId: string, path: string, tabId?: string): void;
     onConvertActiveNote?(): void;
     onCopyGraphPath?(path: string): void;
+    onCopyNoteLink?(): Promise<boolean>;
+    onCreateFolder?(path: string): Promise<boolean>;
+    onCreateCanvas?(path: string): Promise<boolean>;
+    onCreateNoteToRight?(path: string): Promise<boolean>;
+    onCreateNoteInCurrentTab?(path: string): Promise<boolean>;
     onCreateBuiltinTemplate?(name: keyof typeof BUILTIN_TEMPLATES): void;
     onCreateManagedVault?(name: string): void;
     onAddPane(): void;
@@ -539,18 +602,24 @@ export interface TockTutorRouteViewProps {
     onLoadRelationships?(): void;
     onLoadWorkspace?(id: string): void;
     onMoveCanvas(nodeId: string, deltaX: number, deltaY: number): void;
-    onMoveTab?(paneId: string, path: string, direction: -1 | 1): void;
+    onMoveTab?(paneId: string, path: string, direction: -1 | 1, tabId?: string): void;
     onMode(mode: RouteEditorMode): void;
     onMoveNote?(folder: string): Promise<boolean> | boolean;
     onPrepareNoteMerge?(path: string, signal: AbortSignal): Promise<PreparedNoteMerge>;
     onListMergeRecovery?(signal: AbortSignal, cursor?: string): Promise<import('./types.ts').MergeListResult>;
     onRecoverNoteMerge?(id: string, signal: AbortSignal): Promise<import('./types.ts').MergeResult>;
     onNewNote?(): void;
+    onNewTab?(paneId?: string): void;
+    onInsertTemplate?(path: string, insertRichText?: (text: string) => boolean): Promise<boolean>;
+    onBookmarkAllTabs?(title: string): boolean;
+    onBookmarkSearch?(title: string, query: string): boolean;
     onOpenBookmark?(id: string): void;
     onOpenCommandPalette?(): void;
     onOpenGraphNode?(path: string, mode: 'local' | 'note'): boolean | void | Promise<boolean>;
     onOpenInternalLink?(target: string, kind?: 'markdown'): void | Promise<ReadingLinkResult | null>;
+    onCloseRecovery?(): void;
     onOpenRecovery?(): void;
+    onRefreshRecovery?(): void;
     onOpenSmartView?(kind: 'recent' | 'tasks' | 'journals' | 'favorites' | 'collections' | 'tags'): void;
     onOpenExternalUrl?(url: string): void;
     onOpenSearch?(): void;
@@ -583,7 +652,7 @@ export interface TockTutorRouteViewProps {
     }): void;
     onSelectSearchMatch?(match: VaultSearchMatch, newTab: boolean): Promise<boolean> | boolean | void;
     onHideSearchPreview?(): void;
-    onSettingsChange?(change: Partial<TockTutorSettings>): void;
+    onSettingsChange?(change: Partial<TockTutorSettings>): boolean | void;
     onSelectionChange?(start: number, end: number): void;
     onStoreAttachment?(fileName: string, dataBase64: string): void;
     onSetProperty?(key: string, value: PropertyValue): boolean;
@@ -601,7 +670,7 @@ export interface TockTutorRouteViewProps {
 }
 /** Semantic, authority-free view for the route state machine. */
 export declare function TockTutorRouteView(props: TockTutorRouteViewProps): ReactNode;
-export type TockTutorRouteProps = TockTutorRouteOwnerProps & PropsRenderSlots<typeof TOCKTUTOR_ASSISTANT_PANEL_SLOT | typeof TOCKTUTOR_NATIVE_ACTIONS_SLOT | typeof TOCKTUTOR_REVIEW_PANEL_SLOT | typeof TOCKTUTOR_VAULT_ACTIONS_SLOT | typeof TOCKTUTOR_WEB_VIEWER_PANEL_SLOT> & {
+export type TockTutorRouteProps = TockTutorRouteOwnerProps & PropsRenderSlots<typeof TOCKTUTOR_ASSISTANT_PANEL_SLOT | typeof TOCKTUTOR_NATIVE_ACTIONS_SLOT | typeof TOCKTUTOR_PALETTE_COMMANDS_SLOT | typeof TOCKTUTOR_REVIEW_PANEL_SLOT | typeof TOCKTUTOR_VAULT_ACTIONS_SLOT | typeof TOCKTUTOR_WEB_VIEWER_PANEL_SLOT> & {
     active?: boolean;
     remote: WorkbenchRouteRemote;
 };

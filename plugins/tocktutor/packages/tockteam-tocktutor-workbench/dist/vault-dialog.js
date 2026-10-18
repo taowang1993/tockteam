@@ -5,7 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { Input } from '@tockteam/ui/input';
 import { Label } from '@tockteam/ui/label';
 import { Copy, Ellipsis, FolderOpen, FolderTree, PencilLine, Plus, X } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { WorkbenchGlyph } from "./workbench-glyph.js";
 function vaultMenuIcon(icon) {
     switch (icon) {
@@ -28,6 +28,8 @@ export function WorkbenchVaultDialog(props) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [name, setName] = useState('');
     const [open, setOpen] = useState(false);
+    useEffect(() => { if (props.openRequest)
+        setOpen(true); }, [props.openRequest]);
     const [rename, setRename] = useState(null);
     const renameOperation = useRef();
     const [renameError, setRenameError] = useState(false);

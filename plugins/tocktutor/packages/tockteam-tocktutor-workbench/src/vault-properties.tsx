@@ -30,7 +30,10 @@ export function VaultProperties({ properties, onSearch }: {
   const inputRef = useRef<HTMLInputElement>(null)
   const filter = query.trim().toLocaleLowerCase()
   const visible = properties.filter(property => property.key.toLocaleLowerCase().includes(filter))
-    .toSorted((a, b) => (sort === 'count' ? b.count - a.count : 0) || a.key.localeCompare(b.key))
+    .toSorted((a, b) => {
+      const frequency = sort === 'count' ? b.count - a.count : sort === 'count-asc' ? a.count - b.count : 0
+      return frequency || (sort === 'name-desc' ? b.key.localeCompare(a.key) : a.key.localeCompare(b.key))
+    })
   const clear = (): void => { setQuery(''); inputRef.current?.focus() }
   return (
     <div className="grid min-w-0 gap-2">
@@ -42,8 +45,10 @@ export function VaultProperties({ properties, onSearch }: {
         <Field orientation="horizontal" className="justify-between">
           <span aria-live="polite" className="text-xs text-[var(--tt-muted)]" role="status">{filter === '' ? `${String(properties.length)} properties` : `${String(visible.length)} of ${String(properties.length)} properties`}</span>
           <NativeSelect unstyled aria-label="Sort Properties" className="max-w-[60%] rounded border-0 bg-[var(--tt-panel)] py-1 text-xs text-[var(--tt-muted)] focus-visible:outline focus-visible:outline-[var(--tt-accent)]" onChange={event => { setSort(event.target.value) }} value={sort}>
-            <NativeSelectOption value="count">Most used</NativeSelectOption>
-            <NativeSelectOption value="name">Name A–Z</NativeSelectOption>
+            <NativeSelectOption value="name">Property Name (A to Z)</NativeSelectOption>
+            <NativeSelectOption value="name-desc">Property Name (Z to A)</NativeSelectOption>
+            <NativeSelectOption value="count">Frequency (High to Low)</NativeSelectOption>
+            <NativeSelectOption value="count-asc">Frequency (Low to High)</NativeSelectOption>
           </NativeSelect>
         </Field>
       </FieldGroup>

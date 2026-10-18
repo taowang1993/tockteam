@@ -41,6 +41,8 @@ export declare function parseFrontmatterProperties(source: string, declared?: Ob
 export declare function setFrontmatterProperty(source: string, key: string, value: PropertyValue): string;
 export declare function renameFrontmatterProperty(source: string, from: string, to: string): string;
 export declare function removeFrontmatterProperty(source: string, key: string): string;
+/** Remove supported property ranges only; never guess at opaque YAML or rewrite the body. */
+export declare function clearFrontmatterProperties(source: string): string;
 export declare function normalizePropertyListValue(key: string, value: string): string;
 export type EditablePropertyType = Exclude<PropertyType, 'mixed'>;
 export type PropertyTypeChange = {

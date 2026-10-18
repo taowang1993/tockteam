@@ -1,7 +1,7 @@
 import { Service, type Context } from '@deepseek-ai/cordis';
 import Schema from '@deepseek-ai/schemastery';
-import type { WriteDocumentResult } from 'tockbot-note-runtime';
-import { type PublicImageResult, type PublicFetchLimits, type PublicTextResult } from './fetch.ts';
+import type { VaultReference, WriteDocumentResult } from 'tockbot-note-runtime';
+import { type PublicAttachmentResult, type PublicImageResult, type PublicFetchLimits, type PublicTextResult } from './fetch.ts';
 import { type ReaderViewLimits, type ReaderViewResult } from './reader.ts';
 import { type ClipApproval, type ClipPreview, type ClipPreviewInput, type ClipVaultReference, type ConsumedClipCreate } from './review.ts';
 import { type ViewerPageResult } from './server.ts';
@@ -60,6 +60,10 @@ export declare class WebClipHost extends Service {
     fetchImage(url: string, options?: {
         signal?: AbortSignal;
     }): Promise<PublicImageResult>;
+    fetchAttachment(url: string, options: {
+        expectedVault: VaultReference;
+        signal?: AbortSignal;
+    }): Promise<PublicAttachmentResult>;
     readerView(url: string, options?: {
         signal?: AbortSignal;
     }): Promise<ReaderViewResult>;

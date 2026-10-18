@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import type { VaultLinksResult } from './types.ts';
 /** Shared mention list for the relationship panel and document footer. */
 export declare function NoteBacklinks(props: {

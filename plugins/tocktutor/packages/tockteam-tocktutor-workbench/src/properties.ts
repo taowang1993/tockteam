@@ -282,6 +282,26 @@ export function removeFrontmatterProperty(source: string, key: string): string {
   return source.slice(0, property.start) + source.slice(property.end)
 }
 
+/** Remove supported property ranges only; never guess at opaque YAML or rewrite the body. */
+export function clearFrontmatterProperties(source: string): string {
+  if (new TextEncoder().encode(source).byteLength > MAX_FRONTMATTER_BYTES) throw new Error('This note is too large to edit properties. Use Source Mode.')
+  const block = frontmatter(source)
+  if (!block) return source
+  const properties = ranges(source)
+  if (properties.length >= MAX_PROPERTIES) throw new Error('The property limit was reached. Use Source Mode.')
+  if (new Set(properties.map(property => property.key.toLocaleLowerCase())).size !== properties.length) throw new Error('Duplicate properties must be edited in Source Mode.')
+  if (properties.some(property => !property.editable)) throw new Error('Structured property values must be edited in Source Mode.')
+  let content = block.content
+  for (const property of [...properties].reverse()) {
+    const eol = source.slice(property.start, property.end).match(/\r\n|\n|\r/u)?.[0] ?? ''
+    content = content.slice(0, property.start - block.start)
+      + (property.comment ? property.comment + eol : '')
+      + content.slice(property.end - block.start)
+  }
+  if (content.split(/\r\n|\n|\r/u).some(line => line.trim() && !line.trimStart().startsWith('#'))) throw new Error('Unsupported frontmatter must be edited in Source Mode.')
+  return source.slice(0, block.start) + content + source.slice(block.start + block.content.length)
+}
+
 export function normalizePropertyListValue(key: string, value: string): string {
   return key.toLowerCase() === 'tags' || key.toLowerCase() === 'cssclasses' ? value.trim().replace(/^#+/u, '').replace(/\s+/gu, '-') : value
 }

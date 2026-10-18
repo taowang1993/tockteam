@@ -18,13 +18,14 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { applyEditorCommand, resolvePlatformEditorCommand, type EditorCommandId } from './editor-commands.ts'
 import { clampEditorSearchIndex, moveEditorSearchIndex, searchEditorMatches } from './editor-search.ts'
 import { splitLivePreviewSource, type LivePreviewEditorProps } from './live-preview-editor.tsx'
-import { withoutGeneratedHeadingIds } from './live-preview-authored-history.ts'
+import { AuthoredSourceStep, withoutGeneratedHeadingIds } from './live-preview-authored-history.ts'
 import { configureObsidianContent, obsidianInline, obsidianSyntax, referenceDefinition } from './milkdown-content.ts'
 import { InlineImageLoader, attachInlineImages } from './inline-images.ts'
 import { renderMarkdownHtml } from './rich-markdown.ts'
 import { attachBrowserMermaid } from './mermaid-renderer.ts'
 import { classifyExternalEmbed } from './external-embeds.ts'
 import { collectEmbedTargets } from './embeds.ts'
+import { blockAtNativeOrdinal, headingAtNativeOrdinal, type MarkdownPaletteActions } from './markdown-palette.ts'
 import { SlashMenu, slashMenuPlugin, slashKey } from './live-preview-slash-menu.tsx'
 import { SlashLinkDialog } from './slash-link-dialog.tsx'
 import { ImageViewerDialog, mountImageViewerAction, safeRasterImageDataUrl, type ViewerImage } from './image-viewer.tsx'
@@ -152,6 +153,7 @@ export function LivePreviewEditorRuntime(props: LivePreviewEditorProps): ReactNo
   useEffect(() => {
     if (!root.current) return
     let disposed = false, mounted = false
+    let paletteActions: MarkdownPaletteActions | null = null
     const images = new InlineImageLoader()
     const imageCache = new Map<string, string>()
     const pendingImages = new Set<string>()
@@ -230,7 +232,17 @@ export function LivePreviewEditorRuntime(props: LivePreviewEditorProps): ReactNo
     crepe.editor.config(configureObsidianContent).use(obsidianSyntax).use(obsidianInline).use(referenceDefinition).use(headingInputRule)
       .use($prose(() => new Plugin({
         key: searchKey,
+        // Discrete palette changes carry exact authored bytes through native undo/redo.
+        // Ordinary editor transactions retain the existing serializer behavior.
+        state: {
+          init: () => null,
+          apply: transaction => {
+            const steps = transaction.steps.filter(step => step instanceof AuthoredSourceStep)
+            return steps.length ? steps.reduce((authored, step) => step.update(authored), source.current) : null
+          },
+        },
         props: {
+          attributes: () => ({ spellcheck: String(latest.current.spellCheck !== false) }),
           nodeViews: {
             tocktutor_inline(node, view, getPos, decorations) {
               const dom = document.createElement('span')
@@ -311,7 +323,9 @@ export function LivePreviewEditorRuntime(props: LivePreviewEditorProps): ReactNo
         },
         filterTransaction(transaction) {
           if (!transaction.docChanged) return true
-          if (new TextEncoder().encode(serialize(transaction.doc)).byteLength <= 2_000_000) return true
+          const steps = transaction.steps.filter(step => step instanceof AuthoredSourceStep)
+          const candidate = steps.length ? steps.reduce((authored, step) => step.update(authored), source.current) : serialize(transaction.doc)
+          if (new TextEncoder().encode(candidate).byteLength <= 2_000_000) return true
           setError('This change exceeds the note size limit.'); return false
         },
         view: view => {
@@ -319,10 +333,12 @@ export function LivePreviewEditorRuntime(props: LivePreviewEditorProps): ReactNo
           if (latest.current.editorViewRef) latest.current.editorViewRef.current = view
           return {
             update(view, previous) {
-              if (!previous.doc.eq(view.state.doc)) contentRevision++
+              const authored = searchKey.getState(view.state)
+              const authoredChanged = typeof authored === 'string' && authored !== source.current
+              if (!previous.doc.eq(view.state.doc) || authoredChanged) contentRevision++
               if (disposed || !mounted) return
-              if (!syncing.current && !withoutGeneratedHeadingIds(previous.doc).eq(withoutGeneratedHeadingIds(view.state.doc))) {
-                const markdown = preserveMermaidFenceEdit(source.current, previous.doc, view.state.doc, text => crepe.editor.action(ctx => ctx.get(parserCtx)(text))) ?? serialize(view.state.doc)
+              if (!syncing.current && (authoredChanged || !withoutGeneratedHeadingIds(previous.doc).eq(withoutGeneratedHeadingIds(view.state.doc)))) {
+                const markdown = authored ?? preserveMermaidFenceEdit(source.current, previous.doc, view.state.doc, text => crepe.editor.action(ctx => ctx.get(parserCtx)(text))) ?? serialize(view.state.doc)
                 if (markdown !== source.current) {
                   source.current = markdown
                   imageRevision++
@@ -344,11 +360,93 @@ export function LivePreviewEditorRuntime(props: LivePreviewEditorProps): ReactNo
       // Settle Crepe's trailing paragraph before edits/history/publication begin.
       viewRef.current.dispatch(viewRef.current.state.tr.setMeta('addToHistory', false))
       mounted = true
+      paletteActions = {
+        captureInsertion(block = false) {
+          const view = viewRef.current
+          if (disposed || !mounted || !view?.editable || source.current !== latest.current.content) return null
+          const { doc, selection } = view.state, authored = source.current, capturedRevision = contentRevision
+          return markdown => {
+            if (disposed || !mounted || viewRef.current !== view || contentRevision !== capturedRevision || source.current !== authored
+              || latest.current.content !== authored || !view.state.doc.eq(doc) || !view.state.selection.eq(selection)) return false
+            try {
+              const parsed = crepe.editor.action(ctx => ctx.get(parserCtx)(markdown))
+              if (parsed.childCount !== 1 || parsed.firstChild?.type.name !== 'paragraph') return false
+              // Base embeds are blocks; ordinary embeds retain the existing inline insertion.
+              const transaction = view.state.tr.replaceSelection(new Slice(parsed.content, block ? 0 : 1, block ? 0 : 1)).scrollIntoView()
+              if (block) transaction.step(AuthoredSourceStep.between(authored, serialize(transaction.doc)))
+              view.dispatch(closeHistory(transaction))
+              view.dispatch(closeHistory(view.state.tr))
+              if (view.state.doc.eq(doc)) return false // Includes rejection by the existing note-size filter.
+              view.focus()
+              return true
+            } catch { return false }
+          }
+        },
+        captureReplacement() {
+          const view = viewRef.current
+          if (disposed || !mounted || !view?.editable || source.current !== latest.current.content) return null
+          const { doc, selection } = view.state, authored = source.current, capturedRevision = contentRevision
+          return next => {
+            if (disposed || !mounted || viewRef.current !== view || contentRevision !== capturedRevision || source.current !== authored
+              || latest.current.content !== authored || !view.state.doc.eq(doc) || !view.state.selection.eq(selection)
+              || typeof next !== 'string' || new TextEncoder().encode(next).byteLength > 2_000_000) return false
+            if (next === authored) return true
+            try {
+              const before = splitLivePreviewSource(authored), after = splitLivePreviewSource(next)
+              const transaction = view.state.tr
+              if (before.body !== after.body) {
+                const parsed = crepe.editor.action(ctx => ctx.get(parserCtx)(after.body))
+                const currentContent = withoutGeneratedHeadingIds(doc).content, nextContent = withoutGeneratedHeadingIds(parsed).content
+                const start = currentContent.findDiffStart(nextContent)
+                if (start !== null) {
+                  let { a: end, b: parsedEnd } = currentContent.findDiffEnd(nextContent) ?? { a: doc.content.size, b: parsed.content.size }
+                  const overlap = start - Math.min(end, parsedEnd)
+                  if (overlap > 0) { end += overlap; parsedEnd += overlap }
+                  transaction.replace(start, end, parsed.slice(start, parsedEnd))
+                }
+              }
+              transaction.step(AuthoredSourceStep.between(authored, next)).scrollIntoView()
+              view.dispatch(closeHistory(transaction))
+              view.dispatch(closeHistory(view.state.tr))
+              if (source.current !== next) return false
+              view.focus()
+              return true
+            } catch { return false }
+          }
+        },
+        blockAtCursor() {
+          const view = viewRef.current
+          if (disposed || !mounted || !view || source.current !== latest.current.content) return null
+          const { $head } = view.state.selection, position = $head.depth > 0 ? $head.before(1) : $head.pos
+          let ordinal = -1
+          const kinds: string[] = []
+          view.state.doc.forEach((node, offset, index) => {
+            if (offset === position) ordinal = index
+            kinds.push(node.type.name === 'paragraph' && node.content.size === 0 ? 'empty-paragraph' : node.type.name)
+          })
+          return blockAtNativeOrdinal(source.current, ordinal, kinds)
+        },
+        headingAtCursor() {
+          const view = viewRef.current
+          if (disposed || !mounted || !view || source.current !== latest.current.content) return null
+          const { $head } = view.state.selection
+          let position = -1
+          for (let depth = $head.depth; depth > 0; depth--) {
+            if ($head.node(depth).type.name === 'heading') { position = $head.before(depth); break }
+          }
+          if (position < 0) return null
+          const nativeHeadings: Array<{ level: number; position: number }> = []
+          view.state.doc.descendants((node, position) => { if (node.type.name === 'heading') nativeHeadings.push({ level: node.attrs.level, position }) })
+          return headingAtNativeOrdinal(source.current, nativeHeadings.findIndex(heading => heading.position === position), nativeHeadings.map(heading => heading.level))
+        },
+      }
+      if (latest.current.paletteActionsRef) latest.current.paletteActionsRef.current = paletteActions
       setReady(true)
       publishSearch(viewRef.current)
     }).catch(reason => { if (!disposed) setError(`Live Preview could not open: ${String(reason)}`) })
     return () => {
       disposed = true
+      if (latest.current.paletteActionsRef?.current === paletteActions) latest.current.paletteActionsRef.current = null
       images.dispose()
       imageWaiters.current.delete(refreshImages)
       instance.current = null
@@ -356,6 +454,10 @@ export function LivePreviewEditorRuntime(props: LivePreviewEditorProps): ReactNo
       if (viewRef.current) void crepe.destroy()
     }
   }, [])
+
+  useEffect(() => {
+    if (ready) viewRef.current?.setProps({})
+  }, [ready, props.spellCheck])
 
   useEffect(() => { setViewerImage(null) }, [props.content, props.documentKey])
 

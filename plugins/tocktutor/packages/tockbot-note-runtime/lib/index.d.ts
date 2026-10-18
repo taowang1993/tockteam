@@ -223,6 +223,15 @@ export interface CreateDocumentRequest {
     expectedVault: VaultReference;
     path: string;
 }
+export interface CreateFolderRequest {
+    expectedVault: VaultReference;
+    path: string;
+}
+export interface CreateFolderResult {
+    generation: number;
+    path: string;
+    status: 'created';
+}
 export interface SaveDocumentRequest extends CreateDocumentRequest {
     expectedRevision: string;
 }
@@ -686,6 +695,7 @@ export declare class NoteVaultRuntime extends Service {
     inspectAttachment(requestedPath: string, expectedVault: VaultReference, signal: AbortSignal): Promise<AttachmentMetadataResult>;
     previewAttachment(requestedPath: string, expectedVault: VaultReference, signal: AbortSignal): Promise<AttachmentPreviewResult>;
     storeAttachment(request: StoreAttachmentRequest, signal: AbortSignal): Promise<StoreAttachmentResult>;
+    createFolder(request: CreateFolderRequest, signal: AbortSignal): Promise<CreateFolderResult>;
     createDocument(request: CreateDocumentRequest, signal: AbortSignal): Promise<WriteDocumentResult>;
     saveDocument(request: SaveDocumentRequest, signal: AbortSignal): Promise<WriteDocumentResult>;
 }

@@ -5390,6 +5390,42 @@ export class NoteVaultRuntime extends Service {
             throw new NoteVaultError('unsafe-target', 'Vault attachment could not be stored safely');
         }
     }
+    async createFolder(request, signal) {
+        const { root, state } = this.captureExpectedVault(request.expectedVault);
+        signal.throwIfAborted();
+        const relativePath = normalizeEntryPath(request.path);
+        if (relativePath !== request.path || relativePath.length > 4_096 || relativePath.split('/').some(part => part.startsWith('.'))) {
+            throw new NoteVaultError('invalid-path', 'Folder path must be a canonical visible vault-relative path');
+        }
+        const candidate = path.join(root, ...relativePath.split('/'));
+        assertInside(root, candidate);
+        let created = false;
+        try {
+            // Only the requested folder is created; its parent must already exist.
+            const parent = await bindDestinationParent(root, candidate);
+            await assertDestinationParentBound(root, parent);
+            signal.throwIfAborted();
+            this.assertCapturedVault(state, root);
+            await mkdir(candidate, { mode: 0o700 });
+            created = true;
+            await assertDestinationParentBound(root, parent);
+            const entry = await lstat(candidate, { bigint: true });
+            if (!entry.isDirectory() || entry.isSymbolicLink())
+                throw new Error('The created folder changed identity');
+            await assertClaimedEntryConfined(root, candidate, entry);
+            this.emitEntryChange('created', relativePath, state);
+            return { generation: state.generation, path: relativePath, status: 'created' };
+        }
+        catch (error) {
+            if (created)
+                throw new NoteVaultError('partial', 'The folder was created but could not be inspected. Refresh Files before retrying');
+            if (error instanceof NoteVaultError || (error instanceof Error && error.name === 'AbortError'))
+                throw error;
+            if (error.code === 'EEXIST')
+                throw new NoteVaultError('exists', 'An entry already exists at that folder path');
+            throw new NoteVaultError('unsafe-target', 'The folder could not be created safely in an existing parent');
+        }
+    }
     async createDocument(request, signal) {
         const { root, state } = this.captureExpectedVault(request.expectedVault);
         signal.throwIfAborted();

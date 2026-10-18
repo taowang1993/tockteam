@@ -35,6 +35,7 @@ export declare function LivePreviewView(props: {
     declaredTypes?: ObsidianPropertyTypes | undefined;
     commandRef?: LivePreviewEditorProps['commandRef'];
     insertTextRef?: LivePreviewEditorProps['insertTextRef'];
+    paletteActionsRef?: LivePreviewEditorProps['paletteActionsRef'];
     slashLinks?: LivePreviewEditorProps['slashLinks'];
     onUploadImage?: LivePreviewEditorProps['onUploadImage'];
     onOpenInternalLink?: LivePreviewEditorProps['onOpenInternalLink'];
@@ -54,6 +55,7 @@ export declare function LivePreviewView(props: {
     propertyDrafts?: LivePreviewEditorProps['propertyDrafts'];
     suggestions?: LivePreviewEditorProps['suggestions'];
     onChangePropertyType?: LivePreviewEditorProps['onChangePropertyType'];
+    spellCheck?: boolean;
     onToggleTask(index: number): void;
     searchCurrentIndex?: number | null;
     searchQuery?: string;

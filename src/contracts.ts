@@ -11,6 +11,7 @@ import type { TrustedSettingsUpdate, TrustedSettingsResult, TrustedSettingsSnaps
 import type { TrustedRaycastExtensionId } from './trusted-raycast-descriptors.ts'
 import type { LauncherSettingsSnapshot } from './launcher-settings-contract.ts'
 import type { LauncherWorkbenchRoute, TockTeamDestination } from './launcher-navigation.ts'
+import type { DesktopWindowCommand } from './desktop-window-commands.ts'
 
 export type { DesktopLauncherState } from './launcher-window-contract.ts'
 import type {
@@ -138,6 +139,10 @@ export interface WebClipDesktopBridge {
 /** Browser-safe desktop bridge made available through contextBridge. */
 export interface DesktopBridge {
   readonly windowKind: 'workbench' | 'note-popout'
+  windowCommands?: {
+    list(): Promise<readonly DesktopWindowCommand[]>
+    run(command: DesktopWindowCommand): Promise<boolean>
+  }
   chooseWorkspace(): Promise<string[]>
   launcher: DesktopLauncherBridge
   appUpdate: DesktopAppUpdateBridge

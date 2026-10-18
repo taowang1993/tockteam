@@ -417,6 +417,113 @@ export async function fetchPublicText(value, options = {}) {
         return { contentType: type, text: await readBoundedText(response, limits, signal), url };
     });
 }
+async function readBoundedBinary(response, maxBytes, signal) {
+    const length = response.headers.get('content-length');
+    if (length !== null && (!/^\d+$/u.test(length) || Number(length) > maxBytes))
+        return fail('body', 'The response body is too large.');
+    const reader = response.body?.getReader();
+    if (!reader)
+        return fail('body', 'The response body is empty.');
+    const chunks = [];
+    let total = 0;
+    try {
+        while (true) {
+            const { done, value } = await abortable(reader.read(), signal);
+            if (done)
+                break;
+            total += value.byteLength;
+            if (total > maxBytes)
+                return fail('body', 'The response body is too large.');
+            chunks.push(value);
+        }
+    }
+    catch (error) {
+        await reader.cancel().catch(() => undefined);
+        throw error;
+    }
+    finally {
+        reader.releaseLock();
+    }
+    if (total === 0)
+        return fail('body', 'The response body is empty.');
+    if (length !== null && total !== Number(length))
+        return fail('body', 'The response body length does not match its header.');
+    return Buffer.concat(chunks, total);
+}
+export const defaultPublicAttachmentMaxBytes = 5 * 1024 * 1024;
+const attachmentExtensions = {
+    'application/pdf': 'pdf',
+    'image/png': 'png',
+    'image/jpeg': 'jpg',
+    'image/gif': 'gif',
+    'image/webp': 'webp',
+    'image/avif': 'avif',
+    'audio/mpeg': 'mp3',
+    'audio/wav': 'wav',
+    'audio/ogg': 'ogg',
+    'audio/mp4': 'm4a',
+    'audio/webm': 'weba',
+    'video/mp4': 'mp4',
+    'video/quicktime': 'mov',
+    'video/ogg': 'ogg',
+    'video/webm': 'webm',
+};
+function rasterMimeType(data) {
+    return data.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')) ? 'image/png'
+        : data.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex')) ? 'image/jpeg'
+            : /^GIF8[79]a$/u.test(data.subarray(0, 6).toString('latin1')) ? 'image/gif'
+                : data.subarray(0, 4).toString('latin1') === 'RIFF' && data.subarray(8, 12).toString('latin1') === 'WEBP' ? 'image/webp'
+                    : data.subarray(4, 8).toString('latin1') === 'ftyp' && /avif|avis/u.test(data.subarray(8, 32).toString('latin1')) ? 'image/avif'
+                        : null;
+}
+/** Container signatures only; this is not a media-validity or malware scan. */
+function attachmentMimeType(data, declared) {
+    const raster = rasterMimeType(data);
+    if (raster)
+        return raster;
+    const prefix = data.subarray(0, 12).toString('latin1');
+    if (/^%PDF-[12]\.\d/u.test(prefix))
+        return 'application/pdf';
+    if (prefix.startsWith('ID3') && data.length >= 10 && data[3] >= 2 && data[3] <= 4
+        || data.length >= 4 && data[0] === 0xff && (data[1] & 0xe0) === 0xe0 && (data[1] & 0x18) !== 0x08 && (data[1] & 0x06) !== 0
+            && (data[2] & 0xf0) !== 0 && (data[2] & 0xf0) !== 0xf0 && (data[2] & 0x0c) !== 0x0c)
+        return 'audio/mpeg';
+    if (prefix.startsWith('RIFF') && prefix.slice(8) === 'WAVE')
+        return 'audio/wav';
+    if (prefix.startsWith('OggS') && data.length >= 27 && data[4] === 0)
+        return declared === 'video/ogg' ? 'video/ogg' : 'audio/ogg';
+    if (prefix.slice(4, 8) === 'ftyp') {
+        const brand = prefix.slice(8);
+        if (brand === 'qt  ')
+            return 'video/quicktime';
+        if (brand === 'M4A ' || brand === 'M4B ')
+            return 'audio/mp4';
+        if (['isom', 'iso2', 'mp41', 'mp42', 'avc1', 'dash'].includes(brand))
+            return declared === 'audio/mp4' ? 'audio/mp4' : 'video/mp4';
+    }
+    if (data.subarray(0, 4).equals(Buffer.from('1a45dfa3', 'hex')) && data.subarray(4, 128).includes(Buffer.from('4282847765626d', 'hex'))) {
+        return declared === 'audio/webm' ? 'audio/webm' : 'video/webm';
+    }
+    return null;
+}
+/** Explicit downloads use the existing public transport, never renderer credentials or private addresses. */
+export async function fetchPublicAttachment(value, options = {}) {
+    const limits = checkedLimits({ maxResponseBytes: defaultPublicAttachmentMaxBytes, ...options.limits });
+    limits.maxResponseBytes = Math.min(limits.maxResponseBytes, defaultPublicAttachmentMaxBytes);
+    return await fetchPublicResource(value, { ...options, limits }, Object.keys(attachmentExtensions).join(','), async (response, bounds, signal, url) => {
+        if (response.status !== 200 || response.headers.has('content-range'))
+            return fail('status', 'A complete attachment response is required.');
+        const declaredType = response.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase() ?? '';
+        if (declaredType !== 'application/octet-stream' && !Object.hasOwn(attachmentExtensions, declaredType))
+            return fail('content-type', 'A supported attachment type is required.');
+        const data = await readBoundedBinary(response, bounds.maxResponseBytes, signal);
+        const mimeType = attachmentMimeType(data, declaredType);
+        if (!mimeType || declaredType !== 'application/octet-stream' && declaredType !== mimeType && !(declaredType.startsWith('image/') && mimeType.startsWith('image/'))) {
+            return fail('content-type', 'A supported attachment signature matching its type is required.');
+        }
+        return { dataBase64: data.toString('base64'), mimeType, extension: attachmentExtensions[mimeType], byteLength: data.length, url };
+    });
+}
 /** Public raster bytes only: no cookies, active SVG, renderer network access, or private redirects. */
 export async function fetchPublicImage(value, options = {}) {
     const imageOptions = { ...options, limits: { maxResponseBytes: defaultPublicImageMaxBytes, ...options.limits } };
@@ -424,40 +531,9 @@ export async function fetchPublicImage(value, options = {}) {
         const declaredType = response.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase() ?? '';
         if (!/^image\/(?:png|jpeg|gif|webp|avif)$/u.test(declaredType))
             return fail('content-type', 'A raster image is required.');
-        const length = response.headers.get('content-length');
-        if (length !== null && (!/^\d+$/u.test(length) || Number(length) > limits.maxResponseBytes))
-            return fail('body', 'The image is too large.');
-        const reader = response.body?.getReader();
-        if (!reader)
-            return fail('body', 'The image is empty.');
-        const chunks = [];
-        let total = 0;
-        try {
-            while (true) {
-                const { done, value } = await abortable(reader.read(), signal);
-                if (done)
-                    break;
-                total += value.byteLength;
-                if (total > limits.maxResponseBytes)
-                    return fail('body', 'The image is too large.');
-                chunks.push(value);
-            }
-        }
-        catch (error) {
-            await reader.cancel().catch(() => undefined);
-            throw error;
-        }
-        finally {
-            reader.releaseLock();
-        }
-        const data = Buffer.concat(chunks, total);
+        const data = await readBoundedBinary(response, limits.maxResponseBytes, signal);
         // CDNs can label JPEG bytes as PNG. Publish the verified raster type, not the header or URL suffix.
-        const mimeType = data.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')) ? 'image/png'
-            : data.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex')) ? 'image/jpeg'
-                : /^GIF8[79]a$/u.test(data.subarray(0, 6).toString('ascii')) ? 'image/gif'
-                    : data.subarray(0, 4).toString('ascii') === 'RIFF' && data.subarray(8, 12).toString('ascii') === 'WEBP' ? 'image/webp'
-                        : data.subarray(4, 8).toString('ascii') === 'ftyp' && /avif|avis/u.test(data.subarray(8, 32).toString('ascii')) ? 'image/avif'
-                            : null;
+        const mimeType = rasterMimeType(data);
         if (!mimeType)
             return fail('content-type', 'A supported raster image signature is required.');
         return { dataBase64: data.toString('base64'), mimeType, url };

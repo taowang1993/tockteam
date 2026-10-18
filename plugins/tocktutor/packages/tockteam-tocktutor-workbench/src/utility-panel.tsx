@@ -5,7 +5,8 @@ import { Input } from '@tockteam/ui/input'
 import { Label } from '@tockteam/ui/label'
 import { NativeSelect, NativeSelectOption } from '@tockteam/ui/native-select'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@tockteam/ui/tooltip'
-import { useRef, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { AttachmentPreviewContent } from './attachment-preview.tsx'
 import { ExecutableBaseView } from './base-executable-view.tsx'
 import { CanvasBoard } from './canvas-board.tsx'
 import { BUILTIN_TEMPLATES } from './capture.ts'
@@ -70,11 +71,13 @@ export function WorkbenchSidebarViews(props: TockTutorRouteViewProps & { view: W
   const { snapshot, view } = props
   const open = view === 'outline' || view === 'backlinks' || view === 'outgoing-links' || view === 'properties' || view === 'tags'
   const links = snapshot.links?.path === snapshot.path ? snapshot.links : null
+  const backlinkLinks = links?.generation === snapshot.vault?.generation ? links : null
+  const pane = snapshot.panes.find(candidate => candidate.id === snapshot.focusedPaneId)
   return <div className="flex h-full min-h-0 flex-col [&[hidden]]:hidden" hidden={!open} {...(open ? {} : { inert: '' })}>
-    <header className="flex h-10 shrink-0 items-center border-b border-[var(--tt-border)] px-3"><h2 className="m-0 text-sm">{view === 'properties' ? 'All Properties' : view === null ? '' : UTILITY_TITLES[view]}</h2></header>
-    <div className="min-h-0 flex-1 overflow-auto p-3">
+    {view !== 'backlinks' && <header className="flex h-10 shrink-0 items-center border-b border-[var(--tt-border)] px-3"><h2 className="m-0 text-sm">{view === 'properties' ? 'All Properties' : view === null ? '' : UTILITY_TITLES[view]}</h2></header>}
+    <div className={`min-h-0 flex-1 overflow-auto ${view === 'backlinks' ? 'px-2 pb-3 pt-1 [scrollbar-gutter:stable]' : 'p-3'}`}>
       <section aria-label="Outline" hidden={view !== 'outline'}>{view === 'outline' && <NoteOutlinePanel snapshot={snapshot} onJumpToLine={props.onJumpToLine} />}</section>
-      <section aria-label="Backlinks" hidden={view !== 'backlinks'}><NoteBacklinks links={links} loading={snapshot.linksLoading === true} onRetry={props.onLoadRelationships} onSelect={props.onSelect} /></section>
+      <section aria-label="Backlinks" hidden={view !== 'backlinks'}><NoteBacklinks key={`${snapshot.vault?.id}:${snapshot.vault?.generation}:${snapshot.focusedPaneId}:${pane?.activeTabId ?? ''}:${snapshot.path}`} links={backlinkLinks} loading={snapshot.linksLoading === true} onRetry={props.onLoadRelationships} onSelect={props.onSelect} /></section>
       <section aria-label="Outgoing Links" hidden={view !== 'outgoing-links'}><NoteOutgoingLinks links={links} loading={snapshot.linksLoading === true} onRetry={props.onLoadRelationships} onSelect={props.onSelect} /></section>
       <section aria-label="Tags" hidden={view !== 'tags'}><VaultTags key={snapshot.vault?.id ?? 'inactive'} tags={snapshot.facets?.tags ?? []} onSearch={tag => { props.onOpenSearch?.(); props.onSearchChange?.(`tag:${tag}`); props.onSearchMode?.('query'); props.onRunSearch?.() }} /></section>
       <section aria-label="All Properties" hidden={view !== 'properties'}><VaultProperties key={snapshot.vault?.id ?? 'inactive'} properties={snapshot.facets?.properties ?? []} onSearch={key => { props.onOpenSearch?.(); props.onSearchChange?.(`[${key}]`); props.onRunSearch?.() }} /></section>
@@ -82,38 +85,14 @@ export function WorkbenchSidebarViews(props: TockTutorRouteViewProps & { view: W
   </div>
 }
 
-function snapshotDateLabel(createdAt: number): string {
-  const date = new Date(createdAt)
-  return Number.isNaN(date.getTime()) ? 'Unknown time' : date.toLocaleString(undefined, { day: 'numeric', hour: 'numeric', minute: '2-digit', month: 'short' })
-}
-
-function snapshotRevisionLabel(digest: string): string {
-  return digest.startsWith('sha256:') ? digest.slice(7, 15) : digest.slice(0, 8)
-}
-
 export function WorkbenchUtilities(props: WorkbenchUtilitiesProps): ReactNode {
   const { snapshot } = props
-  const open = props.view !== null
-  const [rovingSnapshotId, setRovingSnapshotId] = useState<string | null>(null)
-  const recoverySnapshots = (snapshot.snapshots ?? []).filter(entry => snapshot.path !== null && entry.path === snapshot.path)
-  const selectedSnapshot = snapshot.path !== null
-    && snapshot.selectedSnapshot?.snapshot.path === snapshot.path
-    ? snapshot.selectedSnapshot
-    : null
-  const rovingId = recoverySnapshots.some(entry => entry.id === rovingSnapshotId)
-    ? rovingSnapshotId
-    : selectedSnapshot?.snapshot.id ?? recoverySnapshots[0]?.id ?? null
-  const snapshotOptionRefs = useRef(new Map<string, HTMLButtonElement>())
-  const selectSnapshot = (id: string): void => {
-    setRovingSnapshotId(id)
-    props.onReadSnapshot?.(id)
-    snapshotOptionRefs.current.get(id)?.focus()
-  }
+  const open = props.view !== null && props.view !== 'recovery'
   return (
         <aside
           aria-hidden={!open}
           aria-label="Workbench Utilities"
-          className={`tocktutor-right-panel invisible grid min-h-0 min-w-0 w-0 translate-x-6 auto-rows-max grid-rows-[40px] overflow-x-hidden overflow-y-auto border-l border-[var(--tt-border)] bg-[var(--tt-panel)] data-[open=false]:border-l-0 opacity-0 shadow-none transition-[width,opacity,transform,visibility] [transition-duration:420ms,300ms,460ms,0s] [transition-timing-function:cubic-bezier(.16,1,.3,1),cubic-bezier(.16,1,.3,1),cubic-bezier(.16,1,.3,1),linear] [transition-delay:0s,0s,0s,420ms] pointer-events-none data-[open=true]:visible data-[open=true]:w-[min(300px,calc(100vw-262px))] data-[view=recovery]:w-[min(560px,calc(100vw-262px))] data-[open=true]:translate-x-0 data-[open=true]:opacity-100 data-[open=true]:[transition-delay:0s] data-[open=true]:pointer-events-auto [&>:not(.tocktutor-assistant-resize)]:min-w-[min(300px,calc(100vw-262px))] ${props.view === 'graph' ? 'z-20 !absolute !inset-y-0 !right-0 !left-[var(--tocktutor-sidebar-width)] !h-auto !w-auto !translate-x-0 !visible !overflow-hidden !border-l-0 !opacity-100 !pointer-events-auto [&>:not(.tocktutor-assistant-resize)]:min-w-0' : ''}`}
+          className={`tocktutor-right-panel invisible grid min-h-0 min-w-0 w-0 translate-x-6 auto-rows-max grid-rows-[40px] overflow-x-hidden overflow-y-auto border-l border-[var(--tt-border)] bg-[var(--tt-panel)] data-[open=false]:border-l-0 opacity-0 shadow-none transition-[width,opacity,transform,visibility] [transition-duration:420ms,300ms,460ms,0s] [transition-timing-function:cubic-bezier(.16,1,.3,1),cubic-bezier(.16,1,.3,1),cubic-bezier(.16,1,.3,1),linear] [transition-delay:0s,0s,0s,420ms] pointer-events-none data-[open=true]:visible data-[open=true]:w-[min(300px,calc(100vw-262px))] data-[open=true]:translate-x-0 data-[open=true]:opacity-100 data-[open=true]:[transition-delay:0s] data-[open=true]:pointer-events-auto [&>:not(.tocktutor-assistant-resize)]:min-w-[min(300px,calc(100vw-262px))] ${props.view === 'graph' ? 'z-20 !absolute !inset-y-0 !right-0 !left-[var(--tocktutor-sidebar-width)] !h-auto !w-auto !translate-x-0 !visible !overflow-hidden !border-l-0 !opacity-100 !pointer-events-auto [&>:not(.tocktutor-assistant-resize)]:min-w-0' : ''}`}
           data-open={open}
           data-view={props.view ?? undefined}
           {...(open ? {} : { inert: '' })}
@@ -127,82 +106,6 @@ export function WorkbenchUtilities(props: WorkbenchUtilitiesProps): ReactNode {
               <TooltipContent>Close Utility Panel</TooltipContent>
             </Tooltip>
           </header>
-          <section aria-label="File Recovery" className="p-3" hidden={props.view !== 'recovery'}>
-            <div className="flex items-center justify-end gap-2">
-              <span className="flex gap-1">
-                <Button unstyled className="rounded border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs" disabled={snapshot.path === null} onClick={props.onCaptureSnapshot} type="button">Capture</Button>
-                <Button unstyled className="rounded border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs" disabled={recoverySnapshots.length === 0} onClick={props.onClearSnapshots} type="button">Clear</Button>
-                <Button unstyled className="rounded border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs" onClick={props.onOpenRecovery} type="button">Refresh</Button>
-              </span>
-            </div>
-            {snapshot.draftRecovered === true && <Alert unstyled className="mt-2" role="status">A local draft was recovered for this note.</Alert>}
-            <div className="mt-2 flex gap-2">
-              <Button unstyled className="rounded border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs" disabled={snapshot.path === null} onClick={props.onTrashCurrent} type="button">Move Current File to Trash</Button>
-            </div>
-            <div className="mt-3 grid min-w-0 gap-3 grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] max-[640px]:grid-cols-1">
-              <section aria-label="Snapshot Selector" className="min-w-0">
-                <h3 className="mb-1 text-xs">Snapshots</h3>
-                {recoverySnapshots.length > 0 ? (
-                  <div aria-label="Recovery Snapshots" className="grid min-w-0 gap-1 overflow-auto" role="listbox">
-                    {recoverySnapshots.map((snapshotEntry, index) => {
-                      const selected = selectedSnapshot?.snapshot.id === snapshotEntry.id
-                      return (
-                        <div className="grid min-w-0 gap-1 rounded-md" key={snapshotEntry.id}>
-                          <Button
-                            unstyled
-                            aria-selected={selected}
-                            className="grid min-w-0 gap-0.5 rounded-md border border-[var(--tt-border)] bg-transparent px-2 py-1.5 text-left text-xs outline-none hover:bg-[var(--tt-selected)] focus-visible:bg-[var(--tt-selected)] aria-selected:border-[var(--tt-accent)] aria-selected:bg-[var(--tt-selected)]"
-                            onClick={() => { selectSnapshot(snapshotEntry.id) }}
-                            onKeyDown={event => {
-                              if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
-                              event.preventDefault()
-                              const offset = event.key === 'ArrowDown' ? 1 : -1
-                              const next = (index + offset + recoverySnapshots.length) % recoverySnapshots.length
-                              const nextSnapshot = recoverySnapshots[next]
-                              if (nextSnapshot !== undefined) selectSnapshot(nextSnapshot.id)
-                            }}
-                            ref={element => {
-                              if (element === null) snapshotOptionRefs.current.delete(snapshotEntry.id)
-                              else snapshotOptionRefs.current.set(snapshotEntry.id, element)
-                            }}
-                            role="option"
-                            tabIndex={snapshotEntry.id === rovingId ? 0 : -1}
-                            type="button"
-                          >
-                            <span className="truncate font-medium">Snapshot {String(index + 1)} · {snapshotEntry.reason}</span>
-                            <span className="truncate text-[10px] text-[var(--tt-muted)]">{snapshotDateLabel(snapshotEntry.createdAt)} · rev {snapshotRevisionLabel(snapshotEntry.digest)}</span>
-                          </Button>
-                        </div>
-                      )
-                    })}
-                  </div>
-                ) : <span className="text-xs text-[var(--tt-muted)]">No snapshots for the active file.</span>}
-              </section>
-              <section aria-label="Selected Snapshot Content" className="grid min-w-0 content-start gap-2">
-                <h3 className="mb-0 text-xs">Snapshot Preview</h3>
-                {selectedSnapshot !== null ? (
-                  <>
-                    <div className="truncate text-[10px] text-[var(--tt-muted)]">{snapshotDateLabel(selectedSnapshot.snapshot.createdAt)} · rev {snapshotRevisionLabel(selectedSnapshot.snapshot.digest)}</div>
-                    <pre aria-label="Snapshot Preview" className="m-0 max-h-48 min-h-24 overflow-auto whitespace-pre-wrap break-words rounded-md border border-[var(--tt-border)] bg-[color-mix(in_srgb,var(--tt-text)_3%,transparent)] p-2 text-[11px] leading-4">{selectedSnapshot.content}</pre>
-                    <div className="flex min-w-0 flex-wrap gap-1">
-                      <Button unstyled className="rounded border border-[var(--tt-border)] bg-transparent px-2 py-1 text-[11px] text-inherit" onClick={() => { props.onRestoreSnapshotOverwrite?.(selectedSnapshot.snapshot.id) }} type="button">Restore Original</Button>
-                      <Button unstyled className="rounded border border-[var(--tt-border)] bg-transparent px-2 py-1 text-[11px] text-inherit" onClick={() => { props.onRestoreSnapshot?.(selectedSnapshot.snapshot.id) }} type="button">Restore as New</Button>
-                    </div>
-                  </>
-                ) : <span className="text-xs text-[var(--tt-muted)]">Select a snapshot to inspect its content.</span>}
-              </section>
-            </div>
-            <h3 className="mt-3 mb-1 text-xs">Trash</h3>
-            <div className="grid gap-1">
-              {(snapshot.trash ?? []).map((entry, index) => (
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1" key={entry.id}>
-                  <span className="truncate text-xs">{entry.originalPath}</span>
-                  <Button unstyled aria-label={`Restore Trash Entry ${String(index + 1)}`} className="rounded border border-[var(--tt-border)] bg-transparent px-2 py-1 text-xs" onClick={() => { props.onRestoreTrash?.(entry.id) }} type="button">Restore</Button>
-                </div>
-              ))}
-              {(snapshot.trash?.length ?? 0) === 0 && <span className="text-xs text-[var(--tt-muted)]">Trash is empty.</span>}
-            </div>
-          </section>
           <section aria-label="Web Viewer" className="min-h-80 p-3" hidden={props.view !== 'web'}>
             <div className="flex min-h-72 flex-col">{props.webViewerPanel ?? <Alert unstyled role="status">Web Viewer is unavailable.</Alert>}</div>
           </section>
@@ -243,10 +146,7 @@ export function WorkbenchUtilities(props: WorkbenchUtilitiesProps): ReactNode {
             {snapshot.attachmentPreview !== null && snapshot.attachmentPreview !== undefined && (
               <div className="mt-2 rounded border border-[var(--tt-border)] p-2">
                 <div className="flex justify-between gap-2"><strong className="truncate text-xs">{snapshot.attachmentPreview.path}</strong><Button unstyled aria-label="Close Attachment Preview" className="border-0 bg-transparent" onClick={props.onCloseAttachmentPreview} type="button"><WorkbenchGlyph kind="close" /></Button></div>
-                {snapshot.attachmentPreview.mediaKind === 'image' && <img alt={snapshot.attachmentPreview.path} className="mt-2 max-h-48 max-w-full" src={`data:${snapshot.attachmentPreview.mimeType};base64,${snapshot.attachmentPreview.dataBase64}`} />}
-                {snapshot.attachmentPreview.mediaKind === 'audio' && <audio aria-label={snapshot.attachmentPreview.path} className="mt-2 w-full" controls src={`data:${snapshot.attachmentPreview.mimeType};base64,${snapshot.attachmentPreview.dataBase64}`} />}
-                {snapshot.attachmentPreview.mediaKind === 'video' && <video aria-label={snapshot.attachmentPreview.path} className="mt-2 max-h-48 max-w-full" controls src={`data:${snapshot.attachmentPreview.mimeType};base64,${snapshot.attachmentPreview.dataBase64}`} />}
-                {snapshot.attachmentPreview.mediaKind === 'pdf' && <iframe className="mt-2 h-48 w-full" sandbox="" src={`data:${snapshot.attachmentPreview.mimeType};base64,${snapshot.attachmentPreview.dataBase64}`} title={snapshot.attachmentPreview.path} />}
+                <AttachmentPreviewContent key={`${snapshot.attachmentPreview.path}:${snapshot.attachmentPreview.digest}`} preview={snapshot.attachmentPreview} />
               </div>
             )}
           </section>

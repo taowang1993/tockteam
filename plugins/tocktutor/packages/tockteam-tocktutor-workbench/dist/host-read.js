@@ -306,6 +306,7 @@ let TockTutorWorkbenchGateway = (() => {
     let _storeAttachment_decorators;
     let _openDocument_decorators;
     let _listTree_decorators;
+    let _createFolder_decorators;
     let _createDocument_decorators;
     let _saveDocument_decorators;
     let _renameDocument_decorators;
@@ -346,6 +347,7 @@ let TockTutorWorkbenchGateway = (() => {
             _storeAttachment_decorators = [Remote];
             _openDocument_decorators = [Remote];
             _listTree_decorators = [Remote];
+            _createFolder_decorators = [Remote];
             _createDocument_decorators = [Remote];
             _saveDocument_decorators = [Remote];
             _renameDocument_decorators = [Remote];
@@ -383,6 +385,7 @@ let TockTutorWorkbenchGateway = (() => {
             __esDecorate(this, null, _storeAttachment_decorators, { kind: "method", name: "storeAttachment", static: false, private: false, access: { has: obj => "storeAttachment" in obj, get: obj => obj.storeAttachment }, metadata: _metadata }, null, _instanceExtraInitializers);
             __esDecorate(this, null, _openDocument_decorators, { kind: "method", name: "openDocument", static: false, private: false, access: { has: obj => "openDocument" in obj, get: obj => obj.openDocument }, metadata: _metadata }, null, _instanceExtraInitializers);
             __esDecorate(this, null, _listTree_decorators, { kind: "method", name: "listTree", static: false, private: false, access: { has: obj => "listTree" in obj, get: obj => obj.listTree }, metadata: _metadata }, null, _instanceExtraInitializers);
+            __esDecorate(this, null, _createFolder_decorators, { kind: "method", name: "createFolder", static: false, private: false, access: { has: obj => "createFolder" in obj, get: obj => obj.createFolder }, metadata: _metadata }, null, _instanceExtraInitializers);
             __esDecorate(this, null, _createDocument_decorators, { kind: "method", name: "createDocument", static: false, private: false, access: { has: obj => "createDocument" in obj, get: obj => obj.createDocument }, metadata: _metadata }, null, _instanceExtraInitializers);
             __esDecorate(this, null, _saveDocument_decorators, { kind: "method", name: "saveDocument", static: false, private: false, access: { has: obj => "saveDocument" in obj, get: obj => obj.saveDocument }, metadata: _metadata }, null, _instanceExtraInitializers);
             __esDecorate(this, null, _renameDocument_decorators, { kind: "method", name: "renameDocument", static: false, private: false, access: { has: obj => "renameDocument" in obj, get: obj => obj.renameDocument }, metadata: _metadata }, null, _instanceExtraInitializers);
@@ -522,6 +525,13 @@ let TockTutorWorkbenchGateway = (() => {
             assertTreeRequest(request);
             signal.throwIfAborted();
             return this.ctx.noteVault.listTree(request, signal);
+        }
+        async createFolder(request, signal) {
+            assertRecord(request, 'Folder request');
+            assertVaultReference(request.expectedVault);
+            assertEntryPath(request.path);
+            signal.throwIfAborted();
+            return this.ctx.noteVault.createFolder(request, signal);
         }
         async createDocument(request, signal) {
             assertCreateRequest(request);

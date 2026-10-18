@@ -35,7 +35,7 @@ export function LinkedNotePane({ controller, id }: { controller: WorkbenchRouteC
       <Button size="sm" variant="ghost" disabled={!linked.path} aria-pressed={linked.pinned} onClick={() => { if (current()) controller.toggleLinkedPin(id) }}>{linked.pinned ? 'Unpin' : 'Pin'}</Button>
       <Button size="sm" variant="ghost" aria-label={`Close ${title} Linked View`} onClick={() => { if (current()) void controller.closePane(id) }}>Close</Button>
     </header>}
-    <div className={cn('min-h-0 min-w-0 overflow-auto', linked.kind === 'graph' ? 'relative' : linked.kind === 'properties' ? 'p-3' : 'p-5')}>
+    <div className={cn('min-h-0 min-w-0 overflow-auto', linked.kind === 'graph' ? 'relative' : linked.kind === 'properties' || linked.kind === 'backlinks' ? 'p-3' : 'p-5')}>
       {linked.kind === 'properties' && save}
       {snapshot.saveStatus === 'save-failed' && <Alert unstyled role="alert">{snapshot.message}</Alert>}
       {!linked.path ? <Alert unstyled role="status">No active editor note.</Alert>
@@ -44,7 +44,7 @@ export function LinkedNotePane({ controller, id }: { controller: WorkbenchRouteC
             : snapshot.documentKind !== 'markdown' && !loading ? <Alert unstyled role="status">Open a Markdown note to use this linked view.</Alert>
               : <>
                 {(linked.kind === 'backlinks' || linked.kind === 'outgoing-links' || linked.kind === 'graph') && snapshot.saveStatus !== 'saved' && <Alert unstyled role="status">Relationships reflect the saved note. Save to refresh.</Alert>}
-                {linked.kind === 'backlinks' && <NoteBacklinks links={snapshot.links} loading={snapshot.linksLoading === true} onSelect={onSelect} onRetry={retry} />}
+                {linked.kind === 'backlinks' && <NoteBacklinks key={`${snapshot.vault?.id}:${snapshot.vault?.generation}:${id}:${lifetime}:${linked.sourceGroupId ?? ''}:${linked.sourceTabId ?? ''}:${linked.path}`} links={snapshot.path === linked.path && snapshot.links?.path === linked.path && snapshot.links?.generation === snapshot.vault?.generation ? snapshot.links : null} loading={snapshot.linksLoading === true} onSelect={onSelect} onRetry={retry} />}
                 {linked.kind === 'outgoing-links' && <NoteOutgoingLinks links={snapshot.links} loading={snapshot.linksLoading === true} onSelect={onSelect} onRetry={retry} />}
                 {linked.kind === 'properties' && <MarkdownDocumentHeader key={lifetime} compact declaredTypes={controller.getObsidianPropertyTypes()} editableProperties source={snapshot.source} propertyDrafts={controller.getPropertyDrafts(id)} suggestions={controller.getPropertySuggestions()} onChangePropertyType={property.changeType} onAddProperty={key => property.set(key, '')} onSetProperty={property.set} onRenameProperty={property.rename} onRemoveProperty={property.remove} />}
                 {linked.kind === 'outline' && <NoteOutlinePanel snapshot={snapshot} onJumpToLine={undefined} onNavigateHeading={async (headings, index) => {

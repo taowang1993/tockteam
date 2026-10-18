@@ -31,6 +31,90 @@ function fixture() {
   return { files, storage, remote, emit: (event: unknown) => listener(event), controller: new WorkbenchRouteController(remote, () => {}, () => new Date(), storage) }
 }
 
+it('BI1 Backlinks: rejects stale linked path and generation', async () => {
+  const { LinkedNotePane } = await import('../src/linked-note-pane.tsx')
+  const { controller, remote } = fixture()
+  remote.tocktutorWorkbench.links = ({ path }) => ok({
+    generation: 1, path, backlinks: ['Two.md'],
+    backlinkDetails: [{ sourcePath: 'Two.md', resolvedPath: path, status: 'resolved', line: 2, authoredTarget: 'One', displayText: 'One', kind: 'wiki', fragment: null, normalizedTarget: 'One' }],
+    outgoing: [], outgoingDetails: [], cursor: null, complete: true, truncated: false, truncationReason: null, warnings: [], scan: { bytes: 10, entries: 2, files: 2 }, tagRelations: [], unlinkedMentions: [],
+  })
+  let view: ReturnType<typeof render> | undefined
+  let projected: ReturnType<WorkbenchRouteController['getPaneSnapshot']>
+  let projectionSpy: ReturnType<typeof vi.spyOn> | undefined
+  let loadSpy: ReturnType<typeof vi.spyOn> | undefined
+  try {
+    await controller.syncLocation('/tocktutor/One.md')
+    const source = controller.getSnapshot().focusedPaneId
+    expect(await controller.openLinkedView(source, 'backlinks')).toBe(true)
+    const id = controller.getSnapshot().panes.find(pane => pane.linkedView?.kind === 'backlinks')!.id
+    const ready = controller.getPaneSnapshot(id)
+    projected = { ...ready, links: { ...ready.links!, path: 'Wrong.md' } }
+    const originalProjection = controller.getPaneSnapshot.bind(controller)
+    projectionSpy = vi.spyOn(controller, 'getPaneSnapshot').mockImplementation(owner => owner === id ? projected : originalProjection(owner))
+    loadSpy = vi.spyOn(controller, 'loadLinkedView').mockResolvedValue(true)
+    view = render(<LinkedNotePane controller={controller} id={id} />)
+    const pane = screen.getByRole('region', { name: 'Backlinks Linked View' })
+    expect(within(pane).queryByRole('button', { name: 'Open Linked Mention Two.md' })).toBeNull()
+    loadSpy.mockClear()
+    fireEvent.click(within(pane).getByRole('button', { name: 'Retry' }))
+    expect(loadSpy).toHaveBeenCalledExactlyOnceWith(id)
+    projected = { ...ready, links: { ...ready.links!, generation: 2 } }
+    view.rerender(<LinkedNotePane controller={controller} id={id} />)
+    expect(within(pane).queryByRole('button', { name: 'Open Linked Mention Two.md' })).toBeNull()
+    projected = ready
+    view.rerender(<LinkedNotePane controller={controller} id={id} />)
+    expect(within(pane).getByRole('button', { name: 'Open Linked Mention Two.md' })).toBeDefined()
+  } finally { view?.unmount(); projectionSpy?.mockRestore(); loadSpy?.mockRestore(); await controller.dispose() }
+})
+
+it('BI1 Backlinks: navigates through the pinned bound source group and tab', async () => {
+  const { LinkedNotePane } = await import('../src/linked-note-pane.tsx')
+  const { controller, remote, files } = fixture()
+  files.set('Two.md', '# Two\n[[One]]\n')
+  remote.tocktutorWorkbench.links = ({ path }) => ok({
+    generation: 1, path, backlinks: path === 'One.md' ? ['Two.md'] : [],
+    backlinkDetails: path === 'One.md' ? [{ sourcePath: 'Two.md', resolvedPath: 'One.md', status: 'resolved', line: 2, authoredTarget: 'One', displayText: 'One', kind: 'wiki', fragment: null, normalizedTarget: 'One' }] : [],
+    outgoing: [], outgoingDetails: [], cursor: null, complete: true, truncated: false, truncationReason: null, warnings: [], scan: { bytes: 10, entries: 2, files: 2 }, tagRelations: [], unlinkedMentions: [],
+  })
+  let view: ReturnType<typeof render> | undefined
+  let focusSpy: ReturnType<typeof vi.spyOn> | undefined
+  try {
+    await controller.syncLocation('/tocktutor/One.md')
+    const sourceGroupId = controller.getSnapshot().focusedPaneId
+    const sourceTabId = controller.getSnapshot().panes.find(pane => pane.id === sourceGroupId)!.activeTabId!
+    expect(await controller.openLinkedView(sourceGroupId, 'backlinks')).toBe(true)
+    const id = controller.getSnapshot().panes.find(pane => pane.linkedView?.kind === 'backlinks')!.id
+    function Harness() {
+      useSyncExternalStore(controller.subscribe, controller.getSnapshot)
+      return <LinkedNotePane controller={controller} id={id} />
+    }
+    view = render(<Harness />)
+    const pane = screen.getByRole('region', { name: 'Backlinks Linked View' })
+    fireEvent.click(within(pane).getByRole('button', { name: 'Pin', exact: true }))
+    expect(within(pane).getByRole('button', { name: 'Unpin', exact: true }).getAttribute('aria-pressed')).toBe('true')
+    await act(async () => { expect(await controller.splitPane(sourceGroupId, 'horizontal')).toBe(true); expect(await controller.select('Two.md')).toBe(true) })
+    const unrelatedGroupId = controller.getSnapshot().focusedPaneId
+    expect(unrelatedGroupId).not.toBe(sourceGroupId)
+    expect(controller.getPaneSnapshot(unrelatedGroupId).path).toBe('Two.md')
+    const ownerBefore = controller.getSnapshot().panes.find(value => value.id === id)!.linkedView!
+    expect(ownerBefore.sourceGroupId).toBe(sourceGroupId)
+    expect(ownerBefore.sourceTabId).toBe(sourceTabId)
+    expect(controller.getSnapshot().panes.find(value => value.id === sourceGroupId)!.tabs.find(tab => tab.id === sourceTabId)!.path).toBe('One.md')
+    focusSpy = vi.spyOn(controller, 'focusPane')
+    await act(async () => { fireEvent.click(within(pane).getByRole('button', { name: 'Open Linked Mention Two.md' })) })
+    await waitFor(() => expect(controller.getSnapshot().focusedPaneId).toBe(sourceGroupId))
+    await waitFor(() => expect(controller.getPaneSnapshot(sourceGroupId).path).toBe('Two.md'))
+    expect(focusSpy).toHaveBeenCalledWith(sourceGroupId, 'One.md', expect.any(Function))
+    expect(controller.getPaneSnapshot(unrelatedGroupId).path).toBe('Two.md')
+    const ownerAfter = controller.getSnapshot().panes.find(value => value.id === id)!.linkedView!
+    expect(ownerAfter.sourceGroupId).toBe(sourceGroupId)
+    expect(ownerAfter.sourceTabId).toBe(sourceTabId)
+    expect(ownerAfter.pinned).toBe(true)
+    expect(controller.getPaneSnapshot(id).path).toBe('One.md')
+  } finally { view?.unmount(); focusSpy?.mockRestore(); await controller.dispose() }
+})
+
 it('keeps the root dispatch consumer alive when a window-producing protocol request changes the note tab', async () => {
   const { remote, controller: unusedController } = fixture()
   await unusedController.dispose()

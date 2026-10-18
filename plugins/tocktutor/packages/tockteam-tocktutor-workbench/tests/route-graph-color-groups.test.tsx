@@ -112,12 +112,12 @@ it.each([
 ])('rejects invalid or over-limit rule changes without changing storage or unrelated preferences', async candidate => {
   const { controller, storage, values } = fixture(); await controller.syncLocation('/tocktutor/Hub.md')
   const good: GraphColorGroup[] = [{ id: 'good', query: 'Archive', color: '#ff8800' }]
-  expect(controller.updateSettings({ graphColorGroups: good, pagePreview: false })).toBe(true)
+  expect(controller.updateSettings({ graphColorGroups: good, lineNumbers: true })).toBe(true)
   const raw = values.get(`tocktutor.settings.v1.${vault.id}`)
   expect(controller.updateSettings({ graphColorGroups: candidate })).toBe(false)
   saveTockTutorSettings(storage, vault.id, { graphColorGroups: candidate })
   expect(values.get(`tocktutor.settings.v1.${vault.id}`)).toBe(raw)
-  expect(loadTockTutorSettings(storage, vault.id).pagePreview).toBe(false)
+  expect(loadTockTutorSettings(storage, vault.id).lineNumbers).toBe(true)
 })
 
 it('treats saved IDs as data rather than inherited error-dictionary properties', async () => {
@@ -131,7 +131,7 @@ it('treats saved IDs as data rather than inherited error-dictionary properties',
 
 it('loads only bounded valid saved groups without repairing storage and isolates other vaults', async () => {
   const { controller, storage, values } = fixture()
-  const raw = JSON.stringify({ graphColorGroups: [{ id: 'good', query: 'Archive', color: '#ff8800' }, { id: 'bad', query: 'path:', color: '#oops' }, { id: 'good', query: 'Hidden', color: '#0066ff' }], pagePreview: false })
+  const raw = JSON.stringify({ graphColorGroups: [{ id: 'good', query: 'Archive', color: '#ff8800' }, { id: 'bad', query: 'path:', color: '#oops' }, { id: 'good', query: 'Hidden', color: '#0066ff' }], lineNumbers: true })
   storage.setItem(`tocktutor.settings.v1.${vault.id}`, raw)
   await controller.syncLocation('/tocktutor/Hub.md')
   expect(controller.getSnapshot().settings?.graphColorGroups).toEqual([{ id: 'good', query: 'Archive', color: '#ff8800' }])

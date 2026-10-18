@@ -11,11 +11,14 @@ export {
   TOCKCODER_ROUTE_PREFIX,
   TOCKTUTOR_ROUTE_PREFIX,
   TOCKTUTOR_ROUTE_SLOT,
+  TOCKTUTOR_PALETTE_COMMANDS_SLOT,
 } from './client/tocktutor-route.ts'
 export type {
   TockTutorNavigationMode,
   TockTutorRouteLocation,
   TockTutorRouteOwnerProps,
+  TockTutorPaletteCommand,
+  TockTutorPaletteOwnerProps,
 } from './client/tocktutor-route.ts'
 export { DesktopSidebarService } from './client/sidebar-service.ts'
 export type {

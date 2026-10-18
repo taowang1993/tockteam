@@ -7,23 +7,38 @@ export interface KeyValueStorage {
     setItem(key: string, value: string): void;
     removeItem(key: string): void;
 }
+export declare const MAX_GRAPH_COLOR_GROUPS = 16;
+export interface GraphColorGroup {
+    id: string;
+    query: string;
+    color: string;
+}
+export declare function isValidGraphColorGroup(value: unknown): value is GraphColorGroup;
+export declare function isValidGraphColorGroups(value: unknown): value is GraphColorGroup[];
 export interface TockTutorSettings {
     attachmentFolder: string;
     backlinksInDocument: boolean;
     defaultEditingMode: 'live-preview' | 'source';
+    defaultViewMode: 'editing' | 'reading';
     graphDepth: 1 | 2 | 3;
+    graphLocalDirection: 'both' | 'backlinks' | 'outgoing';
+    graphIncludeNeighborLinks: boolean;
     graphIncludeAttachments: boolean;
     graphIncludeOrphans: boolean;
     graphIncludeTags: boolean;
     graphQuery: string;
     graphGroupBy: 'folder' | 'none';
     graphColorBy: 'folder' | 'none';
+    graphColorGroups: readonly GraphColorGroup[];
     journalFolder: string;
+    lineNumbers: boolean;
     newNoteLocation: 'vault' | 'current' | 'folder';
     newNoteFolder: string;
     pagePreview: boolean;
     recoveryIntervalMinutes: number;
+    readableLineLength: boolean;
     snapshotRetentionDays: number;
+    spellCheck: boolean;
     templateFolder: string;
     webClipFolder: string;
 }

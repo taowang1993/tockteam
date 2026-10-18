@@ -1,6 +1,7 @@
 import { WEB_CLIP_APPLY_API_PATH, WEB_CLIP_CANCEL_API_PATH, WEB_CLIP_READER_API_PATH, WEB_CLIP_REVIEW_API_PATH, WEB_CLIP_VIEWER_API_PATH, } from "./viewer.js";
 export { WEB_CLIP_APPLY_API_PATH, WEB_CLIP_CANCEL_API_PATH, WEB_CLIP_READER_API_PATH, WEB_CLIP_REVIEW_API_PATH, WEB_CLIP_VIEWER_API_PATH, };
 export const WEB_CLIP_IMAGE_API_PATH = '/web-clip/api/image';
+export const WEB_CLIP_ATTACHMENT_API_PATH = '/web-clip/api/attachment';
 const MAX_VIEWER_REQUEST_BYTES = 8192;
 const DEFAULT_REQUEST_BODY_TIMEOUT_MS = 5_000;
 function sendJson(response, status, value) {
@@ -86,6 +87,17 @@ function urlRequest(value) {
     if (typeof url !== 'string')
         throw new Error('request body is invalid');
     return url;
+}
+function attachmentRequest(value) {
+    const input = record(value);
+    const vault = record(input.expectedVault);
+    if (Object.keys(input).some(key => key !== 'url' && key !== 'expectedVault')
+        || Object.keys(vault).some(key => key !== 'id' && key !== 'generation')
+        || typeof input.url !== 'string' || !input.url || Buffer.byteLength(input.url) > 4096
+        || typeof vault.id !== 'string' || !vault.id || Buffer.byteLength(vault.id) > 256
+        || !Number.isSafeInteger(vault.generation) || vault.generation < 0)
+        throw new Error('request body is invalid');
+    return { url: input.url, expectedVault: { id: vault.id, generation: vault.generation } };
 }
 function reviewRequest(value) {
     const input = record(value);
@@ -176,6 +188,9 @@ function createApiHandler(parse, load, options) {
             response.removeListener('close', abortClosed);
         }
     };
+}
+export function createAttachmentHandler(load, options = {}) {
+    return createApiHandler(attachmentRequest, load, options);
 }
 export function createImageHandler(load, options = {}) {
     return createApiHandler(urlRequest, load, options);
