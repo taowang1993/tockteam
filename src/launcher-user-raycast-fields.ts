@@ -72,6 +72,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   triggerLabel.className = 'min-w-0 flex-1 truncate'; trigger.append(triggerLabel, chevron)
   let open = false, disposed = false, highlighted = 0
   const optionControls = new Map<number, HTMLButtonElement>()
+  const tags = new Map<string, { chip: HTMLSpanElement; text: HTMLSpanElement; remove: HTMLButtonElement }>()
   const decorate = (container: HTMLElement, option: HTMLOptionElement | undefined): void => {
     if (!option) return
     const node = field.choiceNodes?.get(option)
@@ -141,16 +142,35 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     trigger.setAttribute('aria-label', form ? `Show ${tooltip} Choices` : tooltip); trigger.title = tooltip; list.setAttribute('aria-label', tooltip)
     trigger.disabled = select.disabled; triggerLabel.textContent = select.selectedOptions[0]?.textContent ?? 'No Options'
     if (form) {
-      search.disabled = select.disabled; tokens.replaceChildren()
-      if (multiple) for (const value of selectedValues()) {
-        const option = Array.from(select.options).find(option => option.value === value)!
-        const chip = document.createElement('span'), text = document.createElement('span'), remove = document.createElement('button')
-        chip.dataset.slot = 'form-picker-tag'; chip.className = 'inline-flex min-w-0 max-w-full items-center gap-1 rounded border border-border bg-accent px-1.5 py-0.5 text-xs text-accent-foreground'
-        text.className = 'min-w-0 break-words'; text.textContent = option.textContent; chip.append(text); decorate(chip, option)
-        const cross = icon(X); cross.setAttribute('aria-hidden', 'true'); cross.classList.add('size-3')
-        remove.type = 'button'; remove.setAttribute('aria-label', `Remove ${option.textContent}`); remove.className = 'shrink-0 border-0 bg-transparent p-0 text-inherit focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'; remove.disabled = select.disabled; remove.append(cross); retainQueryFocus(remove)
-        remove.addEventListener('click', () => { if (remove.isConnected && !remove.disabled) { change(option); search.focus() } }); chip.append(remove); tokens.append(chip)
-      } else decorate(tokens, select.selectedOptions[0])
+      search.disabled = select.disabled
+      if (multiple) {
+        const selected = selectedValues(), desired: HTMLSpanElement[] = []
+        const focused = tokens.contains(document.activeElement) ? document.activeElement as HTMLElement : null
+        for (const value of selected) {
+          const option = Array.from(select.options).find(option => option.value === value)!
+          let tag = tags.get(value)
+          if (!tag) {
+            const chip = document.createElement('span'), text = document.createElement('span'), remove = document.createElement('button')
+            chip.dataset.slot = 'form-picker-tag'; chip.className = 'inline-flex min-w-0 max-w-full items-center gap-1 rounded border border-border bg-accent px-1.5 py-0.5 text-xs text-accent-foreground'
+            text.className = 'min-w-0 break-words'
+            const cross = icon(X); cross.setAttribute('aria-hidden', 'true'); cross.classList.add('size-3')
+            remove.type = 'button'; remove.className = 'shrink-0 border-0 bg-transparent p-0 text-inherit focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'; remove.append(cross); retainQueryFocus(remove)
+            remove.addEventListener('click', () => {
+              const currentOption = Array.from(select.options).find(option => option.value === value)
+              if (currentOption && remove.isConnected && !remove.disabled) { change(currentOption); search.focus() }
+            })
+            chip.append(text, remove); tag = { chip, text, remove }; tags.set(value, tag)
+          }
+          tag.text.textContent = option.textContent; tag.remove.setAttribute('aria-label', `Remove ${option.textContent}`); tag.remove.disabled = select.disabled
+          tag.chip.querySelector('[data-slot="dropdown-icon"]')?.remove(); decorate(tag.chip, option); desired.push(tag.chip)
+        }
+        // Preserve retained removal controls; replacing the token subtree drops keyboard focus.
+        let cursor = tokens.firstChild
+        for (const chip of desired) { if (chip === cursor) cursor = cursor.nextSibling; else tokens.insertBefore(chip, cursor) }
+        while (cursor) { const next = cursor.nextSibling; cursor.remove(); cursor = next }
+        for (const value of tags.keys()) if (!selected.includes(value)) tags.delete(value)
+        if (focused && document.activeElement !== focused && current() && !select.disabled) (focused.isConnected ? focused : search).focus()
+      } else { tokens.replaceChildren(); decorate(tokens, select.selectedOptions[0]) }
     } else { trigger.querySelector('[data-slot="dropdown-icon"]')?.remove(); decorate(trigger, select.selectedOptions[0]) }
     search.setAttribute('aria-label', `Search ${tooltip}`); search.placeholder = form && !multiple && !open ? select.selectedOptions[0]?.textContent ?? 'No Options' : String(field.node.props.placeholder ?? 'Search…')
     const options = visibleOptions(), total = options.length

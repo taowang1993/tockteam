@@ -395,6 +395,24 @@ test('patches preserve typed queries and validation labels while submit waits fo
   } finally { acknowledge(); f.close() }
 })
 
+test('retained tag removal buttons keep keyboard focus and current values through unrelated patches', async () => {
+  const f = await setup()
+  try {
+    const colors = f.picker('Colors')
+    colors.click()
+    const remove = f.document.querySelector<HTMLButtonElement>('button[aria-label="Remove Red"]')!
+    remove.focus()
+    f.emit(1, formTree('fr', ['red'], undefined, [option('red', 'Ruby'), option('blue', 'Blue')]))
+    const renamed = f.document.querySelector<HTMLButtonElement>('button[aria-label="Remove Ruby"]')!
+    assert.equal(renamed, remove, 'a retained value owns the same removal control through a patch')
+    assert.equal(f.document.activeElement, remove, 'an unrelated patch must not detach the focused removal button')
+    assert.equal(colors.getAttribute('aria-expanded'), 'true')
+    remove.click(); await flush()
+    assert.deepEqual(f.events.findLast(event => event.kind === 'fieldChanged')?.value, [], 'the retained button acts on the current option')
+    assert.equal(f.document.activeElement, colors)
+  } finally { f.close() }
+})
+
 test('closing a saturated picker clears its filter and queues the owned empty search until edits drain', async () => {
   let finish!: () => void
   const blocked = new Promise<void>(resolve => { finish = resolve })
