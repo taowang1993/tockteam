@@ -116,7 +116,7 @@ test('Detail image boundary accepts public data and legal template packets, and 
 
     const expected = [
       ['wrong-label-parent', 'Invalid extension projection'], ['wrong-tag-parent', 'Invalid extension projection'], ['child-node', 'Invalid extension projection'],
-      ['missing-text-icon', 'Invalid extension projection'], ['incomplete-icon-pair', 'Invalid extension projection'], ['partial-color', 'Invalid extension projection'],
+      ['missing-text-icon', 'Invalid extension projection'], ['incomplete-icon-pair', 'Error: Invalid image source projection'], ['partial-color', 'Invalid extension projection'],
       ['raw-label-color', 'Invalid extension projection'], ['dynamic-label-color', 'Error: Invalid Detail label'], ['unknown-fields', 'Invalid extension projection'],
       ['caller-private-image-flag', 'Error: Invalid caller-supplied item icon image rendering mode'], ['forged-action-handle', 'Error: Invalid extension projection: caller-supplied Detail tag handle'],
       ['host-unsafe-svg', 'Invalid extension projection'], ['host-http', 'Invalid extension projection'], ['host-unknown-fields', 'Invalid extension projection'], ['host-action-handle', 'Invalid extension projection'],
