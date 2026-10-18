@@ -3,6 +3,8 @@ import type { PathLike } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterSucceededEffect } from './trusted-raycast-effect-callback.ts'
+import { createUserRaycastToastApi, type ToastLifecycle } from './user-raycast-toast.ts'
+export { ToastStyle, type ToastOptions, type ToastActionOptions } from './user-raycast-toast.ts'
 export { AI, BrowserExtension, WindowManagement } from './user-raycast-unavailable-services.ts'
 import { isUserRaycastAppearance, isUserRaycastCreatorName } from './user-raycast-environment.ts'
 import { userRaycastCommonShortcuts } from './user-raycast-common-shortcuts.ts'
@@ -170,12 +172,13 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; hud?: (message: string) => void; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void; hud?: (message: string) => void; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
 let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
 let commandMetadata: Compatibility['updateCommandMetadata']
 let commandLauncher: Compatibility['launchCommand']
+let toastLifecycle: Compatibility['toastLifecycle']
 let compatibilityOwner = Symbol()
 let commandEnvironment: CommandEnvironment | undefined
 export let queryEpoch = 0
@@ -194,6 +197,9 @@ export function configureCompatibility(value: Compatibility): void {
   const launcher = Object.getOwnPropertyDescriptor(value, 'launchCommand')
   if (launcher && (!Object.hasOwn(launcher, 'value') || launcher.value !== undefined && typeof launcher.value !== 'function')
     || !launcher && 'launchCommand' in value) throw new Error('Invalid command launch provider')
+  const toasts = Object.getOwnPropertyDescriptor(value, 'toastLifecycle')
+  if (toasts && (!Object.hasOwn(toasts, 'value') || toasts.value !== undefined && typeof toasts.value !== 'function')
+    || !toasts && 'toastLifecycle' in value) throw new Error('Invalid Toast lifecycle provider')
   const creator = value.environment == null ? undefined : Object.getOwnPropertyDescriptor(value.environment, 'ownerOrAuthorName')
   // Validate this optional member before spreading any provider or replacing active delegates.
   if (creator && (!Object.hasOwn(creator, 'value') || creator.value !== undefined && !isUserRaycastCreatorName(creator.value))) throw new Error('Invalid command environment')
@@ -218,6 +224,7 @@ export function configureCompatibility(value: Compatibility): void {
   clipboardRead = clipboard?.value
   commandMetadata = metadata?.value
   commandLauncher = launcher?.value
+  toastLifecycle = toasts?.value
   compatibilityOwner = Symbol()
   commandEnvironment = snapshot
 }
@@ -548,11 +555,8 @@ export const environment = Object.freeze({
 export const Icon = new Proxy({}, { get: (_target, key) => String(key) }) as Record<string, string>
 export const Color = new Proxy({}, { get: (_target, key) => String(key) }) as Record<string, string>
 export const Keyboard = { Shortcut: { Common: process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? { Copy: { modifiers: ['cmd'], key: 'c' }, MoveUp: { modifiers: ['cmd', 'shift'], key: 'arrowup' }, MoveDown: { modifiers: ['cmd', 'shift'], key: 'arrowdown' }, New: { modifiers: ['cmd'], key: 'n' }, Pin: { modifiers: ['cmd', 'shift'], key: 'p' }, RemoveAll: { modifiers: ['cmd', 'shift'], key: 'backspace' } } : userRaycastCommonShortcuts } }
-export const Toast = { Style: { Failure: 'failure', Success: 'success', Animated: 'animated' } }
-export async function showToast(styleOrToast: 'failure' | 'success' | 'animated' | { title: string; message?: string; style?: 'failure' | 'success' | 'animated' }, title?: string, message?: string): Promise<void> {
-  if (typeof styleOrToast === 'string') compatibility.toast({ title: title ?? '', message: message ?? '', style: styleOrToast })
-  else compatibility.toast({ title: styleOrToast.title, message: styleOrToast.message ?? '', style: styleOrToast.style ?? 'success' })
-}
+export const { Toast, showToast } = createUserRaycastToastApi(() => ({ owner: compatibilityOwner, legacy: compatibility.toast, lifecycle: toastLifecycle }))
+export type Toast = InstanceType<typeof Toast>
 type OpenWithChoice = { path: string; original: string; owner: symbol; onOpen: unknown }
 function OpenWithChooser({ path, original, owner, onOpen }: OpenWithChoice): React.ReactElement {
   const [data, setData] = React.useState<{ apps: Application[]; loading: boolean; failed: boolean }>({ apps: [], loading: true, failed: false })

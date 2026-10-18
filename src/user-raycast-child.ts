@@ -5,6 +5,8 @@ import { randomUUID } from 'node:crypto'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { pathToFileURL } from 'node:url'
 import React from 'react'
+import { USER_RAYCAST_TOAST_LIMIT, USER_RAYCAST_TOAST_BYTES, type UserRaycastToastProjection, type UserRaycastToastAction } from './user-raycast-toast-contract.ts'
+import type { ToastLifecycle } from './user-raycast-toast.ts'
 // @ts-expect-error React 19/reconciler are supplied by the verified private runtime.
 import Reconciler from 'react-reconciler'
 // @ts-expect-error Built beside this child and loaded as a single instance by command imports.
@@ -51,7 +53,7 @@ let nativeSequence = 0
 const nativePending = new Map<string, { resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
 console.log = (...values: unknown[]) => console.error(...values)
 const send = (value: object): void => { process.stdout.write(`${JSON.stringify(value)}\n`) }
-type Feedback = Readonly<{ title: string; message: string; style: 'failure' | 'success' | 'animated'; feedbackKind: 'toast' | 'hud' }>
+type Feedback = Readonly<{ title: string; message: string; style: 'failure' | 'success' | 'animated'; feedbackKind: 'toast' | 'hud' }> & Partial<UserRaycastToastProjection>
 const startupFeedback: Feedback[] = []
 let startupFeedbackBytes = 0
 const sendFeedback = (feedback: Feedback): void => {
@@ -70,6 +72,28 @@ const sendFeedback = (feedback: Feedback): void => {
 const flushStartupFeedback = (): void => {
   const pending = startupFeedback.splice(0); startupFeedbackBytes = 0
   for (const feedback of pending) sendFeedback(feedback)
+}
+let toastRevision = 0, acknowledgedToast = 0
+const liveToasts = new Map<string, { revision: number; bytes: number }>()
+const toastProjections = new Map<number, { id: string; actions: Map<string, () => unknown> }>()
+const toastLifecycle = (input: ToastLifecycle): void => {
+  const previous = liveToasts.get(input.id)
+  if (input.operation === 'show' ? previous !== undefined || liveToasts.size >= USER_RAYCAST_TOAST_LIMIT : previous === undefined) throw new Error('Toast is stale or busy')
+  if (toastProjections.size - new Set([...liveToasts.values()].map(value => value.revision)).size >= USER_RAYCAST_TOAST_LIMIT) throw new Error('Toast updates are busy')
+  const version = ++toastRevision, actions = new Map<string, () => unknown>()
+  const project = (value: ToastLifecycle['primaryAction']): UserRaycastToastAction | undefined => {
+    if (!value) return undefined
+    const eventId = `toast-action-${++actionSequence}`; actions.set(eventId, value.onAction)
+    return { title: value.title, eventId, ...(value.shortcut === undefined ? {} : { shortcut: value.shortcut }) }
+  }
+  const primaryAction = project(input.primaryAction), secondaryAction = project(input.secondaryAction)
+  const feedback: Feedback = { title: input.title, message: input.message, style: input.style, feedbackKind: 'toast', toastId: input.id, toastRevision: version, toastOperation: input.operation,
+    ...(primaryAction ? { primaryAction } : {}), ...(secondaryAction ? { secondaryAction } : {}) }
+  const bytes = Buffer.byteLength(JSON.stringify(feedback))
+  if (input.operation !== 'hide' && [...liveToasts.values()].reduce((total, value) => total + value.bytes, 0) - (previous?.bytes ?? 0) + bytes > USER_RAYCAST_TOAST_BYTES) throw new Error('Toasts exceed their byte limit')
+  sendFeedback(feedback)
+  if (input.operation === 'hide') liveToasts.delete(input.id); else liveToasts.set(input.id, { revision: version, bytes })
+  toastProjections.set(version, { id: input.id, actions })
 }
 const applicationReads = createUserRaycastApplicationLookup({ extensionId, sessionId, revision: () => revision }, send)
 const clipboardReads = createUserRaycastClipboardLookup({ extensionId, sessionId, revision: () => revision }, send)
@@ -223,6 +247,7 @@ api.configureCompatibility({
   }),
   selection: async () => { throw new Error('Selected text is unsupported for user extensions') },
   toast: (toast: Omit<Feedback, 'feedbackKind'>) => sendFeedback({ ...toast, feedbackKind: 'toast' }),
+  toastLifecycle,
   cache,
   storage,
   ...(mode === 'view' ? { clearSearchBar: async ({ forceScrollToTop }: { forceScrollToTop: boolean }) => {
@@ -297,8 +322,16 @@ process.stdin.setEncoding('utf8')
 const readLines = createTrustedRaycastLineReader(TRUSTED_RAYCAST_INPUT_FRAME_BYTES)
 process.stdin.on('data', (chunk: string) => {
   for (const line of readLines(chunk)) {
-    const event = JSON.parse(line) as { type?: string; revision?: number; eventId?: string; kind?: string; value?: UserRaycastFieldValue; clickType?: string; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
+    const event = JSON.parse(line) as { type?: string; revision?: number; toastId?: string; toastRevision?: number; eventId?: string; kind?: string; value?: UserRaycastFieldValue; clickType?: string; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
     if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event)) continue
+    if (event.type === 'toast-ack') {
+      if (Object.keys(event).sort().join(',') !== 'sessionId,toastRevision,type' || event.sessionId !== sessionId || !Number.isSafeInteger(event.toastRevision)
+        || event.toastRevision! <= acknowledgedToast || !toastProjections.has(event.toastRevision!)) throw new Error('Invalid Toast acknowledgement')
+      acknowledgedToast = event.toastRevision!
+      const live = new Set([...liveToasts.values()].map(value => value.revision))
+      for (const version of toastProjections.keys()) if (version < acknowledgedToast && !live.has(version)) toastProjections.delete(version)
+      continue
+    }
     if (event.type === 'menu-projection-ack') {
       if (mode !== 'menu-bar' || Object.keys(event).sort().join(',') !== 'revision,sessionId,type' || event.sessionId !== sessionId
         || !Number.isSafeInteger(event.revision) || event.revision! < acknowledgedMenuRevision || !menuProjections.has(event.revision!)) throw new Error('Invalid menu render acknowledgement')
@@ -314,6 +347,12 @@ process.stdin.on('data', (chunk: string) => {
       continue
     }
     if (event.type !== 'event') throw new Error('Invalid user extension event')
+    if (event.kind === 'toastAction') {
+      const { type: _type, ...input } = event, projection = toastProjections.get(event.toastRevision!)
+      const invoke = projection && projection.id === event.toastId ? projection.actions.get(event.eventId!) : undefined
+      if (!isUserRaycastEvent(input) || input.sessionId !== sessionId || !invoke || activeAction || activeField) throw new Error('Invalid or stale Toast action')
+      runAction({ context: { eventId: event.eventId!, revision: input.revision }, invoke }); continue
+    }
     if (event.kind === 'selectionChanged' || event.kind === 'searchChanged' && event.requestId !== undefined || event.kind === 'fieldChanged' || event.kind === 'fieldFocused' || event.kind === 'fieldBlurred' || event.kind === 'fieldSearchChanged') {
       const selecting = event.kind === 'selectionChanged', searching = event.kind === 'searchChanged'
       const { type: _type, ...input } = event

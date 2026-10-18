@@ -13,19 +13,21 @@ import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 after(() => stop())
-async function fixture(t: TestContext, source: string, mode: 'view' | 'menu-bar' = 'menu-bar', options: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'applicationLookup'> & { delayMenuClickUntilRender?: boolean; beforeStart?: () => void } = {}) {
+async function fixture(t: TestContext, source: string, mode: 'view' | 'menu-bar' = 'menu-bar', options: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'applicationLookup'> & { delayMenuClickUntilRender?: boolean; delayToastActionUntilRender?: boolean; beforeStart?: () => void } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-menu-api-')), runtime = join(root, 'runtime'), folder = join(root, 'source'), owner = { webContentsId: 73 }, install = new UserRaycastInstall(join(root, 'installed'))
-  const { delayMenuClickUntilRender, beforeStart, ...providers } = options
+  const { delayMenuClickUntilRender, delayToastActionUntilRender, beforeStart, ...providers } = options
   // A real pipe wrapper delays a previously admitted click until the child has rendered again.
   // It preserves input order: the held click is forwarded before the newer acknowledgement.
-  const nodePath = delayMenuClickUntilRender ? join(root, 'delayed-input.cjs') : process.execPath
-  if (delayMenuClickUntilRender) writeFileSync(nodePath, `#!${process.execPath}
+  const nodePath = delayMenuClickUntilRender || delayToastActionUntilRender ? join(root, 'delayed-input.cjs') : process.execPath
+  if (delayMenuClickUntilRender || delayToastActionUntilRender) writeFileSync(nodePath, `#!${process.execPath}
 const {spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),readline=require('node:readline');
 const child=spawn(${JSON.stringify(process.execPath)},process.argv.slice(2),{stdio:['pipe','pipe','pipe']});
 child.stdout.pipe(process.stdout);child.stderr.pipe(process.stderr);child.on('exit',code=>process.exit(code??1));
-let held,delayed=false;
+let held,delayed=false,queued=[];
+readline.createInterface({input:child.stdout}).on('line',line=>{if(${!!delayToastActionUntilRender}&&held&&JSON.parse(line).type==='patch'){child.stdin.write(JSON.stringify(held)+'\\n');held=undefined;for(const input of queued)child.stdin.write(input+'\\n');queued=[]}});
 readline.createInterface({input:process.stdin}).on('line',line=>{const message=JSON.parse(line);
-if(!delayed&&message.type==='event'&&message.kind==='menuAction'){held=message;delayed=true;fs.writeFileSync(path.join(process.env.TMPDIR,'release-click'),'1');return}
+if(!delayed&&message.type==='event'&&message.kind===${JSON.stringify(delayToastActionUntilRender ? 'toastAction' : 'menuAction')}){held=message;delayed=true;fs.writeFileSync(path.join(process.env.TMPDIR,'release-click'),'1');return}
+if(${!!delayToastActionUntilRender}&&held){queued.push(line);return}
 if(held&&message.type==='menu-projection-ack'&&message.revision>held.revision){child.stdin.write(JSON.stringify(held)+'\\n');held=undefined}
 child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
 `, { mode: 0o700 })
@@ -198,6 +200,22 @@ test('a click already admitted by the Host keeps its exact old callback when it 
   assert.deepEqual(copies, ['Original'])
   assert.ok(nodes(f.latest().root as Node).some(node => node.props.title === 'New Render'))
   await f.click('Run', 'right-click'); assert.deepEqual(copies, ['Original', 'New Render'])
+})
+
+test('an admitted Toast action retains its original callback and native slot across a Toast update and screen render', { timeout: 15000 }, async t => {
+  const copies: string[] = []
+  const f = await fixture(t, `exports.default=()=>{const[value,setValue]=React.useState('Original');React.useEffect(()=>{let toast;void api.showToast({title:'Toast',primaryAction:{title:'Copy',onAction:()=>api.Clipboard.copy('Original')}}).then(result=>{toast=result});const timer=setInterval(()=>{if(toast&&require('node:fs').existsSync(require('node:path').join(process.env.TMPDIR,'release-click'))){clearInterval(timer);toast.primaryAction={title:'Copy',onAction:()=>api.Clipboard.copy('Replacement')};setValue('New Render')}},5);return()=>clearInterval(timer)},[]);return React.createElement(api.List,null,React.createElement(api.List.Item,{title:value}))}`, 'view', {
+    delayToastActionUntilRender: true, copyText: (_owner, text) => { copies.push(text) },
+  })
+  await f.wait(() => f.messages.some(message => message.type === 'toast' && message.primaryAction !== undefined))
+  const original = f.messages.find(message => message.type === 'toast')!, frame = f.latest()
+  f.send({ sessionId: frame.sessionId, revision: frame.revision, kind: 'toastAction', toastId: original.toastId, toastRevision: original.toastRevision, eventId: original.primaryAction!.eventId })
+  await f.wait(() => copies.length === 1)
+  assert.deepEqual(copies, ['Original']); assert.ok(nodes(f.latest().root as Node).some(node => node.props.title === 'New Render'))
+  await f.wait(() => f.messages.some(message => message.type === 'outcome'))
+  const updated = f.messages.findLast(message => message.type === 'toast')!, latest = f.latest()
+  f.send({ sessionId: latest.sessionId, revision: latest.revision, kind: 'toastAction', toastId: updated.toastId, toastRevision: updated.toastRevision, eventId: updated.primaryAction!.eventId })
+  await f.wait(() => copies.length === 2); assert.deepEqual(copies, ['Original', 'Replacement'])
 })
 
 for (const [name, body] of [

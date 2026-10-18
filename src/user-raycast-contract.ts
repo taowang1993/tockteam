@@ -2,6 +2,7 @@ import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import { isUserRaycastFilePath, snapshotUserRaycastFilePaths } from './user-raycast-files.ts'
+import { isUserRaycastToastProjection } from './user-raycast-toast-contract.ts'
 export { isUserRaycastFilePath } from './user-raycast-files.ts'
 
 export const USER_RAYCAST_IPC = Object.freeze({
@@ -25,7 +26,8 @@ export type UserRaycastSelectionEvent = Readonly<{ sessionId: string; revision: 
 export type UserRaycastDateEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'datePicked'; value: string | null }>
 export type UserRaycastFileEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fileRequested'; value?: never }>
 export type UserRaycastMenuEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'menuAction'; clickType: 'left-click' | 'right-click'; value?: never }>
-export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent | UserRaycastFileEvent | UserRaycastMenuEvent
+export type UserRaycastToastEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'toastAction'; value?: never; toastId: string; toastRevision: number }>
+export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent | UserRaycastFileEvent | UserRaycastMenuEvent | UserRaycastToastEvent
 export const isUserRaycastSelectionId = (value: unknown): value is string | null => value === null || typeof value === 'string' && value.length > 0 && value.length <= 128
 export function isUserRaycastFieldValue(kind: unknown, value: unknown): value is UserRaycastFieldValue {
   if (kind === 'file') return snapshotUserRaycastFilePaths(value) !== undefined
@@ -278,11 +280,14 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
   if (value.type === 'outcome') return typeof value.eventId === 'string' && value.eventId.length <= 128 && typeof value.succeeded === 'boolean' && typeof value.message === 'string' && value.message.length <= 512
   if (value.type === 'toast') return typeof value.title === 'string' && value.title.length <= 512 && typeof value.message === 'string' && value.message.length <= 4096 && ['failure', 'success', 'animated'].includes(value.style as string)
     && (!Object.hasOwn(value, 'feedbackKind') || value.feedbackKind === 'toast' || value.feedbackKind === 'hud')
+    && (!['toastId', 'toastRevision', 'toastOperation', 'primaryAction', 'secondaryAction'].some(key => Object.hasOwn(value, key)) || isUserRaycastToastProjection(value))
   return value.type === 'error' && typeof value.message === 'string' && value.message.length <= 512
 }
 export function isUserRaycastEvent(value: unknown): value is UserRaycastEvent {
   if (!record(value) || !Number.isSafeInteger(value.revision) || (value.revision as number) < 0 || typeof value.eventId !== 'string' || !value.eventId || value.eventId.length > 128) return false
   const session = typeof value.sessionId === 'string' && value.sessionId.length > 0 && value.sessionId.length <= 128
+  if (value.kind === 'toastAction') return session && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'toastId', 'toastRevision'])
+    && typeof value.toastId === 'string' && /^toast-[1-9]\d{0,15}$/.test(value.toastId) && Number.isSafeInteger(value.toastRevision) && (value.toastRevision as number) > 0 && /^toast-action-[1-9]\d{0,15}$/.test(value.eventId)
   if (value.kind === 'fileRequested') return session && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind'])
     && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128
   if (value.kind === 'datePicked') return session && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'value']) && isUserRaycastFieldValue('date', value.value)
