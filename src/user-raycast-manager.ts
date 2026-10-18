@@ -23,6 +23,7 @@ import { hasUserRaycastItemIcon, userRaycastItemIconContent, USER_RAYCAST_ITEM_I
 import { isUserRaycastListAccessoryProjection, USER_RAYCAST_LIST_ACCESSORY_LIMIT } from './user-raycast-list-accessories.ts'
 import { isUserRaycastGridAccessoryProjection } from './user-raycast-grid-accessory.ts'
 import { isUserRaycastDetailMetadataProjection } from './user-raycast-detail-metadata.ts'
+import { isUserRaycastDropdownItemProjection } from './user-raycast-dropdown-item.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
 import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
@@ -59,7 +60,7 @@ const types = new Set(['root', 'raycast-list', 'raycast-list-item', 'raycast-lis
 const validImage = (props: Record<string, unknown>): boolean => isUserRaycastGridImageProjection(props)
   && ['contentLight', 'contentDark', 'contentFallbackLight', 'contentFallbackDark'].every(key => !Object.hasOwn(props, key) || isUserRaycastRasterSource(props[key]) || isUserRaycastSVGSource(props[key]))
 const dateActionKey = (value: string, type: unknown): number => { const date = new Date(value); if (type === 'date') date.setHours(0, 0, 0, 0); return date.getTime() }
-const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set<string>(), fields: new Set<string>(), items: new Set<string>() }, depth = 0, parent?: string): boolean => {
+const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set<string>(), fields: new Set<string>(), items: new Set<string>() }, depth = 0, parent?: string, inDropdown = false): boolean => {
   if (!value || typeof value !== 'object' || Array.isArray(value) || depth > 32 || ++state.nodes > USER_RAYCAST_PROJECTION_NODE_LIMIT) return false
   const node = value as { type?: unknown; props?: unknown; children?: unknown }
   if (Object.keys(node).sort().join(',') !== 'children,props,type' || !types.has(node.type as string) || !node.props || typeof node.props !== 'object' || Array.isArray(node.props) || !Array.isArray(node.children) || node.children.length > 1024 || Object.keys(node.props).length > 64) return false
@@ -126,6 +127,10 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
   if (node.type === 'raycast-form-separator' && (node.children.length !== 0 || Object.keys(props).length !== 0)) return false
   if (node.type === 'raycast-dropdown' && (parent !== 'raycast-list' && parent !== 'raycast-grid' || props.fieldKind !== 'dropdown'
     || !isUserRaycastFieldValue('text', props.tooltip) || typeof props.seedSelection !== 'boolean' || typeof props.filtering !== 'boolean' || typeof props.searchable !== 'boolean')) return false
+  const dropdownChildren = node.type === 'raycast-dropdown' || node.type === 'raycast-section' && inDropdown
+  if (dropdownChildren && node.children.some(child => !child || typeof child !== 'object' || !['raycast-section', 'raycast-dropdown-item'].includes(child.type))) return false
+  if (node.type === 'raycast-dropdown-item' && (!inDropdown || parent !== 'raycast-dropdown' && parent !== 'raycast-section' || node.children.length !== 0
+    || !isUserRaycastDropdownItemProjection(props) || hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props)))) return false
   if ((node.type === 'raycast-text-field' || node.type === 'raycast-dropdown') && Object.hasOwn(props, 'fieldEventId')) {
     if (typeof props.fieldEventId !== 'string' || !props.fieldEventId || props.fieldEventId.length > 128 || state.fields.size >= 64 || state.fields.has(props.fieldEventId)
       || !(props.fieldKind === 'file' ? props.value === null : isUserRaycastFieldValue(props.fieldKind, props.value)) || !Number.isSafeInteger(props.focusRequest) || (props.focusRequest as number) < 0) return false
@@ -135,7 +140,7 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
       || ['min', 'max'].some(key => Object.hasOwn(props, key) && (props[key] === null || !isUserRaycastFieldValue('date', props[key]))))) return false
     state.fields.add(props.fieldEventId)
   }
-  return node.children.every(child => typeof child === 'string' ? (state.text += Buffer.byteLength(child)) <= USER_RAYCAST_PROJECTION_TEXT_BYTES && Buffer.byteLength(child) <= 16384 : validNode(child, state, depth + 1, node.type as string))
+  return node.children.every(child => typeof child === 'string' ? (state.text += Buffer.byteLength(child)) <= USER_RAYCAST_PROJECTION_TEXT_BYTES && Buffer.byteLength(child) <= 16384 : validNode(child, state, depth + 1, node.type as string, dropdownChildren))
 }
 
 /** The approved code has account authority; this child protects the renderer and owns teardown, not a sandbox. */

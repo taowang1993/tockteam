@@ -102,6 +102,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let actionIconFeedbackRevision: number | undefined
   let gridAccessoryFeedbackRevision: number | undefined
   let detailMetadataFeedbackRevision: number | undefined
+  let dropdownIconFeedbackRevision: number | undefined
   const setFeedback = (text: string, role?: 'status' | 'alert'): void => {
     feedbackRevision++
     const row = rendered.querySelector<HTMLElement>('[aria-selected="true"]'), bounds = row?.getBoundingClientRect(), viewport = rendered.getBoundingClientRect()
@@ -118,6 +119,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const clearDetailMetadataFeedback = (): void => {
     if (detailMetadataFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-detail-metadata-error]')) setFeedback('', 'status')
+  }
+  const clearDropdownIconFeedback = (): void => {
+    if (dropdownIconFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-dropdown-icon-error]')) setFeedback('', 'status')
   }
   const close = document.createElement('button')
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
@@ -329,6 +333,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const syncChoices = (field: Field): void => {
     const select = field.input as HTMLSelectElement
+    field.choiceNodes = new WeakMap()
     const value = field.dirty === undefined ? field.node.props.value : fieldValue(field)
     const options = new Map(Array.from(select.options).map(option => [option.value, option]))
     const groups = new Map(Array.from(select.querySelectorAll('optgroup')).map(group => [group.dataset.groupKey, group]))
@@ -346,6 +351,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (node.type !== 'raycast-form-dropdown-item' && node.type !== 'raycast-dropdown-item') return children(node.children, key, sectionTitle)
       const id = String(node.props.value ?? '')
       const option = options.get(id) ?? document.createElement('option'); option.value = id; option.textContent = String(node.props.title ?? id); delete option.dataset.missing
+      if (node.type === 'raycast-dropdown-item') field.choiceNodes!.set(option, node)
       let keywords: string[] = [sectionTitle]
       if (typeof node.props.keywords === 'string') { try { const parsed: unknown = JSON.parse(node.props.keywords); keywords = Array.isArray(parsed) ? parsed.filter((word): word is string => typeof word === 'string') : [] } catch { keywords = [] } }
       const matched = !filtering || !query || Boolean(fuzzysort.single(query, [option.textContent, ...(select.multiple ? [] : keywords)].join(' ')))
@@ -363,6 +369,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (field.results) { field.results.textContent = field.node.props.isLoading === true ? 'Loading Options…' : query && matches === 0 ? 'No Matching Options' : ''; field.results.hidden = !field.results.textContent }
     field.search?.setAttribute('aria-busy', String(field.node.props.isLoading === true))
     field.accessory?.update()
+    if (field.row.isConnected) clearDropdownIconFeedback()
   }
   const queryField = (field: Field): void => {
     const search = field.search!, id = String(field.node.props.fieldEventId)
@@ -694,6 +701,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     clearActionIconFeedback()
     clearGridAccessoryFeedback()
     clearDetailMetadataFeedback()
+    clearDropdownIconFeedback()
     applyFocusRequests()
   }
   const captureDetailFocus = () => {
@@ -914,7 +922,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!searchAccessory) {
         const field = createUserRaycastField(document, dropdown, active.sessionId, enqueueField, queryField)
         fields.set(dropdown.props.fieldEventId, field); searchAccessory = field
-        field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(field, 'fieldChanged'))
+        field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(field, 'fieldChanged'), () => {
+          setFeedback('Some filter icons could not be displayed.', 'alert'); dropdownIconFeedbackRevision = feedbackRevision
+        })
         const stored = restoringScreen ? screenPositions[nextDepth]?.accessory : undefined
         if (stored?.id === dropdown.props.fieldEventId) { field.searchText = field.search!.value = stored.query; field.seeded = stored.seeded }
       }
@@ -923,7 +933,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (!collection) {
       const details: Node[] = []; collect(root, 'raycast-detail', details)
-      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); clearDetailMetadataFeedback(); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
+      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); clearDetailMetadataFeedback(); clearDropdownIconFeedback(); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
     }
     const isGrid = collection?.type === 'raycast-grid'
     const gridLayout = (section?: Node) => {
@@ -1186,6 +1196,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       clearActionIconFeedback()
       clearGridAccessoryFeedback()
       clearDetailMetadataFeedback()
+      clearDropdownIconFeedback()
       if (selectedItem !== previous) scrollSelection()
       if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }
     }
@@ -1237,6 +1248,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     clearActionIconFeedback()
     clearGridAccessoryFeedback()
     clearDetailMetadataFeedback()
+    clearDropdownIconFeedback()
     if (!restoringScreen && selectedItem !== previousSelection) scrollSelection()
   }
   const goBack = (): void => {

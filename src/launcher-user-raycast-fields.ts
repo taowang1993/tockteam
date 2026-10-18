@@ -1,10 +1,11 @@
 import { Check, ChevronDown, type IconNode } from 'lucide'
 import type { UserRaycastFieldEvent } from './user-raycast-contract.ts'
+import { createUserRaycastDropdownIcon } from './user-raycast-dropdown-icon-renderer.ts'
 
 export type UserRaycastFieldNode = { type: string; props: Record<string, string | number | boolean | null | readonly string[]>; children: Array<UserRaycastFieldNode | string> }
 export type UserRaycastSearchAccessory = { update(): void; open(): void; dispose(): void }
 export type UserRaycastFieldInteraction = UserRaycastFieldEvent['kind'] | 'fileRequested'
-export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory }
+export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory; choiceNodes?: WeakMap<HTMLOptionElement, UserRaycastFieldNode> }
 
 /** The same inert field controls back forms and collection accessories. */
 export function createUserRaycastField(document: Document, node: UserRaycastFieldNode, sessionId: string, dispatch: (field: UserRaycastField, kind: UserRaycastFieldInteraction) => boolean, query: (field: UserRaycastField) => void): UserRaycastField {
@@ -54,7 +55,7 @@ export function createUserRaycastField(document: Document, node: UserRaycastFiel
 }
 
 /** A DOM list, not an OS popup: keyboard and clicks share the owned field acknowledgement. */
-export function createUserRaycastSearchAccessory(document: Document, field: UserRaycastField, choose: () => boolean): UserRaycastSearchAccessory {
+export function createUserRaycastSearchAccessory(document: Document, field: UserRaycastField, choose: () => boolean, iconFailed: () => void): UserRaycastSearchAccessory {
   const select = field.input as HTMLSelectElement, search = field.search!, results = field.results!, row = field.row
   const trigger = document.createElement('button'), triggerLabel = document.createElement('span'), panel = document.createElement('div'), list = document.createElement('div')
   // Lucide's default renderer uses global document; keep this icon in the owning DOM realm.
@@ -65,9 +66,16 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     return element
   }
   const chevron = icon(ChevronDown); chevron.setAttribute('aria-hidden', 'true'); chevron.classList.add('size-4', 'shrink-0')
-  triggerLabel.className = 'min-w-0 truncate'; trigger.append(triggerLabel, chevron)
+  triggerLabel.className = 'min-w-0 flex-1 truncate'; trigger.append(triggerLabel, chevron)
   let open = false, disposed = false, highlighted = 0
   const optionControls = new Map<number, HTMLButtonElement>()
+  const decorate = (container: HTMLElement, option: HTMLOptionElement | undefined): void => {
+    if (!option) return
+    const node = field.choiceNodes?.get(option)
+    if (!node) return
+    const image = createUserRaycastDropdownIcon(document, node.props, () => !disposed && field.choiceNodes?.get(option) === node, iconFailed)
+    if (image) container.prepend(image)
+  }
   const current = () => !disposed && row.isConnected
   const retainQueryFocus = (control: HTMLButtonElement): void => { for (const type of ['pointerdown', 'mousedown']) control.addEventListener(type, event => event.preventDefault()) }
   trigger.type = 'button'; trigger.className = select.className.replace('w-full ', ''); trigger.classList.add('inline-flex', 'items-center', 'justify-between', 'gap-2', 'w-auto', 'text-left'); trigger.setAttribute('aria-haspopup', 'listbox'); trigger.setAttribute('aria-expanded', 'false')
@@ -93,6 +101,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     const tooltip = String(field.node.props.tooltip ?? 'Filter') || 'Filter'
     trigger.setAttribute('aria-label', tooltip); trigger.title = tooltip; list.setAttribute('aria-label', tooltip)
     trigger.disabled = select.disabled; triggerLabel.textContent = select.selectedOptions[0]?.textContent ?? 'No Options'
+    trigger.querySelector('[data-slot="dropdown-icon"]')?.remove(); decorate(trigger, select.selectedOptions[0])
     search.setAttribute('aria-label', `Search ${tooltip}`); search.placeholder = String(field.node.props.placeholder ?? 'Search…')
     const options = visibleOptions(), total = options.length
     highlighted = Math.max(0, Math.min(highlighted, total - 1)); list.replaceChildren(); optionControls.clear()
@@ -104,7 +113,8 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
       if (section && group !== section) { const heading = document.createElement('p'); heading.className = 'm-0 px-2 py-1 text-xs font-medium text-muted-foreground'; heading.textContent = section; list.append(heading) }
       group = section
       const button = document.createElement('button'); button.type = 'button'; button.setAttribute('role', 'option'); button.tabIndex = -1; button.id = `${list.id}-${index}`
-      const label = document.createElement('span'); label.className = 'min-w-0 break-words'; label.textContent = option.textContent; button.append(label)
+      const label = document.createElement('span'); label.className = 'flex min-w-0 flex-1 items-center gap-2 break-words'
+      const text = document.createElement('span'); text.className = 'min-w-0 break-words'; text.textContent = option.textContent; label.append(text); decorate(label, option); button.append(label)
       button.setAttribute('aria-selected', String(option.value === select.value)); button.disabled = trigger.disabled; retainQueryFocus(button)
       if (option.value === select.value) { const mark = icon(Check); mark.setAttribute('aria-hidden', 'true'); mark.classList.add('size-4', 'shrink-0'); button.append(mark) }
       button.className = `box-border inline-flex w-full min-w-0 items-center justify-between gap-2 appearance-none rounded-md border-0 px-2 py-1 text-left font-[family-name:inherit] text-sm focus-visible:outline-2 focus-visible:outline-foreground ${index === highlighted ? 'bg-accent text-accent-foreground' : 'bg-transparent text-foreground'}`

@@ -110,7 +110,7 @@ function SearchDropdownOption(props: Record<string, unknown>): React.ReactElemen
   if (!isUserRaycastFieldValue('dropdown', props.value) || props.title !== undefined && !isUserRaycastFieldValue('text', props.title)) throw new Error('Invalid search dropdown item')
   const register = React.useContext(SearchDropdownContext), key = React.useId()
   React.useLayoutEffect(() => register?.(key, props.value as string), [register, key, props.value])
-  return element('raycast-dropdown-item', { ...props, keywords: userCollectionKeywords(props.keywords) })
+  return element('raycast-dropdown-item', { value: props.value, title: props.title, keywords: userCollectionKeywords(props.keywords), ...projectUserRaycastItemIcon(props.icon) })
 }
 function SearchDropdown(props: Record<string, unknown>): React.ReactElement {
   const key = React.useId(), id = props.id ?? key
