@@ -14,7 +14,7 @@ import { UserRaycastCommandLaunchError, userRaycastCommandLaunchFailure, isUserR
 import { isUserRaycastClipboardRequest, snapshotUserRaycastClipboard, type UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
 import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isUserRaycastRasterSource } from './user-raycast-grid-content.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
-import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
 import { createTrustedRaycastLineReader, inspectTrustedRaycastProjection } from './trusted-raycast-contract.ts'
 import type { UserRaycastCandidate, UserRaycastInstall } from './user-raycast-install.ts'
@@ -22,7 +22,7 @@ import type { UserRaycastCandidate, UserRaycastInstall } from './user-raycast-in
 export type UserRaycastOwner = Readonly<{ webContentsId: number }>
 export type UserRaycastCommandLaunchOrigin = Readonly<{ extensionId: string; command: string; digest: string; sessionId: string; mode: 'view' | 'no-view' | 'menu-bar'; launchType: UserRaycastLaunchType }>
 export type UserRaycastCommandLaunchProvider = (owner: UserRaycastOwner, origin: UserRaycastCommandLaunchOrigin, request: UserRaycastCommandLaunch, isCurrent: () => boolean, signal: AbortSignal) => void | Promise<void>
-export type UserRaycastMessage = Readonly<{ extensionId: string; sessionId: string; revision: number; type: 'ready' | 'patch' | 'error' | 'outcome' | 'toast' | 'auth-url' | 'metadata' | 'launching'; launch?: UserRaycastLaunchInfo; mode?: 'view' | 'no-view' | 'menu-bar'; digest?: string; command?: string; subtitle?: string | null; root?: unknown; message?: string; eventId?: string; succeeded?: boolean; title?: string; style?: string; url?: string }>
+export type UserRaycastMessage = Readonly<{ extensionId: string; sessionId: string; revision: number; type: 'ready' | 'patch' | 'error' | 'outcome' | 'toast' | 'auth-url' | 'metadata' | 'launching'; launch?: UserRaycastLaunchInfo; mode?: 'view' | 'no-view' | 'menu-bar'; digest?: string; command?: string; subtitle?: string | null; root?: unknown; message?: string; eventId?: string; succeeded?: boolean; title?: string; style?: string; url?: string; feedbackKind?: 'toast' | 'hud' }>
 type PendingField = { requestId: string; eventId: string; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; controller?: AbortController }
 type PendingRead = { revision: number; controller: AbortController; timer: ReturnType<typeof setTimeout> }
 type ReadIdentity = Readonly<{ extensionId: string; sessionId: string; revision: number; requestId: string }>
@@ -347,7 +347,11 @@ export class UserRaycastManager {
               this.options.onMessage(owner, message)
               if (message.eventId === 'run') void this.close().catch(closeError => this.options.onError?.(owner, closeError))
             }
-            else if (message.type === 'toast' && message.revision === session.revision && typeof message.title === 'string' && message.title.length <= 512 && typeof message.message === 'string' && message.message.length <= 4096 && ['failure', 'success', 'animated'].includes(message.style ?? '')) { if (interactive()) this.options.onMessage(owner, message) }
+            else if (message.type === 'toast' && message.revision === session.revision && isUserRaycastViewMessage(message)) {
+              if (interactive() && !(chosen.mode === 'no-view' && launch.launchType === 'background')
+                && (chosen.mode !== 'menu-bar' || message.feedbackKind === 'hud')) this.options.onMessage(owner, message)
+              else continue
+            }
             else if (message.type === 'error' && typeof message.message === 'string') throw new Error(message.message.slice(0, 512))
             else throw new Error('Invalid extension message')
             session.menuLifetime?.activity()

@@ -51,6 +51,26 @@ let nativeSequence = 0
 const nativePending = new Map<string, { resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
 console.log = (...values: unknown[]) => console.error(...values)
 const send = (value: object): void => { process.stdout.write(`${JSON.stringify(value)}\n`) }
+type Feedback = Readonly<{ title: string; message: string; style: 'failure' | 'success' | 'animated'; feedbackKind: 'toast' | 'hud' }>
+const startupFeedback: Feedback[] = []
+let startupFeedbackBytes = 0
+const sendFeedback = (feedback: Feedback): void => {
+  if (typeof feedback.title !== 'string' || feedback.title.length > 512 || !feedback.title.isWellFormed()
+    || typeof feedback.message !== 'string' || feedback.message.length > 4096 || !feedback.message.isWellFormed()
+    || !['failure', 'success', 'animated'].includes(feedback.style)) throw new Error('Invalid extension feedback')
+  const snapshot = Object.freeze({ ...feedback })
+  if (!ready) {
+    const bytes = Buffer.byteLength(JSON.stringify(snapshot))
+    if (startupFeedback.length >= 32 || startupFeedbackBytes + bytes > 64 * 1024) throw new Error('Extension startup feedback is busy')
+    startupFeedback.push(snapshot); startupFeedbackBytes += bytes
+    return
+  }
+  send({ ...snapshot, type: 'toast', extensionId, sessionId, revision })
+}
+const flushStartupFeedback = (): void => {
+  const pending = startupFeedback.splice(0); startupFeedbackBytes = 0
+  for (const feedback of pending) sendFeedback(feedback)
+}
 const applicationReads = createUserRaycastApplicationLookup({ extensionId, sessionId, revision: () => revision }, send)
 const clipboardReads = createUserRaycastClipboardLookup({ extensionId, sessionId, revision: () => revision }, send)
 const metadataUpdates = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
@@ -144,6 +164,7 @@ const emit = (): void => {
   }
   send({ type: ready ? 'patch' : 'ready', extensionId, sessionId, revision: nextRevision, root: projection })
   ready = true
+  flushStartupFeedback()
 }
 const reportError = (error: unknown): void => send({ type: 'error', extensionId, sessionId, revision: ++revision, message: String(error).slice(0, 512) })
 type ReturnOutcome = { succeeded: true } | { succeeded: false; error: unknown }
@@ -201,7 +222,7 @@ api.configureCompatibility({
     send({ type: 'native', extensionId, sessionId, revision: activeAction.revision, eventId: activeAction.eventId, requestId, kind: request.kind, ...(copy ? { text: request.text } : trash ? { paths: request.paths } : app ? { target: request.target, application: request.application } : filesystem ? { path: request.path } : { url: request.url }) })
   }),
   selection: async () => { throw new Error('Selected text is unsupported for user extensions') },
-  toast: (toast: object) => send({ type: 'toast', extensionId, sessionId, revision, ...toast }),
+  toast: (toast: Omit<Feedback, 'feedbackKind'>) => sendFeedback({ ...toast, feedbackKind: 'toast' }),
   cache,
   storage,
   ...(mode === 'view' ? { clearSearchBar: async ({ forceScrollToTop }: { forceScrollToTop: boolean }) => {
@@ -213,7 +234,7 @@ api.configureCompatibility({
     try { if (typeof callback === 'function') await callback('') }
     finally { renderer.flushSyncWork(); emitAfterLayout() }
   } } : {}),
-  hud: (message: string) => send({ type: 'toast', extensionId, sessionId, revision, title: message.slice(0, 512), message: '', style: 'success' }),
+  hud: (message: string) => sendFeedback({ title: message.slice(0, 512), message: '', style: 'success', feedbackKind: 'hud' }),
 })
 if (extensionId === 'linear') process.once('SIGTERM', () => {
   void api.revokeUserRaycastOAuthTokens().then(() => process.exit(0), (error: unknown) => {

@@ -277,6 +277,7 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
   if (value.type === 'ready' || value.type === 'patch') return record(value.root) && value.root.type === 'root' && Array.isArray(value.root.children)
   if (value.type === 'outcome') return typeof value.eventId === 'string' && value.eventId.length <= 128 && typeof value.succeeded === 'boolean' && typeof value.message === 'string' && value.message.length <= 512
   if (value.type === 'toast') return typeof value.title === 'string' && value.title.length <= 512 && typeof value.message === 'string' && value.message.length <= 4096 && ['failure', 'success', 'animated'].includes(value.style as string)
+    && (!Object.hasOwn(value, 'feedbackKind') || value.feedbackKind === 'toast' || value.feedbackKind === 'hud')
   return value.type === 'error' && typeof value.message === 'string' && value.message.length <= 512
 }
 export function isUserRaycastEvent(value: unknown): value is UserRaycastEvent {
