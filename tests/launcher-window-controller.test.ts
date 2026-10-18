@@ -519,3 +519,83 @@ test('an opener invalidated during before-show capture cannot focus the app or l
     assert.equal(result.windows[0]?.webContents.sent.includes(LAUNCHER_WINDOW_IPC_CHANNELS.focusSearch), false)
   } finally { capture.resolve(); await show.catch(() => {}); result.controller.dispose() }
 })
+
+type OwnerHideController = LauncherOverlayController & {
+  canHideForOwner: (webContentsId: number) => boolean
+  hideForOwner: (webContentsId: number) => void
+  retainForDialog: (webContentsId: number) => () => void
+}
+
+test('owner hide admission requires the exact live window and no dialog hold', async () => {
+  const result = setup(), controller = result.controller as OwnerHideController
+  try {
+    assert.equal(typeof controller.canHideForOwner, 'function')
+    assert.equal(typeof controller.hideForOwner, 'function')
+    assert.equal(controller.canHideForOwner(77), false)
+    await controller.show()
+    const window = result.windows[0]!
+    assert.equal(controller.canHideForOwner(77), true)
+    for (const invalid of [0, -1, 78, 1.5, Number.MAX_SAFE_INTEGER + 1]) assert.equal(controller.canHideForOwner(invalid), false)
+    const release = controller.retainForDialog(77)
+    assert.equal(controller.canHideForOwner(77), false)
+    release()
+    assert.equal(controller.canHideForOwner(77), true)
+    controller.destroyWindow()
+    assert.equal(controller.canHideForOwner(77), false)
+    assert.equal(window.destroyed, true)
+  } finally { controller.dispose() }
+})
+
+test('owner hide rejects foreign, held, and destroyed targets without changing visibility', async () => {
+  const result = setup(), controller = result.controller as OwnerHideController
+  try {
+    assert.equal(typeof controller.hideForOwner, 'function')
+    await controller.show()
+    const window = result.windows[0]!, release = controller.retainForDialog(77)
+    for (const invalid of [0, 78, 1.5]) assert.throws(() => controller.hideForOwner(invalid), /owner|unavailable|held/i)
+    assert.throws(() => controller.hideForOwner(77), /owner|unavailable|held/i)
+    assert.equal(window.visible, true); assert.equal(window.hideCount, 0)
+    release()
+    controller.destroyWindow()
+    assert.throws(() => controller.hideForOwner(77), /owner|unavailable/i)
+    assert.equal(window.hideCount, 0)
+  } finally { controller.dispose() }
+})
+
+test('owner hide hides only the captured window and rejects if hide refuses or replaces it', async () => {
+  const result = setup(), controller = result.controller as OwnerHideController
+  try {
+    assert.equal(typeof controller.hideForOwner, 'function')
+    await controller.show()
+    const window = result.windows[0]!
+    controller.hideForOwner(77)
+    assert.equal(window.visible, false); assert.equal(window.hideCount, 1)
+
+    await controller.show()
+    const refusing = result.windows[0]!
+    refusing.hide = () => { refusing.hideCount++ }
+    assert.throws(() => controller.hideForOwner(77), /hide|visible|changed|owner/i)
+    assert.equal(refusing.visible, true)
+
+    refusing.hide = () => { refusing.hideCount++; controller.destroyWindow() }
+    assert.throws(() => controller.hideForOwner(77), /changed|replaced|owner|window/i)
+    assert.equal(refusing.destroyed, true)
+  } finally { controller.dispose() }
+})
+
+test('owner hide advances visibility ownership so an in-flight show cannot reappear', async () => {
+  const load = Promise.withResolvers<void>()
+  const result = setup('linux', window => { window.load = () => load.promise })
+  const controller = result.controller as OwnerHideController, showing = result.controller.show()
+  void showing.catch(() => {})
+  try {
+    assert.equal(typeof controller.hideForOwner, 'function')
+    await new Promise<void>(resolve => setImmediate(resolve))
+    assert.equal(result.windows[0]?.loadCount, 1)
+    controller.hideForOwner(77)
+    load.resolve(); await showing
+    assert.equal(result.windows[0]?.visible, false)
+    assert.equal(result.windows[0]?.showCount, 0)
+    assert.equal(result.windows[0]?.focusCount, 0)
+  } finally { load.resolve(); await showing.catch(() => {}); controller.dispose() }
+})

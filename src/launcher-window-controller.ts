@@ -305,6 +305,22 @@ export class LauncherOverlayController {
     window?.hide()
   }
 
+  canHideForOwner(webContentsId: number): boolean {
+    const window = this.liveWindow()
+    return !this.disposed && Number.isSafeInteger(webContentsId) && webContentsId > 0
+      && window !== null && window.webContents.id === webContentsId && this.dialogHolds.size === 0
+  }
+
+  /** A command may hide only its captured launcher, and only when no owned dialog needs it. */
+  hideForOwner(webContentsId: number): void {
+    this.assertUsable()
+    const window = this.liveWindow()
+    if (!window || !this.canHideForOwner(webContentsId)) throw Error('Launcher window owner is unavailable or held')
+    this.visibilityEpoch++
+    window.hide()
+    if (this.liveWindow() !== window || window.isVisible()) throw Error('Launcher window changed or could not be hidden')
+  }
+
   /** Keep this exact command window behind an owned dialog; destruction still cancels its owner. */
   retainForDialog(ownerWebContentsId: number): () => void {
     this.assertUsable()
