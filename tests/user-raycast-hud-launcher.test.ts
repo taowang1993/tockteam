@@ -24,6 +24,7 @@ async function launcher() {
     search: async (query: string) => { searches.push(query); return { before: [], after: [], sections: [], resultSetId: `results-${searches.length}`, status: { indexedItemCount: 0, rescanStatus: 'idle' } } },
     userRaycastState: async () => ({ digest: launch.digest, launch, enabled: true, installed: true, hasPrevious: false }),
     onUserRaycastView: (listener: (message: UserRaycastMessage) => void) => { listeners.add(listener); return () => listeners.delete(listener) },
+    onUserRaycastPreferencesView: () => () => {},
     userRaycastEvent: async (event: UserRaycastEvent) => { events.push(JSON.parse(JSON.stringify(event))) }, userRaycastClose: async () => { closes++ },
   }
   dom.window.eval(renderer); await drain()
