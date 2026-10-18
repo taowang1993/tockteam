@@ -385,8 +385,12 @@ export class UserRaycastManager {
                 if (!isCurrent()) throw new Error(`${label} is no longer current`)
                 if (message.type === 'window-close') {
                   if (!closeMainWindow) throw Error('Window closing is unavailable')
+                  let applying: Promise<void> | undefined
                   return closeMainWindow(owner, launchOrigin, request as UserRaycastHudOptions, isCurrent, controller.signal,
-                    () => this.applyWindowCloseOptions(session, message, request as UserRaycastHudOptions, isCurrent, controller.signal, deadline))
+                    () => {
+                      if (controller.signal.aborted || !isCurrent()) return Promise.reject(Error('Window close owner is no longer current'))
+                      return applying ??= this.applyWindowCloseOptions(session, message, request as UserRaycastHudOptions, isCurrent, controller.signal, deadline)
+                    })
                 }
                 if (message.type === 'preferences-open') {
                   if (!openPreferences) throw Error('Extension preferences are unavailable')
@@ -686,8 +690,6 @@ export class UserRaycastManager {
   }
   private applyWindowCloseOptions(session: Session, identity: ReadIdentity, options: UserRaycastHudOptions, current: () => boolean, signal: AbortSignal, deadline: number): Promise<void> {
     if (signal.aborted || !current()) return Promise.reject(Error('Window close owner is no longer current'))
-    const previous = session.windowReceipts.get(identity.requestId)
-    if (previous) return previous.receipt.promise
     if (session.windowReceipts.size >= 8) return Promise.reject(Error('Window closing is busy'))
     const receipt = createUserRaycastCloseReceipt({ sessionId: session.id, revision: identity.revision, requestId: identity.requestId, options, signal,
       current: () => this.session === session,
