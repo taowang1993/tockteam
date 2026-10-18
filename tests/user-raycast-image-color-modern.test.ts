@@ -34,6 +34,7 @@ const samples = [
 ] as const
 
 function channels(hex: string): number[] {
+  assert.match(hex, /^#[\da-f]{6}(?:[\da-f]{2})?$/iu)
   const canonical = hex.length === 7 ? `${hex}ff` : hex
   return canonical.match(/[0-9a-f]{2}/giu)!.map(byte => Number.parseInt(byte, 16))
 }
@@ -49,7 +50,7 @@ test('image tint accepts the admitted modern CSS literal families and matches in
     assert.equal(actualBytes.length, 4, input)
     assert.equal(expectedBytes.length, 4, input)
     for (let index = 0; index < 4; index++) {
-      assert.ok(Math.abs(actualBytes[index]! - expectedBytes[index]!) <= 1,
+      assert.ok(Math.abs(actualBytes[index]! - expectedBytes[index]!) <= (index === 3 ? 0 : 1),
         `${input}: channel ${index}, expected ${expected}, got ${actual}`)
     }
   }
@@ -68,10 +69,22 @@ test('modern color endpoints preserve canonical neutral and finite values', () =
   }
 })
 
+test('HSL and HWB retain out-of-reference-range components until conversion and final sRGB clipping', () => {
+  // CSS Color 4 sections 7-8: the test reference clamps these inputs too early.
+  for (const [input, expected] of [
+    ['hsl(0 150% 25%)', '#9f0000ff'], ['hsl(0 150% 150%)', '#bfffffff'],
+    ['hsl(0 150% -50%)', '#004040ff'], ['hsl(120 -50% 25%)', '#404040ff'],
+    ['hwb(0 50% 150%)', '#404040ff'], ['hwb(0 150% 50%)', '#bfbfbfff'],
+    ['hwb(30 -25% 0%)', '#ff6000ff'], ['hwb(180 0 -20)', '#00ffffff'],
+  ] as const) assert.equal(userRaycastImageColor({ light: input, dark: input, adjustContrast: false }, context), expected, input)
+})
+
 test('modern-color parser rejects malformed legacy, non-finite, extreme and out-of-scope syntax', () => {
   for (const input of [
+    'rgb(1. 2 3)', 'lab(1. 0 0)', 'rgb(\u00a01 2 3)', 'rgb(1 2 3\u00a0)', 'rgb(1,\u00a02,3)',
+    'rgb(1 2 3 /\u00a00.5)', '\u00a0rgb(1 2 3)', 'rgb(1 2 3)\u00a0',
     'rgb(1,\n2 3)', 'rgb(1, 2 3)', 'rgb(1 2 3, .5)', 'rgb(1 2 3 / .5 1)', 'rgb(1e999 2 3)',
-    'hsl(1e999 50% 50%)', 'lab(50% 1e999 0)', 'oklch(50% 0.1 30deg / 1e999)',
+    'hsl(1e999 50% 50%)', 'lab(50% 1e999 0)', 'lab(50% 1e200 0)', 'oklch(50% 0.1 30deg / 1e999)',
     'lab(50% 1deg 0)', 'rgb(-1e999 2 3)', 'color(display-p3 1 0 0)',
     'rgb(from red r g b)', 'rgb(calc(1 + 2) 0 0)', 'lab(50% calc(1 + 2) 0)',
   ]) {

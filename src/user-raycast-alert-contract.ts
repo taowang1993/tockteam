@@ -4,7 +4,7 @@ export const AlertActionStyle = Object.freeze({ Default: 'default', Cancel: 'can
 export const Alert = Object.freeze({ ActionStyle: AlertActionStyle })
 export type UserRaycastAlertStyle = typeof AlertActionStyle[keyof typeof AlertActionStyle]
 type ImageSource = string | Readonly<{ light: string; dark: string }>
-type ImageTint = string | Readonly<{ light: string; dark: string; adjustContrast?: boolean | null }>
+type ImageTint = string | Readonly<{ light: string; dark: string; adjustContrast?: boolean | null | undefined }>
 export type UserRaycastAlertIcon = string | Readonly<{ fileIcon: string }> | Readonly<{ source: ImageSource; fallback?: ImageSource | null; mask?: 'circle' | 'roundedRectangle' | null; tintColor?: ImageTint | null }>
 export type AlertActionOptions = Readonly<{ title: string; style?: UserRaycastAlertStyle; onAction?: () => void }>
 export type AlertOptions = Readonly<{ title: string; icon?: UserRaycastAlertIcon; message?: string; primaryAction?: AlertActionOptions; dismissAction?: AlertActionOptions; rememberUserChoice?: boolean }>

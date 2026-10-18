@@ -4,7 +4,8 @@ export type UserRaycastRGBA = Readonly<{ rgb: readonly [number, number, number];
 // The image policy uses clipped sRGB bytes, not CSS's perceptual gamut-mapping algorithm.
 const invalid = (): never => { throw Error('Invalid image tint color') }
 const clamp = (value: number, max = 1): number => Math.max(0, Math.min(max, value))
-const numeric = /^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(%|deg|grad|rad|turn)?$/u
+const numeric = /^([-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[-+]?\d+)?)(%|deg|grad|rad|turn)?$/u
+export const trimUserRaycastCSSWhitespace = (value: string): string => value.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/gu, '')
 const component = (token: string, percent: number): number => {
   if (token === 'none') return 0
   const match = numeric.exec(token)
@@ -53,17 +54,17 @@ const oklab = (lightness: number, a: number, b: number): number[] => {
 export function parseUserRaycastCSSFunction(input: string): UserRaycastRGBA | undefined {
   const match = /^(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch)\(([\s\S]*)\)$/u.exec(input)
   if (!match) return
-  const family = match[1]!, body = match[2]!.trim(), legacy = body.includes(',')
+  const family = match[1]!, body = trimUserRaycastCSSWhitespace(match[2]!), legacy = body.includes(',')
   let tokens: string[], alphaToken: string | undefined
   if (legacy) {
     if (!['rgb', 'rgba', 'hsl', 'hsla'].includes(family) || body.includes('/') || body.includes('none')) return invalid()
-    tokens = body.split(',').map(value => value.trim())
+    tokens = body.split(',').map(trimUserRaycastCSSWhitespace)
     if (tokens.length === 4) alphaToken = tokens.pop()
   } else {
     const parts = body.split('/')
     if (parts.length > 2) return invalid()
-    tokens = parts[0]!.trim().split(/[\t\n\f\r ]+/u)
-    if (parts.length === 2) alphaToken = parts[1]!.trim()
+    tokens = trimUserRaycastCSSWhitespace(parts[0]!).split(/[\t\n\f\r ]+/u)
+    if (parts.length === 2) alphaToken = trimUserRaycastCSSWhitespace(parts[1]!)
   }
   if (tokens.length !== 3 || tokens.some(value => !value)) return invalid()
   const alpha = alphaToken === undefined ? 1 : clamp(component(alphaToken, 1))
@@ -73,9 +74,11 @@ export function parseUserRaycastCSSFunction(input: string): UserRaycastRGBA | un
     rgb = tokens.map(value => clamp(component(value, 255), 255) / 255)
   } else if (family === 'hsl' || family === 'hsla' || family === 'hwb') {
     if (legacy && (!tokens[1]!.endsWith('%') || !tokens[2]!.endsWith('%'))) return invalid()
-    const angle = hue(tokens[0]!), first = clamp(component(tokens[1]!, 100) / 100), second = clamp(component(tokens[2]!, 100) / 100)
-    rgb = family === 'hwb' ? first + second >= 1 ? [first / (first + second), first / (first + second), first / (first + second)]
-      : hsl(angle, 1, 0.5).map(value => value * (1 - first - second) + first) : hsl(angle, first, second)
+    const angle = hue(tokens[0]!), first = component(tokens[1]!, 100) / 100, second = component(tokens[2]!, 100) / 100
+    if (family === 'hwb') {
+      const total = first + second
+      rgb = total >= 1 ? [first / total, first / total, first / total] : hsl(angle, 1, 0.5).map(value => value * (1 - total) + first)
+    } else rgb = hsl(angle, Math.max(0, first), second)
   } else {
     const ok = family.startsWith('ok'), polar = family.endsWith('lch')
     const lightness = clamp(component(tokens[0]!, ok ? 1 : 100), ok ? 1 : 100)

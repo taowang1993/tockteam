@@ -1,5 +1,5 @@
 import Color from 'color'
-import { parseUserRaycastCSSFunction, type UserRaycastRGBA } from './user-raycast-css-color.ts'
+import { parseUserRaycastCSSFunction, trimUserRaycastCSSWhitespace, type UserRaycastRGBA } from './user-raycast-css-color.ts'
 import { USER_RAYCAST_SVG_COLOR_NAMES, type UserRaycastSVGPalette } from './user-raycast-svg-palette.ts'
 
 export type UserRaycastImageColorContext = Readonly<{
@@ -9,7 +9,7 @@ export type UserRaycastImageColorContext = Readonly<{
   background: string
 }>
 
-export type UserRaycastImageColor = string | Readonly<{ light: string; dark: string; adjustContrast?: boolean | null }>
+export type UserRaycastImageColor = string | Readonly<{ light: string; dark: string; adjustContrast?: boolean | null | undefined }>
 
 type RGBA = UserRaycastRGBA
 type ColorSnapshot = Readonly<{ mode: 'light' | 'dark'; primary: RGBA; secondary: RGBA; background: RGBA }>
@@ -86,7 +86,7 @@ function snapshotContext(context: UserRaycastImageColorContext): ColorSnapshot {
 /** TockTeam's icon policy targets 3:1 over the captured card; this is not a published Raycast pixel algorithm. */
 function resolveImageColor(value: UserRaycastImageColor, snapshot: ColorSnapshot): string {
   const parse = (token: string): RGBA => {
-    const name = token.trim()
+    const name = trimUserRaycastCSSWhitespace(token)
     if (name === 'raycast-primary-text' || name === 'PrimaryText' || name.toLowerCase() === 'currentcolor') return snapshot.primary
     if (name === 'raycast-secondary-text' || name === 'SecondaryText') return snapshot.secondary
     const selected = Object.hasOwn(named, name) ? named[name]! : name
