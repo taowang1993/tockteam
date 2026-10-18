@@ -159,3 +159,20 @@ test('a pending Toast operation cannot complete for a replacement compatibility 
     await rejected
   }
 })
+
+test('confirmed dismissal hides the original Toast handle until it is explicitly shown again', async () => {
+  const frames: Array<ToastState & { onDismiss?: () => void }> = []
+  configure(frame => { frames.push(frame) })
+  const toast = new (Toast())({ title: 'Original' })
+  await toast.show()
+  assert.equal(typeof frames[0]!.onDismiss, 'function', 'the provider must be able to confirm removal to this handle')
+  frames[0]!.onDismiss!()
+  toast.title = 'Hidden Change'
+  await toast.hide()
+  assert.equal(frames.length, 1, 'dismissed handles do not publish hidden setters or another hide')
+  await toast.show()
+  assert.deepEqual(frames.map(frame => [frame.operation, frame.title]), [['show', 'Original'], ['show', 'Hidden Change']])
+  frames[0]!.onDismiss!()
+  toast.title = 'Current Update'
+  assert.equal(frames.at(-1)!.operation, 'update', 'an old dismissal cannot hide a new presentation')
+})

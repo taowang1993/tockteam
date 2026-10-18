@@ -4,7 +4,7 @@ export const ToastStyle = Object.freeze({ Success: 'SUCCESS', Failure: 'FAILURE'
 export type ToastStyle = typeof ToastStyle[keyof typeof ToastStyle]
 export type ToastActionOptions = Readonly<{ title: string; shortcut?: unknown; onAction: (toast: ToastHandle) => unknown }>
 export type ToastOptions = Readonly<{ title: string; message?: string; style?: ToastStyle | 'success' | 'failure' | 'animated'; primaryAction?: ToastActionOptions; secondaryAction?: ToastActionOptions }>
-export type ToastLifecycle = Readonly<{ id: string; operation: 'show' | 'update' | 'hide'; title: string; message: string; style: 'success' | 'failure' | 'animated'; primaryAction?: Readonly<{ title: string; shortcut?: string; onAction: () => unknown }>; secondaryAction?: Readonly<{ title: string; shortcut?: string; onAction: () => unknown }> }>
+export type ToastLifecycle = Readonly<{ id: string; operation: 'show' | 'update' | 'hide'; title: string; message: string; style: 'success' | 'failure' | 'animated'; onDismiss: () => void; primaryAction?: Readonly<{ title: string; shortcut?: string; onAction: () => unknown }>; secondaryAction?: Readonly<{ title: string; shortcut?: string; onAction: () => unknown }> }>
 export interface ToastHandle { title: string; message: string | undefined; style: ToastOptions['style']; primaryAction: ToastActionOptions | undefined; secondaryAction: ToastActionOptions | undefined; show(): Promise<void>; hide(): Promise<void> }
 type State = { title: string; message: string | undefined; style: ToastStyle; primaryAction: ToastActionOptions | undefined; secondaryAction: ToastActionOptions | undefined }
 type Provider = { owner: symbol; legacy: (value: { title: string; message: string; style: ToastLifecycle['style'] }) => void; lifecycle?: ((value: ToastLifecycle) => void | Promise<void>) | undefined }
@@ -48,6 +48,7 @@ export function createUserRaycastToastApi(provider: () => Provider) {
     readonly #id: string
     #state: State
     #visible = false
+    #publication: symbol | undefined
     constructor(options: ToastOptions) {
       this.#state = state(options); this.#provider = provider()
       if (!Number.isSafeInteger(++sequence)) throw new Error('Toast identity is exhausted')
@@ -60,8 +61,13 @@ export function createUserRaycastToastApi(provider: () => Provider) {
       const project = (value: ToastActionOptions | undefined) => value === undefined ? undefined : Object.freeze({ title: value.title,
         ...(value.shortcut === undefined ? {} : { shortcut: JSON.stringify(value.shortcut) }), onAction: () => value.onAction(this) })
       const primaryAction = operation === 'hide' ? undefined : project(next.primaryAction), secondaryAction = operation === 'hide' ? undefined : project(next.secondaryAction)
-      return this.#provider.lifecycle(Object.freeze({ id: this.#id, operation, title: next.title, message: next.message ?? '', style: next.style.toLowerCase() as ToastLifecycle['style'],
-        ...(primaryAction ? {primaryAction} : {}), ...(secondaryAction ? {secondaryAction} : {}) }))
+      const publication = Symbol(), previous = this.#publication
+      this.#publication = publication
+      try {
+        return this.#provider.lifecycle(Object.freeze({ id: this.#id, operation, title: next.title, message: next.message ?? '', style: next.style.toLowerCase() as ToastLifecycle['style'],
+          onDismiss: () => { if (this.#publication === publication) this.#visible = false },
+          ...(primaryAction ? {primaryAction} : {}), ...(secondaryAction ? {secondaryAction} : {}) }))
+      } catch (error) { this.#publication = previous; throw error }
     }
     #change(next: State): void { this.#current(); if (this.#visible) this.#publish('update', next); this.#state = next }
     get title(): string { return this.#state.title }
@@ -74,7 +80,12 @@ export function createUserRaycastToastApi(provider: () => Provider) {
     set primaryAction(value: ToastActionOptions | undefined) { this.#change(state({ ...this.#state, primaryAction: value })) }
     get secondaryAction(): ToastActionOptions | undefined { return this.#state.secondaryAction }
     set secondaryAction(value: ToastActionOptions | undefined) { this.#change(state({ ...this.#state, secondaryAction: value })) }
-    async show(): Promise<void> { const delivered = this.#publish(this.#visible ? 'update' : 'show'); this.#visible = true; await delivered; this.#current() }
+    async show(): Promise<void> {
+      const wasVisible = this.#visible; this.#visible = true
+      let delivered: void | Promise<void>
+      try { delivered = this.#publish(wasVisible ? 'update' : 'show') } catch (error) { this.#visible = wasVisible; throw error }
+      await delivered; this.#current()
+    }
     async hide(): Promise<void> {
       this.#current(); if (!this.#provider.lifecycle) throw new Error('Toast lifecycle is unavailable')
       const delivered = this.#visible ? this.#publish('hide') : undefined
