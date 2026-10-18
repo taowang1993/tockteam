@@ -3,7 +3,8 @@ import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, opend
 import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
-import { createUserRaycastMenuState, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
+import { createUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
+import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
 import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo } from './user-raycast-contract.ts'
 import { createUserRaycastStorage } from './user-raycast-storage.ts'
 import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
@@ -17,7 +18,7 @@ const MAX_FILES = 128
 const MAX_ENTRIES = MAX_FILES * 9
 const MAX_BYTES = 16 * 1024 * 1024
 export type UserRaycastCandidate = Readonly<{ command: string; digest: string; extensionId: string; title: string; mode?: 'no-view' | 'menu-bar'; version?: string; license?: string; source?: string }>
-export type UserRaycastPreparedCommand = Readonly<{ candidate: UserRaycastCandidate; launch: UserRaycastLaunchProps; info: UserRaycastLaunchInfo; ownerOrAuthorName?: string }>
+export type UserRaycastPreparedCommand = Readonly<{ candidate: UserRaycastCandidate; launch: UserRaycastLaunchProps; info: UserRaycastLaunchInfo; interval?: number; ownerOrAuthorName?: string }>
 export type UserRaycastInstalledCommand = Readonly<
   { command: string; mode: 'view' | 'no-view' | 'menu-bar'; launch: UserRaycastLaunchInfo; unavailableReason?: never }
   | { command: string; unavailableReason: 'not-built' | 'unsupported-mode' | 'unsupported-menu-icon' | 'unsupported-metadata' | 'metadata-unavailable'; mode?: never; launch?: never }
@@ -25,7 +26,7 @@ export type UserRaycastInstalledCommand = Readonly<
 export type UserRaycastInstalledInventory = Readonly<{ candidate: UserRaycastCandidate; enabled: boolean; ownerOrAuthorName?: string; commands: readonly UserRaycastInstalledCommand[] }>
 export type UserRaycastInstallIdentity = Readonly<{ candidate: UserRaycastCandidate; ownerOrAuthorName?: string }>
 type InstallSnapshot = { candidate: UserRaycastCandidate; files: Map<string, Buffer> }
-type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown }
+type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown; interval?: unknown }
 type Decision = { digest: string; enabled: boolean }
 export type UserRaycastCacheLocators = Readonly<{
   extensionId: string; supportPath: string; root: string; ownershipReceipt: string
@@ -203,7 +204,7 @@ export class UserRaycastInstall {
     this.menuState(prepared.candidate.extensionId, true)!.update(records => {
       const previous = records.find(record => record.command === command && record.digest === expectedDigest)
       return [...records.filter(record => (record.digest === expectedDigest || record.digest === previousDigest) && (record.command !== command || record.digest !== expectedDigest)),
-        { ...entry, ...(previous?.button === undefined || JSON.stringify(previous.launch) !== JSON.stringify(entry.launch) ? {} : { button: previous.button }) }]
+        { ...(previous && JSON.stringify(previous.launch) === JSON.stringify(entry.launch) ? previous : {}), ...entry }]
     })
   }
   updateMenuButton(extensionId: string, command: string, expectedDigest: string, launch: UserRaycastLaunchInput, root: unknown): void {
@@ -216,7 +217,20 @@ export class UserRaycastInstall {
     store.update(records => {
       const entry = records.find(entry => entry.digest === expectedDigest && entry.command === command)
       if (!entry || JSON.stringify(entry.launch) !== JSON.stringify(prepared.launch)) throw new Error('Saved menu launch changed')
-      return records.map(record => record !== entry ? record : { command, digest: expectedDigest, launch: entry.launch, ...(button === null ? {} : { button }) })
+      const { button: _previousButton, ...retained } = entry
+      return records.map(record => record !== entry ? record : { ...retained, ...(button === null ? {} : { button }) })
+    })
+  }
+  /** Bounded Host-derived timing, bound to the existing explicit activation; never activates code. */
+  updateMenuRefresh(command: string, expectedDigest: string, launch: UserRaycastLaunchInput, refresh: UserRaycastMenuRefresh): void {
+    const prepared = this.prepareCommandLaunch(command, launch, expectedDigest)
+    if (prepared.candidate.mode !== 'menu-bar' || prepared.interval === undefined) throw new Error('This menu has no refresh interval')
+    const store = this.menuState(prepared.candidate.extensionId)
+    if (!store) throw new Error('This menu has not been explicitly activated')
+    store.update(records => {
+      const entry = records.find(entry => entry.digest === expectedDigest && entry.command === command)
+      if (!entry || JSON.stringify(entry.launch) !== JSON.stringify(prepared.launch)) throw new Error('Saved menu launch changed')
+      return records.map(record => record !== entry ? record : { ...entry, refresh })
     })
   }
   deactivateMenu(command: string, expectedDigest: string): void {
@@ -276,7 +290,8 @@ export class UserRaycastInstall {
     catch { throw new UserRaycastCommandLaunchError('invalid-input') }
     if (!info || info.digest !== target.digest) throw new UserRaycastCommandLaunchError('changed')
     const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)
-    return Object.freeze({ candidate: target, launch, info, ...(ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName }) })
+    const interval = target.mode === undefined ? undefined : userRaycastRefreshInterval(manifest.commands.find(item => item.name === target.command)?.interval, target.mode)
+    return Object.freeze({ candidate: target, launch, info, ...(interval === undefined ? {} : { interval }), ...(ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName }) })
   }
   /** Called by the current approved child service; the caller never chooses its namespace. */
   updateCommandMetadata(extensionId: string, command: string, expectedDigest: string, value: unknown): string | null | undefined {
