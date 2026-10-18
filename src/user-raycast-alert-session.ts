@@ -1,9 +1,10 @@
-import { snapshotUserRaycastAlertRequest, type UserRaycastAlertRequest } from './user-raycast-alert-contract.ts'
+import { snapshotUserRaycastAlertRequest, type UserRaycastAlertRequest, type UserRaycastAlertIcon } from './user-raycast-alert-contract.ts'
+import { snapshotUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { snapshotUserRaycastAlertChoice } from './user-raycast-alert-choice.ts'
 import { USER_RAYCAST_ALERT_ANSWER_MS, USER_RAYCAST_ALERT_LIMIT, type UserRaycastAlertChoices, type UserRaycastAlertPresentation, type UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'
 import type { UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
 
-type Entry = { request: UserRaycastAlertRequest; revision: number; requestId: string; controller: AbortController; replied: boolean; started?: true; providerDone?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; presentation?: UserRaycastAlertPresentation; stopping?: Promise<void>; stopped?: true; cleanupFailed?: true; cleanupError?: unknown }
+type Entry = { request: UserRaycastAlertRequest; revision: number; requestId: string; controller: AbortController; replied: boolean; started?: true; providerDone?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; presentation?: UserRaycastAlertPresentation; stopping?: Promise<void>; stopped?: true; cleanupFailed?: true; cleanupError?: unknown; artwork?: PromiseWithResolvers<UserRaycastAlertIcon> & { settled?: true } }
 
 /** One finite question lane on the existing child pipe. It never acquires a native-effect actor. */
 export function createUserRaycastAlertSession(options: {
@@ -53,10 +54,23 @@ export function createUserRaycastAlertSession(options: {
     })
     return entry.stopping
   }
+  const resolveArtwork = (entry: Entry): Promise<UserRaycastAlertIcon> => {
+    if (!current(entry) || active !== entry || !options.canPresent() || entry.request.icon === undefined) return Promise.reject(Error('Confirmation artwork is no longer current'))
+    if (entry.artwork) return entry.artwork.promise
+    const waiting = Promise.withResolvers<UserRaycastAlertIcon>(); entry.artwork = waiting
+    const abort = (): void => waiting.reject(Error('Confirmation artwork cancelled'))
+    entry.controller.signal.addEventListener('abort', abort, { once: true })
+    const remove = (): void => entry.controller.signal.removeEventListener('abort', abort)
+    void waiting.promise.then(remove, remove)
+    try { options.send({ type: 'alert-artwork-request', extensionId: options.extensionId, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId }) }
+    catch { waiting.reject(Error('Confirmation artwork is unavailable')) }
+    return waiting.promise
+  }
   const run = async (entry: Entry): Promise<void> => {
     try {
       if (!current(entry) || !options.canPresent() || !options.present) throw Error('Confirmation is unavailable or no longer current')
-      const presentation = await options.present(options.owner, Object.freeze({ ...entry.request, origin: Object.freeze({ extensionId: options.extensionId, command: options.command, digest: options.digest, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId }) }), () => current(entry), entry.controller.signal)
+      const presentation = await options.present(options.owner, Object.freeze({ ...entry.request, origin: Object.freeze({ extensionId: options.extensionId, command: options.command, digest: options.digest, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId }),
+        ...(entry.request.icon === undefined ? {} : { resolveArtwork: () => resolveArtwork(entry) }) }), () => current(entry), entry.controller.signal)
       entry.providerDone = true
       if (!presentation || typeof presentation.close !== 'function' || !presentation.closed || typeof presentation.closed.then !== 'function') throw Error('Invalid confirmation presentation')
       entry.presentation = presentation
@@ -99,7 +113,7 @@ export function createUserRaycastAlertSession(options: {
   }
   return {
     receive: (value: unknown): boolean => {
-      if (!value || typeof value !== 'object' || !['alert-presentation', 'alert-cancel'].includes(Object.getOwnPropertyDescriptor(value, 'type')?.value)) return false
+      if (!value || typeof value !== 'object' || !['alert-presentation', 'alert-cancel', 'alert-artwork-result'].includes(Object.getOwnPropertyDescriptor(value, 'type')?.value)) return false
       if (Array.isArray(value) || ![Object.prototype, null].includes(Object.getPrototypeOf(value))) throw Error('Invalid confirmation frame')
       const frame = Object.create(null) as Record<string, unknown>
       for (const key of Reflect.ownKeys(value)) {
@@ -110,6 +124,21 @@ export function createUserRaycastAlertSession(options: {
       const requestSequence = typeof frame.requestId === 'string' && /^alert-[1-9]\d{0,15}$/.test(frame.requestId) ? Number(frame.requestId.slice(6)) : NaN
       if (closed || frame.extensionId !== options.extensionId || frame.sessionId !== options.sessionId || !Number.isSafeInteger(requestSequence)
         || !Number.isSafeInteger(frame.revision) || (frame.revision as number) < 0) throw Error('Unowned confirmation request')
+      if (frame.type === 'alert-artwork-result') {
+        const entry = entries.get(frame.requestId as string)
+        const expected = frame.succeeded === true ? 'extensionId,requestId,result,revision,sessionId,succeeded,type' : 'extensionId,message,requestId,revision,sessionId,succeeded,type'
+        if (Object.keys(frame).sort().join(',') !== expected || typeof frame.succeeded !== 'boolean' || requestSequence > sequence
+          || entry && entry.revision !== frame.revision || !frame.succeeded && (typeof frame.message !== 'string' || frame.message.length > 512)) throw Error('Unowned confirmation artwork')
+        if (!entry || !current(entry)) return true
+        if (!entry.artwork) throw Error('Unowned confirmation artwork')
+        if (entry.artwork.settled) return true
+        entry.artwork.settled = true
+        try {
+          if (!frame.succeeded) throw Error('Confirmation artwork failed')
+          entry.artwork.resolve(snapshotUserRaycastAlertArtwork(frame.result))
+        } catch { entry.artwork.reject(Error('Invalid confirmation artwork')) }
+        return true
+      }
       if (frame.type === 'alert-cancel') {
         const entry = entries.get(frame.requestId as string)
         if (Object.keys(frame).sort().join(',') !== 'extensionId,requestId,revision,sessionId,type' || requestSequence > sequence || entry && entry.revision !== frame.revision) throw Error('Unowned confirmation cancellation')

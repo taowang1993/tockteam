@@ -23,6 +23,7 @@ import { USER_RAYCAST_ALERT_ANSWER_MS } from './user-raycast-alert-presentation.
 import { USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { isUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import { resolveUserRaycastImageAsset } from './user-raycast-image-assets.ts'
+import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
 import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
@@ -148,6 +149,10 @@ const alertPresentations = createUserRaycastReadChannel({ extensionId, sessionId
   channel: 'alert', label: 'Confirmation', timeoutMs: USER_RAYCAST_ALERT_ANSWER_MS,
   isRequest: (value: unknown): value is UserRaycastAlertRequest => { try { snapshotUserRaycastAlertRequest(value); return true } catch { return false } },
   snapshot: (_request, value) => typeof value === 'boolean' ? value : undefined,
+  resolveArtwork: async (request, signal) => {
+    if (request.icon === undefined) throw Error('Confirmation artwork is unavailable')
+    return resolveUserRaycastAlertArtwork(request.icon, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, signal)
+  },
 })
 const serialize = (value: Node | string): unknown => {
   if (typeof value === 'string') return value

@@ -103,6 +103,93 @@ function answer(window: FakeWindow, value: unknown, frame = window.webContents.m
   delete window.webContents.reportedURL
 }
 
+test('artwork resolution stays lazy at the FIFO head while retaining early hidden windows', async () => {
+  const f = fixture(), firstArtwork = deferred<unknown>(), secondArtwork = deferred<unknown>()
+  let firstCalls = 0, secondCalls = 0
+  const withArtwork = (resolveArtwork: () => Promise<unknown>) => ({ ...request, icon: { fileIcon: '/approved/icon.png' }, resolveArtwork })
+  let first: UserRaycastAlertPresentation | undefined, second: UserRaycastAlertPresentation | undefined
+  try {
+    const firstPending = f.alert.present({ webContentsId: 71 }, withArtwork(() => { firstCalls++; return firstArtwork.promise }) as any, () => true, new AbortController().signal)
+    const secondPending = f.alert.present({ webContentsId: 72 }, withArtwork(() => { secondCalls++; return secondArtwork.promise }) as any, () => true, new AbortController().signal)
+    ;[first, second] = await Promise.all([firstPending, secondPending])
+    await tick()
+    assert.equal(f.windows.length, 2, 'each admitted request gets a hidden cleanup handle before resolution')
+    assert.equal(f.retained, 2)
+    assert.equal(f.windows.every(window => !window.visible && window.showCalls === 0 && window.loadCalls.length === 0), true)
+    assert.equal(firstCalls, 1, 'the FIFO head starts resolving its artwork')
+    assert.equal(secondCalls, 0, 'queued artwork is not resolved before its request becomes the head')
+  } finally {
+    firstArtwork.resolve('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==')
+    secondArtwork.resolve('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==')
+    await Promise.all([first?.close(), second?.close()])
+  }
+})
+
+test('invalid resolved artwork rejects the result but keeps the hidden window in cleanup custody', async t => {
+  const invalid = [
+    '/private/icon.png', 'https://example.invalid/icon.png', { fileIcon: '/private/icon.png' },
+    { source: '/private/icon.png', unexpected: true },
+    { source: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', mask: 'circle' },
+  ]
+  for (const [index, artwork] of invalid.entries()) await t.test(`projection ${index + 1}`, async () => {
+    const f = fixture(), withArtwork = { ...request, icon: { fileIcon: '/approved/icon.png' }, resolveArtwork: async () => artwork }
+    let handle: UserRaycastAlertPresentation | undefined
+    try {
+      handle = await f.alert.present({ webContentsId: 81 + index }, withArtwork as any, () => true, new AbortController().signal)
+      const window = f.windows[0]!
+      await assert.rejects(handle.result, /artwork|invalid|unsupported/i)
+      assert.equal(window.visible, false); assert.equal(window.showCalls, 0); assert.equal(window.loadCalls.length, 0)
+      assert.equal(f.retained, 1); assert.equal(f.released, 0, 'rejected artwork does not release the owned window without close confirmation')
+      await handle.close(); await handle.closed
+      assert.equal(window.dead, true); assert.equal(f.released, 1)
+    } finally { await handle?.close() }
+  })
+})
+
+test('valid resolved artwork is embedded as data and the loaded document can answer', async () => {
+  const f = fixture(), pngData = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+  let calls = 0, handle: UserRaycastAlertPresentation | undefined
+  try {
+    handle = await f.alert.present({ webContentsId: 91 }, { ...request, icon: { fileIcon: '/approved/icon.png' }, resolveArtwork: async () => { calls++; return pngData } } as any, () => true, new AbortController().signal)
+    const window = f.windows[0]!
+    await tick()
+    assert.equal(calls, 1)
+    assert.equal(window.visible, false, 'artwork resolution finishes before the native window is shown')
+    assert.equal(window.loadCalls.length, 1)
+    const html = decodeURIComponent(window.loadCalls[0]!.slice(window.loadCalls[0]!.indexOf(',') + 1))
+    assert.match(html, new RegExp(`<img id="alert-art"[^>]+src="${pngData.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`))
+    await loaded(window)
+    assert.equal(window.visible, true)
+    answer(window, { confirmed: true, remember: true })
+    assert.deepEqual(await handle.result, { confirmed: true, remember: true })
+    await handle.closed
+    assert.equal(f.released, 1)
+  } finally { await handle?.close() }
+})
+
+test('cancellation and captured-owner invalidation interrupt artwork waits and suppress late loading', async t => {
+  for (const reason of ['cancel', 'owner'] as const) await t.test(reason, async () => {
+    const f = fixture(), artwork = deferred<unknown>(), controller = new AbortController()
+    let calls = 0, handle: UserRaycastAlertPresentation | undefined
+    try {
+      handle = await f.alert.present({ webContentsId: reason === 'cancel' ? 101 : 102 }, { ...request, icon: { fileIcon: '/approved/icon.png' }, resolveArtwork: () => { calls++; return artwork.promise } } as any, () => true, controller.signal)
+      const window = f.windows[0]!
+      await tick()
+      assert.equal(calls, 1)
+      if (reason === 'cancel') controller.abort()
+      else f.watched[0]!()
+      await assert.rejects(handle.result, /current|cancel|available/i)
+      assert.equal(window.dead, false, 'cancellation rejects the wait but leaves physical cleanup with the returned handle')
+      await handle.close(); await handle.closed
+      assert.equal(window.dead, true); assert.equal(f.released, 1)
+      artwork.resolve('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==')
+      await tick(); await tick()
+      assert.equal(window.loadCalls.length, 0, 'late artwork cannot load or show a destroyed window')
+      assert.equal(window.showCalls, 0)
+    } finally { artwork.resolve('late'); await handle?.close() }
+  })
+})
+
 test('stale and aborted requests create no window or retained owner custody', async () => {
   const f = fixture()
   await assert.rejects(f.alert.present({ webContentsId: 1 }, request, () => false, new AbortController().signal), /current|available|cancel/u)

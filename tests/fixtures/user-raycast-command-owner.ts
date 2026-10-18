@@ -26,7 +26,7 @@ import { colorPickerMenu } from '../../src/user-raycast-menu.ts'
 import { inertUserRaycastHudPresenter } from './user-raycast-hud.ts'
 
 type OwnerOptions = ConstructorParameters<typeof UserRaycastCommandOwner>[0]
-export async function commandOwnerFixture(t: TestContext, code: string | { module: string }, sourceMode = 'view', overrides: Pick<OwnerOptions, 'resolveInstall' | 'approveLaunch' | 'onRetire'> = {}, extensionId = 'owner-fixture', refreshOptions: { interval?: string; clock?: Pick<ConstructorParameters<typeof UserRaycastMenuRefreshScheduler>[0], 'now' | 'setTimer' | 'clearTimer'>; feedbackClock?: ConstructorParameters<typeof UserRaycastManager>[0]['feedbackClock']; native?: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'openWebURL'>; autoApplyToasts?: boolean; hud?: UserRaycastHudPresenter; alert?: UserRaycastAlertPresenter } = {}) {
+export async function commandOwnerFixture(t: TestContext, code: string | { module: string }, sourceMode = 'view', overrides: Pick<OwnerOptions, 'resolveInstall' | 'approveLaunch' | 'onRetire'> = {}, extensionId = 'owner-fixture', refreshOptions: { interval?: string; clock?: Pick<ConstructorParameters<typeof UserRaycastMenuRefreshScheduler>[0], 'now' | 'setTimer' | 'clearTimer'>; feedbackClock?: ConstructorParameters<typeof UserRaycastManager>[0]['feedbackClock']; native?: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'openWebURL'>; autoApplyToasts?: boolean; hud?: UserRaycastHudPresenter; alert?: UserRaycastAlertPresenter; assets?: Readonly<Record<string, string>> } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-command-owner-')), source = join(root, 'source'), install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], runtimeMessages: UserRaycastMessage[] = [], errors: string[] = [], pids = new Set<number>(), managers: UserRaycastManager[] = []
   const waiting = new Set<{ predicate: (message: UserRaycastMessage) => boolean; runtime: boolean; resolve: (message: UserRaycastMessage) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
   const receive = (message: UserRaycastMessage, runtime = false): void => { (runtime ? runtimeMessages : messages).push(message); for (const entry of waiting) if (entry.runtime === runtime && entry.predicate(message)) { clearTimeout(entry.timer); waiting.delete(entry); entry.resolve(message) } }
@@ -44,6 +44,13 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
   writeFileSync(join(source, 'background.js'), `const api=require('@raycast/api');exports.default=async props=>{const name='background';${check}if(props.launchType!=='background')throw Error('Wrong background type');await api.getApplications();await api.updateCommandMetadata({subtitle:'Background Finished'})}`)
   writeFileSync(join(source, 'foreground.js'), `const api=require('@raycast/api');exports.default=async props=>{const name='foreground';${check}if(props.launchType!=='userInitiated')throw Error('Wrong foreground type');await api.updateCommandMetadata({subtitle:'Foreground Finished'})}`)
   writeFileSync(join(source, 'failure.js'), `throw Error('Controlled target import failure')`)
+  if (refreshOptions.assets) {
+    mkdirSync(join(source, 'assets'))
+    for (const [name, content] of Object.entries(refreshOptions.assets)) {
+      assert.match(name, /^[a-z0-9.-]+$/i)
+      writeFileSync(join(source, 'assets', name), content)
+    }
+  }
   const selected = install.prepare(source, 'source'); install.approve(selected.digest); install.enable()
   let windowCurrent = true, nativeCalls = 0, lookups: (() => Promise<unknown>) | undefined, beforeClose: (() => Promise<void>) | undefined, failClose = false
   class TrackedManager extends UserRaycastManager {

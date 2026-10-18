@@ -53,6 +53,8 @@ const cancellation = (sequence: number, revision = 4, overrides: Record<string, 
   type: 'alert-cancel', extensionId: 'fixture-extension', sessionId: 'session-a', revision, requestId: `alert-${sequence}`, ...overrides,
 })
 const answer = (confirmed: boolean, remember = false): UserRaycastAlertChoice => ({ confirmed, remember })
+const artwork = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
+const artworkResult = (result: unknown, overrides = {}) => ({ type: 'alert-artwork-result', extensionId: 'fixture-extension', sessionId: 'session-a', revision: 4, requestId: 'alert-1', succeeded: true, result, ...overrides })
 
 function harness(options: {
   revision?: () => number
@@ -126,6 +128,60 @@ test('alerts are presented FIFO and each request keeps its own captured revision
   assert.deepEqual(f.sent[1], { type: 'alert-result', extensionId: 'fixture-extension', sessionId: 'session-a', revision: 4, requestId: 'alert-2', succeeded: true, result: false })
   await f.session.close()
   assert.equal(f.begins(), 2); assert.equal(f.ends(), 2)
+})
+
+test('artwork resolution is lazy, coalesced and bound to the admitted question without another deadline', async () => {
+  const f = harness()
+  try {
+    f.session.receive(request(1, 4, { request: { ...request(1).request, icon: 'owned.gif' } }))
+    const call = await waitFor(() => f.calls[0])
+    const resolveArtwork = (call.request as any).resolveArtwork as (() => Promise<unknown>) | undefined
+    assert.equal(typeof resolveArtwork, 'function')
+    assert.equal(f.sent.length, 0, 'admission and queueing perform no image work')
+    const pending = resolveArtwork!()
+    assert.equal(resolveArtwork!(), pending)
+    assert.deepEqual(f.sent, [{ type: 'alert-artwork-request', extensionId: 'fixture-extension', sessionId: 'session-a', revision: 4, requestId: 'alert-1' }])
+    assert.equal(f.clock.timers.length, 1)
+    for (const override of [{ revision: 5 }, { sessionId: 'foreign' }, { requestId: 'alert-2' }, { extra: true }]) {
+      assert.throws(() => f.session.receive(artworkResult(artwork, override)), /Unowned confirmation|Invalid confirmation/u)
+    }
+    assert.equal(f.session.receive(artworkResult({ source: { light: artwork, dark: artwork } })), true)
+    const resolved = await pending
+    assert.deepEqual(resolved, { source: { light: artwork, dark: artwork } })
+    assert.ok(Object.isFrozen(resolved)); assert.ok(Object.isFrozen((resolved as any).source))
+    assert.equal(f.sent.length, 1, 'artwork alone cannot answer the question')
+    assert.equal(f.session.busy, true)
+  } finally { await f.session.close() }
+})
+
+test('artwork cancellation rejects its wait and late results cannot recreate a presentation', async () => {
+  const f = harness()
+  try {
+    f.session.receive(request(1, 4, { request: { ...request(1).request, icon: 'owned.gif' } }))
+    const call = await waitFor(() => f.calls[0])
+    assert.equal(typeof (call.request as any).resolveArtwork, 'function')
+    const pending = (call.request as any).resolveArtwork() as Promise<unknown>
+    f.session.receive(cancellation(1))
+    await assert.rejects(pending, /cancel|closed|current/iu)
+    assert.equal(f.session.receive(artworkResult(artwork)), true)
+    await flush()
+    assert.equal(f.calls.length, 1); assert.equal(f.session.busy, false)
+    assert.equal(f.sent.filter((frame: any) => frame.type === 'alert-result').length, 1)
+  } finally { await f.session.close() }
+})
+
+test('raw artwork locators and unsolicited artwork replies cannot cross the Host projection boundary', async () => {
+  const f = harness()
+  try {
+    f.session.receive(request(1, 4, { request: { ...request(1).request, icon: 'owned.gif' } }))
+    const call = await waitFor(() => f.calls[0])
+    assert.equal(typeof (call.request as any).resolveArtwork, 'function')
+    assert.throws(() => f.session.receive(artworkResult(artwork)), /Unowned confirmation/u)
+    const pending = (call.request as any).resolveArtwork() as Promise<unknown>
+    assert.equal(f.session.receive(artworkResult('https://private.invalid/image.png')), true)
+    await assert.rejects(pending, /artwork/iu)
+    assert.equal(f.sent.filter((frame: any) => frame.type === 'alert-result').length, 0)
+  } finally { await f.session.close() }
 })
 
 test('remembered true and false choices answer without native UI and preserve false distinctly', async () => {

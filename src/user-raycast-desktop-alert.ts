@@ -9,6 +9,7 @@ import { USER_RAYCAST_ALERT_LIMIT, type UserRaycastAlertPresentation, type UserR
 import { userRaycastAlertDocument, USER_RAYCAST_ALERT_DOCUMENT_HEIGHT, USER_RAYCAST_ALERT_DOCUMENT_WIDTH } from './user-raycast-alert-document.ts'
 import { isUserRaycastRasterSource } from './user-raycast-grid-content.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
+import { snapshotUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 
 type Listener = (...args: any[]) => void
 type Events = { on: (event: string, listener: Listener) => unknown; removeListener: (event: string, listener: Listener) => unknown }
@@ -49,8 +50,10 @@ export function createUserRaycastDesktopAlerts(options: {
       if (!current()) throw Error('Confirmation owner is no longer current')
       if (queue.some(entry => entry.failedCleanup)) throw Error('Previous confirmation cleanup must be retried')
       if (queue.length >= USER_RAYCAST_ALERT_LIMIT) throw Error('Desktop confirmations are busy')
-      const { origin: _origin, ...display } = value, request = snapshotUserRaycastAlertRequest(display), theme = options.theme()
-      const html = userRaycastAlertDocument(request, theme, dataArtwork(request.icon, theme.mode)), url = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`
+      const { origin: _origin, resolveArtwork, ...display } = value, request = snapshotUserRaycastAlertRequest(display), theme = options.theme()
+      if (resolveArtwork !== undefined && (typeof resolveArtwork !== 'function' || request.icon === undefined)) throw Error('Invalid confirmation artwork resolver')
+      const documentURL = (icon: UserRaycastAlertIcon | undefined): string => `data:text/html;charset=utf-8,${encodeURIComponent(userRaycastAlertDocument(request, theme, dataArtwork(icon, theme.mode)))}`
+      let url = resolveArtwork === undefined ? documentURL(request.icon) : undefined
       const area = captured.workArea
       if (![area.x, area.y, area.width, area.height].every(Number.isFinite) || area.width <= 0 || area.height <= 0) throw Error('Confirmation display is unavailable')
       if (menu && captured.parent !== undefined) throw Error('A menu confirmation cannot borrow a launcher window')
@@ -120,6 +123,12 @@ export function createUserRaycastDesktopAlerts(options: {
               void close().catch(error => result.reject(error))
             } catch (error) { result.reject(error) }
           })
+          if (resolveArtwork) {
+            const artwork = await Promise.race([resolveArtwork(), cancelled.promise])
+            if (stopping || !current() || window.isDestroyed()) throw Error('Confirmation owner is no longer current')
+            url = documentURL(snapshotUserRaycastAlertArtwork(artwork))
+          }
+          if (url === undefined || stopping || !current()) throw Error('Confirmation document is unavailable')
           await Promise.race([window.loadURL(url), cancelled.promise])
           if (stopping || !current() || window.isDestroyed() || window.webContents.isDestroyed() || window.webContents.getURL() !== url) throw Error('Confirmation owner is no longer current')
           frame = window.webContents.mainFrame

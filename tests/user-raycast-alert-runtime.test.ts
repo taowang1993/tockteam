@@ -41,6 +41,37 @@ test('a module-startup confirmation gets its answer before ready and dismisses o
   } finally { answer.resolve({ confirmed: false, remember: false }); closed.resolve(); await f.owner.close() }
 })
 
+test('startup artwork resolves through the existing child and a remembered answer skips a second lookup', { timeout: 15000 }, async t => {
+  let presentations = 0
+  const resolved: unknown[] = []
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><circle cx="8" cy="8" r="6" fill="#258754"/></svg>'
+  const f = await commandOwnerFixture(t, { module: `const question={title:'Asset Startup Question',icon:'owned.svg',rememberUserChoice:true};const first=await api.confirmAlert(question);const second=await api.confirmAlert(question);if(first!==false||second!==false)throw Error('Wrong Remembered Answer');export default()=>React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Artwork Startup Finished'}))` }, 'view', {}, 'alert-startup-artwork', {
+    assets: { 'owned.svg': svg },
+    alert: async (_owner, request) => {
+      presentations++
+      assert.equal(request.icon, 'owned.svg')
+      assert.equal(typeof request.resolveArtwork, 'function')
+      const result = Promise.withResolvers<{ confirmed: boolean; remember: boolean }>(), closed = Promise.withResolvers<void>()
+      const artwork = request.resolveArtwork!()
+      assert.equal(request.resolveArtwork!(), artwork, 'one exact artwork request is shared')
+      void artwork.then(value => { resolved.push(value); result.resolve({ confirmed: false, remember: true }) }, result.reject)
+      return { result: result.promise, closed: closed.promise, close: () => { closed.resolve() } }
+    },
+  })
+  try {
+    await f.open()
+    assert.equal(presentations, 1, 'the second identical question uses the saved answer without a presenter or artwork request')
+    assert.equal(resolved.length, 1)
+    assert.equal(typeof resolved[0], 'string')
+    const data = resolved[0] as string
+    assert.match(data, /^data:image\/svg\+xml;base64,/)
+    assert.match(Buffer.from(data.split(',')[1]!, 'base64').toString('utf8'), /fill="#258754"/)
+    assert.equal(JSON.stringify(resolved).includes('owned.svg'), false)
+    assert.ok(JSON.stringify((await f.ready()).root).includes('Artwork Startup Finished'))
+    assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
+  } finally { await f.owner.close() }
+})
+
 test('a refused question rejects the command without pretending the user dismissed it', { timeout: 15000 }, async t => {
   const f = await commandOwnerFixture(t, `exports.default=async()=>{await api.confirmAlert({title:'Unavailable',dismissAction:{title:'Cancel',onAction:async()=>{await api.updateCommandMetadata({subtitle:'Must Not Dismiss'})}}});await api.updateCommandMetadata({subtitle:'Must Not Finish'})}`, 'no-view', {}, 'alert-refused-answer', {
     alert: async () => { throw undefined },
