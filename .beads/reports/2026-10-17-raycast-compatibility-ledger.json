@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "f9de1526 completes bounded Grid/List initial image-resource fallback: independently admitted appearance pairs, one-time promotion, unavailable optional fallback pruning, existing template/tint/mask and strict Host/browser admission. Actual first-party RED0/2 to accepted focused70/70/compiler0; independent all3-reference review35/35; broader1869pass/27skip/1896total/215files/0failed or cancelled/exit0. All7 source/test hashes,215 broader files and218 ledger pins match. One inherited P2 fixed; no unresolved confirmed findings. Full remote/Finder/other-surface ImageLike, Color formats/Brown, guarded Desktop/native/signed/installed/human and full handoff remain incomplete. Goal/auditfalse; no GUI/product build/install/push.",
+  "checkpoint": "71430c86 completes bounded List.Item accessories and incremental projection text/node/frame guards; saved-data test now awaits an owned fake HUD. Root122/122 plus Detail35/35/compiler0; independent49/0 plus Detail35/0; broader1893pass/27skip/1920total/219files/0fail or cancel/exit0. All15 changed hashes,219 selected tests and226 ledger pins match;37 unique groups. Three confirmed findings fixed. Full Color/Brown, remote/Finder/other surface images, guarded Desktop/native/signed/installed/human and whole handoff remain incomplete; Goal/auditfalse.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,23 +51,23 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "7eccb00598ed37b4b200430ec00960a5c0c2f8a1bf4e28affccc879539a8d477"
+      "sha256": "da5c143bf395adb6eacabd2b63adb53f883598cc170ec776ef6c3a2169653d0c"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "e31532d51f1db297c189cc81f6aaeef1b3ada9160e9ecad70100d52042a440f5"
+      "sha256": "630bde9a131ea125f607f083c0599e50918cd2ca64ba65f12557e20a441ded06"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "4d04ceb509dcd597d0fe3e293088ec2951e6899b179dd98e254a3780514d09b0"
+      "sha256": "273b66581b11eacdc46b947a418894f61f83da3c3e9eee895916b235dd495077"
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "7f700f8b6126ae2aa98647d776b0d7b25acd52662ed5aa12de79fffedb6935c3"
+      "sha256": "425de3b84693f0df2269438216ad24087d7044b54e0d5c4e76ce80b6bf896819"
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "4fa0a7ea440aed25872f5444db376c30e0eefa4a42c391a4cd635146556a3d7c"
+      "sha256": "3964cd02cc83c43580c7c5abc68d45f7cab6d9b75e91bd32168ef83a81ece5a2"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -395,7 +395,7 @@
     },
     {
       "path": "tests/user-raycast-action-aliases.test.ts",
-      "sha256": "6a9c12ceb8f2b7d723d01724170f31c2ab05946c2de7b00a7472c1d944a44998"
+      "sha256": "70c80ba4c849c6fe3dd346ff0ffce11abbd4b47b24f070588a6af475d0af7218"
     },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
@@ -787,7 +787,7 @@
     },
     {
       "path": "src/user-raycast-grid-content.ts",
-      "sha256": "86bc182c1e71cc33da4522e91eb793a353ca2a29fdb3c6ea865cd0511b3adbac"
+      "sha256": "950bf1d954b08f738d51b221c93227286cae2ebfe0ea97515c323e376a0c702a"
     },
     {
       "path": "src/user-raycast-grid-image-renderer.ts",
@@ -888,6 +888,38 @@
     {
       "path": "tests/user-raycast-image-resource-fallback.test.ts",
       "sha256": "3bf4e62eda40ee2206e226709668f42c25df4c6b44f084ac46a608191509091c"
+    },
+    {
+      "path": "src/user-raycast-list-accessories.ts",
+      "sha256": "fd3b711293a58280d5bdcb8b5482f6e3bc7cadbe010c2299fea8255299862ac2"
+    },
+    {
+      "path": "src/user-raycast-list-accessory-renderer.ts",
+      "sha256": "b6b19ee98430889bd3313141a022a9ca866691426297be3b73b178f65caeb5c0"
+    },
+    {
+      "path": "tests/user-raycast-detail-limits.test.ts",
+      "sha256": "3fd3d570a4a798304088c071aef0c2621c4837114fef1fe174434a5e24a433e1"
+    },
+    {
+      "path": "tests/user-raycast-list-accessories.test.ts",
+      "sha256": "4febb611232cbdf7f0a9f63e14a029c61afb016aad9c2344f5c58a540a1d2868"
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-boundaries.test.ts",
+      "sha256": "708aa27e8c37055115a15fc7b94e78513747bf78736d66e24f555def548161e7"
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-child.test.ts",
+      "sha256": "fa17a957c051594d81ca68c65c62d3c6e0b31540c07c00cd0d3a4f3da6182dfe"
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+      "sha256": "df98358b59cd9d45bed48453f520a33914947c17c091229849589903d11e0d6e"
+    },
+    {
+      "path": "tests/user-raycast-view-data.test.ts",
+      "sha256": "0ef331521a17a6bda7eada991a4d47a10053e706e1d89ee95b1f32f298b530dc"
     }
   ],
   "verification": {
@@ -3496,6 +3528,186 @@
       "screenshotsProduced": false,
       "handoffAcceptanceComplete": false,
       "evidence": ".beads/reports/2026-10-19-raycast-image-resource-fallback.md"
+    },
+    "listItemAccessories": {
+      "beads": "tockteam-qwzg.8.21",
+      "fixtureRepairBeads": "tockteam-qwzg.8.21.1",
+      "sourceCommits": [
+        "3fa8322a",
+        "3083ffe9",
+        "aa26d7ef",
+        "b71c6dfc",
+        "54ac2e44",
+        "71430c86"
+      ],
+      "reviewedCommit": "71430c86c94b56ac71ed9b9e1a28ee94270d1167",
+      "reviewedTree": "94d7eaea469abc7248558c47e94f40e38343943f",
+      "reviewedPaths": 15,
+      "sourceAcceptanceComplete": true,
+      "parentComplete": false,
+      "taskAcceptanceScope": "bounded List.Item accessory source/DOM/offline actual first-party child and saved-data fake-HUD fixture repair; guarded native/signed/installed/human/full handoff retained by open parents",
+      "denseAccessoryLimit": 64,
+      "textDateTagIconTooltip": true,
+      "nullableLabelsAndWrappers": true,
+      "retainedBesideDetail": true,
+      "subtitleHiddenBesideDetail": true,
+      "canonicalDateAndNoCallerHooks": true,
+      "literalTextAndTooltip": true,
+      "sharedChildImagePipeline": true,
+      "initialAndDecodeFallbacks": true,
+      "allEightLivePalettes": true,
+      "tagInkAndBackground": true,
+      "sharedOwnedMinuteClock": true,
+      "independentHostAndBrowserAdmission": true,
+      "noBrowserFileOrNetworkAuthority": true,
+      "selectionKeyboardActionsFocusRetained": true,
+      "aggregateImageTextByteLimit": 262144,
+      "aggregatePrimitiveTextByteLimit": 262144,
+      "projectionNodeLimit": 8192,
+      "encodedFrameByteLimit": 1048576,
+      "incrementalTextNodeAndEncodedFrameGuard": true,
+      "finalExactEnvelopeGuard": true,
+      "perRenderQuotaReset": true,
+      "preApiOrOsResourceJail": false,
+      "aggregatePreReadOrRosterResponsivenessVerified": false,
+      "firstPartyPublicChildTests": 1,
+      "firstPartyBoundaryReportedTests": 7,
+      "firstPartyChildTopLevelTests": 4,
+      "firstPartyChildGroupsPerSelection": 13,
+      "pureTests": 7,
+      "domTests": 8,
+      "confirmedProductionDevelopmentFindings": 2,
+      "confirmedVerificationFixtureFindings": 1,
+      "fixedConfirmedFindings": 3,
+      "unresolvedConfirmedFindings": 0,
+      "savedDataOriginalRepeatedPassed": 4,
+      "savedDataOriginalRepeatedFailed": 4,
+      "fakePresenterSingleVariableRepeatedPassed": 8,
+      "strengthenedSavedDataRepeatedPassed": 8,
+      "actualHudPresented": false,
+      "missingHudPresenterStillRejects": true,
+      "rootFocusedPassed": 122,
+      "rootFocusedLog": "/tmp/tockteam-raycast-list-accessory-bounded-focused.log",
+      "detailQuotaIntegrationPassed": 35,
+      "detailQuotaIntegrationLog": "/tmp/tockteam-raycast-list-accessory-detail-quota-integration.log",
+      "productionSourceIdenticalToFocusedCommit": "54ac2e44",
+      "rootCompilerExit": 0,
+      "rootCompilerLog": "/tmp/tockteam-raycast-list-accessory-final-bounded-typecheck.log",
+      "rootCompilerCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+      "independentReview": {
+        "agent": "/root/menu_deadline_review",
+        "reviewedCommit": "71430c86c94b56ac71ed9b9e1a28ee94270d1167",
+        "reviewedTree": "94d7eaea469abc7248558c47e94f40e38343943f",
+        "reviewedPaths": 15,
+        "allThreeReferencesApplied": true,
+        "references": [
+          "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+          "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+          "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+        ],
+        "focusedPassed": 49,
+        "detailQuotaPassed": 35,
+        "sourceHashManifest": "/tmp/tockteam-raycast-list-accessory-review-final-71430c86.manifest.json",
+        "focusedLog": "/tmp/tockteam-raycast-list-accessory-review-final-1792345020251-uiwqc2r.log",
+        "focusedCleanup": "/tmp/tockteam-raycast-list-accessory-review-final-1792345020251-uiwqc2r.cleanup.json",
+        "detailQuotaLog": "/tmp/tockteam-raycast-list-accessory-detail-review-1792345059579-k22e64h.log",
+        "detailQuotaCleanup": "/tmp/tockteam-raycast-list-accessory-detail-review-1792345059579-k22e64h.cleanup.json",
+        "initialConfirmedFindings": 1,
+        "fixedFindings": 1,
+        "unresolvedConfirmedFindings": 0,
+        "independentCompilerRun": false,
+        "guiNativeInstalledVerified": false,
+        "prose": "Independent review applied all three mandatory references: code simplification, security and hardening, and performance. It reviewed the final 15-path range at the commit/tree above, independently passed **49/49** across the accessory/API/saved-data/HUD selection and **35/35** for Detail quota integration, and found no unresolved findings after the aggregate fix. Root verified all 15 receipt hashes against current bytes and the saved Git tree. Manifest: `/tmp/tockteam-raycast-list-accessory-review-final-71430c86.manifest.json`. Logs: `/tmp/tockteam-raycast-list-accessory-review-final-1792345020251-uiwqc2r.log` and `/tmp/tockteam-raycast-list-accessory-detail-review-1792345059579-k22e64h.log`; their sibling cleanup receipts record stopped groups and removed roots. The reviewer did not rerun the compiler. The superseded wrapper run passed its tests but then failed a shell variable assignment; its separate receipt retains cleanup evidence without claiming wrapper success."
+      },
+      "allThreeReviewReferencesApplied": true,
+      "broaderTotal": 1920,
+      "broaderPassed": 1893,
+      "broaderSkipped": 27,
+      "broaderFailed": 0,
+      "broaderCancelled": 0,
+      "broaderExit": 0,
+      "manifestFiles": 219,
+      "broaderLog": "/tmp/tockteam-raycast-list-accessory-final-bounded-broader.log",
+      "manifest": "/tmp/tockteam-raycast-list-accessory-final-bounded-broader-manifest.json",
+      "countsAreAdditive": false,
+      "supersededBroader": [
+        {
+          "commit": "aa26d7ef",
+          "total": 1914,
+          "passed": 1886,
+          "skipped": 27,
+          "failed": 1,
+          "reason": "saved-data fixture missing fake HUD presenter",
+          "log": "/tmp/tockteam-raycast-list-accessory-final-broader.log"
+        },
+        {
+          "commit": "54ac2e44",
+          "total": 1919,
+          "passed": 1891,
+          "skipped": 27,
+          "failed": 1,
+          "reason": "Detail quota assertion expected later Host error instead of earlier child quota",
+          "log": "/tmp/tockteam-raycast-list-accessory-bounded-broader.log"
+        }
+      ],
+      "exactFirstPartyApiInputs": 20,
+      "apiExternals": [
+        "node:crypto",
+        "node:http",
+        "node:path",
+        "node:url",
+        "react"
+      ],
+      "privateApiCompiledSha256": "963bf0e73643267b9bed932a4e6ed1d718514c40b0be3e006f6fd8fdcf78d25b",
+      "apiExcludesColorAndAssetRuntime": true,
+      "boundaryGraphs": "/tmp/tockteam-raycast-list-accessory-browser-graph.json",
+      "browserMeasurements": [
+        {
+          "entry": "src/user-raycast-grid-image-renderer.ts",
+          "baselineInputs": 15,
+          "inputs": 15,
+          "baselineMinifiedBytes": 42453,
+          "minifiedBytes": 42453,
+          "deltaBytes": 0,
+          "externals": []
+        },
+        {
+          "entry": "src/user-raycast-renderer.ts",
+          "baselineInputs": 1641,
+          "inputs": 1643,
+          "baselineMinifiedBytes": 200586,
+          "minifiedBytes": 205312,
+          "deltaBytes": 4726,
+          "externals": []
+        }
+      ],
+      "reactDoctorVersion": "0.9.18",
+      "reactDoctorLog": "/tmp/tockteam-raycast-list-accessory-doctor.log",
+      "reactDoctorProjectCount": 0,
+      "reactDoctorScoreEstablished": false,
+      "reactDoctorNoInstallOrRemoteScore": true,
+      "sourceAudit": "/tmp/tockteam-raycast-list-accessory-source-audit.json",
+      "cleanupEvidence": "/tmp/tockteam-raycast-list-accessory-cleanup.json",
+      "cleanupLogs": 626,
+      "recordedDiagnosticGroupIds": 28105,
+      "recordedDiagnosticGroupIdsCurrentlyAbsent": 28059,
+      "currentDiagnosticGroupsStopped": 2970,
+      "historicalNumericGroupIdsReused": 46,
+      "recordedRootGroupsStopped": 133,
+      "recordedWrappersStopped": 122,
+      "recordedWorkersStopped": 75,
+      "recordedTemporaryRootsRemoved": 66,
+      "recordedTemporaryApiRootsRemoved": 58,
+      "fullColorFormatsImplemented": false,
+      "deprecatedBrownImplemented": false,
+      "allSurfaceImageLikeImplemented": false,
+      "semanticArtworkPixelParityEstablished": false,
+      "actualGuardedDesktopPresented": false,
+      "actualNativeKeyboardAccessibilityVerified": false,
+      "actualSignedInstalledVerified": false,
+      "screenshotsProduced": false,
+      "handoffAcceptanceComplete": false,
+      "evidence": ".beads/reports/2026-10-19-raycast-list-accessories.md"
     }
   },
   "requirements": [
@@ -3514,10 +3726,11 @@
         "source": "tests/user-raycast-collection-renderer.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "listItemImages": ".beads/reports/2026-10-19-raycast-list-images.md"
+        "listItemImages": ".beads/reports/2026-10-19-raycast-list-images.md",
+        "listItemAccessories": ".beads/reports/2026-10-19-raycast-list-accessories.md"
       },
       "beads": "tockteam-qwzg.8.7",
-      "limitations": "Full installed composition and accessories/icon parity remain open"
+      "limitations": "List accessories and leading images have bounded source/DOM/first-party-child evidence; full ImageLike/icon fidelity and installed composition remain open."
     },
     {
       "id": "collection-dropdown",
@@ -3548,14 +3761,15 @@
         "List.Item accessories in ordinary/detail mode",
         "loading/text/date/icon/color/tooltip forms"
       ],
-      "implementation": "partial",
+      "implementation": "source-verified",
       "verification": {
-        "source": "not-verified",
-        "ownedPreview": "not-verified",
-        "installed": "not-verified"
+        "source": "tests/user-raycast-list-{accessories,accessory-child,accessory-boundaries,accessory-renderer}.test.ts",
+        "ownedPreview": "current-dom-only; guarded browser/Desktop not-verified",
+        "installed": "not-verified",
+        "listItemAccessories": ".beads/reports/2026-10-19-raycast-list-accessories.md"
       },
       "beads": "tockteam-qwzg.8.7",
-      "limitations": "Complete official accessory forms and current visible coverage unproven"
+      "limitations": "Bounded documented text/date/tag/icon/color-wrapper/tooltip/null forms and ordinary/detail retention verified through source, JSDOM and actual offline first-party children. Full Color formats/Brown, remote/Finder ImageLike, exact date/locale/pixels and guarded native/installed/human acceptance remain incomplete."
     },
     {
       "id": "grid-artwork",
@@ -4189,7 +4403,8 @@
         "liveGridTint": ".beads/reports/2026-10-19-raycast-grid-tint.md",
         "liveGridSwatchContrast": ".beads/reports/2026-10-19-raycast-swatch-contrast.md",
         "listItemImages": ".beads/reports/2026-10-19-raycast-list-images.md",
-        "initialGridListResourceFallback": ".beads/reports/2026-10-19-raycast-image-resource-fallback.md"
+        "initialGridListResourceFallback": ".beads/reports/2026-10-19-raycast-image-resource-fallback.md",
+        "listItemAccessories": ".beads/reports/2026-10-19-raycast-list-accessories.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete."
