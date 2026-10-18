@@ -22,7 +22,7 @@ import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isU
 import { hasUserRaycastItemIcon, userRaycastItemIconContent } from './user-raycast-item-icon.ts'
 import { isUserRaycastListAccessoryProjection, USER_RAYCAST_LIST_ACCESSORY_LIMIT } from './user-raycast-list-accessories.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
-import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
 import { createTrustedRaycastLineReader, inspectTrustedRaycastProjection } from './trusted-raycast-contract.ts'
 import type { UserRaycastCandidate, UserRaycastInstall } from './user-raycast-install.ts'
@@ -64,11 +64,11 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
   for (const [key, entry] of Object.entries(node.props)) {
     if (Array.isArray(entry)) {
       if (node.type !== 'raycast-text-field' || key !== 'value' || (node.props as Record<string, unknown>).fieldKind !== 'tagpicker' || !Object.hasOwn(node.props, 'fieldEventId') || !isUserRaycastFieldValue('tagpicker', entry)) return false
-      state.text += Buffer.byteLength(JSON.stringify(entry)); if (state.text > 256 * 1024) return false
+      state.text += Buffer.byteLength(JSON.stringify(entry)); if (state.text > USER_RAYCAST_PROJECTION_TEXT_BYTES) return false
       continue
     }
     if (key.length > 128 || typeof entry !== 'string' && typeof entry !== 'boolean' && entry !== null && (typeof entry !== 'number' || !Number.isFinite(entry))) return false
-    if (typeof entry === 'string') { state.text += Buffer.byteLength(entry); if (state.text > 256 * 1024) return false }
+    if (typeof entry === 'string') { state.text += Buffer.byteLength(entry); if (state.text > USER_RAYCAST_PROJECTION_TEXT_BYTES) return false }
     if (key === 'actionEventId') {
       if (node.type !== 'raycast-action' && node.type !== 'raycast-menu-item' && node.type !== 'raycast-detail-tag' && node.type !== 'raycast-detail-link' || typeof entry !== 'string' || entry.length > 128 || state.actions.size >= 256 || state.actions.has(entry)) return false
       state.actions.add(entry)

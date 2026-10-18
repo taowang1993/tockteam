@@ -6,6 +6,8 @@ import { isUserRaycastToastProjection } from './user-raycast-toast-contract.ts'
 import { snapshotUserRaycastHudOptions } from './user-raycast-hud-contract.ts'
 export { isUserRaycastFilePath } from './user-raycast-files.ts'
 
+export const USER_RAYCAST_PROJECTION_TEXT_BYTES = 256 * 1024
+
 export const USER_RAYCAST_IPC = Object.freeze({
   state: 'user-raycast:state', choose: 'user-raycast:choose', approve: 'user-raycast:approve', select: 'user-raycast:select',
   sourcePrepare: 'user-raycast:source-prepare', sourceBuild: 'user-raycast:source-build',

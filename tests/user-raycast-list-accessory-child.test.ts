@@ -3,15 +3,19 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { Script } from 'node:vm'
+import { createRequire } from 'node:module'
 import { test } from 'node:test'
 // @ts-expect-error Existing first-party builder uses JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { createUserRaycastListAccessory } from '../src/user-raycast-list-accessory-renderer.ts'
+import { launcherOriginalThemeTokens } from '../src/launcher-theme.ts'
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
 const data = `data:image/png;base64,${png.toString('base64')}`
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
+const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 
 test('approved public List.Item accessories arrive as closed inert leaf projections', async t => {
@@ -86,6 +90,24 @@ test('approved public List.Item accessories arrive as closed inert leaf projecti
       assert.deepEqual(Object.keys(accessory.props).sort(), Object.keys(accessory.props).filter(key => /^(kind|value|tooltip|colorLight|colorDark|colorAdjustContrast|iconLight|iconDark|iconFallbackLight|iconFallbackDark|iconRenderingLight|iconRenderingDark|iconFallbackRenderingLight|iconFallbackRenderingDark|iconMask|iconTintLight|iconTintDark|iconTintAdjustContrast|iconTooltip)$/.test(key)).sort())
     }
     assert.equal(JSON.stringify(ready.root).includes(root), false)
+    const dom = new JSDOM('<!doctype html><html><body></body></html>')
+    try {
+      const document = dom.window.document as Document
+      document.documentElement.style.colorScheme = 'dark'
+      for (const [name, value] of Object.entries(launcherOriginalThemeTokens('dark'))) document.documentElement.style.setProperty(name, value)
+      const displayed = accessories.map(node => createUserRaycastListAccessory(document, node.props, () => true, () => assert.fail('Approved accessory failed browser admission')))
+      document.body.append(...displayed)
+      assert.equal(displayed[0]!.textContent, 'Literal Text')
+      assert.equal(displayed[0]!.title, 'Literal tooltip')
+      assert.equal(displayed[1]!.textContent, 'Colored Text'); assert.ok(displayed[1]!.style.color)
+      assert.equal(displayed[2]!.querySelector('time')?.dateTime, '2026-10-18T12:00:00.000Z')
+      assert.equal(displayed[3]!.dataset.accessoryTag, 'true'); assert.equal(displayed[3]!.textContent, 'Plain Tag')
+      assert.equal(displayed[4]!.querySelector('time')?.dateTime, '2026-10-18T12:00:00.000Z')
+      assert.ok(displayed[5]!.querySelector('[data-grid-image-tint]'))
+      assert.equal(displayed[6]!.querySelector('img')?.src, data)
+      assert.equal(displayed[6]!.querySelector<HTMLElement>('[data-grid-image-light]')?.style.clipPath, 'circle(closest-side)')
+      assert.ok(displayed[7]!.querySelector('[data-grid-image-tint]'))
+    } finally { dom.window.close() }
   } finally {
     await manager.close()
     if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped List accessory fixture process group: ${pid}`) }

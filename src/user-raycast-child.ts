@@ -27,7 +27,7 @@ import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURC
 import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS, USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS } from './user-raycast-item-icon.ts'
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
-import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
+import { USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string>; selectionId?: string; actionId?: string }
 const root: Node = { type: 'root', props: {}, children: [] }
@@ -46,6 +46,7 @@ let selectionHandler: ((value: string | null) => unknown) | undefined
 let selectionIds = new Set<string>(), actionSequence = 0
 let viewKey = 0
 let collectionItems = 0
+let resolvedImageBytes = 0
 let fields = new Map<string, { kind: unknown; value: UserRaycastFieldValue; change: ((value: UserRaycastFieldValue) => unknown) | undefined; focus: ((value: UserRaycastFieldValue) => unknown) | undefined; blur: ((value: UserRaycastFieldValue) => unknown) | undefined; search: ((value: string) => unknown) | undefined }>()
 let activeField = false
 type ActionContext = Readonly<{ eventId: string; revision: number }>
@@ -176,6 +177,9 @@ const serialize = (value: Node | string): unknown => {
     const alternative = Object.hasOwn(value.props, fallback) ? value.props[fallback] : undefined
     if (typeof source !== 'string' || Object.hasOwn(value.props, fallback) && typeof alternative !== 'string') throw Error('Invalid image source projection')
     const resolved = resolveUserRaycastImagePair(source, alternative as string | undefined, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
+    // Stop resource work before building an image packet the receiving text budget cannot admit.
+    resolvedImageBytes += Buffer.byteLength(resolved.primary.source) + (resolved.fallback ? Buffer.byteLength(resolved.fallback.source) : 0)
+    if (resolvedImageBytes > USER_RAYCAST_PROJECTION_TEXT_BYTES) throw Error('Extension image projection exceeds limit')
     images[primary] = resolved.primary
     if (resolved.fallback) images[fallback] = resolved.fallback
   }
@@ -234,6 +238,7 @@ const emit = (): void => {
   dateActions = new Set(); menuActions = new Set()
   fields = new Map()
   collectionItems = 0
+  resolvedImageBytes = 0
   selectionIds = new Set()
   const collection = visibleCollection(root)
   searchHandler = typeof collection?.props.onSearchTextChange === 'function' ? collection.props.onSearchTextChange as (value: string) => unknown : undefined
