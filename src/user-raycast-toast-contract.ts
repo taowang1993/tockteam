@@ -4,6 +4,10 @@ export type UserRaycastToastAction = Readonly<{ title: string; eventId: string; 
 export type UserRaycastToastProjection = Readonly<{ toastId: string; toastRevision: number; toastOperation: 'show' | 'update' | 'hide'; primaryAction?: UserRaycastToastAction; secondaryAction?: UserRaycastToastAction }>
 export const USER_RAYCAST_TOAST_LIMIT = 32
 export const USER_RAYCAST_TOAST_BYTES = 64 * 1024
+// TockTeam resource policies, not SDK-specified durations.
+export const USER_RAYCAST_TOAST_AFTER_RUN_MS = 30_000
+export const USER_RAYCAST_TOAST_ACTION_MS = 60_000
+export type UserRaycastFeedbackClock = Readonly<{ setTimer: (callback: () => void, delay: number) => ReturnType<typeof setTimeout>; clearTimer: (timer: ReturnType<typeof setTimeout>) => void }>
 const text = (value: unknown, limit: number): value is string => typeof value === 'string' && value.length <= limit && value.isWellFormed()
 const exact = (value: object, keys: string[]): boolean => Object.keys(value).sort().join(',') === keys.sort().join(',')
 const action = (value: unknown): value is UserRaycastToastAction => {

@@ -277,7 +277,9 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
     && value.sessionId.length > 0 && value.revision === 0 && isUserRaycastLaunchInfo(value.launch) && ['view', 'no-view', 'menu-bar'].includes(value.mode as string)
   if (value.type === 'auth-url') return value.extensionId === 'linear' && isUserRaycastAuthUrl(value.url)
   if (value.type === 'ready' || value.type === 'patch') return record(value.root) && value.root.type === 'root' && Array.isArray(value.root.children)
+  if (value.type === 'retired') return value.sessionId.length > 0 && exact(value, ['type', 'extensionId', 'sessionId', 'revision'])
   if (value.type === 'outcome') return typeof value.eventId === 'string' && value.eventId.length <= 128 && typeof value.succeeded === 'boolean' && typeof value.message === 'string' && value.message.length <= 512
+    && (!Object.hasOwn(value, 'feedbackPending') || value.eventId === 'run' && value.feedbackPending === true)
   if (value.type === 'toast') return typeof value.title === 'string' && value.title.length <= 512 && typeof value.message === 'string' && value.message.length <= 4096 && ['failure', 'success', 'animated'].includes(value.style as string)
     && (!Object.hasOwn(value, 'feedbackKind') || value.feedbackKind === 'toast' || value.feedbackKind === 'hud')
     && (!['toastId', 'toastRevision', 'toastOperation', 'primaryAction', 'secondaryAction'].some(key => Object.hasOwn(value, key)) || isUserRaycastToastProjection(value))

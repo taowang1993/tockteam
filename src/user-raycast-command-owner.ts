@@ -222,7 +222,7 @@ export class UserRaycastCommandOwner {
               slot.savedButton = button
             }
           }
-          if (message.type === 'error' || message.type === 'outcome' && message.eventId === 'run') void this.retire(slot).catch(error => this.options.onError?.(actual, error, context))
+          if (message.type === 'error' || message.type === 'retired' || message.type === 'outcome' && message.eventId === 'run' && !message.feedbackPending) void this.retire(slot).catch(error => this.options.onError?.(actual, error, context))
         },
         onError: (actual, error) => { if (slot) slot.failure ??= error; this.options.onError?.(actual, error, context) },
       }, install)
