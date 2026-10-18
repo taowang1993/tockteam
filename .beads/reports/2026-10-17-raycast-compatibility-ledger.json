@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After source-wired installation selection, the in-process Mac menu bridge, and bounded accepted-menu FIFO actions with original callback capture across renders. Current source regressions and typecheck pass; real AppKit/Electron/package/installed/human acceptance, saved activation/refresh/deadlines, root-search/deep links and remaining SDK/native behavior stay open. Current user goal is active and incomplete; this is not a full requirement audit.",
+  "checkpoint": "After bounded accepted-menu FIFO actions and source-wired 60-second loading/closed-action deadlines with private native-handle tracking. Focused first-party/runtime/compile checks and typecheck pass; independent source review reports0 findings; final broader run1352 pass/27 explicit skips/0 failures. Actual AppKit/Electron/package/installed/human acceptance, saved activation/runtime release/refresh, root-search/deep links and remaining SDK/native behavior stay open. Current user goal is active and incomplete; this is not a full requirement audit.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "5150a70479c036d071c8744578dd51d4272d77943797093d27c0825dad5780aa"
+      "sha256": "2660a0ebc6545832748f13f5c94304d3f615e9ef3d1b05f716f57e5b4067b388"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -59,7 +59,7 @@
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "4bccfd680aac99e598e007a3994f2a529d19c5c50c3042205390159571dbbf0f"
+      "sha256": "6e48905941c42138f22266144e27e4d1cf1bf39ecf984bfe62a6a241f0e7c99d"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -107,7 +107,7 @@
     },
     {
       "path": "src/user-raycast-command-owner.ts",
-      "sha256": "1036eaaed3f7e4dea7321f038d5c335c2fb84b2e1f08c17c8acce0f798cbf991"
+      "sha256": "8859625cfa7aed6e11edfc09797fc506379e9e118271d1b97fda7b02253d9be0"
     },
     {
       "path": "src/launcher.ts",
@@ -128,7 +128,7 @@
     { "path": "scripts/launcher-extension-settings-proof.mts", "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc" },
     { "path": "tests/user-raycast-installed-inventory.test.ts", "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73" },
     { "path": "tests/user-raycast-cross-command.test.ts", "sha256": "13a8bc1db8f001027870d86da0414e1a6970ff7c7d7079ac5e94c02710f92438" },
-    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "27836a9d197c6eb27469f3707b1ca9cf6f59388d8a41827aa8bcccfdb79e463f" },
+    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "30d644b3b89878e68c6779bfd470d935b239b4f86d02fe13e08cd7f180751211" },
     { "path": "src/user-raycast-catalog.ts", "sha256": "37add8c5756bd6845577fa080c32d29932f523599d90ec8418b58f792765128d" },
     { "path": "tests/user-raycast-catalog.test.ts", "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4" },
     { "path": "src/launcher-preload-bridge.ts", "sha256": "437940969b720c261245180cdd716fdffc3439ad54d78a9659000bf06c20ac26" },
@@ -143,19 +143,21 @@
     { "path": "tests/user-raycast-installation-ipc.test.ts", "sha256": "fbcd114ef4cf2a6768eb06e1dd0e6ccd110a2b1d4a6c49cddfa32de2aa13e697" },
     { "path": "tests/user-raycast-argument-main.test.ts", "sha256": "8b74396fa3b295810cab3d003223f44062ba47eb6c9060e78cc39d8f8e5027b2" },
     { "path": "tests/user-raycast-command-metadata-main.test.ts", "sha256": "fdfbd7d7258e9620dedf6683d499fa0a0629dd089a63b44df3c0751077d7b1f2" },
-    { "path": "tests/user-raycast-menu-api.test.ts", "sha256": "022df0381fe12903b18af841175e90650d941a2ec3c331fa8bc6754902cc6b77" },
+    { "path": "tests/user-raycast-menu-api.test.ts", "sha256": "4e928f639bf72eaea1d3f6d421fc096fcc0d86ea717a185f909f9d8e1edc09bf" },
     { "path": "tests/user-raycast-menu-event.test.ts", "sha256": "a4fc3ca9e68eb010650be4518571c1517d1d00aa911c4833b1dc750354fdccda" },
     { "path": "tests/user-raycast-menu-projection.test.ts", "sha256": "ec3cf69b8039b6d8a50d5b860c1dd753de8c1ad7d255dd98ac0b2b06605eb74c" },
     { "path": "scripts/user-raycast-applications-build.mjs", "sha256": "af6b006a6f66096cba305d41c3dcc34c168ad7d1bb3ae0391361f9a2f9b54209" },
     { "path": "tests/user-raycast-command-owner-runtime.test.ts", "sha256": "2bfbfd3519a583dc70d879de5f7811dffa7007018252ec06b044f17a103d7ec5" },
-    { "path": "src/user-raycast-desktop-menu.ts", "sha256": "3c2e56536a4d7ec4dbe75a553da0450763da938176f4160e6fe892585c7c5cfd" },
+    { "path": "src/user-raycast-desktop-menu.ts", "sha256": "9470ac046c92447491e6b8756ca3d0435d42d720e4a4236e57956665d4e5df6c" },
     { "path": "src/user-raycast-shortcut.ts", "sha256": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6" },
-    { "path": "src/user-raycast-mac-menu.ts", "sha256": "1ba51f792ecda43749cee940ae869e4ae199ab83ad53f57854fe293e53b00d26" },
-    { "path": "src/user-raycast-menu-native.mm", "sha256": "22cddced9b00153ed8e9df420626d4a8cd7481bab37fe2a221c4a3c5d5b56575" },
+    { "path": "src/user-raycast-mac-menu.ts", "sha256": "654a65813cfbbfddfe90bf097b6f8a12fc6cb0614de502a9d43c64aafd441842" },
+    { "path": "src/user-raycast-menu-native.mm", "sha256": "3c850c0c8035a21f83424be245ec03a99b105e560cfb942cc096dddc3374f8a1" },
     { "path": "scripts/user-raycast-menu-build.mjs", "sha256": "56d520ae257c07d9c2af3dadf425b7d1b3e81a11ec43c91b253f924a3c78e8dc" },
-    { "path": "tests/user-raycast-desktop-menu.test.ts", "sha256": "4a975dc20f8d947ed6d2958fda8c329fef34be6ff411f6425d25edfbba704e05" },
-    { "path": "tests/user-raycast-desktop-menu-main.test.ts", "sha256": "977ed384c80567ba74b3688e0267408c19e644c6895a4641f776ebf736d901b1" },
-    { "path": "tests/user-raycast-menu-build.test.ts", "sha256": "4793dfbde45312d015a796833cfd00b7e2cb8e6475e3712840a15441e07f2479" }
+    { "path": "tests/user-raycast-desktop-menu.test.ts", "sha256": "08c555400dc96c8d610b30a773d887197a256c09688cc05f997e729a278bbb94" },
+    { "path": "tests/user-raycast-desktop-menu-main.test.ts", "sha256": "c13f4ba20e2e855cc502aa8aedba1e9e56e8b18f419cacf4ccb925290b490e66" },
+    { "path": "tests/user-raycast-menu-build.test.ts", "sha256": "daadd0a4d8a6b6a64dbdcae16fe0ac4d040b0d47c7b5691d9cf1fd132f0d994d" },
+    { "path": "src/user-raycast-menu-lifetime.ts", "sha256": "3bad816b12ea02079e2f705ed11c07185fe6df5762ec60763a84da637a6d77a9" },
+    { "path": "tests/user-raycast-menu-lifetime.test.ts", "sha256": "3daeb15e14d0904072caa0d13e6d53c4bdbdf37a7ae4a5b0f694f4dd153bdf39" }
   ],
   "verification": {
     "macMenuDesktop": {
@@ -256,7 +258,10 @@
       "independentInitialFindings": 3,
       "independentFinalNewFindings": 0,
       "reviewModel": "openai-codex/gpt-6-astra:high",
-      "reviewRuns": ["4acd8ed3-15a0-4dfd-be9f-69de0d24db9c", "033a43d6-2c88-4619-8354-c3e71e6033d0"],
+      "reviewRuns": [
+        "4acd8ed3-15a0-4dfd-be9f-69de0d24db9c",
+        "033a43d6-2c88-4619-8354-c3e71e6033d0"
+      ],
       "reviewedCurrentAndSavedPinsMatched": 17,
       "unrelatedPendingPinsPreserved": 291,
       "currentSourcePrivateProofPrepared": true,
@@ -297,7 +302,10 @@
       "independentInitialFindings": 3,
       "independentFinalUnresolvedOrNewFindings": 0,
       "reviewModel": "openai-codex/gpt-6-astra:high",
-      "reviewRuns": ["ca1b6bae-7148-45c3-8498-66e2af20bf88", "88cd4098-62f1-4c80-aff7-1f2df874eae2"],
+      "reviewRuns": [
+        "ca1b6bae-7148-45c3-8498-66e2af20bf88",
+        "88cd4098-62f1-4c80-aff7-1f2df874eae2"
+      ],
       "unchangedCurrentReviewPinsMatched": 7,
       "finalColdStateTestAdditionParentReviewed": true,
       "noGuiOrNativeOperations": true,
@@ -506,7 +514,13 @@
       "failed": 0,
       "skipped": 0,
       "exactFirstPartyInputs": 12,
-      "exactExternals": ["node:crypto", "node:http", "node:path", "node:url", "react"],
+      "exactExternals": [
+        "node:crypto",
+        "node:http",
+        "node:path",
+        "node:url",
+        "react"
+      ],
       "productionChanged": true,
       "reverifiedAt": "d28b7039",
       "currentEvidence": ".beads/reports/2026-10-17-raycast-command-metadata.md",
@@ -571,7 +585,11 @@
       "exit": 0,
       "diagnostics": 0,
       "files": 0,
-      "historical": { "exit": 2, "diagnostics": 15, "files": 6 },
+      "historical": {
+        "exit": 2,
+        "diagnostics": 15,
+        "files": 6
+      },
       "attribution": "User-approved precise TockTutor/Graph test and helper contracts repaired under .7.2; no suppressed diagnostics or overwritten user baselines",
       "evidence": ".beads/reports/2026-10-17-root-typecheck-repair.md"
     },
@@ -603,7 +621,44 @@
       "nativeGuiOrScreenshotsProduced": false,
       "rootBuildStageInstalledVerified": false,
       "scope": "Existing Desktop controller, Manager and actual first-party child with fake native boundaries. Bounded FIFO admission, original callback/revision/click capture, ordered render acknowledgements, independent native results, rejection recovery, null and Disable cleanup. No actual AppKit interaction, new third-party/OS/account/clipboard effect, saved activation/runtime release/refresh/deadline or full Desktop/installed/human acceptance.",
-      "evidence": ".beads/reports/2026-10-18-raycast-menu-action-queue.md"
+      "evidence": ".beads/reports/2026-10-18-raycast-menu-action-queue.md",
+      "historicalCheckpoint": true,
+      "currentIntegration": "menuDeadlines"
+    },
+    "menuDeadlines": {
+      "beads": "tockteam-qwzg.8.14.4",
+      "sourceWiringComplete": true,
+      "parentComplete": false,
+      "nativeBridgeAbi": 2,
+      "loadingAndClosedActionDeadlineMs": 60000,
+      "openSettledMenuExempt": true,
+      "trackingChannelCoalesced": true,
+      "trackingQueueLimit": 1,
+      "clickQueueLimit": 32,
+      "colorPickerRestrictionPreserved": true,
+      "focusedPassed": 41,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "typecheckExit": 0,
+      "independentReviewPending": false,
+      "finalBroaderVerificationPending": false,
+      "actualNativeTrackingVerified": false,
+      "electronOrSignedPackageLoadingVerified": false,
+      "rootBuildStageInstalledVerified": false,
+      "screenshotsProduced": false,
+      "countsAreAdditive": false,
+      "confirmedInterimFindingsFixed": 1,
+      "evidence": ".beads/reports/2026-10-18-raycast-menu-deadlines.md",
+      "scope": "Source/real first-party child/selected-Main/fake-native menu lifecycle and late-outcome ownership, disposable universal compile/plain-Node refusal only. Not actual AppKit tracking, Electron/signed package, saved activation/runtime release/refresh, full Desktop/installed/third-party/human acceptance.",
+      "independentFinalNewFindings": 0,
+      "independentFocusedPassed": 36,
+      "independentTypecheckExit": 0,
+      "independentReviewer": "/root/menu_deadline_review",
+      "currentAllUserAndSelectedBundledContractsPassed": 1352,
+      "currentAllUserAndSelectedBundledContractsFailed": 0,
+      "currentAllUserAndSelectedBundledContractsSkipped": 27,
+      "currentAllUserAndSelectedBundledContractsTotal": 1379,
+      "sourceCommit": "2118cfbd"
     }
   },
   "requirements": [
@@ -1142,16 +1197,18 @@
         "source": "tests/user-raycast-{menu-api,desktop-menu,desktop-menu-main}.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-action-queue.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-deadlines.md"
       },
       "beads": "tockteam-qwzg.8",
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
       "genericMenuRefreshBeads": "tockteam-qwzg.8.14",
       "macMenuBeads": "tockteam-qwzg.8.14.2",
-      "limitations": "Generic primitive menu/native bridge and accepted-action queue are source-verified only. Real AppKit presentation/shortcuts/Option alternates/mouse/keyboard/tracking/accessibility and Electron/signed-package loading remain unverified. Complex icons, saved activation/runtime release, bounded/coalesced refresh/deadlines and full Desktop/installed/human acceptance remain incomplete.",
+      "limitations": "Generic primitive/native bridge, FIFO accepted actions and menu deadlines are source-verified only. Actual AppKit presentation/shortcuts/Option/mouse/keyboard/tracking/accessibility and Electron/signed-package loading remain unverified. Complex icons, saved activation/runtime release, opt-in bounded/coalesced refresh and full Desktop/installed/human acceptance remain incomplete.",
       "completedMembers": [
-        "Up to 32 accepted current clicks run FIFO with original callbacks/revisions and independently awaited fake-native outcomes; null and Disable ownership verified through selected Main and real first-party children"
-      ]
+        "Up to 32 accepted current clicks run FIFO with original callbacks/revisions and independently awaited fake-native outcomes; null and Disable ownership verified through selected Main and real first-party children",
+        "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified"
+      ],
+      "menuDeadlineBeads": "tockteam-qwzg.8.14.4"
     },
     {
       "id": "menu-lifecycle",
@@ -1167,13 +1224,15 @@
         "source": "tests/user-raycast-{desktop-menu,desktop-menu-main,menu-api}.test.ts",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-action-queue.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-deadlines.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Saved activation and snapshots, cold restoration without a child, fresh callbacks on open, runtime release/reopening, cross-menu runtime queue, deadlines, automatic refresh and actual native/installed acceptance remain missing or unverified.",
+      "limitations": "Saved activation/snapshots, cold restoration without a child, fresh handlers on open, runtime release/reopening, cross-menu runtime queue, automatic refresh and actual native/installed acceptance remain missing or unverified.60s loading/closed-action policy has source/fake-native/first-party-child evidence only.",
       "completedMembers": [
-        "Explicit activation remains separate from install/enablement; current transient menu ownership, accepted callback serialization, null removal and Disable cleanup have first-party source/runtime evidence"
-      ]
+        "Explicit activation remains separate from install/enablement; current transient menu ownership, accepted callback serialization, null removal and Disable cleanup have first-party source/runtime evidence",
+        "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified"
+      ],
+      "menuDeadlineBeads": "tockteam-qwzg.8.14.4"
     },
     {
       "id": "background-refresh",
@@ -1191,7 +1250,9 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8",
-      "completedMembers": ["Explicit same-extension SDK background no-view launch, real start-before-completion acknowledgement, source/target ownership, two-slot accounting and drains; no scheduler claim"],
+      "completedMembers": [
+        "Explicit same-extension SDK background no-view launch, real start-before-completion acknowledgement, source/target ownership, two-slot accounting and drains; no scheduler claim"
+      ],
       "limitations": "No interval scheduler/floors/coalescing/backoff or generic menu snapshot lifecycle; on-demand SDK background execution is not automatic refresh"
     },
     {
