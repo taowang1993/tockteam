@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After same-extension Desktop command ownership, actual foreground/background child dispatch and eight-palette selected Main/preload/IPC/guard/renderer proof; multiple installed identities/inter-extension permission, generic menu/refresh, remaining SDK/native behavior, root/full Desktop/installed/human gates and inherited async-proof auditing remain open; not a complete requirement audit",
+  "checkpoint": "After source-verified independent installation custody, authenticated command inventory and consent-gated Host-known dispatch, plus earlier eight-palette selected Main/preload/IPC/guard/renderer same-extension proof; production catalog/selection/resolver/permission UI, generic menu/refresh, remaining SDK/native behavior, root/full Desktop/installed/human gates and inherited async-proof auditing remain open; not a complete requirement audit",
   "goal": {
     "active": false,
     "id": null,
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "12ea593a1b6645a67a6a0bb2229c6cc731adcc389097991534deaf3ccb701e88"
+      "sha256": "3a2e5eceb523d92fb191d88d11fab1379b1daf3bab8858b6472560a367315779"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -128,9 +128,44 @@
     { "path": "scripts/launcher-extension-settings-proof.mts", "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc" },
     { "path": "tests/user-raycast-installed-inventory.test.ts", "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73" },
     { "path": "tests/user-raycast-cross-command.test.ts", "sha256": "13a8bc1db8f001027870d86da0414e1a6970ff7c7d7079ac5e94c02710f92438" },
-    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "c01d5517b716c369252768318aa959861d90c6a45ca98606bf42d8459635cc94" }
+    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "c01d5517b716c369252768318aa959861d90c6a45ca98606bf42d8459635cc94" },
+    { "path": "src/user-raycast-catalog.ts", "sha256": "45c9b70d7a9b2af32d0e39ee84c140a79c7fd89c948100a44e44877718d908a9" },
+    { "path": "tests/user-raycast-catalog.test.ts", "sha256": "df9d76de24068a1515bf1b8c724d69333314c41d915d0e1c9e6fcde4f0607287" }
   ],
   "verification": {
+    "independentInstallationCatalog": {
+      "beads": "tockteam-qwzg.8.13.7",
+      "sourceCommit": "e7131032",
+      "coldStateCoverageCommit": "3ee16b32",
+      "finitePersistenceApiComplete": true,
+      "parentComplete": false,
+      "productionCatalogSelectionAndConsentWired": false,
+      "productionForeignRequestsRemainDenied": true,
+      "legacyDataMoved": false,
+      "discoveryCreatesStateEnablesOrExecutes": false,
+      "managedInstallationSlots": 64,
+      "rootEntryBound": 96,
+      "catalogChecksPassed": 44,
+      "relatedPassed": 138,
+      "relatedFailed": 0,
+      "relatedSkipped": 0,
+      "allUserRaycastPassed": 1260,
+      "allUserRaycastFailed": 0,
+      "allUserRaycastSkipped": 26,
+      "allUserRaycastTotal": 1286,
+      "countsAreAdditive": false,
+      "typecheckExit": 0,
+      "confirmedInterimFindingsFixed": 5,
+      "independentInitialFindings": 3,
+      "independentFinalUnresolvedOrNewFindings": 0,
+      "reviewModel": "openai-codex/gpt-6-astra:high",
+      "reviewRuns": ["ca1b6bae-7148-45c3-8498-66e2af20bf88", "88cd4098-62f1-4c80-aff7-1f2df874eae2"],
+      "unchangedCurrentReviewPinsMatched": 7,
+      "finalColdStateTestAdditionParentReviewed": true,
+      "noGuiOrNativeOperations": true,
+      "scope": "One-Desktop-writer bounded Host persistence over existing installers, exact independent namespaces and decisions, no legacy relocation, cold selection/state/subtitles, independent update/recovery/removal, no-follow receipts and physical separation, pending approval retry and root-entry reservations. Not production selection/resolver/consent wiring, universal filesystem sandbox/crash guarantee, full Desktop/installed/native/third-party/account/human acceptance",
+      "evidence": ".beads/reports/2026-10-18-raycast-installation-catalog.md"
+    },
     "knownCrossExtensionLaunches": {
       "beads": "tockteam-qwzg.8.13.6",
       "sourceCommit": "05d8bf4f",
@@ -885,7 +920,7 @@
         "Approved installed-command management exposes bounded text/password/dropdown entry; required/choice/Unicode/empty optional, retry/busy/stale digest/disable/dispose and ephemeral-password behavior verified in current owned first-party flow across all8 palettes",
         "Resolved dropdown label bounds and active-command filter shortcut isolation fixed after three reproduced regression failures; selected source69/69 and final owned preview pass"
       ],
-      "limitations": "Management entry and same-extension SDK dispatch are verified at finite selected-Main scope. Ordinary root-search inline fields/fallback prefill, draft values, multiple installed identities/inter-extension permission and full Desktop/installed dispatch remain missing or unverified"
+      "limitations": "Management entry and same-extension SDK dispatch are verified at finite selected-Main scope. Independent-install custody/inventory and consent-gated Host-known dispatch have separate source proofs, not production selection/resolver/consent wiring. Ordinary root-search inline fields/fallback prefill, draft values and full Desktop/installed dispatch remain missing or unverified"
     },
     {
       "id": "command-launch-metadata",
@@ -908,7 +943,11 @@
       "privateTargetBeads": "tockteam-qwzg.8.13.1",
       "sourceTransportBeads": "tockteam-qwzg.8.13.2",
       "desktopOwnerBeads": "tockteam-qwzg.8.13.4",
+      "knownTargetConsentBeads": "tockteam-qwzg.8.13.6",
+      "installedCatalogBeads": "tockteam-qwzg.8.13.7",
       "completedMembers": [
+        "Bounded Host-only persistent installation catalog preserves legacy roots and independent exact creator/extension decisions, selected/reviewed state, private data/subtitles and update/recovery/removal; interrupted approval retries retain the genuine previous version, with no read-triggered execution or enablement",
+        "Authenticated installed command inventory and exact consent-gated Host-known target dispatch with independently approved/enabled targets, immutable permission data, source/target rechecks and cancellation; production resolver and consent UI remain absent",
         "Actual Desktop same-extension SDK dispatch authenticates targets/declared values before source retirement, captures native/read policy per runtime, retains saved primary and limits startup/live/retiring command slots to two",
         "Foreground view/user-initiated no-view handoff, actual target session/mode/subtitle, separately editable primary arguments/password clearing, explicit background start acknowledgement and real terminal completion, cancellation during retirement and whole-owner drains verified",
         "Eleven independently ready command switches remain usable; separately, unresolved real ESM startup chains retain an eight-pending-transaction bound; failures remain finite and never fake caller acknowledgement",
@@ -919,7 +958,7 @@
         "Private command metadata survives cold reopen/update/recovery, remains separate from manifest and SDK LocalStorage/Cache bytes, and clears on explicit uninstall",
         "Current view/no-view selected Main/preload/IPC/guard/Manager/child and inert caption, draft/focus and repeated-startup behavior across all8 palettes; source-resolved fast success/failure receipt ordering"
       ],
-      "limitations": "Same-extension Desktop ownership and foreground/background dispatch are verified at selected production binding scope only. Multiple installed identities, explicit inter-extension permission/resolution, own deep links, root-search entry/publication, generic menu/scheduler lifecycle, full Desktop/installed and third-party coverage remain open; parent .8.13 is not complete"
+      "limitations": "Same-extension Desktop ownership and foreground/background dispatch are verified at selected production binding scope only. Independent-install catalog/inventory and consent-gated Host-known dispatch are source-verified but not wired to production Main/selection/permission UI. Real permission-alert cancellation/dismissal, own deep links, root-search entry/publication, generic menu/scheduler lifecycle, full Desktop/installed and third-party coverage remain open; parent .8.13 is not complete"
     },
     {
       "id": "menu-api",
