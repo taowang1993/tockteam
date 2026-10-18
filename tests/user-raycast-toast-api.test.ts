@@ -105,3 +105,57 @@ test('legacy feedback receives normalized three-field frames but cannot emulate 
   await assert.rejects(toast.show(), /unavailable|lifecycle/i)
   await assert.rejects(toast.hide(), /unavailable|lifecycle/i)
 })
+
+test('showToast waits for its lifecycle provider completion before returning the handle', async () => {
+  const receipt = Promise.withResolvers<void>(), frames: ToastState[] = []
+  configure(frame => { frames.push(frame); return receipt.promise })
+  const showing = toastApi.showToast({ title: 'Awaiting Presentation' })
+  let settled = false
+  void showing.then(() => { settled = true }, () => { settled = true })
+  try {
+    await new Promise<void>(resolve => setImmediate(resolve))
+    assert.equal(frames.length, 1)
+    assert.equal(settled, false, 'queueing a lifecycle frame does not complete its asynchronous provider')
+  } finally { receipt.resolve() }
+  assert.ok(await showing instanceof Toast())
+})
+
+test('Toast show and hide wait for their own provider receipts', async () => {
+  const receipts: Array<ReturnType<typeof Promise.withResolvers<void>>> = [], frames: ToastState[] = []
+  configure(frame => { const receipt = Promise.withResolvers<void>(); frames.push(frame); receipts.push(receipt); return receipt.promise })
+  const toast = new (Toast())({ title: 'Owned Presentation' })
+  for (const operation of ['show', 'hide'] as const) {
+    const pending = toast[operation]()
+    let settled = false
+    void pending.then(() => { settled = true }, () => { settled = true })
+    try {
+      await new Promise<void>(resolve => setImmediate(resolve))
+      assert.equal(frames.at(-1)!.operation, operation)
+      assert.equal(settled, false)
+    } finally { receipts.at(-1)!.resolve() }
+    await pending
+  }
+})
+
+test('asynchronous lifecycle failure rejects the requesting Toast operation', async () => {
+  const receipt = Promise.withResolvers<void>()
+  void receipt.promise.catch(() => {}) // Keep the intentional old-source failure bounded.
+  configure(() => receipt.promise)
+  const showing = toastApi.showToast({ title: 'Failed Presentation' })
+  const rejected = assert.rejects(showing, /Presentation rejected/)
+  receipt.reject(new Error('Presentation rejected'))
+  await rejected
+})
+
+test('a pending Toast operation cannot complete for a replacement compatibility owner', async () => {
+  for (const operation of ['show', 'hide'] as const) {
+    const receipt = Promise.withResolvers<void>()
+    configure(frame => frame.operation === operation ? receipt.promise : undefined)
+    const toast = new (Toast())({ title: 'Original Owner' })
+    if (operation === 'hide') await toast.show()
+    const pending = toast[operation](), rejected = assert.rejects(pending, /no longer current|owner/i)
+    configure(() => {})
+    receipt.resolve()
+    await rejected
+  }
+})

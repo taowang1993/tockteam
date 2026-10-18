@@ -7,7 +7,7 @@ export type ToastOptions = Readonly<{ title: string; message?: string; style?: T
 export type ToastLifecycle = Readonly<{ id: string; operation: 'show' | 'update' | 'hide'; title: string; message: string; style: 'success' | 'failure' | 'animated'; primaryAction?: Readonly<{ title: string; shortcut?: string; onAction: () => unknown }>; secondaryAction?: Readonly<{ title: string; shortcut?: string; onAction: () => unknown }> }>
 export interface ToastHandle { title: string; message: string | undefined; style: ToastOptions['style']; primaryAction: ToastActionOptions | undefined; secondaryAction: ToastActionOptions | undefined; show(): Promise<void>; hide(): Promise<void> }
 type State = { title: string; message: string | undefined; style: ToastStyle; primaryAction: ToastActionOptions | undefined; secondaryAction: ToastActionOptions | undefined }
-type Provider = { owner: symbol; legacy: (value: { title: string; message: string; style: ToastLifecycle['style'] }) => void; lifecycle?: ((value: ToastLifecycle) => void) | undefined }
+type Provider = { owner: symbol; legacy: (value: { title: string; message: string; style: ToastLifecycle['style'] }) => void; lifecycle?: ((value: ToastLifecycle) => void | Promise<void>) | undefined }
 const text = (value: unknown, limit: number): value is string => typeof value === 'string' && value.length <= limit && value.isWellFormed()
 const data = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(value))
   && Reflect.ownKeys(value).every(key => { const descriptor = Object.getOwnPropertyDescriptor(value, key)!; return typeof key === 'string' && descriptor.enumerable && Object.hasOwn(descriptor, 'value') })
@@ -54,13 +54,13 @@ export function createUserRaycastToastApi(provider: () => Provider) {
       this.#id = `toast-${sequence}`
     }
     #current(): void { if (provider().owner !== this.#provider.owner) throw new Error('Toast owner is no longer current') }
-    #publish(operation: ToastLifecycle['operation'], next = this.#state): void {
+    #publish(operation: ToastLifecycle['operation'], next = this.#state): void | Promise<void> {
       this.#current()
       if (!this.#provider.lifecycle) throw new Error('Toast lifecycle is unavailable')
       const project = (value: ToastActionOptions | undefined) => value === undefined ? undefined : Object.freeze({ title: value.title,
         ...(value.shortcut === undefined ? {} : { shortcut: JSON.stringify(value.shortcut) }), onAction: () => value.onAction(this) })
       const primaryAction = operation === 'hide' ? undefined : project(next.primaryAction), secondaryAction = operation === 'hide' ? undefined : project(next.secondaryAction)
-      this.#provider.lifecycle(Object.freeze({ id: this.#id, operation, title: next.title, message: next.message ?? '', style: next.style.toLowerCase() as ToastLifecycle['style'],
+      return this.#provider.lifecycle(Object.freeze({ id: this.#id, operation, title: next.title, message: next.message ?? '', style: next.style.toLowerCase() as ToastLifecycle['style'],
         ...(primaryAction ? {primaryAction} : {}), ...(secondaryAction ? {secondaryAction} : {}) }))
     }
     #change(next: State): void { this.#current(); if (this.#visible) this.#publish('update', next); this.#state = next }
@@ -74,8 +74,12 @@ export function createUserRaycastToastApi(provider: () => Provider) {
     set primaryAction(value: ToastActionOptions | undefined) { this.#change(state({ ...this.#state, primaryAction: value })) }
     get secondaryAction(): ToastActionOptions | undefined { return this.#state.secondaryAction }
     set secondaryAction(value: ToastActionOptions | undefined) { this.#change(state({ ...this.#state, secondaryAction: value })) }
-    async show(): Promise<void> { this.#publish(this.#visible ? 'update' : 'show'); this.#visible = true }
-    async hide(): Promise<void> { this.#current(); if (!this.#provider.lifecycle) throw new Error('Toast lifecycle is unavailable'); if (this.#visible) this.#publish('hide'); this.#visible = false }
+    async show(): Promise<void> { const delivered = this.#publish(this.#visible ? 'update' : 'show'); this.#visible = true; await delivered; this.#current() }
+    async hide(): Promise<void> {
+      this.#current(); if (!this.#provider.lifecycle) throw new Error('Toast lifecycle is unavailable')
+      const delivered = this.#visible ? this.#publish('hide') : undefined
+      this.#visible = false; await delivered; this.#current()
+    }
   }
   async function showToast(options: ToastOptions): Promise<Toast>
   async function showToast(style: ToastOptions['style'], title: string, message?: string): Promise<Toast>
