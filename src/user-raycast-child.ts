@@ -32,6 +32,7 @@ const mode = process.env.TOCKTEAM_USER_RAYCAST_MODE
 if (mode !== 'view' && mode !== 'no-view' && mode !== 'menu-bar') throw new Error('Unsupported command mode')
 let revision = -1
 let ready = false
+let startupFailed = false
 let handles = new Map<string, (value?: string | null) => unknown>()
 let dateActions = new Set<string>(), menuActions = new Set<string>()
 let searchHandler: ((value: string) => unknown) | undefined
@@ -71,6 +72,7 @@ type Feedback = Readonly<{ title: string; message: string; style: 'failure' | 's
 const startupFeedback: Feedback[] = []
 let startupFeedbackBytes = 0
 const sendFeedback = (feedback: Feedback): void => {
+  if (startupFailed) throw new Error('Extension startup failed')
   if (typeof feedback.title !== 'string' || feedback.title.length > 512 || !feedback.title.isWellFormed()
     || typeof feedback.message !== 'string' || feedback.message.length > 4096 || !feedback.message.isWellFormed()
     || !['failure', 'success', 'animated'].includes(feedback.style)) throw new Error('Invalid extension feedback')
@@ -187,6 +189,7 @@ const visibleCollection = (node: Node): Node | undefined => {
   return undefined
 }
 const emit = (): void => {
+  if (startupFailed) return
   handles = new Map()
   dateActions = new Set(); menuActions = new Set()
   fields = new Map()
@@ -216,7 +219,10 @@ const emit = (): void => {
   ready = true
   flushStartupFeedback()
 }
-const reportError = (error: unknown): void => send({ type: 'error', extensionId, sessionId, revision: ++revision, message: String(error).slice(0, 512) })
+const reportError = (error: unknown): void => {
+  if (!ready) { startupFailed = true; startupFeedback.length = 0; startupFeedbackBytes = 0 }
+  send({ type: 'error', extensionId, sessionId, revision: ++revision, message: String(error).slice(0, 512) })
+}
 type ReturnOutcome = { succeeded: true } | { succeeded: false; error: unknown }
 const navigationReturns = new Map<ActionContext, { count: number; pending: Promise<ReturnOutcome>[] }>()
 const runNavigationReturn = (callback: () => unknown): void => {

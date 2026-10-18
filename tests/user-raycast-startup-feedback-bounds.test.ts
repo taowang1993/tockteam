@@ -45,7 +45,8 @@ test('invalid feedback rejects locally and a later valid startup message still a
 
 for (const failure of ['module', 'render'] as const) test(`${failure} failure discards feedback queued before the first ready render`, { timeout: 20000 }, async t => {
   const temp = mkdtempSync(join(tmpdir(), 'tockteam-startup-feedback-failure-')), framesPath = join(temp, 'frames.jsonl')
-  const capture = `const fs=require('node:fs'),write=process.stdout.write.bind(process.stdout);process.stdout.write=(chunk,...args)=>{try{const frame=JSON.parse(String(chunk));if(['ready','toast','error'].includes(frame.type))fs.appendFileSync(${JSON.stringify(framesPath)},JSON.stringify({type:frame.type,title:frame.title,revision:frame.revision})+'\\n')}catch{}return write(chunk,...args)};`
+  // Delay Host observation of render errors so child-side ordering cannot rely on a fast parent kill.
+  const capture = `const fs=require('node:fs'),write=process.stdout.write.bind(process.stdout);process.stdout.write=(chunk,...args)=>{try{const frame=JSON.parse(String(chunk));if(['ready','toast','error'].includes(frame.type))fs.appendFileSync(${JSON.stringify(framesPath)},JSON.stringify({type:frame.type,title:frame.title,revision:frame.revision})+'\\n');if(${JSON.stringify(failure)}==='render'&&frame.type==='error'){setTimeout(()=>write(chunk,...args),100);return true}}catch{}return write(chunk,...args)};`
   const source = failure === 'module'
     ? `${capture}void api.showToast({title:'Must Be Discarded',message:'queued',style:'success'});throw Error('Controlled Module Failure');exports.default=()=>React.createElement(api.List)`
     : `${capture}exports.default=()=>{void api.showToast({title:'Must Be Discarded',message:'queued',style:'success'});throw Error('Controlled Render Failure')}`
@@ -56,9 +57,10 @@ for (const failure of ['module', 'render'] as const) test(`${failure} failure di
     pending = f.open(); void pending.catch(() => {})
     await f.waitRuntime(message => message.type === 'error')
     await pending.catch(() => {})
-    assert.equal(f.messages.some(message => message.type === 'toast'), false)
-    assert.equal(f.runtimeMessages.some(message => message.type === 'toast'), false)
     const raw = existsSync(framesPath) ? readFileSync(framesPath, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line) as { type: string; title?: string }) : []
+    assert.equal(f.messages.some(message => message.type === 'toast'), false, `raw child frames: ${JSON.stringify(raw)}`)
+    assert.equal(f.runtimeMessages.some(message => message.type === 'toast'), false)
+    assert.equal(raw.some(frame => frame.type === 'ready'), false, `failed startup must not become ready: ${JSON.stringify(raw)}`)
     assert.equal(raw.some(frame => frame.type === 'toast'), false, `raw child frames: ${JSON.stringify(raw)}`)
     assert.equal(f.nativeCalls(), 0)
   } finally { await f?.owner.close(); await pending?.catch(() => {}); rmSync(temp, { recursive: true, force: true }) }
