@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "HUD Desktop source saved 2ebedcc9 and fixture correction aaccbe13: exact Main owner/frame/display binding, isolated scriptless passive themed centered pill, inactive show/controller hide, cleanup custody before load, Host two-second reading timer, applied root/search options and Suspended view/draft retention. Canceled dispatched UI receipts reconcile through original deadline, early native close replies before retirement, confirmed cleanup is not repeated; root-pop retires passive Host/child Toast records and preserves accepted actors. Seven development findings fixed. Focused141/141/noEmit0; independent64/64 plus fixture9/9/zero remaining source findings/all3 references; frozen broader1669pass/27skip/0fail/1696total. Cumulative cleanup275available logs/15229distinct recorded diagnostic groups/18roots/12wrappers/1recorded worker ESRCH; missing prior107-group audit historical/excluded. 141unique matching pins/37unique requirements/reference match. Task14/full HUD/feedback/handoff remain OPEN; guarded rendered/native/signed/installed/human proof and confirmAlert remain required.",
+  "checkpoint": "Confirmation API/window-hold groundwork saved4f802471/c96b52d4. Exact frozen styles/aliases/types, strict literal/options/ImageLike snapshots, local selected callbacks, captured boolean provider and ownership checks before presentation/after awaits; Tock labels/limits explicit. Exact-window Host hold prevents ordinary hiding while destruction/stale release remain safe. One P2 Proxy-owner race fixed by measured RED/GREEN and independent review. Focused54/54/noEmit0; independent54/54/all3 references/zero remaining confirmed source findings; frozen broader1682pass/27skip/0fail/1709total. APIgraph17firstparty/same5externals. Cleanup291available logs/16068distinct recorded diagnostic groups/19roots/13wrappers/2recorded workers ESRCH; unavailable old107-group audit historical/excluded. 146unique matching pins/37unique requirements/reference match. Task15/full confirmation/HUD/feedback/handoff remain OPEN. Actual Main/child/modal/startup lifetime/remembered choices/reset remain UNIMPLEMENTED; guarded native/rendered/signed/installed/human gates unverified.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "909d01f5c80efdfcf2cf3b37cd7c6e0b5531b933c6956003972f522346f32f45"
+      "sha256": "857abda2a08b2e3a456f15a8465935800f35649b63530fbf13b688f51ac6b0f4"
     },
     {
       "path": "src/user-raycast-child.ts",
@@ -186,7 +186,7 @@
     { "path": "tests/user-raycast-toast-runtime.test.ts", "sha256": "46f2400a9a19e586c1f99dfd68feee79d68e672d590a37163c29bcbff46f1bc1" },
     { "path": "tests/user-raycast-toast-renderer.test.ts", "sha256": "768a0d495004ff41a4401328e38a0926ee6d3990896776b47d18173bf61035a7" },
     { "path": "tests/user-raycast-toast-limits.test.ts", "sha256": "3c6ee663b86e4034f5f4cf4735f26cb885f8911cee0537c813c10a7c60b5903a" },
-    { "path": "tests/user-raycast-action-aliases.test.ts", "sha256": "736fac082d0a05a0daa596f19718022fbd77eb5b566887cfafc5ff04ab3f8fb2" },
+    { "path": "tests/user-raycast-action-aliases.test.ts", "sha256": "925c2fe2d20c94782e7f9161c7c38bf85b2cd76fe4e91c46bbe6b8ffe761107c" },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
       "sha256": "a6e9bdba1e2069c97a46abccba13f14e5fee496e4e5a826cb76188c65fb56bc8"
@@ -370,6 +370,26 @@
     {
       "path": "tests/user-raycast-hud-launcher.test.ts",
       "sha256": "529a0680ee0fcd9bfb28260c8d74cbb1a9d172b9e135a95768305a9488d9f5a0"
+    },
+    {
+      "path": "src/launcher-window-controller.ts",
+      "sha256": "79e1af6dc6b6c812da45f938aab3d4f928b7d352cb005a30972f869913b77563"
+    },
+    {
+      "path": "src/user-raycast-alert-contract.ts",
+      "sha256": "2bd4c616aaf9ad06f4e52d7c33245e4671f5c67468cc8be39636bc37da830665"
+    },
+    {
+      "path": "tests/launcher-window-controller.test.ts",
+      "sha256": "409b9ba6b0157db719ec24ce467ef06b902a97ec1841f0f2e043239a9a9f7e85"
+    },
+    {
+      "path": "tests/user-raycast-alert-api.test.ts",
+      "sha256": "b33d4b9087755d019b140150ba614caafb42d0d5a07c49a3bffbc72dc78ec7fa"
+    },
+    {
+      "path": "tests/user-raycast-alert-options.test.ts",
+      "sha256": "96072d9fb806f2d289c2d86f52eb49c9f6c0e49e23c3770f098545431c944f15"
     }
   ],
   "verification": {
@@ -740,7 +760,7 @@
       "evidence": ".beads/reports/2026-10-17-raycast-api-fixture.md",
       "scope": "Explicit current import census and 17 legacy aliases plus related pure SDK checks; not full API or release coverage",
       "historicalCheckpoint": true,
-      "currentIntegration": "hudDesktop"
+      "currentIntegration": "alertApi"
     },
     "currentFilePicker": {
       "focusedPassed": 44,
@@ -1927,6 +1947,89 @@
       "screenshotsProduced": false,
       "evidence": ".beads/reports/2026-10-18-raycast-hud-desktop.md",
       "scope": "Main binding, passive window/document, close/root options, lifetime and Toast retirement are source/DOM/fake-native/actual offline first-party child tested. Not guarded GUI/native/Desktop/signed/installed/human acceptance; confirmAlert/full feedback/handoff remain open."
+    },
+    "alertApi": {
+      "beads": "tockteam-qwzg.8.2.15",
+      "sourceCommits": [
+        "4f802471",
+        "c96b52d4"
+      ],
+      "taskAcceptanceComplete": false,
+      "parentComplete": false,
+      "publicConfirmAlertAndExactFrozenStyles": true,
+      "deprecatedAliasesAndNamespaceTypes": true,
+      "strictOwnDataOptionsAndCallbacksLocal": true,
+      "immutableDeclaredImageLikeSnapshot": true,
+      "imageResolutionAndRenderingImplemented": false,
+      "capturedProviderAnswerAndCallbackAwaited": true,
+      "ownerRecheckedAfterSnapshotBeforeProvider": true,
+      "ownerRecheckedAfterEveryAwait": true,
+      "booleanAnswerOnly": true,
+      "tockTeamDefaultLabels": [
+        "OK",
+        "Cancel"
+      ],
+      "defaultsAreNotSdkLiteralGuarantee": true,
+      "titleMaxUtf16Units": 512,
+      "messageMaxUtf16Units": 4096,
+      "actionTitleMaxUtf16Units": 128,
+      "encodedRequestMaxBytes": 524288,
+      "resourceLimitsAreTockTeamPolicy": true,
+      "exactWindowHostOnlyVisibilityHold": true,
+      "ordinaryHidingBlockedWhileHeld": true,
+      "destructionAndStaleReleaseTested": true,
+      "visibilityHoldWiredToPresentation": false,
+      "productionMainPresenterWired": false,
+      "userChildHostDialogTransportImplemented": false,
+      "startupAndHumanAnswerDeadlineImplemented": false,
+      "rememberedChoicePersistenceImplemented": false,
+      "resetConfirmationDialogsImplemented": false,
+      "focusedPassed": 54,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "focusedLog": "/tmp/tockteam-raycast-alert-api-visibility-focused.log",
+      "typecheckExit": 0,
+      "typecheckLog": "/tmp/tockteam-raycast-alert-api-visibility-typecheck.log",
+      "exactFirstPartyApiInputs": 17,
+      "onlyAddedFirstPartyInput": "src/user-raycast-alert-contract.ts",
+      "exactExternals": [
+        "node:crypto",
+        "node:http",
+        "node:path",
+        "node:url",
+        "react"
+      ],
+      "independentPassed": 54,
+      "independentFailed": 0,
+      "independentSkipped": 0,
+      "independentRemainingConfirmedSourceFindings": 0,
+      "independentReviewer": "/root/menu_deadline_review",
+      "allThreeReviewReferencesApplied": true,
+      "independentLog": "/tmp/tockteam-raycast-alert-review-focused-20261018.log",
+      "confirmedDevelopmentFindingsFixed": 1,
+      "allUserAndSelectedBundledContractsPassed": 1682,
+      "allUserAndSelectedBundledContractsFailed": 0,
+      "allUserAndSelectedBundledContractsSkipped": 27,
+      "allUserAndSelectedBundledContractsTotal": 1709,
+      "finalBroaderExit": 0,
+      "finalManifestMatchesCurrentSelection": true,
+      "finalBroaderLog": "/tmp/tockteam-raycast-alert-api-broader.log",
+      "countsAreAdditive": false,
+      "cleanupAuditAvailableLogs": 291,
+      "freshRecordedDiagnosticGroupsStopped": 16068,
+      "recordedRootGroupsStopped": 19,
+      "recordedWrappersRecheckedStopped": 13,
+      "recordedWorkerPidsRecheckedStopped": 2,
+      "priorUnavailable107GroupAuditRemainsHistoricalAndExcluded": true,
+      "cleanupEvidence": "/tmp/tockteam-raycast-alert-api-cleanup.json",
+      "guardedBrowserRenderedUiVerified": false,
+      "actualDialogPresented": false,
+      "actualNativeInteractionVerified": false,
+      "electronOrSignedPackageLoadingVerified": false,
+      "rootBuildStageInstalledVerified": false,
+      "screenshotsProduced": false,
+      "evidence": ".beads/reports/2026-10-18-raycast-alert-api.md",
+      "scope": "Public API snapshots/selection/callback/provider ownership, exact-window hold and source/API/fake-provider tests only. Main/child/actual modal/choice persistence/reset are still implementation work; no full confirmation/feedback/handoff acceptance."
     }
   },
   "requirements": [
@@ -2298,13 +2401,14 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-toast-{api,contract,runtime,renderer,limits,completion,deadline,running,concurrent-native,independent,independent-limits,late-native,retirement-renderer,presentation-contract,presentation-runtime,presentation-limits,dismiss-contract,dismiss-runtime,dismiss-limits}.test.ts; retained startup/menu/owner/native/navigation/runtime/preload/IPC and preview checks; tests/user-raycast-toast-expiry-{renderer,runtime,styles}.test.ts and in-memory production CSS; src/user-raycast-hud-{contract,session}.ts; tests/user-raycast-hud-{api,session,runtime}.test.ts; src/user-raycast-{desktop-hud,hud-document}.ts; tests/user-raycast-hud-{close-contract,close-runtime,desktop,document,launcher}.test.ts; selected Main and launcher invocation/security/controller checks",
+        "source": "tests/user-raycast-toast-{api,contract,runtime,renderer,limits,completion,deadline,running,concurrent-native,independent,independent-limits,late-native,retirement-renderer,presentation-contract,presentation-runtime,presentation-limits,dismiss-contract,dismiss-runtime,dismiss-limits}.test.ts; retained startup/menu/owner/native/navigation/runtime/preload/IPC and preview checks; tests/user-raycast-toast-expiry-{renderer,runtime,styles}.test.ts and in-memory production CSS; src/user-raycast-hud-{contract,session}.ts; tests/user-raycast-hud-{api,session,runtime}.test.ts; src/user-raycast-{desktop-hud,hud-document}.ts; tests/user-raycast-hud-{close-contract,close-runtime,desktop,document,launcher}.test.ts; selected Main and launcher invocation/security/controller checks; src/user-raycast-alert-contract.ts and confirmAlert public API; tests/user-raycast-alert-{api,options}.test.ts; exact API graph17 and launcher window hold tests",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-hud-desktop.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-hud-desktop.md",
+        "confirmationApi": ".beads/reports/2026-10-18-raycast-alert-api.md"
       },
       "beads": "tockteam-qwzg.8.2",
-      "limitations": "Production Main HUD binding, centered pill, owner hiding and close/root options now have source/DOM/fake-native/actual offline first-party child proof. Actual focus/stacking/display/accessibility, painted/theme screenshots, guarded browser/native/signed/installed/human acceptance and session-preserving confirmAlert/full feedback remain open. Historical HUD ownership report certifies only its saved API/transport revision.",
+      "limitations": "HUD production binding/root behavior has source/DOM/fake-native/first-party child proof. Public confirmAlert/options/styles/ImageLike snapshots/callback ownership and exact-window hold now have source/API/fake-provider proof only. Main/child dialog transport, actual modal/styles/icons/startup/human-answer cleanup, remembered-choice persistence and reset are still unimplemented. Full guarded browser/native/signed/installed/human feedback acceptance remains open.",
       "startupFeedbackBeads": "tockteam-qwzg.8.2.11",
       "completedMembers": [
         "Bounded primitive startup feedback waits for actual ready ownership and retains order without Host guard relaxation",
@@ -2317,9 +2421,11 @@
         "Post-ready showToast/show/hide await exact applied DOM receipts through existing IPC, ordered private acknowledgements, bounded pending operations and fixed presentation deadlines; pending receipts retain no-view ownership, suppressed/headless completion needs no renderer, void setter failures revoke/report, and stale-session receipts/timers are inert. Pre-ready queue admission remains an explicit startup exception. Source/actual first-party child/fake-native/injected-clock/DOM evidence only, not painted pixels.",
         "Manual Dismiss Notification waits for exact child confirmation, reconciles the original handle, preserves crossed replacements and accepted callbacks, and revokes stale controls without new native authority. Pending confirmations are bounded/timed/owned; passive foreground no-view rows retain the fixed window. A pre-ready render error now fences later ready and queued feedback, with delayed-error RED/GREEN. Source/actual first-party child/fake-native/injected-clock/DOM evidence only.",
         "Finished Toast reading windows pause remaining time on hover/focus/pending callback/inactive/hidden state; Animated rows have no reading timer and a compiled reduced-motion-gated ring. Expiry awaits exact child dismissal, old timers/failures are inert, and Host hard cutoff removes rows while accepted callbacks retain outcomes. Source/actual-first-party-child/fake-native/injected-clock/DOM/compiled-CSS evidence only.",
-        "HUD validates exact literal title/options/PopToRootType and awaits captured owned completion. Existing child pipe bounds handles and preserves startup/suppression/native authority. Production Main captures exact owner/display, loads the isolated passive themed centered pill, shows inactive/hides through the existing controller, and owns cleanup before load plus the two-second reading window. Exact renderer receipts apply Default/Immediate root return, Suspended view/draft retention and clearRootSearch without closing accepted child work. Canceled dispatched receipts reconcile within their original deadline; passive Host/child Toasts retire while accepted callbacks keep original native context. Source/DOM/fake-native/actual offline first-party child proof only; guarded native/rendered/installed/human acceptance remains incomplete."
+        "HUD validates exact literal title/options/PopToRootType and awaits captured owned completion. Existing child pipe bounds handles and preserves startup/suppression/native authority. Production Main captures exact owner/display, loads the isolated passive themed centered pill, shows inactive/hides through the existing controller, and owns cleanup before load plus the two-second reading window. Exact renderer receipts apply Default/Immediate root return, Suspended view/draft retention and clearRootSearch without closing accepted child work. Canceled dispatched receipts reconcile within their original deadline; passive Host/child Toasts retire while accepted callbacks keep original native context. Source/DOM/fake-native/actual offline first-party child proof only; guarded native/rendered/installed/human acceptance remains incomplete.",
+        "Public confirmAlert exports exact frozen styles/legacy aliases/types, snapshots bounded literal options and declared ImageLike data, keeps callbacks local, awaits a captured boolean answer and selected callback, and rejects ownership changes during input Proxy traps or awaits. Host-only exact-window holds block ordinary hiding but preserve destruction and stale-release isolation. Source/API/fake-provider/controller proof only; production dialog/child integration and remembered-choice/reset behavior remain incomplete."
       ],
-      "toastHandlesBeads": "tockteam-qwzg.8.2.12"
+      "toastHandlesBeads": "tockteam-qwzg.8.2.12",
+      "alertBeads": "tockteam-qwzg.8.2.15"
     },
     {
       "id": "environment",
@@ -2718,7 +2824,7 @@
     "dispatchAndLifecycle": "Activated generic menu timer/floors/backoff/teardown now have finite source evidence in menuRefresh. Continue independent deep-link owner/slug/JSON/fallback/type/unknown-command behavior, no-view opt-in/settings/status and full SDK menu lifecycle without Raycast scheme takeover.",
     "runtime": "Audit concrete real-Node streaming/children/WebSocket/WASM/helper lifetimes, not import counts; do not deliberately regress working real Node to Tinycast exclusions",
     "custody": "Audit all per-extension/command preferences, support/assets, metadata, scheduler/menu records and uninstall cleanup; preserve existing compatibility IDs/data and user disablement",
-    "feedback": "Verify the now-wired owned Desktop HUD centered pill, owner hiding and clearRootSearch/Default/Immediate/Suspended behavior through guarded rendered/native/signed/installed/human proof. Continue session-preserving confirmAlert and full feedback acceptance. Preserve exact identity, startup/suppression, original accepted native authority and finite lifetime/cleanup; source proof is not visual acceptance."
+    "feedback": "Verify HUD through guarded rendered/native/signed/installed/human proof. Continue confirmAlert after its source API/window-hold foundation: owned child/Host/modal transport, current owner and original callback/native context, startup/human-answer deadline, faithful styles/icons, confirmed cleanup and remembered choices with command-settings reset. Full feedback remains open; source imports and copied icon data are not presentation or persistence acceptance."
   },
   "interpretation": "Current finite inventory and proving-scope map, not a completion claim. Missing or partial rows remain work under Beads; historical reports and closed leaves do not satisfy broader final gates. Rendered artifacts prove their captured source pins only: newer backend runtime checks do not silently refresh earlier full visual/composition evidence. The October3 ledger remains unchanged."
 }
