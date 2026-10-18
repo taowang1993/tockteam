@@ -36,6 +36,41 @@ test('pure color core matches Host tint results and returns the nine-token palet
   }
 })
 
+test('documented SDK Color.Raw examples resolve consistently in pure and Host tint paths', () => {
+  // Verbatim Color.Raw examples from the pinned Raycast API 2.0.3 declaration, lines 1456–1465.
+  // The HSL value converts to sRGB (67.32, 89.76, 100.98), rounded to #435a65; alpha .2 rounds to 0x33.
+  const examples = [
+    ['#FF0000', '#ff0000ff'],
+    ['#F00', '#ff0000ff'],
+    ['rgb(255, 0, 0)', '#ff0000ff'],
+    ['rgb(255, 0, 0, 1.0)', '#ff0000ff'],
+    ['hsla(200, 20%, 33%, 0.2)', '#435a6533'],
+    ['red', '#ff0000ff'],
+  ] as const
+
+  for (const [raw, canonical] of examples) {
+    for (const { mode, skinId, tokens } of cases) {
+      const context = contextFor(mode, tokens)
+      const theme = { mode, skinId, revision: 1 } as const
+      const dynamic = { light: raw, dark: raw, adjustContrast: false }
+      assert.equal(userRaycastImageColor(dynamic, context), canonical, `${raw}:${skinId ?? 'original'}:${mode}`)
+      assert.equal(userRaycastImageTint(dynamic, theme), canonical, `${raw}:${skinId ?? 'original'}:${mode}`)
+      assert.equal(userRaycastImageColor(raw, context), userRaycastImageColor(canonical, context), `${raw}:pure default contrast`)
+      assert.equal(userRaycastImageTint(raw, theme), userRaycastImageTint(canonical, theme), `${raw}:Host default contrast`)
+    }
+  }
+
+  const light = { mode: 'light', skinId: null, revision: 1 } as const
+  const dark = { mode: 'dark', skinId: null, revision: 1 } as const
+  const contextLight = contextFor('light', launcherOriginalThemeTokens('light'))
+  const contextDark = contextFor('dark', launcherOriginalThemeTokens('dark'))
+  const dynamic = { light: '#F00', dark: 'rgb(0, 0, 255)', adjustContrast: false }
+  assert.equal(userRaycastImageColor(dynamic, contextLight), '#ff0000ff')
+  assert.equal(userRaycastImageColor(dynamic, contextDark), '#0000ffff')
+  assert.equal(userRaycastImageTint(dynamic, light), '#ff0000ff')
+  assert.equal(userRaycastImageTint(dynamic, dark), '#0000ffff')
+})
+
 test('pure color core snapshots only plain data context fields and requires an opaque background', () => {
   const valid = { mode: 'light', primary: '#111', secondary: '#555', background: '#fff' } as const
   let getterRead = false
