@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync, writeFileSync } from 'node:fs'
+import fs from 'node:fs'
+import { syncBuiltinESMExports } from 'node:module'
+import { join } from 'node:path'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
+import { actionSource, sourceAction } from './fixtures/user-raycast-command-owner.ts'
 
 test('production Main routes an explicitly activated generic menu into current native alternate rows and drains it on Disable', { timeout: 20000 }, async t => {
   const f = await commandOwnerFixture(t, `exports.default=()=>{const[state,setState]=React.useState('Ready');return React.createElement(api.MenuBarExtra,{title:state,tooltip:'Menu Fixture'},React.createElement(api.MenuBarExtra.Item,{title:'Primary',shortcut:{modifiers:['cmd'],key:'r'},onAction:async()=>{setState('left-click')}}),React.createElement(api.MenuBarExtra.Item,{title:'Alternate',isAlternate:true,shortcut:{modifiers:['cmd','opt'],key:'r'},onAction:async event=>{await new Promise(resolve=>setTimeout(resolve,20));setState(event.type)}}))}`, 'menu-bar')
@@ -118,4 +124,59 @@ test('the saved-color Electron menu forwards owned tracking without enabling the
   await f.owner.close()
   assert.equal(f.menusClosed(), 1); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0)
   menu.emit('menu-will-show'); assert.equal(f.owner.liveCommandCount, 0)
+})
+
+test('an explicit Desktop menu activation saves only its settled button and null keeps an inert cold activation', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `exports.default=()=>{const[phase,setPhase]=React.useState('Settled');return phase==='Hidden'?null:React.createElement(api.MenuBarExtra,{title:phase,tooltip:'Owned Help',icon:'Circle',isLoading:phase==='Loading'},React.createElement(api.MenuBarExtra.Item,{title:'Load',onAction:()=>setPhase('Loading')}),React.createElement(api.MenuBarExtra.Item,{title:'Hide',onAction:()=>setPhase('Hidden')}))}`, 'menu-bar')
+  assert.deepEqual(f.install.menuRecords(), [])
+  await f.open(); await f.ready()
+  assert.deepEqual(f.install.menuRecords(), [{ command: 'source', digest: f.selected.digest, launch: { launchType: 'userInitiated', arguments: {} }, button: { title: 'Settled', tooltip: 'Owned Help', icon: 'Circle' } }])
+  const state = join(f.root, 'installed', 'state', 'owner-fixture.json.menu-commands.v1.json'), before = readFileSync(state)
+  const initial = f.menuSnapshots.at(-1)!
+  f.menuClick(initial.generation, initial.rows[0]!.eventId, 'left-click')
+  await f.waitRuntime(message => message.type === 'outcome')
+  await f.waitRuntime(message => message.type === 'patch' && JSON.stringify(message.root).includes('Loading'))
+  assert.deepEqual(readFileSync(state), before, 'Loading cannot replace the last settled button')
+  const loading = f.menuSnapshots.at(-1)!
+  f.menuClick(loading.generation, loading.rows[1]!.eventId, 'left-click')
+  await f.waitRuntime(message => message.type === 'patch' && (message.root as any)?.children.length === 0)
+  const cold = new UserRaycastInstall(join(f.root, 'installed'))
+  assert.equal(cold.menuRecords().length, 1); assert.equal(cold.menuRecords()[0]!.button, undefined)
+  await f.owner.close(); assert.equal(f.managers[0]!.childPid, undefined)
+  assert.equal(cold.menuRecords().length, 1); assert.equal(f.owner.liveCommandCount, 0); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+})
+
+test('an SDK-launched menu does not silently opt its command into saved activation', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, actionSource(sourceAction('Open Menu', `await api.launchCommand({name:'menu',type:api.LaunchType.UserInitiated})`)))
+  const source = join(f.root, 'source'), manifest = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'))
+  manifest.commands.push({ name: 'menu', mode: 'menu-bar' })
+  writeFileSync(join(source, 'package.json'), JSON.stringify(manifest))
+  writeFileSync(join(source, 'icon.png'), readFileSync(new URL('../assets/icon.png', import.meta.url)))
+  writeFileSync(join(source, 'menu.js'), `const React=require('react'),api=require('@raycast/api');exports.default=()=>React.createElement(api.MenuBarExtra,{title:'SDK Menu'})`)
+  const selected = f.install.prepare(source, 'source'); f.install.approve(selected.digest); f.install.enable()
+  await f.open(); await f.invoke('Open Menu')
+  await f.waitRuntime(message => message.type === 'ready' && JSON.stringify(message.root).includes('SDK Menu'))
+  assert.deepEqual(f.install.menuRecords(), []); assert.equal(f.owner.liveCommandCount, 2)
+  assert.equal(f.menuSnapshots.at(-1)!.title, 'SDK Menu'); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+})
+
+test('row and loading patches avoid install scans while a changed settled button uses one authenticated snapshot', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `exports.default=()=>{const[rows,setRows]=React.useState(0),[loading,setLoading]=React.useState(false),[title,setTitle]=React.useState('Status');return React.createElement(api.MenuBarExtra,{title,isLoading:loading},React.createElement(api.MenuBarExtra.Item,{title:'Rows '+rows,onAction:()=>setRows(value=>value+1)}),React.createElement(api.MenuBarExtra.Item,{title:'Loading',onAction:()=>setLoading(true)}),React.createElement(api.MenuBarExtra.Item,{title:'Button',onAction:()=>{setLoading(false);setTitle('Updated')}}))}`, 'menu-bar')
+  await f.open(); await f.ready()
+  let scans = 0
+  const opendir = fs.opendirSync
+  t.mock.method(fs, 'opendirSync', ((...args: Parameters<typeof opendir>) => { if (args[0] === join(f.root, 'installed', 'current')) scans++; return opendir(...args) }) as typeof opendir)
+  syncBuiltinESMExports()
+  const click = async (index: number) => {
+    const frame = f.runtimeMessages.findLast(message => message.type === 'ready' || message.type === 'patch')!, menu = f.menuSnapshots.at(-1)!, id = menu.rows[index]!.eventId
+    f.menuClick(menu.generation, id, 'left-click')
+    await f.waitRuntime(message => message.type === 'outcome' && message.eventId === id && message.revision === frame.revision)
+    await f.waitRuntime(message => message.type === 'patch' && message.revision > frame.revision)
+  }
+  try {
+    await click(0); await click(1)
+    assert.equal(scans, 0, 'Unchanged and loading buttons cannot trigger bundle rereads')
+    await click(2); assert.equal(scans, 1, 'A changed button authenticates one current snapshot')
+  } finally { t.mock.restoreAll(); syncBuiltinESMExports() }
+  assert.equal(f.install.menuRecords()[0]!.button!.title, 'Updated'); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })

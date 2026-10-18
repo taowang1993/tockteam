@@ -1,6 +1,7 @@
 type Node = { type: string; props: Record<string, unknown>; children: Node[] }
 type MenuItem = { label?: string; enabled?: boolean; type?: 'separator'; submenu?: MenuItem[]; click?: () => void }
 export const USER_RAYCAST_MENU_ACTION_LIMIT = 32
+export type UserRaycastMenuButton = Readonly<{ title: string; tooltip: string; icon: string }>
 
 export function validMenuIcon(bytes: Buffer | undefined): bytes is Buffer {
   return !!bytes && bytes.length >= 24 && bytes.length <= 1024 * 1024
@@ -53,6 +54,15 @@ export function isUserRaycastMenuTree(value: unknown): boolean {
     return children.every(child => visit(child, depth + 1, submenus))
   }
   return value.children.length === 0 || visit(value.children[0], 0, 0) && (value.children[0] as Record<string, unknown>).type === 'raycast-menu-bar'
+}
+
+/** Loading keeps the previous settled button; null hides it without changing activation. */
+export function userRaycastMenuButton(root: unknown): UserRaycastMenuButton | null | undefined {
+  if (!isUserRaycastMenuTree(root)) throw new Error('Invalid saved menu projection')
+  const menu = (root as Node).children[0]
+  if (!menu) return null
+  if (menu.props.isLoading === true) return undefined
+  return Object.freeze({ title: String(menu.props.title ?? ''), tooltip: String(menu.props.tooltip ?? ''), icon: String(menu.props.icon ?? '') })
 }
 
 /** Only the pinned saved-color actions are exposed; Pick Color needs a native helper we do not support. */

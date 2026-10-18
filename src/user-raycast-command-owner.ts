@@ -1,6 +1,7 @@
 import type { UserRaycastEvent } from './user-raycast-contract.ts'
 import type { UserRaycastInstall, UserRaycastPreparedCommand } from './user-raycast-install.ts'
 import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch, type UserRaycastLaunchInput } from './user-raycast-launch.ts'
+import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
 import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, UserRaycastManager, UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
 
 type Lane = 'foreground' | 'transient'
@@ -12,7 +13,7 @@ export type UserRaycastCommandLaunchApproval = Readonly<{
 type Target = Readonly<{ install: UserRaycastInstall; command: UserRaycastPreparedCommand }>
 type Callbacks = Readonly<{ onSession: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand: UserRaycastCommandLaunchProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
 type Transaction = { owner: UserRaycastOwner; controller: AbortController; slot?: Slot }
-type Slot = { owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
+type Slot = { savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
 type Source = { slot: Slot; origin: UserRaycastCommandLaunchOrigin; crossExtension: boolean; current: () => boolean; signal: AbortSignal }
 
 /** Desktop command ownership only; UserRaycastManager remains the sole approved child engine. */
@@ -118,21 +119,30 @@ export class UserRaycastCommandOwner {
       if (source && replacesSource) source.signal.removeEventListener('abort', cancel)
       if (previous) await this.retire(previous)
       if (!current() || this.slots.size >= 2) throw new UserRaycastCommandLaunchError(current() ? 'busy' : 'cancelled')
+      const savedMenu = !source && prepared.candidate.mode === 'menu-bar'
+      if (savedMenu) install.activateMenu(prepared.candidate.command, prepared.launch, prepared.candidate.digest)
       const context: UserRaycastCommandContext = Object.freeze({ mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType })
       const manager = this.options.createManager(context, {
         onSession: (actual, sessionId) => {
-          if (!slot || slot.retirement || !current()) return
+          if (!slot || slot.retirement || !current() || actual.webContentsId !== slot.owner.webContentsId) return
           slot.sessionId = sessionId
           if (lane === 'foreground') this.options.onMessage(actual, { type: 'launching', extensionId: prepared.candidate.extensionId, sessionId, revision: 0, launch: prepared.info, mode: context.mode }, context)
         },
         launchCommand: (actual, origin, request, live, signal) => this.fromSource(slot!, actual, origin, request, live, signal),
         onMessage: (actual, message) => {
-          if (!slot || !this.slots.has(slot) || slot.retirement) return
+          if (!slot || !this.slots.has(slot) || slot.retirement || actual.webContentsId !== slot.owner.webContentsId) return
           slot.sessionId ??= message.sessionId
           if (message.sessionId !== slot.sessionId || message.extensionId !== prepared.candidate.extensionId) return
           if (message.type === 'ready' && this.transition === transaction) this.transition = undefined
           if (message.type === 'error') errorForwarded = true
           if (lane === 'foreground' || context.mode === 'menu-bar' || message.type === 'metadata') this.options.onMessage(actual, message, context)
+          if (savedMenu && this.slots.has(slot) && !slot.retirement && (message.type === 'ready' || message.type === 'patch')) {
+            const button = userRaycastMenuButton(message.root)
+            if (button !== undefined && JSON.stringify(button) !== JSON.stringify(slot.savedButton)) {
+              install.updateMenuButton(prepared.candidate.extensionId, prepared.candidate.command, prepared.candidate.digest, prepared.launch, message.root)
+              slot.savedButton = button
+            }
+          }
           if (message.type === 'error' || message.type === 'outcome' && message.eventId === 'run') void this.retire(slot).catch(error => this.options.onError?.(actual, error, context))
         },
         onError: (actual, error) => this.options.onError?.(actual, error, context),

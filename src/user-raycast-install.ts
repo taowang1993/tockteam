@@ -2,7 +2,8 @@ import { createHash, randomUUID } from 'node:crypto'
 import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, opendirSync, renameSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
-import { validMenuIcon } from './user-raycast-menu.ts'
+import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
+import { createUserRaycastMenuState, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo } from './user-raycast-contract.ts'
 import { createUserRaycastStorage } from './user-raycast-storage.ts'
 import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
@@ -167,6 +168,54 @@ export class UserRaycastInstall {
     // A separate owned namespace reuses the bounded atomic string store, never SDK Cache/LocalStorage bytes.
     return createUserRaycastStorage(join(state, `${extensionId}.json.command-metadata.v1.json`))
   }
+  private menuState(extensionId: string, create = false) {
+    if (!ID.test(extensionId)) throw new Error('Invalid saved menu identity')
+    if (create) this.statePath(extensionId)
+    const state = this.path('state')
+    if (!existsSync(state)) return
+    return createUserRaycastMenuState(join(state, `${extensionId}.json.menu-commands.v1.json`), extensionId)
+  }
+  /** Inert cold reads never activate a command, create files, or import its JavaScript. */
+  menuRecords(): readonly UserRaycastSavedMenu[] {
+    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    if (!snapshot || !decision.enabled || decision.digest !== snapshot.candidate.digest) return Object.freeze([])
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
+    return Object.freeze((this.menuState(snapshot.candidate.extensionId)?.read() ?? []).filter(entry => entry.digest === snapshot.candidate.digest).map(entry => {
+      const command = manifest.commands.find(item => item.name === entry.command)
+      if (!command || candidate(snapshot.files, entry.command).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
+      return entry
+    }))
+  }
+  /** Explicit Host activation only; enablement and discovery never call this method. */
+  activateMenu(command: string, input: UserRaycastLaunchInput, expectedDigest: string): void {
+    const prepared = this.prepareCommandLaunch(command, input, expectedDigest)
+    if (prepared.candidate.mode !== 'menu-bar') throw new Error('Only menu commands can be activated')
+    const entry = Object.freeze({ command, digest: expectedDigest, launch: prepared.launch })
+    const previousDigest = this.inspect('previous')?.digest
+    this.menuState(prepared.candidate.extensionId, true)!.update(records => {
+      const previous = records.find(record => record.command === command && record.digest === expectedDigest)
+      return [...records.filter(record => (record.digest === expectedDigest || record.digest === previousDigest) && (record.command !== command || record.digest !== expectedDigest)),
+        { ...entry, ...(previous?.button === undefined || JSON.stringify(previous.launch) !== JSON.stringify(entry.launch) ? {} : { button: previous.button }) }]
+    })
+  }
+  updateMenuButton(extensionId: string, command: string, expectedDigest: string, launch: UserRaycastLaunchInput, root: unknown): void {
+    const button = userRaycastMenuButton(root)
+    if (button === undefined) return
+    const prepared = this.prepareCommandLaunch(command, launch, expectedDigest)
+    if (prepared.candidate.extensionId !== extensionId || prepared.candidate.mode !== 'menu-bar') throw new Error('Saved menu identity changed')
+    const store = this.menuState(extensionId)
+    if (!store) throw new Error('This menu has not been explicitly activated')
+    store.update(records => {
+      const entry = records.find(entry => entry.digest === expectedDigest && entry.command === command)
+      if (!entry || JSON.stringify(entry.launch) !== JSON.stringify(prepared.launch)) throw new Error('Saved menu launch changed')
+      return records.map(record => record !== entry ? record : { command, digest: expectedDigest, launch: entry.launch, ...(button === null ? {} : { button }) })
+    })
+  }
+  deactivateMenu(command: string, expectedDigest: string): void {
+    const selected = this.inspect('current'), trust = this.readDecision()
+    if (!selected || selected.digest !== expectedDigest || trust.digest !== expectedDigest || !COMMAND.test(command)) throw new Error('Saved menu identity changed')
+    this.menuState(selected.extensionId)?.update(records => records.filter(entry => entry.command !== command || entry.digest !== expectedDigest))
+  }
   /** Inert metadata from the same bytes whose digest was admitted; no live-source reread or command import. */
   launchInfo(selectedCommand?: string): UserRaycastLaunchInfo | undefined {
     const snapshot = this.inspectSnapshot(this.path('current'))
@@ -210,9 +259,12 @@ export class UserRaycastInstall {
     let target: UserRaycastCandidate
     try { target = selectedCommand === undefined ? snapshot.candidate : candidate(snapshot.files, selectedCommand) }
     catch { throw new UserRaycastCommandLaunchError('not-installed') }
-    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: Array<{ name: string }> }
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
     let launch: UserRaycastLaunchProps, info: UserRaycastLaunchInfo | undefined
-    try { launch = prepareUserRaycastLaunch(manifest.commands.find(item => item.name === target.command), input); info = this.launchInfo(target.command) }
+    try {
+      launch = prepareUserRaycastLaunch(manifest.commands.find(item => item.name === target.command), input)
+      info = commandLaunchInfo(target, manifest.commands.find(item => item.name === target.command)!, () => this.commandMetadataStore(target.extensionId)?.get(target.command))
+    }
     catch { throw new UserRaycastCommandLaunchError('invalid-input') }
     if (!info || info.digest !== target.digest) throw new UserRaycastCommandLaunchError('changed')
     const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)
