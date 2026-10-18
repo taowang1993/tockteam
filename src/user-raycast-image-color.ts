@@ -26,6 +26,7 @@ function rgba(value: string): RGBA {
     const literal = value.replace(/[A-Z]/gu, letter => letter.toLowerCase())
     const parsed = parseUserRaycastCSSFunction(literal)
     if (parsed) return parsed
+    if (!/^(?:#[\da-f]{3,4}|#[\da-f]{6}(?:[\da-f]{2})?|[a-z]{1,32})$/u.test(literal)) return invalid()
     const color = Color(literal).rgb()
     const channels = color.array(), rgb = [channels[0]!, channels[1]!, channels[2]!] as const, alpha = color.alpha()
     if (!rgb.every(n => Number.isFinite(n) && n >= 0 && n <= 255) || !Number.isFinite(alpha) || alpha < 0 || alpha > 1) return invalid()
