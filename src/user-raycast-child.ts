@@ -27,7 +27,7 @@ import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURC
 import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS, USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS } from './user-raycast-item-icon.ts'
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
-import { USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
+import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string>; selectionId?: string; actionId?: string }
 const root: Node = { type: 'root', props: {}, children: [] }
@@ -47,6 +47,7 @@ let selectionIds = new Set<string>(), actionSequence = 0
 let viewKey = 0
 let collectionItems = 0
 let resolvedImageBytes = 0
+let projectionBudget = { nodes: 0, text: 0, frame: 0 }
 let fields = new Map<string, { kind: unknown; value: UserRaycastFieldValue; change: ((value: UserRaycastFieldValue) => unknown) | undefined; focus: ((value: UserRaycastFieldValue) => unknown) | undefined; blur: ((value: UserRaycastFieldValue) => unknown) | undefined; search: ((value: string) => unknown) | undefined }>()
 let activeField = false
 type ActionContext = Readonly<{ eventId: string; revision: number }>
@@ -74,7 +75,11 @@ const settleNativeRequests = async (context: ActionContext): Promise<void> => {
   }
 }
 console.log = (...values: unknown[]) => console.error(...values)
-const send = (value: object): void => { process.stdout.write(`${JSON.stringify(value)}\n`) }
+const send = (value: object): void => {
+  const frame = JSON.stringify(value)
+  if (Buffer.byteLength(frame) > USER_RAYCAST_FRAME_BYTES) throw Error('Extension projection frame limit exceeded')
+  process.stdout.write(`${frame}\n`)
+}
 type Feedback = Readonly<{ title: string; message: string; style: 'failure' | 'success' | 'animated'; feedbackKind: 'toast' | 'hud'; hudOptions?: UserRaycastHudOptions }> & Partial<UserRaycastToastProjection>
 const startupFeedback: Feedback[] = []
 let startupFeedbackBytes = 0
@@ -157,10 +162,21 @@ const alertPresentations = createUserRaycastReadChannel({ extensionId, sessionId
     return resolveUserRaycastAlertArtwork(request.icon, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, signal, mode)
   },
 })
-const serialize = (value: Node | string): unknown => {
-  if (typeof value === 'string') return value
+const countProjectionText = (value: string): void => {
+  if (value.length > USER_RAYCAST_PROJECTION_TEXT_BYTES || (projectionBudget.text += Buffer.byteLength(value)) > USER_RAYCAST_PROJECTION_TEXT_BYTES) throw Error('Extension projection text exceeds limit')
+}
+const countProjectionFrame = (bytes: number): void => {
+  if ((projectionBudget.frame += bytes) > USER_RAYCAST_FRAME_BYTES) throw Error('Extension projection frame limit exceeded')
+}
+const serialize = (value: Node | string, depth = 0): unknown => {
+  if (typeof value === 'string') {
+    if (value.length > 16384 || Buffer.byteLength(value) > 16384) throw Error('Extension projection text exceeds limit')
+    countProjectionText(value); countProjectionFrame(Buffer.byteLength(JSON.stringify(value))); return value
+  }
   // Re-rendering a mounted item never consumes another slot; only the visible commit is bounded.
   if ((value.type === 'raycast-list-item' || value.type === 'raycast-grid-item') && ++collectionItems > api.MAX_COLLECTION_ITEMS) return undefined
+  if (++projectionBudget.nodes > USER_RAYCAST_PROJECTION_NODE_LIMIT) throw Error('Extension projection node limit exceeded')
+  if (depth > 32 || typeof value.type !== 'string' || value.type.length > 128) throw Error('Invalid extension projection')
   const props: Record<string, string | number | boolean | null | readonly string[]> = {}
   // Tag callbacks acquire handles only through the private runtime, never caller props.
   if ((value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && Object.hasOwn(value.props, 'actionEventId')) throw new Error(`Invalid extension projection: caller-supplied Detail ${value.type === 'raycast-detail-tag' ? 'tag' : 'link'} handle`)
@@ -224,7 +240,21 @@ const serialize = (value: Node | string): unknown => {
   })
   const children = value.children.flatMap(child => typeof child !== 'string' && child.type === 'raycast-navigation-screen'
     ? child.props.active === true ? child.children : [] : [child])
-  return { type: value.type, props, children: children.flatMap(child => { const projected = serialize(child); return projected === undefined ? [] : [projected] }) }
+  if (Object.keys(props).length > 64 || Object.keys(props).some(key => key.length > 128)) throw Error('Invalid extension projection')
+  for (const entry of Object.values(props)) {
+    if (typeof entry === 'string') countProjectionText(entry)
+    else if (Array.isArray(entry)) countProjectionText(JSON.stringify(entry))
+  }
+  countProjectionFrame(Buffer.byteLength(JSON.stringify({ type: value.type, props, children: [] })))
+  const projectedChildren: unknown[] = []
+  for (const child of children) {
+    const projected = serialize(child, depth + 1)
+    if (projected === undefined) continue
+    if (projectedChildren.length >= 1024) throw Error('Invalid extension projection')
+    if (projectedChildren.length) countProjectionFrame(1)
+    projectedChildren.push(projected)
+  }
+  return { type: value.type, props, children: projectedChildren }
 }
 const visibleCollection = (node: Node): Node | undefined => {
   if (node.type === 'raycast-navigation-screen' && node.props.active !== true) return undefined
@@ -239,6 +269,7 @@ const emit = (): void => {
   fields = new Map()
   collectionItems = 0
   resolvedImageBytes = 0
+  projectionBudget = { nodes: 0, text: 0, frame: 0 }
   selectionIds = new Set()
   const collection = visibleCollection(root)
   searchHandler = typeof collection?.props.onSearchTextChange === 'function' ? collection.props.onSearchTextChange as (value: string) => unknown : undefined

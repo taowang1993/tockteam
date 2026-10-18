@@ -185,3 +185,52 @@ test('accessory image byte budget rejects a projection before generic Host size 
     t.diagnostic(`Removed image budget fixture root: ${root}`)
   }
 })
+
+test('aggregate accessory text, node and encoded frame limits reject before publishing a projection', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-list-accessory-boundary-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
+  const install = new UserRaycastInstall(join(root, 'installed'))
+  try {
+    mkdirSync(folder); mkdirSync(join(folder, 'assets'))
+    const commands = ['within', 'text-overflow', 'node-overflow', 'frame-overflow']
+    writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'accessory-aggregate-bounds', title: 'Accessory Aggregate Bounds', commands: commands.map(name => ({ name, title: name, mode: 'view' })) }))
+    const intro = `const React=require('react');const {List,Action,ActionPanel}=require('@raycast/api');`
+    const sources: Record<string, string> = {
+      within: `${intro} exports.default=()=>{const [version,setVersion]=React.useState(0);return React.createElement(List,null,React.createElement(List.Item,{id:'row',title:'Row '+version,accessories:Array.from({length:15},()=>({text:'x'.repeat(16384)})),actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Refresh',onAction:()=>setVersion(value=>value+1)}))}));};`,
+      'text-overflow': `${intro} exports.default=()=>React.createElement(List,null,React.createElement(List.Item,{id:'row',title:'Row',accessories:Array.from({length:17},()=>({text:'x'.repeat(16384)}))}));`,
+      'node-overflow': `${intro} exports.default=()=>React.createElement(List,null,...Array.from({length:128},(_,index)=>React.createElement(List.Item,{id:'row-'+index,title:'Row',accessories:Array.from({length:64},()=>({text:'x'}))})));`,
+      'frame-overflow': `${intro} exports.default=()=>React.createElement(List,null,React.createElement(List.Item,{id:'row',title:'Row',accessories:Array.from({length:15},()=>({text:'\\u0001'.repeat(16384)}))}));`,
+    }
+    for (const [name, source] of Object.entries(sources)) { new Script(source, { filename: `${name}.js` }); writeFileSync(join(folder, `${name}.js`), source) }
+    await buildUserRaycast(runtime)
+    const selected = install.prepare(folder, 'within'); install.approve(selected.digest); install.enable()
+    for (const [index, command] of commands.entries()) {
+      await t.test(command, async () => {
+        const messages: any[] = [], owner = { webContentsId: 150 + index }
+        const manager = new UserRaycastManager({ install, runtime, nodePath, artifact, onMessage: (_owner, message) => messages.push(message) })
+        let pid: number | undefined
+        try {
+          const start = manager.start(owner, undefined, undefined, command); pid = manager.childPid; assert.ok(pid)
+          t.diagnostic(`Owned aggregate ${command} process group: ${pid}`)
+          if (command === 'within') {
+            await start
+            const ready = messages.find(message => message.type === 'ready'); assert.ok(ready)
+            const findAction = (node: Node): Node | undefined => node.type === 'raycast-action' ? node : node.children.flatMap(child => typeof child === 'string' ? [] : [findAction(child)]).find(Boolean)
+            const action = findAction(ready.root); assert.ok(action?.props.actionEventId)
+            manager.send(owner, { sessionId: ready.sessionId, revision: ready.revision, eventId: String(action.props.actionEventId), kind: 'action' })
+            for (let attempt = 0; attempt < 500 && (!messages.some(message => message.type === 'patch') || !messages.some(message => message.type === 'outcome')); attempt++) await new Promise(resolve => setTimeout(resolve, 10))
+            assert.ok(messages.some(message => message.type === 'patch'), 'Text and frame counters reset for each render')
+            assert.ok(messages.some(message => message.type === 'outcome' && message.succeeded === true))
+          } else {
+            const label = command.split('-')[0]
+            const errorText = label === 'text' ? 'text exceeds limit' : `${label} limit exceeded`
+            await assert.rejects(start, { message: `Error: Extension projection ${errorText}` })
+            assert.equal(messages.some(message => message.type === 'ready' || message.type === 'patch'), false)
+          }
+        } finally {
+          await manager.close()
+          if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped aggregate ${command} process group: ${pid}`) }
+        }
+      })
+    }
+  } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed aggregate fixture root: ${root}`) }
+})
