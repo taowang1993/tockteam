@@ -18,6 +18,7 @@ import { snapshotUserRaycastClipboard, validateUserRaycastClipboardOptions, type
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
 import { projectUserRaycastItemIcon } from './user-raycast-item-icon.ts'
 import { projectUserRaycastListAccessories } from './user-raycast-list-accessories.ts'
+import { projectUserRaycastGridAccessory } from './user-raycast-grid-accessory.ts'
 import { UserRaycastIcon as Icon, UserRaycastColor as Color } from './user-raycast-image-constants.ts'
 export { Icon, Color }
 import { authorizeUserRaycastPkce } from './user-raycast-oauth.ts'
@@ -172,9 +173,11 @@ export const Grid = Object.assign(searchableCollection('raycast-grid'), {
   Inset: Object.freeze({ Zero: 'zero', Small: 'sm', Medium: 'md', Large: 'lg' } as const),
   ItemSize: Object.freeze({ Small: 'small', Medium: 'medium', Large: 'large' } as const),
   Item: (props: Record<string, unknown>) => {
-    if (process.env.TOCKTEAM_USER_RAYCAST_ID === undefined && renderedCollectionItems++ >= MAX_COLLECTION_ITEMS) return null
+    const user = process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined
+    if (!user && renderedCollectionItems++ >= MAX_COLLECTION_ITEMS) return null
+    const accessory = user ? projectUserRaycastGridAccessory(props.accessory) : undefined
     const source = typeof props.content === 'object' && props.content !== null && typeof (props.content as { source?: unknown }).source === 'object' && (props.content as { source: object }).source !== null ? (props.content as { source: Record<string, unknown> }).source : {}
-    return element('raycast-grid-item', { title: props.title, ...(process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined ? { ...userCollectionIdentity(props.id), subtitle: String(props.subtitle ?? ''), keywords: userCollectionKeywords(props.keywords), ...projectUserRaycastGridColor(props.content), ...projectUserRaycastGridImage(props.content) } : { contentDark: source.dark, contentLight: source.light }) }, [props.actions as React.ReactNode])
+    return element('raycast-grid-item', { title: props.title, ...(user ? { ...userCollectionIdentity(props.id), subtitle: String(props.subtitle ?? ''), keywords: userCollectionKeywords(props.keywords), ...projectUserRaycastGridColor(props.content), ...projectUserRaycastGridImage(props.content) } : { contentDark: source.dark, contentLight: source.light }) }, [...(accessory ? [element('raycast-grid-accessory', { ...accessory })] : []), props.actions as React.ReactNode])
   },
   Section: section,
   EmptyView: component('raycast-empty'),

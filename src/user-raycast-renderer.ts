@@ -11,6 +11,7 @@ import { createUserRaycastGridImage, paintUserRaycastGridImage } from './user-ra
 import { hasUserRaycastItemIcon, userRaycastItemIconContent } from './user-raycast-item-icon.ts'
 import { USER_RAYCAST_LIST_ACCESSORY_LIMIT } from './user-raycast-list-accessories.ts'
 import { createUserRaycastListAccessory, paintUserRaycastListAccessory } from './user-raycast-list-accessory-renderer.ts'
+import { isUserRaycastGridAccessoryProjection } from './user-raycast-grid-accessory.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
@@ -97,6 +98,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   feedback.setAttribute('aria-live', 'polite')
   let feedbackRevision = 0
   let actionIconFeedbackRevision: number | undefined
+  let gridAccessoryFeedbackRevision: number | undefined
   const setFeedback = (text: string, role?: 'status' | 'alert'): void => {
     feedbackRevision++
     const row = rendered.querySelector<HTMLElement>('[aria-selected="true"]'), bounds = row?.getBoundingClientRect(), viewport = rendered.getBoundingClientRect()
@@ -107,6 +109,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const clearActionIconFeedback = (): void => {
     if (actionIconFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-action-icon-error]')) setFeedback('', 'status')
+  }
+  const clearGridAccessoryFeedback = (): void => {
+    if (gridAccessoryFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-grid-accessory-error]')) setFeedback('', 'status')
   }
   const close = document.createElement('button')
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
@@ -681,6 +686,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     for (const [id] of forms) if (!liveForms.has(id)) forms.delete(id)
     reorder(rendered, [...liveForms].map(id => forms.get(id)!.element))
     clearActionIconFeedback()
+    clearGridAccessoryFeedback()
     applyFocusRequests()
   }
   const captureDetailFocus = () => {
@@ -908,7 +914,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (!collection) {
       const details: Node[] = []; collect(root, 'raycast-detail', details)
-      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
+      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
     }
     const isGrid = collection?.type === 'raycast-grid'
     const gridLayout = (section?: Node) => {
@@ -1083,8 +1089,34 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             row.append(content)
           }
           const accessories = !isGrid ? item.children.filter((child): child is Node => typeof child !== 'string' && child.type === 'raycast-list-accessory') : []
-          const name = document.createElement('span'); name.dataset.slot = 'item-title'; name.setAttribute('role', 'gridcell'); name.className = `min-w-0 break-words text-sm${hasIcon || accessories.length ? ' flex-1' : ''}`; name.textContent = String(item.props.title ?? ''); row.append(name)
-          if (item.props.subtitle && !detailPane) { const subtitle = document.createElement('span'); subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; subtitle.textContent = String(item.props.subtitle); row.append(subtitle) }
+          const gridAccessories = isGrid ? item.children.filter((child): child is Node => typeof child !== 'string' && child.type === 'raycast-grid-accessory') : []
+          let labels: HTMLElement = row
+          if (gridAccessories.length) {
+            const footer = document.createElement('div')
+            footer.dataset.slot = 'grid-item-metadata'; footer.setAttribute('role', 'gridcell'); footer.className = 'flex min-w-0 items-center gap-2 text-left'
+            labels = document.createElement('div'); labels.className = 'min-w-0 flex-1'
+            footer.append(labels); row.append(footer)
+            const icon = document.createElement('span'), sessionId = active!.sessionId
+            icon.dataset.slot = 'grid-accessory'; icon.className = 'inline-flex shrink-0 items-center justify-center'
+            icon.style.width = icon.style.height = '16px'
+            const fail = (): void => {
+              icon.dataset.gridAccessoryError = 'true'; icon.textContent = '?'
+              setFeedback('An extension Grid accessory could not be displayed.', 'alert'); gridAccessoryFeedbackRevision = feedbackRevision
+            }
+            try {
+              const entry = gridAccessories[0]!
+              if (gridAccessories.length !== 1 || entry.children.length !== 0 || !isUserRaycastGridAccessoryProjection(entry.props)) throw Error('Invalid Grid accessory')
+              const tooltip = String(entry.props.tooltip ?? '')
+              icon.title = tooltip
+              if (tooltip) { icon.setAttribute('role', 'img'); icon.setAttribute('aria-label', tooltip) }
+              else icon.setAttribute('aria-hidden', 'true')
+              const image = createUserRaycastGridImage(document, { ...userRaycastItemIconContent(entry.props), contentTooltip: '', title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail, 'span')
+              image.setAttribute('aria-hidden', 'true'); icon.append(image)
+            } catch { fail() }
+            footer.append(icon)
+          }
+          const name = document.createElement('span'); name.dataset.slot = 'item-title'; if (labels === row) name.setAttribute('role', 'gridcell'); name.className = `min-w-0 break-words text-sm${hasIcon || accessories.length ? ' flex-1' : ''}`; name.textContent = String(item.props.title ?? ''); labels.append(name)
+          if (item.props.subtitle && !detailPane) { const subtitle = document.createElement('span'); if (labels === row) subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; if (labels !== row) subtitle.classList.add('block'); subtitle.textContent = String(item.props.subtitle); labels.append(subtitle) }
           if (accessories.length) {
             const group = document.createElement('div'), sessionId = active!.sessionId
             group.dataset.slot = 'item-accessories'; group.setAttribute('role', 'gridcell'); group.className = 'flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2'
@@ -1143,6 +1175,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       restoreDetailFocus(detailFocus)
       syncAccessoryClock()
       clearActionIconFeedback()
+      clearGridAccessoryFeedback()
       if (selectedItem !== previous) scrollSelection()
       if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }
     }
@@ -1192,6 +1225,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     rendered.scrollTop = scroll
     clearActionIconFeedback()
+    clearGridAccessoryFeedback()
     if (!restoringScreen && selectedItem !== previousSelection) scrollSelection()
   }
   const goBack = (): void => {
