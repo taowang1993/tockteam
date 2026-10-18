@@ -1,0 +1,104 @@
+{
+  "kind": "isolated component fixture; no real Desktop or gallery parity claim",
+  "rootPid": 5594,
+  "session": "tocktutor-graph-review-5594-e38623a0",
+  "sourceHashes": {
+    "scripts/sidebar-settings-browser-proof.mjs": "32794ad01ac35636958aec85f7c532dea4fcf0970335734815ec2d1293bc7fb4",
+    "scripts/tailwind.mjs": "b3ff54d8346aa3952281461ff92b5686733616d2cd4d16dc9cddde0a1640d62b",
+    "scripts/capture-tocktutor.mjs": "b742757974106d6aa00636f538b34693ace967713d9ef5d697c0f211d2e577b9",
+    "scripts/trusted-raycast-focus-proof-client.ts": "4ab1982a0b71f7931caa41d78cf5038ac53a2b6af4b5f7b4fd97021641a3fc01",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx": "219d0570922796203554b0aa640c0bfeb975a50845bd133afa097dee79e08940",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx": "03fa0f264f16476aaa07e794e6f945bd73de59fc35ba9109b89b021a41a17482",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts": "64b5453aed371b29ecd8020986c8fd326f99d4cb6199e761882dd3dcad870510",
+    "plugins/tocktutor/packages/tockbot-note-vault/inspection.js": "07500bc79028aa0be228e0a054a60442a7296b19d8d5fd7a0cb2c1ed7d940a09",
+    "scripts/tocktutor-graph-review-proof.mjs": "be0f75437528c4ef747e46832145089bbac7c4aca1763f3074115ecf5fde6950",
+    "compiledComponentBundle": "297f92e9b2ddc4262522397f6dbd8effe2469ff0fedbfa6fd53e2f943c9d307c",
+    "compiledTailwindCss": "dbc5218fdf7ca255cf85f288fd1b74ea7911e29039aa4d4df9c8e23f1f7e3a22",
+    "pinnedTheme": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+  },
+  "facts": {
+    "errors": [],
+    "states": [
+      {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "route": "/",
+        "controllerPath": "One.md",
+        "component": "NoteGraphPanel",
+        "content": "Graph Review Fixture\nFixture Note Source\nSave Fixture Note\nsaved\nGlobal\nLocal\nSettings\nOne.md\nThree.md\nTwo.md\nOne.md links to Three.md\nGraph Nodes (3)",
+        "graphMode": "global",
+        "editorMode": "live-preview",
+        "saveStatus": "saved"
+      },
+      {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "route": "/",
+        "controllerPath": "One.md",
+        "component": "NoteGraphPanel",
+        "content": "Graph Review Fixture\nFixture Note Source\nSave Fixture Note\nsaved\nGlobal\nLocal\nSettings\nOne.md\nThree.md\nOne.md links to Three.md\nGraph Nodes (2)",
+        "graphMode": "local",
+        "editorMode": "live-preview",
+        "saveStatus": "saved"
+      }
+    ],
+    "globalBefore": [
+      3,
+      3
+    ],
+    "filterQuery": "Missing.md",
+    "filteredNodes": 0,
+    "globalAfter": [
+      3,
+      1
+    ],
+    "localAfter": [
+      2,
+      1
+    ],
+    "savedSource": "# One\n[[Three]]\n",
+    "saveStatus": "saved"
+  },
+  "captures": [
+    {
+      "file": "global-after-save.png",
+      "sha256": "c8a133893c109908524fbca064bc2dd5629c700b37c0ae7dddf62aad391b1443",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "file": "local-after-save.png",
+      "sha256": "8b7d35c348800d040d47835b9a4b74646ab92b27d61b0d845f4627363c9504a1",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "cleanup": {
+    "browserSessionClosed": true,
+    "serverClosed": true,
+    "bundlerStopped": true,
+    "ownedResidue": []
+  },
+  "fixtureFiles": {
+    "One.md": "b4ab018e0caffb1be4afde427aa549b2896ac65d22f26a2612a4299eca3db89c",
+    "Two.md": "ac9cb423b4fef2eaea0edc6018cb76bf7593e6617e96f536b7f3c448088d4bb9",
+    "Three.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proofPath": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-graph-review-t9ygEH/proof.json"
+}
