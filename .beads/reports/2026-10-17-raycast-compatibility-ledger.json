@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Confirmation source integration saved8d7cc71b/30f1bea1/442d35c4/38ce17a8: bounded child/Host lane and shared Desktop queue, early cleanup custody, exact parent hold/preload/Main ownership, startup15s active+atmost60s pause, private command/digest/question-hash answers and reset epochs, active/primary reset controls. Six confirmed development defects fixed with behavioral RED/GREEN; root112/112/noEmit0 and independent112/112/all3refs/zero remaining source findings. Broader1761pass/27skip/0fail/1788total/199matchingfiles. APIgraph17/same5externals; isolated preload3inputs/onlyelectron. Cleanup349available logs/16954distinct recorded groups/20roots/14wrappers/3recordedworkers ESRCH, historical unavailable107audit excluded. 165unique matching pins/37unique requirements/reference matched. FullImageLike unsupportedsemanticsrefuse; fulltask15/HUD/feedback/handoff remainOPEN. NoactualGUI/native/signed/installed/humanproof or screenshot; no rootproductbuild/stage/install/newthirdparty/OS/account/Keychain effect/push.",
+  "checkpoint": "Artwork source6968b76c and private followup8efbad5a resolve basic approved assets/data through original child request, with lazy coalesced Host validation, early hidden Desktop cleanup custody and queue-head loading; remembered choices skip resolution. Packaging991dcc5b includes preload; exact477Icon/9Color enums and saved-menu compatibility53d32c3b; existing parser static contract99bf7cc4. Root140/140/noEmit-direct0; independent95/95/all3refs/zero source findings; retained55/55; broader1794pass27skip0fail1821total203matchingfiles; APIgraph18/same5externals. Cleanup390availablelogs17927recordedgroups21roots15wrappers8workersESRCH, historical107audit excluded; unexpected pnpm setup/upstreambuild command had no captured rootPID/tree audit and is explicitly disclosed. 180matchingpins/37requirements. FullImageLike/Brown and guardedGUI/native/signed/installed/human/handoff acceptance remain OPEN; no screenshot or push.",
   "goal": {
     "active": true,
     "id": null,
@@ -23,7 +23,7 @@
     },
     {
       "path": "src/user-raycast-read.ts",
-      "sha256": "a82144ecdc8efcb3cf28076a7a3f7314d28fa23c626c9b02a5afdfb0a9e87278"
+      "sha256": "156a9113390cb3d0572a612c92670c6fff7db20c11459b6c6c9dc065825a22fd"
     },
     {
       "path": "src/user-raycast-clipboard.ts",
@@ -51,11 +51,11 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "857abda2a08b2e3a456f15a8465935800f35649b63530fbf13b688f51ac6b0f4"
+      "sha256": "f41eeaf6714b93a3d10069be50f27595b61696e0494cf24fbc340b578534d66a"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "b4b4d090204cdd89f15c764e568a4ea68db53df45aee7a366b5514a6bbde88bb"
+      "sha256": "e712925681eaa3abff6127b838f4e8d68863c6dabff7d7d3e63f0055bf1a7785"
     },
     {
       "path": "src/user-raycast-manager.ts",
@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "1153f4f73b046e6b0bd3f9c9cd3f2b766762b690de705535a822e482b988f330"
+      "sha256": "ea73f274f4da3ff65ba4afd968fa5e73f0ee2a5c9506efe366a0b3828ca0f729"
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -223,7 +223,7 @@
     },
     {
       "path": "tests/user-raycast-menu-api.test.ts",
-      "sha256": "42f877203c5ace4170fd402c3d8b7fd262a8b957031bccc4d80651ebb5252148"
+      "sha256": "1f161bb5c014bc926fdbf3802409999b12f4a49a8e4b04d4e6ef974260c00b1b"
     },
     {
       "path": "tests/user-raycast-menu-event.test.ts",
@@ -243,7 +243,7 @@
     },
     {
       "path": "src/user-raycast-desktop-menu.ts",
-      "sha256": "9a9c1b2640df720730bb93ea0e8fe9d5016645408870895c163a086d1aef1eff"
+      "sha256": "98b162e7be9d17ba5b5dc4f9740e266f13f0792f08dce9001d9a8db70987b1c2"
     },
     {
       "path": "src/user-raycast-shortcut.ts",
@@ -263,7 +263,7 @@
     },
     {
       "path": "tests/user-raycast-desktop-menu.test.ts",
-      "sha256": "a5dccd066475e4c007492dbb7a4a916cd5cb5c9bc3b63f60c95628f881608c08"
+      "sha256": "938e48abdef8d6d345f8ab61f72a856c1dcd750720ab87d2c60da02daf0c6954"
     },
     {
       "path": "tests/user-raycast-desktop-menu-main.test.ts",
@@ -395,7 +395,7 @@
     },
     {
       "path": "tests/user-raycast-action-aliases.test.ts",
-      "sha256": "925c2fe2d20c94782e7f9161c7c38bf85b2cd76fe4e91c46bbe6b8ffe761107c"
+      "sha256": "8fba9ca3fab8caaac877d76b7cde647923c34001b141bacd7368ca3fd5a7fa90"
     },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
@@ -619,7 +619,7 @@
     },
     {
       "path": "src/user-raycast-alert-presentation.ts",
-      "sha256": "dab65123f3a048f6d75db5f102086ce7d32253c2f31ddadb022ed58393f65f5c"
+      "sha256": "d408831d9d31a25ad70c8fbf6f18234661d3a4c12565d3996cf1478cff7f4098"
     },
     {
       "path": "src/user-raycast-alert-renderer.ts",
@@ -627,11 +627,11 @@
     },
     {
       "path": "src/user-raycast-alert-session.ts",
-      "sha256": "10702379a745c7283ae791dd602feaa8c987dc6135251a5c96b31a4061195c39"
+      "sha256": "ea593fdf337fc672538ba092817826b3fc69a2a5b1c180664c8752cd08af6d03"
     },
     {
       "path": "src/user-raycast-desktop-alert.ts",
-      "sha256": "2897946ca611800328736407d3498dcbcdf0eb83fd12d80eba870df0e6bbfe4b"
+      "sha256": "3d98b4ebdc3de21d064af651a1a52cd8e5bf178b24be0dee9bc49a8a0e5782ce"
     },
     {
       "path": "src/user-raycast-readiness-deadline.ts",
@@ -647,7 +647,7 @@
     },
     {
       "path": "tests/user-raycast-alert-desktop.test.ts",
-      "sha256": "e6a5e4352da720437e6a952d8274de55ad080dfb939482abfc858803850549e7"
+      "sha256": "88b3b181b7fdb26b08a0cec8be755a20d63f16421d47ec8048bf664aafde45bf"
     },
     {
       "path": "tests/user-raycast-alert-document.test.ts",
@@ -667,15 +667,75 @@
     },
     {
       "path": "tests/user-raycast-alert-runtime.test.ts",
-      "sha256": "eba4302a66b7f39820225148a72167ef3d6038ccdb9d66bfd91ed41acab00315"
+      "sha256": "46501fb2bac4eccb76e96632282a683fed366fcbebac3c8d9d0111694accd76c"
     },
     {
       "path": "tests/user-raycast-alert-session.test.ts",
-      "sha256": "a2a9c27305f65200af7e2e8a564cc856986521702ea81d22aaa92a7a4480eb27"
+      "sha256": "3471bc314e49c310e48ad4db9b91cb13dd3ee0272072fe06e50e5927ba35d1f8"
     },
     {
       "path": "tests/user-raycast-readiness-deadline.test.ts",
       "sha256": "34d5b4678386aa63f711c5461cff1e654fad16b69e537b14c678fa885b4698a2"
+    },
+    {
+      "path": "package.json",
+      "sha256": "2f6c4a22646dd3482ceef97b711732aa6db435cc545654c0a591fc706de92074"
+    },
+    {
+      "path": "scripts/ueli/check-package-feasibility.mjs",
+      "sha256": "1a35a1b4b97c128d6c99a72850ce6639a6d763107cc40a24514dcc96146006e2"
+    },
+    {
+      "path": "scripts/ueli/desktop-release-contract.json",
+      "sha256": "9c7b5aa1995c3b0cc9abcc3ee3a9c53d71d4b86f6193ae21b362b33122ece2c9"
+    },
+    {
+      "path": "src/trusted-raycast-renderer.ts",
+      "sha256": "c8eb2042046a680e076a6ca8aabce0cfd02242dd1899e23eb349bcc91c19eed8"
+    },
+    {
+      "path": "src/user-raycast-alert-artwork.ts",
+      "sha256": "bbd75738b79c9428fd60be7ef459cf608474ebf918d408ad7b952ab9308633b2"
+    },
+    {
+      "path": "src/user-raycast-image-constants.ts",
+      "sha256": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0"
+    },
+    {
+      "path": "tests/launcher-packaged.test.ts",
+      "sha256": "de6463cf4a6456c0a5ca3a2b00a551436d9e17401c8d3e2d44707ea2bea6b992"
+    },
+    {
+      "path": "tests/trusted-raycast-renderer.test.ts",
+      "sha256": "c846db30dc007aced89899c8f72fb4d1aadce20b08bd7be72063e43f2c680f6f"
+    },
+    {
+      "path": "tests/trusted-raycast-translate-collections.test.ts",
+      "sha256": "d59e3178c07529f6a78b644de138cfc0e2f19327ce2f675c7f4f3df0c46862db"
+    },
+    {
+      "path": "tests/ueli-package-feasibility.test.ts",
+      "sha256": "0c723442a64d25edefae5ba10bee3b357d69e796f92d6a26fa88075ee948f015"
+    },
+    {
+      "path": "tests/user-raycast-alert-artwork-channel.test.ts",
+      "sha256": "c187b1cb1b1b5350e36787cc9d02a8a19383596bc4e98f6a5d0d9220596e0b90"
+    },
+    {
+      "path": "tests/user-raycast-alert-artwork.test.ts",
+      "sha256": "aeaa689cc8207f062550cc77a55d99bc9690fb8e02eb9d60a219cf45ed5baa41"
+    },
+    {
+      "path": "tests/user-raycast-image-api.test.ts",
+      "sha256": "95588cba07ae25493a6c23fbea40e1a8e791d568b9e7b972ee00efdb5726cc70"
+    },
+    {
+      "path": "tests/user-raycast-image-constants.test.ts",
+      "sha256": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+    },
+    {
+      "path": "tests/user-raycast-open-with-api.test.ts",
+      "sha256": "70cb033236cb97fbfc991d622be5fd7405d4ad8ff4b8be229ed159c298fa21c3"
     }
   ],
   "verification": {
@@ -2408,7 +2468,116 @@
       "rootBuildStageInstalledVerified": false,
       "screenshotsProduced": false,
       "evidence": ".beads/reports/2026-10-18-raycast-alert-dialogs.md",
-      "scope": "Existing child/Host/selected Main/preload/DOM/fake-native and actual offline first-party-child source proof only. Full ImageLike and guarded native/paint/focus/accessibility/Electron/signed/installed/human acceptance remain required; full confirmation/feedback/handoff are incomplete."
+      "scope": "Existing child/Host/selected Main/preload/DOM/fake-native and actual offline first-party-child source proof only. Full ImageLike and guarded native/paint/focus/accessibility/Electron/signed/installed/human acceptance remain required; full confirmation/feedback/handoff are incomplete.",
+      "historicalSourceCheckpoint": true,
+      "supersededForCurrentArtworkBy": "verification.alertArtwork"
+    },
+    "imageConstants": {
+      "sourceCommit": "53d32c3b",
+      "sdkVersion": "2.0.3",
+      "sdkDeclarationSha256": "1784c5f2adec5676e34d75950ebe25c12c4615df0d91a4ed596903a18bf4a2b3",
+      "iconKeys": 477,
+      "iconDistinctValues": 458,
+      "colorEnumKeys": 9,
+      "canonicalEntriesSha256": "bbf8ecd439ecb33283e22fc3ff1e9ac68aff4f5e8cb38a956f54ee386def9eb2",
+      "exactMapsIndependentlyComparedToDeclaration": true,
+      "frozenClosedMaps": true,
+      "savedMenuNamesPreserved": true,
+      "legacyAndSdkHourglassPreserved": true,
+      "allNamedGlyphArtworkImplemented": false,
+      "deprecatedBrownDynamicImplemented": false,
+      "rootFocusedPassed": 110,
+      "rootLog": "/tmp/tockteam-raycast-alert-image-focused1.log",
+      "independentFocusedPassed": 92,
+      "independentLog": "/tmp/tockteam-raycast-image-constants-review-final.log",
+      "subsequentApiGraphPassed": 17,
+      "subsequentApiGraphLog": "/tmp/tockteam-raycast-image-api-graph-review.log",
+      "allThreeReviewReferencesApplied": true,
+      "evidence": ".beads/reports/2026-10-18-raycast-alert-artwork.md"
+    },
+    "alertArtwork": {
+      "beads": "tockteam-qwzg.8.2.15",
+      "sourceCommits": [
+        "991dcc5b",
+        "53d32c3b",
+        "99bf7cc4",
+        "8efbad5a",
+        "6968b76c"
+      ],
+      "taskAcceptanceComplete": false,
+      "parentComplete": false,
+      "originalQuestionHashRetained": true,
+      "rememberedHitSkipsPresentationAndArtwork": true,
+      "lazyChildFollowupOnExistingPrivatePipe": true,
+      "oneCoalescedResolutionPerQuestion": true,
+      "sourceIoRemainsInApprovedChild": true,
+      "hostAndDesktopDataOnlyValidation": true,
+      "resolvedPayloadMaxBytes": 524288,
+      "sharedDesktopQueueHeadOnlyResolves": true,
+      "cleanupCustodyBeforeAsyncResolution": true,
+      "answerDeadlineMs": 60000,
+      "additionalRequestSlotOrTimer": false,
+      "extraNativeEffectGranted": false,
+      "lateResolutionCannotLoadOrShow": true,
+      "basicApprovedAssetsAndDataThemeVariants": true,
+      "maskTintFallbackDataPreserved": true,
+      "unsupportedTransformsRefused": true,
+      "deferredRefusalKeepsCleanupCustody": true,
+      "fullImageLikeImplemented": false,
+      "deprecatedBrownDynamicImplemented": false,
+      "preloadIncludedInNpmAndBuilderContracts": true,
+      "exactFirstPartyApiInputs": 18,
+      "externals": [
+        "node:crypto",
+        "node:http",
+        "node:path",
+        "node:url",
+        "react"
+      ],
+      "rootFocusedPassed": 140,
+      "rootFocusedLog": "/tmp/tockteam-raycast-alert-artwork-focused-root1.log",
+      "independentPassed": 95,
+      "independentFailed": 0,
+      "independentRemainingConfirmedFindings": 0,
+      "independentLog": "/tmp/tockteam-raycast-alert-artwork-integrated-review.log",
+      "allThreeReviewReferencesApplied": true,
+      "typecheckExit": 0,
+      "typecheckCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+      "typecheckLog": "/tmp/tockteam-raycast-alert-artwork-typecheck2.log",
+      "retainedPassed": 55,
+      "retainedLog": "/tmp/tockteam-raycast-alert-artwork-retained1.log",
+      "broaderPassed": 1794,
+      "broaderSkipped": 27,
+      "broaderTotal": 1821,
+      "broaderFailed": 0,
+      "broaderCancelled": 0,
+      "broaderExit": 0,
+      "manifestFiles": 203,
+      "manifestMatchesCurrentSelection": true,
+      "broaderLog": "/tmp/tockteam-raycast-alert-artwork-broader.log",
+      "manifest": "/tmp/tockteam-raycast-alert-artwork-broader-manifest.json",
+      "countsAreAdditive": false,
+      "cleanupLogs": 390,
+      "recordedDiagnosticGroupsStopped": 17927,
+      "recordedRootGroupsStopped": 21,
+      "recordedWrappersStopped": 15,
+      "recordedWorkersStopped": 8,
+      "cleanupEvidence": "/tmp/tockteam-raycast-alert-artwork-cleanup.json",
+      "uncapturedSetupCommand": {
+        "log": "/tmp/tockteam-raycast-alert-image-typecheck1.log",
+        "unexpectedDependencySetupAndUpstreamPrepareBuild": true,
+        "additionalTrackedChanges": false,
+        "rootPidCaptured": false,
+        "fullProcessTreeAuditClaim": false,
+        "wrapperReused": false
+      },
+      "confirmedSourceFindingsFixedThisContinuation": 3,
+      "actualGuardedDesktopPresented": false,
+      "actualNativePaintFocusAccessibilityVerified": false,
+      "actualElectronSignedInstalledVerified": false,
+      "screenshotsProduced": false,
+      "evidence": ".beads/reports/2026-10-18-raycast-alert-artwork.md",
+      "scope": "Offline first-party child, strict source/DOM/fake-window/selected Main and static packaging evidence. Basic asset/data image support only; full artwork and all remaining native/installed/human/handoff requirements stay open."
     }
   },
   "requirements": [
@@ -2780,15 +2949,16 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-toast-{api,contract,runtime,renderer,limits,completion,deadline,running,concurrent-native,independent,independent-limits,late-native,retirement-renderer,presentation-contract,presentation-runtime,presentation-limits,dismiss-contract,dismiss-runtime,dismiss-limits}.test.ts; retained startup/menu/owner/native/navigation/runtime/preload/IPC and preview checks; tests/user-raycast-toast-expiry-{renderer,runtime,styles}.test.ts and in-memory production CSS; src/user-raycast-hud-{contract,session}.ts; tests/user-raycast-hud-{api,session,runtime}.test.ts; src/user-raycast-{desktop-hud,hud-document}.ts; tests/user-raycast-hud-{close-contract,close-runtime,desktop,document,launcher}.test.ts; selected Main and launcher invocation/security/controller checks; src/user-raycast-alert-contract.ts and confirmAlert public API; tests/user-raycast-alert-{api,options}.test.ts; exact API graph17 and launcher window hold tests; src/user-raycast-alert-{choice,choices,document,preload,presentation,renderer,session}.ts, src/user-raycast-desktop-alert.ts and readiness-deadline; tests/user-raycast-alert-{choice,choices-install,document,desktop,main,runtime,session,owner,reset}.test.ts and startup budget checks",
+        "source": "tests/user-raycast-toast-{api,contract,runtime,renderer,limits,completion,deadline,running,concurrent-native,independent,independent-limits,late-native,retirement-renderer,presentation-contract,presentation-runtime,presentation-limits,dismiss-contract,dismiss-runtime,dismiss-limits}.test.ts; retained startup/menu/owner/native/navigation/runtime/preload/IPC and preview checks; tests/user-raycast-toast-expiry-{renderer,runtime,styles}.test.ts and in-memory production CSS; src/user-raycast-hud-{contract,session}.ts; tests/user-raycast-hud-{api,session,runtime}.test.ts; src/user-raycast-{desktop-hud,hud-document}.ts; tests/user-raycast-hud-{close-contract,close-runtime,desktop,document,launcher}.test.ts; selected Main and launcher invocation/security/controller checks; src/user-raycast-alert-contract.ts and confirmAlert public API; tests/user-raycast-alert-{api,options}.test.ts; exact API graph17 and launcher window hold tests; src/user-raycast-alert-{choice,choices,document,preload,presentation,renderer,session}.ts, src/user-raycast-desktop-alert.ts and readiness-deadline; tests/user-raycast-alert-{choice,choices-install,document,desktop,main,runtime,session,owner,reset}.test.ts and startup budget checks; current artwork source tests/user-raycast-alert-{artwork,artwork-channel,session,desktop,runtime}.test.ts and exact API graph18",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
         "ownedRuntime": ".beads/reports/2026-10-18-raycast-hud-desktop.md",
         "confirmationApi": ".beads/reports/2026-10-18-raycast-alert-api.md",
-        "confirmationDialogs": ".beads/reports/2026-10-18-raycast-alert-dialogs.md"
+        "confirmationDialogs": ".beads/reports/2026-10-18-raycast-alert-dialogs.md",
+        "confirmationArtwork": ".beads/reports/2026-10-18-raycast-alert-artwork.md"
       },
       "beads": "tockteam-qwzg.8.2",
-      "limitations": "Confirmation child/Host/Main/preload/shared-window queue, strict answers/cleanup, original actors, startup budget, private remembered choices and active/primary-command reset now have source/DOM/fake-native/offline first-party-child proof. Full dialog named/file/asset/URL/fallback/mask/tint ImageLike remains implementation work; current unsupported semantics refuse explicitly. HUD and full guarded browser/native/signed/installed/human feedback acceptance remain open.",
+      "limitations": "Confirmation child/Host/Main/preload/shared-window, remembered choices/reset and basic deferred approved-asset/data images have offline source/DOM/fake-native/first-party-child proof. Full named glyph/file-icon/remote/fallback/mask/tint/contrast/Brown rendering and guarded browser/native/signed/installed/human acceptance remain incomplete. Unsupported transforms refuse with owned hidden-window cleanup; enum identifiers alone are not artwork proof.",
       "startupFeedbackBeads": "tockteam-qwzg.8.2.11",
       "completedMembers": [
         "Bounded primitive startup feedback waits for actual ready ownership and retains order without Host guard relaxation",
@@ -2803,7 +2973,8 @@
         "Finished Toast reading windows pause remaining time on hover/focus/pending callback/inactive/hidden state; Animated rows have no reading timer and a compiled reduced-motion-gated ring. Expiry awaits exact child dismissal, old timers/failures are inert, and Host hard cutoff removes rows while accepted callbacks retain outcomes. Source/actual-first-party-child/fake-native/injected-clock/DOM/compiled-CSS evidence only.",
         "HUD validates exact literal title/options/PopToRootType and awaits captured owned completion. Existing child pipe bounds handles and preserves startup/suppression/native authority. Production Main captures exact owner/display, loads the isolated passive themed centered pill, shows inactive/hides through the existing controller, and owns cleanup before load plus the two-second reading window. Exact renderer receipts apply Default/Immediate root return, Suspended view/draft retention and clearRootSearch without closing accepted child work. Canceled dispatched receipts reconcile within their original deadline; passive Host/child Toasts retire while accepted callbacks keep original native context. Source/DOM/fake-native/actual offline first-party child proof only; guarded native/rendered/installed/human acceptance remains incomplete.",
         "Public confirmAlert exports exact frozen styles/legacy aliases/types, snapshots bounded literal options and declared ImageLike data, keeps callbacks local, awaits a captured boolean answer and selected callback, and rejects ownership changes during input Proxy traps or awaits. Host-only exact-window holds block ordinary hiding but preserve destruction and stale-release isolation. Historical API-only proof at 4f802471/c96b52d4; subsequent source integration is recorded separately below.",
-        "Subsequent confirmAlert source path owns exact child/Host question replies, finite per-session and shared Desktop queues, early cleanup custody and exact launcher retention. Startup pauses at most60s beyond its15s active budget. Private version/question-hash answers preservefalse and resetepochs fence late writes; settings reset targets the active or primary command after full authenticated teardown, including disabled/metadata-failure management. Strict isolated preload and data-only document are first-party/DOM/fake-native/selected Main/offline-child tested, not actual painted/native/installed/human acceptance. Full ImageLike remains incomplete."
+        "Subsequent confirmAlert source path owns exact child/Host question replies, finite per-session and shared Desktop queues, early cleanup custody and exact launcher retention. Startup pauses at most60s beyond its15s active budget. Private version/question-hash answers preservefalse and resetepochs fence late writes; settings reset targets the active or primary command after full authenticated teardown, including disabled/metadata-failure management. Strict isolated preload and data-only document are first-party/DOM/fake-native/selected Main/offline-child tested, not actual painted/native/installed/human acceptance. Full ImageLike remains incomplete.",
+        "Basic confirmation assets resolve lazily in the original child after remembered-choice miss; Host and Desktop admit data-only sources, retain early hidden cleanup custody, and cancel without late loading. Public exact icon/color enum identifiers preserve saved native-menu names. Source/offline-first-party-child/fake-window only; full ImageLike/native/installed acceptance remains open."
       ],
       "toastHandlesBeads": "tockteam-qwzg.8.2.12",
       "alertBeads": "tockteam-qwzg.8.2.15"
@@ -2968,7 +3139,8 @@
         "source": "tests/user-raycast-{menu-api,desktop-menu,desktop-menu-main}.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-refresh.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
+        "imageConstants": ".beads/reports/2026-10-18-raycast-alert-artwork.md"
       },
       "beads": "tockteam-qwzg.8",
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
@@ -3082,10 +3254,11 @@
       "verification": {
         "source": "tests/user-raycast-{grid-images,svg}.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "imageConstants": ".beads/reports/2026-10-18-raycast-alert-artwork.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Finite Grid raster/SVG subsets only; enum names are not full visual behavior"
+      "limitations": "Exact477Icon/9Color enum metadata and finite saved/native symbol compatibility are source verified. Full glyph artwork, ImageLike rendering, deprecated Brown, contrast and final guarded theme/native/installed matrix remain incomplete."
     },
     {
       "id": "install-recovery",
