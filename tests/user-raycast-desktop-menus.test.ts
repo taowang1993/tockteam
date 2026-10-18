@@ -10,6 +10,9 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import type { UserRaycastOwner, UserRaycastMessage } from '../src/user-raycast-manager.ts'
 
 const button = (title: string) => ({ type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title, tooltip: 'Saved Help', icon: 'Circle' }, children: [] }] })
+const liveTree = (title: string, eventId: string) => ({ type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title }, children: [
+  { type: 'raycast-menu-item', props: { title: 'Run', actionEventId: eventId }, children: [] },
+] }] })
 
 function fixture(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-desktop-menus-'))
@@ -83,7 +86,7 @@ test('a same-command and digest target from another install cannot borrow a rest
   assert.equal(candidate.digest, f.candidate.digest)
   const view = roster(f.catalog); view.menus.restore()
   const owner: UserRaycastOwner = { webContentsId: 7 }, message: UserRaycastMessage = { type: 'patch', extensionId: 'menu-fixture', sessionId: 'foreign', revision: 1, root: button('Borrowed') }
-  view.menus.accept(owner, message, { install: twin, command: 'run', digest: candidate.digest })
+  view.menus.accept(owner, message, { install: twin, command: 'run', digest: candidate.digest, launch: { launchType: 'userInitiated', arguments: { query: 'Foreign' } } })
   assert.equal(view.natives.length, 2)
   assert.equal(view.natives[0]!.snapshots.at(-1)!.title, 'Saved Run')
   assert.equal(view.natives[1]!.snapshots.at(-1)!.title, 'Borrowed')
@@ -112,4 +115,51 @@ test('unsupported restored artwork reports an error without allocating native cu
   assert.equal(view.natives.length, 0)
   assert.match(view.errors[0]?.message ?? '', /icon|artwork/i)
   // The color-picker keeps its existing dedicated adapter and is outside this roster contract.
+})
+
+test('suspension makes old actions inert, waits for release to reopen, and forgets late closes after a fresh session', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' }), released = Promise.withResolvers<void>(), opened: unknown[] = []
+  const view = roster(f.catalog, { open: async (target, saved) => { opened.push({ target, saved }) } })
+  view.menus.restore()
+  const native = view.natives[0]!, owner: UserRaycastOwner = { webContentsId: 23 }
+  const saved = f.install.menuRecords()[0]!
+  const target = { install: f.install, command: saved.command, digest: saved.digest, launch: saved.launch }
+  view.menus.accept(owner, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'session-A', revision: 1, root: liveTree('Live A', 'action-1') }, target)
+  const live = native.snapshots.at(-1)!
+  view.menus.suspend('session-A', released.promise)
+  assert.equal(native.snapshots.at(-1)!.placeholder, true)
+  native.click(live.generation, 'action-1', 'left-click')
+  assert.deepEqual(view.sends, [])
+  native.tracking(true); await Promise.resolve(); await Promise.resolve()
+  assert.deepEqual(opened, [])
+  released.resolve(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve()
+  assert.equal(opened.length, 1)
+  assert.deepEqual(opened[0], { target, saved })
+  view.menus.accept(owner, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'session-B', revision: 1, root: liveTree('Live B', 'action-2') }, target)
+  view.menus.close('session-A')
+  assert.equal(native.closes, 0)
+  assert.equal(native.snapshots.at(-1)!.title, 'Live B')
+  view.menus.close()
+})
+
+test('closing a suspended opening cancels it after release and leaves another menu in custody', async t => {
+  const f = await installed(t, { buttonTitle: 'Saved Run' })
+  f.install.activateMenu('other', {}, f.candidate.digest)
+  f.install.updateMenuButton('menu-fixture', 'other', f.candidate.digest, {}, button('Saved Other'))
+  const released = Promise.withResolvers<void>(), opened: unknown[] = []
+  const view = roster(f.catalog, { open: async (target, saved) => { opened.push({ target, saved }) } })
+  view.menus.restore(); assert.equal(view.natives.length, 2)
+  const owner: UserRaycastOwner = { webContentsId: 29 }, first = view.natives[0]!
+  const saved = f.install.menuRecords().find(entry => entry.command === 'run')!
+  const target = { install: f.install, command: saved.command, digest: saved.digest, launch: saved.launch }
+  view.menus.accept(owner, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'session-A', revision: 1, root: liveTree('Live A', 'action-1') }, target)
+  view.menus.suspend('session-A', released.promise)
+  first.tracking(true); await Promise.resolve(); await Promise.resolve()
+  view.menus.close('session-A')
+  assert.equal(first.closes, 1); assert.equal(view.natives[1]!.closes, 0)
+  released.resolve(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve()
+  assert.deepEqual(opened, [])
+  assert.equal(view.natives[1]!.snapshots.at(-1)!.title, 'Saved Other')
+  view.menus.close()
+  assert.equal(view.natives[1]!.closes, 1)
 })

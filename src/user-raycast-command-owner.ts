@@ -1,19 +1,19 @@
 import type { UserRaycastEvent } from './user-raycast-contract.ts'
 import type { UserRaycastInstall, UserRaycastPreparedCommand } from './user-raycast-install.ts'
-import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch, type UserRaycastLaunchInput } from './user-raycast-launch.ts'
+import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
 import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
 import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, UserRaycastManager, UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
 
 type Lane = 'foreground' | 'transient'
-export type UserRaycastMenuCommand = Readonly<{ install: UserRaycastInstall; command: string; digest: string }>
+export type UserRaycastMenuCommand = Readonly<{ install: UserRaycastInstall; command: string; digest: string; launch: UserRaycastLaunchProps }>
 export type UserRaycastCommandContext = Readonly<{ mode: 'view' | 'no-view' | 'menu-bar'; launchType: 'userInitiated' | 'background'; menu?: UserRaycastMenuCommand }>
 export type UserRaycastCommandLaunchApproval = Readonly<{
   source: Readonly<{ extensionId: string; command: string; digest: string; sessionId: string; ownerOrAuthorName?: string }>
   target: Readonly<{ extensionId: string; command: string; digest: string; title: string; ownerOrAuthorName?: string } & UserRaycastCommandContext>
 }>
 type Target = Readonly<{ install: UserRaycastInstall; command: UserRaycastPreparedCommand }>
-type Callbacks = Readonly<{ onSession: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand: UserRaycastCommandLaunchProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
+type Callbacks = Readonly<{ onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; onSession: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand: UserRaycastCommandLaunchProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
 type Transaction = { owner: UserRaycastOwner; controller: AbortController; slot?: Slot }
 type Slot = { savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
 type Source = { slot: Slot; origin: UserRaycastCommandLaunchOrigin; crossExtension: boolean; current: () => boolean; signal: AbortSignal }
@@ -33,7 +33,7 @@ export class UserRaycastCommandOwner {
     foregroundOwner?: (owner: UserRaycastOwner) => Promise<UserRaycastOwner>
     onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage, command: UserRaycastCommandContext) => void
     onError?: (owner: UserRaycastOwner, error: Error, command: UserRaycastCommandContext) => void
-    onRetire?: (owner: UserRaycastOwner, sessionId: string | undefined, command: UserRaycastCommandContext) => void | Promise<void>
+    onRetire?: (owner: UserRaycastOwner, sessionId: string | undefined, command: UserRaycastCommandContext, released?: Promise<void>) => void | Promise<void>
   }>
   constructor(options: UserRaycastCommandOwner['options']) { this.options = options }
   get childPid(): number | undefined { return [...this.slots].map(slot => slot.manager.childPid).find(pid => pid !== undefined) }
@@ -131,8 +131,12 @@ export class UserRaycastCommandOwner {
       const savedMenu = !source && prepared.candidate.mode === 'menu-bar'
       if (savedMenu && !restored) install.activateMenu(prepared.candidate.command, prepared.launch, prepared.candidate.digest)
       const context: UserRaycastCommandContext = Object.freeze({ mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType,
-        ...(prepared.candidate.mode === 'menu-bar' ? { menu: Object.freeze({ install, command: prepared.candidate.command, digest: prepared.candidate.digest }) } : {}) })
+        ...(prepared.candidate.mode === 'menu-bar' ? { menu: Object.freeze({ install, command: prepared.candidate.command, digest: prepared.candidate.digest, launch: prepared.launch }) } : {}) })
       const manager = this.options.createManager(context, {
+        ...(savedMenu && prepared.candidate.extensionId !== 'color-picker' ? { onMenuIdle: (actual: UserRaycastOwner, sessionId: string) => {
+          if (!slot || !this.slots.has(slot) || slot.retirement || actual.webContentsId !== slot.owner.webContentsId || sessionId !== slot.sessionId) return
+          void this.retire(slot, true).catch(error => this.options.onError?.(actual, error, context))
+        } } : {}),
         onSession: (actual, sessionId) => {
           if (!slot || slot.retirement || !current() || actual.webContentsId !== slot.owner.webContentsId) return
           slot.sessionId = sessionId
@@ -172,15 +176,18 @@ export class UserRaycastCommandOwner {
       this.transactions.delete(transaction); if (this.transition === transaction) this.transition = undefined
     }
   }
-  private retire(slot: Slot): Promise<void> {
+  private retire(slot: Slot, idle = false): Promise<void> {
     if (slot.retirement) return slot.retirement
-    const pending = Promise.allSettled([slot.manager.close(), Promise.resolve().then(() => this.options.onRetire?.(slot.owner, slot.sessionId, slot.context))]).then(results => {
+    const released = idle ? Promise.withResolvers<void>() : undefined
+    if (released) void released.promise.catch(() => { /* A native reopen may never arrive; preserve failed cleanup custody. */ })
+    const pending = Promise.allSettled([slot.manager.close(), Promise.resolve().then(() => this.options.onRetire?.(slot.owner, slot.sessionId, slot.context, released?.promise))]).then(results => {
       const failed = results.find(result => result.status === 'rejected')
       if (failed?.status === 'rejected') throw failed.reason
       this.slots.delete(slot)
+      released?.resolve()
     })
     slot.retirement = pending
-    void pending.catch(() => { slot.cleanupFailed = true; if (slot.retirement === pending) delete slot.retirement })
+    void pending.catch(error => { released?.reject(error); slot.cleanupFailed = true; if (slot.retirement === pending) delete slot.retirement })
     return pending
   }
   async closeOwner(owner: UserRaycastOwner): Promise<void> {

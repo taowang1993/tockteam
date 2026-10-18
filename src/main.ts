@@ -2424,7 +2424,11 @@ function initializeLauncher(): void {
         if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
       },
       onError: (_owner, error) => { appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
-      onRetire: (_owner, sessionId, command) => { if (command.mode === 'menu-bar' && sessionId !== undefined) destroyUserRaycastMenu(sessionId) },
+      onRetire: (_owner, sessionId, command, released) => {
+        if (command.mode !== 'menu-bar' || sessionId === undefined) return
+        if (released && command.menu) userRaycastDesktopMenu?.suspend(sessionId, released)
+        else destroyUserRaycastMenu(sessionId)
+      },
       createManager: (command, callbacks, install) => new UserRaycastManager({
       install,
       runtime: join(trustedCandidateRoot, 'user-raycast'),

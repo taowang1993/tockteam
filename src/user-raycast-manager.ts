@@ -120,7 +120,7 @@ export class UserRaycastManager {
   private session: Session | undefined
   private cleanupSession: Session | undefined
   private stopping: Promise<void> | undefined
-  private readonly options: Readonly<{ onSession?: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand?: UserRaycastCommandLaunchProvider; install: UserRaycastInstall; runtime: string; nodePath: string; artifact: string; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError?: (owner: UserRaycastOwner, error: Error) => void; appearanceForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => 'light' | 'dark' | undefined; clipboardRead?: ClipboardReadProvider; applicationLookup?: ApplicationLookupProvider; applicationLookupForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => ApplicationLookupProvider | undefined; copyText?: (owner: UserRaycastOwner, text: string) => void | Promise<void>; openWebURL?: (owner: UserRaycastOwner, url: string) => void | Promise<void>; showInFinder?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openFile?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openApplication?: (owner: UserRaycastOwner, target: string, application: UserRaycastApplication, isCurrent: () => boolean) => void | Promise<void>; trashPaths?: (owner: UserRaycastOwner, paths: readonly string[], isCurrent: () => boolean) => void | Promise<void>; chooseFiles?: FilePickerProvider; linearClientId?: string }>
+  private readonly options: Readonly<{ onSession?: (owner: UserRaycastOwner, sessionId: string) => void; onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand?: UserRaycastCommandLaunchProvider; install: UserRaycastInstall; runtime: string; nodePath: string; artifact: string; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError?: (owner: UserRaycastOwner, error: Error) => void; appearanceForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => 'light' | 'dark' | undefined; clipboardRead?: ClipboardReadProvider; applicationLookup?: ApplicationLookupProvider; applicationLookupForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => ApplicationLookupProvider | undefined; copyText?: (owner: UserRaycastOwner, text: string) => void | Promise<void>; openWebURL?: (owner: UserRaycastOwner, url: string) => void | Promise<void>; showInFinder?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openFile?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openApplication?: (owner: UserRaycastOwner, target: string, application: UserRaycastApplication, isCurrent: () => boolean) => void | Promise<void>; trashPaths?: (owner: UserRaycastOwner, paths: readonly string[], isCurrent: () => boolean) => void | Promise<void>; chooseFiles?: FilePickerProvider; linearClientId?: string }>
   constructor(options: UserRaycastManager['options']) { this.options = options }
   get childPid(): number | undefined { return (this.session ?? this.cleanupSession)?.child.pid }
   get menuActive(): boolean { return this.session?.candidate.mode === 'menu-bar' }
@@ -184,7 +184,9 @@ export class UserRaycastManager {
         this.options.onMessage(owner, { type: 'error', extensionId: chosen.extensionId, sessionId: id, revision: Math.max(0, session.revision), message: error.message.slice(0, 512) })
         void this.close().catch(closeError => this.options.onError?.(owner, closeError))
       }
-      if (chosen.mode === 'menu-bar') session.menuLifetime = new UserRaycastMenuLifetime(() => fail(new Error('Extension menu work timed out')))
+      if (chosen.mode === 'menu-bar') session.menuLifetime = new UserRaycastMenuLifetime(() => fail(new Error('Extension menu work timed out')),
+        this.options.onMenuIdle ? () => { if (this.session === session) { try { this.options.onMenuIdle!(owner, id) } catch (error) { fail(error instanceof Error ? error : new Error('Menu release failed')) } } } : undefined,
+        () => session.reads.size > 0)
       const readLines = createTrustedRaycastLineReader(frameBytes)
       child.stdout.setEncoding('utf8')
       child.stdout.on('data', (chunk: string) => {
@@ -232,6 +234,7 @@ export class UserRaycastManager {
               const respond = (succeeded: boolean, result?: unknown, error?: string): void => {
                 if (child.stdin.writableLength > frameBytes) { fail(new Error('Extension input is busy')); return }
                 child.stdin.write(`${JSON.stringify({ type: `${channel}-result`, extensionId: chosen.extensionId, sessionId: id, revision: message.revision, requestId: message.requestId, succeeded, ...(succeeded ? { result } : { message: error }) })}\n`)
+                session.menuLifetime?.activity()
               }
               if (session.reads.size >= 8) { respond(false, undefined, `${label} is busy`); continue }
               const controller = new AbortController()
@@ -344,6 +347,7 @@ export class UserRaycastManager {
             else if (message.type === 'toast' && message.revision === session.revision && typeof message.title === 'string' && message.title.length <= 512 && typeof message.message === 'string' && message.message.length <= 4096 && ['failure', 'success', 'animated'].includes(message.style ?? '')) this.options.onMessage(owner, message)
             else if (message.type === 'error' && typeof message.message === 'string') throw new Error(message.message.slice(0, 512))
             else throw new Error('Invalid extension message')
+            session.menuLifetime?.activity()
           }
         } catch (error) { fail(error instanceof Error ? error : new Error('Invalid extension output')) }
       })

@@ -54,7 +54,7 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
   let native: UserRaycastMacMenu | undefined, cleanupPending = false
   let nativeIdentity: object | undefined, trackingOpen = false
   let current: { owner: UserRaycastOwner; sessionId: string; extensionId: string; revision: number; model?: UserRaycastMacMenuSnapshot } | undefined
-  let cold: { model: UserRaycastMacMenuSnapshot; starting: boolean } | undefined
+  let cold: { model: UserRaycastMacMenuSnapshot; starting: boolean; open?: () => Promise<void> } | undefined
   const pending: Array<{ sessionId: string; revision: number; eventId: string }> = []
   const report = (error: unknown) => { try { options.onError(error instanceof Error ? error : new Error('Menu action failed')) } catch { /* Native callbacks must not throw into AppKit. */ } }
   const fail = (error: unknown) => { try { close() } catch { /* Cleanup custody stays retryable. */ }; report(error) }
@@ -73,8 +73,8 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     } else if (open && cold && !cold.starting) {
       const captured = cold; captured.starting = true
       try {
-        if (!options.open) throw new Error('Saved menu launch is unavailable')
-        Promise.resolve(options.open()).catch(error => {
+        if (!captured.open) throw new Error('Saved menu launch is unavailable')
+        Promise.resolve(captured.open()).catch(error => {
           if (cold !== captured || nativeIdentity !== identity) return
           captured.starting = false; report(error)
         })
@@ -106,7 +106,17 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     native?.close(); native = undefined; current = undefined; cleanupPending = false
   }
   const ensureNative = () => { if (!native) { const identity = {}; nativeIdentity = identity; native = options.createNative(click, open => tracking(identity, open)) } }
-  return { close, get sessionId() { return current?.sessionId }, restore: (button: UserRaycastMenuButton): void => {
+  const placeholder = (): UserRaycastMacMenuRow[] => [{ kind: 'item', title: 'Loading…', subtitle: '', tooltip: '', symbol: '', alternate: false, key: '', modifiers: 0, eventId: '', children: [] }]
+  return { close, get sessionId() { return current?.sessionId }, suspend: (sessionId: string, open: () => Promise<void>): void => {
+    if (current?.sessionId !== sessionId) return
+    if (cleanupPending || trackingOpen || pending.length) throw new Error('Native menu is not idle')
+    const previous = current.model
+    current = undefined
+    if (previous && native) {
+      cold = { model: { ...previous, generation: randomUUID(), loading: false, busy: false, placeholder: true, rows: placeholder() }, starting: false, open }
+      publish()
+    }
+  }, restore: (button: UserRaycastMenuButton): void => {
     if (cleanupPending || native || current || cold) throw new Error('Native menu is already owned or awaiting cleanup')
     const root = { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: button, children: [] }] }
     if (!isUserRaycastMenuTree(root)) throw new Error('Invalid saved menu projection')
@@ -114,8 +124,8 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     const model = project(root, icon.toString('base64'))!
     model.placeholder = true
     // Prepared before AppKit sizes the first menu; no saved handler ever crosses a restart.
-    model.rows = [{ kind: 'item', title: 'Loading…', subtitle: '', tooltip: '', symbol: '', alternate: false, key: '', modifiers: 0, eventId: '', children: [] }]
-    cold = { model, starting: false }; ensureNative(); publish()
+    model.rows = placeholder()
+    cold = { model, starting: false, ...(options.open ? { open: options.open } : {}) }; ensureNative(); publish()
   }, accept: (owner: UserRaycastOwner, message: UserRaycastMessage): void => {
     if (message.type !== 'ready' && message.type !== 'patch') {
       if (!current || current.sessionId !== message.sessionId || current.extensionId !== message.extensionId || current.owner.webContentsId !== owner.webContentsId) return
