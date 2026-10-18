@@ -14,7 +14,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   sourceBuild: (owner: UserRaycastOwner, digest: string) => Promise<UserRaycastStatus>
   approve: (owner: UserRaycastOwner, digest: string) => Promise<UserRaycastStatus>
   select?: (owner: UserRaycastOwner, selection: UserRaycastSelection) => Promise<UserRaycastStatus>
-  mutate: (action: UserRaycastMutation, selection: UserRaycastSelection | undefined, owner: UserRaycastOwner) => Promise<UserRaycastStatus> | UserRaycastStatus
+  mutate: (action: UserRaycastMutation, selection: UserRaycastSelection | undefined, owner: UserRaycastOwner, command?: string) => Promise<UserRaycastStatus> | UserRaycastStatus
   open: (owner: UserRaycastOwner, request?: UserRaycastOpenRequest) => Promise<void>
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
   close: (owner: UserRaycastOwner) => Promise<void>
@@ -73,10 +73,10 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     [USER_RAYCAST_IPC.mutate, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'), state = readState(), request = snapshotUserRaycastMutation(raw)
       const action = request?.action ?? raw, selection = request ? snapshotUserRaycastSelection({ id: request.id, digest: request.digest }) : undefined
-      if (extra.length || !isUserRaycastMutation(action) || !isUserRaycastStatus(state)) throw new Error('Invalid extension action')
+      if (extra.length || !isUserRaycastMutation(action) || !isUserRaycastStatus(state) || action === 'reset-confirmations' && !request) throw new Error('Invalid extension action')
       if (state.selectedId === undefined ? selection !== undefined : !selection || selection.id !== state.selectedId || selection.digest !== state.digest) throw new Error('The installed selection changed. Refresh it again.')
       let result: UserRaycastStatus
-      try { result = await args.mutate(action, selection, owner) }
+      try { result = await args.mutate(action, selection, owner, request?.command) }
       catch { throw new Error('The extension change could not be completed. Refresh the list and try again.') }
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid extension result or owner')
       return result

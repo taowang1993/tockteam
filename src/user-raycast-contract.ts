@@ -19,7 +19,7 @@ export type UserRaycastOpenRequest = Readonly<{ digest: string; arguments: Reado
 export type UserRaycastSelection = Readonly<{ id: string; digest: string }>
 export type UserRaycastInstallation = Readonly<UserRaycastSelection & { installed: boolean; enabled: boolean; hasPrevious: boolean; extension?: UserRaycastCandidate; ownerOrAuthorName?: string }>
 export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar'; selectedId?: string; installations?: readonly UserRaycastInstallation[] }>
-export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover'
+export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover' | 'reset-confirmations'
 export type UserRaycastFieldKind = 'text' | 'password' | 'textarea' | 'checkbox' | 'dropdown' | 'tagpicker' | 'date' | 'file'
 export type UserRaycastFieldValue = string | boolean | readonly string[] | null
 export type UserRaycastFieldEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fieldChanged' | 'fieldFocused' | 'fieldBlurred' | 'fieldSearchChanged'; value: UserRaycastFieldValue }>
@@ -177,12 +177,15 @@ export function isUserRaycastApproval(value: unknown): value is Readonly<{ diges
   return record(value) && exact(value, ['digest']) && digest(value.digest)
 }
 export function isUserRaycastMutation(value: unknown): value is UserRaycastMutation {
-  return value === 'enable' || value === 'disable' || value === 'remove' || value === 'recover'
+  return value === 'enable' || value === 'disable' || value === 'remove' || value === 'recover' || value === 'reset-confirmations'
 }
-export function snapshotUserRaycastMutation(value: unknown): Readonly<UserRaycastSelection & { action: UserRaycastMutation }> | undefined {
-  if (!argumentRecord(value) || !exact(value, ['action', 'id', 'digest']) || !isUserRaycastMutation(value.action)) return
+export function snapshotUserRaycastMutation(value: unknown): Readonly<UserRaycastSelection & { action: UserRaycastMutation; command?: string }> | undefined {
+  if (!argumentRecord(value) || !isUserRaycastMutation(value.action)) return
+  const reset = value.action === 'reset-confirmations'
+  if (!exact(value, reset ? ['action', 'id', 'digest', 'command'] : ['action', 'id', 'digest'])
+    || reset && (typeof value.command !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(value.command))) return
   const selection = snapshotUserRaycastSelection({ id: value.id, digest: value.digest })
-  return selection ? Object.freeze({ ...selection, action: value.action }) : undefined
+  return selection ? Object.freeze({ ...selection, action: value.action, ...(reset ? { command: value.command as string } : {}) }) : undefined
 }
 // Filesystem targets stay in private action requests, never in the inert view.
 export type UserRaycastApplication = Readonly<{ kind: 'name' | 'bundleId' | 'path'; value: string }>

@@ -23,7 +23,7 @@ import type { LauncherSearchOptions } from './launcher-core-search.ts'
 import { parseLauncherLocalExtensionSettings, type LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'
 import { TRUSTED_RAYCAST_IPC_CHANNELS, TRUSTED_RAYCAST_TRUST_IPC_CHANNELS, isTrustedRaycastFirstUseRequest, type TrustedRaycastFirstUseRequest, isTrustedRaycastTrustAction, isTrustedRaycastTrustResult, isTrustedRaycastTrustStateEnvelope, isTrustedRaycastViewEvent, isTrustedRaycastViewMessage, type TrustedRaycastTrustAction, type TrustedRaycastTrustResult, type TrustedRaycastTrustState, type TrustedRaycastViewEvent, type TrustedRaycastViewMessage } from './trusted-raycast-contract.ts'
 import { getTrustedRaycastDescriptor, type TrustedRaycastExtensionId } from './trusted-raycast-descriptors.ts'
-import { USER_RAYCAST_IPC, isUserRaycastCandidate, isUserRaycastStatus, isUserRaycastApproval, isUserRaycastMutation, isUserRaycastEvent, isUserRaycastSourceCandidate, isUserRaycastSourceSelection, isUserRaycastViewMessage, snapshotUserRaycastOpenRequest, snapshotUserRaycastSelection, type UserRaycastSelection, type UserRaycastOpenRequest, type UserRaycastEvent, type UserRaycastMutation, type UserRaycastStatus } from './user-raycast-contract.ts'
+import { USER_RAYCAST_IPC, isUserRaycastCandidate, isUserRaycastStatus, isUserRaycastApproval, isUserRaycastMutation, isUserRaycastEvent, isUserRaycastSourceCandidate, isUserRaycastSourceSelection, isUserRaycastViewMessage, snapshotUserRaycastOpenRequest, snapshotUserRaycastSelection, snapshotUserRaycastMutation, type UserRaycastSelection, type UserRaycastOpenRequest, type UserRaycastEvent, type UserRaycastMutation, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
@@ -58,7 +58,7 @@ export type LauncherPreloadBridge = Readonly<{
   userRaycastSourceBuild: (digest: string) => Promise<UserRaycastStatus>
   userRaycastApprove: (digest: string) => Promise<UserRaycastStatus>
   userRaycastSelect: (selection: UserRaycastSelection) => Promise<UserRaycastStatus>
-  userRaycastMutate: (action: UserRaycastMutation, selection?: UserRaycastSelection) => Promise<UserRaycastStatus>
+  userRaycastMutate: (action: UserRaycastMutation, selection?: UserRaycastSelection, command?: string) => Promise<UserRaycastStatus>
   userRaycastOpen: (request?: UserRaycastOpenRequest) => Promise<void>
   userRaycastEvent: (event: UserRaycastEvent) => Promise<void>
   userRaycastClose: () => Promise<void>
@@ -242,11 +242,13 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       if (!isUserRaycastStatus(result) || result.selectedId !== selection.id || result.digest !== selection.digest) throw new Error('Invalid installation selection result')
       return result
     },
-    userRaycastMutate: async (action: UserRaycastMutation, value?: UserRaycastSelection, ...extra: unknown[]): Promise<UserRaycastStatus> => {
-      if (extra.length || !isUserRaycastMutation(action)) throw new Error('Invalid extension action')
+    userRaycastMutate: async (action: UserRaycastMutation, value?: UserRaycastSelection, command?: string, ...extra: unknown[]): Promise<UserRaycastStatus> => {
+      if (extra.length || !isUserRaycastMutation(action) || command !== undefined && action !== 'reset-confirmations') throw new Error('Invalid extension action')
       const selection = value === undefined ? undefined : snapshotUserRaycastSelection(value)
       if (value !== undefined && !selection) throw new Error('Invalid installation selection')
-      const result = await ipcRenderer.invoke(USER_RAYCAST_IPC.mutate, selection ? Object.freeze({ action, ...selection }) : action)
+      const request = selection ? snapshotUserRaycastMutation({ action, ...selection, ...(action === 'reset-confirmations' ? { command } : {}) }) : undefined
+      if (selection && !request || action === 'reset-confirmations' && !request) throw new Error('Invalid command confirmation reset')
+      const result = await ipcRenderer.invoke(USER_RAYCAST_IPC.mutate, request ?? action)
       if (!isUserRaycastStatus(result)) throw new Error('Invalid extension result')
       return result
     },

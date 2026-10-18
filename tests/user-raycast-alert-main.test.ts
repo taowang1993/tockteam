@@ -1,0 +1,167 @@
+import assert from 'node:assert/strict'
+import { EventEmitter } from 'node:events'
+import { createRequire } from 'node:module'
+import { join, resolve } from 'node:path'
+import { runInNewContext } from 'node:vm'
+import { test } from 'node:test'
+import { build, stop } from 'esbuild'
+import ts from 'typescript'
+// @ts-expect-error First-party argument proof helper extracts unchanged Main expressions.
+import { argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs'
+
+const repo = resolve(import.meta.dirname, '..')
+const requireUI = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))
+const { JSDOM } = requireUI('jsdom') as { JSDOM: new (html: string, options?: object) => any }
+const evaluate = (text: string, context: object) => runInNewContext(ts.transpileModule(`(${text})`, {
+  compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS },
+}).outputText, Object.assign(context, { Error, Number, Object }))
+
+class FakeWindow extends EventEmitter {
+  destroyed = false
+  readonly webContents = Object.assign(new EventEmitter(), {
+    id: 41, dead: false, mainFrame: { url: 'file:///launcher/index.html' },
+    getURL() { return this.mainFrame.url }, isDestroyed() { return this.dead },
+  })
+  isDestroyed() { return this.destroyed }
+  getBounds() { return { x: 0, y: 0, width: 1000, height: 700 } }
+}
+
+function mainContext() {
+  const window = new FakeWindow(), foreign = new FakeWindow(), roles = new Map<object, string>([[window, 'launcher'], [foreign, 'utility']])
+  const retained: number[] = [], screens = { workArea: { x: -80, y: 20, width: 800, height: 500 } }
+  const controller = { retainForDialog: (id: number) => { retained.push(id); let open = true; return () => { if (open) retained.splice(retained.indexOf(id), 1); open = false } } }
+  let quitting = false, denied = false, selectedWindow: FakeWindow | undefined
+  class BrowserWindow {
+    static getAllWindows() { return [window, foreign] }
+    constructor(options: unknown) { selectedWindow = window; return window as unknown as BrowserWindow }
+  }
+  const context = {
+    join,
+    createUserRaycastDesktopAlerts: (options: any) => {
+      capturedOptions = options
+      return { ...options, present: (...args: unknown[]) => args }
+    },
+    BrowserWindow, launcherThemeProjector: { get: () => ({ mode: 'dark', skinId: null, revision: 3 }) },
+    launcherWindowRegistry: { roleOf: (candidate: object) => roles.get(candidate) },
+    launcherController: controller, currentDir: '/tmp/tockteam-test-current',
+    screen: {
+      getDisplayNearestPoint: () => ({ workArea: screens.workArea }), getCursorScreenPoint: () => ({ x: 1, y: 2 }),
+      getDisplayMatching: () => ({ workArea: screens.workArea }),
+    }, quitting, trustedRaycastDenyEffectsProofEnabled: denied,
+  }
+  let capturedOptions: unknown
+  return {
+    context, window, foreign, roles, retained, controller, get capturedOptions() { return capturedOptions },
+    get selectedWindow() { return selectedWindow }, setQuitting(value: boolean) { context.quitting = value },
+    setDenied(value: boolean) { context.trustedRaycastDenyEffectsProofEnabled = value },
+  }
+}
+
+test('Main captures the exact launcher owner, pins role and document, and retains only its matching dialog', () => {
+  const f = mainContext(), setup = evaluate(argumentMainBindings({ alerts: true }).alertSetup, f.context) as { captureOwner: (owner: { webContentsId: number }, menu: boolean) => any }
+  assert.equal(setup.captureOwner({ webContentsId: 41 }, false).parent, f.window)
+  const captured = setup.captureOwner({ webContentsId: 41 }, false)
+  assert.equal(captured.current(), true)
+  const release = captured.retain()
+  assert.deepEqual(f.retained, [41])
+  release(); assert.deepEqual(f.retained, [])
+  assert.equal(setup.captureOwner({ webContentsId: 41 }, false).parent, f.window)
+
+  assert.throws(() => setup.captureOwner({ webContentsId: 42 }, false), /owner is unavailable/u)
+  f.roles.set(f.window, 'utility')
+  assert.throws(() => setup.captureOwner({ webContentsId: 41 }, false), /owner is unavailable/u)
+  f.roles.set(f.window, 'launcher')
+  const document = setup.captureOwner({ webContentsId: 41 }, false)
+  f.window.webContents.mainFrame = { url: 'file:///launcher/index.html' }
+  assert.equal(document.current(), false, 'a replacement frame is stale even if the URL is unchanged')
+  f.window.webContents.mainFrame = { url: 'file:///launcher/index.html' }
+  const quitting = setup.captureOwner({ webContentsId: 41 }, false)
+  f.setQuitting(true); assert.equal(quitting.current(), false); f.setQuitting(false)
+  const proof = setup.captureOwner({ webContentsId: 41 }, false)
+  f.setDenied(true); assert.equal(proof.current(), false); f.setDenied(false)
+})
+
+test('menu alerts use cursor display geometry with no launcher parent or controller hold', () => {
+  const f = mainContext(), setup = evaluate(argumentMainBindings({ alerts: true }).alertSetup, f.context) as { captureOwner: (owner: { webContentsId: number }, menu: boolean) => any }
+  const owner = setup.captureOwner({ webContentsId: -1 }, true)
+  assert.equal(owner.parent, undefined)
+  assert.deepEqual(owner.workArea, { x: -80, y: 20, width: 800, height: 500 })
+  assert.equal(owner.current(), true)
+  const release = owner.retain()
+  assert.deepEqual(f.retained, [])
+  release(); assert.deepEqual(f.retained, [])
+  assert.throws(() => setup.captureOwner({ webContentsId: -1 }, false), /owner is unavailable/u)
+  assert.throws(() => setup.captureOwner({ webContentsId: -2 }, true), /unavailable for this owner/u)
+  assert.equal(f.retained.length, 0)
+})
+
+test('watch invalidates only main-frame navigation and removes all exact pinned Electron listeners', () => {
+  const f = mainContext(), setup = evaluate(argumentMainBindings({ alerts: true }).alertSetup, f.context) as { captureOwner: (owner: { webContentsId: number }, menu: boolean) => any }
+  const owner = setup.captureOwner({ webContentsId: 41 }, false), invalidations: number[] = []
+  const dispose = owner.watch(() => invalidations.push(1))
+  f.window.webContents.emit('did-start-navigation', { isMainFrame: false }, 'file:///other-frame', false, false, true)
+  assert.equal(owner.current(), true); assert.equal(invalidations.length, 0)
+  f.window.webContents.emit('did-start-navigation', { isMainFrame: true }, f.window.webContents.getURL(), false, false, true)
+  assert.equal(owner.current(), false); assert.equal(invalidations.length, 1)
+  dispose()
+  assert.equal(f.window.webContents.listenerCount('did-start-navigation'), 0)
+  assert.equal(f.window.webContents.listenerCount('render-process-gone'), 0)
+  assert.equal(f.window.webContents.listenerCount('destroyed'), 0)
+  assert.equal(f.window.listenerCount('closed'), 0)
+
+  for (const event of ['render-process-gone', 'destroyed', 'closed'] as const) {
+    const fresh = setup.captureOwner({ webContentsId: 41 }, false), calls: number[] = []
+    const unwatch = fresh.watch(() => calls.push(1))
+    if (event === 'closed') f.window.emit(event)
+    else f.window.webContents.emit(event)
+    assert.equal(fresh.current(), false, `${event} invalidates captured ownership`)
+    assert.equal(calls.length, 1)
+    unwatch()
+  }
+})
+
+test('Main passes the captured manager arguments and only menu-bar commands receive menu mode', () => {
+  const bindings = argumentMainBindings({ alerts: true }).alertPresenter, observed: unknown[][] = []
+  const invoke = evaluate(bindings, { userRaycastAlerts: { present: (...args: unknown[]) => { observed.push(args); return 'owned' } }, command: { mode: 'menu-bar' } }) as (...args: unknown[]) => unknown
+  const owner = { webContentsId: -1 }, request = { title: 'Question' }, current = () => true, signal = new AbortController().signal
+  assert.equal(invoke(owner, request, current, signal), 'owned')
+  assert.deepEqual(observed[0], [owner, request, current, signal, true])
+  const viewInvoke = evaluate(bindings, { userRaycastAlerts: { present: (...args: unknown[]) => args }, command: { mode: 'view' } }) as (...args: unknown[]) => unknown
+  assert.deepEqual(viewInvoke(owner, request, current, signal), [owner, request, current, signal, false])
+  const f = mainContext(), created = evaluate(argumentMainBindings({ alerts: true }).alertSetup, f.context)
+  assert.equal((f.capturedOptions as { preloadPath: string }).preloadPath, join(f.context.currentDir, 'user-raycast-alert-preload.cjs'))
+  assert.equal(typeof created.present, 'function')
+})
+
+test('the isolated alert preload bundle contains only its renderer and choice contract, then sends one frozen choice', async () => {
+  try {
+    const result = await build({
+      entryPoints: [join(repo, 'src/user-raycast-alert-preload.ts')], bundle: true, platform: 'node', format: 'cjs',
+      external: ['electron'], write: false, metafile: true,
+    })
+    const inputPaths = Object.keys(result.metafile!.inputs).map(path => resolve(repo, path)).sort()
+    assert.deepEqual(inputPaths, [
+      join(repo, 'src/user-raycast-alert-choice.ts'), join(repo, 'src/user-raycast-alert-preload.ts'), join(repo, 'src/user-raycast-alert-renderer.ts'),
+    ].sort())
+    assert.equal(result.outputFiles.length, 1)
+    assert.ok(!result.outputFiles[0]!.text.includes('node:crypto'))
+    const html = '<!doctype html><html><body data-alert-primary-style="default"><main role="dialog" aria-modal="true"><h1 id="alert-title">Confirm</h1><p id="alert-message">Proceed?</p><button id="alert-dismiss">Cancel</button><button id="alert-primary">Continue</button><input id="alert-remember" type="checkbox"><p id="alert-status"></p></main></body></html>'
+    const dom = new JSDOM(html, { runScripts: 'outside-only' }), sends: unknown[] = []
+    const ipcRenderer = { send: (channel: string, answer: unknown) => sends.push({ channel, answer }) }
+    const context = { require: (name: string) => { assert.equal(name, 'electron'); return { ipcRenderer } }, exports: {}, module: { exports: {} }, document: dom.window.document, window: dom.window }
+    runInNewContext(result.outputFiles[0]!.text, context)
+    if (dom.window.document.readyState === 'loading') dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'))
+    ;(dom.window.document.getElementById('alert-remember') as HTMLInputElement).checked = true
+    dom.window.document.getElementById('alert-primary')!.click()
+    dom.window.document.getElementById('alert-primary')!.click()
+    assert.equal(sends.length, 1)
+    assert.equal((sends[0] as { channel: string }).channel, 'tocklauncher:user-raycast-alert-choice')
+    const answer = (sends[0] as { answer: object }).answer
+    assert.deepEqual(JSON.parse(JSON.stringify(answer)), { confirmed: true, remember: true })
+    assert.equal(Object.isFrozen(answer), true)
+    assert.equal(Object.hasOwn(dom.window, 'userRaycast'), false)
+    dom.window.close()
+  } finally {
+    stop()
+  }
+})

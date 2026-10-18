@@ -38,6 +38,7 @@ import { colorPickerMenu } from './user-raycast-menu.ts'
 import { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'
 import { createUserRaycastMacMenu } from './user-raycast-mac-menu.ts'
 import { createUserRaycastDesktopHud, type UserRaycastHudWindow } from './user-raycast-desktop-hud.ts'
+import { createUserRaycastDesktopAlerts, type UserRaycastAlertWindow } from './user-raycast-desktop-alert.ts'
 import { registerUserRaycastIpcHandlers } from './user-raycast-ipc.ts'
 import { USER_RAYCAST_IPC, isUserRaycastWebUrl, type UserRaycastStatus } from './user-raycast-contract.ts'
 import { randomBytes } from 'node:crypto'
@@ -2365,6 +2366,41 @@ function initializeLauncher(): void {
       } }
     },
   })
+  const userRaycastAlerts = createUserRaycastDesktopAlerts({
+    preloadPath: join(currentDir, 'user-raycast-alert-preload.cjs'),
+    createWindow: options => new BrowserWindow(options) as unknown as UserRaycastAlertWindow,
+    theme: () => launcherThemeProjector.get(),
+    captureOwner: (owner, menu) => {
+      if (quitting || trustedRaycastDenyEffectsProofEnabled || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId === 0 || owner.webContentsId < -1) throw Error('Confirmation is unavailable for this owner')
+      if (menu) return {
+        workArea: screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea,
+        current: () => !quitting && !trustedRaycastDenyEffectsProofEnabled, retain: () => () => {},
+      }
+      const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+        && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+      if (!window) throw Error('Confirmation launcher owner is unavailable')
+      const contents = window.webContents, frame = contents.mainFrame, url = contents.getURL()
+      let documentCurrent = true
+      const current = () => documentCurrent && !quitting && !trustedRaycastDenyEffectsProofEnabled && !window.isDestroyed() && !contents.isDestroyed()
+        && window.webContents === contents && contents.mainFrame === frame && contents.getURL() === url
+        && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+      return {
+        parent: window, workArea: screen.getDisplayMatching(window.getBounds()).workArea, current,
+        retain: () => {
+          if (!current() || !launcherController) throw Error('Confirmation launcher owner changed')
+          return launcherController.retainForDialog(owner.webContentsId)
+        },
+        watch: invalidate => {
+          const lost = () => { documentCurrent = false; invalidate() }
+          const navigate = (details: { isMainFrame: boolean }) => { if (details.isMainFrame) lost() }
+          contents.on('did-start-navigation', navigate); contents.on('render-process-gone', lost); contents.on('destroyed', lost); window.on('closed', lost)
+          return () => {
+            contents.removeListener('did-start-navigation', navigate); contents.removeListener('render-process-gone', lost); contents.removeListener('destroyed', lost); window.removeListener('closed', lost)
+          }
+        },
+      }
+    },
+  })
   const userRaycastApplications = createUserRaycastApplicationReader({
     helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper'),
     roots: () => repository.getSetting('extension[ApplicationSearch].macOsFolders',
@@ -2467,6 +2503,7 @@ function initializeLauncher(): void {
       ...(!app.isPackaged && process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID ? { linearClientId: process.env.TOCKTEAM_LINEAR_TEST_CLIENT_ID } : {}),
       appearanceForSession: () => launcherThemeProjector.get().mode,
       presentHud: (owner, request, current, signal, applyCloseOptions) => userRaycastHud.present(owner, request, current, signal, applyCloseOptions, command.mode === 'menu-bar'),
+      presentAlert: (owner, request, current, signal) => userRaycastAlerts.present(owner, request, current, signal, command.mode === 'menu-bar'),
       applicationLookupForSession: (capturedOwner, mode) => {
         const read = userRaycastApplications.forSession(mode)
         return (owner, request, isCurrent, signal) => read(request, () => owner.webContentsId === capturedOwner.webContentsId
@@ -3045,9 +3082,9 @@ function initializeLauncher(): void {
       restoreUserRaycastMenus()
       return userRaycastState(state)
     },
-    mutate: async (action, selection, owner) => {
+    mutate: async (action, selection, owner, command) => {
       if (!userRaycastSelection || !selection || !owner) throw new Error('Local installation selection is unavailable')
-      const state = await userRaycastSelection.mutate(action, selection, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
+      const state = await userRaycastSelection.mutate(action, selection, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId), command)
       restoreUserRaycastMenus()
       return userRaycastState(state)
     },

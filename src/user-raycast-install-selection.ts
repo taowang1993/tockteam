@@ -52,11 +52,17 @@ export class UserRaycastInstallSelection {
       return this.state()
     })
   }
-  mutate(action: UserRaycastMutation, value: UserRaycastSelection, isCurrent: () => boolean): Promise<UserRaycastStatus> {
+  mutate(action: UserRaycastMutation, value: UserRaycastSelection, isCurrent: () => boolean, command?: string): Promise<UserRaycastStatus> {
     const request = snapshotUserRaycastSelection(value)
-    if (!request || !isUserRaycastMutation(action)) return Promise.reject(new Error('Invalid installation action or selection'))
+    if (!request || !isUserRaycastMutation(action) || (action === 'reset-confirmations'
+      ? typeof command !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(command) : command !== undefined)) return Promise.reject(new Error('Invalid installation action or selection'))
     return this.change(async () => {
-      this.target(request, true); this.current(isCurrent)
+      const target = this.target(request, true); this.current(isCurrent)
+      if (action === 'reset-confirmations') {
+        const inventory = target.install.inventory(), selected = inventory?.commands.find(entry => entry.command === command)
+        if (!inventory || inventory.candidate.digest !== request.digest || !selected || selected.mode === undefined
+          && !['metadata-unavailable', 'unsupported-metadata'].includes(selected.unavailableReason)) throw Error('Confirmation command changed or is unavailable')
+      }
       if (action === 'recover') this.options.catalog.reviewRecovery(request.id, request.digest)
       if (action !== 'enable') await this.options.close()
       this.current(isCurrent)
@@ -64,6 +70,7 @@ export class UserRaycastInstallSelection {
       if (action === 'enable') install.enable()
       else if (action === 'disable') install.disable()
       else if (action === 'remove') await this.options.catalog.remove(request.id)
+      else if (action === 'reset-confirmations') install.resetConfirmationDialogs(command!, request.digest)
       else await this.options.catalog.recover(request.id, request.digest)
       return this.state()
     })

@@ -142,6 +142,14 @@ const builds = [
     external: ['electron'],
   }),
   build({
+    ...shared,
+    entryPoints: [join(root, 'src', 'user-raycast-alert-preload.ts')],
+    outfile: join(dist, 'user-raycast-alert-preload.cjs'),
+    platform: 'node',
+    format: 'cjs',
+    external: ['electron'],
+  }),
+  build({
     bundle: true,
     entryPoints: [join(root, 'src', 'launcher.ts')],
     outfile: join(dist, 'launcher.js'),

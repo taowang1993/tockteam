@@ -14,8 +14,8 @@ const check = scope => { assert.ok(Date.now()+5000<scope.workEnd); for (const pi
 const pins = result => Object.keys(result.metafile.inputs).filter(name => name !== '<stdin>').map(name => { const path = resolve(repo, name); return { path, sha256: hash(readFileSync(path)) } })
 
 /** Extract unchanged production bindings, not a second implementation of state/dispatch/mutations. */
-export function argumentMainBindings({ commandOwner = false, installationSelection = false, nativeMenu = false, menuRefresh = false } = {}) {
-  const source = ts.createSourceFile('main.ts', readFileSync(join(repo, 'src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true), found = { state: [], open: [], mutate: [], files: [], ...(commandOwner ? { owner: [], close: [] } : {}), ...(installationSelection ? { catalog: [], selection: [], select: [] } : {}), ...(nativeMenu ? { menuSetup: [], destroyMenu: [], restoreMenus: [] } : {}), ...(menuRefresh ? { refreshSetup: [] } : {}) }
+export function argumentMainBindings({ commandOwner = false, installationSelection = false, nativeMenu = false, menuRefresh = false, alerts = false } = {}) {
+  const source = ts.createSourceFile('main.ts', readFileSync(join(repo, 'src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true), found = { state: [], open: [], mutate: [], files: [], ...(commandOwner ? { owner: [], close: [] } : {}), ...(installationSelection ? { catalog: [], selection: [], select: [] } : {}), ...(nativeMenu ? { menuSetup: [], destroyMenu: [], restoreMenus: [] } : {}), ...(menuRefresh ? { refreshSetup: [] } : {}), ...(alerts ? { alertSetup: [], alertPresenter: [] } : {}) }
   const visit = node => {
     if (menuRefresh && ts.isBinaryExpression(node) && node.left.getText(source) === 'userRaycastRefresh') {
       found.refreshSetup.push(node.right.getText(source))
@@ -24,6 +24,7 @@ export function argumentMainBindings({ commandOwner = false, installationSelecti
     if (nativeMenu && ts.isFunctionDeclaration(node) && node.name?.getText(source) === 'destroyUserRaycastMenu') found.destroyMenu.push(node.getText(source))
     if (nativeMenu && ts.isFunctionDeclaration(node) && node.name?.getText(source) === 'restoreUserRaycastMenus') found.restoreMenus.push(node.getText(source))
     if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastState') found.state.push(node.initializer.getText(source))
+    if (alerts && ts.isVariableDeclaration(node) && node.name.getText(source) === 'userRaycastAlerts') found.alertSetup.push(node.initializer.getText(source))
     if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') for (const property of node.arguments[0].properties) {
       if (ts.isPropertyAssignment(property) && ['open', 'mutate', ...(commandOwner ? ['close'] : []), ...(installationSelection ? ['select'] : [])].includes(property.name.getText(source))) found[property.name.getText(source)].push(property.initializer.getText(source))
     }
@@ -31,6 +32,7 @@ export function argumentMainBindings({ commandOwner = false, installationSelecti
     if (installationSelection && ts.isNewExpression(node) && ['UserRaycastInstallCatalog', 'UserRaycastInstallSelection'].includes(node.expression.getText(source))) found[node.expression.getText(source) === 'UserRaycastInstallCatalog' ? 'catalog' : 'selection'].push(node.getText(source))
     if (ts.isNewExpression(node) && node.expression.getText(source) === 'UserRaycastManager' && ts.isObjectLiteralExpression(node.arguments[0])) for (const property of node.arguments[0].properties) {
       if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'chooseFiles') found.files.push(property.initializer.getText(source))
+      if (alerts && ts.isPropertyAssignment(property) && property.name.getText(source) === 'presentAlert') found.alertPresenter.push(property.initializer.getText(source))
     }
     ts.forEachChild(node, visit)
   }

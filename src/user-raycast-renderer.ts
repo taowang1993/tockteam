@@ -265,6 +265,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }, state.launchError !== undefined))
       controls.append(button('Disable', 'disable', () => mutate('disable')))
     } else controls.append(button('Enable', 'enable', () => mutate('enable')))
+    const confirmationCommand = running?.launch ?? state.launch ?? state.installations?.find(entry => entry.id === selected?.id)?.extension
+    if (selected && confirmationCommand?.digest === selected.digest) controls.append(button('Reset Confirmation Dialogs', 'reset-confirmations', async () => {
+      const next = await bridge.userRaycastMutate('reset-confirmations', selected, confirmationCommand.command)
+      if (!disposed) { applyInstallation(next); setFeedback('Saved confirmation choices were reset for this command.') }
+    }))
     controls.append(button(removing ? 'Confirm Remove' : 'Remove Extension', 'remove', async () => {
       if (!removing) { removing = true; setFeedback('Select Confirm Remove to remove this extension.'); return }
       await mutate('remove'); removing = false
