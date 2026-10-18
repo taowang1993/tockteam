@@ -2,7 +2,7 @@ import { snapshotUserRaycastHudRequest, USER_RAYCAST_HUD_LIMIT, USER_RAYCAST_HUD
 import type { UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 
-type Entry = { revision: number; requestId: string; controller: AbortController; replied: boolean; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; presentation?: UserRaycastHudPresentation }
+type Entry = { revision: number; requestId: string; controller: AbortController; replied: boolean; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; stopping?: Promise<void>; presentation?: UserRaycastHudPresentation }
 /** A finite feedback adapter over the existing child pipe; it grants no native-action slot. */
 export function createUserRaycastHudSession(options: {
   extensionId: string; sessionId: string; owner: Readonly<{ webContentsId: number }>; revision: () => number;
@@ -27,9 +27,16 @@ export function createUserRaycastHudSession(options: {
         ...(succeeded ? { result: null } : { message: error instanceof Error ? error.message.slice(0, 512) : 'HUD presentation failed' }) })
     } catch (error) { options.onError(error) }
   }
-  const stop = async (entry: Entry): Promise<void> => {
+  const stop = (entry: Entry): Promise<void> => {
     clearDeadline(entry); entry.controller.abort(new Error('HUD presentation cancelled'))
-    if (entry.presentation) { await entry.presentation.close(); finish(entry) }
+    if (entry.stopping) return entry.stopping
+    const presentation = entry.presentation
+    if (!presentation) return Promise.resolve()
+    entry.stopping = Promise.resolve().then(async () => {
+      try { await presentation.close(); finish(entry) }
+      finally { delete entry.stopping }
+    })
+    return entry.stopping
   }
   const cancel = (entry: Entry, error: Error): void => {
     reply(entry, false, error)

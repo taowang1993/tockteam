@@ -215,6 +215,22 @@ test('failed close keeps custody busy until a retry confirms cleanup', { timeout
   assert.equal(closeCount, 2); assert.equal(f.session.busy, false); assert.equal(f.ends(), 1)
 })
 
+test('expiry and owner teardown share one in-flight presentation close', { timeout: 5000 }, async () => {
+  const entered = gate<void>(), release = gate<void>(), closed = Promise.withResolvers<void>()
+  let closes = 0
+  const f = harness({ present: async () => ({ closed: closed.promise, close: async () => { closes++; entered.resolve(); await release.promise; closed.resolve() } }) })
+  f.session.receive(request(1)); await waitFor(() => f.sent[0])
+  f.session.expire(); await entered.promise
+  const closing = f.session.close()
+  try {
+    await flush()
+    assert.equal(closes, 1)
+    assert.equal(f.session.busy, true); assert.equal(f.ends(), 0)
+  } finally { release.resolve(); await closing }
+  assert.equal(closes, 1); assert.equal(f.session.busy, false); assert.equal(f.ends(), 1)
+  assert.deepEqual(f.errors, [])
+})
+
 test('a close begun before the presenter resolves retains a late failed handle for an explicit retry', { timeout: 5000 }, async () => {
   const delayed = gate<UserRaycastHudPresentation>(), started = gate<void>(), closed = Promise.withResolvers<void>()
   let closes = 0
