@@ -78,12 +78,12 @@ for (const expression of [
   'React.createElement(Detail, { markdown: false })',
   'React.createElement(Detail, { markdown: "界".repeat(5462) })',
   'React.createElement(Detail, { isLoading: "true" })',
-  'React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.Label, { title: "Title", text: { value: "Not Yet Supported" } })) })',
-  'React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.Label, { title: "Title", icon: "https://example.invalid/icon" })) })',
+  'React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.Label, { title: "Title", text: { value: 7 } })) })',
+  'React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.Label, { title: "Title", icon: { source: 7 } })) })',
   'React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, ...Array.from({ length: 65 }, () => React.createElement(Detail.Metadata.Label, { title: "Title" }))) })',
   'React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, ...Array.from({ length: 17 }, () => React.createElement(Detail.Metadata.TagList.Item, { text: "Tag" })))) })',
   'React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, React.createElement(Detail.Metadata.TagList.Item, { text: "Tag", onAction: "Not a Callback" }))) })',
-  'React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, React.createElement(Detail.Metadata.TagList.Item, { text: "Tag", color: "Red" }))) })',
+  'React.createElement(Detail, { metadata: React.createElement(Detail.Metadata, null, React.createElement(Detail.Metadata.TagList, { title: "Tags" }, React.createElement(Detail.Metadata.TagList.Item, { text: "Tag", color: { light: "red", dark: "blue", unknown: true } }))) })',
 ] as const) test(`public static Detail rejects unsupported or invalid input: ${expression}`, { timeout: 10000 }, async t => {
   await assert.rejects(open(t, detail(), expression), /Invalid (?:Detail|static Detail)|64-row limit/)
 })

@@ -22,6 +22,7 @@ import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isU
 import { hasUserRaycastItemIcon, userRaycastItemIconContent, USER_RAYCAST_ITEM_ICON_FIELDS } from './user-raycast-item-icon.ts'
 import { isUserRaycastListAccessoryProjection, USER_RAYCAST_LIST_ACCESSORY_LIMIT } from './user-raycast-list-accessories.ts'
 import { isUserRaycastGridAccessoryProjection } from './user-raycast-grid-accessory.ts'
+import { isUserRaycastDetailMetadataProjection } from './user-raycast-detail-metadata.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
 import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
@@ -111,15 +112,15 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
     || node.children.some(child => !child || typeof child !== 'object' || !['raycast-detail-metadata', 'raycast-action-panel'].includes(child.type)))) return false
   if (node.type === 'raycast-detail-metadata' && (parent !== 'raycast-detail' || Object.keys(props).length !== 0 || node.children.length > 64
     || node.children.some(child => !child || typeof child !== 'object' || !['raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-link'].includes(child.type)))) return false
-  if (node.type === 'raycast-detail-label' && (node.children.length !== 0 || Object.keys(props).some(key => key !== 'title' && key !== 'text')
-    || !isDetailText(props.title) || Object.hasOwn(props, 'text') && !isDetailText(props.text))) return false
+  if (node.type === 'raycast-detail-label' && (parent !== 'raycast-detail-metadata' || node.children.length !== 0 || !isUserRaycastDetailMetadataProjection('label', props)
+    || hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props)))) return false
   if (node.type === 'raycast-detail-link' && (parent !== 'raycast-detail-metadata' || node.children.length !== 0 || Object.keys(props).sort().join(',') !== 'actionEventId,text,title'
     || !isDetailText(props.title) || !isDetailText(props.text) || typeof props.actionEventId !== 'string' || !/^action-(?:0|[1-9]\d{0,15})$/.test(props.actionEventId))) return false
   if (node.type === 'raycast-detail-separator' && (node.children.length !== 0 || Object.keys(props).length !== 0)) return false
   if (node.type === 'raycast-detail-tag-list' && (parent !== 'raycast-detail-metadata' || Object.keys(props).some(key => key !== 'title') || !isDetailText(props.title) || node.children.length > 16
     || node.children.some(child => !child || typeof child !== 'object' || child.type !== 'raycast-detail-tag'))) return false
-  if (node.type === 'raycast-detail-tag' && (parent !== 'raycast-detail-tag-list' || node.children.length !== 0 || Object.keys(props).some(key => key !== 'text' && key !== 'actionEventId') || !isDetailText(props.text)
-    || Object.hasOwn(props, 'actionEventId') && (typeof props.actionEventId !== 'string' || !/^action-(?:0|[1-9]\d{0,15})$/.test(props.actionEventId)))) return false
+  if (node.type === 'raycast-detail-tag' && (parent !== 'raycast-detail-tag-list' || node.children.length !== 0 || !isUserRaycastDetailMetadataProjection('tag', props)
+    || hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props)))) return false
   if (node.type === 'raycast-form-description' && (node.children.length !== 0 || Object.keys(props).some(key => key !== 'title' && key !== 'text')
     || !isUserRaycastFieldValue('text', props.text) || Object.hasOwn(props, 'title') && !isUserRaycastFieldValue('text', props.title))) return false
   if (node.type === 'raycast-form-separator' && (node.children.length !== 0 || Object.keys(props).length !== 0)) return false

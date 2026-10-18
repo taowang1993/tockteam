@@ -12,6 +12,7 @@ import { hasUserRaycastItemIcon, userRaycastItemIconContent } from './user-rayca
 import { USER_RAYCAST_LIST_ACCESSORY_LIMIT } from './user-raycast-list-accessories.ts'
 import { createUserRaycastListAccessory, paintUserRaycastListAccessory } from './user-raycast-list-accessory-renderer.ts'
 import { isUserRaycastGridAccessoryProjection } from './user-raycast-grid-accessory.ts'
+import { decorateUserRaycastDetailMetadataValue, paintUserRaycastDetailMetadataValue } from './user-raycast-detail-metadata-renderer.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
@@ -90,6 +91,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     for (const swatch of rendered.querySelectorAll<HTMLElement>('[data-grid-color-light]')) paintUserRaycastGridColor(swatch)
     for (const image of rendered.querySelectorAll<HTMLElement>('[data-grid-image-light]')) paintUserRaycastGridImage(image)
     for (const entry of rendered.querySelectorAll<HTMLElement>('[data-slot="list-accessory"]')) paintUserRaycastListAccessory(entry)
+    for (const entry of rendered.querySelectorAll<HTMLElement>('[data-slot="detail-metadata-value"]')) paintUserRaycastDetailMetadataValue(entry)
   })
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
   const feedback = document.createElement('p')
@@ -99,6 +101,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let feedbackRevision = 0
   let actionIconFeedbackRevision: number | undefined
   let gridAccessoryFeedbackRevision: number | undefined
+  let detailMetadataFeedbackRevision: number | undefined
   const setFeedback = (text: string, role?: 'status' | 'alert'): void => {
     feedbackRevision++
     const row = rendered.querySelector<HTMLElement>('[aria-selected="true"]'), bounds = row?.getBoundingClientRect(), viewport = rendered.getBoundingClientRect()
@@ -112,6 +115,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const clearGridAccessoryFeedback = (): void => {
     if (gridAccessoryFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-grid-accessory-error]')) setFeedback('', 'status')
+  }
+  const clearDetailMetadataFeedback = (): void => {
+    if (detailMetadataFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-detail-metadata-error]')) setFeedback('', 'status')
   }
   const close = document.createElement('button')
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
@@ -687,6 +693,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     reorder(rendered, [...liveForms].map(id => forms.get(id)!.element))
     clearActionIconFeedback()
     clearGridAccessoryFeedback()
+    clearDetailMetadataFeedback()
     applyFocusRequests()
   }
   const captureDetailFocus = () => {
@@ -734,7 +741,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         const row = document.createElement('dl'), label = document.createElement('dt'), value = document.createElement('dd')
         row.className = 'm-0 flex min-w-0 flex-col gap-1'; label.className = 'min-w-0 break-words text-xs text-muted-foreground'; label.textContent = String(child.props.title ?? '')
         value.className = 'm-0 min-w-0 break-words text-sm'
-        if (child.type === 'raycast-detail-label') value.textContent = String(child.props.text ?? '')
+        const decorate = (element: HTMLElement, kind: 'label' | 'tag', props: Node['props']): void => decorateUserRaycastDetailMetadataValue(document, element, kind, props,
+          () => !disposed && active?.sessionId === sessionId, () => { setFeedback('Some Detail metadata could not be displayed.', 'alert'); detailMetadataFeedbackRevision = feedbackRevision })
+        if (child.type === 'raycast-detail-label') { value.textContent = String(child.props.text ?? ''); decorate(value, 'label', child.props) }
         else if (child.type === 'raycast-detail-link' && typeof child.props.actionEventId === 'string') {
           const id = child.props.actionEventId, screen = navigationKey
           const control = button(String(child.props.text ?? ''), id, () => runAction(id, sessionId, undefined, () => control.isConnected && navigationKey === screen))
@@ -749,8 +758,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
               const id = tag.props.actionEventId, screen = navigationKey
               const control = button(String(tag.props.text ?? ''), id, () => runAction(id, sessionId, undefined, () => control.isConnected && navigationKey === screen))
               control.className = 'min-w-0 break-words rounded-md border border-border bg-surface px-2 py-1 text-xs text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
-              control.disabled = actionPending; label.append(control)
-            } else { label.className = 'min-w-0 break-words rounded-md border border-border px-2 py-1 text-xs'; label.textContent = String(tag.props.text ?? '') }
+              control.disabled = actionPending; decorate(control, 'tag', tag.props); label.append(control)
+            } else { label.className = 'min-w-0 break-words rounded-md border border-border px-2 py-1 text-xs'; label.textContent = String(tag.props.text ?? ''); decorate(label, 'tag', tag.props) }
             value.append(label)
           }
         }
@@ -914,7 +923,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (!collection) {
       const details: Node[] = []; collect(root, 'raycast-detail', details)
-      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
+      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); clearDetailMetadataFeedback(); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
     }
     const isGrid = collection?.type === 'raycast-grid'
     const gridLayout = (section?: Node) => {
@@ -1176,6 +1185,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       syncAccessoryClock()
       clearActionIconFeedback()
       clearGridAccessoryFeedback()
+      clearDetailMetadataFeedback()
       if (selectedItem !== previous) scrollSelection()
       if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }
     }
@@ -1226,6 +1236,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     rendered.scrollTop = scroll
     clearActionIconFeedback()
     clearGridAccessoryFeedback()
+    clearDetailMetadataFeedback()
     if (!restoringScreen && selectedItem !== previousSelection) scrollSelection()
   }
   const goBack = (): void => {

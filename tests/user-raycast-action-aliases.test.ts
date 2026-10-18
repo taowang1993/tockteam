@@ -29,7 +29,7 @@ const inputNames = [
   'src/trusted-raycast-compat-api.ts', 'src/trusted-raycast-effect-callback.ts',
   'src/user-raycast-alert-contract.ts',
   'src/user-raycast-clipboard.ts', 'src/user-raycast-common-shortcuts.ts', 'src/user-raycast-contract.ts',
-  'src/user-raycast-environment.ts', 'src/user-raycast-files.ts', 'src/user-raycast-grid-accessory.ts', 'src/user-raycast-grid-content.ts',
+  'src/user-raycast-environment.ts', 'src/user-raycast-files.ts', 'src/user-raycast-grid-accessory.ts', 'src/user-raycast-grid-content.ts', 'src/user-raycast-detail-metadata.ts',
   'src/user-raycast-hud-contract.ts',
   'src/user-raycast-image-constants.ts',
   'src/user-raycast-item-icon.ts',
@@ -91,7 +91,7 @@ before(async () => {
     const built = await build({ absWorkingDir: repository, entryPoints: [join(repository, 'src/trusted-raycast-compat-api.ts')], outfile: path, bundle: true, packages: 'external', format: 'esm', platform: 'node', target: 'node24', write: false, metafile: true, logLevel: 'silent' })
     assert.equal(built.outputFiles!.length, 1); assert.ok(built.outputFiles![0]!.contents.length <= 1048576)
     const graph = Object.keys(built.metafile!.inputs).map(p => relative(repository, resolve(repository, p)).split(sep).join('/')).sort()
-    assert.deepEqual(graph, inputNames, 'Only the current twenty-one explicit first-party API inputs are bundled')
+    assert.deepEqual(graph, inputNames, 'Only the current twenty-two explicit first-party API inputs are bundled')
     const externals = [...new Set(Object.values(built.metafile!.outputs).flatMap(out => out.imports.filter(i => i.external).map(i => i.path)))].sort()
     assert.deepEqual(externals, ['node:crypto', 'node:http', 'node:path', 'node:url', 'react'])
     assert.deepEqual(inputNames.map(inputSnapshot), inputs, 'Source changed during build')
@@ -253,6 +253,23 @@ test('bundled Grid items retain their existing output without reading an ignored
     const item = api.Grid.Item(props)!
     assert.equal(item.type, 'raycast-grid-item')
     assert.deepEqual(item.props, { title: 'Existing Grid Tile', contentLight: 'old-light.png', contentDark: 'old-dark.png', children: actions })
+  } finally {
+    if (previous === undefined) delete process.env.TOCKTEAM_USER_RAYCAST_ID
+    else process.env.TOCKTEAM_USER_RAYCAST_ID = previous
+  }
+})
+
+test('bundled Detail metadata retains plain output and rejects the new selected-only image and color forms', () => {
+  const previous = process.env.TOCKTEAM_USER_RAYCAST_ID
+  delete process.env.TOCKTEAM_USER_RAYCAST_ID
+  try {
+    assert.deepEqual(api.Detail.Metadata.Label({ title: 'Existing Label', text: 'Literal <b>text</b>' }).props, { title: 'Existing Label', text: 'Literal <b>text</b>' })
+    assert.deepEqual(api.Detail.Metadata.TagList.Item({ text: 'Existing Tag', icon: null, color: null }).props, { text: 'Existing Tag' })
+    assert.throws(() => api.Detail.Metadata.Label({ title: 'Label', icon: 'Star' }), /Invalid static Detail label/)
+    assert.throws(() => api.Detail.Metadata.Label({ title: 'Label', text: { value: 'Colored', color: 'raycast-red' } }), /Invalid static Detail label/)
+    assert.throws(() => api.Detail.Metadata.TagList.Item({ icon: 'Star' }), /Invalid static Detail tag/)
+    assert.throws(() => api.Detail.Metadata.TagList.Item({ text: 'Colored', color: 'raycast-red' }), /Invalid static Detail tag/)
+    assert.throws(() => api.Detail.Metadata.TagList.Item({ text: 'Action', onAction: () => { throw Error('Must not run') } }), /Invalid static Detail tag/)
   } finally {
     if (previous === undefined) delete process.env.TOCKTEAM_USER_RAYCAST_ID
     else process.env.TOCKTEAM_USER_RAYCAST_ID = previous

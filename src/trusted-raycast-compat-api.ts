@@ -19,6 +19,7 @@ import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user
 import { projectUserRaycastItemIcon } from './user-raycast-item-icon.ts'
 import { projectUserRaycastListAccessories } from './user-raycast-list-accessories.ts'
 import { projectUserRaycastGridAccessory } from './user-raycast-grid-accessory.ts'
+import { projectUserRaycastDetailLabel, projectUserRaycastDetailTag } from './user-raycast-detail-metadata.ts'
 import { UserRaycastIcon as Icon, UserRaycastColor as Color } from './user-raycast-image-constants.ts'
 export { Icon, Color }
 import { authorizeUserRaycastPkce } from './user-raycast-oauth.ts'
@@ -70,6 +71,10 @@ const detailMetadata = Object.assign((props: Record<string, unknown>) => {
   return element('raycast-detail-metadata', {}, children)
 }, {
   Label: (props: Record<string, unknown>) => {
+    if (process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined) {
+      try { return element('raycast-detail-label', { ...projectUserRaycastDetailLabel(props) }) }
+      catch { throw new Error('Invalid Detail label') }
+    }
     if (!isDetailText(props.title) || props.text !== undefined && !isDetailText(props.text) || props.icon != null) throw new Error('Invalid static Detail label')
     return element('raycast-detail-label', { title: props.title, text: props.text ?? '' })
   },
@@ -84,6 +89,11 @@ const detailMetadata = Object.assign((props: Record<string, unknown>) => {
     if (!isDetailText(props.title) || children.length > 16) throw new Error('Invalid static Detail tag list or 16-tag limit')
     return element('raycast-detail-tag-list', { title: props.title }, children)
   }, { Item: (props: Record<string, unknown>) => {
+    if (process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined) {
+      if (props.onAction !== undefined && typeof props.onAction !== 'function') throw new Error('Invalid Detail tag callback')
+      try { return element('raycast-detail-tag', { ...projectUserRaycastDetailTag(props), ...(props.onAction === undefined ? {} : { onAction: props.onAction }) }) }
+      catch { throw new Error('Invalid Detail tag') }
+    }
     if (!isDetailText(props.text) || props.icon != null || props.color != null || props.onAction !== undefined && (typeof props.onAction !== 'function' || process.env.TOCKTEAM_USER_RAYCAST_ID === undefined)) throw new Error('Invalid static Detail tag; icons, colors or this callback are not supported')
     return element('raycast-detail-tag', { text: props.text, ...(props.onAction === undefined ? {} : { onAction: props.onAction }) })
   } }),
