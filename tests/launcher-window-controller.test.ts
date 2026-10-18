@@ -476,3 +476,46 @@ test('dialog visibility ownership does not survive window replacement or prevent
     controller.dispose(); assert.throws(() => controller.retainForDialog(77), /disposed|unavailable|owner/i)
   } finally { controller.dispose() }
 })
+
+test('an invalid launcher opener is rejected before window admission', async () => {
+  const result = setup('darwin')
+  try {
+    const show = (result.controller.show as (this: LauncherOverlayController, isCurrent?: () => boolean) => Promise<void>).bind(result.controller)
+    await show(() => false)
+    assert.equal(result.windows.length, 0)
+    assert.equal(result.focusAppCount(), 0)
+  } finally { result.controller.dispose() }
+})
+
+test('an opener invalidated while the initial document loads cannot focus or show', async () => {
+  const load = Promise.withResolvers<void>()
+  const result = setup('darwin', window => { window.load = () => load.promise })
+  let current = true
+  const show = (result.controller.show as (isCurrent?: () => boolean) => Promise<void>)(() => current)
+  void show.catch(() => {})
+  try {
+    await new Promise<void>(resolve => setImmediate(resolve))
+    assert.equal(result.windows[0]?.loadCount, 1)
+    current = false; load.resolve(); await show
+    assert.equal(result.windows[0]?.showCount, 0)
+    assert.equal(result.windows[0]?.focusCount, 0)
+    assert.equal(result.windows[0]?.webContents.sent.includes(LAUNCHER_WINDOW_IPC_CHANNELS.focusSearch), false)
+    assert.equal(result.focusAppCount(), 0)
+  } finally { load.resolve(); await show.catch(() => {}); result.controller.dispose() }
+})
+
+test('an opener invalidated during before-show capture cannot focus the app or launcher', async () => {
+  const capture = Promise.withResolvers<void>(), entered = Promise.withResolvers<void>()
+  const result = setup('darwin', undefined, undefined, false, async () => { entered.resolve(); await capture.promise })
+  let current = true
+  const show = (result.controller.show as (isCurrent?: () => boolean) => Promise<void>)(() => current)
+  void show.catch(() => {})
+  try {
+    await entered.promise
+    current = false; capture.resolve(); await show
+    assert.equal(result.focusAppCount(), 0)
+    assert.equal(result.windows[0]?.showCount, 0)
+    assert.equal(result.windows[0]?.focusCount, 0)
+    assert.equal(result.windows[0]?.webContents.sent.includes(LAUNCHER_WINDOW_IPC_CHANNELS.focusSearch), false)
+  } finally { capture.resolve(); await show.catch(() => {}); result.controller.dispose() }
+})

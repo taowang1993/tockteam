@@ -199,15 +199,16 @@ export class LauncherOverlayController {
     })
   }
 
-  async show(): Promise<void> {
+  async show(isCurrent: () => boolean = () => true): Promise<void> {
     this.assertUsable()
+    if (!isCurrent()) return
     const epoch = this.visibilityEpoch
     const window = await this.getOrCreateWindow()
     this.assertUsable()
-    if (epoch !== this.visibilityEpoch) return
+    if (epoch !== this.visibilityEpoch || !isCurrent()) return
     if ((!window.isVisible() || !window.isFocused()) && this.args.beforeShow !== undefined) await this.args.beforeShow()
     this.assertUsable()
-    if (epoch !== this.visibilityEpoch) return
+    if (epoch !== this.visibilityEpoch || !isCurrent()) return
     if (this.window !== window || window.isDestroyed()) {
       throw new Error('Launcher window is unavailable')
     }
@@ -218,7 +219,7 @@ export class LauncherOverlayController {
     } else {
       if (this.args.platform === 'darwin') await this.args.focusApp?.()
       this.assertUsable()
-      if (epoch !== this.visibilityEpoch || this.window !== window || window.isDestroyed()) return
+      if (epoch !== this.visibilityEpoch || this.window !== window || window.isDestroyed() || !isCurrent()) return
       window.show()
       window.focus()
     }
