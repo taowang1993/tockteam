@@ -24,6 +24,7 @@ import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
 import { UserRaycastManager } from './user-raycast-manager.ts'
 import { UserRaycastCommandOwner } from './user-raycast-command-owner.ts'
+import { UserRaycastCommandLaunchError } from './user-raycast-launch.ts'
 import { requestUserRaycastFinderReveal } from './user-raycast-finder.ts'
 import { requestUserRaycastFileOpen } from './user-raycast-open.ts'
 import { requestUserRaycastTrash } from './user-raycast-trash.ts'
@@ -2359,10 +2360,10 @@ function initializeLauncher(): void {
         if (image.isEmpty()) throw new Error('Approved menu icon is invalid')
         return image.toPNG()
       },
-      open: (target, saved) => {
-        if (!userRaycast || quitting || userRaycastSelection?.busy || userRaycastSourceBusy) throw new Error('Extension menus are unavailable or busy')
+      open: (target, saved, opening) => {
+        if (!userRaycast || quitting || userRaycastSelection?.busy || userRaycastSourceBusy) throw new UserRaycastCommandLaunchError('cancelled')
         // Native tracking owns this menu session; -1 cannot name a renderer or an Electron window.
-        return userRaycast.startSavedMenu(Object.freeze({ webContentsId: -1 }), target.install, saved)
+        return userRaycast.startSavedMenu(Object.freeze({ webContentsId: -1 }), target.install, saved, opening.signal, opening.commit)
       },
       send: (owner, event) => { if (!userRaycast) throw new Error('Extension menu is unavailable'); return userRaycast.send(owner, event) },
       onTracking: (owner, sessionId, open) => userRaycast?.setMenuTracking(owner, sessionId, open),
@@ -2426,7 +2427,7 @@ function initializeLauncher(): void {
       onError: (_owner, error) => { appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
       onRetire: (_owner, sessionId, command, released) => {
         if (command.mode !== 'menu-bar' || sessionId === undefined) return
-        if (released && command.menu) userRaycastDesktopMenu?.suspend(sessionId, released)
+        if (released && command.menu) userRaycastDesktopMenu?.suspend(sessionId)
         else destroyUserRaycastMenu(sessionId)
       },
       createManager: (command, callbacks, install) => new UserRaycastManager({

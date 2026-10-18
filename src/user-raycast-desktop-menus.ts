@@ -1,4 +1,4 @@
-import { createUserRaycastDesktopMenu } from './user-raycast-desktop-menu.ts'
+import { createUserRaycastDesktopMenu, type UserRaycastMenuOpen } from './user-raycast-desktop-menu.ts'
 import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import type { UserRaycastMenuCommand } from './user-raycast-command-owner.ts'
 import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
@@ -14,7 +14,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
   catalog: UserRaycastInstallCatalog
   createNative: MenuOptions['createNative']
   icon: (bytes: Buffer) => Buffer
-  open: (target: UserRaycastMenuCommand, saved: UserRaycastSavedMenu) => Promise<void>
+  open: (target: UserRaycastMenuCommand, saved: UserRaycastSavedMenu, opening: UserRaycastMenuOpen) => Promise<void>
   send: MenuOptions['send']
   onTracking: NonNullable<MenuOptions['onTracking']>
   onError: MenuOptions['onError']
@@ -28,7 +28,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
     const icon = preparedIcon ?? options.icon(target.install.menuIcon(target.command, target.digest))
     const entry = { target, menu: createUserRaycastDesktopMenu({ createNative: options.createNative, icon: () => icon,
       send: options.send, onTracking: options.onTracking, onError: options.onError,
-      ...(saved ? { open: () => options.open(target, saved) } : {}),
+      ...(saved ? { open: (opening: UserRaycastMenuOpen) => options.open(target, saved, opening) } : {}),
     }) }
     entries.add(entry)
     try { if (saved?.button) entry.menu.restore(saved.button) }
@@ -62,16 +62,17 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       entry.menu.accept(owner, message)
       if (message.type === 'ready' || message.type === 'patch') { entry.target = target; delete entry.retiringSession }
     },
-    suspend: (sessionId: string, released: Promise<void>): void => {
+    suspend: (sessionId: string): void => {
       const entry = [...entries].find(entry => entry.menu.sessionId === sessionId)
       if (!entry) return
       const target = entry.target, saved = target.install.menuRecords().find(saved => saved.command === target.command && saved.digest === target.digest && JSON.stringify(saved.launch) === JSON.stringify(target.launch))
       if (!saved) { entry.menu.close(); entries.delete(entry); return }
       const identity = {}; entry.reopening = identity; entry.retiringSession = sessionId
-      entry.menu.suspend(sessionId, async () => {
-        await released
-        if (!entries.has(entry) || entry.reopening !== identity) throw new Error('Saved menu opening was cancelled')
-        return options.open(target, saved)
+      entry.menu.suspend(sessionId, opening => {
+        if (opening.signal.aborted || !entries.has(entry) || entry.reopening !== identity) throw new Error('Saved menu opening was cancelled')
+        // Admit immediately for FIFO ordering; CommandOwner keeps the retiring slot
+        // until full cleanup, so this cannot start a child before that slot is released.
+        return options.open(target, saved, opening)
       })
     },
     close: (sessionId?: string): void => {

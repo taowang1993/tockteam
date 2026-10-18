@@ -117,24 +117,23 @@ test('unsupported restored artwork reports an error without allocating native cu
   // The color-picker keeps its existing dedicated adapter and is outside this roster contract.
 })
 
-test('suspension makes old actions inert, waits for release to reopen, and forgets late closes after a fresh session', async t => {
+test('suspension revokes old actions, admits the exact reopen immediately to the Host queue, and forgets late closes after a fresh session', async t => {
   const f = await installed(t, { buttonTitle: 'Saved Run' }), released = Promise.withResolvers<void>(), opened: unknown[] = []
-  const view = roster(f.catalog, { open: async (target, saved) => { opened.push({ target, saved }) } })
+  const view = roster(f.catalog, { open: async (target, saved) => { opened.push({ target, saved }); await released.promise } })
   view.menus.restore()
   const native = view.natives[0]!, owner: UserRaycastOwner = { webContentsId: 23 }
   const saved = f.install.menuRecords()[0]!
   const target = { install: f.install, command: saved.command, digest: saved.digest, launch: saved.launch }
   view.menus.accept(owner, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'session-A', revision: 1, root: liveTree('Live A', 'action-1') }, target)
   const live = native.snapshots.at(-1)!
-  view.menus.suspend('session-A', released.promise)
+  view.menus.suspend('session-A')
   assert.equal(native.snapshots.at(-1)!.placeholder, true)
   native.click(live.generation, 'action-1', 'left-click')
   assert.deepEqual(view.sends, [])
   native.tracking(true); await Promise.resolve(); await Promise.resolve()
-  assert.deepEqual(opened, [])
-  released.resolve(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve()
   assert.equal(opened.length, 1)
   assert.deepEqual(opened[0], { target, saved })
+  released.resolve(); await Promise.resolve(); await Promise.resolve()
   view.menus.accept(owner, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'session-B', revision: 1, root: liveTree('Live B', 'action-2') }, target)
   view.menus.close('session-A')
   assert.equal(native.closes, 0)
@@ -142,20 +141,22 @@ test('suspension makes old actions inert, waits for release to reopen, and forge
   view.menus.close()
 })
 
-test('closing a suspended opening cancels it after release and leaves another menu in custody', async t => {
+test('closing a suspended opening aborts its pending Host request and leaves another menu in custody', async t => {
   const f = await installed(t, { buttonTitle: 'Saved Run' })
   f.install.activateMenu('other', {}, f.candidate.digest)
   f.install.updateMenuButton('menu-fixture', 'other', f.candidate.digest, {}, button('Saved Other'))
-  const released = Promise.withResolvers<void>(), opened: unknown[] = []
-  const view = roster(f.catalog, { open: async (target, saved) => { opened.push({ target, saved }) } })
+  const released = Promise.withResolvers<void>(), opened: unknown[] = [], signals: AbortSignal[] = []
+  const view = roster(f.catalog, { open: async (target, saved, opening) => { signals.push(opening.signal); await released.promise; if (!opening.signal.aborted) opened.push({ target, saved }) } })
   view.menus.restore(); assert.equal(view.natives.length, 2)
   const owner: UserRaycastOwner = { webContentsId: 29 }, first = view.natives[0]!
   const saved = f.install.menuRecords().find(entry => entry.command === 'run')!
   const target = { install: f.install, command: saved.command, digest: saved.digest, launch: saved.launch }
   view.menus.accept(owner, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'session-A', revision: 1, root: liveTree('Live A', 'action-1') }, target)
-  view.menus.suspend('session-A', released.promise)
+  view.menus.suspend('session-A')
   first.tracking(true); await Promise.resolve(); await Promise.resolve()
+  assert.equal(signals.length, 1); assert.equal(signals[0]!.aborted, false)
   view.menus.close('session-A')
+  assert.equal(signals[0]!.aborted, true)
   assert.equal(first.closes, 1); assert.equal(view.natives[1]!.closes, 0)
   released.resolve(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve()
   assert.deepEqual(opened, [])

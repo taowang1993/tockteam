@@ -15,13 +15,16 @@ export type UserRaycastCommandLaunchApproval = Readonly<{
 type Target = Readonly<{ install: UserRaycastInstall; command: UserRaycastPreparedCommand }>
 type Callbacks = Readonly<{ onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; onSession: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand: UserRaycastCommandLaunchProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
 type Transaction = { owner: UserRaycastOwner; controller: AbortController; slot?: Slot }
-type Slot = { savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
+type Slot = { starting?: Promise<void>; savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
 type Source = { slot: Slot; origin: UserRaycastCommandLaunchOrigin; crossExtension: boolean; current: () => boolean; signal: AbortSignal }
+type SavedOpen = { owner: UserRaycastOwner; install: UserRaycastInstall; saved: UserRaycastSavedMenu; signal?: AbortSignal; commit?: () => void; abort?: () => void; resolve: () => void; reject: (error: unknown) => void }
 
 /** Desktop command ownership only; UserRaycastManager remains the sole approved child engine. */
 export class UserRaycastCommandOwner {
   private readonly slots = new Set<Slot>()
   private readonly transactions = new Set<Transaction>()
+  private readonly savedOpens: SavedOpen[] = []
+  private pumpingMenus = false
   private transition: Transaction | undefined
   private closing: Promise<void> | undefined
   private readonly options: Readonly<{
@@ -38,7 +41,7 @@ export class UserRaycastCommandOwner {
   constructor(options: UserRaycastCommandOwner['options']) { this.options = options }
   get childPid(): number | undefined { return [...this.slots].map(slot => slot.manager.childPid).find(pid => pid !== undefined) }
   get liveCommandCount(): number { return this.slots.size }
-  get busy(): boolean { return this.slots.size > 0 || this.transactions.size > 0 || this.closing !== undefined }
+  get busy(): boolean { return this.slots.size > 0 || this.transactions.size > 0 || this.savedOpens.length > 0 || this.closing !== undefined }
   get menuActive(): boolean { return [...this.slots].some(slot => slot.context.mode === 'menu-bar' && !slot.retirement) }
   menuIcon(): Buffer {
     const slot = [...this.slots].find(slot => slot.context.mode === 'menu-bar' && !slot.retirement)
@@ -49,12 +52,55 @@ export class UserRaycastCommandOwner {
     const install = this.options.install
     return this.launch(owner, { install, command: install.prepareCommandLaunch(undefined, input, expectedDigest) })
   }
-  async startSavedMenu(owner: UserRaycastOwner, install: UserRaycastInstall, saved: UserRaycastSavedMenu): Promise<void> {
+  private savedCommand(install: UserRaycastInstall, saved: UserRaycastSavedMenu): UserRaycastPreparedCommand {
     const active = install.menuRecords().find(entry => entry.command === saved.command && entry.digest === saved.digest)
     if (!active || JSON.stringify(active.launch) !== JSON.stringify(saved.launch)) throw new Error('Saved menu activation changed')
     const command = install.prepareCommandLaunch(active.command, active.launch, active.digest)
     if (command.candidate.mode !== 'menu-bar') throw new Error('Saved menu command changed')
-    return this.launch(owner, { install, command }, undefined, true)
+    return command
+  }
+  async startSavedMenu(owner: UserRaycastOwner, install: UserRaycastInstall, saved: UserRaycastSavedMenu, signal?: AbortSignal, commit?: () => void): Promise<void> {
+    if (signal?.aborted || this.closing) throw new UserRaycastCommandLaunchError('cancelled')
+    if ([...this.slots].some(slot => slot.cleanupFailed)) throw new UserRaycastCommandLaunchError('busy')
+    const command = this.savedCommand(install, saved)
+    const active = [...this.slots].find(slot => !slot.retirement && slot.context.mode === 'menu-bar' && slot.install.sameInstallation(install)
+      && slot.command.candidate.command === command.candidate.command && slot.command.candidate.digest === command.candidate.digest && JSON.stringify(slot.command.launch) === JSON.stringify(command.launch))
+    if (active?.starting) { commit?.(); return active.starting }
+    if (this.savedOpens.length >= 64) throw new UserRaycastCommandLaunchError('busy')
+    const captured = Object.freeze({ command: command.candidate.command, digest: command.candidate.digest, launch: command.launch })
+    return new Promise<void>((resolve, reject) => {
+      const opening: SavedOpen = { owner: Object.freeze({ ...owner }), install, saved: captured, ...(signal ? { signal } : {}), ...(commit ? { commit } : {}), resolve, reject }
+      opening.abort = () => {
+        const index = this.savedOpens.indexOf(opening)
+        if (index < 0) return
+        this.savedOpens.splice(index, 1); signal?.removeEventListener('abort', opening.abort!)
+        reject(new UserRaycastCommandLaunchError('cancelled')); this.pumpSavedMenus()
+      }
+      this.savedOpens.push(opening); signal?.addEventListener('abort', opening.abort, { once: true })
+      if (signal?.aborted) opening.abort(); else this.pumpSavedMenus()
+    })
+  }
+  private cancelSavedMenus(error: Error): void {
+    for (const opening of this.savedOpens.splice(0)) { if (opening.abort) opening.signal?.removeEventListener('abort', opening.abort); opening.reject(error) }
+  }
+  private pumpSavedMenus(): void {
+    if (this.pumpingMenus || this.closing) return
+    if ([...this.slots].some(slot => slot.cleanupFailed)) { this.cancelSavedMenus(new UserRaycastCommandLaunchError('busy')); return }
+    if (this.transition || [...this.slots].some(slot => slot.lane === 'transient')) return
+    const opening = this.savedOpens.shift()
+    if (!opening) return
+    this.pumpingMenus = true
+    if (opening.abort) opening.signal?.removeEventListener('abort', opening.abort)
+    try {
+      if (opening.signal?.aborted) throw new UserRaycastCommandLaunchError('cancelled')
+      const command = this.savedCommand(opening.install, opening.saved)
+      opening.commit?.()
+      if (opening.signal?.aborted) throw new UserRaycastCommandLaunchError('cancelled')
+      void this.launch(opening.owner, { install: opening.install, command }, undefined, true).then(opening.resolve, opening.reject).finally(() => this.pumpSavedMenus())
+    } catch (error) { opening.reject(error) }
+    finally { this.pumpingMenus = false }
+    // Invalid or cancelled entries must not strand a healthy following request.
+    if (!this.transition && ![...this.slots].some(slot => slot.lane === 'transient')) this.pumpSavedMenus()
   }
   send(owner: UserRaycastOwner, event: UserRaycastEvent): void | Promise<void> {
     const slot = [...this.slots].find(slot => !slot.retirement && slot.owner.webContentsId === owner.webContentsId && slot.sessionId === event.sessionId)
@@ -164,7 +210,7 @@ export class UserRaycastCommandOwner {
       slot = { owner: transaction.owner, lane, install, command: prepared, context, manager, transaction }
       transaction.slot = slot; this.slots.add(slot)
       if (!current()) throw new UserRaycastCommandLaunchError('cancelled')
-      try { await manager.start(transaction.owner, prepared.launch, prepared.candidate.digest, prepared.candidate.command) }
+      try { slot.starting = manager.start(transaction.owner, prepared.launch, prepared.candidate.digest, prepared.candidate.command); await slot.starting }
       catch (error) { if (slot.handoff) await slot.handoff; else throw error }
       if (!current() && !slot.handoff) throw new UserRaycastCommandLaunchError('cancelled')
     } catch (error) {
@@ -174,6 +220,7 @@ export class UserRaycastCommandOwner {
     } finally {
       if (source) source.signal.removeEventListener('abort', cancel)
       this.transactions.delete(transaction); if (this.transition === transaction) this.transition = undefined
+      this.pumpSavedMenus()
     }
   }
   private retire(slot: Slot, idle = false): Promise<void> {
@@ -185,9 +232,10 @@ export class UserRaycastCommandOwner {
       if (failed?.status === 'rejected') throw failed.reason
       this.slots.delete(slot)
       released?.resolve()
+      this.pumpSavedMenus()
     })
     slot.retirement = pending
-    void pending.catch(error => { released?.reject(error); slot.cleanupFailed = true; if (slot.retirement === pending) delete slot.retirement })
+    void pending.catch(error => { released?.reject(error); slot.cleanupFailed = true; if (slot.retirement === pending) delete slot.retirement; this.pumpSavedMenus() })
     return pending
   }
   async closeOwner(owner: UserRaycastOwner): Promise<void> {
@@ -197,6 +245,7 @@ export class UserRaycastCommandOwner {
   }
   async close(): Promise<void> {
     if (this.closing) return this.closing
+    this.cancelSavedMenus(new UserRaycastCommandLaunchError('cancelled'))
     for (const transaction of this.transactions) transaction.controller.abort()
     this.closing = (async () => {
       const results = await Promise.allSettled([...this.slots].map(slot => this.retire(slot)))

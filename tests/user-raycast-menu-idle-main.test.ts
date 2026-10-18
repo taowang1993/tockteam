@@ -68,7 +68,7 @@ test('an opening during idle cleanup waits for the full retired slot and Disable
     const disabled = f.mutate('disable'); gate.resolve(); await disabled
     assert.equal(f.install.status().enabled, false); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.managers.length, 1)
     assert.equal(f.menusClosed(), 1); f.menuTracking(false); f.menuTracking(true); await delay(60); assert.equal(f.managers.length, 1)
-    assert.equal(f.nativeCalls(), 0)
+    assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
   } finally { gate.resolve() }
 })
 

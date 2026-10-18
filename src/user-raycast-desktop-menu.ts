@@ -1,12 +1,14 @@
 import { randomUUID } from 'node:crypto'
 import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT, type UserRaycastMenuButton } from './user-raycast-menu.ts'
 import { userRaycastShortcut } from './user-raycast-shortcut.ts'
+import { UserRaycastCommandLaunchError } from './user-raycast-launch.ts'
 import type { UserRaycastEvent } from './user-raycast-contract.ts'
 import type { UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
 
 export type UserRaycastMacMenu = { update: (snapshot: string) => void; close: () => void }
 export type UserRaycastMacMenuClick = (generation: string, eventId: string, clickType: string) => void
 export type UserRaycastMacMenuTracking = (open: boolean) => void
+export type UserRaycastMenuOpen = Readonly<{ signal: AbortSignal; commit: () => void }>
 export type UserRaycastMacMenuRow = {
   kind: 'item' | 'heading' | 'separator' | 'submenu'; title: string; subtitle: string; tooltip: string; symbol: string
   alternate: boolean; key: string; modifiers: number; eventId: string; children: UserRaycastMacMenuRow[]
@@ -47,14 +49,14 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
   createNative: (click: UserRaycastMacMenuClick, tracking: UserRaycastMacMenuTracking) => UserRaycastMacMenu
   icon: () => Buffer
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
-  open?: () => Promise<void>
+  open?: (opening: UserRaycastMenuOpen) => Promise<void>
   onTracking?: (owner: UserRaycastOwner, sessionId: string, open: boolean) => void
   onError: (error: Error) => void
 }>) {
   let native: UserRaycastMacMenu | undefined, cleanupPending = false
   let nativeIdentity: object | undefined, trackingOpen = false
   let current: { owner: UserRaycastOwner; sessionId: string; extensionId: string; revision: number; model?: UserRaycastMacMenuSnapshot } | undefined
-  let cold: { model: UserRaycastMacMenuSnapshot; starting: boolean; open?: () => Promise<void> } | undefined
+  let cold: { model: UserRaycastMacMenuSnapshot; starting: boolean; open?: (opening: UserRaycastMenuOpen) => Promise<void>; opening?: { controller: AbortController; committed: boolean } } | undefined
   const pending: Array<{ sessionId: string; revision: number; eventId: string }> = []
   const report = (error: unknown) => { try { options.onError(error instanceof Error ? error : new Error('Menu action failed')) } catch { /* Native callbacks must not throw into AppKit. */ } }
   const fail = (error: unknown) => { try { close() } catch { /* Cleanup custody stays retryable. */ }; report(error) }
@@ -70,15 +72,19 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     trackingOpen = open
     if (current) {
       try { options.onTracking?.(current.owner, current.sessionId, open) } catch (error) { fail(error) }
+    } else if (!open && cold?.opening && !cold.opening.committed) {
+      const opening = cold.opening; delete cold.opening; cold.starting = false; opening.controller.abort()
     } else if (open && cold && !cold.starting) {
-      const captured = cold; captured.starting = true
+      const captured = cold, opening = { controller: new AbortController(), committed: false }; captured.starting = true; captured.opening = opening
+      const failed = (error: unknown) => {
+        if (cold !== captured || nativeIdentity !== identity || captured.opening !== opening) return
+        delete captured.opening; captured.starting = false
+        if (!opening.controller.signal.aborted && !(error instanceof UserRaycastCommandLaunchError && error.code === 'cancelled')) report(error)
+      }
       try {
         if (!captured.open) throw new Error('Saved menu launch is unavailable')
-        Promise.resolve(captured.open()).catch(error => {
-          if (cold !== captured || nativeIdentity !== identity) return
-          captured.starting = false; report(error)
-        })
-      } catch (error) { captured.starting = false; report(error) }
+        Promise.resolve(captured.open({ signal: opening.controller.signal, commit: () => { opening.committed = true } })).catch(failed)
+      } catch (error) { failed(error) }
     }
   }
   const click: UserRaycastMacMenuClick = (generation, eventId, clickType) => {
@@ -98,7 +104,7 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     if (sessionId !== undefined && current?.sessionId !== sessionId) return
     // Revoke first; retain the native handle if its cleanup needs a retry.
     pending.length = 0
-    cold = undefined
+    const opening = cold?.opening; cold = undefined; opening?.controller.abort()
     nativeIdentity = undefined
     if (current) delete current.model
     endTracking()
@@ -107,7 +113,7 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
   }
   const ensureNative = () => { if (!native) { const identity = {}; nativeIdentity = identity; native = options.createNative(click, open => tracking(identity, open)) } }
   const placeholder = (): UserRaycastMacMenuRow[] => [{ kind: 'item', title: 'Loading…', subtitle: '', tooltip: '', symbol: '', alternate: false, key: '', modifiers: 0, eventId: '', children: [] }]
-  return { close, get sessionId() { return current?.sessionId }, suspend: (sessionId: string, open: () => Promise<void>): void => {
+  return { close, get sessionId() { return current?.sessionId }, suspend: (sessionId: string, open: (opening: UserRaycastMenuOpen) => Promise<void>): void => {
     if (current?.sessionId !== sessionId) return
     if (cleanupPending || trackingOpen || pending.length) throw new Error('Native menu is not idle')
     const previous = current.model
@@ -141,7 +147,9 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     let image = current?.model?.image ?? cold?.model.image ?? ''
     if (!image && (message.root as Node).children.length) { const icon = options.icon(); if (!validMenuIcon(icon)) throw new Error('Approved menu icon is invalid'); image = icon.toString('base64') }
     const model = project(message.root as Node, image)
-    const wasCold = cold !== undefined; cold = undefined
+    const wasCold = cold !== undefined
+    if (cold?.opening && !cold.opening.committed) cold.opening.controller.abort()
+    cold = undefined
     current = { owner: Object.freeze({ ...owner }), sessionId: message.sessionId, extensionId: message.extensionId, revision: message.revision, ...(model ? { model } : {}) }
     if (!model) { nativeIdentity = undefined; endTracking(); cleanupPending = native !== undefined; native?.close(); native = undefined; cleanupPending = false }
     else {

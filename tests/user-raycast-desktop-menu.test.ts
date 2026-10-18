@@ -1,20 +1,21 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { createUserRaycastDesktopMenu, type UserRaycastMacMenuClick } from '../src/user-raycast-desktop-menu.ts'
+import { createUserRaycastDesktopMenu, type UserRaycastMacMenuClick, type UserRaycastMenuOpen } from '../src/user-raycast-desktop-menu.ts'
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { UserRaycastCommandLaunchError } from '../src/user-raycast-launch.ts'
 
 const node = (type: string, props: Record<string, unknown> = {}, children: unknown[] = []) => ({ type, props, children })
 const item = (title: string, props: Record<string, unknown> = {}) => node('raycast-menu-item', { title, ...props })
 const tree = (children: unknown[], props: Record<string, unknown> = {}) => node('root', {}, [node('raycast-menu-bar', { title: 'Tools', ...props }, children)])
 const frame = (root: unknown, revision = 0, sessionId = 'menu-session'): UserRaycastMessage => ({ type: revision ? 'patch' : 'ready', extensionId: 'menu-fixture', sessionId, revision, root })
-function fixture(open?: () => Promise<void>) {
+function fixture(open?: (opening: UserRaycastMenuOpen) => Promise<void>, commitBeforeOpen = true) {
   const owner = { webContentsId: 71 }, snapshots: Array<Record<string, any>> = [], events: UserRaycastEvent[] = [], errors: string[] = []
   const trackingEvents: Array<{ sessionId: string; open: boolean }> = []
   let tracking: ((open: boolean) => void) | undefined
   let click: UserRaycastMacMenuClick | undefined, created = 0, stopped = 0, refuseClose = false, clickDuringClose = false, refuseUpdate = false, rejectSend = false
-  const menu = createUserRaycastDesktopMenu({ ...(open ? { open } : {}), icon: () => readFileSync(new URL('../assets/icon.png', import.meta.url)),
+  const menu = createUserRaycastDesktopMenu({ ...(open ? { open: (opening: UserRaycastMenuOpen) => { if (commitBeforeOpen) opening.commit(); return open(opening) } } : {}), icon: () => readFileSync(new URL('../assets/icon.png', import.meta.url)),
     createNative: (callback, track) => { click = callback; tracking = track; created++; return { update: json => { if (refuseUpdate) throw Error('Native update refused'); snapshots.push(JSON.parse(json)) }, close: () => { if (clickDuringClose) { const held = snapshots.at(-1)!; click!(held.generation, 'action-0', 'left-click') }; if (refuseClose) throw Error('Native cleanup refused'); stopped++ } } },
     onTracking: (actual, sessionId, open) => { assert.deepEqual(actual, owner); trackingEvents.push({ sessionId, open }) },
     send: (actual, event) => { assert.deepEqual(actual, owner); if (rejectSend) return Promise.reject(Error('Menu send refused')); events.push(event) }, onError: error => errors.push(error.message),
@@ -180,6 +181,53 @@ test('native callbacks contain failed presentation and asynchronous send errors 
     await Promise.resolve(); await Promise.resolve()
     assert.deepEqual(f.events, []); assert.equal(f.errors.length, 1); assert.equal(f.stopped(), 1)
     f.click(held.generation, 'action-0', 'right-click'); assert.deepEqual(f.events, [])
+    f.menu.close()
+  }
+})
+
+test('closing native tracking before launch commit aborts that opening and permits a fresh ticket', () => {
+  const openings: UserRaycastMenuOpen[] = []
+  const f = fixture(opening => { openings.push(opening); return new Promise<void>(() => {}) }, false)
+  f.menu.restore({ title: 'Saved', tooltip: '', icon: '' }); const track = f.tracking()
+  track(true); assert.equal(openings.length, 1); assert.equal(openings[0]!.signal.aborted, false)
+  track(false); assert.equal(openings[0]!.signal.aborted, true)
+  track(true); assert.equal(openings.length, 2); assert.equal(openings[1]!.signal.aborted, false)
+  openings[1]!.commit(); f.menu.close(); assert.equal(openings[1]!.signal.aborted, true)
+  track(true); assert.equal(openings.length, 2)
+})
+
+test('closing and reopening after launch commit coalesces startup and handle close aborts the ticket', () => {
+  const openings: UserRaycastMenuOpen[] = []
+  const f = fixture(opening => { openings.push(opening); return new Promise<void>(() => {}) })
+  f.menu.restore({ title: 'Saved', tooltip: '', icon: '' }); const track = f.tracking()
+  track(true); assert.equal(openings.length, 1); assert.equal(openings[0]!.signal.aborted, false)
+  track(false); assert.equal(openings[0]!.signal.aborted, false)
+  track(true); assert.equal(openings.length, 1, 'Committed startup remains coalesced across tracking changes')
+  f.menu.close(); assert.equal(openings[0]!.signal.aborted, true)
+})
+
+test('an old rejected launch ticket cannot clear or report over a newer opening', async () => {
+  const openings: UserRaycastMenuOpen[] = [], gates: Array<ReturnType<typeof Promise.withResolvers<void>>> = []
+  const f = fixture(opening => { openings.push(opening); const gate = Promise.withResolvers<void>(); gates.push(gate); return gate.promise }, false)
+  f.menu.restore({ title: 'Saved', tooltip: '', icon: '' }); const track = f.tracking()
+  track(true); track(false); track(true)
+  assert.equal(openings.length, 2); assert.equal(openings[0]!.signal.aborted, true); assert.equal(openings[1]!.signal.aborted, false)
+  gates[0]!.reject(Error('retired opening failed')); await Promise.resolve(); await Promise.resolve()
+  assert.deepEqual(f.errors, [])
+  track(false); assert.equal(openings[1]!.signal.aborted, true)
+  track(true); assert.equal(openings.length, 3, 'The stale rejection did not clear the current opening ticket')
+  f.menu.close(); assert.equal(openings[2]!.signal.aborted, true)
+})
+
+test('normal Host cancellation stays quiet for synchronous and asynchronous openings while real failures remain retryable', async () => {
+  for (const asynchronous of [false, true]) for (const code of ['cancelled', 'busy'] as const) {
+    let calls = 0
+    const f = fixture(() => { calls++; const error = new UserRaycastCommandLaunchError(code); if (asynchronous) return Promise.reject(error); throw error })
+    f.menu.restore({ title: 'Saved', tooltip: '', icon: '' }); const track = f.tracking()
+    track(true); await Promise.resolve(); await Promise.resolve()
+    assert.equal(f.errors.length, code === 'cancelled' ? 0 : 1)
+    track(false); track(true); await Promise.resolve(); await Promise.resolve()
+    assert.equal(calls, 2); assert.equal(f.errors.length, code === 'cancelled' ? 0 : 2)
     f.menu.close()
   }
 })
