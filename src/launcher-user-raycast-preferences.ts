@@ -1,11 +1,15 @@
 import { snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferenceRequest, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 import { userRaycastPreferencePatch, type UserRaycastPreferenceValue } from './user-raycast-preferences.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
+import { snapshotUserRaycastPreferenceViewEvent, type UserRaycastPreferencePresentation } from './user-raycast-preference-contract.ts'
+
+let nextEditorId = 0
 
 /** A persistent settings form. Extension modules and saved password values never enter this renderer. */
 export function createUserRaycastPreferencesEditor(document: Document, bridge: LauncherPreloadBridge, options: Readonly<{
   busy: (busy: boolean, operation: 'load' | 'save' | 'pick') => void; saved: () => void; closed: () => void
 }>) {
+  const editorId = ++nextEditorId
   const element = document.createElement('section')
   element.dataset.userRaycastPreferences = 'true'; element.hidden = true
   element.style.display = 'none'
@@ -18,6 +22,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
   let generation = 0, disposed = false, pending = false, blocked = false
   let operation: 'load' | 'save' | 'pick' = 'load'
   let target: UserRaycastPreferenceRequest | undefined, snapshot: UserRaycastPreferenceView | undefined
+  let loading: Promise<boolean> | undefined
   const edits = new Map<string, UserRaycastPreferenceValue | null>()
   const fields = new Map<string, HTMLInputElement | HTMLSelectElement>()
   let save: HTMLButtonElement | undefined
@@ -32,7 +37,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
     for (const field of fields.values()) if (field instanceof document.defaultView!.HTMLInputElement && field.type === 'password') field.value = ''
     edits.clear(); fields.clear(); snapshot = undefined; target = undefined; save = undefined; content.replaceChildren()
   }
-  const close = (): void => { generation++; clear(); element.hidden = true; element.style.display = 'none'; status(''); busy(false); options.closed() }
+  const close = (): void => { generation++; loading = undefined; clear(); element.hidden = true; element.style.display = 'none'; status(''); busy(false); options.closed() }
   const button = (title: string, action: () => void): HTMLButtonElement => {
     const control = document.createElement('button'); control.type = 'button'; control.textContent = title
     control.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
@@ -53,7 +58,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
     if (!view.definitions.length) { const empty = document.createElement('p'); empty.textContent = 'This command has no declared preferences.'; empty.className = 'm-0 text-sm text-muted-foreground'; form.append(empty) }
     for (const [index, definition] of view.definitions.entries()) {
       const row = document.createElement('div'); row.className = 'flex min-w-0 flex-col gap-1'
-      const label = document.createElement('label'); label.className = 'font-medium'; label.htmlFor = `user-preference-${generation}-${index}`
+      const label = document.createElement('label'); label.className = 'font-medium'; label.htmlFor = `user-preference-${editorId}-${generation}-${index}`
       const name = (definition.kind === 'checkbox' ? definition.label || definition.title : definition.title || definition.label) || definition.name
       label.textContent = name
       if (definition.required) { const badge = document.createElement('span'); badge.textContent = 'Required'; badge.className = 'ml-2 text-xs text-muted-foreground'; label.append(badge) }
@@ -155,24 +160,90 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
   }
   return {
     element,
-    open: async (value: UserRaycastPreferenceRequest): Promise<void> => {
-      if (disposed) return
+    open: async (value: UserRaycastPreferenceRequest): Promise<boolean> => {
+      if (disposed) return false
       const request = snapshotUserRaycastPreferenceRequest(value)
-      if (!element.hidden && target?.id === request.id && target.digest === request.digest && target.command === request.command) { heading.focus(); return }
+      if (!element.hidden && target?.id === request.id && target.digest === request.digest && target.command === request.command) { heading.focus(); return loading ?? snapshot !== undefined }
       close()
       const token = generation
       target = request; element.hidden = false; element.style.display = ''; busy(true, 'load'); status('Loading Preferences…'); heading.focus()
-      try {
-        const view = snapshotUserRaycastPreferenceView(await bridge.userRaycastPreferencesGet(request))
-        if (!current(request, token)) return
-        if (view.id !== request.id || view.digest !== request.digest || view.command !== request.command) throw Error('Changed preference result')
-        draw(view); status(view.missingRequired.length || view.invalidSaved.length ? 'Review the marked settings before opening this command.' : '')
-      } catch { if (current(request, token)) status('Preferences could not be loaded. Close and reopen them to try again.', true) }
-      finally { if (current(request, token)) busy(false) }
+      const work = (async (): Promise<boolean> => {
+        try {
+          const view = snapshotUserRaycastPreferenceView(await bridge.userRaycastPreferencesGet(request))
+          if (!current(request, token)) return false
+          if (view.id !== request.id || view.digest !== request.digest || view.command !== request.command) throw Error('Changed preference result')
+          draw(view); status(view.missingRequired.length || view.invalidSaved.length ? 'Review the marked settings before opening this command.' : '')
+          return true
+        } catch { if (current(request, token)) status('Preferences could not be loaded. Close and reopen them to try again.', true); return false }
+        finally { if (current(request, token)) { loading = undefined; busy(false) } }
+      })()
+      loading = work
+      return work
     },
     close,
     setBlocked: (value: boolean): void => { blocked = value; controls() },
     get opened(): boolean { return !element.hidden },
     dispose: (): void => { disposed = true; close() },
   }
+}
+
+/** A Host-owned editor overlays the running command without selecting or stopping it. */
+export function createUserRaycastPreferencesDialog(document: Document, bridge: LauncherPreloadBridge, options: Readonly<{ saved?: () => void; closed?: () => void }> = {}) {
+  const element = document.createElement('dialog'), heading = document.createElement('h2')
+  element.dataset.userRaycastPreferencesDialog = 'true'
+  element.className = 'm-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-border bg-background p-4 text-foreground shadow-xl backdrop:bg-black/40'
+  heading.id = `user-preference-dialog-${++nextEditorId}`; heading.className = 'm-0 break-words text-lg font-semibold'; heading.tabIndex = -1
+  element.setAttribute('aria-labelledby', heading.id)
+  let active: UserRaycastPreferencePresentation | undefined, previousFocus: HTMLElement | null = null
+  let disposed = false, closing = false, opening = false, saving = false
+  const close = (notify = true): void => {
+    const view = active
+    if (!view) return
+    active = undefined; closing = true
+    try { editor.close(); if (element.open) element.close() } finally { closing = false }
+    if (notify) void bridge.userRaycastPreferencesDismiss({ editorId: view.editorId }).catch(() => {})
+    const focus = previousFocus; previousFocus = null
+    if (focus?.isConnected) focus.focus(); else options.closed?.()
+  }
+  const editor = createUserRaycastPreferencesEditor(document, bridge, {
+    busy: (busy, operation) => { saving = busy && operation === 'save' }, saved: () => options.saved?.(), closed: () => { if (!opening && !closing) close() },
+  })
+  editor.element.classList.remove('rounded-md', 'border', 'border-border', 'p-4'); editor.element.classList.add('mt-4')
+  element.append(heading, editor.element)
+  element.addEventListener('cancel', event => { event.preventDefault(); if (!saving) close() })
+  element.addEventListener('close', () => close())
+  // Native dialog focus containment and Escape remain in charge; root shortcuts must not close the underlying command.
+  element.addEventListener('keydown', event => event.stopPropagation())
+  const receive = async (raw: unknown): Promise<void> => {
+    let message
+    try { message = snapshotUserRaycastPreferenceViewEvent(raw) } catch { return }
+    if (disposed) return
+    if (message.type === 'close') { if (active?.editorId === message.editorId) close(false); return }
+    if (active) {
+      if (active.editorId === message.editorId) { heading.focus(); return }
+      await bridge.userRaycastPreferencesPresented({ editorId: message.editorId, applied: false }).catch(() => {})
+      return
+    }
+    const view = message
+    active = view; previousFocus = document.activeElement as HTMLElement | null
+    heading.textContent = `${view.title} Preferences`
+    try {
+      if (!element.isConnected) throw Error('Preferences dialog is detached')
+      element.showModal(); heading.focus()
+      opening = true
+      const loading = editor.open({ id: view.id, digest: view.digest, command: view.command })
+      opening = false
+      const loaded = await loading
+      if (disposed || active !== view) return
+      await bridge.userRaycastPreferencesPresented({ editorId: view.editorId, applied: loaded && element.open && element.isConnected })
+      if (!loaded && active === view) close(false)
+    } catch {
+      opening = false
+      if (active !== view) return
+      await bridge.userRaycastPreferencesPresented({ editorId: view.editorId, applied: false }).catch(() => {})
+      if (active === view) close()
+    }
+  }
+  const unsubscribe = bridge.onUserRaycastPreferencesView(message => { void receive(message) })
+  return { element, dispose: (): void => { if (disposed) return; disposed = true; unsubscribe(); close(); editor.dispose(); element.remove() } }
 }
