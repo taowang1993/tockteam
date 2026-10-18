@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "220f8364 saves the installed-extension preferences editor, guarded production IPC/proof bindings and large-response recovery. Root/independent75/75 and compilers0; final broader259files,2107passed,27skipped,2134total,zero failed/cancelled. All15saved/current paths,286pins and37groups match. Four confirmed P2 implementation issues fixed. Native pickers/Application projection, SDK openExtensionPreferences, actual guarded Desktop/installed/human and full handoff remain required; Goal/audit flags false.",
+  "checkpoint": "effe9e81 (plusc62ffa29) saves preference file/folder/application choosers, Application projection and owned pre-start cancellation. Root/independent95/95 and compilers0; final broader265files,2152passed,27skipped,2179total,zero failed/cancelled. All25saved/current paths,296pins and37groups match;1confirmed P2 shutdown finding fixed. Actual native/guarded Desktop/installed/human, SDK openExtensionPreferences and full handoff remain required; Goal/audit completion flags false.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "ff38a479dc4b1fd888260c9350fffd7e2c46234829e398fb5006ae195eb8d189"
+      "sha256": "3856446c3459df232a4d6f891c58cbb58f016488928d547e39777b1142450cea"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -59,7 +59,7 @@
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "9ea52f7a3cde16b00b9cb34cb343be3f2489f68db9938eb3d7a6b4b2627bc220"
+      "sha256": "e0b15ac34742c9df89e3b76cf34eeaec9116b8e8f0d3a3d1e94f58b9ed3eb763"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "deb45f0404e483d998407d852f7c4a33dcb4ab53ed564f252fccad280779da0b"
+      "sha256": "965f2e54b08a0a7f5ee4eb7063ebb08821eb8495b695eaf9d380d00b5cf810a3"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -79,7 +79,7 @@
     },
     {
       "path": "src/user-raycast-file-picker.ts",
-      "sha256": "894abae4c883fa0639ef7ce79a5c2c8c04d63c4cab78015efb301d46de0e9829"
+      "sha256": "97349264202535ed30292860ccce646a62a0ef993e6a28f619a596be87fa5564"
     },
     {
       "path": "src/user-raycast-menu.ts",
@@ -87,7 +87,7 @@
     },
     {
       "path": "src/user-raycast-applications.ts",
-      "sha256": "eb1caecf756ec4adc721edd3cc458af2dc615d1c8c06ce794b1fceb03179c024"
+      "sha256": "4d9b6ed93a5abe3934149a5695f15b194370737113f24734639bc55967b9d8bd"
     },
     {
       "path": "src/user-raycast-install.ts",
@@ -115,7 +115,7 @@
     },
     {
       "path": "scripts/user-raycast-command-owner-proof.mjs",
-      "sha256": "0db4b2189f84fb35d8582b30be5a5abc328e75be8262ec8457129a6be436dcb4"
+      "sha256": "2f00f5f0e4ce1f6a7b38c0a6a447518184c4649c6a2d0ddfd5ae7088b4571509"
     },
     {
       "path": "scripts/user-raycast-proof-waits.mjs",
@@ -175,11 +175,11 @@
     },
     {
       "path": "src/launcher-preload-bridge.ts",
-      "sha256": "3832170d0c1b275769608c2b32abaf0ddc44e2382663d1f2d31b1fe2915b9cad"
+      "sha256": "cdfdbfffd237813d616065dd1b924c9128025dc3ad56dfe91681724d0168deb4"
     },
     {
       "path": "src/user-raycast-install-selection.ts",
-      "sha256": "b9a22961c96ed1b5f72453a273e69de1fd90110c4ef06c293f559511917041c5"
+      "sha256": "b68e09db293ba3fe28355a14be77b0e6081955c54e1f4aa318dc92562e015d8e"
     },
     {
       "path": "src/launcher-user-raycast-installations.ts",
@@ -187,15 +187,15 @@
     },
     {
       "path": "src/user-raycast-ipc.ts",
-      "sha256": "659a4f230416e9ac98585d9a089d550c28e82119c8ce36e02a35a034c9bc496c"
+      "sha256": "02f14826d9f1586e256ef7020b9d731cbcaa99f2d3cfd5795ccfe3037d81e974"
     },
     {
       "path": "scripts/user-raycast-argument-proof.mjs",
-      "sha256": "5f9195b9f7f4cd60fb6d830b0598e2b150d8b5ee0283b3a7d51a5ecb6e8ee9f0"
+      "sha256": "7987a155d3aa26ed339ccbf475984275fe36fadc9a6edfec4aec4853621f87e8"
     },
     {
       "path": "scripts/user-raycast-installation-proof.mjs",
-      "sha256": "d9a75940903df6c96d01db0c3b94ba234cf494f618d0a566cc57c2d9c9e7b153"
+      "sha256": "021247f20d08192e252f11cd28cbd7839f8b68dd654c6d5f178d7b7ac9588aa7"
     },
     {
       "path": "tests/user-raycast-installation-main.test.ts",
@@ -207,7 +207,7 @@
     },
     {
       "path": "tests/user-raycast-installation-proof.test.ts",
-      "sha256": "3066ce3683d3b2d3787df77a75d08ba4cb183deaa63102390921a9215103963f"
+      "sha256": "87aee76bf26f89765841d19ca495b96417d1f8b77f1c47ba12046fbbea551572"
     },
     {
       "path": "tests/user-raycast-installation-ipc.test.ts",
@@ -1143,11 +1143,11 @@
     },
     {
       "path": "src/launcher-user-raycast-preferences.ts",
-      "sha256": "eb42f3ca08701f4e345f0ec447d898f09a53cc20c6fd4d1e393878e8ede79ec5"
+      "sha256": "7ea7dedd007a436119c7609cddf3f09c6ac89549e96a1b403270fe39f9e1ca8d"
     },
     {
       "path": "src/user-raycast-preference-contract.ts",
-      "sha256": "6deab31eb9efc1a5dbf99c2cd6630bf46149807d629fd44cf508b267bfba6623"
+      "sha256": "576b90b312ceb05ddd4e8a9b0026b82aa1bb7eee7e3f1c18581e0b6b08ff88c0"
     },
     {
       "path": "tests/user-raycast-collection-renderer.test.ts",
@@ -1159,7 +1159,47 @@
     },
     {
       "path": "tests/user-raycast-preferences-renderer.test.ts",
-      "sha256": "50cf04e92c2b8f428dd8a37211a21f9adbe06726f6fe152ad0dd4e499ebd340a"
+      "sha256": "e11e6c2fae8ce5003f16986e36a1d9ea644e0c9a113ecaabecec3d5fef917cbd"
+    },
+    {
+      "path": "src/user-raycast-applications.m",
+      "sha256": "743f22533646213598e5dd593ae7cc5f23b97f394f05067b2f29c9cb29aee974"
+    },
+    {
+      "path": "src/user-raycast-preference-applications.ts",
+      "sha256": "efb454acd4f51330328e258fe9d8f939ef60cd8859a21f14aa24a48ed93d08a3"
+    },
+    {
+      "path": "tests/user-raycast-native-applications-main.test.ts",
+      "sha256": "4150148fd226f6cbbe0845262bcb589b80d03d4ed6203ef9af1d46b7649ac24b"
+    },
+    {
+      "path": "tests/user-raycast-native-applications-runtime.test.ts",
+      "sha256": "921d7d71e9eee68e1a0cb0c0ec1358931785786aa1a7db80ccd0f31bc34cc3ae"
+    },
+    {
+      "path": "tests/user-raycast-preference-application-reader.test.ts",
+      "sha256": "eab72476adb4c81e4fac483e18125ae9704bcdd794f3f11edfc7fa06217a37fe"
+    },
+    {
+      "path": "tests/user-raycast-preference-applications-child.test.ts",
+      "sha256": "ec6cee2ec796a3d7835457677907c1f7a5ca04452d0976d0719261158dbc9d86"
+    },
+    {
+      "path": "tests/user-raycast-preference-applications.test.ts",
+      "sha256": "1276ba88e32f4e6ac4260d2b17294ed184edd4ada58352754ab5ab36e4176899"
+    },
+    {
+      "path": "tests/user-raycast-preference-picker-contract.test.ts",
+      "sha256": "4e78ed7650ddb719e9acef549e4464d80c1df4133b6b2d410439a014b090571f"
+    },
+    {
+      "path": "tests/user-raycast-preference-picker-main.test.ts",
+      "sha256": "b32333e993f75d7510cd33ccf1d4603dbdc8e287eecc14c5fa5d7f2d0eefc72d"
+    },
+    {
+      "path": "tests/user-raycast-preference-picker.test.ts",
+      "sha256": "b1d1af1f85fdd8836d9f74936affc37955ba010543d6711cc519310c7e315749"
     }
   ],
   "verification": {
@@ -5405,6 +5445,70 @@
       "fullPreferencesImplemented": false,
       "handoffAcceptanceComplete": false,
       "evidence": ".beads/reports/2026-10-19-raycast-preferences-editor.md"
+    },
+    "preferencePickers": {
+      "sourceCommit": "effe9e8129b496e018e6071f994057eab5758cea",
+      "sourceTree": "95dfd96222763aa449c12d32ed97facc9ec1f461",
+      "baseline": "0814bee9",
+      "evidence": ".beads/reports/2026-10-19-raycast-preference-pickers.md",
+      "rootFocused": {
+        "passed": 95,
+        "failed": 0,
+        "skipped": 0,
+        "log": "/tmp/tockteam-preference-picker-focused-final.log",
+        "manifest": "/tmp/tockteam-preference-picker-focused-final-manifest.json"
+      },
+      "independentFocused": {
+        "passed": 95,
+        "log": "/tmp/preference-picker-independent-final.log",
+        "manifest": "/tmp/preference-picker-independent-final-manifest.json"
+      },
+      "rootCompiler": {
+        "exitCode": 0,
+        "log": "/tmp/tockteam-preference-picker-typecheck-final.log"
+      },
+      "independentCompiler": {
+        "exitCode": 0,
+        "log": "/tmp/preference-picker-independent-typecheck.log"
+      },
+      "broader": {
+        "files": 265,
+        "total": 2179,
+        "passed": 2152,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 27,
+        "exitCode": 0,
+        "log": "/tmp/tockteam-preference-picker-broader-saved.log",
+        "manifest": "/tmp/tockteam-preference-picker-broader-saved-manifest.json"
+      },
+      "nativeCompilation": {
+        "exitCode": 0,
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "bytes": 106304,
+        "helperExecuted": false,
+        "log": "/tmp/tockteam-preference-native-build-check.log"
+      },
+      "review": {
+        "confirmedFindings": 1,
+        "fixed": 1,
+        "openConfirmed": 0,
+        "allThreeReferences": true
+      },
+      "sourceAudit": "/tmp/tockteam-preference-picker-source-audit.json",
+      "graph": "/tmp/tockteam-preference-picker-graphs.json",
+      "cleanup": "/tmp/tockteam-preference-picker-cleanup.json",
+      "recordedAvailableGroupsStopped": 1172,
+      "recordedWrappersStopped": 58,
+      "exactBroaderApplicationRootsRemoved": 14,
+      "exactInterruptedPickerRootRemoved": 1,
+      "ownedPreview": "not-verified",
+      "nativeDialogs": "not-verified",
+      "installed": "not-verified",
+      "humanAcceptance": "not-verified"
     }
   },
   "requirements": [
@@ -5777,12 +5881,12 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "Declared core plus installed preferences Host/IPC/preload/JSDOM/proof tests; final root/independent75/75, broader2107passed/27skipped/0failed. Reports: .beads/reports/2026-10-19-raycast-declared-preferences.md and .beads/reports/2026-10-19-raycast-preferences-editor.md",
+        "source": "Declared preferences, persistent redacted editor, finite native chooser policy, selected-owner production IPC/preload/DOM and real first-party child Application projection. Latest root/independent95/95, compiler0 and broader2152passed/27skipped/0failed. Reports: .beads/reports/2026-10-19-raycast-declared-preferences.md, .beads/reports/2026-10-19-raycast-preferences-editor.md, .beads/reports/2026-10-19-raycast-preference-pickers.md",
         "ownedPreview": "not-verified",
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.2",
-      "limitations": "Defaults, bounded Host overrides/cold reopen, revision/file checks, required/invalid import gates, selected-owner production IPC and persistent redacted-password editor are verified through source/private first-party/DOM checks. Native file/directory/app selection, nonempty appPicker Application projection, SDK openExtensionPreferences Promise/routing, actual guarded renderer/keyboard/accessibility/screenshot, Desktop/installed/human and full preferences acceptance remain open. Application input is explicitly read-only/reset-only until supported; a nonempty declared default still blocks launch. Selected custom savePreferenceValues remains rejected; it is not a pinned SDK setter."
+      "limitations": "Defaults, bounded Host overrides/cold reopen, revision/file checks, required/invalid import gates, selected-owner IPC/editor, file/folder/app chooser draft and cancellation custody, and saved/default Application projection are verified through source/private first-party/fake-native/DOM checks. Actual native selection/dismissal/path races, guarded renderer/keyboard/accessibility/screenshots, Desktop/installed/human, SDK openExtensionPreferences Promise/routing and full preferences acceptance remain open. Application paths use a chooser and read-only field; reset remains available. Selected custom savePreferenceValues remains rejected; it is not a pinned SDK setter."
     },
     {
       "id": "feedback",
