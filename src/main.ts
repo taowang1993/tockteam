@@ -33,6 +33,8 @@ import { readUserRaycastClipboard } from './user-raycast-clipboard.ts'
 import { requestUserRaycastFileSelection } from './user-raycast-file-picker.ts'
 import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
+import { createUserRaycastDesktopMenu } from './user-raycast-desktop-menu.ts'
+import { createUserRaycastMacMenu } from './user-raycast-mac-menu.ts'
 import { registerUserRaycastIpcHandlers } from './user-raycast-ipc.ts'
 import { USER_RAYCAST_IPC, isUserRaycastWebUrl, type UserRaycastStatus } from './user-raycast-contract.ts'
 import { randomBytes } from 'node:crypto'
@@ -606,6 +608,8 @@ let tockTutorPreviousThemeSource: 'system' | 'light' | 'dark' | undefined
 let trustedRaycast: TrustedRaycastManager | undefined
 let userRaycast: UserRaycastCommandOwner | undefined
 let userRaycastMenuTray: Tray | undefined
+let userRaycastMenuTraySession: string | undefined
+let userRaycastDesktopMenu: ReturnType<typeof createUserRaycastDesktopMenu> | undefined
 let userRaycastCatalog: UserRaycastInstallCatalog | undefined
 let userRaycastSelection: UserRaycastInstallSelection | undefined
 let userRaycastRegistry: UserRaycastRegistry | undefined
@@ -2345,6 +2349,16 @@ function initializeLauncher(): void {
       close: async () => { await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
+    userRaycastDesktopMenu = createUserRaycastDesktopMenu({
+      createNative: click => createUserRaycastMacMenu(join(trustedCandidateRoot, 'user-raycast', 'menu-native.node'), click),
+      icon: () => {
+        const image = nativeImage.createFromBuffer(userRaycast!.menuIcon()).resize({ width: 36, height: 36 })
+        if (image.isEmpty()) throw new Error('Approved menu icon is invalid')
+        return image.toPNG()
+      },
+      send: (owner, event) => { if (!userRaycast) throw new Error('Extension menu is unavailable'); return userRaycast.send(owner, event) },
+      onError: () => appendLog('desktop', 'Extension menu action failed. Reopen the menu and try again.'),
+    })
     userRaycast = new UserRaycastCommandOwner({
       get install() { return userRaycastSelection!.install },
       resolveInstall: namespace => userRaycastCatalog?.resolveInstall(namespace),
@@ -2370,13 +2384,16 @@ function initializeLauncher(): void {
         return Object.freeze({ webContentsId: window.webContents.id })
       },
       onMessage: (owner, message, command) => {
-        if (command.mode === 'menu-bar' && (message.type === 'ready' || message.type === 'patch')) {
-          if (message.extensionId !== 'color-picker') throw new Error('This menu-bar command is unsupported')
+        if (command.mode === 'menu-bar' && message.extensionId !== 'color-picker' && (message.type === 'ready' || message.type === 'patch' || message.type === 'outcome')) {
+          userRaycastDesktopMenu!.accept(owner, message)
+        }
+        if (command.mode === 'menu-bar' && message.extensionId === 'color-picker' && (message.type === 'ready' || message.type === 'patch')) {
           if (!userRaycastMenuTray) {
             const icon = nativeImage.createFromBuffer(userRaycast!.menuIcon()).resize({ width: 18, height: 18 })
             if (icon.isEmpty()) throw new Error('Approved menu icon is invalid')
             userRaycastMenuTray = new Tray(icon)
             userRaycastMenuTray.setToolTip('Color Picker')
+            userRaycastMenuTraySession = message.sessionId
           }
           userRaycastMenuTray.setContextMenu(Menu.buildFromTemplate(colorPickerMenu(message.root, eventId => {
             try { userRaycast?.send(owner, { sessionId: message.sessionId, revision: message.revision, eventId, kind: 'action' }) }
@@ -2386,7 +2403,8 @@ function initializeLauncher(): void {
         const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
         if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
       },
-      onError: (_owner, error, command) => { if (command.mode === 'menu-bar') destroyUserRaycastMenu(); appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
+      onError: (_owner, error) => { appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
+      onRetire: (_owner, sessionId, command) => { if (command.mode === 'menu-bar' && sessionId !== undefined) destroyUserRaycastMenu(sessionId) },
       createManager: (command, callbacks, install) => new UserRaycastManager({
       install,
       runtime: join(trustedCandidateRoot, 'user-raycast'),
@@ -4034,9 +4052,13 @@ function setLauncherTrayVisible(visible: boolean): void {
   }
 }
 
-function destroyUserRaycastMenu(): void {
-  userRaycastMenuTray?.destroy()
-  userRaycastMenuTray = undefined
+function destroyUserRaycastMenu(sessionId?: string): void {
+  if (sessionId === undefined || userRaycastMenuTraySession === sessionId) {
+    userRaycastMenuTray?.destroy()
+    userRaycastMenuTray = undefined
+    userRaycastMenuTraySession = undefined
+  }
+  userRaycastDesktopMenu?.close(sessionId)
 }
 
 function initializeLauncherTray(): void {

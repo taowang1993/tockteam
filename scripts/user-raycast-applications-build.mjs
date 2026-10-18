@@ -6,10 +6,7 @@ import { promisify } from 'node:util'
 
 const execFileAsync = promisify(execFile)
 
-/** Build one first-party, read-only macOS helper; never compile selected extension code. */
-export async function buildUserRaycastApplications(output) {
-  if (process.platform !== 'darwin') return
-  if (!isAbsolute(output)) throw new Error('Application helper output must be absolute')
+export function userRaycastMacToolchain() {
   const toolchains = [
     ['/Library/Developer/CommandLineTools/usr/bin/clang', '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk'],
     ['/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang', '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk'],
@@ -18,7 +15,14 @@ export async function buildUserRaycastApplications(output) {
     try { accessSync(compiler, constants.X_OK); return existsSync(sdk) } catch { return false }
   })
   if (!toolchain) throw new Error('Building macOS application reads requires an installed Apple command-line toolchain')
-  const [compiler, sdk] = toolchain
+  return toolchain
+}
+
+/** Build one first-party, read-only macOS helper; never compile selected extension code. */
+export async function buildUserRaycastApplications(output) {
+  if (process.platform !== 'darwin') return
+  if (!isAbsolute(output)) throw new Error('Application helper output must be absolute')
+  const [compiler, sdk] = userRaycastMacToolchain()
   mkdirSync(output, { recursive: true })
   const temporary = mkdtempSync(join(output, '.applications-build-'))
   const binary = join(temporary, 'applications-helper')

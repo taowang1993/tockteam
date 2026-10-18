@@ -30,6 +30,7 @@ export class UserRaycastCommandOwner {
     foregroundOwner?: (owner: UserRaycastOwner) => Promise<UserRaycastOwner>
     onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage, command: UserRaycastCommandContext) => void
     onError?: (owner: UserRaycastOwner, error: Error, command: UserRaycastCommandContext) => void
+    onRetire?: (owner: UserRaycastOwner, sessionId: string | undefined, command: UserRaycastCommandContext) => void | Promise<void>
   }>
   constructor(options: UserRaycastCommandOwner['options']) { this.options = options }
   get childPid(): number | undefined { return [...this.slots].map(slot => slot.manager.childPid).find(pid => pid !== undefined) }
@@ -149,7 +150,11 @@ export class UserRaycastCommandOwner {
   }
   private retire(slot: Slot): Promise<void> {
     if (slot.retirement) return slot.retirement
-    const pending = slot.manager.close().then(() => { this.slots.delete(slot) })
+    const pending = Promise.allSettled([slot.manager.close(), Promise.resolve().then(() => this.options.onRetire?.(slot.owner, slot.sessionId, slot.context))]).then(results => {
+      const failed = results.find(result => result.status === 'rejected')
+      if (failed?.status === 'rejected') throw failed.reason
+      this.slots.delete(slot)
+    })
     slot.retirement = pending
     void pending.catch(() => { slot.cleanupFailed = true; if (slot.retirement === pending) delete slot.retirement })
     return pending

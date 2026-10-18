@@ -8,6 +8,7 @@ import { build } from 'esbuild'
 import { buildTrustedRaycast } from './trusted-raycast-build.mjs'
 import { buildUserRaycast } from './user-raycast-build.mjs'
 import { buildUserRaycastApplications } from './user-raycast-applications-build.mjs'
+import { buildUserRaycastMacMenu } from './user-raycast-menu-build.mjs'
 import {
   LAUNCHER_LOCAL_EXTENSION_ASSET_HASHES,
   LAUNCHER_LOCAL_EXTENSION_IMAGE_KEYS,
@@ -93,6 +94,7 @@ await buildTrustedRaycast(dist, join(root, 'plugins', 'trusted-raycast', 'vendor
 await buildTrustedRaycast(dist, join(root, 'plugins', 'trusted-raycast', 'vendor', 'can-i-use.tar'), 'can-i-use')
 await buildUserRaycast(join(dist, 'user-raycast'))
 await buildUserRaycastApplications(join(dist, 'user-raycast'))
+await buildUserRaycastMacMenu(join(dist, 'user-raycast'))
 
 const pluginPackages = [
   { directory: 'trusted-raycast', hostOnly: true },

@@ -1,0 +1,245 @@
+#define NAPI_VERSION 8
+#include <node_api.h>
+#import <AppKit/AppKit.h>
+#include <string>
+#include <cstring>
+#include <memory>
+
+static const size_t WireBytes = 2 * 1024 * 1024;
+static BOOL exact(id value, NSArray<NSString *> *keys) {
+  return [value isKindOfClass:NSDictionary.class] && [[NSSet setWithArray:[value allKeys]] isEqualToSet:[NSSet setWithArray:keys]];
+}
+static BOOL boolean(id value) { return [value isKindOfClass:NSNumber.class] && CFGetTypeID((__bridge CFTypeRef)value) == CFBooleanGetTypeID(); }
+static BOOL text(id value, NSUInteger limit, NSUInteger *total) {
+  if (![value isKindOfClass:NSString.class]) return NO;
+  NSData *bytes = [value dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
+  if (!bytes || bytes.length > limit || [value rangeOfString:[NSString stringWithFormat:@"%C", (unichar)0]].location != NSNotFound) return NO;
+  // Private symbol names may be longer than public enum tokens; the source tree keeps its 64 KiB gate.
+  if (total && (*total += bytes.length) > 131072) return NO;
+  return YES;
+}
+static BOOL match(NSString *value, NSString *pattern) { return [value rangeOfString:pattern options:NSRegularExpressionSearch].location != NSNotFound; }
+static BOOL rows(id value, NSUInteger depth, NSUInteger nesting, NSUInteger *count, NSUInteger *items, NSUInteger *bytes, NSMutableSet *handles) {
+  if (![value isKindOfClass:NSArray.class] || [value count] > 512 || depth > 16) return NO;
+  for (id row in value) {
+    if (!exact(row, @[@"kind", @"title", @"subtitle", @"tooltip", @"symbol", @"alternate", @"key", @"modifiers", @"eventId", @"children"]) || ++*count > 512) return NO;
+    NSString *kind = row[@"kind"];
+    if (![@[@"item", @"heading", @"separator", @"submenu"] containsObject:kind] || !boolean(row[@"alternate"])) return NO;
+    for (NSString *key in @[@"title", @"subtitle", @"tooltip", @"symbol", @"key", @"eventId"]) {
+      if (!text(row[key], [key isEqualToString:@"tooltip"] ? 4096 : 512, bytes)) return NO;
+    }
+    NSNumber *modifiers = row[@"modifiers"];
+    if (![modifiers isKindOfClass:NSNumber.class] || boolean(modifiers) || modifiers.doubleValue != modifiers.intValue || modifiers.intValue < 0 || modifiers.intValue > 15) return NO;
+    if ([row[@"symbol"] length] && !match(row[@"symbol"], @"^[a-z0-9.]{1,128}$")) return NO;
+    NSString *event = row[@"eventId"];
+    if (event.length && (!match(event, @"^action-(0|[1-9][0-9]{0,15})$") || [handles containsObject:event])) return NO;
+    if (event.length) [handles addObject:event];
+    if ([kind isEqualToString:@"item"]) { if (++*items > 256) return NO; }
+    else if (event.length || [row[@"alternate"] boolValue] || [row[@"key"] length] || modifiers.intValue) return NO;
+    NSUInteger next = nesting + ([kind isEqualToString:@"submenu"] ? 1 : 0);
+    if (next > 8 || !rows(row[@"children"], depth + 1, next, count, items, bytes, handles)) return NO;
+    if (![kind isEqualToString:@"submenu"] && [row[@"children"] count]) return NO;
+    NSString *key = row[@"key"];
+    if (key.length && !(key.length == 1 && [@"abcdefghijklmnopqrstuvwxyz0123456789.,;=+-[]{}«»()/\\'`§^@$ " containsString:key])
+      && ![@[@"enter", @"backspace", @"delete", @"tab", @"arrowup", @"arrowdown", @"arrowleft", @"arrowright", @"pageup", @"pagedown", @"home", @"end", @"escape"] containsObject:key]) return NO;
+  }
+  return YES;
+}
+static NSDictionary *decode(NSString *wire) {
+  NSData *data = [wire dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
+  if (!data || data.length > WireBytes) return nil;
+  id snapshot = [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
+  if (!exact(snapshot, @[@"generation", @"title", @"tooltip", @"symbol", @"image", @"loading", @"busy", @"rows"])) return nil;
+  NSUInteger count = 0, items = 0, bytes = 0;
+  if (!text(snapshot[@"generation"], 128, NULL) || !match(snapshot[@"generation"], @"^[a-f0-9-]{36}$") || !boolean(snapshot[@"loading"]) || !boolean(snapshot[@"busy"])) return nil;
+  for (NSString *key in @[@"title", @"tooltip", @"symbol"]) if (!text(snapshot[key], [key isEqualToString:@"tooltip"] ? 4096 : 512, &bytes)) return nil;
+  if ([snapshot[@"symbol"] length] && !match(snapshot[@"symbol"], @"^[a-z0-9.]{1,128}$")) return nil;
+  if (!text(snapshot[@"image"], 1398104, NULL) || !rows(snapshot[@"rows"], 0, 0, &count, &items, &bytes, [NSMutableSet set])) return nil;
+  return snapshot;
+}
+static NSEventModifierFlags modifiers(NSUInteger flags) {
+  return (flags & 1 ? NSEventModifierFlagCommand : 0) | (flags & 2 ? NSEventModifierFlagControl : 0)
+    | (flags & 4 ? NSEventModifierFlagOption : 0) | (flags & 8 ? NSEventModifierFlagShift : 0);
+}
+static NSString *equivalent(NSString *key) {
+  NSDictionary *keys = @{@"enter": @"\r", @"backspace": @"\x08", @"delete": @"\x7f", @"tab": @"\t", @"escape": @"\x1b",
+    @"arrowup": @"\uf700", @"arrowdown": @"\uf701", @"arrowleft": @"\uf702", @"arrowright": @"\uf703", @"home": @"\uf729", @"end": @"\uf72b", @"pageup": @"\uf72c", @"pagedown": @"\uf72d"};
+  return keys[key] ?: key;
+}
+static NSImage *symbol(NSString *name) {
+  if (!name.length) return nil;
+  NSImage *image = [NSImage imageWithSystemSymbolName:name accessibilityDescription:nil];
+  if (!image) @throw [NSException exceptionWithName:@"UnsupportedSymbol" reason:@"Unsupported menu symbol" userInfo:nil];
+  image.size = NSMakeSize(16, 16);
+  return image;
+}
+static NSImage *png(NSString *encoded) {
+  NSData *bytes = [[NSData alloc] initWithBase64EncodedString:encoded options:0];
+  if (!bytes || bytes.length < 24 || bytes.length > 1024 * 1024) return nil;
+  const unsigned char *p = (const unsigned char *)bytes.bytes;
+  const unsigned char signature[8] = {137,80,78,71,13,10,26,10};
+  uint32_t width = 0, height = 0; memcpy(&width, p + 16, 4); memcpy(&height, p + 20, 4); width = CFSwapInt32BigToHost(width); height = CFSwapInt32BigToHost(height);
+  if (memcmp(p, signature, 8) || !width || !height || width > 1024 || height > 1024) return nil;
+  NSImage *image = [[NSImage alloc] initWithData:bytes];
+  if (image) image.size = NSMakeSize(18, 18);
+  return image;
+}
+
+struct Click { std::string generation, event, type; };
+static void deliver(napi_env env, napi_value callback, void *, void *data) {
+  std::unique_ptr<Click> click(static_cast<Click *>(data));
+  if (!env || !callback) return;
+  napi_value args[3], receiver;
+  if (napi_get_undefined(env, &receiver) != napi_ok
+    || napi_create_string_utf8(env, click->generation.c_str(), click->generation.size(), &args[0]) != napi_ok
+    || napi_create_string_utf8(env, click->event.c_str(), click->event.size(), &args[1]) != napi_ok
+    || napi_create_string_utf8(env, click->type.c_str(), click->type.size(), &args[2]) != napi_ok) return;
+  napi_call_function(env, receiver, callback, 3, args, nullptr);
+}
+
+@interface TockTeamExtensionMenu : NSObject <NSMenuDelegate>
+@property(nonatomic, strong) NSStatusItem *status;
+@property(nonatomic, strong) NSDictionary *snapshot;
+@property(nonatomic, strong) NSDictionary *deferred;
+@property(nonatomic, strong) NSMenu *deferredMenu;
+@property(nonatomic, strong) NSImage *image;
+@property(nonatomic, copy) NSString *imageBytes;
+@property(nonatomic) napi_threadsafe_function dispatch;
+@property(nonatomic) BOOL tracking;
+@property(nonatomic) BOOL closed;
+- (void)update:(NSDictionary *)snapshot;
+- (void)close;
+@end
+
+@implementation TockTeamExtensionMenu
+- (void)invoke:(NSMenuItem *)item {
+  if (self.closed || !self.dispatch || [self.snapshot[@"busy"] boolValue]) return;
+  NSDictionary *identity = item.representedObject;
+  if (![identity isKindOfClass:NSDictionary.class]) return;
+  NSEvent *event = NSApp.currentEvent;
+  BOOL right = event && (event.type == NSEventTypeRightMouseDown || event.type == NSEventTypeRightMouseUp || (event.type == NSEventTypeOtherMouseUp && event.buttonNumber == 1));
+  auto click = std::make_unique<Click>(Click{[identity[@"generation"] UTF8String], [identity[@"eventId"] UTF8String], right ? "right-click" : "left-click"});
+  if (napi_call_threadsafe_function(self.dispatch, click.get(), napi_tsfn_nonblocking) == napi_ok) click.release();
+}
+- (NSMenu *)menu:(NSArray *)rows snapshot:(NSDictionary *)snapshot {
+  NSMenu *menu = [[NSMenu alloc] initWithTitle:@""]; menu.autoenablesItems = NO; menu.delegate = self;
+  for (NSDictionary *row in rows) {
+    NSString *kind = row[@"kind"];
+    if ([kind isEqualToString:@"separator"]) { [menu addItem:NSMenuItem.separatorItem]; continue; }
+    NSString *title = row[@"title"], *subtitle = row[@"subtitle"];
+    NSString *combined = subtitle.length ? [NSString stringWithFormat:@"%@  %@", title, subtitle] : title;
+    NSMenuItem *item = [[NSMenuItem alloc] initWithTitle:combined action:nil keyEquivalent:equivalent(row[@"key"])];
+    item.toolTip = row[@"tooltip"]; item.image = symbol(row[@"symbol"]);
+    if (subtitle.length) {
+      NSMutableAttributedString *label = [[NSMutableAttributedString alloc] initWithString:combined attributes:@{NSFontAttributeName: [NSFont menuFontOfSize:0]}];
+      [label addAttribute:NSForegroundColorAttributeName value:NSColor.secondaryLabelColor range:NSMakeRange(title.length + 2, subtitle.length)]; item.attributedTitle = label;
+    }
+    item.keyEquivalentModifierMask = modifiers([row[@"modifiers"] unsignedIntegerValue]);
+    if ([row[@"alternate"] boolValue]) { item.alternate = YES; item.keyEquivalentModifierMask |= NSEventModifierFlagOption; }
+    if ([kind isEqualToString:@"submenu"]) { item.submenu = [self menu:row[@"children"] snapshot:snapshot]; item.enabled = [row[@"children"] count] > 0 && ![snapshot[@"busy"] boolValue]; }
+    else {
+      item.enabled = [kind isEqualToString:@"item"] && [row[@"eventId"] length] > 0 && ![snapshot[@"busy"] boolValue];
+      if (item.enabled) { item.target = self; item.action = @selector(invoke:); item.representedObject = @{@"generation": snapshot[@"generation"], @"eventId": row[@"eventId"]}; }
+    }
+    [menu addItem:item];
+  }
+  if (!rows.count) { NSMenuItem *empty = [[NSMenuItem alloc] initWithTitle:[snapshot[@"loading"] boolValue] ? @"Loading…" : @"No Actions" action:nil keyEquivalent:@""]; empty.enabled = NO; [menu addItem:empty]; }
+  return menu;
+}
+- (void)button:(NSDictionary *)snapshot {
+  NSString *title = snapshot[@"title"];
+  if ([snapshot[@"loading"] boolValue]) title = [title stringByAppendingString:@" …"];
+  self.status.button.title = title; self.status.button.toolTip = snapshot[@"tooltip"];
+  self.status.button.image = [snapshot[@"symbol"] length] ? symbol(snapshot[@"symbol"]) : self.image;
+  self.status.button.imagePosition = NSImageLeft;
+  self.status.button.cell.lineBreakMode = NSLineBreakByTruncatingTail;
+  CGFloat width = [title sizeWithAttributes:@{NSFontAttributeName: [NSFont menuBarFontOfSize:0]}].width + 32;
+  self.status.length = MIN(240, MAX(24, width));
+}
+- (void)disable:(NSMenu *)menu {
+  for (NSMenuItem *item in menu.itemArray) { item.enabled = NO; if (item.submenu) [self disable:item.submenu]; }
+}
+- (void)update:(NSDictionary *)snapshot {
+  if (self.closed) @throw [NSException exceptionWithName:@"ClosedMenu" reason:@"Native menu is closed" userInfo:nil];
+  NSImage *image = [self.imageBytes isEqualToString:snapshot[@"image"]] ? self.image : png(snapshot[@"image"]);
+  if (!image) @throw [NSException exceptionWithName:@"InvalidImage" reason:@"Invalid menu image" userInfo:nil];
+  if ([snapshot[@"symbol"] length]) symbol(snapshot[@"symbol"]);
+  NSMenu *prepared = [self menu:snapshot[@"rows"] snapshot:snapshot];
+  self.image = image; self.imageBytes = snapshot[@"image"];
+  if (!self.status) self.status = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
+  if (!self.status || !self.status.button) @throw [NSException exceptionWithName:@"UnavailableMenu" reason:@"Native menu is unavailable" userInfo:nil];
+  if (self.tracking) {
+    // Do not move an open anchor or retarget a row beneath the pointer. Reopen for changed content.
+    self.deferred = snapshot; self.deferredMenu = prepared; [self disable:self.status.menu]; return;
+  }
+  self.snapshot = snapshot; self.status.menu = prepared; [self button:snapshot];
+}
+- (void)menuWillOpen:(NSMenu *)menu { if (menu == self.status.menu) self.tracking = YES; }
+- (void)menuDidClose:(NSMenu *)menu {
+  if (menu != self.status.menu) return;
+  self.tracking = NO;
+  if (!self.closed && self.deferred) {
+    NSDictionary *next = self.deferred; NSMenu *prepared = self.deferredMenu; self.deferred = nil; self.deferredMenu = nil;
+    self.snapshot = next; self.status.menu = prepared; [self button:next];
+  }
+}
+- (void)close {
+  self.closed = YES;
+  @try { [self.status.menu cancelTrackingWithoutAnimation]; if (self.status) [NSStatusBar.systemStatusBar removeStatusItem:self.status]; self.status = nil; }
+  @finally {
+    self.snapshot = nil; self.deferred = nil; self.deferredMenu = nil;
+    if (self.dispatch) { napi_release_threadsafe_function(self.dispatch, napi_tsfn_abort); self.dispatch = nullptr; }
+  }
+}
+@end
+
+struct State { __strong TockTeamExtensionMenu *owner; napi_env env; bool hook; };
+static void cleanup(void *data) { auto state = static_cast<State *>(data); state->hook = false; @try { [state->owner close]; } @catch (NSException *) {} }
+static void finalize(napi_env env, void *data, void *) {
+  auto state = static_cast<State *>(data); if (state->hook) napi_remove_env_cleanup_hook(env, cleanup, state);
+  @try { [state->owner close]; } @catch (NSException *) {} delete state;
+}
+static napi_value error(napi_env env, const char *message) { napi_throw_error(env, nullptr, message); return nullptr; }
+static napi_value update(napi_env env, napi_callback_info info) {
+  @autoreleasepool { @try {
+    size_t count = 1; napi_value args[1], self; State *state = nullptr;
+    if (napi_get_cb_info(env, info, &count, args, &self, nullptr) != napi_ok || napi_unwrap(env, self, (void **)&state) != napi_ok || !state || !NSThread.isMainThread || !NSApp) return error(env, "Native menu requires Desktop Main");
+    napi_valuetype type; size_t size = 0;
+    if (count != 1 || napi_typeof(env, args[0], &type) != napi_ok || type != napi_string || napi_get_value_string_utf8(env, args[0], nullptr, 0, &size) != napi_ok || size > WireBytes) return error(env, "Invalid native menu snapshot");
+    std::string bytes(size + 1, '\0'); if (napi_get_value_string_utf8(env, args[0], bytes.data(), bytes.size(), &size) != napi_ok) return error(env, "Invalid native menu snapshot");
+    NSString *wire = [[NSString alloc] initWithBytes:bytes.data() length:size encoding:NSUTF8StringEncoding]; NSDictionary *snapshot = decode(wire);
+    if (!snapshot) return error(env, "Invalid native menu snapshot");
+    [state->owner update:snapshot]; napi_value result; napi_get_undefined(env, &result); return result;
+  } @catch (NSException *) { return error(env, "Native menu update failed"); } }
+}
+static napi_value close(napi_env env, napi_callback_info info) {
+  @autoreleasepool { @try {
+    napi_value self; State *state = nullptr;
+    if (napi_get_cb_info(env, info, nullptr, nullptr, &self, nullptr) != napi_ok || napi_unwrap(env, self, (void **)&state) != napi_ok || !state || !NSThread.isMainThread) return error(env, "Native menu requires Desktop Main");
+    [state->owner close]; napi_value result; napi_get_undefined(env, &result); return result;
+  } @catch (NSException *) { return error(env, "Native menu cleanup failed"); } }
+}
+static napi_value create(napi_env env, napi_callback_info info) {
+  @autoreleasepool { @try {
+    // Loading this module never creates NSApplication, an icon, a window or an input observer.
+    if (!NSThread.isMainThread || !NSApp) return error(env, "Native menu requires an existing Desktop application");
+    size_t count = 1; napi_value args[1]; napi_valuetype type;
+    if (napi_get_cb_info(env, info, &count, args, nullptr, nullptr) != napi_ok || count != 1 || napi_typeof(env, args[0], &type) != napi_ok || type != napi_function) return error(env, "Invalid native menu callback");
+    napi_value object, name; if (napi_create_object(env, &object) != napi_ok || napi_create_string_utf8(env, "TockTeam Extension Menu", NAPI_AUTO_LENGTH, &name) != napi_ok) return error(env, "Native menu is unavailable");
+    auto state = std::make_unique<State>(State{[TockTeamExtensionMenu new], env, false});
+    napi_threadsafe_function dispatch;
+    if (napi_create_threadsafe_function(env, args[0], nullptr, name, 32, 1, nullptr, nullptr, nullptr, deliver, &dispatch) != napi_ok) return error(env, "Native menu is unavailable");
+    state->owner.dispatch = dispatch; napi_unref_threadsafe_function(env, dispatch);
+    napi_property_descriptor methods[] = {{"update", nullptr, update, nullptr, nullptr, nullptr, napi_default, nullptr}, {"close", nullptr, close, nullptr, nullptr, nullptr, napi_default, nullptr}};
+    if (napi_define_properties(env, object, 2, methods) != napi_ok || napi_wrap(env, object, state.get(), finalize, nullptr, nullptr) != napi_ok) { [state->owner close]; return error(env, "Native menu is unavailable"); }
+    State *owned = state.release();
+    if (napi_add_env_cleanup_hook(env, cleanup, owned) != napi_ok) { [owned->owner close]; return error(env, "Native menu is unavailable"); }
+    owned->hook = true; return object;
+  } @catch (NSException *) { return error(env, "Native menu is unavailable"); } }
+}
+NAPI_MODULE_INIT() {
+  napi_value factory, version;
+  if (napi_create_function(env, "create", NAPI_AUTO_LENGTH, create, nullptr, &factory) != napi_ok || napi_set_named_property(env, exports, "create", factory) != napi_ok
+    || napi_create_int32(env, 1, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
+  return exports;
+}

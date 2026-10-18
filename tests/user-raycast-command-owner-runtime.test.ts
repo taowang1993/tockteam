@@ -153,3 +153,17 @@ test('failed teardown retains ownership and blocks new commands until the owned 
   await assert.rejects(f.owner.close(), /teardown/); assert.equal(f.owner.liveCommandCount, 1); await assert.rejects(f.open(), /busy/)
   await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0); await f.open(); assert.equal(f.owner.liveCommandCount, 1); assert.equal(f.nativeCalls(), 0)
 })
+
+test('failed Desktop resource cleanup still stops the real child and retains command custody until both cleanups succeed', { timeout: 20000 }, async t => {
+  let refused = true; const retired: unknown[][] = []
+  const overrides = { onRetire: (...args: unknown[]) => { retired.push(args); if (refused) throw Error('Owned menu cleanup refused') } }
+  const f = await commandOwnerFixture(t, actionSource(backgroundAction), 'view', overrides)
+  await f.open(); const ready = await f.ready(), pid = f.managers[0]!.childPid!
+  try {
+    await assert.rejects(f.owner.close(), /teardown/)
+    assert.equal(f.owner.liveCommandCount, 1); assert.throws(() => process.kill(-pid, 0), /ESRCH/, 'Native refusal must not skip owned child cleanup')
+    await assert.rejects(f.open(), /busy/)
+    assert.equal(retired.length, 1); assert.equal(retired[0]![1], ready.sessionId); assert.deepEqual(retired[0]![0], { webContentsId: 61 })
+  } finally { refused = false; await f.owner.close() }
+  assert.equal(retired.length, 2); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0)
+})

@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { createUserRaycastMacMenu } from '../src/user-raycast-mac-menu.ts'
+const { buildUserRaycastMacMenu } = await import(new URL('../scripts/user-raycast-menu-build.mjs', import.meta.url).href)
+
+test('the native menu loader refuses a plain Node caller before reading any module or opening a menu', () => {
+  assert.throws(() => createUserRaycastMacMenu('/private/not-a-menu/menu-native.node', () => { throw Error('Unexpected native callback') }), /Desktop Main/)
+})
+
+test('the first-party universal bridge compiles in isolation and refuses to create an application in plain Node', { skip: process.platform !== 'darwin', timeout: 90000 }, async () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-menu-build.noindex-'))
+  try {
+    await assert.rejects(buildUserRaycastMacMenu('relative'), /absolute/)
+    await buildUserRaycastMacMenu(root)
+    assert.deepEqual(readdirSync(root), ['menu-native.node'])
+    const path = join(root, 'menu-native.node'), binary = readFileSync(path)
+    assert.equal(binary.readUInt32BE(0), 0xcafebabe); assert.equal(binary.readUInt32BE(4), 2)
+    assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
+    const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; create: (callback: () => void) => unknown }
+    assert.equal(bridge.abiVersion, 1)
+    assert.throws(() => bridge.create(() => { throw Error('No native interaction is permitted') }), /existing Desktop application/)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
