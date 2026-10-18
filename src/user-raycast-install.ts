@@ -17,6 +17,12 @@ const MAX_ENTRIES = MAX_FILES * 9
 const MAX_BYTES = 16 * 1024 * 1024
 export type UserRaycastCandidate = Readonly<{ command: string; digest: string; extensionId: string; title: string; mode?: 'no-view' | 'menu-bar'; version?: string; license?: string; source?: string }>
 export type UserRaycastPreparedCommand = Readonly<{ candidate: UserRaycastCandidate; launch: UserRaycastLaunchProps; info: UserRaycastLaunchInfo; ownerOrAuthorName?: string }>
+export type UserRaycastInstalledCommand = Readonly<
+  { command: string; mode: 'view' | 'no-view' | 'menu-bar'; launch: UserRaycastLaunchInfo; unavailableReason?: never }
+  | { command: string; unavailableReason: 'not-built' | 'unsupported-mode' | 'unsupported-menu-icon' | 'unsupported-metadata' | 'metadata-unavailable'; mode?: never; launch?: never }
+>
+export type UserRaycastInstalledInventory = Readonly<{ candidate: UserRaycastCandidate; enabled: boolean; ownerOrAuthorName?: string; commands: readonly UserRaycastInstalledCommand[] }>
+type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown }
 type Decision = { digest: string; enabled: boolean }
 export type UserRaycastCacheLocators = Readonly<{
   extensionId: string; supportPath: string; root: string; ownershipReceipt: string
@@ -65,7 +71,7 @@ export function digestFiles(files: Map<string, Buffer>): string {
   return hash.digest('hex')
 }
 
-function candidate(files: Map<string, Buffer>, selectedCommand?: string): UserRaycastCandidate {
+function candidate(files: Map<string, Buffer>, selectedCommand?: string, verifiedDigest?: string): UserRaycastCandidate {
   const raw = files.get('package.json')
   if (!raw || raw.length > 128 * 1024) throw new Error('Extension manifest is missing or oversized')
   const manifest: unknown = JSON.parse(raw.toString('utf8'))
@@ -92,12 +98,20 @@ function candidate(files: Map<string, Buffer>, selectedCommand?: string): UserRa
       if (url.protocol === 'https:' && !url.username && !url.password) source = url.href
     }
   } catch { /* Unverifiable repository metadata remains unspecified. */ }
-  return Object.freeze({ extensionId: record.name, title: record.title, command, digest: digestFiles(files),
+  return Object.freeze({ extensionId: record.name, title: record.title, command, digest: verifiedDigest ?? digestFiles(files),
     ...((chosen as Record<string, unknown>).mode === 'view' ? {} : { mode: (chosen as Record<string, unknown>).mode as 'no-view' | 'menu-bar' }),
     ...(typeof record.version === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,63}$/.test(record.version) ? { version: record.version } : {}),
     ...(typeof record.license === 'string' && /^[\w+(). -]{1,128}$/.test(record.license) ? { license: record.license } : {}),
     ...(source ? { source } : {}),
   })
+}
+
+function commandLaunchInfo(selected: UserRaycastCandidate, command: ManifestCommand, readSubtitle: () => string | undefined): UserRaycastLaunchInfo {
+  const definitions = snapshotUserRaycastArgumentDefinitions(command.arguments)
+  if (!definitions || command.title !== undefined && (typeof command.title !== 'string' || !command.title.isWellFormed() || Buffer.byteLength(command.title) > 512)) throw new Error('This command declares unsupported argument metadata.')
+  const subtitle = readSubtitle() ?? command.subtitle
+  if (subtitle !== undefined && (typeof subtitle !== 'string' || !snapshotUserRaycastCommandMetadata({ subtitle }))) throw new Error('Invalid command metadata')
+  return Object.freeze({ digest: selected.digest, command: selected.command, title: typeof command.title === 'string' && command.title ? command.title : selected.command, ...(subtitle === undefined ? {} : { subtitle }), arguments: definitions })
 }
 
 function save(path: string, value: unknown): void {
@@ -151,13 +165,34 @@ export class UserRaycastInstall {
     const snapshot = this.inspectSnapshot(this.path('current'))
     if (!snapshot || snapshot.candidate.digest !== this.readDecision().digest) return
     const selected = selectedCommand === undefined ? snapshot.candidate : candidate(snapshot.files, selectedCommand)
-    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: Array<{ name: string; title?: unknown; subtitle?: unknown; arguments?: unknown }> }
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
     const command = manifest.commands.find(command => command.name === selected.command)!
-    const definitions = snapshotUserRaycastArgumentDefinitions(command.arguments)
-    if (!definitions || command.title !== undefined && (typeof command.title !== 'string' || !command.title.isWellFormed() || Buffer.byteLength(command.title) > 512)) throw new Error('This command declares unsupported argument metadata.')
-    const stored = this.commandMetadataStore(selected.extensionId)?.get(selected.command), subtitle = stored ?? command.subtitle
-    if (subtitle !== undefined && (typeof subtitle !== 'string' || !snapshotUserRaycastCommandMetadata({ subtitle }))) throw new Error('Invalid command metadata')
-    return Object.freeze({ digest: selected.digest, command: selected.command, title: typeof command.title === 'string' && command.title ? command.title : selected.command, ...(subtitle === undefined ? {} : { subtitle: subtitle as string }), arguments: definitions })
+    return commandLaunchInfo(selected, command, () => this.commandMetadataStore(selected.extensionId)?.get(selected.command))
+  }
+  /** Read-only Host discovery; visibility is not execution approval or an enablement action. */
+  inventory(): UserRaycastInstalledInventory | undefined {
+    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    if (!snapshot || snapshot.candidate.digest !== decision.digest) return
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
+    const stored = this.commandMetadataStore(snapshot.candidate.extensionId)
+    const commands = manifest.commands.map((command): UserRaycastInstalledCommand => {
+      if (!['view', 'no-view', 'menu-bar'].includes(command.mode as string)) return Object.freeze({ command: command.name, unavailableReason: 'unsupported-mode' })
+      if (!snapshot.files.has(`${command.name}.js`)) return Object.freeze({ command: command.name, unavailableReason: 'not-built' })
+      if (command.mode === 'menu-bar' && !validMenuIcon(snapshot.files.get('icon.png'))) return Object.freeze({ command: command.name, unavailableReason: 'unsupported-menu-icon' })
+      // The whole installed bundle was authenticated once above, not once per command.
+      const selected = candidate(snapshot.files, command.name, snapshot.candidate.digest)
+      let privateMetadata = false
+      const readSubtitle = () => {
+        privateMetadata = true
+        const value = stored?.get(command.name)
+        privateMetadata = value !== undefined
+        return value
+      }
+      try { return Object.freeze({ command: command.name, mode: selected.mode ?? 'view', launch: commandLaunchInfo(selected, command, readSubtitle) }) }
+      catch { return Object.freeze({ command: command.name, unavailableReason: privateMetadata ? 'metadata-unavailable' : 'unsupported-metadata' }) }
+    })
+    const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)
+    return Object.freeze({ candidate: snapshot.candidate, enabled: decision.enabled, ...(ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName }), commands: Object.freeze(commands) })
   }
   /** Admit a command intent before any old runtime is retired; execution still rechecks the pinned digest. */
   prepareCommandLaunch(selectedCommand?: string, input?: UserRaycastLaunchInput, expectedDigest?: string): UserRaycastPreparedCommand {
