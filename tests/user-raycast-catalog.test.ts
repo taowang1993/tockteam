@@ -311,7 +311,9 @@ test('an updated legacy review routes a different namespace into its own member 
 test('catalog identity and explicit selection do not depend on mutable private command state being readable', async t => {
   const f = fixture(t), catalog = f.catalog(), staged = await catalog.prepare(f.secondSource, 'run'), applied = await catalog.approve(staged.digest), state = join(f.catalogRoot, applied.id, 'state')
   writeFileSync(state, 'Unrelated Private State Collision')
-  assert.throws(() => applied.install.inventory(), /storage changed/)
+  assert.deepEqual(applied.install.inventory()!.commands, [{ command: 'run', unavailableReason: 'metadata-unavailable' }])
+  assert.throws(() => applied.install.launchInfo(), /storage changed/)
+  assert.equal(catalog.entries().length, 2)
   assert.equal(applied.install.installedIdentity()!.candidate.digest, staged.digest)
   assert.equal(catalog.selected().id, applied.id)
   await catalog.select('legacy', f.first.digest); await catalog.select(applied.id, staged.digest)

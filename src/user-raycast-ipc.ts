@@ -14,18 +14,23 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   sourceBuild: (owner: UserRaycastOwner, digest: string) => Promise<UserRaycastStatus>
   approve: (owner: UserRaycastOwner, digest: string) => Promise<UserRaycastStatus>
   select?: (owner: UserRaycastOwner, selection: UserRaycastSelection) => Promise<UserRaycastStatus>
-  mutate: (action: UserRaycastMutation, selection?: UserRaycastSelection) => Promise<UserRaycastStatus> | UserRaycastStatus
+  mutate: (action: UserRaycastMutation, selection: UserRaycastSelection | undefined, owner: UserRaycastOwner) => Promise<UserRaycastStatus> | UserRaycastStatus
   open: (owner: UserRaycastOwner, request?: UserRaycastOpenRequest) => Promise<void>
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
   close: (owner: UserRaycastOwner) => Promise<void>
 }>): () => void {
   const noArgs = (name: string, extra: unknown[]): void => { if (extra.length) throw new Error(`${name} accepts no arguments`) }
+  const readState = (): UserRaycastStatus => {
+    let result: UserRaycastStatus
+    try { result = args.getState() }
+    catch { throw new Error('Installed extension details could not be read. Review or recover this installation.') }
+    if (!isUserRaycastStatus(result)) throw new Error('Invalid extension state')
+    return result
+  }
   return registerLauncherOwnedIpcHandlers(args.ipcMain, [
     [USER_RAYCAST_IPC.state, (event: unknown, ...extra: unknown[]) => {
       args.guard.assert(event, 'launcher'); noArgs('Extension state', extra)
-      const result = args.getState()
-      if (!isUserRaycastStatus(result)) throw new Error('Invalid extension state')
-      return result
+      return readState()
     }],
     [USER_RAYCAST_IPC.choose, async (event: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'); noArgs('Choose extension', extra)
@@ -44,31 +49,35 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     }],
     [USER_RAYCAST_IPC.sourceBuild, async (event: unknown, request: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher')
-      if (extra.length || !isUserRaycastApproval(request) || args.getState().sourceCandidate?.digest !== request.digest) throw new Error('Public source digest must be reviewed again')
+      if (extra.length || !isUserRaycastApproval(request) || readState().sourceCandidate?.digest !== request.digest) throw new Error('Public source digest must be reviewed again')
       const result = await args.sourceBuild(owner, request.digest)
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid public source build result or owner')
       return result
     }],
     [USER_RAYCAST_IPC.approve, async (event: unknown, request: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher')
-      if (extra.length || !isUserRaycastApproval(request) || args.getState().candidate?.digest !== request.digest) throw new Error('Extension digest must be reviewed again')
+      if (extra.length || !isUserRaycastApproval(request) || readState().candidate?.digest !== request.digest) throw new Error('Extension digest must be reviewed again')
       const result = await args.approve(owner, request.digest)
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid extension approval result')
       return result
     }],
     [USER_RAYCAST_IPC.select, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
-      const owner = args.guard.assert(event, 'launcher'), selection = snapshotUserRaycastSelection(raw), state = args.getState()
+      const owner = args.guard.assert(event, 'launcher'), selection = snapshotUserRaycastSelection(raw), state = readState()
       if (extra.length || !selection || !args.select || !isUserRaycastStatus(state) || !state.installations?.some(entry => entry.id === selection.id && entry.digest === selection.digest)) throw new Error('Invalid or changed installation selection')
-      const result = await args.select(owner, selection)
+      let result: UserRaycastStatus
+      try { result = await args.select(owner, selection) }
+      catch { throw new Error('Could not finish switching extensions. Refresh the list and try again.') }
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result) || result.selectedId !== selection.id || result.digest !== selection.digest) throw new Error('Installation selection or owner changed')
       return result
     }],
     [USER_RAYCAST_IPC.mutate, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
-      const owner = args.guard.assert(event, 'launcher'), state = args.getState(), request = snapshotUserRaycastMutation(raw)
+      const owner = args.guard.assert(event, 'launcher'), state = readState(), request = snapshotUserRaycastMutation(raw)
       const action = request?.action ?? raw, selection = request ? snapshotUserRaycastSelection({ id: request.id, digest: request.digest }) : undefined
       if (extra.length || !isUserRaycastMutation(action) || !isUserRaycastStatus(state)) throw new Error('Invalid extension action')
       if (state.selectedId === undefined ? selection !== undefined : !selection || selection.id !== state.selectedId || selection.digest !== state.digest) throw new Error('The installed selection changed. Refresh it again.')
-      const result = await args.mutate(action, selection)
+      let result: UserRaycastStatus
+      try { result = await args.mutate(action, selection, owner) }
+      catch { throw new Error('The extension change could not be completed. Refresh the list and try again.') }
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid extension result or owner')
       return result
     }],
@@ -76,7 +85,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       const owner = args.guard.assert(event, 'launcher')
       const request = extra.length === 1 ? snapshotUserRaycastOpenRequest(extra[0]) : undefined
       if (extra.length > 1 || extra.length === 1 && !request) throw new Error('Invalid extension launch arguments')
-      const state = args.getState()
+      const state = readState()
       if (state.selectedId !== undefined && request?.installationId !== state.selectedId) throw new Error('The installed selection changed. Review its inputs again.')
       if (!state.installed || !state.enabled) throw new Error('Extension is not approved and enabled')
       if (request && request.digest !== state.digest) throw new Error('The installed command changed. Review its inputs again.')

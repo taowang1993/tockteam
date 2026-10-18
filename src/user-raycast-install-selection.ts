@@ -11,7 +11,8 @@ export class UserRaycastInstallSelection {
   state(): UserRaycastStatus {
     const catalog = this.options.catalog, selected = catalog.selected(), { candidate: _staged, ...status } = selected.install.status()
     const installations: UserRaycastInstallation[] = catalog.entries().map(entry => {
-      const current = catalog.installation(entry.id).status(), inventory = entry.inventory
+      const inventory = entry.inventory, install = catalog.installation(entry.id)
+      const current = inventory ? { digest: inventory.candidate.digest, hasPrevious: install.previousIdentity() !== undefined } : install.status()
       return Object.freeze({ id: entry.id, digest: current.digest, enabled: inventory?.enabled ?? false, installed: !!inventory, hasPrevious: current.hasPrevious,
         ...(inventory ? { extension: inventory.candidate, ...(inventory.ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName: inventory.ownerOrAuthorName }) } : {}) })
     })

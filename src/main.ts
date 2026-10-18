@@ -18,7 +18,8 @@ import { trustedRaycastDescriptors } from './trusted-raycast-descriptors.ts'
 import { loadKaomojiPreferenceState, saveKaomojiPreferences } from './trusted-raycast-kaomoji-preferences.ts'
 import { loadTrustedRaycastCanIUsePreferences, saveTrustedRaycastCanIUsePreferences } from './trusted-raycast-can-i-use-preference-store.ts'
 import { trustedRaycastCandidateRoot, trustedRaycastDataPaths } from './trusted-raycast-paths.ts'
-import { UserRaycastInstall } from './user-raycast-install.ts'
+import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
+import { UserRaycastInstallSelection } from './user-raycast-install-selection.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
 import { UserRaycastManager } from './user-raycast-manager.ts'
@@ -33,7 +34,7 @@ import { requestUserRaycastFileSelection } from './user-raycast-file-picker.ts'
 import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
 import { registerUserRaycastIpcHandlers } from './user-raycast-ipc.ts'
-import { USER_RAYCAST_IPC, isUserRaycastWebUrl } from './user-raycast-contract.ts'
+import { USER_RAYCAST_IPC, isUserRaycastWebUrl, type UserRaycastStatus } from './user-raycast-contract.ts'
 import { randomBytes } from 'node:crypto'
 import { Buffer } from 'node:buffer'
 import { execFile } from 'node:child_process'
@@ -605,7 +606,8 @@ let tockTutorPreviousThemeSource: 'system' | 'light' | 'dark' | undefined
 let trustedRaycast: TrustedRaycastManager | undefined
 let userRaycast: UserRaycastCommandOwner | undefined
 let userRaycastMenuTray: Tray | undefined
-let userRaycastInstall: UserRaycastInstall | undefined
+let userRaycastCatalog: UserRaycastInstallCatalog | undefined
+let userRaycastSelection: UserRaycastInstallSelection | undefined
 let userRaycastRegistry: UserRaycastRegistry | undefined
 let userRaycastSourceBusy = false
 let userRaycastFetchAbort: AbortController | undefined
@@ -2338,10 +2340,28 @@ function initializeLauncher(): void {
   const kaomojiTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'kaomoji-search')
   const canIUseTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'can-i-use')
   if (process.platform === 'darwin') {
-    userRaycastInstall = new UserRaycastInstall(join(app.getPath('userData'), 'launcher', 'user-raycast-install'))
+    userRaycastCatalog = new UserRaycastInstallCatalog({ root: join(app.getPath('userData'), 'launcher', 'user-raycast-catalog'), legacyRoot: join(app.getPath('userData'), 'launcher', 'user-raycast-install') })
+    userRaycastSelection = new UserRaycastInstallSelection({ catalog: userRaycastCatalog,
+      close: async () => { await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
+    })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     userRaycast = new UserRaycastCommandOwner({
-      install: userRaycastInstall,
+      get install() { return userRaycastSelection!.install },
+      resolveInstall: namespace => userRaycastCatalog?.resolveInstall(namespace),
+      approveLaunch: async (owner, approval, isCurrent, signal) => {
+        const current = () => !quitting && !signal.aborted && isCurrent() && !userRaycastSelection?.busy && !userRaycastSourceBusy
+        if (!current() || trustedRaycastDenyEffectsProofEnabled) return false
+        const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+        if (!window) return false
+        try {
+          const decision = await dialog.showMessageBox(window, {
+            title: 'Launch Another Extension', type: 'warning', buttons: ['Allow Once', 'Cancel'], defaultId: 1, cancelId: 1, signal,
+            message: `Allow ${approval.source.extensionId} to start ${approval.target.extensionId}?`,
+            detail: `Source: ${approval.source.ownerOrAuthorName ?? 'Unknown Creator'} / ${approval.source.extensionId} / ${approval.source.command}\nSource SHA-256: ${approval.source.digest}\n\nTarget: ${approval.target.ownerOrAuthorName ?? 'Unknown Creator'} / ${approval.target.extensionId} / ${approval.target.command}\nTarget SHA-256: ${approval.target.digest}\nMode: ${approval.target.mode} / ${approval.target.launchType}\n\nThis permits this launch once. Both approved extensions have local-program access to your account; this confirmation does not sandbox their code.`,
+          })
+          return decision.response === 0 && current() && !window.isDestroyed() && !window.webContents.isDestroyed()
+        } catch { return false }
+      },
       isOwnerCurrent: owner => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId),
       foregroundOwner: async () => {
         await launcherController?.show()
@@ -2853,27 +2873,27 @@ function initializeLauncher(): void {
       }
     },
   })
-  const userRaycastState = () => {
+  const userRaycastState = (snapshot?: UserRaycastStatus) => {
     const sourceCandidate = userRaycastRegistry?.inspect()
-    const status = userRaycastInstall?.status() ?? { digest: '', enabled: false, hasPrevious: false, installed: false }
-    const base = { ...status, ...(sourceCandidate ? { sourceCandidate } : {}) }
-    if (!status.installed) return base
-    try { const launch = userRaycastInstall?.launchInfo(); return launch?.digest === status.digest ? { ...base, launch } : base }
-    catch (error) { return { ...base, launchError: error instanceof Error && error.message === 'This command declares unsupported argument metadata.' ? error.message : 'Command details could not be read. Review this installation.' } }
+    const status = snapshot ?? userRaycastSelection?.state() ?? { digest: '', enabled: false, hasPrevious: false, installed: false }
+    return sourceCandidate ? { ...status, sourceCandidate } : status
   }
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     getState: userRaycastState,
     choose: async owner => {
-      if (!userRaycastInstall || userRaycast?.busy || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
+      if (!userRaycastCatalog || !userRaycastSelection || userRaycastSelection.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Local extensions are unavailable or busy')
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!window || window.isDestroyed()) throw new Error('Extension owner is unavailable')
-      const result = await dialog.showOpenDialog(window, { title: 'Choose a Built Raycast Extension', properties: ['openDirectory', 'dontAddToRecent'] })
-      if (result.canceled || result.filePaths.length !== 1 || window.isDestroyed()) return undefined
-      return userRaycastInstall.prepare(result.filePaths[0]!)
+      userRaycastSourceBusy = true
+      try {
+        const result = await dialog.showOpenDialog(window, { title: 'Choose a Built Raycast Extension', properties: ['openDirectory', 'dontAddToRecent'] })
+        if (result.canceled || result.filePaths.length !== 1 || window.isDestroyed() || quitting) return undefined
+        return await userRaycastCatalog.prepare(result.filePaths[0]!)
+      } finally { userRaycastSourceBusy = false }
     },
     sourcePrepare: async (_owner, selection) => {
-      if (!userRaycastRegistry || userRaycast?.busy || userRaycastSourceBusy) throw new Error('Public extensions are unavailable or busy')
+      if (!userRaycastRegistry || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Public extensions are unavailable or busy')
       userRaycastSourceBusy = true
       const controller = new AbortController()
       userRaycastFetchAbort = controller
@@ -2883,7 +2903,7 @@ function initializeLauncher(): void {
       finally { userRaycastFetchAbort = undefined; userRaycastFetchDone = undefined; userRaycastSourceBusy = false }
     },
     sourceBuild: async (owner, digest) => {
-      if (!userRaycastRegistry || !userRaycastInstall || userRaycast?.busy || userRaycastSourceBusy) throw new Error('Public extensions are unavailable or busy')
+      if (!userRaycastRegistry || !userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Public extensions are unavailable or busy')
       const candidate = userRaycastRegistry.inspect()
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!candidate || candidate.digest !== digest || !window || window.isDestroyed()) throw new Error('Review the public source again')
@@ -2903,37 +2923,39 @@ function initializeLauncher(): void {
           userRaycastBuildDone = building.then(() => undefined, () => undefined)
           const built = await building
           if (window.isDestroyed() || userRaycastRegistry.inspect()?.digest !== digest) throw new Error('Public source changed during its build')
-          userRaycastInstall.prepare(built, candidate.command)
+          await userRaycastCatalog.prepare(built, candidate.command)
           return userRaycastState()
         } finally { userRaycastBuildAbort = undefined; userRaycastBuildDone = undefined; rmSync(workspace, { recursive: true, force: true }) }
       } finally { userRaycastSourceBusy = false }
     },
     approve: async (owner, digest) => {
-      if (!userRaycastInstall || userRaycast?.busy || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
-      const candidate = userRaycastInstall.status().candidate
+      if (!userRaycastCatalog || userRaycastSelection?.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Local extensions are unavailable or busy')
+      const candidate = userRaycastCatalog.pending()
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
       if (!candidate || candidate.digest !== digest || !window || window.isDestroyed()) throw new Error('Review the selected extension again')
-      const decision = await dialog.showMessageBox(window, {
-        title: 'Approve a Local Extension', type: 'warning', buttons: ['Approve and Install', 'Cancel'], defaultId: 1, cancelId: 1,
-        message: `Run ${candidate.title} as a local program?`,
-        detail: `This extension can access files, the network, and processes using your account. A separate child process is not a security sandbox. Review its source before approving.\n\nCommand: ${candidate.command}\nSHA-256: ${candidate.digest}`,
-      })
-      if (decision.response !== 0 || window.isDestroyed() || userRaycastInstall.status().candidate?.digest !== digest) throw new Error('Extension approval was canceled or changed')
-      userRaycastInstall.approve(digest)
-      return userRaycastState()
+      userRaycastSourceBusy = true
+      try {
+        const decision = await dialog.showMessageBox(window, {
+          title: 'Approve a Local Extension', type: 'warning', buttons: ['Approve and Install', 'Cancel'], defaultId: 1, cancelId: 1,
+          message: `Run ${candidate.title} as a local program?`,
+          detail: `This extension can access files, the network, and processes using your account. A separate child process is not a security sandbox. Review its source before approving.\n\nCommand: ${candidate.command}\nSHA-256: ${candidate.digest}`,
+        })
+        if (decision.response !== 0 || window.isDestroyed() || quitting || userRaycastCatalog.pending()?.digest !== digest) throw new Error('Extension approval was canceled or changed')
+        await userRaycastCatalog.approve(digest)
+        return userRaycastState()
+      } finally { userRaycastSourceBusy = false }
     },
-    mutate: async action => {
-      if (!userRaycastInstall || !userRaycast || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
-      if (action !== 'enable') { await userRaycast.close(); destroyUserRaycastMenu() }
-      if (action === 'enable') userRaycastInstall.enable()
-      else if (action === 'disable') userRaycastInstall.disable()
-      else if (action === 'remove') userRaycastInstall.remove()
-      else userRaycastInstall.recoverPrevious()
-      return userRaycastState()
+    select: async (owner, selection) => {
+      if (!userRaycastSelection) throw new Error('Local extensions are unavailable')
+      return userRaycastState(await userRaycastSelection.select(selection, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)))
+    },
+    mutate: async (action, selection, owner) => {
+      if (!userRaycastSelection || !selection || !owner) throw new Error('Local installation selection is unavailable')
+      return userRaycastState(await userRaycastSelection.mutate(action, selection, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)))
     },
     open: async (owner, request) => {
-      if (!userRaycast || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
-      if (userRaycast.menuActive && userRaycastInstall?.status().mode === 'menu-bar') { if (request) throw new Error('The menu command is already active. Disable it before changing its inputs.'); return }
+      if (!userRaycast || !userRaycastSelection || userRaycastSelection.busy || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
+      if (userRaycast.menuActive && userRaycastSelection.install.status().mode === 'menu-bar') { if (request) throw new Error('The menu command is already active. Disable it before changing its inputs.'); return }
       await userRaycast.start(owner, request ? { arguments: request.arguments } : undefined, request?.digest)
     },
     send: (owner, event) => { if (!userRaycast) throw new Error('Local extension is unavailable'); return userRaycast.send(owner, event) },

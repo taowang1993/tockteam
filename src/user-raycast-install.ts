@@ -181,7 +181,6 @@ export class UserRaycastInstall {
     const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
     if (!snapshot || snapshot.candidate.digest !== decision.digest) return
     const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
-    const stored = this.commandMetadataStore(snapshot.candidate.extensionId)
     const commands = manifest.commands.map((command): UserRaycastInstalledCommand => {
       if (!['view', 'no-view', 'menu-bar'].includes(command.mode as string)) return Object.freeze({ command: command.name, unavailableReason: 'unsupported-mode' })
       if (!snapshot.files.has(`${command.name}.js`)) return Object.freeze({ command: command.name, unavailableReason: 'not-built' })
@@ -191,7 +190,7 @@ export class UserRaycastInstall {
       let privateMetadata = false
       const readSubtitle = () => {
         privateMetadata = true
-        const value = stored?.get(command.name)
+        const value = this.commandMetadataStore(snapshot.candidate.extensionId)?.get(command.name)
         privateMetadata = value !== undefined
         return value
       }

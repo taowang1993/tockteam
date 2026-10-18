@@ -10,6 +10,8 @@ import { argumentMainBindings } from '../../scripts/user-raycast-argument-proof.
 // @ts-expect-error First-party private runtime builder.
 import { buildUserRaycast } from '../../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../../src/user-raycast-install.ts'
+import { UserRaycastInstallCatalog } from '../../src/user-raycast-catalog.ts'
+import { UserRaycastInstallSelection } from '../../src/user-raycast-install-selection.ts'
 import { UserRaycastCommandOwner } from '../../src/user-raycast-command-owner.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../../src/user-raycast-manager.ts'
 
@@ -39,8 +41,11 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
   }
   const window = { isDestroyed: () => !windowCurrent, webContents: { id: 61, isDestroyed: () => !windowCurrent, send: (_channel: string, message: UserRaycastMessage) => receive(message) } }, deny = () => { nativeCalls++; throw Error('Native effects prohibited') }
   const ConfiguredOwner = class extends UserRaycastCommandOwner { constructor(options: OwnerOptions) { super({ ...options, ...overrides }) } }
+  const catalog = new UserRaycastInstallCatalog({ root: join(root, 'catalog'), legacyRoot: join(root, 'installed') })
+  let stopInstalled = async () => {}
+  const selection = new UserRaycastInstallSelection({ catalog, close: () => stopInstalled(), blocked: () => false })
   const context = { UserRaycastCommandOwner: ConfiguredOwner, UserRaycastManager: class extends TrackedManager { constructor(options: ConstructorParameters<typeof UserRaycastManager>[0]) { super({ ...options, onMessage: (actual, message) => { receive(message, true); options.onMessage(actual, message) } }); managers.push(this) } },
-    userRaycast: undefined as UserRaycastCommandOwner | undefined, userRaycastInstall: install, userRaycastSourceBusy: false, userRaycastRegistry: undefined, userRaycastState: undefined as (() => unknown) | undefined, trustedCandidateRoot: root, runtimePaths: () => ({ nodeBinary: process.execPath }), join, app: { isPackaged: true }, process: { env: {} }, quitting: false,
+    userRaycast: undefined as UserRaycastCommandOwner | undefined, userRaycastCatalog: catalog, userRaycastSelection: selection, userRaycastSourceBusy: false, userRaycastRegistry: undefined, userRaycastState: undefined as (() => unknown) | undefined, trustedCandidateRoot: root, runtimePaths: () => ({ nodeBinary: process.execPath }), join, app: { isPackaged: true }, process: { env: {} }, quitting: false,
     launcherThemeProjector: { get: () => ({ mode: 'dark' }) }, launcherController: { show: async () => {} }, launcherWindowRegistry: { roleOf: () => 'launcher' }, BrowserWindow: { getAllWindows: () => windowCurrent ? [window] : [] },
     trustedRaycastDenyEffectsProofEnabled: false, userRaycastApplications: { forSession: () => () => lookups?.() ?? Promise.resolve([]) },
     USER_RAYCAST_IPC: { view: 'fixture-view' }, appendLog: (_channel: string, message: string) => errors.push(message), destroyUserRaycastMenu: () => {},
@@ -48,8 +53,8 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
   }
   const bindings = argumentMainBindings({ commandOwner: true })
   const evaluate = (source: string): any => runInNewContext(ts.transpileModule(`(${source})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, Object.assign(context, { Error }))
-  const owner = evaluate(bindings.owner) as UserRaycastCommandOwner; context.userRaycast = owner; context.userRaycastState = evaluate(bindings.state)
-  const mutate = evaluate(bindings.mutate) as (action: string) => Promise<unknown>, openMain = evaluate(bindings.open) as (owner: { webContentsId: number }) => Promise<void>
+  const owner = evaluate(bindings.owner) as UserRaycastCommandOwner; context.userRaycast = owner; context.userRaycastState = evaluate(bindings.state); stopInstalled = () => owner.close()
+  const mutateMain = evaluate(bindings.mutate), mutate = (action: string): Promise<unknown> => mutateMain(action, { id: catalog.selected().id, digest: selection.install.status().digest }, { webContentsId: 61 }), openMain = evaluate(bindings.open) as (owner: { webContentsId: number }) => Promise<void>
   t.after(async () => { try { for (const entry of waiting) { clearTimeout(entry.timer); entry.reject(Error('Fixture closed')) }; waiting.clear(); await owner.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped command-owner groups: ' + [...pids].join(',')) } finally { rmSync(root, { recursive: true, force: true }) } })
   await buildUserRaycast(join(root, 'user-raycast'))
   const open = () => openMain({ webContentsId: 61 })
