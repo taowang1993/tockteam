@@ -13,16 +13,28 @@ const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 
 for (const behavior of ['view-storage', 'declared-preferences'] as const) {
   test(behavior === 'view-storage'
-    ? 'approved view commands save and reopen private data and report HUD feedback'
+    ? 'approved view commands save and reopen private data after owned fake HUD presentation'
     : 'selected commands receive only their declared preferences, including bundled-name collisions', async t => {
     const root = mkdtempSync(join(tmpdir(), 'tockteam-user-view-data-'))
     const install = new UserRaycastInstall(join(root, 'installed'))
     const runtime = join(root, 'host')
     const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
+    const hudTitles: string[] = []
+    let hudAllowed = Promise.withResolvers<void>(), hudCloses = 0
     const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
       onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
+      presentHud: async (hudOwner, request, current, signal) => {
+        assert.equal(hudOwner.webContentsId, owner.webContentsId)
+        assert.ok(current()); assert.equal(signal.aborted, false)
+        hudTitles.push(request.title)
+        await hudAllowed.promise
+        assert.ok(current()); assert.equal(signal.aborted, false)
+        const closed = Promise.withResolvers<void>()
+        return { closed: closed.promise, close: () => { hudCloses++; closed.resolve() } }
+      },
     })
     t.after(async () => {
+      hudAllowed.resolve()
       await manager.close()
       for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
       t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)
@@ -42,7 +54,7 @@ for (const behavior of ['view-storage', 'declared-preferences'] as const) {
         exports.default=function Browse(){
           ${behavior === 'view-storage' ? `const [label,setLabel]=React.useState('Starting');React.useEffect(()=>{void(async()=>{
             const next=Number(await LocalStorage.getItem('runs')??'0')+1;await LocalStorage.setItem('runs',String(next));
-            setLabel('Saved View '+await LocalStorage.getItem('runs'));await showHUD('Saved View '+next);
+            const saved=await LocalStorage.getItem('runs');await showHUD('Saved View '+next);setLabel('Saved View '+saved);
           })()},[]);` : `const label=JSON.stringify(getPreferenceValues());`}
           return React.createElement(List,null,React.createElement(List.Item,{title:label}));
         }
@@ -50,7 +62,8 @@ for (const behavior of ['view-storage', 'declared-preferences'] as const) {
       const selected = install.prepare(folder, 'browse')
       install.approve(selected.digest); install.enable()
       for (const run of behavior === 'view-storage' && extensionId === 'first-view' ? [1, 2] : [1]) {
-        messages.length = 0; errors.length = 0
+        messages.length = 0; errors.length = 0; hudTitles.length = 0; hudCloses = 0
+        hudAllowed = Promise.withResolvers<void>()
         const opening = manager.start(owner)
         if (manager.childPid) pids.push(manager.childPid)
         await opening
@@ -63,11 +76,20 @@ for (const behavior of ['view-storage', 'declared-preferences'] as const) {
         }
         const finished = () => messages.some(message => hasTitle(message.root))
           && (behavior !== 'view-storage' || messages.some(message => message.type === 'toast' && message.title === expected))
+        if (behavior === 'view-storage') {
+          const admissionDeadline = Date.now() + 3000
+          while (!hudTitles.length && !errors.length && Date.now() < admissionDeadline) await new Promise(resolve => setTimeout(resolve, 10))
+          assert.deepEqual(hudTitles, [expected])
+          assert.ok(messages.some(message => message.type === 'toast' && message.title === expected))
+          assert.equal(finished(), false, 'Transport admission cannot complete the awaited HUD')
+          hudAllowed.resolve()
+        }
         const deadline = Date.now() + 3000
         while (!finished() && !errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
         assert.equal(finished(), true, `Missing view result: ${JSON.stringify({ errors, messages })}`)
         assert.deepEqual(errors, [])
         await manager.close()
+        assert.equal(hudCloses, behavior === 'view-storage' ? 1 : 0, 'The fixture owns HUD cleanup')
       }
     }
   })
