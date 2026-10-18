@@ -154,13 +154,14 @@ const RESULT_LAYOUTS = new Set<LauncherResultLayout>(['compact', 'detailed'])
 const SCROLL_BEHAVIORS = new Set<LauncherScrollBehavior>(['auto', 'smooth', 'instant'])
 const CLICK_BEHAVIORS = new Set<LauncherClickBehavior>(['selectSearchResultItem', 'invokeSearchResultItem'])
 const HIDE_WINDOW_REASONS = new Set(['blur', 'afterInvocation', 'escapePressed'])
-const SEARCH_SECTION_IDS = new Set<LauncherSearchSectionId>(['pinned', 'recent', 'commands', 'applications', 'results'])
+const SEARCH_SECTION_IDS = new Set<LauncherSearchSectionId>(['pinned', 'recent', 'commands', 'applications', 'results', 'fallbacks'])
 const SEARCH_SECTION_ORDER: Readonly<Record<LauncherSearchSectionId, number>> = Object.freeze({
   pinned: 0,
   recent: 1,
   commands: 2,
   applications: 3,
   results: 4,
+  fallbacks: 5,
 })
 export const LAUNCHER_MAX_SEARCH_TERM_LENGTH = 512
 export const LAUNCHER_MAX_SEARCH_INPUT_LENGTH = LAUNCHER_FILE_SEARCH_QUERY_PREFIX.length + LAUNCHER_MAX_SEARCH_TERM_LENGTH
@@ -429,8 +430,9 @@ export function parseLauncherSearchResponse(value: unknown): LauncherSearchRespo
       sectionItems.add(item.id)
     }
   }
-  if (sectionIds.has('results') && [...sectionIds].some(id => id !== 'pinned' && id !== 'results')) {
-    throw new Error('Launcher search results section is mixed with opening sections')
+  if ((sectionIds.has('results') || sectionIds.has('fallbacks'))
+    && [...sectionIds].some(id => id !== 'pinned' && id !== 'results' && id !== 'fallbacks')) {
+    throw new Error('Launcher search results and fallback sections are mixed with opening sections')
   }
   const orderedItems = sections.flatMap(section => section.items)
   const legacyItems = [...value.before, ...value.after] as LauncherPublicResultItem[]

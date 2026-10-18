@@ -38,7 +38,7 @@ export type LauncherCoreStatus = Readonly<{
   rescanStatus: 'error' | 'idle' | 'scanning'
 }>
 
-export type LauncherSearchSectionId = 'pinned' | 'recent' | 'commands' | 'applications' | 'results'
+export type LauncherSearchSectionId = 'pinned' | 'recent' | 'commands' | 'applications' | 'results' | 'fallbacks'
 
 export type LauncherCoreSearchSection = Readonly<{
   id: LauncherSearchSectionId
@@ -95,6 +95,7 @@ export type LauncherCoreSearchOptions = Readonly<{
     before: readonly LauncherInternalResultItem[]
     lastError?: string
   }>>
+  searchFallbacks?: (searchTerm: string) => readonly LauncherInternalResultItem[] | Promise<readonly LauncherInternalResultItem[]>
 }>
 
 function errorMessage(_error: unknown): string {
@@ -372,6 +373,29 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
       .slice(0, calculation === undefined
         ? Math.max(0, LAUNCHER_MAX_RESULT_ITEMS - beforeItems.length)
         : Math.min(LAUNCHER_MAX_RESULT_ITEMS, searchOptions.maxSearchResultItems))
+    let fallbackItems: readonly LauncherInternalResultItem[] = Object.freeze([])
+    if (trimmedSearchTerm.length > 0 && options.searchFallbacks !== undefined) {
+      try {
+        const requestedFallbacks = await options.searchFallbacks(searchTerm)
+        if (indexGeneration !== searchGeneration || latestSearchToken !== searchToken) throw new Error('TockLauncher search was superseded')
+        const existingIds = new Set([...beforeItems, ...afterItems].map(item => item.id))
+        const fallbackLimit = Math.min(32, Math.max(0, LAUNCHER_MAX_RESULT_ITEMS - beforeItems.length - afterItems.length))
+        const unique: LauncherInternalResultItem[] = []
+        for (const item of requestedFallbacks) {
+          if (unique.length >= fallbackLimit) break
+          if (existingIds.has(item.id)) continue
+          existingIds.add(item.id)
+          unique.push(item)
+        }
+        fallbackItems = Object.freeze(unique)
+      } catch (error) {
+        if (indexGeneration !== searchGeneration || latestSearchToken !== searchToken) throw new Error('TockLauncher search was superseded')
+        lastError = errorMessage(error)
+      }
+    }
+    if (indexGeneration !== searchGeneration) throw new Error('TockLauncher search was superseded')
+    const fallbackIds = new Set(fallbackItems.map(item => item.id))
+    afterItems = Object.freeze([...afterItems, ...fallbackItems])
     let sections: readonly LauncherCoreSearchSection[]
     if (trimmedSearchTerm.length === 0) {
       beforeItems = beforeItems.slice(0, Math.min(searchOptions.maxSearchResultItems, LAUNCHER_MAX_RESULT_ITEMS))
@@ -404,20 +428,21 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     } else {
       sections = [
         { id: 'pinned' as const, items: beforeItems },
-        { id: 'results' as const, items: afterItems },
+        { id: 'results' as const, items: afterItems.filter(item => !fallbackIds.has(item.id)) },
+        { id: 'fallbacks' as const, items: fallbackItems },
       ]
         .filter(section => section.items.length > 0)
         .map(section => Object.freeze({ id: section.id, items: Object.freeze([...section.items]) }))
     }
     const before = Object.freeze(beforeItems.map(decorate))
-    const after = Object.freeze(afterItems.map(decorate))
+    const after = Object.freeze(afterItems.map(item => fallbackIds.has(item.id) ? item : decorate(item)))
     sections = Object.freeze(sections.map(section => Object.freeze({
       id: section.id,
-      items: Object.freeze(section.items.map(decorate)),
+      items: Object.freeze(section.items.map(item => fallbackIds.has(item.id) ? item : decorate(item))),
     })))
     if (latestSearchToken === searchToken) {
       knownItemIds.clear()
-      for (const item of [...before, ...after]) knownItemIds.add(item.id)
+      for (const item of [...before, ...after]) if (!fallbackIds.has(item.id)) knownItemIds.add(item.id)
     }
     return Object.freeze({
       after,
