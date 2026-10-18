@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { syncBuiltinESMExports } from 'node:module'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -187,4 +189,19 @@ test('changed declarations expose invalid saved fields so they can be reset with
   assert.deepEqual(reset.invalidSaved, [])
   assert.equal(reset.values.language, 'fr')
   assert.equal(reset.values.secret, 'Keep This')
+})
+
+test('unavailable state directories are reported instead of silently substituting defaults', t => {
+  const f = fixture(t), initial = f.install.preferences('first', f.candidate.digest)
+  f.install.updatePreferences('first', f.candidate.digest, initial.revision, { query: 'Keep This Saved Value' })
+  const before = readFileSync(f.preferenceFile), original = fs.lstatSync, state = join(f.root, 'install', 'state')
+  const mocked = t.mock.method(fs, 'lstatSync', (path: fs.PathLike, options?: Parameters<typeof fs.lstatSync>[1]) => {
+    if (path === state) throw Object.assign(Error('State is unavailable'), { code: 'EACCES' })
+    return original(path, options)
+  })
+  syncBuiltinESMExports()
+  try { assert.throws(() => f.install.preferences('first', f.candidate.digest), { code: 'EACCES' }) }
+  finally { mocked.mock.restore(); syncBuiltinESMExports() }
+  assert.deepEqual(readFileSync(f.preferenceFile), before)
+  assert.equal(f.install.preferences('first', f.candidate.digest).values.query, 'Keep This Saved Value')
 })

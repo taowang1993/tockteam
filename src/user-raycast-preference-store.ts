@@ -62,7 +62,8 @@ export function createUserRaycastPreferenceStore(path: string, extensionId: stri
         if (Buffer.byteLength(bytes) > 65536) return invalid()
         check(); temporary = `${path}.${randomUUID()}.tmp`
         const output = openSync(temporary, 'wx', 0o600)
-        try { writeFileSync(output, bytes); fsyncSync(output) } finally { temporaryIdentity = fstatSync(output, { bigint: true }); closeSync(output) }
+        try { writeFileSync(output, bytes); fsyncSync(output) }
+        finally { try { temporaryIdentity = fstatSync(output, { bigint: true }) } finally { closeSync(output) } }
         check()
         if (!sameFile(before, identity()) || !sameFile(temporaryIdentity, identity(temporary))) throw Error('Preference storage changed before publication')
         renameSync(temporary, path)

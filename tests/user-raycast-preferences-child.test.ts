@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import fs, { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import fs, { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -153,4 +153,26 @@ test('required preferences block import until saved and then allow a child launc
   const values = await runCommand(f, manager)
   assert.deepEqual(values, { requiredText: 'Ready', prefix: 'command' })
   assert.equal(existsSync(join(f.root, 'imported')), true, 'Saving the required value permits command import')
+})
+
+test('saved values made invalid by an update block import until their settings are reset', async t => {
+  const f = await fixture(t, [{ name: 'language', type: 'dropdown', default: 'en', data: [{ value: 'en' }] }], root => `
+    require('node:fs').writeFileSync(${JSON.stringify(join(root, 'imported'))}, 'imported');
+    ${defaultCode}
+  `)
+  f.install.updatePreferences('run', f.candidate.digest, null, { language: 'en' })
+  const path = join(f.root, 'source', 'package.json'), manifest = JSON.parse(readFileSync(path, 'utf8'))
+  manifest.preferences[0].default = 'fr'; manifest.preferences[0].data = [{ value: 'fr' }]
+  writeFileSync(path, JSON.stringify(manifest))
+  const newer = f.install.prepare(join(f.root, 'source'), 'run')
+  f.install.approve(newer.digest); f.install.enable()
+  const manager = f.makeManager(), opening = manager.start({ webContentsId: 901 })
+  if (manager.childPid) f.pids.push(manager.childPid)
+  await assert.rejects(opening, /saved extension preferences/u)
+  assert.equal(manager.childPid, undefined)
+  assert.equal(existsSync(join(f.root, 'imported')), false)
+  const snapshot = f.install.preferences('run', newer.digest)
+  assert.deepEqual(snapshot.invalidSaved, ['language'])
+  f.install.updatePreferences('run', newer.digest, snapshot.revision, { language: null })
+  assert.deepEqual(await runCommand(f, manager), { language: 'fr', prefix: 'command' })
 })

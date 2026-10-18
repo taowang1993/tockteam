@@ -62,7 +62,7 @@ export function userRaycastPreferenceDefinitions(manifest: unknown, command: str
 export function userRaycastPreferenceValues(definitions: readonly UserRaycastPreferenceDefinition[], overrides: Readonly<Record<string, UserRaycastPreferenceValue>> = {}): Readonly<Record<string, UserRaycastPreferenceValue>> {
   if (!record(overrides) || Reflect.ownKeys(overrides).length > 256) return invalid()
   const entries = definitions.flatMap(definition => {
-    const stored = overrides[definition.name]
+    const stored = Object.hasOwn(overrides, definition.name) ? overrides[definition.name] : undefined
     const value = Object.hasOwn(overrides, definition.name) && isUserRaycastPreferenceValue(stored) && allowedValue(definition, stored)
       ? stored : definition.defaultValue ?? (definition.kind === 'checkbox' ? false : '')
     if (!isUserRaycastPreferenceValue(value)) return invalid()
