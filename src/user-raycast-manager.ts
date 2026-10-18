@@ -19,6 +19,7 @@ import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRayca
 import { UserRaycastCommandLaunchError, userRaycastCommandLaunchFailure, isUserRaycastCommandLaunch, snapshotUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchType } from './user-raycast-launch.ts'
 import { isUserRaycastClipboardRequest, snapshotUserRaycastClipboard, type UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
 import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isUserRaycastRasterSource, USER_RAYCAST_GRID_COLOR_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
+import { hasUserRaycastItemIcon, userRaycastItemIconContent } from './user-raycast-item-icon.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
 import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
@@ -94,6 +95,7 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
   }
   if (node.type === 'raycast-grid-item' && [...USER_RAYCAST_GRID_COLOR_FIELDS, ...USER_RAYCAST_GRID_IMAGE_FIELDS].some(key => Object.hasOwn(props, key))
     && !isUserRaycastGridColorProjection(props) && !validImage(props)) return false
+  if (node.type === 'raycast-list-item' && hasUserRaycastItemIcon(props) && !validImage(userRaycastItemIconContent(props))) return false
   if (node.type === 'raycast-detail' && (Object.keys(props).some(key => key !== 'markdown' && key !== 'isLoading')
     || Object.hasOwn(props, 'markdown') && !isDetailText(props.markdown)
     || Object.hasOwn(props, 'isLoading') && typeof props.isLoading !== 'boolean'

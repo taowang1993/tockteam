@@ -16,6 +16,7 @@ import { snapshotUserRaycastCommandLaunch, snapshotUserRaycastLaunchContext, typ
 import { snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys } from './user-raycast-files.ts'
 import { snapshotUserRaycastClipboard, validateUserRaycastClipboardOptions, type UserRaycastClipboardRequest, type UserRaycastClipboardContent } from './user-raycast-clipboard.ts'
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
+import { projectUserRaycastItemIcon } from './user-raycast-item-icon.ts'
 import { UserRaycastIcon as Icon, UserRaycastColor as Color } from './user-raycast-image-constants.ts'
 export { Icon, Color }
 import { authorizeUserRaycastPkce } from './user-raycast-oauth.ts'
@@ -144,7 +145,7 @@ const searchDropdown = Object.assign((props: Record<string, unknown>) => process
   Item: (props: Record<string, unknown>) => process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined ? React.createElement(SearchDropdownOption, props) : component('raycast-dropdown-item')(props), Section: section,
 })
 export const List = Object.assign(list, {
-  Item: Object.assign((props: Record<string, unknown>) => process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined || renderedCollectionItems++ < MAX_COLLECTION_ITEMS ? element('raycast-list-item', { title: props.title, subtitle: String(props.subtitle ?? ''), selected: props.selected === true, accessories: JSON.stringify(props.accessories ?? []), ...(process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined ? { ...userCollectionIdentity(props.id), keywords: userCollectionKeywords(props.keywords) } : {}), ...(process.env.TOCKTEAM_USER_RAYCAST_ID === undefined && process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'google-translate' ? { keywords: props.keywords } : {}), ...(process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'can-i-use' && Array.isArray(props.keywords) ? { featureName: props.keywords[0] } : {}) }, [props.detail as React.ReactNode, props.actions as React.ReactNode]) : null, { Detail }),
+  Item: Object.assign((props: Record<string, unknown>) => process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined || renderedCollectionItems++ < MAX_COLLECTION_ITEMS ? element('raycast-list-item', { title: props.title, subtitle: String(props.subtitle ?? ''), selected: props.selected === true, accessories: JSON.stringify(props.accessories ?? []), ...(process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined ? { ...userCollectionIdentity(props.id), keywords: userCollectionKeywords(props.keywords), ...projectUserRaycastItemIcon(props.icon) } : {}), ...(process.env.TOCKTEAM_USER_RAYCAST_ID === undefined && process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'google-translate' ? { keywords: props.keywords } : {}), ...(process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'can-i-use' && Array.isArray(props.keywords) ? { featureName: props.keywords[0] } : {}) }, [props.detail as React.ReactNode, props.actions as React.ReactNode]) : null, { Detail }),
   Section: section,
   EmptyView: component('raycast-empty'),
   Dropdown: searchDropdown,

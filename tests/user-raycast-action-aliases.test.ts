@@ -32,6 +32,7 @@ const inputNames = [
   'src/user-raycast-environment.ts', 'src/user-raycast-files.ts', 'src/user-raycast-grid-content.ts',
   'src/user-raycast-hud-contract.ts',
   'src/user-raycast-image-constants.ts',
+  'src/user-raycast-item-icon.ts',
   'src/user-raycast-launch.ts', 'src/user-raycast-oauth.ts', 'src/user-raycast-read.ts', 'src/user-raycast-shortcut.ts',
   'src/user-raycast-toast-contract.ts', 'src/user-raycast-toast.ts', 'src/user-raycast-unavailable-services.ts',
 ].sort()

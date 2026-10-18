@@ -24,6 +24,7 @@ import { USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { isUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import { resolveUserRaycastImageSource } from './user-raycast-image-assets.ts'
 import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS } from './user-raycast-grid-content.ts'
+import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS } from './user-raycast-item-icon.ts'
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
 import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
@@ -164,13 +165,15 @@ const serialize = (value: Node | string): unknown => {
   if ((value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && Object.hasOwn(value.props, 'actionEventId')) throw new Error(`Invalid extension projection: caller-supplied Detail ${value.type === 'raycast-detail-tag' ? 'tag' : 'link'} handle`)
   if (value.type === 'raycast-menu-item' && Object.hasOwn(value.props, 'actionEventId')) throw new Error('Invalid extension projection: caller-supplied menu handle')
   const fileField = value.type === 'raycast-text-field' && value.props.fieldKind === 'file'
-  if (value.type === 'raycast-grid-item' && Object.values(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS).some(key => Object.hasOwn(value.props, key))) throw Error('Invalid caller-supplied Grid image rendering mode')
+  const imageFields: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS
+    : value.type === 'raycast-list-item' ? USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS : undefined
+  if (imageFields && Object.values(imageFields).some(key => Object.hasOwn(value.props, key))) throw Error(`Invalid caller-supplied ${value.type === 'raycast-grid-item' ? 'Grid' : 'item icon'} image rendering mode`)
   for (const [key, entry] of Object.entries(value.props)) {
     if (fileField && ['value', 'defaultValue', 'fileNames'].includes(key)) continue
-    if (value.type === 'raycast-grid-item' && ['contentLight', 'contentDark', 'contentFallbackLight', 'contentFallbackDark'].includes(key) && typeof entry === 'string') {
+    if (imageFields && Object.hasOwn(imageFields, key) && typeof entry === 'string') {
       const image = resolveUserRaycastImageSource(entry, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
       props[key] = image.source
-      if (image.rendering) props[USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS[key as keyof typeof USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS]] = image.rendering
+      if (image.rendering) props[imageFields[key]!] = image.rendering
     } else if (key === 'keywords' && value.type === 'raycast-form-dropdown-item' && entry !== undefined) {
       if (!Array.isArray(entry) || entry.length > 128 || Object.keys(entry).length !== entry.length || !Array.from(entry).every(word => typeof word === 'string') || !isUserRaycastFieldValue('text', JSON.stringify([...entry]))) throw new Error('Invalid dropdown keywords')
       props[key] = JSON.stringify([...entry])

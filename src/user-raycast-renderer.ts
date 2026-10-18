@@ -8,6 +8,7 @@ import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.
 import { USER_RAYCAST_GRID_COLOR_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
 import { createUserRaycastGridColor, paintUserRaycastGridColor } from './user-raycast-grid-color-renderer.ts'
 import { createUserRaycastGridImage, paintUserRaycastGridImage } from './user-raycast-grid-image-renderer.ts'
+import { hasUserRaycastItemIcon, userRaycastItemIconContent } from './user-raycast-item-icon.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
@@ -68,6 +69,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   rendered.className = 'min-h-0 overflow-auto'
   const gridColorError = 'This Grid color cannot be displayed.'
   const gridImageError = 'This Grid image cannot be displayed.'
+  const itemIconError = 'This item icon cannot be displayed.'
   const themeObserver = new document.defaultView!.MutationObserver(() => {
     if (disposed) return
     for (const swatch of rendered.querySelectorAll<HTMLElement>('[data-grid-color-light]')) paintUserRaycastGridColor(swatch)
@@ -188,7 +190,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const installationFocus = installations.element.contains(document.activeElement)
     const feedbackAtStart = feedbackRevision, operation = ++operationRevision
     busy = true; paint()
-    try { await action(); if (!disposed && operation === operationRevision && feedbackRevision === feedbackAtStart && (!state.enabled || runtimeMode() !== 'menu-bar') && !(runtimeMode() === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error]')) setFeedback('') }
+    try { await action(); if (!disposed && operation === operationRevision && feedbackRevision === feedbackAtStart && (!state.enabled || runtimeMode() !== 'menu-bar') && !(runtimeMode() === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error], [data-item-icon-error]')) setFeedback('') }
     catch (error) { if (!disposed && operation === operationRevision) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed', 'alert') }
     finally { if (!disposed && operation === operationRevision) { busy = false; paint(); if (document.activeElement === document.body) { if (argumentFocus?.isConnected) argumentFocus.focus(); else if (installationFocus) installations.focus() } } }
   }
@@ -994,6 +996,24 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           if (isGrid) { row.style.aspectRatio = layout.aspectRatio; row.style.padding = layout.padding }
           row.dataset.itemId = id; row.setAttribute('role', 'row'); row.setAttribute('aria-selected', String(id === selectedItem)); row.tabIndex = id === selectedItem ? 0 : -1
           row.addEventListener('click', event => { if (!(event.target as HTMLElement).closest('button')) selectItem(id) })
+          const hasIcon = !isGrid && hasUserRaycastItemIcon(item.props)
+          if (hasIcon) {
+            const icon = document.createElement('div')
+            icon.dataset.slot = 'item-icon'; icon.setAttribute('role', 'gridcell')
+            icon.style.width = icon.style.height = '20px'; icon.className = 'flex shrink-0 items-center justify-center text-muted-foreground'
+            const fail = (): void => {
+              icon.dataset.itemIconError = 'true'
+              const fallback = document.createElement('span'); fallback.setAttribute('role', 'img'); fallback.setAttribute('aria-label', 'Unsupported Icon'); fallback.textContent = '?'
+              icon.replaceChildren(fallback); setFeedback(itemIconError, 'alert')
+            }
+            try {
+              const sessionId = active!.sessionId, props = userRaycastItemIconContent(item.props)
+              const image = createUserRaycastGridImage(document, { ...props, title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail)
+              if (!props.contentTooltip) image.setAttribute('aria-hidden', 'true')
+              icon.append(image)
+            } catch { fail() }
+            row.append(icon)
+          }
           if (isGrid && USER_RAYCAST_GRID_COLOR_FIELDS.some(key => Object.hasOwn(item.props, key))) {
             const content = document.createElement('div')
             content.dataset.slot = 'grid-content'; content.setAttribute('role', 'gridcell'); content.className = 'box-border w-full shrink-0'
@@ -1025,7 +1045,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             } catch { fail() }
             row.append(content)
           }
-          const name = document.createElement('span'); name.dataset.slot = 'item-title'; name.setAttribute('role', 'gridcell'); name.className = 'min-w-0 break-words text-sm'; name.textContent = String(item.props.title ?? ''); row.append(name)
+          const name = document.createElement('span'); name.dataset.slot = 'item-title'; name.setAttribute('role', 'gridcell'); name.className = `min-w-0 break-words text-sm${hasIcon ? ' flex-1' : ''}`; name.textContent = String(item.props.title ?? ''); row.append(name)
           if (item.props.subtitle) { const subtitle = document.createElement('span'); subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; subtitle.textContent = String(item.props.subtitle); row.append(subtitle) }
           const actions: Node[] = []; collect(item, 'raycast-action', actions, 'raycast-detail')
           const actionCell = document.createElement('div'); actionCell.setAttribute('role', 'gridcell'); actionCell.className = 'flex flex-wrap gap-2'
@@ -1039,7 +1059,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         results.append(list)
       }
       if ((!results.querySelector('[data-grid-color-error]') && feedback.textContent === gridColorError)
-        || (!results.querySelector('[data-grid-image-error]') && feedback.textContent === gridImageError)) setFeedback('', 'status')
+        || (!results.querySelector('[data-grid-image-error]') && feedback.textContent === gridImageError)
+        || (!results.querySelector('[data-item-icon-error]') && feedback.textContent === itemIconError)) setFeedback('', 'status')
       if (!total && collection?.props.isLoading !== true) {
         const empty: Node[] = []; collect(root, 'raycast-empty', empty)
         const hint = document.createElement('p'); hint.className = 'm-0 text-sm text-muted-foreground'; hint.textContent = String(empty[0]?.props.title ?? (query ? 'No Matching Items' : 'No items yet.')); results.append(hint)
