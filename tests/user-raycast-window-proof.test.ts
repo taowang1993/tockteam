@@ -20,7 +20,12 @@ import { createUserRaycastDesktopWindowCloser } from '../src/user-raycast-deskto
 import { registerUserRaycastIpcHandlers } from '../src/user-raycast-ipc.ts'
 import { createLauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import { parseLauncherSurfaceSettings } from '../src/launcher-contract.ts'
-import { USER_RAYCAST_IPC, type UserRaycastEvent } from '../src/user-raycast-contract.ts'
+import { USER_RAYCAST_IPC, type UserRaycastEvent, type UserRaycastRootInput } from '../src/user-raycast-contract.ts'
+import { LauncherActionStore, launcherActionCompletion } from '../src/launcher-actions.ts'
+import { registerLauncherIpcHandlers } from '../src/launcher-ipc.ts'
+import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER } from '../src/user-raycast-launcher-search.ts'
+// @ts-expect-error First-party Main command binding extractor.
+import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proof.mjs'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const drain = async () => { for (let index = 0; index < 12; index++) await new Promise(resolve => setImmediate(resolve)) }
@@ -147,3 +152,152 @@ for (const [mode, pop] of [['no-view', 'immediate'], ['view', 'immediate'], ['vi
     assert.equal(contents.listenerCount('destroyed'), 0); assert.equal(window.listenerCount('closed'), 0)
   })
 }
+
+test('root search applies a real no-view close while startup confirmation is delayed', { timeout: 30000 }, async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-window-root-action-proof-')), source = join(root, 'source'), marker = join(root, 'continued')
+  const groups = new Set<number>(), messages: UserRaycastMessage[] = [], errors: string[] = [], receipts: UserRaycastEvent[] = []
+  const searchGate = Promise.withResolvers<void>(), startupGate = Promise.withResolvers<void>(), handlers = new Map<string, (...args: any[]) => unknown>(), listeners = new Map<string, Set<(...args: any[]) => void>>()
+  let armed = false, searchEntered = false, published = 0, commandInfoCalls = 0, invokeCalls = 0, invocationFailure = '', disposedUserIpc: (() => void) | undefined, disposedLauncherIpc: (() => void) | undefined, owner: UserRaycastCommandOwner | undefined
+  const dom = new JSDOM(readFileSync(resolve('src/launcher.html'), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
+  const document = dom.window.document as Document
+  Object.defineProperty(dom.window.navigator, 'platform', { value: 'MacIntel' })
+  Object.defineProperty(dom.window, 'TextEncoder', { value: TextEncoder })
+  const event = { sender: { id: 42 } }, contents = Object.assign(new EventEmitter(), {
+    id: 42, mainFrame: {}, getURL: () => 'file:///launcher/index.html', isDestroyed: () => false,
+    send: (channel: string, value: unknown) => { for (const listener of listeners.get(channel) ?? []) listener(event, value) },
+  })
+  let visible = true, hides = 0
+  const window = Object.assign(new EventEmitter(), { webContents: contents, isDestroyed: () => false, isVisible: () => visible })
+  const foreign = { webContents: { id: 43, isDestroyed: () => false }, isDestroyed: () => false, hide: () => { throw Error('Foreign windows must never be hidden') } }
+  t.after(async () => {
+    searchGate.resolve(); startupGate.resolve()
+    try {
+      if (owner?.childPid) groups.add(owner.childPid)
+      await owner?.close(); disposedUserIpc?.(); disposedLauncherIpc?.(); dom.window.close()
+      for (const pid of groups) { assert.throws(() => process.kill(-pid, 0), /ESRCH/u); t.diagnostic(`Stopped root action proof child group: ${pid}`) }
+      rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)
+    } finally { await stop() }
+  })
+
+  mkdirSync(source); mkdirSync(join(root, 'trusted-raycast'))
+  copyFileSync(resolve('plugins/trusted-raycast/vendor/google-translate.tar'), join(root, 'trusted-raycast', 'artifact.tar'))
+  await buildUserRaycast(join(root, 'user-raycast'))
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'root-window-proof', author: 'First Party Fixture', title: 'Root Window Proof', commands: [{ name: 'run', mode: 'no-view' }] }))
+  writeFileSync(join(source, 'run.js'), `const api=require('@raycast/api'),fs=require('node:fs');global.fetch=()=>{throw Error('Network prohibited')};exports.default=async()=>{await api.closeMainWindow({clearRootSearch:true,popToRootType:'immediate'});fs.writeFileSync(${JSON.stringify(marker)},'continued')}`)
+  const catalog = new UserRaycastInstallCatalog({ root: join(root, 'catalog'), legacyRoot: join(root, 'legacy') })
+  const install = catalog.installation('legacy'), candidate = install.prepare(source, 'run'); install.approve(candidate.digest); install.enable()
+  const selection = new UserRaycastInstallSelection({ catalog, close: async () => owner?.close(), blocked: () => false })
+  const evaluate = (expression: string) => runInNewContext(ts.transpileModule(`(${expression})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
+  class TrackedManager extends UserRaycastManager {
+    constructor(options: ConstructorParameters<typeof UserRaycastManager>[0]) {
+      super({ ...options, onSession: (actual, id) => { if (this.childPid) groups.add(this.childPid); options.onSession?.(actual, id) },
+        onMessage: (actual, message) => { messages.push(message); options.onMessage(actual, message) } })
+    }
+    // Preserve the real child and transport; delay only the caller's startup confirmation.
+    override async start(...args: Parameters<UserRaycastManager['start']>): Promise<void> {
+      await super.start(...args)
+      await startupGate.promise
+    }
+  }
+  const context: Record<string, unknown> = {
+    UserRaycastCommandOwner, UserRaycastManager: TrackedManager, createUserRaycastDesktopWindowCloser,
+    userRaycastSelection: selection, userRaycastCatalog: catalog, userRaycastSourceBusy: false, quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
+    BrowserWindow: { getAllWindows: () => [window, foreign] }, launcherWindowRegistry: { roleOf: (value: unknown) => value === window ? 'launcher' : 'utility' },
+    launcherController: { canHideForOwner: (id: number) => id === 42, hideForOwner: (id: number) => {
+      assert.equal(id, 42); assert.ok(receipts.some(receipt => receipt.kind === 'windowApplied' && receipt.disposition === 'applied'))
+      assert.equal(search.value, ''); assert.equal(results.scrollTop, 0); assert.ok(published >= 2, 'cleared search must be republished before hiding')
+      assert.equal(existsSync(marker), false, 'the child must still be waiting for the root window application')
+      hides++; visible = false
+    } },
+    trustedCandidateRoot: root, join, runtimePaths: () => ({ nodeBinary: process.execPath }), app: { isPackaged: true }, process: { env: {} },
+    launcherThemeProjector: { get: () => ({ mode: 'dark' }) }, appendLog: (_channel: string, message: string) => errors.push(message),
+    destroyUserRaycastMenu: () => {}, userRaycastApplications: { forSession: () => async () => [], application: async () => undefined },
+    userRaycastHud: { present: async () => undefined }, userRaycastAlerts: { present: async () => undefined },
+    clipboard: { writeText: () => {}, readText: () => '' }, shell: { openExternal: async () => '', openPath: async () => '', trashItem: async () => {}, showItemInFolder: () => {} },
+    USER_RAYCAST_IPC, USER_RAYCAST_SEARCH_HANDLER, launcherActionCompletion,
+    restoreUserRaycastMenus: () => {},
+  }
+  const bindings = argumentMainBindings({ commandOwner: true, windowCloser: true })
+  context.userRaycastWindowCloser = evaluate(bindings.windowCloserSetup)
+  owner = evaluate(bindings.owner) as UserRaycastCommandOwner
+  context.userRaycast = owner
+  const searchProvider = createUserRaycastLauncherSearch(() => catalog)
+  context.userRaycastSearch = searchProvider
+  let executing = 0
+  context.LauncherActionStore = class extends LauncherActionStore {
+    constructor(options: ConstructorParameters<typeof LauncherActionStore>[0]) {
+      super({ ...options, execute: async (record, input) => {
+        executing++
+        try { return await options.execute(record, input) }
+        catch (error) { errors.push(`Main execute: ${String(error)}`); throw error }
+        finally { executing-- }
+      } })
+    }
+  }
+  context.launcherWorkflowFixtureActionTtlMs = undefined
+  context.workflow = { cancelAction: async () => false }
+  context.coreSearch = { recordUsage: async () => {} }
+  const actions = evaluate(rootSearchMainBindings('actions')) as LauncherActionStore
+  const publish = actions.publish.bind(actions)
+  actions.publish = input => { const result = publish(input); published++; return result }
+  disposedUserIpc = registerUserRaycastIpcHandlers({
+    guard: { assert: (actual, role) => { assert.equal(actual, event); assert.equal(role, 'launcher'); return { role: 'launcher', webContentsId: 42 } } },
+    ipcMain: { handle: (channel, handler) => { handlers.set(channel, handler) }, removeHandler: channel => { handlers.delete(channel) } },
+    getState: () => selection.state(), choose: async () => undefined, sourcePrepare: async () => { throw Error('Unused') }, sourceBuild: async () => { throw Error('Unused') }, approve: async () => { throw Error('Unused') },
+    mutate: () => selection.state(), open: async () => { throw Error('Unused') }, send: (actual, receipt) => { receipts.push(receipt); return owner!.send(actual, receipt) }, close: async () => { await owner!.close() },
+  })
+  const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
+  disposedLauncherIpc = registerLauncherIpcHandlers({
+    actions, guard: { assert: (actual, role) => { assert.equal(actual, event); assert.equal(role, 'launcher'); return { role: 'launcher', webContentsId: 42 } } },
+    ipcMain: { handle: (channel, handler) => { handlers.set(channel, handler) }, removeHandler: channel => { handlers.delete(channel) } },
+    commandInfo: input => { commandInfoCalls++; return searchProvider.inspect(actions.inspect(input)) },
+    search: async () => {
+      if (armed) { searchEntered = true; await searchGate.promise }
+      const rows = searchProvider.loadIndexedItems()
+      return { before: [], after: rows, sections: [{ id: 'results', items: rows }], status: { indexedItemCount: rows.length, rescanStatus: 'idle' as const } }
+    },
+  })
+  const toDom = (value: unknown) => dom.window.JSON.parse(JSON.stringify(value))
+  const bridge = createLauncherPreloadBridge({
+    on: (channel, listener) => { const set = listeners.get(channel) ?? new Set(); set.add(listener); listeners.set(channel, set) },
+    removeListener: (channel, listener) => { listeners.get(channel)?.delete(listener) },
+    invoke: async (channel, ...args) => { const handler = handlers.get(channel); if (!handler) throw Error(`Unexpected IPC ${channel}`); return handler(event, ...args) },
+  })
+  dom.window.tockteamLauncher = {
+    ...bridge, onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastPreferencesView: () => () => {},
+    getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }), getSurfaceSettings: async () => settings,
+    search: async (...args: Parameters<typeof bridge.search>) => toDom(await bridge.search(...args)),
+    commandInfo: async (...args: Parameters<typeof bridge.commandInfo>) => toDom(await bridge.commandInfo(...args)),
+    invokeAction: async (actionId: string, input?: UserRaycastRootInput) => {
+      invokeCalls++
+      try { return toDom(await bridge.invokeAction(actionId, input === undefined ? undefined : JSON.parse(JSON.stringify(input)) as UserRaycastRootInput)) }
+      catch (error) { invocationFailure = String(error); throw error }
+    },
+    onUserRaycastView: (listener: (message: UserRaycastMessage) => void) => bridge.onUserRaycastView(message => listener(toDom(message))),
+    userRaycastEvent: (receipt: UserRaycastEvent) => bridge.userRaycastEvent(JSON.parse(JSON.stringify(receipt))),
+  }
+  dom.window.eval(buildSync({ entryPoints: [resolve('src/launcher.ts')], bundle: true, write: false, format: 'iife', platform: 'browser' }).outputFiles[0]!.text)
+  await drain()
+  const search = document.querySelector<HTMLInputElement>('#launcher-search')!, results = document.querySelector<HTMLElement>('#launcher-results')!
+  await until(() => document.querySelector('[role="option"]') !== null, 'real User Extensions root row is visible')
+  await until(() => published > 0, 'root result set was published through LauncherActionStore')
+  await until(() => commandInfoCalls > 0, 'renderer read command metadata through the same action lease')
+  search.value = 'Preserved Until Asked'; results.scrollTop = 91
+  armed = true
+  search.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+  await until(() => invokeCalls > 0 || errors.length > 0, 'renderer submitted the root command through preload and launcher IPC')
+  await until(() => owner!.liveCommandCount === 1 || invocationFailure.length > 0, 'actual Main execute binding activated the approved no-view command')
+  assert.equal(invocationFailure, '', `launcher action execution should succeed: ${errors.join('; ')}`)
+  await until(() => searchEntered || errors.length > 0, 'child reached the actual root-search IPC while waiting for close acknowledgement')
+  assert.deepEqual(errors, []); assert.equal(searchEntered, true); assert.equal(hides, 0); assert.equal(visible, true); assert.equal(existsSync(marker), false)
+  assert.equal(executing, 1, 'The exact Main action remains active while the child waits for root-search application')
+  searchGate.resolve()
+  await until(() => existsSync(marker), `child continuation after root hide: ${errors.join(', ')}`)
+  await until(() => messages.some(message => message.type === 'outcome'), 'accepted child outcome returned to Main')
+  assert.equal(hides, 1); assert.equal(visible, false); assert.deepEqual(errors, [])
+  assert.equal(readFileSync(marker, 'utf8'), 'continued')
+  startupGate.resolve()
+  await until(() => owner!.liveCommandCount === 0, 'no-view command retired after caller continuation')
+  assert.equal(contents.listenerCount('did-start-navigation'), 0); assert.equal(contents.listenerCount('render-process-gone'), 0)
+  assert.equal(contents.listenerCount('destroyed'), 0); assert.equal(window.listenerCount('closed'), 0)
+})
