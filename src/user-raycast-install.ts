@@ -251,6 +251,11 @@ export class UserRaycastInstall {
     const snapshot = this.inspectSnapshot(this.path('current'))
     return snapshot && snapshot.candidate.digest === this.readDecision().digest ? installationIdentity(snapshot) : undefined
   }
+  /** Read-only recovery admission; callers bind this identity to their owned namespace before rotation. */
+  previousIdentity(): UserRaycastInstallIdentity | undefined {
+    const snapshot = this.inspectSnapshot(this.path('previous'))
+    return snapshot ? installationIdentity(snapshot) : undefined
+  }
   prepare(folder: string, command?: string): UserRaycastCandidate {
     this.ensureRoot()
     return this.prepareFiles(readFiles(folder), command)

@@ -1,4 +1,4 @@
-import { USER_RAYCAST_IPC, isUserRaycastApproval, isUserRaycastCandidate, isUserRaycastEvent, isUserRaycastMutation, isUserRaycastSourceCandidate, isUserRaycastSourceSelection, isUserRaycastStatus, snapshotUserRaycastOpenRequest, type UserRaycastOpenRequest, type UserRaycastEvent, type UserRaycastMutation, type UserRaycastStatus } from './user-raycast-contract.ts'
+import { USER_RAYCAST_IPC, isUserRaycastApproval, isUserRaycastCandidate, isUserRaycastEvent, isUserRaycastMutation, isUserRaycastSourceCandidate, isUserRaycastSourceSelection, isUserRaycastStatus, snapshotUserRaycastOpenRequest, snapshotUserRaycastSelection, snapshotUserRaycastMutation, type UserRaycastSelection, type UserRaycastOpenRequest, type UserRaycastEvent, type UserRaycastMutation, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import type { UserRaycastOwner } from './user-raycast-manager.ts'
@@ -13,7 +13,8 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
   sourcePrepare: (owner: UserRaycastOwner, selection: Readonly<{ extensionId: string; command: string }>) => Promise<UserRaycastSourceCandidate>
   sourceBuild: (owner: UserRaycastOwner, digest: string) => Promise<UserRaycastStatus>
   approve: (owner: UserRaycastOwner, digest: string) => Promise<UserRaycastStatus>
-  mutate: (action: UserRaycastMutation) => Promise<UserRaycastStatus> | UserRaycastStatus
+  select?: (owner: UserRaycastOwner, selection: UserRaycastSelection) => Promise<UserRaycastStatus>
+  mutate: (action: UserRaycastMutation, selection?: UserRaycastSelection) => Promise<UserRaycastStatus> | UserRaycastStatus
   open: (owner: UserRaycastOwner, request?: UserRaycastOpenRequest) => Promise<void>
   send: (owner: UserRaycastOwner, event: UserRaycastEvent) => void | Promise<void>
   close: (owner: UserRaycastOwner) => Promise<void>
@@ -55,11 +56,20 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid extension approval result')
       return result
     }],
-    [USER_RAYCAST_IPC.mutate, async (event: unknown, action: unknown, ...extra: unknown[]) => {
-      args.guard.assert(event, 'launcher')
-      if (extra.length || !isUserRaycastMutation(action)) throw new Error('Invalid extension action')
-      const result = await args.mutate(action)
-      if (!isUserRaycastStatus(result)) throw new Error('Invalid extension result')
+    [USER_RAYCAST_IPC.select, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), selection = snapshotUserRaycastSelection(raw), state = args.getState()
+      if (extra.length || !selection || !args.select || !isUserRaycastStatus(state) || !state.installations?.some(entry => entry.id === selection.id && entry.digest === selection.digest)) throw new Error('Invalid or changed installation selection')
+      const result = await args.select(owner, selection)
+      if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result) || result.selectedId !== selection.id || result.digest !== selection.digest) throw new Error('Installation selection or owner changed')
+      return result
+    }],
+    [USER_RAYCAST_IPC.mutate, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher'), state = args.getState(), request = snapshotUserRaycastMutation(raw)
+      const action = request?.action ?? raw, selection = request ? snapshotUserRaycastSelection({ id: request.id, digest: request.digest }) : undefined
+      if (extra.length || !isUserRaycastMutation(action) || !isUserRaycastStatus(state)) throw new Error('Invalid extension action')
+      if (state.selectedId === undefined ? selection !== undefined : !selection || selection.id !== state.selectedId || selection.digest !== state.digest) throw new Error('The installed selection changed. Refresh it again.')
+      const result = await args.mutate(action, selection)
+      if (args.guard.assert(event, 'launcher').webContentsId !== owner.webContentsId || !isUserRaycastStatus(result)) throw new Error('Invalid extension result or owner')
       return result
     }],
     [USER_RAYCAST_IPC.open, async (event: unknown, ...extra: unknown[]) => {
@@ -67,6 +77,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
       const request = extra.length === 1 ? snapshotUserRaycastOpenRequest(extra[0]) : undefined
       if (extra.length > 1 || extra.length === 1 && !request) throw new Error('Invalid extension launch arguments')
       const state = args.getState()
+      if (state.selectedId !== undefined && request?.installationId !== state.selectedId) throw new Error('The installed selection changed. Review its inputs again.')
       if (!state.installed || !state.enabled) throw new Error('Extension is not approved and enabled')
       if (request && request.digest !== state.digest) throw new Error('The installed command changed. Review its inputs again.')
       await args.open(owner, request)

@@ -5,7 +5,7 @@ import { isUserRaycastFilePath, snapshotUserRaycastFilePaths } from './user-rayc
 export { isUserRaycastFilePath } from './user-raycast-files.ts'
 
 export const USER_RAYCAST_IPC = Object.freeze({
-  state: 'user-raycast:state', choose: 'user-raycast:choose', approve: 'user-raycast:approve',
+  state: 'user-raycast:state', choose: 'user-raycast:choose', approve: 'user-raycast:approve', select: 'user-raycast:select',
   sourcePrepare: 'user-raycast:source-prepare', sourceBuild: 'user-raycast:source-build',
   mutate: 'user-raycast:mutate', open: 'user-raycast:open', event: 'user-raycast:event',
   close: 'user-raycast:close', view: 'user-raycast:view',
@@ -13,8 +13,10 @@ export const USER_RAYCAST_IPC = Object.freeze({
 export type UserRaycastArgumentDefinition = Readonly<{ name: string; type: 'text' | 'password' | 'dropdown'; placeholder: string; required: boolean; data?: readonly Readonly<{ title: string; value: string }>[] }>
 export type UserRaycastLaunchInfo = Readonly<{ digest: string; command: string; title: string; subtitle?: string; arguments: readonly UserRaycastArgumentDefinition[] }>
 export type UserRaycastCommandMetadata = Readonly<{ subtitle?: string | null }>
-export type UserRaycastOpenRequest = Readonly<{ digest: string; arguments: Readonly<Record<string, string>> }>
-export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar' }>
+export type UserRaycastOpenRequest = Readonly<{ digest: string; arguments: Readonly<Record<string, string>>; installationId?: string }>
+export type UserRaycastSelection = Readonly<{ id: string; digest: string }>
+export type UserRaycastInstallation = Readonly<UserRaycastSelection & { installed: boolean; enabled: boolean; hasPrevious: boolean; extension?: UserRaycastCandidate; ownerOrAuthorName?: string }>
+export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar'; selectedId?: string; installations?: readonly UserRaycastInstallation[] }>
 export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover'
 export type UserRaycastFieldKind = 'text' | 'password' | 'textarea' | 'checkbox' | 'dropdown' | 'tagpicker' | 'date' | 'file'
 export type UserRaycastFieldValue = string | boolean | readonly string[] | null
@@ -92,10 +94,11 @@ export function isUserRaycastLaunchInfo(value: unknown): value is UserRaycastLau
     && (argument.type !== 'dropdown' || (argument.data as unknown[]).every(option => argumentRecord(option) && exact(option, ['title', 'value']) && typeof option.title === 'string')))
 }
 export function snapshotUserRaycastOpenRequest(value: unknown): UserRaycastOpenRequest | undefined {
-  if (!argumentRecord(value) || !exact(value, ['digest', 'arguments']) || !digest(value.digest) || !argumentRecord(value.arguments) || Object.keys(value.arguments).length > 3) return
+  if (!argumentRecord(value) || !exact(value, ['digest', 'arguments', ...(Object.hasOwn(value, 'installationId') ? ['installationId'] : [])]) || !digest(value.digest) || !argumentRecord(value.arguments) || Object.keys(value.arguments).length > 3
+    || Object.hasOwn(value, 'installationId') && !(value.installationId === 'legacy' || digest(value.installationId))) return
   const entries = Object.entries(value.arguments)
   if (entries.some(([key, entry]) => !/^[a-zA-Z0-9._~-]{2,255}$/.test(key) || !argumentText(entry, 16384))) return
-  const request = { digest: value.digest, arguments: Object.freeze(Object.fromEntries(entries)) as Readonly<Record<string, string>> }
+  const request = { digest: value.digest, arguments: Object.freeze(Object.fromEntries(entries)) as Readonly<Record<string, string>>, ...(Object.hasOwn(value, 'installationId') ? { installationId: value.installationId as string } : {}) }
   return new TextEncoder().encode(JSON.stringify(request)).byteLength <= 65536 ? Object.freeze(request) : undefined
 }
 
@@ -137,20 +140,42 @@ export function isUserRaycastSourceCandidate(value: unknown): value is UserRayca
     && value.source === `https://github.com/raycast/extensions/tree/${value.revision}/extensions/${value.extensionId}`
     && (value.version === undefined || typeof value.version === 'string' && value.version.length <= 64)
 }
+export function snapshotUserRaycastSelection(value: unknown): UserRaycastSelection | undefined {
+  if (!argumentRecord(value) || !exact(value, ['id', 'digest']) || !(value.id === 'legacy' || digest(value.id)) || !(value.digest === '' || digest(value.digest))) return
+  return Object.freeze({ id: value.id, digest: value.digest })
+}
+function isUserRaycastInstallation(value: unknown): value is UserRaycastInstallation {
+  if (!argumentRecord(value) || !exact(value, ['id', 'digest', 'installed', 'enabled', 'hasPrevious', ...(Object.hasOwn(value, 'extension') ? ['extension'] : []), ...(Object.hasOwn(value, 'ownerOrAuthorName') ? ['ownerOrAuthorName'] : [])])
+    || !snapshotUserRaycastSelection({ id: value.id, digest: value.digest }) || typeof value.installed !== 'boolean' || typeof value.enabled !== 'boolean' || typeof value.hasPrevious !== 'boolean'
+    || Object.hasOwn(value, 'ownerOrAuthorName') && (!argumentText(value.ownerOrAuthorName, 1024) || !value.ownerOrAuthorName.trim() || /[\u0000-\u001f\u007f-\u009f]/.test(value.ownerOrAuthorName))) return false
+  return value.installed ? argumentRecord(value.extension) && isUserRaycastCandidate(value.extension) && value.extension.digest === value.digest
+    : value.enabled === false && value.hasPrevious === true && !Object.hasOwn(value, 'extension') && !Object.hasOwn(value, 'ownerOrAuthorName')
+}
 export function isUserRaycastStatus(value: unknown): value is UserRaycastStatus {
-  return record(value) && exact(value, ['digest', 'enabled', 'hasPrevious', 'installed', ...(Object.hasOwn(value, 'candidate') ? ['candidate'] : []), ...(Object.hasOwn(value, 'sourceCandidate') ? ['sourceCandidate'] : []), ...(Object.hasOwn(value, 'mode') ? ['mode'] : []), ...(Object.hasOwn(value, 'launch') ? ['launch'] : []), ...(Object.hasOwn(value, 'launchError') ? ['launchError'] : [])])
-    && (value.digest === '' || digest(value.digest)) && typeof value.enabled === 'boolean' && typeof value.hasPrevious === 'boolean' && typeof value.installed === 'boolean'
-    && (value.mode === undefined || value.mode === 'no-view' || value.mode === 'menu-bar')
-    && (!Object.hasOwn(value, 'candidate') || isUserRaycastCandidate(value.candidate))
-    && (!Object.hasOwn(value, 'sourceCandidate') || isUserRaycastSourceCandidate(value.sourceCandidate))
-    && (!Object.hasOwn(value, 'launch') || value.installed === true && !Object.hasOwn(value, 'launchError') && isUserRaycastLaunchInfo(value.launch) && value.launch.digest === value.digest)
-    && (!Object.hasOwn(value, 'launchError') || value.installed === true && argumentText(value.launchError, 512))
+  if (!argumentRecord(value) || !exact(value, ['digest', 'enabled', 'hasPrevious', 'installed', ...(['candidate', 'sourceCandidate', 'mode', 'launch', 'launchError', 'selectedId', 'installations'] as const).filter(key => Object.hasOwn(value, key))])
+    || !(value.digest === '' || digest(value.digest)) || typeof value.enabled !== 'boolean' || typeof value.hasPrevious !== 'boolean' || typeof value.installed !== 'boolean'
+    || !(value.mode === undefined || value.mode === 'no-view' || value.mode === 'menu-bar')
+    || Object.hasOwn(value, 'candidate') && !isUserRaycastCandidate(value.candidate)
+    || Object.hasOwn(value, 'sourceCandidate') && !isUserRaycastSourceCandidate(value.sourceCandidate)
+    || Object.hasOwn(value, 'launch') && !(value.installed === true && !Object.hasOwn(value, 'launchError') && isUserRaycastLaunchInfo(value.launch) && value.launch.digest === value.digest)
+    || Object.hasOwn(value, 'launchError') && !(value.installed === true && argumentText(value.launchError, 512))) return false
+  if (!Object.hasOwn(value, 'selectedId') && !Object.hasOwn(value, 'installations')) return true
+  if (!(value.selectedId === 'legacy' || digest(value.selectedId)) || !argumentArray(value.installations, 65) || !value.installations.every(isUserRaycastInstallation)
+    || new Set(value.installations.map(entry => entry.id)).size !== value.installations.length || new TextEncoder().encode(JSON.stringify(value.installations)).byteLength > 262144) return false
+  const selected = value.installations.find(entry => entry.id === value.selectedId)
+  return selected ? ['digest', 'installed', 'enabled', 'hasPrevious'].every(key => selected[key as keyof UserRaycastInstallation] === value[key])
+    : value.selectedId === 'legacy' && value.digest === '' && !value.installed && !value.enabled && !value.hasPrevious
 }
 export function isUserRaycastApproval(value: unknown): value is Readonly<{ digest: string }> {
   return record(value) && exact(value, ['digest']) && digest(value.digest)
 }
 export function isUserRaycastMutation(value: unknown): value is UserRaycastMutation {
   return value === 'enable' || value === 'disable' || value === 'remove' || value === 'recover'
+}
+export function snapshotUserRaycastMutation(value: unknown): Readonly<UserRaycastSelection & { action: UserRaycastMutation }> | undefined {
+  if (!argumentRecord(value) || !exact(value, ['action', 'id', 'digest']) || !isUserRaycastMutation(value.action)) return
+  const selection = snapshotUserRaycastSelection({ id: value.id, digest: value.digest })
+  return selection ? Object.freeze({ ...selection, action: value.action }) : undefined
 }
 // Filesystem targets stay in private action requests, never in the inert view.
 export type UserRaycastApplication = Readonly<{ kind: 'name' | 'bundleId' | 'path'; value: string }>

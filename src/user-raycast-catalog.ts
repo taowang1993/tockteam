@@ -257,14 +257,32 @@ export class UserRaycastInstallCatalog {
       } catch { /* Unknown or changed retired contents are preserved, never recursively removed. */ }
     })
   }
+  /** Read-only selection admission before a Desktop owner retires any running command. */
+  reviewSelection(id: string, expectedDigest: string): Store {
+    if (typeof expectedDigest !== 'string' || expectedDigest !== '' && !SHA.test(expectedDigest)) throw new Error('Invalid installation selection')
+    const install = this.installation(id), identity = install.installedIdentity()
+    if (identity) this.assertNamespace(id, identity)
+    if (install.status().digest !== expectedDigest) throw new Error('Installed selection changed; refresh it again')
+    return Object.freeze({ id, install })
+  }
+  reviewRecovery(id: string, expectedDigest: string): Store {
+    const selected = this.reviewSelection(id, expectedDigest), previous = selected.install.previousIdentity()
+    if (!previous) throw new Error('No previous extension to recover')
+    this.assertNamespace(id, previous)
+    return selected
+  }
+  recover(id: string, expectedDigest: string): Promise<Store> {
+    return this.mutate(async () => {
+      const selected = this.reviewRecovery(id, expectedDigest)
+      selected.install.recoverPrevious()
+      return selected
+    })
+  }
   select(id: string, expectedDigest: string): Promise<Store> {
     return this.mutate(async () => {
-      const install = this.installation(id), identity = install.installedIdentity()
-      if (identity) this.assertNamespace(id, identity)
-      if (install.status().digest !== expectedDigest) throw new Error('Installed selection changed; refresh it again')
-      const base = await this.ensureBase()
+      const selected = this.reviewSelection(id, expectedDigest), base = await this.ensureBase()
       await this.publish('selected.v1.json', { version: 1, id }, base)
-      return Object.freeze({ id, install })
+      return selected
     })
   }
 }

@@ -1,0 +1,70 @@
+import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
+import { isUserRaycastMutation, snapshotUserRaycastSelection, type UserRaycastInstallation, type UserRaycastMutation, type UserRaycastSelection, type UserRaycastStatus } from './user-raycast-contract.ts'
+
+/** One Desktop mutation owner over the catalog; no runtime, import or enablement on selection. */
+export class UserRaycastInstallSelection {
+  private changing = false
+  private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean }>
+  constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
+  get busy(): boolean { return this.changing }
+  get install() { return this.options.catalog.selected().install }
+  state(): UserRaycastStatus {
+    const catalog = this.options.catalog, selected = catalog.selected(), { candidate: _staged, ...status } = selected.install.status()
+    const installations: UserRaycastInstallation[] = catalog.entries().map(entry => {
+      const current = catalog.installation(entry.id).status(), inventory = entry.inventory
+      return Object.freeze({ id: entry.id, digest: current.digest, enabled: inventory?.enabled ?? false, installed: !!inventory, hasPrevious: current.hasPrevious,
+        ...(inventory ? { extension: inventory.candidate, ...(inventory.ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName: inventory.ownerOrAuthorName }) } : {}) })
+    })
+    const pending = catalog.pending(), base: UserRaycastStatus = { ...status, enabled: status.installed && status.enabled, selectedId: selected.id, installations: Object.freeze(installations), ...(pending ? { candidate: pending } : {}) }
+    if (!status.installed) return Object.freeze(base)
+    try {
+      const launch = selected.install.launchInfo()
+      return Object.freeze(launch?.digest === status.digest ? { ...base, launch } : base)
+    } catch (error) {
+      return Object.freeze({ ...base, launchError: error instanceof Error && error.message === 'This command declares unsupported argument metadata.' ? error.message : 'Command details could not be read. Review this installation.' })
+    }
+  }
+  private async change<T>(operation: () => Promise<T>): Promise<T> {
+    if (this.changing || this.options.blocked()) throw new Error('Local extensions are unavailable or busy')
+    this.changing = true
+    try { return await operation() } finally { this.changing = false }
+  }
+  private target(value: unknown, selected = false) {
+    const request = snapshotUserRaycastSelection(value)
+    if (!request) throw new Error('Invalid installation selection')
+    const catalog = this.options.catalog, target = catalog.reviewSelection(request.id, request.digest), status = target.install.status()
+    if (!status.installed && !status.hasPrevious || selected && catalog.selected().id !== request.id) throw new Error('The installed selection changed. Refresh it again.')
+    return target
+  }
+  private current(isCurrent: () => boolean): void {
+    if (this.options.blocked() || !isCurrent()) throw new Error('Installation selection is no longer current')
+  }
+  select(value: UserRaycastSelection, isCurrent: () => boolean): Promise<UserRaycastStatus> {
+    const request = snapshotUserRaycastSelection(value)
+    if (!request) return Promise.reject(new Error('Invalid installation selection'))
+    return this.change(async () => {
+      this.target(request); this.current(isCurrent)
+      if (this.options.catalog.selected().id === request.id) return this.state()
+      await this.options.close()
+      this.current(isCurrent); this.target(request)
+      await this.options.catalog.select(request.id, request.digest)
+      return this.state()
+    })
+  }
+  mutate(action: UserRaycastMutation, value: UserRaycastSelection, isCurrent: () => boolean): Promise<UserRaycastStatus> {
+    const request = snapshotUserRaycastSelection(value)
+    if (!request || !isUserRaycastMutation(action)) return Promise.reject(new Error('Invalid installation action or selection'))
+    return this.change(async () => {
+      this.target(request, true); this.current(isCurrent)
+      if (action === 'recover') this.options.catalog.reviewRecovery(request.id, request.digest)
+      if (action !== 'enable') await this.options.close()
+      this.current(isCurrent)
+      const { install } = this.target(request, true)
+      if (action === 'enable') install.enable()
+      else if (action === 'disable') install.disable()
+      else if (action === 'remove') await this.options.catalog.remove(request.id)
+      else await this.options.catalog.recover(request.id, request.digest)
+      return this.state()
+    })
+  }
+}
