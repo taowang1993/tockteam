@@ -3800,12 +3800,12 @@ export class NoteVaultRuntime extends Service {
         };
         return createVaultInspection(input, limits);
     }
-    async runInspection(expectedVault, signal, operation) {
+    async runInspection(expectedVault, signal, operation, maxResults) {
         await this.awaitWatcherStartup(signal);
         const { root, state } = this.captureExpectedVault(expectedVault);
         signal.throwIfAborted();
         try {
-            const result = await operation(this.createInspection(expectedVault));
+            const result = await operation(this.createInspection(expectedVault, maxResults));
             signal.throwIfAborted();
             this.assertCapturedVault(state, root);
             return { ...result, generation: state.generation };
@@ -4118,7 +4118,9 @@ export class NoteVaultRuntime extends Service {
         return await this.runInspection(expectedVault, signal, inspection => inspection.outline(args, signal));
     }
     async graph(args, expectedVault, signal) {
-        return await this.runInspection(expectedVault, signal, inspection => inspection.graph(args, signal));
+        return await this.runInspection(expectedVault, signal, inspection => inspection.graph({
+            ...args, limit: args.limit ?? DEFAULT_MAX_INSPECTION_RESULTS,
+        }, signal), this.maxTreeResults);
     }
     async canvas(args, expectedVault, signal) {
         return await this.runInspection(expectedVault, signal, inspection => inspection.canvas(args, signal));

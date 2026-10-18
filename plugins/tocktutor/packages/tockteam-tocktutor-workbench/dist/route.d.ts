@@ -257,6 +257,7 @@ export declare class WorkbenchRouteController {
     private propertyTypeWrite;
     private facetsAbort;
     private graphAbort;
+    private graphResult;
     private readonly propertyInputDrafts;
     private shellSession;
     private readonly recentlyClosed;
@@ -333,8 +334,10 @@ export declare class WorkbenchRouteController {
         onRetry: () => void;
     };
     loadFacets(): Promise<boolean>;
+    private refreshLocalGraph;
     private graphView;
     loadGraph(mode: 'global' | 'local'): Promise<boolean>;
+    private loadGraphResult;
     openGraphNode(path: string, mode: 'local' | 'note'): Promise<boolean>;
     slashLinkContext(pane?: string): SlashLinkContext | undefined;
     openInternalLink(target: string, kind?: 'markdown'): Promise<ReadingLinkResult | null>;

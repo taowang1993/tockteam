@@ -199,7 +199,7 @@
     },
     {
       "path": "packages/tockbot-note-runtime/lib/index.js",
-      "sha256": "cd80215c283ec76ca641b327b816dcaf951f7557d52dc17563e219cb20676c95"
+      "sha256": "16cf89aad33c36f6998ed9d98f7e4ec675f14fc6ce3761394d263579883723b2"
     },
     {
       "path": "packages/tockbot-note-runtime/lib/owned-process-windows.d.ts",
@@ -291,7 +291,7 @@
     },
     {
       "path": "packages/tockbot-note-runtime/src/index.ts",
-      "sha256": "c31e24532077272decc0f919e095e51763d07f35ece0f5b3e384f50797857ede"
+      "sha256": "dd2237183855a86092ee77aadbcf16dd5766a1be394dfbf0ed4021239bb03fc1"
     },
     {
       "path": "packages/tockbot-note-runtime/src/owned-process-windows.ts",
@@ -1715,11 +1715,11 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client.js",
-      "sha256": "22ababcfcf69e2788a12ea3cb43aef1a7450b2634f224d47a564b0ede44fdd3e"
+      "sha256": "6a24f39f29ab1167dcbb4e9c6bac1a57124ec37a0eff13bab9b553ed623a8290"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/client.js.map",
-      "sha256": "f9ac273e9bfefc725b00962cb8e027bf7069d255cbc7124b43029fc4919956ee"
+      "sha256": "d14d23d30cb92a97a2ddb403c2fd2051668a129401de44321b41dab86b69ae93"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/composer.d.ts",
@@ -1863,15 +1863,15 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/graph-settings.d.ts.map",
-      "sha256": "9bb0c49446eb4a5faba3b2b570d996132070dc7882f644196870c84e86d05ca6"
+      "sha256": "2b82d4cca4d099e259c5091b4d9f32c1e703a86e664ffb004fb000692ab29353"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/graph-settings.js",
-      "sha256": "ae1c70a862f2d74d067d1e8cbd7ed3eab24f9e1d8162cb0ae315a2b6a59c0ec6"
+      "sha256": "704e03c40bddd87adc8d82cd358efdfb2e759c3e4f717267ec50a91c01eb135f"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/graph-settings.js.map",
-      "sha256": "239ceb0702ec063abac6b5aac1031b30d5b18ca3ff6f8f5c8c84ba5497ff4f4d"
+      "sha256": "e10de133369f2978b63addf71802242e98f36b38e18e313dcabbf486294ae958"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/graph.d.ts",
@@ -2791,19 +2791,19 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/route.d.ts",
-      "sha256": "5cee044858df2618dfd0d414e76107fd037be207b469b4ae6433e823b1573818"
+      "sha256": "437338fca632408d436b3068d06c0885374c23b8eb9e9bcd435e20d9d2675acd"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/route.d.ts.map",
-      "sha256": "4404b30dea92d7501771afe83b3d5bbe8eed66819c8d5d2f5f63862c0ecff5d5"
+      "sha256": "600ff7a57eef159691f840b2638846f80e44f1d29e460169358dd1036fcb59e4"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/route.js",
-      "sha256": "30a72a103154dbae38b30f111e711e5a21027a1ea1c94147c3ba128ed55aa669"
+      "sha256": "24e94e250218a671ad732b567b4fd094cde058b85df3f70432d94f060a2a6ff8"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/route.js.map",
-      "sha256": "421b867aefafec27a4b3f48a48139d3df888d73cea1c7278ea853d174b3272fe"
+      "sha256": "66644df6cc1fe195adb161e5e822df5e3a82cfa565d3745991c73fcada73704b"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/dist/search-intelligence.d.ts",
@@ -3295,7 +3295,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/graph-settings.tsx",
-      "sha256": "b378a4dfbe3516a218f9f89fd3a7161cbe693208abd0ac6503c9cb85241da833"
+      "sha256": "197b220bf33238fe4d604672ef925f5e36f6ce032d682c3f7558b68c504fe2e0"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/graph.ts",
@@ -3527,7 +3527,7 @@
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/route.tsx",
-      "sha256": "219d0570922796203554b0aa640c0bfeb975a50845bd133afa097dee79e08940"
+      "sha256": "616dadf233ec330b1a8eaa0e6e6be052806bf51f4db82684712a04e2c5bec4e9"
     },
     {
       "path": "packages/tockteam-tocktutor-workbench/src/search-intelligence.ts",

@@ -469,7 +469,7 @@ class FakeRemote implements WorkbenchRouteRemote {
         edges: [{ fragment: null, kind: 'wiki' as const, line: 1, sourcePath: 'Folder/Note.md', targetPath: 'Second.md' }],
         generation: request.expectedVault.generation,
         missing: [],
-        nodes: [{ depth: request.scope === 'local' ? 0 : null, path: 'Folder/Note.md' }, { depth: 1, path: 'Second.md' }],
+        nodes: ['Folder/Note.md', 'Second.md'].map(path => ({ depth: request.scope === 'local' ? path === request.path ? 0 : 1 : null, path })),
         orphans: [],
         path: request.path ?? null,
         scan: { bytes: 30, entries: 2, files: 2 },
@@ -2718,7 +2718,7 @@ test('loads deterministic bounded Global and Local Graph projections', async () 
   assert.equal(await controller.select('Folder/Note.md'), true)
   assert.equal(await controller.loadGraph('local'), true)
   const localGraphRequest = remote.calls.findLast(call => call.method === 'graph')?.parameters[0] as Record<string, unknown>
-  assert.deepEqual(localGraphRequest, { depth: 2, direction: 'both', expectedVault: firstVault, path: 'Folder/Note.md', scope: 'local' })
+  assert.deepEqual(localGraphRequest, { depth: 2, direction: 'both', expectedVault: firstVault, limit: 180, path: 'Folder/Note.md', scope: 'local' })
   assert.equal(controller.getSnapshot().graph?.path, 'Folder/Note.md')
   assert.equal(controller.getSnapshot().graphMode, 'local')
   assert.equal(await controller.openGraphNode('Second.md', 'local'), true)

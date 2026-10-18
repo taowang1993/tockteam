@@ -2739,6 +2739,79 @@ test('vault tree honors cancellation and rejects a vault switch during scanning'
   }
 })
 
+test('local graph honors the Workbench 180-item limit through Runtime', async () => {
+  const fixture = await mkdtemp(join(tmpdir(), 'note-vault-graph-limit-'))
+  try {
+    for (let index = 1; index <= 30; index += 1) {
+      await writeFile(
+        join(fixture, `target-${String(index).padStart(2, '0')}.md`),
+        `# Target ${String(index)}\n`,
+      )
+    }
+    await writeFile(
+      join(fixture, 'root.md'),
+      Array.from({ length: 30 }, (_, index) => `[[target-${String(index + 1).padStart(2, '0')}]]`).join('\n') + '\n',
+    )
+
+    const loaded = await load(`vaultRoot: ${JSON.stringify(fixture)}`)
+    try {
+      const state = loaded.context.noteVault.state
+      if (!state.active) assert.fail('configured vault must be active')
+      const graph = await loaded.context.noteVault.graph({
+        depth: 1,
+        direction: 'outgoing',
+        limit: 180,
+        path: 'root.md',
+        scope: 'local',
+      }, state, new AbortController().signal)
+
+      assert.equal(graph.nodes.length, 31)
+      assert.equal(graph.edges.length, 30)
+      assert.equal(graph.edges.every(edge => edge.sourcePath === 'root.md'), true)
+      assert.equal(graph.complete, true)
+      assert.equal(graph.truncated, false)
+      assert.equal(graph.truncationReason, null)
+
+      const defaultLimitGraph = await loaded.context.noteVault.graph({
+        depth: 1,
+        direction: 'outgoing',
+        path: 'root.md',
+        scope: 'local',
+      }, state, new AbortController().signal)
+      assert.equal(defaultLimitGraph.nodes.length, 31)
+      assert.equal(defaultLimitGraph.edges.length, 19)
+      assert.equal(defaultLimitGraph.complete, false)
+      assert.equal(defaultLimitGraph.truncated, true)
+      assert.equal(defaultLimitGraph.truncationReason, 'result-limit')
+    } finally {
+      await dispose(loaded.context, loaded.root)
+    }
+
+    const bounded = await load(`vaultRoot: ${JSON.stringify(fixture)}\nmaxTreeResults: 40`)
+    try {
+      const state = bounded.context.noteVault.state
+      if (!state.active) assert.fail('configured vault must be active')
+      const graph = await bounded.context.noteVault.graph({
+        depth: 1,
+        direction: 'outgoing',
+        limit: 180,
+        path: 'root.md',
+        scope: 'local',
+      }, state, new AbortController().signal)
+
+      assert.equal(graph.nodes.length, 31)
+      assert.equal(graph.edges.length, 9)
+      assert.equal(graph.complete, false)
+      assert.equal(graph.truncated, true)
+      assert.equal(graph.truncationReason, 'result-limit')
+    } finally {
+      await dispose(bounded.context, bounded.root)
+    }
+  } finally {
+    await rm(fixture, { recursive: true, force: true })
+  }
+})
+
 test('shared vault inspection runs all eight contracts through generation-bound runtime authority', async () => {
   const fixture = await mkdtemp(join(tmpdir(), 'note-vault-inspection-'))
   const secondVault = await mkdtemp(join(tmpdir(), 'note-vault-inspection-second-'))

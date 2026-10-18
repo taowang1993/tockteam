@@ -45,7 +45,7 @@ export function GraphColorGroups({ settings, onChange }: {
   const saved = settings?.graphColorGroups ?? []
   const [drafts, setDrafts] = useState<GraphColorGroup[]>([])
   const [errors, setErrors] = useState(() => new Map<string, string>())
-  const [undo, setUndo] = useState<readonly GraphColorGroup[] | null>(null)
+  const [undo, setUndo] = useState<{ group: GraphColorGroup; index: number } | null>(null)
   const [actionError, setActionError] = useState<string | null>(null)
   const fields = useRef(new Map<string, HTMLInputElement>())
   const addButton = useRef<HTMLButtonElement>(null)
@@ -70,12 +70,12 @@ export function GraphColorGroups({ settings, onChange }: {
     } else setActionError('The group order could not be remembered. The previous order is unchanged.')
   }
   const remove = (group: GraphColorGroup, index: number): void => {
-    const committed = saved.some(item => item.id === group.id)
+    const committed = saved.find(item => item.id === group.id)
     if (committed && !onChange({ graphColorGroups: saved.filter(item => item.id !== group.id) })) {
       setActionError('This group could not be deleted. The previous colors are unchanged.'); return
     }
     setDrafts(current => current.filter(draft => draft.id !== group.id))
-    setActionError(null); if (committed) setUndo(saved)
+    setActionError(null); if (committed) setUndo({ group: committed, index: saved.indexOf(committed) })
     const remaining = rows.filter(item => item.id !== group.id), target = remaining[Math.min(index, remaining.length - 1)]
     if (target) fields.current.get(target.id)?.focus(); else addButton.current?.focus()
   }
@@ -111,8 +111,12 @@ export function GraphColorGroups({ settings, onChange }: {
       </FieldGroup>
     })}
     {actionError && <FieldError className="text-xs">{actionError}</FieldError>}
-    {undo && <Button size="sm" variant="outline" onClick={() => {
-      if (onChange({ graphColorGroups: undo })) { setUndo(null); setActionError(null) }
+    {undo && <Button size="sm" variant="outline" disabled={!saved.some(group => group.id === undo.group.id) && rows.length >= MAX_GRAPH_COLOR_GROUPS} onClick={() => {
+      if (saved.some(group => group.id === undo.group.id)) { setUndo(null); setActionError(null); return }
+      if (rows.length >= MAX_GRAPH_COLOR_GROUPS) return
+      const restored = [...saved]
+      restored.splice(Math.min(undo.index, restored.length), 0, undo.group)
+      if (onChange({ graphColorGroups: restored })) { setUndo(null); setActionError(null) }
       else setActionError('The deleted group could not be restored. Your current groups are unchanged.')
     }} type="button">Undo Delete</Button>}
     <Button ref={addButton} size="sm" variant="outline" disabled={rows.length >= MAX_GRAPH_COLOR_GROUPS} onClick={() => setDrafts(current => [...current, { id: `graph-${crypto.randomUUID()}`, query: '', color: '#888888' }])} type="button">Add Group</Button>

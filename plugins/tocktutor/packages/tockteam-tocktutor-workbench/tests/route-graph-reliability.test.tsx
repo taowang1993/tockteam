@@ -218,19 +218,20 @@ it('does not replace a newer graph with a superseded response', async () => {
   expect(controller.getSnapshot().graphLoading).toBe(false)
 })
 
-it('discards Local Graph when its source owner navigates to another note', async () => {
+it('discards a late Local Graph after navigation while loading the new note graph', async () => {
   const { controller, remote } = fixture()
   await controller.syncLocation('/tocktutor/One.md')
   const graph = remote.tocktutorWorkbench.graph
   const response = await graph({ expectedVault: vault, scope: 'local', path: 'One.md' })
   let finish!: () => void
-  remote.tocktutorWorkbench.graph = () => new Promise(resolve => { finish = () => { resolve(response) } })
+  remote.tocktutorWorkbench.graph = (request, signal) => request.path === 'One.md'
+    ? new Promise(resolve => { finish = () => { resolve(response) } }) : graph(request, signal)
   const pending = controller.loadGraph('local')
   expect(await controller.select('Two.md')).toBe(true)
   finish()
   expect(await pending).toBe(false)
   expect(controller.getSnapshot().path).toBe('Two.md')
-  expect(controller.getSnapshot().graph).toBeNull()
+  await waitFor(() => expect(controller.getSnapshot().graph?.path).toBe('Two.md'))
 })
 
 it('discards a graph response after the active vault is reloaded', async () => {

@@ -483,6 +483,7 @@ export class WorkbenchRouteController {
     propertyTypeWrite = null;
     facetsAbort = null;
     graphAbort = null;
+    graphResult = null;
     propertyInputDrafts = new Map();
     shellSession = createWorkbenchSession(ROUTE_PREFIX, null, 'pane-1');
     recentlyClosed = [];
@@ -1291,6 +1292,18 @@ export class WorkbenchRouteController {
             return false;
         }
     }
+    refreshLocalGraph() {
+        if (this.snapshot.graphMode !== 'local')
+            return;
+        if (this.snapshot.path !== null && ['markdown', 'canvas'].includes(documentKind(this.snapshot.path) ?? '')) {
+            void this.loadGraph('local');
+            return;
+        }
+        this.graphAbort?.abort();
+        this.graphAbort = null;
+        this.graphResult = null;
+        this.update({ graph: null, graphProjection: null, graphError: null, graphLayout: Object.freeze([]), graphLoading: false });
+    }
     graphView(graph) {
         const settings = this.snapshot.settings;
         const graphProjection = Object.freeze(projectGraph(graph, {
@@ -1302,19 +1315,23 @@ export class WorkbenchRouteController {
                 centerForce: 0.1, iterations: 32, linkDistance: 120, linkForce: 0.08, repelForce: 1_800,
             }).map(node => Object.freeze(node))) };
     }
-    async loadGraph(mode) {
+    loadGraph(mode) {
+        this.graphResult = this.loadGraphResult(mode);
+        return this.graphResult;
+    }
+    async loadGraphResult(mode) {
         const vault = this.snapshot.vault;
         const path = mode === 'local' ? this.snapshot.path : null;
         if (this.disposed || this.snapshot.phase !== 'ready' || vault === null || (mode === 'local' && path === null))
             return false;
         const pane = this.snapshot.focusedPaneId, lifetime = this.paneLifetimeFor(pane);
-        const document = this.activeDocument(), epoch = document?.epoch;
+        const document = this.activeDocument();
         this.graphAbort?.abort();
         const abort = new AbortController();
         this.graphAbort = abort;
         const current = () => !this.disposed && !abort.signal.aborted && this.graphAbort === abort && sameVault(this.snapshot.vault, vault)
             && (mode === 'global' || this.snapshot.path === path && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime
-                && (!document || this.documentCurrent(document, epoch)));
+                && (!document || this.documentCurrent(document)));
         this.update({ graph: null, graphProjection: null, graphError: null, graphLayout: Object.freeze([]), graphLoading: true, graphMode: mode });
         try {
             const graph = await loadGraphPages({
@@ -1345,9 +1362,15 @@ export class WorkbenchRouteController {
         }
     }
     async openGraphNode(path, mode) {
+        const previousResult = this.graphResult;
         if (!await this.select(path))
             return false;
-        return mode === 'note' ? true : await this.loadGraph('local');
+        if (mode === 'note')
+            return true;
+        // Selecting another note already starts its Local Graph.
+        if (this.snapshot.graphMode === 'local' && this.snapshot.path === path && this.graphResult !== previousResult && this.graphResult)
+            return await this.graphResult;
+        return await this.loadGraph('local');
     }
     slashLinkContext(pane = this.snapshot.focusedPaneId) {
         const { vault, path, source, revision, mode } = this.snapshot;
@@ -2065,11 +2088,10 @@ export class WorkbenchRouteController {
             if (document.state.documentKind !== 'markdown')
                 throw new Error('Open a Markdown note to use this linked view.');
             if (pane.linkedView.kind === 'graph') {
-                const epoch = document.epoch;
                 const graph = remoteValue(await this.remote.tocktutorWorkbench.graph({ expectedVault: vault, path, scope: 'local', direction: this.snapshot.settings?.graphLocalDirection ?? 'both', depth: this.snapshot.settings?.graphDepth ?? 2, limit: 180 }, load.abort.signal));
                 if (!current())
                     return false;
-                if (!this.documentCurrent(document, epoch))
+                if (!this.documentCurrent(document))
                     throw new Error('This note changed while its graph was loading. Retry against the current note.');
                 if (graph.generation !== vault.generation || graph.path !== path)
                     throw new Error('The graph response no longer matches this note.');
@@ -2268,6 +2290,7 @@ export class WorkbenchRouteController {
             source: '',
             trash: Object.freeze([]),
         });
+        this.refreshLocalGraph();
     }
     getRecoverySnapshot() {
         const target = this.recoveryTarget;
@@ -2424,6 +2447,7 @@ export class WorkbenchRouteController {
         this.facetsAbort = null;
         this.graphAbort?.abort();
         this.graphAbort = null;
+        this.graphResult = null;
         this.cancelTreeRefresh();
         for (const load of this.linkedLoads.values())
             load.abort.abort();
@@ -2713,6 +2737,10 @@ export class WorkbenchRouteController {
     refreshRelationships(vault) {
         if (this.snapshot.graph || this.snapshot.graphLoading)
             void this.loadGraph(this.snapshot.graphMode ?? 'global');
+        for (const pane of this.snapshot.panes) {
+            if (pane.linkedView?.kind === 'graph')
+                void this.loadLinkedView(pane.id);
+        }
         // Cache validity is vault-wide; live query ownership stays with each represented document.
         const paths = new Set(this.snapshot.panes.filter(pane => pane.linkedView).map(pane => pane.activePath));
         const active = this.snapshot.settings?.backlinksInDocument ? this.activeDocument() : undefined;
@@ -3274,6 +3302,7 @@ export class WorkbenchRouteController {
             if (document)
                 void this.hydrateDocument(document);
             this.navigate(routeForPath(path));
+            this.refreshLocalGraph();
             return true;
         }
         return this.select(path, true, undefined, true, false, false, ownerCurrent);
@@ -3995,6 +4024,7 @@ export class WorkbenchRouteController {
             this.embedTargets = embedTargetSources(document.state.source ?? '', path);
             this.update({ ...document.state, path, mode, selectionStart: 0, selectionEnd: 0, selectionRequest: null });
             this.recordOpen(path, recordHistory, previousPath);
+            this.refreshLocalGraph();
             this.markDocumentDirty(path, document.state.saveStatus !== 'saved');
             if (navigate)
                 this.navigate(routeForPath(path));
@@ -5217,6 +5247,7 @@ export class WorkbenchRouteController {
         this.propertyTypeWrite?.abort();
         this.facetsAbort?.abort();
         this.graphAbort?.abort();
+        this.graphResult = null;
         this.propertyInputDrafts.clear();
         this.cancelRecoveryOperations();
         this.cancelEmbedOperation();
@@ -5869,6 +5900,8 @@ export function TockTutorRouteView(props) {
             return;
         }
         setPanel(view);
+        if (view === 'graph')
+            props.onLoadGraph?.(snapshot.graphMode ?? 'global');
         if (view === 'properties' || view === 'tags')
             props.onLoadFacets?.();
         if (view === 'backlinks' || view === 'outgoing-links')

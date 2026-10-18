@@ -104,6 +104,47 @@ it('keeps empty new groups uncommitted and bounds the editor to sixteen stable r
   expect((screen.getByRole('button', { name: 'Add Group', exact: true }) as HTMLButtonElement).disabled).toBe(true)
 })
 
+it('restores only the deleted group while preserving changes made in another graph panel', async () => {
+  const { controller, createController } = fixture()
+  await controller.syncLocation('/tocktutor/Hub.md'); await controller.loadGraph('global')
+  controller.updateSettings({ graphColorGroups: [
+    { id: 'archive', query: 'Archive', color: '#ff8800' },
+    { id: 'alpha', query: 'Alpha', color: '#0066ff' },
+  ] })
+  await controller.openLinkedView(controller.getSnapshot().focusedPaneId, 'graph')
+  const linked = controller.getSnapshot().panes.find(pane => pane.linkedView?.kind === 'graph')!.id
+  render(<><section aria-label="Main Graph"><Graph controller={controller} /></section><section aria-label="Linked Graph"><Graph controller={controller} linked={linked} /></section></>)
+  const main = within(screen.getByRole('region', { name: 'Main Graph', exact: true }))
+  const other = within(screen.getByRole('region', { name: 'Linked Graph', exact: true }))
+  await waitFor(() => expect(other.getByText('Settings', { selector: 'summary' })).toBeTruthy())
+  fireEvent.click(main.getByText('Settings', { selector: 'summary' })); fireEvent.click(other.getByText('Settings', { selector: 'summary' }))
+  fireEvent.click(within(main.getAllByRole('group', { name: /^Color Group \d+$/u })[0]!).getByRole('button', { name: 'Delete Group', exact: true }))
+  fireEvent.change(other.getByLabelText('Color', { exact: true }), { target: { value: '#00ff00' } })
+  fireEvent.click(main.getByRole('button', { name: 'Undo Delete', exact: true }))
+  expect(controller.getSnapshot().settings?.graphColorGroups).toEqual([
+    { id: 'archive', query: 'Archive', color: '#ff8800' },
+    { id: 'alpha', query: 'Alpha', color: '#00ff00' },
+  ])
+  const reopened = createController(); await reopened.syncLocation('/tocktutor/Hub.md')
+  expect(reopened.getSnapshot().settings?.graphColorGroups).toEqual(controller.getSnapshot().settings?.graphColorGroups)
+})
+
+it('keeps Undo Delete within the sixteen-row limit including unsaved drafts', async () => {
+  const { controller } = fixture(); await controller.syncLocation('/tocktutor/Hub.md'); await controller.loadGraph('global')
+  controller.updateSettings({ graphColorGroups: Array.from({ length: 16 }, (_, index) => ({ id: `group-${index}`, query: `path:${index}`, color: '#ff8800' })) })
+  render(<Graph controller={controller} />); fireEvent.click(screen.getByText('Settings', { selector: 'summary' }))
+  fireEvent.click(within(group()).getByRole('button', { name: 'Delete Group', exact: true }))
+  fireEvent.click(screen.getByRole('button', { name: 'Add Group', exact: true }))
+  expect((screen.getByRole('button', { name: 'Undo Delete', exact: true }) as HTMLButtonElement).disabled).toBe(true)
+  fireEvent.click(screen.getByRole('button', { name: 'Undo Delete', exact: true }))
+  expect(screen.getAllByRole('group', { name: /^Color Group \d+$/u })).toHaveLength(16)
+  expect(controller.getSnapshot().settings?.graphColorGroups).toHaveLength(15)
+  fireEvent.click(within(group(15)).getByRole('button', { name: 'Delete Group', exact: true }))
+  fireEvent.click(screen.getByRole('button', { name: 'Undo Delete', exact: true }))
+  expect(screen.getAllByRole('group', { name: /^Color Group \d+$/u })).toHaveLength(16)
+  expect(controller.getSnapshot().settings?.graphColorGroups).toHaveLength(16)
+})
+
 it.each([
   [{ id: 'a', query: '', color: '#ff8800' }], [{ id: 'a', query: 'path:', color: '#ff8800' }],
   [{ id: 'a', query: 'Archive', color: 'orange' }], [{ id: 'a'.repeat(65), query: 'Archive', color: '#ff8800' }],
