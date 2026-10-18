@@ -39,13 +39,12 @@ export function isUserRaycastSVGGeometry(attrs: Record<string, unknown>): boolea
     && (width === undefined || height === undefined || width * height <= 8 * 1024 * 1024)
 }
 /** No innerHTML: the browser validates an isolated XML document before assigning an image resource. */
-export function isUserRaycastBrowserImageSource(document: Document, source: unknown): boolean {
-  if (isUserRaycastRasterSource(source)) return true
+export function parseUserRaycastBrowserSVG(document: Document, source: unknown): Document | undefined {
   const svg = decodeUserRaycastSVG(source)
-  if (svg === undefined) return false
+  if (svg === undefined) return
   const parsed = new document.defaultView!.DOMParser().parseFromString(svg, 'image/svg+xml')
   if (parsed.querySelector('parsererror') || parsed.documentElement.tagName !== 'svg'
-    || !Array.from(parsed.childNodes).every(node => node === parsed.documentElement || node.nodeType === 8 || node.nodeType === 3 && !node.textContent?.trim())) return false
+    || !Array.from(parsed.childNodes).every(node => node === parsed.documentElement || node.nodeType === 8 || node.nodeType === 3 && !node.textContent?.trim())) return
   let nodes = 0
   const walk = (node: globalThis.Node, depth: number): boolean => {
     if (++nodes > 512 || depth > 32) return false
@@ -58,5 +57,9 @@ export function isUserRaycastBrowserImageSource(document: Document, source: unkn
       && (element.tagName !== 'svg' || isUserRaycastSVGGeometry(Object.fromEntries(Array.from(element.attributes, attr => [attr.name, attr.value]))))
       && Array.from(element.childNodes).every(child => walk(child, depth + 1))
   }
-  return walk(parsed.documentElement, 0)
+  return walk(parsed.documentElement, 0) ? parsed : undefined
+}
+
+export function isUserRaycastBrowserImageSource(document: Document, source: unknown): boolean {
+  return isUserRaycastRasterSource(source) || parseUserRaycastBrowserSVG(document, source) !== undefined
 }

@@ -1,6 +1,7 @@
 import { XMLParser, XMLValidator } from 'fast-xml-parser'
 import { decodeUserRaycastSVG, USER_RAYCAST_IMAGE_BYTES } from './user-raycast-grid-content.ts'
 import { isUserRaycastSVGAttribute, isUserRaycastSVGGeometry, isUserRaycastSVGTag, isUserRaycastSVGText } from './user-raycast-svg-content.ts'
+import { resolveUserRaycastSVGPaint, snapshotUserRaycastSVGPalette, type UserRaycastSVGPalette } from './user-raycast-svg-palette.ts'
 
 const parser = new XMLParser({ preserveOrder: true, ignoreAttributes: false, attributeNamePrefix: '', parseTagValue: false, parseAttributeValue: false, processEntities: true, htmlEntities: true, ignoreDeclaration: true, trimValues: false })
 const escape = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -20,7 +21,8 @@ const validReferences = (svg: string): boolean => {
   return true
 }
 /** Validate and serialize only passive SVG; do not preserve unknown XML, declarations or resources. */
-export function canonicalUserRaycastSVG(source: string): string {
+export function canonicalUserRaycastSVG(source: string, colors?: UserRaycastSVGPalette): string {
+  const palette = colors === undefined ? undefined : snapshotUserRaycastSVGPalette(colors)
   const svg = decodeUserRaycastSVG(source)
   if (svg === undefined || XMLValidator.validate(svg) !== true || !validReferences(svg)) return invalid()
   const parsed: unknown = parser.parse(svg)
@@ -41,7 +43,7 @@ export function canonicalUserRaycastSVG(source: string): string {
     const entries = Object.entries(attrs)
     if (entries.length > 32 || !entries.every(([name, value]) => isUserRaycastSVGAttribute(tag, name, value))
       || tag === 'svg' && !isUserRaycastSVGGeometry(attrs)) return invalid()
-    return `<${tag}${entries.map(([name, value]) => ` ${name}="${escape(value as string)}"`).join('')}>${children.map(child => serialize(child, depth + 1)).join('')}</${tag}>`
+    return `<${tag}${entries.map(([name, value]) => ` ${name}="${escape(palette ? resolveUserRaycastSVGPaint(name, value as string, palette).value : value as string)}"`).join('')}>${children.map(child => serialize(child, depth + 1)).join('')}</${tag}>`
   }
   const result = serialize(roots[0], 0)
   if (Buffer.byteLength(result) > USER_RAYCAST_IMAGE_BYTES) return invalid()

@@ -9,6 +9,10 @@ const require = createRequire(new URL('../plugins/tocktutor/packages/tockteam-to
 const { JSDOM } = require('jsdom')
 const data = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
 const wrap = (content: string, attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80" ${attrs}>${content}</svg>`
+const palette = Object.freeze({
+  'raycast-blue': '#010203ff', 'raycast-green': '#040506ff', 'raycast-magenta': '#070809ff', 'raycast-orange': '#101112ff',
+  'raycast-purple': '#131415ff', 'raycast-red': '#161718ff', 'raycast-yellow': '#192021ff', 'raycast-primary-text': '#222324ff', 'raycast-secondary-text': '#252627ff',
+})
 
 const safe = [
   wrap('<rect width="120" height="80" fill="#647ee5"/>'),
@@ -82,4 +86,29 @@ test('child/Host and browser independently reject executable, external, entity, 
     }
     assert.equal(document.body.children.length, 0)
   } finally { dom.window.close() }
+})
+
+test('SVG color names resolve only in paint attributes and style values, preserving text, IDs and references', () => {
+  const source = data(wrap('<title>raycast-red</title><defs><linearGradient id="raycast-red"><stop stop-color="raycast-green"/></linearGradient></defs><path id="raycast-blue" fill="raycast-red" stroke="raycast-primary-text" style="color:raycast-secondary-text;fill:url(#raycast-red) raycast-blue;stroke-width:2"/><use href="#raycast-blue" fill="url(#raycast-red)"/><text font-family="raycast-red">raycast-blue</text>'))
+  const result = decodeUserRaycastSVG(canonicalUserRaycastSVG(source, palette))!
+  assert.match(result, /stop-color="#040506ff"/u)
+  assert.match(result, /fill="#161718ff"/u)
+  assert.match(result, /stroke="#222324ff"/u)
+  assert.match(result, /style="color:#252627ff;fill:url\(#raycast-red\) #010203ff;stroke-width:2"/u)
+  assert.match(result, /id="raycast-blue"/u); assert.match(result, /href="#raycast-blue"/u)
+  assert.match(result, /fill="url\(#raycast-red\)"/u)
+  assert.match(result, /<title>raycast-red<\/title>/u)
+  assert.match(result, /font-family="raycast-red">raycast-blue<\/text>/u)
+  assert.match(decodeUserRaycastSVG(canonicalUserRaycastSVG(source))!, /stop-color="raycast-green"/u, 'Without a selected palette, source admission remains theme-neutral')
+})
+
+test('invalid palettes cannot introduce resources or getters and palette substitution retains SVG bounds', () => {
+  let reads = 0
+  const getter = { ...palette }; Object.defineProperty(getter, 'raycast-red', { enumerable: true, get() { reads++; return '#123456ff' } })
+  for (const colors of [{ ...palette, extra: '#123456ff' }, { ...palette, 'raycast-red': 'url(https://example.invalid/)' }, { 'raycast-red': '#123456ff' }, getter, Object.assign(Object.create(palette), {})]) {
+    assert.throws(() => canonicalUserRaycastSVG(data(wrap('<path fill="raycast-red"/>')), colors as typeof palette), /palette/iu)
+  }
+  assert.equal(reads, 0)
+  for (const svg of unsafe) assert.throws(() => canonicalUserRaycastSVG(data(svg), palette))
+  assert.equal(canonicalUserRaycastSVG(data(wrap('<rect fill="unknown-color"/>')), palette), canonicalUserRaycastSVG(data(wrap('<rect fill="unknown-color"/>'))))
 })
