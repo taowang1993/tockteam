@@ -189,3 +189,20 @@ test('invalid live accessory colors report owned feedback and recover on a valid
     assert.equal(f.document.querySelector('[role="alert"]'), null)
   } finally { f.close() }
 })
+
+test('accessory content preserves the selected row action and keyboard navigation', async () => {
+  const action: Node = { type: 'raycast-action', props: { title: 'Run Selected', actionEventId: 'action-0' }, children: [] }
+  const f = await setup(frame([item('First', [accessory({ kind: 'text', value: 'Ready' }), action]), item('Second', [accessory({ kind: 'tag', value: 'Next' })])]))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="First"]')!
+    row.focus(); row.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await flush()
+    assert.equal(f.events.length, 1)
+    assert.equal((f.events[0] as { eventId: string }).eventId, 'action-0')
+    assert.equal((f.events[0] as { kind: string }).kind, 'action')
+    assert.ok(f.document.querySelector('[data-item-id="First"]')?.textContent?.includes('Ready'))
+    f.outcome('Action Complete')
+    row.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+    assert.equal(f.document.activeElement?.getAttribute('data-item-id'), 'Second')
+    assert.equal(f.document.querySelectorAll('[data-slot="list-accessory"] button,[data-slot="list-accessory"] [tabindex]').length, 0)
+  } finally { f.close() }
+})
