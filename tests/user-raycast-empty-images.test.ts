@@ -39,7 +39,7 @@ test('EmptyView packets reject extra capabilities and accessor metadata without 
 test('the browser EmptyView contract excludes Host readers and artwork metadata', async () => {
   const require = createRequire(import.meta.url), esbuild = require('esbuild')
   try {
-    const result = await esbuild.build({ entryPoints: [resolve('src/user-raycast-empty-view.ts')], platform: 'browser', format: 'esm', bundle: true, write: false, metafile: true })
+    const result = await esbuild.build({ entryPoints: [resolve('src/user-raycast-empty-view.ts'), resolve('src/user-raycast-empty-view-renderer.ts')], outdir: 'unused', platform: 'browser', format: 'esm', bundle: true, write: false, metafile: true })
     const inputs = Object.keys(result.metafile.inputs)
     for (const forbidden of ['user-raycast-image-assets.ts', 'user-raycast-image-constants.ts', 'user-raycast-image-tint.ts', 'user-raycast-builtin-image-data.ts']) assert.equal(inputs.some(path => path.endsWith(forbidden)), false, forbidden)
     assert.deepEqual(Object.values(result.metafile.outputs).flatMap((output: any) => output.imports.filter((entry: any) => entry.external)), [])

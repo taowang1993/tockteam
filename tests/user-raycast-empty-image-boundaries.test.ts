@@ -33,7 +33,7 @@ function pngWithTextChunk(targetBytes: number): Buffer {
   return result
 }
 
-type PublicCase = 'valid' | 'public-extra' | 'raw-private-flags' | 'raw-unknown-fields' | 'illegal-metadata' | 'arbitrary-children' | 'wrong-parent' | 'duplicate-empty' | 'unsafe-svg' | 'http' | 'missing-resource'
+type PublicCase = 'valid' | 'public-extra' | 'raw-private-flags' | 'raw-unknown-fields' | 'illegal-metadata' | 'arbitrary-children' | 'multiple-panels' | 'wrong-parent' | 'duplicate-empty' | 'unsafe-svg' | 'http' | 'missing-resource'
 function publicSource(kind: PublicCase): string {
   const prefix = `global.fetch=()=>{throw Error('Network prohibited')};const React=require('react');const{List,Grid,Form,Action,ActionPanel,Icon}=require('@raycast/api');`
   const unsafeSvg = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>').toString('base64')}`
@@ -44,6 +44,7 @@ function publicSource(kind: PublicCase): string {
     case 'raw-unknown-fields': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement('raycast-empty',{title:'Empty',unknownField:'reject'}));`
     case 'illegal-metadata': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:42,description:'No items'}));`
     case 'arbitrary-children': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:'Empty'},'unexpected child'));`
+    case 'multiple-panels': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:'Empty',actions:[React.createElement(ActionPanel,{key:'first'},React.createElement(Action,{title:'First',onAction:()=>{}})),React.createElement(ActionPanel,{key:'second'})]}));`
     case 'wrong-parent': return `${prefix}exports.default=()=>React.createElement(Form,null,React.createElement(List.EmptyView,{title:'Wrong Parent'}));`
     case 'duplicate-empty': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:'First'}),React.createElement(List.EmptyView,{title:'Second'}));`
     case 'unsafe-svg': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:'Unsafe',icon:${JSON.stringify(unsafeSvg)}}));`
@@ -52,18 +53,19 @@ function publicSource(kind: PublicCase): string {
   }
 }
 
-type HostCase = 'template' | 'unsafe-svg' | 'http' | 'incomplete-pair' | 'unknown-field' | 'invalid-image-mode' | 'wrong-parent' | 'duplicate-empty' | 'arbitrary-child'
+type HostCase = 'template' | 'unsafe-svg' | 'http' | 'incomplete-pair' | 'unknown-field' | 'invalid-image-mode' | 'illegal-metadata' | 'multiple-panels' | 'wrong-parent' | 'duplicate-empty' | 'arbitrary-child'
 function forgedHost(kind: HostCase): string {
   const unsafeSvg = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>').toString('base64')}`
   const props: Record<string, unknown> = { title: 'Host Empty', description: 'Safe fixture' }
-  if (kind === 'template') { props.iconLight = data; props.iconDark = data; props.iconRenderingLight = 'template'; props.iconRenderingDark = 'template' }
+  if (kind === 'template' || kind === 'multiple-panels') { props.iconLight = data; props.iconDark = data; props.iconRenderingLight = 'template'; props.iconRenderingDark = 'template' }
   else if (kind === 'unsafe-svg') { props.iconLight = unsafeSvg; props.iconDark = unsafeSvg }
   else if (kind === 'http') { props.iconLight = 'https://example.invalid/icon.png'; props.iconDark = 'https://example.invalid/icon.png' }
   else if (kind === 'incomplete-pair') props.iconLight = data
   else if (kind === 'unknown-field') props.unknownField = true
   else if (kind === 'invalid-image-mode') { props.iconLight = data; props.iconDark = data; props.iconRenderingLight = 'unsafe'; props.iconRenderingDark = 'template' }
+  else if (kind === 'illegal-metadata') props.title = 42
   const panel = { type: 'raycast-action-panel', props: {}, children: [{ type: 'raycast-action', props: { title: 'Host Action', actionEventId: 'action-0' }, children: [] }] }
-  const empty = { type: 'raycast-empty', props, children: kind === 'arbitrary-child' ? ['unexpected'] : ['template', 'invalid-image-mode'].includes(kind) ? [panel] : [] }
+  const empty = { type: 'raycast-empty', props, children: kind === 'arbitrary-child' ? ['unexpected'] : kind === 'multiple-panels' ? [panel, { type: 'raycast-action-panel', props: {}, children: [] }] : ['template', 'invalid-image-mode'].includes(kind) ? [panel] : [] }
   const listChildren = kind === 'duplicate-empty' ? [empty, { type: 'raycast-empty', props: { title: 'Second' }, children: [] }] : [empty]
   const list = { type: 'raycast-list', props: { filtering: true, keepSectionOrder: false, searchable: false }, children: listChildren }
   const field = { type: 'raycast-text-field', props: { id: 'name', title: 'Name', fieldKind: 'text', value: 'Existing value', fieldEventId: 'field-name', focusRequest: 0 }, children: [] }
@@ -75,8 +77,8 @@ function forgedHost(kind: HostCase): string {
 test('EmptyView public and Host projections admit only safe icons and one ActionPanel', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-empty-image-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
-  const publicCases: PublicCase[] = ['valid', 'public-extra', 'raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'http', 'missing-resource']
-  const hostCases = ['host-template', 'host-unsafe-svg', 'host-http', 'host-incomplete-pair', 'host-unknown-field', 'host-invalid-image-mode', 'host-wrong-parent', 'host-duplicate-empty', 'host-arbitrary-child'] as const
+  const publicCases: PublicCase[] = ['valid', 'public-extra', 'raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'http', 'missing-resource']
+  const hostCases = ['host-template', 'host-unsafe-svg', 'host-http', 'host-incomplete-pair', 'host-unknown-field', 'host-invalid-image-mode', 'host-illegal-metadata', 'host-multiple-panels', 'host-wrong-parent', 'host-duplicate-empty', 'host-arbitrary-child'] as const
   const names = [...publicCases, ...hostCases]
   try {
     mkdirSync(folder); mkdirSync(join(folder, 'assets')); writeFileSync(join(folder, 'assets', 'empty.png'), png)
@@ -107,14 +109,14 @@ test('EmptyView public and Host projections admit only safe icons and one Action
     try { assert.equal(hostTemplate.error, undefined); const ready = hostTemplate.messages.find(message => message.type === 'ready'); assert.ok(ready); const empty = ready.root.children[0].children[0]; assert.equal(empty.props.iconRenderingLight, 'template'); assert.equal(empty.children[0].type, 'raycast-action-panel'); assert.equal(empty.children[0].children[0].props.actionEventId, 'action-0') }
     finally { await hostTemplate.manager.close(); assert.throws(() => process.kill(-hostTemplate.pid!, 0), /ESRCH/); t.diagnostic(`Stopped legal Host EmptyView process group: ${hostTemplate.pid}`) }
 
-    const publicRejected: PublicCase[] = ['raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'http', 'missing-resource']
+    const publicRejected: PublicCase[] = ['raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'http', 'missing-resource']
     for (const [index, command] of publicRejected.entries()) {
       const result = await start(command, 324 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }
       finally { await result.manager.close(); assert.throws(() => process.kill(-result.pid!, 0), /ESRCH/); t.diagnostic(`Stopped ${command} EmptyView boundary process group: ${result.pid}`) }
     }
 
-    const hostRejected: HostCase[] = ['unsafe-svg', 'http', 'incomplete-pair', 'unknown-field', 'invalid-image-mode', 'wrong-parent', 'duplicate-empty', 'arbitrary-child']
+    const hostRejected: HostCase[] = ['unsafe-svg', 'http', 'incomplete-pair', 'unknown-field', 'invalid-image-mode', 'illegal-metadata', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'arbitrary-child']
     for (const [index, kind] of hostRejected.entries()) {
       const command = `host-${kind}`, result = await start(command, 340 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.ok(result.messages.some(message => message.type === 'error')); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }
@@ -149,7 +151,7 @@ test('EmptyView image budget admits two 32 KiB pairs through an action refresh a
       const empty = collect(ready.root); assert.equal(empty.length, 2)
       const expected = `data:image/png;base64,${pngWithTextChunk(32768).toString('base64')}`
       assert.ok(empty.every(node => node.props.iconLight === expected && node.props.iconDark === expected))
-      const action = ready.root.children.flatMap((collection: Node) => collection.children.flatMap((child: Node) => child.type === 'raycast-empty' ? child.children : [])).flatMap((panel: Node) => panel.children).find((node: Node) => node.type === 'raycast-action')
+      const action = empty.flatMap(node => node.children).flatMap(child => typeof child === 'string' ? [] : child.children).find((node): node is Node => typeof node !== 'string' && node.type === 'raycast-action')
       assert.ok(action)
       await within.manager.send({ webContentsId: 370 }, { kind: 'action', revision: ready.revision, eventId: String(action.props.actionEventId), sessionId: ready.sessionId })
       for (let attempt = 0; attempt < 100 && !within.messages.some(message => message.type === 'patch'); attempt++) await new Promise(resolve => setTimeout(resolve, 10))

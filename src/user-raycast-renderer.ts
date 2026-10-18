@@ -9,6 +9,7 @@ import { USER_RAYCAST_GRID_COLOR_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from '
 import { createUserRaycastGridColor, paintUserRaycastGridColor } from './user-raycast-grid-color-renderer.ts'
 import { createUserRaycastGridImage, paintUserRaycastGridImage } from './user-raycast-grid-image-renderer.ts'
 import { hasUserRaycastItemIcon, userRaycastItemIconContent } from './user-raycast-item-icon.ts'
+import { createUserRaycastEmptyView } from './user-raycast-empty-view-renderer.ts'
 import { USER_RAYCAST_LIST_ACCESSORY_LIMIT } from './user-raycast-list-accessories.ts'
 import { createUserRaycastListAccessory, paintUserRaycastListAccessory } from './user-raycast-list-accessory-renderer.ts'
 import { isUserRaycastGridAccessoryProjection } from './user-raycast-grid-accessory.ts'
@@ -103,6 +104,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let gridAccessoryFeedbackRevision: number | undefined
   let detailMetadataFeedbackRevision: number | undefined
   let dropdownIconFeedbackRevision: number | undefined
+  let emptyImageFeedbackRevision: number | undefined
   const setFeedback = (text: string, role?: 'status' | 'alert'): void => {
     feedbackRevision++
     const row = rendered.querySelector<HTMLElement>('[aria-selected="true"]'), bounds = row?.getBoundingClientRect(), viewport = rendered.getBoundingClientRect()
@@ -122,6 +124,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const clearDropdownIconFeedback = (): void => {
     if (dropdownIconFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-dropdown-icon-error]')) setFeedback('', 'status')
+  }
+  const clearEmptyImageFeedback = (): void => {
+    if (emptyImageFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-empty-image-error]')) setFeedback('', 'status')
   }
   const close = document.createElement('button')
   close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
@@ -723,19 +728,22 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     clearGridAccessoryFeedback()
     clearDetailMetadataFeedback()
     clearDropdownIconFeedback()
+    clearEmptyImageFeedback()
     applyFocusRequests()
   }
-  const captureDetailFocus = () => {
+  const captureContentActionFocus = () => {
     const control = document.activeElement as HTMLButtonElement | null
-    if (!active || !control?.matches('button[data-user-raycast-action]') || control.disabled || !rendered.contains(control) || !control.closest('[aria-label="Extension Detail"]')) return
+    if (!active || !control?.matches('button[data-user-raycast-action]') || control.disabled || !rendered.contains(control)) return
+    const empty = Boolean(control.closest('[data-slot="empty-view"]'))
+    if (!empty && !control.closest('[aria-label="Extension Detail"]')) return
     const selected = Boolean(control.closest('[aria-label="Selected Item Detail"]'))
     const item = selected ? rendered.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId : undefined
     if (selected && item === undefined) return
-    return { control, sessionId: active.sessionId, extensionId: active.extensionId, screen: navigationKey, selected, item, action: control.dataset.userRaycastAction }
+    return { control, sessionId: active.sessionId, extensionId: active.extensionId, screen: navigationKey, selected, item, empty, action: control.dataset.userRaycastAction }
   }
-  const restoreDetailFocus = (focus: ReturnType<typeof captureDetailFocus>): void => {
+  const restoreContentActionFocus = (focus: ReturnType<typeof captureContentActionFocus>): void => {
     if (!focus || disposed || focus.control.isConnected || document.activeElement !== document.body || active?.sessionId !== focus.sessionId || active.extensionId !== focus.extensionId || navigationKey !== focus.screen) return
-    const region = rendered.querySelector<HTMLElement>('[aria-label="Extension Detail"]')
+    const region = rendered.querySelector<HTMLElement>(focus.empty ? '[data-slot="empty-view"]' : '[aria-label="Extension Detail"]')
     if (!region || Boolean(region.closest('[aria-label="Selected Item Detail"]')) !== focus.selected || region.closest('[hidden]')) return
     if (focus.selected && rendered.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId !== focus.item) return
     const control = [...region.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]')].find(button => button.dataset.userRaycastAction === focus.action)
@@ -899,7 +907,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       setFeedback(message.title ?? ''); return
     }
     if (!message.root || typeof message.root !== 'object') return
-    const detailFocus = captureDetailFocus()
+    const actionFocus = captureContentActionFocus()
     if (message.type === 'ready') {
       if (active?.sessionId !== message.sessionId) retireView()
       active = { extensionId: message.extensionId, sessionId: message.sessionId, revision: message.revision }
@@ -954,7 +962,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (!collection) {
       const details: Node[] = []; collect(root, 'raycast-detail', details)
-      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); clearDetailMetadataFeedback(); clearDropdownIconFeedback(); restoreDetailFocus(detailFocus); rendered.scrollTop = scroll; return }
+      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); clearDetailMetadataFeedback(); clearDropdownIconFeedback(); clearEmptyImageFeedback(); restoreContentActionFocus(actionFocus); rendered.scrollTop = scroll; return }
     }
     const isGrid = collection?.type === 'raycast-grid'
     const gridLayout = (section?: Node) => {
@@ -1020,14 +1028,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       else if (event.key === 'ArrowUp') next = Math.max(0, index - 1)
       else if ((event.key === 'Home' || event.key === 'End') && !searchText) next = event.key === 'Home' ? 0 : matchedItems.length - 1
       else if (event.key === 'Enter' && !event.repeat) {
-        const action = selectedRow()?.querySelector<HTMLButtonElement>('button')
+        if ((event.target as HTMLElement).closest('button')) return
+        const action = selectedRow()?.querySelector<HTMLButtonElement>('button') ?? results.querySelector<HTMLButtonElement>('[aria-label="Empty View Actions"] button:not([disabled])')
         if (action) { event.preventDefault(); action.click() }
         return
       } else return
       event.preventDefault(); if (matchedItems[next]) selectItem(itemIds.get(matchedItems[next]!)!)
     }
     results.addEventListener('keydown', collectionKeys)
-    const paintResults = (previous = selectedItem, detailFocus = captureDetailFocus()): void => {
+    const paintResults = (previous = selectedItem, actionFocus = captureContentActionFocus()): void => {
       // New selected children declare the rule; an older/custom projection must not gain a second filter.
       const query = collection?.props.filtering === true ? searchText.trim() : ''
       const matches = groups.map(group => ({ ...group, items: group.items.flatMap(item => {
@@ -1187,9 +1196,18 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         || (!results.querySelector('[data-item-icon-error]') && feedback.textContent === itemIconError)
         || (!results.querySelector('[data-list-accessory-error]') && feedback.textContent === listAccessoryError)) setFeedback('', 'status')
       if (!total && collection?.props.isLoading !== true) {
-        const empty: Node[] = []; collect(root, 'raycast-empty', empty)
-        const hint = document.createElement('p'); hint.className = 'm-0 text-sm text-muted-foreground'; hint.textContent = String(empty[0]?.props.title ?? (query ? 'No Matching Items' : 'No items yet.')); results.append(hint)
-        if (empty[0]?.props.description) { const description = document.createElement('p'); description.className = hint.className; description.textContent = String(empty[0].props.description); results.append(description) }
+        const empty = collection?.children.find((child): child is Node => typeof child !== 'string' && child.type === 'raycast-empty')
+        const actions: Node[] = [], sessionId = active!.sessionId, revision = active!.revision
+        if (empty) collect(empty, 'raycast-action', actions)
+        results.append(createUserRaycastEmptyView(document, empty, {
+          fallbackTitle: query ? 'No Matching Items' : 'No items yet.', actions,
+          current: () => !disposed && active?.sessionId === sessionId && active.revision === revision,
+          createAction: (action, visible) => {
+            const control = button(String(action.props.title ?? 'Run Action'), String(action.props.actionEventId), () => activateAction(action, control, sessionId, undefined, visible))
+            setActionPresentation(control, action.props); control.disabled = actionPending; return control
+          },
+          failed: () => { setFeedback('Some empty view artwork could not be displayed.', 'alert'); emptyImageFeedbackRevision = feedbackRevision },
+        }))
       }
       if (pages > 1) {
         const paging = document.createElement('nav'); paging.setAttribute('aria-label', 'Result Pages'); paging.className = 'mt-2 flex items-center gap-2 text-sm'
@@ -1212,12 +1230,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         detailPane.replaceChildren(...(detail ? [renderDetail(detail, active!.sessionId, true)] : [])); detailPane.hidden = !detail
       }
       if (focused) focusSelection()
-      restoreDetailFocus(detailFocus)
+      restoreContentActionFocus(actionFocus)
       syncAccessoryClock()
       clearActionIconFeedback()
       clearGridAccessoryFeedback()
       clearDetailMetadataFeedback()
       clearDropdownIconFeedback()
+      clearEmptyImageFeedback()
       if (selectedItem !== previous) scrollSelection()
       if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }
     }
@@ -1246,7 +1265,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (detailPane) {
       const layout = document.createElement('div'); layout.className = 'flex min-w-0 flex-col gap-4 sm:flex-row'; layout.append(results, detailPane); rendered.append(loading, layout)
     } else rendered.append(loading, results)
-    paintResults(selectedItem, detailFocus); if (rowFocused) focusSelection()
+    paintResults(selectedItem, actionFocus); if (rowFocused) focusSelection()
     const collectionActions: Node[] = []
     for (const child of collection?.children ?? []) if (typeof child !== 'string' && child.type === 'raycast-action-panel') collect(child, 'raycast-action', collectionActions)
     if (collectionActions.length) {
@@ -1270,6 +1289,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     clearGridAccessoryFeedback()
     clearDetailMetadataFeedback()
     clearDropdownIconFeedback()
+    clearEmptyImageFeedback()
     if (!restoringScreen && selectedItem !== previousSelection) scrollSelection()
   }
   const goBack = (): void => {
