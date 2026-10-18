@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "31862e5e saves bounded owned HTTP(S) Detail Markdown links. Root 213/213 and compiler 0; independent 208/208, fourteen saved/current hashes, all three review references. Wider 245-file selection: 2,002 passed/27 skipped/2,029 total/zero failed or cancelled/exit 0. All 264 source pins and 37 requirement groups match. Four confirmed source findings fixed. Actual native/paint/AT/guarded/signed/installed/human/full Markdown and full handoff remain open; Goal/audit flags false.",
+  "checkpoint": "26ef61a6 saves bounded Detail Markdown tables and visible-cell link ownership. Root 229/229 and compiler 0; independent 229/229, nine saved/current hashes, all three review references. Wider 248-file selection: 2,018 passed/27 skipped/2,045 total/zero failed or cancelled/exit 0. All 268 source pins and 37 requirement groups match. Three confirmed source findings fixed. Actual native/paint/keyboard/AT/guarded/signed/installed/human/Markdown images/full Detail and full handoff remain open; Goal/audit flags false.",
   "goal": {
     "active": true,
     "id": null,
@@ -679,7 +679,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "2f6c4a22646dd3482ceef97b711732aa6db435cc545654c0a591fc706de92074"
+      "sha256": "2b6765c6fbd079a8f88b3e2137cb1ad44eb34e27fa6434583c669db79ae58a4b"
     },
     {
       "path": "scripts/ueli/check-package-feasibility.mjs",
@@ -755,7 +755,7 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "878cb738e76ef40d5448bc810e5adb7cdfdb4a240336db732b3bf9424b358433"
+      "sha256": "9b733996af844ca7a7df0bd270f9b379b0dcd8045a38b6d5a3f59f59598c93fe"
     },
     {
       "path": "assets/raycast/builtin-image-provenance.json",
@@ -803,7 +803,7 @@
     },
     {
       "path": "tests/user-raycast-build.test.ts",
-      "sha256": "92d9f2a77d9d5a9298d3c89cd41e4f380a985fc323b12b910eb92edb9e132379"
+      "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
     },
     {
       "path": "tests/user-raycast-builtin-images.test.ts",
@@ -1043,11 +1043,11 @@
     },
     {
       "path": "src/user-raycast-detail-content.ts",
-      "sha256": "24119bd41993ef16379c3838bb0688038ee3fa8fafe17cbf2ad0b42e9d588304"
+      "sha256": "ad7550d42fecaa6ee6bec951c36c8c5ea646c1eb49c748c16d5256616213b4be"
     },
     {
       "path": "src/user-raycast-detail-markdown.ts",
-      "sha256": "3122c34ae33db49a0882034b63e58713009e92471109c605656f8d7dbc67f0da"
+      "sha256": "d90be40cd3006c908f111512c7de5d5d31a754b5cf2bfd1089c450dae00fb4ea"
     },
     {
       "path": "tests/user-raycast-action-style.test.ts",
@@ -1072,6 +1072,22 @@
     {
       "path": "tests/user-raycast-markdown-links-renderer.test.ts",
       "sha256": "965c86b6b79705ac895c22b57ed576ac4740f0f9120758f4c6da24edbeb0820b"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457"
+    },
+    {
+      "path": "tests/user-raycast-markdown-tables-child.test.ts",
+      "sha256": "747cd9dbb8c99732d82f403e51d630dba4c59107b65101fb511882cc34db2c22"
+    },
+    {
+      "path": "tests/user-raycast-markdown-tables-renderer.test.ts",
+      "sha256": "0ef68db3319f4b867ff838899e23d0a35fb1cdaa2175496b008e826e02eff421"
+    },
+    {
+      "path": "tests/user-raycast-markdown-tables.test.ts",
+      "sha256": "ba359fd9ff148e359cd9fd4b662c465dde55ab73f1111cb47a9355c10d7bc6e6"
     }
   ],
   "verification": {
@@ -4844,6 +4860,142 @@
       "fullMarkdownImplemented": false,
       "handoffAcceptanceComplete": false,
       "evidence": ".beads/reports/2026-10-19-raycast-markdown-links.md"
+    },
+    "markdownTables": {
+      "beads": "tockteam-qwzg.8.8.11",
+      "reviewedCommit": "26ef61a694e82277c86c89f815f59b8f1340ae6c",
+      "reviewedTree": "ad1a4ea6ba2603b23d9318b4808cdadeadcc9b2c",
+      "reviewedPaths": 9,
+      "sourceCommits": [
+        "d2a72cd8a03628396425042b59419f6179da2cad",
+        "26ef61a694e82277c86c89f815f59b8f1340ae6c"
+      ],
+      "boundedSourceAcceptanceComplete": true,
+      "parentComplete": false,
+      "scope": "GFM tables within bounded standalone and selected-row Detail Markdown. Source/JSDOM/offline first-party-child and fake acknowledged native-adapter evidence only; actual paint/native scrolling/keyboard/AT/guarded/signed/installed/human/full Detail and Goal remain open.",
+      "sharedParserAndTableNormalization": true,
+      "semanticHeadersAndBodyCells": true,
+      "raggedRowsPaddedAndSurplusCellsDiscarded": true,
+      "originalAstBoundBeforeDiscard": true,
+      "virtualPaddingSharesCumulativeStructureLimit": true,
+      "visibleCellLinksOnlyAndSourceOrdered": true,
+      "existingPrivateLinkAdmissionAndActionOwnership": true,
+      "noActiveRendererNavigationOrImageAuthority": true,
+      "trustedAlignmentOnly": true,
+      "focusableBoundedHorizontalScrollRegion": true,
+      "sourceByteLimit": 16384,
+      "sourceNodeLimitIncludingPadding": 2048,
+      "sourceDepthLimit": 32,
+      "linkLimit": 256,
+      "sharedGlobalActionLimit": 256,
+      "newPureTests": 4,
+      "newPublicChildAndHostTests": 3,
+      "newDomTests": 9,
+      "newFirstPartyGroups": 6,
+      "confirmedFindings": 3,
+      "fixedConfirmedFindings": 3,
+      "unresolvedConfirmedFindings": 0,
+      "rootFocusedPassed": 229,
+      "rootFocusedCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node --test --test-timeout=90000 tests/user-raycast-markdown-content.test.ts tests/user-raycast-markdown-links-child.test.ts tests/user-raycast-markdown-link-boundaries.test.ts tests/user-raycast-markdown-links-renderer.test.ts tests/user-raycast-build.test.ts tests/user-raycast-detail-markdown.test.ts tests/user-raycast-detail-renderer.test.ts tests/user-raycast-detail-api.test.ts tests/user-raycast-detail-limits.test.ts tests/user-raycast-detail-link.test.ts tests/user-raycast-detail-link-renderer.test.ts tests/user-raycast-action-aliases.test.ts tests/user-raycast-search-dropdown-renderer.test.ts tests/user-raycast-action-shortcuts.test.ts tests/user-raycast-empty-images-renderer.test.ts tests/user-raycast-action-style.test.ts tests/user-raycast-toast-renderer.test.ts tests/user-raycast-markdown-tables.test.ts tests/user-raycast-markdown-tables-child.test.ts tests/user-raycast-markdown-tables-renderer.test.ts",
+      "rootFocusedLog": "/tmp/tockteam-raycast-markdown-tables-focused.log",
+      "compilerCommand": "NODE_DISABLE_COMPILE_CACHE=1 .stage/node-runtime/bin/node --no-warnings node_modules/typescript/bin/tsc --noEmit",
+      "compilerExit": 0,
+      "compilerLog": "/tmp/tockteam-raycast-markdown-tables-typecheck-accepted.log",
+      "independentReview": {
+        "agent": "/root/menu_deadline_review",
+        "allThreeReferencesApplied": true,
+        "reviewedCommit": "26ef61a694e82277c86c89f815f59b8f1340ae6c",
+        "passed": 229,
+        "exit": 0,
+        "manifest": "/tmp/tockteam-raycast-markdown-tables-review-source-manifest.json",
+        "log": "/tmp/tockteam-raycast-markdown-tables-review.log",
+        "terminal": "/tmp/tockteam-raycast-markdown-tables-review-wrapper.log",
+        "cleanup": "/tmp/tockteam-raycast-markdown-tables-review-cleanup.json"
+      },
+      "broaderTotal": 2045,
+      "broaderPassed": 2018,
+      "broaderSkipped": 27,
+      "broaderFailed": 0,
+      "broaderCancelled": 0,
+      "broaderExit": 0,
+      "broaderFiles": 248,
+      "broaderLog": "/tmp/tockteam-raycast-markdown-tables-broader.log",
+      "broaderManifest": "/tmp/tockteam-raycast-markdown-tables-broader-manifest.json",
+      "countsAreAdditive": false,
+      "firstPartyApiInputs": 23,
+      "privateApiCompiledSha256": "2659ac3945d5e62bcae623ac630cf249f987af23237aa621a40b5baa19afc4ce",
+      "apiExternals": [
+        "node:crypto",
+        "node:http",
+        "node:path",
+        "node:url",
+        "react"
+      ],
+      "apiGraphUnchanged": true,
+      "declaredAlreadyLockedTableDependencies": {
+        "mdast-util-gfm-table": "2.0.0",
+        "micromark-extension-gfm-table": "2.1.1"
+      },
+      "offlineDependencyLinking": true,
+      "installScriptsDisabled": true,
+      "packagesDownloaded": 0,
+      "retainedNoticePackageVersions": 47,
+      "noticeFiles": 49,
+      "scopedAdvisoryPackages": 11,
+      "scopedAdvisoryMatches": 0,
+      "scopedAdvisoryReceipt": "/tmp/tockteam-raycast-markdown-tables-dependency-advisory.json",
+      "privateChildGraph": "/tmp/tockteam-raycast-markdown-tables-runtime-graph-final.json",
+      "privateChildBaselineBytes": 673725,
+      "privateChildBytes": 691185,
+      "privateChildDeltaBytes": 17460,
+      "privateChildInputs": 163,
+      "privateChildExternals": [
+        "./api.mjs",
+        "node:async_hooks",
+        "node:crypto",
+        "node:fs",
+        "node:module",
+        "node:path",
+        "node:sqlite",
+        "node:url",
+        "react",
+        "react-reconciler"
+      ],
+      "browserGraph": "/tmp/tockteam-raycast-markdown-tables-browser-graph-final.json",
+      "browserMeasurements": [
+        {
+          "entry": "src/user-raycast-grid-image-renderer.ts",
+          "baselineBytes": 42464,
+          "bytes": 42464,
+          "deltaBytes": 0,
+          "inputs": 15,
+          "externals": []
+        },
+        {
+          "entry": "src/user-raycast-renderer.ts",
+          "baselineBytes": 223484,
+          "bytes": 231225,
+          "deltaBytes": 7741,
+          "inputs": 1719,
+          "externals": []
+        }
+      ],
+      "reactDoctorVersion": "0.9.18",
+      "reactDoctorProjects": 0,
+      "reactDoctorScoreEstablished": false,
+      "reactDoctorLog": "/tmp/tockteam-raycast-markdown-tables-doctor.log",
+      "sourceAudit": "/tmp/tockteam-raycast-markdown-tables-source-audit.json",
+      "cleanup": "/tmp/tockteam-raycast-markdown-tables-cleanup.json",
+      "cleanupLogs": 981,
+      "recordedGroups": 41409,
+      "currentDiagnosticGroupsStopped": 1355,
+      "historicalNumericGroupReuses": 6,
+      "temporaryRootsAbsent": 779,
+      "guardedScreenshotProduced": false,
+      "nativeOrInstalledVerified": false,
+      "fullMarkdownImplemented": false,
+      "handoffAcceptanceComplete": false,
+      "evidence": ".beads/reports/2026-10-19-raycast-markdown-tables.md"
     }
   },
   "requirements": [
@@ -4945,10 +5097,11 @@
         "source": "tests/user-raycast-detail-markdown.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "markdownWebLinks": ".beads/reports/2026-10-19-raycast-markdown-links.md"
+        "markdownWebLinks": ".beads/reports/2026-10-19-raycast-markdown-links.md",
+        "markdownTables": ".beads/reports/2026-10-19-raycast-markdown-tables.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Bounded block/inline CommonMark and HTTP(S) inline/reference/autolinks have source/JSDOM/offline first-party-child and fake acknowledged native-adapter evidence. Raw HTML stays literal, unsafe destinations and Markdown images visibly unavailable. Tables, fetched/inline Markdown images and sizing, actual native opening/painting/keyboard/AT, guarded/signed/installed/human and full Detail remain open."
+      "limitations": "Bounded block/inline CommonMark, GFM tables and HTTP(S) inline/reference/autolinks have source/JSDOM/offline first-party-child and fake acknowledged native-adapter evidence. Raw HTML stays literal, unsafe destinations and Markdown images visibly unavailable. Fetched/inline Markdown images and sizing, actual native opening/painting/scrolling/keyboard/AT, guarded/signed/installed/human and full Detail remain open."
     },
     {
       "id": "detail-metadata",
