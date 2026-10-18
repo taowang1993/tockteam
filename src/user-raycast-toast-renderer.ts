@@ -15,7 +15,7 @@ export function createUserRaycastToasts(document: Document, options: {
   const rows = new Map<string, { frame: Frame; card: HTMLElement; title: HTMLElement; message: HTMLElement; status: HTMLElement; actions: HTMLElement; controls: Map<string, HTMLButtonElement> }>()
   let blocked = false
   const available = () => { for (const row of rows.values()) for (const control of row.controls.values()) control.disabled = blocked }
-  const clear = (): void => { rows.clear(); element.replaceChildren(); element.hidden = true }
+  const clear = (): void => { for (const row of rows.values()) for (const control of row.controls.values()) control.disabled = true; rows.clear(); element.replaceChildren(); element.hidden = true }
   const update = (frame: Frame): void => {
     let row = rows.get(frame.toastId)
     if (row && (row.frame.sessionId !== frame.sessionId || frame.toastRevision <= row.frame.toastRevision)) return

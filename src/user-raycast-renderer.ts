@@ -129,6 +129,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let reviewedSource = false
   let removing = false
   let active: { extensionId: string; sessionId: string; revision: number } | undefined
+  let completedRun: { text: string; role: 'status' | 'alert' } | undefined
   let searchText = ''
   let collectionPage = 0
   let navigationEventId: string | undefined, navigationKey = 0, navigationDepth = 0, searchRequest = 0
@@ -719,6 +720,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const retireView = (): void => {
     toasts.clear()
+    completedRun = undefined
     closeDatePicker?.()
     for (const field of fields.values()) retireField(field)
     forms.clear(); formMode = false; actionPending = false; queuedFields = 0; fieldQueue = Promise.resolve(); navigationKey = navigationDepth = searchRequest = 0; navigationEventId = selectionEventId = undefined; reportedSelection = selectionSeed = collectionFailure = undefined; selectedItem = null; screenPositions.length = 0; searchText = ''; collectionPage = 0; rendered.replaceChildren()
@@ -769,9 +771,17 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       paintSubtitle(); return
     }
     if (message.type === 'error') { retireView(); active = undefined; setFeedback(message.message ?? 'Extension failed', 'alert'); return }
+    if (message.type === 'retired') {
+      if (!isUserRaycastViewMessage(message) || !active || message.extensionId !== active.extensionId || message.sessionId !== active.sessionId || message.revision !== active.revision) return
+      active = undefined; toasts.clear(); setActionPending(false)
+      if (completedRun) setFeedback(completedRun.text, completedRun.role)
+      return
+    }
     if (message.type === 'outcome') {
-      if (message.eventId === 'run' && runtimeMode() === 'no-view') active = undefined
-      setActionPending(false); applyFocusRequests(); setFeedback(message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', message.succeeded ? 'status' : 'alert'); return
+      if (!isUserRaycastViewMessage(message)) return
+      const text = message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', role = message.succeeded ? 'status' : 'alert'
+      if (message.eventId === 'run' && runtimeMode() === 'no-view') { completedRun = { text, role }; if (!message.feedbackPending) active = undefined }
+      setActionPending(false); applyFocusRequests(); setFeedback(text, role); return
     }
     if (message.type === 'toast') {
       if (message.toastId !== undefined) {
