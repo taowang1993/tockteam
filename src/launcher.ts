@@ -3,6 +3,7 @@ import { launcherCalculatorCaptions, launcherCalculatorDisplayAnswer } from './l
 import { createTrustedRaycastView } from './trusted-raycast-renderer.ts'
 import { createUserRaycastView } from './user-raycast-renderer.ts'
 import { createUserRaycastPreferencesDialog } from './launcher-user-raycast-preferences.ts'
+import { createLauncherCommandInputs } from './launcher-command-inputs.ts'
 import { isUserRaycastViewMessage } from './user-raycast-contract.ts'
 import { createTrustedRaycastFirstUseView, createTrustedRaycastTrustView } from './trusted-raycast-trust-view.ts'
 import { trustedRaycastCommands, trustedRaycastSetupId, trustedRaycastAssetUrl, TRUSTED_RAYCAST_TRUST_RESULT_ID } from './trusted-raycast-catalog.ts'
@@ -272,6 +273,11 @@ async function bootstrap(): Promise<void> {
   let historyOpen = false
   let invoking = false
   let invokingWorkflow = false
+  let invokingInstalledCommand = false
+  let installedInvocationView: ReturnType<typeof createUserRaycastView> | undefined
+  let installedInvocationSession: string | undefined
+  let userFeedback: ReturnType<typeof createUserRaycastView> | undefined
+  const currentInstalledInvocationView = (): ReturnType<typeof createUserRaycastView> | undefined => userView && userView === installedInvocationView ? userView : undefined
   let cancellationPending = false
   let cancellationRequested = false
   let activeCancellation: Readonly<{ actionId: string; resultSetId: string }> | undefined
@@ -382,12 +388,27 @@ async function bootstrap(): Promise<void> {
     historyToggle.disabled = busy || !surfaceSettings.historyEnabled
   }
 
-  const workflowInteractionBlocked = (): boolean => invokingWorkflow || activeCancellation !== undefined || cancellationPending
+  const workflowInteractionBlocked = (): boolean => invokingWorkflow || invokingInstalledCommand || activeCancellation !== undefined || cancellationPending
+  const commandInputs = createLauncherCommandInputs({ document, search, bridge, submit: () => {
+    const item = selectedItem()
+    if (item) void invoke(item.defaultAction)
+  } })
+  const commandPanel = document.createElement('div')
+  commandPanel.dataset.launcherCommandPanel = 'true'; commandPanel.hidden = true
+  commandInputs.element.classList.add('px-5', 'pb-3')
+  commandPanel.append(commandInputs.element); searchForm.after(commandPanel)
+  window.addEventListener('pagehide', () => { commandInputs.dispose(); userFeedback?.dispose() }, { once: true })
+  document.addEventListener('visibilitychange', () => { if (document.hidden) commandInputs.clear() })
 
   const closeLocalTool = (options: Readonly<{ runtimeStopped?: true }> = {}): void => {
     userHudOwner = undefined
     toolSequence++
     if (trustedInvocation) invoking = false
+    if (invokingInstalledCommand) {
+      invoking = false; invokingInstalledCommand = false
+      installedInvocationView = undefined; installedInvocationSession = undefined
+      commandInputs.clear(); setWorkflowBusy(false)
+    }
     trustManagement?.dispose(); trustManagement = undefined
     if (firstUseView || trustedOpening || trustedInvocation || trustedView) closeTrusted()
     firstUseView?.dispose(); firstUseView = undefined
@@ -398,7 +419,7 @@ async function bootstrap(): Promise<void> {
     activeLocalTool = undefined
     activeLocalToolId = undefined
     tool?.remove()
-    for (const element of [searchForm, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
+    for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
     syncProviderStatuses()
     historyOpen = false
     historyPanel.hidden = true
@@ -417,7 +438,7 @@ async function bootstrap(): Promise<void> {
     historyOpen = false
     historyPanel.hidden = true
     historyToggle.setAttribute('aria-expanded', 'false')
-    for (const element of [searchForm, providerStatuses, results, footer]) { element.hidden = true; element.classList.add('hidden') }
+    for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = true; element.classList.add('hidden') }
   }
   bridge.onTrustedRaycastView(message => {
     if (message.type === 'ready') {
@@ -436,7 +457,7 @@ async function bootstrap(): Promise<void> {
   const openUserRaycastTool = (hostHandoff = false): ReturnType<typeof createUserRaycastView> | undefined => {
     if (!isMac || activeLocalTool !== undefined || !hostHandoff && workflowInteractionBlocked()) return
     userHudOwner = undefined
-    userView = createUserRaycastView(document, bridge, closeLocalTool)
+    userView = createUserRaycastView(document, bridge, closeLocalTool, hostHandoff ? { presentation: 'command' } : {})
     activeLocalTool = userView.element
     activeLocalToolId = undefined
     hideLauncherControls()
@@ -456,7 +477,7 @@ async function bootstrap(): Promise<void> {
         const options = message.type === 'window-close' ? message.windowOptions! : message.hudOptions!
         if (options.clearRootSearch) {
           search.value = ''; results.scrollTop = 0
-          const rendered = renderSearch('')
+          const rendered = renderSearch('', true)
           if (message.type === 'window-close') {
             if (!await rendered || !owned()) return 'discarded'
           } else void rendered
@@ -467,7 +488,7 @@ async function bootstrap(): Promise<void> {
           userView.dispose(); userView = undefined
           activeLocalTool?.remove(); activeLocalTool = undefined; activeLocalToolId = undefined
           owner.popped = true
-          for (const element of [searchForm, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
+          for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
           syncProviderStatuses()
           historyOpen = false; historyPanel.hidden = true; historyToggle.setAttribute('aria-expanded', 'false'); historyToggle.hidden = !surfaceSettings.historyEnabled
         }
@@ -483,15 +504,27 @@ async function bootstrap(): Promise<void> {
       return
     }
     if (message.type === 'launching') {
+      userFeedback?.dispose(); userFeedback?.element.remove(); userFeedback = undefined
+      if (message.mode === 'no-view' && (!userView || invokingInstalledCommand)) {
+        userFeedback = createUserRaycastView(document, bridge, () => {}, { presentation: 'feedback' })
+        root.append(userFeedback.element); userFeedback.update(message)
+        userHudOwner = { extensionId: message.extensionId, sessionId: message.sessionId, revision: 0, suspended: false, popped: true }
+        installedInvocationSession = message.sessionId
+        return
+      }
       if (!userView) {
         if (activeLocalTool !== undefined) closeLocalTool()
         if (!openUserRaycastTool(true)) return
         userView!.update(message)
       }
       userHudOwner = { extensionId: message.extensionId, sessionId: message.sessionId, revision: 0, suspended: false, popped: false }
+      if (invokingInstalledCommand && installedInvocationSession === undefined) { installedInvocationView = userView; installedInvocationSession = message.sessionId }
     } else if (userHudOwner?.sessionId === message.sessionId && userHudOwner.extensionId === message.extensionId) {
       if (message.type === 'ready' || message.type === 'patch') userHudOwner.revision = Math.max(userHudOwner.revision, message.revision)
-      else if (message.type === 'retired' || message.type === 'error') userHudOwner = undefined
+      else if (message.type === 'retired' || message.type === 'error') {
+        userHudOwner = undefined
+        if (message.type === 'retired') { userFeedback?.dispose(); userFeedback?.element.remove(); userFeedback = undefined }
+      }
     }
   })
   const openLocalTool = async (extensionId: LauncherLocalToolId): Promise<void> => {
@@ -677,6 +710,9 @@ async function bootstrap(): Promise<void> {
   const invoke = async (action: LauncherPublicAction): Promise<void> => {
     if (invoking || workflowInteractionBlocked()) return
     const candidate = selectedItem()
+    const commandInput = commandInputs.collect(action.actionId, search.value)
+    if (commandInput === false) return
+    const isInstalledCommand = candidate?.commandInput !== undefined && candidate.defaultAction.actionId === action.actionId
     const setupCommand = trustedRaycastCommands.find(command => candidate?.defaultAction.actionId === action.actionId && candidate.id === trustedRaycastSetupId(command.extensionId))
     const runtimeCommand = trustedRaycastCommands.find(command => candidate?.defaultAction.actionId === action.actionId && candidate.id === command.id)
     const sequence = ++toolSequence
@@ -707,7 +743,10 @@ async function bootstrap(): Promise<void> {
       && action.actionId === candidate.defaultAction.actionId
     invoking = true
     invokingWorkflow = isWorkflowAction
-    if (invokingWorkflow) {
+    invokingInstalledCommand = isInstalledCommand
+    installedInvocationView = undefined; installedInvocationSession = undefined
+    commandInputs.setBusy(isInstalledCommand)
+    if (invokingWorkflow || invokingInstalledCommand) {
       // A search started before invocation may resolve after the workflow owns the UI.
       // Fence its revision before any asynchronous history write or native effect.
       revision += 1
@@ -723,7 +762,7 @@ async function bootstrap(): Promise<void> {
         if (sequence !== toolSequence) throw new Error('Extension opening canceled')
         trustedOpening = !!runtimeCommand
         return bridge.invokeAction(action.actionId)
-      }) : Promise.resolve(bridge.invokeAction(action.actionId))
+      }) : Promise.resolve(bridge.invokeAction(action.actionId, commandInput))
       invocationStarted = true
     } catch (error) {
       pending = Promise.reject(error)
@@ -742,6 +781,11 @@ async function bootstrap(): Promise<void> {
       let result: LauncherInvokeResult
       try { result = await pending }
       finally {
+        if (sequence === toolSequence && isInstalledCommand) {
+          invokingInstalledCommand = false
+          commandInputs.setBusy(false)
+          setWorkflowBusy(false)
+        }
         if (sequence === toolSequence && isWorkflowAction) {
           invokingWorkflow = false
           activeCancellation = undefined
@@ -755,6 +799,11 @@ async function bootstrap(): Promise<void> {
         if (refreshed) setStatus(messages().refreshed, 'muted')
         restoreSearchFocus()
         return
+      }
+      if (isInstalledCommand) {
+        commandInputs.succeeded()
+        const startedView = currentInstalledInvocationView()
+        if (startedView) { startedView.focus(); return }
       }
       if (trustedView !== undefined) { trustedView.focus(); return }
       if (setupCommand) { openFirstUse(setupCommand.extensionId); return }
@@ -781,7 +830,15 @@ async function bootstrap(): Promise<void> {
     } catch {
       if (sequence !== toolSequence) return
       trustedOpening = false
-      search.value = invocationSearchTerm()
+      if (isInstalledCommand) {
+        const failedView = currentInstalledInvocationView()
+        if (failedView && (!userHudOwner || userHudOwner.sessionId === installedInvocationSession)) {
+          failedView.dispose(); userView = undefined; userHudOwner = undefined
+          activeLocalTool?.remove(); activeLocalTool = undefined; activeLocalToolId = undefined
+          for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
+        }
+        commandInputs.failed()
+      } else search.value = invocationSearchTerm()
       await renderSearch(search.value).catch(() => undefined)
       setStatus(cancellationRequested && isWorkflowAction ? messages().canceled : messages().invokeFailed(action.description), cancellationRequested && isWorkflowAction ? 'muted' : 'error')
       restoreSearchFocus()
@@ -790,6 +847,9 @@ async function bootstrap(): Promise<void> {
         trustedInvocation = false
         invoking = false
         invokingWorkflow = false
+        invokingInstalledCommand = false
+        installedInvocationView = undefined; installedInvocationSession = undefined
+        commandInputs.setBusy(false)
         activeCancellation = undefined
         cancellationPending = false
         cancellationRequested = false
@@ -849,6 +909,8 @@ async function bootstrap(): Promise<void> {
     details.replaceChildren()
     footerSelection.replaceChildren()
     const item = selectedItem()
+    commandInputs.select(item, currentResultSetId)
+    commandPanel.hidden = activeLocalTool !== undefined || item?.commandInput === undefined
     if (item === undefined) return
     const displayName = item.sourceExtension === 'Calculator' && item.id === 'calculator:instantResult'
       ? launcherCalculatorDisplayAnswer(item.name)
@@ -867,7 +929,7 @@ async function bootstrap(): Promise<void> {
     const openShortcut = actionAriaShortcut(item.defaultAction, true)
     if (openShortcut !== undefined) open.setAttribute('aria-keyshortcuts', openShortcut)
     const openText = document.createElement('span')
-    openText.textContent = item.sourceExtension === 'Calculator' ? messages().copyAnswer : messages().openCommand
+    openText.textContent = item.commandInput ? item.defaultAction.description : item.sourceExtension === 'Calculator' ? messages().copyAnswer : messages().openCommand
     open.append(openText, createLauncherShortcut('Enter'))
     open.addEventListener('click', () => {
       if (workflowInteractionBlocked()) return
@@ -1110,8 +1172,9 @@ async function bootstrap(): Promise<void> {
     updateSelection()
   }
 
-  async function renderSearch(term: string): Promise<boolean> {
-    if (workflowInteractionBlocked()) return false
+  async function renderSearch(term: string, ownedCommandUpdate = false): Promise<boolean> {
+    const blocked = () => workflowInteractionBlocked() && !(ownedCommandUpdate && invokingInstalledCommand && !invokingWorkflow && activeCancellation === undefined && !cancellationPending)
+    if (blocked()) return false
     const currentRevision = ++revision
     setStatus(messages().searching, 'muted')
     try {
@@ -1120,7 +1183,7 @@ async function bootstrap(): Promise<void> {
         maxSearchResultItems: surfaceSettings.maxSearchResultItems,
         searchEngineId: surfaceSettings.searchEngineId,
       })
-      if (currentRevision !== revision || workflowInteractionBlocked()) return false
+      if (currentRevision !== revision || blocked()) return false
       const previous = selectedItemId
       currentSections = [...response.sections]
       currentItems = currentSections.flatMap(section => section.items)
@@ -1137,7 +1200,7 @@ async function bootstrap(): Promise<void> {
       document.documentElement.dataset.launcherResultRevision = String(currentRevision)
       return error === undefined
     } catch {
-      if (currentRevision !== revision || workflowInteractionBlocked()) return false
+      if (currentRevision !== revision || blocked()) return false
       currentItems = []
       currentSections = []
       syncProviderStatuses()
@@ -1199,7 +1262,7 @@ async function bootstrap(): Promise<void> {
     }, 300))
   }, { capture: true, passive: true })
   search.addEventListener('input', () => {
-    if (invokingWorkflow) return
+    if (workflowInteractionBlocked()) return
     void renderSearch(search.value)
   })
   // Preserve native composition before any root, menu, or nested tool shortcut.
@@ -1217,6 +1280,9 @@ async function bootstrap(): Promise<void> {
       return
     }
     if (workflowInteractionBlocked()) return
+    if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && (event.key === 'Tab' || event.key === 'ArrowRight' && search.selectionStart === search.value.length && search.selectionEnd === search.value.length)) {
+      if (commandInputs.focusFirst()) { event.preventDefault(); return }
+    }
     if (hasPrimaryModifier(event) && event.key === ',') {
       event.preventDefault()
       void bridge.openSettings().catch(() => undefined)
@@ -1289,6 +1355,7 @@ async function bootstrap(): Promise<void> {
     }
   })
   root.addEventListener('keydown', event => {
+    if (event.target instanceof Node && commandPanel.contains(event.target) && event.key !== 'Escape') return
     const eventInsideTool = activeLocalTool !== undefined
       && event.target instanceof Node
       && activeLocalTool.contains(event.target)

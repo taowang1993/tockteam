@@ -29,7 +29,7 @@ export function createUserRaycastArguments(document: Document, submit: () => voi
   const update = (info: UserRaycastLaunchInfo | undefined, disabled: boolean, unavailable?: string): void => {
     if (disposed) return
     const admitted = info !== undefined && isUserRaycastLaunchInfo(info) ? Object.freeze({ digest: info.digest, command: info.command, title: info.title, arguments: snapshotUserRaycastArgumentDefinitions(info.arguments)! }) : undefined
-    const next = JSON.stringify(admitted ?? null)
+    const next = JSON.stringify(admitted ? { digest: admitted.digest, command: admitted.command, arguments: admitted.arguments } : null)
     if (next !== signature) {
       for (const field of fields) field.input.value = ''
       fields.length = 0; pendingFocus = undefined; element.replaceChildren(); signature = next; current = admitted
@@ -57,7 +57,11 @@ export function createUserRaycastArguments(document: Document, submit: () => voi
         }
         element.append(legend, group)
       }
+    } else if (admitted) {
+      const legend = element.querySelector('legend')
+      if (legend) legend.textContent = `Command Arguments — ${admitted.title}`
     }
+    current = admitted
     if (unavailable) {
       current = undefined
       for (const field of fields) field.input.value = ''

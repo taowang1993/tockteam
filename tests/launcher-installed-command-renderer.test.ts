@@ -1,0 +1,190 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { test } from 'node:test'
+import { buildSync } from 'esbuild'
+import { parseLauncherSurfaceSettings } from '../src/launcher-contract.ts'
+import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import type { UserRaycastEvent, UserRaycastRootCommandInfo, UserRaycastRootInput } from '../src/user-raycast-contract.ts'
+
+const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
+const renderer = buildSync({ entryPoints: [new URL('../src/launcher.ts', import.meta.url).pathname], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
+const drain = async () => { for (let index = 0; index < 20; index++) await new Promise(resolve => setImmediate(resolve)) }
+const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
+const info: UserRaycastRootCommandInfo = Object.freeze({
+  installationId: 'a'.repeat(64), fallback: false,
+  launch: Object.freeze({ digest: 'b'.repeat(64), command: 'run', title: 'Installed Command', arguments: Object.freeze([
+    Object.freeze({ name: 'query', type: 'text' as const, placeholder: 'Search Query', required: true }),
+    Object.freeze({ name: 'secret', type: 'password' as const, placeholder: 'Secret', required: false }),
+    Object.freeze({ name: 'category', type: 'dropdown' as const, placeholder: 'Category', required: false,
+      data: Object.freeze([{ title: 'One', value: 'one' }, { title: 'Two', value: 'two' }]) }),
+  ]) }),
+})
+
+async function launcher(onInvoke: (actionId: string, input?: UserRaycastRootInput) => Promise<unknown> = async () => ({ ok: true })) {
+  const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
+  const document = dom.window.document as Document
+  Object.defineProperty(dom.window.navigator, 'platform', { value: 'MacIntel' })
+  Object.defineProperty(dom.window, 'TextEncoder', { value: TextEncoder })
+  let searches = 0
+  const actions: Array<{ actionId: string; input?: UserRaycastRootInput }> = [], recorded: string[] = [], events: UserRaycastEvent[] = [], viewListeners = new Set<(message: UserRaycastMessage) => void>()
+  let commandInfoCalls = 0
+  dom.window.tockteamLauncher = {
+    onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastPreferencesView() { return () => {} },
+    onUserRaycastView(listener: (message: UserRaycastMessage) => void) { viewListeners.add(listener); return () => viewListeners.delete(listener) },
+    getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }), getSurfaceSettings: async () => settings,
+    recordSearch: async (query: string) => { recorded.push(query); return settings },
+    search: async () => {
+      searches++
+      const item = { commandInput: 'command', id: 'user-raycast:' + 'a'.repeat(64) + ':run', name: 'Installed Command', description: 'Safe Summary', sourceExtension: 'User Extensions', defaultAction: { actionId: `launcher-action:${searches}`, description: 'Open Command' } }
+      return { before: [], after: [item], sections: [{ id: 'results', items: [item] }], resultSetId: `launcher-results:${searches}`, status: { indexedItemCount: 1, rescanStatus: 'idle' } }
+    },
+    commandInfo: async () => { commandInfoCalls++; return dom.window.JSON.parse(JSON.stringify(info)) },
+    invokeAction: async (actionId: string, input?: UserRaycastRootInput) => { actions.push({ actionId, ...(input === undefined ? {} : { input }) }); return onInvoke(actionId, input) },
+    cancelAction: async () => ({ ok: true }),
+    userRaycastEvent: async (event: UserRaycastEvent) => { events.push(JSON.parse(JSON.stringify(event))) }, userRaycastClose: async () => {},
+    userRaycastState: async () => ({ digest: info.launch.digest, launch: info.launch, enabled: true, installed: true, hasPrevious: false }),
+  }
+  dom.window.eval(renderer)
+  await drain()
+  const search = document.querySelector<HTMLInputElement>('#launcher-search')!
+  const emit = (message: UserRaycastMessage) => {
+    const projected = dom.window.JSON.parse(JSON.stringify(message)) as UserRaycastMessage
+    for (const listener of [...viewListeners]) listener(projected)
+  }
+  return { dom, document, search, actions, recorded, events, emit, get searches() { return searches }, get commandInfoCalls() { return commandInfoCalls } }
+}
+
+test('an installed command reveals bounded fields and Enter focuses a missing required value', async () => {
+  const f = await launcher()
+  try {
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+    await drain()
+    const panel = f.document.querySelector<HTMLElement>('[data-launcher-command-panel]')!
+    assert.ok(panel, 'Selecting the installed command should reveal its input panel')
+    assert.ok(panel.querySelector('[data-user-raycast-arguments]'))
+    assert.equal(f.commandInfoCalls, 1)
+    const query = panel.querySelector<HTMLInputElement>('[name="query"]')!
+    const secret = panel.querySelector<HTMLInputElement>('[name="secret"]')!
+    const category = panel.querySelector<HTMLSelectElement>('[name="category"]')!
+    assert.ok(query, panel.innerHTML)
+    assert.equal(query.getAttribute('aria-label'), 'Search Query'); assert.equal(secret.getAttribute('aria-label'), 'Secret'); assert.equal(category.getAttribute('aria-label'), 'Category')
+    assert.equal(query.required, true); assert.equal(secret.type, 'password'); assert.equal(category.tagName, 'SELECT')
+    query.focus()
+    query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 0, 'Required input must be checked before action invocation')
+    assert.equal((f.document.activeElement as HTMLElement).getAttribute('name'), 'query')
+
+    query.value = 'Find This'; query.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }))
+    assert.equal((f.document.activeElement as HTMLElement).getAttribute('name'), 'secret')
+    secret.value = 'Private Value'; secret.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    category.value = 'two'; category.dispatchEvent(new f.dom.window.Event('change', { bubbles: true }))
+    f.search.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, isComposing: true }))
+    f.search.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+    await drain()
+    assert.equal(f.actions.length, 0, 'Field navigation and IME keys must not invoke the selected launcher result')
+    query.focus()
+    query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(JSON.stringify(f.actions[0]?.input), JSON.stringify({ arguments: { query: 'Find This', secret: 'Private Value', category: 'two' } }))
+    assert.equal(f.recorded.some(value => value.includes('Private Value')), false)
+  } finally { f.dom.window.close() }
+})
+
+test('failed invocation keeps draft values and password for a fresh retry, then success clears the password', async () => {
+  let fail = true
+  const f = await launcher(async () => { if (fail) throw new Error('Fixture failure'); return { ok: true } })
+  try {
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+    await drain()
+    const query = f.document.querySelector<HTMLInputElement>('[name="query"]')!
+    const secret = f.document.querySelector<HTMLInputElement>('[name="secret"]')!
+    const category = f.document.querySelector<HTMLSelectElement>('[name="category"]')!
+    query.value = 'Preserve Me'; query.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    secret.value = 'Keep Secret'; secret.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    category.value = 'one'; category.dispatchEvent(new f.dom.window.Event('change', { bubbles: true }))
+    query.focus(); query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 1)
+    assert.equal(query.value, 'Preserve Me'); assert.equal(secret.value, 'Keep Secret'); assert.equal(category.value, 'one')
+    assert.equal(f.search.disabled, false)
+    fail = false
+    query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 2)
+    assert.notEqual(f.actions[0]?.actionId, f.actions[1]?.actionId, 'Retry must use the freshly searched action lease')
+    assert.equal(f.actions[1]?.input?.arguments.secret, 'Keep Secret')
+    assert.equal(secret.value, '', 'A successful launch clears the password control')
+  } finally { f.dom.window.close() }
+})
+
+test('view launch opens the existing extension view and repeated submits are single-flight', async () => {
+  let release!: () => void
+  const gate = new Promise<void>(resolve => { release = resolve })
+  const f = await launcher(async () => {
+    f.emit({ type: 'launching', extensionId: 'fixture', sessionId: 'session-view', revision: 0, mode: 'view', launch: info.launch })
+    await gate
+    return { ok: true }
+  })
+  try {
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+    await drain()
+    const query = f.document.querySelector<HTMLInputElement>('[name="query"]')!
+    query.value = 'View'; query.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    query.focus()
+    query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.ok(f.document.querySelector('[data-user-raycast]'))
+    assert.equal(f.document.querySelector('[data-user-raycast] [aria-label="Public Extension"]'), null, 'A search command opens its view without installation management controls')
+    query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 1)
+  } finally { release(); await drain(); f.dom.window.close() }
+})
+
+test('no-view launch keeps the launcher root visible and blocks a second invocation while pending', async () => {
+  let release!: () => void
+  const gate = new Promise<void>(resolve => { release = resolve })
+  const f = await launcher(async () => {
+    f.emit({ type: 'launching', extensionId: 'fixture', sessionId: 'session-no-view', revision: 0, mode: 'no-view', launch: info.launch })
+    await gate
+    return { ok: true }
+  })
+  try {
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+    await drain()
+    const query = f.document.querySelector<HTMLInputElement>('[name="query"]')!
+    query.value = 'Background'; query.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    query.focus(); query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 1)
+    assert.equal(f.document.querySelector('[data-user-raycast]'), null)
+    assert.equal(f.document.querySelector<HTMLElement>('#launcher-search-form')!.hidden, false)
+    query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 1)
+  } finally { release(); await drain(); f.dom.window.close() }
+})
+
+test('a no-view search command presents its toast and acknowledges it while root search stays visible', async () => {
+  const gate = Promise.withResolvers<void>()
+  const f = await launcher(async () => {
+    f.emit({ type: 'launching', extensionId: 'fixture', sessionId: 'feedback', revision: 0, mode: 'no-view', launch: info.launch })
+    f.emit({ type: 'ready', extensionId: 'fixture', sessionId: 'feedback', revision: 0, root: { type: 'root', props: {}, children: [] } })
+    await gate.promise
+    return { ok: true }
+  })
+  try {
+    f.document.querySelector<HTMLInputElement>('[name="query"]')!.value = 'Run'
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await drain()
+    f.emit({ type: 'toast', extensionId: 'fixture', sessionId: 'feedback', revision: 0, feedbackKind: 'toast', toastId: 'toast-1', toastRevision: 1, toastOperation: 'show', title: 'Saved From Search', message: 'Complete', style: 'success' })
+    await drain()
+    assert.match(f.document.body.textContent!, /Saved From Search/)
+    assert.ok(f.events.some(event => event.kind === 'toastApplied' && event.toastId === 'toast-1' && event.disposition === 'applied'))
+    assert.equal(f.document.querySelector<HTMLElement>('#launcher-search-form')!.hidden, false)
+    assert.equal(f.document.querySelector('[data-user-raycast]'), null)
+  } finally { gate.resolve(); await drain(); f.dom.window.close() }
+})

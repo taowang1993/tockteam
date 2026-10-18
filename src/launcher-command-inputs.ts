@@ -1,0 +1,184 @@
+import { snapshotUserRaycastRootCommandInfo, snapshotUserRaycastRootInput, type UserRaycastRootCommandInfo, type UserRaycastRootInput } from './user-raycast-contract.ts'
+import type { LauncherPublicResultItem } from './launcher-actions.ts'
+import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
+import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts'
+
+type SelectedCommand = Readonly<{ actionId: string; resultSetId: string; itemId: string; mode: 'command' | 'fallback' }>
+type Options = Readonly<{ document: Document; search: HTMLInputElement; bridge: Pick<LauncherPreloadBridge, 'commandInfo'>; submit: () => void }>
+const textBytes = (value: string): number => new TextEncoder().encode(value).byteLength
+
+/** A transient pre-launch form for one selected, authorized launcher action. */
+export function createLauncherCommandInputs(options: Options) {
+  const { document, search, bridge } = options
+  const element = document.createElement('section')
+  element.dataset.launcherCommandInputs = 'true'
+  element.className = 'flex min-w-0 flex-col gap-2'
+  element.hidden = true
+  const status = document.createElement('p')
+  status.className = 'm-0 text-xs text-muted-foreground'
+  status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite')
+  const argumentsForm = createUserRaycastArguments(document, options.submit)
+  element.append(status, argumentsForm.element)
+  let selected: SelectedCommand | undefined, metadata: UserRaycastRootCommandInfo | undefined
+  let epoch = 0, busy = false, loading = false, disposed = false, cacheBytes = 0
+  const drafts = new Map<string, Readonly<{ values: Readonly<Record<string, string>>; bytes: number }>>()
+  let targetKey: string | undefined
+
+  const definitionKey = (info: UserRaycastRootCommandInfo): string => JSON.stringify([
+    info.installationId, info.launch.digest, info.launch.command, info.launch.arguments,
+  ])
+  const saveDraft = (): void => {
+    if (!targetKey || !metadata) return
+    const values: Array<[string, string]> = []
+    for (const field of argumentsForm.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
+      if (field instanceof document.defaultView!.HTMLInputElement && field.type === 'password') continue
+      values.push([field.name, field.value])
+    }
+    const snapshot = Object.freeze(Object.fromEntries(values))
+    const bytes = textBytes(JSON.stringify([targetKey, snapshot]))
+    if (bytes > 65536) return
+    const previous = drafts.get(targetKey)
+    if (previous) cacheBytes -= previous.bytes
+    drafts.delete(targetKey)
+    drafts.set(targetKey, Object.freeze({ values: snapshot, bytes })); cacheBytes += bytes
+    while (drafts.size > 16 || cacheBytes > 65536) {
+      const oldest = drafts.keys().next().value as string | undefined
+      if (oldest === undefined) break
+      cacheBytes -= drafts.get(oldest)!.bytes; drafts.delete(oldest)
+    }
+  }
+  const restoreDraft = (key: string): void => {
+    const draft = drafts.get(key)
+    if (!draft) return
+    drafts.delete(key); drafts.set(key, draft)
+    for (const field of argumentsForm.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
+      if (field instanceof document.defaultView!.HTMLInputElement && field.type === 'password') continue
+      if (Object.hasOwn(draft.values, field.name)) field.value = draft.values[field.name]!
+    }
+  }
+  const showUnavailable = (text: string): void => {
+    metadata = undefined; targetKey = undefined; loading = false
+    status.textContent = ''
+    argumentsForm.update(undefined, true, text)
+    element.hidden = false
+  }
+  const select = (item: LauncherPublicResultItem | undefined, resultSetId: string): void => {
+    if (disposed) return
+    if (item && selected?.actionId === item.defaultAction?.actionId && selected.resultSetId === resultSetId
+      && selected.itemId === item.id && selected.mode === item.commandInput) return
+    const sameRow = Boolean(item && selected && selected.itemId === item.id && selected.mode === item.commandInput)
+    saveDraft()
+    const token = ++epoch
+    const previous = sameRow ? metadata : undefined
+    if (sameRow && metadata) {
+      argumentsForm.update(metadata.launch, true)
+      status.textContent = 'Refreshing command inputs…'
+    } else {
+      argumentsForm.update(undefined, true)
+      metadata = undefined; targetKey = undefined
+      status.textContent = ''
+    }
+    selected = undefined; loading = false
+    if (!item || (item.commandInput !== 'command' && item.commandInput !== 'fallback')
+      || typeof item.defaultAction?.actionId !== 'string' || !item.defaultAction.actionId) {
+      metadata = undefined; targetKey = undefined
+      argumentsForm.update(undefined, true); element.hidden = true
+      return
+    }
+    const target: SelectedCommand = Object.freeze({ actionId: item.defaultAction.actionId, resultSetId, itemId: item.id, mode: item.commandInput })
+    selected = target; loading = true
+    if (previous) argumentsForm.update(previous.launch, true)
+    else argumentsForm.update(undefined, true, 'Loading command inputs…')
+    if (!previous) element.hidden = false
+    void (async () => {
+      try {
+        const raw = await bridge.commandInfo(target.actionId, target.resultSetId)
+        if (disposed || token !== epoch || selected !== target) return
+        const info = snapshotUserRaycastRootCommandInfo(raw)
+        if (!info || info.fallback !== (target.mode === 'fallback')) {
+          showUnavailable('Command inputs are unavailable. Select the command again to retry.')
+          return
+        }
+        const nextKey = definitionKey(info), sameMetadata = previous !== undefined && targetKey === nextKey
+        metadata = info; targetKey = nextKey; loading = false
+        argumentsForm.update(info.launch, busy)
+        if (!sameMetadata) restoreDraft(nextKey)
+        const savesInputs = (info as UserRaycastRootCommandInfo & { savesInputs?: true }).savesInputs === true
+        status.textContent = savesInputs ? 'This menu saves these inputs, including passwords, on this Mac.' : ''
+        element.hidden = !info.launch.arguments.length && !savesInputs
+      } catch {
+        if (disposed || token !== epoch || selected !== target) return
+        showUnavailable('Command inputs could not be loaded. Select the command again to retry.')
+      }
+    })()
+  }
+  const collect = (actionId: string, fallbackText?: string): UserRaycastRootInput | false | undefined => {
+    if (disposed || !selected || actionId !== selected.actionId) return undefined
+    if (busy || loading || !metadata || !targetKey) return false
+    if (selected.mode === 'fallback') {
+      if (!metadata.fallback) return false
+      if (typeof fallbackText !== 'string' || !fallbackText.trim() || !fallbackText.isWellFormed() || textBytes(fallbackText) > 16384) return false
+      const request = argumentsForm.collect(metadata.launch.digest)
+      if (request === false) {
+        argumentsForm.element.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+        return false
+      }
+      return snapshotUserRaycastRootInput({ arguments: request.arguments, fallbackText }) ?? false
+    }
+    if (metadata.fallback) return false
+    const request = argumentsForm.collect(metadata.launch.digest)
+    if (request === false) {
+      argumentsForm.element.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+      return false
+    }
+    return snapshotUserRaycastRootInput({ arguments: request.arguments }) ?? false
+  }
+  const setBusy = (value: boolean): void => {
+    if (disposed) return
+    busy = value
+    if (metadata) argumentsForm.update(metadata.launch, busy || loading)
+  }
+  const succeeded = (): void => {
+    if (disposed) return
+    busy = false; argumentsForm.clearPasswords(); status.textContent = 'Command started.'
+    if (metadata) argumentsForm.update(metadata.launch, loading)
+  }
+  const failed = (): void => {
+    if (disposed) return
+    busy = false; status.textContent = 'Could not run this command. Your inputs are still here.'
+    if (metadata) argumentsForm.update(metadata.launch, loading)
+  }
+  const clear = (): void => {
+    if (disposed) return
+    epoch++; selected = undefined; metadata = undefined; targetKey = undefined; loading = false; busy = false
+    drafts.clear(); cacheBytes = 0; status.textContent = ''
+    argumentsForm.update(undefined, true); element.hidden = true
+  }
+  const focusFirst = (): boolean => {
+    if (disposed || busy || loading) return false
+    const first = [...argumentsForm.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')].find(field => !field.disabled)
+    if (!first) return false
+    first.focus(); return true
+  }
+  const keydown = (event: KeyboardEvent): void => {
+    if (disposed || event.defaultPrevented || event.isComposing || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
+    const fields = [...argumentsForm.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')].filter(field => !field.disabled)
+    const index = fields.indexOf(document.activeElement as HTMLInputElement | HTMLSelectElement)
+    if (index < 0 || !fields.length) return
+    if (event.key === 'Tab' && (event.shiftKey ? index === 0 : index === fields.length - 1)) {
+      event.preventDefault(); event.stopPropagation(); search.focus()
+      if (event.shiftKey) search.select()
+      return
+    }
+    if (event.shiftKey || event.key !== 'ArrowLeft' || index !== 0) return
+    const field = fields[0]
+    if (!(field instanceof document.defaultView!.HTMLInputElement) || field.selectionStart !== field.selectionEnd || field.selectionStart !== 0) return
+    event.preventDefault(); event.stopPropagation(); search.focus(); search.select()
+  }
+  element.addEventListener('keydown', keydown)
+  return Object.freeze({ element, select, collect, setBusy, succeeded, failed, clear, dispose: () => {
+    if (disposed) return
+    disposed = true; epoch++; selected = undefined; metadata = undefined; drafts.clear(); cacheBytes = 0
+    element.removeEventListener('keydown', keydown); argumentsForm.dispose(); element.replaceChildren()
+  }, focusFirst })
+}

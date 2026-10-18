@@ -34,11 +34,12 @@ const dateControlValue = (raw: unknown, type: unknown): { value: string; number:
 }
 
 /** Inert native controls only: extension code and React never enter the launcher renderer. */
-export function createUserRaycastView(document: Document, bridge: LauncherPreloadBridge, onClose: () => void) {
+export function createUserRaycastView(document: Document, bridge: LauncherPreloadBridge, onClose: () => void, options: Readonly<{ presentation?: 'command' | 'feedback' }> = {}) {
   const element = document.createElement('section')
   element.className = 'flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-4 text-foreground'
   element.setAttribute('aria-label', 'Raycast-Compatible Extensions')
-  element.dataset.userRaycast = 'true'
+  if (options.presentation === 'feedback') element.dataset.userRaycastFeedback = 'true'
+  else element.dataset.userRaycast = 'true'
   const title = document.createElement('h2')
   title.className = 'm-0 min-w-0 break-words text-base font-semibold'
   title.textContent = 'Raycast-Compatible Extensions'
@@ -169,7 +170,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       } finally { selecting = false }
     })
   })
-  element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, preferences.element, feedback, rendered)
+  if (options.presentation === 'feedback') element.append(feedback)
+  else if (options.presentation === 'command') element.append(close, title, commandSubtitle, preferences.element, feedback, rendered)
+  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, preferences.element, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false, selecting = false, acceptViews = true
   let operationRevision = 0
@@ -274,6 +277,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     rendered.hidden = preferences.opened
     toasts.setBlocked(!active || preferences.opened)
     paintSubtitle()
+    if (options.presentation) return
     argumentInputs.update(state.launch, busy || preferencesBusy || !state.installed || !state.enabled, state.launchError)
     if (preferences.opened) argumentInputs.element.hidden = true
     argumentInputs.element.style.display = argumentInputs.element.hidden ? 'none' : ''
@@ -1385,6 +1389,6 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', shortcutKeydown, true)
   element.addEventListener('keydown', keydown)
   paint()
-  void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
+  if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
   return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }
