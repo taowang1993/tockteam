@@ -781,7 +781,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!isUserRaycastViewMessage(message)) return
       const text = message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', role = message.succeeded ? 'status' : 'alert'
       if (message.eventId === 'run' && runtimeMode() === 'no-view') { completedRun = { text, role }; if (!message.feedbackPending) active = undefined }
-      setActionPending(false); applyFocusRequests(); setFeedback(text, role); return
+      if (message.eventId !== 'run' || !message.feedbackPending) setActionPending(false)
+      applyFocusRequests(); setFeedback(text, role); return
     }
     if (message.type === 'toast') {
       if (message.toastId !== undefined) {

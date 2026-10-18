@@ -45,6 +45,29 @@ test('a pending no-view run keeps Toast controls active and dispatches a current
   assert.deepEqual(f.events, [{ sessionId: 'session-a', revision: 0, eventId: 'toast-action-1', kind: 'toastAction', toastId: 'toast-1', toastRevision: 1 }])
 })
 
+test('a run result cannot unblock an accepted Toast action before its matching callback outcome', async t => {
+  const f = await fixture(t)
+  const actionable = { ...shown, primaryAction: { ...shown.primaryAction!, shortcut: JSON.stringify({ key: 'o', modifiers: ['cmd'] }) } }
+  f.emit(actionable); await flush()
+  const button = f.document.querySelector<HTMLButtonElement>('[data-toast-id="toast-1"] button')!
+  button.click(); await flush()
+  assert.equal(f.events.length, 1, 'the first click accepts one Toast action')
+
+  f.emit(result(true, 'Run Succeeded', true)); await flush()
+  assert.equal(button.disabled, true, 'the independently completed run must preserve callback busy state')
+  button.click()
+  f.view.element.dispatchEvent(new f.document.defaultView!.KeyboardEvent('keydown', { key: 'o', metaKey: true, bubbles: true }))
+  await flush()
+  assert.equal(f.events.length, 1, 'click and shortcut cannot dispatch a second action while the accepted callback is pending')
+
+  f.emit({ ...identity, type: 'outcome', revision: 0, eventId: 'toast-action-1', succeeded: true, message: 'Callback Finished' }); await flush()
+  assert.equal(button.disabled, false, 'the matching callback outcome releases the still-current Toast control')
+  f.emit(retire()); await flush()
+  assert.equal(f.document.querySelector('[data-toast-id="toast-1"]'), null)
+  assert.equal(button.disabled, true)
+  assert.equal(feedback(f).textContent, 'Command Complete', 'retirement restores the original run result')
+})
+
 for (const runSucceeded of [true, false]) for (const callbackSucceeded of [true, false]) test(`retirement restores the original ${runSucceeded ? 'successful' : 'failed'} run result after a ${callbackSucceeded ? 'successful' : 'failed'} Toast callback`, async t => {
   const f = await fixture(t)
   f.emit(shown); f.emit(result(runSucceeded, runSucceeded ? 'Run Succeeded' : 'Run Failed', true)); await flush()
