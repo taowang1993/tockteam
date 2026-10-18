@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { isLauncherImageUrl } from './launcher-image-url.ts'
+import { snapshotUserRaycastRootInput, type UserRaycastRootInput } from './user-raycast-contract.ts'
 
 export type LauncherRendererRole = 'launcher'
 
@@ -9,6 +10,7 @@ export type LauncherActionOwner = Readonly<{
 }>
 
 export type LauncherInternalAction = Readonly<{
+  acceptsCommandInput?: true
   argument: string
   description: string
   handlerKey: string
@@ -18,6 +20,7 @@ export type LauncherInternalAction = Readonly<{
 }>
 
 export type LauncherInternalResultItem = Readonly<{
+  commandInput?: 'command' | 'fallback'
   additionalActions?: readonly LauncherInternalAction[]
   defaultAction: LauncherInternalAction
   description: string
@@ -39,6 +42,7 @@ export type LauncherPublicAction = Readonly<{
 }>
 
 export type LauncherPublicResultItem = Readonly<{
+  commandInput?: 'command' | 'fallback'
   additionalActions?: readonly LauncherPublicAction[]
   defaultAction: LauncherPublicAction
   description: string
@@ -51,6 +55,7 @@ export type LauncherPublicResultItem = Readonly<{
 }>
 
 export type LauncherActionRecord = Readonly<{
+  acceptsCommandInput?: true
   actionId: string
   argument: string
   expiresAt: number
@@ -83,7 +88,7 @@ export function normalizeLauncherActionResult(value: LauncherProviderActionResul
 export type LauncherActionStoreOptions = Readonly<{
   cancel?: (record: LauncherActionRecord) => Promise<boolean>
   createId?: () => string
-  execute: (record: LauncherActionRecord) => Promise<void | LauncherActionExecutionResult>
+  execute: (record: LauncherActionRecord, commandInput?: UserRaycastRootInput) => Promise<void | LauncherActionExecutionResult>
   onSuccessfulDefaultAction?: (record: LauncherActionRecord) => Promise<void>
   maxActions?: number
   now?: () => number
@@ -138,7 +143,7 @@ export class LauncherActionStore {
   private readonly cancelEffect: (record: LauncherActionRecord) => Promise<boolean>
   private readonly currentResultSets = new Map<string, string>()
   private readonly createId: () => string
-  private readonly execute: (record: LauncherActionRecord) => Promise<void | LauncherActionExecutionResult>
+  private readonly execute: LauncherActionStoreOptions['execute']
   private readonly maxActions: number
   private readonly now: () => number
   private readonly onSuccessfulDefaultAction: ((record: LauncherActionRecord) => Promise<void>) | undefined
@@ -193,31 +198,44 @@ export class LauncherActionStore {
     return Object.freeze({ items: Object.freeze(items), resultSetId })
   }
 
+  /** Read-only metadata uses the same unconsumed action lease as invocation. */
+  inspect(input: Readonly<{ actionId: string; owner: LauncherActionOwner; resultSetId: string }>): LauncherActionRecord {
+    if (typeof input.resultSetId !== 'string' || !RESULT_SET_ID_PATTERN.test(input.resultSetId) || input.resultSetId.length > MAX_RESULT_SET_ID_LENGTH) throw new Error('Malformed launcher result set ID')
+    const record = this.lookup(input.actionId, input.owner)
+    if (record.resultSetId !== input.resultSetId) throw new Error('TockLauncher action belongs to a replaced result set')
+    return record
+  }
+
+  private lookup(actionId: string, owner: LauncherActionOwner): LauncherActionRecord {
+    assertOwner(owner)
+    if (typeof actionId !== 'string' || !ACTION_ID_PATTERN.test(actionId)) throw new Error('Malformed launcher action ID')
+    const record = this.actions.get(actionId)
+    if (record === undefined) throw new Error('TockLauncher action is unknown or already consumed')
+    if (!sameOwner(record.owner, owner)) throw new Error('TockLauncher action belongs to another window')
+    if (record.expiresAt <= this.now()) {
+      this.actions.delete(actionId)
+      throw new LauncherActionExpiredError()
+    }
+    if (this.actions.get(actionId) !== record || this.currentResultSets.get(ownerKey(owner)) !== record.resultSetId) throw new Error('TockLauncher action belongs to a replaced result set')
+    return record
+  }
+
   async invoke(input: Readonly<{
     actionId: string
     owner: LauncherActionOwner
+    commandInput?: UserRaycastRootInput
   }>): Promise<Readonly<{ ok: true }>> {
-    assertOwner(input.owner)
-    if (typeof input.actionId !== 'string' || !ACTION_ID_PATTERN.test(input.actionId)) {
-      throw new Error('Malformed launcher action ID')
-    }
-    const record = this.actions.get(input.actionId)
-    if (record === undefined) throw new Error('TockLauncher action is unknown or already consumed')
-    if (!sameOwner(record.owner, input.owner)) throw new Error('TockLauncher action belongs to another window')
-    if (record.expiresAt <= this.now()) {
-      this.actions.delete(input.actionId)
-      throw new LauncherActionExpiredError()
-    }
-    if (this.currentResultSets.get(ownerKey(input.owner)) !== record.resultSetId) {
-      this.actions.delete(input.actionId)
-      throw new Error('TockLauncher action belongs to a replaced result set')
-    }
+    const record = this.lookup(input.actionId, input.owner)
+    const commandInput = input.commandInput === undefined ? undefined : snapshotUserRaycastRootInput(input.commandInput)
+    if (input.commandInput !== undefined && (!record.acceptsCommandInput || !commandInput)) throw new Error('Invalid launcher command inputs')
+    // Snapshotting caller data must not revive a lease cleared by a reentrant provider.
+    if (this.lookup(input.actionId, input.owner) !== record) throw new Error('TockLauncher action changed')
 
     // Consume before execution so re-entrant calls and failed effects cannot replay.
     this.actions.delete(input.actionId)
     this.activeActions.set(input.actionId, record)
     try {
-      const completion = await this.execute(record)
+      const completion = await this.execute(record, commandInput)
       const succeeded = completion === undefined || completion.succeeded === true
       const canReportSuccess = this.activeActions.get(record.actionId) === record
         || this.invalidatedActions.get(record.actionId) === record
@@ -311,6 +329,7 @@ export class LauncherActionStore {
       && (!Array.isArray(item.additionalActions) || item.additionalActions.length > MAX_ACTIONS_PER_ITEM)) {
       throw new Error('TockLauncher result exceeds its action limit')
     }
+    if (item.commandInput !== undefined && (!['command', 'fallback'].includes(item.commandInput) || item.defaultAction.acceptsCommandInput !== true)) throw new Error('Invalid launcher command input marker')
     const defaultAction = this.publishAction(item.defaultAction, item.sourceExtension, item.id, true, owner, resultSetId, stagedActions)
     const additionalActions = item.additionalActions?.map(action => this.publishAction(
       action,
@@ -324,6 +343,7 @@ export class LauncherActionStore {
     return Object.freeze({
       ...(additionalActions === undefined ? null : { additionalActions: Object.freeze(additionalActions) }),
       defaultAction,
+      ...(item.commandInput === undefined ? {} : { commandInput: item.commandInput }),
       description: item.description,
       ...(item.details === undefined ? null : { details: item.details }),
       id: item.id,
@@ -362,6 +382,7 @@ export class LauncherActionStore {
     if (action.requiresConfirmation !== undefined && typeof action.requiresConfirmation !== 'boolean') {
       throw new Error('Invalid launcher action confirmation policy')
     }
+    if (action.acceptsCommandInput !== undefined && action.acceptsCommandInput !== true) throw new Error('Invalid launcher command input policy')
 
     const actionId = `launcher-action:${this.createId()}`
     if (!ACTION_ID_PATTERN.test(actionId) || this.actions.has(actionId) || stagedActions.has(actionId)) {
@@ -371,6 +392,7 @@ export class LauncherActionStore {
     if (!Number.isSafeInteger(ttlMs) || ttlMs < 1) throw new Error('TockLauncher action TTL must be a positive integer')
     const record = Object.freeze({
       actionId,
+      ...(action.acceptsCommandInput === true ? { acceptsCommandInput: true as const } : {}),
       argument: action.argument,
       expiresAt: this.now() + ttlMs,
       handlerKey: action.handlerKey,

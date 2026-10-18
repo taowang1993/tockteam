@@ -42,7 +42,7 @@ test('launcher preload exposes only the finite renderer operations still used by
       return { ok: true }
     },
   })
-  assert.deepEqual(Object.keys(bridge).sort(), ['cancelAction', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onLocale', 'onTheme', 'onTrustedRaycastView', 'onUserRaycastPreferencesView', 'onUserRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction', 'userRaycastApprove', 'userRaycastChoose', 'userRaycastClose', 'userRaycastEvent', 'userRaycastMutate', 'userRaycastOpen', 'userRaycastPreferencesDismiss', 'userRaycastPreferencesGet', 'userRaycastPreferencesPick', 'userRaycastPreferencesPresented', 'userRaycastPreferencesUpdate', 'userRaycastSelect', 'userRaycastSourceBuild', 'userRaycastSourcePrepare', 'userRaycastState'])
+  assert.deepEqual(Object.keys(bridge).sort(), ['cancelAction', 'commandInfo', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onLocale', 'onTheme', 'onTrustedRaycastView', 'onUserRaycastPreferencesView', 'onUserRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction', 'userRaycastApprove', 'userRaycastChoose', 'userRaycastClose', 'userRaycastEvent', 'userRaycastMutate', 'userRaycastOpen', 'userRaycastPreferencesDismiss', 'userRaycastPreferencesGet', 'userRaycastPreferencesPick', 'userRaycastPreferencesPresented', 'userRaycastPreferencesUpdate', 'userRaycastSelect', 'userRaycastSourceBuild', 'userRaycastSourcePrepare', 'userRaycastState'])
   assert.equal(bridge.getLocalExtensionSettings.length, 0)
   assert.equal(bridge.getSurfaceSettings.length, 0)
   assert.equal(bridge.getTheme.length, 0)
@@ -86,7 +86,7 @@ test('launcher preload exposes only the finite renderer operations still used by
   }
   await assert.rejects(() => callRuntime('getLocalExtensionSettings', 'extra'), /arguments/u)
   await assert.rejects(() => callRuntime('cancelAction', 'launcher-action:one', 'launcher-results:1', 'extra'), /arguments/u)
-  await assert.rejects(() => callRuntime('invokeAction', 'launcher-action:one', 'extra'), /arguments/u)
+  await assert.rejects(() => callRuntime('invokeAction', 'launcher-action:one', 'extra'), /command inputs/u)
   assert.equal(runtimeBridge.rescan, undefined)
   await assert.rejects(() => callRuntime('userRaycastApprove', '../unsafe'), /digest/u)
   await assert.rejects(() => callRuntime('userRaycastMutate', 'prepare'), /action/u)

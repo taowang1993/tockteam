@@ -12,6 +12,7 @@ import {
 import type { LauncherCoreSearchSection, LauncherCoreStatus, LauncherSearchOptions } from './launcher-core-search.ts'
 import type { LauncherIpcGuard, LauncherIpcMain } from './launcher-window-ipc.ts'
 import { registerLauncherOwnedIpcHandlers } from './launcher-window-ipc.ts'
+import type { UserRaycastRootCommandInfo } from './user-raycast-contract.ts'
 
 export type LauncherSearchProvider = (
   searchTerm: string,
@@ -30,6 +31,7 @@ type LauncherSearchIpcArgs = Readonly<{
   guard: LauncherIpcGuard
   ipcMain: LauncherIpcMain
   search: LauncherSearchProvider
+  commandInfo?: (input: Readonly<{ actionId: string; resultSetId: string; owner: LauncherActionOwner }>) => UserRaycastRootCommandInfo
   surface?: Readonly<{
     getLocalExtensionSettings?: () => unknown
     getSettings: () => LauncherSurfaceSettings
@@ -54,6 +56,15 @@ function operationFailure(): Error {
 export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => void {
   const latestSearchTokens = new Map<number, object>()
   const registrations: Array<[string, (...args: any[]) => unknown]> = [
+    [LAUNCHER_IPC_CHANNELS.commandInfo, (event: unknown, input: unknown, ...extra: unknown[]) => {
+      const owner = args.guard.assert(event, 'launcher')
+      assertNoArguments(LAUNCHER_IPC_CHANNELS.commandInfo, extra)
+      const request = parseLauncherCancelActionArgs(input)
+      try {
+        if (!args.commandInfo) throw operationFailure()
+        return args.commandInfo({ ...request, owner })
+      } catch { throw operationFailure() }
+    }],
     [
       LAUNCHER_IPC_CHANNELS.search,
       async (event: unknown, input: unknown, ...extra: unknown[]): Promise<LauncherSearchResponse> => {
@@ -126,9 +137,9 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): () => 
         // Fence searches already waiting in main before consuming the action. The action store
         // also rejects publication while the consumed action remains active.
         latestSearchTokens.set(senderId(event, owner), Object.freeze({}))
-        const { actionId } = parseLauncherInvokeActionArgs(input)
+        const { actionId, commandInput } = parseLauncherInvokeActionArgs(input)
         try {
-          return await args.actions.invoke({ actionId, owner })
+          return await args.actions.invoke({ actionId, owner, ...(commandInput ? { commandInput } : {}) })
         } catch (error) {
           if (error instanceof LauncherActionExpiredError) return Object.freeze({ ok: false as const, reason: 'expired' as const })
           throw operationFailure()

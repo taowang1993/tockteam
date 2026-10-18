@@ -25,6 +25,7 @@ import { TRUSTED_RAYCAST_IPC_CHANNELS, TRUSTED_RAYCAST_TRUST_IPC_CHANNELS, isTru
 import { getTrustedRaycastDescriptor, type TrustedRaycastExtensionId } from './trusted-raycast-descriptors.ts'
 import { USER_RAYCAST_IPC, isUserRaycastCandidate, isUserRaycastStatus, isUserRaycastApproval, isUserRaycastMutation, isUserRaycastEvent, isUserRaycastSourceCandidate, isUserRaycastSourceSelection, isUserRaycastViewMessage, snapshotUserRaycastOpenRequest, snapshotUserRaycastSelection, snapshotUserRaycastMutation, type UserRaycastSelection, type UserRaycastOpenRequest, type UserRaycastEvent, type UserRaycastMutation, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
+import { snapshotUserRaycastRootCommandInfo, type UserRaycastRootInput, type UserRaycastRootCommandInfo } from './user-raycast-contract.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
@@ -42,7 +43,8 @@ export type LauncherPreloadBridge = Readonly<{
   getSurfaceSettings: (...args: unknown[]) => Promise<import('./launcher-contract.ts').LauncherSurfaceSettings>
   getTheme: (...args: unknown[]) => Promise<LauncherThemeProjection>
   cancelAction: (actionId: string, resultSetId: string) => Promise<Readonly<{ ok: true }>>
-  invokeAction: (actionId: string) => Promise<LauncherInvokeResult>
+  invokeAction: (actionId: string, commandInput?: UserRaycastRootInput) => Promise<LauncherInvokeResult>
+  commandInfo: (actionId: string, resultSetId: string) => Promise<UserRaycastRootCommandInfo>
   onLocale: (listener: (locale: import('./launcher-contract.ts').LauncherLocale) => void) => () => void
   onTheme: (listener: (projection: LauncherThemeProjection) => void) => () => void
   openSettings: (...args: unknown[]) => Promise<void>
@@ -153,9 +155,16 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       const input = parseLauncherCancelActionArgs({ actionId, resultSetId })
       return parseLauncherSuccessResult(await ipcRenderer.invoke(LAUNCHER_IPC_CHANNELS.cancelAction, input))
     },
-    invokeAction: async (actionId: unknown, ...extra: unknown[]): Promise<LauncherInvokeResult> => {
-      assertArity('invokeAction', [actionId, ...extra], 1)
-      const input = parseLauncherInvokeActionArgs({ actionId })
+    commandInfo: async (actionId: string, resultSetId: string, ...extra: unknown[]): Promise<UserRaycastRootCommandInfo> => {
+      assertArity('commandInfo', [actionId, resultSetId, ...extra], 2)
+      const input = parseLauncherCancelActionArgs({ actionId, resultSetId })
+      const info = snapshotUserRaycastRootCommandInfo(await ipcRenderer.invoke(LAUNCHER_IPC_CHANNELS.commandInfo, input))
+      if (!info) throw new Error('Invalid launcher command details')
+      return info
+    },
+    invokeAction: async (actionId: unknown, commandInput: UserRaycastRootInput | undefined = undefined, ...extra: unknown[]): Promise<LauncherInvokeResult> => {
+      assertArity('invokeAction', [actionId, ...(commandInput === undefined ? [] : [commandInput]), ...extra], commandInput === undefined ? 1 : 2)
+      const input = parseLauncherInvokeActionArgs({ actionId, ...(commandInput === undefined ? {} : { commandInput }) })
       return parseLauncherInvokeResult(await ipcRenderer.invoke(LAUNCHER_IPC_CHANNELS.invokeAction, input))
     },
     onLocale: (listener: (locale: import('./launcher-contract.ts').LauncherLocale) => void): (() => void) => {

@@ -1,4 +1,5 @@
 import { isLauncherImageUrl } from './launcher-image-url.ts'
+import { snapshotUserRaycastRootInput, type UserRaycastRootInput } from './user-raycast-contract.ts'
 import type {
   LauncherPublicResultItem,
   LauncherPublicAction,
@@ -18,6 +19,7 @@ export function launcherFileSearchFilenameTerm(searchTerm: string): string {
 
 export const LAUNCHER_IPC_CHANNELS = Object.freeze({
   cancelAction: 'launcher:cancel-action',
+  commandInfo: 'launcher:command-info',
   invokeAction: 'launcher:invoke-action',
   search: 'launcher:search',
 })
@@ -167,6 +169,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+function isActionRequest(value: unknown): value is Record<string, unknown> {
+  if (!isRecord(value) || ![Object.prototype, null].includes(Object.getPrototypeOf(value))) return false
+  const keys = Reflect.ownKeys(value)
+  return keys.length <= 2 && keys.every(key => {
+    const property = Object.getOwnPropertyDescriptor(value, key)
+    return typeof key === 'string' && property?.enumerable === true && Object.hasOwn(property, 'value')
+  })
+}
+
 function hasExactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
   const actual = Object.keys(value)
   return actual.length === keys.length && actual.every(key => keys.includes(key))
@@ -303,18 +314,20 @@ export function parseLauncherSearchArgs(value: unknown): Readonly<{
   })
 }
 
-export function parseLauncherInvokeActionArgs(value: unknown): Readonly<{ actionId: string }> {
-  if (!isRecord(value)
-    || !hasExactKeys(value, ['actionId'])
+export function parseLauncherInvokeActionArgs(value: unknown): Readonly<{ actionId: string; commandInput?: UserRaycastRootInput }> {
+  if (!isActionRequest(value)
+    || !hasAllowedKeys(value, ['actionId'], ['commandInput'])
     || typeof value.actionId !== 'string'
     || !ACTION_ID_PATTERN.test(value.actionId)) {
     throw new Error('Invalid launcher action ID')
   }
-  return Object.freeze({ actionId: value.actionId })
+  const commandInput = Object.hasOwn(value, 'commandInput') ? snapshotUserRaycastRootInput(value.commandInput) : undefined
+  if (Object.hasOwn(value, 'commandInput') && !commandInput) throw new Error('Invalid launcher command inputs')
+  return Object.freeze({ actionId: value.actionId, ...(commandInput ? { commandInput } : {}) })
 }
 
 export function parseLauncherCancelActionArgs(value: unknown): Readonly<{ actionId: string; resultSetId: string }> {
-  if (!isRecord(value)
+  if (!isActionRequest(value)
     || !hasExactKeys(value, ['actionId', 'resultSetId'])
     || typeof value.actionId !== 'string'
     || !ACTION_ID_PATTERN.test(value.actionId)
@@ -348,12 +361,13 @@ function parsePublicItem(value: unknown): asserts value is LauncherPublicResultI
     || !hasAllowedKeys(
       value,
       ['defaultAction', 'description', 'id', 'name', 'sourceExtension'],
-      ['additionalActions', 'details', 'imageKey', 'imageUrl'],
+      ['additionalActions', 'details', 'imageKey', 'imageUrl', 'commandInput'],
     )
     || !isBoundedText(value.id, 512)
     || !isBoundedText(value.name, 512)
     || !isBoundedText(value.description, 2_048)
     || !isBoundedText(value.sourceExtension, 128)
+    || value.commandInput !== undefined && value.commandInput !== 'command' && value.commandInput !== 'fallback'
     || (value.imageKey !== undefined
       && (!isBoundedText(value.imageKey, 64) || !/^[a-z][a-z0-9-]*$/u.test(value.imageKey)))
     || (value.imageUrl !== undefined && !isLauncherImageUrl(value.imageUrl))
