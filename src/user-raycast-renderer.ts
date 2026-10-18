@@ -1,4 +1,5 @@
 import fuzzysort from 'fuzzysort'
+import { createUserRaycastToasts } from './user-raycast-toast-renderer.ts'
 import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts'
 import { createUserRaycastInstallations } from './launcher-user-raycast-installations.ts'
 import { createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
@@ -172,6 +173,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     actionShortcuts.set(control, shortcut); control.setAttribute('aria-keyshortcuts', shortcut.aria); control.setAttribute('aria-label', control.textContent ?? '')
     const hint = document.createElement('kbd'); hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; hint.textContent = shortcut.label; control.append(hint)
   }
+  const toasts = createUserRaycastToasts(document, {
+    run: (frame, action, current) => runAction(action.eventId, frame.sessionId, undefined, current, undefined, { id: frame.toastId, revision: frame.toastRevision }),
+    decorate: (control, action) => setActionPresentation(control, { title: action.title, ...(action.shortcut === undefined ? {} : { shortcut: action.shortcut }) }),
+    error: error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') },
+  })
+  element.append(toasts.element)
   const execute = async (action: () => Promise<unknown> | void): Promise<void> => {
     const argumentFocus = argumentInputs.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const installationFocus = installations.element.contains(document.activeElement)
@@ -473,6 +480,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const setActionPending = (pending: boolean): void => {
     actionPending = pending
+    toasts.setBlocked(pending || !active)
     close.disabled = Boolean(navigationEventId && pending)
     const search = rendered.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')
     if (search) search.disabled = pending
@@ -482,7 +490,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (!pending) seedSearchAccessory()
   }
   let closeDatePicker: (() => void) | undefined
-  const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {
+  const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }, toast?: { id: string; revision: number }): Promise<void> => {
     for (const field of fields.values()) flushSearch(field)
     let pending: Promise<void>
     do { pending = fieldQueue; await pending } while (pending !== fieldQueue)
@@ -492,10 +500,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (fieldFailures.size) throw fieldFailures.values().next().value
     if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')
-    if (isCurrent && !isCurrent()) throw new Error('Detail action is no longer visible')
+    if (isCurrent && !isCurrent()) throw new Error(toast ? 'Toast action is no longer visible' : 'Detail action is no longer visible')
+    if (actionPending) return
     setActionPending(true)
     if (date && active.revision !== date.revision) { setActionPending(false); throw new Error('Date action changed. Open the picker again.') }
-    try { await bridge.userRaycastEvent(date ? { sessionId, revision: date.revision, eventId: id, kind: 'datePicked', value: date.value } : { sessionId, revision: active.revision, eventId: id, kind: 'action' }) }
+    try { await bridge.userRaycastEvent(toast ? { sessionId, revision: active.revision, eventId: id, kind: 'toastAction', toastId: toast.id, toastRevision: toast.revision } : date ? { sessionId, revision: date.revision, eventId: id, kind: 'datePicked', value: date.value } : { sessionId, revision: active.revision, eventId: id, kind: 'action' }) }
     catch (error) { if (!disposed && active?.sessionId === sessionId) { setActionPending(false); throw error } }
   }
   const activateAction = (action: Node, control: HTMLButtonElement, sessionId: string, submitForm?: string, isVisible?: () => boolean): Promise<void> | void => {
@@ -709,6 +718,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     return region
   }
   const retireView = (): void => {
+    toasts.clear()
     closeDatePicker?.()
     for (const field of fields.values()) retireField(field)
     forms.clear(); formMode = false; actionPending = false; queuedFields = 0; fieldQueue = Promise.resolve(); navigationKey = navigationDepth = searchRequest = 0; navigationEventId = selectionEventId = undefined; reportedSelection = selectionSeed = collectionFailure = undefined; selectedItem = null; screenPositions.length = 0; searchText = ''; collectionPage = 0; rendered.replaceChildren()
@@ -763,7 +773,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (message.eventId === 'run' && runtimeMode() === 'no-view') active = undefined
       setActionPending(false); applyFocusRequests(); setFeedback(message.succeeded ? message.eventId === 'run' ? 'Command Complete' : 'Action Complete' : message.message ?? 'Action failed', message.succeeded ? 'status' : 'alert'); return
     }
-    if (message.type === 'toast') { setFeedback(message.title ?? ''); return }
+    if (message.type === 'toast') {
+      if (message.toastId !== undefined) {
+        if (!active || message.extensionId !== active.extensionId || message.revision !== active.revision || !isUserRaycastViewMessage(message)) return
+        toasts.update(message as UserRaycastMessage & { toastId: string; toastRevision: number }); toasts.setBlocked(actionPending); return
+      }
+      setFeedback(message.title ?? ''); return
+    }
     if (!message.root || typeof message.root !== 'object') return
     const detailFocus = captureDetailFocus()
     if (message.type === 'ready') {
@@ -1116,7 +1132,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if ((event.metaKey || event.ctrlKey) && !event.altKey && ['+', '=', '-', '0'].includes(key)) return
     if (editable && (!(modifiers & 7) || navigatesControl || editsText)) return
     const physical = event.altKey && /^(Key[A-Z]|Digit[0-9])$/.test(event.code) ? event.code.replace(/^(Key|Digit)/, '').toLowerCase() : undefined
-    const control = [...rendered.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]')].find(control => {
+    const control = [...toasts.element.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]'), ...rendered.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]')].find(control => {
       const shortcut = actionShortcuts.get(control), row = control.closest<HTMLElement>('[data-item-id]')
       return shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical) && control.isConnected && !control.disabled && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!row || row.dataset.itemId === selectedItem)
     })
@@ -1128,5 +1144,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; toasts.clear(); argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }
