@@ -20,6 +20,7 @@ import { loadTrustedRaycastCanIUsePreferences, saveTrustedRaycastCanIUsePreferen
 import { trustedRaycastCandidateRoot, trustedRaycastDataPaths } from './trusted-raycast-paths.ts'
 import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from './user-raycast-install-selection.ts'
+import { USER_RAYCAST_PREFERENCE_IPC } from './user-raycast-preference-contract.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
 import { UserRaycastManager } from './user-raycast-manager.ts'
@@ -2450,11 +2451,30 @@ function initializeLauncher(): void {
         } catch { return false }
       },
       isOwnerCurrent: owner => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId),
-      foregroundOwner: async () => {
-        await launcherController?.show()
+      foregroundOwner: async (_owner, isCurrent, signal) => {
+        const current = () => !quitting && !signal?.aborted && (isCurrent ? userRaycastSelection !== undefined && !userRaycastSelection.busy
+          && !userRaycastSelection.preferencesOpen && !userRaycastSourceBusy && !trustedRaycastDenyEffectsProofEnabled && isCurrent() : true)
+        if (!current()) throw Error('Extension preferences are unavailable or already open')
+        await launcherController?.show(current)
         const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
-        if (!window || quitting) throw new Error('Launcher owner is unavailable')
+        if (!window || !current()) throw new Error('Launcher owner is unavailable')
         return Object.freeze({ webContentsId: window.webContents.id })
+      },
+      openPreferences: async (owner, install, origin, isCurrent, signal) => {
+        if (!userRaycastSelection) throw Error('Extension preferences are unavailable')
+        const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+          && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+        const current = () => !quitting && !userRaycastSourceBusy && !trustedRaycastDenyEffectsProofEnabled && !signal.aborted && isCurrent()
+          && window !== undefined && !window.isDestroyed() && !window.webContents.isDestroyed()
+        if (!current() || !window || !launcherController) throw Error('Extension preference owner is no longer current')
+        const release = launcherController.retainForDialog(owner.webContentsId)
+        try {
+          await userRaycastSelection.openPreferences(install, origin.command, origin.digest, {
+            owner: owner.webContentsId, editorId: randomBytes(16).toString('hex'), isCurrent: current, signal,
+            publish: view => { if (!current()) throw Error('Extension preference owner is no longer current'); window.webContents.send(USER_RAYCAST_PREFERENCE_IPC.view, view) },
+            close: editorId => { release(); if (!window.isDestroyed() && !window.webContents.isDestroyed()) window.webContents.send(USER_RAYCAST_PREFERENCE_IPC.view, { type: 'close', editorId }) },
+          })
+        } catch (error) { release(); throw error }
       },
       onMessage: (owner, message, command) => {
         if (command.mode === 'menu-bar' && message.extensionId !== 'color-picker' && (message.type === 'ready' || message.type === 'patch' || message.type === 'outcome')) {
@@ -2852,6 +2872,7 @@ function initializeLauncher(): void {
     // Revocation cannot be dropped by the bounded mutation queue; the manager coalesces cleanup.
     void trustedRaycast?.closeOwner(owner).catch(error => appendLog('desktop', String(error).slice(0, 512)))
     void userRaycast?.closeOwner(owner).catch(error => appendLog('desktop', String(error).slice(0, 512)))
+    userRaycastSelection?.dismissPreferences(owner.webContentsId)
     void userRaycastSelection?.closePreferences(owner.webContentsId).catch(() => appendLog('desktop', 'Preference chooser cleanup could not be confirmed'))
     // Revoke every provider before clearing this renderer's public action owner.
     invalidateAllLauncherProviders('launcher-owner-clear', owner)
@@ -2913,6 +2934,7 @@ function initializeLauncher(): void {
   controller = nextController
   launcherController = nextController
   launcherCoreFlush = async () => {
+    userRaycastSelection?.dismissPreferences()
     userRaycastFetchAbort?.abort()
     userRaycastBuildAbort?.abort()
     await Promise.all([userRaycastFetchDone, userRaycastBuildDone])
@@ -3021,13 +3043,22 @@ function initializeLauncher(): void {
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
     getState: userRaycastState,
+    preferencesTarget: (owner, request) => userRaycastSelection?.hasPreferencesEditor(owner.webContentsId, request) === true,
+    preferencesPresented: (owner, request) => {
+      if (!userRaycastSelection) throw Error('Extension preferences are unavailable')
+      userRaycastSelection.preferencesPresented(owner.webContentsId, request)
+    },
+    preferencesDismiss: async (owner, request) => {
+      if (!userRaycastSelection) throw Error('Extension preferences are unavailable')
+      if (userRaycastSelection.dismissPreferences(owner.webContentsId, request.editorId)) await userRaycastSelection.closePreferences(owner.webContentsId)
+    },
     preferencesGet: (owner, request) => {
       if (!userRaycastSelection) throw Error('Local extension preferences are unavailable')
-      return userRaycastSelection.preferences(request, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
+      return userRaycastSelection.preferences(request, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId), owner.webContentsId)
     },
     preferencesUpdate: async (owner, request) => {
       if (!userRaycastSelection) throw Error('Local extension preferences are unavailable')
-      const result = await userRaycastSelection.updatePreferences(request, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
+      const result = await userRaycastSelection.updatePreferences(request, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId), owner.webContentsId)
       restoreUserRaycastMenus()
       return result
     },
@@ -3127,7 +3158,7 @@ function initializeLauncher(): void {
       await userRaycast.start(owner, request ? { arguments: request.arguments } : undefined, request?.digest)
     },
     send: (owner, event) => { if (!userRaycast) throw new Error('Local extension is unavailable'); return userRaycast.send(owner, event) },
-    close: async owner => { await Promise.all([userRaycastSelection?.closePreferences(owner.webContentsId), userRaycast?.closeOwner(owner)]) },
+    close: async owner => { userRaycastSelection?.dismissPreferences(owner.webContentsId); await Promise.all([userRaycastSelection?.closePreferences(owner.webContentsId), userRaycast?.closeOwner(owner)]) },
   })
   const disposeWindowIpc = registerLauncherWindowIpcHandlers({
     controller: nextController,

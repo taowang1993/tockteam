@@ -2,6 +2,7 @@ import { isLauncherExtensionId, launcherProviderAlerts } from './launcher-extens
 import { launcherCalculatorCaptions, launcherCalculatorDisplayAnswer } from './launcher-calculator-caption.ts'
 import { createTrustedRaycastView } from './trusted-raycast-renderer.ts'
 import { createUserRaycastView } from './user-raycast-renderer.ts'
+import { createUserRaycastPreferencesDialog } from './launcher-user-raycast-preferences.ts'
 import { isUserRaycastViewMessage } from './user-raycast-contract.ts'
 import { createTrustedRaycastFirstUseView, createTrustedRaycastTrustView } from './trusted-raycast-trust-view.ts'
 import { trustedRaycastCommands, trustedRaycastSetupId, trustedRaycastAssetUrl, TRUSTED_RAYCAST_TRUST_RESULT_ID } from './trusted-raycast-catalog.ts'
@@ -383,7 +384,7 @@ async function bootstrap(): Promise<void> {
 
   const workflowInteractionBlocked = (): boolean => invokingWorkflow || activeCancellation !== undefined || cancellationPending
 
-  const closeLocalTool = (): void => {
+  const closeLocalTool = (options: Readonly<{ runtimeStopped?: true }> = {}): void => {
     userHudOwner = undefined
     toolSequence++
     if (trustedInvocation) invoking = false
@@ -392,7 +393,7 @@ async function bootstrap(): Promise<void> {
     firstUseView?.dispose(); firstUseView = undefined
     trustedOpening = false; trustedInvocation = false
     if (trustedView) { trustedView.dispose(); trustedView = undefined }
-    if (userView) { userView.dispose(); userView = undefined; void bridge.userRaycastClose().catch(() => undefined) }
+    if (userView) { userView.dispose(); userView = undefined; if (!options.runtimeStopped) void bridge.userRaycastClose().catch(() => undefined) }
     const tool = activeLocalTool
     activeLocalTool = undefined
     activeLocalToolId = undefined
@@ -405,6 +406,12 @@ async function bootstrap(): Promise<void> {
     historyToggle.hidden = !surfaceSettings.historyEnabled
     void renderSearch(search.value).finally(restoreSearchFocus)
   }
+
+  const preferencesDialog = createUserRaycastPreferencesDialog(document, bridge, {
+    saved: () => { if (userView) closeLocalTool({ runtimeStopped: true }) }, closed: restoreSearchFocus,
+  })
+  root.append(preferencesDialog.element)
+  window.addEventListener('pagehide', () => preferencesDialog.dispose(), { once: true })
 
   const hideLauncherControls = (): void => {
     historyOpen = false

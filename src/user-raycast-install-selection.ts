@@ -16,6 +16,7 @@ export class UserRaycastInstallSelection {
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean }>
   constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
   get busy(): boolean { return this.changing || this.editor?.pending !== undefined }
+  get preferencesOpen(): boolean { return this.editor !== undefined }
   get install() { return this.options.catalog.selected().install }
   state(): UserRaycastStatus {
     const catalog = this.options.catalog, selected = catalog.selected(), { candidate: _staged, ...status } = selected.install.status()
@@ -98,14 +99,15 @@ export class UserRaycastInstallSelection {
       pending.completion.resolve()
     } catch (error) { this.dismissPreferences(owner, request.editorId); throw error }
   }
-  dismissPreferences(owner?: number, editorId?: string): void {
+  dismissPreferences(owner?: number, editorId?: string): boolean {
     const editor = this.editor
-    if (!editor || owner !== undefined && owner !== editor.owner || editorId !== undefined && editorId !== editor.editorId) return
+    if (!editor || owner !== undefined && owner !== editor.owner || editorId !== undefined && editorId !== editor.editorId) return false
     this.editor = undefined
     editor.pending?.signal.removeEventListener('abort', editor.pending.abort)
     editor.pending?.completion.reject(Error('Extension preferences were closed before they could be shown'))
     // Revoke authority before notifying the renderer; a failed delivery cannot retain a grant.
     try { editor.close(editor.editorId) } catch { /* The window may already have gone away. */ }
+    return true
   }
   preferences(value: UserRaycastPreferenceRequest, isCurrent: () => boolean, owner?: number): UserRaycastPreferenceView {
     const request = snapshotUserRaycastPreferenceRequest(value)

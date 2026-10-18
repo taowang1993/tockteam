@@ -21,7 +21,7 @@ test('Main stops extension work while shutdown waits for a native preference dia
   const service = (name: string) => ({ close: async () => { calls.push(name) } })
   const context = {
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
-    userRaycastSelection: { closePreferences: async () => { calls.push('picker'); await picker.promise } },
+    userRaycastSelection: { dismissPreferences: () => { calls.push('editor') }, closePreferences: async () => { calls.push('picker'); await picker.promise } },
     userRaycastRefresh: { stop: async () => { calls.push('refresh') } }, userRaycast: service('extension'), userRaycastApplications: service('applications'),
     destroyUserRaycastMenu: () => { calls.push('menu') }, trustedRaycast: service('trusted'), launcherCustomBrowser: service('browser'),
     discovery: service('discovery'), fileSearch: service('files'), network: service('network'), os: service('os'), terminal: service('terminal'), workflow: service('workflow'), local: service('local'), coreSearch: service('search'),
@@ -32,6 +32,7 @@ test('Main stops extension work while shutdown waits for a native preference dia
   try {
     await new Promise(resolve => setImmediate(resolve))
     assert.ok(calls.includes('extension'), 'A native dialog must not leave an extension running during shutdown')
+    assert.equal(calls[0], 'editor', 'Editor authority is revoked before shutdown waits')
     assert.ok(calls.includes('refresh')); assert.ok(calls.includes('applications')); assert.equal(complete, false)
   } finally { picker.resolve(); await pending }
   assert.equal(complete, true); assert.ok(calls.includes('search'))
@@ -41,7 +42,7 @@ test('Main waits for both picker and runtime cleanup even when one reports failu
   const picker = Promise.withResolvers<void>(), runtime = Promise.withResolvers<void>(), entered: string[] = []
   const context = {
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
-    userRaycastSelection: { closePreferences: () => { entered.push('picker'); return picker.promise } },
+    userRaycastSelection: { dismissPreferences: () => { entered.push('editor') }, closePreferences: () => { entered.push('picker'); return picker.promise } },
     userRaycastRefresh: { stop: async () => {} }, userRaycast: { close: () => { entered.push('runtime'); return runtime.promise } },
     userRaycastApplications: { close: async () => {} }, destroyUserRaycastMenu: () => {},
   }
@@ -49,7 +50,7 @@ test('Main waits for both picker and runtime cleanup even when one reports failu
   const pending = mainFlush(context)().finally(() => { complete = true })
   const outcome = assert.rejects(pending, /Extension cleanup could not be confirmed/)
   try {
-    await new Promise(resolve => setImmediate(resolve)); assert.deepEqual(entered, ['picker', 'runtime'])
+    await new Promise(resolve => setImmediate(resolve)); assert.deepEqual(entered, ['editor', 'picker', 'runtime'])
     picker.reject(Error('Controlled native cleanup refusal'))
     await new Promise(resolve => setImmediate(resolve)); assert.equal(complete, false)
     runtime.resolve(); await outcome; assert.equal(complete, true)
@@ -67,6 +68,7 @@ test('actual Main appPicker and close bindings keep the dialog with the exact li
   let selectionOwner = -1
   const closeCalls: unknown[] = []
   const selection = {
+    dismissPreferences: (ownerId: number) => { closeCalls.push(['editor', ownerId]) },
     pickPreferences: async (request: unknown, ownerId: number, isCurrent: () => boolean, choose: (kind: 'file' | 'directory' | 'appPicker', current: () => boolean, signal: AbortSignal) => Promise<string | null>) => {
       selectionOwner = ownerId
       assert.deepEqual(request, { id: 'fixture', digest: 'a'.repeat(64), command: 'run', revision: null, name: 'editor' })
@@ -108,5 +110,5 @@ test('actual Main appPicker and close bindings keep the dialog with the exact li
   selectionSignal = new AbortController().signal
   assert.equal(dialogCalls, 1); assert.equal(applicationCalls, 1)
   await callbacks.close(owner)
-  assert.deepEqual(closeCalls, [['preferences', owner.webContentsId], ['command', owner]])
+  assert.deepEqual(closeCalls, [['editor', owner.webContentsId], ['preferences', owner.webContentsId], ['command', owner]])
 })
