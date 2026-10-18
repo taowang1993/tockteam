@@ -1,5 +1,6 @@
 import type { LauncherActionRecord, LauncherInternalResultItem } from './launcher-actions.ts'
 import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
+import { setImmediate } from 'node:timers/promises'
 
 export const USER_RAYCAST_SEARCH_SOURCE = 'User Extensions'
 export const USER_RAYCAST_SEARCH_HANDLER = 'user-raycast-command'
@@ -8,6 +9,7 @@ type CommandTarget = Readonly<{ installationId: string; digest: string; command:
 /** Search reads approved installed bytes; an action still re-admits its exact target at use. */
 export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstallCatalog | undefined) {
   let lastError: string | undefined
+  let scanSequence = 0
   const resolve = (record: LauncherActionRecord) => {
     if (record.handlerKey !== USER_RAYCAST_SEARCH_HANDLER || record.isDefaultAction !== true || record.acceptsCommandInput !== true) throw new Error('Unknown installed command action')
     let target: CommandTarget
@@ -27,14 +29,16 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
   }
   return Object.freeze({
     get lastError() { return lastError },
-    loadIndexedItems(): readonly LauncherInternalResultItem[] {
-      lastError = undefined
+    async loadIndexedItems(signal?: AbortSignal): Promise<readonly LauncherInternalResultItem[]> {
+      const sequence = ++scanSequence
+      let scanError: string | undefined
+      const current = () => { if (signal?.aborted || sequence !== scanSequence) throw new Error('Installed command search was canceled') }
       try {
+        current()
         const items: LauncherInternalResultItem[] = []
-        for (const entry of catalog()?.entries() ?? []) {
-          if (!entry.inventory?.enabled) continue
-          for (const command of entry.inventory.commands) {
-            if (!command.launch) { lastError = 'Some extension commands are unavailable. Review Extensions.'; continue }
+        for (const entry of catalog()?.iterateEntries() ?? []) {
+          if (entry.inventory?.enabled) for (const command of entry.inventory.commands) {
+            if (!command.launch) { scanError = 'Some extension commands are unavailable. Review Extensions.'; continue }
             items.push(Object.freeze({
               id: `user-raycast:${entry.id}:${command.command}`,
               name: command.launch.title,
@@ -46,9 +50,14 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
               defaultAction: Object.freeze({ argument: JSON.stringify({ installationId: entry.id, digest: command.launch.digest, command: command.command }), description: command.mode === 'menu-bar' ? 'Start Menu and Save Inputs' : 'Open Command', handlerKey: USER_RAYCAST_SEARCH_HANDLER, acceptsCommandInput: true }),
             }))
           }
+          await setImmediate()
+          current()
         }
+        current()
+        lastError = scanError
         return Object.freeze(items)
       } catch {
+        current()
         lastError = 'Installed commands could not be read. Review Extensions.'
         return Object.freeze([])
       }

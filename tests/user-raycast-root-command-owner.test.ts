@@ -25,7 +25,7 @@ test('an explicit installed command launches independently of management selecti
   const execute = runInNewContext(sourceCode, { USER_RAYCAST_SEARCH_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
   const store = new LauncherActionStore({ execute }), actionOwner = { role: 'launcher' as const, webContentsId: 61 }
   for (const command of commands) {
-    const row = provider.loadIndexedItems().find(row => row.id.endsWith(':' + command.name))!
+    const row = (await provider.loadIndexedItems()).find(row => row.id.endsWith(':' + command.name))!
     const published = store.publish({ items: [row], owner: actionOwner })
     await store.invoke({ owner: actionOwner, actionId: published.items[0]!.defaultAction.actionId, commandInput: { arguments: values } })
     if (command.mode === 'no-view') await f.waitRuntime(message => message.type === 'metadata' && message.extensionId === selected.extensionId && message.command === command.name)

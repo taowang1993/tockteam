@@ -141,17 +141,21 @@ export class UserRaycastInstallCatalog {
     return Object.freeze({ id, install })
   }
   entries(): readonly UserRaycastCatalogEntry[] {
-    const base = this.base(), ids = ['legacy', ...(base ? this.keys(base) : [])], entries: UserRaycastCatalogEntry[] = []
+    return Object.freeze([...this.iterateEntries()].filter(entry => entry.inventory !== undefined || entry.recoveryAvailable === true))
+  }
+  /** Each step admits one installation; async consumers can yield without retaining the entire roster. */
+  *iterateEntries(): Generator<UserRaycastCatalogEntry> {
+    const base = this.base(), ids = ['legacy', ...(base ? this.keys(base) : [])]
     for (const id of ids) {
       // Unprovable folders are not entries; explicit selection or retry still refuses them.
       if (id !== 'legacy' && (!lstatSync(this.path(id)).isDirectory() || !present(join(this.path(id), 'member.v1.json')))) continue
       const install = this.installation(id), inventory = install.inventory()
       if (inventory) {
         this.assertNamespace(id, inventory)
-        entries.push(Object.freeze({ id, inventory }))
-      } else if (install.status().hasPrevious) entries.push(Object.freeze({ id, recoveryAvailable: true }))
+        yield Object.freeze({ id, inventory })
+      } else if (install.status().hasPrevious) yield Object.freeze({ id, recoveryAvailable: true })
+      else yield Object.freeze({ id })
     }
-    return Object.freeze(entries)
   }
   resolveInstall(request: Readonly<{ extensionName: string; ownerOrAuthorName: string }>): UserRaycastInstall | undefined {
     if (typeof request.extensionName !== 'string' || !ID.test(request.extensionName) || !isUserRaycastCreatorName(request.ownerOrAuthorName)) return

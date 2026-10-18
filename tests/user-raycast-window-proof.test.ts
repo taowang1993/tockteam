@@ -253,7 +253,7 @@ test('root search applies a real no-view close while startup confirmation is del
     commandInfo: input => { commandInfoCalls++; return searchProvider.inspect(actions.inspect(input)) },
     search: async () => {
       if (armed) { searchEntered = true; await searchGate.promise }
-      const rows = searchProvider.loadIndexedItems()
+      const rows = await searchProvider.loadIndexedItems()
       return { before: [], after: rows, sections: [{ id: 'results', items: rows }], status: { indexedItemCount: rows.length, rescanStatus: 'idle' as const } }
     },
   })

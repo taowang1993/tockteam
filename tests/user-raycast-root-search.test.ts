@@ -51,7 +51,7 @@ test('indexes enabled commands by exact installation namespace without importing
   const otherSource = f.source('same-extension', 'Second Author', [command('primary'), command('secondary')])
   const staged = await catalog.prepare(otherSource, 'primary'), other = await catalog.approve(staged.digest)
   other.install.enable(); await catalog.select('legacy', legacyCandidate.digest)
-  const search = createUserRaycastLauncherSearch(() => catalog), rows = search.loadIndexedItems()
+  const search = createUserRaycastLauncherSearch(() => catalog), rows = await search.loadIndexedItems()
   assert.equal(catalog.selected().id, 'legacy')
   const primary = rows.find(row => row.id === 'user-raycast:legacy:primary')!
   const secondary = rows.find(row => row.id === `user-raycast:${other.id}:secondary`)!
@@ -75,7 +75,7 @@ test('indexes enabled commands by exact installation namespace without importing
 test('re-admits an action against disable, update, removal, and trust digest tampering', async t => {
   const f = fixture(t), search = createUserRaycastLauncherSearch(() => f.catalog)
   const source = f.source('owned-extension', 'Owner', [command('run')]), installed = await f.admit(source, 'run')
-  const row = search.loadIndexedItems().find(item => item.id === `user-raycast:${installed.id}:run`)!, record = action(row)
+  const row = (await search.loadIndexedItems()).find(item => item.id === `user-raycast:${installed.id}:run`)!, record = action(row)
   installed.install.disable()
   assert.throws(() => search.resolve(record), /changed|unavailable|disabled/i)
   installed.install.enable()
@@ -83,7 +83,7 @@ test('re-admits an action against disable, update, removal, and trust digest tam
   const update = await f.catalog.prepare(source, 'run'); await f.catalog.approve(update.digest)
   assert.throws(() => search.resolve(record), /changed|unavailable/i)
   const current = f.catalog.installation(installed.id); current.enable()
-  const refreshed = search.loadIndexedItems().find(item => item.id === `user-raycast:${installed.id}:run`)!
+  const refreshed = (await search.loadIndexedItems()).find(item => item.id === `user-raycast:${installed.id}:run`)!
   const tampered = action(refreshed)
   writeFileSync(join(f.catalogRoot, installed.id, 'trust.json'), JSON.stringify({ version: 1, digest: '0'.repeat(64), enabled: true }))
   assert.throws(() => search.resolve(tampered), /changed|unavailable|approval|trust/i)
@@ -96,23 +96,35 @@ test('keeps healthy commands visible when manifest metadata is unavailable and r
   const f = fixture(t), search = createUserRaycastLauncherSearch(() => f.catalog)
   const source = f.source('metadata-extension', 'Owner', [command('healthy', 'view', 'Original caption'), command('bad', 'unsupported')])
   const installed = await f.admit(source, 'healthy')
-  const first = search.loadIndexedItems()
+  const first = await search.loadIndexedItems()
   assert.deepEqual(first.map(row => row.id), [`user-raycast:${installed.id}:healthy`])
   assert.equal(search.lastError, 'Some extension commands are unavailable. Review Extensions.')
   const store = f.catalog.installation(installed.id)
   store.updateCommandMetadata('metadata-extension', 'healthy', installed.install.status().digest, { subtitle: 'Fresh caption' })
-  const next = search.loadIndexedItems()
+  const next = await search.loadIndexedItems()
   assert.equal(next[0]?.description, 'Fresh caption')
   assert.notEqual(next, first)
   assert.equal(existsSync(f.marker), false)
 })
 
-test('turns a corrupt cold catalog into an empty generic result without leaking paths', t => {
+test('turns a corrupt cold catalog into an empty generic result without leaking paths', async t => {
   const f = fixture(t)
   mkdirSync(f.catalogRoot, { recursive: true })
   writeFileSync(join(f.catalogRoot, 'catalog.v1.json'), 'not json')
   const search = createUserRaycastLauncherSearch(() => f.catalog)
-  assert.deepEqual(search.loadIndexedItems(), [])
+  assert.deepEqual(await search.loadIndexedItems(), [])
   assert.equal(search.lastError, 'Installed commands could not be read. Review Extensions.')
   assert.equal(search.lastError?.includes(f.root), false)
+})
+
+test('roster discovery yields to launcher cancellation before publishing stale installed commands', async t => {
+  const f = fixture(t)
+  await f.admit(f.source('first-roster', 'First Owner', [command('run')]), 'run')
+  await f.admit(f.source('second-roster', 'Second Owner', [command('run')]), 'run')
+  const search = createUserRaycastLauncherSearch(() => f.catalog), controller = new AbortController()
+  const cancellation = setImmediate(() => controller.abort())
+  try {
+    await assert.rejects(Promise.resolve(search.loadIndexedItems(controller.signal)), /cancel|abort/i)
+  } finally { clearImmediate(cancellation) }
+  assert.equal(existsSync(f.marker), false)
 })

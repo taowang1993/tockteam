@@ -65,7 +65,7 @@ function harness(owner: LauncherActionOwner, commandInfo: (input: { actionId: st
 test('command details and bounded inputs cross preload and IPC using one live action lease', async t => {
   const f = fixture(t), staged = await f.catalog.prepare(f.source, 'run'), approved = await f.catalog.approve(staged.digest)
   approved.install.enable()
-  const search = createUserRaycastLauncherSearch(() => f.catalog), indexed = search.loadIndexedItems()
+  const search = createUserRaycastLauncherSearch(() => f.catalog), indexed = await search.loadIndexedItems()
   const owner = { role: 'launcher' as const, webContentsId: 41 }
   let executed: unknown
   const h = harness(owner, input => search.inspect(h.actions.inspect(input)), async (_record, commandInput) => { executed = commandInput })
