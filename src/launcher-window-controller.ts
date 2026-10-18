@@ -119,6 +119,7 @@ export class LauncherOverlayController {
   private shortcutState: LauncherShortcutState
   private disposed = false
   private visibilityEpoch = 0
+  private readonly dialogHolds = new Set<symbol>()
   private readonly windowPreferences = {
     alwaysOnTop: true,
     visibleOnAllWorkspaces: true,
@@ -297,8 +298,20 @@ export class LauncherOverlayController {
   }
 
   hide(): void {
+    const window = this.liveWindow()
+    if (window && this.dialogHolds.size > 0) return
     this.visibilityEpoch++
-    this.liveWindow()?.hide()
+    window?.hide()
+  }
+
+  /** Keep this exact command window behind an owned dialog; destruction still cancels its owner. */
+  retainForDialog(ownerWebContentsId: number): () => void {
+    this.assertUsable()
+    const window = this.liveWindow()
+    if (!Number.isSafeInteger(ownerWebContentsId) || !window || window.webContents.id !== ownerWebContentsId) throw Error('Dialog owner is unavailable')
+    const token = Symbol()
+    this.dialogHolds.add(token)
+    return () => { if (this.window === window) this.dialogHolds.delete(token) }
   }
 
   /** Destroy the overlay while retaining the app-lifetime shortcut registration. */
@@ -363,6 +376,7 @@ export class LauncherOverlayController {
     if (this.window !== window) return
     this.visibilityEpoch++
     this.window = null
+    this.dialogHolds.clear()
     const dispose = this.windowDisposer
     this.windowDisposer = undefined
     dispose?.()

@@ -444,3 +444,35 @@ test('shortcut conflicts preserve fallback and disposal unregisters only owned s
   owned.callbacks[0]?.()
   assert.equal(owned.windows.length, 0)
 })
+
+test('an owned confirmation keeps the launcher visible through blur, toggle and invocation until every dialog releases it', async () => {
+  const result = setup()
+  const controller = result.controller as LauncherOverlayController & { retainForDialog: (ownerWebContentsId: number) => () => void }
+  try {
+    await controller.show()
+    const window = result.windows[0]!
+    assert.equal(typeof controller.retainForDialog, 'function')
+    assert.throws(() => controller.retainForDialog(78), /owner|unavailable/i)
+    const first = controller.retainForDialog(77), second = controller.retainForDialog(77)
+    window.emit('blur'); await controller.toggle(); controller.hideAfterInvocation(77); controller.hide()
+    assert.equal(window.visible, true); assert.equal(window.hideCount, 0)
+    first(); first(); window.emit('blur'); assert.equal(window.visible, true)
+    second(); assert.equal(window.visible, true, 'answering a question does not hide the command behind it')
+    window.emit('blur'); assert.equal(window.visible, false); assert.equal(window.hideCount, 1)
+  } finally { controller.dispose() }
+})
+
+test('dialog visibility ownership does not survive window replacement or prevent explicit destruction', async () => {
+  const result = setup()
+  const controller = result.controller as LauncherOverlayController & { retainForDialog: (ownerWebContentsId: number) => () => void }
+  try {
+    assert.equal(typeof controller.retainForDialog, 'function')
+    assert.throws(() => controller.retainForDialog(77), /owner|unavailable/i)
+    await controller.show(); const old = result.windows[0]!, staleRelease = controller.retainForDialog(77)
+    controller.destroyWindow(); assert.equal(old.destroyed, true)
+    await controller.show(); const next = result.windows[1]!, release = controller.retainForDialog(77)
+    staleRelease(); next.emit('blur'); assert.equal(next.visible, true, 'an old release cannot revoke a replacement dialog')
+    release(); next.emit('blur'); assert.equal(next.visible, false)
+    controller.dispose(); assert.throws(() => controller.retainForDialog(77), /disposed|unavailable|owner/i)
+  } finally { controller.dispose() }
+})
