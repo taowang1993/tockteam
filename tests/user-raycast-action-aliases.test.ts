@@ -220,3 +220,24 @@ test('legacy convenience actions preserve output without invoking native effects
   }
   assert.equal(api.navigationDepth(), 0)
 })
+
+test('bundled actions retain raw icons and leave previously ignored icon properties unread', () => {
+  const previous = process.env.TOCKTEAM_USER_RAYCAST_ID
+  delete process.env.TOCKTEAM_USER_RAYCAST_ID
+  try {
+    const props = Object.defineProperty({ title: 'Legacy Action', target: 'https://example.invalid/', url: 'https://example.invalid/' }, 'icon', {
+      enumerable: true, get() { throw Error('An ignored legacy icon must not be read') },
+    })
+    for (const component of [api.Action.Open, api.Action.OpenInBrowser, api.Action.Push]) {
+      const element = component(props)
+      assert.equal(element.type, 'raycast-action')
+      assert.equal(Object.hasOwn(element.props, 'icon'), false)
+      assert.equal(Object.hasOwn(element.props, 'iconLight'), false)
+    }
+    assert.equal(api.Action({ title: 'Legacy', icon: 'Copy' }).props.icon, 'Copy')
+    assert.equal(api.Action.CopyToClipboard({ icon: 'Copy', content: 'Fixture' }).props.icon, 'Copy')
+  } finally {
+    if (previous === undefined) delete process.env.TOCKTEAM_USER_RAYCAST_ID
+    else process.env.TOCKTEAM_USER_RAYCAST_ID = previous
+  }
+})

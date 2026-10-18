@@ -611,10 +611,10 @@ function OpenWithChooser({ path, original, owner, onOpen }: OpenWithChoice): Rea
         current(); await open(path, app); current()
       }, onOpen, original) })) })))
 }
-const actionElement = (props: Record<string, unknown>, selectedIcon: unknown = props.icon) => {
+const actionElement = (props: Record<string, unknown>, iconProps: Record<string, unknown> = props) => {
   if (process.env.TOCKTEAM_USER_RAYCAST_ID === undefined) return element('raycast-action', props)
   const values = { ...props }; delete values.icon
-  return element('raycast-action', { ...values, ...projectUserRaycastItemIcon(selectedIcon) })
+  return element('raycast-action', { ...values, ...projectUserRaycastItemIcon(iconProps.icon) })
 }
 const action = (props: Record<string, unknown>) => actionElement({ ...props, shortcut: JSON.stringify(props.shortcut ?? null) })
 export const Action = Object.assign(action, {
@@ -631,7 +631,7 @@ export const Action = Object.assign(action, {
     } })
   }, { Type: Object.freeze({ Date: 'date', DateTime: 'date_time' } as const), isFullDay: isFullDayFormDate }),
   CopyToClipboard: (props: Record<string, unknown>) => actionElement({ icon: props.icon, title: props.title ?? 'Copy to Clipboard', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => Clipboard.copy(props.content as string), props.onCopy, props.content) }),
-  Open: (props: Record<string, unknown>) => actionElement({ title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => open(props.target as string, props.application), props.onOpen, props.target) }, props.icon),
+  Open: (props: Record<string, unknown>) => actionElement({ title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => open(props.target as string, props.application), props.onOpen, props.target) }, props),
   OpenWith: (props: Record<string, unknown>) => actionElement({ title: props.title ?? 'Open With', icon: props.icon ?? Icon.Upload, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
     const original = props.path
     if (typeof original !== 'string' || !original || original.length > 4096 || Buffer.byteLength(original) > 4096 || !original.isWellFormed() || original.includes('\0')
@@ -653,9 +653,9 @@ export const Action = Object.assign(action, {
     // Expanding open() to files must not turn a browser action into a filesystem action.
     if (!isUserRaycastWebUrl(props.url)) throw new Error('Only bounded HTTP(S) browser targets are supported')
     return open(props.url as string)
-  }, props.onOpen, props.url) }, props.icon),
+  }, props.onOpen, props.url) }, props),
   Paste: (props: Record<string, unknown>) => actionElement({ icon: props.icon, title: props.title ?? 'Paste', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => compatibility.native({ kind: 'paste', text: props.content as string }), props.onPaste, props.content) }),
-  Push: (props: Record<string, unknown>) => actionElement({ title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), ...(process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'can-i-use' ? { canIUsePush: true } : {}), onAction: async () => { pushView(props.target, props.onPop as (() => unknown) | undefined); if (typeof props.onPush === 'function') await props.onPush() } }, props.icon),
+  Push: (props: Record<string, unknown>) => actionElement({ title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), ...(process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'can-i-use' ? { canIUsePush: true } : {}), onAction: async () => { pushView(props.target, props.onPop as (() => unknown) | undefined); if (typeof props.onPush === 'function') await props.onPush() } }, props),
   SubmitForm: (props: Record<string, unknown>) => {
     const collected = React.useContext(FormContext)
     return actionElement({ title: props.title ?? 'Submit', ...(process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? {} : { submitForm: true }), shortcut: JSON.stringify(props.shortcut ?? null), onAction: async () => {
@@ -670,7 +670,7 @@ export const Action = Object.assign(action, {
       }
       if (typeof props.onSubmit === 'function' && await props.onSubmit(values) === false) throw new Error('Form submission was not accepted')
       if (snapshot !== undefined) collected!.save!(snapshot)
-    } }, props.icon)
+    } }, props)
   },
 })
 export const OpenAction = Action.Open, OpenWithAction = Action.OpenWith, ShowInFinderAction = Action.ShowInFinder, TrashAction = Action.Trash
