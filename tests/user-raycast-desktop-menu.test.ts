@@ -177,10 +177,11 @@ test('native callbacks contain failed presentation and asynchronous send errors 
   for (const failure of ['presentation', 'send']) {
     const f = fixture(); f.menu.accept(f.owner, frame(tree([item('Run', { actionEventId: 'action-0' })]))); const held = f.snapshots.at(-1)!
     if (failure === 'presentation') f.refuseUpdate(); else f.rejectSend()
-    assert.doesNotThrow(() => f.click(held.generation, 'action-0', 'left-click'))
+    assert.doesNotThrow(() => { for (let index = 0; index < (failure === 'presentation' ? 32 : 1); index++) f.click(held.generation, 'action-0', 'left-click') })
     await Promise.resolve(); await Promise.resolve()
-    assert.deepEqual(f.events, []); assert.equal(f.errors.length, 1); assert.equal(f.stopped(), 1)
-    f.click(held.generation, 'action-0', 'right-click'); assert.deepEqual(f.events, [])
+    assert.equal(f.events.length, failure === 'presentation' ? 31 : 0); assert.equal(f.errors.length, 1); assert.equal(f.stopped(), 1)
+    const accepted = f.events.length
+    f.click(held.generation, 'action-0', 'right-click'); assert.equal(f.events.length, accepted)
     f.menu.close()
   }
 })
@@ -230,4 +231,14 @@ test('normal Host cancellation stays quiet for synchronous and asynchronous open
     assert.equal(calls, 2); assert.equal(f.errors.length, code === 'cancelled' ? 0 : 2)
     f.menu.close()
   }
+})
+
+test('a prepared-click presentation failure is contained and revokes its native handle', () => {
+  const f = fixture()
+  f.menu.accept(f.owner, frame(tree([item('Run', { actionEventId: 'action-0' })])))
+  f.menu.suspend('menu-session', () => new Promise<void>(() => {}))
+  const prepared = f.snapshots.at(-1)!
+  f.tracking()(true); f.refuseUpdate()
+  assert.doesNotThrow(() => { for (let index = 0; index < 32; index++) f.click(prepared.generation, prepared.rows[0].eventId, 'left-click') })
+  assert.equal(f.stopped(), 1); assert.equal(f.errors.length, 1); assert.deepEqual(f.events, [])
 })

@@ -180,6 +180,26 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
 - (void)disable:(NSMenu *)menu {
   for (NSMenuItem *item in menu.itemArray) { item.enabled = NO; if (item.submenu) [self disable:item.submenu]; }
 }
+- (void)availability:(NSMenu *)menu rows:(NSArray *)rows snapshot:(NSDictionary *)snapshot {
+  if (!rows.count) { [self disable:menu]; return; }
+  if ((NSUInteger)menu.numberOfItems != rows.count) {
+    [self disable:menu];
+    @throw [NSException exceptionWithName:@"ChangedMenu" reason:@"Tracked menu shape changed" userInfo:nil];
+  }
+  for (NSUInteger index = 0; index < rows.count; index++) {
+    NSDictionary *row = rows[index]; NSMenuItem *item = [menu itemAtIndex:index];
+    NSString *kind = row[@"kind"];
+    if ([kind isEqualToString:@"submenu"]) {
+      if (!item.submenu) @throw [NSException exceptionWithName:@"ChangedMenu" reason:@"Tracked submenu changed" userInfo:nil];
+      [self availability:item.submenu rows:row[@"children"] snapshot:snapshot];
+      item.enabled = [row[@"children"] count] > 0 && ![snapshot[@"busy"] boolValue];
+    } else if ([kind isEqualToString:@"item"] && [row[@"eventId"] length]) {
+      item.target = self; item.action = @selector(invoke:);
+      item.representedObject = @{@"generation": snapshot[@"generation"], @"eventId": row[@"eventId"]};
+      item.enabled = ![snapshot[@"busy"] boolValue];
+    } else item.enabled = NO;
+  }
+}
 - (void)update:(NSDictionary *)snapshot {
   if (self.closed) @throw [NSException exceptionWithName:@"ClosedMenu" reason:@"Native menu is closed" userInfo:nil];
   NSImage *image = [self.imageBytes isEqualToString:snapshot[@"image"]] ? self.image : png(snapshot[@"image"]);
@@ -190,6 +210,11 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
   if (!self.status) self.status = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
   if (!self.status || !self.status.button) @throw [NSException exceptionWithName:@"UnavailableMenu" reason:@"Native menu is unavailable" userInfo:nil];
   if (self.tracking) {
+    // Capacity can change without replacing text, shape or callback identity.
+    if ([self.snapshot[@"generation"] isEqual:snapshot[@"generation"]] && [self.snapshot[@"rows"] isEqual:snapshot[@"rows"]]) {
+      self.snapshot = snapshot; [self availability:self.status.menu rows:snapshot[@"rows"] snapshot:snapshot];
+      self.deferred = snapshot; self.deferredMenu = self.status.menu; return;
+    }
     // A restored menu only has an inert loading row. Keep its tracked NSMenu identity while
     // replacing that placeholder with the first fresh rows; there are no old callbacks to retarget.
     if ([self.snapshot[@"placeholder"] boolValue]) {

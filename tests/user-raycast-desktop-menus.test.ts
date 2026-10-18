@@ -127,7 +127,10 @@ test('suspension revokes old actions, admits the exact reopen immediately to the
   view.menus.accept(owner, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'session-A', revision: 1, root: liveTree('Live A', 'action-1') }, target)
   const live = native.snapshots.at(-1)!
   view.menus.suspend('session-A')
-  assert.equal(native.snapshots.at(-1)!.placeholder, true)
+  const prepared = native.snapshots.at(-1)!
+  assert.notEqual(prepared.generation, live.generation)
+  assert.equal(prepared.placeholder, false)
+  assert.deepEqual(prepared.rows.map((row: { title: string }) => row.title), live.rows.map((row: { title: string }) => row.title))
   native.click(live.generation, 'action-1', 'left-click')
   assert.deepEqual(view.sends, [])
   native.tracking(true); await Promise.resolve(); await Promise.resolve()
@@ -137,7 +140,7 @@ test('suspension revokes old actions, admits the exact reopen immediately to the
   view.menus.accept(owner, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'session-B', revision: 1, root: liveTree('Live B', 'action-2') }, target)
   view.menus.close('session-A')
   assert.equal(native.closes, 0)
-  assert.equal(native.snapshots.at(-1)!.title, 'Live B')
+  assert.equal(native.snapshots.at(-1)!.title, 'Live A', 'The open native menu keeps its prepared appearance while the fresh session takes ownership')
   view.menus.close()
 })
 

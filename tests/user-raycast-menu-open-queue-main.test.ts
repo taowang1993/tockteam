@@ -53,7 +53,10 @@ test('opening another saved menu queues its exact launch until current action an
     gate.resolve([])
     const second = await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== first.sessionId)
     assert.equal(f.managers.length, 2); assert.equal(f.owner.liveCommandCount, 1); assert.throws(() => process.kill(-pid, 0), /ESRCH/)
-    assert.equal(f.first.snapshots.at(-1)!.placeholder, true)
+    const firstLive = f.first.snapshots.find(snapshot => snapshot.title === 'First' && snapshot.rows.some((row: { title: string }) => row.title === 'Wait'))!
+    const firstPrepared = f.first.snapshots.at(-1)!
+    assert.notEqual(firstPrepared.generation, firstLive.generation); assert.equal(firstPrepared.placeholder, false)
+    assert.deepEqual(firstPrepared.rows.map((row: { title: string }) => row.title), firstLive.rows.map((row: { title: string }) => row.title))
     const fresh = f.second.snapshots.at(-1)!; assert.equal(fresh.title, 'Second')
     f.second.click(fresh.generation, fresh.rows[0]!.eventId, 'right-click')
     await f.waitRuntime(message => message.type === 'metadata' && message.sessionId === second.sessionId && message.subtitle === 'Second:background:right-click')
@@ -152,17 +155,21 @@ test('failed cleanup refuses queued work and retains the prior slot until a succ
 
 test('a same-menu reopen arrives in the Host queue before a later different-menu request even during held retirement', { timeout: 20000 }, async t => {
   const f = await menus(t), cleanup = Promise.withResolvers<void>()
-  f.first.tracking(true); const original = await f.waitRuntime(message => message.type === 'ready')
-  f.delayNextClose(() => cleanup.promise); f.first.tracking(false)
-  await until(() => f.first.snapshots.at(-1)!.placeholder)
-  f.first.tracking(true)
-  const second = f.install.menuRecords().find(saved => saved.command === 'second')!, later = f.owner.startSavedMenu({ webContentsId: -1 }, f.install, second)
+  let later: Promise<void> | undefined
   try {
+    f.first.tracking(true); const original = await f.waitRuntime(message => message.type === 'ready')
+    const beforeClose = f.first.snapshots.at(-1)!
+    f.delayNextClose(() => cleanup.promise); f.first.tracking(false)
+    await until(() => f.first.snapshots.at(-1)!.generation !== beforeClose.generation)
+    f.first.tracking(true)
+    const second = f.install.menuRecords().find(saved => saved.command === 'second')!
+    later = f.owner.startSavedMenu({ webContentsId: -1 }, f.install, second)
+    void later.catch(() => { /* The finally block owns settlement after any earlier assertion fails. */ })
     await delay(60); assert.equal(f.managers.length, 1); cleanup.resolve()
     const reopened = await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== original.sessionId)
     assert.equal((reopened.root as any).children[0]?.props.title, 'First')
     f.first.tracking(false); await later
     const titles = f.runtimeMessages.filter(message => message.type === 'ready').map(message => (message.root as any).children[0]?.props.title)
     assert.deepEqual(titles, ['First', 'First', 'Second']); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
-  } finally { cleanup.resolve(); await f.owner.close(); await Promise.allSettled([later]) }
+  } finally { cleanup.resolve(); await f.owner.close(); if (later) await Promise.allSettled([later]) }
 })
