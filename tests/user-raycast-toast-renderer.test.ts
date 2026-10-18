@@ -13,11 +13,12 @@ async function fixture(t: TestContext, onEvent: (event: UserRaycastEvent) => Pro
   const dom = new JSDOM('<!doctype html><html><body><button id="outside">Outside</button></body></html>'), document = dom.window.document as Document
   let listener: (message: UserRaycastMessage) => void = () => {}
   const events: UserRaycastEvent[] = []
-  const bridge = { userRaycastState: async () => ({ installed: true, enabled: true, hasPrevious: false, digest: 'a'.repeat(64) }), userRaycastOpen: async () => listener({ ...identity, type: 'ready', root: { type: 'root', props: {searchable:true}, children: [{ type: 'raycast-list', props: {}, children: [] }] } }), userRaycastEvent: async (event: UserRaycastEvent) => { events.push(event); await onEvent(event) }, userRaycastClose: async () => {}, onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = () => {} } } } as unknown as LauncherPreloadBridge
+  const receipts: Array<{ event: Extract<UserRaycastEvent, { kind: 'toastApplied' }>; present: boolean; text: string }> = []
+  const bridge = { userRaycastState: async () => ({ installed: true, enabled: true, hasPrevious: false, digest: 'a'.repeat(64) }), userRaycastOpen: async () => listener({ ...identity, type: 'ready', root: { type: 'root', props: {searchable:true}, children: [{ type: 'raycast-list', props: {}, children: [] }] } }), userRaycastEvent: async (event: UserRaycastEvent) => { if (event.kind === 'toastApplied') { const row = document.querySelector(`[data-toast-id="${event.toastId}"]`); receipts.push({ event, present: row !== null, text: row?.textContent ?? '' }) } else events.push(event); await onEvent(event) }, userRaycastClose: async () => {}, onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = () => {} } } } as unknown as LauncherPreloadBridge
   const view = createUserRaycastView(document, bridge, () => {})
   document.body.append(view.element); t.after(() => { view.dispose(); dom.window.close() }); await flush()
   document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
-  return { document, dom, view, events, emit: (message: UserRaycastMessage) => listener(message) }
+  return { document, dom, view, events, receipts, emit: (message: UserRaycastMessage) => listener(message) }
 }
 test('Toast presentation retains literal title, message, status and actions in a separate notification stack', async t => {
   const f = await fixture(t); f.emit(shown)
@@ -162,4 +163,34 @@ test('hidden accepted Toast callbacks retain bounded slots until their own match
   replacement.click(); await flush(); assert.equal(f.events.length, 33)
   assert.equal(replacement.disabled, true)
   replacement.click(); await flush(); assert.equal(f.events.length, 33)
+})
+
+test('Toast application receipts follow actual DOM show, update and removal', async t => {
+  const f = await fixture(t)
+  f.emit(shown)
+  assert.equal(f.receipts.length, 1)
+  assert.deepEqual(f.receipts[0]!.event, { sessionId: 'session', revision: 0, eventId: 'toast-presentation', kind: 'toastApplied', toastId: 'toast-1', toastRevision: 1, toastOperation: 'show', disposition: 'applied' })
+  assert.equal(f.receipts[0]!.present, true); assert.match(f.receipts[0]!.text, /Saved <b>Literally<\/b>/)
+  f.emit({ ...shown, toastOperation: 'update', toastRevision: 2, title: 'Applied Update' })
+  assert.match(f.receipts[1]!.text, /Applied Update/)
+  assert.equal(f.receipts[1]!.event.disposition, 'applied')
+  const { primaryAction: _action, ...hidden } = shown
+  f.emit({ ...hidden, toastOperation: 'hide', toastRevision: 3 })
+  assert.equal(f.receipts[2]!.present, false); assert.equal(f.receipts[2]!.event.toastOperation, 'hide')
+  assert.equal(f.receipts[2]!.event.disposition, 'applied')
+  f.emit({ ...hidden, toastOperation: 'hide', toastRevision: 4 })
+  assert.equal(f.receipts[3]!.event.disposition, 'discarded', 'a missing row is not successful DOM removal')
+})
+
+test('a Toast receipt retains its captured screen identity while a later same-session render arrives', async t => {
+  const delivery = Promise.withResolvers<void>()
+  const f = await fixture(t, async event => { if (event.kind === 'toastApplied') await delivery.promise })
+  f.emit(shown)
+  f.emit({ ...identity, type: 'patch', revision: 1, root: { type: 'root', props: {}, children: [{ type: 'raycast-list', props: {}, children: [] }] } })
+  assert.equal(f.receipts.length, 1)
+  assert.equal(f.receipts[0]!.event.revision, 0)
+  assert.equal(f.receipts[0]!.event.toastRevision, 1)
+  assert.equal(f.document.querySelectorAll('[data-toast-id="toast-1"]').length, 1)
+  delivery.resolve(); await flush()
+  assert.deepEqual(f.events, [])
 })

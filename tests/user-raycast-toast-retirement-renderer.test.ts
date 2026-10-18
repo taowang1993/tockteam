@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import { test, type TestContext } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
-import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
+import type { UserRaycastEvent, UserRaycastToastAppliedEvent } from '../src/user-raycast-contract.ts'
 import { isUserRaycastViewMessage } from '../src/user-raycast-contract.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
@@ -18,10 +18,11 @@ async function fixture(t: TestContext) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   let listener: (message: Message) => void = () => {}, opens = 0
   const events: UserRaycastEvent[] = []
+  const receipts: UserRaycastToastAppliedEvent[] = []
   const bridge = {
     userRaycastState: async () => ({ installed: true, enabled: true, hasPrevious: false, digest: launch.digest, mode: 'no-view', launch }),
     userRaycastOpen: async () => { opens++; listener({ ...identity, type: 'launching', revision: 0, launch, mode: 'no-view' }); listener(ready) },
-    userRaycastEvent: async (event: UserRaycastEvent) => { events.push(event) }, userRaycastClose: async () => {},
+    userRaycastEvent: async (event: UserRaycastEvent) => { if (event.kind === 'toastApplied') receipts.push(event); else events.push(event) }, userRaycastClose: async () => {},
     onUserRaycastView: (callback: (message: Message) => void) => { listener = callback; return () => { listener = () => {} } },
   } as unknown as LauncherPreloadBridge
   const view = createUserRaycastView(document, bridge, () => {})
@@ -30,7 +31,7 @@ async function fixture(t: TestContext) {
   await flush()
   document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click()
   await flush()
-  return { document, view, events, emit: (message: Message) => listener(message), get opens() { return opens } }
+  return { document, view, events, receipts, emit: (message: Message) => listener(message), get opens() { return opens } }
 }
 
 const retire = (sessionId = 'session-a', revision = 0): Message => ({ type: 'retired', extensionId: 'toast-fixture', sessionId, revision })

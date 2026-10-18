@@ -27,7 +27,8 @@ export type UserRaycastDateEvent = Readonly<{ sessionId: string; revision: numbe
 export type UserRaycastFileEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fileRequested'; value?: never }>
 export type UserRaycastMenuEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'menuAction'; clickType: 'left-click' | 'right-click'; value?: never }>
 export type UserRaycastToastEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'toastAction'; value?: never; toastId: string; toastRevision: number }>
-export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent | UserRaycastFileEvent | UserRaycastMenuEvent | UserRaycastToastEvent
+export type UserRaycastToastAppliedEvent = Readonly<{ sessionId: string; revision: number; eventId: 'toast-presentation'; kind: 'toastApplied'; value?: never; toastId: string; toastRevision: number; toastOperation: 'show' | 'update' | 'hide'; disposition: 'applied' | 'discarded' }>
+export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent | UserRaycastFileEvent | UserRaycastMenuEvent | UserRaycastToastEvent | UserRaycastToastAppliedEvent
 export const isUserRaycastSelectionId = (value: unknown): value is string | null => value === null || typeof value === 'string' && value.length > 0 && value.length <= 128
 export function isUserRaycastFieldValue(kind: unknown, value: unknown): value is UserRaycastFieldValue {
   if (kind === 'file') return snapshotUserRaycastFilePaths(value) !== undefined
@@ -288,6 +289,10 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
 export function isUserRaycastEvent(value: unknown): value is UserRaycastEvent {
   if (!record(value) || !Number.isSafeInteger(value.revision) || (value.revision as number) < 0 || typeof value.eventId !== 'string' || !value.eventId || value.eventId.length > 128) return false
   const session = typeof value.sessionId === 'string' && value.sessionId.length > 0 && value.sessionId.length <= 128
+  if (value.kind === 'toastApplied') return session && value.eventId === 'toast-presentation'
+    && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'toastId', 'toastRevision', 'toastOperation', 'disposition'])
+    && typeof value.toastId === 'string' && /^toast-[1-9]\d{0,15}$/.test(value.toastId) && Number.isSafeInteger(value.toastRevision) && (value.toastRevision as number) > 0
+    && ['show', 'update', 'hide'].includes(value.toastOperation as string) && (value.disposition === 'applied' || value.disposition === 'discarded')
   if (value.kind === 'toastAction') return session && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'toastId', 'toastRevision'])
     && typeof value.toastId === 'string' && /^toast-[1-9]\d{0,15}$/.test(value.toastId) && Number.isSafeInteger(value.toastRevision) && (value.toastRevision as number) > 0 && /^toast-action-[1-9]\d{0,15}$/.test(value.eventId)
   if (value.kind === 'fileRequested') return session && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind'])

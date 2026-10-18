@@ -68,7 +68,7 @@ test('a failed Toast callback does not finish or replace a still-pending command
 
 test('the accepted Toast deadline applies before the default run completes', { timeout: 15000 }, async t => {
   let callback: (() => void) | undefined, deadline: number | undefined, cleared = false
-  const timer = {} as ReturnType<typeof setTimeout>, feedbackClock = { setTimer(run: () => void, delay: number) { callback = run; deadline = delay; return timer }, clearTimer(value: ReturnType<typeof setTimeout>) { assert.equal(value, timer); cleared = true } }
+  const timer = {} as ReturnType<typeof setTimeout>, feedbackClock = { setTimer(run: () => void, delay: number) { callback = run; deadline = delay; cleared = false; return timer }, clearTimer(value: ReturnType<typeof setTimeout>) { assert.equal(value, timer); cleared = true } }
   const read = Promise.withResolvers<unknown>(), began = Promise.withResolvers<void>()
   const f = await commandOwnerFixture(t, `exports.default=async()=>{await api.showToast({title:'Running',primaryAction:{title:'Wait',onAction:async()=>api.getApplications()}});await new Promise(()=>{})}`, 'no-view', {}, 'toast-before-run-deadline', { feedbackClock })
   f.holdApplications(() => { began.resolve(); return read.promise })

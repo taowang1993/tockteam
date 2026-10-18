@@ -735,6 +735,18 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     retireView(); argumentInputs.clearPasswords()
   }
   const update = (message: UserRaycastMessage): void => {
+    if (message.type === 'toast' && message.toastId !== undefined) {
+      if (!isUserRaycastViewMessage(message)) return
+      let disposition: 'applied' | 'discarded' = 'discarded'
+      if (!disposed && !selecting && acceptViews && active && message.extensionId === active.extensionId && message.sessionId === active.sessionId && message.revision === active.revision) {
+        try { disposition = toasts.update(message as UserRaycastMessage & { toastId: string; toastRevision: number }); toasts.setBlocked(!active) }
+        catch { setFeedback('Could not display the extension notification.', 'alert') }
+      }
+      void bridge.userRaycastEvent({ sessionId: message.sessionId, revision: message.revision, eventId: 'toast-presentation', kind: 'toastApplied', toastId: message.toastId, toastRevision: message.toastRevision!, toastOperation: message.toastOperation!, disposition }).catch(() => {
+        if (!disposed && !selecting && acceptViews && active?.sessionId === message.sessionId) setFeedback('Could not confirm the extension notification.', 'alert')
+      })
+      return
+    }
     if (disposed || selecting || !acceptViews) return
     if (message.type === 'launching') {
       if (!isUserRaycastViewMessage(message) || running?.sessionId === message.sessionId) return
@@ -790,10 +802,6 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       applyFocusRequests(); setFeedback(text, role); return
     }
     if (message.type === 'toast') {
-      if (message.toastId !== undefined) {
-        if (!active || message.extensionId !== active.extensionId || message.revision !== active.revision || !isUserRaycastViewMessage(message)) return
-        toasts.update(message as UserRaycastMessage & { toastId: string; toastRevision: number }); toasts.setBlocked(!active); return
-      }
       setFeedback(message.title ?? ''); return
     }
     if (!message.root || typeof message.root !== 'object') return

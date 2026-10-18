@@ -8,7 +8,7 @@ import { isAbsolute, join, resolve as resolvePath } from 'node:path'
 import { admitTrustedRaycastArtifact, readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { UserRaycastMenuLifetime } from './user-raycast-menu-lifetime.ts'
-import { USER_RAYCAST_TOAST_LIMIT, USER_RAYCAST_TOAST_BYTES, USER_RAYCAST_TOAST_AFTER_RUN_MS, USER_RAYCAST_TOAST_ACTION_MS, type UserRaycastToastProjection, type UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
+import { USER_RAYCAST_TOAST_LIMIT, USER_RAYCAST_TOAST_BYTES, USER_RAYCAST_TOAST_AFTER_RUN_MS, USER_RAYCAST_TOAST_ACTION_MS, USER_RAYCAST_TOAST_PRESENTATION_MS, type UserRaycastToastProjection, type UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
 import { isUserRaycastAppearance, userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
 import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys, type UserRaycastFilePickerOptions } from './user-raycast-files.ts'
 import { UserRaycastCommandLaunchError, userRaycastCommandLaunchFailure, isUserRaycastCommandLaunch, snapshotUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchType } from './user-raycast-launch.ts'
@@ -34,9 +34,10 @@ type FilePickerProvider = (owner: UserRaycastOwner, options: UserRaycastFilePick
 type ApplicationLookupProvider = (owner: UserRaycastOwner, request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => unknown
 type ClipboardReadProvider = (owner: UserRaycastOwner, request: UserRaycastClipboardRequest, isCurrent: () => boolean, signal: AbortSignal) => unknown
 type AcceptedAction = { eventId: string; revision: number; nativeUsed: boolean }
+type PendingToastPresentation = { toastId: string; revision: number; operation: UserRaycastToastProjection["toastOperation"]; disposition?: "applied" | "suppressed"; timer?: ReturnType<typeof setTimeout> }
 type AcceptedToastAction = AcceptedAction & { toastId: string; timer?: ReturnType<typeof setTimeout> }
 // Toast replies remain independent of the primary run/action/field lane, with one bounded callback per Toast.
-type Session = { run?: AcceptedAction; runFinished?: true; feedbackExpired?: true; feedbackTimer?: ReturnType<typeof setTimeout>; toastActions: Map<string, AcceptedToastAction>; toastRevision: number; toasts: Map<string, {revision: number; bytes: number; actions: Set<string>}>; menuOpen?: boolean; menuLifetime?: UserRaycastMenuLifetime; metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; readSequences: { application: number; clipboard: number; launch: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
+type Session = { run?: AcceptedAction; runFinished?: true; feedbackExpired?: true; feedbackTimer?: ReturnType<typeof setTimeout>; toastActions: Map<string, AcceptedToastAction>; toastPresentations: Map<number, PendingToastPresentation>; toastRevision: number; toasts: Map<string, {revision: number; bytes: number; actions: Set<string>}>; menuOpen?: boolean; menuLifetime?: UserRaycastMenuLifetime; metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; readSequences: { application: number; clipboard: number; launch: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
 type FieldOutcome = { type: 'field-outcome'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string; succeeded: boolean; message: string }
 type NativeRequest = { type: 'native'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string } & ({ kind: 'copy'; text: string } | { kind: 'openWeb'; url: string } | { kind: 'showInFinder'; path: string } | { kind: 'openFile'; path: string } | { kind: 'trash'; paths: readonly string[] } | { kind: 'openApplication'; target: string; application: UserRaycastApplication })
 const frameBytes = 1024 * 1024
@@ -180,7 +181,7 @@ export class UserRaycastManager {
       const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
       let resolve!: () => void; let reject!: (error: Error) => void
       const ready = new Promise<void>((yes, no) => { resolve = yes; reject = no })
-      const session: Session = { toastActions: new Map(), toastRevision: 0, toasts: new Map(), ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), readSequences: { application: 0, clipboard: 0, launch: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), menuQueue: [], dateActions: new Map(), searchable: false, fields: new Map(), ...(chosen.mode === 'no-view' ? { run: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
+      const session: Session = { toastPresentations: new Map(), toastActions: new Map(), toastRevision: 0, toasts: new Map(), ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), readSequences: { application: 0, clipboard: 0, launch: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), menuQueue: [], dateActions: new Map(), searchable: false, fields: new Map(), ...(chosen.mode === 'no-view' ? { run: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
       this.session = session
       const interactive = () => !this.options.backgroundRefresh || session.menuOpen === true || session.action !== undefined || session.toastActions.size > 0
       const fail = (error: Error): void => {
@@ -355,7 +356,7 @@ export class UserRaycastManager {
                 const next = session.menuQueue.shift()
                 if (next) { session.action = next; session.menuLifetime?.beginAction() } else delete session.action
               }
-              const retained = message.eventId === 'run' && chosen.mode === 'no-view' && launch.launchType === 'userInitiated' && (session.action !== undefined || session.toastActions.size > 0 || [...session.toasts.values()].some(toast => toast.actions.size > 0))
+              const retained = message.eventId === 'run' && chosen.mode === 'no-view' && launch.launchType === 'userInitiated' && (session.action !== undefined || session.toastActions.size > 0 || session.toastPresentations.size > 0 || [...session.toasts.values()].some(toast => toast.actions.size > 0))
               if (retained) session.feedbackTimer = this.setFeedbackTimer(() => {
                 if (this.session !== session) return
                 delete session.feedbackTimer
@@ -367,9 +368,10 @@ export class UserRaycastManager {
               else this.finishFeedback(session)
             }
             else if (message.type === 'toast' && message.revision === session.revision && isUserRaycastViewMessage(message)) {
-              const visible = !session.feedbackExpired && interactive() && !(chosen.mode === 'no-view' && launch.launchType === 'background') && (chosen.mode !== 'menu-bar' || message.feedbackKind === 'hud')
+              const visible = owner.webContentsId >= 0 && !session.feedbackExpired && interactive() && !(chosen.mode === 'no-view' && launch.launchType === 'background') && (chosen.mode !== 'menu-bar' || message.feedbackKind === 'hud')
               if (message.toastId !== undefined) {
                 if (message.toastRevision! <= session.toastRevision) throw new Error('Stale Toast update')
+                if (session.toastPresentations.size >= USER_RAYCAST_TOAST_LIMIT) throw new Error('Toast presentation is busy')
                 if (visible) {
                   const previous = session.toasts.get(message.toastId)
                   if (message.toastOperation === 'show' ? previous !== undefined || session.toasts.size >= USER_RAYCAST_TOAST_LIMIT : previous === undefined) throw new Error('Toast is stale or busy')
@@ -380,8 +382,12 @@ export class UserRaycastManager {
                   else session.toasts.set(message.toastId, { revision: message.toastRevision!, bytes, actions: new Set([message.primaryAction?.eventId, message.secondaryAction?.eventId].filter((value): value is string => value !== undefined)) })
                 }
                 session.toastRevision = message.toastRevision!
-                if (child.stdin.writableLength > frameBytes) throw new Error('Extension input is busy')
-                child.stdin.write(`${JSON.stringify({ type: 'toast-ack', sessionId: id, toastRevision: message.toastRevision })}\n`)
+                const pending: PendingToastPresentation = { toastId: message.toastId, revision: message.revision, operation: message.toastOperation! }
+                session.toastPresentations.set(message.toastRevision!, pending)
+                if (visible) pending.timer = this.setFeedbackTimer(() => {
+                  if (this.session === session && session.toastPresentations.get(message.toastRevision!) === pending) this.failFeedbackSession(session, 'Toast presentation timed out')
+                }, USER_RAYCAST_TOAST_PRESENTATION_MS)
+                else { pending.disposition = 'suppressed'; this.flushToastPresentations(session) }
               }
               if (visible) { this.options.onMessage(owner, message); this.finishFeedback(session) } else continue
             }
@@ -426,6 +432,14 @@ export class UserRaycastManager {
   send(owner: UserRaycastOwner, event: UserRaycastEvent): void | Promise<void> {
     const session = this.session
     if (!session || owner.webContentsId !== session.owner.webContentsId || event.sessionId !== undefined && event.sessionId !== session.id) throw new Error('Extension owner is stale')
+    if (event.kind === 'toastApplied') {
+      const pending = session.toastPresentations.get(event.toastRevision)
+      if (!isUserRaycastEvent(event) || event.sessionId !== session.id || !pending || pending.disposition !== undefined || pending.toastId !== event.toastId
+        || pending.revision !== event.revision || pending.operation !== event.toastOperation) throw new Error('Toast presentation receipt is stale or invalid')
+      if (event.disposition === 'discarded') { this.failFeedbackSession(session, 'Toast presentation was discarded'); return }
+      this.clearFeedbackTimer(pending.timer); delete pending.timer
+      pending.disposition = 'applied'; this.flushToastPresentations(session); return
+    }
     const menuClick = event.kind === 'menuAction' && session.candidate.mode === 'menu-bar'
     const toastClick = event.kind === 'toastAction'
     if (!isUserRaycastEvent(event) || event.revision !== session.revision || !toastClick && (session.action && !menuClick || session.run || session.field)) throw new Error('Extension event is stale or busy')
@@ -484,8 +498,25 @@ export class UserRaycastManager {
   }
   private setFeedbackTimer(callback: () => void, delay: number): ReturnType<typeof setTimeout> { return this.options.feedbackClock ? this.options.feedbackClock.setTimer(callback, delay) : setTimeout(callback, delay) }
   private clearFeedbackTimer(timer: ReturnType<typeof setTimeout> | undefined): void { if (timer !== undefined) { if (this.options.feedbackClock) this.options.feedbackClock.clearTimer(timer); else clearTimeout(timer) } }
+  private failFeedbackSession(session: Session, message: string): void {
+    if (this.session !== session) return
+    this.options.onError?.(session.owner, new Error(message))
+    this.options.onMessage(session.owner, { type: 'error', extensionId: session.candidate.extensionId, sessionId: session.id, revision: session.revision, message })
+    void this.close().catch(error => this.options.onError?.(session.owner, error))
+  }
+  private flushToastPresentations(session: Session): void {
+    while (this.session === session) {
+      const entry = session.toastPresentations.entries().next().value
+      if (!entry || !entry[1].disposition) break
+      const [toastRevision, pending] = entry
+      if (session.child.stdin.writableLength > frameBytes) { this.failFeedbackSession(session, 'Extension input is busy'); return }
+      this.clearFeedbackTimer(pending.timer); session.toastPresentations.delete(toastRevision)
+      session.child.stdin.write(`${JSON.stringify({ type: 'toast-ack', sessionId: session.id, toastId: pending.toastId, toastRevision, toastOperation: pending.operation, disposition: pending.disposition })}\n`)
+    }
+    this.finishFeedback(session)
+  }
   private finishFeedback(session: Session): void {
-    if (this.session !== session || !session.runFinished || session.action || session.toastActions.size > 0 || !session.feedbackExpired && [...session.toasts.values()].some(toast => toast.actions.size > 0)) return
+    if (this.session !== session || !session.runFinished || session.action || session.toastActions.size > 0 || session.toastPresentations.size > 0 || !session.feedbackExpired && [...session.toasts.values()].some(toast => toast.actions.size > 0)) return
     this.clearFeedbackTimer(session.feedbackTimer); delete session.feedbackTimer
     this.options.onMessage(session.owner, { type: 'retired', extensionId: session.candidate.extensionId, sessionId: session.id, revision: session.revision })
     void this.close().catch(closeError => this.options.onError?.(session.owner, closeError))
@@ -537,6 +568,8 @@ export class UserRaycastManager {
     this.clearFeedbackTimer(session.feedbackTimer); delete session.feedbackTimer
     for (const action of session.toastActions.values()) this.clearFeedbackTimer(action.timer)
     session.toastActions.clear()
+    for (const pending of session.toastPresentations.values()) this.clearFeedbackTimer(pending.timer)
+    session.toastPresentations.clear()
     session.menuLifetime?.close()
     for (const waiting of session.reads.values()) { clearTimeout(waiting.timer); waiting.controller.abort(new Error('Extension closed')) }
     session.reads.clear()

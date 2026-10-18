@@ -90,10 +90,13 @@ const flushStartupFeedback = (): void => {
 let toastRevision = 0, acknowledgedToast = 0
 const liveToasts = new Map<string, { revision: number; bytes: number }>()
 const toastProjections = new Map<number, { id: string; actions: Map<string, () => unknown> }>()
-const toastLifecycle = (input: ToastLifecycle): void => {
+const toastPresentations = new Map<number, { id: string; operation: ToastLifecycle['operation']; resolve: () => void; reject: (error: Error) => void }>()
+let toastPresentationFailed = false
+const toastLifecycle = (input: ToastLifecycle): void | Promise<void> => {
   const previous = liveToasts.get(input.id)
   if (input.operation === 'show' ? previous !== undefined || liveToasts.size >= USER_RAYCAST_TOAST_LIMIT : previous === undefined) throw new Error('Toast is stale or busy')
   if (toastProjections.size - new Set([...liveToasts.values()].map(value => value.revision)).size >= USER_RAYCAST_TOAST_LIMIT) throw new Error('Toast updates are busy')
+  if (toastPresentations.size >= USER_RAYCAST_TOAST_LIMIT) throw new Error('Toast presentation is busy')
   const version = ++toastRevision, actions = new Map<string, () => unknown>()
   const project = (value: ToastLifecycle['primaryAction']): UserRaycastToastAction | undefined => {
     if (!value) return undefined
@@ -105,9 +108,18 @@ const toastLifecycle = (input: ToastLifecycle): void => {
     ...(primaryAction ? { primaryAction } : {}), ...(secondaryAction ? { secondaryAction } : {}) }
   const bytes = Buffer.byteLength(JSON.stringify(feedback))
   if (input.operation !== 'hide' && [...liveToasts.values()].reduce((total, value) => total + value.bytes, 0) - (previous?.bytes ?? 0) + bytes > USER_RAYCAST_TOAST_BYTES) throw new Error('Toasts exceed their byte limit')
+  const startupAdmission = !ready
   sendFeedback(feedback)
   if (input.operation === 'hide') liveToasts.delete(input.id); else liveToasts.set(input.id, { revision: version, bytes })
   toastProjections.set(version, { id: input.id, actions })
+  const completion = Promise.withResolvers<void>()
+  toastPresentations.set(version, { id: input.id, operation: input.operation, resolve: completion.resolve, reject: completion.reject })
+  // Setters cannot return a Promise; delivery failures still revoke the owned session explicitly.
+  void completion.promise.catch(error => {
+    if (!toastPresentationFailed) { toastPresentationFailed = true; reportError(error) }
+  })
+  // Startup admission cannot await a screen whose module is still importing.
+  if (!startupAdmission) return completion.promise
 }
 const applicationReads = createUserRaycastApplicationLookup({ extensionId, sessionId, revision: () => revision }, send)
 const clipboardReads = createUserRaycastClipboardLookup({ extensionId, sessionId, revision: () => revision }, send)
@@ -348,12 +360,15 @@ process.stdin.setEncoding('utf8')
 const readLines = createTrustedRaycastLineReader(TRUSTED_RAYCAST_INPUT_FRAME_BYTES)
 process.stdin.on('data', (chunk: string) => {
   for (const line of readLines(chunk)) {
-    const event = JSON.parse(line) as { type?: string; revision?: number; toastId?: string; toastRevision?: number; eventId?: string; kind?: string; value?: UserRaycastFieldValue; clickType?: string; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
+    const event = JSON.parse(line) as { type?: string; revision?: number; toastId?: string; toastRevision?: number; toastOperation?: string; disposition?: string; eventId?: string; kind?: string; value?: UserRaycastFieldValue; clickType?: string; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
     if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event)) continue
     if (event.type === 'toast-ack') {
-      if (Object.keys(event).sort().join(',') !== 'sessionId,toastRevision,type' || event.sessionId !== sessionId || !Number.isSafeInteger(event.toastRevision)
-        || event.toastRevision! <= acknowledgedToast || !toastProjections.has(event.toastRevision!)) throw new Error('Invalid Toast acknowledgement')
+      const pending = toastPresentations.get(event.toastRevision!)
+      if (Object.keys(event).sort().join(',') !== 'disposition,sessionId,toastId,toastOperation,toastRevision,type' || event.sessionId !== sessionId || !Number.isSafeInteger(event.toastRevision)
+        || event.toastRevision! <= acknowledgedToast || !toastProjections.has(event.toastRevision!) || !pending || event.toastId !== pending.id || event.toastOperation !== pending.operation
+        || event.disposition !== 'applied' && event.disposition !== 'suppressed') throw new Error('Invalid Toast acknowledgement')
       acknowledgedToast = event.toastRevision!
+      toastPresentations.delete(acknowledgedToast); pending.resolve()
       const live = new Set([...liveToasts.values()].map(value => value.revision))
       for (const version of toastProjections.keys()) if (version < acknowledgedToast && !live.has(version)) toastProjections.delete(version)
       continue
@@ -444,7 +459,11 @@ process.stdin.on('data', (chunk: string) => {
     runAction({ context: { eventId: event.eventId!, revision }, invoke: () => pickingDate ? action(event.value as string | null) : action() })
   }
 })
-process.stdin.on('end', () => { applicationReads.close(); clipboardReads.close(); metadataUpdates.close(); commandLaunches.close(); process.exit(0) })
+process.stdin.on('end', () => {
+  for (const pending of toastPresentations.values()) pending.reject(new Error('Toast owner closed'))
+  toastPresentations.clear()
+  applicationReads.close(); clipboardReads.close(); metadataUpdates.close(); commandLaunches.close(); process.exit(0)
+})
 // Every imported byte is from an approved digest snapshot. No build or source probe runs before approval.
 const imported = await import(pathToFileURL(join(process.cwd(), 'source', `${command}.js`)).href)
 const Command = typeof imported.default === 'function' ? imported.default : imported.default?.default

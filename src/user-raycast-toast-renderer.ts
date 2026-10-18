@@ -22,12 +22,16 @@ export function createUserRaycastToasts(document: Document, options: {
     if (!entry) return false
     pending.delete(entry[0]); available(); return true
   }
-  const update = (frame: Frame): void => {
+  const update = (frame: Frame): 'applied' | 'discarded' => {
     let row = rows.get(frame.toastId)
-    if (row && (row.frame.sessionId !== frame.sessionId || frame.toastRevision <= row.frame.toastRevision)) return
-    if (frame.toastOperation === 'hide') { for (const control of row?.controls.values() ?? []) control.disabled = true; row?.card.remove(); rows.delete(frame.toastId); element.hidden = rows.size === 0; return }
+    if (row && (row.frame.sessionId !== frame.sessionId || frame.toastRevision <= row.frame.toastRevision)) return 'discarded'
+    if (frame.toastOperation === 'hide') {
+      if (!row) return 'discarded'
+      for (const control of row.controls.values()) control.disabled = true
+      row.card.remove(); rows.delete(frame.toastId); element.hidden = rows.size === 0; return 'applied'
+    }
     if (!row) {
-      if (frame.toastOperation !== 'show' || rows.size >= USER_RAYCAST_TOAST_LIMIT) return
+      if (frame.toastOperation !== 'show' || rows.size >= USER_RAYCAST_TOAST_LIMIT) return 'discarded'
       const card = document.createElement('article'), title = document.createElement('p'), message = document.createElement('p'), status = document.createElement('span'), actions = document.createElement('div')
       card.dataset.toastId = frame.toastId; card.className = 'flex min-w-0 flex-col gap-2 rounded-md border border-border bg-popover p-3 text-popover-foreground shadow-sm'
       card.setAttribute('aria-live', 'polite'); card.setAttribute('aria-atomic', 'true')
@@ -59,6 +63,7 @@ export function createUserRaycastToasts(document: Document, options: {
       control.textContent = action.title; control.removeAttribute('aria-keyshortcuts'); control.removeAttribute('aria-label'); options.decorate(control, action)
     }
     row.actions.hidden = row.controls.size === 0; element.hidden = false; available()
+    return 'applied'
   }
   return { element, update, clear, complete, setBlocked: (value: boolean) => { blocked = value; available() } }
 }

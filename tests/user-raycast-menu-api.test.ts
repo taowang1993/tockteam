@@ -33,7 +33,13 @@ child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
 `, { mode: 0o700 })
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
   const manager = new UserRaycastManager({ install, runtime, nodePath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
-    onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
+    onMessage: (_owner, message) => {
+      if (manager.childPid) groups.add(manager.childPid)
+      messages.push(message)
+      if (message.type === 'toast' && message.feedbackKind === 'toast' && typeof message.sessionId === 'string' && typeof message.toastId === 'string' && Number.isSafeInteger(message.toastRevision) && (message.toastOperation === 'show' || message.toastOperation === 'update' || message.toastOperation === 'hide')) {
+        manager.send(owner, { sessionId: message.sessionId, revision: message.revision, eventId: 'toast-presentation', kind: 'toastApplied', toastId: message.toastId, toastRevision: message.toastRevision!, toastOperation: message.toastOperation, disposition: 'applied' })
+      }
+    }, onError: (_owner, error) => errors.push(error.message),
     copyText: () => { throw Error('Native effects prohibited') }, openWebURL: () => { throw Error('Native effects prohibited') },
     ...providers,
   })
