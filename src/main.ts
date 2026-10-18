@@ -40,6 +40,7 @@ import { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'
 import { createUserRaycastMacMenu } from './user-raycast-mac-menu.ts'
 import { createUserRaycastDesktopHud, type UserRaycastHudWindow } from './user-raycast-desktop-hud.ts'
 import { createUserRaycastDesktopAlerts, type UserRaycastAlertWindow } from './user-raycast-desktop-alert.ts'
+import { createUserRaycastDesktopWindowCloser } from './user-raycast-desktop-window.ts'
 import { registerUserRaycastIpcHandlers } from './user-raycast-ipc.ts'
 import { USER_RAYCAST_IPC, isUserRaycastWebUrl, type UserRaycastStatus } from './user-raycast-contract.ts'
 import { randomBytes } from 'node:crypto'
@@ -2343,6 +2344,40 @@ function initializeLauncher(): void {
   })
   launcherOs = os
   const trustedCandidateRoot = trustedRaycastCandidateRoot(app.getAppPath(), app.isPackaged)
+  const userRaycastWindowCloser = createUserRaycastDesktopWindowCloser({
+    captureOwner: owner => {
+      const available = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !userRaycastSourceBusy
+        && !userRaycastSelection?.busy && !userRaycastSelection?.preferencesOpen
+      if (!available() || !Number.isSafeInteger(owner.webContentsId) || owner.webContentsId <= 0) throw Error('Window closing is unavailable for this owner')
+      const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+        && window.webContents.id === owner.webContentsId && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+      if (!window) throw Error('Window close launcher owner is unavailable')
+      const contents = window.webContents, frame = contents.mainFrame, url = contents.getURL()
+      let documentCurrent = true
+      const current = () => documentCurrent && available() && !window.isDestroyed() && !contents.isDestroyed()
+        && window.webContents === contents && contents.mainFrame === frame && contents.getURL() === url
+        && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+      return {
+        current, canHide: () => current() && launcherController?.canHideForOwner(owner.webContentsId) === true,
+        hide: () => {
+          if (!current() || !launcherController) throw Error('Window close launcher owner changed')
+          launcherController.hideForOwner(owner.webContentsId)
+          if (!current() || window.isVisible()) throw Error('Window close launcher could not be hidden')
+        },
+        watch: invalidate => {
+          const lost = () => { documentCurrent = false; invalidate() }
+          const navigate = (details: { isMainFrame: boolean }) => { if (details.isMainFrame) lost() }
+          const unwatch = () => {
+            contents.removeListener('did-start-navigation', navigate); contents.removeListener('render-process-gone', lost)
+            contents.removeListener('destroyed', lost); window.removeListener('closed', lost)
+          }
+          try { contents.on('did-start-navigation', navigate); contents.on('render-process-gone', lost); contents.on('destroyed', lost); window.on('closed', lost) }
+          catch (error) { unwatch(); throw error }
+          return unwatch
+        },
+      }
+    },
+  })
   const userRaycastHud = createUserRaycastDesktopHud({
     createWindow: options => new BrowserWindow(options) as unknown as UserRaycastHudWindow,
     theme: () => launcherThemeProjector.get(),
@@ -2435,6 +2470,7 @@ function initializeLauncher(): void {
     })
     userRaycast = new UserRaycastCommandOwner({
       get install() { return userRaycastSelection!.install },
+      closeMainWindow: (...args) => userRaycastWindowCloser(...args),
       resolveInstall: namespace => userRaycastCatalog?.resolveInstall(namespace),
       approveLaunch: async (owner, approval, isCurrent, signal) => {
         const current = () => !quitting && !signal.aborted && isCurrent() && !userRaycastSelection?.busy && !userRaycastSourceBusy
