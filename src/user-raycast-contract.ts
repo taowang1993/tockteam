@@ -21,6 +21,8 @@ export type UserRaycastArgumentDefinition = Readonly<{ name: string; type: 'text
 export type UserRaycastLaunchInfo = Readonly<{ digest: string; command: string; title: string; subtitle?: string; arguments: readonly UserRaycastArgumentDefinition[] }>
 export type UserRaycastCommandMetadata = Readonly<{ subtitle?: string | null }>
 export type UserRaycastOpenRequest = Readonly<{ digest: string; arguments: Readonly<Record<string, string>>; installationId?: string }>
+export type UserRaycastRootInput = Readonly<{ arguments: Readonly<Record<string, string>>; fallbackText?: string }>
+export type UserRaycastRootCommandInfo = Readonly<{ installationId: string; launch: UserRaycastLaunchInfo; fallback: boolean; savesInputs?: true }>
 export type UserRaycastSelection = Readonly<{ id: string; digest: string }>
 export type UserRaycastInstallation = Readonly<UserRaycastSelection & { installed: boolean; enabled: boolean; hasPrevious: boolean; extension?: UserRaycastCandidate; ownerOrAuthorName?: string }>
 export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar'; selectedId?: string; installations?: readonly UserRaycastInstallation[] }>
@@ -107,12 +109,55 @@ export function isUserRaycastLaunchInfo(value: unknown): value is UserRaycastLau
     && (argument.type !== 'dropdown' || (argument.data as unknown[]).every(option => argumentRecord(option) && exact(option, ['title', 'value']) && typeof option.title === 'string')))
 }
 export function snapshotUserRaycastOpenRequest(value: unknown): UserRaycastOpenRequest | undefined {
-  if (!argumentRecord(value) || !exact(value, ['digest', 'arguments', ...(Object.hasOwn(value, 'installationId') ? ['installationId'] : [])]) || !digest(value.digest) || !argumentRecord(value.arguments) || Object.keys(value.arguments).length > 3
+  if (!argumentRecord(value) || !exact(value, ['digest', 'arguments', ...(Object.hasOwn(value, 'installationId') ? ['installationId'] : [])]) || !digest(value.digest)
     || Object.hasOwn(value, 'installationId') && !(value.installationId === 'legacy' || digest(value.installationId))) return
-  const entries = Object.entries(value.arguments)
-  if (entries.some(([key, entry]) => !/^[a-zA-Z0-9._~-]{2,255}$/.test(key) || !argumentText(entry, 16384))) return
-  const request = { digest: value.digest, arguments: Object.freeze(Object.fromEntries(entries)) as Readonly<Record<string, string>>, ...(Object.hasOwn(value, 'installationId') ? { installationId: value.installationId as string } : {}) }
+  const arguments_ = snapshotArgumentValues(value.arguments)
+  if (!arguments_) return
+  const request = { digest: value.digest, arguments: arguments_, ...(Object.hasOwn(value, 'installationId') ? { installationId: value.installationId as string } : {}) }
   return new TextEncoder().encode(JSON.stringify(request)).byteLength <= 65536 ? Object.freeze(request) : undefined
+}
+
+function snapshotArgumentValues(value: unknown): Readonly<Record<string, string>> | undefined {
+  if (!argumentRecord(value) || Object.keys(value).length > 3) return
+  const entries: Array<[string, string]> = []
+  for (const key of Reflect.ownKeys(value)) {
+    if (typeof key !== 'string' || !/^[a-zA-Z0-9._~-]{2,255}$/.test(key)) return
+    const property = Object.getOwnPropertyDescriptor(value, key)
+    if (!property || !Object.hasOwn(property, 'value') || !argumentText(property.value, 16384)) return
+    entries.push([key, property.value])
+  }
+  return Object.freeze(Object.fromEntries(entries))
+}
+
+/** Browser-safe, canonical root input data; it never carries a provider or native value. */
+export function snapshotUserRaycastRootInput(value: unknown): UserRaycastRootInput | undefined {
+  try {
+    if (!argumentRecord(value) || !exact(value, ['arguments', ...(Object.hasOwn(value, 'fallbackText') ? ['fallbackText'] : [])])) return
+    const arguments_ = snapshotArgumentValues(value.arguments)
+    if (!arguments_) return
+    const fallbackText = Object.hasOwn(value, 'fallbackText') ? value.fallbackText : undefined
+    if (Object.hasOwn(value, 'fallbackText') && (typeof fallbackText !== 'string' || !argumentText(fallbackText, 16384) || fallbackText.includes('\0'))) return
+    const result = { arguments: arguments_, ...(typeof fallbackText === 'string' ? { fallbackText } : {}) }
+    return new TextEncoder().encode(JSON.stringify(result)).byteLength <= 65536 ? Object.freeze(result) : undefined
+  } catch { return }
+}
+
+/** A root-facing command description with copied manifest metadata and no filesystem targets. */
+export function snapshotUserRaycastRootCommandInfo(value: unknown): UserRaycastRootCommandInfo | undefined {
+  try {
+    if (!argumentRecord(value) || !exact(value, ['installationId', 'launch', 'fallback', ...(Object.hasOwn(value, 'savesInputs') ? ['savesInputs'] : [])])
+      || !(value.installationId === 'legacy' || digest(value.installationId)) || typeof value.fallback !== 'boolean'
+      || Object.hasOwn(value, 'savesInputs') && value.savesInputs !== true
+      || !isUserRaycastLaunchInfo(value.launch)) return
+    const arguments_ = snapshotUserRaycastArgumentDefinitions(value.launch.arguments)
+    if (!arguments_) return
+    const launch: UserRaycastLaunchInfo = Object.freeze({
+      digest: value.launch.digest, command: value.launch.command, title: value.launch.title,
+      ...(Object.hasOwn(value.launch, 'subtitle') ? { subtitle: value.launch.subtitle } : {}), arguments: arguments_,
+    })
+    const result: UserRaycastRootCommandInfo = Object.freeze({ installationId: value.installationId, launch, fallback: value.fallback, ...(value.savesInputs === true ? { savesInputs: true as const } : {}) })
+    return new TextEncoder().encode(JSON.stringify(result)).byteLength <= 131072 ? result : undefined
+  } catch { return }
 }
 
 // Host-only shutdown details: no provider messages, bodies, URLs or credential identifiers.
