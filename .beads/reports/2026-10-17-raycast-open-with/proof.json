@@ -1,0 +1,943 @@
+{
+  "scope": "Actual first-party public OpenWith/legacy child, Manager and inert renderer; fake app metadata/open acknowledgements only, no actual OS app/file/clipboard/account operation, product Main or installed proof",
+  "owned": {
+    "id": "8e632e84-5127-4c90-8964-80637847d07d",
+    "rootPid": 92239,
+    "rootBirth": "Sat Oct 17 08:59:52 2026",
+    "displayId": 96,
+    "cdpEndpoint": "http://127.0.0.1:59661",
+    "runnerRevision": "bc8306519f374e15840dcb9cef9a0cb30b51bb5a73fd9145c338b9890264642a"
+  },
+  "playwright": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/playwright-cli.js",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/playwright-cli.js",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "captures": [
+    {
+      "file": "open-with-chooser.png",
+      "bytes": 175056,
+      "sha256": "a59baaddb923875a8c9d8d5a2f82007449a0ce325fb13c4fd9d253c7e843fa7e",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "fontsReady": true,
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "mode": "isolated-open-with-actions",
+        "route": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr/scene-1792198782076-92207/fixture.html",
+        "text": "Open With — Simulated Responses\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 6e431a114da10d094123177dc45307b8f48fa8ea63938eed1dfaa6779b58835d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nCobalt Editor\nOpen With Cobalt Editor\nSaffron Notes\nOpen With Saffron Notes",
+        "node": "undefined",
+        "rows": [
+          {
+            "text": "Cobalt EditorOpen With Cobalt Editor",
+            "selected": "true"
+          },
+          {
+            "text": "Saffron NotesOpen With Saffron Notes",
+            "selected": "false"
+          }
+        ]
+      },
+      "geometryEmulated": true
+    },
+    {
+      "file": "open-with-error.png",
+      "bytes": 171125,
+      "sha256": "5ab9bfc805de9058fde203b9f335e33a8e7875c70443cc57947d4980de03fc2e",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "fontsReady": true,
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "mode": "isolated-open-with-actions",
+        "route": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr/scene-1792198782076-92207/fixture.html",
+        "text": "Open With — Simulated Responses\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 6e431a114da10d094123177dc45307b8f48fa8ea63938eed1dfaa6779b58835d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nApplications Unavailable\n\nCould not load applications. Try again or go back.\n\nTry Again",
+        "node": "undefined",
+        "rows": []
+      },
+      "geometryEmulated": true
+    },
+    {
+      "file": "open-with-recovered.png",
+      "bytes": 173033,
+      "sha256": "ce80e82ebdc12ad11442ca1bce360bef1293e91cea392c0c3e454fe011a47011",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "fontsReady": true,
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "mode": "isolated-open-with-actions",
+        "route": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr/scene-1792198782076-92207/fixture.html",
+        "text": "Open With — Simulated Responses\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 6e431a114da10d094123177dc45307b8f48fa8ea63938eed1dfaa6779b58835d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nCobalt Editor\nOpen With Cobalt Editor\nSaffron Notes\nOpen With Saffron Notes",
+        "node": "undefined",
+        "rows": [
+          {
+            "text": "Cobalt EditorOpen With Cobalt Editor",
+            "selected": "true"
+          },
+          {
+            "text": "Saffron NotesOpen With Saffron Notes",
+            "selected": "false"
+          }
+        ]
+      },
+      "geometryEmulated": true
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "observations": [
+    {
+      "phase": "loading-no-native-effect",
+      "state": {
+        "fontsReady": true,
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "mode": "isolated-open-with-actions",
+        "route": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr/scene-1792198782076-92207/fixture.html",
+        "text": "Open With — Simulated Responses\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 6e431a114da10d094123177dc45307b8f48fa8ea63938eed1dfaa6779b58835d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nLoading…",
+        "node": "undefined",
+        "rows": []
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "lookups": 1,
+        "lookupPending": true,
+        "events": 1,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "opening-refused-no-callback",
+      "state": {
+        "fontsReady": true,
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "mode": "isolated-open-with-actions",
+        "route": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr/scene-1792198782076-92207/fixture.html",
+        "text": "Open With — Simulated Responses\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 6e431a114da10d094123177dc45307b8f48fa8ea63938eed1dfaa6779b58835d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nError: Fixture Application Opening Unavailable\n\nCobalt Editor\nOpen With Cobalt Editor\nSaffron Notes\nOpen With Saffron Notes",
+        "node": "undefined",
+        "rows": [
+          {
+            "text": "Cobalt EditorOpen With Cobalt Editor",
+            "selected": "true"
+          },
+          {
+            "text": "Saffron NotesOpen With Saffron Notes",
+            "selected": "false"
+          }
+        ]
+      },
+      "host": {
+        "calls": 1,
+        "pending": false,
+        "lookups": 2,
+        "lookupPending": false,
+        "events": 6,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "legacy-accepted-original-path-and-root-preserved",
+      "state": {
+        "fontsReady": true,
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "mode": "isolated-open-with-actions",
+        "route": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr/scene-1792198782076-92207/fixture.html",
+        "text": "Open With — Simulated Responses\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 6e431a114da10d094123177dc45307b8f48fa8ea63938eed1dfaa6779b58835d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nOpen With\n\nApplication lookup and opening responses are simulated. Files and applications are never opened.\n\nCallback Count\n1\nLast Callback\nLegacy\nRoot Mount\n1\nOpen With⌘⇧O\nLegacy Open With\nCallback Error",
+        "node": "undefined",
+        "rows": []
+      },
+      "host": {
+        "calls": 2,
+        "pending": false,
+        "lookups": 2,
+        "lookupPending": false,
+        "events": 8,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "private-lookup-error-sanitized",
+      "state": {
+        "fontsReady": true,
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "mode": "isolated-open-with-actions",
+        "route": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr/scene-1792198782076-92207/fixture.html",
+        "text": "Open With — Simulated Responses\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 6e431a114da10d094123177dc45307b8f48fa8ea63938eed1dfaa6779b58835d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nApplications Unavailable\n\nCould not load applications. Try again or go back.\n\nTry Again",
+        "node": "undefined",
+        "rows": []
+      },
+      "host": {
+        "calls": 3,
+        "pending": false,
+        "lookups": 4,
+        "lookupPending": false,
+        "events": 12,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "lookup-recovered-without-an-open",
+      "state": {
+        "fontsReady": true,
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "mode": "isolated-open-with-actions",
+        "route": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr/scene-1792198782076-92207/fixture.html",
+        "text": "Open With — Simulated Responses\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 6e431a114da10d094123177dc45307b8f48fa8ea63938eed1dfaa6779b58835d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nCobalt Editor\nOpen With Cobalt Editor\nSaffron Notes\nOpen With Saffron Notes",
+        "node": "undefined",
+        "rows": [
+          {
+            "text": "Cobalt EditorOpen With Cobalt Editor",
+            "selected": "true"
+          },
+          {
+            "text": "Saffron NotesOpen With Saffron Notes",
+            "selected": "false"
+          }
+        ]
+      },
+      "host": {
+        "calls": 3,
+        "pending": false,
+        "lookups": 5,
+        "lookupPending": false,
+        "events": 13,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "empty-without-fabricated-success",
+      "state": {
+        "fontsReady": true,
+        "fontFamily": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "mode": "isolated-open-with-actions",
+        "route": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr/scene-1792198782076-92207/fixture.html",
+        "text": "Open With — Simulated Responses\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: 6e431a114da10d094123177dc45307b8f48fa8ea63938eed1dfaa6779b58835d\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nNo Applications Found\n\nNo compatible applications were found for this file.",
+        "node": "undefined",
+        "rows": []
+      },
+      "host": {
+        "calls": 3,
+        "pending": false,
+        "lookups": 6,
+        "lookupPending": false,
+        "events": 15,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Fixture Application Opening Unavailable"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Open With Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    }
+  ],
+  "captureChecksPassed": true,
+  "cleanupPending": false,
+  "publication": true,
+  "nativeCalls": 0,
+  "fakeOpeningRequests": 3,
+  "managerClosed": true,
+  "captureClientExit": 0,
+  "captureEvidenceRoot": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-open-with-ui-v7.noindex-OPJUCr",
+  "nativeStop": {
+    "receiptSource": "Public extended_display.stop return, transcribed here; not a raw persisted SDK ToolResult",
+    "id": "8e632e84-5127-4c90-8964-80637847d07d",
+    "rootPid": 92239,
+    "stopped": true,
+    "recordedPids": [
+      92239,
+      92241,
+      92242,
+      92245,
+      92290
+    ],
+    "remaining": []
+  },
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+      "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-assets.ts",
+      "sha256": "d5f87bcd23ff9eddb189b13dcd6ef82e5e157f5a17be808da9bb4934631c390a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+      "sha256": "407a90dd0afb996806fc788a8b24717079633c6ae3ba2df4b1dfb0265d73dfe1"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+      "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+      "sha256": "125bf08197f9558fb91a559808057965897d9deed7a217aa59d92672bc7e85f6"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+      "sha256": "61d6528023d8a19330ee0f16a04a882d00f5f575bda3f13248a62ad42fae9f75"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+      "sha256": "0a872eaca913d398b4a5f6d9aa126639abd04a73299e5b24e454b659841e8792"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+      "sha256": "4aaad0e1f13c338058988dfea5ac971010621557d69465e7d2068e054437b395"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-content.test.ts",
+      "sha256": "e7cd252cb5e0827d73eeffd4d76724ddc4add2ca7b25901480622b09cd1e58ab"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-images.test.ts",
+      "sha256": "8152ea42cda4853ea8ca0bad1113a4da6b6afb7d77dbf72e968b0707f2e30c10"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg.test.ts",
+      "sha256": "9200caef19e2691ebd9b02cddf6c07d023f41e1faebd49a72ea7e4a896db5b1e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-build.test.ts",
+      "sha256": "2073e0d5bd76693a6bb60693c8c692fdc0ac675a05f519591e0c8e3e9204de05"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-runtime.test.ts",
+      "sha256": "f4db90f71148a61e99f98d6a729ddc950d04c8755927fe62a76d6102ead1df5d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs",
+      "sha256": "b95dea59264bb20e9d3cc902399a455d0c1d9268cbd6f35e9920d68e8710c167"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-grid-proof.mjs",
+      "sha256": "4fdbc125cd865154d5ffd8ee70101a15012cb784d6e57ea1d12cfafaf2bbf235"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-api.test.ts",
+      "sha256": "a78f2c96392cb647f855843bd8e07acdf4002c15461a5038b32f12dbbc73877d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-limits.test.ts",
+      "sha256": "14f7550c0a7b226a1880171cc4748ce38f8b79c3a69b1e49e0ece38f4fbb6b61"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-renderer.test.ts",
+      "sha256": "a4b5d308cd3ae088ed8ba578027c4a79ed2ae8d65319afdeed5b8fa2a77713ee"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-proof.test.ts",
+      "sha256": "6816b25a747d2d77bb725d806ae38b409fb25ad7f4681e43205cb20cbb8b85b3"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-detail-link-proof.mjs",
+      "sha256": "38e0babba12e7ffcfb3e7cc3f25860a647bc84f76076341b0045512711589c05"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-detail-markdown-proof.mjs",
+      "sha256": "539a98f2844634f8500a0d8200ce79f77b16fc4b9701854f1dca85ed8db2de33"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-open-action-proof.mjs",
+      "sha256": "c3633b46514af53d2ca6038b3bf612a7838fd8bfb526929da7f594880540e39e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-open-with-proof.mjs",
+      "sha256": "37af9dcbf298f7d43c35f7fd27a0369b8b7fef3f2a854212249cfdf4cd1e3765"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-open-with-runtime.test.ts",
+      "sha256": "7bcb87e6e51f94906fbd86595130d8a68dafdcef4fcd1bd2b903975cc54c17e0"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-open-with-api.test.ts",
+      "sha256": "70cb27935932b4766d22af04dae33fe90c90187b3550294110c987841e3003e4"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-open-with-proof.test.ts",
+      "sha256": "9ec67851d45c9a0ffee11b2cc1bace832538d870e95d69f7c8390337e7811b87"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-detail-markdown.ts",
+      "sha256": "1fb456dde335025760793bcd7eedabdca3cca02f29eec6d5a4df87d1b9965189"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-markdown.test.ts",
+      "sha256": "32938ed60b0ad9b27a1d28f0fc4e825bb177136531d3071b1a38781f8f8f9955"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-markdown-proof.test.ts",
+      "sha256": "9a2349a44f3635104505a621ab003a71451fb81b7a92576563e8de7a5d5a9122"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher.html",
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/tailwind.mjs",
+      "sha256": "3b32ab8bb4c7c391d8b265a3607f966f929e7ab451df9e1c94f47794502df2f2"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-collection-renderer.test.ts",
+      "sha256": "2fc9732a9a83f59e721dad9a0a3abd7507d15a44f278e6a8ab1c0be9fd510c3a"
+    }
+  ],
+  "limits": [
+    "Simulated application metadata and opening only",
+    "Not product Main, native app opening or installed acceptance",
+    "Viewport geometry is emulated on an extended-display window"
+  ]
+}

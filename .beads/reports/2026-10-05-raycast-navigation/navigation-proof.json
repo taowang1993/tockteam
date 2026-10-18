@@ -1,0 +1,3071 @@
+{
+  "at": "2026-10-05T11:15:11.787Z",
+  "goalId": "127658ac-cdc3-4c08-bd62-13e4c2633904",
+  "scope": "Mounted owned navigation source/isolated Desktop composition only, not full SDK/installed/Cache/TockTutor acceptance",
+  "head": "41bee1024197498ee72003fc43717959c2c72b22",
+  "stagedDelta": "",
+  "index": {
+    "current": {
+      "path": ".git/index",
+      "dev": 16777234,
+      "ino": 342973968,
+      "mode": 33188,
+      "bytes": 324487,
+      "mtimeMs": 1791194818143.2373,
+      "ctimeMs": 1791194818143.577,
+      "sha": "b1b3ee4c42801a5b542210d0054eafbbbef64cdcf83873827ed54596414d10a4"
+    },
+    "binaryBeforeRecorded": false,
+    "attestation": "HEAD and staged tree match. Fresh attestation Git reads use optional locks disabled. Earlier routine whitespace checks did not explicitly set that flag; binary index before was not separately hashed, so raw-index/stat-cache invariance is unproven. No staging or intentional index/HEAD/save/push operation was performed."
+  },
+  "own": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "dev": 16777234,
+      "ino": 234882358,
+      "mode": 33188,
+      "bytes": 41533,
+      "mtimeMs": 1791195047901.2607,
+      "ctimeMs": 1791195047901.2607,
+      "sha": "d7d7d7315c375cc7364e20d0adfba8f3baca6bbc2ecd5106e27ad4d91929622f"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "dev": 16777234,
+      "ino": 281698891,
+      "mode": 33188,
+      "bytes": 17555,
+      "mtimeMs": 1791194689598.4373,
+      "ctimeMs": 1791194689598.4373,
+      "sha": "b8c504cd3a283cbb24c918ee399529013ff532a458cbbf07fbd77d9a8cee68a4"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "dev": 16777234,
+      "ino": 281701528,
+      "mode": 33188,
+      "bytes": 24804,
+      "mtimeMs": 1791194695394.2258,
+      "ctimeMs": 1791194695394.2258,
+      "sha": "3bce7791ef817040553499bcdbfcc1f1f41b9a232bd2800ecb8d15e839cd9dde"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "dev": 16777234,
+      "ino": 281802842,
+      "mode": 33188,
+      "bytes": 45244,
+      "mtimeMs": 1791196642238.0798,
+      "ctimeMs": 1791196642238.0798,
+      "sha": "cf9097be67e5b95cfa2750be4d912293c7f757e5e46b4306e038a2122e874254"
+    },
+    {
+      "path": "tests/user-raycast-navigation.test.ts",
+      "dev": 16777234,
+      "ino": 342953189,
+      "mode": 33188,
+      "bytes": 18498,
+      "mtimeMs": 1791197803650.583,
+      "ctimeMs": 1791197803650.583,
+      "sha": "82f89fdf69be1d72254b9315a97c747417173956e80ab5c2838fb2e30a8500f1"
+    },
+    {
+      "path": "tests/user-raycast-navigation-renderer.test.ts",
+      "dev": 16777234,
+      "ino": 342973875,
+      "mode": 33188,
+      "bytes": 6992,
+      "mtimeMs": 1791196623161.986,
+      "ctimeMs": 1791196623161.986,
+      "sha": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+    }
+  ],
+  "preservedNavigationBaseline": [
+    {
+      "path": "src/user-raycast-contract.ts",
+      "dev": 16777234,
+      "ino": 281738624,
+      "mode": 33188,
+      "bytes": 12100,
+      "mtimeMs": 1790909405288.8772,
+      "ctimeMs": 1790909405288.8772,
+      "sha": "c89545ee2aa91497d255d3b86bb69492804e4db2bbed8c84ad929ccc655c5318"
+    },
+    {
+      "path": "src/trusted-raycast-child.ts",
+      "dev": 16777234,
+      "ino": 176496147,
+      "mode": 33188,
+      "bytes": 16324,
+      "mtimeMs": 1790932997361.4268,
+      "ctimeMs": 1790932997361.4268,
+      "sha": "6a15e49efddc32d37b577fbdda8ab88beadd03d4b1914fb9791a67c923c4b9f3"
+    },
+    {
+      "path": "src/user-raycast-cache.ts",
+      "dev": 16777234,
+      "ino": 342059880,
+      "mode": 33188,
+      "bytes": 49087,
+      "mtimeMs": 1791192091923.9983,
+      "ctimeMs": 1791192091923.9983,
+      "sha": "1bab478d62b786493d518a4bef09c1f3433dbbb9f9ef477e6f58c959e0af5f1f"
+    },
+    {
+      "path": "tests/user-raycast-cache-admission.test.ts",
+      "dev": 16777234,
+      "ino": 342554106,
+      "mode": 33188,
+      "bytes": 10345,
+      "mtimeMs": 1791192262821.1663,
+      "ctimeMs": 1791192262821.1663,
+      "sha": "4868dc161a75ddba6d34ce889c12ef99af875130c6ec5fa7eaac297ec8882009"
+    },
+    {
+      "path": "tests/user-raycast-cache-publication.test.ts",
+      "dev": 16777234,
+      "ino": 342592811,
+      "mode": 33188,
+      "bytes": 15043,
+      "mtimeMs": 1791192768540.501,
+      "ctimeMs": 1791192768540.501,
+      "sha": "1c952a900c3017fe9183e62d4747615307b4b804f7f2be0264f1197b26803669"
+    }
+  ],
+  "protectedMatches": 1889,
+  "classifiedDrift": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-palette-actions.test.tsx",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "src/user-raycast-cache.ts",
+      "owner": "SDK own authorized source"
+    },
+    {
+      "path": "tests/user-raycast-durable-cache.test.ts",
+      "owner": "SDK own authorized source"
+    },
+    {
+      "path": "bin/tockteam",
+      "owner": "Peer-attributed unplanned ctime-only drift from 09:55 real-checkout TockTutor installer test/pnpm linkBin chmod; attribution0f0e333a; no restoration or retroactive authorization, byte/identity/mode preserved",
+      "before": {
+        "path": "bin/tockteam",
+        "dev": 16777234,
+        "ino": 1959502,
+        "mode": 33261,
+        "bytes": 859,
+        "mtimeMs": 1788196337885.4697,
+        "ctimeMs": 1791071658116.214,
+        "sha": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133"
+      },
+      "now": {
+        "path": "bin/tockteam",
+        "dev": 16777234,
+        "ino": 1959502,
+        "mode": 33261,
+        "bytes": 859,
+        "mtimeMs": 1788196337885.4697,
+        "ctimeMs": 1791194145614.74,
+        "sha": "34e63b7fabfa11015975d00252af8b87a362b35618f9f4f01d104affd8f9c133"
+      }
+    },
+    {
+      "path": "plugins/tocktutor/build-manifest.json",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-actions.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-actions.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-actions.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-actions.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-api.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-api.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-api.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client-api.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/client.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/guard.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/guard.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/guard.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/guard.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/host-actions.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/host-actions.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/host-actions.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/host-actions.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/index.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/index.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/index.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/index.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.host.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.host.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.remote-client.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.remote-client.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/typert.remote-client.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/types.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/types.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/types.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/dist/types.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/index.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/index.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/owned-process-windows.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/owned-process-windows.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/owned-process.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/owned-process.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-auth.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-auth.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-channel.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-channel.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-child.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-child.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-native.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-native.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-ownership.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-ownership.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-process.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-process.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-progress.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-progress.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-protocol.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/lib/search-index-protocol.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/client-api.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/client-api.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/client.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/client.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/client.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/fetch.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/fetch.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/index.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/index.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/reader.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/reader.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/review.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/review.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/server.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/server.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/viewer.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-web-clip/lib/viewer.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/lib/index.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-note-vault-tools/lib/index.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/agent-continuation.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/agent-continuation.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/agent-continuation.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/agent-continuation.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/approval.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/approval.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/approval.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/approval.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/assistant-panel.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/assistant-panel.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/assistant-panel.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/assistant-panel.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/client-bundle.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/client-bundle.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/client.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/client.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/client.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/client.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/context.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/context.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/context.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/context.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/index.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/index.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/index.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/index.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/pennivo-child.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/pennivo-child.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/pennivo-child.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/pennivo-child.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/production-turns.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/production-turns.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/production-turns.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/production-turns.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/proposal-state.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/proposal-state.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/proposal-state.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/proposal-state.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/proposals.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/proposals.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/proposals.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/proposals.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/read-tool-registration.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/read-tool-registration.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/read-tool-registration.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/read-tool-registration.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/read-tools.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/read-tools.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/read-tools.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/read-tools.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote-model.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote-model.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote-model.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote-model.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote-types.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote-types.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote-types.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote-types.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/remote.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/search-intelligence.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/search-intelligence.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/search-intelligence.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/search-intelligence.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/text-turn.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/text-turn.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/text-turn.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/text-turn.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/turn-bindings.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/turn-bindings.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/turn-bindings.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/turn-bindings.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/typert.host.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/typert.host.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/typert.remote-client.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/typert.remote-client.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/typert.remote-client.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/write-tool-registration.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/write-tool-registration.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/write-tool-registration.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/write-tool-registration.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/archive.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/archive.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/archive.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/archive.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/backup-engine.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/backup-engine.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/backup-engine.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/backup-engine.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/backup.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/backup.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/backup.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/backup.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/client-api.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/client-api.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/client-api.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/client-api.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/client.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/client.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/client.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/client.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/core.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/core.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/core.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/core.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/engine.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/engine.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/engine.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/engine.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats/converters.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats/converters.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats/converters.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats/converters.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats/markdown.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats/markdown.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats/markdown.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats/markdown.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/index.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/index.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/index.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/index.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/review-panel.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/review-panel.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/review-panel.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/review-panel.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/typert.host.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/typert.host.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/typert.remote-client.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/typert.remote-client.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/typert.remote-client.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/types.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/types.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/types.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/types.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFilterTree.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFilterTree.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFilterTree.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFilterTree.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormula.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormula.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormula.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormula.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaArithmetic.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaArithmetic.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaArithmetic.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaArithmetic.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaDate.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaDate.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaDate.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaDate.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaHtml.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaHtml.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaHtml.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaHtml.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaIcon.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaIcon.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaIcon.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaIcon.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaImage.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaImage.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaImage.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaImage.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaLink.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaLink.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaLink.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaLink.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaMedia.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaMedia.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaMedia.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaMedia.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaObject.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaObject.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaObject.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaObject.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaPath.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaPath.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaPath.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaPath.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaRegex.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaRegex.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaRegex.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaRegex.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaSyntax.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaSyntax.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaSyntax.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaSyntax.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaTags.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaTags.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaTags.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaTags.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaTagsMatch.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaTagsMatch.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaTagsMatch.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaTagsMatch.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaValue.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaValue.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaValue.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseFormulaValue.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseSummaryUnique.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseSummaryUnique.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseSummaryUnique.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/NotesBaseSummaryUnique.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/assistant-panel.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/assistant-panel.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/assistant-panel.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/assistant-panel.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/attachments.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/attachments.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/attachments.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/attachments.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-authoring.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-authoring.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-authoring.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-authoring.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-edit.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-edit.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-edit.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-edit.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-evaluator-provenance.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-evaluator-provenance.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-evaluator-provenance.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-evaluator-provenance.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-executable-view.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-executable-view.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-executable-view.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-executable-view.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-new-note-dialog.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-new-note-dialog.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-new-note-dialog.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-new-note-dialog.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-note.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-note.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-note.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-note.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-parser.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-parser.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-parser.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-parser.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-query.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-query.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-query.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-query.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-spreadsheet.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-spreadsheet.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-spreadsheet.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-spreadsheet.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-view-model.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-view-model.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-view-model.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-view-model.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-view-provenance.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-view-provenance.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-view-provenance.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base-view-provenance.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base64.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base64.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base64.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/base64.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/bookmarks.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/bookmarks.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/bookmarks.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/bookmarks.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-board.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-board.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-board.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-board.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-change.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-change.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-change.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-change.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-edges.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-edges.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-edges.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-edges.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-geometry.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-geometry.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-geometry.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-geometry.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-identity.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-identity.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-identity.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-identity.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-links.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-links.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-links.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-links.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-nodes.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-nodes.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-nodes.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-nodes.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-provenance.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-provenance.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-provenance.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas-provenance.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/capture.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/capture.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/capture.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/capture.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/composer.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/composer.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/composer.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/composer.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-commands.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-commands.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-commands.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-commands.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-search.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-search.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-search.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-search.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-surface.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-surface.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-surface.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-surface.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-widgets.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-widgets.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-widgets.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-widgets.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/embeds.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/external-embeds.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/external-embeds.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/external-embeds.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/external-embeds.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/fonts/FiraCode-VF.woff2",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/fonts/LICENSE.txt",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/image-resize.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/image-resize.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/image-resize.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/image-resize.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/image-viewer.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/image-viewer.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/image-viewer.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/image-viewer.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/index.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/index.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/index.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/index.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/inline-images.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/inline-images.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/inline-images.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/inline-images.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/linked-note-pane.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/linked-note-pane.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/linked-note-pane.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/linked-note-pane.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-authored-history.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-authored-history.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-authored-history.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-authored-history.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-chrome.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-chrome.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-chrome.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-chrome.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-decorations.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-decorations.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-decorations.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-decorations.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-embed-widgets.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-embed-widgets.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-embed-widgets.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-embed-widgets.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-slash-menu.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-slash-menu.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-slash-menu.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-slash-menu.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown-links.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown-links.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown-links.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown-links.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/merge-preview.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/merge-preview.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/merge-preview.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/merge-preview.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/merge-review.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/merge-review.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/merge-review.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/merge-review.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-asset.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-asset.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-asset.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-asset.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-browser.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-browser.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-browser.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-browser.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-contract.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-contract.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-contract.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-contract.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-frame.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-renderer.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-renderer.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-renderer.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/mermaid-renderer.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/milkdown-content.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/milkdown-content.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/milkdown-content.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/milkdown-content.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/milkdown-editor-commands.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/milkdown-editor-commands.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/milkdown-editor-commands.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/milkdown-editor-commands.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/native-actions.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/native-actions.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/native-actions.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/native-actions.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-backlinks.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-backlinks.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-backlinks.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-backlinks.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-graph.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-graph.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-graph.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-graph.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-outline.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-outline.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-outline.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-outline.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/organize.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/organize.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/organize.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/organize.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-layout.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-layout.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-layout.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-layout.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-tabs.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-tabs.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-tabs.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-tabs.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/properties.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/properties.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/properties.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/properties.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/property-suggestions.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/property-suggestions.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/property-suggestions.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/property-suggestions.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/review-panel.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/review-panel.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/review-panel.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/review-panel.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/rich-markdown.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/rich-markdown.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/rich-markdown.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/rich-markdown.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/search-intelligence.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/search-intelligence.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/search-intelligence.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/search-intelligence.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/session.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/session.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/session.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/session.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/settings.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/settings.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/settings.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/settings.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/sidebar-note-menu.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/sidebar-note-menu.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/sidebar-note-menu.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/sidebar-note-menu.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/slash-link-dialog.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/slash-link-dialog.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/slash-link-dialog.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/slash-link-dialog.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-embed-widgets.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-embed-widgets.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-embed-widgets.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-embed-widgets.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-task-widgets.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-task-widgets.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-task-widgets.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-task-widgets.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/typert.host.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/typert.host.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/typert.remote-client.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/typert.remote-client.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/typert.remote-client.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/types.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/types.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/types.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/types.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/utility-panel.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/utility-panel.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/utility-panel.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/utility-panel.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-dialog.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-dialog.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-dialog.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-dialog.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-events.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-events.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-events.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-events.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-properties.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-properties.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-properties.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-properties.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-tags.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-tags.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-tags.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-tags.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/web-viewer-panel.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/web-viewer-panel.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/web-viewer-panel.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/web-viewer-panel.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/workbench-glyph.d.ts",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/workbench-glyph.d.ts.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/workbench-glyph.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/workbench-glyph.js.map",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "plugins/ui/lib/index.js",
+      "owner": "Peer confirmed TockTutor/recursive emitter; preserved, not SDK authorization"
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "owner": "SDK own authorized source"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "owner": "SDK own authorized source"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "owner": "SDK own authorized source"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "owner": "SDK own authorized source"
+    }
+  ],
+  "peerOutputFilesVerified": 646,
+  "peerExtraTupleTouch": {
+    "path": "/Users/taowang/projects/tockteam/plugins/ui/lib/index.js",
+    "sha256": "4669be5bdc8f960d0ce0697ebe719725efc34cf5926257caa152b445e135636f",
+    "sameBytesAsBaseline": true,
+    "mtimeMs": 1791193508907.7944,
+    "emitter": "nested pnpm recursive build includes ../ui; node scripts/build.mjs",
+    "authorization": "Outside the listed TT emit fence; attributed and acknowledged, not retroactively authorized"
+  },
+  "desktop": {
+    "passed": true,
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "dpr": 2,
+      "colorScheme": "dark",
+      "skin": null,
+      "bodySkin": null,
+      "url": "file:///tmp/tockteam-navigation-20261005.noindex-QhvLSj/app/launcher.html",
+      "require": "undefined",
+      "react": "undefined"
+    },
+    "errors": [],
+    "screenshots": [
+      "root-return.png",
+      "form-return.png"
+    ],
+    "assertions": [
+      "real review approval and separate enablement",
+      "only visible handles",
+      "mounted root updates while hidden",
+      "owned visible callback",
+      "Escape clears then pops",
+      "root hook/query restoration",
+      "real clearSearchBar",
+      "two-level popToRoot keep/default clear",
+      "mounted controlled Form survives child push/pop",
+      "native editing Backspace",
+      "only root Escape closes",
+      "actual sandboxed preload/IPC/manager boundary"
+    ],
+    "scope": "first-party isolated composition; not full product, installed, full SDK, Cache or TockTutor acceptance"
+  },
+  "scroll": {
+    "passed": true,
+    "before": {
+      "top": 40,
+      "client": 567,
+      "height": 1632
+    },
+    "kept": 40,
+    "cleared": 0,
+    "errors": [],
+    "assertions": [
+      "real forceScrollToTop:false keeps native scroll",
+      "default real clear scrolls to top",
+      "real bare Backspace pops",
+      "Host-owned Root Escape cancels even a never-completing action and awaits full command cleanup"
+    ]
+  },
+  "pngs": [
+    {
+      "file": "root-return.png",
+      "width": 3024,
+      "height": 1898,
+      "sha256": "078236db6624b06b638d87893db013673e4d6fa2dd477c46a272c58e487945c9",
+      "bytes": 220211
+    },
+    {
+      "file": "form-return.png",
+      "width": 3024,
+      "height": 1898,
+      "sha256": "1583b81c9921e33725ab233db262d04d604029966134df11bd2a173b32070238",
+      "bytes": 152533
+    }
+  ],
+  "placement": {
+    "pid": 10275,
+    "events": [
+      {
+        "windowId": 1,
+        "displayId": 44,
+        "bounds": {
+          "x": 1512,
+          "y": 96,
+          "width": 1366,
+          "height": 994
+        },
+        "visible": true,
+        "focused": false
+      }
+    ],
+    "ready": true,
+    "display": {
+      "accelerometerSupport": "unknown",
+      "bounds": {
+        "x": 1512,
+        "y": 66,
+        "width": 1366,
+        "height": 1024
+      },
+      "colorDepth": 24,
+      "colorSpace": "{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}",
+      "depthPerComponent": 8,
+      "detected": true,
+      "displayFrequency": 60,
+      "id": 44,
+      "internal": false,
+      "label": "OpenDisplay — iPad",
+      "maximumCursorSize": {
+        "width": 0,
+        "height": 0
+      },
+      "monochrome": false,
+      "nativeOrigin": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "scaleFactor": 2,
+      "size": {
+        "width": 1366,
+        "height": 1024
+      },
+      "workArea": {
+        "x": 1512,
+        "y": 96,
+        "width": 1366,
+        "height": 994
+      },
+      "workAreaSize": {
+        "width": 1366,
+        "height": 994
+      },
+      "touchSupport": "unknown"
+    },
+    "port": 55592
+  },
+  "sourceGate": {
+    "tests": 213,
+    "code": 0,
+    "remaining": [],
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/user-raycast-durable-cache.test.ts",
+      "tests/user-raycast-cache-admission.test.ts",
+      "tests/user-raycast-cache-publication.test.ts",
+      "tests/user-raycast-cache.test.ts",
+      "tests/user-raycast-storage.test.ts",
+      "tests/user-raycast-install.test.ts",
+      "tests/user-raycast-action-aliases.test.ts",
+      "tests/user-raycast-environment.test.ts",
+      "tests/user-raycast-launch.test.ts",
+      "tests/user-raycast-navigation.test.ts",
+      "tests/user-raycast-navigation-renderer.test.ts",
+      "tests/user-raycast-renderer.test.ts",
+      "tests/user-raycast-form-renderer.test.ts"
+    ]
+  },
+  "bundledGate": {
+    "tests": 66,
+    "code": 0,
+    "remaining": [],
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/trusted-raycast-can-i-use-actions.test.ts",
+      "tests/trusted-raycast-can-i-use-preference-form.test.ts",
+      "tests/trusted-raycast-can-i-use-runtime.test.ts",
+      "tests/trusted-raycast-effect-callback.test.ts",
+      "tests/trusted-raycast-cached-state.test.ts",
+      "tests/trusted-raycast-view-contract.test.ts",
+      "tests/trusted-raycast-translate-collections.test.ts",
+      "tests/trusted-raycast-renderer.test.ts",
+      "tests/trusted-raycast-ipc-contract.test.ts",
+      "tests/user-raycast-ipc.test.ts",
+      "tests/launcher-security.test.ts"
+    ]
+  },
+  "extraFocused": {
+    "tests": 14,
+    "code": 0,
+    "remaining": [],
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/user-raycast-navigation.test.ts",
+      "tests/user-raycast-navigation-renderer.test.ts"
+    ]
+  },
+  "publicAPI": {
+    "sha256": "da863231fbd172317d3387130a2072b0e1e0ea1148225083529a166adfc009d0",
+    "inputs": [
+      "src/trusted-raycast-effect-callback.ts",
+      "src/user-raycast-environment.ts",
+      "src/user-raycast-oauth.ts",
+      "src/user-raycast-contract.ts",
+      "src/trusted-raycast-compat-api.ts"
+    ],
+    "externals": [
+      "react",
+      "node:crypto",
+      "node:http"
+    ]
+  },
+  "runtime": {
+    "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "node": "24.20.0",
+    "sqlite": "3.53.4"
+  },
+  "stops": [
+    {
+      "id": "c9863a9f-8389-461d-a56e-6bed0536a463",
+      "rootPid": 7530,
+      "recordedPids": [
+        7530,
+        7532,
+        7533,
+        7534
+      ],
+      "remaining": []
+    },
+    {
+      "id": "a84e75ac-6354-4d51-b4a0-7c29ca2eb095",
+      "rootPid": 8225,
+      "recordedPids": [
+        8225,
+        8227,
+        8228,
+        8229
+      ],
+      "remaining": []
+    },
+    {
+      "id": "753f4b0e-f8c0-4e53-bab2-1aae9e0ddb01",
+      "rootPid": 8696,
+      "recordedPids": [
+        8696,
+        8698,
+        8699,
+        8700,
+        8740,
+        9022
+      ],
+      "remaining": []
+    },
+    {
+      "id": "b268f07a-ac1d-4190-a099-71771d8a4450",
+      "rootPid": 9495,
+      "recordedPids": [
+        9495,
+        9497,
+        9498,
+        9499,
+        9551
+      ],
+      "remaining": []
+    },
+    {
+      "id": "91db9aa1-9d0a-4f08-bab2-456714cffdf3",
+      "rootPid": 10275,
+      "recordedPids": [
+        10275,
+        10279,
+        10280,
+        10281,
+        10323,
+        10339
+      ],
+      "remaining": []
+    }
+  ],
+  "failedHarnessAttempts": [
+    {
+      "rootPid": 7446,
+      "reason": "Loader rejects ESM top-level await; fixed private async bootstrap, group ESRCH"
+    },
+    {
+      "rootPid": 7530,
+      "reason": "Private fixture initially called nonexistent state() rather than status(); no child run"
+    },
+    {
+      "rootPid": 8225,
+      "reason": "Private bridge factory needed real preload zero-argument adapter; switched to actual launcher-preload.ts, no child run"
+    },
+    {
+      "rootPid": 9495,
+      "reason": "Final rerun caught own Back disabled-state defect; focused RED, one-line shared outcome fix and clean exact-source native rerun"
+    }
+  ],
+  "custodyScope": "1889 complete tracked/source/artifact tuples matched,6 own source changes and647 peer-attributed tuple touches classified; ignored installer dependency/link metadata was not in the old baseline and is not separately attested",
+  "fullCompatibility": false,
+  "productBuildStageSavePush": false
+}

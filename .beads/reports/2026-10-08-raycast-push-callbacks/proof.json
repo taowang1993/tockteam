@@ -1,0 +1,3628 @@
+{
+  "scope": "Actual first-party public API child + current Manager + existing inert renderer through finite fixture IPC; navigation only, no Host/native calls, product main or installed app",
+  "nativeAcceptance": false,
+  "installedAcceptance": false,
+  "fullAppAcceptance": false,
+  "owned": {
+    "id": "744c80c9-6617-466c-b880-b740607f7abe",
+    "rootPid": 62540,
+    "displayId": 51,
+    "cdpEndpoint": "http://127.0.0.1:50408/",
+    "bounds": {
+      "x": 1512,
+      "y": 96,
+      "width": 1366,
+      "height": 994
+    },
+    "visible": true,
+    "focused": false,
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-UY4Yrf"
+  },
+  "prepared": {
+    "producer": {
+      "pid": 62463,
+      "ppid": 62462
+    },
+    "scene": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463",
+    "previewDetail": true,
+    "previewImages": false,
+    "previewSVG": false,
+    "files": [
+      {
+        "name": "fixture.js",
+        "sha256": "e2ed094622652b26a0011e287a103e8d541e43a2586be90d4d9096c0fdc6505c",
+        "bytes": 276031
+      },
+      {
+        "name": "theme.css",
+        "sha256": "180719529dbdd2b20f7e306e58d98b4ec6ea9a7ad1cf6731911f5d4b4519308f",
+        "bytes": 3103055
+      },
+      {
+        "name": "fixture.html",
+        "sha256": "9a3da1bb30da79568b2bc5cafafe97ece264c2f8c68817b406f4b4ad201e3dd0",
+        "bytes": 607
+      },
+      {
+        "name": "preload.cjs",
+        "sha256": "f09007a818c71efa2b5551777d5848baa8758dc134255d457f31a58a82b98f7d",
+        "bytes": 893
+      }
+    ],
+    "inputPins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fuzzysort@3.1.0/node_modules/fuzzysort/fuzzysort.js",
+        "sha256": "4e5aab04118211060ff3619cdc41b95d7ee3025fed8ecaee4b0ae0fd1372d821",
+        "bytes": 27921
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-to-string@4.0.0/node_modules/mdast-util-to-string/lib/index.js",
+        "sha256": "53015b2b0b7a72aed1c2d880d3c2aaed73972241f968d4a206a18d92fbe57b21",
+        "bytes": 2626
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-to-string@4.0.0/node_modules/mdast-util-to-string/index.js",
+        "sha256": "46fb60d03aacb0a3f66c7be7f7c93e85013076f59d595c7220554b05027d8ada",
+        "bytes": 104
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/decode-named-character-reference@1.3.0/node_modules/decode-named-character-reference/index.dom.js",
+        "sha256": "bbfdff9072ab38fb0669b2fe2fef28e9b36e5cbbeed3592cd13fc29748755dd3",
+        "bytes": 1037
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-chunked@2.0.1/node_modules/micromark-util-chunked/index.js",
+        "sha256": "0776986647dd83ca16594bc02984a288f11e4c8a2d6f81b2487b3c9ef3a34f94",
+        "bytes": 2334
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-combine-extensions@2.0.1/node_modules/micromark-util-combine-extensions/index.js",
+        "sha256": "b2aaec9f3549d92afb610d41b4f5ab73293fbeab0d2b6080ad7a8bd3518e46e1",
+        "bytes": 3318
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-decode-numeric-character-reference@2.0.2/node_modules/micromark-util-decode-numeric-character-reference/index.js",
+        "sha256": "74d2139b3651d79a7f4c1d3b21159d9c89459256e12b263ed2eb6b4fce599f87",
+        "bytes": 1061
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-encode@2.0.1/node_modules/micromark-util-encode/index.js",
+        "sha256": "323cc4fbd190cdcb56be068ff98e104aa2f431ea1039d7e967f3f7891cb859f0",
+        "bytes": 757
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-normalize-identifier@2.0.1/node_modules/micromark-util-normalize-identifier/index.js",
+        "sha256": "6def6e2422ac8905df740d27603d8eaa5d2fdbe41122c40958ac785ff0c8dfe3",
+        "bytes": 1248
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-character@2.1.1/node_modules/micromark-util-character/index.js",
+        "sha256": "0ec487160ae3fa7f375698f9f951a0c5d7d752800bca2e3b1de15e3a07ee0417",
+        "bytes": 7068
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-sanitize-uri@2.0.1/node_modules/micromark-util-sanitize-uri/index.js",
+        "sha256": "c8c100c6e730dd6b19ecaa70ef9f1da99c10c415dc9b6539820d41756c0fc197",
+        "bytes": 3159
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/compile.js",
+        "sha256": "8bf26920007f3a8886c120cd863872d1372d30ccee99bfb549a15135a698e471",
+        "bytes": 26755
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-space@2.0.1/node_modules/micromark-factory-space/index.js",
+        "sha256": "0325d6a34aeb0f069e764ea25a48874c5c1f95b70a35590b9767eef0e66a2617",
+        "bytes": 1514
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/initialize/content.js",
+        "sha256": "a1e1ad9cb372cc3ad2caa172de2f0658a9d38cde01a3f1109041a8b1ea83345e",
+        "bytes": 1721
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/initialize/document.js",
+        "sha256": "a27b0a34fe26d7000ed4e5dfbde302a3dd01eb01d20aaa74c2033694b7b9cac8",
+        "bytes": 10860
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-classify-character@2.0.1/node_modules/micromark-util-classify-character/index.js",
+        "sha256": "fa7b4a93bc117a88844216e2bb8fef3483825bac1d9186126048ca42f1ed3e57",
+        "bytes": 803
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-resolve-all@2.0.1/node_modules/micromark-util-resolve-all/index.js",
+        "sha256": "fa3b71cedce7b6f31ae68720dccfd561b7191e3d7280663cee1400a2dd38698c",
+        "bytes": 784
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/attention.js",
+        "sha256": "0c4d5d13b7c56ed8e3c7b4617a1a2624c827576e652e65140478c47545526314",
+        "bytes": 7172
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/autolink.js",
+        "sha256": "d0762261ea02440fbc81b5facf994bc42ba1561d4c7bf822dd9d09a7c05a69ed",
+        "bytes": 4817
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/blank-line.js",
+        "sha256": "ef542164abcf6a5e6806720105146feba7e340a1f6d8c08c840707208ca76d69",
+        "bytes": 1165
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/block-quote.js",
+        "sha256": "dc87caa801ada12890767e83534b15746097b3cc6c9d5a99c046c1a252632366",
+        "bytes": 2731
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/character-escape.js",
+        "sha256": "8fd107627d4f0363999adf68fadd375a17a7536da8eee96799c805e3e57b3fe4",
+        "bytes": 1173
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/character-reference.js",
+        "sha256": "cc8138483321def7b2f4304df0e76ee2bcea84bb1bc5bc603534063b30ddd959",
+        "bytes": 3300
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/code-fenced.js",
+        "sha256": "ad089ec3656e37e3adbcda1fa873a8377d0b4143d556e279424b65b49f0d209f",
+        "bytes": 9281
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/code-indented.js",
+        "sha256": "179e7327f4c7565b0f1f74042e8fca37f232750f52e8bb4064a8f7602abce01c",
+        "bytes": 4038
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/code-text.js",
+        "sha256": "6e59e9b77a76a825c8cd142b0a2f0495aa5122da271770cb09322456a5207451",
+        "bytes": 4840
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-subtokenize@2.1.0/node_modules/micromark-util-subtokenize/lib/splice-buffer.js",
+        "sha256": "addce56cc7eccc0cb0ba10f7f8eab4c902f5ddf55ff43e0fb2907815ea63440e",
+        "bytes": 7617
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-subtokenize@2.1.0/node_modules/micromark-util-subtokenize/index.js",
+        "sha256": "a70e48d4652be4f956606dcda3e4c13707952dc74b86f6f71990eba88d4a1e79",
+        "bytes": 6851
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/content.js",
+        "sha256": "86fe007055efee6edaecfbb2ccebb9bdd1e7887a45d1c5881bcaa7ed6a973b77",
+        "bytes": 3290
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-destination@2.0.1/node_modules/micromark-factory-destination/index.js",
+        "sha256": "8ef4475091af9f26c98ef6ee0fcccc8964fcbf60c7654b9f3d4af34da2adaa4b",
+        "bytes": 4398
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-label@2.0.1/node_modules/micromark-factory-label/index.js",
+        "sha256": "011484772e200ea32f3139c0a258627af573dcabd78bd4eb514a34495cb4aea0",
+        "bytes": 3210
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-title@2.0.1/node_modules/micromark-factory-title/index.js",
+        "sha256": "1556b0f5d6f04b32d7178ea89b6381b936d7b8a18c92f4ca2844c4c062ed7a89",
+        "bytes": 3063
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-whitespace@2.0.1/node_modules/micromark-factory-whitespace/index.js",
+        "sha256": "8cdbba455b8ff17dee625a111eab27ccf3966ac3840e66a8b21aa0d800c639d4",
+        "bytes": 1203
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/definition.js",
+        "sha256": "800e7ef9f722e2536dc5e9774d0e22b0dcc58770d7a8011dc2c205f5fd263009",
+        "bytes": 5653
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/hard-break-escape.js",
+        "sha256": "a84fdfcc8ad17557345f074d2cc61ac902349ae4666a86c934be7914029a80bd",
+        "bytes": 984
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/heading-atx.js",
+        "sha256": "963cbe1d91fcbd825cb452cea673e1ca874a7533a31a5c48b674cb4817799b40",
+        "bytes": 4386
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-html-tag-name@2.0.1/node_modules/micromark-util-html-tag-name/index.js",
+        "sha256": "da74ea4080075b3f45a13eda9a05789e7038e1560954aff6979daafa68d0f096",
+        "bytes": 1680
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/html-flow.js",
+        "sha256": "907e1b73e4eb1e51e818ab74698872906f3163788aeea7232b36d0d30aafedd0",
+        "bytes": 18627
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/html-text.js",
+        "sha256": "017f2b1f7be2303f4b849394f29430f4daea803dbb7eaf4ce82bb63e42e6c47c",
+        "bytes": 13364
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/label-end.js",
+        "sha256": "0fb2b950e1ed066cc1af4072bb4ff841a640aa8e02a43dc6de288ea8044e67e4",
+        "bytes": 12658
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/label-start-image.js",
+        "sha256": "60877f46d816d25fe11d86e24b703b4501240cdb89d63f7cc978d39af500abb8",
+        "bytes": 1945
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/label-start-link.js",
+        "sha256": "ffdab4c9eb7c16743e91f3b20711cdded335413c279aa4fa76d2d98d515cc0ec",
+        "bytes": 1116
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/line-ending.js",
+        "sha256": "3fa206316adeeb5a76e93c52d044f9ed32c1c1aad3a25346b913fec375ada089",
+        "bytes": 676
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/thematic-break.js",
+        "sha256": "0249d3b4ed750ed74d7b9cdcf7b0ad07048a6fcf735c22a41c43d6f54c8d4a10",
+        "bytes": 1873
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/list.js",
+        "sha256": "86115cefb14f3d7076cfe28a6f06dd805ae4e024b0897eaa897d64db1966c7e4",
+        "bytes": 6251
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/setext-underline.js",
+        "sha256": "36d333f33ee829a005a116ff464f7be89e2311650a36f3837bc20915c2d2d6c9",
+        "bytes": 4282
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/index.js",
+        "sha256": "67211c138962eb4153158d185781612cb5a4f811a7f26f98863d03e7560595b6",
+        "bytes": 1151
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/initialize/flow.js",
+        "sha256": "36a507211b00526d6ec1e9d9cca7547d26a5b01db61bb6d0d94d625d2babe66f",
+        "bytes": 1507
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/initialize/text.js",
+        "sha256": "c0e5b3edbad427ce44aac1b33ed78361c85fc521e52e534cdd43873a0d8e7982",
+        "bytes": 5566
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/constructs.js",
+        "sha256": "afecd299e4b5e7edb3ecba007000c311ed2b7c86e4e28729f9783da9021da2cf",
+        "bytes": 1964
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/create-tokenizer.js",
+        "sha256": "fb3354e4cf38590a70e83f8556e96d717800b4f20e4e30949ae50d8c36ed09d1",
+        "bytes": 15175
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/parse.js",
+        "sha256": "a8e110b17213a26a212332b2c8c39d31c302735c810bb0078e00b752f00552d9",
+        "bytes": 1435
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/postprocess.js",
+        "sha256": "0faf397c79cefaa71f92b00aa11c5b2e954aa7560ceb1c93d85d21853136b5d6",
+        "bytes": 314
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/lib/preprocess.js",
+        "sha256": "b582f16d9bc04d93d388004544be9c5293fda614eb86f8d02b97c3e57b9409e1",
+        "bytes": 3063
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/index.js",
+        "sha256": "0abeeca43ffae89b3d911da05de284f4ea6b80bde67ee8f30d7bc9655f4dad97",
+        "bytes": 1893
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-decode-string@2.0.1/node_modules/micromark-util-decode-string/index.js",
+        "sha256": "d38b07736ff9de94721153d910fd2966608bf8cd423f2dad9c091acf8ef3377d",
+        "bytes": 1250
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-stringify-position@4.0.0/node_modules/unist-util-stringify-position/lib/index.js",
+        "sha256": "9d66941cf43fa4f4faa5912019ad9dae3f1ea3395b0c2fe64c2bcd5c2d4b2c28",
+        "bytes": 2123
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-stringify-position@4.0.0/node_modules/unist-util-stringify-position/index.js",
+        "sha256": "7b80d608db2ab15251da8c71c4ed8029102b16677d80f4977487136e6b9e5774",
+        "bytes": 49
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown/lib/index.js",
+        "sha256": "2b19a9873232679ef08429e08c5836c865a54d8113ae5d58cb9409a60863727b",
+        "bytes": 29022
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown/index.js",
+        "sha256": "b5ac1d75a898f7e28ae90ce26ab937b5f574bd5b4e8c17745bd15ba78a4a33f5",
+        "bytes": 89
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-detail-markdown.ts",
+        "sha256": "1fb456dde335025760793bcd7eedabdca3cca02f29eec6d5a4df87d1b9965189",
+        "bytes": 4403
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+        "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021",
+        "bytes": 10956
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+        "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998",
+        "bytes": 5251
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+        "sha256": "b8dc325e4223356e83d7b7c7ccfb8f2621bef76b1f6672ef5780fc0b44ccc9c0",
+        "bytes": 76638
+      }
+    ],
+    "publicApiProjection": {
+      "type": "root",
+      "props": {},
+      "children": [
+        {
+          "type": "raycast-detail",
+          "props": {
+            "markdown": "# Readable Detail\n\n**Bold** and *Italic* with `literal <script>`.\n\n> A quoted note.\n\n3. First item\n   - Nested item\n4. Second item\n\n```ts\nconst value = \"<script>Not Executable</script>\";\n```\n\n---\n\n[Website](https://example.invalid) and ![Preview](https://example.invalid/image)\n\n<img src=\"https://example.invalid/x\" onerror=\"alert(1)\">",
+            "isLoading": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail-metadata",
+              "props": {},
+              "children": [
+                {
+                  "type": "raycast-detail-label",
+                  "props": {
+                    "title": "Source",
+                    "text": "Isolated First-Party Component"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-detail-label",
+                  "props": {
+                    "title": "Literal Label",
+                    "text": "<script>Not Executable</script>"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-detail-link",
+                  "props": {
+                    "title": "Website",
+                    "text": "Open the Example Website",
+                    "actionEventId": "action-0"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "theme": {
+      "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js",
+      "sha256": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761",
+      "sheets": 6,
+      "stagedDSH": "0.1.2-rc.1",
+      "pinnedDSH": "0.1.2-rc.1"
+    },
+    "CSSDiscovery": "Current renderer plus CommonMark helper",
+    "sourcePins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-grid-proof.mjs",
+        "sha256": "4fdbc125cd865154d5ffd8ee70101a15012cb784d6e57ea1d12cfafaf2bbf235"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-proof.test.ts",
+        "sha256": "6816b25a747d2d77bb725d806ae38b409fb25ad7f4681e43205cb20cbb8b85b3"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs",
+        "sha256": "b95dea59264bb20e9d3cc902399a455d0c1d9268cbd6f35e9920d68e8710c167"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+        "sha256": "9e715f73b7c205e40165d8bfa671d16988a2552c469bb29c1b3d57a5e29739d5"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+        "sha256": "1df85abd843e10843d57ac3e7f0aec0e3ad87114363eb57634949a8527d4b680"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+        "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-assets.ts",
+        "sha256": "d5f87bcd23ff9eddb189b13dcd6ef82e5e157f5a17be808da9bb4934631c390a"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+        "sha256": "1bcd977b5e88cf23ac60bb94209632279d85ec6ac38d122ff709b2ff893e9470"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+        "sha256": "b8dc325e4223356e83d7b7c7ccfb8f2621bef76b1f6672ef5780fc0b44ccc9c0"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+        "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+        "sha256": "407a90dd0afb996806fc788a8b24717079633c6ae3ba2df4b1dfb0265d73dfe1"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-build.test.ts",
+        "sha256": "2073e0d5bd76693a6bb60693c8c692fdc0ac675a05f519591e0c8e3e9204de05"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-api.test.ts",
+        "sha256": "a78f2c96392cb647f855843bd8e07acdf4002c15461a5038b32f12dbbc73877d"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-limits.test.ts",
+        "sha256": "14f7550c0a7b226a1880171cc4748ce38f8b79c3a69b1e49e0ece38f4fbb6b61"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-renderer.test.ts",
+        "sha256": "a4b5d308cd3ae088ed8ba578027c4a79ed2ae8d65319afdeed5b8fa2a77713ee"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-content.test.ts",
+        "sha256": "e7cd252cb5e0827d73eeffd4d76724ddc4add2ca7b25901480622b09cd1e58ab"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-images.test.ts",
+        "sha256": "8152ea42cda4853ea8ca0bad1113a4da6b6afb7d77dbf72e968b0707f2e30c10"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-runtime.test.ts",
+        "sha256": "f4db90f71148a61e99f98d6a729ddc950d04c8755927fe62a76d6102ead1df5d"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg.test.ts",
+        "sha256": "9200caef19e2691ebd9b02cddf6c07d023f41e1faebd49a72ea7e4a896db5b1e"
+      }
+    ],
+    "browserReactImports": false,
+    "extensionCodeExecuted": false,
+    "previewMarkdown": true,
+    "projectionMethod": "Actual first-party public API child + current Manager + existing inert renderer through finite fixture IPC; navigation only, no Host/native calls, product main or installed app",
+    "previewWebLinks": true,
+    "commandDigest": "adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517",
+    "nodePath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "artifact": "/Users/taowang/projects/tockteam/plugins/trusted-raycast/vendor/google-translate.tar",
+    "fakeBrowser": true,
+    "firstPartyCommand": true,
+    "staticSubmenu": false,
+    "pushActions": true,
+    "mode": "isolated-push-actions",
+    "deadline": 1791475893117,
+    "mainInputPins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-descriptors.ts",
+        "sha256": "0cfd4354fa0bc95dc97321f3021bd11ba50f3dd304842879e23a0915d8868f0e",
+        "bytes": 2648
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-artifact-admission.ts",
+        "sha256": "6f044a007af244f6866186f3c3628559c8fe63673654a9179f7a490faf20682d",
+        "bytes": 9233
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu.ts",
+        "sha256": "dc9dd000ca3f06e4e2f30448efaf7f28e2ad6394b759a0725d5422a149e0e34e",
+        "bytes": 1677
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-owned-directory.ts",
+        "sha256": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7",
+        "bytes": 3167
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+        "sha256": "6b79db6e4a58137e1e620d5df3af6921793f3ca00937cb3c216abc1c92e8efd6",
+        "bytes": 17981
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+        "sha256": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056",
+        "bytes": 1418
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-environment.ts",
+        "sha256": "0e9fa76235abae1ebaf84b7c7112706cfe772ffd54142c96cadd9b291723b220",
+        "bytes": 866
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+        "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021",
+        "bytes": 10956
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/util.js",
+        "sha256": "870ccd88a5d51e35ef8cbc59e7f2a35d31defc87aded9c06023ae57838851901",
+        "bytes": 1644
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/validator.js",
+        "sha256": "5e1616dcda3c68bbcf7002f6c4298d85ec1ecd98ffa68fb3da132da2e78ecf3b",
+        "bytes": 14483
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entities.js",
+        "sha256": "da0695ca178fc6167d576b0d06f45b7ce32f60a4b2839a0026cd1424a5e0f679",
+        "bytes": 19128
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/EntityDecoder.js",
+        "sha256": "cf01acfb0194fc32fe6112d13f65885aa3cb755f36ec6de2d1d3cafc5533ea4d",
+        "bytes": 21357
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/entityTries.js",
+        "sha256": "40e90f52cce6863898f889f94ae6049dc6b11eabc5247970b8c7b671d243d32e",
+        "bytes": 1801
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/EntityEncoder.js",
+        "sha256": "9493e54bb1ea661532bf397378c272e59b12800cd69f4663070009f0087fab0d",
+        "bytes": 6324
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/src/index.js",
+        "sha256": "74782baff73d4aa2fcd38e1197a04e4d75e2ffe9907d1d2c1d51377faea4fc50",
+        "bytes": 466
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js",
+        "sha256": "d943ad232c4b64df25690afb3fe87006d805135a3a26560ffd910b112bf17dac",
+        "bytes": 5402
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js",
+        "sha256": "bd675346437237807b4973fd47897e57fa1d556b0d33d987d5c12764c2e7d8e4",
+        "bytes": 1304
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js",
+        "sha256": "510b7164f32bb36613ad67c151ba86a61fc883d8778fc88ba2fc6586d0f95972",
+        "bytes": 14446
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/strnum.js",
+        "sha256": "43df7bc95ced2557e36402a8d5d4a69e48cc507148500cd5f502bd91ac40070c",
+        "bytes": 6345
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/ignoreAttributes.js",
+        "sha256": "40bdf3ab37f544b9f8ea7e474114f489a77ed3247e0be597b9e83e01688e8c80",
+        "bytes": 586
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Expression.js",
+        "sha256": "c24531320e7f2a69708fa8127b660bfb0efaa3a26636e6f56209f8cf4e984b9a",
+        "bytes": 6795
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/ExpressionSet.js",
+        "sha256": "89d2335b67052ed006be2be220123a6f5bcbf43fc91404f450463c0e3d71555d",
+        "bytes": 6580
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/Matcher.js",
+        "sha256": "906d520a7206a23a7582b0f7672e8c0cb183fd05d8176d9b06a514799347ca57",
+        "bytes": 14448
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/src/index.js",
+        "sha256": "606eddd6b95c245f5cf90239483a747032800e2913198554c078d40dcd4210de",
+        "bytes": 849
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js",
+        "sha256": "99bd553fda2561615a2a6d57a2a34d22da9c753216a91b6869e1ac590a9e0a4c",
+        "bytes": 29145
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/node2json.js",
+        "sha256": "33f4ab0bedaf78feabeb6a47d038c8da74cc69aa571ea3550111e486730165dc",
+        "bytes": 5523
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js",
+        "sha256": "fd50203b87c8f27ad31abbe4a7541d4a16707bf5a9a9369dcf5bd2ffcafcb1ee",
+        "bytes": 2662
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/util.js",
+        "sha256": "6bbbae10862a8ff1571a3deabc66d4548b89b46c48a8786fb99715e19b0947ac",
+        "bytes": 504
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/xml-naming@0.1.0/node_modules/xml-naming/src/index.js",
+        "sha256": "ebdaa8d1ac41dbb15c842b0dcb091adb9c13e4a76f33b1537fcddfafb674cf11",
+        "bytes": 9657
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/orderedJs2Xml.js",
+        "sha256": "bc0e8008c69e41bd7c5638ba2d4e0f8b86c1e8256bc2b467d72891e3a2a5a5a6",
+        "bytes": 13437
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/ignoreAttributes.js",
+        "sha256": "40bdf3ab37f544b9f8ea7e474114f489a77ed3247e0be597b9e83e01688e8c80",
+        "bytes": 586
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/src/fxb.js",
+        "sha256": "5ace55637bbb68feec478e6d78382ebb15b7992b4293a0186eee7c919151845e",
+        "bytes": 22632
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js",
+        "sha256": "bcc5325758b3b940384c7bf2a7132874421989c2561a59dc49c4ef0b88c352dc",
+        "bytes": 228
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/fxp.js",
+        "sha256": "587bee5d27b6dbc99d24f472ea93028659610c3496be7d667e72483483c3f3ba",
+        "bytes": 259
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+        "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998",
+        "bytes": 5251
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+        "sha256": "407a90dd0afb996806fc788a8b24717079633c6ae3ba2df4b1dfb0265d73dfe1",
+        "bytes": 3797
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-contract.ts",
+        "sha256": "93ebc19017a0b4b4e54842e26b2205fb040e4ddafcf251cb34265e111402928a",
+        "bytes": 13606
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-contract.ts",
+        "sha256": "6606e3634a2698c888e0cc8552aab28095e8295a807b3de3a2999d862d6ddb3d",
+        "bytes": 27260
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+        "sha256": "1bcd977b5e88cf23ac60bb94209632279d85ec6ac38d122ff709b2ff893e9470",
+        "bytes": 31429
+      }
+    ],
+    "entrySha256": "0fbfd8340fc2fdcb39688fc22c8a571a34710d3f4a17321c533f0f2133d349c9",
+    "commandPins": [
+      {
+        "name": "package.json",
+        "sha256": "f2e30187a40c167f3b8f68d4aeb1f95ccc12af60e2b086b1cc28cb3b7e7fe0a8"
+      },
+      {
+        "name": "show.js",
+        "sha256": "ceb5bea4f6e4341e75a728581508a53e82e17dee576b2d4cc573c92e791726db"
+      }
+    ],
+    "runtimePins": [
+      {
+        "name": "api.mjs",
+        "sha256": "c3aa2616e06d637155b8690f5e211347352fcbae956571e3e8360ebf46ae1005"
+      },
+      {
+        "name": "child.mjs",
+        "sha256": "9e46ca551e108eb22a94fe066bc1e4b2355165012a6fb843b0b7cc7a1f824b53"
+      }
+    ]
+  },
+  "playwrightBinding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "errors": [],
+  "requests": [],
+  "witnesses": [
+    {
+      "bytes": 276031,
+      "sha256": "e2ed094622652b26a0011e287a103e8d541e43a2586be90d4d9096c0fdc6505c"
+    }
+  ],
+  "observations": [
+    {
+      "phase": "initial-no-callback",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nMarkdown (Text Only)\nPush Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n0\nLast Callback\nNot Called\nRoot Mount\n1\nPush Current\nPush Legacy\nCallback Error",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back to Search",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Current",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Legacy",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Callback Error",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 0,
+        "messages": [
+          {
+            "type": "ready"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "Push Current",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nPushed View\n\nThe target is mounted once. No native effect is requested.\n\nCallback Count\n1\nLast Callback\nCurrent\nRoot Mount\n1\nTarget Mount\n1\nReturn to Root",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Return to Root",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 1,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "root-restored-1",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nPush Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n1\nLast Callback\nCurrent\nRoot Mount\n1\nPush Current\nPush Legacy\nCallback Error",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back to Search",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Current",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Legacy",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Callback Error",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 2,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "Push Legacy",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nPushed View\n\nThe target is mounted once. No native effect is requested.\n\nCallback Count\n2\nLast Callback\nLegacy\nRoot Mount\n1\nTarget Mount\n2\nReturn to Root",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Return to Root",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 3,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "root-restored-2",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nPush Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n2\nLast Callback\nLegacy\nRoot Mount\n1\nPush Current\nPush Legacy\nCallback Error",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back to Search",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Current",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Legacy",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Callback Error",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 4,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "callback-error-target-retained-no-replay",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nError: Push Callback Failed\n\nMarkdown (Text Only)\nPushed View\n\nThe target is mounted once. No native effect is requested.\n\nCallback Count\n3\nLast Callback\nError\nRoot Mount\n1\nTarget Mount\n3\nReturn to Root",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Return to Root",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 5,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Push Callback Failed"
+          },
+          {
+            "type": "patch"
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "root-restored-3",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nPush Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n3\nLast Callback\nError\nRoot Mount\n1\nPush Current\nPush Legacy\nCallback Error",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back to Search",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Current",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Legacy",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Callback Error",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 6,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Push Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "Push Current",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nPushed View\n\nThe target is mounted once. No native effect is requested.\n\nCallback Count\n4\nLast Callback\nCurrent\nRoot Mount\n1\nTarget Mount\n4\nReturn to Root",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Return to Root",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 7,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Push Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "root-restored-4",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nPush Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n4\nLast Callback\nCurrent\nRoot Mount\n1\nPush Current\nPush Legacy\nCallback Error",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back to Search",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Current",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Legacy",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Callback Error",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 8,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Push Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": false
+      }
+    },
+    {
+      "phase": "owner-closed-stale-action-blocked",
+      "host": {
+        "calls": 0,
+        "pending": false,
+        "events": 8,
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": false,
+            "message": "Error: Push Callback Failed"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          },
+          {
+            "type": "patch"
+          },
+          {
+            "type": "outcome",
+            "succeeded": true,
+            "message": ""
+          }
+        ],
+        "errors": [],
+        "cleanup": true
+      }
+    }
+  ],
+  "cleanupPending": false,
+  "captureChecksPassed": true,
+  "publication": true,
+  "pushActionFlow": {
+    "callbacks": 4,
+    "rootMounts": 1,
+    "targetMounts": 4,
+    "staleActionRejected": true,
+    "nativeCalls": 0
+  },
+  "capture": {
+    "file": "open-actions-preview.png",
+    "sha256": "c445633abbe5ae4c51503acad27a2a9dca60ba79a0cea6bbabe1cfd7c1fa08e7",
+    "bytes": 188959,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "state": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "fontsReady": true,
+      "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+      "mode": "isolated-push-actions",
+      "text": "Push Actions — No Native Effects\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nPush Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n4\nLast Callback\nCurrent\nRoot Mount\n1\nPush Current\nPush Legacy\nCallback Error",
+      "activeHTML": false,
+      "buttons": [
+        {
+          "text": "Back to Search",
+          "disabled": false,
+          "focused": false,
+          "type": "button"
+        },
+        {
+          "text": "Fetch Public Source",
+          "disabled": false,
+          "focused": false,
+          "type": "button"
+        },
+        {
+          "text": "Choose Built Folder",
+          "disabled": false,
+          "focused": false,
+          "type": "button"
+        },
+        {
+          "text": "Open Command",
+          "disabled": false,
+          "focused": false,
+          "type": "button"
+        },
+        {
+          "text": "Disable",
+          "disabled": false,
+          "focused": false,
+          "type": "button"
+        },
+        {
+          "text": "Remove Extension",
+          "disabled": false,
+          "focused": false,
+          "type": "button"
+        },
+        {
+          "text": "Push Current",
+          "disabled": false,
+          "focused": true,
+          "type": "button"
+        },
+        {
+          "text": "Push Legacy",
+          "disabled": false,
+          "focused": false,
+          "type": "button"
+        },
+        {
+          "text": "Callback Error",
+          "disabled": false,
+          "focused": false,
+          "type": "button"
+        }
+      ]
+    },
+    "rendererGeometryEmulated": true
+  },
+  "fixtureClosed": true,
+  "finishedAt": 1791475546578,
+  "sourceReturn": {
+    "at": "2026-10-08T16:08:22.532Z",
+    "goalId": "a5ba7f59-4813-4056-9b07-234828b79fe3",
+    "task": "tockteam-qwzg.8.9.6",
+    "scope": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scope.json",
+    "sourceReturned": true,
+    "clocksNotExtended": true,
+    "sources": {
+      "scripts/user-raycast-open-action-proof.mjs": {
+        "sha256": "44cb80886e39e9b9c4bb5b7c30b9ba78ae4a0d628b4cb03c3abb628a6b9e668a",
+        "mode": 33188,
+        "size": 30649,
+        "mtimeMs": 1791475348782.6702,
+        "ctimeMs": 1791475348782.6702
+      },
+      "tests/user-raycast-push-action-proof.test.ts": {
+        "sha256": "1e85190a868c68af8adb88556d79ea218169fbcb18ffb2434b59272547fd7d48",
+        "mode": 33188,
+        "size": 1804,
+        "mtimeMs": 1791475243753.6597,
+        "ctimeMs": 1791475243753.6597
+      }
+    },
+    "head": "41bee1024197498ee72003fc43717959c2c72b22",
+    "index": "",
+    "status": "M .agents/uiux/tocktutor/content-alignment.json\n M .agents/uiux/tocktutor/screenshots/tocktutor-editor-source.png\n M .agents/uiux/tocktutor/screenshots/tocktutor-file-recovery.png\n M .agents/uiux/tocktutor/screenshots/tocktutor-live-preview-lower.png\n M .agents/uiux/tocktutor/screenshots/tocktutor-new-note.png\n M .agents/uiux/tocktutor/screenshots/tocktutor-note-actions-menu.png\n M .agents/uiux/tocktutor/screenshots/tocktutor-search.png\n M .agents/uiux/tocktutor/tocktutor.html\n M AGENTS.md\n M THIRD_PARTY_NOTICES.md\n M client.d.ts\n M package.json\n M plugins/sidebar/src/client.ts\n M plugins/sidebar/src/client/tocktutor-route.ts\n M plugins/skins/src/client/plugin.tsx\n M plugins/skins/src/client/tailwind.css\n M plugins/tocktutor/build-manifest.json\n M plugins/tocktutor/packages/tockbot-note-runtime/lib/index.d.ts\n M plugins/tocktutor/packages/tockbot-note-runtime/lib/index.js\n M plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client-api.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-surface.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-surface.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-surface.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/editor-surface.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/host-read.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/linked-note-pane.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/linked-note-pane.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/linked-note-pane.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor-runtime.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/live-preview-editor.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/merge-review.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/native-actions.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/native-actions.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/native-actions.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/native-actions.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-backlinks.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-backlinks.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-backlinks.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-backlinks.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-graph.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-graph.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-graph.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-graph.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-tabs.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-tabs.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-tabs.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/pane-tabs.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/session.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/session.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/session.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/session.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/settings.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/settings.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/settings.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/settings.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor-runtime.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/source-editor.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/typert.host.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/typert.remote-client.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/typert.remote-client.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/typert.remote-client.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/types.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/types.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/utility-panel.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/utility-panel.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/utility-panel.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/utility-panel.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-dialog.d.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-dialog.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-dialog.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-dialog.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-properties.d.ts.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-properties.js\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/vault-properties.js.map\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/scripts/generate-typert.mjs\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/client-api.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-review.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/native-actions.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-backlinks.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/pane-tabs.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/utility-panel.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-dialog.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/vault-properties.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/host-read-transport.test.ts\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-suggestions.test.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-ui.test.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-linked-panes.test.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx\n M plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/vault-properties.test.tsx\n M pnpm-lock.yaml\n M scripts/tocktutor-markdown-slash-checks.js\n M scripts/tocktutor-slash-menu-checks.js\n M scripts/user-raycast-build.mjs\n M src/client-contract.ts\n M src/client.ts\n M src/contracts.ts\n M src/desktop-native-policy.ts\n M src/launcher.ts\n M src/main.ts\n M src/preload.ts\n M src/trusted-raycast-compat-api.ts\n M src/user-raycast-child.ts\n M src/user-raycast-contract.ts\n M src/user-raycast-manager.ts\n M src/user-raycast-renderer.ts\n M src/user-raycast-storage.ts\n M tests/tailwind.test.ts\n M tests/tocktutor-gallery.test.ts\n M tests/user-raycast-action-aliases.test.ts\n M tests/user-raycast-cache.test.ts\n M tests/user-raycast-form-date.test.ts\n M tests/user-raycast-form-persistence.test.ts\n M tests/user-raycast-runtime.test.ts\n M tests/user-raycast-storage.test.ts\n?? .agents/uiux/tocktutor/latest-captures/2026-10-06/command-palette.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-06/empty-tab.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-06/obsidian-empty-tab.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-06/proof.json\n?? .agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-note-wording/tocktutor-note-actions-menu.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-trash/tocktutor-note-actions-menu.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-attachments-embeds.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-backlinks-unlinked-expanded.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-file-recovery.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph-global.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-properties.png\n?? .agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-search.png\n?? .beads/plans/2026-10-05-raycast-cache-allocation-record.md\n?? .beads/plans/2026-10-05-tocktutor-palette-commands.md\n?? .beads/plans/2026-10-06-tocktutor-attachments-embeds-ux.md\n?? .beads/plans/2026-10-08-tocktutor-graph-queries-and-color-groups.md\n?? .beads/plans/2026-10-08-tocktutor-local-graph-filters.md\n?? .beads/reports/2026-10-05-raycast-cache-admission-and-publication.md\n?? .beads/reports/2026-10-05-raycast-cache-failure-boundaries.md\n?? .beads/reports/2026-10-05-raycast-cache-lru.md\n?? .beads/reports/2026-10-05-raycast-cache-stable-record-review.md\n?? .beads/reports/2026-10-05-raycast-collections.md\n?? .beads/reports/2026-10-05-raycast-collections/bounded-results.png\n?? .beads/reports/2026-10-05-raycast-collections/checks.js\n?? .beads/reports/2026-10-05-raycast-collections/custom-results.png\n?? .beads/reports/2026-10-05-raycast-collections/default-filter.png\n?? .beads/reports/2026-10-05-raycast-collections/grid-filter.png\n?? .beads/reports/2026-10-05-raycast-collections/proof.json\n?? .beads/reports/2026-10-05-raycast-larger-cache-native.md\n?? .beads/reports/2026-10-05-raycast-navigation.md\n?? .beads/reports/2026-10-05-raycast-navigation/form-return.png\n?? .beads/reports/2026-10-05-raycast-navigation/navigation-proof.json\n?? .beads/reports/2026-10-05-raycast-navigation/root-return.png\n?? .beads/reports/2026-10-05-tocktutor-empty-properties/capture.js\n?? .beads/reports/2026-10-05-tocktutor-empty-properties/new-note.png\n?? .beads/reports/2026-10-05-tocktutor-empty-properties/previous-new-note.png\n?? .beads/reports/2026-10-05-tocktutor-empty-properties/proof.json\n?? .beads/reports/2026-10-05-tocktutor-file-recovery-dialog-proof/previous-recovery.png\n?? .beads/reports/2026-10-05-tocktutor-file-recovery-dialog-proof/proof.json\n?? .beads/reports/2026-10-05-tocktutor-file-recovery-dialog.md\n?? .beads/reports/2026-10-05-tocktutor-note-actions/build-after.json\n?? .beads/reports/2026-10-05-tocktutor-note-actions/capture.js\n?? .beads/reports/2026-10-05-tocktutor-note-actions/cleanup.json\n?? .beads/reports/2026-10-05-tocktutor-note-actions/previous-menu.png\n?? .beads/reports/2026-10-05-tocktutor-note-actions/proof.json\n?? .beads/reports/2026-10-05-tocktutor-palette-commands.md\n?? .beads/reports/2026-10-05-tocktutor-palette-commands/command-palette.png\n?? .beads/reports/2026-10-05-tocktutor-palette-commands/find-in-current-file.png\n?? .beads/reports/2026-10-05-tocktutor-palette-commands/proof.json\n?? .beads/reports/2026-10-05-tocktutor-palette-existing-actions.md\n?? .beads/reports/2026-10-05-tocktutor-quote-thin/capture.js\n?? .beads/reports/2026-10-05-tocktutor-quote-thin/prepare.js\n?? .beads/reports/2026-10-05-tocktutor-quote-thin/previous-lower.png\n?? .beads/reports/2026-10-05-tocktutor-quote-thin/proof.json\n?? .beads/reports/2026-10-05-tocktutor-quote-thin/themes.js\n?? .beads/reports/2026-10-05-tocktutor-search-dividers/checks.js\n?? .beads/reports/2026-10-05-tocktutor-search-dividers/previous-search.png\n?? .beads/reports/2026-10-05-tocktutor-search-dividers/proof.json\n?? .beads/reports/2026-10-05-tocktutor-search-dividers/tocktutor-search.png\n?? .beads/reports/2026-10-05-tocktutor-source-retake/capture.js\n?? .beads/reports/2026-10-05-tocktutor-source-retake/previous-source.png\n?? .beads/reports/2026-10-05-tocktutor-source-retake/proof.json\n?? .beads/reports/2026-10-06-guarded-runner-repair.md\n?? .beads/reports/2026-10-07-raycast-grid-color-preview.md\n?? .beads/reports/2026-10-07-raycast-grid-secondary-color-fix.md\n?? .beads/reports/2026-10-07-tocktutor-creation-palette-proof/creation-commands.png\n?? .beads/reports/2026-10-07-tocktutor-creation-palette-proof/new-canvas.png\n?? .beads/reports/2026-10-07-tocktutor-creation-palette-proof/new-folder.png\n?? .beads/reports/2026-10-07-tocktutor-creation-palette-proof/new-note-to-right.png\n?? .beads/reports/2026-10-07-tocktutor-creation-palette-proof/proof.json\n?? .beads/reports/2026-10-07-tocktutor-creation-palette.md\n?? .beads/reports/2026-10-07-tocktutor-note-actions-trash/proof.json\n?? .beads/reports/2026-10-07-tocktutor-note-actions-trash/report.md\n?? .beads/reports/2026-10-07-tocktutor-note-actions-trash/verification.json\n?? .beads/reports/2026-10-07-tocktutor-note-actions-wording/proof.json\n?? .beads/reports/2026-10-07-tocktutor-note-actions-wording/report.md\n?? .beads/reports/2026-10-07-tocktutor-note-actions-wording/verification.json\n?? .beads/reports/2026-10-07-tocktutor-recovery-preparation-review.md\n?? .beads/reports/2026-10-07-tocktutor-remaining-comparisons/proof.json\n?? .beads/reports/2026-10-07-tocktutor-remaining-comparisons/report.md\n?? .beads/reports/2026-10-07-tocktutor-remaining-palette-audit-gcfp.md\n?? .beads/reports/2026-10-08-raycast-browser-action-callbacks.md\n?? .beads/reports/2026-10-08-raycast-browser-action-callbacks/proof.json\n?? .beads/reports/2026-10-08-raycast-cache-reconciliation-and-api-fixture.md\n?? .beads/reports/2026-10-08-raycast-detail-commonmark.md\n?? .beads/reports/2026-10-08-raycast-detail-commonmark/detail-markdown-preview.png\n?? .beads/reports/2026-10-08-raycast-detail-commonmark/proof.json\n?? .beads/reports/2026-10-08-raycast-detail-tag-controls.md\n?? .beads/reports/2026-10-08-raycast-detail-tag-controls/detail-tag-preview.png\n?? .beads/reports/2026-10-08-raycast-detail-tag-controls/proof.json\n?? .beads/reports/2026-10-08-raycast-detail-web-links.md\n?? .beads/reports/2026-10-08-raycast-detail-web-links/detail-links-preview.png\n?? .beads/reports/2026-10-08-raycast-detail-web-links/proof.json\n?? .beads/reports/2026-10-08-raycast-grid-raster-artwork.md\n?? .beads/reports/2026-10-08-raycast-grid-raster-artwork/grid-artwork-preview.png\n?? .beads/reports/2026-10-08-raycast-grid-raster-artwork/proof.json\n?? .beads/reports/2026-10-08-raycast-grid-vector-artwork.md\n?? .beads/reports/2026-10-08-raycast-grid-vector-artwork/grid-vector-preview.png\n?? .beads/reports/2026-10-08-raycast-grid-vector-artwork/proof.json\n?? .beads/reports/2026-10-08-raycast-open-actions.md\n?? .beads/reports/2026-10-08-raycast-open-actions/open-actions-preview.png\n?? .beads/reports/2026-10-08-raycast-open-actions/proof.json\n?? .beads/reports/2026-10-08-raycast-static-action-groups.md\n?? .beads/reports/2026-10-08-raycast-static-action-groups/open-actions-preview.png\n?? .beads/reports/2026-10-08-raycast-static-action-groups/proof.json\n?? .beads/reports/2026-10-08-tocktutor-base-and-support-commands.md\n?? .beads/reports/2026-10-08-tocktutor-editor-tools-evidence/editor-tools.png\n?? .beads/reports/2026-10-08-tocktutor-editor-tools-evidence/multiple-cursors.png\n?? .beads/reports/2026-10-08-tocktutor-editor-tools-evidence/proof.json\n?? .beads/reports/2026-10-08-tocktutor-editor-tools-evidence/reading-default.png\n?? .beads/reports/2026-10-08-tocktutor-editor-tools.md\n?? .beads/reports/2026-10-08-tocktutor-graph-queries-and-color-groups.md\n?? .beads/reports/2026-10-08-tocktutor-graph-reliability.md\n?? .beads/reports/2026-10-08-tocktutor-graph-reliability/graph-implementation.patch\n?? .beads/reports/2026-10-08-tocktutor-graph-reliability/proof.json\n?? .beads/reports/2026-10-08-tocktutor-graph-reliability/tocktutor-graph-global.png\n?? .beads/reports/2026-10-08-tocktutor-graph-reliability/tocktutor-graph.png\n?? .beads/reports/2026-10-08-tocktutor-local-graph-filters.md\n?? .beads/reports/2026-10-08-tocktutor-local-graph-filters/filtered-orphans.png\n?? .beads/reports/2026-10-08-tocktutor-local-graph-filters/linked-local-graph.png\n?? .beads/reports/2026-10-08-tocktutor-local-graph-filters/local-directions.png\n?? .beads/reports/2026-10-08-tocktutor-local-graph-filters/local-neighbors.png\n?? .beads/reports/2026-10-08-tocktutor-local-graph-filters/proof.json\n?? .beads/reports/2026-10-08-tocktutor-writing-palette-proof/current-tab-note.png\n?? .beads/reports/2026-10-08-tocktutor-writing-palette-proof/last-note-focus.png\n?? .beads/reports/2026-10-08-tocktutor-writing-palette-proof/proof.json\n?? .beads/reports/2026-10-08-tocktutor-writing-palette-proof/wide-reading.png\n?? .beads/reports/2026-10-08-tocktutor-writing-palette-proof/writing-preferences.png\n?? .beads/reports/2026-10-08-tocktutor-writing-palette.md\n?? .playwright-cli/page-2026-10-05T13-43-56-884Z.yml\n?? .playwright-cli/page-2026-10-05T13-47-35-130Z.yml\n?? .playwright-cli/page-2026-10-05T15-00-00-957Z.yml\n?? .playwright-cli/page-2026-10-05T15-19-59-181Z.yml\n?? .playwright-cli/page-2026-10-05T15-40-30-518Z.yml\n?? plugins/shared/button-hints.ts\n?? plugins/shared/tocktutor-palette.ts\n?? plugins/tocktutor/packages/tockbot-note-runtime/tests/create-folder.test.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/attachment-preview.d.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/attachment-preview.d.ts.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/attachment-preview.js\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/attachment-preview.js.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/file-recovery-dialog.d.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/file-recovery-dialog.d.ts.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/file-recovery-dialog.js\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/file-recovery-dialog.js.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph-settings.d.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph-settings.d.ts.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph-settings.js\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/graph-settings.js.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown-palette.d.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown-palette.d.ts.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown-palette.js\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/markdown-palette.js.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-link.d.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-link.d.ts.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-link.js\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/note-link.js.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/support-dialog.d.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/support-dialog.d.ts.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/support-dialog.js\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/support-dialog.js.map\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/attachment-preview.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/file-recovery-dialog.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/markdown-palette.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/support-dialog.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/blank-tabs.test.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/button-hints.test.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/desktop-diagnostics.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-tools.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/editor-writing-preferences.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/folder-transport.test.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/graph-preferences-fixture.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/markdown-palette.test.ts\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-backlinks-ui.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/note-graph.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-attachment-files.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-blank-tabs.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-creation-palette.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-editor-tools.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-gallery-palette.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-color-groups.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-filters.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-queries.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-graph-reliability.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-insert-base.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-next-palette.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-palette-actions.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-palette-workflows.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-recovery-dialog.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-support-commands.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-theme-palette.test.tsx\n?? plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-writing-palette.test.tsx\n?? scripts/capture-tocktutor.mjs\n?? scripts/tocktutor-creation-palette-proof.mjs\n?? scripts/tocktutor-graph-filters-proof.mjs\n?? scripts/tocktutor-graph-proof.mjs\n?? scripts/tocktutor-graph-queries-proof.mjs\n?? scripts/tocktutor-note-actions-checks.mjs\n?? scripts/tocktutor-search-layout-checks.js\n?? scripts/tocktutor-writing-palette-proof.mjs\n?? scripts/user-raycast-detail-link-proof.mjs\n?? scripts/user-raycast-detail-markdown-proof.mjs\n?? scripts/user-raycast-grid-proof.mjs\n?? scripts/user-raycast-open-action-proof.mjs\n?? src/desktop-window-commands.ts\n?? src/tocktutor-diagnostics-command.tsx\n?? src/tocktutor-diagnostics.ts\n?? src/user-raycast-cache.ts\n?? src/user-raycast-detail-markdown.ts\n?? src/user-raycast-grid-content.ts\n?? src/user-raycast-image-assets.ts\n?? src/user-raycast-svg-content.ts\n?? src/user-raycast-svg.ts\n?? tests/desktop-window-commands.test.ts\n?? tests/fixtures/user-raycast-cache.ts\n?? tests/tocktutor-capture.test.ts\n?? tests/tocktutor-creation-palette-proof.test.ts\n?? tests/tocktutor-diagnostics.test.ts\n?? tests/tocktutor-editor-tools-proof.test.ts\n?? tests/tocktutor-gallery-palette-proof.test.ts\n?? tests/tocktutor-graph-filters-proof.test.ts\n?? tests/tocktutor-graph-queries-proof.test.ts\n?? tests/tocktutor-latest-captures.test.ts\n?? tests/tocktutor-new-note-gallery.test.ts\n?? tests/tocktutor-note-link.test.ts\n?? tests/tocktutor-support-proof.test.ts\n?? tests/tocktutor-trash-color-gallery.test.ts\n?? tests/tocktutor-writing-palette-proof.test.ts\n?? tests/trusted-raycast-grid.test.ts\n?? tests/user-raycast-action-push.test.ts\n?? tests/user-raycast-action-submenu.test.ts\n?? tests/user-raycast-build.test.ts\n?? tests/user-raycast-cache-admission.test.ts\n?? tests/user-raycast-cache-publication.test.ts\n?? tests/user-raycast-collection-renderer.test.ts\n?? tests/user-raycast-detail-api.test.ts\n?? tests/user-raycast-detail-limits.test.ts\n?? tests/user-raycast-detail-link-proof.test.ts\n?? tests/user-raycast-detail-link-renderer.test.ts\n?? tests/user-raycast-detail-link.test.ts\n?? tests/user-raycast-detail-markdown-proof.test.ts\n?? tests/user-raycast-detail-markdown.test.ts\n?? tests/user-raycast-detail-proof.test.ts\n?? tests/user-raycast-detail-renderer.test.ts\n?? tests/user-raycast-durable-cache.test.ts\n?? tests/user-raycast-grid-content.test.ts\n?? tests/user-raycast-grid-images.test.ts\n?? tests/user-raycast-navigation-renderer.test.ts\n?? tests/user-raycast-navigation.test.ts\n?? tests/user-raycast-open-action-proof.test.ts\n?? tests/user-raycast-push-action-proof.test.ts\n?? tests/user-raycast-svg.test.ts\n?? tests/user-raycast-web-link.test.ts",
+    "protectedTuplesUnchanged": 3245,
+    "defaultAndStaticCommandRendererBytesPreserved": true,
+    "oldMainPreloadCommandSourceBytesPreserved": true,
+    "originalSixTestsPreserved": true,
+    "regression": {
+      "tests": 47,
+      "pass": 47,
+      "fail": 0,
+      "skipped": 0
+    },
+    "typecheck": {
+      "diagnostics": 0,
+      "files": 247
+    },
+    "flow": {
+      "callbacks": 4,
+      "rootMounts": 1,
+      "targetMounts": 4,
+      "staleActionRejected": true,
+      "nativeCalls": 0
+    },
+    "capture": {
+      "file": "open-actions-preview.png",
+      "sha256": "c445633abbe5ae4c51503acad27a2a9dca60ba79a0cea6bbabe1cfd7c1fa08e7",
+      "bytes": 188959,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/scene-1791475412641-62463/fixture.html",
+        "mode": "isolated-push-actions",
+        "text": "Push Actions — No Native Effects\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: adb07aa445200ee03d2d6a341ce1d8d1149f3b3cceee25376ed27859941be517\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nMarkdown (Text Only)\nPush Actions\n\nAn isolated first-party command. No native effects are used.\n\nCallback Count\n4\nLast Callback\nCurrent\nRoot Mount\n1\nPush Current\nPush Legacy\nCallback Error",
+        "activeHTML": false,
+        "buttons": [
+          {
+            "text": "Back to Search",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Fetch Public Source",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Choose Built Folder",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Open Command",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Disable",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Remove Extension",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Push Current",
+            "disabled": false,
+            "focused": true,
+            "type": "button"
+          },
+          {
+            "text": "Push Legacy",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          },
+          {
+            "text": "Callback Error",
+            "disabled": false,
+            "focused": false,
+            "type": "button"
+          }
+        ]
+      },
+      "rendererGeometryEmulated": true
+    },
+    "cleanup": {
+      "recordedPids": [
+        62165,
+        62169,
+        62170,
+        62239,
+        62240,
+        62241,
+        62243,
+        62244,
+        62245,
+        62246,
+        62248,
+        62250,
+        62252,
+        62254,
+        62256,
+        62258,
+        62260,
+        62262,
+        62264,
+        62266,
+        62268,
+        62270,
+        62272,
+        62274,
+        62276,
+        62278,
+        62279,
+        62280,
+        62283,
+        62284,
+        62286,
+        62288,
+        62290,
+        62292,
+        62294,
+        62296,
+        62298,
+        62300,
+        62302,
+        62304,
+        62306,
+        62308,
+        62310,
+        62312,
+        62314,
+        62316,
+        62318,
+        62320,
+        62322,
+        62324,
+        62326,
+        62328,
+        62330,
+        62332,
+        62334,
+        62343,
+        62345,
+        62347,
+        62349,
+        62351,
+        62353,
+        62440,
+        62442,
+        62444,
+        62446,
+        62448,
+        62449,
+        62450,
+        62451,
+        62452,
+        62453,
+        62454,
+        62455,
+        62456,
+        62457,
+        62458,
+        62459,
+        62462,
+        62463,
+        62464,
+        62465,
+        62466,
+        62467,
+        62624,
+        62627,
+        62795,
+        62540,
+        62542,
+        62543,
+        62544,
+        62630,
+        62513
+      ],
+      "recordedGroups": [
+        62169,
+        62240,
+        62244,
+        62248,
+        62250,
+        62252,
+        62254,
+        62256,
+        62258,
+        62260,
+        62262,
+        62264,
+        62266,
+        62268,
+        62270,
+        62272,
+        62274,
+        62276,
+        62278,
+        62286,
+        62288,
+        62290,
+        62292,
+        62294,
+        62296,
+        62298,
+        62300,
+        62302,
+        62304,
+        62306,
+        62308,
+        62310,
+        62312,
+        62314,
+        62316,
+        62318,
+        62320,
+        62322,
+        62324,
+        62326,
+        62328,
+        62330,
+        62332,
+        62334,
+        62343,
+        62345,
+        62347,
+        62349,
+        62351,
+        62353,
+        62440,
+        62442,
+        62444,
+        62446,
+        62448,
+        62459,
+        62463,
+        62627,
+        62630
+      ],
+      "pendingFinalizer": 62795,
+      "groupsAbsent": 59,
+      "fixturesEmpty": true
+    },
+    "confirmedNewProductFindings": 0,
+    "temporaryVerificationCauses": 0,
+    "reviewReferences": [
+      "security-and-hardening",
+      "code-simplification",
+      "performance-optimization"
+    ],
+    "boundary": "First-party current+legacy Push/onPush component only with existing Manager/inert renderer/finite fixture IPC, unused fake browser adapter and zero native Host calls. Back proves restored onPush/mounted root state, NOT onPop callback. Emulated geometry/test typography, not native-fit/fullapp/productMain/installed/fullSDK/human acceptance. Recorded actors only, no globalPS/unknown-descendant/sandbox proof. API9.5/child/Main/manager/renderer/Graph/deps/oldproofs/Git/index unchanged; no parent/Goal closure."
+  },
+  "actualSourceReturn": {
+    "at": "2026-10-08T16:09:02.386Z",
+    "sourceReceipt": "/tmp/tockteam-push-preview-20261008.noindex-8nbyGX/source-return.json",
+    "sourceReceiptSha256": "4e12c70108ec811751b9c2403a697cfd6cf691e9c126359b70fb45eff0d4c9e0",
+    "protectedTuplesUnchanged": 3245,
+    "writerTuplesStable": true,
+    "oldDefaultStaticMainPreloadOriginal6Preserved": true,
+    "recordedPidsAbsent": 92,
+    "groupsAbsent": 59,
+    "allSourceDisplayCustodyReturned": true,
+    "priorClocksNotExtended": true,
+    "boundary": "First-party current+legacy Push/onPush component only with existing Manager/inert renderer/finite fixture IPC, unused fake browser adapter and zero native Host calls. Back proves restored onPush/mounted root state, NOT onPop callback. Emulated geometry/test typography, not native-fit/fullapp/productMain/installed/fullSDK/human acceptance. Recorded actors only, no globalPS/unknown-descendant/sandbox proof. API9.5/child/Main/manager/renderer/Graph/deps/oldproofs/Git/index unchanged; no parent/Goal closure."
+  },
+  "manager": {
+    "kind": "Independent first-party child/Manager/renderer with fake browser adapter only",
+    "rootPid": 62540,
+    "groups": [
+      62630
+    ],
+    "calls": [],
+    "events": [
+      {
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 0,
+        "eventId": "action-0",
+        "kind": "action"
+      },
+      {
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 2,
+        "eventId": "navigation-2",
+        "kind": "action"
+      },
+      {
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 3,
+        "eventId": "action-1",
+        "kind": "action"
+      },
+      {
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 5,
+        "eventId": "navigation-5",
+        "kind": "action"
+      },
+      {
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 6,
+        "eventId": "action-2",
+        "kind": "action"
+      },
+      {
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 8,
+        "eventId": "navigation-8",
+        "kind": "action"
+      },
+      {
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 9,
+        "eventId": "action-0",
+        "kind": "action"
+      },
+      {
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 11,
+        "eventId": "navigation-11",
+        "kind": "action"
+      }
+    ],
+    "messages": [
+      {
+        "type": "ready",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 0,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 0,
+            "navigationKey": 0,
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "0"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Not Called"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Current",
+                        "shortcut": "null",
+                        "actionEventId": "action-0"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Legacy",
+                        "shortcut": "null",
+                        "actionEventId": "action-1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Callback Error",
+                        "shortcut": "null",
+                        "actionEventId": "action-2"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 1,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 1,
+            "navigationKey": 1,
+            "navigationEventId": "navigation-1",
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "0"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Not Called"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Target Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Return to Root",
+                        "shortcut": "null",
+                        "actionEventId": "action-3"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 2,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 1,
+            "navigationKey": 1,
+            "navigationEventId": "navigation-2",
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Current"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Target Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Return to Root",
+                        "shortcut": "null",
+                        "actionEventId": "action-3"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "outcome",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 0,
+        "eventId": "action-0",
+        "succeeded": true,
+        "message": ""
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 3,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 0,
+            "navigationKey": 0,
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Current"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Current",
+                        "shortcut": "null",
+                        "actionEventId": "action-0"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Legacy",
+                        "shortcut": "null",
+                        "actionEventId": "action-1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Callback Error",
+                        "shortcut": "null",
+                        "actionEventId": "action-2"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "outcome",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 2,
+        "eventId": "navigation-2",
+        "succeeded": true,
+        "message": ""
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 4,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 1,
+            "navigationKey": 2,
+            "navigationEventId": "navigation-4",
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Current"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Target Mount",
+                        "text": "2"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Return to Root",
+                        "shortcut": "null",
+                        "actionEventId": "action-4"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 5,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 1,
+            "navigationKey": 2,
+            "navigationEventId": "navigation-5",
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Legacy"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Target Mount",
+                        "text": "2"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Return to Root",
+                        "shortcut": "null",
+                        "actionEventId": "action-4"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "outcome",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 3,
+        "eventId": "action-1",
+        "succeeded": true,
+        "message": ""
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 6,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 0,
+            "navigationKey": 0,
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Legacy"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Current",
+                        "shortcut": "null",
+                        "actionEventId": "action-0"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Legacy",
+                        "shortcut": "null",
+                        "actionEventId": "action-1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Callback Error",
+                        "shortcut": "null",
+                        "actionEventId": "action-2"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "outcome",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 5,
+        "eventId": "navigation-5",
+        "succeeded": true,
+        "message": ""
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 7,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 1,
+            "navigationKey": 3,
+            "navigationEventId": "navigation-7",
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "2"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Legacy"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Target Mount",
+                        "text": "3"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Return to Root",
+                        "shortcut": "null",
+                        "actionEventId": "action-5"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "outcome",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 6,
+        "eventId": "action-2",
+        "succeeded": false,
+        "message": "Error: Push Callback Failed"
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 8,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 1,
+            "navigationKey": 3,
+            "navigationEventId": "navigation-8",
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "3"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Error"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Target Mount",
+                        "text": "3"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Return to Root",
+                        "shortcut": "null",
+                        "actionEventId": "action-5"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 9,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 0,
+            "navigationKey": 0,
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "3"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Error"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Current",
+                        "shortcut": "null",
+                        "actionEventId": "action-0"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Legacy",
+                        "shortcut": "null",
+                        "actionEventId": "action-1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Callback Error",
+                        "shortcut": "null",
+                        "actionEventId": "action-2"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "outcome",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 8,
+        "eventId": "navigation-8",
+        "succeeded": true,
+        "message": ""
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 10,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 1,
+            "navigationKey": 4,
+            "navigationEventId": "navigation-10",
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "3"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Error"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Target Mount",
+                        "text": "4"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Return to Root",
+                        "shortcut": "null",
+                        "actionEventId": "action-6"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 11,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 1,
+            "navigationKey": 4,
+            "navigationEventId": "navigation-11",
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Pushed View\n\nThe target is mounted once. No native effect is requested.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "4"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Current"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Target Mount",
+                        "text": "4"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Return to Root",
+                        "shortcut": "null",
+                        "actionEventId": "action-6"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "outcome",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 9,
+        "eventId": "action-0",
+        "succeeded": true,
+        "message": ""
+      },
+      {
+        "type": "patch",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 12,
+        "root": {
+          "type": "root",
+          "props": {
+            "searchable": false,
+            "searchText": "",
+            "navigationDepth": 0,
+            "navigationKey": 0,
+            "collectionItemLimit": 256,
+            "collectionLimited": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail",
+              "props": {
+                "markdown": "# Push Actions\n\nAn isolated first-party command. No native effects are used.",
+                "isLoading": false
+              },
+              "children": [
+                {
+                  "type": "raycast-detail-metadata",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Callback Count",
+                        "text": "4"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Last Callback",
+                        "text": "Current"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-label",
+                      "props": {
+                        "title": "Root Mount",
+                        "text": "1"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "raycast-action-panel",
+                  "props": {},
+                  "children": [
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Current",
+                        "shortcut": "null",
+                        "actionEventId": "action-0"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Push Legacy",
+                        "shortcut": "null",
+                        "actionEventId": "action-1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-action",
+                      "props": {
+                        "title": "Callback Error",
+                        "shortcut": "null",
+                        "actionEventId": "action-2"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "outcome",
+        "extensionId": "open-action-proof",
+        "sessionId": "7399d031-468d-4424-bf0a-b6ac865a7089",
+        "revision": 11,
+        "eventId": "navigation-11",
+        "succeeded": true,
+        "message": ""
+      }
+    ],
+    "errors": [],
+    "cleanup": true
+  },
+  "guardStop": {
+    "id": "744c80c9-6617-466c-b880-b740607f7abe",
+    "stopped": true,
+    "rootPid": 62540,
+    "recordedPids": [
+      62540,
+      62542,
+      62543,
+      62544,
+      62630
+    ],
+    "recordedProcesses": [
+      {
+        "pid": 62540,
+        "birth": "Fri Oct  9 00:05:19 2026"
+      },
+      {
+        "pid": 62542,
+        "birth": "Fri Oct  9 00:05:19 2026"
+      },
+      {
+        "pid": 62543,
+        "birth": "Fri Oct  9 00:05:19 2026"
+      },
+      {
+        "pid": 62544,
+        "birth": "Fri Oct  9 00:05:19 2026"
+      },
+      {
+        "pid": 62630,
+        "birth": "Fri Oct  9 00:05:45 2026"
+      }
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-UY4Yrf",
+    "scope": "Owned tool-recorded app processes plus separately recorded Manager group; not global unknown-process containment."
+  },
+  "originalCaptureProofSha256": "96642dcfc37afdde58bcaa987e4ee2865564b2b743ac47381b8859803ffb34ad",
+  "publicationScope": "/private/tmp/tockteam-push-publication-20261008.noindex-uW92XH/scope.json",
+  "publicationBoundary": "First-party current+legacy Push/onPush component only; zero native Host calls, fakeadapter unused. Back proves restored onPush/mountedRoot, NOT onPop callback. No native/installed/productMain/fullapp/SDK/humanacceptance",
+  "preparedBoundary": "Inherited foundation fields describe prep-only Tag/CM/Link scaffolding; actual Push tree/command execution is manager.messages and observed visible state, not foundation publicApiProjection/extensionCodeExecuted fields."
+}

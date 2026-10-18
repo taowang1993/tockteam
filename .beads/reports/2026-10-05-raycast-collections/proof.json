@@ -1,0 +1,126 @@
+{
+  "at": "2026-10-05T12:59:10.530Z",
+  "scope": "Current first-party API/child/manager/IPC/preload/inert renderer composition, not whole product, Grid geometry or installed/full SDK acceptance",
+  "build": {
+    "root": "/tmp/tockteam-collections-20261005.noindex-6e3cWg",
+    "themeSheets": 6,
+    "hashes": {
+      "src/trusted-raycast-compat-api.ts": "78316c02eb661822d7c5f5f4d5770d0314b36d74dc9be1251076db4db2a241d1",
+      "src/user-raycast-child.ts": "7ae5c438591b70fd96a1f86b60aa2531893610308a9cc6aec27f76329acb735c",
+      "src/user-raycast-manager.ts": "3bce7791ef817040553499bcdbfcc1f1f41b9a232bd2800ecb8d15e839cd9dde",
+      "src/user-raycast-renderer.ts": "fbef534d6e0054334975442e17e6db6ac5a9fd1c4f7251ac8d9267a77e2330c9",
+      "src/user-raycast-ipc.ts": "8cce819fd197796a48edc89bdcd21a70001f49e00e2a6ddd0ffc202fe0a0a2f7",
+      "src/launcher-preload-bridge.ts": "9ece4cf264cf83e3797e401b3b6ecb2d7bca5f8b42c427fce5d1463c5d4553fb",
+      "src/launcher-security.ts": "d2ed6631ca93070759dd1a5f8306a102233531da3a253af88af4cda82d3c59e2"
+    },
+    "node": "v24.20.0",
+    "mode": "first-party isolated IPC/preload/manager/inert renderer; not whole-product or installed acceptance"
+  },
+  "result": {
+    "passed": true,
+    "checks": [
+      "Exact CSS and Device Geometry",
+      "Explicit Dark and Unskinned",
+      "Owned First-Party Route",
+      "Bounded First Result Page",
+      "Mounted Row Updates and Owned Outcome Recovery",
+      "Default Native Fuzzy Filtering",
+      "Search Draft Focus and Caret",
+      "Keyword Filtering",
+      "Subtitle Filtering",
+      "Ranked Matching Sections and Empty Section Removal",
+      "Native Empty View",
+      "Later Results Are Reachable",
+      "Keyboard Paging Retains Focus",
+      "Later Row Has Its Own Current Action",
+      "Mounted Page Restores after Back",
+      "Grid Data Uses the Same Native Filtering",
+      "Custom Results Are Not Filtered Twice",
+      "Asynchronous Loading Is Visible",
+      "Custom Empty Description",
+      "Projection Limit Is Truthful",
+      "Returning Controls Remain Usable",
+      "Root Escape Closes the Owned Command",
+      "No Renderer Runtime Errors"
+    ],
+    "errors": [],
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "dpr": 2,
+      "theme": "dark",
+      "skin": null,
+      "route": "file:///tmp/tockteam-collections-20261005.noindex-6e3cWg/app/launcher.html"
+    },
+    "screenshots": [
+      "default-filter.png",
+      "grid-filter.png",
+      "custom-results.png",
+      "bounded-results.png"
+    ],
+    "scope": "Current first-party API/child/manager/IPC/preload/inert renderer composition, not whole product, Grid geometry or installed/full SDK acceptance"
+  },
+  "screenshots": [
+    {
+      "name": "default-filter.png",
+      "bytes": 165438,
+      "sha256": "228628ad711f2fc56edbc016174f1286de90059a9e48844834490deac6285a15",
+      "width": 3024,
+      "height": 1898
+    },
+    {
+      "name": "grid-filter.png",
+      "bytes": 146300,
+      "sha256": "065f4e34ac4e0058d043aac573e1cc8e9a730a7c716bde6245b80b5598df539f",
+      "width": 3024,
+      "height": 1898
+    },
+    {
+      "name": "custom-results.png",
+      "bytes": 145236,
+      "sha256": "6822feca5215b4df2060d23dd2095ed410188993766f80cbf68ed3d78be30fac",
+      "width": 3024,
+      "height": 1898
+    },
+    {
+      "name": "bounded-results.png",
+      "bytes": 161666,
+      "sha256": "5b9a52a5d376296fba84d94dc2c0e24a2bbffdf69f15d55eac4962c34b86b387",
+      "width": 3024,
+      "height": 1898
+    }
+  ],
+  "ownedRootsAndGroupsStopped": [
+    18947,
+    19602,
+    19994,
+    20378,
+    20691
+  ],
+  "nativeRegression": {
+    "proof": "/tmp/tockteam-compat-goal-20261005.noindex-bDsHi0/collections-and-forms-native-final-return.json",
+    "code": 0,
+    "tests": 308,
+    "fail": 0,
+    "skipped": 0,
+    "root": 24253,
+    "groups": 256,
+    "remaining": []
+  },
+  "typecheck": {
+    "code": 2,
+    "peerPathsOnly": true,
+    "proof": "/tmp/tockteam-collections-20261005.noindex-6e3cWg/typecheck-final.log"
+  },
+  "ownTestHashes": {
+    "tests/user-raycast-form-date.test.ts": "76cd95745e2fcc94dd301f078f3e77a9041dd23a6a9f6bef961634a6ff0861ed",
+    "tests/user-raycast-form-persistence.test.ts": "c40fc7f9d88f3d54f7df45c933891d60f505f5654c782a31e5a50fe58deb79ef",
+    "tests/user-raycast-navigation.test.ts": "16d964a0ee173ec9864b61f2c7539e75e508e9ccefdbb2b804018f028d611f7d",
+    "tests/user-raycast-collection-renderer.test.ts": "322ef903ea4950f5e56fac1112ebafd25dbc538e8b988b35299802f17c9cf37b"
+  },
+  "typecheckRecheck": {
+    "code": 0,
+    "proof": "/tmp/tockteam-collections-20261005.noindex-6e3cWg/typecheck-after-peer-fix.log",
+    "scope": "Whole current source/no output; concurrent peer palette source not yet frozen"
+  }
+}

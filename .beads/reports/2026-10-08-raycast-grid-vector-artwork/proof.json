@@ -1,0 +1,2593 @@
+{
+  "scope": "Passive-SVG-and-color inert renderer preview; emulated CSS geometry, not full-app/Host transport/SDK/installed/native or human acceptance",
+  "owned": {
+    "id": "a6a0d07a-b292-489d-bbb4-95d5b813aaeb",
+    "rootPid": 53269,
+    "displayId": 51,
+    "cdpEndpoint": "http://127.0.0.1:57107"
+  },
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+      "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-assets.ts",
+      "sha256": "d5f87bcd23ff9eddb189b13dcd6ef82e5e157f5a17be808da9bb4934631c390a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+      "sha256": "407a90dd0afb996806fc788a8b24717079633c6ae3ba2df4b1dfb0265d73dfe1"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+      "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+      "sha256": "22244c10794b0e6d4acc0fe8671acdf26ec0a85a2b312afd072bb34eebe91902"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+      "sha256": "2f5538249201c7b67ca0ab6563a2ddc10a8fb7fe35dbca0137fc3e2ff96778ce"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+      "sha256": "512eeb5d6c5aaf1d458d5d3a01a47d8b81272d8e17416b98cc144dd4dfdaf279"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+      "sha256": "20f7cc55431e142db9d7abc5d8cef495c9f4bed570b42018ada8cdba7d0d4c1a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-content.test.ts",
+      "sha256": "e7cd252cb5e0827d73eeffd4d76724ddc4add2ca7b25901480622b09cd1e58ab"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-images.test.ts",
+      "sha256": "8152ea42cda4853ea8ca0bad1113a4da6b6afb7d77dbf72e968b0707f2e30c10"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg.test.ts",
+      "sha256": "9200caef19e2691ebd9b02cddf6c07d023f41e1faebd49a72ea7e4a896db5b1e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-build.test.ts",
+      "sha256": "2073e0d5bd76693a6bb60693c8c692fdc0ac675a05f519591e0c8e3e9204de05"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-runtime.test.ts",
+      "sha256": "f4db90f71148a61e99f98d6a729ddc950d04c8755927fe62a76d6102ead1df5d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs",
+      "sha256": "b95dea59264bb20e9d3cc902399a455d0c1d9268cbd6f35e9920d68e8710c167"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-grid-proof.mjs",
+      "sha256": "56022bdeb32216ac9f424e1fba6aa5d061b86a388566d3b2e457cac984d0fea9"
+    }
+  ],
+  "prepared": {
+    "scene": "/private/tmp/tockteam-grid-vector-20261008.noindex-dN02TS/normalization-repair-kzkRq7/scene-1791420619963-53252",
+    "previewImages": true,
+    "previewSVG": true,
+    "files": [
+      {
+        "name": "fixture.js",
+        "sha256": "9d3fc2c27faf335a9352d794e50f41202cafd58b104aba5d83b74adf7e931eeb",
+        "bytes": 128177
+      },
+      {
+        "name": "theme.css",
+        "sha256": "417631257bd5d0cdffc442940dee39b031dd79bf37861f0ffd7b771410bb0b15",
+        "bytes": 1566965
+      },
+      {
+        "name": "fixture.html",
+        "sha256": "38ee6599e13a31db6a6b0bd66a1c72d775109a68ff26f287cb696bd10dafa3bc",
+        "bytes": 740
+      }
+    ],
+    "inputPins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fuzzysort@3.1.0/node_modules/fuzzysort/fuzzysort.js",
+        "sha256": "4e5aab04118211060ff3619cdc41b95d7ee3025fed8ecaee4b0ae0fd1372d821",
+        "bytes": 27921
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+        "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021",
+        "bytes": 10956
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+        "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998",
+        "bytes": 5251
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+        "sha256": "20f7cc55431e142db9d7abc5d8cef495c9f4bed570b42018ada8cdba7d0d4c1a",
+        "bytes": 75076
+      }
+    ],
+    "publicApiProjection": {
+      "type": "root",
+      "props": {},
+      "children": [
+        {
+          "type": "raycast-grid",
+          "props": {
+            "columns": 4,
+            "aspectRatio": "4/3",
+            "inset": "md",
+            "fit": "contain"
+          },
+          "children": [
+            {
+              "type": "raycast-grid-item",
+              "props": {
+                "title": "Literal Color",
+                "id": "literal",
+                "subtitle": "Literal Tooltip · 10% Inset",
+                "keywords": "[]",
+                "contentColorLight": "#e35b63",
+                "contentColorDark": "#e35b63",
+                "contentTooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">"
+              },
+              "children": []
+            },
+            {
+              "type": "raycast-grid-item",
+              "props": {
+                "title": "Appearance-Aware Color",
+                "id": "dynamic",
+                "subtitle": "Dark Blue · Light Green",
+                "keywords": "[]",
+                "contentColorLight": "#258754",
+                "contentColorDark": "#647ee5"
+              },
+              "children": []
+            },
+            {
+              "type": "raycast-grid-item",
+              "props": {
+                "title": "Vector Artwork",
+                "id": "contain",
+                "subtitle": "120 × 80 SVG · Grid Fit",
+                "keywords": "[]",
+                "contentLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDM3IDEzNSA4NCkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9InJnYigzNyAxMzUgODQpIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik05IDlIMTEyVjcySDlaIj48L3BhdGg+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIGZpbGw9InJnYigzMCAzNCA0MykiPjwvcmVjdD48dXNlIGhyZWY9IiNzaGFwZSIgZmlsbD0idXJsKCNwYWludCkiPjwvdXNlPjxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjU5IiBoZWlnaHQ9IjM1IiBmaWxsPSJyZ2IoMjQ1IDI0NyAyNTApIj48L3JlY3Q+PC9zdmc+",
+                "contentDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg=="
+              },
+              "children": []
+            },
+            {
+              "type": "raycast-grid-item",
+              "props": {
+                "title": "Appearance-Aware Artwork",
+                "id": "fill",
+                "subtitle": "120 × 80 SVG · Grid Fit",
+                "keywords": "[]",
+                "contentLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDM3IDEzNSA4NCkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9InJnYigzNyAxMzUgODQpIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik05IDlIMTEyVjcySDlaIj48L3BhdGg+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIGZpbGw9InJnYigzMCAzNCA0MykiPjwvcmVjdD48dXNlIGhyZWY9IiNzaGFwZSIgZmlsbD0idXJsKCNwYWludCkiPjwvdXNlPjxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjU5IiBoZWlnaHQ9IjM1IiBmaWxsPSJyZ2IoMjQ1IDI0NyAyNTApIj48L3JlY3Q+PC9zdmc+",
+                "contentDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg=="
+              },
+              "children": []
+            },
+            {
+              "type": "raycast-section",
+              "props": {
+                "title": "Section Insets",
+                "columns": 4,
+                "aspectRatio": "16/9",
+                "inset": "sm",
+                "fit": "contain"
+              },
+              "children": [
+                {
+                  "type": "raycast-grid-item",
+                  "props": {
+                    "title": "Secondary Text Color",
+                    "id": "secondary",
+                    "subtitle": "Semantic Color · 5% Inset",
+                    "keywords": "[]",
+                    "contentColorLight": "var(--dsw-alias-label-secondary)",
+                    "contentColorDark": "var(--dsw-alias-label-secondary)"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-grid-item",
+                  "props": {
+                    "title": "Named Color",
+                    "id": "named",
+                    "subtitle": "Section Aspect Ratio · 16:9",
+                    "keywords": "[]",
+                    "contentColorLight": "rebeccapurple",
+                    "contentColorDark": "rebeccapurple"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-grid-item",
+                  "props": {
+                    "title": "Circle Mask",
+                    "id": "masked",
+                    "subtitle": "Live Appearance · Circle",
+                    "keywords": "[]",
+                    "contentLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDM3IDEzNSA4NCkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9InJnYigzNyAxMzUgODQpIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik05IDlIMTEyVjcySDlaIj48L3BhdGg+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIGZpbGw9InJnYigzMCAzNCA0MykiPjwvcmVjdD48dXNlIGhyZWY9IiNzaGFwZSIgZmlsbD0idXJsKCNwYWludCkiPjwvdXNlPjxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjU5IiBoZWlnaHQ9IjM1IiBmaWxsPSJyZ2IoMjQ1IDI0NyAyNTApIj48L3JlY3Q+PC9zdmc+",
+                    "contentDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+                    "contentMask": "circle"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-grid-item",
+                  "props": {
+                    "title": "Rounded Mask",
+                    "id": "rounded",
+                    "subtitle": "Live Appearance · Rounded",
+                    "keywords": "[]",
+                    "contentLight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDM3IDEzNSA4NCkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9InJnYigzNyAxMzUgODQpIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik05IDlIMTEyVjcySDlaIj48L3BhdGg+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIGZpbGw9InJnYigzMCAzNCA0MykiPjwvcmVjdD48dXNlIGhyZWY9IiNzaGFwZSIgZmlsbD0idXJsKCNwYWludCkiPjwvdXNlPjxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjU5IiBoZWlnaHQ9IjM1IiBmaWxsPSJyZ2IoMjQ1IDI0NyAyNTApIj48L3JlY3Q+PC9zdmc+",
+                    "contentDark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+                    "contentMask": "roundedRectangle",
+                    "contentTooltip": "Original Geometric Artwork"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "theme": {
+      "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js",
+      "sha256": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761",
+      "sheets": 6,
+      "stagedDSH": "0.1.2-rc.1",
+      "pinnedDSH": "0.1.2-rc.1"
+    },
+    "CSSDiscovery": "src/user-raycast-renderer.ts only",
+    "sourcePins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+        "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-assets.ts",
+        "sha256": "d5f87bcd23ff9eddb189b13dcd6ef82e5e157f5a17be808da9bb4934631c390a"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+        "sha256": "407a90dd0afb996806fc788a8b24717079633c6ae3ba2df4b1dfb0265d73dfe1"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+        "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+        "sha256": "22244c10794b0e6d4acc0fe8671acdf26ec0a85a2b312afd072bb34eebe91902"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+        "sha256": "2f5538249201c7b67ca0ab6563a2ddc10a8fb7fe35dbca0137fc3e2ff96778ce"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+        "sha256": "512eeb5d6c5aaf1d458d5d3a01a47d8b81272d8e17416b98cc144dd4dfdaf279"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+        "sha256": "20f7cc55431e142db9d7abc5d8cef495c9f4bed570b42018ada8cdba7d0d4c1a"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-content.test.ts",
+        "sha256": "e7cd252cb5e0827d73eeffd4d76724ddc4add2ca7b25901480622b09cd1e58ab"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-images.test.ts",
+        "sha256": "8152ea42cda4853ea8ca0bad1113a4da6b6afb7d77dbf72e968b0707f2e30c10"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg.test.ts",
+        "sha256": "9200caef19e2691ebd9b02cddf6c07d023f41e1faebd49a72ea7e4a896db5b1e"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-build.test.ts",
+        "sha256": "2073e0d5bd76693a6bb60693c8c692fdc0ac675a05f519591e0c8e3e9204de05"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-runtime.test.ts",
+        "sha256": "f4db90f71148a61e99f98d6a729ddc950d04c8755927fe62a76d6102ead1df5d"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs",
+        "sha256": "b95dea59264bb20e9d3cc902399a455d0c1d9268cbd6f35e9920d68e8710c167"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-grid-proof.mjs",
+        "sha256": "56022bdeb32216ac9f424e1fba6aa5d061b86a388566d3b2e457cac984d0fea9"
+      }
+    ],
+    "browserReactImports": false,
+    "extensionCodeExecuted": false
+  },
+  "playwrightBinding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "errors": [],
+  "requests": [],
+  "witnesses": [
+    {
+      "url": "file:///private/tmp/tockteam-grid-vector-20261008.noindex-dN02TS/normalization-repair-kzkRq7/scene-1791420619963-53252/fixture.js",
+      "sha256": "9d3fc2c27faf335a9352d794e50f41202cafd58b104aba5d83b74adf7e931eeb",
+      "bytes": 128177
+    }
+  ],
+  "observations": [
+    {
+      "appearance": "dark",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-grid-vector-20261008.noindex-dN02TS/normalization-repair-kzkRq7/scene-1791420619963-53252/fixture.html",
+        "mode": "isolated-grid-component",
+        "text": "Grid Artwork Preview\n\nIsolated passive SVG and color preview. Original geometric artwork; no external resources or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nVector Artwork\n120 × 80 SVG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 SVG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+        "rows": [
+          {
+            "id": "literal",
+            "row": {
+              "x": 16,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 17,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 53,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 17,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(227, 91, 99)",
+            "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "dynamic",
+            "row": {
+              "x": 386,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 387,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 423,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 387,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(100, 126, 229)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "contain",
+            "row": {
+              "x": 756,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 757,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 793,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 757,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "contain",
+              "mask": "",
+              "clip": "",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "fill",
+            "row": {
+              "x": 1126,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 1127,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 1163,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 1127,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "contain",
+              "mask": "",
+              "clip": "",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "secondary",
+            "row": {
+              "x": 16,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 17,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 35,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 17,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(207, 211, 214)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "named",
+            "row": {
+              "x": 386,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 387,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 405,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 387,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(102, 51, 153)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "masked",
+            "row": {
+              "x": 756,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 757,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 775,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 757,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "contain",
+              "mask": "50%",
+              "clip": "circle()",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "rounded",
+            "row": {
+              "x": 1126,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 1127,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 1145,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 1127,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "Original Geometric Artwork",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "contain",
+              "mask": "12%",
+              "clip": "",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          }
+        ],
+        "secondary": "rgb(207, 211, 214)",
+        "selected": "literal",
+        "focused": "literal",
+        "activeHTML": false
+      }
+    },
+    {
+      "appearance": "dark-fill",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-grid-vector-20261008.noindex-dN02TS/normalization-repair-kzkRq7/scene-1791420619963-53252/fixture.html",
+        "mode": "isolated-grid-component",
+        "text": "Grid Artwork Preview\n\nIsolated passive SVG and color preview. Original geometric artwork; no external resources or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nVector Artwork\n120 × 80 SVG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 SVG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+        "rows": [
+          {
+            "id": "literal",
+            "row": {
+              "x": 16,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 17,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 53,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 17,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(227, 91, 99)",
+            "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "dynamic",
+            "row": {
+              "x": 386,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 387,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 423,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 387,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(100, 126, 229)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "contain",
+            "row": {
+              "x": 756,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 757,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 793,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 757,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "cover",
+              "mask": "",
+              "clip": "",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "fill",
+            "row": {
+              "x": 1126,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 1127,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 1163,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 1127,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "cover",
+              "mask": "",
+              "clip": "",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "secondary",
+            "row": {
+              "x": 16,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 17,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 35,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 17,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(207, 211, 214)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "named",
+            "row": {
+              "x": 386,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 387,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 405,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 387,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(102, 51, 153)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "masked",
+            "row": {
+              "x": 756,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 757,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 775,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 757,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "contain",
+              "mask": "50%",
+              "clip": "circle()",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "rounded",
+            "row": {
+              "x": 1126,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 1127,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 1145,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 1127,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "Original Geometric Artwork",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "contain",
+              "mask": "12%",
+              "clip": "",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          }
+        ],
+        "secondary": "rgb(207, 211, 214)",
+        "selected": "literal",
+        "focused": "literal",
+        "activeHTML": false
+      }
+    },
+    {
+      "appearance": "light-app/dark-system",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "light",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-grid-vector-20261008.noindex-dN02TS/normalization-repair-kzkRq7/scene-1791420619963-53252/fixture.html",
+        "mode": "isolated-grid-component",
+        "text": "Grid Artwork Preview\n\nIsolated passive SVG and color preview. Original geometric artwork; no external resources or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nVector Artwork\n120 × 80 SVG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 SVG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+        "rows": [
+          {
+            "id": "literal",
+            "row": {
+              "x": 16,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 17,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 53,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 17,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(227, 91, 99)",
+            "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "dynamic",
+            "row": {
+              "x": 386,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 387,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 423,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 387,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(37, 135, 84)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "contain",
+            "row": {
+              "x": 756,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 757,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 793,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 757,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDM3IDEzNSA4NCkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9InJnYigzNyAxMzUgODQpIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik05IDlIMTEyVjcySDlaIj48L3BhdGg+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIGZpbGw9InJnYigzMCAzNCA0MykiPjwvcmVjdD48dXNlIGhyZWY9IiNzaGFwZSIgZmlsbD0idXJsKCNwYWludCkiPjwvdXNlPjxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjU5IiBoZWlnaHQ9IjM1IiBmaWxsPSJyZ2IoMjQ1IDI0NyAyNTApIj48L3JlY3Q+PC9zdmc+",
+              "fit": "cover",
+              "mask": "",
+              "clip": "",
+              "pixels": [
+                [
+                  37,
+                  135,
+                  84,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "fill",
+            "row": {
+              "x": 1126,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 1127,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 1163,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 1127,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDM3IDEzNSA4NCkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9InJnYigzNyAxMzUgODQpIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik05IDlIMTEyVjcySDlaIj48L3BhdGg+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIGZpbGw9InJnYigzMCAzNCA0MykiPjwvcmVjdD48dXNlIGhyZWY9IiNzaGFwZSIgZmlsbD0idXJsKCNwYWludCkiPjwvdXNlPjxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjU5IiBoZWlnaHQ9IjM1IiBmaWxsPSJyZ2IoMjQ1IDI0NyAyNTApIj48L3JlY3Q+PC9zdmc+",
+              "fit": "cover",
+              "mask": "",
+              "clip": "",
+              "pixels": [
+                [
+                  37,
+                  135,
+                  84,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "secondary",
+            "row": {
+              "x": 16,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 17,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 35,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 17,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(97, 102, 107)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "named",
+            "row": {
+              "x": 386,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 387,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 405,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 387,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(102, 51, 153)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "masked",
+            "row": {
+              "x": 756,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 757,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 775,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 757,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDM3IDEzNSA4NCkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9InJnYigzNyAxMzUgODQpIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik05IDlIMTEyVjcySDlaIj48L3BhdGg+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIGZpbGw9InJnYigzMCAzNCA0MykiPjwvcmVjdD48dXNlIGhyZWY9IiNzaGFwZSIgZmlsbD0idXJsKCNwYWludCkiPjwvdXNlPjxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjU5IiBoZWlnaHQ9IjM1IiBmaWxsPSJyZ2IoMjQ1IDI0NyAyNTApIj48L3JlY3Q+PC9zdmc+",
+              "fit": "contain",
+              "mask": "50%",
+              "clip": "circle()",
+              "pixels": [
+                [
+                  37,
+                  135,
+                  84,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "rounded",
+            "row": {
+              "x": 1126,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 1127,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 1145,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 1127,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "Original Geometric Artwork",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDM3IDEzNSA4NCkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9InJnYigzNyAxMzUgODQpIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik05IDlIMTEyVjcySDlaIj48L3BhdGg+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIGZpbGw9InJnYigzMCAzNCA0MykiPjwvcmVjdD48dXNlIGhyZWY9IiNzaGFwZSIgZmlsbD0idXJsKCNwYWludCkiPjwvdXNlPjxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjU5IiBoZWlnaHQ9IjM1IiBmaWxsPSJyZ2IoMjQ1IDI0NyAyNTApIj48L3JlY3Q+PC9zdmc+",
+              "fit": "contain",
+              "mask": "12%",
+              "clip": "",
+              "pixels": [
+                [
+                  37,
+                  135,
+                  84,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          }
+        ],
+        "secondary": "rgb(97, 102, 107)",
+        "selected": "literal",
+        "focused": "literal",
+        "activeHTML": false
+      }
+    },
+    {
+      "appearance": "dark-app/light-system",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-grid-vector-20261008.noindex-dN02TS/normalization-repair-kzkRq7/scene-1791420619963-53252/fixture.html",
+        "mode": "isolated-grid-component",
+        "text": "Grid Artwork Preview\n\nIsolated passive SVG and color preview. Original geometric artwork; no external resources or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nVector Artwork\n120 × 80 SVG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 SVG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+        "rows": [
+          {
+            "id": "literal",
+            "row": {
+              "x": 16,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 17,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 53,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 17,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(227, 91, 99)",
+            "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "dynamic",
+            "row": {
+              "x": 386,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 387,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 423,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 387,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(100, 126, 229)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "contain",
+            "row": {
+              "x": 756,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 757,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 793,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 757,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "cover",
+              "mask": "",
+              "clip": "",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "fill",
+            "row": {
+              "x": 1126,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 1127,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 1163,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 1127,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "cover",
+              "mask": "",
+              "clip": "",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "secondary",
+            "row": {
+              "x": 16,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 17,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 35,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 17,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(207, 211, 214)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "named",
+            "row": {
+              "x": 386,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 387,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 405,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 387,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(102, 51, 153)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "masked",
+            "row": {
+              "x": 756,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 757,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 775,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 757,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "contain",
+              "mask": "50%",
+              "clip": "circle()",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          },
+          {
+            "id": "rounded",
+            "row": {
+              "x": 1126,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 1127,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 1145,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 1127,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "Original Geometric Artwork",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+              "fit": "contain",
+              "mask": "12%",
+              "clip": "",
+              "pixels": [
+                [
+                  100,
+                  126,
+                  229,
+                  255
+                ],
+                [
+                  245,
+                  247,
+                  250,
+                  255
+                ],
+                [
+                  30,
+                  34,
+                  43,
+                  255
+                ]
+              ]
+            },
+            "visible": true
+          }
+        ],
+        "secondary": "rgb(207, 211, 214)",
+        "selected": "literal",
+        "focused": "literal",
+        "activeHTML": false
+      }
+    }
+  ],
+  "cleanupPending": false,
+  "captureChecksPassed": true,
+  "publication": {
+    "allowlist": [
+      "grid-vector-preview.png",
+      "proof.json"
+    ],
+    "destination": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-raycast-grid-vector-artwork",
+    "completedAfterOwnedStop": true,
+    "proofLast": true
+  },
+  "capture": {
+    "file": "grid-vector-preview.png",
+    "sha256": "6436c67580477c38ba00d2a826a8d483532ab36725c8b8a0e7aa3549bdd4d283",
+    "bytes": 191822,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "state": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "fontsReady": true,
+      "route": "/private/tmp/tockteam-grid-vector-20261008.noindex-dN02TS/normalization-repair-kzkRq7/scene-1791420619963-53252/fixture.html",
+      "mode": "isolated-grid-component",
+      "text": "Grid Artwork Preview\n\nIsolated passive SVG and color preview. Original geometric artwork; no external resources or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nVector Artwork\n120 × 80 SVG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 SVG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+      "rows": [
+        {
+          "id": "literal",
+          "row": {
+            "x": 16,
+            "y": 332.5,
+            "width": 362,
+            "height": 324,
+            "bottom": 656.5
+          },
+          "content": {
+            "x": 17,
+            "y": 333.5,
+            "width": 360,
+            "height": 270,
+            "bottom": 603.5
+          },
+          "swatch": {
+            "x": 53,
+            "y": 369.5,
+            "width": 288,
+            "height": 198,
+            "bottom": 567.5
+          },
+          "title": {
+            "x": 17,
+            "y": 611.5,
+            "width": 360,
+            "height": 20,
+            "bottom": 631.5
+          },
+          "padding": 36,
+          "aspectRatio": "4 / 3",
+          "color": "rgb(227, 91, 99)",
+          "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+          "image": null,
+          "visible": true
+        },
+        {
+          "id": "dynamic",
+          "row": {
+            "x": 386,
+            "y": 332.5,
+            "width": 362,
+            "height": 324,
+            "bottom": 656.5
+          },
+          "content": {
+            "x": 387,
+            "y": 333.5,
+            "width": 360,
+            "height": 270,
+            "bottom": 603.5
+          },
+          "swatch": {
+            "x": 423,
+            "y": 369.5,
+            "width": 288,
+            "height": 198,
+            "bottom": 567.5
+          },
+          "title": {
+            "x": 387,
+            "y": 611.5,
+            "width": 360,
+            "height": 20,
+            "bottom": 631.5
+          },
+          "padding": 36,
+          "aspectRatio": "4 / 3",
+          "color": "rgb(100, 126, 229)",
+          "tooltip": "",
+          "image": null,
+          "visible": true
+        },
+        {
+          "id": "contain",
+          "row": {
+            "x": 756,
+            "y": 332.5,
+            "width": 362,
+            "height": 324,
+            "bottom": 656.5
+          },
+          "content": {
+            "x": 757,
+            "y": 333.5,
+            "width": 360,
+            "height": 270,
+            "bottom": 603.5
+          },
+          "swatch": {
+            "x": 793,
+            "y": 369.5,
+            "width": 288,
+            "height": 198,
+            "bottom": 567.5
+          },
+          "title": {
+            "x": 757,
+            "y": 611.5,
+            "width": 360,
+            "height": 20,
+            "bottom": 631.5
+          },
+          "padding": 36,
+          "aspectRatio": "4 / 3",
+          "color": "rgba(0, 0, 0, 0)",
+          "tooltip": "",
+          "image": {
+            "complete": true,
+            "naturalWidth": 120,
+            "naturalHeight": 80,
+            "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+            "fit": "cover",
+            "mask": "",
+            "clip": "",
+            "pixels": [
+              [
+                100,
+                126,
+                229,
+                255
+              ],
+              [
+                245,
+                247,
+                250,
+                255
+              ],
+              [
+                30,
+                34,
+                43,
+                255
+              ]
+            ]
+          },
+          "visible": true
+        },
+        {
+          "id": "fill",
+          "row": {
+            "x": 1126,
+            "y": 332.5,
+            "width": 362,
+            "height": 324,
+            "bottom": 656.5
+          },
+          "content": {
+            "x": 1127,
+            "y": 333.5,
+            "width": 360,
+            "height": 270,
+            "bottom": 603.5
+          },
+          "swatch": {
+            "x": 1163,
+            "y": 369.5,
+            "width": 288,
+            "height": 198,
+            "bottom": 567.5
+          },
+          "title": {
+            "x": 1127,
+            "y": 611.5,
+            "width": 360,
+            "height": 20,
+            "bottom": 631.5
+          },
+          "padding": 36,
+          "aspectRatio": "4 / 3",
+          "color": "rgba(0, 0, 0, 0)",
+          "tooltip": "",
+          "image": {
+            "complete": true,
+            "naturalWidth": 120,
+            "naturalHeight": 80,
+            "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+            "fit": "cover",
+            "mask": "",
+            "clip": "",
+            "pixels": [
+              [
+                100,
+                126,
+                229,
+                255
+              ],
+              [
+                245,
+                247,
+                250,
+                255
+              ],
+              [
+                30,
+                34,
+                43,
+                255
+              ]
+            ]
+          },
+          "visible": true
+        },
+        {
+          "id": "secondary",
+          "row": {
+            "x": 16,
+            "y": 692.5,
+            "width": 362,
+            "height": 256.5,
+            "bottom": 949
+          },
+          "content": {
+            "x": 17,
+            "y": 693.5,
+            "width": 360,
+            "height": 202.5,
+            "bottom": 896
+          },
+          "swatch": {
+            "x": 35,
+            "y": 711.5,
+            "width": 324,
+            "height": 166.5,
+            "bottom": 878
+          },
+          "title": {
+            "x": 17,
+            "y": 904,
+            "width": 360,
+            "height": 20,
+            "bottom": 924
+          },
+          "padding": 18,
+          "aspectRatio": "16 / 9",
+          "color": "rgb(207, 211, 214)",
+          "tooltip": "",
+          "image": null,
+          "visible": true
+        },
+        {
+          "id": "named",
+          "row": {
+            "x": 386,
+            "y": 692.5,
+            "width": 362,
+            "height": 256.5,
+            "bottom": 949
+          },
+          "content": {
+            "x": 387,
+            "y": 693.5,
+            "width": 360,
+            "height": 202.5,
+            "bottom": 896
+          },
+          "swatch": {
+            "x": 405,
+            "y": 711.5,
+            "width": 324,
+            "height": 166.5,
+            "bottom": 878
+          },
+          "title": {
+            "x": 387,
+            "y": 904,
+            "width": 360,
+            "height": 20,
+            "bottom": 924
+          },
+          "padding": 18,
+          "aspectRatio": "16 / 9",
+          "color": "rgb(102, 51, 153)",
+          "tooltip": "",
+          "image": null,
+          "visible": true
+        },
+        {
+          "id": "masked",
+          "row": {
+            "x": 756,
+            "y": 692.5,
+            "width": 362,
+            "height": 256.5,
+            "bottom": 949
+          },
+          "content": {
+            "x": 757,
+            "y": 693.5,
+            "width": 360,
+            "height": 202.5,
+            "bottom": 896
+          },
+          "swatch": {
+            "x": 775,
+            "y": 711.5,
+            "width": 324,
+            "height": 166.5,
+            "bottom": 878
+          },
+          "title": {
+            "x": 757,
+            "y": 904,
+            "width": 360,
+            "height": 20,
+            "bottom": 924
+          },
+          "padding": 18,
+          "aspectRatio": "16 / 9",
+          "color": "rgba(0, 0, 0, 0)",
+          "tooltip": "",
+          "image": {
+            "complete": true,
+            "naturalWidth": 120,
+            "naturalHeight": 80,
+            "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+            "fit": "contain",
+            "mask": "50%",
+            "clip": "circle()",
+            "pixels": [
+              [
+                100,
+                126,
+                229,
+                255
+              ],
+              [
+                245,
+                247,
+                250,
+                255
+              ],
+              [
+                30,
+                34,
+                43,
+                255
+              ]
+            ]
+          },
+          "visible": true
+        },
+        {
+          "id": "rounded",
+          "row": {
+            "x": 1126,
+            "y": 692.5,
+            "width": 362,
+            "height": 256.5,
+            "bottom": 949
+          },
+          "content": {
+            "x": 1127,
+            "y": 693.5,
+            "width": 360,
+            "height": 202.5,
+            "bottom": 896
+          },
+          "swatch": {
+            "x": 1145,
+            "y": 711.5,
+            "width": 324,
+            "height": 166.5,
+            "bottom": 878
+          },
+          "title": {
+            "x": 1127,
+            "y": 904,
+            "width": 360,
+            "height": 20,
+            "bottom": 924
+          },
+          "padding": 18,
+          "aspectRatio": "16 / 9",
+          "color": "rgba(0, 0, 0, 0)",
+          "tooltip": "Original Geometric Artwork",
+          "image": {
+            "complete": true,
+            "naturalWidth": 120,
+            "naturalHeight": 80,
+            "source": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmdiKDEwMCAxMjYgMjI5KSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9InNoYXBlIiBkPSJNOSA5SDExMlY3Mkg5WiI+PC9wYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiBmaWxsPSJyZ2IoMzAgMzQgNDMpIj48L3JlY3Q+PHVzZSBocmVmPSIjc2hhcGUiIGZpbGw9InVybCgjcGFpbnQpIj48L3VzZT48cmVjdCB4PSIzMSIgeT0iMjMiIHdpZHRoPSI1OSIgaGVpZ2h0PSIzNSIgZmlsbD0icmdiKDI0NSAyNDcgMjUwKSI+PC9yZWN0Pjwvc3ZnPg==",
+            "fit": "contain",
+            "mask": "12%",
+            "clip": "",
+            "pixels": [
+              [
+                100,
+                126,
+                229,
+                255
+              ],
+              [
+                245,
+                247,
+                250,
+                255
+              ],
+              [
+                30,
+                34,
+                43,
+                255
+              ]
+            ]
+          },
+          "visible": true
+        }
+      ],
+      "secondary": "rgb(207, 211, 214)",
+      "selected": "literal",
+      "focused": "literal",
+      "activeHTML": false
+    },
+    "rendererGeometryEmulated": true,
+    "nativeAcceptance": false
+  },
+  "finishedAt": 1791420643047,
+  "cleanup": {
+    "at": 1791420775477,
+    "owned": [
+      {
+        "id": "2270e538-a3ab-4589-83fb-11df4d64a3c7",
+        "rootPid": 52763,
+        "recordedPids": [
+          52763,
+          52765,
+          52766,
+          52767
+        ],
+        "stopped": true,
+        "remaining": []
+      },
+      {
+        "id": "5412117d-0b74-4c72-837f-4215f0f79306",
+        "rootPid": 53017,
+        "recordedPids": [
+          53017,
+          53019,
+          53020,
+          53021
+        ],
+        "stopped": true,
+        "remaining": []
+      },
+      {
+        "id": "a6a0d07a-b292-489d-bbb4-95d5b813aaeb",
+        "rootPid": 53269,
+        "recordedPids": [
+          53269,
+          53271,
+          53272,
+          53273
+        ],
+        "stopped": true,
+        "remaining": []
+      }
+    ],
+    "inspectRoot": 52713,
+    "checkedPids": [
+      52713,
+      52763,
+      52765,
+      52766,
+      52767,
+      53017,
+      53019,
+      53020,
+      53021,
+      53269,
+      53271,
+      53272,
+      53273,
+      52607,
+      52609,
+      52611,
+      52639,
+      52641
+    ],
+    "remaining": [],
+    "sourcePinsVerified": 15,
+    "unexpectedSourceChanges": [],
+    "claim": "Owned tool stop receipts plus current ESRCH checks cover recorded processes only; no unknown-descendant/broker-independent/strict-memory containment claim"
+  }
+}

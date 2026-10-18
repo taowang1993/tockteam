@@ -1,0 +1,1101 @@
+{
+  "scope": "Detail Tag renderer-only preview with simulated first-party handlers; not real child/Host/full-app/SDK/installed/native-effect or human acceptance",
+  "owned": {
+    "id": "d9759589-d1cd-404c-853e-3375efb93b3c",
+    "rootPid": 94171,
+    "displayId": 51,
+    "cdpEndpoint": "http://127.0.0.1:52261",
+    "entry": "/tmp/tockteam-detail-visible-20261008.noindex-WkxN4w/retry/entry.cjs",
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-aIf8Qd"
+  },
+  "prepared": {
+    "producer": {
+      "pid": 94161,
+      "ppid": 94159
+    },
+    "scene": "/private/tmp/tockteam-detail-visible-20261008.noindex-WkxN4w/retry/scene-1791429890815-94161",
+    "previewDetail": true,
+    "previewImages": false,
+    "previewSVG": false,
+    "files": [
+      {
+        "name": "fixture.js",
+        "sha256": "af0aa5641d38df9249769138f20aab247eff0b00f65877ccce1cf1e66a6bcba2",
+        "bytes": 124836
+      },
+      {
+        "name": "theme.css",
+        "sha256": "417631257bd5d0cdffc442940dee39b031dd79bf37861f0ffd7b771410bb0b15",
+        "bytes": 1566965
+      },
+      {
+        "name": "fixture.html",
+        "sha256": "f69e033f09427277ce38554e8b777d72c224123e30f08ea6bc5be76204fc7d8b",
+        "bytes": 761
+      }
+    ],
+    "inputPins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fuzzysort@3.1.0/node_modules/fuzzysort/fuzzysort.js",
+        "sha256": "4e5aab04118211060ff3619cdc41b95d7ee3025fed8ecaee4b0ae0fd1372d821",
+        "bytes": 27921
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+        "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021",
+        "bytes": 10956
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+        "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998",
+        "bytes": 5251
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+        "sha256": "cdb9b513cc838ceba0c397c33921b818c417ee5282f8c41d0a1117a9eb514641",
+        "bytes": 75731
+      }
+    ],
+    "publicApiProjection": {
+      "type": "root",
+      "props": {},
+      "children": [
+        {
+          "type": "raycast-detail",
+          "props": {
+            "markdown": "Tag activations: 0\nRetry attempts: 0",
+            "isLoading": false
+          },
+          "children": [
+            {
+              "type": "raycast-detail-metadata",
+              "props": {},
+              "children": [
+                {
+                  "type": "raycast-detail-label",
+                  "props": {
+                    "title": "Callback State",
+                    "text": "Private First-Party Fixture"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-detail-label",
+                  "props": {
+                    "title": "Literal Label",
+                    "text": "<script>Not Executable</script>"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-detail-separator",
+                  "props": {},
+                  "children": []
+                },
+                {
+                  "type": "raycast-detail-tag-list",
+                  "props": {
+                    "title": "Tags"
+                  },
+                  "children": [
+                    {
+                      "type": "raycast-detail-tag",
+                      "props": {
+                        "text": "Count Tag",
+                        "actionEventId": "action-0"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-tag",
+                      "props": {
+                        "text": "Retry Tag",
+                        "actionEventId": "action-1"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "raycast-detail-tag",
+                      "props": {
+                        "text": "Static <b>Tag</b>"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "raycast-action-panel",
+              "props": {},
+              "children": [
+                {
+                  "type": "raycast-action",
+                  "props": {
+                    "title": "Show Item Detail",
+                    "shortcut": "null",
+                    "actionEventId": "action-2"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "theme": {
+      "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js",
+      "sha256": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761",
+      "sheets": 6,
+      "stagedDSH": "0.1.2-rc.1",
+      "pinnedDSH": "0.1.2-rc.1"
+    },
+    "CSSDiscovery": "src/user-raycast-renderer.ts only",
+    "sourcePins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+        "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-assets.ts",
+        "sha256": "d5f87bcd23ff9eddb189b13dcd6ef82e5e157f5a17be808da9bb4934631c390a"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+        "sha256": "407a90dd0afb996806fc788a8b24717079633c6ae3ba2df4b1dfb0265d73dfe1"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+        "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+        "sha256": "5e668fbd4a050228cdbe040b6ec3827b1d6354cb9739abce1b548c687a512719"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+        "sha256": "03a0d0aa2096fb70cd77f1afa5b1d67934738d196443c92ae67496ca656b5cfd"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+        "sha256": "b93a2ccd9da55407127dd5488641eefb398bf24d559e0ee90792b132187a6579"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+        "sha256": "cdb9b513cc838ceba0c397c33921b818c417ee5282f8c41d0a1117a9eb514641"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-content.test.ts",
+        "sha256": "e7cd252cb5e0827d73eeffd4d76724ddc4add2ca7b25901480622b09cd1e58ab"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-images.test.ts",
+        "sha256": "8152ea42cda4853ea8ca0bad1113a4da6b6afb7d77dbf72e968b0707f2e30c10"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg.test.ts",
+        "sha256": "9200caef19e2691ebd9b02cddf6c07d023f41e1faebd49a72ea7e4a896db5b1e"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-build.test.ts",
+        "sha256": "2073e0d5bd76693a6bb60693c8c692fdc0ac675a05f519591e0c8e3e9204de05"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-runtime.test.ts",
+        "sha256": "f4db90f71148a61e99f98d6a729ddc950d04c8755927fe62a76d6102ead1df5d"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs",
+        "sha256": "b95dea59264bb20e9d3cc902399a455d0c1d9268cbd6f35e9920d68e8710c167"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-grid-proof.mjs",
+        "sha256": "4fdbc125cd865154d5ffd8ee70101a15012cb784d6e57ea1d12cfafaf2bbf235"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-api.test.ts",
+        "sha256": "a78f2c96392cb647f855843bd8e07acdf4002c15461a5038b32f12dbbc73877d"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-limits.test.ts",
+        "sha256": "14f7550c0a7b226a1880171cc4748ce38f8b79c3a69b1e49e0ece38f4fbb6b61"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-renderer.test.ts",
+        "sha256": "54cdb4d5d76bbe1c7718bf3db26acefd70201706584ed6a2dd46304dd2c82e4c"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-proof.test.ts",
+        "sha256": "6816b25a747d2d77bb725d806ae38b409fb25ad7f4681e43205cb20cbb8b85b3"
+      }
+    ],
+    "browserReactImports": false,
+    "extensionCodeExecuted": false
+  },
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+      "sha256": "7b61e0f87de990f55ca1ed3fff6c329d1dcc778eb8c49c7843ceea752f56f021"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-assets.ts",
+      "sha256": "d5f87bcd23ff9eddb189b13dcd6ef82e5e157f5a17be808da9bb4934631c390a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+      "sha256": "407a90dd0afb996806fc788a8b24717079633c6ae3ba2df4b1dfb0265d73dfe1"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+      "sha256": "5e255cb2fde97b802d55502743714e6ebccb35c7179c1cad15ea808c2cc60998"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+      "sha256": "5e668fbd4a050228cdbe040b6ec3827b1d6354cb9739abce1b548c687a512719"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+      "sha256": "03a0d0aa2096fb70cd77f1afa5b1d67934738d196443c92ae67496ca656b5cfd"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+      "sha256": "b93a2ccd9da55407127dd5488641eefb398bf24d559e0ee90792b132187a6579"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+      "sha256": "cdb9b513cc838ceba0c397c33921b818c417ee5282f8c41d0a1117a9eb514641"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-content.test.ts",
+      "sha256": "e7cd252cb5e0827d73eeffd4d76724ddc4add2ca7b25901480622b09cd1e58ab"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-images.test.ts",
+      "sha256": "8152ea42cda4853ea8ca0bad1113a4da6b6afb7d77dbf72e968b0707f2e30c10"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg.test.ts",
+      "sha256": "9200caef19e2691ebd9b02cddf6c07d023f41e1faebd49a72ea7e4a896db5b1e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-build.test.ts",
+      "sha256": "2073e0d5bd76693a6bb60693c8c692fdc0ac675a05f519591e0c8e3e9204de05"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-runtime.test.ts",
+      "sha256": "f4db90f71148a61e99f98d6a729ddc950d04c8755927fe62a76d6102ead1df5d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs",
+      "sha256": "b95dea59264bb20e9d3cc902399a455d0c1d9268cbd6f35e9920d68e8710c167"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-grid-proof.mjs",
+      "sha256": "4fdbc125cd865154d5ffd8ee70101a15012cb784d6e57ea1d12cfafaf2bbf235"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-api.test.ts",
+      "sha256": "a78f2c96392cb647f855843bd8e07acdf4002c15461a5038b32f12dbbc73877d"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-limits.test.ts",
+      "sha256": "14f7550c0a7b226a1880171cc4748ce38f8b79c3a69b1e49e0ece38f4fbb6b61"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-renderer.test.ts",
+      "sha256": "54cdb4d5d76bbe1c7718bf3db26acefd70201706584ed6a2dd46304dd2c82e4c"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-detail-proof.test.ts",
+      "sha256": "6816b25a747d2d77bb725d806ae38b409fb25ad7f4681e43205cb20cbb8b85b3"
+    }
+  ],
+  "playwrightBinding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "errors": [],
+  "requests": [],
+  "unexpectedRequests": [],
+  "witnesses": [
+    {
+      "url": "file:///private/tmp/tockteam-detail-visible-20261008.noindex-WkxN4w/retry/scene-1791429890815-94161/fixture.js",
+      "sha256": "af0aa5641d38df9249769138f20aab247eff0b00f65877ccce1cf1e66a6bcba2",
+      "bytes": 124836
+    }
+  ],
+  "observations": [
+    {
+      "phase": "standalone",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-detail-visible-20261008.noindex-WkxN4w/retry/scene-1791429890815-94161/fixture.html",
+        "mode": "isolated-detail-component",
+        "text": "Detail Tag Callback Preview\n\nIsolated Detail controls with simulated first-party handlers. Markdown, images and native effects are not included.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nPlain Text\n\nTag activations: 0\nRetry attempts: 0\n\nCallback State\nPrivate First-Party Fixture\nLiteral Label\n<script>Not Executable</script>\nTags\nCount Tag\nRetry Tag\nStatic <b>Tag</b>\nShow Item Detail",
+        "activeHTML": false,
+        "counts": {
+          "standalone": 0,
+          "first": 0,
+          "second": 0
+        },
+        "events": [],
+        "controls": [
+          {
+            "text": "Count Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 770.5,
+              "y": 624,
+              "width": 72.4921875,
+              "height": 26,
+              "right": 842.9921875,
+              "bottom": 650
+            },
+            "focused": true,
+            "outline": "2px"
+          },
+          {
+            "text": "Retry Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 846.9921875,
+              "y": 624,
+              "width": 69.140625,
+              "height": 26,
+              "right": 916.1328125,
+              "bottom": 650
+            },
+            "focused": false,
+            "outline": "1.5px"
+          }
+        ],
+        "staticTag": "Static <b>Tag</b>",
+        "detailBounds": {
+          "x": 16,
+          "y": 474,
+          "width": 1480,
+          "height": 252,
+          "right": 1496,
+          "bottom": 726
+        },
+        "metadataBounds": {
+          "x": 757.5,
+          "y": 487,
+          "width": 725.5,
+          "height": 163,
+          "right": 1483,
+          "bottom": 650
+        },
+        "selected": null
+      }
+    },
+    {
+      "phase": "recovered-failure",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-detail-visible-20261008.noindex-WkxN4w/retry/scene-1791429890815-94161/fixture.html",
+        "mode": "isolated-detail-component",
+        "text": "Detail Tag Callback Preview\n\nIsolated Detail controls with simulated first-party handlers. Markdown, images and native effects are not included.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nFixture Retry Failure\n\nPlain Text\n\nTag activations: 1\nRetry attempts: 1\n\nCallback State\nPrivate First-Party Fixture\nLiteral Label\n<script>Not Executable</script>\nTags\nCount Tag\nRetry Tag\nStatic <b>Tag</b>\nShow Item Detail",
+        "activeHTML": false,
+        "counts": {
+          "standalone": 1,
+          "first": 0,
+          "second": 0
+        },
+        "events": [
+          {
+            "sessionId": "fixture-session",
+            "revision": 1,
+            "eventId": "action-0",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 2,
+            "eventId": "action-1",
+            "kind": "action"
+          }
+        ],
+        "controls": [
+          {
+            "text": "Count Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 770.5,
+              "y": 644,
+              "width": 72.4921875,
+              "height": 26,
+              "right": 842.9921875,
+              "bottom": 670
+            },
+            "focused": false,
+            "outline": "1.5px"
+          },
+          {
+            "text": "Retry Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 846.9921875,
+              "y": 644,
+              "width": 69.140625,
+              "height": 26,
+              "right": 916.1328125,
+              "bottom": 670
+            },
+            "focused": false,
+            "outline": "1.5px"
+          }
+        ],
+        "staticTag": "Static <b>Tag</b>",
+        "detailBounds": {
+          "x": 16,
+          "y": 494,
+          "width": 1480,
+          "height": 252,
+          "right": 1496,
+          "bottom": 746
+        },
+        "metadataBounds": {
+          "x": 757.5,
+          "y": 507,
+          "width": 725.5,
+          "height": 163,
+          "right": 1483,
+          "bottom": 670
+        },
+        "selected": null
+      }
+    },
+    {
+      "phase": "selected-row",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-detail-visible-20261008.noindex-WkxN4w/retry/scene-1791429890815-94161/fixture.html",
+        "mode": "isolated-detail-component",
+        "text": "Detail Tag Callback Preview\n\nIsolated Detail controls with simulated first-party handlers. Markdown, images and native effects are not included.\n\nBack\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nFirst Item\nSecond Item\nPlain Text\n\nTag activations: 1\nRetry attempts: 2\n\nCallback State\nPrivate First-Party Fixture\nLiteral Label\n<script>Not Executable</script>\nTags\nCount Tag\nRetry Tag\nStatic <b>Tag</b>",
+        "activeHTML": false,
+        "counts": {
+          "standalone": 1,
+          "first": 0,
+          "second": 1
+        },
+        "events": [
+          {
+            "sessionId": "fixture-session",
+            "revision": 1,
+            "eventId": "action-0",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 2,
+            "eventId": "action-1",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 3,
+            "eventId": "action-1",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 4,
+            "eventId": "action-2",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 5,
+            "eventId": "action-20",
+            "kind": "action"
+          }
+        ],
+        "controls": [
+          {
+            "text": "Count Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 777,
+              "y": 717,
+              "width": 72.4921875,
+              "height": 26,
+              "right": 849.4921875,
+              "bottom": 743
+            },
+            "focused": false,
+            "outline": "1.5px"
+          },
+          {
+            "text": "Retry Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 853.4921875,
+              "y": 717,
+              "width": 69.140625,
+              "height": 26,
+              "right": 922.6328125,
+              "bottom": 743
+            },
+            "focused": false,
+            "outline": "1.5px"
+          }
+        ],
+        "staticTag": "Static <b>Tag</b>",
+        "detailBounds": {
+          "x": 764,
+          "y": 474,
+          "width": 732,
+          "height": 282,
+          "right": 1496,
+          "bottom": 756
+        },
+        "metadataBounds": {
+          "x": 777,
+          "y": 567,
+          "width": 706,
+          "height": 176,
+          "right": 1483,
+          "bottom": 743
+        },
+        "selected": "second"
+      }
+    },
+    {
+      "phase": "narrow",
+      "state": {
+        "geometry": [
+          480,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-detail-visible-20261008.noindex-WkxN4w/retry/scene-1791429890815-94161/fixture.html",
+        "mode": "isolated-detail-component",
+        "text": "Detail Tag Callback Preview\n\nIsolated Detail controls with simulated first-party handlers. Markdown, images and native effects are not included.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nPlain Text\n\nTag activations: 1\nRetry attempts: 2\n\nCallback State\nPrivate First-Party Fixture\nLiteral Label\n<script>Not Executable</script>\nTags\nCount Tag\nRetry Tag\nStatic <b>Tag</b>\nShow Item Detail",
+        "activeHTML": false,
+        "counts": {
+          "standalone": 1,
+          "first": 0,
+          "second": 1
+        },
+        "events": [
+          {
+            "sessionId": "fixture-session",
+            "revision": 1,
+            "eventId": "action-0",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 2,
+            "eventId": "action-1",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 3,
+            "eventId": "action-1",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 4,
+            "eventId": "action-2",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 5,
+            "eventId": "action-20",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 6,
+            "eventId": "back",
+            "kind": "action"
+          }
+        ],
+        "controls": [
+          {
+            "text": "Count Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 29,
+              "y": 903,
+              "width": 72.4921875,
+              "height": 26,
+              "right": 101.4921875,
+              "bottom": 929
+            },
+            "focused": true,
+            "outline": "1.5px"
+          },
+          {
+            "text": "Retry Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 105.4921875,
+              "y": 903,
+              "width": 69.140625,
+              "height": 26,
+              "right": 174.6328125,
+              "bottom": 929
+            },
+            "focused": false,
+            "outline": "1.5px"
+          }
+        ],
+        "staticTag": "Static <b>Tag</b>",
+        "detailBounds": {
+          "x": 16,
+          "y": 660,
+          "width": 440,
+          "height": 345,
+          "right": 456,
+          "bottom": 1005
+        },
+        "metadataBounds": {
+          "x": 29,
+          "y": 753,
+          "width": 414,
+          "height": 176,
+          "right": 443,
+          "bottom": 929
+        },
+        "selected": null
+      }
+    },
+    {
+      "phase": "explicit-dark/light-system",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-detail-visible-20261008.noindex-WkxN4w/retry/scene-1791429890815-94161/fixture.html",
+        "mode": "isolated-detail-component",
+        "text": "Detail Tag Callback Preview\n\nIsolated Detail controls with simulated first-party handlers. Markdown, images and native effects are not included.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nPlain Text\n\nTag activations: 1\nRetry attempts: 2\n\nCallback State\nPrivate First-Party Fixture\nLiteral Label\n<script>Not Executable</script>\nTags\nCount Tag\nRetry Tag\nStatic <b>Tag</b>\nShow Item Detail",
+        "activeHTML": false,
+        "counts": {
+          "standalone": 1,
+          "first": 0,
+          "second": 1
+        },
+        "events": [
+          {
+            "sessionId": "fixture-session",
+            "revision": 1,
+            "eventId": "action-0",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 2,
+            "eventId": "action-1",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 3,
+            "eventId": "action-1",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 4,
+            "eventId": "action-2",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 5,
+            "eventId": "action-20",
+            "kind": "action"
+          },
+          {
+            "sessionId": "fixture-session",
+            "revision": 6,
+            "eventId": "back",
+            "kind": "action"
+          }
+        ],
+        "controls": [
+          {
+            "text": "Count Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 770.5,
+              "y": 644,
+              "width": 72.4921875,
+              "height": 26,
+              "right": 842.9921875,
+              "bottom": 670
+            },
+            "focused": true,
+            "outline": "1.5px"
+          },
+          {
+            "text": "Retry Tag",
+            "disabled": false,
+            "type": "button",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 846.9921875,
+              "y": 644,
+              "width": 69.140625,
+              "height": 26,
+              "right": 916.1328125,
+              "bottom": 670
+            },
+            "focused": false,
+            "outline": "1.5px"
+          }
+        ],
+        "staticTag": "Static <b>Tag</b>",
+        "detailBounds": {
+          "x": 16,
+          "y": 494,
+          "width": 1480,
+          "height": 252,
+          "right": 1496,
+          "bottom": 746
+        },
+        "metadataBounds": {
+          "x": 757.5,
+          "y": 507,
+          "width": 725.5,
+          "height": 163,
+          "right": 1483,
+          "bottom": 670
+        },
+        "selected": null
+      }
+    }
+  ],
+  "cleanupPending": false,
+  "captureChecksPassed": true,
+  "publication": {
+    "published": true,
+    "allowlist": [
+      "detail-tag-preview.png",
+      "proof.json"
+    ],
+    "transaction": "exclusive staging with proof.json linked last",
+    "destination": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-raycast-detail-tag-controls",
+    "at": "2026-10-08T03:35:16.871Z"
+  },
+  "capture": {
+    "file": "detail-tag-preview.png",
+    "sha256": "d7ef6d817268cb4f9b1dc19ae817c05e443c1b4a8ff737cd7d4334af856da0e5",
+    "bytes": 198125,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "state": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "fontsReady": true,
+      "route": "/private/tmp/tockteam-detail-visible-20261008.noindex-WkxN4w/retry/scene-1791429890815-94161/fixture.html",
+      "mode": "isolated-detail-component",
+      "text": "Detail Tag Callback Preview\n\nIsolated Detail controls with simulated first-party handlers. Markdown, images and native effects are not included.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nAction Complete\n\nPlain Text\n\nTag activations: 1\nRetry attempts: 2\n\nCallback State\nPrivate First-Party Fixture\nLiteral Label\n<script>Not Executable</script>\nTags\nCount Tag\nRetry Tag\nStatic <b>Tag</b>\nShow Item Detail",
+      "activeHTML": false,
+      "counts": {
+        "standalone": 1,
+        "first": 0,
+        "second": 1
+      },
+      "events": [
+        {
+          "sessionId": "fixture-session",
+          "revision": 1,
+          "eventId": "action-0",
+          "kind": "action"
+        },
+        {
+          "sessionId": "fixture-session",
+          "revision": 2,
+          "eventId": "action-1",
+          "kind": "action"
+        },
+        {
+          "sessionId": "fixture-session",
+          "revision": 3,
+          "eventId": "action-1",
+          "kind": "action"
+        },
+        {
+          "sessionId": "fixture-session",
+          "revision": 4,
+          "eventId": "action-2",
+          "kind": "action"
+        },
+        {
+          "sessionId": "fixture-session",
+          "revision": 5,
+          "eventId": "action-20",
+          "kind": "action"
+        },
+        {
+          "sessionId": "fixture-session",
+          "revision": 6,
+          "eventId": "back",
+          "kind": "action"
+        }
+      ],
+      "controls": [
+        {
+          "text": "Count Tag",
+          "disabled": false,
+          "type": "button",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 770.5,
+            "y": 644,
+            "width": 72.4921875,
+            "height": 26,
+            "right": 842.9921875,
+            "bottom": 670
+          },
+          "focused": true,
+          "outline": "1.5px"
+        },
+        {
+          "text": "Retry Tag",
+          "disabled": false,
+          "type": "button",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 846.9921875,
+            "y": 644,
+            "width": 69.140625,
+            "height": 26,
+            "right": 916.1328125,
+            "bottom": 670
+          },
+          "focused": false,
+          "outline": "1.5px"
+        }
+      ],
+      "staticTag": "Static <b>Tag</b>",
+      "detailBounds": {
+        "x": 16,
+        "y": 494,
+        "width": 1480,
+        "height": 252,
+        "right": 1496,
+        "bottom": 746
+      },
+      "metadataBounds": {
+        "x": 757.5,
+        "y": 507,
+        "width": 725.5,
+        "height": 163,
+        "right": 1483,
+        "bottom": 670
+      },
+      "selected": null
+    },
+    "rendererGeometryEmulated": true,
+    "nativeEffectAcceptance": false
+  },
+  "disposed": true,
+  "finishedAt": 1791429942930,
+  "cleanup": {
+    "id": "d9759589-d1cd-404c-853e-3375efb93b3c",
+    "stopped": true,
+    "rootPid": 94171,
+    "recordedPids": [
+      94171,
+      94173,
+      94174,
+      94175
+    ],
+    "recordedProcesses": [
+      {
+        "pid": 94171,
+        "birth": "Thu Oct  8 11:24:59 2026"
+      },
+      {
+        "pid": 94173,
+        "birth": "Thu Oct  8 11:24:59 2026"
+      },
+      {
+        "pid": 94174,
+        "birth": "Thu Oct  8 11:24:59 2026"
+      },
+      {
+        "pid": 94175,
+        "birth": "Thu Oct  8 11:24:59 2026"
+      }
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-aIf8Qd",
+    "toolReceipt": true,
+    "recordedOnly": true,
+    "unknownDescendantsVerified": false
+  },
+  "recordedStoppedPids": [
+    91940,
+    92575,
+    92576,
+    92577,
+    93040,
+    93041,
+    93042,
+    93187,
+    93475,
+    93477,
+    93478,
+    93479,
+    93688,
+    93690,
+    94159,
+    94160,
+    94161,
+    94171,
+    94173,
+    94174,
+    94175,
+    94288,
+    94290,
+    94407,
+    94410,
+    94416,
+    94453,
+    94455,
+    94457,
+    94459,
+    94461,
+    94463,
+    94465,
+    94467,
+    94469,
+    94471,
+    94473,
+    94475,
+    94477,
+    94479,
+    94481,
+    94483,
+    94485,
+    94487,
+    94489,
+    94491,
+    94493,
+    94495,
+    94497,
+    94499,
+    94501,
+    94503,
+    94505,
+    94509,
+    94511,
+    94513,
+    94515,
+    94517,
+    94519,
+    94521,
+    94523,
+    94525,
+    94527,
+    94529,
+    94531,
+    94533,
+    94535,
+    94537,
+    94539
+  ],
+  "excludedAttempts": {
+    "entry": "ESM top-level-await startup rejected;known93187ESRCH/no windows,unknown descendants not verified",
+    "adapter": "First4recordedPIDtree93475 stopped; native Back fixture mismatch failed,REDregression and1lineadapterfix then fresh owned retry; no failedPNGpublished"
+  },
+  "checks": {
+    "focused": 68,
+    "pass": 68,
+    "skip": 0,
+    "noEmitDiagnostics": 0,
+    "productSourceChanged": false
+  },
+  "visualAcceptance": "Component image read by assistant; app typography/palettes/full-app/native-effect/human approval remain unverified"
+}

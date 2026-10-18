@@ -1,0 +1,2122 @@
+{
+  "scope": "Raster-and-color inert renderer preview; emulated CSS geometry, not full-app/Host transport/SDK/installed/native or human acceptance",
+  "owned": {
+    "id": "fcdcfa02-8426-4999-b6ae-3fd01c313fb4",
+    "rootPid": 38987,
+    "displayId": 51,
+    "cdpEndpoint": "http://127.0.0.1:52263/",
+    "entry": "/private/tmp/tockteam-grid-artwork-20261008.noindex-GzzD0b/sizing-repair-zfZLnP/entry.cjs"
+  },
+  "sourcePins": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+      "sha256": "251ada8124d019f818e9fced722e1b815a3f35cab27b99ed108141ccae5ffb89"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-assets.ts",
+      "sha256": "1744b4f7757eae24135380d54414a683473dda6d42f961498c17839192a2fa62"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+      "sha256": "22244c10794b0e6d4acc0fe8671acdf26ec0a85a2b312afd072bb34eebe91902"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+      "sha256": "2f5538249201c7b67ca0ab6563a2ddc10a8fb7fe35dbca0137fc3e2ff96778ce"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+      "sha256": "d4168c74c8b410e4deb3817c49822d40d90ee4547bde3e7277d2fdcb9e1718e9"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+      "sha256": "966db0773427209bb52a787001cceaeeab68fa990692a90603ff3010ec81a46a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-content.test.ts",
+      "sha256": "0a62de783d925983f91cef5690d28dc45c78c395d044f8690f8625bb332df9dc"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-images.test.ts",
+      "sha256": "d66c31e664743817603d8b4b24b0aa87f077cf1ac354011e82e9544e98bdfbde"
+    }
+  ],
+  "prepared": {
+    "scene": "/private/tmp/tockteam-grid-artwork-20261008.noindex-GzzD0b/sizing-repair-zfZLnP/scene-1791416308424-38978",
+    "previewImages": true,
+    "files": [
+      {
+        "name": "fixture.js",
+        "sha256": "627c29a0a12866ee78891ffa05966422d95c96da77a12aaa772a502ef7f8bc65",
+        "bytes": 120022
+      },
+      {
+        "name": "theme.css",
+        "sha256": "417631257bd5d0cdffc442940dee39b031dd79bf37861f0ffd7b771410bb0b15",
+        "bytes": 1566965
+      },
+      {
+        "name": "fixture.html",
+        "sha256": "03028995230d2340561ea91710c84cfb98163cba3abfc4d1ce50a3972cdc5eaa",
+        "bytes": 730
+      }
+    ],
+    "inputPins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fuzzysort@3.1.0/node_modules/fuzzysort/fuzzysort.js",
+        "sha256": "4e5aab04118211060ff3619cdc41b95d7ee3025fed8ecaee4b0ae0fd1372d821",
+        "bytes": 27921
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+        "sha256": "251ada8124d019f818e9fced722e1b815a3f35cab27b99ed108141ccae5ffb89",
+        "bytes": 9862
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+        "sha256": "966db0773427209bb52a787001cceaeeab68fa990692a90603ff3010ec81a46a",
+        "bytes": 74792
+      }
+    ],
+    "publicApiProjection": {
+      "type": "root",
+      "props": {},
+      "children": [
+        {
+          "type": "raycast-grid",
+          "props": {
+            "columns": 4,
+            "aspectRatio": "4/3",
+            "inset": "md",
+            "fit": "contain"
+          },
+          "children": [
+            {
+              "type": "raycast-grid-item",
+              "props": {
+                "title": "Literal Color",
+                "id": "literal",
+                "subtitle": "Literal Tooltip · 10% Inset",
+                "keywords": "[]",
+                "contentColorLight": "#e35b63",
+                "contentColorDark": "#e35b63",
+                "contentTooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">"
+              },
+              "children": []
+            },
+            {
+              "type": "raycast-grid-item",
+              "props": {
+                "title": "Appearance-Aware Color",
+                "id": "dynamic",
+                "subtitle": "Dark Blue · Light Green",
+                "keywords": "[]",
+                "contentColorLight": "#258754",
+                "contentColorDark": "#647ee5"
+              },
+              "children": []
+            },
+            {
+              "type": "raycast-grid-item",
+              "props": {
+                "title": "Raster Artwork",
+                "id": "contain",
+                "subtitle": "120 × 80 PNG · Grid Fit",
+                "keywords": "[]",
+                "contentLight": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA50lEQVR4nO3RsQmDUAAAUSdJEbDKOu6UiUVIk6xgIfhz/xWvP7jl8Xx96VruDsBgDMbgSRkcZ3CcwXEGx50avL43BmVwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdw3NCD9+MzDYPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI6bcjAGY/DcDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7guEsG878MjjM4zuA4g+MMjjM4zuC4H/XFHPEkmDZ6AAAAAElFTkSuQmCC",
+                "contentDark": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg=="
+              },
+              "children": []
+            },
+            {
+              "type": "raycast-grid-item",
+              "props": {
+                "title": "Appearance-Aware Artwork",
+                "id": "fill",
+                "subtitle": "120 × 80 PNG · Grid Fit",
+                "keywords": "[]",
+                "contentLight": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA50lEQVR4nO3RsQmDUAAAUSdJEbDKOu6UiUVIk6xgIfhz/xWvP7jl8Xx96VruDsBgDMbgSRkcZ3CcwXEGx50avL43BmVwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdw3NCD9+MzDYPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI6bcjAGY/DcDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7guEsG878MjjM4zuA4g+MMjjM4zuC4H/XFHPEkmDZ6AAAAAElFTkSuQmCC",
+                "contentDark": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg=="
+              },
+              "children": []
+            },
+            {
+              "type": "raycast-section",
+              "props": {
+                "title": "Section Insets",
+                "columns": 4,
+                "aspectRatio": "16/9",
+                "inset": "sm",
+                "fit": "contain"
+              },
+              "children": [
+                {
+                  "type": "raycast-grid-item",
+                  "props": {
+                    "title": "Secondary Text Color",
+                    "id": "secondary",
+                    "subtitle": "Semantic Color · 5% Inset",
+                    "keywords": "[]",
+                    "contentColorLight": "var(--dsw-alias-label-secondary)",
+                    "contentColorDark": "var(--dsw-alias-label-secondary)"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-grid-item",
+                  "props": {
+                    "title": "Named Color",
+                    "id": "named",
+                    "subtitle": "Section Aspect Ratio · 16:9",
+                    "keywords": "[]",
+                    "contentColorLight": "rebeccapurple",
+                    "contentColorDark": "rebeccapurple"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-grid-item",
+                  "props": {
+                    "title": "Circle Mask",
+                    "id": "masked",
+                    "subtitle": "Live Appearance · Circle",
+                    "keywords": "[]",
+                    "contentLight": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA50lEQVR4nO3RsQmDUAAAUSdJEbDKOu6UiUVIk6xgIfhz/xWvP7jl8Xx96VruDsBgDMbgSRkcZ3CcwXEGx50avL43BmVwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdw3NCD9+MzDYPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI6bcjAGY/DcDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7guEsG878MjjM4zuA4g+MMjjM4zuC4H/XFHPEkmDZ6AAAAAElFTkSuQmCC",
+                    "contentDark": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+                    "contentMask": "circle"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "raycast-grid-item",
+                  "props": {
+                    "title": "Rounded Mask",
+                    "id": "rounded",
+                    "subtitle": "Live Appearance · Rounded",
+                    "keywords": "[]",
+                    "contentLight": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA50lEQVR4nO3RsQmDUAAAUSdJEbDKOu6UiUVIk6xgIfhz/xWvP7jl8Xx96VruDsBgDMbgSRkcZ3CcwXEGx50avL43BmVwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdw3NCD9+MzDYPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI6bcjAGY/DcDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7guEsG878MjjM4zuA4g+MMjjM4zuC4H/XFHPEkmDZ6AAAAAElFTkSuQmCC",
+                    "contentDark": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+                    "contentMask": "roundedRectangle",
+                    "contentTooltip": "Original Geometric Artwork"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "theme": {
+      "path": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js",
+      "sha256": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761",
+      "sheets": 6,
+      "stagedDSH": "0.1.2-rc.1",
+      "pinnedDSH": "0.1.2-rc.1"
+    },
+    "CSSDiscovery": "src/user-raycast-renderer.ts only",
+    "sourcePins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+        "sha256": "251ada8124d019f818e9fced722e1b815a3f35cab27b99ed108141ccae5ffb89"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-assets.ts",
+        "sha256": "1744b4f7757eae24135380d54414a683473dda6d42f961498c17839192a2fa62"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+        "sha256": "22244c10794b0e6d4acc0fe8671acdf26ec0a85a2b312afd072bb34eebe91902"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+        "sha256": "2f5538249201c7b67ca0ab6563a2ddc10a8fb7fe35dbca0137fc3e2ff96778ce"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+        "sha256": "d4168c74c8b410e4deb3817c49822d40d90ee4547bde3e7277d2fdcb9e1718e9"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+        "sha256": "966db0773427209bb52a787001cceaeeab68fa990692a90603ff3010ec81a46a"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-content.test.ts",
+        "sha256": "0a62de783d925983f91cef5690d28dc45c78c395d044f8690f8625bb332df9dc"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-images.test.ts",
+        "sha256": "d66c31e664743817603d8b4b24b0aa87f077cf1ac354011e82e9544e98bdfbde"
+      }
+    ],
+    "browserReactImports": false,
+    "extensionCodeExecuted": false
+  },
+  "playwrightBinding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "errors": [],
+  "requests": [],
+  "witnesses": [
+    {
+      "url": "file:///private/tmp/tockteam-grid-artwork-20261008.noindex-GzzD0b/sizing-repair-zfZLnP/scene-1791416308424-38978/fixture.js",
+      "sha256": "627c29a0a12866ee78891ffa05966422d95c96da77a12aaa772a502ef7f8bc65",
+      "bytes": 120022
+    }
+  ],
+  "observations": [
+    {
+      "appearance": "dark",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-grid-artwork-20261008.noindex-GzzD0b/sizing-repair-zfZLnP/scene-1791416308424-38978/fixture.html",
+        "mode": "isolated-grid-component",
+        "text": "Grid Artwork Preview\n\nIsolated raster and color preview. Original geometric artwork; no remote images or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nRaster Artwork\n120 × 80 PNG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 PNG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+        "rows": [
+          {
+            "id": "literal",
+            "row": {
+              "x": 16,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 17,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 53,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 17,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(227, 91, 99)",
+            "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "dynamic",
+            "row": {
+              "x": 386,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 387,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 423,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 387,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(100, 126, 229)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "contain",
+            "row": {
+              "x": 756,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 757,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 793,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 757,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "contain",
+              "mask": ""
+            },
+            "visible": true
+          },
+          {
+            "id": "fill",
+            "row": {
+              "x": 1126,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 1127,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 1163,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 1127,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "contain",
+              "mask": ""
+            },
+            "visible": true
+          },
+          {
+            "id": "secondary",
+            "row": {
+              "x": 16,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 17,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 35,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 17,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(207, 211, 214)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "named",
+            "row": {
+              "x": 386,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 387,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 405,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 387,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(102, 51, 153)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "masked",
+            "row": {
+              "x": 756,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 757,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 775,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 757,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "contain",
+              "mask": "50%"
+            },
+            "visible": true
+          },
+          {
+            "id": "rounded",
+            "row": {
+              "x": 1126,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 1127,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 1145,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 1127,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "Original Geometric Artwork",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "contain",
+              "mask": "12%"
+            },
+            "visible": true
+          }
+        ],
+        "secondary": "rgb(207, 211, 214)",
+        "selected": "literal",
+        "focused": "literal",
+        "activeHTML": false
+      }
+    },
+    {
+      "appearance": "dark-fill",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-grid-artwork-20261008.noindex-GzzD0b/sizing-repair-zfZLnP/scene-1791416308424-38978/fixture.html",
+        "mode": "isolated-grid-component",
+        "text": "Grid Artwork Preview\n\nIsolated raster and color preview. Original geometric artwork; no remote images or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nRaster Artwork\n120 × 80 PNG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 PNG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+        "rows": [
+          {
+            "id": "literal",
+            "row": {
+              "x": 16,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 17,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 53,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 17,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(227, 91, 99)",
+            "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "dynamic",
+            "row": {
+              "x": 386,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 387,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 423,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 387,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(100, 126, 229)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "contain",
+            "row": {
+              "x": 756,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 757,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 793,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 757,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "cover",
+              "mask": ""
+            },
+            "visible": true
+          },
+          {
+            "id": "fill",
+            "row": {
+              "x": 1126,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 1127,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 1163,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 1127,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "cover",
+              "mask": ""
+            },
+            "visible": true
+          },
+          {
+            "id": "secondary",
+            "row": {
+              "x": 16,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 17,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 35,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 17,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(207, 211, 214)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "named",
+            "row": {
+              "x": 386,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 387,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 405,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 387,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(102, 51, 153)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "masked",
+            "row": {
+              "x": 756,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 757,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 775,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 757,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "contain",
+              "mask": "50%"
+            },
+            "visible": true
+          },
+          {
+            "id": "rounded",
+            "row": {
+              "x": 1126,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 1127,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 1145,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 1127,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "Original Geometric Artwork",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "contain",
+              "mask": "12%"
+            },
+            "visible": true
+          }
+        ],
+        "secondary": "rgb(207, 211, 214)",
+        "selected": "literal",
+        "focused": "literal",
+        "activeHTML": false
+      }
+    },
+    {
+      "appearance": "light-app/dark-system",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "light",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-grid-artwork-20261008.noindex-GzzD0b/sizing-repair-zfZLnP/scene-1791416308424-38978/fixture.html",
+        "mode": "isolated-grid-component",
+        "text": "Grid Artwork Preview\n\nIsolated raster and color preview. Original geometric artwork; no remote images or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nRaster Artwork\n120 × 80 PNG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 PNG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+        "rows": [
+          {
+            "id": "literal",
+            "row": {
+              "x": 16,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 17,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 53,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 17,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(227, 91, 99)",
+            "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "dynamic",
+            "row": {
+              "x": 386,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 387,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 423,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 387,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(37, 135, 84)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "contain",
+            "row": {
+              "x": 756,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 757,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 793,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 757,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA50lEQVR4nO3RsQmDUAAAUSdJEbDKOu6UiUVIk6xgIfhz/xWvP7jl8Xx96VruDsBgDMbgSRkcZ3CcwXEGx50avL43BmVwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdw3NCD9+MzDYPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI6bcjAGY/DcDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7guEsG878MjjM4zuA4g+MMjjM4zuC4H/XFHPEkmDZ6AAAAAElFTkSuQmCC",
+              "fit": "cover",
+              "mask": ""
+            },
+            "visible": true
+          },
+          {
+            "id": "fill",
+            "row": {
+              "x": 1126,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 1127,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 1163,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 1127,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA50lEQVR4nO3RsQmDUAAAUSdJEbDKOu6UiUVIk6xgIfhz/xWvP7jl8Xx96VruDsBgDMbgSRkcZ3CcwXEGx50avL43BmVwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdw3NCD9+MzDYPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI6bcjAGY/DcDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7guEsG878MjjM4zuA4g+MMjjM4zuC4H/XFHPEkmDZ6AAAAAElFTkSuQmCC",
+              "fit": "cover",
+              "mask": ""
+            },
+            "visible": true
+          },
+          {
+            "id": "secondary",
+            "row": {
+              "x": 16,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 17,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 35,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 17,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(97, 102, 107)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "named",
+            "row": {
+              "x": 386,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 387,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 405,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 387,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(102, 51, 153)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "masked",
+            "row": {
+              "x": 756,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 757,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 775,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 757,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA50lEQVR4nO3RsQmDUAAAUSdJEbDKOu6UiUVIk6xgIfhz/xWvP7jl8Xx96VruDsBgDMbgSRkcZ3CcwXEGx50avL43BmVwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdw3NCD9+MzDYPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI6bcjAGY/DcDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7guEsG878MjjM4zuA4g+MMjjM4zuC4H/XFHPEkmDZ6AAAAAElFTkSuQmCC",
+              "fit": "contain",
+              "mask": "50%"
+            },
+            "visible": true
+          },
+          {
+            "id": "rounded",
+            "row": {
+              "x": 1126,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 1127,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 1145,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 1127,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "Original Geometric Artwork",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA50lEQVR4nO3RsQmDUAAAUSdJEbDKOu6UiUVIk6xgIfhz/xWvP7jl8Xx96VruDsBgDMbgSRkcZ3CcwXEGx50avL43BmVwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdw3NCD9+MzDYPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7gOIPjDI6bcjAGY/DcDI4zOM7gOIPjDI4zOM7gOIPjDI4zOM7guEsG878MjjM4zuA4g+MMjjM4zuC4H/XFHPEkmDZ6AAAAAElFTkSuQmCC",
+              "fit": "contain",
+              "mask": "12%"
+            },
+            "visible": true
+          }
+        ],
+        "secondary": "rgb(97, 102, 107)",
+        "selected": "literal",
+        "focused": "literal",
+        "activeHTML": false
+      }
+    },
+    {
+      "appearance": "dark-app/light-system",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/private/tmp/tockteam-grid-artwork-20261008.noindex-GzzD0b/sizing-repair-zfZLnP/scene-1791416308424-38978/fixture.html",
+        "mode": "isolated-grid-component",
+        "text": "Grid Artwork Preview\n\nIsolated raster and color preview. Original geometric artwork; no remote images or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nRaster Artwork\n120 × 80 PNG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 PNG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+        "rows": [
+          {
+            "id": "literal",
+            "row": {
+              "x": 16,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 17,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 53,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 17,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(227, 91, 99)",
+            "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "dynamic",
+            "row": {
+              "x": 386,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 387,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 423,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 387,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgb(100, 126, 229)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "contain",
+            "row": {
+              "x": 756,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 757,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 793,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 757,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "cover",
+              "mask": ""
+            },
+            "visible": true
+          },
+          {
+            "id": "fill",
+            "row": {
+              "x": 1126,
+              "y": 474,
+              "width": 362,
+              "height": 324,
+              "bottom": 798
+            },
+            "content": {
+              "x": 1127,
+              "y": 475,
+              "width": 360,
+              "height": 270,
+              "bottom": 745
+            },
+            "swatch": {
+              "x": 1163,
+              "y": 511,
+              "width": 288,
+              "height": 198,
+              "bottom": 709
+            },
+            "title": {
+              "x": 1127,
+              "y": 753,
+              "width": 360,
+              "height": 20,
+              "bottom": 773
+            },
+            "padding": 36,
+            "aspectRatio": "4 / 3",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "cover",
+              "mask": ""
+            },
+            "visible": true
+          },
+          {
+            "id": "secondary",
+            "row": {
+              "x": 16,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 17,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 35,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 17,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(207, 211, 214)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "named",
+            "row": {
+              "x": 386,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 387,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 405,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 387,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgb(102, 51, 153)",
+            "tooltip": "",
+            "image": null,
+            "visible": true
+          },
+          {
+            "id": "masked",
+            "row": {
+              "x": 756,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 757,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 775,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 757,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "contain",
+              "mask": "50%"
+            },
+            "visible": true
+          },
+          {
+            "id": "rounded",
+            "row": {
+              "x": 1126,
+              "y": 834,
+              "width": 362,
+              "height": 256.5,
+              "bottom": 1090.5
+            },
+            "content": {
+              "x": 1127,
+              "y": 835,
+              "width": 360,
+              "height": 202.5,
+              "bottom": 1037.5
+            },
+            "swatch": {
+              "x": 1145,
+              "y": 853,
+              "width": 324,
+              "height": 166.5,
+              "bottom": 1019.5
+            },
+            "title": {
+              "x": 1127,
+              "y": 1045.5,
+              "width": 360,
+              "height": 20,
+              "bottom": 1065.5
+            },
+            "padding": 18,
+            "aspectRatio": "16 / 9",
+            "color": "rgba(0, 0, 0, 0)",
+            "tooltip": "Original Geometric Artwork",
+            "image": {
+              "complete": true,
+              "naturalWidth": 120,
+              "naturalHeight": 80,
+              "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+              "fit": "contain",
+              "mask": "12%"
+            },
+            "visible": true
+          }
+        ],
+        "secondary": "rgb(207, 211, 214)",
+        "selected": "literal",
+        "focused": "literal",
+        "activeHTML": false
+      }
+    }
+  ],
+  "cleanupPending": false,
+  "captureChecksPassed": true,
+  "publication": true,
+  "capture": {
+    "file": "grid-artwork-preview.png",
+    "sha256": "e8dbeb481205f9e6c94ad22f0fa5a7978bd0f8c23c28a2441f55f4d729c19023",
+    "bytes": 190249,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "state": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "fontsReady": true,
+      "route": "/private/tmp/tockteam-grid-artwork-20261008.noindex-GzzD0b/sizing-repair-zfZLnP/scene-1791416308424-38978/fixture.html",
+      "mode": "isolated-grid-component",
+      "text": "Grid Artwork Preview\n\nIsolated raster and color preview. Original geometric artwork; no remote images or native symbols.\n\nBack to Search\nRaycast-Compatible Extensions\n\nChoose a built folder or fetch one public source command. Building public source requires npm on your computer; installation does not prove compatibility.\n\nApproved extensions run as local programs and can access files, the network, and processes using your account. A separate process is not a security sandbox.\n\nPublic Extension\nCommand Name\nNo public source selected.\nInstalled digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nFetch Public Source\nChoose Built Folder\nOpen Command\nDisable\nRemove Extension\n\nLiteral Color\nLiteral Tooltip · 10% Inset\nAppearance-Aware Color\nDark Blue · Light Green\nRaster Artwork\n120 × 80 PNG · Grid Fit\nAppearance-Aware Artwork\n120 × 80 PNG · Grid Fit\nSection Insets\nSecondary Text Color\nSemantic Color · 5% Inset\nNamed Color\nSection Aspect Ratio · 16:9\nCircle Mask\nLive Appearance · Circle\nRounded Mask\nLive Appearance · Rounded",
+      "rows": [
+        {
+          "id": "literal",
+          "row": {
+            "x": 16,
+            "y": 332.5,
+            "width": 362,
+            "height": 324,
+            "bottom": 656.5
+          },
+          "content": {
+            "x": 17,
+            "y": 333.5,
+            "width": 360,
+            "height": 270,
+            "bottom": 603.5
+          },
+          "swatch": {
+            "x": 53,
+            "y": 369.5,
+            "width": 288,
+            "height": 198,
+            "bottom": 567.5
+          },
+          "title": {
+            "x": 17,
+            "y": 611.5,
+            "width": 360,
+            "height": 20,
+            "bottom": 631.5
+          },
+          "padding": 36,
+          "aspectRatio": "4 / 3",
+          "color": "rgb(227, 91, 99)",
+          "tooltip": "<img src=\"https://example.invalid/\" onerror=\"alert(1)\">",
+          "image": null,
+          "visible": true
+        },
+        {
+          "id": "dynamic",
+          "row": {
+            "x": 386,
+            "y": 332.5,
+            "width": 362,
+            "height": 324,
+            "bottom": 656.5
+          },
+          "content": {
+            "x": 387,
+            "y": 333.5,
+            "width": 360,
+            "height": 270,
+            "bottom": 603.5
+          },
+          "swatch": {
+            "x": 423,
+            "y": 369.5,
+            "width": 288,
+            "height": 198,
+            "bottom": 567.5
+          },
+          "title": {
+            "x": 387,
+            "y": 611.5,
+            "width": 360,
+            "height": 20,
+            "bottom": 631.5
+          },
+          "padding": 36,
+          "aspectRatio": "4 / 3",
+          "color": "rgb(100, 126, 229)",
+          "tooltip": "",
+          "image": null,
+          "visible": true
+        },
+        {
+          "id": "contain",
+          "row": {
+            "x": 756,
+            "y": 332.5,
+            "width": 362,
+            "height": 324,
+            "bottom": 656.5
+          },
+          "content": {
+            "x": 757,
+            "y": 333.5,
+            "width": 360,
+            "height": 270,
+            "bottom": 603.5
+          },
+          "swatch": {
+            "x": 793,
+            "y": 369.5,
+            "width": 288,
+            "height": 198,
+            "bottom": 567.5
+          },
+          "title": {
+            "x": 757,
+            "y": 611.5,
+            "width": 360,
+            "height": 20,
+            "bottom": 631.5
+          },
+          "padding": 36,
+          "aspectRatio": "4 / 3",
+          "color": "rgba(0, 0, 0, 0)",
+          "tooltip": "",
+          "image": {
+            "complete": true,
+            "naturalWidth": 120,
+            "naturalHeight": 80,
+            "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+            "fit": "cover",
+            "mask": ""
+          },
+          "visible": true
+        },
+        {
+          "id": "fill",
+          "row": {
+            "x": 1126,
+            "y": 332.5,
+            "width": 362,
+            "height": 324,
+            "bottom": 656.5
+          },
+          "content": {
+            "x": 1127,
+            "y": 333.5,
+            "width": 360,
+            "height": 270,
+            "bottom": 603.5
+          },
+          "swatch": {
+            "x": 1163,
+            "y": 369.5,
+            "width": 288,
+            "height": 198,
+            "bottom": 567.5
+          },
+          "title": {
+            "x": 1127,
+            "y": 611.5,
+            "width": 360,
+            "height": 20,
+            "bottom": 631.5
+          },
+          "padding": 36,
+          "aspectRatio": "4 / 3",
+          "color": "rgba(0, 0, 0, 0)",
+          "tooltip": "",
+          "image": {
+            "complete": true,
+            "naturalWidth": 120,
+            "naturalHeight": 80,
+            "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+            "fit": "cover",
+            "mask": ""
+          },
+          "visible": true
+        },
+        {
+          "id": "secondary",
+          "row": {
+            "x": 16,
+            "y": 692.5,
+            "width": 362,
+            "height": 256.5,
+            "bottom": 949
+          },
+          "content": {
+            "x": 17,
+            "y": 693.5,
+            "width": 360,
+            "height": 202.5,
+            "bottom": 896
+          },
+          "swatch": {
+            "x": 35,
+            "y": 711.5,
+            "width": 324,
+            "height": 166.5,
+            "bottom": 878
+          },
+          "title": {
+            "x": 17,
+            "y": 904,
+            "width": 360,
+            "height": 20,
+            "bottom": 924
+          },
+          "padding": 18,
+          "aspectRatio": "16 / 9",
+          "color": "rgb(207, 211, 214)",
+          "tooltip": "",
+          "image": null,
+          "visible": true
+        },
+        {
+          "id": "named",
+          "row": {
+            "x": 386,
+            "y": 692.5,
+            "width": 362,
+            "height": 256.5,
+            "bottom": 949
+          },
+          "content": {
+            "x": 387,
+            "y": 693.5,
+            "width": 360,
+            "height": 202.5,
+            "bottom": 896
+          },
+          "swatch": {
+            "x": 405,
+            "y": 711.5,
+            "width": 324,
+            "height": 166.5,
+            "bottom": 878
+          },
+          "title": {
+            "x": 387,
+            "y": 904,
+            "width": 360,
+            "height": 20,
+            "bottom": 924
+          },
+          "padding": 18,
+          "aspectRatio": "16 / 9",
+          "color": "rgb(102, 51, 153)",
+          "tooltip": "",
+          "image": null,
+          "visible": true
+        },
+        {
+          "id": "masked",
+          "row": {
+            "x": 756,
+            "y": 692.5,
+            "width": 362,
+            "height": 256.5,
+            "bottom": 949
+          },
+          "content": {
+            "x": 757,
+            "y": 693.5,
+            "width": 360,
+            "height": 202.5,
+            "bottom": 896
+          },
+          "swatch": {
+            "x": 775,
+            "y": 711.5,
+            "width": 324,
+            "height": 166.5,
+            "bottom": 878
+          },
+          "title": {
+            "x": 757,
+            "y": 904,
+            "width": 360,
+            "height": 20,
+            "bottom": 924
+          },
+          "padding": 18,
+          "aspectRatio": "16 / 9",
+          "color": "rgba(0, 0, 0, 0)",
+          "tooltip": "",
+          "image": {
+            "complete": true,
+            "naturalWidth": 120,
+            "naturalHeight": 80,
+            "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+            "fit": "contain",
+            "mask": "50%"
+          },
+          "visible": true
+        },
+        {
+          "id": "rounded",
+          "row": {
+            "x": 1126,
+            "y": 692.5,
+            "width": 362,
+            "height": 256.5,
+            "bottom": 949
+          },
+          "content": {
+            "x": 1127,
+            "y": 693.5,
+            "width": 360,
+            "height": 202.5,
+            "bottom": 896
+          },
+          "swatch": {
+            "x": 1145,
+            "y": 711.5,
+            "width": 324,
+            "height": 166.5,
+            "bottom": 878
+          },
+          "title": {
+            "x": 1127,
+            "y": 904,
+            "width": 360,
+            "height": 20,
+            "bottom": 924
+          },
+          "padding": 18,
+          "aspectRatio": "16 / 9",
+          "color": "rgba(0, 0, 0, 0)",
+          "tooltip": "Original Geometric Artwork",
+          "image": {
+            "complete": true,
+            "naturalWidth": 120,
+            "naturalHeight": 80,
+            "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAYAAADSm7GJAAAA6ElEQVR4nO3RsQ2CUAAAUSaxsGUt52BbRyAkNroCBQnf+694/SW3PJ7rl67l7gAMxmAMnpTBcQbHGRxncNypwa/tzaAMjjM4zuA4g+MMjjM4zuA4g+MMjjM4zuA4g+MMjht68H58pmFwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxBscZHGdwnMFxUw7GYAyem8FxBscZHGdwnMFxBscZHGdwnMFxBscZHHfJYP6XwXEGxxkcZ3CcwXEGxxkc9wPxx4ys9dbauQAAAABJRU5ErkJggg==",
+            "fit": "contain",
+            "mask": "12%"
+          },
+          "visible": true
+        }
+      ],
+      "secondary": "rgb(207, 211, 214)",
+      "selected": "literal",
+      "focused": "literal",
+      "activeHTML": false
+    },
+    "rendererGeometryEmulated": true,
+    "nativeAcceptance": false
+  },
+  "finishedAt": 1791416324129,
+  "rawPrivateProof": {
+    "path": "/private/tmp/tockteam-grid-artwork-20261008.noindex-GzzD0b/sizing-repair-zfZLnP/unpublished/proof.json",
+    "sha256": "93f8e45e8d232fae40453d7b1d2ab74bea9408aa66e2be1f3d777c620ab7eedf"
+  },
+  "cleanup": {
+    "id": "fcdcfa02-8426-4999-b6ae-3fd01c313fb4",
+    "stopped": true,
+    "rootPid": 38987,
+    "recordedPids": [
+      38987,
+      38989,
+      38990,
+      38991
+    ],
+    "recordedProcesses": [
+      {
+        "pid": 38987,
+        "birth": "Thu Oct  8 07:38:34 2026"
+      },
+      {
+        "pid": 38989,
+        "birth": "Thu Oct  8 07:38:34 2026"
+      },
+      {
+        "pid": 38990,
+        "birth": "Thu Oct  8 07:38:34 2026"
+      },
+      {
+        "pid": 38991,
+        "birth": "Thu Oct  8 07:38:34 2026"
+      }
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-A423sV",
+    "receiptSource": "extended_display.stop tool result",
+    "attribution": "Recorded owned identities only, not OS-wide or hostile-descendant containment"
+  },
+  "publishedScope": "Inert component raster/color subset only; no full app or installed compatibility",
+  "sourceFence": [
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+      "sha256": "251ada8124d019f818e9fced722e1b815a3f35cab27b99ed108141ccae5ffb89"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-assets.ts",
+      "sha256": "1744b4f7757eae24135380d54414a683473dda6d42f961498c17839192a2fa62"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+      "sha256": "22244c10794b0e6d4acc0fe8671acdf26ec0a85a2b312afd072bb34eebe91902"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+      "sha256": "2f5538249201c7b67ca0ab6563a2ddc10a8fb7fe35dbca0137fc3e2ff96778ce"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-manager.ts",
+      "sha256": "d4168c74c8b410e4deb3817c49822d40d90ee4547bde3e7277d2fdcb9e1718e9"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-renderer.ts",
+      "sha256": "966db0773427209bb52a787001cceaeeab68fa990692a90603ff3010ec81a46a"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-content.test.ts",
+      "sha256": "0a62de783d925983f91cef5690d28dc45c78c395d044f8690f8625bb332df9dc"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/tests/user-raycast-grid-images.test.ts",
+      "sha256": "d66c31e664743817603d8b4b24b0aa87f077cf1ac354011e82e9544e98bdfbde"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-grid-proof.mjs",
+      "sha256": "e60b1e2115c226084a894d4acb784e19993e6cf2c690710c488552815f46c89b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/client.d.ts",
+      "sha256": "64cf689be3a7533c9af4e9e2e0ac8ae999eb069043dd765f69f331346bdaf98b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/host.d.ts",
+      "sha256": "dbcdfb17729afeff2f674215f9784f48c11ae46b35e5601268309c8accc1a841"
+    }
+  ]
+}
