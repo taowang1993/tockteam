@@ -4,7 +4,7 @@ import { hasUserRaycastItemIcon, userRaycastItemIconContent, USER_RAYCAST_ITEM_I
 const fields = new Set(['value', 'title', 'keywords', ...USER_RAYCAST_ITEM_ICON_FIELDS])
 const text = (value: unknown): value is string => typeof value === 'string' && value.length <= 16_384
 
-/** Collection choices carry only inert labels, search terms and the shared image packet. */
+/** Dropdown and TagPicker choices carry inert labels, search terms and the shared image packet. */
 export function isUserRaycastDropdownItemProjection(value: unknown): boolean {
   try {
     if (value === null || typeof value !== 'object' || Array.isArray(value) || ![null, Object.prototype].includes(Object.getPrototypeOf(value))) return false

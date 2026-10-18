@@ -89,7 +89,7 @@ test('native sectioned dropdown preserves a pending selection and focus across o
   } finally { finish(); f.close() }
 })
 
-test('native tag selections preserve selection order and pending arrays across patches and keyboard submission', async () => {
+test('tag selections preserve selection order and pending arrays across patches and keyboard submission', async () => {
   let finish!: () => void
   const blocked = new Promise<void>(resolve => { finish = resolve })
   const f = await setup(async event => { if (event.kind === 'fieldChanged') await blocked })
@@ -97,20 +97,21 @@ test('native tag selections preserve selection order and pending arrays across p
     f.emit(1, choices('en', []))
     const select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Colors"]')!
     assert.ok(select); assert.equal(select.multiple, true); assert.equal(select.selectedOptions.length, 0)
-    select.focus(); await flush()
+    const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Colors"]')!
+    search.focus(); await flush()
     select.options[1]!.selected = true; select.dispatchEvent(new f.dom.window.Event('change', { bubbles: true })); await flush()
     select.options[0]!.selected = true; select.dispatchEvent(new f.dom.window.Event('change', { bubbles: true })); await flush()
     f.emit(2, choices('en', ['red']))
     assert.equal(f.document.querySelector('select[aria-label="Colors"]'), select)
-    assert.equal(f.document.activeElement, select); assert.equal(select.selectedOptions.length, 2)
-    select.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', metaKey: true, bubbles: true })); await flush()
+    assert.equal(f.document.activeElement, search); assert.equal(select.selectedOptions.length, 2)
+    search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', metaKey: true, bubbles: true })); await flush()
     assert.equal(f.events.some(event => event.kind === 'action'), false)
     f.emit(3, choices('en', ['blue', 'red'])); finish(); await flush(); await flush()
     assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged').map(event => event.value), [['blue'], ['blue', 'red']])
     assert.equal(f.events.find(event => event.kind === 'action').revision, 3)
     f.outcome(false); f.emit(4, choices('en', ['red'], 'French', {}, { focusRequest: 1, error: 'Colors need review.' })); await flush()
-    assert.equal(f.document.activeElement, select); assert.deepEqual(Array.from(select.selectedOptions).map(option => option.value), ['red'])
-    assert.equal(select.getAttribute('aria-invalid'), 'true'); assert.match(f.document.getElementById(select.getAttribute('aria-describedby')!.split(' ').at(-1)!)!.textContent ?? '', /Colors need review/)
+    assert.equal(f.document.activeElement, search); assert.deepEqual(Array.from(select.selectedOptions).map(option => option.value), ['red'])
+    assert.equal(search.getAttribute('aria-invalid'), 'true'); assert.match(f.document.getElementById(search.getAttribute('aria-describedby')!.split(' ').at(-1)!)!.textContent ?? '', /Colors need review/)
   } finally { finish(); f.close() }
 })
 
@@ -139,7 +140,7 @@ test('local picker search matches titles, keywords and default sections without 
     tree.children[0]!.children[1]!.children.push({ type: 'raycast-form-dropdown-item', props: { value: 'green', title: 'Green' }, children: [] })
     f.emit(1, tree)
     const search = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Language"]'), tagsSearch = f.document.querySelector<HTMLInputElement>('input[aria-label="Search Colors"]')!
-    assert.ok(search, 'Native choices need a labeled search control')
+    assert.ok(search, 'Choices need a labeled search control')
     const select = f.document.querySelector<HTMLSelectElement>('select[aria-label="Language"]')!, tags = f.document.querySelector<HTMLSelectElement>('select[aria-label="Colors"]')!
     const type = (input: HTMLInputElement, value: string) => { input.value = value; input.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })) }
     search.focus(); await flush(); type(search, 'brtsh'); await flush()
@@ -147,7 +148,8 @@ test('local picker search matches titles, keywords and default sections without 
     type(search, 'Languages'); search.setSelectionRange(3, 3); f.emit(2, tree)
     assert.equal(f.document.activeElement, search); assert.equal(search.selectionStart, 3); assert.equal(search.value, 'Languages')
     assert.deepEqual(Array.from(select.options).filter(o => !o.hidden).map(o => o.value), ['fr']); assert.equal(select.value, 'en')
-    type(tagsSearch, 'Blue'); assert.deepEqual(Array.from(tags.options).filter(o => !o.hidden).map(o => o.value), ['red', 'blue']); assert.deepEqual(Array.from(tags.selectedOptions).map(o => o.value), ['red'])
+    type(tagsSearch, 'Blue'); assert.deepEqual(Array.from(tags.options).filter(o => !o.hidden).map(o => o.value), ['blue']); assert.deepEqual(Array.from(tags.selectedOptions).map(o => o.value), ['red'])
+    assert.match(tagsSearch.closest('[data-slot="form-picker"]')!.textContent ?? '', /Red/, 'Unmatched selected tags stay visible as chips')
     type(search, 'No Such Option'); assert.match(select.closest('[data-slot="field"]')!.textContent ?? '', /No Matching Options/)
     assert.equal(select.value, 'en'); assert.equal(f.events.some(e => e.kind === 'fieldChanged' || e.kind === 'fieldSearchChanged'), false)
     search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); assert.equal(search.value, ''); assert.equal(select.options[0]!.hidden, false)

@@ -1,11 +1,11 @@
-import { Check, ChevronDown, type IconNode } from 'lucide'
-import type { UserRaycastFieldEvent } from './user-raycast-contract.ts'
+import { Check, ChevronDown, X, type IconNode } from 'lucide'
+import { isUserRaycastFieldValue, type UserRaycastFieldEvent } from './user-raycast-contract.ts'
 import { createUserRaycastDropdownIcon } from './user-raycast-dropdown-icon-renderer.ts'
 
 export type UserRaycastFieldNode = { type: string; props: Record<string, string | number | boolean | null | readonly string[]>; children: Array<UserRaycastFieldNode | string> }
-export type UserRaycastSearchAccessory = { update(): void; open(): void; dispose(): void }
+export type UserRaycastSearchAccessory = { readonly control: HTMLInputElement | HTMLButtonElement; update(): void; open(): void; dispose(): void }
 export type UserRaycastFieldInteraction = UserRaycastFieldEvent['kind'] | 'fileRequested'
-export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory; choiceNodes?: WeakMap<HTMLOptionElement, UserRaycastFieldNode> }
+export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLLabelElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory; choiceNodes?: WeakMap<HTMLOptionElement, UserRaycastFieldNode> }
 
 /** The same inert field controls back forms and collection accessories. */
 export function createUserRaycastField(document: Document, node: UserRaycastFieldNode, sessionId: string, dispatch: (field: UserRaycastField, kind: UserRaycastFieldInteraction) => boolean, query: (field: UserRaycastField) => void): UserRaycastField {
@@ -42,7 +42,8 @@ export function createUserRaycastField(document: Document, node: UserRaycastFiel
     results.id = `${input.id}-results`; results.className = 'm-0 min-w-0 break-words text-xs text-muted-foreground'; results.setAttribute('role', 'status'); results.setAttribute('aria-live', 'polite')
     search.setAttribute('aria-describedby', results.id); row.insertBefore(search, input); row.insertBefore(results, info)
     field.search = search; field.results = results
-    const changed = (): void => { if (!search.disabled) query(field) }
+    // Closing owns an empty-query reset even while pending work disables typing.
+    const changed = (): void => { if (!search.disabled || search.value === '') query(field) }
     search.addEventListener('input', event => { if (!event.isComposing) changed() }); search.addEventListener('compositionend', changed)
     search.addEventListener('keydown', event => {
       if (event.isComposing || field.accessory) return
@@ -55,9 +56,11 @@ export function createUserRaycastField(document: Document, node: UserRaycastFiel
 }
 
 /** A DOM list, not an OS popup: keyboard and clicks share the owned field acknowledgement. */
-export function createUserRaycastSearchAccessory(document: Document, field: UserRaycastField, choose: () => boolean, iconFailed: () => void): UserRaycastSearchAccessory {
+export function createUserRaycastSearchAccessory(document: Document, field: UserRaycastField, choose: () => boolean, iconFailed: () => void, presentation: 'filter' | 'form' = 'filter'): UserRaycastSearchAccessory {
   const select = field.input as HTMLSelectElement, search = field.search!, results = field.results!, row = field.row
   const trigger = document.createElement('button'), triggerLabel = document.createElement('span'), panel = document.createElement('div'), list = document.createElement('div')
+  const form = presentation === 'form', multiple = select.multiple
+  const control = document.createElement('div'), tokens = document.createElement('span')
   // Lucide's default renderer uses global document; keep this icon in the owning DOM realm.
   const icon = ([tag, attrs, children = []]: IconNode): SVGElement => {
     const element = document.createElementNS('http://www.w3.org/2000/svg', tag)
@@ -82,12 +85,48 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   panel.className = 'fixed z-50 hidden box-border min-w-0 flex-col gap-2 overflow-auto rounded-md border border-border bg-background p-2 text-foreground shadow-md'; panel.hidden = true
   panel.id = `${select.id}-popup`
   list.setAttribute('role', 'listbox'); list.id = `${select.id}-options`; trigger.setAttribute('aria-controls', list.id); search.setAttribute('aria-controls', list.id)
-  select.hidden = field.label.hidden = field.title.hidden = field.info.hidden = true
-  row.insertBefore(trigger, select); panel.append(search, results, list); row.append(panel)
+  select.hidden = true
+  if (form) {
+    control.dataset.slot = 'form-picker'; control.className = 'flex min-w-0 flex-wrap items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-foreground focus-within:outline-2 focus-within:outline-foreground'
+    tokens.className = 'inline-flex min-w-0 flex-wrap items-center gap-1'
+    search.id = `${select.id}-query`; field.label.htmlFor = search.id
+    search.className = 'min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-[family-name:inherit] text-sm text-foreground outline-none disabled:opacity-50'
+    search.setAttribute('role', 'combobox'); search.setAttribute('aria-autocomplete', 'list'); search.setAttribute('aria-expanded', 'false'); search.setAttribute('aria-haspopup', 'listbox')
+    triggerLabel.hidden = true; trigger.className = 'inline-flex shrink-0 items-center border-0 bg-transparent p-0 text-foreground focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
+    retainQueryFocus(trigger); control.append(tokens, search, trigger); row.insertBefore(control, select); panel.append(results, list)
+    if (multiple) list.setAttribute('aria-multiselectable', 'true')
+  } else {
+    field.label.hidden = field.title.hidden = field.info.hidden = true
+    row.insertBefore(trigger, select); panel.append(search, results, list)
+  }
+  row.append(panel)
   // Chromium permits author display utilities to override hidden; never retain flex while closed.
   const visibility = (visible: boolean): void => { panel.hidden = !visible; panel.classList.toggle('hidden', !visible); panel.classList.toggle('flex', visible) }
-  const close = (restore: boolean): void => { open = false; visibility(false); trigger.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant'); if (restore && current()) trigger.focus() }
+  const clearQuery = (): void => { if (search.value) { search.value = ''; search.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true })) } }
+  const close = (restore: boolean): void => {
+    if (form && !disposed && open) clearQuery()
+    open = false; visibility(false); trigger.setAttribute('aria-expanded', 'false'); search.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant')
+    if (!disposed) paint()
+    if (restore && current()) (form ? search : trigger).focus()
+  }
   const visibleOptions = () => Array.from(select.options).filter(option => !option.hidden && option.dataset.missing !== 'true')
+  const selectedValues = (): string[] => {
+    const selected = Array.from(select.selectedOptions).map(option => option.value), previous = field.selection ?? []
+    return [...previous.filter(value => selected.includes(value)), ...selected.filter(value => !previous.includes(value))]
+  }
+  const change = (option: HTMLOptionElement): void => {
+    if (!current() || trigger.disabled) return
+    const previous = Array.from(select.selectedOptions).map(item => item.value)
+    if (multiple) {
+      const values = selectedValues(), next = option.selected ? values.filter(value => value !== option.value) : [...values, option.value]
+      if (!isUserRaycastFieldValue('tagpicker', next)) return
+      option.selected = !option.selected
+    } else select.value = option.value
+    if (!choose()) { for (const item of select.options) item.selected = previous.includes(item.value); return }
+    if (form) clearQuery()
+    if (!multiple) close(true)
+    else paint()
+  }
   const highlight = (): void => {
     for (const [index, control] of optionControls) {
       control.classList.toggle('bg-accent', index === highlighted); control.classList.toggle('bg-transparent', index !== highlighted); control.classList.toggle('text-accent-foreground', index === highlighted)
@@ -98,11 +137,22 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   const paint = (): void => {
     if (disposed) return
     if (open && list.contains(document.activeElement)) search.focus()
-    const tooltip = String(field.node.props.tooltip ?? 'Filter') || 'Filter'
-    trigger.setAttribute('aria-label', tooltip); trigger.title = tooltip; list.setAttribute('aria-label', tooltip)
+    const tooltip = form ? field.label.textContent || 'Choices' : String(field.node.props.tooltip ?? 'Filter') || 'Filter'
+    trigger.setAttribute('aria-label', form ? `Show ${tooltip} Choices` : tooltip); trigger.title = tooltip; list.setAttribute('aria-label', tooltip)
     trigger.disabled = select.disabled; triggerLabel.textContent = select.selectedOptions[0]?.textContent ?? 'No Options'
-    trigger.querySelector('[data-slot="dropdown-icon"]')?.remove(); decorate(trigger, select.selectedOptions[0])
-    search.setAttribute('aria-label', `Search ${tooltip}`); search.placeholder = String(field.node.props.placeholder ?? 'Search…')
+    if (form) {
+      search.disabled = select.disabled; tokens.replaceChildren()
+      if (multiple) for (const value of selectedValues()) {
+        const option = Array.from(select.options).find(option => option.value === value)!
+        const chip = document.createElement('span'), text = document.createElement('span'), remove = document.createElement('button')
+        chip.dataset.slot = 'form-picker-tag'; chip.className = 'inline-flex min-w-0 max-w-full items-center gap-1 rounded border border-border bg-accent px-1.5 py-0.5 text-xs text-accent-foreground'
+        text.className = 'min-w-0 break-words'; text.textContent = option.textContent; chip.append(text); decorate(chip, option)
+        const cross = icon(X); cross.setAttribute('aria-hidden', 'true'); cross.classList.add('size-3')
+        remove.type = 'button'; remove.setAttribute('aria-label', `Remove ${option.textContent}`); remove.className = 'shrink-0 border-0 bg-transparent p-0 text-inherit focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'; remove.disabled = select.disabled; remove.append(cross); retainQueryFocus(remove)
+        remove.addEventListener('click', () => { if (remove.isConnected && !remove.disabled) { change(option); search.focus() } }); chip.append(remove); tokens.append(chip)
+      } else decorate(tokens, select.selectedOptions[0])
+    } else { trigger.querySelector('[data-slot="dropdown-icon"]')?.remove(); decorate(trigger, select.selectedOptions[0]) }
+    search.setAttribute('aria-label', `Search ${tooltip}`); search.placeholder = form && !multiple && !open ? select.selectedOptions[0]?.textContent ?? 'No Options' : String(field.node.props.placeholder ?? 'Search…')
     const options = visibleOptions(), total = options.length
     highlighted = Math.max(0, Math.min(highlighted, total - 1)); list.replaceChildren(); optionControls.clear()
     const page = Math.floor(highlighted / 64)
@@ -115,15 +165,13 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
       const button = document.createElement('button'); button.type = 'button'; button.setAttribute('role', 'option'); button.tabIndex = -1; button.id = `${list.id}-${index}`
       const label = document.createElement('span'); label.className = 'flex min-w-0 flex-1 items-center gap-2 break-words'
       const text = document.createElement('span'); text.className = 'min-w-0 break-words'; text.textContent = option.textContent; label.append(text); decorate(label, option); button.append(label)
-      button.setAttribute('aria-selected', String(option.value === select.value)); button.disabled = trigger.disabled; retainQueryFocus(button)
-      if (option.value === select.value) { const mark = icon(Check); mark.setAttribute('aria-hidden', 'true'); mark.classList.add('size-4', 'shrink-0'); button.append(mark) }
+      button.setAttribute('aria-selected', String(option.selected)); button.disabled = trigger.disabled || multiple && !option.selected && !isUserRaycastFieldValue('tagpicker', [...selectedValues(), option.value]); retainQueryFocus(button)
+      if (option.selected) { const mark = icon(Check); mark.setAttribute('aria-hidden', 'true'); mark.classList.add('size-4', 'shrink-0'); button.append(mark) }
       button.className = `box-border inline-flex w-full min-w-0 items-center justify-between gap-2 appearance-none rounded-md border-0 px-2 py-1 text-left font-[family-name:inherit] text-sm focus-visible:outline-2 focus-visible:outline-foreground ${index === highlighted ? 'bg-accent text-accent-foreground' : 'bg-transparent text-foreground'}`
       button.addEventListener('pointermove', () => { if (highlighted !== index) { highlighted = index; highlight() } })
       button.addEventListener('click', () => {
         if (!current() || !open || trigger.disabled || !button.isConnected) return
-        const previous = select.value; select.value = option.value
-        if (!choose()) { select.value = previous; return }
-        close(true); paint()
+        change(option)
       })
       list.append(button); optionControls.set(index, button)
     }
@@ -142,18 +190,33 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   }
   const show = (): void => {
     if (!current() || trigger.disabled) return
+    if (open) { paint(); return }
     open = true; visibility(true); trigger.setAttribute('aria-expanded', 'true')
+    search.setAttribute('aria-expanded', 'true')
     const options = visibleOptions(), selected = options.findIndex(option => option.value === select.value)
     highlighted = Math.max(0, selected); paint()
-    const bounds = trigger.getBoundingClientRect(), height = Math.min(320, Math.max(0, document.defaultView!.innerHeight - 16)), width = Math.min(360, Math.max(0, document.defaultView!.innerWidth - 16))
+    const bounds = (form ? control : trigger).getBoundingClientRect(), height = Math.min(320, Math.max(0, document.defaultView!.innerHeight - 16)), width = Math.min(360, Math.max(0, document.defaultView!.innerWidth - 16))
     panel.style.width = `${width}px`; panel.style.maxHeight = `${height}px`; panel.style.left = `${Math.max(8, Math.min(bounds.right - width, document.defaultView!.innerWidth - width - 8))}px`
     panel.style.top = `${bounds.bottom + height + 8 <= document.defaultView!.innerHeight ? bounds.bottom + 4 : Math.max(8, bounds.top - height - 4)}px`
     search.focus(); optionControls.get(highlighted)?.scrollIntoView?.({ block: 'nearest' })
   }
   trigger.addEventListener('click', () => open ? close(true) : show())
   trigger.addEventListener('keydown', event => { if (!event.isComposing && ['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); event.stopPropagation(); show() } })
+  if (form) {
+    search.addEventListener('click', show)
+    search.addEventListener('input', event => { if (!event.isComposing) show() }); search.addEventListener('compositionend', show)
+    search.addEventListener('keydown', event => {
+      if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      if (!open && ['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) { event.preventDefault(); event.stopPropagation(); show() }
+      else if (multiple && event.key === 'Backspace' && !search.value) {
+        const value = selectedValues().at(-1), option = Array.from(select.options).find(option => option.value === value)
+        if (option) { event.preventDefault(); event.stopPropagation(); change(option) }
+      }
+    })
+  }
   row.addEventListener('keydown', event => {
     if (!open || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    if (event.target !== search && event.key !== 'Escape' && event.key !== 'Tab') return
     if (event.key === 'Escape') {
       event.preventDefault(); event.stopPropagation()
       if (search.value) { search.value = ''; search.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true })) } else close(true)
@@ -163,12 +226,15 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
       highlighted = total ? (highlighted + (event.key === 'ArrowDown' ? 1 : -1) + total) % total : 0
       if (previous !== Math.floor(highlighted / 64)) paint(); else highlight()
       optionControls.get(highlighted)?.scrollIntoView?.({ block: 'nearest' })
+    } else if (!search.value && (event.key === 'Home' || event.key === 'End')) {
+      event.preventDefault(); event.stopPropagation(); highlighted = event.key === 'Home' ? 0 : Math.max(0, visibleOptions().length - 1); paint(); optionControls.get(highlighted)?.scrollIntoView?.({ block: 'nearest' })
     } else if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); if (!event.repeat) optionControls.get(highlighted)?.click() }
     else if (event.key === 'Tab') close(false)
   })
   const outside = (event: Event) => { if (open && !row.contains(event.target as globalThis.Node | null)) close(false) }
+  row.addEventListener('focusout', event => { if (open && !row.contains(event.relatedTarget as globalThis.Node | null)) close(false) })
   const scrolled = (event: Event) => { if (open && !panel.contains(event.target as globalThis.Node | null)) close(false) }
   document.addEventListener('pointerdown', outside); document.addEventListener('scroll', scrolled, true)
   document.defaultView!.addEventListener('resize', scrolled)
-  return { update: paint, open: show, dispose: () => { disposed = true; close(false); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', scrolled, true); document.defaultView!.removeEventListener('resize', scrolled) } }
+  return { control: form ? search : trigger, update: paint, open: show, dispose: () => { disposed = true; close(false); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', scrolled, true); document.defaultView!.removeEventListener('resize', scrolled) } }
 }

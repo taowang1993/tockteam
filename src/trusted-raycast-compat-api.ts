@@ -448,7 +448,9 @@ const dropdownItem = function DropdownItem(props: Record<string, unknown>) {
   React.useLayoutEffect(() => {
     if (typeof props.value === 'string') chooseFirstOption?.(props.value)
   }, [chooseFirstOption, props.value])
-  return element('raycast-form-dropdown-item', props, React.Children.toArray(props.children as React.ReactNode))
+  if (process.env.TOCKTEAM_USER_RAYCAST_ID === undefined) return element('raycast-form-dropdown-item', props, React.Children.toArray(props.children as React.ReactNode))
+  if (!isUserRaycastFieldValue('dropdown', props.value) || props.title !== undefined && !isUserRaycastFieldValue('text', props.title) || React.Children.count(props.children as React.ReactNode) > 0) throw new Error('Invalid form choice item')
+  return element('raycast-form-dropdown-item', { value: props.value, title: props.title, keywords: props.keywords, ...projectUserRaycastItemIcon(props.icon) })
 }
 const dateField = basicFormField('date', null)
 const datePicker = (props: Record<string, unknown>) => {

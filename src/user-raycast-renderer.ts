@@ -337,28 +337,35 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const value = field.dirty === undefined ? field.node.props.value : fieldValue(field)
     const options = new Map(Array.from(select.options).map(option => [option.value, option]))
     const groups = new Map(Array.from(select.querySelectorAll('optgroup')).map(group => [group.dataset.groupKey, group]))
-    const declared = new Set<string>(), selected = Array.isArray(value) ? value : typeof value === 'string' ? [value] : []
+    const declared = new Set<string>()
     const query = field.search?.value.trim() ?? '', filtering = select.multiple || field.node.props.filtering !== false
+    const ranks = new Map<HTMLElement, number>(), ranked = field.formId !== undefined && Boolean(query) && filtering
     let matches = 0
-    // ponytail: bounded native choices retain declared order; rank menus if measured parity needs it.
-    const children = (nodes: Array<Node | string>, path = '', sectionTitle = ''): HTMLElement[] => nodes.flatMap((node, index) => {
-      if (typeof node === 'string') return []
-      const key = `${path}-${index}`
-      if (node.type === 'raycast-section') {
-        const group = groups.get(key) ?? document.createElement('optgroup'); group.label = String(node.props.title ?? ''); group.dataset.groupKey = key
-        reorder(group, children(node.children, key, group.label)); group.hidden = Array.from(group.children).every(option => (option as HTMLOptionElement).hidden); return [group]
-      }
-      if (node.type !== 'raycast-form-dropdown-item' && node.type !== 'raycast-dropdown-item') return children(node.children, key, sectionTitle)
-      const id = String(node.props.value ?? '')
-      const option = options.get(id) ?? document.createElement('option'); option.value = id; option.textContent = String(node.props.title ?? id); delete option.dataset.missing
-      if (node.type === 'raycast-dropdown-item') field.choiceNodes!.set(option, node)
-      let keywords: string[] = [sectionTitle]
-      if (typeof node.props.keywords === 'string') { try { const parsed: unknown = JSON.parse(node.props.keywords); keywords = Array.isArray(parsed) ? parsed.filter((word): word is string => typeof word === 'string') : [] } catch { keywords = [] } }
-      const matched = !filtering || !query || Boolean(fuzzysort.single(query, [option.textContent, ...(select.multiple ? [] : keywords)].join(' ')))
-      if (matched) matches++
-      option.hidden = !matched && !(select.multiple && selected.includes(id))
-      declared.add(id); return [option]
-    })
+    const children = (nodes: Array<Node | string>, path = '', sectionTitle = ''): HTMLElement[] => {
+      const desired = nodes.flatMap((node, index) => {
+        if (typeof node === 'string') return []
+        const key = `${path}-${index}`
+        if (node.type === 'raycast-section') {
+          const group = groups.get(key) ?? document.createElement('optgroup'); group.label = String(node.props.title ?? ''); group.dataset.groupKey = key
+          reorder(group, children(node.children, key, group.label)); group.hidden = Array.from(group.children).every(option => (option as HTMLOptionElement).hidden)
+          ranks.set(group, Math.max(0, ...Array.from(group.children).map(child => ranks.get(child as HTMLElement) ?? 0))); return [group]
+        }
+        if (node.type !== 'raycast-form-dropdown-item' && node.type !== 'raycast-dropdown-item') return children(node.children, key, sectionTitle)
+        const id = String(node.props.value ?? '')
+        const option = options.get(id) ?? document.createElement('option'); option.value = id; option.textContent = String(node.props.title ?? id); delete option.dataset.missing
+        field.choiceNodes!.set(option, node)
+        let keywords: string[] = [sectionTitle]
+        if (typeof node.props.keywords === 'string') { try { const parsed: unknown = JSON.parse(node.props.keywords); keywords = Array.isArray(parsed) ? parsed.filter((word): word is string => typeof word === 'string') : [] } catch { keywords = [] } }
+        const match = query && filtering ? fuzzysort.single(query, [option.textContent, ...(select.multiple ? [] : keywords)].join(' ')) : undefined
+        const matched = !filtering || !query || Boolean(match)
+        ranks.set(option, match?.score ?? 0)
+        if (matched) matches++
+        option.hidden = !matched
+        declared.add(id); return [option]
+      })
+      if (ranked && (field.node.props.keepSectionOrder !== true || desired.every(node => node.tagName !== 'OPTGROUP'))) desired.sort((left, right) => (ranks.get(right) ?? 0) - (ranks.get(left) ?? 0))
+      return desired
+    }
     const desired = children(field.node.children)
     for (const id of Array.isArray(value) ? value : typeof value === 'string' ? [value] : []) if (!declared.has(id)) {
       const option = options.get(id) ?? document.createElement('option'); option.value = id; option.textContent ||= id || 'No Options'; option.dataset.missing = 'true'
@@ -373,7 +380,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const queryField = (field: Field): void => {
     const search = field.search!, id = String(field.node.props.fieldEventId)
-    if (disposed || active?.sessionId !== field.sessionId || fields.get(id) !== field || search.disabled || (field.searchText ?? '') === search.value) return
+    if (disposed || active?.sessionId !== field.sessionId || fields.get(id) !== field || search.disabled && search.value !== '' || (field.searchText ?? '') === search.value) return
     field.searchText = search.value; syncChoices(field)
     if (field.node.props.searchable === true && field.node.props.fieldKind === 'dropdown') {
       clearTimeout(field.searchTimer); field.searchPending = true
@@ -404,7 +411,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     for (const field of fields.values()) {
       const requested = Number(field.node.props.focusRequest ?? 0)
       if (requested <= field.focused && (field.node.props.autoFocus !== true || field.autoFocused)) continue
-      field.focused = requested; field.autoFocused = true; field.input.focus()
+      field.focused = requested; field.autoFocused = true; (field.accessory?.control ?? field.input).focus()
     }
   }
   const readDateInput = (input: HTMLInputElement, type: unknown, projected?: unknown): string | null => {
@@ -448,6 +455,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     field.row.toggleAttribute('data-invalid', Boolean(field.error.textContent))
     const descriptions = [...(field.fileNames ? [field.fileNames] : []), field.info, field.error].filter(item => !item.hidden).map(item => item.id)
     if (descriptions.length) field.input.setAttribute('aria-describedby', descriptions.join(' ')); else field.input.removeAttribute('aria-describedby')
+    if (field.accessory) {
+      field.accessory.control.setAttribute('aria-invalid', field.input.getAttribute('aria-invalid')!)
+      if (descriptions.length) field.accessory.control.setAttribute('aria-describedby', descriptions.join(' ')); else field.accessory.control.removeAttribute('aria-describedby')
+    }
   }
   const enqueueField = (field: Field, kind: UserRaycastFieldInteraction): boolean => {
     if (disposed || actionPending || queuedFields >= maxQueuedFields || !active || active.sessionId !== field.sessionId || fields.get(String(field.node.props.fieldEventId)) !== field || kind === 'fileRequested' && field.filePending) return false
@@ -549,7 +560,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     for (const control of rendered.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]')) control.disabled = pending
     setFieldAvailability()
     for (const form of forms.values()) for (const control of Array.from(form.actions.querySelectorAll<HTMLButtonElement>('button'))) control.disabled = pending
-    if (!pending) seedSearchAccessory()
+    if (!pending) {
+      for (const field of fields.values()) if (field.searchPending && !field.searchTimer) flushSearch(field)
+      seedSearchAccessory()
+    }
   }
   let closeDatePicker: (() => void) | undefined
   const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {
@@ -647,7 +661,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         liveFields.add(id)
         let field = fields.get(id)
         if (field && field.node.props.fieldKind !== node.props.fieldKind) { field.row.remove(); retireField(field); field = undefined }
-        if (!field) { field = createUserRaycastField(document, node, sessionId, enqueueField, queryField); fields.set(id, field) }
+        if (!field) {
+          field = createUserRaycastField(document, node, sessionId, enqueueField, queryField); fields.set(id, field)
+          const choiceField = field
+          if (field.input.tagName === 'SELECT') field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(choiceField, 'fieldChanged'), () => {
+            setFeedback('Some choice icons could not be displayed.', 'alert'); dropdownIconFeedbackRevision = feedbackRevision
+          }, 'form')
+        }
         if (node.props.fieldKind === 'date') {
           const reset = Number(node.props.resetRequest ?? 0)
           if (reset > (field.resetRequest ?? 0) && field.dateError) { delete field.dirty; delete field.dateModeError }
@@ -681,9 +701,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         } else (field.input as HTMLInputElement | HTMLTextAreaElement).placeholder = String(node.props.placeholder ?? '')
         field.input.disabled = fieldDisabled(field)
         field.row.toggleAttribute('data-disabled', field.input.disabled)
-        field.info.textContent = String(node.props.info ?? (node.props.fieldKind === 'tagpicker' ? (field.input as HTMLSelectElement).options.length === 0 ? 'No tags are available.' : 'Hold Command or Control to select more than one tag.' : '')); field.info.hidden = !field.info.textContent
+        field.info.textContent = String(node.props.info ?? (node.props.fieldKind === 'tagpicker' ? (field.input as HTMLSelectElement).options.length === 0 ? 'No tags are available.' : 'Choose one or more tags.' : '')); field.info.hidden = !field.info.textContent
         applyValue(field)
         field.dateError = dateError(field); paintFieldError(field)
+        field.accessory?.update()
         rows.push(field.row)
       }
       reorder(current.group, rows)
