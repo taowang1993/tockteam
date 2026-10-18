@@ -199,7 +199,7 @@ test('Grid image tint colors paint the source and fallback with the live theme c
 test('Grid tints keep source identity, fallback and focus during palette-only changes across all appearances', async () => {
   const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
   const projections = (['dark', 'light'] as const).flatMap(mode => [null, ...TOCKTEAM_SKINS.map(skin => skin.id)].map(skinId => ({ mode, skinId, revision: 4 })))
-  const tints = ['#202020', api.Color.Red, api.Color.PrimaryText, api.Color.SecondaryText, 'rgba(40, 45, 50, 0.1)', 'transparent', '  HSL(200, 20%, 33%)  ',
+  const tints = ['#202020', api.Color.Red, api.Color.PrimaryText, api.Color.SecondaryText, 'rgba(40, 45, 50, 0.1)', 'transparent', '  HSL(200, 20%, 33%)  ', 'oklch(0.7 0.15 30)',
     { light: '#fff', dark: '#202020' }, { light: '#fff', dark: '#202020', adjustContrast: false },
     { light: '#fff', dark: '#202020', adjustContrast: true }, { light: '#fff', dark: '#202020', adjustContrast: null }]
   const f = await setup(frame(tints.map((tintColor, i) => tile(`Tint ${i}`, { source: png, fallback: png, tintColor }))), projections[0])
@@ -277,7 +277,7 @@ test('invalid live Grid tint palettes report bounded feedback and a valid curren
     old.dispatchEvent(new f.dom.window.Event('error')); assert.equal(f.document.querySelector('img'), null)
     f.applyTheme(theme); f.emit(root); await flush()
     assert.ok(f.document.querySelector('[data-grid-image-tint]')); assert.equal(f.document.querySelector('[role="alert"]'), null)
-    for (const bad of ['notacolor', 'oklch(0.7 0.15 30)']) {
+    for (const bad of ['notacolor', 'hsl(1 2 / 3)']) {
       const props = tile('Unsupported', { source: png, tintColor: bad }).props
       f.emit(frame([{ type: 'raycast-grid-item', props, children: [] }])); await flush()
       assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/u)

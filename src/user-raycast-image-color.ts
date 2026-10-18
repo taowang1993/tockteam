@@ -1,4 +1,5 @@
 import Color from 'color'
+import { parseUserRaycastCSSFunction, type UserRaycastRGBA } from './user-raycast-css-color.ts'
 import { USER_RAYCAST_SVG_COLOR_NAMES, type UserRaycastSVGPalette } from './user-raycast-svg-palette.ts'
 
 export type UserRaycastImageColorContext = Readonly<{
@@ -10,7 +11,7 @@ export type UserRaycastImageColorContext = Readonly<{
 
 export type UserRaycastImageColor = string | Readonly<{ light: string; dark: string; adjustContrast?: boolean | null }>
 
-type RGBA = Readonly<{ rgb: readonly [number, number, number]; alpha: number }>
+type RGBA = UserRaycastRGBA
 type ColorSnapshot = Readonly<{ mode: 'light' | 'dark'; primary: RGBA; secondary: RGBA; background: RGBA }>
 
 const named: Readonly<Record<string, string>> = Object.freeze({
@@ -22,7 +23,10 @@ const text = (value: unknown): value is string => typeof value === 'string' && v
 
 function rgba(value: string): RGBA {
   try {
-    const color = Color(value.replace(/[A-Z]/gu, letter => letter.toLowerCase())).rgb()
+    const literal = value.replace(/[A-Z]/gu, letter => letter.toLowerCase())
+    const parsed = parseUserRaycastCSSFunction(literal)
+    if (parsed) return parsed
+    const color = Color(literal).rgb()
     const channels = color.array(), rgb = [channels[0]!, channels[1]!, channels[2]!] as const, alpha = color.alpha()
     if (!rgb.every(n => Number.isFinite(n) && n >= 0 && n <= 255) || !Number.isFinite(alpha) || alpha < 0 || alpha > 1) return invalid()
     return { rgb, alpha }
