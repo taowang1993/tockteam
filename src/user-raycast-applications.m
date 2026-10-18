@@ -112,6 +112,13 @@ static NSArray *allApplications(NSArray *roots) {
 }
 static id lookup(NSDictionary *request) {
   NSString *kind = request[@"kind"];
+  if ([kind isEqualToString:@"info"]) {
+    if (!keys(request, @[@"kind", @"path"]) || !filePath(request[@"path"]) || ![request[@"path"] hasSuffix:@".app"]) fail(2);
+    NSMutableDictionary *result = [application([NSURL fileURLWithPath:request[@"path"]]) mutableCopy];
+    // Keep the exact admitted spelling; Foundation may normalize an APFS filename.
+    result[@"path"] = request[@"path"];
+    return result;
+  }
   if ([kind isEqualToString:@"all"]) {
     if (!keys(request, @[@"kind", @"roots"])) fail(2);
     return allApplications(request[@"roots"]);

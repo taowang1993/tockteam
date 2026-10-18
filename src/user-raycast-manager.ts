@@ -13,6 +13,7 @@ import type { UserRaycastHudPresenter } from './user-raycast-hud-contract.ts'
 import { createUserRaycastAlertSession } from './user-raycast-alert-session.ts'
 import type { UserRaycastAlertChoices, UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'
 import { createUserRaycastReadinessDeadline } from './user-raycast-readiness-deadline.ts'
+import { resolveUserRaycastPreferenceApplications } from './user-raycast-preference-applications.ts'
 import { USER_RAYCAST_TOAST_LIMIT, USER_RAYCAST_TOAST_BYTES, USER_RAYCAST_TOAST_AFTER_RUN_MS, USER_RAYCAST_TOAST_ACTION_MS, USER_RAYCAST_TOAST_PRESENTATION_MS, type UserRaycastToastProjection, type UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
 import { isUserRaycastAppearance, userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
 import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys, type UserRaycastFilePickerOptions } from './user-raycast-files.ts'
@@ -44,6 +45,8 @@ type ReadCancelMessage = ReadIdentity & { type: 'application-cancel' | 'clipboar
 type MetadataMessage = ReadIdentity & ({ type: 'command-metadata'; request: UserRaycastCommandMetadata } | { type: 'metadata-cancel' })
 type FilePickerProvider = (owner: UserRaycastOwner, options: UserRaycastFilePickerOptions, isCurrent: () => boolean, signal: AbortSignal) => Promise<readonly string[] | null>
 type ApplicationLookupProvider = (owner: UserRaycastOwner, request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => unknown
+type PreferenceApplicationProvider = (owner: UserRaycastOwner, path: string, isCurrent: () => boolean, signal: AbortSignal) => Promise<unknown>
+type Preparing = { owner: UserRaycastOwner; mode: 'view' | 'no-view' | 'menu-bar'; controller: AbortController; done: Promise<void>; finish: () => void; cleanup: () => void }
 type ClipboardReadProvider = (owner: UserRaycastOwner, request: UserRaycastClipboardRequest, isCurrent: () => boolean, signal: AbortSignal) => unknown
 type AcceptedAction = { eventId: string; revision: number; nativeUsed: boolean }
 type PendingToastPresentation = { toastId: string; revision: number; operation: UserRaycastToastProjection["toastOperation"]; disposition?: "applied" | "suppressed"; timer?: ReturnType<typeof setTimeout> }
@@ -166,7 +169,8 @@ export class UserRaycastManager {
   private session: Session | undefined
   private cleanupSession: Session | undefined
   private stopping: Promise<void> | undefined
-  private readonly options: Readonly<{ presentAlert?: UserRaycastAlertPresenter; presentHud?: UserRaycastHudPresenter; feedbackClock?: UserRaycastFeedbackClock; backgroundRefresh?: boolean; onSession?: (owner: UserRaycastOwner, sessionId: string) => void; onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand?: UserRaycastCommandLaunchProvider; install: UserRaycastInstall; runtime: string; nodePath: string; artifact: string; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError?: (owner: UserRaycastOwner, error: Error) => void; appearanceForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => 'light' | 'dark' | undefined; clipboardRead?: ClipboardReadProvider; applicationLookup?: ApplicationLookupProvider; applicationLookupForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => ApplicationLookupProvider | undefined; copyText?: (owner: UserRaycastOwner, text: string) => void | Promise<void>; openWebURL?: (owner: UserRaycastOwner, url: string) => void | Promise<void>; showInFinder?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openFile?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openApplication?: (owner: UserRaycastOwner, target: string, application: UserRaycastApplication, isCurrent: () => boolean) => void | Promise<void>; trashPaths?: (owner: UserRaycastOwner, paths: readonly string[], isCurrent: () => boolean) => void | Promise<void>; chooseFiles?: FilePickerProvider; linearClientId?: string }>
+  private preparing: Preparing | undefined
+  private readonly options: Readonly<{ presentAlert?: UserRaycastAlertPresenter; presentHud?: UserRaycastHudPresenter; feedbackClock?: UserRaycastFeedbackClock; backgroundRefresh?: boolean; onSession?: (owner: UserRaycastOwner, sessionId: string) => void; onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand?: UserRaycastCommandLaunchProvider; install: UserRaycastInstall; runtime: string; nodePath: string; artifact: string; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError?: (owner: UserRaycastOwner, error: Error) => void; appearanceForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => 'light' | 'dark' | undefined; clipboardRead?: ClipboardReadProvider; preferenceApplication?: PreferenceApplicationProvider; applicationLookup?: ApplicationLookupProvider; applicationLookupForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => ApplicationLookupProvider | undefined; copyText?: (owner: UserRaycastOwner, text: string) => void | Promise<void>; openWebURL?: (owner: UserRaycastOwner, url: string) => void | Promise<void>; showInFinder?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openFile?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openApplication?: (owner: UserRaycastOwner, target: string, application: UserRaycastApplication, isCurrent: () => boolean) => void | Promise<void>; trashPaths?: (owner: UserRaycastOwner, paths: readonly string[], isCurrent: () => boolean) => void | Promise<void>; chooseFiles?: FilePickerProvider; linearClientId?: string }>
   constructor(options: UserRaycastManager['options']) { this.options = options }
   get childPid(): number | undefined { return (this.session ?? this.cleanupSession)?.child.pid }
   get menuActive(): boolean { return this.session?.candidate.mode === 'menu-bar' }
@@ -177,11 +181,12 @@ export class UserRaycastManager {
     return icon
   }
   async start(owner: UserRaycastOwner, input?: UserRaycastLaunchInput, expectedDigest?: string, selectedCommand?: string): Promise<void> {
-    if (this.session || this.cleanupSession || this.stopping) throw new Error('User extension is busy')
+    if (this.session || this.cleanupSession || this.stopping || this.preparing) throw new Error('User extension is busy')
     if (!Number.isSafeInteger(owner.webContentsId) || ![this.options.nodePath, this.options.runtime, this.options.artifact].every(isAbsolute) || !existsSync(this.options.nodePath)) throw new Error('Invalid user extension owner or runtime')
     if (!this.options.install.runtimeDir()) throw new Error('Approved extension is not enabled')
     const workspace = mkdtempSync(join(tmpdir(), 'tockteam-user-raycast-'))
     let support: ReturnType<UserRaycastInstall['prepareSupportDirectory']> | undefined
+    let preparing: Preparing | undefined
     try {
       const chosen = this.options.install.snapshotTo(join(workspace, 'source'), selectedCommand)
       if (expectedDigest !== undefined && (typeof expectedDigest !== 'string' || !/^[a-f0-9]{64}$/.test(expectedDigest) || chosen.digest !== expectedDigest)) throw new Error('The installed command changed. Review its inputs again.')
@@ -193,17 +198,29 @@ export class UserRaycastManager {
       const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)
       const appearance = this.options.appearanceForSession?.(owner, chosen.mode ?? 'view')
       if (appearance !== undefined && !isUserRaycastAppearance(appearance)) throw new Error('Invalid command appearance')
-      const { definitions, values, missingRequired, invalidSaved } = this.options.install.preferences(chosen.command, chosen.digest)
-      if (invalidSaved.length) throw new Error('Review this command’s saved extension preferences before opening it')
-      if (missingRequired.length) throw new Error('Complete this command’s required extension preferences before opening it')
-      if (definitions.some(definition => definition.kind === 'appPicker' && Object.hasOwn(values, definition.name))) throw new Error('Application preferences need a supported application picker')
-      const preferences = JSON.stringify(values)
       const applicationLookup = this.options.applicationLookupForSession ? this.options.applicationLookupForSession(owner, chosen.mode ?? 'view') : this.options.applicationLookup
       if (applicationLookup !== undefined && typeof applicationLookup !== 'function') throw new Error('Invalid application lookup provider')
       const clipboardRead = this.options.clipboardRead
       if (clipboardRead !== undefined && typeof clipboardRead !== 'function') throw new Error('Invalid Clipboard read provider')
       const launchCommand = this.options.launchCommand
       if (launchCommand !== undefined && typeof launchCommand !== 'function') throw new Error('Invalid command launch provider')
+      const { definitions, values, missingRequired, invalidSaved, revision: preferenceRevision } = this.options.install.preferences(chosen.command, chosen.digest)
+      if (invalidSaved.length) throw new Error('Review this command’s saved extension preferences before opening it')
+      if (missingRequired.length) throw new Error('Complete this command’s required extension preferences before opening it')
+      let preferences = JSON.stringify(values)
+      if (definitions.some(definition => definition.kind === 'appPicker' && Object.hasOwn(values, definition.name))) {
+        const application = this.options.preferenceApplication
+        if (typeof application !== 'function') throw Error('Application preferences need a supported application picker')
+        const completion = Promise.withResolvers<void>(), controller = new AbortController()
+        preparing = { owner, mode: chosen.mode ?? 'view', controller, done: completion.promise, finish: completion.resolve, cleanup: () => { rmSync(workspace, { recursive: true, force: true }); support?.discardIfEmpty() } }
+        this.preparing = preparing
+        const current = (): boolean => this.preparing === preparing && !controller.signal.aborted
+        const timer = setTimeout(() => controller.abort(), 5000); timer.unref()
+        try {
+          preferences = await resolveUserRaycastPreferenceApplications(definitions, values, { application: (path, live, signal) => application(owner, path, live, signal), isCurrent: current, signal: controller.signal })
+          if (!current() || !this.options.install.runtimeDir() || this.options.install.preferences(chosen.command, chosen.digest).revision !== preferenceRevision) throw Error('Extension preferences changed before the command opened')
+        } finally { clearTimeout(timer) }
+      }
       const descriptor = getTrustedRaycastRuntimeDescriptor('google-translate')!
       const bytes = admitTrustedRaycastArtifact(descriptor, this.options.artifact)
       execFileSync('/usr/bin/tar', ['xf', '-', '-C', workspace], { input: bytes, timeout: 15000 })
@@ -215,11 +232,13 @@ export class UserRaycastManager {
       const assets = join(realpathSync(join(workspace, 'source')), 'assets')
       support = this.options.install.prepareSupportDirectory(chosen.extensionId, chosen.digest)
       const cacheLocators = JSON.stringify(this.options.install.cacheLocators(chosen.extensionId, chosen.digest))
+      if (preparing?.controller.signal.aborted) throw Error('Application preferences are no longer current')
       const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
       let resolve!: () => void; let reject!: (error: Error) => void
       const ready = new Promise<void>((yes, no) => { resolve = yes; reject = no })
       const session: Session = { toastDismissals: new Map(), toastPresentations: new Map(), toastActions: new Map(), toastRevision: 0, toasts: new Map(), ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), readSequences: { application: 0, clipboard: 0, launch: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), menuQueue: [], dateActions: new Map(), searchable: false, fields: new Map(), ...(chosen.mode === 'no-view' ? { run: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
       this.session = session
+      if (preparing) { this.preparing = undefined; preparing.finish() }
       const interactive = () => !this.options.backgroundRefresh || session.menuOpen === true || session.action !== undefined || session.toastActions.size > 0
       const fail = (error: Error): void => {
         if (this.session !== session) return
@@ -513,6 +532,11 @@ export class UserRaycastManager {
       try { this.options.onSession?.(owner, id) } catch (error) { fail(error instanceof Error ? error : new Error('Extension owner is unavailable')) }
       try { await ready } finally { readiness.stop() }
     } catch (error) {
+      if (preparing && this.preparing === preparing) {
+        preparing.controller.abort()
+        try { preparing.cleanup(); this.preparing = undefined } finally { preparing.finish() }
+        throw error
+      }
       await this.close()
       rmSync(workspace, { recursive: true, force: true })
       support?.discardIfEmpty()
@@ -664,9 +688,20 @@ export class UserRaycastManager {
     }).catch(() => finish(new Error('File selection is unavailable or no longer current.')))
     return completion
   }
-  async closeOwner(owner: UserRaycastOwner): Promise<void> { if ((this.session ?? this.cleanupSession)?.owner.webContentsId === owner.webContentsId && !this.menuActive) await this.close() }
+  async closeOwner(owner: UserRaycastOwner): Promise<void> {
+    if (this.preparing?.owner.webContentsId === owner.webContentsId && this.preparing.mode !== 'menu-bar'
+      || (this.session ?? this.cleanupSession)?.owner.webContentsId === owner.webContentsId && !this.menuActive) await this.close()
+  }
   async close(): Promise<void> {
     if (this.stopping) return this.stopping
+    const preparing = this.preparing
+    if (preparing) {
+      preparing.controller.abort()
+      this.stopping = (async () => { await preparing.done; if (this.preparing === preparing) { preparing.cleanup(); this.preparing = undefined } })()
+      try { await this.stopping } finally { this.stopping = undefined }
+      if (this.session || this.cleanupSession) await this.close()
+      return
+    }
     const session = this.session ?? this.cleanupSession
     if (!session) return
     // Revoke command input immediately, but keep ownership until teardown succeeds.

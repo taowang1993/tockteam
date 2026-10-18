@@ -2,10 +2,10 @@ import { isAbsolute } from 'node:path'
 import { execFile } from 'node:child_process'
 // @ts-expect-error Shared first-party cleanup operates on the exact owned child object.
 import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
-import { isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, MAX_USER_RAYCAST_APPLICATION_BYTES, type UserRaycastApplicationInfo, type UserRaycastApplicationLookup } from './user-raycast-contract.ts'
+import { isUserRaycastApplication, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, MAX_USER_RAYCAST_APPLICATION_BYTES, type UserRaycastApplicationInfo, type UserRaycastApplicationLookup } from './user-raycast-contract.ts'
 
 export type NativeApplicationRequest = Readonly<{ kind: 'all'; roots: readonly string[] }>
-  | Readonly<{ kind: 'suitable' | 'default'; path: string }>
+  | Readonly<{ kind: 'suitable' | 'default' | 'info'; path: string }>
   | Readonly<{ kind: 'frontmost'; excludeProcessId?: number }>
 type ApplicationRead = (request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => Promise<unknown>
 type Options = Readonly<{ helperPath: string; roots: () => unknown; platform?: NodeJS.Platform; ownProcessId?: number; query?: (request: NativeApplicationRequest, signal: AbortSignal) => Promise<unknown> }>
@@ -42,6 +42,7 @@ async function queryHelper(helperPath: string, request: NativeApplicationRequest
 /** Desktop-owned read policy; no app opening, Apple Events or renderer authority. */
 export function createUserRaycastApplicationReader(options: Options): Readonly<{
   capture: () => Promise<void>; clear: () => void; close: () => Promise<void>
+  application: (path: string, isCurrent: () => boolean, signal: AbortSignal) => Promise<UserRaycastApplicationInfo>
   forSession: (mode: 'view' | 'no-view' | 'menu-bar') => ApplicationRead
 }> {
   if (!isAbsolute(options.helperPath) || options.helperPath.includes('\0')) throw new Error('Invalid application helper path')
@@ -63,6 +64,18 @@ export function createUserRaycastApplicationReader(options: Options): Readonly<{
   }
   return {
     clear,
+    application: async (path, isCurrent, ownerSignal) => {
+      const signal = AbortSignal.any([ownerSignal, lifetime.signal])
+      check(isCurrent, signal)
+      if (!isUserRaycastApplication({ kind: 'path', value: path }) || /[\u0000-\u001f\u007f]/u.test(path)) throw Error('Invalid application preference')
+      let value: unknown
+      try { value = await run({ kind: 'info', path }, signal, () => check(isCurrent, signal)) }
+      catch { check(isCurrent, signal); throw Error('Application preference could not be read') }
+      check(isCurrent, signal)
+      const result = snapshotUserRaycastApplicationInfo(value)
+      if (!result || result.path !== path) throw Error('Application preference returned invalid metadata')
+      return Object.freeze(result)
+    },
     capture: async () => {
       clear()
       if (closed || platform !== 'darwin') return
