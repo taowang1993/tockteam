@@ -14,15 +14,16 @@ function packageInfo(name, entry) {
     if (dirname(folder) === folder) throw new Error(`Missing first-party runtime dependency metadata: ${name}`)
   }
 }
-function retainNotices(output, entries, retainedOnly = {}) {
+function retainNotices(output, entries, retainedOnly = []) {
   const directory = join(output, 'third-party-notices'); mkdirSync(directory, { recursive: true })
   const parser = packageInfo('fast-xml-parser', entries['fast-xml-parser'])
   const terms = readFileSync(join(parser.folder, 'LICENSE'), 'utf8').split('Permission is hereby granted')[1]
   if (!terms) throw new Error('Missing MIT permission text')
   const inventory = []
-  for (const [name, entry] of Object.entries({ ...entries, ...retainedOnly })) {
+  const allEntries = [...Object.entries(entries).map(([name, entry]) => ({ name, entry })), ...retainedOnly]
+  for (const { name, entry, versioned = false } of allEntries) {
     const { folder, metadata } = packageInfo(name, entry), source = join(folder, 'LICENSE')
-    const file = `${name.replace(/[^\w.-]/g, '_')}.LICENSE`
+    const file = `${name.replace(/[^\w.-]/g, '_')}${versioned ? `@${metadata.version}` : ''}.LICENSE`
     const supplemental = !existsSync(source)
     if (supplemental) {
       if (name !== '@nodable/entities' || metadata.license !== 'MIT') throw new Error(`Missing dependency notice: ${name}`)
@@ -32,6 +33,25 @@ function retainNotices(output, entries, retainedOnly = {}) {
   }
   copyFileSync(fileURLToPath(new URL('../assets/raycast/builtin-image-provenance.json', import.meta.url)), join(directory, 'raycast-builtin-image-provenance.json'))
   writeFileSync(join(directory, 'inventory.json'), JSON.stringify(inventory, null, 2) + '\n')
+}
+function installedRuntimePackages(rootEntry) {
+  const pending = [rootEntry], found = new Map()
+  while (pending.length) {
+    const entry = pending.shift(), name = JSON.parse(readFileSync(packageInfoFromEntry(entry), 'utf8')).name
+    const { folder, metadata } = packageInfo(name, entry), key = `${name}@${metadata.version}`
+    if (found.has(key)) continue
+    found.set(key, { name, entry, versioned: true })
+    const require = createRequire(join(folder, 'package.json'))
+    for (const dependency of Object.keys(metadata.dependencies ?? {})) pending.push(require.resolve(dependency))
+  }
+  return [...found.values()]
+}
+function packageInfoFromEntry(entry) {
+  for (let folder = dirname(entry); ; folder = dirname(folder)) {
+    const path = join(folder, 'package.json')
+    if (existsSync(path)) return path
+    if (dirname(folder) === folder) throw new Error(`Missing installed package metadata: ${entry}`)
+  }
 }
 /** Build first-party host code, never a selected extension, during product packaging. */
 export async function buildUserRaycast(output) {
@@ -47,5 +67,8 @@ export async function buildUserRaycast(output) {
     build({ entryPoints: [join(root, 'src/trusted-raycast-compat-api.ts')], outfile: join(output, 'api.mjs'), bundle: true, packages: 'external', format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
   ])
   // Retain the exact source license for generated Lucide vectors without adding Lucide to the runtime bundle.
-  retainNotices(output, aliases, { lucide: fileURLToPath(import.meta.resolve('lucide')) })
+  retainNotices(output, aliases, [
+    { name: 'lucide', entry: fileURLToPath(import.meta.resolve('lucide')) },
+    ...installedRuntimePackages(fileURLToPath(import.meta.resolve('color'))),
+  ])
 }

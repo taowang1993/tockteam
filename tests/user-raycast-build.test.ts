@@ -11,7 +11,7 @@ test('the private first-party SVG runtime bundles its XML dependencies and retai
     await buildUserRaycast(root)
     const folder = join(root, 'third-party-notices')
     const inventory = JSON.parse(readFileSync(join(folder, 'inventory.json'), 'utf8'))
-    assert.deepEqual(inventory.map((entry: { name: string }) => entry.name).sort(), ['@nodable/entities', 'fast-xml-builder', 'fast-xml-parser', 'lucide', 'path-expression-matcher', 'strnum'].sort())
+    assert.deepEqual(inventory.map((entry: { name: string; version: string }) => `${entry.name}@${entry.version}`).sort(), ['@nodable/entities@2.1.1', 'color@4.2.3', 'color-convert@2.0.1', 'color-name@1.1.4', 'color-string@1.9.1', 'fast-xml-builder@1.2.0', 'fast-xml-parser@5.7.0', 'is-arrayish@0.3.4', 'lucide@0.473.0', 'path-expression-matcher@1.5.0', 'simple-swizzle@0.2.4', 'strnum@2.2.3'].sort())
     for (const entry of inventory) {
       const notice = readFileSync(join(folder, entry.file), 'utf8')
       if (entry.name === 'lucide') {
@@ -23,7 +23,7 @@ test('the private first-party SVG runtime bundles its XML dependencies and retai
       else if (entry.name !== 'lucide') assert.equal(notice, readFileSync(entry.source, 'utf8'))
     }
     assert.equal(readFileSync(join(folder, 'raycast-builtin-image-provenance.json'), 'utf8'), readFileSync(new URL('../assets/raycast/builtin-image-provenance.json', import.meta.url), 'utf8'))
-    assert.equal(readdirSync(folder).length, 8)
+    assert.equal(readdirSync(folder).length, 14)
     const child = readFileSync(join(root, 'child.mjs'), 'utf8')
     for (const name of inventory.map((entry: { name: string }) => entry.name)) assert.doesNotMatch(child, new RegExp(`(?:from |import\\(|require\\()["']${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`))
   } finally { rmSync(root, { recursive: true, force: true }) }
