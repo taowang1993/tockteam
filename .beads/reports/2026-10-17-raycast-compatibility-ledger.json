@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After source-wired generic cold restoration and100ms quiet runtime release/reopening for explicitly activated generic menus. Source6044abf9; focused105/105, typecheck0, independent64/64 and0 final findings; broader1392 pass/27 explicit skips/0 failures,1419 total; all779 recorded child groups stopped. Retiring-session cleanup identity fixed before save. Prepared semantic rows, cross-menu queue, opt-in refresh, SDK/Color Picker lifecycle parity, actual AppKit/Electron/package/installed/human acceptance and remaining SDK/dispatch/provider/final matrix remain open. Active handoff goal is incomplete; this is not a full requirement audit.",
+  "checkpoint": "After bounded FIFO saved native menu opening admission in existing CommandOwner, with exact saved-launch reauthentication, cancellation/coalescing, full cleanup gate and held-retirement arrival order. Source b8f30f7e; focused119/119, typecheck0, independent60/60 and0 remaining findings; broader1406 pass/27 explicit skips/0 failures,1433 total; all2427 recorded child groups from17 current-slice/reviewer logs stopped. Two confirmed cancellation/FIFO development findings fixed. Prepared semantic rows, refresh, SDK/Color Picker parity, actual AppKit/Electron/package/installed/human acceptance and remaining SDK/dispatch/provider/final matrix remain open. Active handoff goal incomplete; not a full requirement audit.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "da6c2ee9f95a4a9d11e47a30cc60e08390c22bf997819c0cff06d7e78cfa7a8a"
+      "sha256": "ff9feded77a4d95591b3e973468ce5b91e29dc9f1ebb82d8b18e9c09ff6372a0"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -107,7 +107,7 @@
     },
     {
       "path": "src/user-raycast-command-owner.ts",
-      "sha256": "56d36ce772ce7e00642f142d61097e541a2645de75cac77be151c2778a65a191"
+      "sha256": "285756b9f4c46c0d169275dc92920b861604db09957c319eecce59d5452fde8f"
     },
     {
       "path": "src/launcher.ts",
@@ -128,7 +128,7 @@
     { "path": "scripts/launcher-extension-settings-proof.mts", "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc" },
     { "path": "tests/user-raycast-installed-inventory.test.ts", "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73" },
     { "path": "tests/user-raycast-cross-command.test.ts", "sha256": "13a8bc1db8f001027870d86da0414e1a6970ff7c7d7079ac5e94c02710f92438" },
-    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "d53e2f714bea62b5ef731a8a61e1fdad4769c49d818a348f6ef28c9ef040c87b" },
+    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "f9cb18111213e9b570d02fb7ec5698017b73f6bd2d4159c0484f32b9c5ca0c03" },
     { "path": "src/user-raycast-catalog.ts", "sha256": "37add8c5756bd6845577fa080c32d29932f523599d90ec8418b58f792765128d" },
     { "path": "tests/user-raycast-catalog.test.ts", "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4" },
     { "path": "src/launcher-preload-bridge.ts", "sha256": "437940969b720c261245180cdd716fdffc3439ad54d78a9659000bf06c20ac26" },
@@ -148,21 +148,22 @@
     { "path": "tests/user-raycast-menu-projection.test.ts", "sha256": "ec3cf69b8039b6d8a50d5b860c1dd753de8c1ad7d255dd98ac0b2b06605eb74c" },
     { "path": "scripts/user-raycast-applications-build.mjs", "sha256": "af6b006a6f66096cba305d41c3dcc34c168ad7d1bb3ae0391361f9a2f9b54209" },
     { "path": "tests/user-raycast-command-owner-runtime.test.ts", "sha256": "2bfbfd3519a583dc70d879de5f7811dffa7007018252ec06b044f17a103d7ec5" },
-    { "path": "src/user-raycast-desktop-menu.ts", "sha256": "8601e532ac236cd0d021a1ba7aeeb40659e08bff665f531165a4890819391955" },
+    { "path": "src/user-raycast-desktop-menu.ts", "sha256": "f94724fc1d4071c42039cbc80a42aba9fea6f87c5ac937f119a54c7a951004b6" },
     { "path": "src/user-raycast-shortcut.ts", "sha256": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6" },
     { "path": "src/user-raycast-mac-menu.ts", "sha256": "8f52ba58bb7fc5843773c2004615e556c09ada08e76ce4051656bf9c9bf1992e" },
     { "path": "src/user-raycast-menu-native.mm", "sha256": "6d82d886240e548db756c40ae94db6f821e49395e12206fc249f3f461ccd8412" },
     { "path": "scripts/user-raycast-menu-build.mjs", "sha256": "56d520ae257c07d9c2af3dadf425b7d1b3e81a11ec43c91b253f924a3c78e8dc" },
-    { "path": "tests/user-raycast-desktop-menu.test.ts", "sha256": "399a2acf9588b6b756a359df2ce3798c9722f3b1c0d4f8f5f3bde3ed47499295" },
+    { "path": "tests/user-raycast-desktop-menu.test.ts", "sha256": "9268440343f561224c80d297dbcf798d2456128e46cd3a89dbc248b58103dbdc" },
     { "path": "tests/user-raycast-desktop-menu-main.test.ts", "sha256": "0c24e4fe551bd1f61cec66dd7bc1297157729a961c9dc9a22d93b1516e373ed4" },
     { "path": "tests/user-raycast-menu-build.test.ts", "sha256": "dd655a33c04573c8f9b59c6a4e435fcb14c9623ac6ce3be1708905482d74044f" },
     { "path": "src/user-raycast-menu-lifetime.ts", "sha256": "6a8411938cc8a60d214eccde529623050b4ded3cbe3ae90f6953dc6ee09f720b" },
     { "path": "tests/user-raycast-menu-lifetime.test.ts", "sha256": "a5927698ef2cdb2d5831da383daa7b379e649b17b0d21a4e135b7aa3abf2b1e5" },
     { "path": "src/user-raycast-menu-state.ts", "sha256": "8b0ab44864a58bff65fe941871f340c4324bea471197276ca3324edbbd564ce9" },
     { "path": "tests/user-raycast-menu-state.test.ts", "sha256": "a84a9d701e47a8477e9d3b7b332a7bd581aa21c250de2475b42c989653b57d84" },
-    { "path": "src/user-raycast-desktop-menus.ts", "sha256": "088acc4f0b8cd26c39857a1b8c445df01f3832560f8429364052b836b75bb19b" },
-    { "path": "tests/user-raycast-desktop-menus.test.ts", "sha256": "691a9b74d68114175cf910430134b58780b6e88b93d1e4f72ce0eccfeccde597" },
-    { "path": "tests/user-raycast-menu-idle-main.test.ts", "sha256": "50bf7c37b57cd82d8193801102e43024f7b3f21eab921abff5ae3797bd0a2d64" }
+    { "path": "src/user-raycast-desktop-menus.ts", "sha256": "d32ae157bc3187fec81d9262b4b7cda3b20e1b6862b017a99d2d0268e1e97345" },
+    { "path": "tests/user-raycast-desktop-menus.test.ts", "sha256": "33f641f351648e8eec87502d3e0c2c37dabddb5fc1aa5de58ef1c6e363edcf0c" },
+    { "path": "tests/user-raycast-menu-idle-main.test.ts", "sha256": "4d0645eaecef7ffc544bc767f3699c7399da5ef924d234099fcc14b88118d412" },
+    { "path": "tests/user-raycast-menu-open-queue-main.test.ts", "sha256": "47c8ad0d868389c1ef829950dcb9e17f639ccd10282bb2a09af91f6d4f768f74" }
   ],
   "verification": {
     "macMenuDesktop": {
@@ -799,7 +800,55 @@
       "rootBuildStageInstalledVerified": false,
       "screenshotsProduced": false,
       "evidence": ".beads/reports/2026-10-18-raycast-menu-idle.md",
-      "scope": "Existing Lifetime/Manager/CommandOwner idle release for explicitly activated generic menus, retained inert native button and fresh approved session only after full group/workspace/native suspension/slot cleanup. Selected production Main/real offline first-party child, mock-clock and fake-native ownership/failure checks. Not prepared semantic rows, cross-menu queue/refresh/background-policy or SDK/Color Picker parity, actual AppKit/Electron/package/full Desktop/root build/stage/installed/third-party/account/human acceptance."
+      "scope": "Existing Lifetime/Manager/CommandOwner idle release for explicitly activated generic menus, retained inert native button and fresh approved session only after full group/workspace/native suspension/slot cleanup. Selected production Main/real offline first-party child, mock-clock and fake-native ownership/failure checks. Not prepared semantic rows, cross-menu queue/refresh/background-policy or SDK/Color Picker parity, actual AppKit/Electron/package/full Desktop/root build/stage/installed/third-party/account/human acceptance.",
+      "historicalCheckpoint": true,
+      "currentIntegration": "menuOpenQueue"
+    },
+    "menuOpenQueue": {
+      "beads": "tockteam-qwzg.8.14.8",
+      "sourceCommit": "b8f30f7e",
+      "finiteSavedNativeOpenSourceWiringComplete": true,
+      "parentComplete": false,
+      "pendingRequestLimit": 64,
+      "existingManagerIsSoleChildEngine": true,
+      "existingTwoSlotBoundUnchanged": true,
+      "exactSavedLaunchRecheckedBeforeAdmissionAndExecution": true,
+      "queuedLaunchIsImmutable": true,
+      "fullRetiringTransientSlotGatesExecution": true,
+      "sameMenuReopenAdmittedBeforeCleanupCompletes": true,
+      "sameExactPendingManualStartReused": true,
+      "closedWaitingNativeOpeningCancels": true,
+      "committedStartupCoalesces": true,
+      "disableAndShutdownCancelQueue": true,
+      "failedCleanupRetainsCustodyAndRefusesQueue": true,
+      "expectedCancellationReportsFailure": false,
+      "synchronousAndAsynchronousFailureHandlingShared": true,
+      "manualAndRootSearchDispatchGeneralized": false,
+      "cachedSemanticRowsWired": false,
+      "refreshSchedulerWired": false,
+      "sdkAndColorPickerIdleParityComplete": false,
+      "focusedPassed": 119,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "typecheckExit": 0,
+      "independentFocusedPassed": 60,
+      "independentTypecheckRepeated": false,
+      "independentFinalNewFindings": 0,
+      "confirmedInterimFindingsFixed": 2,
+      "independentReviewer": "/root/menu_deadline_review",
+      "allUserAndSelectedBundledContractsPassed": 1406,
+      "allUserAndSelectedBundledContractsFailed": 0,
+      "allUserAndSelectedBundledContractsSkipped": 27,
+      "allUserAndSelectedBundledContractsTotal": 1433,
+      "countsAreAdditive": false,
+      "cleanupAuditLogs": 17,
+      "recordedChildGroupsStopped": 2427,
+      "actualNativeInteractionVerified": false,
+      "electronOrSignedPackageLoadingVerified": false,
+      "rootBuildStageInstalledVerified": false,
+      "screenshotsProduced": false,
+      "evidence": ".beads/reports/2026-10-18-raycast-menu-open-queue.md",
+      "scope": "Bounded FIFO for saved native opening requests over the sole existing CommandOwner/Manager transient lane; per-opening abort/commit tickets, exact saved launch admission/execution checks, same-start coalescing, immediate held-retirement queue admission, full cleanup and failed custody preservation. Source/selected production Main/real first-party offline child/fake-native checks only; not general manual/root-search dispatch, prepared semantic rows/live reconciliation/refresh/background-policy, SDK/Color Picker parity or actual AppKit/Electron/package/full-root/build/stage/installed/third-party/account/human acceptance."
     }
   },
   "requirements": [
@@ -1338,22 +1387,24 @@
         "source": "tests/user-raycast-{menu-api,desktop-menu,desktop-menu-main}.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-idle.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-open-queue.md"
       },
       "beads": "tockteam-qwzg.8",
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
       "genericMenuRefreshBeads": "tockteam-qwzg.8.14",
       "macMenuBeads": "tockteam-qwzg.8.14.2",
-      "limitations": "Primitive native projection, accepted FIFO actions/deadlines, saved activation/cold generic restoration and explicit generic idle reopening have source/fake-native/first-party-child evidence. Actual AppKit sizing/shortcuts/Option/mouse/keyboard/tracking/accessibility and Electron/signed-package loading remain unverified. Complex icons, prepared semantic rows/live reconciliation, SDK/Color Picker lifecycle parity, cross-menu queue, refresh/backoff and full Desktop/installed/human acceptance remain incomplete.",
+      "limitations": "Primitive native projection, accepted FIFO actions/deadlines, saved activation/cold generic restoration, explicit generic idle reopening and saved-native-open runtime FIFO have source/fake-native/first-party-child evidence. Actual AppKit sizing/shortcuts/Option/mouse/keyboard/tracking/accessibility and Electron/signed-package loading remain unverified. Complex icons, prepared semantic rows/live reconciliation, SDK/Color Picker lifecycle parity, refresh/backoff and full Desktop/installed/human acceptance remain incomplete.",
       "completedMembers": [
         "Up to 32 accepted current clicks run FIFO with original callbacks/revisions and independently awaited fake-native outcomes; null and Disable ownership verified through selected Main and real first-party children",
         "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified",
         "Generic saved buttons restore without JavaScript and first native opening reauthenticates the exact saved launch into a fresh Host-owned session; cold-only placeholder provenance uses ABI3, independent native custody and cleanup are source/fake-native verified",
-        "Explicitly activated generic menus have source-wired100ms quiet release after settled/closed work, retain an inert button, gate fresh exact saved launches on full cleanup, drain Host reads/actions/loading, cancel Disable openings and retain cleanup retry identity; actual AppKit interaction remains unverified"
+        "Explicitly activated generic menus have source-wired100ms quiet release after settled/closed work, retain an inert button, gate fresh exact saved launches on full cleanup, drain Host reads/actions/loading, cancel Disable openings and retain cleanup retry identity; actual AppKit interaction remains unverified",
+        "Saved native openings enter an existing-Owner FIFO of at most64 pending requests, preserve/recheck exact launch identity, cancel while waiting, reuse exact manual startup, admit same-menu reopen before held cleanup resolves, and execute only after full prior cleanup; first-party Main/fake-native source evidence only"
       ],
       "menuDeadlineBeads": "tockteam-qwzg.8.14.4",
       "coldGenericRestorationBeads": "tockteam-qwzg.8.14.6",
-      "genericIdleReleaseBeads": "tockteam-qwzg.8.14.7"
+      "genericIdleReleaseBeads": "tockteam-qwzg.8.14.7",
+      "savedNativeOpenQueueBeads": "tockteam-qwzg.8.14.8"
     },
     {
       "id": "menu-lifecycle",
@@ -1366,24 +1417,26 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-{desktop-menu,desktop-menus,desktop-menu-main,menu-idle-main,menu-lifetime,menu-api}.test.ts",
+        "source": "tests/user-raycast-{desktop-menu,desktop-menus,desktop-menu-main,menu-idle-main,menu-open-queue-main,menu-lifetime,menu-api}.test.ts",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-idle.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-open-queue.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Explicitly activated generic menus have source-wired cold restoration and100ms quiet idle release/reopen with exact saved launches and full custody cleanup. Between runs rows are replaced by a loading placeholder: prepared semantic matching is missing. Cross-menu runtime queue, scheduler/floors/backoff, full background-interaction policy, SDK-launched-menu and Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified.",
+      "limitations": "Explicitly activated generic menus have source-wired cold restoration,100ms quiet idle release/reopen and bounded saved-native-open FIFO with exact launches and full cleanup custody. Between runs rows still become a loading placeholder; prepared semantic matching is missing. Scheduler/floors/backoff, full background-interaction policy, manual/root-search dispatch generalization, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified.",
       "completedMembers": [
         "Explicit activation remains separate from install/enablement; current transient menu ownership, accepted callback serialization, null removal and Disable cleanup have first-party source/runtime evidence",
         "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified",
         "Command-owned explicit Host activation and last settled primitive button/normalized launch persist across cold inert reads with current/previous digest separation; production writes source-verified",
         "Production startup/management refresh restores generic current approved/enabled saved buttons without child execution; native opening rechecks namespace/command/digest/exact launch, coalesces a pending start, survives launcher-window loss, and revokes stale native handles; source/first-party Main/fake-native checks only",
-        "Explicitly activated generic menus have source-wired100ms quiet release after settled/closed work, retain an inert button, gate fresh exact saved launches on full cleanup, drain Host reads/actions/loading, cancel Disable openings and retain cleanup retry identity; actual AppKit interaction remains unverified"
+        "Explicitly activated generic menus have source-wired100ms quiet release after settled/closed work, retain an inert button, gate fresh exact saved launches on full cleanup, drain Host reads/actions/loading, cancel Disable openings and retain cleanup retry identity; actual AppKit interaction remains unverified",
+        "Saved native openings enter an existing-Owner FIFO of at most64 pending requests, preserve/recheck exact launch identity, cancel while waiting, reuse exact manual startup, admit same-menu reopen before held cleanup resolves, and execute only after full prior cleanup; first-party Main/fake-native source evidence only"
       ],
       "menuDeadlineBeads": "tockteam-qwzg.8.14.4",
       "savedActivationStateBeads": "tockteam-qwzg.8.14.5",
       "coldGenericRestorationBeads": "tockteam-qwzg.8.14.6",
-      "genericIdleReleaseBeads": "tockteam-qwzg.8.14.7"
+      "genericIdleReleaseBeads": "tockteam-qwzg.8.14.7",
+      "savedNativeOpenQueueBeads": "tockteam-qwzg.8.14.8"
     },
     {
       "id": "background-refresh",
