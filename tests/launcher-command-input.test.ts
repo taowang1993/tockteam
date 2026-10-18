@@ -25,3 +25,27 @@ test('ordinary launcher actions reject command inputs before consuming their act
   await assert.rejects(actions.invoke({ actionId, owner, commandInput: { arguments: {} } }), /inputs|input/)
   await actions.invoke({ actionId, owner }); assert.deepEqual(received, ['ordinary'])
 })
+
+test('a running installed command may refresh root search without releasing workflow cancellation or replay authority', async () => {
+  const gate = Promise.withResolvers<void>(), received: unknown[] = []
+  const actions = new LauncherActionStore({
+    allowSearchWhileActive: record => record.handlerKey === 'user-raycast-command' && record.acceptsCommandInput === true,
+    execute: async (_record, input) => { received.push(input); await gate.promise },
+    cancel: async () => true,
+  })
+  const first = actions.publish({ items: [item], owner }), actionId = first.items[0]!.defaultAction.actionId
+  const pending = actions.invoke({ actionId, owner, commandInput: { arguments: { query: 'Held Input' } } })
+  try {
+    const refreshed = actions.publish({ items: [item], owner })
+    assert.notEqual(refreshed.resultSetId, first.resultSetId)
+    await assert.rejects(actions.invoke({ actionId, owner }), /unknown|consumed/)
+    const workflow = { ...item, defaultAction: { ...item.defaultAction, handlerKey: 'run-workflow' } }
+    const third = actions.publish({ items: [workflow], owner }), workflowId = third.items[0]!.defaultAction.actionId
+    const workflowPending = actions.invoke({ actionId: workflowId, owner })
+    try {
+      assert.throws(() => actions.publish({ items: [item], owner }), /active action/)
+      await actions.cancel({ actionId: workflowId, owner, resultSetId: third.resultSetId })
+    } finally { gate.resolve(); await workflowPending }
+    assert.deepEqual(received, [{ arguments: { query: 'Held Input' } }, undefined])
+  } finally { gate.resolve(); await pending }
+})

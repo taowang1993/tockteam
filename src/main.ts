@@ -209,6 +209,7 @@ import type { LauncherLocalExtensionSettings } from './launcher-local-extension-
 import { isLauncherRendererSettingValue } from './launcher-settings-contract.ts'
 import { LAUNCHER_COMPOSITION, LAUNCHER_HIDE_WINDOW_ON_DEFAULT, normalizeLauncherLocale, type LauncherLocale, type LauncherProviderStatus } from './launcher-contract.ts'
 import { registerLauncherIpcHandlers } from './launcher-ipc.ts'
+import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_SEARCH_SOURCE } from './user-raycast-launcher-search.ts'
 import {
   executeTockTeamDestination,
   createTockTeamDestinationResults,
@@ -2513,6 +2514,7 @@ function initializeLauncher(): void {
         } catch (error) { release(); throw error }
       },
       onMessage: (owner, message, command) => {
+        if (message.type === 'metadata') void launcherRescan?.(undefined, undefined, 'installed-command-metadata').catch(() => appendLog('desktop', 'Installed command search could not be refreshed'))
         if (command.mode === 'menu-bar' && message.extensionId !== 'color-picker' && (message.type === 'ready' || message.type === 'patch' || message.type === 'outcome')) {
           if (!command.menu) throw new Error('Extension menu identity is unavailable')
           userRaycastDesktopMenu!.accept(owner, message, command.menu)
@@ -2756,16 +2758,17 @@ function initializeLauncher(): void {
       catch (error) { appendLog('desktop', `Bundled ${name} activation failed: ${error instanceof Error ? error.message.slice(0, 512) : String(error).slice(0, 512)}`) }
     }
   })
+  const userRaycastSearch = createUserRaycastLauncherSearch(() => userRaycastCatalog)
   const coreSearch = createLauncherCoreSearch({
     initialExcludedItemIds: repository.getSetting('searchEngine.excludedItems', []),
     initialFavoriteItemIds: repository.getSetting('favorites', []),
-    initialIndexedItems: repository.readIndex().filter(item => !item.id.startsWith('trusted-raycast:')),
+    initialIndexedItems: repository.readIndex().filter(item => !item.id.startsWith('trusted-raycast:') && item.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE),
     initialRanking: repository.readRanking(),
     appendLog: async (_level, message) => { await repository.appendLog('ERROR', message) },
     loadIndexedItems: async (signal, preserveSignal) => {
       await trustedRaycastBootstrap
       const result = await createTockTeamDestinationResults('')
-      return [...result.before, ...result.after, ...trustedRaycastCatalog(trustedRaycastChannel.active, trustedRaycastTrust?.status() ?? { digest: '', digestApproved: false, enabled: false, installed: false }, trustedRaycastKaomojiTrust?.status(), trustedRaycastCanIUseTrust?.status(), trustedRaycastCatalogAvailability()), ...await local.loadIndexedItems(), ...await discovery.loadIndexedItems(signal, preserveSignal), ...await fileSearch.loadIndexedItems(signal, preserveSignal), ...await network.loadIndexedItems(signal, preserveSignal), ...await os.loadIndexedItems(signal, preserveSignal), ...await terminal.loadIndexedItems(signal, preserveSignal), ...await workflow.loadIndexedItems(signal, preserveSignal)]
+      return [...result.before, ...result.after, ...trustedRaycastCatalog(trustedRaycastChannel.active, trustedRaycastTrust?.status() ?? { digest: '', digestApproved: false, enabled: false, installed: false }, trustedRaycastKaomojiTrust?.status(), trustedRaycastCanIUseTrust?.status(), trustedRaycastCatalogAvailability()), ...userRaycastSearch.loadIndexedItems(), ...await local.loadIndexedItems(), ...await discovery.loadIndexedItems(signal, preserveSignal), ...await fileSearch.loadIndexedItems(signal, preserveSignal), ...await network.loadIndexedItems(signal, preserveSignal), ...await os.loadIndexedItems(signal, preserveSignal), ...await terminal.loadIndexedItems(signal, preserveSignal), ...await workflow.loadIndexedItems(signal, preserveSignal)]
     },
     searchInstant: async searchTerm => {
       const localResults = await local.searchInstant(searchTerm)
@@ -2781,7 +2784,8 @@ function initializeLauncher(): void {
           : { lastError: networkResults.lastError }),
       })
     },
-    persistIndex: async items => { await repository.writeIndex(items) },
+    getIndexedError: () => userRaycastSearch.lastError,
+    persistIndex: async items => { await repository.writeIndex(items.filter(item => item.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE)) },
     persistUsage: async (itemId, timestamp) => { await repository.recordUsage(itemId, timestamp) },
     persistSettings: async values => await runLauncherSettingsOperation(
       async () => await runLauncherMutation('launcher-core-settings-mutation', async signal => {
@@ -2796,13 +2800,24 @@ function initializeLauncher(): void {
   })
   let controller: LauncherOverlayController | undefined
   const actions = new LauncherActionStore({
+    // Installed no-view commands may clear root search before their SDK call returns.
+    allowSearchWhileActive: record => record.handlerKey === USER_RAYCAST_SEARCH_HANDLER && record.acceptsCommandInput === true,
     ...(launcherWorkflowFixtureActionTtlMs === undefined ? {} : { ttlMsForSource: sourceExtension => sourceExtension === 'Workflow' ? launcherWorkflowFixtureActionTtlMs : undefined }),
     cancel: async record => await workflow.cancelAction(record),
     onSuccessfulDefaultAction: async record => {
       if (record.isDefaultAction !== true || record.resultItemId === undefined) return
       await coreSearch.recordUsage(record.resultItemId)
     },
-    execute: async record => {
+    execute: async (record, commandInput) => {
+      if (commandInput !== undefined && record.handlerKey !== USER_RAYCAST_SEARCH_HANDLER) throw new Error('This action does not accept command inputs')
+      if (record.handlerKey === USER_RAYCAST_SEARCH_HANDLER) {
+        if (!userRaycast || userRaycastSelection?.busy || userRaycastSourceBusy || quitting) throw new Error('Installed commands are unavailable or busy')
+        const target = userRaycastSearch.resolve(record)
+        if (commandInput?.fallbackText !== undefined) throw new Error('This is not a fallback command action')
+        await userRaycast.startInstalledCommand(record.owner, target.install, target.command, commandInput, target.digest)
+        restoreUserRaycastMenus()
+        return launcherActionCompletion(true)
+      }
       const trustedCommand = trustedRaycastCommands.find(command => command.handler === record.handlerKey)
       const checkTrustedLaunch = trustedCommand ? trustedRaycastFirstUse!.captureLaunch(record.owner.webContentsId, trustedCommand.extensionId) : undefined
       if (!trustedCommand) trustedRaycastFirstUse?.cancel(record.owner.webContentsId)
@@ -3173,6 +3188,7 @@ function initializeLauncher(): void {
         if (decision.response !== 0 || window.isDestroyed() || quitting || userRaycastCatalog.pending()?.digest !== digest) throw new Error('Extension approval was canceled or changed')
         await userRaycastCatalog.approve(digest)
         destroyUserRaycastMenu(); restoreUserRaycastMenus()
+        await rescan()
         return userRaycastState()
       } finally { userRaycastSourceBusy = false }
     },
@@ -3186,6 +3202,7 @@ function initializeLauncher(): void {
       if (!userRaycastSelection || !selection || !owner) throw new Error('Local installation selection is unavailable')
       const state = await userRaycastSelection.mutate(action, selection, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId), command)
       restoreUserRaycastMenus()
+      await rescan()
       return userRaycastState(state)
     },
     open: async (owner, request) => {
@@ -3208,6 +3225,7 @@ function initializeLauncher(): void {
       actions,
       guard: launcherGuard,
       ipcMain,
+      commandInfo: input => userRaycastSearch.inspect(actions.inspect(input)),
       search: async (searchTerm) => {
         await launcherOwnerReady
         const surface = launcherSurfaceSettings()

@@ -18,7 +18,7 @@ type Callbacks = Readonly<{ onMenuIdle?: (owner: UserRaycastOwner, sessionId: st
 type Transaction = { owner: UserRaycastOwner; controller: AbortController; slot?: Slot }
 type Slot = { finishMenuRun?: (error?: unknown) => void; starting?: Promise<void>; completion?: ReturnType<typeof Promise.withResolvers<void>>; failure?: Error; savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
 type Source = { slot: Slot; origin: UserRaycastCommandLaunchOrigin; crossExtension: boolean; current: () => boolean; signal: AbortSignal }
-type SavedOpen = { owner: UserRaycastOwner; install: UserRaycastInstall; saved: UserRaycastSavedMenu; refresh?: { started?: () => void }; signal?: AbortSignal; commit?: () => void; abort?: () => void; resolve: () => void; reject: (error: unknown) => void }
+type SavedOpen = { owner: UserRaycastOwner; install: UserRaycastInstall; saved: UserRaycastSavedMenu; fresh?: true; refresh?: { started?: () => void }; signal?: AbortSignal; commit?: () => void; abort?: () => void; resolve: () => void; reject: (error: unknown) => void }
 
 /** Desktop command ownership only; UserRaycastManager remains the sole approved child engine. */
 export class UserRaycastCommandOwner {
@@ -57,6 +57,19 @@ export class UserRaycastCommandOwner {
     const install = this.options.install
     return this.launch(owner, { install, command: install.prepareCommandLaunch(undefined, input, expectedDigest) })
   }
+  /** Explicit launcher activation does not change the management installation or its primary command. */
+  async startInstalledCommand(owner: UserRaycastOwner, install: UserRaycastInstall, commandName: string, input: UserRaycastLaunchInput | undefined, expectedDigest: string): Promise<void> {
+    const current = () => !this.closing && this.options.isOwnerCurrent(owner)
+    if (!current()) throw new UserRaycastCommandLaunchError('cancelled')
+    const command = install.prepareCommandLaunch(commandName, input, expectedDigest)
+    if (!current()) throw new UserRaycastCommandLaunchError('cancelled')
+    if (command.candidate.mode !== 'menu-bar') return this.launch(owner, { install, command })
+    if (this.savedOpens.length >= 64 || [...this.slots].some(slot => slot.cleanupFailed)) throw new UserRaycastCommandLaunchError('busy')
+    const active = [...this.slots].find(slot => !slot.retirement && slot.context.mode === 'menu-bar' && slot.install.sameInstallation(install)
+      && slot.command.candidate.command === commandName && slot.command.candidate.digest === expectedDigest && JSON.stringify(slot.context.menu?.launch) === JSON.stringify(command.launch))
+    if (active?.starting) return active.starting
+    return this.queueSavedMenu(owner, install, command, undefined, () => { if (!current()) throw new UserRaycastCommandLaunchError('cancelled') }, undefined, true)
+  }
   private savedCommand(install: UserRaycastInstall, saved: UserRaycastSavedMenu): UserRaycastPreparedCommand {
     const active = install.menuRecords().find(entry => entry.command === saved.command && entry.digest === saved.digest)
     if (!active || JSON.stringify(active.launch) !== JSON.stringify(saved.launch)) throw new Error('Saved menu activation changed')
@@ -81,12 +94,12 @@ export class UserRaycastCommandOwner {
     if (command.candidate.extensionId === 'color-picker') throw new UserRaycastCommandLaunchError('not-permitted')
     return this.queueSavedMenu(owner, install, command, signal, undefined, started ? { started } : {})
   }
-  private queueSavedMenu(owner: UserRaycastOwner, install: UserRaycastInstall, command: UserRaycastPreparedCommand, signal?: AbortSignal, commit?: () => void, refresh?: SavedOpen['refresh']): Promise<void> {
+  private queueSavedMenu(owner: UserRaycastOwner, install: UserRaycastInstall, command: UserRaycastPreparedCommand, signal?: AbortSignal, commit?: () => void, refresh?: SavedOpen['refresh'], fresh = false): Promise<void> {
     if (this.savedOpens.length >= 64) throw new UserRaycastCommandLaunchError('busy')
     if (refresh && this.savedOpens.some(entry => entry.refresh && entry.install.sameInstallation(install) && entry.saved.command === command.candidate.command && entry.saved.digest === command.candidate.digest)) throw new UserRaycastCommandLaunchError('busy')
     const captured = Object.freeze({ command: command.candidate.command, digest: command.candidate.digest, launch: command.launch })
     return new Promise<void>((resolve, reject) => {
-      const opening: SavedOpen = { owner: Object.freeze({ ...owner }), install, saved: captured, ...(signal ? { signal } : {}), ...(commit ? { commit } : {}), ...(refresh ? { refresh } : {}), resolve, reject }
+      const opening: SavedOpen = { owner: Object.freeze({ ...owner }), install, saved: captured, ...(fresh ? { fresh: true } : {}), ...(signal ? { signal } : {}), ...(commit ? { commit } : {}), ...(refresh ? { refresh } : {}), resolve, reject }
       opening.abort = () => {
         const index = this.savedOpens.indexOf(opening)
         if (index < 0) return
@@ -112,8 +125,16 @@ export class UserRaycastCommandOwner {
     if (opening.abort) opening.signal?.removeEventListener('abort', opening.abort)
     try {
       if (opening.signal?.aborted) throw new UserRaycastCommandLaunchError('cancelled')
-      let command = this.savedCommand(opening.install, opening.saved)
-      opening.commit?.()
+      let command: UserRaycastPreparedCommand
+      if (opening.fresh) {
+        opening.commit?.()
+        if (opening.signal?.aborted) throw new UserRaycastCommandLaunchError('cancelled')
+        opening.install.activateMenu(opening.saved.command, opening.saved.launch, opening.saved.digest)
+        command = this.savedCommand(opening.install, opening.saved)
+      } else {
+        command = this.savedCommand(opening.install, opening.saved)
+        opening.commit?.()
+      }
       if (opening.signal?.aborted) throw new UserRaycastCommandLaunchError('cancelled')
       if (opening.refresh) command = opening.install.prepareCommandLaunch(command.candidate.command, { ...command.launch, launchType: 'background' }, command.candidate.digest)
       void this.launch(opening.owner, { install: opening.install, command, savedLaunch: opening.saved.launch,
@@ -328,6 +349,13 @@ export class UserRaycastCommandOwner {
     return pending
   }
   async closeOwner(owner: UserRaycastOwner): Promise<void> {
+    for (let index = this.savedOpens.length - 1; index >= 0; index--) {
+      const opening = this.savedOpens[index]!
+      if (opening.owner.webContentsId !== owner.webContentsId) continue
+      this.savedOpens.splice(index, 1)
+      if (opening.abort) opening.signal?.removeEventListener('abort', opening.abort)
+      opening.reject(new UserRaycastCommandLaunchError('cancelled'))
+    }
     for (const transaction of this.transactions) if (transaction.owner.webContentsId === owner.webContentsId && transaction.slot?.context.mode !== 'menu-bar') transaction.controller.abort()
     const results = await Promise.allSettled([...this.slots].filter(slot => slot.owner.webContentsId === owner.webContentsId && slot.context.mode !== 'menu-bar').map(slot => this.retire(slot)))
     if (results.some(result => result.status === 'rejected')) throw new Error('Command teardown could not be completed')

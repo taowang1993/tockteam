@@ -54,6 +54,7 @@ type LauncherCoreSearchResult = Readonly<{
 
 /** Only these existing providers may fill the unpinned opening screen. */
 export const LAUNCHER_OPENING_SCREEN_SOURCE_SECTIONS = Object.freeze({
+  'User Extensions': 'commands',
   AppearanceSwitcher: 'commands',
   ApplicationSearch: 'applications',
   Base64Conversion: 'commands',

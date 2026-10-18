@@ -86,6 +86,7 @@ export function normalizeLauncherActionResult(value: LauncherProviderActionResul
 }
 
 export type LauncherActionStoreOptions = Readonly<{
+  allowSearchWhileActive?: (record: LauncherActionRecord) => boolean
   cancel?: (record: LauncherActionRecord) => Promise<boolean>
   createId?: () => string
   execute: (record: LauncherActionRecord, commandInput?: UserRaycastRootInput) => Promise<void | LauncherActionExecutionResult>
@@ -149,6 +150,7 @@ export class LauncherActionStore {
   private readonly onSuccessfulDefaultAction: ((record: LauncherActionRecord) => Promise<void>) | undefined
   private readonly ttlMs: number
   private readonly ttlMsForSource: ((sourceExtension: string) => number | undefined) | undefined
+  private readonly allowSearchWhileActive: (record: LauncherActionRecord) => boolean
   private nextResultSet = 1
 
   constructor(options: LauncherActionStoreOptions) {
@@ -160,6 +162,7 @@ export class LauncherActionStore {
     this.onSuccessfulDefaultAction = options.onSuccessfulDefaultAction
     this.ttlMs = options.ttlMs ?? DEFAULT_ACTION_TTL_MS
     this.ttlMsForSource = options.ttlMsForSource
+    this.allowSearchWhileActive = options.allowSearchWhileActive ?? (() => false)
     if (!Number.isSafeInteger(this.maxActions) || this.maxActions < 1) {
       throw new Error('TockLauncher action capacity must be a positive integer')
     }
@@ -173,7 +176,7 @@ export class LauncherActionStore {
     owner: LauncherActionOwner
   }>): Readonly<{ items: readonly LauncherPublicResultItem[]; resultSetId: string }> {
     assertOwner(input.owner)
-    if ([...this.activeActions.values()].some(record => sameOwner(record.owner, input.owner))) {
+    if ([...this.activeActions.values()].some(record => sameOwner(record.owner, input.owner) && !this.allowSearchWhileActive(record))) {
       throw new Error('TockLauncher owner has an active action')
     }
     if (!Array.isArray(input.items) || input.items.length > LAUNCHER_MAX_RESULT_ITEMS) {

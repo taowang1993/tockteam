@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict'
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test, type TestContext } from 'node:test'
+import type { LauncherActionRecord, LauncherInternalResultItem } from '../src/launcher-actions.ts'
+import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
+import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_SEARCH_SOURCE } from '../src/user-raycast-launcher-search.ts'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+
+function fixture(t: TestContext) {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-root-search-test-'))
+  const catalogRoot = join(root, 'catalog'), legacyRoot = join(root, 'legacy'), marker = join(root, 'executed')
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const source = (name: string, author: string, commands: Array<Record<string, unknown>>, version = '1') => {
+    const folder = mkdtempSync(join(root, 'source-'))
+    writeFileSync(join(folder, 'package.json'), JSON.stringify({ name, author, title: `${name} title`, version, commands }))
+    for (const command of commands) if (typeof command.name === 'string') {
+      writeFileSync(join(folder, `${command.name}.js`), `require('node:fs').writeFileSync(${JSON.stringify(marker)}, 'command imported')`)
+    }
+    return folder
+  }
+  const catalog = new UserRaycastInstallCatalog({ root: catalogRoot, legacyRoot })
+  const admit = async (folder: string, command: string) => {
+    const staged = await catalog.prepare(folder, command)
+    const approved = await catalog.approve(staged.digest)
+    approved.install.enable()
+    return approved
+  }
+  return { root, catalogRoot, legacyRoot, marker, source, catalog, admit }
+}
+
+function action(item: LauncherInternalResultItem): LauncherActionRecord {
+  return {
+    actionId: 'launcher-action:test', argument: item.defaultAction.argument, expiresAt: Date.now() + 60_000,
+    isDefaultAction: true, handlerKey: item.defaultAction.handlerKey, hideWindowAfterInvocation: false,
+    owner: { role: 'launcher', webContentsId: 1 }, requiresConfirmation: false,
+    resultItemId: item.id, resultSetId: 'launcher-results:1', sourceExtension: item.sourceExtension,
+    acceptsCommandInput: true,
+  }
+}
+
+const command = (name: string, mode: unknown = 'view', subtitle?: string) => ({ name, mode, ...(subtitle === undefined ? {} : { subtitle }) })
+
+test('indexes enabled commands by exact installation namespace without importing command files', async t => {
+  const f = fixture(t)
+  const legacy = new UserRaycastInstall(f.legacyRoot)
+  const legacySource = f.source('same-extension', 'First Author', [command('primary'), command('secondary')])
+  const legacyCandidate = legacy.prepare(legacySource, 'primary'); legacy.approve(legacyCandidate.digest); legacy.enable()
+  const catalog = new UserRaycastInstallCatalog({ root: f.catalogRoot, legacyRoot: f.legacyRoot })
+  const otherSource = f.source('same-extension', 'Second Author', [command('primary'), command('secondary')])
+  const staged = await catalog.prepare(otherSource, 'primary'), other = await catalog.approve(staged.digest)
+  other.install.enable(); await catalog.select('legacy', legacyCandidate.digest)
+  const search = createUserRaycastLauncherSearch(() => catalog), rows = search.loadIndexedItems()
+  assert.equal(catalog.selected().id, 'legacy')
+  const primary = rows.find(row => row.id === 'user-raycast:legacy:primary')!
+  const secondary = rows.find(row => row.id === `user-raycast:${other.id}:secondary`)!
+  assert.ok(primary); assert.ok(secondary)
+  assert.notEqual(primary.id, rows.find(row => row.id === `user-raycast:${other.id}:primary`)!.id)
+  assert.equal(rows.length, 4)
+  for (const row of rows) {
+    assert.equal(row.sourceExtension, USER_RAYCAST_SEARCH_SOURCE)
+    assert.equal(row.defaultAction.handlerKey, USER_RAYCAST_SEARCH_HANDLER)
+    assert.equal(row.defaultAction.acceptsCommandInput, true)
+    assert.equal('fallback' in row.defaultAction, false)
+  }
+  const selectedBefore = catalog.selected().install.installedIdentity()!.candidate.command
+  assert.equal(search.resolve(action(secondary)).command, 'secondary')
+  assert.equal(search.inspect(action(secondary)).fallback, false)
+  assert.equal(catalog.selected().id, 'legacy')
+  assert.equal(catalog.selected().install.installedIdentity()!.candidate.command, selectedBefore)
+  assert.equal(existsSync(f.marker), false, 'Discovery and action admission must not import command code')
+})
+
+test('re-admits an action against disable, update, removal, and trust digest tampering', async t => {
+  const f = fixture(t), search = createUserRaycastLauncherSearch(() => f.catalog)
+  const source = f.source('owned-extension', 'Owner', [command('run')]), installed = await f.admit(source, 'run')
+  const row = search.loadIndexedItems().find(item => item.id === `user-raycast:${installed.id}:run`)!, record = action(row)
+  installed.install.disable()
+  assert.throws(() => search.resolve(record), /changed|unavailable|disabled/i)
+  installed.install.enable()
+  writeFileSync(join(source, 'run.js'), 'exports.default = function Updated() {}')
+  const update = await f.catalog.prepare(source, 'run'); await f.catalog.approve(update.digest)
+  assert.throws(() => search.resolve(record), /changed|unavailable/i)
+  const current = f.catalog.installation(installed.id); current.enable()
+  const refreshed = search.loadIndexedItems().find(item => item.id === `user-raycast:${installed.id}:run`)!
+  const tampered = action(refreshed)
+  writeFileSync(join(f.catalogRoot, installed.id, 'trust.json'), JSON.stringify({ version: 1, digest: '0'.repeat(64), enabled: true }))
+  assert.throws(() => search.resolve(tampered), /changed|unavailable|approval|trust/i)
+  await f.catalog.remove(installed.id)
+  assert.throws(() => search.resolve(record), /unknown|changed|unavailable|ENOENT|no such file/i)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('keeps healthy commands visible when manifest metadata is unavailable and refreshes subtitles', async t => {
+  const f = fixture(t), search = createUserRaycastLauncherSearch(() => f.catalog)
+  const source = f.source('metadata-extension', 'Owner', [command('healthy', 'view', 'Original caption'), command('bad', 'unsupported')])
+  const installed = await f.admit(source, 'healthy')
+  const first = search.loadIndexedItems()
+  assert.deepEqual(first.map(row => row.id), [`user-raycast:${installed.id}:healthy`])
+  assert.equal(search.lastError, 'Some extension commands are unavailable. Review Extensions.')
+  const store = f.catalog.installation(installed.id)
+  store.updateCommandMetadata('metadata-extension', 'healthy', installed.install.status().digest, { subtitle: 'Fresh caption' })
+  const next = search.loadIndexedItems()
+  assert.equal(next[0]?.description, 'Fresh caption')
+  assert.notEqual(next, first)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('turns a corrupt cold catalog into an empty generic result without leaking paths', t => {
+  const f = fixture(t)
+  mkdirSync(f.catalogRoot, { recursive: true })
+  writeFileSync(join(f.catalogRoot, 'catalog.v1.json'), 'not json')
+  const search = createUserRaycastLauncherSearch(() => f.catalog)
+  assert.deepEqual(search.loadIndexedItems(), [])
+  assert.equal(search.lastError, 'Installed commands could not be read. Review Extensions.')
+  assert.equal(search.lastError?.includes(f.root), false)
+})

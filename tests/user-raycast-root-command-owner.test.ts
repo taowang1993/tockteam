@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict'
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
+import ts from 'typescript'
+// @ts-expect-error First-party unchanged Main binding helper.
+import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proof.mjs'
+import { LauncherActionStore, launcherActionCompletion } from '../src/launcher-actions.ts'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
+import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER } from '../src/user-raycast-launcher-search.ts'
+import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
+
+test('an explicit installed command launches independently of management selection with exact inputs', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, "throw Error('The management selection must never run')")
+  const source = join(f.root, 'root-source'); mkdirSync(source); copyFileSync(resolve('assets/icon.png'), join(source, 'icon.png'))
+  const commands = ['view', 'no-view', 'menu-bar'].map((mode, index) => ({ name: 'target-' + index, mode, arguments: [{ name: 'query', type: 'text', required: true }, { name: 'secret', type: 'password' }, { name: 'category', type: 'dropdown', data: [{ value: 'notes' }] }] }))
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'root-command-fixture', title: 'Root Command Fixture', commands }))
+  const values = { query: '  Étude 李 🙂  ', secret: 'Not a Real Password', category: 'notes' }
+  for (const command of commands) writeFileSync(join(source, command.name + '.js'), `const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=${command.mode === 'no-view' ? 'async ' : ''}props=>{if(JSON.stringify(props.arguments)!==${JSON.stringify(JSON.stringify(values))}||props.launchType!=='userInitiated'||props.launchContext!==undefined||props.fallbackText!==undefined)throw Error('Wrong root command inputs');${command.mode === 'no-view' ? "await api.updateCommandMetadata({subtitle:'Root Input Received'});" : `return React.createElement(api.${command.mode === 'menu-bar' ? 'MenuBarExtra' : 'List'},${command.mode === 'menu-bar' ? "{title:'Root Menu'}" : "null,React.createElement(api.List.Item,{title:'Root View'})"});`}}`)
+  const install = new UserRaycastInstall(join(f.root, 'root-installed')), selected = install.prepare(source, commands[0]!.name); install.approve(selected.digest); install.enable()
+  const catalog = new UserRaycastInstallCatalog({ root: join(f.root, 'root-catalog'), legacyRoot: join(f.root, 'root-installed') }), provider = createUserRaycastLauncherSearch(() => catalog)
+  const sourceCode = ts.transpileModule(`(${rootSearchMainBindings('execute')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
+  const execute = runInNewContext(sourceCode, { USER_RAYCAST_SEARCH_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
+  const store = new LauncherActionStore({ execute }), actionOwner = { role: 'launcher' as const, webContentsId: 61 }
+  for (const command of commands) {
+    const row = provider.loadIndexedItems().find(row => row.id.endsWith(':' + command.name))!
+    const published = store.publish({ items: [row], owner: actionOwner })
+    await store.invoke({ owner: actionOwner, actionId: published.items[0]!.defaultAction.actionId, commandInput: { arguments: values } })
+    if (command.mode === 'no-view') await f.waitRuntime(message => message.type === 'metadata' && message.extensionId === selected.extensionId && message.command === command.name)
+    else await f.waitRuntime(message => message.type === 'ready' && message.extensionId === selected.extensionId)
+    await f.owner.close()
+    assert.equal(f.install.launchInfo()!.command, 'source'); assert.equal(install.launchInfo()!.command, commands[0]!.name)
+  }
+  assert.equal(install.menuRecords()[0]?.command, commands[2]!.name)
+  assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
+  const before = f.managers.length; install.disable()
+  await assert.rejects(f.owner.startInstalledCommand({ webContentsId: 61 }, install, commands[0]!.name, { arguments: values }, selected.digest), /disabled|enabled|available|approved/i)
+  assert.equal(f.managers.length, before)
+})
