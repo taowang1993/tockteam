@@ -166,6 +166,8 @@ test('the existing SDK deadline aborts an unanswered approval without retaining 
   await f.open(); await f.invoke('Launch Other Extension'); await entered.promise
   const timedOut = await f.waitRuntime(message => message.type === 'metadata' && message.command === 'source', 12000)
   assert.equal(timedOut.subtitle, 'Launch Failed: Command launch timed out'); assert.equal(approvalSignal!.aborted, true); assert.equal(f.managers.length, 1)
+  // The abort is synchronous; its approval race releases the transition in an async finally.
+  await new Promise(resolve => setImmediate(resolve))
   await f.open(); assert.equal(f.managers.length, 2); decision.resolve(true); await new Promise(resolve => setImmediate(resolve))
   assert.equal(f.runtimeMessages.some(message => message.extensionId === 'other-extension'), false); assert.equal(f.nativeCalls(), 0)
 })
