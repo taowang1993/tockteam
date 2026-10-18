@@ -43,7 +43,7 @@ function fixture(t: TestContext) {
     userRaycastCatalog: undefined as UserRaycastInstallCatalog | undefined, userRaycastSelection: undefined as UserRaycastInstallSelection | undefined, userRaycastState: undefined as (() => any) | undefined,
     userRaycast: { busy: false, menuActive: false, close: async () => { closes++; await stop() }, start: async (...args: unknown[]) => { starts.push(args) } },
     BrowserWindow: { getAllWindows: () => current ? [window] : [] }, destroyUserRaycastMenu: () => {}, userRaycastDesktopMenu: undefined,
-    restoreUserRaycastMenus: undefined as (() => void) | undefined, appendLog: () => {},
+    restoreUserRaycastMenus: undefined as (() => void) | undefined, userRaycastRefresh: undefined, appendLog: () => {},
     dialog: { showOpenDialog: async () => { chooseCount++; return { canceled: false, filePaths: [secondSource] } }, showMessageBox: async (actual: unknown, options: any) => { assert.equal(actual, window); warnings.push(options); return reply(options) } },
   }
   const evaluate = (value: string): any => runInNewContext(ts.transpileModule(`(${value})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, Object.assign(context, { Error }))

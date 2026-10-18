@@ -24,6 +24,7 @@ import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
 import { UserRaycastManager } from './user-raycast-manager.ts'
 import { UserRaycastCommandOwner } from './user-raycast-command-owner.ts'
+import { UserRaycastMenuRefreshScheduler } from './user-raycast-menu-refresh-scheduler.ts'
 import { UserRaycastCommandLaunchError } from './user-raycast-launch.ts'
 import { requestUserRaycastFinderReveal } from './user-raycast-finder.ts'
 import { requestUserRaycastFileOpen } from './user-raycast-open.ts'
@@ -613,6 +614,7 @@ let userRaycastMenuTraySession: string | undefined
 let userRaycastColorMenu: Menu | undefined
 let userRaycastColorTracking: Menu | undefined
 let userRaycastDesktopMenu: ReturnType<typeof createUserRaycastDesktopMenus> | undefined
+let userRaycastRefresh: UserRaycastMenuRefreshScheduler | undefined
 let userRaycastCatalog: UserRaycastInstallCatalog | undefined
 let userRaycastSelection: UserRaycastInstallSelection | undefined
 let userRaycastRegistry: UserRaycastRegistry | undefined
@@ -2349,7 +2351,7 @@ function initializeLauncher(): void {
   if (process.platform === 'darwin') {
     userRaycastCatalog = new UserRaycastInstallCatalog({ root: join(app.getPath('userData'), 'launcher', 'user-raycast-catalog'), legacyRoot: join(app.getPath('userData'), 'launcher', 'user-raycast-install') })
     userRaycastSelection = new UserRaycastInstallSelection({ catalog: userRaycastCatalog,
-      close: async () => { await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
+      close: async () => { await userRaycastRefresh?.stop(); await userRaycast?.close(); destroyUserRaycastMenu() }, blocked: () => quitting || userRaycastSourceBusy,
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({
@@ -2425,6 +2427,7 @@ function initializeLauncher(): void {
         if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
       },
       onError: (_owner, error) => { appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
+      onMenuRun: command => userRaycastRefresh?.recordRun(command),
       onRetire: (_owner, sessionId, command, released) => {
         if (command.mode !== 'menu-bar' || sessionId === undefined) return
         if (released && command.menu) userRaycastDesktopMenu?.suspend(sessionId)
@@ -2432,6 +2435,7 @@ function initializeLauncher(): void {
       },
       createManager: (command, callbacks, install) => new UserRaycastManager({
       install,
+      ...(command.scheduled ? { backgroundRefresh: true } : {}),
       runtime: join(trustedCandidateRoot, 'user-raycast'),
       artifact: join(trustedCandidateRoot, 'trusted-raycast', 'artifact.tar'),
       nodePath: runtimePaths().nodeBinary,
@@ -2492,6 +2496,24 @@ function initializeLauncher(): void {
         showItemInFolder: target => shell.showItemInFolder(target),
       }),
     }),
+    })
+    userRaycastRefresh = new UserRaycastMenuRefreshScheduler({
+      commands: () => userRaycastCatalog!.entries().flatMap(item => {
+        if (!item.inventory?.enabled || item.inventory.candidate.extensionId === 'color-picker') return []
+        try {
+          const install = userRaycastCatalog!.installation(item.id)
+          return install.menuRecords().map(saved => ({ id: item.id, install, saved }))
+        } catch {
+          appendLog('desktop', 'An extension menu could not refresh. Review the installed extension and try again.')
+          return []
+        }
+      }),
+      blocked: () => quitting || userRaycastSourceBusy || userRaycastSelection?.busy === true,
+      run: (install, saved, signal, started) => {
+        if (!userRaycast || quitting || userRaycastSourceBusy || userRaycastSelection?.busy) throw new UserRaycastCommandLaunchError('cancelled')
+        return userRaycast.refreshSavedMenu(Object.freeze({ webContentsId: -1 }), install, saved, signal, started)
+      },
+      onError: () => appendLog('desktop', 'An extension menu could not refresh. Review the installed extension and try again.'),
     })
     restoreUserRaycastMenus()
   }
@@ -2828,6 +2850,7 @@ function initializeLauncher(): void {
     userRaycastFetchAbort?.abort()
     userRaycastBuildAbort?.abort()
     await Promise.all([userRaycastFetchDone, userRaycastBuildDone])
+    await userRaycastRefresh?.stop()
     await userRaycast?.close()
     await userRaycastApplications.close()
     destroyUserRaycastMenu()
@@ -4087,6 +4110,7 @@ function restoreUserRaycastMenus(): void {
   if (quitting) return
   try { userRaycastDesktopMenu?.restore() }
   catch { appendLog('desktop', 'Saved extension menus could not be restored. Review the installed extensions and try again.') }
+  userRaycastRefresh?.sync()
 }
 
 function destroyUserRaycastMenu(sessionId?: string): void {

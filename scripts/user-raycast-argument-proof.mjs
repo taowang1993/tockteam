@@ -14,9 +14,12 @@ const check = scope => { assert.ok(Date.now()+5000<scope.workEnd); for (const pi
 const pins = result => Object.keys(result.metafile.inputs).filter(name => name !== '<stdin>').map(name => { const path = resolve(repo, name); return { path, sha256: hash(readFileSync(path)) } })
 
 /** Extract unchanged production bindings, not a second implementation of state/dispatch/mutations. */
-export function argumentMainBindings({ commandOwner = false, installationSelection = false, nativeMenu = false } = {}) {
-  const source = ts.createSourceFile('main.ts', readFileSync(join(repo, 'src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true), found = { state: [], open: [], mutate: [], files: [], ...(commandOwner ? { owner: [], close: [] } : {}), ...(installationSelection ? { catalog: [], selection: [], select: [] } : {}), ...(nativeMenu ? { menuSetup: [], destroyMenu: [], restoreMenus: [] } : {}) }
+export function argumentMainBindings({ commandOwner = false, installationSelection = false, nativeMenu = false, menuRefresh = false } = {}) {
+  const source = ts.createSourceFile('main.ts', readFileSync(join(repo, 'src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true), found = { state: [], open: [], mutate: [], files: [], ...(commandOwner ? { owner: [], close: [] } : {}), ...(installationSelection ? { catalog: [], selection: [], select: [] } : {}), ...(nativeMenu ? { menuSetup: [], destroyMenu: [], restoreMenus: [] } : {}), ...(menuRefresh ? { refreshSetup: [] } : {}) }
   const visit = node => {
+    if (menuRefresh && ts.isBinaryExpression(node) && node.left.getText(source) === 'userRaycastRefresh') {
+      found.refreshSetup.push(node.right.getText(source))
+    }
     if (nativeMenu && ts.isBinaryExpression(node) && node.left.getText(source) === 'userRaycastDesktopMenu') found.menuSetup.push(node.right.getText(source))
     if (nativeMenu && ts.isFunctionDeclaration(node) && node.name?.getText(source) === 'destroyUserRaycastMenu') found.destroyMenu.push(node.getText(source))
     if (nativeMenu && ts.isFunctionDeclaration(node) && node.name?.getText(source) === 'restoreUserRaycastMenus') found.restoreMenus.push(node.getText(source))
@@ -51,7 +54,7 @@ async function run(){const root=${JSON.stringify(root)},prepared=${JSON.stringif
 for(const file of prepared.files)assert.equal(createHash('sha256').update(readFileSync(join(prepared.scene,file.name))).digest('hex'),file.sha256);
 const userRaycastInstall=new UserRaycastInstall(join(root,'argument-installed')),candidate=userRaycastInstall.prepare(join(root,'command'),'show');assert.equal(candidate.digest,prepared.commandDigest);userRaycastInstall.approve(candidate.digest);userRaycastInstall.enable();
 const proof={rootPid:process.pid,groups:[],messages:[],errors:[],selections:[],launches:0,nativeCalls:0,cleanup:false},write=()=>writeFileSync(join(root,'manager-proof.json'),JSON.stringify(proof,null,2),{mode:0o600});
-let userRaycastSourceBusy=false,userRaycastRegistry,userRaycastSelection,appearance='dark',quitting=false,fileChoice;const userRaycastCatalog=new UserRaycastInstallCatalog({root:join(root,'catalog'),legacyRoot:join(root,'argument-installed')});const destroyUserRaycastMenu=()=>{},restoreUserRaycastMenus=()=>{};const trustedRaycastDenyEffectsProofEnabled=false;
+let userRaycastSourceBusy=false,userRaycastRegistry,userRaycastSelection,userRaycastRefresh,appearance='dark',quitting=false,fileChoice;const userRaycastCatalog=new UserRaycastInstallCatalog({root:join(root,'catalog'),legacyRoot:join(root,'argument-installed')});const destroyUserRaycastMenu=()=>{},restoreUserRaycastMenus=()=>{};const trustedRaycastDenyEffectsProofEnabled=false;
 await app.whenReady();const window=new BrowserWindow({show:false,width:1512,height:949,webPreferences:{preload:join(prepared.scene,'preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false}}),owner={role:'launcher',webContentsId:window.webContents.id},urlPolicy=createLauncherUrlPolicy({launcherHtmlPath:join(prepared.scene,'fixture.html')});
 const guard=createLauncherIpcGuard({launcherSession:window.webContents.session,resolveWindow:sender=>sender===window.webContents?window:null,roleOf:()=> 'launcher',urlPolicy}),deny=()=>{proof.nativeCalls++;write();throw Error('Native effects prohibited')};
 const dialog={showOpenDialog:async(actual,options)=>{if(!prepared.filePicker)return deny();assert.equal(actual,window);assert.equal(fileChoice,undefined);proof.selections.push(options);write();return new Promise((resolve,reject)=>{fileChoice={resolve,reject,options}})}};const chooseFiles=${bindings.files};
