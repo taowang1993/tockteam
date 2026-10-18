@@ -15,6 +15,16 @@ export function resolveUserRaycastImageSource(source: string, assets: string): U
     ...(Object.hasOwn(USER_RAYCAST_BUILTIN_IMAGE_DATA, source) ? { rendering: 'template' as const } : {}) })
 }
 
+/** Resolve one appearance independently, promoting a valid fallback only once. */
+export function resolveUserRaycastImagePair(source: string, fallback: string | undefined, assets: string): Readonly<{ primary: UserRaycastResolvedImage; fallback?: UserRaycastResolvedImage }> {
+  let primary: UserRaycastResolvedImage | undefined, alternative: UserRaycastResolvedImage | undefined, primaryError: unknown
+  try { primary = resolveUserRaycastImageSource(source, assets) } catch (error) { primaryError = error }
+  if (fallback !== undefined) { try { alternative = resolveUserRaycastImageSource(fallback, assets) } catch { /* An unavailable optional fallback must not discard a valid primary. */ } }
+  if (primary) return Object.freeze({ primary, ...(alternative ? { fallback: alternative } : {}) })
+  if (alternative) return Object.freeze({ primary: alternative })
+  throw primaryError
+}
+
 /** Resolve artwork only inside the approved child's snapshot; never forward paths to the browser. */
 export function resolveUserRaycastImageAsset(source: string, assets: string): string {
   if (Object.hasOwn(USER_RAYCAST_BUILTIN_IMAGE_DATA, source)) return USER_RAYCAST_BUILTIN_IMAGE_DATA[source]!

@@ -450,7 +450,7 @@ test('forged image packets cannot grant the browser file, remote, mixed color or
   for (const extra of [
     { contentLight: 'https://example.invalid/pixel.png' }, { contentDark: 'file:///private/secret.png' },
     { contentColorLight: 'red', contentColorDark: 'blue' }, { contentMask: 'url(https://example.invalid/)' },
-    { contentFallbackDark: rasterPNG }, { contentTooltip: '界'.repeat(171) },
+    { contentFallbackDark: 'file:///private/secret.png' }, { contentTooltip: '界'.repeat(171) },
     { contentRenderingLight: 'original' }, { contentRenderingDark: true }, { contentFallbackRenderingDark: 'template' },
   ]) {
     const props = { ...valid, ...extra }

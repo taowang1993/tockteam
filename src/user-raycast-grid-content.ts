@@ -56,6 +56,9 @@ export const USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS = Object.freeze({
   contentLight: 'contentRenderingLight', contentDark: 'contentRenderingDark',
   contentFallbackLight: 'contentFallbackRenderingLight', contentFallbackDark: 'contentFallbackRenderingDark',
 } as const)
+export const USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS = Object.freeze([
+  Object.freeze(['contentLight', 'contentFallbackLight'] as const), Object.freeze(['contentDark', 'contentFallbackDark'] as const),
+])
 const USER_RAYCAST_GRID_IMAGE_TINT_FIELDS = Object.freeze(['contentTintLight', 'contentTintDark', 'contentTintAdjustContrast'] as const)
 export const USER_RAYCAST_GRID_IMAGE_FIELDS: readonly string[] = Object.freeze([
   ...Object.keys(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS), ...Object.values(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS), ...USER_RAYCAST_GRID_IMAGE_TINT_FIELDS, 'contentMask', 'contentTooltip',
@@ -163,7 +166,7 @@ export function isUserRaycastGridImageProjection(props: Record<string, unknown>)
   return imageData(props.contentLight) && imageData(props.contentDark)
     && !USER_RAYCAST_GRID_COLOR_FIELDS.some(key => Object.hasOwn(props, key))
     && (!Object.hasOwn(props, 'contentMask') || props.contentMask === 'circle' || props.contentMask === 'roundedRectangle')
-    && (!Object.hasOwn(props, 'contentFallbackLight') && !Object.hasOwn(props, 'contentFallbackDark') || imageData(props.contentFallbackLight) && imageData(props.contentFallbackDark))
+    && USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS.every(([, key]) => !Object.hasOwn(props, key) || imageData(props[key]))
     && Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS).every(([source, mode]) => !Object.hasOwn(props, mode) || props[mode] === 'template' && imageData(props[source]))
     && validTint(props) && (!Object.hasOwn(props, 'contentTooltip') || typeof props.contentTooltip === 'string' && textBytes(props.contentTooltip) <= 512)
 }

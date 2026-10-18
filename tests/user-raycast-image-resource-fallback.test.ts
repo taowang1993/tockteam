@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { Script } from 'node:vm'
+import { createRequire } from 'node:module'
+import { test } from 'node:test'
+// @ts-expect-error Existing first-party builder uses JavaScript.
+import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { userRaycastItemIconContent } from '../src/user-raycast-item-icon.ts'
+import { createUserRaycastGridImage, paintUserRaycastGridImage } from '../src/user-raycast-grid-image-renderer.ts'
+import { isUserRaycastSVGSource } from '../src/user-raycast-svg.ts'
+import { launcherOriginalThemeTokens } from '../src/launcher-theme.ts'
+import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
+
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
+const data = `data:image/png;base64,${png.toString('base64')}`
+const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
+const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
+type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
+
+for (const surface of ['Grid', 'List'] as const) test(`${surface} uses an approved fallback when the primary asset cannot resolve`, async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-image-resource-fallback-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
+  const install = new UserRaycastInstall(join(root, 'installed')), messages: any[] = []
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message) })
+  let pid: number | undefined
+  try {
+    mkdirSync(folder); mkdirSync(join(folder, 'assets'))
+    writeFileSync(join(folder, 'assets', 'fallback.png'), png)
+    writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'resource-fallback', title: 'Resource Fallback', commands: [
+      { name: 'browse', title: 'Browse', mode: 'view' }, { name: 'unavailable', title: 'Unavailable Images', mode: 'view' },
+    ] }))
+    const source = `const React = require('react'); const { ${surface}, Image, Color, Icon } = require('@raycast/api');
+      exports.default = () => React.createElement(${surface}, null, React.createElement(${surface}.Item, {
+        id:'fallback', title:'Fallback', ${surface === 'Grid' ? 'content' : 'icon'}:{source:'missing.png',fallback:'fallback.png',mask:Image.Mask.Circle,tintColor:Color.Red}
+      }), React.createElement(${surface}.Item, {
+        id:'partial', title:'Partial Fallback', ${surface === 'Grid' ? 'content' : 'icon'}:{source:'fallback.png',fallback:{light:'missing-light.png',dark:Icon.Star}}
+      }), React.createElement(${surface}.Item, {
+        id:'promoted-template', title:'Promoted Template', ${surface === 'Grid' ? 'content' : 'icon'}:{source:{light:'fallback.png',dark:'missing-dark.png'},fallback:{light:'missing-light.png',dark:Icon.Checkmark}}
+      }), React.createElement(${surface}.Item, {
+        id:'missing-optional', title:'Missing Optional Fallback', ${surface === 'Grid' ? 'content' : 'icon'}:{source:'fallback.png',fallback:'missing-fallback.png'}
+      }));`
+    new Script(source)
+    writeFileSync(join(folder, 'browse.js'), source)
+    const unavailableSource = `const React = require('react'); const { ${surface} } = require('@raycast/api');
+      exports.default = () => React.createElement(${surface}, null, React.createElement(${surface}.Item, {
+        id:'unavailable', title:'Unavailable', ${surface === 'Grid' ? 'content' : 'icon'}:{source:'missing-primary.png',fallback:'missing-fallback.png'}
+      }));`
+    new Script(unavailableSource)
+    writeFileSync(join(folder, 'unavailable.js'), unavailableSource)
+    await buildUserRaycast(runtime)
+    const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
+    const start = manager.start({ webContentsId: surface === 'Grid' ? 91 : 92 }); pid = manager.childPid
+    await start
+    const ready = messages.find(message => message.type === 'ready')
+    assert.ok(ready, 'A missing primary with an approved fallback must still produce the view')
+    const rows: Node[] = []
+    const collect = (node: Node): void => { if (node.type === `raycast-${surface.toLowerCase()}-item`) rows.push(node); for (const child of node.children) if (typeof child !== 'string') collect(child) }
+    collect(ready.root)
+    assert.equal(rows.length, 4)
+    const props = surface === 'List' ? userRaycastItemIconContent(rows[0]!.props) : rows[0]!.props
+    assert.equal(props.contentLight, data); assert.equal(props.contentDark, data)
+    assert.equal(Object.hasOwn(props, 'contentFallbackLight'), false); assert.equal(Object.hasOwn(props, 'contentFallbackDark'), false)
+    assert.equal(props.contentMask, 'circle'); assert.equal(props.contentTintAdjustContrast, true)
+    const partial = surface === 'List' ? userRaycastItemIconContent(rows[1]!.props) : rows[1]!.props
+    assert.equal(partial.contentLight, data); assert.equal(partial.contentDark, data)
+    assert.equal(Object.hasOwn(partial, 'contentFallbackLight'), false)
+    assert.ok(isUserRaycastSVGSource(partial.contentFallbackDark)); assert.equal(partial.contentFallbackRenderingDark, 'template')
+    const promoted = surface === 'List' ? userRaycastItemIconContent(rows[2]!.props) : rows[2]!.props
+    assert.equal(promoted.contentLight, data); assert.ok(isUserRaycastSVGSource(promoted.contentDark))
+    assert.equal(Object.hasOwn(promoted, 'contentRenderingLight'), false); assert.equal(promoted.contentRenderingDark, 'template')
+    assert.equal(Object.hasOwn(promoted, 'contentFallbackLight'), false); assert.equal(Object.hasOwn(promoted, 'contentFallbackDark'), false)
+    const optional = surface === 'List' ? userRaycastItemIconContent(rows[3]!.props) : rows[3]!.props
+    assert.equal(optional.contentLight, data); assert.equal(optional.contentDark, data)
+    assert.equal(Object.hasOwn(optional, 'contentFallbackLight'), false); assert.equal(Object.hasOwn(optional, 'contentFallbackDark'), false)
+    assert.equal(JSON.stringify(ready.root).includes(root), false)
+    const dom = new JSDOM('<!doctype html><html><body></body></html>')
+    try {
+      const document = dom.window.document as Document
+      document.documentElement.style.colorScheme = 'dark'
+      for (const [name, value] of Object.entries(launcherOriginalThemeTokens('dark'))) document.documentElement.style.setProperty(name, value)
+      const image = createUserRaycastGridImage(document, props, 'contain', () => true, () => assert.fail('Promoted fallback failed'))
+      document.body.append(image)
+      assert.equal(image.querySelector('img')?.src, data); assert.equal(image.style.clipPath, 'circle(closest-side)')
+      const expected = document.createElement('span'); expected.style.backgroundColor = userRaycastImageTint('raycast-red', { mode: 'dark', skinId: null, revision: 0 })!
+      assert.equal(image.querySelector<HTMLElement>('[data-grid-image-tint]')!.style.backgroundColor, expected.style.backgroundColor)
+      let failures = 0
+      const conditional = createUserRaycastGridImage(document, partial, 'contain', () => true, () => { failures++ })
+      document.body.append(conditional)
+      conditional.querySelector('img')!.dispatchEvent(new dom.window.Event('error'))
+      const darkFallback = conditional.querySelector('img')!
+      assert.equal(darkFallback.src, partial.contentFallbackDark); assert.ok(conditional.querySelector('[data-grid-image-tint]'))
+      document.documentElement.style.colorScheme = 'light'; paintUserRaycastGridImage(conditional)
+      const lightPrimary = conditional.querySelector('img')!
+      assert.equal(lightPrimary.src, data); assert.equal(conditional.querySelector('[data-grid-image-tint]'), null)
+      darkFallback.dispatchEvent(new dom.window.Event('error')); assert.equal(failures, 0)
+      lightPrimary.dispatchEvent(new dom.window.Event('error')); assert.equal(failures, 1)
+      document.documentElement.style.colorScheme = 'dark'
+      const template = createUserRaycastGridImage(document, promoted, 'contain', () => true, () => assert.fail('Promoted template failed'))
+      document.body.append(template)
+      assert.ok(template.querySelector('[data-grid-image-tint]'))
+      document.documentElement.style.colorScheme = 'light'; paintUserRaycastGridImage(template)
+      assert.equal(template.querySelector('img')!.src, data); assert.equal(template.querySelector('[data-grid-image-tint]'), null)
+    } finally { dom.window.close() }
+    await manager.close()
+    const rejectedMessages: any[] = []
+    const unavailable = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => rejectedMessages.push(message) })
+    let rejectedPid: number | undefined
+    try {
+      const start = unavailable.start({ webContentsId: surface === 'Grid' ? 93 : 94 }, undefined, undefined, 'unavailable'); rejectedPid = unavailable.childPid
+      await assert.rejects(start, /ENOENT.*missing-primary\.png/u)
+      assert.equal(rejectedMessages.some(message => message.type === 'ready' || message.type === 'patch'), false)
+    } finally {
+      await unavailable.close()
+      if (rejectedPid) { assert.throws(() => process.kill(-rejectedPid!, 0), /ESRCH/); t.diagnostic(`Stopped image resource failure fixture process group: ${rejectedPid}`) }
+    }
+  } finally {
+    await manager.close()
+    if (pid) { assert.throws(() => process.kill(-pid!, 0), /ESRCH/); t.diagnostic(`Stopped image resource fixture process group: ${pid}`) }
+    rmSync(root, { recursive: true, force: true })
+  }
+})

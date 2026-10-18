@@ -22,9 +22,9 @@ import { snapshotUserRaycastAlertRequest, type UserRaycastAlertRequest } from '.
 import { USER_RAYCAST_ALERT_ANSWER_MS } from './user-raycast-alert-presentation.ts'
 import { USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { isUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
-import { resolveUserRaycastImageSource } from './user-raycast-image-assets.ts'
-import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS } from './user-raycast-grid-content.ts'
-import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS } from './user-raycast-item-icon.ts'
+import { resolveUserRaycastImagePair, type UserRaycastResolvedImage } from './user-raycast-image-assets.ts'
+import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS } from './user-raycast-grid-content.ts'
+import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS, USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS } from './user-raycast-item-icon.ts'
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
 import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
@@ -167,18 +167,29 @@ const serialize = (value: Node | string): unknown => {
   const fileField = value.type === 'raycast-text-field' && value.props.fieldKind === 'file'
   const imageFields: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS
     : value.type === 'raycast-list-item' ? USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS : undefined
+  const imagePairs = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS : value.type === 'raycast-list-item' ? USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS : undefined
   if (imageFields && Object.values(imageFields).some(key => Object.hasOwn(value.props, key))) throw Error(`Invalid caller-supplied ${value.type === 'raycast-grid-item' ? 'Grid' : 'item icon'} image rendering mode`)
+  const images: Record<string, UserRaycastResolvedImage> = {}
+  if (imagePairs?.some(pair => pair.some(key => Object.hasOwn(value.props, key)))) for (const [primary, fallback] of imagePairs) {
+    const source = Object.hasOwn(value.props, primary) ? value.props[primary] : undefined
+    const alternative = Object.hasOwn(value.props, fallback) ? value.props[fallback] : undefined
+    if (typeof source !== 'string' || Object.hasOwn(value.props, fallback) && typeof alternative !== 'string') throw Error('Invalid image source projection')
+    const resolved = resolveUserRaycastImagePair(source, alternative as string | undefined, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
+    images[primary] = resolved.primary
+    if (resolved.fallback) images[fallback] = resolved.fallback
+  }
   for (const [key, entry] of Object.entries(value.props)) {
     if (fileField && ['value', 'defaultValue', 'fileNames'].includes(key)) continue
-    if (imageFields && Object.hasOwn(imageFields, key) && typeof entry === 'string') {
-      const image = resolveUserRaycastImageSource(entry, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
-      props[key] = image.source
-      if (image.rendering) props[imageFields[key]!] = image.rendering
-    } else if (key === 'keywords' && value.type === 'raycast-form-dropdown-item' && entry !== undefined) {
+    if (imageFields && Object.hasOwn(imageFields, key)) continue
+    if (key === 'keywords' && value.type === 'raycast-form-dropdown-item' && entry !== undefined) {
       if (!Array.isArray(entry) || entry.length > 128 || Object.keys(entry).length !== entry.length || !Array.from(entry).every(word => typeof word === 'string') || !isUserRaycastFieldValue('text', JSON.stringify([...entry]))) throw new Error('Invalid dropdown keywords')
       props[key] = JSON.stringify([...entry])
     } else if (key === 'value' && value.type === 'raycast-text-field' && value.props.fieldKind === 'tagpicker' && isUserRaycastFieldValue('tagpicker', entry)) props[key] = entry
     else if (key !== 'children' && (entry === null || typeof entry === 'string' || typeof entry === 'boolean' || typeof entry === 'number' && Number.isFinite(entry))) props[key] = entry
+  }
+  for (const [key, image] of Object.entries(images)) {
+    props[key] = image.source
+    if (image.rendering) props[imageFields![key]!] = image.rendering
   }
   if (fileField) {
     if (!isUserRaycastFieldValue('file', value.props.value)) throw new Error('Invalid private file field value')

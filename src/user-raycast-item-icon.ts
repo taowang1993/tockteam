@@ -1,4 +1,4 @@
-import { projectUserRaycastGridImage, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS } from './user-raycast-grid-content.ts'
+import { projectUserRaycastGridImage, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS } from './user-raycast-grid-content.ts'
 
 // Reuse the existing finite image packet; only the owning node's field names change.
 const fields: Readonly<Record<string, string>> = Object.freeze({
@@ -11,6 +11,9 @@ const fields: Readonly<Record<string, string>> = Object.freeze({
 export const USER_RAYCAST_ITEM_ICON_FIELDS = Object.freeze(Object.values(fields))
 export const USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(
   Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS).map(([source, rendering]) => [fields[source]!, fields[rendering]!]),
+))
+export const USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS = Object.freeze(USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS.map(
+  ([primary, fallback]) => Object.freeze([fields[primary]!, fields[fallback]!] as const),
 ))
 export const hasUserRaycastItemIcon = (props: Record<string, unknown>): boolean => USER_RAYCAST_ITEM_ICON_FIELDS.some(key => Object.hasOwn(props, key))
 export const userRaycastItemIconContent = (props: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(
