@@ -82,6 +82,31 @@ test('tinted masked artwork stays within the hashed stylesheet and survives a fa
   dispose(); dom.window.close()
 })
 
+test('template rendering follows the captured text color independently from a full-color fallback', () => {
+  for (const template of ['sourceRendering', 'fallbackRendering']) {
+    const art = { source: png, fallback: gif, [template]: 'template' as const }
+    // Rendering modes belong only to resolved data, never the caller's SDK request.
+    const dom = new JSDOM(userRaycastAlertDocument(request({ source: png, fallback: gif }), theme('dark'), art), { pretendToBeVisual: true })
+    const { document } = dom.window
+    const primary = document.querySelector<HTMLImageElement>('#alert-art')!
+    const fallback = document.querySelector<HTMLImageElement>('#alert-art-fallback')!
+    const paint = document.querySelector<HTMLElement>('#alert-art-tint')!
+    const css = document.querySelector('style')!.textContent!
+    assert.ok(paint)
+    assert.match(css, /background-color:var\(--dsw-alias-label-primary\)/u)
+    assert.equal(dom.window.getComputedStyle(primary).opacity === '0', template === 'sourceRendering')
+    assert.equal(dom.window.getComputedStyle(paint).display === 'none', template !== 'sourceRendering')
+    const dispose = bindUserRaycastAlert(document, () => {})
+    primary.dispatchEvent(new dom.window.Event('error'))
+    assert.equal(dom.window.getComputedStyle(fallback).opacity === '0', template === 'fallbackRendering')
+    assert.equal(dom.window.getComputedStyle(paint).display === 'none', template !== 'fallbackRendering')
+    assert.equal(paint.hidden, false)
+    fallback.dispatchEvent(new dom.window.Event('error'))
+    assert.equal(paint.hidden, true)
+    dispose(); dom.window.close()
+  }
+})
+
 test('passive SVG is canonicalized before entering CSS and malformed browser artwork cannot start loading', () => {
   const svg = `data:image/svg+xml,${encodeURIComponent('<svg width="1" height="1"><title>Literal &quot; ) ; text</title><rect width="1" height="1" fill="red"/></svg>')}`
   const dom = domFor('dark', { source: svg, fallback: gif, tintColor: 'raycast-red' }), { document } = dom.window

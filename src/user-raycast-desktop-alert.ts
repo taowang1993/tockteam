@@ -3,11 +3,11 @@ import { isAbsolute } from 'node:path'
 import type { BrowserWindowConstructorOptions } from 'electron'
 import { applyLauncherSessionPolicy } from './launcher-security.ts'
 import { parseLauncherThemeProjection, type LauncherThemeProjection } from './launcher-theme.ts'
-import { snapshotUserRaycastAlertRequest, type UserRaycastAlertIcon } from './user-raycast-alert-contract.ts'
+import { snapshotUserRaycastAlertRequest } from './user-raycast-alert-contract.ts'
 import { snapshotUserRaycastAlertChoice, USER_RAYCAST_ALERT_CHOICE_CHANNEL, type UserRaycastAlertChoice } from './user-raycast-alert-choice.ts'
 import { USER_RAYCAST_ALERT_LIMIT, type UserRaycastAlertPresentation, type UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'
 import { userRaycastAlertDocument, USER_RAYCAST_ALERT_DOCUMENT_HEIGHT, USER_RAYCAST_ALERT_DOCUMENT_WIDTH } from './user-raycast-alert-document.ts'
-import { snapshotUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
+import { snapshotUserRaycastAlertArtwork, type UserRaycastAlertArtwork } from './user-raycast-alert-artwork-contract.ts'
 
 type Listener = (...args: any[]) => void
 type Events = { on: (event: string, listener: Listener) => unknown; removeListener: (event: string, listener: Listener) => unknown }
@@ -39,8 +39,8 @@ export function createUserRaycastDesktopAlerts(options: {
       if (queue.length >= USER_RAYCAST_ALERT_LIMIT) throw Error('Desktop confirmations are busy')
       const { origin: _origin, resolveArtwork, ...display } = value, request = snapshotUserRaycastAlertRequest(display), theme = parseLauncherThemeProjection(options.theme())
       if (resolveArtwork !== undefined && (typeof resolveArtwork !== 'function' || request.icon === undefined)) throw Error('Invalid confirmation artwork resolver')
-      const documentURL = (icon: UserRaycastAlertIcon | undefined): string => `data:text/html;charset=utf-8,${encodeURIComponent(userRaycastAlertDocument(request, theme, icon))}`
-      let url = resolveArtwork === undefined ? documentURL(request.icon) : undefined
+      const documentURL = (icon: UserRaycastAlertArtwork | undefined): string => `data:text/html;charset=utf-8,${encodeURIComponent(userRaycastAlertDocument(request, theme, icon))}`
+      let url = resolveArtwork === undefined ? documentURL(request.icon === undefined ? undefined : snapshotUserRaycastAlertArtwork(request.icon)) : undefined
       const area = captured.workArea
       if (![area.x, area.y, area.width, area.height].every(Number.isFinite) || area.width <= 0 || area.height <= 0) throw Error('Confirmation display is unavailable')
       if (menu && captured.parent !== undefined) throw Error('A menu confirmation cannot borrow a launcher window')

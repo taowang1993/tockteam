@@ -3,6 +3,8 @@ import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { commandOwnerFixture, sourceAction } from './fixtures/user-raycast-command-owner.ts'
 import { userRaycastAlertDocument } from '../src/user-raycast-alert-document.ts'
+import { bindUserRaycastAlertArtwork } from '../src/user-raycast-alert-art-renderer.ts'
+import { snapshotUserRaycastAlertOptions } from '../src/user-raycast-alert-contract.ts'
 import type { LauncherThemeProjection } from '../src/launcher-theme.ts'
 import { canonicalUserRaycastSVG } from '../src/user-raycast-svg.ts'
 
@@ -126,6 +128,65 @@ test('child startup artwork resolves the selected dark fallback, preserving tran
     assert.equal(typeof artwork, 'object')
     assert.equal(captured.origin.revision, 0)
     assert.ok(JSON.stringify((await f.ready()).root).includes('Artwork Fallback Finished'))
+    assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
+  } finally { await f.owner.close() }
+})
+
+test('child artwork classifies built-in primary and fallback independently from emoji artwork', { timeout: 15000 }, async t => {
+  const resolved: any[] = [], requests: any[] = []
+  assert.throws(() => snapshotUserRaycastAlertOptions({ title: 'Raw Marker', icon: { source: '🙂', sourceRendering: 'template' } }), /Invalid alert options/u)
+  const module = `const first=await api.confirmAlert({title:'Built-in Primary',icon:{source:api.Icon.Star,fallback:'🙂',mask:null,tintColor:null}});const second=await api.confirmAlert({title:'Built-in Fallback',icon:{source:'🙂',fallback:api.Icon.Checkmark,mask:null,tintColor:null}});if(first!==true||second!==true)throw Error('Wrong Glyph Answer');export default()=>React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Glyph Artwork Finished'}))`
+  const f = await commandOwnerFixture(t, { module }, 'view', {}, 'alert-glyph-artwork', {
+    alert: async (_owner, request) => {
+      requests.push(request)
+      const artwork: any = await request.resolveArtwork!('dark')
+      resolved.push(artwork)
+      assert.equal(typeof artwork.source, 'string')
+      assert.equal(typeof artwork.fallback, 'string')
+      for (const key of ['source', 'fallback']) {
+        assert.equal(canonicalUserRaycastSVG(artwork[key]), artwork[key])
+        assert.match(Buffer.from(artwork[key].split(',')[1]!, 'base64').toString('utf8'), /^<svg\b/u)
+      }
+      assert.deepEqual({ mask: artwork.mask, tintColor: artwork.tintColor }, { mask: null, tintColor: null })
+      assert.equal(JSON.stringify(artwork).includes(f.root), false)
+      const { origin: _origin, resolveArtwork: _resolve, ...display } = request
+      const theme: LauncherThemeProjection = { mode: 'dark', skinId: null, revision: 3 }
+      const dom = new JSDOM(userRaycastAlertDocument(display, theme, artwork), { pretendToBeVisual: true })
+      try {
+        const { document } = dom.window
+        const frame = document.querySelector<HTMLElement>('#alert-art-frame')!
+        assert.equal(frame.dataset.mask, undefined)
+        assert.ok(document.querySelector('#alert-art-tint'), 'built-in template artwork receives the default text tint')
+        const primary = document.querySelector<HTMLImageElement>('#alert-art')!
+        const fallback = document.querySelector<HTMLImageElement>('#alert-art-fallback')!
+        assert.equal(primary.dataset.source, artwork.source)
+        assert.equal(fallback.dataset.source, artwork.fallback)
+        assert.equal(primary.hasAttribute('src'), false)
+        assert.equal(fallback.hasAttribute('src'), false)
+        assert.ok(document.querySelector('style')!.textContent!.includes('var(--dsw-alias-label-primary)'))
+        const dispose = bindUserRaycastAlertArtwork(document, () => true)
+        assert.equal(primary.getAttribute('src'), artwork.source)
+        assert.equal(fallback.hasAttribute('src'), false, 'fallback bytes load only after the primary reports an error')
+        primary.dispatchEvent(new dom.window.Event('error'))
+        assert.equal(frame.dataset.image, 'fallback')
+        assert.equal(fallback.getAttribute('src'), artwork.fallback)
+        dispose()
+        assert.doesNotMatch(document.documentElement.outerHTML, /(?:file:\/\/|https?:\/\/)/iu)
+      } finally { dom.window.close() }
+      return { result: Promise.resolve({ confirmed: true, remember: false }), closed: Promise.resolve(), close: async () => {} }
+    },
+  })
+  try {
+    await f.open()
+    assert.equal(requests.length, 2)
+    assert.deepEqual(requests.map(request => request.title), ['Built-in Primary', 'Built-in Fallback'])
+    assert.equal('sourceRendering' in requests[0].icon, false)
+    assert.equal('fallbackRendering' in requests[0].icon, false)
+    assert.equal(resolved[0].sourceRendering, 'template')
+    assert.equal(resolved[0].fallbackRendering, undefined)
+    assert.equal(resolved[1].sourceRendering, undefined)
+    assert.equal(resolved[1].fallbackRendering, 'template')
+    assert.ok(JSON.stringify((await f.ready()).root).includes('Glyph Artwork Finished'))
     assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
   } finally { await f.owner.close() }
 })

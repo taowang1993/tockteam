@@ -193,10 +193,11 @@ test('image artwork follows live application appearance, section fit and disposa
     const row = f.document.querySelector<HTMLElement>('[data-item-id="Appearance"]')!, image = row.querySelector<HTMLImageElement>('img')!
     assert.ok(image); assert.equal(image.src, rasterPNG); assert.equal(image.style.objectFit, 'cover')
     row.focus(); f.document.documentElement.style.colorScheme = 'light'; await flush()
-    assert.equal(image.src, rasterGIF); assert.equal(f.document.activeElement, row)
+    const light = row.querySelector<HTMLImageElement>('img')!
+    assert.notEqual(light, image); assert.equal(light.src, rasterGIF); assert.equal(f.document.activeElement, row)
     assert.equal(row.querySelector<HTMLElement>('[data-slot="grid-content"]')!.style.padding, '5%')
     f.view.dispose(); f.document.documentElement.style.colorScheme = 'dark'; await flush()
-    assert.equal(image.src, rasterGIF)
+    assert.equal(light.src, rasterGIF)
   } finally { f.close() }
 })
 
@@ -205,8 +206,10 @@ test('image decode failure uses a bounded fallback once, then reports a recovera
   try {
     const image = f.document.querySelector<HTMLImageElement>('img')!
     assert.equal(image.style.borderRadius, '12%')
-    image.dispatchEvent(new f.dom.window.Event('error')); assert.equal(image.src, rasterGIF)
     image.dispatchEvent(new f.dom.window.Event('error'))
+    const fallback = f.document.querySelector<HTMLImageElement>('img')!
+    assert.notEqual(image, fallback); assert.equal(fallback.src, rasterGIF)
+    fallback.dispatchEvent(new f.dom.window.Event('error'))
     assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /image cannot be displayed/)
     f.emit(frame([tile('Fallback', rasterGIF)])); await flush()
     assert.equal(f.document.querySelector('[role="alert"]'), null)
@@ -239,6 +242,7 @@ test('forged image packets cannot grant the browser file, remote, mixed color or
     { contentLight: 'https://example.invalid/pixel.png' }, { contentDark: 'file:///private/secret.png' },
     { contentColorLight: 'red', contentColorDark: 'blue' }, { contentMask: 'url(https://example.invalid/)' },
     { contentFallbackDark: rasterPNG }, { contentTooltip: '界'.repeat(171) },
+    { contentRenderingLight: 'original' }, { contentRenderingDark: true }, { contentFallbackRenderingDark: 'template' },
   ]) {
     const props = { ...valid, ...extra }
     assert.equal(isUserRaycastGridImageProjection(props), false)
@@ -249,6 +253,44 @@ test('forged image packets cannot grant the browser file, remote, mixed color or
       assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/)
     } finally { f.close() }
   }
+})
+
+test('template image modes remain independent during fallback and live theme changes', async () => {
+  const vector = `data:image/svg+xml,${encodeURIComponent('<svg width="24" height="24"><title>Literal &quot; ); text</title><rect width="24" height="24"/></svg>')}`
+  const props = { id: 'Template', title: 'Template', contentLight: vector, contentDark: rasterPNG,
+    contentRenderingLight: 'template', contentFallbackLight: rasterGIF, contentFallbackDark: vector, contentFallbackRenderingDark: 'template' }
+  const f = await setup(frame([{ type: 'raycast-grid-item', props, children: [] }]))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Template"]')!
+    const original = row.querySelector<HTMLImageElement>('img')!
+    assert.equal(original.style.opacity, '')
+    original.dispatchEvent(new f.dom.window.Event('error'))
+    const fallback = row.querySelector<HTMLImageElement>('img')!
+    const paint = row.querySelector<HTMLElement>('[data-grid-image-tint]')!
+    assert.ok(paint, 'The built-in fallback uses an alpha mask in the active text color')
+    assert.notEqual(fallback, original, 'Each image request has its own error listener')
+    assert.equal(fallback.style.opacity, '0')
+    assert.equal(paint.style.backgroundColor, 'var(--dsw-alias-label-primary)')
+    assert.match(paint.style.maskImage, /^url\("data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+"\)$/u)
+    original.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(f.document.querySelector('[data-grid-image-error]'), null, 'A late primary error cannot fail its replacement')
+    row.focus(); f.document.documentElement.style.colorScheme = 'light'; await flush()
+    const light = row.querySelector<HTMLImageElement>('img')!
+    assert.notEqual(light, fallback)
+    assert.equal(light.style.opacity, '0')
+    assert.equal(f.document.activeElement, row)
+    fallback.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(f.document.querySelector('[data-grid-image-error]'), null)
+    light.dispatchEvent(new f.dom.window.Event('error'))
+    const colorful = row.querySelector<HTMLImageElement>('img')!
+    assert.equal(colorful.src, rasterGIF)
+    assert.equal(colorful.style.opacity, '')
+    assert.equal(row.querySelector('[data-grid-image-tint]'), null)
+    f.document.documentElement.style.setProperty('--dsw-alias-label-primary', 'red'); await flush()
+    assert.equal(row.querySelector('img'), colorful, 'A token-only appearance change must not restart a failed primary')
+    f.view.dispose(); colorful.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(f.document.querySelector('[data-grid-image-error]'), null)
+  } finally { f.close() }
 })
 
 test('the browser refuses forged SVG resources and malformed markup before assigning an image source', async () => {

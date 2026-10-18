@@ -18,7 +18,7 @@ import { isUserRaycastAppearance, userRaycastOwnerOrAuthorName } from './user-ra
 import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys, type UserRaycastFilePickerOptions } from './user-raycast-files.ts'
 import { UserRaycastCommandLaunchError, userRaycastCommandLaunchFailure, isUserRaycastCommandLaunch, snapshotUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchType } from './user-raycast-launch.ts'
 import { isUserRaycastClipboardRequest, snapshotUserRaycastClipboard, type UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
-import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isUserRaycastRasterSource } from './user-raycast-grid-content.ts'
+import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isUserRaycastRasterSource, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
 import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
@@ -92,7 +92,7 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
     if (props.id === null || !isUserRaycastSelectionId(props.id) || state.items.size >= 256 || state.items.has(props.id)) return false
     state.items.add(props.id)
   }
-  if (node.type === 'raycast-grid-item' && ['contentColorLight', 'contentColorDark', 'contentTooltip', 'contentLight', 'contentDark', 'contentMask', 'contentFallbackLight', 'contentFallbackDark'].some(key => Object.hasOwn(props, key))
+  if (node.type === 'raycast-grid-item' && ['contentColorLight', 'contentColorDark', ...USER_RAYCAST_GRID_IMAGE_FIELDS].some(key => Object.hasOwn(props, key))
     && !isUserRaycastGridColorProjection(props) && !validImage(props)) return false
   if (node.type === 'raycast-detail' && (Object.keys(props).some(key => key !== 'markdown' && key !== 'isLoading')
     || Object.hasOwn(props, 'markdown') && !isDetailText(props.markdown)

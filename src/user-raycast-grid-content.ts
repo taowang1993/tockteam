@@ -36,6 +36,13 @@ export function projectUserRaycastGridColor(content: unknown): Record<string, st
     ...(wrapped ? { contentTooltip: content.tooltip as string } : {}) }
 }
 export const USER_RAYCAST_IMAGE_BYTES = 64 * 1024
+export const USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS = Object.freeze({
+  contentLight: 'contentRenderingLight', contentDark: 'contentRenderingDark',
+  contentFallbackLight: 'contentFallbackRenderingLight', contentFallbackDark: 'contentFallbackRenderingDark',
+} as const)
+export const USER_RAYCAST_GRID_IMAGE_FIELDS: readonly string[] = Object.freeze([
+  ...Object.keys(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS), ...Object.values(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS), 'contentMask', 'contentTooltip',
+])
 const imageError = (): never => { throw new Error('Invalid or unsupported Grid image') }
 const be32 = (bytes: Uint8Array, offset: number) => (bytes[offset]! * 0x1000000 + (bytes[offset + 1]! << 16) + (bytes[offset + 2]! << 8) + bytes[offset + 3]!)
 const le16 = (bytes: Uint8Array, offset: number) => bytes[offset]! + (bytes[offset + 1]! << 8)
@@ -129,10 +136,11 @@ export function isUserRaycastGridImageProjection(props: Record<string, unknown>)
     && !Object.hasOwn(props, 'contentColorLight') && !Object.hasOwn(props, 'contentColorDark')
     && (!Object.hasOwn(props, 'contentMask') || props.contentMask === 'circle' || props.contentMask === 'roundedRectangle')
     && (!Object.hasOwn(props, 'contentFallbackLight') && !Object.hasOwn(props, 'contentFallbackDark') || imageData(props.contentFallbackLight) && imageData(props.contentFallbackDark))
+    && Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS).every(([source, mode]) => !Object.hasOwn(props, mode) || props[mode] === 'template' && imageData(props[source]))
     && (!Object.hasOwn(props, 'contentTooltip') || typeof props.contentTooltip === 'string' && textBytes(props.contentTooltip) <= 512)
 }
 export function isUserRaycastGridColorProjection(props: Record<string, unknown>): boolean {
   return isUserRaycastGridColor(props.contentColorLight) && isUserRaycastGridColor(props.contentColorDark)
-    && !['contentDark', 'contentLight', 'contentMask', 'contentFallbackLight', 'contentFallbackDark'].some(key => Object.hasOwn(props, key))
+    && !USER_RAYCAST_GRID_IMAGE_FIELDS.some(key => key !== 'contentTooltip' && Object.hasOwn(props, key))
     && (!Object.hasOwn(props, 'contentTooltip') || typeof props.contentTooltip === 'string' && textBytes(props.contentTooltip) <= 512)
 }

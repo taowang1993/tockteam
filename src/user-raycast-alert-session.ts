@@ -1,10 +1,10 @@
-import { snapshotUserRaycastAlertRequest, type UserRaycastAlertRequest, type UserRaycastAlertIcon } from './user-raycast-alert-contract.ts'
-import { snapshotUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
+import { snapshotUserRaycastAlertRequest, type UserRaycastAlertRequest } from './user-raycast-alert-contract.ts'
+import { snapshotUserRaycastAlertArtwork, type UserRaycastAlertArtwork } from './user-raycast-alert-artwork-contract.ts'
 import { snapshotUserRaycastAlertChoice } from './user-raycast-alert-choice.ts'
 import { USER_RAYCAST_ALERT_ANSWER_MS, USER_RAYCAST_ALERT_LIMIT, type UserRaycastAlertChoices, type UserRaycastAlertPresentation, type UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'
 import type { UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
 
-type Entry = { request: UserRaycastAlertRequest; revision: number; requestId: string; controller: AbortController; replied: boolean; started?: true; providerDone?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; presentation?: UserRaycastAlertPresentation; stopping?: Promise<void>; stopped?: true; cleanupFailed?: true; cleanupError?: unknown; artwork?: PromiseWithResolvers<UserRaycastAlertIcon> & { mode: 'light' | 'dark'; settled?: true } }
+type Entry = { request: UserRaycastAlertRequest; revision: number; requestId: string; controller: AbortController; replied: boolean; started?: true; providerDone?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; presentation?: UserRaycastAlertPresentation; stopping?: Promise<void>; stopped?: true; cleanupFailed?: true; cleanupError?: unknown; artwork?: PromiseWithResolvers<UserRaycastAlertArtwork> & { mode: 'light' | 'dark'; settled?: true } }
 
 /** One finite question lane on the existing child pipe. It never acquires a native-effect actor. */
 export function createUserRaycastAlertSession(options: {
@@ -54,11 +54,11 @@ export function createUserRaycastAlertSession(options: {
     })
     return entry.stopping
   }
-  const resolveArtwork = (entry: Entry, mode: 'light' | 'dark'): Promise<UserRaycastAlertIcon> => {
+  const resolveArtwork = (entry: Entry, mode: 'light' | 'dark'): Promise<UserRaycastAlertArtwork> => {
     if (!current(entry) || active !== entry || !options.canPresent() || entry.request.icon === undefined) return Promise.reject(Error('Confirmation artwork is no longer current'))
     if (mode !== 'light' && mode !== 'dark') return Promise.reject(Error('Invalid confirmation artwork theme'))
     if (entry.artwork) return entry.artwork.mode === mode ? entry.artwork.promise : Promise.reject(Error('Confirmation artwork theme changed'))
-    const waiting = { ...Promise.withResolvers<UserRaycastAlertIcon>(), mode }; entry.artwork = waiting
+    const waiting = { ...Promise.withResolvers<UserRaycastAlertArtwork>(), mode }; entry.artwork = waiting
     const abort = (): void => waiting.reject(Error('Confirmation artwork cancelled'))
     entry.controller.signal.addEventListener('abort', abort, { once: true })
     const remove = (): void => entry.controller.signal.removeEventListener('abort', abort)

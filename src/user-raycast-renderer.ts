@@ -5,8 +5,8 @@ import { createUserRaycastInstallations } from './launcher-user-raycast-installa
 import { createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
 import { isUserRaycastFileNames } from './user-raycast-files.ts'
 import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.ts'
-import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection } from './user-raycast-grid-content.ts'
-import { isUserRaycastBrowserImageSource } from './user-raycast-svg-content.ts'
+import { isUserRaycastGridColorProjection, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
+import { createUserRaycastGridImage, paintUserRaycastGridImage } from './user-raycast-grid-image-renderer.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
@@ -70,14 +70,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const paintGridColor = (swatch: HTMLElement): void => {
     swatch.style.backgroundColor = (document.documentElement.style.colorScheme === 'light' ? swatch.dataset.gridColorLight : swatch.dataset.gridColorDark) ?? ''
   }
-  const paintGridImage = (image: HTMLImageElement): void => {
-    delete image.dataset.gridImageFallback
-    image.src = (document.documentElement.style.colorScheme === 'light' ? image.dataset.gridImageLight : image.dataset.gridImageDark) ?? ''
-  }
   const themeObserver = new document.defaultView!.MutationObserver(() => {
     if (disposed) return
     for (const swatch of rendered.querySelectorAll<HTMLElement>('[data-grid-color-light]')) paintGridColor(swatch)
-    for (const image of rendered.querySelectorAll<HTMLImageElement>('[data-grid-image-light]')) paintGridImage(image)
+    for (const image of rendered.querySelectorAll<HTMLElement>('[data-grid-image-light]')) paintUserRaycastGridImage(image)
   })
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
   const feedback = document.createElement('p')
@@ -1018,33 +1014,22 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             row.append(content)
           }
           if (isGrid && !['contentColorLight', 'contentColorDark'].some(key => Object.hasOwn(item.props, key))
-            && ['contentLight', 'contentDark', 'contentTooltip', 'contentMask', 'contentFallbackLight', 'contentFallbackDark'].some(key => Object.hasOwn(item.props, key))) {
+            && USER_RAYCAST_GRID_IMAGE_FIELDS.some(key => Object.hasOwn(item.props, key))) {
             const content = document.createElement('div')
             content.dataset.slot = 'grid-content'; content.setAttribute('role', 'gridcell'); content.className = 'box-border w-full shrink-0'
             content.style.aspectRatio = layout.aspectRatio; content.style.padding = layout.padding
             const fail = (): void => {
               content.dataset.gridImageError = 'true'; content.textContent = 'Unsupported Grid Image'; setFeedback(gridImageError, 'alert')
             }
-            if (isUserRaycastGridImageProjection(item.props)
-              && ['contentLight', 'contentDark', 'contentFallbackLight', 'contentFallbackDark'].every(key => !Object.hasOwn(item.props, key) || isUserRaycastBrowserImageSource(document, item.props[key]))) {
-              const image = document.createElement('img')
-              image.alt = String(item.props.contentTooltip ?? item.props.title ?? 'Image Content'); image.title = String(item.props.contentTooltip ?? '')
-              image.style.width = image.style.height = '100%'; image.style.objectFit = layout.fit; image.style.display = 'block'
-              if (item.props.contentMask === 'circle') { image.style.borderRadius = '50%'; image.style.clipPath = 'circle(closest-side)' }
-              else if (item.props.contentMask === 'roundedRectangle') image.style.borderRadius = '12%'
-              image.dataset.gridImageLight = String(item.props.contentLight); image.dataset.gridImageDark = String(item.props.contentDark)
-              image.addEventListener('error', () => {
-                if (disposed || !image.isConnected) return
-                const fallback = document.documentElement.style.colorScheme === 'light' ? item.props.contentFallbackLight : item.props.contentFallbackDark
-                if (typeof fallback === 'string' && image.dataset.gridImageFallback !== 'true') { image.dataset.gridImageFallback = 'true'; image.src = fallback }
-                else fail()
-              })
+            try {
+              const sessionId = active!.sessionId
+              const image = createUserRaycastGridImage(document, item.props, layout.fit, () => !disposed && active?.sessionId === sessionId, fail)
               // Intrinsic bitmap height must not enlarge the aspect-ratio box. The absolute padded canvas owns sizing.
               const canvas = document.createElement('div')
               content.style.position = 'relative'; canvas.style.position = 'absolute'; canvas.style.inset = '0'
               canvas.style.boxSizing = 'border-box'; canvas.style.padding = layout.padding
-              paintGridImage(image); canvas.append(image); content.append(canvas); row.style.aspectRatio = row.style.padding = ''
-            } else fail()
+              canvas.append(image); content.append(canvas); row.style.aspectRatio = row.style.padding = ''
+            } catch { fail() }
             row.append(content)
           }
           const name = document.createElement('span'); name.dataset.slot = 'item-title'; name.setAttribute('role', 'gridcell'); name.className = 'min-w-0 break-words text-sm'; name.textContent = String(item.props.title ?? ''); row.append(name)
