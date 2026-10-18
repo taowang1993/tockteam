@@ -30,7 +30,7 @@ export type UserRaycastCommandLaunch = Readonly<{
 
 const launchFailureMessages = Object.freeze({
   unavailable: 'Command launching is unavailable.', 'not-installed': 'The target command is not installed.',
-  'not-approved': 'The target extension is not approved.', disabled: 'The target extension is disabled.',
+  'not-approved': 'The target extension is not approved.', 'not-permitted': 'Launching this command from another extension was not approved.', disabled: 'The target extension is disabled.',
   busy: 'Command launching is busy. Try again.', 'invalid-input': 'The target command inputs are invalid.',
   changed: 'The installed command changed. Review its inputs again.', cancelled: 'Command launch was cancelled.',
 })

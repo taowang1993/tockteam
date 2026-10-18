@@ -5,10 +5,15 @@ import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, 
 
 type Lane = 'foreground' | 'transient'
 export type UserRaycastCommandContext = Readonly<{ mode: 'view' | 'no-view' | 'menu-bar'; launchType: 'userInitiated' | 'background' }>
+export type UserRaycastCommandLaunchApproval = Readonly<{
+  source: Readonly<{ extensionId: string; command: string; digest: string; sessionId: string; ownerOrAuthorName?: string }>
+  target: Readonly<{ extensionId: string; command: string; digest: string; title: string; ownerOrAuthorName?: string } & UserRaycastCommandContext>
+}>
+type Target = Readonly<{ install: UserRaycastInstall; command: UserRaycastPreparedCommand }>
 type Callbacks = Readonly<{ onSession: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand: UserRaycastCommandLaunchProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
 type Transaction = { owner: UserRaycastOwner; controller: AbortController; slot?: Slot }
-type Slot = { owner: UserRaycastOwner; lane: Lane; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
-type Source = { slot: Slot; current: () => boolean; signal: AbortSignal }
+type Slot = { owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
+type Source = { slot: Slot; origin: UserRaycastCommandLaunchOrigin; crossExtension: boolean; current: () => boolean; signal: AbortSignal }
 
 /** Desktop command ownership only; UserRaycastManager remains the sole approved child engine. */
 export class UserRaycastCommandOwner {
@@ -18,7 +23,9 @@ export class UserRaycastCommandOwner {
   private closing: Promise<void> | undefined
   private readonly options: Readonly<{
     install: UserRaycastInstall
-    createManager: (command: UserRaycastCommandContext, callbacks: Callbacks) => UserRaycastManager
+    createManager: (command: UserRaycastCommandContext, callbacks: Callbacks, install: UserRaycastInstall) => UserRaycastManager
+    resolveInstall?: (namespace: Readonly<{ extensionName: string; ownerOrAuthorName: string }>) => UserRaycastInstall | undefined
+    approveLaunch?: (owner: UserRaycastOwner, approval: UserRaycastCommandLaunchApproval, isCurrent: () => boolean, signal: AbortSignal) => Promise<boolean>
     isOwnerCurrent: (owner: UserRaycastOwner) => boolean
     foregroundOwner?: (owner: UserRaycastOwner) => Promise<UserRaycastOwner>
     onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage, command: UserRaycastCommandContext) => void
@@ -35,7 +42,8 @@ export class UserRaycastCommandOwner {
     return slot.manager.menuIcon()
   }
   async start(owner: UserRaycastOwner, input?: UserRaycastLaunchInput, expectedDigest?: string): Promise<void> {
-    return this.launch(owner, this.options.install.prepareCommandLaunch(undefined, input, expectedDigest))
+    const install = this.options.install
+    return this.launch(owner, { install, command: install.prepareCommandLaunch(undefined, input, expectedDigest) })
   }
   send(owner: UserRaycastOwner, event: UserRaycastEvent): void | Promise<void> {
     const slot = [...this.slots].find(slot => !slot.retirement && slot.owner.webContentsId === owner.webContentsId && slot.sessionId === event.sessionId)
@@ -47,19 +55,26 @@ export class UserRaycastCommandOwner {
       || origin.extensionId !== slot.command.candidate.extensionId || origin.command !== slot.command.candidate.command || origin.digest !== slot.command.candidate.digest
       || origin.mode !== slot.context.mode || origin.launchType !== slot.context.launchType || slot.sessionId !== undefined && origin.sessionId !== slot.sessionId) throw new UserRaycastCommandLaunchError('cancelled')
     slot.sessionId ??= origin.sessionId
-    if (request.extensionName !== undefined && (request.extensionName !== origin.extensionId || request.ownerOrAuthorName !== slot.command.ownerOrAuthorName)) throw new UserRaycastCommandLaunchError('not-installed')
-    const prepared = this.options.install.prepareCommandLaunch(request.name, { launchType: request.type,
+    const crossExtension = request.extensionName !== undefined && (request.extensionName !== origin.extensionId || request.ownerOrAuthorName !== slot.command.ownerOrAuthorName)
+    const install = crossExtension && typeof request.ownerOrAuthorName === 'string'
+      ? this.options.resolveInstall?.(Object.freeze({ extensionName: request.extensionName!, ownerOrAuthorName: request.ownerOrAuthorName }))
+      : slot.install
+    if (!install) throw new UserRaycastCommandLaunchError('not-installed')
+    const prepared = install.prepareCommandLaunch(request.name, { launchType: request.type,
       ...(request.arguments === undefined ? {} : { arguments: request.arguments }), ...(request.context === undefined ? {} : { launchContext: request.context }),
       ...(request.fallbackText === undefined ? {} : { fallbackText: request.fallbackText }),
-    }, origin.digest)
+    }, crossExtension ? undefined : origin.digest)
+    if (crossExtension && (prepared.candidate.extensionId !== request.extensionName || prepared.ownerOrAuthorName !== request.ownerOrAuthorName)) throw new UserRaycastCommandLaunchError('not-installed')
     const destination = prepared.candidate.mode === undefined && this.options.foregroundOwner ? await this.options.foregroundOwner(owner) : owner
-    const pending = this.launch(destination, prepared, { slot, current, signal })
+    const pending = this.launch(destination, { install, command: prepared }, { slot, origin, crossExtension, current, signal })
     if (this.lane(prepared) === slot.lane) slot.handoff = pending
     return pending
   }
   private lane(command: UserRaycastPreparedCommand): Lane { return command.candidate.mode === 'menu-bar' || command.candidate.mode === 'no-view' && command.launch.launchType === 'background' ? 'transient' : 'foreground' }
-  private async launch(owner: UserRaycastOwner, prepared: UserRaycastPreparedCommand, source?: Source): Promise<void> {
-    if (this.closing || [...this.slots].some(slot => slot.cleanupFailed) || this.transition && this.transition.slot !== source?.slot || this.transactions.size >= 8) throw new UserRaycastCommandLaunchError('busy')
+  private async launch(owner: UserRaycastOwner, target: Target, source?: Source): Promise<void> {
+    const { install } = target
+    let prepared = target.command
+    if (this.closing || [...this.slots].some(slot => slot.cleanupFailed) || this.transition && (!source || this.transition.slot !== source.slot) || this.transactions.size >= 8) throw new UserRaycastCommandLaunchError('busy')
     const lane = this.lane(prepared), previous = [...this.slots].find(slot => slot.lane === lane), replacesSource = previous !== undefined && previous === source?.slot
     if (lane === 'transient' && previous && !replacesSource) throw new UserRaycastCommandLaunchError('busy')
     if (!this.options.isOwnerCurrent(owner) && prepared.candidate.mode !== 'menu-bar') throw new UserRaycastCommandLaunchError('cancelled')
@@ -67,11 +82,35 @@ export class UserRaycastCommandOwner {
     const transaction: Transaction = { owner: Object.freeze({ ...owner }), controller: new AbortController() }
     this.transactions.add(transaction); this.transition = transaction
     const cancel = () => { transaction.controller.abort(); if (transaction.slot) void this.retire(transaction.slot).catch(error => this.options.onError?.(owner, error, transaction.slot!.context)) }
-    // A validated same-lane handoff commits before retiring its caller; external owner teardown still cancels it.
-    if (source && !replacesSource) source.signal.addEventListener('abort', cancel, { once: true })
-    let slot: Slot | undefined, errorForwarded = false
+    if (source) source.signal.addEventListener('abort', cancel, { once: true })
+    let slot: Slot | undefined, errorForwarded = false, committed = false
     const current = () => !transaction.controller.signal.aborted && !this.closing && (prepared.candidate.mode === 'menu-bar' || this.options.isOwnerCurrent(owner))
     try {
+      if (source?.crossExtension) {
+        const approve = this.options.approveLaunch
+        if (!approve) throw new UserRaycastCommandLaunchError('not-permitted')
+        const approval = Object.freeze({
+          source: Object.freeze({ extensionId: source.origin.extensionId, command: source.origin.command, digest: source.origin.digest, sessionId: source.origin.sessionId, ...(source.slot.command.ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName: source.slot.command.ownerOrAuthorName }) }),
+          target: Object.freeze({ extensionId: prepared.candidate.extensionId, command: prepared.candidate.command, digest: prepared.candidate.digest, title: prepared.info.title, ...(prepared.ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName: prepared.ownerOrAuthorName }), mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType }),
+        })
+        const approvalCurrent = () => current() && !source.signal.aborted && source.current() && this.slots.has(source.slot) && !source.slot.retirement
+        const aborted = Promise.withResolvers<boolean>(), abort = () => aborted.reject(new UserRaycastCommandLaunchError('cancelled'))
+        transaction.controller.signal.addEventListener('abort', abort, { once: true })
+        try {
+          if (!approvalCurrent()) throw new UserRaycastCommandLaunchError('cancelled')
+          const allowed = await Promise.race([Promise.resolve().then(() => {
+            if (!approvalCurrent()) throw new UserRaycastCommandLaunchError('cancelled')
+            return approve(owner, approval, approvalCurrent, transaction.controller.signal)
+          }), aborted.promise])
+          if (!approvalCurrent()) throw new UserRaycastCommandLaunchError('cancelled')
+          if (allowed !== true) throw new UserRaycastCommandLaunchError('not-permitted')
+        } finally { transaction.controller.signal.removeEventListener('abort', abort) }
+        prepared = install.prepareCommandLaunch(prepared.candidate.command, prepared.launch, prepared.candidate.digest)
+      }
+      if (source && (source.signal.aborted || !source.current())) throw new UserRaycastCommandLaunchError('cancelled')
+      committed = true
+      // A validated same-lane handoff commits before retiring its caller; external owner teardown still cancels it.
+      if (source && replacesSource) source.signal.removeEventListener('abort', cancel)
       if (previous) await this.retire(previous)
       if (!current() || this.slots.size >= 2) throw new UserRaycastCommandLaunchError(current() ? 'busy' : 'cancelled')
       const context: UserRaycastCommandContext = Object.freeze({ mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType })
@@ -92,8 +131,8 @@ export class UserRaycastCommandOwner {
           if (message.type === 'error' || message.type === 'outcome' && message.eventId === 'run') void this.retire(slot).catch(error => this.options.onError?.(actual, error, context))
         },
         onError: (actual, error) => this.options.onError?.(actual, error, context),
-      })
-      slot = { owner: transaction.owner, lane, command: prepared, context, manager, transaction }
+      }, install)
+      slot = { owner: transaction.owner, lane, install, command: prepared, context, manager, transaction }
       transaction.slot = slot; this.slots.add(slot)
       if (!current()) throw new UserRaycastCommandLaunchError('cancelled')
       try { await manager.start(transaction.owner, prepared.launch, prepared.candidate.digest, prepared.candidate.command) }
@@ -101,10 +140,10 @@ export class UserRaycastCommandOwner {
       if (!current() && !slot.handoff) throw new UserRaycastCommandLaunchError('cancelled')
     } catch (error) {
       if (slot) await this.retire(slot)
-      if (lane === 'foreground' && !slot?.handoff && !errorForwarded && current()) this.options.onMessage(owner, { type: 'error', extensionId: prepared.candidate.extensionId, sessionId: slot?.sessionId ?? previous?.sessionId ?? '', revision: 0, message: 'The target command could not be started.' }, slot?.context ?? { mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType })
+      if (committed && lane === 'foreground' && !slot?.handoff && !errorForwarded && current()) this.options.onMessage(owner, { type: 'error', extensionId: prepared.candidate.extensionId, sessionId: slot?.sessionId ?? previous?.sessionId ?? '', revision: 0, message: 'The target command could not be started.' }, slot?.context ?? { mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType })
       throw error
     } finally {
-      if (source && !replacesSource) source.signal.removeEventListener('abort', cancel)
+      if (source) source.signal.removeEventListener('abort', cancel)
       this.transactions.delete(transaction); if (this.transition === transaction) this.transition = undefined
     }
   }

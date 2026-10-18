@@ -13,13 +13,14 @@ import { UserRaycastInstall } from '../../src/user-raycast-install.ts'
 import { UserRaycastCommandOwner } from '../../src/user-raycast-command-owner.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../../src/user-raycast-manager.ts'
 
-export async function commandOwnerFixture(t: TestContext, code: string | { module: string }, sourceMode = 'view') {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-command-owner-')), source = join(root, 'source'), install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], pids = new Set<number>(), managers: UserRaycastManager[] = []
-  const waiting = new Set<{ predicate: (message: UserRaycastMessage) => boolean; resolve: (message: UserRaycastMessage) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
-  const receive = (message: UserRaycastMessage): void => { messages.push(message); for (const entry of waiting) if (entry.predicate(message)) { clearTimeout(entry.timer); waiting.delete(entry); entry.resolve(message) } }
-  const wait = (predicate: (message: UserRaycastMessage) => boolean): Promise<UserRaycastMessage> => {
-    const found = messages.find(predicate); if (found) return Promise.resolve(found)
-    return new Promise((resolve, reject) => { const entry = { predicate, resolve, reject, timer: setTimeout(() => { waiting.delete(entry); reject(Error('Owned command observation timed out')) }, 5000) }; waiting.add(entry) })
+type OwnerOptions = ConstructorParameters<typeof UserRaycastCommandOwner>[0]
+export async function commandOwnerFixture(t: TestContext, code: string | { module: string }, sourceMode = 'view', overrides: Pick<OwnerOptions, 'resolveInstall' | 'approveLaunch'> = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-command-owner-')), source = join(root, 'source'), install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], runtimeMessages: UserRaycastMessage[] = [], errors: string[] = [], pids = new Set<number>(), managers: UserRaycastManager[] = []
+  const waiting = new Set<{ predicate: (message: UserRaycastMessage) => boolean; runtime: boolean; resolve: (message: UserRaycastMessage) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
+  const receive = (message: UserRaycastMessage, runtime = false): void => { (runtime ? runtimeMessages : messages).push(message); for (const entry of waiting) if (entry.runtime === runtime && entry.predicate(message)) { clearTimeout(entry.timer); waiting.delete(entry); entry.resolve(message) } }
+  const wait = (predicate: (message: UserRaycastMessage) => boolean, runtime = false, timeoutMs = 5000): Promise<UserRaycastMessage> => {
+    const found = (runtime ? runtimeMessages : messages).find(predicate); if (found) return Promise.resolve(found)
+    return new Promise((resolve, reject) => { const entry = { predicate, runtime, resolve, reject, timer: setTimeout(() => { waiting.delete(entry); reject(Error('Owned command observation timed out')) }, timeoutMs) }; waiting.add(entry) })
   }
   mkdirSync(source); mkdirSync(join(root, 'trusted-raycast'))
   copyFileSync(resolve('plugins/trusted-raycast/vendor/google-translate.tar'), join(root, 'trusted-raycast', 'artifact.tar'))
@@ -37,7 +38,8 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
     override close(): Promise<void> { if (beforeClose) { const wait = beforeClose; beforeClose = undefined; return wait().then(() => super.close()) }; if (failClose) { failClose = false; return Promise.reject(Error('Injected owned stop failure')) } return super.close() }
   }
   const window = { isDestroyed: () => !windowCurrent, webContents: { id: 61, isDestroyed: () => !windowCurrent, send: (_channel: string, message: UserRaycastMessage) => receive(message) } }, deny = () => { nativeCalls++; throw Error('Native effects prohibited') }
-  const context = { UserRaycastCommandOwner, UserRaycastManager: class extends TrackedManager { constructor(options: ConstructorParameters<typeof UserRaycastManager>[0]) { super(options); managers.push(this) } },
+  const ConfiguredOwner = class extends UserRaycastCommandOwner { constructor(options: OwnerOptions) { super({ ...options, ...overrides }) } }
+  const context = { UserRaycastCommandOwner: ConfiguredOwner, UserRaycastManager: class extends TrackedManager { constructor(options: ConstructorParameters<typeof UserRaycastManager>[0]) { super({ ...options, onMessage: (actual, message) => { receive(message, true); options.onMessage(actual, message) } }); managers.push(this) } },
     userRaycast: undefined as UserRaycastCommandOwner | undefined, userRaycastInstall: install, userRaycastSourceBusy: false, userRaycastRegistry: undefined, userRaycastState: undefined as (() => unknown) | undefined, trustedCandidateRoot: root, runtimePaths: () => ({ nodeBinary: process.execPath }), join, app: { isPackaged: true }, process: { env: {} }, quitting: false,
     launcherThemeProjector: { get: () => ({ mode: 'dark' }) }, launcherController: { show: async () => {} }, launcherWindowRegistry: { roleOf: () => 'launcher' }, BrowserWindow: { getAllWindows: () => windowCurrent ? [window] : [] },
     trustedRaycastDenyEffectsProofEnabled: false, userRaycastApplications: { forSession: () => () => lookups?.() ?? Promise.resolve([]) },
@@ -54,7 +56,7 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
   const ready = () => wait(message => message.type === 'ready')
   const actions = (message: UserRaycastMessage): Map<string, string> => { const result = new Map<string, string>(); const walk = (node: any): void => { if (!node || typeof node === 'string') return; if (node.props.actionEventId) result.set(node.props.title, node.props.actionEventId); for (const child of node.children) walk(child) }; walk(message.root); return result }
   const invoke = async (title: string) => { const source = await ready(), eventId = actions(source).get(title); assert.ok(eventId, title); return owner.send({ webContentsId: 61 }, { sessionId: source.sessionId, revision: source.revision, eventId, kind: 'action' }) }
-  return { root, install, selected, owner, managers, messages, errors, wait, open, ready, invoke, mutate, nativeCalls: () => nativeCalls, loseWindow: () => { windowCurrent = false }, holdApplications: (callback: () => Promise<unknown>) => { lookups = callback }, delayNextClose: (callback: () => Promise<void>) => { beforeClose = callback }, failNextClose: () => { failClose = true } }
+  return { root, install, selected, owner, managers, messages, runtimeMessages, errors, wait, waitRuntime: (predicate: (message: UserRaycastMessage) => boolean, timeoutMs = 5000) => wait(predicate, true, timeoutMs), open, ready, actions, invoke, mutate, nativeCalls: () => nativeCalls, loseWindow: () => { windowCurrent = false }, holdApplications: (callback: () => Promise<unknown>) => { lookups = callback }, delayNextClose: (callback: () => Promise<void>) => { beforeClose = callback }, failNextClose: () => { failClose = true } }
 }
 
 export const commandIntent = (name: string, type = 'api.LaunchType.UserInitiated') => `{name:${JSON.stringify(name)},type:${type},arguments:{query:'  Target 李  '},context:{source:'Owned',nested:[false,0,null]},fallbackText:'Fallback 文'}`

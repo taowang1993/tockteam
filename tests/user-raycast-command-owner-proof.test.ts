@@ -37,7 +37,9 @@ test('the generated proof supplies the selected Main factory with a per-session 
   const context: Record<string, unknown> = { UserRaycastCommandOwner: class { constructor(options: unknown) { configuration = options } }, UserRaycastManager: class { constructor(options: unknown) { managerOptions = options } }, join, userRaycastInstall: {}, trustedCandidateRoot: '/private/owned-fixture', runtimePaths: () => ({ nodeBinary: process.execPath }), app: { isPackaged: true }, process: { env: {} } }
   const evaluate = (code: string): any => runInNewContext(ts.transpileModule(`(${code})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, context)
   context.userRaycastApplications = evaluate(dependencies[0]!); evaluate(constructors[0]!)
-  configuration.createManager({ mode: 'view', launchType: 'userInitiated' }, { onMessage: () => {}, onError: () => {} })
+  const targetInstall = { fixture: 'Actual Runtime Installation' }
+  configuration.createManager({ mode: 'view', launchType: 'userInitiated' }, { onMessage: () => {}, onError: () => {} }, targetInstall)
+  assert.equal(managerOptions.install, targetInstall)
   const read = managerOptions.applicationLookupForSession({ webContentsId: 1 }, 'view')
   await assert.rejects(Promise.resolve().then(() => read({ kind: 'all' }, () => true, new AbortController().signal)), /prohibited/)
 })

@@ -2366,8 +2366,8 @@ function initializeLauncher(): void {
         if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
       },
       onError: (_owner, error, command) => { if (command.mode === 'menu-bar') destroyUserRaycastMenu(); appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
-      createManager: (command, callbacks) => new UserRaycastManager({
-      install: userRaycastInstall!,
+      createManager: (command, callbacks, install) => new UserRaycastManager({
+      install,
       runtime: join(trustedCandidateRoot, 'user-raycast'),
       artifact: join(trustedCandidateRoot, 'trusted-raycast', 'artifact.tar'),
       nodePath: runtimePaths().nodeBinary,
