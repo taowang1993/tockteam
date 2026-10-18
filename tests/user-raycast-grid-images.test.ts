@@ -75,7 +75,10 @@ test('a selected approved command sends inert artwork from snapshot assets throu
         React.createElement(Grid.Item, {id:'dynamic-tint-false',title:'Dynamic Tint Contrast Off',content:{source:'pixel.png',tintColor:{light:'#eeeeee',dark:'#202020',adjustContrast:false}}}),
         React.createElement(Grid.Item, {id:'tint-fallback',title:'Tint Fallback',content:{source:'pixel.png',fallback:'pixel.png',tintColor:{light:'raycast-green',dark:'raycast-orange'}}}),
         React.createElement(Grid.Item, {id:'null-tint',title:'Null Tint',content:{source:'pixel.png',tintColor:null}}),
-        React.createElement(Grid.Item, {id:'undefined-tint',title:'Undefined Tint',content:{source:'pixel.png',tintColor:undefined}}));
+        React.createElement(Grid.Item, {id:'undefined-tint',title:'Undefined Tint',content:{source:'pixel.png',tintColor:undefined}}),
+        React.createElement(Grid.Item, {id:'svg-tint',title:'SVG Tint',content:{source:'palette.svg',tintColor:'raycast-blue'}}),
+        React.createElement(Grid.Item, {id:'builtin-tint',title:'Built-in Tint',content:{source:Icon.Star,tintColor:'raycast-blue'}}),
+        React.createElement(Grid.Item, {id:'emoji-tint',title:'Emoji Tint',content:{source:'🙂',tintColor:'raycast-blue'}}));
     `)
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
@@ -86,7 +89,7 @@ test('a selected approved command sends inert artwork from snapshot assets throu
     const nodes: any[] = []
     const collect = (node: any): void => { if (node.type === 'raycast-grid-item') nodes.push(node); for (const child of node.children ?? []) if (typeof child === 'object') collect(child) }
     collect(ready.root)
-    assert.equal(nodes.length, 14); assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
+    assert.equal(nodes.length, 17); assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
     for (const node of nodes.slice(1, 3)) {
       assert.equal(isUserRaycastGridImageProjection(node.props), true)
       assert.equal(node.props.contentLight, canonicalUserRaycastSVG(svgData))
@@ -180,12 +183,23 @@ test('a selected approved command sends inert artwork from snapshot assets throu
       assert.equal(Object.hasOwn(props, 'contentTintDark'), false)
       assert.equal(Object.hasOwn(props, 'contentTintAdjustContrast'), false)
     }
+    const svgTint = nodes[14].props, builtinTint = nodes[15].props, emojiTint = nodes[16].props
+    assert.equal(svgTint.contentDark, rawPalette, 'Explicit tint keeps the child SVG theme neutral')
+    assert.equal(builtinTint.contentRenderingDark, 'template', 'The child retains its generated template identity')
+    assert.equal(emojiTint.contentRenderingDark, undefined)
+    for (const props of [svgTint, builtinTint, emojiTint]) {
+      assert.equal(isUserRaycastGridImageProjection(props), true)
+      assert.equal(isUserRaycastSVGSource(props.contentDark), true)
+      assert.equal(props.contentTintLight, 'raycast-blue'); assert.equal(props.contentTintDark, 'raycast-blue')
+      assert.equal(props.contentTintAdjustContrast, true)
+    }
     const tintedDom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true })
     try {
       const { document } = tintedDom.window
       document.documentElement.style.cssText = 'color-scheme: dark; --dsw-alias-label-primary: #eeeeee; --dsw-alias-label-secondary: #aaaaaa; --dsw-alias-bg-overlay: #202020'
       const palette = userRaycastBrowserImagePalette(document)
-      for (const [props, expectedTint] of [[rawTint, palette['raycast-primary-text']], [dynamicTint, palette['raycast-red']], [noContrastTint, '#202020ff'], [fallbackTint, palette['raycast-orange']]] as const) {
+      for (const [props, expectedTint] of [[rawTint, palette['raycast-primary-text']], [dynamicTint, palette['raycast-red']], [noContrastTint, '#202020ff'],
+        [svgTint, palette['raycast-blue']], [builtinTint, palette['raycast-blue']], [emojiTint, palette['raycast-blue']], [fallbackTint, palette['raycast-orange']]] as const) {
         const frame = createUserRaycastGridImage(document, props, 'contain', () => true, () => assert.fail('tinted artwork failed'))
         document.body.append(frame); paintUserRaycastGridImage(frame)
         const image = frame.querySelector('img')!
