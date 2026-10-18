@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "71430c86 completes bounded List.Item accessories and incremental projection text/node/frame guards; saved-data test now awaits an owned fake HUD. Root122/122 plus Detail35/35/compiler0; independent49/0 plus Detail35/0; broader1893pass/27skip/1920total/219files/0fail or cancel/exit0. All15 changed hashes,219 selected tests and226 ledger pins match;37 unique groups. Three confirmed findings fixed. Full Color/Brown, remote/Finder/other surface images, guarded Desktop/native/signed/installed/human and whole handoff remain incomplete; Goal/auditfalse.",
+  "checkpoint": "ceb7288b adds regression evidence for all six documented SDK2.0.3 raw color examples across eight appearances through pure and Host tint entry points. Production unchanged; root12/12/compiler0;226 matching current pins/37 unique groups. Prior accessory broader71430c86 remains historical1893pass27skip1920total before this one-test addition. No confirmed parsing defect or behavior RED; Brown/native color fidelity/full ImageLike/guarded signed installed human/handoff remain open; Goal/auditfalse.",
   "goal": {
     "active": true,
     "id": null,
@@ -851,7 +851,7 @@
     },
     {
       "path": "tests/user-raycast-image-color.test.ts",
-      "sha256": "ca6c01e5e9c8070b69c59d5118beebe03f56df30226dddc6eb5be4f0dc51e595"
+      "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
     },
     {
       "path": "tests/user-raycast-svg.test.ts",
@@ -3707,7 +3707,60 @@
       "actualSignedInstalledVerified": false,
       "screenshotsProduced": false,
       "handoffAcceptanceComplete": false,
-      "evidence": ".beads/reports/2026-10-19-raycast-list-accessories.md"
+      "evidence": ".beads/reports/2026-10-19-raycast-list-accessories.md",
+      "historicalCheckpoint": true
+    },
+    "documentedRawColorExamples": {
+      "sourceCommit": "ceb7288bda3a67ffe11049ac9283de44ac132eb6",
+      "tree": "f701c82dcda8f05b36efdb4e97cc12b56dcec953",
+      "files": [
+        {
+          "path": "tests/user-raycast-image-color.test.ts",
+          "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+        }
+      ],
+      "productionSourceChanged": false,
+      "currentPinsMatched": 226,
+      "uniqueRequirementGroups": 37,
+      "referencePinsMatch": true,
+      "focusedPassed": 12,
+      "typecheckExit": 0,
+      "rootGroups": [
+        91590,
+        91750,
+        91744
+      ],
+      "wrapperPids": [
+        91589,
+        91749,
+        91741
+      ],
+      "capturedRootsAndWrappersStopped": true,
+      "uncapturedShortHelperRootExcluded": true,
+      "guiNativeInstalledVerified": false,
+      "beads": "tockteam-qwzg.8.22",
+      "sourceAcceptanceComplete": true,
+      "parentComplete": false,
+      "documentedExamples": 6,
+      "currentAppearances": 8,
+      "exactNoAdjustCanonicalBytes": true,
+      "defaultContrastCanonicalEquivalence": true,
+      "distinctLightDarkSelection": true,
+      "productionGrammarChanged": false,
+      "confirmedProductionFindings": 0,
+      "behaviorRedClaimed": false,
+      "rootReviewedAllThreeReferences": true,
+      "independentFullReview": false,
+      "broaderRerun": false,
+      "priorBroaderCheckpoint": "71430c86",
+      "priorBroaderPassed": 1893,
+      "priorBroaderSkipped": 27,
+      "priorBroaderTotal": 1920,
+      "priorBroaderManifestPredatesOnlyThisTestAddition": true,
+      "deprecatedBrownImplemented": false,
+      "fullNativeColorFidelityVerified": false,
+      "fullImageLikeImplemented": false,
+      "evidence": ".beads/reports/2026-10-19-raycast-raw-color-examples.md"
     }
   },
   "requirements": [
@@ -4404,7 +4457,8 @@
         "liveGridSwatchContrast": ".beads/reports/2026-10-19-raycast-swatch-contrast.md",
         "listItemImages": ".beads/reports/2026-10-19-raycast-list-images.md",
         "initialGridListResourceFallback": ".beads/reports/2026-10-19-raycast-image-resource-fallback.md",
-        "listItemAccessories": ".beads/reports/2026-10-19-raycast-list-accessories.md"
+        "listItemAccessories": ".beads/reports/2026-10-19-raycast-list-accessories.md",
+        "documentedRawColorExamples": ".beads/reports/2026-10-19-raycast-raw-color-examples.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete."
