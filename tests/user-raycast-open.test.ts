@@ -10,6 +10,7 @@ import { stop } from 'esbuild'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 import { requestUserRaycastFileOpen } from '../src/user-raycast-open.ts'
 
 type ViewNode = { type: string; props: Record<string, unknown>; children: Array<ViewNode | string> }
@@ -21,6 +22,7 @@ async function fixture(t: TestContext, source: string, openFile?: OpenFile | fal
   const owner = { webContentsId: 29 }, install = new UserRaycastInstall(join(root, 'installed'))
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), opens: string[] = [], otherEffects: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
+    presentHud: inertUserRaycastHudPresenter,
     onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     ...(openFile === false ? {} : { openFile: async (actualOwner: { webContentsId: number }, path: string, isCurrent: () => boolean) => { assert.deepEqual(actualOwner, owner); assert.equal(isCurrent(), true); opens.push(path); await openFile?.(path, isCurrent) } }),
     copyText: (_owner, text) => { otherEffects.push(text) }, openWebURL: (_owner, url) => { otherEffects.push(url) }, showInFinder: (_owner, path) => { otherEffects.push(path) },

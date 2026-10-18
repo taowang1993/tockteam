@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 
 const owner = { webContentsId: 17 }
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
@@ -16,6 +17,7 @@ for (const mode of ['view', 'no-view', 'menu-bar'] as const) test(`selected ${mo
   const install = new UserRaycastInstall(join(root, 'installed'))
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
+    presentHud: inertUserRaycastHudPresenter,
     onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: async () => { throw Error('Native effects prohibited') },
   })

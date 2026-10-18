@@ -12,6 +12,7 @@ import { stop } from 'esbuild'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 
 type ViewNode = { type: string; props: Record<string, unknown>; children: Array<ViewNode | string> }
 const nodes = (node: ViewNode): ViewNode[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
@@ -22,6 +23,7 @@ async function fixture(t: TestContext, source: string, trashPaths?: TrashPaths |
   const owner = { webContentsId: 31 }, install = new UserRaycastInstall(join(root, 'installed'))
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), requests: string[][] = [], otherEffects: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
+    presentHud: inertUserRaycastHudPresenter,
     onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     ...(trashPaths === false ? {} : { trashPaths: async (actualOwner: { webContentsId: number }, paths: readonly string[], isCurrent: () => boolean) => { assert.deepEqual(actualOwner, owner); assert.equal(isCurrent(), true); requests.push([...paths]); await trashPaths?.(paths, isCurrent) } }),
     copyText: (_owner, text) => { otherEffects.push(text) }, openWebURL: (_owner, url) => { otherEffects.push(url) }, showInFinder: (_owner, path) => { otherEffects.push(path) }, openFile: (_owner, path) => { otherEffects.push(path) },

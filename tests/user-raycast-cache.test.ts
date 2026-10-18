@@ -8,6 +8,7 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
+import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 
 const owner = { webContentsId: 17 }
 
@@ -252,7 +253,7 @@ test('offline view and no-view commands share persistent Cache only within their
   const runtime = join(root, 'host')
   const install = new UserRaycastInstall(join(root, 'installed'))
   const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = []
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), presentHud: inertUserRaycastHudPresenter, onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message) })
   t.after(async () => {
     try {
       await manager.close()

@@ -8,6 +8,7 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
 import { colorPickerMenu } from '../src/user-raycast-menu.ts'
+import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const manifest = { name: 'example-list', title: 'Example List', commands: [{ name: 'browse', title: 'Browse', mode: 'view' }] }
@@ -122,7 +123,7 @@ test('an approved no-view command gets private storage, defaults, feedback and o
   const install = new UserRaycastInstall(join(root, 'installed'))
   const messages: any[] = []
   const copied: string[] = []
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, onMessage: (_owner, message) => messages.push(message), copyText: (_owner, text) => { copied.push(text) } })
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact, presentHud: inertUserRaycastHudPresenter, onMessage: (_owner, message) => messages.push(message), copyText: (_owner, text) => { copied.push(text) } })
   t.after(async () => manager.close())
   try {
     await buildUserRaycast(runtime)

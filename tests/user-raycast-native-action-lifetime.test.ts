@@ -7,6 +7,7 @@ import { test, type TestContext } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
@@ -16,6 +17,7 @@ async function fixture(t: TestContext, source: string, holdCopy = false) {
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), copies: string[] = [], browsers: string[] = []
   let acknowledgeCopy = () => {}
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
+    presentHud: inertUserRaycastHudPresenter,
     onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: async (_owner, text) => { copies.push(text); if (holdCopy) await new Promise<void>(resolve => { acknowledgeCopy = resolve }) }, openWebURL: async (_owner, url) => { browsers.push(url) },
   })

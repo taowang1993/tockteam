@@ -7,6 +7,7 @@ import { test, type TestContext } from 'node:test'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { inertUserRaycastHudPresenter } from './fixtures/user-raycast-hud.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 
 test('LocalStorage enumerates detached legacy string values without leaking named caches or writing state', async t => {
@@ -47,6 +48,7 @@ async function commandFixture(t: TestContext) {
   const runtime = join(root, 'host'), install = new UserRaycastInstall(join(root, 'installed'))
   const messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = [], copies: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath,
+    presentHud: inertUserRaycastHudPresenter,
     artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
     copyText: (_owner, value) => { copies.push(value) },
