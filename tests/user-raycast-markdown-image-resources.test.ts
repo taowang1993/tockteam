@@ -150,3 +150,35 @@ test('an active local image rejected by a shared budget can load after the other
     resources.commit([last]); assert.equal(resources.read(last).status, 'ready')
   } finally { resources.close(); rmSync(root, { recursive: true, force: true }) }
 })
+
+test('expanding a document carries forward the spent and reserved bytes of its still-owned downloads', async () => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><text>${'x'.repeat(48000)}</text></svg>`
+  const held: Array<(value: Response) => void> = []
+  let requests = 0
+  const resources = createUserRaycastMarkdownImageResources('/not-read', () => {}, { fetch: adapter(async () => {
+    requests++; if (requests <= 4) return new Promise(resolve => held.push(resolve)); return new Response(svg)
+  }) })
+  const items = Array.from({ length: 8 }, (_, index) => target(`${index}.svg`))
+  try {
+    items.slice(0, 4).forEach(item => resources.read(item)); resources.commit(items.slice(0, 4)); assert.equal(requests, 4)
+    items.forEach(item => resources.read(item)); resources.commit(items)
+    held.forEach(resolve => resolve(new Response(svg)))
+    await wait(() => items.every(item => resources.read(item).status !== 'loading'))
+    assert.ok(requests <= 6, `a changed document cannot grant a second budget to still-owned downloads: ${requests}`)
+  } finally { resources.close() }
+})
+
+test('a valid remote image rejected by a partial reservation can retry after competing work retires', async () => {
+  const svg = (length: number) => `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><text>${'x'.repeat(length)}</text></svg>`
+  const resources = createUserRaycastMarkdownImageResources('/not-read', () => {}, { fetch: adapter(async url => {
+    const body = svg(url.endsWith('small.svg') ? 24000 : 48000)
+    return new Response(body, { headers: { 'content-length': String(Buffer.byteLength(body)) } })
+  }) })
+  const items = [...Array.from({ length: 5 }, (_, index) => target(`${index}.svg`)), target('small.svg')]
+  try {
+    items.forEach(item => resources.read(item)); resources.commit(items)
+    await wait(() => items.every(item => resources.read(item).status !== 'loading'))
+    const last = items.at(-1)!; assert.equal(resources.read(last).status, 'unavailable')
+    resources.commit([last]); await wait(() => resources.read(last).status === 'ready')
+  } finally { resources.close() }
+})

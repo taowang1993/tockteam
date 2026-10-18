@@ -11,7 +11,8 @@ import type { UserRaycastMarkdownImageTarget } from './user-raycast-markdown-ima
 // extension-process networking, not a browser capability or an OS sandbox.
 const processFetch = globalThis.fetch.bind(globalThis)
 const unavailable: UserRaycastMarkdownImage = Object.freeze({ status: 'unavailable' })
-type Resource = { target: UserRaycastMarkdownImageTarget; value: UserRaycastMarkdownImage; controller?: AbortController; queued: boolean; pendingLocal: boolean; bytes: number; deadline: number; blocked?: 'retained' | 'work' }
+class ImageWorkBudgetError extends Error {}
+type Resource = { target: UserRaycastMarkdownImageTarget; value: UserRaycastMarkdownImage; controller?: AbortController; queued: boolean; pendingLocal: boolean; bytes: number; workBytes: number; deadline: number; blocked?: 'retained' | 'work' }
 
 function abortable<T>(work: Promise<T>, signal: AbortSignal, late?: (value: T) => void): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -39,6 +40,7 @@ async function download(source: string, signal: AbortSignal, fetch: typeof globa
       continue
     }
     const length = response.headers.get('content-length')
+    if (length !== null && /^\d+$/.test(length) && Number(length) > meter.limit && Number(length) <= USER_RAYCAST_IMAGE_BYTES) { cancel(); throw new ImageWorkBudgetError('Markdown image work budget exceeded') }
     if (!response.ok || length !== null && (!/^\d+$/.test(length) || Number(length) > meter.limit) || !response.body) { cancel(); throw Error('Markdown image is unavailable') }
     const reader = response.body.getReader(), chunks: Uint8Array[] = []
     let bytes = 0, complete = false
@@ -48,7 +50,7 @@ async function download(source: string, signal: AbortSignal, fetch: typeof globa
         if (next.done) { complete = true; break }
         bytes += next.value.byteLength
         meter.spent = Math.min(bytes, meter.limit)
-        if (bytes > meter.limit) throw Error('Markdown image exceeds its byte limit')
+        if (bytes > meter.limit) throw meter.limit < USER_RAYCAST_IMAGE_BYTES ? new ImageWorkBudgetError('Markdown image work budget exceeded') : Error('Markdown image exceeds its byte limit')
         chunks.push(next.value)
       }
       signal.throwIfAborted()
@@ -65,7 +67,8 @@ async function download(source: string, signal: AbortSignal, fetch: typeof globa
 export function createUserRaycastMarkdownImageResources(assets: string, changed: () => void, options: { fetch?: typeof globalThis.fetch; timeoutMs?: number } = {}) {
   const resources = new Map<string, Resource>()
   let closed = false, running = 0, retainedBytes = 0
-  let active = new Set<string>(), workBudget = { remaining: USER_RAYCAST_PROJECTION_TEXT_BYTES }
+  let active = new Set<string>()
+  const workBudget = { remaining: USER_RAYCAST_PROJECTION_TEXT_BYTES }
   const key = (target: UserRaycastMarkdownImageTarget): string => `${target.kind}:${target.source}`
   const store = (resource: Resource, source: string): void => {
     const bytes = Buffer.byteLength(source)
@@ -75,6 +78,7 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
   }
   const resolveLocal = (resource: Resource): void => {
     resource.pendingLocal = false
+    const before = workBudget.remaining
     try {
       const target = resource.target
       if (target.kind === 'data') {
@@ -86,13 +90,14 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
         : pathToFileURL(resolve(assets, decodeURIComponent(target.source.replace(/^assets\//, '')))).href
       store(resource, resolveUserRaycastImageAsset(source, assets, workBudget))
     } catch (error) { resource.value = unavailable; if (error instanceof Error && error.message === 'Markdown image read budget exceeded') resource.blocked = 'work' }
+    finally { resource.workBytes += before - workBudget.remaining }
   }
   const remove = (id: string, resource: Resource): void => { resources.delete(id); retainedBytes -= resource.bytes; resource.controller?.abort(Error('Markdown image owner retired')) }
   const prepare = (targets: readonly UserRaycastMarkdownImageTarget[]): void => {
     const next = new Set(targets.map(key)), changed = next.size !== active.size || [...next].some(id => !active.has(id))
     const previousBytes = retainedBytes
     for (const [id, resource] of resources) if (!next.has(id)) remove(id, resource)
-    if (changed) workBudget = { remaining: USER_RAYCAST_PROJECTION_TEXT_BYTES }
+    if (changed) workBudget.remaining = USER_RAYCAST_PROJECTION_TEXT_BYTES - [...resources.values()].reduce((sum, resource) => sum + resource.workBytes, 0)
     if (changed) for (const resource of resources.values()) {
       if (!resource.blocked || resource.blocked === 'retained' && retainedBytes >= previousBytes) continue
       delete resource.blocked
@@ -113,14 +118,15 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
       if (workBudget.remaining < USER_RAYCAST_IMAGE_BYTES && running > 0 && timeout > 0) break
       if (workBudget.remaining <= 0 || timeout <= 0) { resource.queued = false; resource.value = unavailable; if (workBudget.remaining <= 0) resource.blocked = 'work'; skipped = true; continue }
       resource.queued = false; running++
-      const budget = workBudget, meter = { limit: Math.min(USER_RAYCAST_IMAGE_BYTES, budget.remaining), spent: 0 }
-      budget.remaining -= meter.limit
+      const meter = { limit: Math.min(USER_RAYCAST_IMAGE_BYTES, workBudget.remaining), spent: 0 }
+      workBudget.remaining -= meter.limit; resource.workBytes += meter.limit
       const controller = resource.controller = new AbortController()
       const timer = setTimeout(() => controller.abort(Error('Markdown image loading timed out')), timeout)
       void download(resource.target.source, controller.signal, options.fetch ?? processFetch, meter).then(source => {
         if (!closed && !controller.signal.aborted && resources.get(id) === resource) store(resource, source)
-      }, () => { if (!closed && resources.get(id) === resource) resource.value = unavailable }).finally(() => {
-        clearTimeout(timer); running--; delete resource.controller; budget.remaining += meter.limit - meter.spent
+      }, error => { if (!closed && resources.get(id) === resource) { resource.value = unavailable; if (error instanceof ImageWorkBudgetError) resource.blocked = 'work' } }).finally(() => {
+        clearTimeout(timer); running--; delete resource.controller
+        if (resources.get(id) === resource) { const unused = meter.limit - meter.spent; workBudget.remaining += unused; resource.workBytes -= unused }
         if (!closed && resources.get(id) === resource) changed()
         pump()
       })
@@ -133,7 +139,7 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
       const id = key(target)
       let resource = resources.get(id)
       if (!resource) {
-        resource = { target, value: target.kind === 'remote' ? { status: 'loading' } : unavailable, queued: target.kind === 'remote', pendingLocal: target.kind !== 'remote', bytes: 0, deadline: Date.now() + (options.timeoutMs ?? 15000) }
+        resource = { target, value: target.kind === 'remote' ? { status: 'loading' } : unavailable, queued: target.kind === 'remote', pendingLocal: target.kind !== 'remote', bytes: 0, workBytes: 0, deadline: Date.now() + (options.timeoutMs ?? 15000) }
         resources.set(id, resource)
       }
       return resource.value

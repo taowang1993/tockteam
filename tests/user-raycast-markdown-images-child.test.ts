@@ -111,4 +111,3 @@ test('a source update aborts an obsolete remote image and admits only the offlin
 test('the public Detail caller cannot forge a private Markdown-image projection row', { timeout: 15000 }, async t => {
   await assert.rejects(fixture(t, `exports.default=()=>React.createElement(Detail,{markdown:'![Alt](assets/pixel.png)'},React.createElement('raycast-detail-markdown-image',{index:0,status:'ready',source:${JSON.stringify(pixelDataURI)}}))`))
 })
-
