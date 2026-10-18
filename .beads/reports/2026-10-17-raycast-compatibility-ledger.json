@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "After source-wired production catalog/installed selection/exact resolver/fresh consent, independent review fixes and current first-party source checks; new rendered selection/consent proof is blocked by unavailable secondary display. Historical same-extension eight-palette proofs remain limited to their recorded sources. Generic menu/refresh, root-search/deep links, remaining SDK/native behavior, root/full Desktop/installed/human gates and inherited async-proof auditing remain open; not a complete requirement audit",
+  "checkpoint": "After source-wired production catalog/installed selection/exact resolver/fresh consent and bounded generic menu data/typed-click foundation. New rendered selection/consent proof is blocked by unavailable secondary display; historical eight-palette proofs remain limited to recorded sources. Generic native menu/refresh, root-search/deep links, remaining SDK/native behavior, root/full Desktop/installed/human gates and inherited async-proof auditing remain open; not a complete requirement audit",
   "goal": {
     "active": false,
     "id": null,
@@ -51,19 +51,19 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "483b9a2f2ebe4a85b9492b530d32100d3784721548120d8ab1819c3496d196f7"
+      "sha256": "53784e824e68d59743f5c71cdba09ad778d1369c11bb79a8453b73a8065e5a21"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "0019e7937da90cc4dd907ee9b6f7a8e2f18478a744b5262340c090ea1ee8df04"
+      "sha256": "b74e369527d85a7f68b004f3f6667359c803bd4a1038c1796af1188c1342d2d2"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "8db67357d2a34c57961af40d2db138b911717933ba5e7e4e24aa84e2bcccebde"
+      "sha256": "ca152140444bc344f82e76e575710d9af19b241a97e23ed9dd1e141fc8da0160"
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "58b7c8c7e2dd3d3ebf090336464557e835dc956bdb495e4a4aa5ec79908bf8f2"
+      "sha256": "ff5a9afe392d9b6a0b7bb2391ba46860c1757a2699ee41dc0c90b78176e9f217"
     },
     {
       "path": "src/user-raycast-renderer.ts",
@@ -83,7 +83,7 @@
     },
     {
       "path": "src/user-raycast-menu.ts",
-      "sha256": "dc9dd000ca3f06e4e2f30448efaf7f28e2ad6394b759a0725d5422a149e0e34e"
+      "sha256": "b956d18bcb7bb36e88304e9e3a446f4df413996e41327319544fb05ae14f7971"
     },
     {
       "path": "src/user-raycast-applications.ts",
@@ -142,9 +142,38 @@
     { "path": "tests/user-raycast-installation-proof.test.ts", "sha256": "17aa9289f86aeb52f117a75724710b6448774e476acc32b3b0056a7d74dfd4bc" },
     { "path": "tests/user-raycast-installation-ipc.test.ts", "sha256": "fbcd114ef4cf2a6768eb06e1dd0e6ccd110a2b1d4a6c49cddfa32de2aa13e697" },
     { "path": "tests/user-raycast-argument-main.test.ts", "sha256": "8b74396fa3b295810cab3d003223f44062ba47eb6c9060e78cc39d8f8e5027b2" },
-    { "path": "tests/user-raycast-command-metadata-main.test.ts", "sha256": "fdfbd7d7258e9620dedf6683d499fa0a0629dd089a63b44df3c0751077d7b1f2" }
+    { "path": "tests/user-raycast-command-metadata-main.test.ts", "sha256": "fdfbd7d7258e9620dedf6683d499fa0a0629dd089a63b44df3c0751077d7b1f2" },
+    { "path": "tests/user-raycast-menu-api.test.ts", "sha256": "8db23743ca150f7682a2cdb51ce2413e9a5fe34602cf8703ead284156049ccd0" },
+    { "path": "tests/user-raycast-menu-event.test.ts", "sha256": "a4fc3ca9e68eb010650be4518571c1517d1d00aa911c4833b1dc750354fdccda" },
+    { "path": "tests/user-raycast-menu-projection.test.ts", "sha256": "ec3cf69b8039b6d8a50d5b860c1dd753de8c1ad7d255dd98ac0b2b06605eb74c" }
   ],
   "verification": {
+    "genericMenuTransport": {
+      "beads": "tockteam-qwzg.8.14.1",
+      "sourceCommit": "ef4fa159",
+      "finiteApiTransportComplete": true,
+      "parentComplete": false,
+      "mainPolicyRemainsColorPickerOnly": true,
+      "genericNativeMenuWired": false,
+      "refreshSchedulerWired": false,
+      "nativeOptionAlternatesVerified": false,
+      "focusedPassed": 30,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "allUserAndSelectedBundledContractsPassed": 1324,
+      "allUserAndSelectedBundledContractsFailed": 0,
+      "allUserAndSelectedBundledContractsSkipped": 27,
+      "allUserAndSelectedBundledContractsTotal": 1351,
+      "countsAreAdditive": false,
+      "typecheckExit": 0,
+      "confirmedFindingsFixed": 1,
+      "parentReviewed": true,
+      "independentlyReviewed": false,
+      "unrelatedPendingPinsPreserved": 291,
+      "guiNativeEffectsOrScreenshots": false,
+      "scope": "Generic MenuBarExtra submenu/separator and bounded primitive metadata/shortcut serialization, exact current-session left/right menu clicks, ordinary zero-argument actions and asynchronous outcomes through existing private child/manager/event path. Not generic native menus, complex icons/shortcuts/Option alternates, saved activation, metadata publication or refresh policy; no new actual native/GUI/full Desktop/root/build/stage/installed/third-party/account/human acceptance",
+      "evidence": ".beads/reports/2026-10-18-raycast-generic-menu-transport.md"
+    },
     "installedExtensionSelectionDesktop": {
       "beads": "tockteam-qwzg.8.13.8",
       "sourceCommit": "ae7a3386b1b0b473e904614655815e2077f55246",
@@ -1028,12 +1057,14 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-menu.test.ts",
+        "source": "tests/user-raycast-menu*.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Only Color Picker saved-color projection is admitted by Main"
+      "menuTransportBeads": "tockteam-qwzg.8.14.1",
+      "genericMenuRefreshBeads": "tockteam-qwzg.8.14",
+      "limitations": "Bounded generic menu data and exact typed clicks are source-verified through real first-party children; Main still admits only the Color Picker saved-color projection. Generic native title/icon/tooltip/shortcut/Option alternate behavior, saved activation, queued native interactions and bounded/coalesced refresh remain missing or unverified"
     },
     {
       "id": "menu-lifecycle",
