@@ -501,7 +501,7 @@ function LauncherSettingsContents({ locale, navigation }: SettingsSectionProps):
       </SectionCard>
 
       <SectionCard icon={<Check aria-hidden="true" className="size-4" />} title={t('sectionAbout')} description="Compatibility inventory is explicit even while provider slices are staged.">
-        <Field title="Catalog Coverage" description="The settings catalog is generated from the pinned Ueli parity manifest."><Badge variant="secondary">{launcherCountText(localeTag(locale), 'catalogRows', LAUNCHER_SETTING_CATALOG_COUNT, `${LAUNCHER_SETTING_CATALOG_COUNT} Rows · 102 Runtime Keys`)}</Badge></Field>
+        <Field title="Catalog Coverage" description="The settings catalog is generated from the pinned Ueli parity manifest."><Badge variant="secondary">{launcherCountText(localeTag(locale), 'catalogRows', LAUNCHER_SETTING_CATALOG_COUNT, `${LAUNCHER_SETTING_CATALOG_COUNT} Rows · 103 Runtime Keys`)}</Badge></Field>
         <Field title="Appearance Ownership" description={launcherFixedText('The compatibility appearance.themeSource value is retained, but the active mode and skin follow the DSH TockTeam Appearance owner.')}><Badge variant="outline">{launcherFixedText('Follows TockTeam Appearance')}</Badge></Field>
         <Field title="Browser Grant" description="Custom-browser identity is status-only here; selection and revocation are native operations."><Badge variant="secondary">{launcherCustomBrowserStatusLabel(snapshot.customBrowserStatus ?? 'none')}</Badge></Field>
         <Field title="Diagnostics" description="Bounded launcher diagnostics are retained without secret or path material."><span className="max-w-full truncate text-xs text-muted-foreground">{snapshot.logs.at(-1) ?? launcherFixedText('No launcher diagnostics.')}</span></Field>

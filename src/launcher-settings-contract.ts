@@ -4,6 +4,7 @@ import { LAUNCHER_COMPOSITION } from './launcher-contract.ts'
 import { LAUNCHER_INTERNAL_SETTING_KEYS, LAUNCHER_RUNTIME_SETTING_KEYS, LAUNCHER_SENSITIVE_SETTING_KEYS, LAUNCHER_MAIN_OWNED_SETTING_KEYS, isLauncherRuntimeSettingKey } from './launcher-setting-keys.ts'
 import { LAUNCHER_TERMINALS, isLauncherTerminalIds, isLauncherTerminalPrefix } from './launcher-terminal-config.ts'
 import { isLauncherWorkflowSettings } from './launcher-workflow-contract.ts'
+import { LAUNCHER_COMMAND_FALLBACK_SETTING, snapshotLauncherCommandFallbacks } from './launcher-command-fallbacks.ts'
 
 export { LAUNCHER_INTERNAL_SETTING_KEYS, LAUNCHER_SENSITIVE_SETTING_KEYS, LAUNCHER_MAIN_OWNED_SETTING_KEYS, LAUNCHER_RUNTIME_SETTING_KEYS }
 
@@ -144,7 +145,7 @@ function safeScalar(value: unknown, maxLength = MAX_TEXT): boolean {
   return typeof value === 'string' && value.length <= maxLength && !/[\0\r\n]/u.test(value)
 }
 
-/** Validate a renderer-provided value for any one of the 102 allowlisted keys. */
+/** Validate a renderer-provided value for any one of the 103 allowlisted keys. */
 export function isLauncherRendererSettingValue(key: string, value: unknown): boolean {
   if (!isLauncherRuntimeSettingKey(key)) return false
   switch (key) {
@@ -248,6 +249,7 @@ export function isLauncherRendererSettingValue(key: string, value: unknown): boo
     case 'window.hideWindowOn': return hideWindowOn(value)
     case 'window.scrollBehavior': return value === 'auto' || value === 'smooth' || value === 'instant'
     case 'window.vibrancy': return typeof value === 'string' && VIBRANCY.has(value)
+    case LAUNCHER_COMMAND_FALLBACK_SETTING: return snapshotLauncherCommandFallbacks(value) !== undefined
     case 'favorites':
     case 'searchEngine.excludedItems': return boundedStringArray(value, 50_000)
     default: return safeScalar(value)
