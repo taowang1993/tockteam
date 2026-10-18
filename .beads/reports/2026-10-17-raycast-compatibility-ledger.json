@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "HUD API/private transport saved 9249278e/6ba53ec1/e6aab774/9def9181/1203aae4. Exact title/PopToRootType/options and captured provider awaited; existing child pipe owns 8 pending/live/failed-cleanup handles with fixed10s presentation bounds. Startup queue admission and background/menu suppression preserved, native-effect allowance unchanged. Cleanup preserves undefined rejection, single original child-stop error, late failed handle custody and explicit retry; concurrent stops share one attempt. Actual production Desktop presenter, centered pill, owner hiding and root-close options remain UNIMPLEMENTED and task14 OPEN. Public/real-child REDs -> GREEN; final regression26/26/noEmit0, independent30/30/0remaining findings within implemented slice, stable broader1622pass/27skips/0fail/1649total. Cumulative cleanup222available logs/13445distinct recorded diagnostic groups,15roots/9wrappers/1recorded workers ESRCH; missing prior107-group audit remains historical/excluded. 131unique matching source pins/37unique requirements/reference match. Full HUD/feedback/handoff and guarded rendered/native/installed/human gates OPEN.",
+  "checkpoint": "HUD Desktop source saved 2ebedcc9 and fixture correction aaccbe13: exact Main owner/frame/display binding, isolated scriptless passive themed centered pill, inactive show/controller hide, cleanup custody before load, Host two-second reading timer, applied root/search options and Suspended view/draft retention. Canceled dispatched UI receipts reconcile through original deadline, early native close replies before retirement, confirmed cleanup is not repeated; root-pop retires passive Host/child Toast records and preserves accepted actors. Seven development findings fixed. Focused141/141/noEmit0; independent64/64 plus fixture9/9/zero remaining source findings/all3 references; frozen broader1669pass/27skip/0fail/1696total. Cumulative cleanup275available logs/15229distinct recorded diagnostic groups/18roots/12wrappers/1recorded worker ESRCH; missing prior107-group audit historical/excluded. 141unique matching pins/37unique requirements/reference match. Task14/full HUD/feedback/handoff remain OPEN; guarded rendered/native/signed/installed/human proof and confirmAlert remain required.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "b53c4d3911ee8af7fe516035b07d844a9ec60bcbc52605d9ca6b40d64f0e5798"
+      "sha256": "96e1858ca0a5dc47f05b663a78375cde89d6e2969a845b99ce7c240d52daf321"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -55,15 +55,15 @@
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "fcea72dc6a94b2bf1016a0ebce5557d602a2a3b0170b673c44bb0400f2d0282f"
+      "sha256": "9ab87e6b7ce855ecce6bd267752ec5e62f0afa32c4c812e00a5707c6f7ece095"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "90efb0381fa80272bfb812dbec82bdfa21041093447a98f5ae6ad69396ff75c3"
+      "sha256": "8d61025b9e813c6f39571179bde259e750f77c8b8192e536a4c213816aec4037"
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "37256b82bc18c4188ee88b5776ef64d8ee668e9166cee2a42b81225d0b269578"
+      "sha256": "e1b0e591e5810186e1b4c87e514ccc1ed300829d57b447de67cc36a3312e10cd"
     },
     {
       "path": "src/user-raycast-renderer.ts",
@@ -111,7 +111,7 @@
     },
     {
       "path": "src/launcher.ts",
-      "sha256": "d569318371a60af962b1ef5efdd81589f75f2b664f5a888d046d1a1e0fea8a42"
+      "sha256": "1936d9027ac32f1d42ceb218c9f1a9f1c5bdfdfee816e4bf00234e692b44e77a"
     },
     {
       "path": "scripts/user-raycast-command-owner-proof.mjs",
@@ -269,7 +269,7 @@
     },
     {
       "path": "src/user-raycast-hud-contract.ts",
-      "sha256": "f974a54466a5ffb2299e99f9f052f00c856660991102e0b8d921712816491b88"
+      "sha256": "f57656d380b4669f1a84a3f663bb3344d572dc2bd52715e1261e6dcaecd0c019"
     },
     {
       "path": "tests/user-raycast-hud-api.test.ts",
@@ -277,7 +277,7 @@
     },
     {
       "path": "src/user-raycast-hud-session.ts",
-      "sha256": "72b38f332df334c5f272bc56be66b361509339ce74cf98e520db37dbc4c70a76"
+      "sha256": "9ed1a153b91771e3a8f9017ae04c6c7353fded94da5d67af29662e05987f9307"
     },
     {
       "path": "tests/user-raycast-hud-runtime.test.ts",
@@ -285,7 +285,7 @@
     },
     {
       "path": "tests/user-raycast-hud-session.test.ts",
-      "sha256": "9cf10cbea2f7cb02b3babbda20fb749b8c09b3f0f34fea5090211508253d0472"
+      "sha256": "17c0363ecfd5e746772eadab166e5b915c5b961c8f4eddbf192c6b6849826d64"
     },
     {
       "path": "tests/fixtures/user-raycast-hud.ts",
@@ -330,6 +330,46 @@
     {
       "path": "tests/user-raycast-trash.test.ts",
       "sha256": "59be61b93a6a7bd4cfa81cd8756b67ca7c1740c4351bdf271471e129da47aa60"
+    },
+    {
+      "path": "src/user-raycast-desktop-hud.ts",
+      "sha256": "972afe94a2bca71f88c77a8a04eed81d4c22d7af56976e4d47ed4ecb72994a67"
+    },
+    {
+      "path": "src/user-raycast-hud-document.ts",
+      "sha256": "f6c5105824779128f9766daa082f0ed06c2d694e3eaf6dd67f0c666ad63a5d90"
+    },
+    {
+      "path": "tests/launcher-renderer-invocation.test.ts",
+      "sha256": "260cc52aada4aba861bd73cf4cff9deca0da0bbc410416b7d2797fb1ebdd27d1"
+    },
+    {
+      "path": "tests/user-raycast-command-owner-main.test.ts",
+      "sha256": "c4393307582592c585cf3d1982e28b02cbcdf118f130fb608f932c267d253c2d"
+    },
+    {
+      "path": "tests/user-raycast-command-owner-renderer.test.ts",
+      "sha256": "2bc08643656453a665fcbf591ad94cb9e168c12b1789d0d2aa7133e5bc1c786e"
+    },
+    {
+      "path": "tests/user-raycast-hud-close-contract.test.ts",
+      "sha256": "068865acb0064188d6ef320c5616abfcce4ccdc16240e5b12927d5f104273f70"
+    },
+    {
+      "path": "tests/user-raycast-hud-close-runtime.test.ts",
+      "sha256": "a8e7c30683c2af961476d931d91f4129392997e4b8d357996498ce073e25ec2f"
+    },
+    {
+      "path": "tests/user-raycast-hud-desktop.test.ts",
+      "sha256": "74c4a3a6c8423bdc86718a577f6d4be6b9835c5474503e76daf4754d07a0a10a"
+    },
+    {
+      "path": "tests/user-raycast-hud-document.test.ts",
+      "sha256": "15271a6a6614620de643a0b7f8f0552c6d7655f7527b52a2e6b2d01bac7d96f1"
+    },
+    {
+      "path": "tests/user-raycast-hud-launcher.test.ts",
+      "sha256": "529a0680ee0fcd9bfb28260c8d74cbb1a9d172b9e135a95768305a9488d9f5a0"
     }
   ],
   "verification": {
@@ -700,7 +740,7 @@
       "evidence": ".beads/reports/2026-10-17-raycast-api-fixture.md",
       "scope": "Explicit current import census and 17 legacy aliases plus related pure SDK checks; not full API or release coverage",
       "historicalCheckpoint": true,
-      "currentIntegration": "hudOwnership"
+      "currentIntegration": "hudDesktop"
     },
     "currentFilePicker": {
       "focusedPassed": 44,
@@ -1197,7 +1237,7 @@
       "evidence": ".beads/reports/2026-10-18-raycast-startup-feedback.md",
       "scope": "Bounded truthful startup Toast/HUD transport, inert kind and menu/background silence, including suppression without idle renewal. Source/real offline first-party child/fake-native/pure and retained selected binding checks; no returned mutable Toast handle/update/hide/actions, full visible Toast/HUD/options/completion or confirmAlert. No actual AppKit/Electron/native/account/new third-party/product build/stage/installed/human acceptance.",
       "historicalCheckpoint": true,
-      "currentIntegration": "hudOwnership"
+      "currentIntegration": "hudDesktop"
     },
     "toastHandles": {
       "beads": "tockteam-qwzg.8.2.12",
@@ -1797,7 +1837,96 @@
       "rootBuildStageInstalledVerified": false,
       "screenshotsProduced": false,
       "evidence": ".beads/reports/2026-10-18-raycast-hud-ownership.md",
-      "scope": "HUD public validation/private ownership source and actual first-party offline child/fake-native tests only. Production Desktop presentation and options still need implementation; no full HUD/feedback or handoff acceptance."
+      "scope": "HUD public validation/private ownership source and actual first-party offline child/fake-native tests only. Production Desktop presentation and options still need implementation; no full HUD/feedback or handoff acceptance.",
+      "historicalCheckpoint": true,
+      "currentIntegration": "hudDesktop"
+    },
+    "hudDesktop": {
+      "beads": "tockteam-qwzg.8.2.14",
+      "sourceCommits": [
+        "2ebedcc9",
+        "aaccbe13"
+      ],
+      "finalSourceCommit": "2ebedcc9",
+      "finalVerifiedSnapshot": "aaccbe13",
+      "taskAcceptanceComplete": false,
+      "parentComplete": false,
+      "productionDesktopPresenterWiredInSource": true,
+      "centeredPassivePillSource": true,
+      "currentLauncherThemeAndSkin": true,
+      "explicitColorScheme": true,
+      "scriptlessHashedStyleCsp": true,
+      "isolatedNonpersistentWindow": true,
+      "captureExactWindowFrameAndDisplay": true,
+      "showInactiveAndExistingControllerHide": true,
+      "menuOwnershipIndependentOfLauncher": true,
+      "cleanupCustodyBeforeLoad": true,
+      "shownReceiptAwaitedAndAbortAware": true,
+      "readingWindowMs": 2000,
+      "readingWindowIsTockTeamPolicy": true,
+      "oneNativePresentationAtATime": true,
+      "failedCleanupBlocksReplacementUntilExplicitRetry": true,
+      "exactRendererCloseOptionsAndAppliedReceipt": true,
+      "popToRootTypeValues": [
+        "default",
+        "immediate",
+        "suspended"
+      ],
+      "defaultUsesExistingLauncherRootPolicy": true,
+      "clearOuterSearchAndScroll": true,
+      "suspendedRetainsViewAndDraft": true,
+      "popDoesNotInvokeOrdinaryCommandClose": true,
+      "lateDispatchedReceiptRetainedThroughOriginalDeadline": true,
+      "earlyCloseFailurePrecedesActivityRelease": true,
+      "confirmedCloseNotRepeated": true,
+      "passiveToastRetirementHostAndChild": true,
+      "acceptedActionFieldToastActorsPreserved": true,
+      "sequentialFortySuppressedToastsComplete": true,
+      "nativeAuthorityUnchanged": true,
+      "closeMainWindowAdopted": false,
+      "finalFocusedPassed": 141,
+      "finalFocusedFailed": 0,
+      "finalFocusedSkipped": 0,
+      "finalFocusedLog": "/tmp/tockteam-raycast-hud-desktop-final-focused.log",
+      "finalFocusedManifest": "/tmp/tockteam-raycast-hud-desktop-final-focused-root.json",
+      "typecheckExit": 0,
+      "typecheckLog": "/tmp/tockteam-raycast-hud-desktop-typecheck-eighth.log",
+      "independentPassed": 64,
+      "independentFixtureAddendumPassed": 9,
+      "independentFixtureAddendumLog": "/tmp/tockteam-raycast-hud-renderer-fixture-review-aaccbe13.log",
+      "independentFixtureAddendumNoChildGroups": true,
+      "independentFailed": 0,
+      "independentSkipped": 0,
+      "independentRemainingFindingsWithinImplementedSlice": 0,
+      "independentReviewer": "/root/menu_deadline_review",
+      "allThreeReviewReferencesApplied": true,
+      "independentLog": "/tmp/tockteam-raycast-hud-independent-review-2ebedcc9.log",
+      "independentCleanup": "/tmp/tockteam-raycast-hud-independent-review-2ebedcc9.cleanup.json",
+      "confirmedDevelopmentFindingsFixed": 7,
+      "allUserAndSelectedBundledContractsPassed": 1669,
+      "allUserAndSelectedBundledContractsFailed": 0,
+      "allUserAndSelectedBundledContractsSkipped": 27,
+      "allUserAndSelectedBundledContractsTotal": 1696,
+      "finalBroaderExit": 0,
+      "finalManifestMatchesCurrentSelection": true,
+      "finalBroaderLog": "/tmp/tockteam-raycast-hud-desktop-broader-final.log",
+      "countsAreAdditive": false,
+      "cleanupAuditAvailableLogs": 275,
+      "freshRecordedDiagnosticGroupsStopped": 15229,
+      "recordedRootGroupsStopped": 18,
+      "recordedWrappersRecheckedStopped": 12,
+      "recordedWorkerPidsRecheckedStopped": 1,
+      "priorUnavailable107GroupAuditRemainsHistoricalAndExcluded": true,
+      "cleanupEvidence": "/tmp/tockteam-raycast-hud-desktop-cleanup.json",
+      "guardedBrowserRenderedUiVerified": false,
+      "pixelPaintVerified": false,
+      "actualNativeFocusStackingDisplayAccessibilityVerified": false,
+      "actualNativeInteractionVerified": false,
+      "electronOrSignedPackageLoadingVerified": false,
+      "rootBuildStageInstalledVerified": false,
+      "screenshotsProduced": false,
+      "evidence": ".beads/reports/2026-10-18-raycast-hud-desktop.md",
+      "scope": "Main binding, passive window/document, close/root options, lifetime and Toast retirement are source/DOM/fake-native/actual offline first-party child tested. Not guarded GUI/native/Desktop/signed/installed/human acceptance; confirmAlert/full feedback/handoff remain open."
     }
   },
   "requirements": [
@@ -2169,13 +2298,13 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-toast-{api,contract,runtime,renderer,limits,completion,deadline,running,concurrent-native,independent,independent-limits,late-native,retirement-renderer,presentation-contract,presentation-runtime,presentation-limits,dismiss-contract,dismiss-runtime,dismiss-limits}.test.ts; retained startup/menu/owner/native/navigation/runtime/preload/IPC and preview checks; tests/user-raycast-toast-expiry-{renderer,runtime,styles}.test.ts and in-memory production CSS; src/user-raycast-hud-{contract,session}.ts; tests/user-raycast-hud-{api,session,runtime}.test.ts",
+        "source": "tests/user-raycast-toast-{api,contract,runtime,renderer,limits,completion,deadline,running,concurrent-native,independent,independent-limits,late-native,retirement-renderer,presentation-contract,presentation-runtime,presentation-limits,dismiss-contract,dismiss-runtime,dismiss-limits}.test.ts; retained startup/menu/owner/native/navigation/runtime/preload/IPC and preview checks; tests/user-raycast-toast-expiry-{renderer,runtime,styles}.test.ts and in-memory production CSS; src/user-raycast-hud-{contract,session}.ts; tests/user-raycast-hud-{api,session,runtime}.test.ts; src/user-raycast-{desktop-hud,hud-document}.ts; tests/user-raycast-hud-{close-contract,close-runtime,desktop,document,launcher}.test.ts; selected Main and launcher invocation/security/controller checks",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-hud-ownership.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-hud-desktop.md"
       },
       "beads": "tockteam-qwzg.8.2",
-      "limitations": "Production Desktop HUD presenter, centered pill, owner hiding and root-close options are still unimplemented. HUD API/private completion and cleanup ownership are source-tested only. Toast source includes exact receipts/dismissal/reading windows/Animated lifetime; guarded browser/native/installed/human proof and session-preserving confirmAlert/full feedback acceptance remain open.",
+      "limitations": "Production Main HUD binding, centered pill, owner hiding and close/root options now have source/DOM/fake-native/actual offline first-party child proof. Actual focus/stacking/display/accessibility, painted/theme screenshots, guarded browser/native/signed/installed/human acceptance and session-preserving confirmAlert/full feedback remain open. Historical HUD ownership report certifies only its saved API/transport revision.",
       "startupFeedbackBeads": "tockteam-qwzg.8.2.11",
       "completedMembers": [
         "Bounded primitive startup feedback waits for actual ready ownership and retains order without Host guard relaxation",
@@ -2188,7 +2317,7 @@
         "Post-ready showToast/show/hide await exact applied DOM receipts through existing IPC, ordered private acknowledgements, bounded pending operations and fixed presentation deadlines; pending receipts retain no-view ownership, suppressed/headless completion needs no renderer, void setter failures revoke/report, and stale-session receipts/timers are inert. Pre-ready queue admission remains an explicit startup exception. Source/actual first-party child/fake-native/injected-clock/DOM evidence only, not painted pixels.",
         "Manual Dismiss Notification waits for exact child confirmation, reconciles the original handle, preserves crossed replacements and accepted callbacks, and revokes stale controls without new native authority. Pending confirmations are bounded/timed/owned; passive foreground no-view rows retain the fixed window. A pre-ready render error now fences later ready and queued feedback, with delayed-error RED/GREEN. Source/actual first-party child/fake-native/injected-clock/DOM evidence only.",
         "Finished Toast reading windows pause remaining time on hover/focus/pending callback/inactive/hidden state; Animated rows have no reading timer and a compiled reduced-motion-gated ring. Expiry awaits exact child dismissal, old timers/failures are inert, and Host hard cutoff removes rows while accepted callbacks retain outcomes. Source/actual-first-party-child/fake-native/injected-clock/DOM/compiled-CSS evidence only.",
-        "HUD validates exact literal title/options/PopToRootType and awaits a captured owned provider. Existing child pipe bounds pending/live/failed-cleanup handles, captures exact origin, preserves startup admission/suppression/native authority, and retains late/failed cleanup for explicit retry while sharing concurrent close attempts. API/actual-first-party-child/fake-native source proof only; production Desktop presenter and options remain incomplete."
+        "HUD validates exact literal title/options/PopToRootType and awaits captured owned completion. Existing child pipe bounds handles and preserves startup/suppression/native authority. Production Main captures exact owner/display, loads the isolated passive themed centered pill, shows inactive/hides through the existing controller, and owns cleanup before load plus the two-second reading window. Exact renderer receipts apply Default/Immediate root return, Suspended view/draft retention and clearRootSearch without closing accepted child work. Canceled dispatched receipts reconcile within their original deadline; passive Host/child Toasts retire while accepted callbacks keep original native context. Source/DOM/fake-native/actual offline first-party child proof only; guarded native/rendered/installed/human acceptance remains incomplete."
       ],
       "toastHandlesBeads": "tockteam-qwzg.8.2.12"
     },
@@ -2589,7 +2718,7 @@
     "dispatchAndLifecycle": "Activated generic menu timer/floors/backoff/teardown now have finite source evidence in menuRefresh. Continue independent deep-link owner/slug/JSON/fallback/type/unknown-command behavior, no-view opt-in/settings/status and full SDK menu lifecycle without Raycast scheme takeover.",
     "runtime": "Audit concrete real-Node streaming/children/WebSocket/WASM/helper lifetimes, not import counts; do not deliberately regress working real Node to Tinycast exclusions",
     "custody": "Audit all per-extension/command preferences, support/assets, metadata, scheduler/menu records and uninstall cleanup; preserve existing compatibility IDs/data and user disablement",
-    "feedback": "Implement and wire actual owned Desktop centered HUD/pill, owner hide and clearRootSearch/immediate/suspended/default behavior without killing accepted child work; then session-preserving confirmAlert and full guarded rendered/native/installed/human feedback proof. Keep exact identity, startup/suppression, original native authority and finite lifetime/cleanup rules."
+    "feedback": "Verify the now-wired owned Desktop HUD centered pill, owner hiding and clearRootSearch/Default/Immediate/Suspended behavior through guarded rendered/native/signed/installed/human proof. Continue session-preserving confirmAlert and full feedback acceptance. Preserve exact identity, startup/suppression, original accepted native authority and finite lifetime/cleanup; source proof is not visual acceptance."
   },
   "interpretation": "Current finite inventory and proving-scope map, not a completion claim. Missing or partial rows remain work under Beads; historical reports and closed leaves do not satisfy broader final gates. Rendered artifacts prove their captured source pins only: newer backend runtime checks do not silently refresh earlier full visual/composition evidence. The October3 ledger remains unchanged."
 }
