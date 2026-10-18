@@ -19,7 +19,7 @@
   "sourcePins": [
     {
       "path": "src/user-raycast-launch.ts",
-      "sha256": "b334ba2acfea7e8454f9a4ecf1fb42007080d615e67c472f27d1a1644da3498e"
+      "sha256": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e"
     },
     {
       "path": "src/user-raycast-read.ts",
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "a5ead247e7738280730fed9fa9fa28a0939448e367031c586ceddab8b37dabad"
+      "sha256": "3398d3ad51939300957343dad4e4ac1dc96613d41a702852f004e83cbfa26407"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -107,7 +107,7 @@
     },
     {
       "path": "src/user-raycast-command-owner.ts",
-      "sha256": "ac59162ec767143f3fe0becfacacf29ef0f3f833424ddfa42b8166dc6a6511cd"
+      "sha256": "83ef87ea004f18ec32aabfda87327b6c7c86b1ecbaf35a911bb9092ccd5a9d6a"
     },
     {
       "path": "src/launcher.ts",
@@ -126,9 +126,36 @@
     { "path": "scripts/user-raycast-file-picker-proof.mjs", "sha256": "3d67735530f2986ad05da2b6fc3e5f0b5fbcec758a2a9ad0ec35eec8f3f26978" },
     { "path": "scripts/user-raycast-command-metadata-proof.mjs", "sha256": "24677501da191cde777057d648877b49bff88d27d2030105eba3d0b1a202e55e" },
     { "path": "scripts/launcher-extension-settings-proof.mts", "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc" },
-    { "path": "tests/user-raycast-installed-inventory.test.ts", "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73" }
+    { "path": "tests/user-raycast-installed-inventory.test.ts", "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73" },
+    { "path": "tests/user-raycast-cross-command.test.ts", "sha256": "13a8bc1db8f001027870d86da0414e1a6970ff7c7d7079ac5e94c02710f92438" },
+    { "path": "tests/fixtures/user-raycast-command-owner.ts", "sha256": "c01d5517b716c369252768318aa959861d90c6a45ca98606bf42d8459635cc94" }
   ],
   "verification": {
+    "knownCrossExtensionLaunches": {
+      "beads": "tockteam-qwzg.8.13.6",
+      "sourceCommit": "05d8bf4f",
+      "finiteOwnerApiComplete": true,
+      "parentComplete": false,
+      "productionResolverAndPermissionUiWired": false,
+      "productionForeignRequestsRemainDenied": true,
+      "focusedPassed": 23,
+      "focusedFailed": 0,
+      "focusedSkipped": 0,
+      "focusedSoftwareGroupsStopped": 34,
+      "freshNativeGuiGroupEvidence": false,
+      "allUserRaycastPassed": 1216,
+      "allUserRaycastSkipped": 26,
+      "allUserRaycastFailed": 0,
+      "countsAreAdditive": false,
+      "typecheckExit": 0,
+      "confirmedInterimFindingsFixed": 2,
+      "independentSourceReviewFindings": 0,
+      "reviewModel": "openai-codex/gpt-6-astra:high",
+      "reviewRun": "60d6d7b0-04c7-4cfb-8090-fd9479e011e9",
+      "reviewedPinsStillMatch": 10,
+      "scope": "Exact independently approved Host-known target and fresh strict-true consent, captured per-install Manager/root/sibling custody, source/target recheck, existing ten-second deadline and cancellation. First-party real SDK children with simulated Host consent, not persistent multi-install selection, real alert dismissal, full Desktop/installed/native/third-party/human acceptance",
+      "evidence": ".beads/reports/2026-10-18-raycast-cross-extension-launches.md"
+    },
     "installedCommandInventory": {
       "beads": "tockteam-qwzg.8.13.5",
       "sourceCommit": "86dd57ad",
