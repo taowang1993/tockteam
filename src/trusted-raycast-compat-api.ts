@@ -144,7 +144,9 @@ export const List = Object.assign(list, {
 export const ListItem = List.Item, ListSection = List.Section
 export const MenuBarExtra = Object.assign(component('raycast-menu-bar'), {
   Section: component('raycast-menu-section'),
-  Item: component('raycast-menu-item'),
+  Submenu: component('raycast-menu-submenu'),
+  Separator: component('raycast-menu-separator'),
+  Item: (props: Record<string, unknown>) => element('raycast-menu-item', { ...props, shortcut: JSON.stringify(props.shortcut ?? null) }, React.Children.toArray(props.children as React.ReactNode)),
 })
 export const Grid = Object.assign(searchableCollection('raycast-grid'), {
   Fit: Object.freeze({ Contain: 'contain', Fill: 'fill' } as const),

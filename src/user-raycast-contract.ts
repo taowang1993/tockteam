@@ -24,7 +24,8 @@ export type UserRaycastFieldEvent = Readonly<{ sessionId: string; revision: numb
 export type UserRaycastSelectionEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'selectionChanged'; value: string | null }>
 export type UserRaycastDateEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'datePicked'; value: string | null }>
 export type UserRaycastFileEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fileRequested'; value?: never }>
-export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent | UserRaycastFileEvent
+export type UserRaycastMenuEvent = Readonly<{ sessionId: string; revision: number; eventId: string; kind: 'menuAction'; clickType: 'left-click' | 'right-click'; value?: never }>
+export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; eventId: string; kind: 'action' | 'searchChanged'; value?: string; requestId?: string }> | UserRaycastFieldEvent | UserRaycastSelectionEvent | UserRaycastDateEvent | UserRaycastFileEvent | UserRaycastMenuEvent
 export const isUserRaycastSelectionId = (value: unknown): value is string | null => value === null || typeof value === 'string' && value.length > 0 && value.length <= 128
 export function isUserRaycastFieldValue(kind: unknown, value: unknown): value is UserRaycastFieldValue {
   if (kind === 'file') return snapshotUserRaycastFilePaths(value) !== undefined
@@ -284,6 +285,8 @@ export function isUserRaycastEvent(value: unknown): value is UserRaycastEvent {
   if (value.kind === 'fileRequested') return session && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind'])
     && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128
   if (value.kind === 'datePicked') return session && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'value']) && isUserRaycastFieldValue('date', value.value)
+  if (value.kind === 'menuAction') return argumentRecord(value) && session && exact(value, ['sessionId', 'revision', 'eventId', 'kind', 'clickType'])
+    && (value.clickType === 'left-click' || value.clickType === 'right-click')
   if (value.kind === 'selectionChanged') return session && exact(value, ['sessionId', 'revision', 'eventId', 'requestId', 'kind', 'value'])
     && typeof value.requestId === 'string' && value.requestId.length > 0 && value.requestId.length <= 128 && isUserRaycastSelectionId(value.value)
   if (value.kind === 'fieldChanged' || value.kind === 'fieldFocused' || value.kind === 'fieldBlurred' || value.kind === 'fieldSearchChanged') return session

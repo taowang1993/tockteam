@@ -8,6 +8,52 @@ export function validMenuIcon(bytes: Buffer | undefined): bytes is Buffer {
     && bytes.readUInt32BE(20) > 0 && bytes.readUInt32BE(20) <= 1024
 }
 
+const menuProperties: Readonly<Record<string, readonly string[]>> = {
+  'raycast-menu-bar': ['title', 'tooltip', 'icon', 'isLoading'],
+  'raycast-menu-item': ['title', 'subtitle', 'tooltip', 'icon', 'shortcut', 'isAlternate', 'actionEventId'],
+  'raycast-menu-section': ['title'],
+  'raycast-menu-submenu': ['title', 'tooltip', 'icon'],
+  'raycast-menu-separator': [],
+}
+const menuRecord = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value)
+  && [Object.prototype, null].includes(Object.getPrototypeOf(value)) && Reflect.ownKeys(value).length <= 64
+  && Reflect.ownKeys(value).every(key => { const descriptor = Object.getOwnPropertyDescriptor(value, key)!; return typeof key === 'string' && descriptor.enumerable && Object.hasOwn(descriptor, 'value') })
+
+const menuChildren = (value: unknown): value is unknown[] => Array.isArray(value) && Object.getPrototypeOf(value) === Array.prototype && value.length <= 512
+  && Reflect.ownKeys(value).length === value.length + 1 && Array.from({ length: value.length }, (_, index) => Object.getOwnPropertyDescriptor(value, index))
+    .every(descriptor => descriptor?.enumerable && Object.hasOwn(descriptor, 'value'))
+
+/** Complements the shared frame gate; native rendering and activation remain separate. */
+export function isUserRaycastMenuTree(value: unknown): boolean {
+  if (!menuRecord(value) || Object.keys(value).sort().join(',') !== 'children,props,type' || value.type !== 'root' || !menuRecord(value.props) || !menuChildren(value.children) || value.children.length > 1) return false
+  let count = 0, items = 0, bytes = 0
+  const handles = new Set<string>()
+  const visit = (raw: unknown, depth: number, submenus: number): boolean => {
+    if (!menuRecord(raw) || Object.keys(raw).sort().join(',') !== 'children,props,type' || typeof raw.type !== 'string' || !Object.hasOwn(menuProperties, raw.type)
+      || !menuRecord(raw.props) || !menuChildren(raw.children) || depth > 16 || ++count > 512 || raw.children.length > 512) return false
+    const { type, props, children } = raw
+    if (type === 'raycast-menu-bar' && depth !== 0 || type === 'raycast-menu-item' && (++items > 256 || children.length !== 0)
+      || type === 'raycast-menu-separator' && children.length !== 0 || type === 'raycast-menu-submenu' && ++submenus > 8) return false
+    if ((type === 'raycast-menu-item' || type === 'raycast-menu-submenu') && typeof props.title !== 'string') return false
+    for (const [key, entry] of Object.entries(props)) {
+      if (!menuProperties[type]!.includes(key)) return false
+      if (entry === null) { if (key === 'actionEventId') return false; continue }
+      if (key === 'isLoading' || key === 'isAlternate') { if (typeof entry !== 'boolean') return false; continue }
+      const limit = key === 'tooltip' ? 4096 : key === 'shortcut' ? 2048 : key === 'icon' ? 16384 : 512
+      if (typeof entry !== 'string' || !entry.isWellFormed() || entry.includes('\0')) return false
+      const size = new TextEncoder().encode(entry).byteLength
+      if (size > limit || (bytes += size) > 65536) return false
+      if (key === 'actionEventId') { if (!/^action-(?:0|[1-9]\d{0,15})$/.test(entry) || handles.has(entry)) return false; handles.add(entry) }
+      if (key === 'shortcut') {
+        try { const shortcut: unknown = JSON.parse(entry); if (shortcut !== null && !menuRecord(shortcut)) return false }
+        catch { return false }
+      }
+    }
+    return children.every(child => visit(child, depth + 1, submenus))
+  }
+  return value.children.length === 0 || visit(value.children[0], 0, 0) && (value.children[0] as Record<string, unknown>).type === 'raycast-menu-bar'
+}
+
 /** Only the pinned saved-color actions are exposed; Pick Color needs a native helper we do not support. */
 export function colorPickerMenu(root: unknown, invoke: (eventId: string) => void): MenuItem[] {
   const menu = (root as Node | undefined)?.children?.find(node => node.type === 'raycast-menu-bar')

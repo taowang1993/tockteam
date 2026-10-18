@@ -6,7 +6,7 @@ import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, realpat
 import { tmpdir } from 'node:os'
 import { isAbsolute, join, resolve as resolvePath } from 'node:path'
 import { admitTrustedRaycastArtifact, readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
-import { validMenuIcon } from './user-raycast-menu.ts'
+import { isUserRaycastMenuTree, validMenuIcon } from './user-raycast-menu.ts'
 import { isUserRaycastAppearance, userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
 import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys, type UserRaycastFilePickerOptions } from './user-raycast-files.ts'
 import { userRaycastCommandLaunchFailure, isUserRaycastCommandLaunch, snapshotUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchType } from './user-raycast-launch.ts'
@@ -31,13 +31,13 @@ type MetadataMessage = ReadIdentity & ({ type: 'command-metadata'; request: User
 type FilePickerProvider = (owner: UserRaycastOwner, options: UserRaycastFilePickerOptions, isCurrent: () => boolean, signal: AbortSignal) => Promise<readonly string[] | null>
 type ApplicationLookupProvider = (owner: UserRaycastOwner, request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => unknown
 type ClipboardReadProvider = (owner: UserRaycastOwner, request: UserRaycastClipboardRequest, isCurrent: () => boolean, signal: AbortSignal) => unknown
-type Session = { metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; readSequences: { application: number; clipboard: number; launch: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: { eventId: string; revision: number; nativeUsed: boolean }; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
+type Session = { metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; readSequences: { application: number; clipboard: number; launch: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: { eventId: string; revision: number; nativeUsed: boolean }; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
 type FieldOutcome = { type: 'field-outcome'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string; succeeded: boolean; message: string }
 type NativeRequest = { type: 'native'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string } & ({ kind: 'copy'; text: string } | { kind: 'openWeb'; url: string } | { kind: 'showInFinder'; path: string } | { kind: 'openFile'; path: string } | { kind: 'trash'; paths: readonly string[] } | { kind: 'openApplication'; target: string; application: UserRaycastApplication })
 const frameBytes = 1024 * 1024
 const readRequestSequence = (channel: 'application' | 'clipboard' | 'metadata' | 'launch', value: unknown): number => typeof value === 'string' && value.startsWith(`${channel}-`) && /^[1-9]\d{0,15}$/.test(value.slice(channel.length + 1)) ? Number(value.slice(channel.length + 1)) : NaN
 const isDetailText = (value: unknown): value is string => typeof value === 'string' && Buffer.byteLength(value) <= 16384
-const types = new Set(['root', 'raycast-list', 'raycast-list-item', 'raycast-section', 'raycast-detail', 'raycast-detail-metadata', 'raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-tag', 'raycast-detail-link', 'raycast-empty', 'raycast-dropdown', 'raycast-dropdown-item', 'raycast-grid', 'raycast-grid-item', 'raycast-action-panel', 'raycast-action-section', 'raycast-action', 'raycast-menu-bar', 'raycast-menu-section', 'raycast-menu-item', 'raycast-form', 'raycast-text-field', 'raycast-form-dropdown', 'raycast-form-dropdown-item', 'raycast-form-description', 'raycast-form-separator'])
+const types = new Set(['root', 'raycast-list', 'raycast-list-item', 'raycast-section', 'raycast-detail', 'raycast-detail-metadata', 'raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-tag', 'raycast-detail-link', 'raycast-empty', 'raycast-dropdown', 'raycast-dropdown-item', 'raycast-grid', 'raycast-grid-item', 'raycast-action-panel', 'raycast-action-section', 'raycast-action', 'raycast-menu-bar', 'raycast-menu-section', 'raycast-menu-item', 'raycast-menu-submenu', 'raycast-menu-separator', 'raycast-form', 'raycast-text-field', 'raycast-form-dropdown', 'raycast-form-dropdown-item', 'raycast-form-description', 'raycast-form-separator'])
 const validImage = (props: Record<string, unknown>): boolean => isUserRaycastGridImageProjection(props)
   && ['contentLight', 'contentDark', 'contentFallbackLight', 'contentFallbackDark'].every(key => !Object.hasOwn(props, key) || isUserRaycastRasterSource(props[key]) || isUserRaycastSVGSource(props[key]))
 const dateActionKey = (value: string, type: unknown): number => { const date = new Date(value); if (type === 'date') date.setHours(0, 0, 0, 0); return date.getTime() }
@@ -173,7 +173,7 @@ export class UserRaycastManager {
       const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
       let resolve!: () => void; let reject!: (error: Error) => void
       const ready = new Promise<void>((yes, no) => { resolve = yes; reject = no })
-      const session: Session = { ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), readSequences: { application: 0, clipboard: 0, launch: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, candidate: chosen, id, revision: -1, actions: new Set(), dateActions: new Map(), searchable: false, fields: new Map(), ...(chosen.mode === 'no-view' ? { action: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
+      const session: Session = { ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), readSequences: { application: 0, clipboard: 0, launch: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), dateActions: new Map(), searchable: false, fields: new Map(), ...(chosen.mode === 'no-view' ? { action: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
       this.session = session
       const fail = (error: Error): void => {
         if (this.session !== session) return
@@ -293,9 +293,9 @@ export class UserRaycastManager {
                 if (this.session === session && session.action === action) child.stdin.write(`${JSON.stringify({ type: 'native-result', revision: message.revision, eventId: message.eventId, requestId: message.requestId, succeeded: false, message: error instanceof Error ? error.message.slice(0, 512) : `${label} failed` })}\n`)
               })
             } else if (message.type === 'ready' || message.type === 'patch') {
-              if (message.revision <= session.revision || (session.revision === -1) !== (message.type === 'ready') || !validNode(message.root) || inspectTrustedRaycastProjection(message.root).rootBytes > frameBytes) throw new Error('Invalid extension projection')
+              if (message.revision <= session.revision || (session.revision === -1) !== (message.type === 'ready') || !validNode(message.root) || chosen.mode === 'menu-bar' && !isUserRaycastMenuTree(message.root) || inspectTrustedRaycastProjection(message.root).rootBytes > frameBytes) throw new Error('Invalid extension projection')
               session.revision = message.revision
-              session.actions = new Set<string>()
+              session.actions = new Set<string>(); session.menuActions = new Set<string>()
               session.dateActions = new Map()
               session.fields = new Map()
               const ids = new Set<string>()
@@ -303,6 +303,7 @@ export class UserRaycastManager {
                 if ((node.type === 'raycast-list-item' || node.type === 'raycast-grid-item') && typeof node.props.id === 'string') ids.add(node.props.id)
                 if (typeof node.props.actionEventId === 'string') {
                   session.actions.add(node.props.actionEventId)
+                  if (node.type === 'raycast-menu-item') session.menuActions.add(node.props.actionEventId)
                   if (node.props.pickDateType !== undefined) session.dateActions.set(node.props.actionEventId, { type: node.props.pickDateType, ...(typeof node.props.min === 'string' ? { min: node.props.min } : {}), ...(typeof node.props.max === 'string' ? { max: node.props.max } : {}) })
                 }
                 if ((node.type === 'raycast-text-field' || node.type === 'raycast-dropdown') && typeof node.props.fieldEventId === 'string') session.fields.set(node.props.fieldEventId, { kind: node.props.fieldKind, searchable: node.props.fieldKind === 'dropdown' && node.props.searchable === true,
@@ -395,9 +396,10 @@ export class UserRaycastManager {
       if (event.sessionId !== session.id || !picker) throw new Error('Date action is stale or invalid')
       if (typeof event.value === 'string' && (picker.min !== undefined && dateActionKey(event.value, picker.type) < dateActionKey(picker.min, picker.type) || picker.max !== undefined && dateActionKey(event.value, picker.type) > dateActionKey(picker.max, picker.type))) throw new Error('Date action selection is outside the allowed range')
     }
+    if (event.kind === 'menuAction' && (session.candidate.mode !== 'menu-bar' || !session.menuActions.has(event.eventId))) throw new Error('Menu action is stale or invalid')
     if (event.kind === 'action' && (session.dateActions.has(event.eventId) || !session.actions.has(event.eventId) && event.eventId !== session.navigation)) throw new Error('Extension action is stale')
     // Back has one dedicated bounded handle, not permission to use clipboard/native effects.
-    if (event.kind === 'action' || event.kind === 'datePicked') session.action = { eventId: event.eventId, revision: event.revision, nativeUsed: event.eventId === session.navigation }
+    if (event.kind === 'action' || event.kind === 'datePicked' || event.kind === 'menuAction') session.action = { eventId: event.eventId, revision: event.revision, nativeUsed: event.eventId === session.navigation }
     session.child.stdin.write(`${JSON.stringify({ type: 'event', ...event })}\n`)
   }
   private chooseFiles(session: Session, event: UserRaycastFileEvent): Promise<void> {

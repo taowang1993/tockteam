@@ -30,7 +30,7 @@ if (mode !== 'view' && mode !== 'no-view' && mode !== 'menu-bar') throw new Erro
 let revision = -1
 let ready = false
 let handles = new Map<string, (value?: string | null) => unknown>()
-let dateActions = new Set<string>()
+let dateActions = new Set<string>(), menuActions = new Set<string>()
 let searchHandler: ((value: string) => unknown) | undefined
 let selectionHandler: ((value: string | null) => unknown) | undefined
 let selectionIds = new Set<string>(), actionSequence = 0
@@ -63,6 +63,7 @@ const serialize = (value: Node | string): unknown => {
   const props: Record<string, string | number | boolean | null | readonly string[]> = {}
   // Tag callbacks acquire handles only through the private runtime, never caller props.
   if ((value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && Object.hasOwn(value.props, 'actionEventId')) throw new Error(`Invalid extension projection: caller-supplied Detail ${value.type === 'raycast-detail-tag' ? 'tag' : 'link'} handle`)
+  if (value.type === 'raycast-menu-item' && Object.hasOwn(value.props, 'actionEventId')) throw new Error('Invalid extension projection: caller-supplied menu handle')
   const fileField = value.type === 'raycast-text-field' && value.props.fieldKind === 'file'
   for (const [key, entry] of Object.entries(value.props)) {
     if (fileField && ['value', 'defaultValue', 'fileNames'].includes(key)) continue
@@ -86,10 +87,11 @@ const serialize = (value: Node | string): unknown => {
   }
   if ((value.type === 'raycast-action' || value.type === 'raycast-menu-item' || value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && typeof value.props.onAction === 'function') {
     const id = value.actionId!
-    const action = value.props.onAction as (event?: { type: 'left-click' }) => unknown
+    const action = value.props.onAction as (event?: { type: 'left-click' | 'right-click' }) => unknown
     if (value.type === 'raycast-action' && (value.props.pickDateType === 'date' || value.props.pickDateType === 'date_time')) {
       dateActions.add(id); handles.set(id, value.props.onAction as (value?: string | null) => unknown)
-    } else handles.set(id, value.type === 'raycast-menu-item' ? () => action({ type: 'left-click' }) : () => action())
+    } else if (value.type === 'raycast-menu-item') { menuActions.add(id); handles.set(id, click => action({ type: click === 'right-click' ? 'right-click' : 'left-click' })) }
+    else handles.set(id, () => action())
     props.actionEventId = id
   }
   if ((value.type === 'raycast-text-field' || value.type === 'raycast-dropdown') && typeof value.props.fieldEventId === 'string') fields.set(value.props.fieldEventId, {
@@ -111,7 +113,7 @@ const visibleCollection = (node: Node): Node | undefined => {
 }
 const emit = (): void => {
   handles = new Map()
-  dateActions = new Set()
+  dateActions = new Set(); menuActions = new Set()
   fields = new Map()
   collectionItems = 0
   selectionIds = new Set()
@@ -248,7 +250,7 @@ process.stdin.setEncoding('utf8')
 const readLines = createTrustedRaycastLineReader(TRUSTED_RAYCAST_INPUT_FRAME_BYTES)
 process.stdin.on('data', (chunk: string) => {
   for (const line of readLines(chunk)) {
-    const event = JSON.parse(line) as { type?: string; revision?: number; eventId?: string; kind?: string; value?: UserRaycastFieldValue; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
+    const event = JSON.parse(line) as { type?: string; revision?: number; eventId?: string; kind?: string; value?: UserRaycastFieldValue; clickType?: string; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
     if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event)) continue
     if (event.type === 'native-result') {
       const waiting = typeof event.requestId === 'string' ? nativePending.get(event.requestId) : undefined
@@ -297,16 +299,16 @@ process.stdin.on('data', (chunk: string) => {
       if (event.value !== api.queryText) { api.advanceQuery(event.value); searchHandler?.(event.value) }
       continue
     }
-    const pickingDate = event.kind === 'datePicked'
-    const action = (event.kind === 'action' || pickingDate) && typeof event.eventId === 'string' ? handles.get(event.eventId) : undefined
-    if (pickingDate) {
+    const pickingDate = event.kind === 'datePicked', menuClick = event.kind === 'menuAction'
+    const action = (event.kind === 'action' || pickingDate || menuClick) && typeof event.eventId === 'string' ? handles.get(event.eventId) : undefined
+    if (pickingDate || menuClick) {
       const { type: _type, ...input } = event
-      if (!isUserRaycastEvent(input) || input.sessionId !== sessionId || !dateActions.has(event.eventId!)) throw new Error('Invalid or stale date action')
+      if (!isUserRaycastEvent(input) || input.sessionId !== sessionId || (menuClick ? mode !== 'menu-bar' || !menuActions.has(event.eventId!) : !dateActions.has(event.eventId!))) throw new Error('Invalid or stale typed action')
     } else if (dateActions.has(event.eventId!)) throw new Error('Date action requires a typed selection')
     if (!action || activeAction || activeField) throw new Error('Stale or busy user extension action')
     const currentAction = activeAction = { eventId: event.eventId!, revision }
     const actionRevision = revision
-    Promise.resolve().then(() => actionContext.run(currentAction, () => pickingDate ? action(event.value as string | null) : action())).then(async () => {
+    Promise.resolve().then(() => actionContext.run(currentAction, () => pickingDate ? action(event.value as string | null) : menuClick ? action(event.clickType) : action())).then(async () => {
       await settleNavigationReturns(currentAction)
       renderer.flushSyncWork()
       await Promise.resolve()
