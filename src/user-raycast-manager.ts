@@ -25,7 +25,7 @@ import { isUserRaycastGridAccessoryProjection } from './user-raycast-grid-access
 import { isUserRaycastDetailMetadataProjection } from './user-raycast-detail-metadata.ts'
 import { isUserRaycastDropdownItemProjection } from './user-raycast-dropdown-item.ts'
 import { isUserRaycastEmptyViewProjection } from './user-raycast-empty-view.ts'
-import { parseUserRaycastDetailContent, readUserRaycastMarkdownLinkHandles } from './user-raycast-detail-content.ts'
+import { parseUserRaycastDetailContent, readUserRaycastMarkdownLinkHandles, readUserRaycastMarkdownImages } from './user-raycast-detail-content.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
 import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
@@ -58,7 +58,7 @@ const frameBytes = USER_RAYCAST_FRAME_BYTES
 const acceptedAction = (session: Session, eventId: unknown): AcceptedAction | undefined => session.run?.eventId === eventId ? session.run : session.action?.eventId === eventId ? session.action : [...session.toastActions.values()].find(action => action.eventId === eventId)
 const readRequestSequence = (channel: 'application' | 'clipboard' | 'metadata' | 'launch', value: unknown): number => typeof value === 'string' && value.startsWith(`${channel}-`) && /^[1-9]\d{0,15}$/.test(value.slice(channel.length + 1)) ? Number(value.slice(channel.length + 1)) : NaN
 const isDetailText = (value: unknown): value is string => typeof value === 'string' && Buffer.byteLength(value) <= 16384
-const types = new Set(['root', 'raycast-list', 'raycast-list-item', 'raycast-list-accessory', 'raycast-section', 'raycast-detail', 'raycast-detail-markdown-link', 'raycast-detail-metadata', 'raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-tag', 'raycast-detail-link', 'raycast-empty', 'raycast-dropdown', 'raycast-dropdown-item', 'raycast-grid', 'raycast-grid-item', 'raycast-grid-accessory', 'raycast-action-panel', 'raycast-action-section', 'raycast-action', 'raycast-menu-bar', 'raycast-menu-section', 'raycast-menu-item', 'raycast-menu-submenu', 'raycast-menu-separator', 'raycast-form', 'raycast-text-field', 'raycast-form-dropdown', 'raycast-form-dropdown-item', 'raycast-form-description', 'raycast-form-separator'])
+const types = new Set(['root', 'raycast-list', 'raycast-list-item', 'raycast-list-accessory', 'raycast-section', 'raycast-detail', 'raycast-detail-markdown-link', 'raycast-detail-markdown-image', 'raycast-detail-metadata', 'raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-tag', 'raycast-detail-link', 'raycast-empty', 'raycast-dropdown', 'raycast-dropdown-item', 'raycast-grid', 'raycast-grid-item', 'raycast-grid-accessory', 'raycast-action-panel', 'raycast-action-section', 'raycast-action', 'raycast-menu-bar', 'raycast-menu-section', 'raycast-menu-item', 'raycast-menu-submenu', 'raycast-menu-separator', 'raycast-form', 'raycast-text-field', 'raycast-form-dropdown', 'raycast-form-dropdown-item', 'raycast-form-description', 'raycast-form-separator'])
 const validImage = (props: Record<string, unknown>): boolean => isUserRaycastGridImageProjection(props)
   && ['contentLight', 'contentDark', 'contentFallbackLight', 'contentFallbackDark'].every(key => !Object.hasOwn(props, key) || isUserRaycastRasterSource(props[key]) || isUserRaycastSVGSource(props[key]))
 const dateActionKey = (value: string, type: unknown): number => { const date = new Date(value); if (type === 'date') date.setHours(0, 0, 0, 0); return date.getTime() }
@@ -116,14 +116,17 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
     || Object.hasOwn(props, 'markdown') && !isDetailText(props.markdown)
     || Object.hasOwn(props, 'isLoading') && typeof props.isLoading !== 'boolean'
     || node.children.filter(child => typeof child !== 'string' && child?.type === 'raycast-detail-metadata').length > 1
-    || node.children.some(child => !child || typeof child !== 'object' || !['raycast-detail-metadata', 'raycast-action-panel', 'raycast-detail-markdown-link'].includes(child.type)))) return false
+    || node.children.some(child => !child || typeof child !== 'object' || !['raycast-detail-metadata', 'raycast-action-panel', 'raycast-detail-markdown-link', 'raycast-detail-markdown-image'].includes(child.type)))) return false
   if (node.type === 'raycast-detail') {
     try {
-      const links = parseUserRaycastDetailContent(String(props.markdown ?? '')).links
+      const { links, images } = parseUserRaycastDetailContent(String(props.markdown ?? ''))
       if (!readUserRaycastMarkdownLinkHandles(node.children.filter(child => child?.type === 'raycast-detail-markdown-link'), links.length)) return false
+      const imageRows = readUserRaycastMarkdownImages(node.children.filter(child => child?.type === 'raycast-detail-markdown-image'), images.length)
+      if (!imageRows || imageRows.some(image => image.status === 'ready' && !isUserRaycastRasterSource(image.source) && !isUserRaycastSVGSource(image.source))) return false
     } catch { return false }
   }
   if (node.type === 'raycast-detail-markdown-link' && parent !== 'raycast-detail') return false
+  if (node.type === 'raycast-detail-markdown-image' && parent !== 'raycast-detail') return false
   if (node.type === 'raycast-detail-metadata' && (parent !== 'raycast-detail' || Object.keys(props).length !== 0 || node.children.length > 64
     || node.children.some(child => !child || typeof child !== 'object' || !['raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-link'].includes(child.type)))) return false
   if (node.type === 'raycast-detail-label' && (parent !== 'raycast-detail-metadata' || node.children.length !== 0 || !isUserRaycastDetailMetadataProjection('label', props)

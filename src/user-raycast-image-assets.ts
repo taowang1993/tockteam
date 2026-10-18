@@ -26,7 +26,7 @@ export function resolveUserRaycastImagePair(source: string, fallback: string | u
 }
 
 /** Resolve artwork only inside the approved child's snapshot; never forward paths to the browser. */
-export function resolveUserRaycastImageAsset(source: string, assets: string): string {
+export function resolveUserRaycastImageAsset(source: string, assets: string, readBudget?: { remaining: number }): string {
   if (Object.hasOwn(USER_RAYCAST_BUILTIN_IMAGE_DATA, source)) return USER_RAYCAST_BUILTIN_IMAGE_DATA[source]!
   if (isUserRaycastRasterSource(source)) return source
   if (decodeUserRaycastSVG(source) !== undefined) return canonicalUserRaycastSVG(source)
@@ -51,7 +51,14 @@ export function resolveUserRaycastImageAsset(source: string, assets: string): st
     const stat = lstatSync(current)
     if (!stat.isDirectory() || stat.isSymbolicLink()) throw new Error('Linked Grid image folders are unsupported')
   }
-  const bytes = readTrustedRaycastFile(path, USER_RAYCAST_IMAGE_BYTES), mime = userRaycastRasterMime(bytes)
+  let limit = USER_RAYCAST_IMAGE_BYTES
+  if (readBudget) {
+    const stat = lstatSync(path)
+    if (!stat.isFile() || stat.isSymbolicLink() || stat.size > limit) throw Error('Invalid Markdown image asset')
+    if (stat.size > readBudget.remaining) throw Error('Markdown image read budget exceeded')
+    limit = stat.size; readBudget.remaining -= limit
+  }
+  const bytes = readTrustedRaycastFile(path, limit), mime = userRaycastRasterMime(bytes)
   if (mime) return `data:${mime};base64,${bytes.toString('base64')}`
   return canonicalUserRaycastSVG(`data:image/svg+xml;base64,${bytes.toString('base64')}`)
 }

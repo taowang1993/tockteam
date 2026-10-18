@@ -26,13 +26,19 @@ import { resolveUserRaycastImagePair, type UserRaycastResolvedImage } from './us
 import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS } from './user-raycast-grid-content.ts'
 import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS, USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS } from './user-raycast-item-icon.ts'
 import { parseUserRaycastDetailContent } from './user-raycast-detail-content.ts'
+import type { UserRaycastMarkdownImageTarget } from './user-raycast-markdown-image.ts'
+import { createUserRaycastMarkdownImageResources } from './user-raycast-markdown-image-resources.ts'
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
 import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string>; selectionId?: string; actionId?: string }
 const markdownLinkNodes = new WeakSet<Node>()
-const markdownLinkOwners = new WeakMap<Node, { markdown: string; links: Array<{ url: string; node: Node }> }>()
+const markdownLinkOwners = new WeakMap<Node, { markdown: string; links: Array<{ url: string; node: Node }>; images: Node[] }>()
+const markdownImageNodes = new WeakMap<Node, UserRaycastMarkdownImageTarget>()
+const markdownImages = createUserRaycastMarkdownImageResources(process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, () => emitAfterLayout())
+let markdownImageTargets: UserRaycastMarkdownImageTarget[] = []
+let markdownImageSlots: Array<{ props: Record<string, unknown>; target: UserRaycastMarkdownImageTarget }> = []
 const root: Node = { type: 'root', props: {}, children: [] }
 const extensionId = process.env.TOCKTEAM_USER_RAYCAST_ID!
 const sessionId = process.env.TOCKTEAM_USER_RAYCAST_SESSION!
@@ -182,6 +188,13 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   if (depth > 32 || typeof value.type !== 'string' || value.type.length > 128) throw Error('Invalid extension projection')
   const props: Record<string, string | number | boolean | null | readonly string[]> = {}
   if (value.type === 'raycast-detail-markdown-link' && !markdownLinkNodes.has(value)) throw new Error('Invalid caller-supplied Markdown link')
+  if (value.type === 'raycast-detail-markdown-image') {
+    const target = markdownImageNodes.get(value)
+    if (!target) throw new Error('Invalid caller-supplied Markdown image')
+    markdownImageTargets.push(target)
+    markdownImages.read(target)
+    markdownImageSlots.push({ props, target })
+  }
   // Tag callbacks acquire handles only through the private runtime, never caller props.
   if ((value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && Object.hasOwn(value.props, 'actionEventId')) throw new Error(`Invalid extension projection: caller-supplied Detail ${value.type === 'raycast-detail-tag' ? 'tag' : 'link'} handle`)
   if (value.type === 'raycast-menu-item' && Object.hasOwn(value.props, 'actionEventId')) throw new Error('Invalid extension projection: caller-supplied menu handle')
@@ -250,16 +263,23 @@ const serialize = (value: Node | string, depth = 0): unknown => {
     let owner = markdownLinkOwners.get(value)
     if (!owner || owner.markdown !== markdown) {
       const previous = owner
-      const links = parseUserRaycastDetailContent(markdown).links.map((link, index) => {
+      const parsed = parseUserRaycastDetailContent(markdown)
+      const links = parsed.links.map((link, index) => {
         const retained = previous?.links[index]
         if (retained?.url === link.url) return retained
         const node: Node = { type: 'raycast-detail-markdown-link', props: { index, onAction: () => api.open(link.url) }, children: [], actionId: `action-${actionSequence++}` }
         markdownLinkNodes.add(node)
         return { url: link.url, node }
       })
-      owner = { markdown, links }; markdownLinkOwners.set(value, owner)
+      const images = parsed.images.map((image, index) => {
+        const node: Node = { type: 'raycast-detail-markdown-image', props: { index, status: 'unavailable' }, children: [] }
+        markdownImageNodes.set(node, image.target)
+        return node
+      })
+      owner = { markdown, links, images }; markdownLinkOwners.set(value, owner)
     }
     children.push(...owner.links.map(link => link.node))
+    children.push(...owner.images)
   }
   if (Object.keys(props).length > 64 || Object.keys(props).some(key => key.length > 128)) throw Error('Invalid extension projection')
   for (const entry of Object.values(props)) {
@@ -290,6 +310,7 @@ const emit = (): void => {
   fields = new Map()
   collectionItems = 0
   resolvedImageBytes = 0
+  markdownImageTargets = []; markdownImageSlots = []
   projectionBudget = { nodes: 0, text: 0, frame: 0 }
   selectionIds = new Set()
   const collection = visibleCollection(root)
@@ -307,16 +328,31 @@ const emit = (): void => {
   const projection = serialize(root) as Node
   projection.props.collectionItemLimit = api.MAX_COLLECTION_ITEMS
   projection.props.collectionLimited = collectionItems > api.MAX_COLLECTION_ITEMS
-  const nextRevision = ++revision
+  const nextRevision = revision + 1
+  projectionBudget.frame = Buffer.byteLength(JSON.stringify({ type: ready ? 'patch' : 'ready', extensionId, sessionId, revision: nextRevision, root: projection }))
+  if (projectionBudget.frame > USER_RAYCAST_FRAME_BYTES) throw Error('Extension projection frame limit exceeded')
+  markdownImages.prepare(markdownImageTargets)
+  // Reserve the ordinary document first. Optional image data must not make an
+  // otherwise readable command fail when shared text/frame budgets are exhausted.
+  for (const slot of markdownImageSlots) {
+    const value = markdownImages.read(slot.target), candidate = { index: slot.props.index, ...value }
+    const textDelta = Object.values(value).reduce((sum, value) => sum + Buffer.byteLength(value), 0) - Buffer.byteLength('unavailable')
+    const frameDelta = Buffer.byteLength(JSON.stringify(candidate)) - Buffer.byteLength(JSON.stringify(slot.props))
+    if (projectionBudget.text + textDelta > USER_RAYCAST_PROJECTION_TEXT_BYTES || projectionBudget.frame + frameDelta > USER_RAYCAST_FRAME_BYTES) continue
+    Object.assign(slot.props, value); projectionBudget.text += textDelta; projectionBudget.frame += frameDelta
+  }
+  revision = nextRevision
   if (mode === 'menu-bar') {
     if (menuProjections.size >= USER_RAYCAST_MENU_ACTION_LIMIT) throw new Error('Menu render acknowledgement limit exceeded')
     menuProjections.set(nextRevision, new Map([...menuActions].map(id => [id, handles.get(id)!])))
   }
   send({ type: ready ? 'patch' : 'ready', extensionId, sessionId, revision: nextRevision, root: projection })
+  markdownImages.commit(markdownImageTargets)
   ready = true
   flushStartupFeedback()
 }
 const reportError = (error: unknown): void => {
+  markdownImages.clear()
   if (!ready) { startupFailed = true; startupFeedback.length = 0; startupFeedbackBytes = 0 }
   send({ type: 'error', extensionId, sessionId, revision: ++revision, message: String(error).slice(0, 512) })
 }
@@ -592,6 +628,7 @@ process.stdin.on('data', (chunk: string) => {
   }
 })
 process.stdin.on('end', () => {
+  markdownImages.close()
   for (const pending of toastPresentations.values()) pending.reject(new Error('Toast owner closed'))
   toastPresentations.clear()
   applicationReads.close(); clipboardReads.close(); metadataUpdates.close(); commandLaunches.close(); hudPresentations.close(); alertPresentations.close(); process.exit(0)

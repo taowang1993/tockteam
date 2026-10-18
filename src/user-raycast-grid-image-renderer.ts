@@ -1,11 +1,12 @@
 import { isUserRaycastGridImageProjection, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS } from './user-raycast-grid-content.ts'
 import { prepareUserRaycastBrowserImage, userRaycastBrowserImagePalette, userRaycastBrowserImageTint } from './user-raycast-image-browser-palette.ts'
+import type { UserRaycastMarkdownImageSize } from './user-raycast-markdown-image.ts'
 
 const painters = new WeakMap<HTMLElement, () => void>()
 export const paintUserRaycastGridImage = (frame: HTMLElement): void => painters.get(frame)?.()
 
 /** Independently validate all resources before any load or CSS assignment. */
-export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, fail: () => void, tagName: 'div' | 'span' = 'div'): HTMLElement {
+export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, fail: () => void, tagName: 'div' | 'span' = 'div', natural?: UserRaycastMarkdownImageSize & { alt: string; title?: string }): HTMLElement {
   if (!isUserRaycastGridImageProjection(props)) throw Error('Invalid Grid image projection')
   const sources: Record<string, ReturnType<typeof prepareUserRaycastBrowserImage>> = {}, templates = new Set<string>()
   for (const [key, rendering] of Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS)) {
@@ -16,10 +17,11 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
   const frame = document.createElement(tagName), mask = props.contentMask
   const tint = Object.hasOwn(props, 'contentTintLight') ? { light: props.contentTintLight as string, dark: props.contentTintDark as string, adjustContrast: props.contentTintAdjustContrast as boolean } : undefined
   frame.dataset.gridImageLight = ''; frame.style.position = 'relative'; frame.style.width = frame.style.height = '100%'
+  if (natural) { frame.style.width = frame.style.height = ''; frame.style.display = 'inline-block'; frame.style.maxWidth = '100%'; frame.style.verticalAlign = 'middle' }
   if (mask === 'circle') { frame.style.borderRadius = '50%'; frame.style.clipPath = 'circle(closest-side)' }
   else if (mask === 'roundedRectangle') frame.style.borderRadius = '12%'
   if (mask) frame.style.overflow = 'hidden'
-  const alt = String(props.contentTooltip ?? props.title ?? 'Image Content'), title = String(props.contentTooltip ?? '')
+  const alt = natural?.alt ?? String(props.contentTooltip ?? props.title ?? 'Image Content'), title = natural?.title ?? String(props.contentTooltip ?? '')
   let mode: 'light' | 'dark' | undefined, generation = 0, shownKey: string | undefined, shownFallback = false, shownSource: string | undefined
   let shownPaint: HTMLElement | undefined
   const tintColor = (): string => tint ? userRaycastBrowserImageTint(document, tint) : 'var(--dsw-alias-label-primary)'
@@ -33,6 +35,11 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
     shownKey = key; shownFallback = fallback; shownSource = source
     image.alt = alt; image.title = title
     image.style.width = image.style.height = '100%'; image.style.objectFit = fit; image.style.display = 'block'
+    if (natural) {
+      image.style.width = natural.width === undefined ? 'auto' : `${natural.width}px`
+      image.style.height = natural.height === undefined ? 'auto' : `${natural.height}px`
+      image.style.maxWidth = '100%'
+    }
     if (mask === 'circle') { image.style.borderRadius = '50%'; image.style.clipPath = 'circle(closest-side)' }
     else if (mask === 'roundedRectangle') image.style.borderRadius = '12%'
     frame.replaceChildren(image)

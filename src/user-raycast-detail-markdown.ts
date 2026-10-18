@@ -1,19 +1,33 @@
-import { parseUserRaycastDetailContent, readUserRaycastMarkdownLinkHandles, type UserRaycastMarkdownNode as MarkdownNode } from './user-raycast-detail-content.ts'
+import { parseUserRaycastDetailContent, readUserRaycastMarkdownLinkHandles, readUserRaycastMarkdownImages, type UserRaycastMarkdownNode as MarkdownNode } from './user-raycast-detail-content.ts'
+import type { UserRaycastMarkdownImageSize } from './user-raycast-markdown-image.ts'
 
 const tags: Readonly<Record<string, string>> = { paragraph: 'p', strong: 'strong', emphasis: 'em', break: 'br', inlineCode: 'code', blockquote: 'blockquote', listItem: 'li', thematicBreak: 'hr' }
 const classes: Readonly<Record<string, string>> = { heading: 'my-2 font-semibold', paragraph: 'my-2', inlineCode: 'rounded bg-muted px-1 font-mono text-sm', blockquote: 'my-2 border-l-2 border-border pl-3', listItem: 'my-1', thematicBreak: 'my-3 border-0 border-t border-border' }
 const headingSizes: Readonly<Record<number, string>> = { 1: 'text-xl', 2: 'text-lg', 3: 'text-base', 4: 'text-sm', 5: 'text-sm', 6: 'text-sm' }
 
 /** CommonMark with literal HTML and links that activate only through owned private handles. */
-export function renderUserRaycastDetailMarkdown(document: Document, markdown: string, actions?: { links: unknown; createLink: (id: string) => HTMLButtonElement }): HTMLElement {
-  const { tree, links, linkIndexes } = parseUserRaycastDetailContent(markdown)
+export function renderUserRaycastDetailMarkdown(document: Document, markdown: string, actions?: { links: unknown; createLink: (id: string) => HTMLButtonElement; images?: unknown; createImage?: (source: string, size: UserRaycastMarkdownImageSize, alt: string, title: string | null | undefined) => HTMLElement }): HTMLElement {
+  const { tree, links, linkIndexes, images, imageIndexes } = parseUserRaycastDetailContent(markdown)
   const handles = actions && readUserRaycastMarkdownLinkHandles(actions.links, links.length)
+  const imageRows = actions && readUserRaycastMarkdownImages(actions.images, images.length)
   const content = document.createElement('div')
   content.className = 'min-w-0 break-words text-sm'
   const append = (parent: Node, node: MarkdownNode, tightItem = false): void => {
     if (node.type === 'text' || node.type === 'html') { parent.appendChild(document.createTextNode(node.value ?? '')); return }
     if (node.type === 'root' || node.type === 'paragraph' && tightItem) { for (const child of node.children ?? []) append(parent, child); return }
     if (node.type === 'definition') return
+    if (node.type === 'image' || node.type === 'imageReference') {
+      const index = imageIndexes.get(node), row = index === undefined ? undefined : imageRows?.[index]
+      if (row?.status === 'ready' && actions?.createImage) {
+        try { parent.appendChild(actions.createImage(row.source, images[index!]!.target.size, node.alt ?? '', images[index!]!.title)); return } catch { /* Keep malformed artwork local to its image. */ }
+      }
+      const label = document.createElement('span'), notice = document.createElement('span')
+      label.append(document.createTextNode(node.alt ?? ''))
+      notice.dataset.slot = row?.status === 'loading' ? 'detail-markdown-image-loading' : 'detail-image-unavailable'
+      notice.className = 'ml-1 text-xs'; notice.textContent = row?.status === 'loading' ? 'Loading Image…' : 'Image Unavailable'
+      if (row?.status === 'loading') notice.setAttribute('role', 'status')
+      label.append(notice); parent.appendChild(label); return
+    }
     if (node.type === 'table') {
       const wrapper = document.createElement('div'), table = document.createElement('table')
       wrapper.dataset.slot = 'detail-markdown-table-scroll'; wrapper.tabIndex = 0
@@ -47,7 +61,7 @@ export function renderUserRaycastDetailMarkdown(document: Document, markdown: st
         const title = links[index]!.title
         if (typeof title === 'string') control.title = title
         for (const child of node.children ?? []) append(control, child)
-        if (!control.textContent?.trim()) control.append(document.createTextNode('Open Link'))
+        if (!control.textContent?.trim() && ![...control.querySelectorAll('img')].some(image => image.alt.trim())) control.append(document.createTextNode('Open Link'))
         parent.appendChild(control); return
       }
       const label = document.createElement('span'), notice = document.createElement('span'), image = node.type === 'image' || node.type === 'imageReference'

@@ -325,8 +325,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }))
   }
   const collect = (node: Node | string, type: string, output: Node[], excludeType?: string): void => {
-    // Private Markdown link rows are data leaves, including malformed packets.
-    if (typeof node === 'string' || node.type === excludeType || node.type === 'raycast-detail-markdown-link') return
+    // Private Markdown rows are data leaves, including malformed packets.
+    if (typeof node === 'string' || node.type === excludeType || node.type === 'raycast-detail-markdown-link' || node.type === 'raycast-detail-markdown-image') return
     if (node.type === type) output.push(node)
     for (const child of node.children) collect(child, type, output, excludeType)
   }
@@ -755,6 +755,17 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     let text: HTMLElement
     try { text = renderUserRaycastDetailMarkdown(document, String(node.props.markdown ?? ''), {
       links: node.children.filter(child => typeof child !== 'string' && child?.type === 'raycast-detail-markdown-link'),
+      images: node.children.filter(child => typeof child !== 'string' && child?.type === 'raycast-detail-markdown-image'),
+      createImage: (source, size, alt, title) => {
+        const screen = navigationKey, revision = active?.revision
+        let frame: HTMLElement
+        frame = createUserRaycastGridImage(document, { contentLight: source, contentDark: source }, 'contain',
+          () => !disposed && active?.sessionId === sessionId && active.revision === revision && navigationKey === screen,
+          () => { if (frame?.isConnected) { const notice = document.createElement('span'); notice.dataset.slot = 'detail-image-unavailable'; notice.textContent = `${alt}${alt ? ' ' : ''}Image Unavailable`; frame.replaceWith(notice) } },
+          'span', { ...size, alt, ...(typeof title === 'string' ? { title } : {}) })
+        frame.dataset.slot = 'detail-markdown-image'
+        return frame
+      },
       createLink: id => {
         const screen = navigationKey, revision = active?.revision
         const control = button('', id, () => runAction(id, sessionId, undefined, () => control.isConnected && !control.closest('[hidden], [inert], [aria-hidden="true"]') && navigationKey === screen && active?.revision === revision))
