@@ -1,10 +1,10 @@
-import { snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferenceRequest, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
+import { snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferenceRequest, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 import { userRaycastPreferencePatch, type UserRaycastPreferenceValue } from './user-raycast-preferences.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 
 /** A persistent settings form. Extension modules and saved password values never enter this renderer. */
 export function createUserRaycastPreferencesEditor(document: Document, bridge: LauncherPreloadBridge, options: Readonly<{
-  busy: (busy: boolean, operation: 'load' | 'save') => void; saved: () => void; closed: () => void
+  busy: (busy: boolean, operation: 'load' | 'save' | 'pick') => void; saved: () => void; closed: () => void
 }>) {
   const element = document.createElement('section')
   element.dataset.userRaycastPreferences = 'true'; element.hidden = true
@@ -16,7 +16,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
   const feedback = document.createElement('p'); feedback.className = 'm-0 text-sm text-muted-foreground'; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite')
   element.append(heading, feedback, content)
   let generation = 0, disposed = false, pending = false, blocked = false
-  let operation: 'load' | 'save' = 'load'
+  let operation: 'load' | 'save' | 'pick' = 'load'
   let target: UserRaycastPreferenceRequest | undefined, snapshot: UserRaycastPreferenceView | undefined
   const edits = new Map<string, UserRaycastPreferenceValue | null>()
   const fields = new Map<string, HTMLInputElement | HTMLSelectElement>()
@@ -78,7 +78,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
       }
       field.id = label.htmlFor; field.name = definition.name; field.setAttribute('aria-label', name); field.setAttribute('aria-required', String(definition.required))
       field.dataset.preferenceName = definition.name
-      field.className = definition.kind === 'checkbox' ? 'size-4 accent-primary' : 'min-w-0 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
+      field.className = definition.kind === 'checkbox' ? 'size-4 accent-primary' : 'min-w-0 w-full flex-1 basis-40 rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
       fields.set(definition.name, field)
       const change = (): void => {
         if (pending || blocked || disposed || !field.isConnected || definition.kind === 'appPicker') return
@@ -86,7 +86,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
         field.removeAttribute('data-preference-reset'); controls(); status('Unsaved Changes')
       }
       field.addEventListener(definition.kind === 'checkbox' || definition.kind === 'dropdown' ? 'change' : 'input', change)
-      const inputRow = document.createElement('div'); inputRow.className = 'flex min-w-0 items-center gap-2'
+      const inputRow = document.createElement('div'); inputRow.className = 'flex min-w-0 flex-wrap items-center gap-2'
       const reset = button('Reset to Default', () => {
         edits.set(definition.name, null); field.dataset.preferenceReset = 'true'
         if (field instanceof document.defaultView!.HTMLInputElement && definition.kind === 'checkbox') field.checked = checked(definition.defaultValue)
@@ -101,12 +101,32 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
         controls(); status('Unsaved Changes')
       })
       reset.setAttribute('aria-label', `Reset ${name} to Default`); reset.dataset.userRaycastPreferenceReset = definition.name
-      inputRow.append(field, reset)
+      inputRow.append(field)
+      if (['file', 'directory', 'appPicker'].includes(definition.kind)) {
+        const choose = button(definition.kind === 'file' ? 'Choose File' : definition.kind === 'directory' ? 'Choose Folder' : 'Choose Application', () => { void select() })
+        choose.dataset.userRaycastPreferencePick = definition.name; choose.setAttribute('aria-label', `Choose ${name}`)
+        const select = async (): Promise<void> => {
+          const request = snapshotUserRaycastPreferencePick({ id: view.id, digest: view.digest, command: view.command, revision: view.revision, name: definition.name })
+          const token = generation
+          busy(true, 'pick'); status('Choose a file, folder or application in the dialog.')
+          try {
+            const result = snapshotUserRaycastPreferencePicked(await bridge.userRaycastPreferencesPick(request))
+            if (!current(request, token)) return
+            if (result.id !== request.id || result.digest !== request.digest || result.command !== request.command || result.revision !== request.revision || result.name !== request.name) throw Error('Preference chooser changed')
+            if (result.path === null) { status(edits.size ? 'Selection cancelled. Your changes are still here.' : 'Selection cancelled.'); return }
+            userRaycastPreferencePatch(view.definitions, { [definition.name]: result.path })
+            field.value = result.path; edits.set(definition.name, result.path); field.removeAttribute('data-preference-reset'); status('Unsaved Changes')
+          } catch { if (current(request, token)) status('The file, folder or application could not be chosen. Your changes are still here.', true) }
+          finally { if (current(request, token)) { busy(false); choose.focus() } }
+        }
+        inputRow.append(choose)
+      }
+      inputRow.append(reset)
       if (definition.kind === 'checkbox' && definition.title && definition.title !== name) { const title = document.createElement('p'); title.textContent = definition.title; title.className = 'm-0 font-medium'; row.append(title) }
       row.append(label, inputRow)
       const descriptions = [definition.label && definition.kind === 'checkbox' && definition.label !== name ? definition.label : undefined, definition.description,
-        ['file', 'directory'].includes(definition.kind) ? 'Enter the full path.' : undefined,
-        definition.kind === 'appPicker' ? 'Choosing an application is not available yet. Commands with an application selected cannot open yet. Reset restores the extension’s default.' : undefined,
+        ['file', 'directory'].includes(definition.kind) ? 'Enter the full path or choose it. Save Preferences stores your choice.' : undefined,
+        definition.kind === 'appPicker' ? 'Choose an application, then save preferences. Reset restores the extension’s default.' : undefined,
         view.invalidSaved.includes(definition.name) ? 'This saved value no longer matches the extension. Choose a value or reset it.' : undefined,
         view.missingRequired.includes(definition.name) ? 'Enter a value before opening this command.' : undefined].filter((text): text is string => typeof text === 'string' && text.length > 0)
       if (descriptions.length) { const description = document.createElement('p'); description.id = `${field.id}-description`; description.textContent = descriptions.join(' '); description.className = 'm-0 whitespace-pre-wrap break-words text-sm text-muted-foreground'; field.setAttribute('aria-describedby', description.id); row.append(description) }

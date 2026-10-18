@@ -10,10 +10,10 @@ test('the independent-installation proof uses actual production catalog, selecti
   const source = ts.createSourceFile('main.ts', readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true), required: string[] = []
   const visit = (node: ts.Node): void => {
     if (ts.isNewExpression(node) && ['UserRaycastInstallCatalog', 'UserRaycastInstallSelection'].includes(node.expression.getText(source))) required.push(node.getText(source))
-    if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') for (const property of (node.arguments[0] as ts.ObjectLiteralExpression).properties) if (ts.isPropertyAssignment(property) && ['select', 'preferencesGet', 'preferencesUpdate'].includes(property.name.getText(source))) required.push(property.initializer.getText(source))
+    if (ts.isCallExpression(node) && node.expression.getText(source) === 'registerUserRaycastIpcHandlers') for (const property of (node.arguments[0] as ts.ObjectLiteralExpression).properties) if (ts.isPropertyAssignment(property) && ['select', 'preferencesGet', 'preferencesUpdate', 'preferencesPick'].includes(property.name.getText(source))) required.push(property.initializer.getText(source))
     ts.forEachChild(node, visit)
   }
-  visit(source); assert.equal(required.length, 5)
+  visit(source); assert.equal(required.length, 6)
   const main = commandOwnerMain('/private/owned-proof', { installationSelection: true, scene: '/private/owned-proof/scene', files: [], nodePath: '/private/owned-proof/node', deadline: Date.now() + 60000 })
   for (const binding of required) assert.ok(main.includes(binding), 'The proof substitutes an implementation for a selected production installation binding')
   assert.ok(main.includes('user-raycast-install')); assert.ok(main.includes('consentPending')); assert.ok(main.includes('proof.holdClose'))

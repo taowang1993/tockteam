@@ -148,7 +148,7 @@ test('failed preflight workspace cleanup retains busy state until close retries 
   const f = await fixture(t, async () => { throw Error('Controlled preference reader failure') })
   let injected = 0
   const original = fs.rmSync
-  const mocked = t.mock.method(fs, 'rmSync', (path, options) => {
+  const mocked = t.mock.method(fs, 'rmSync', (path: Parameters<typeof fs.rmSync>[0], options?: Parameters<typeof fs.rmSync>[1]) => {
     if (!injected && String(path).startsWith(join(tmpdir(), 'tockteam-user-raycast-'))) { injected++; throw Error('Controlled workspace cleanup failure') }
     return original(path, options)
   })

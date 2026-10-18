@@ -18,7 +18,7 @@ function preferenceView(overrides: Record<string, unknown> = {}) {
   return { ...selection, revision: digest, definitions, values: {}, passwords: [], missingRequired: [], invalidSaved: [], ...overrides }
 }
 
-async function fixture(t: TestContext, options: { enabled?: boolean; launchArguments?: unknown[]; get?: () => unknown; update?: (request: any) => unknown } = {}) {
+async function fixture(t: TestContext, options: { enabled?: boolean; launchArguments?: unknown[]; get?: () => unknown; update?: (request: any) => unknown; pick?: (request: any) => unknown } = {}) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   const state = {
     selectedId: 'legacy', digest, installed: true, enabled: options.enabled ?? false, hasPrevious: false,
@@ -28,12 +28,13 @@ async function fixture(t: TestContext, options: { enabled?: boolean; launchArgum
     ],
     launch: { digest, command: 'run', title: 'Run', arguments: options.launchArguments ?? [] },
   }
-  const gets: unknown[] = [], updates: unknown[] = [], selects: unknown[] = [], mutations: unknown[] = [], opens: unknown[] = []
+  const gets: unknown[] = [], updates: unknown[] = [], selects: unknown[] = [], mutations: unknown[] = [], opens: unknown[] = [], picks: unknown[] = []
   let emit: (message: UserRaycastMessage) => void = () => {}
   const bridge = {
     userRaycastState: async () => state,
     userRaycastPreferencesGet: async (request: unknown) => { gets.push(request); return options.get ? await options.get() : preferenceView() },
     userRaycastPreferencesUpdate: async (request: unknown) => { updates.push(request); return options.update ? await options.update(request) : preferenceView({ revision: 'b'.repeat(64) }) },
+    userRaycastPreferencesPick: async (request: any) => { picks.push(request); return options.pick ? await options.pick(request) : { ...request, path: null } },
     userRaycastSelect: async (request: any) => { selects.push(request); return { ...state, selectedId: otherDigest, digest: otherDigest, enabled: false, launch: { digest: otherDigest, command: 'run', title: 'Other Run', arguments: [] } } },
     userRaycastMutate: async (...args: unknown[]) => { mutations.push(args); return state },
     userRaycastOpen: async (request: unknown) => { opens.push(request) }, userRaycastClose: async () => {}, userRaycastEvent: async () => {},
@@ -46,8 +47,78 @@ async function fixture(t: TestContext, options: { enabled?: boolean; launchArgum
   const fields = () => Array.from(document.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-preference-name]'))
   const field = (name: string) => fields().find(candidate => candidate.dataset.preferenceName === name)
   const edit = async () => { const button = action('preferences'); assert.ok(button); button.click(); await flush() }
-  return { dom, document, view, state, gets, updates, selects, mutations, opens, action, preferences, fields, field, edit, emit: (message: UserRaycastMessage) => emit(message) }
+  return { dom, document, view, state, gets, updates, selects, mutations, opens, picks, action, preferences, fields, field, edit, emit: (message: UserRaycastMessage) => emit(message) }
 }
+
+test('a preference chooser returns a draft that is saved only by Save Preferences', async t => {
+  const defs = ['file', 'directory', 'appPicker'].map(kind => ({ name: kind, kind, required: false, options: [], title: kind }))
+  const paths = { file: '/fixture/Note.md', directory: '/fixture/Folder', appPicker: '/Applications/Fixture.app' }
+  const f = await fixture(t, { get: () => preferenceView({ definitions: defs }), pick: request => ({ ...request, path: paths[request.name as keyof typeof paths] }) })
+  await f.edit()
+  for (const name of Object.keys(paths)) {
+    const choose = f.document.querySelector<HTMLButtonElement>(`[data-user-raycast-preference-pick="${name}"]`)
+    assert.ok(choose, 'File, folder and application fields need an explicit chooser')
+    choose.focus(); choose.click(); await flush()
+    assert.equal(f.field(name)?.value, paths[name as keyof typeof paths]); assert.equal(f.document.activeElement, choose)
+  }
+  assert.deepEqual(f.picks, Object.keys(paths).map(name => ({ ...selection, revision: digest, name })))
+  assert.deepEqual(f.updates, []); assert.deepEqual(f.opens, []); assert.deepEqual(f.mutations, [])
+  f.document.querySelector<HTMLButtonElement>('[data-user-raycast-preference-action="save"]')!.click(); await flush()
+  assert.deepEqual(f.updates, [{ ...selection, revision: digest, patch: paths }])
+})
+
+test('a pending preference dialog blocks editing and management, and cancel preserves every draft', async t => {
+  const gate = Promise.withResolvers<unknown>(), defs = ['file', 'password'].map(kind => ({ name: kind, kind, required: false, options: [] }))
+  const f = await fixture(t, { get: () => preferenceView({ definitions: defs }), pick: () => gate.promise })
+  await f.edit()
+  const file = f.field('file')!, secret = f.field('password')!
+  file.value = '/fixture/Keep.md'; file.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+  secret.value = 'private-draft'; secret.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+  const choose = f.document.querySelector<HTMLButtonElement>('[data-user-raycast-preference-pick="file"]')!
+  try {
+    choose.focus(); choose.click(); await flush()
+    assert.equal(f.preferences()!.getAttribute('aria-busy'), 'true')
+    for (const control of f.preferences()!.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input,button')) assert.equal(control.disabled, true)
+    assert.equal(f.action('enable')!.disabled, true)
+    assert.equal(f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="select-installation"]')!.disabled, true)
+    file.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    assert.equal(f.preferences()!.hidden, false)
+    choose.click(); assert.equal(f.picks.length, 1)
+    gate.resolve({ ...selection, revision: digest, name: 'file', path: null }); await flush()
+    assert.equal(file.value, '/fixture/Keep.md'); assert.equal(secret.value, 'private-draft'); assert.equal(f.document.activeElement, choose)
+    assert.match(f.preferences()!.textContent!, /Selection cancelled\. Your changes are still here\./)
+    f.document.querySelector<HTMLButtonElement>('[data-user-raycast-preference-action="save"]')!.click(); await flush()
+    assert.deepEqual(f.updates, [{ ...selection, revision: digest, patch: { file: '/fixture/Keep.md', password: 'private-draft' } }])
+  } finally { gate.resolve({ ...selection, revision: digest, name: 'file', path: null }) }
+})
+
+test('a failed or retargeted preference choice keeps the current fields, drafts and focus', async t => {
+  for (const failure of [Error('private native failure'), { name: 'other' }, { revision: otherDigest }]) {
+    const defs = [{ name: 'file', kind: 'file', required: false, options: [] }]
+    const f = await fixture(t, { get: () => preferenceView({ definitions: defs }), pick: request => {
+      if (failure instanceof Error) throw failure
+      return { ...request, path: '/fixture/Unexpected.md', ...failure }
+    } })
+    await f.edit()
+    const file = f.field('file')!, choose = f.document.querySelector<HTMLButtonElement>('[data-user-raycast-preference-pick="file"]')!
+    file.value = '/fixture/Keep.md'; file.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    choose.focus(); choose.click(); await flush()
+    assert.equal(f.field('file'), file); assert.equal(file.value, '/fixture/Keep.md'); assert.equal(f.document.activeElement, choose)
+    assert.match(f.preferences()!.querySelector('[role="alert"]')!.textContent!, /Your changes are still here/)
+    assert.deepEqual(f.updates, [])
+  }
+})
+
+test('disposing preferences clears passwords and discards a late chooser result', async t => {
+  const gate = Promise.withResolvers<unknown>(), defs = ['file', 'password'].map(kind => ({ name: kind, kind, required: false, options: [] }))
+  const f = await fixture(t, { get: () => preferenceView({ definitions: defs }), pick: () => gate.promise })
+  await f.edit()
+  const secret = f.field('password')!; secret.value = 'private-draft'
+  f.document.querySelector<HTMLButtonElement>('[data-user-raycast-preference-pick="file"]')!.click(); await flush()
+  f.view.dispose(); assert.equal(secret.value, '')
+  gate.resolve({ ...selection, revision: digest, name: 'file', path: '/fixture/Late.md' }); await flush()
+  assert.equal(f.preferences()!.hidden, true); assert.equal(f.fields().length, 0); assert.deepEqual(f.updates, [])
+})
 
 test('an installed disabled extension exposes Edit Preferences without enabling, running or switching it', async t => {
   const f = await fixture(t)
@@ -75,7 +146,7 @@ test('the editor renders all preference kinds as text and never reveals saved pa
   assert.equal(f.field('secret')?.getAttribute('placeholder'), 'Saved Password')
   assert.equal((f.field('secret') as HTMLInputElement).value, '')
   assert.deepEqual(Array.from(f.document.querySelectorAll('img')), [])
-  assert.match(f.preferences()!.textContent!, /Enter the full path\./)
+  assert.match(f.preferences()!.textContent!, /Enter the full path or choose it\./)
   assert.doesNotMatch(f.preferences()!.textContent!, /actual-secret-value/)
 })
 
@@ -204,7 +275,7 @@ test('switching installations while preferences load ignores the old result', as
   assert.deepEqual(f.opens, []); assert.deepEqual(f.mutations, [])
 })
 
-test('application preferences stay read-only until the application picker is supported, but can be reset', async t => {
+test('application preferences use a chooser instead of typed paths and can be reset', async t => {
   const defs = [{ name: 'application', kind: 'appPicker', required: false, options: [], title: 'Application' }]
   const f = await fixture(t, { get: () => preferenceView({ definitions: defs, values: { application: '/Applications/Fixture.app' } }) })
   await f.edit()
@@ -212,7 +283,8 @@ test('application preferences stay read-only until the application picker is sup
   assert.equal(field.readOnly, true)
   field.value = '/Applications/Other.app'; field.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
   assert.equal(f.document.querySelector<HTMLButtonElement>('[data-user-raycast-preference-action="save"]')!.disabled, true)
-  assert.match(f.preferences()!.textContent!, /Choosing an application is not available yet\./)
+  assert.ok(f.document.querySelector('[data-user-raycast-preference-pick="application"]'))
+  assert.match(f.preferences()!.textContent!, /Choose an application, then save preferences\./)
   f.document.querySelector<HTMLButtonElement>('[data-user-raycast-preference-reset="application"]')!.click()
   f.document.querySelector<HTMLButtonElement>('[data-user-raycast-preference-action="save"]')!.click(); await flush()
   assert.deepEqual(f.updates[0], { ...selection, revision: digest, patch: { application: null } })

@@ -1,4 +1,5 @@
 import { snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions } from './user-raycast-files.ts'
+import { isUserRaycastApplication, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo } from './user-raycast-contract.ts'
 
 type FileDialogOptions = { title: string; properties: Array<'openFile' | 'openDirectory' | 'showHiddenFiles' | 'multiSelections' | 'dontAddToRecent'> }
 
@@ -33,4 +34,44 @@ export async function requestUserRaycastFileSelection(options: unknown, deps: Re
     if (!paths || !flags.allowMultipleSelection && paths.length > 1) throw new Error('Invalid or oversized file selection')
     return paths
   } finally { deps.signal.removeEventListener('abort', abort) }
+}
+
+/** Settings retain native dialog custody after logical cancellation; abort cannot dismiss an Open dialog. */
+export async function requestUserRaycastPreferenceSelection(kind: 'file' | 'directory' | 'appPicker', deps: Readonly<{
+  isCurrent: () => boolean; signal: AbortSignal
+  choose: (options: FileDialogOptions & { filters?: Array<{ name: string; extensions: string[] }>; defaultPath?: string }) => Promise<unknown>
+  application: (path: string, isCurrent: () => boolean, signal: AbortSignal) => Promise<unknown>
+}>): Promise<string | null> {
+  if (!['file', 'directory', 'appPicker'].includes(kind)) throw Error('Invalid preference chooser')
+  const current = (): void => { if (deps.signal.aborted || !deps.isCurrent()) throw Error('Preference selection is no longer current') }
+  current()
+  let native: Promise<unknown> | undefined
+  try {
+    const paths = await requestUserRaycastFileSelection({ canChooseFiles: kind !== 'directory', canChooseDirectories: kind === 'directory', allowMultipleSelection: false }, {
+      signal: deps.signal, isCurrent: deps.isCurrent,
+      choose: options => {
+        current()
+        native = Promise.resolve().then(() => {
+          current()
+          return deps.choose(kind === 'appPicker' ? { ...options, title: 'Choose an Application', filters: [{ name: 'Applications', extensions: ['app'] }], defaultPath: '/Applications' } : options)
+        })
+        return native
+      },
+    })
+    current()
+    if (paths === null) return null
+    if (paths.length !== 1) throw Error('Choose one file, folder or application')
+    const path = paths[0]!
+    if (/[\u0000-\u001f\u007f]/u.test(path) || !isUserRaycastApplicationLookup({ kind: 'suitable', path })) throw Error('Invalid preference selection path')
+    if (kind === 'appPicker') {
+      if (!isUserRaycastApplication({ kind: 'path', value: path })) throw Error('Choose a supported application')
+      const application = snapshotUserRaycastApplicationInfo(await deps.application(path, deps.isCurrent, deps.signal))
+      current()
+      if (!application || application.path !== path) throw Error('Application selection could not be read')
+    }
+    return path
+  } finally {
+    // A raced abort only revokes the result. Do not release the Host reservation while the sheet is live.
+    await native?.then(() => {}, () => {})
+  }
 }

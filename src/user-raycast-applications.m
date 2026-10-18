@@ -74,6 +74,19 @@ static NSDictionary *application(NSURL *url) {
   }
   return result;
 }
+static void applicationEntries(NSString *path, struct stat entries[5]) {
+  NSString *contents = [path stringByAppendingPathComponent:@"Contents"];
+  NSString *plist = [contents stringByAppendingPathComponent:@"Info.plist"];
+  // Keep stable aliases usable while detecting replacement of their entries or resolved directories.
+  if (lstat(path.fileSystemRepresentation, &entries[0]) != 0 || stat(path.fileSystemRepresentation, &entries[1]) != 0 || !S_ISDIR(entries[1].st_mode)
+    || lstat(contents.fileSystemRepresentation, &entries[2]) != 0 || stat(contents.fileSystemRepresentation, &entries[3]) != 0 || !S_ISDIR(entries[3].st_mode)
+    || lstat(plist.fileSystemRepresentation, &entries[4]) != 0 || !S_ISREG(entries[4].st_mode)) fail(4);
+}
+static BOOL sameEntry(const struct stat *before, const struct stat *after) {
+  return before->st_dev == after->st_dev && before->st_ino == after->st_ino && before->st_mode == after->st_mode && before->st_size == after->st_size
+    && before->st_mtimespec.tv_sec == after->st_mtimespec.tv_sec && before->st_mtimespec.tv_nsec == after->st_mtimespec.tv_nsec
+    && before->st_ctimespec.tv_sec == after->st_ctimespec.tv_sec && before->st_ctimespec.tv_nsec == after->st_ctimespec.tv_nsec;
+}
 static NSArray *allApplications(NSArray *roots) {
   if (![roots isKindOfClass:NSArray.class] || roots.count > 16) fail(2);
   NSMutableSet<NSString *> *paths = [NSMutableSet set];
@@ -114,7 +127,11 @@ static id lookup(NSDictionary *request) {
   NSString *kind = request[@"kind"];
   if ([kind isEqualToString:@"info"]) {
     if (!keys(request, @[@"kind", @"path"]) || !filePath(request[@"path"]) || ![request[@"path"] hasSuffix:@".app"]) fail(2);
+    struct stat before[5], after[5];
+    applicationEntries(request[@"path"], before);
     NSMutableDictionary *result = [application([NSURL fileURLWithPath:request[@"path"]]) mutableCopy];
+    applicationEntries(request[@"path"], after);
+    for (NSUInteger index = 0; index < 5; index++) if (!sameEntry(&before[index], &after[index])) fail(4);
     // Keep the exact admitted spelling; Foundation may normalize an APFS filename.
     result[@"path"] = request[@"path"];
     return result;

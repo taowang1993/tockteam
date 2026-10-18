@@ -43,6 +43,12 @@ test('the packaged macOS read helper and its bounded Host executor handle contro
   t.after(() => reader.close())
   const read = reader.forSession('view'), signal = new AbortController().signal
 
+  await t.test('a private preference lookup reads the selected bundle itself and preserves its exact path spelling', async () => {
+    assert.deepEqual(await reader.application(appPath, () => true, signal), expected)
+    await assert.rejects(query({ kind: 'info', path: join(apps, 'Missing.app') }, signal))
+    await assert.rejects(query({ kind: 'info', path: appPath, executable: '/bin/sh' } as NativeApplicationRequest, signal), error => (error as { code?: unknown }).code === 2)
+  })
+
   await t.test('native enumeration reads bounded application metadata without loading app code', async () => {
     const nested = join(contents, 'Nested.app'); mkdirSync(nested)
     for (const value of [await read({ kind: 'all' }, () => true, signal), await query({ kind: 'all', roots: [apps, apps] }, signal)]) {
@@ -85,6 +91,7 @@ test('the packaged macOS read helper and its bounded Host executor handle contro
     const linkedRoot = join(root, 'Linked Applications'), linkedContents = join(linkedRoot, 'Linked.app', 'Contents')
     mkdirSync(linkedContents, { recursive: true }); symlinkSync(join(contents, 'Info.plist'), join(linkedContents, 'Info.plist'))
     await assert.rejects(query({ kind: 'all', roots: [linkedRoot] }, signal), error => (error as { code?: unknown }).code === 4)
+    await assert.rejects(query({ kind: 'info', path: join(linkedRoot, 'Linked.app') }, signal), error => (error as { code?: unknown }).code === 4)
     assert.equal(readFileSync(join(contents, 'Info.plist'), 'utf8'), info)
   })
   await t.test('the production pipe executor delivers JSON and drains its exact child on cancellation', async () => {

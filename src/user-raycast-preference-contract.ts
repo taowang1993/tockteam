@@ -1,10 +1,12 @@
-import { snapshotUserRaycastSelection } from './user-raycast-contract.ts'
+import { isUserRaycastApplicationLookup, snapshotUserRaycastSelection } from './user-raycast-contract.ts'
 import { isUserRaycastPreferenceValue, userRaycastPreferenceDefinitions, type UserRaycastPreferenceDefinition, type UserRaycastPreferenceValue } from './user-raycast-preferences.ts'
 import type { UserRaycastInstall } from './user-raycast-install.ts'
 
-export const USER_RAYCAST_PREFERENCE_IPC = Object.freeze({ get: 'user-raycast:preferences-get', update: 'user-raycast:preferences-update' })
+export const USER_RAYCAST_PREFERENCE_IPC = Object.freeze({ get: 'user-raycast:preferences-get', update: 'user-raycast:preferences-update', pick: 'user-raycast:preferences-pick' })
 export type UserRaycastPreferenceRequest = Readonly<{ id: string; digest: string; command: string }>
 export type UserRaycastPreferenceUpdate = Readonly<UserRaycastPreferenceRequest & { revision: string | null; patch: Readonly<Record<string, UserRaycastPreferenceValue | null>> }>
+export type UserRaycastPreferencePick = Readonly<UserRaycastPreferenceRequest & { revision: string | null; name: string }>
+export type UserRaycastPreferencePicked = Readonly<UserRaycastPreferencePick & { path: string | null }>
 export type UserRaycastPreferenceView = Readonly<UserRaycastPreferenceRequest & {
   revision: string | null; definitions: readonly UserRaycastPreferenceDefinition[]; values: Readonly<Record<string, UserRaycastPreferenceValue>>
   passwords: readonly string[]; missingRequired: readonly string[]; invalidSaved: readonly string[]
@@ -33,6 +35,20 @@ function identity(value: Record<string, unknown>): UserRaycastPreferenceRequest 
 export function snapshotUserRaycastPreferenceRequest(value: unknown): UserRaycastPreferenceRequest {
   if (!record(value, ['id', 'digest', 'command']) || Object.keys(value).length !== 3) return invalid()
   return identity(value)
+}
+function pick(value: Record<string, unknown>): UserRaycastPreferencePick {
+  if (!revision(value.revision) || typeof value.name !== 'string' || !value.name || !value.name.isWellFormed()
+    || new TextEncoder().encode(value.name).length > 128 || /[\u0000-\u001f\u007f]/u.test(value.name)) return invalid()
+  return Object.freeze({ ...identity(value), revision: value.revision, name: value.name })
+}
+export function snapshotUserRaycastPreferencePick(value: unknown): UserRaycastPreferencePick {
+  if (!record(value, ['id', 'digest', 'command', 'revision', 'name']) || Object.keys(value).length !== 5) return invalid()
+  return pick(value)
+}
+export function snapshotUserRaycastPreferencePicked(value: unknown): UserRaycastPreferencePicked {
+  if (!record(value, ['id', 'digest', 'command', 'revision', 'name', 'path']) || Object.keys(value).length !== 6
+    || value.path !== null && (typeof value.path !== 'string' || /[\u0000-\u001f\u007f]/u.test(value.path) || !isUserRaycastApplicationLookup({ kind: 'suitable', path: value.path }))) return invalid()
+  return Object.freeze({ ...pick(value), path: value.path as string | null })
 }
 export function snapshotUserRaycastPreferenceUpdate(value: unknown): UserRaycastPreferenceUpdate {
   if (!record(value, ['id', 'digest', 'command', 'revision', 'patch']) || Object.keys(value).length !== 5 || !revision(value.revision)

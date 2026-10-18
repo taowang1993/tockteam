@@ -90,3 +90,32 @@ test('Main binds app reads to the original live window/session and proof-mode de
   await assert.rejects(invoke(), /unavailable/); assert.equal(calls.length, 2)
   current = false; await assert.rejects(invoke(), /unavailable/); assert.equal(calls.length, 2)
 })
+
+test('Main preference appPicker resolution is tied to the exact live launcher owner', async () => {
+  let destroyed = false, contentsDestroyed = false, windowId = 31, current = true, applicationCalls = 0, acceptedReads = 0
+  const owner = { webContentsId: 31 }, application = { name: 'Fixture Editor', path: '/Applications/Fixture Editor.app', bundleId: 'test.fixture.editor' }
+  const context = {
+    quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
+    userRaycastApplications: { application: async (path: string, isCurrent: () => boolean, signal: AbortSignal) => {
+      applicationCalls++; assert.equal(path, application.path)
+      if (!isCurrent() || signal.aborted) throw Error('Application lookup is unavailable')
+      acceptedReads++
+      return application
+    } },
+    BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => destroyed, webContents: { id: windowId, isDestroyed: () => contentsDestroyed } }] },
+  }
+  const bind = runInNewContext(mainFactory('preferenceApplication'), context)
+  type Owner = { webContentsId: number }
+  const factory = bind(Object.freeze({ mode: 'view' })) as (owner: Owner, path: string, current: () => boolean, signal: AbortSignal) => Promise<unknown>
+  const controller = new AbortController(), invoke = (actualOwner = owner, signal = controller.signal) => factory(actualOwner, application.path, () => current, signal)
+  context.trustedRaycastDenyEffectsProofEnabled = true; await assert.rejects(invoke(), /unavailable/u); context.trustedRaycastDenyEffectsProofEnabled = false
+  context.quitting = true; await assert.rejects(invoke(), /unavailable/u); context.quitting = false
+  destroyed = true; await assert.rejects(invoke(), /unavailable/u); destroyed = false
+  contentsDestroyed = true; await assert.rejects(invoke(), /unavailable/u); contentsDestroyed = false
+  windowId = 99; await assert.rejects(invoke(), /unavailable/u); windowId = 31
+  current = false; await assert.rejects(invoke(), /unavailable/u); current = true
+  await assert.rejects(invoke({ webContentsId: 99 }), /unavailable/u)
+  const aborted = new AbortController(); aborted.abort(); await assert.rejects(invoke(owner, aborted.signal), /unavailable/u)
+  assert.equal(acceptedReads, 0, 'Denied/stale owners never pass the live-reader gate')
+  assert.deepEqual(await invoke(), application); assert.equal(acceptedReads, 1)
+})

@@ -1,11 +1,12 @@
 import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
-import { isUserRaycastMutation, snapshotUserRaycastSelection, type UserRaycastInstallation, type UserRaycastMutation, type UserRaycastSelection, type UserRaycastStatus } from './user-raycast-contract.ts'
-import { redactUserRaycastPreferences, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
+import { isUserRaycastApplication, isUserRaycastMutation, snapshotUserRaycastSelection, type UserRaycastInstallation, type UserRaycastMutation, type UserRaycastSelection, type UserRaycastStatus } from './user-raycast-contract.ts'
+import { redactUserRaycastPreferences, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 import { userRaycastPreferencePatch } from './user-raycast-preferences.ts'
 
 /** One Desktop mutation owner over the catalog; no runtime, import or enablement on selection. */
 export class UserRaycastInstallSelection {
   private changing = false
+  private picking: Readonly<{ owner: number; controller: AbortController; done: Promise<void> }> | undefined
   private readonly options: Readonly<{ catalog: UserRaycastInstallCatalog; close: () => Promise<void>; blocked: () => boolean }>
   constructor(options: UserRaycastInstallSelection['options']) { this.options = options }
   get busy(): boolean { return this.changing }
@@ -50,6 +51,42 @@ export class UserRaycastInstallSelection {
     const snapshot = install.preferences(request.command, request.digest)
     this.current(isCurrent)
     return redactUserRaycastPreferences(request.id, snapshot)
+  }
+  pickPreferences(value: UserRaycastPreferencePick, owner: number, isCurrent: () => boolean,
+    choose: (kind: 'file' | 'directory' | 'appPicker', isCurrent: () => boolean, signal: AbortSignal) => Promise<string | null>): Promise<UserRaycastPreferencePicked> {
+    const request = snapshotUserRaycastPreferencePick(value), controller = new AbortController(), done = Promise.withResolvers<void>()
+    const work = this.change(async () => {
+      this.current(isCurrent)
+      if (!Number.isSafeInteger(owner) || owner < 0) throw Error('Invalid preference owner')
+      const { install } = this.target({ id: request.id, digest: request.digest }, true)
+      const before = install.preferences(request.command, request.digest), definition = before.definitions.find(field => field.name === request.name)
+      if (before.revision !== request.revision) throw Error('Extension preferences changed. Reopen their settings.')
+      if (!definition || !['file', 'directory', 'appPicker'].includes(definition.kind)) throw Error('This preference has no chooser')
+      const pending = { owner, controller, done: done.promise }
+      this.picking = pending
+      const current = (): boolean => this.picking === pending && !controller.signal.aborted && !this.options.blocked() && isCurrent()
+      try {
+        const path = await choose(definition.kind as 'file' | 'directory' | 'appPicker', current, controller.signal)
+        this.current(current)
+        const target = this.target({ id: request.id, digest: request.digest }, true)
+        if (target.install.preferences(request.command, request.digest).revision !== request.revision) throw Error('Extension preferences changed. Reopen their settings.')
+        const result = snapshotUserRaycastPreferencePicked({ ...request, path })
+        if (path !== null) {
+          userRaycastPreferencePatch(before.definitions, { [request.name]: path })
+          if (definition.kind === 'appPicker' && !isUserRaycastApplication({ kind: 'path', value: path })) throw Error('Choose a supported application')
+        }
+        return result
+      } finally { if (this.picking === pending) this.picking = undefined }
+    })
+    void work.then(() => done.resolve(), () => done.resolve())
+    return work
+  }
+  async closePreferences(owner?: number): Promise<void> {
+    const pending = this.picking
+    if (!pending || owner !== undefined && pending.owner !== owner) return
+    pending.controller.abort()
+    // Open dialogs have no Electron cancellation signal. Keep the reservation until they settle.
+    await pending.done
   }
   updatePreferences(value: UserRaycastPreferenceUpdate, isCurrent: () => boolean): Promise<UserRaycastPreferenceView> {
     const request = snapshotUserRaycastPreferenceUpdate(value)

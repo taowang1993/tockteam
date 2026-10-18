@@ -143,7 +143,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (!disposed && !busy && !preferencesBusy && preferenceRequest && preferenceControl.isConnected) void preferences.open(preferenceRequest)
   })
   const preferences = createUserRaycastPreferencesEditor(document, bridge, {
-    busy: (value, operation) => { preferencesBusy = value && operation === 'save'; if (!disposed) paint() },
+    busy: (value, operation) => { preferencesBusy = value && operation !== 'load'; if (!disposed) paint() },
     closed: () => { if (!disposed) { paint(); controls.querySelector<HTMLButtonElement>('[data-user-raycast-action="preferences"]')?.focus() } },
     saved: () => { if (!disposed) { running = active = undefined; acceptViews = false; retireView(); argumentInputs.clearPasswords() } },
   })

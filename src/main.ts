@@ -32,7 +32,7 @@ import { requestUserRaycastTrash } from './user-raycast-trash.ts'
 import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'
 import { createUserRaycastApplicationReader } from './user-raycast-applications.ts'
 import { readUserRaycastClipboard } from './user-raycast-clipboard.ts'
-import { requestUserRaycastFileSelection } from './user-raycast-file-picker.ts'
+import { requestUserRaycastFileSelection, requestUserRaycastPreferenceSelection } from './user-raycast-file-picker.ts'
 import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
 import { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'
@@ -2852,6 +2852,7 @@ function initializeLauncher(): void {
     // Revocation cannot be dropped by the bounded mutation queue; the manager coalesces cleanup.
     void trustedRaycast?.closeOwner(owner).catch(error => appendLog('desktop', String(error).slice(0, 512)))
     void userRaycast?.closeOwner(owner).catch(error => appendLog('desktop', String(error).slice(0, 512)))
+    void userRaycastSelection?.closePreferences(owner.webContentsId).catch(() => appendLog('desktop', 'Preference chooser cleanup could not be confirmed'))
     // Revoke every provider before clearing this renderer's public action owner.
     invalidateAllLauncherProviders('launcher-owner-clear', owner)
     const ownerGeneration = ++launcherOwnerGeneration
@@ -2915,10 +2916,17 @@ function initializeLauncher(): void {
     userRaycastFetchAbort?.abort()
     userRaycastBuildAbort?.abort()
     await Promise.all([userRaycastFetchDone, userRaycastBuildDone])
-    await userRaycastRefresh?.stop()
-    await userRaycast?.close()
-    await userRaycastApplications.close()
-    destroyUserRaycastMenu()
+    const raycastCleanup = await Promise.allSettled([
+      userRaycastSelection?.closePreferences(),
+      (async () => {
+        await userRaycastRefresh?.stop()
+        await userRaycast?.close()
+        await userRaycastApplications.close()
+        destroyUserRaycastMenu()
+      })(),
+    ])
+    const raycastErrors = raycastCleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
+    if (raycastErrors.length) throw new AggregateError(raycastErrors, 'Extension cleanup could not be confirmed')
     await trustedRaycast?.close()
     await launcherCustomBrowser?.close()
     const discoveryClose = discovery.close()
@@ -3023,6 +3031,19 @@ function initializeLauncher(): void {
       restoreUserRaycastMenus()
       return result
     },
+    preferencesPick: (owner, request) => {
+      if (!userRaycastSelection) throw Error('Local extension preferences are unavailable')
+      const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+      return userRaycastSelection.pickPreferences(request, owner.webContentsId, current, (kind, isCurrent, signal) => requestUserRaycastPreferenceSelection(kind, {
+        signal, isCurrent,
+        choose: options => {
+          const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+          if (!window || !isCurrent() || signal.aborted) throw Error('Preference chooser owner changed')
+          return dialog.showOpenDialog(window, options)
+        },
+        application: (path, live, signal) => userRaycastApplications.application(path, live, signal),
+      }))
+    },
     choose: async owner => {
       if (!userRaycastCatalog || !userRaycastSelection || userRaycastSelection.busy || userRaycast?.busy || userRaycastSourceBusy || quitting) throw new Error('Local extensions are unavailable or busy')
       const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
@@ -3106,7 +3127,7 @@ function initializeLauncher(): void {
       await userRaycast.start(owner, request ? { arguments: request.arguments } : undefined, request?.digest)
     },
     send: (owner, event) => { if (!userRaycast) throw new Error('Local extension is unavailable'); return userRaycast.send(owner, event) },
-    close: async owner => { await userRaycast?.closeOwner(owner) },
+    close: async owner => { await Promise.all([userRaycastSelection?.closePreferences(owner.webContentsId), userRaycast?.closeOwner(owner)]) },
   })
   const disposeWindowIpc = registerLauncherWindowIpcHandlers({
     controller: nextController,

@@ -27,7 +27,7 @@ import { USER_RAYCAST_IPC, isUserRaycastCandidate, isUserRaycastStatus, isUserRa
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
-import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
+import { USER_RAYCAST_PREFERENCE_IPC, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferenceView, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView } from './user-raycast-preference-contract.ts'
 
 type IpcInvoker = Readonly<{
   invoke: (channel: string, args?: unknown) => Promise<unknown>
@@ -65,6 +65,7 @@ export type LauncherPreloadBridge = Readonly<{
   userRaycastClose: () => Promise<void>
   userRaycastPreferencesGet: (request: UserRaycastPreferenceRequest) => Promise<UserRaycastPreferenceView>
   userRaycastPreferencesUpdate: (request: UserRaycastPreferenceUpdate) => Promise<UserRaycastPreferenceView>
+  userRaycastPreferencesPick: (request: UserRaycastPreferencePick) => Promise<UserRaycastPreferencePicked>
   onUserRaycastView: (listener: (message: UserRaycastMessage) => void) => () => void
 }>
 
@@ -276,6 +277,12 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       assertArity('userRaycastPreferencesUpdate', [value, ...extra], 1)
       const request = snapshotUserRaycastPreferenceUpdate(value), result = snapshotUserRaycastPreferenceView(await ipcRenderer.invoke(USER_RAYCAST_PREFERENCE_IPC.update, request))
       if (result.id !== request.id || result.digest !== request.digest || result.command !== request.command) throw Error('Extension preference identity changed')
+      return result
+    },
+    userRaycastPreferencesPick: async (value: UserRaycastPreferencePick, ...extra: unknown[]): Promise<UserRaycastPreferencePicked> => {
+      assertArity('userRaycastPreferencesPick', [value, ...extra], 1)
+      const request = snapshotUserRaycastPreferencePick(value), result = snapshotUserRaycastPreferencePicked(await ipcRenderer.invoke(USER_RAYCAST_PREFERENCE_IPC.pick, request))
+      if (result.id !== request.id || result.digest !== request.digest || result.command !== request.command || result.revision !== request.revision || result.name !== request.name) throw Error('Preference chooser identity changed')
       return result
     },
     onUserRaycastView: (listener: (message: UserRaycastMessage) => void): (() => void) => {
