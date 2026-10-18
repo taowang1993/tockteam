@@ -1,0 +1,78 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation "App Navigation" [ref=e4]:
+      - button "TockCoder" [ref=e5] [cursor=pointer]
+      - button "TockTutor" [ref=e13] [cursor=pointer]
+      - generic [ref=e16]:
+        - button "Open TockLauncher (Option+Space)" [ref=e17] [cursor=pointer]
+        - button "Settings" [ref=e21] [cursor=pointer]
+    - generic [ref=e27]:
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e35]: Workspaces
+          - generic [ref=e37]:
+            - button "Search sessions" [ref=e38] [cursor=pointer]
+            - textbox "Search sessions..."
+          - generic [ref=e42]:
+            - button "View options" [ref=e44] [cursor=pointer]
+            - button "Add workspace" [ref=e47] [cursor=pointer]
+        - tree "Sessions" [ref=e53]:
+          - generic [ref=e54]:
+            - treeitem "extended-display" [expanded] [ref=e56] [cursor=pointer]
+            - treeitem "New Session" [selected] [ref=e64] [cursor=pointer]
+      - generic [ref=e70]:
+        - generic [ref=e77]:
+          - generic [ref=e78]: TockCoder
+          - generic [ref=e91]:
+            - button "Choose workspace" [ref=e92] [cursor=pointer]:
+              - generic [ref=e96]: extended-display
+            - button "Standard Mode" [ref=e101] [cursor=pointer]
+          - generic [ref=e111]:
+            - generic [ref=e113]:
+              - textbox "Describe what you want to build... / commands, @ files or sessions" [ref=e114]
+              - generic [aria-hidden]: Describe what you want to build... / commands, @ files or sessions
+            - generic [ref=e115]:
+              - generic [ref=e116]:
+                - button "Commands" [ref=e117] [cursor=pointer]
+                - 'button "Access mode, current: Workspace Write" [ref=e122] [cursor=pointer]':
+                  - generic [ref=e130]: Workspace Write
+              - generic [ref=e134]:
+                - button "Select model, current Free Models Router, reasoning effort Default" [ref=e137] [cursor=pointer]:
+                  - generic [ref=e138]: Free Models Router
+                  - generic [ref=e139]: Default
+                - button "Send message" [disabled] [ref=e142]
+        - region "Terminal" [ref=e147]:
+          - generic [ref=e148]:
+            - generic [ref=e149]:
+              - button "New Shell" [ref=e150] [cursor=pointer]
+              - generic [ref=e152]: Terminal
+            - generic [ref=e153]:
+              - button "Terminal Font Settings" [ref=e154] [cursor=pointer]
+              - button "Expand terminal" [ref=e157] [cursor=pointer]
+          - generic [ref=e160]:
+            - generic [ref=e161]: No shell is running
+            - button [ref=e162] [cursor=pointer]: New Shell
+      - generic [ref=e164]:
+        - generic [ref=e165]:
+          - generic: Details
+          - button "Close details" [ref=e166] [cursor=pointer]
+        - generic [ref=e169]: Click a tool row in the message flow to view its details
+  - dialog [ref=e171]:
+    - generic [ref=e172]:
+      - banner [ref=e173]:
+        - paragraph [ref=e174]: Step 1 of 2
+        - button "Close Setup" [ref=e175] [cursor=pointer]
+        - heading "Choose a Workspace" [level=2] [ref=e179]
+        - paragraph [ref=e180]: Choose a folder for your first session, or skip this step and choose one later.
+      - button "Choose Folder" [ref=e182] [cursor=pointer]:
+        - generic [ref=e184]: Pick a folder for your first session.
+      - contentinfo [ref=e185]:
+        - button "Skip Onboarding" [ref=e190] [cursor=pointer]
+        - button "Skip Folder Selection" [ref=e192] [cursor=pointer]: Skip
+  - banner [ref=e193]:
+    - button "Toggle Sidebar" [ref=e195] [cursor=pointer]
+    - generic [ref=e198]: TockCoder
+  - navigation "Desktop Panels" [ref=e199]:
+    - button "Toggle pinned summary" [ref=e200] [cursor=pointer]
+    - button "Toggle terminal panel" [ref=e202] [cursor=pointer]
+    - button "Toggle side panel" [ref=e205] [cursor=pointer]
