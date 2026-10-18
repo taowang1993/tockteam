@@ -447,14 +447,20 @@ async function bootstrap(): Promise<void> {
   localExtensions.addEventListener('click', () => openUserRaycastTool())
   bridge.onUserRaycastView(message => {
     if (!isUserRaycastViewMessage(message)) return
-    if (message.type === 'hud-close') {
+    if (message.type === 'hud-close' || message.type === 'window-close') {
       const owner = userHudOwner
-      const owned = owner && owner.extensionId === message.extensionId && owner.sessionId === message.sessionId && owner.revision >= message.revision
+      const owned = () => owner && userHudOwner === owner && owner.extensionId === message.extensionId && owner.sessionId === message.sessionId && owner.revision >= message.revision
         && (userView !== undefined || owner.popped && activeLocalTool === undefined)
-      let disposition: 'applied' | 'discarded' = 'discarded'
-      if (owned) {
-        const options = message.hudOptions!
-        if (options.clearRootSearch) { search.value = ''; results.scrollTop = 0; void renderSearch('') }
+      const apply = async (): Promise<'applied' | 'discarded'> => {
+        if (!owned() || !owner) return 'discarded'
+        const options = message.type === 'window-close' ? message.windowOptions! : message.hudOptions!
+        if (options.clearRootSearch) {
+          search.value = ''; results.scrollTop = 0
+          const rendered = renderSearch('')
+          if (message.type === 'window-close') {
+            if (!await rendered || !owned()) return 'discarded'
+          } else void rendered
+        }
         // Default preserves TockLauncher's existing return-to-search policy. Suspended explicitly keeps this screen.
         owner.suspended = options.popToRootType === 'suspended' && userView !== undefined
         if (!owner.suspended && userView) {
@@ -465,9 +471,15 @@ async function bootstrap(): Promise<void> {
           syncProviderStatuses()
           historyOpen = false; historyPanel.hidden = true; historyToggle.setAttribute('aria-expanded', 'false'); historyToggle.hidden = !surfaceSettings.historyEnabled
         }
-        disposition = 'applied'
+        return 'applied'
       }
-      void bridge.userRaycastEvent({ sessionId: message.sessionId, revision: message.revision, eventId: 'hud-close', kind: 'hudApplied', hudRequestId: message.hudRequestId!, disposition }).catch(() => undefined)
+      const reply = (disposition: 'applied' | 'discarded'): void => {
+        const identity = { sessionId: message.sessionId, revision: message.revision, disposition }
+        void bridge.userRaycastEvent(message.type === 'window-close'
+          ? { ...identity, eventId: 'window-close', kind: 'windowApplied', windowRequestId: message.windowRequestId! }
+          : { ...identity, eventId: 'hud-close', kind: 'hudApplied', hudRequestId: message.hudRequestId! }).catch(() => undefined)
+      }
+      void apply().then(reply, () => reply('discarded'))
       return
     }
     if (message.type === 'launching') {
