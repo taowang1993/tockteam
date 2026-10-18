@@ -154,11 +154,12 @@ export function createLauncherCommandInputs(options: Options) {
     drafts.clear(); cacheBytes = 0; status.textContent = ''
     argumentsForm.update(undefined, true); element.hidden = true
   }
-  const focusFirst = (): boolean => {
+  const focusArgument = (edge: 'first' | 'last'): boolean => {
     if (disposed || busy || loading) return false
-    const first = [...argumentsForm.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')].find(field => !field.disabled)
-    if (!first) return false
-    first.focus(); return true
+    const fields = [...argumentsForm.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')].filter(field => !field.disabled)
+    const target = edge === 'first' ? fields[0] : fields.at(-1)
+    if (!target) return false
+    target.focus(); return true
   }
   const keydown = (event: KeyboardEvent): void => {
     if (disposed || event.defaultPrevented || event.isComposing || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
@@ -180,5 +181,5 @@ export function createLauncherCommandInputs(options: Options) {
     if (disposed) return
     disposed = true; epoch++; selected = undefined; metadata = undefined; drafts.clear(); cacheBytes = 0
     element.removeEventListener('keydown', keydown); argumentsForm.dispose(); element.replaceChildren()
-  }, focusFirst })
+  }, focusFirst: () => focusArgument('first'), focusLast: () => focusArgument('last') })
 }

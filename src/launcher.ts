@@ -1280,8 +1280,8 @@ async function bootstrap(): Promise<void> {
       return
     }
     if (workflowInteractionBlocked()) return
-    if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && (event.key === 'Tab' || event.key === 'ArrowRight' && search.selectionStart === search.value.length && search.selectionEnd === search.value.length)) {
-      if (commandInputs.focusFirst()) { event.preventDefault(); return }
+    if (!event.metaKey && !event.ctrlKey && !event.altKey && (event.key === 'Tab' || !event.shiftKey && event.key === 'ArrowRight' && search.selectionStart === search.value.length && search.selectionEnd === search.value.length)) {
+      if (event.shiftKey ? commandInputs.focusLast() : commandInputs.focusFirst()) { event.preventDefault(); return }
     }
     if (hasPrimaryModifier(event) && event.key === ',') {
       event.preventDefault()
