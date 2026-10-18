@@ -208,13 +208,14 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { closeMainWindow?: (options: UserRaycastHudOptions) => void | Promise<void>; confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
 let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
 let commandMetadata: Compatibility['updateCommandMetadata']
 let commandLauncher: Compatibility['launchCommand']
 let preferenceOpener: (() => void | Promise<void>) | undefined
+let windowCloser: Compatibility['closeMainWindow']
 let toastLifecycle: Compatibility['toastLifecycle']
 let hud: ((title: string, options: UserRaycastHudOptions) => void | Promise<void>) | undefined
 let alert: ((request: UserRaycastAlertRequest) => boolean | Promise<boolean>) | undefined
@@ -239,6 +240,9 @@ export function configureCompatibility(value: Compatibility): void {
   const preferencesProvider = Object.getOwnPropertyDescriptor(value, 'openPreferences')
   if (preferencesProvider && (!Object.hasOwn(preferencesProvider, 'value') || preferencesProvider.value !== undefined && typeof preferencesProvider.value !== 'function')
     || !preferencesProvider && 'openPreferences' in value) throw Error('Invalid extension preferences provider')
+  const closeProvider = Object.getOwnPropertyDescriptor(value, 'closeMainWindow')
+  if (closeProvider && (!Object.hasOwn(closeProvider, 'value') || closeProvider.value !== undefined && typeof closeProvider.value !== 'function')
+    || !closeProvider && 'closeMainWindow' in value) throw Error('Invalid window close provider')
   const toasts = Object.getOwnPropertyDescriptor(value, 'toastLifecycle')
   if (toasts && (!Object.hasOwn(toasts, 'value') || toasts.value !== undefined && typeof toasts.value !== 'function')
     || !toasts && 'toastLifecycle' in value) throw new Error('Invalid Toast lifecycle provider')
@@ -273,6 +277,7 @@ export function configureCompatibility(value: Compatibility): void {
   commandMetadata = metadata?.value
   commandLauncher = launcher?.value
   preferenceOpener = preferencesProvider?.value
+  windowCloser = closeProvider?.value
   toastLifecycle = toasts?.value
   hud = hudProvider?.value
   alert = alertProvider?.value
@@ -843,7 +848,17 @@ export async function updateCommandMetadata(metadata: { subtitle?: string | null
   catch (error) { if (owner !== compatibilityOwner) throw new Error('Command metadata is no longer current'); throw error }
   if (owner !== compatibilityOwner) throw new Error('Command metadata is no longer current')
 }
-export async function closeMainWindow(): Promise<void> { return unsupported('closeMainWindow') }
+export async function closeMainWindow(options?: UserRaycastHudInput): Promise<void> {
+  if (arguments.length > 1) throw Error('closeMainWindow accepts at most one argument')
+  const provider = windowCloser, owner = compatibilityOwner
+  let request: UserRaycastHudOptions
+  try { request = snapshotUserRaycastHudOptions(options) } catch { throw Error('Invalid closeMainWindow options') }
+  if (owner !== compatibilityOwner) throw Error('Window close owner is no longer current')
+  if (!provider) return unsupported('closeMainWindow')
+  try { await provider(request) }
+  catch (error) { if (owner !== compatibilityOwner) throw Error('Window close owner is no longer current'); throw error }
+  if (owner !== compatibilityOwner) throw Error('Window close owner is no longer current')
+}
 export async function popToRoot(options?: { clearSearchBar?: boolean }): Promise<void> {
   const clear = navigationFlag(options, 'clearSearchBar')
   if (!navigationRenderer || clear && !compatibility?.clearSearchBar) return unsupported('popToRoot')
