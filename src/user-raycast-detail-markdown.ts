@@ -14,6 +14,30 @@ export function renderUserRaycastDetailMarkdown(document: Document, markdown: st
     if (node.type === 'text' || node.type === 'html') { parent.appendChild(document.createTextNode(node.value ?? '')); return }
     if (node.type === 'root' || node.type === 'paragraph' && tightItem) { for (const child of node.children ?? []) append(parent, child); return }
     if (node.type === 'definition') return
+    if (node.type === 'table') {
+      const wrapper = document.createElement('div'), table = document.createElement('table')
+      wrapper.dataset.slot = 'detail-markdown-table-scroll'; wrapper.tabIndex = 0
+      wrapper.setAttribute('role', 'region'); wrapper.setAttribute('aria-label', 'Markdown Table')
+      wrapper.className = 'my-2 max-w-full overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-foreground'
+      table.dataset.slot = 'detail-markdown-table'; table.className = 'w-full border-collapse text-sm'
+      const head = document.createElement('thead'), body = document.createElement('tbody')
+      const columns = node.children?.[0]?.children?.length ?? 0
+      for (const [rowIndex, row] of (node.children ?? []).entries()) {
+        const tr = document.createElement('tr')
+        for (let column = 0; column < columns; column++) {
+          const cell = document.createElement(rowIndex === 0 ? 'th' : 'td')
+          cell.className = 'border border-border px-3 py-2 text-left align-top'
+          if (rowIndex === 0) { cell.setAttribute('scope', 'col'); cell.className += ' bg-muted font-semibold' }
+          const align = node.align?.[column]
+          if (align === 'left' || align === 'center' || align === 'right') cell.style.textAlign = align
+          for (const child of row.children?.[column]?.children ?? []) append(cell, child)
+          tr.append(cell)
+        }
+        if (rowIndex === 0) head.append(tr)
+        else body.append(tr)
+      }
+      table.append(head, body); wrapper.append(table); parent.appendChild(wrapper); return
+    }
     if (node.type === 'link' || node.type === 'linkReference' || node.type === 'image' || node.type === 'imageReference') {
       const index = linkIndexes.get(node)
       if (index !== undefined && handles && actions) {

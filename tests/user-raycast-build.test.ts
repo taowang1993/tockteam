@@ -7,7 +7,7 @@ import { stop } from 'esbuild'
 const { buildUserRaycast } = await import(new URL('../scripts/user-raycast-build.mjs', import.meta.url).href)
 after(() => stop())
 
-test('the private first-party runtime bundles XML and CommonMark dependencies and retains exact or labeled supplemental notices', async t => {
+test('the private first-party runtime bundles XML, CommonMark and table dependencies and retains exact or labeled supplemental notices', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-user-raycast-notices.noindex-'))
   try {
     await buildUserRaycast(root)
@@ -20,6 +20,7 @@ test('the private first-party runtime bundles XML and CommonMark dependencies an
       'character-entities@2.0.2', 'decode-named-character-reference@1.3.0', 'mdast-util-from-markdown@2.0.3', 'mdast-util-to-string@4.0.0', 'micromark@4.0.2', 'micromark-core-commonmark@2.0.3',
       'micromark-factory-destination@2.0.1', 'micromark-factory-label@2.0.1', 'micromark-factory-space@2.0.1', 'micromark-factory-title@2.0.1', 'micromark-factory-whitespace@2.0.1',
       'micromark-util-character@2.1.1', 'micromark-util-chunked@2.0.1', 'micromark-util-classify-character@2.0.1', 'micromark-util-combine-extensions@2.0.1', 'micromark-util-decode-numeric-character-reference@2.0.2', 'micromark-util-decode-string@2.0.1', 'micromark-util-encode@2.0.1', 'micromark-util-html-tag-name@2.0.1', 'micromark-util-normalize-identifier@2.0.1', 'micromark-util-resolve-all@2.0.1', 'micromark-util-sanitize-uri@2.0.1', 'micromark-util-subtokenize@2.1.0', 'unist-util-stringify-position@4.0.0',
+      'devlop@1.1.0', 'longest-streak@3.1.0', 'markdown-table@3.0.4', 'mdast-util-gfm-table@2.0.0', 'mdast-util-phrasing@4.1.0', 'mdast-util-to-markdown@2.1.2', 'micromark-extension-gfm-table@2.1.1', 'unist-util-is@6.0.1', 'unist-util-visit-parents@6.0.2', 'unist-util-visit@5.1.0', 'zwitch@2.0.4',
     ].sort())
     for (const entry of inventory) {
       const notice = readFileSync(join(folder, entry.file), 'utf8')
@@ -32,7 +33,7 @@ test('the private first-party runtime bundles XML and CommonMark dependencies an
       else if (entry.name !== 'lucide') assert.equal(notice, readFileSync(entry.source, 'utf8'))
     }
     assert.equal(readFileSync(join(folder, 'raycast-builtin-image-provenance.json'), 'utf8'), readFileSync(new URL('../assets/raycast/builtin-image-provenance.json', import.meta.url), 'utf8'))
-    assert.equal(readdirSync(folder).length, 38)
+    assert.equal(readdirSync(folder).length, 49)
     for (const name of inventory.map((entry: { name: string }) => entry.name)) assert.doesNotMatch(child, new RegExp(`(?:from |import\\(|require\\()["']${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`))
   } finally { rmSync(root, { recursive: true, force: true }); t.diagnostic(`Removed private runtime notice root: ${root}`) }
 })
