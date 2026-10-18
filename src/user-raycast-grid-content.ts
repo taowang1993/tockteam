@@ -9,30 +9,46 @@ const builtins: Readonly<Record<string, string>> = Object.freeze({
   'raycast-primary-text': 'currentColor', 'raycast-secondary-text': 'var(--dsw-alias-label-secondary)',
 })
 // Only color tokens, never CSS declarations, resources, variable expressions or executable markup.
-// The browser's native color parser performs final semantic validation and reports unsupported colors.
-const number = String.raw`[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?(?:%|deg|grad|rad|turn)?`
+// The pure color parser or browser native parser performs final semantic validation.
+const trimColor = (value: string): string => value.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/gu, '')
+const number = String.raw`[-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[-+]?\d+)?(?:%|deg|grad|rad|turn)?`
 const channel = `(?:${number}|none)`
-const functional = new RegExp(`^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(${channel}(?:[ ,/]+${channel}){2,3}\\)$`, 'i')
+const separator = String.raw`[\t\n\f\r ,/]+`
+const functional = new RegExp(`^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\(${channel}(?:${separator}${channel}){2,3}\\)$`, 'i')
 export function isUserRaycastGridColor(value: unknown): value is string {
-  return typeof value === 'string' && value.length > 0 && value.length <= 256
+  return typeof value === 'string' && value.length > 0 && value.length <= 256 && value.isWellFormed() && !value.includes('\0')
     && (value === 'currentColor' || value === 'var(--dsw-alias-label-secondary)' || /^#[\da-f]{3,4}$|^#[\da-f]{6}(?:[\da-f]{2})?$/i.test(value)
       || /^[a-z]{1,32}$/i.test(value) || functional.test(value))
 }
 const color = (value: unknown): string => {
-  const next = typeof value === 'string' ? builtins[value] ?? value.trim() : value
+  const token = typeof value === 'string' ? trimColor(value) : value
+  const next = typeof token === 'string' ? builtins[token] ?? token : token
   if (!isUserRaycastGridColor(next)) throw new Error('Invalid or unsupported Grid color')
   return next
 }
-export function projectUserRaycastGridColor(content: unknown): Record<string, string> {
+const colorVariants = (value: unknown, invalid: () => never): { light: unknown; dark: unknown; adjust: boolean } => {
+  if (typeof value === 'string') return { light: value, dark: value, adjust: true }
+  if (!record(value) || ![null, Object.prototype].includes(Object.getPrototypeOf(value))) return invalid()
+  const fields = Object.create(null) as Record<string, unknown>
+  for (const key of Reflect.ownKeys(value)) {
+    const entry = Object.getOwnPropertyDescriptor(value, key)
+    if (typeof key !== 'string' || !['light', 'dark', 'adjustContrast'].includes(key) || !entry?.enumerable || !Object.hasOwn(entry, 'value')) return invalid()
+    fields[key] = entry.value
+  }
+  const adjust = fields.adjustContrast ?? true
+  if (typeof adjust !== 'boolean') return invalid()
+  return { light: fields.light ?? fields.dark, dark: fields.dark ?? fields.light, adjust }
+}
+export const USER_RAYCAST_GRID_COLOR_FIELDS = Object.freeze(['contentColorLight', 'contentColorDark', 'contentColorAdjustContrast'] as const)
+export function projectUserRaycastGridColor(content: unknown): Record<string, string | boolean> {
   if (!record(content)) return {}
   const wrapped = Object.hasOwn(content, 'value') && record(content.value) && Object.hasOwn(content.value, 'color')
   const value = wrapped ? content.value as Record<string, unknown> : content
   if (!Object.hasOwn(value, 'color')) return {}
   if (Object.keys(value).some(key => key !== 'color') || wrapped && Object.keys(content).some(key => key !== 'value' && key !== 'tooltip')) throw new Error('Invalid Grid color content')
   if (wrapped && (typeof content.tooltip !== 'string' || textBytes(content.tooltip) > 512)) throw new Error('Invalid Grid color tooltip')
-  const dynamic = record(value.color) ? value.color : undefined
-  if (dynamic && (Object.keys(dynamic).some(key => !['light', 'dark', 'adjustContrast'].includes(key)) || dynamic.adjustContrast !== false)) throw new Error('Grid automatic color contrast adjustment is not supported')
-  return { contentColorLight: color(dynamic ? dynamic.light : value.color), contentColorDark: color(dynamic ? dynamic.dark : value.color),
+  const variants = colorVariants(value.color, () => { throw Error('Invalid Grid color') })
+  return { contentColorLight: color(variants.light), contentColorDark: color(variants.dark), contentColorAdjustContrast: variants.adjust,
     ...(wrapped ? { contentTooltip: content.tooltip as string } : {}) }
 }
 export const USER_RAYCAST_IMAGE_BYTES = 64 * 1024
@@ -46,21 +62,11 @@ export const USER_RAYCAST_GRID_IMAGE_FIELDS: readonly string[] = Object.freeze([
 ])
 const imageError = (): never => { throw new Error('Invalid or unsupported Grid image') }
 const tintToken = (value: unknown): value is string => typeof value === 'string' && value.length <= 256 && value.isWellFormed() && !value.includes('\0')
-  && value.trim() !== 'var(--dsw-alias-label-secondary)' && (Object.hasOwn(builtins, value.trim()) || isUserRaycastGridColor(value.trim()))
+  && trimColor(value) !== 'var(--dsw-alias-label-secondary)' && (Object.hasOwn(builtins, trimColor(value)) || isUserRaycastGridColor(trimColor(value)))
 const imageTint = (value: unknown): Record<string, string | boolean> => {
   if (value === null || value === undefined) return {}
-  let light: unknown = value, dark: unknown = value, adjust: unknown = true
-  if (typeof value !== 'string') {
-    if (!record(value) || ![null, Object.prototype].includes(Object.getPrototypeOf(value))) return imageError()
-    const fields = Object.create(null) as Record<string, unknown>
-    for (const key of Reflect.ownKeys(value)) {
-      const entry = Object.getOwnPropertyDescriptor(value, key)
-      if (typeof key !== 'string' || !['light', 'dark', 'adjustContrast'].includes(key) || !entry?.enumerable || !Object.hasOwn(entry, 'value')) return imageError()
-      fields[key] = entry.value
-    }
-    light = fields.light; dark = fields.dark; adjust = fields.adjustContrast ?? true
-  }
-  if (!tintToken(light) || !tintToken(dark) || typeof adjust !== 'boolean') return imageError()
+  const { light, dark, adjust } = colorVariants(value, imageError)
+  if (!tintToken(light) || !tintToken(dark)) return imageError()
   return { contentTintLight: light, contentTintDark: dark, contentTintAdjustContrast: adjust }
 }
 const validTint = (props: Record<string, unknown>): boolean => !USER_RAYCAST_GRID_IMAGE_TINT_FIELDS.some(key => Object.hasOwn(props, key))
@@ -155,7 +161,7 @@ export function projectUserRaycastGridImage(content: unknown): Record<string, st
 }
 export function isUserRaycastGridImageProjection(props: Record<string, unknown>): boolean {
   return imageData(props.contentLight) && imageData(props.contentDark)
-    && !Object.hasOwn(props, 'contentColorLight') && !Object.hasOwn(props, 'contentColorDark')
+    && !USER_RAYCAST_GRID_COLOR_FIELDS.some(key => Object.hasOwn(props, key))
     && (!Object.hasOwn(props, 'contentMask') || props.contentMask === 'circle' || props.contentMask === 'roundedRectangle')
     && (!Object.hasOwn(props, 'contentFallbackLight') && !Object.hasOwn(props, 'contentFallbackDark') || imageData(props.contentFallbackLight) && imageData(props.contentFallbackDark))
     && Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS).every(([source, mode]) => !Object.hasOwn(props, mode) || props[mode] === 'template' && imageData(props[source]))
@@ -163,6 +169,7 @@ export function isUserRaycastGridImageProjection(props: Record<string, unknown>)
 }
 export function isUserRaycastGridColorProjection(props: Record<string, unknown>): boolean {
   return isUserRaycastGridColor(props.contentColorLight) && isUserRaycastGridColor(props.contentColorDark)
+    && (!Object.hasOwn(props, 'contentColorAdjustContrast') || typeof props.contentColorAdjustContrast === 'boolean')
     && !USER_RAYCAST_GRID_IMAGE_FIELDS.some(key => key !== 'contentTooltip' && Object.hasOwn(props, key))
     && (!Object.hasOwn(props, 'contentTooltip') || typeof props.contentTooltip === 'string' && textBytes(props.contentTooltip) <= 512)
 }

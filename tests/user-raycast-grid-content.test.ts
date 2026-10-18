@@ -38,9 +38,11 @@ async function setup(root: Node, appearance?: LauncherThemeProjection) {
   const applyTheme = (projection: LauncherThemeProjection): void => {
     const tokens = projection.skinId === null ? launcherOriginalThemeTokens(projection.mode) : tockTeamSkin(projection.skinId)!.palettes[projection.mode].tokens
     document.documentElement.style.colorScheme = projection.mode
+    if (projection.skinId === null) delete document.documentElement.dataset.tockteamSkin
+    else document.documentElement.dataset.tockteamSkin = projection.skinId
     for (const [name, value] of Object.entries(tokens)) document.documentElement.style.setProperty(name, value)
   }
-  if (appearance) applyTheme(appearance)
+  applyTheme(appearance ?? { mode: 'dark', skinId: null, revision: 0 })
   let listener: ((message: UserRaycastMessage) => void) | undefined, revision = -1
   const emit = (tree: Node) => listener?.({ type: ++revision ? 'patch' : 'ready', extensionId: 'grid-colors', sessionId: 'grid-session', revision, root: tree })
   const bridge = { userRaycastState: async () => ({ installed: true, enabled: true, digest: 'a'.repeat(64), hasPrevious: false }),
@@ -109,7 +111,8 @@ test('secondary text Grid colors use the shared application color in both built-
   try {
     const swatches = [...f.document.querySelectorAll<HTMLElement>('[data-slot="grid-content"] [role="img"]')]
     assert.equal(swatches.length, items.length)
-    for (const swatch of swatches) assert.equal(swatch.style.backgroundColor, 'var(--dsw-alias-label-secondary)')
+    const expected = f.document.createElement('span'); expected.style.backgroundColor = userRaycastImageTint(api.Color.SecondaryText, { mode: 'dark', skinId: null, revision: 0 })!
+    for (const swatch of swatches) assert.equal(swatch.style.backgroundColor, expected.style.backgroundColor)
     assert.equal(f.document.querySelector('[role="alert"]'), null)
   } finally { f.close() }
 })
@@ -126,7 +129,7 @@ test('color artwork uses section geometry without changing text-only legacy Grid
   } finally { f.close() }
 })
 
-test('color content rejects resource expressions, oversized UTF-8 tooltips and unsupported automatic contrast requests', () => {
+test('color content rejects resource expressions, oversized UTF-8 tooltips and invalid contrast data', () => {
   for (const color of ['url(https://example.invalid/)', 'var(--unknown)', 'var(--dsw-alias-label-secondary, red)', 'var(--dsw-alias-label-secondary);color:red', 'red;position:fixed', '<script>alert(1)</script>', '#nothex', 'x'.repeat(257), null, [], 123]) {
     assert.throws(() => tile('Invalid', { color }), /Grid color/)
   }
@@ -134,8 +137,8 @@ test('color content rejects resource expressions, oversized UTF-8 tooltips and u
     { value: { color: 'red' }, tooltip: '界'.repeat(171) },
     { value: { color: 'red' }, tooltip: false },
     { color: 'red', script: 'Ignored properties are not admitted' },
-    { color: { light: 'red', dark: 'blue' } },
-    { color: { light: 'red', dark: 'blue', adjustContrast: true } },
+    { color: { adjustContrast: true } },
+    { color: { light: 'red', dark: 'blue', adjustContrast: 'true' } },
     { color: { light: 'red', dark: 'blue', adjustContrast: false, extra: true } },
   ]) assert.throws(() => tile('Invalid', content), /Grid (?:color|automatic)/)
   assert.ok(tile('Exact Tooltip', { value: { color: 'red' }, tooltip: '界'.repeat(170) + 'xx' }))
@@ -171,6 +174,91 @@ test('a corrected color patch clears its own display error without clearing unre
     f.emit(frame([tile('tile', { color: 'blue' })])); await flush()
     assert.equal(f.document.querySelector('[role="alert"]'), null, 'A corrected current color must clear only its own stale error')
     f.outcome('Owned action rejected'); f.emit(frame([tile('tile', { color: 'red' })])); await flush()
+    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Owned action rejected')
+  } finally { f.close() }
+})
+
+test('public Grid color swatches apply default dynamic contrast and retain an explicit opt-out', async () => {
+  const theme = { mode: 'dark' as const, skinId: null, revision: 2 }, dynamic = { light: '#ffffff', dark: '#1b1b1b' }
+  const f = await setup(frame([tile('Adjusted Swatch', { color: dynamic }), tile('Original Swatch', { color: { ...dynamic, adjustContrast: false } })]), theme)
+  try {
+    const adjusted = f.document.querySelector<HTMLElement>('[data-item-id="Adjusted Swatch"] [role="img"]')!
+    const original = f.document.querySelector<HTMLElement>('[data-item-id="Original Swatch"] [role="img"]')!
+    assert.ok(adjusted); assert.ok(original)
+    const expected = f.document.createElement('span'); expected.style.backgroundColor = userRaycastImageTint(dynamic, theme)!
+    assert.equal(adjusted.style.backgroundColor, expected.style.backgroundColor)
+    assert.notEqual(adjusted.style.backgroundColor, 'rgb(27, 27, 27)')
+    assert.equal(original.style.backgroundColor, 'rgb(27, 27, 27)')
+    assert.equal(f.document.querySelector('[role="alert"]'), null)
+  } finally { f.close() }
+})
+
+test('Grid swatches keep every admitted color family, live palette, focus and opt-out across all eight appearances', async () => {
+  const projections = (['dark', 'light'] as const).flatMap(mode => [null, ...TOCKTEAM_SKINS.map(skin => skin.id)].map(skinId => ({ mode, skinId, revision: 5 })))
+  const values = ['#202020', 'rgba(50 50 50 / 0.1)', 'hsl(.5turn 60% 40%)', 'hwb(120 20% 30%)', 'lab(50% 20% -20%)',
+    'lch(50% 30 200grad)', 'oklab(50% 20% -20%)', 'oklch(0.7 0.15 30)', api.Color.SecondaryText, 'transparent',
+    { light: '#ffffff', dark: '#1b1b1b' }, { light: '#ffffff', dark: '#1b1b1b', adjustContrast: true },
+    { light: '#ffffff', dark: '#1b1b1b', adjustContrast: null }, { light: '#ffffff', dark: '#1b1b1b', adjustContrast: false },
+    { light: 'lab(50% 20% -20%)', dark: 'oklch(0.7 0.15 30)', adjustContrast: false },
+    { light: '#abcdef' }, { dark: 'hwb(120 20% 30%)' }]
+  const f = await setup(frame(values.map((color, i) => tile(`Swatch ${i}`, { color }))), projections[0])
+  try {
+    const rows = [...f.document.querySelectorAll<HTMLElement>('[data-item-id]')], swatches = rows.map(row => row.querySelector<HTMLElement>('[role="img"]')!)
+    rows[0]!.focus()
+    for (const projection of projections) {
+      f.applyTheme(projection); await flush()
+      for (const [i, value] of values.entries()) {
+        const expected = f.document.createElement('span')
+        if (typeof value === 'object' && value.adjustContrast === false) expected.style.backgroundColor = projection.mode === 'light' ? value.light! : value.dark!
+        else {
+          const color = typeof value === 'string' ? value : { light: value.light ?? value.dark!, dark: value.dark ?? value.light!, adjustContrast: value.adjustContrast }
+          expected.style.backgroundColor = userRaycastImageTint(color, projection)!
+        }
+        assert.notEqual(expected.style.backgroundColor, '', 'The independent expectation must be a displayable color')
+        assert.equal(swatches[i]!.style.backgroundColor, expected.style.backgroundColor, `${projection.mode}/${projection.skinId}/${i}`)
+        assert.equal(rows[i]!.querySelector('[role="img"]'), swatches[i], 'Live color updates must not replace the current swatch')
+      }
+      assert.equal(f.document.activeElement, rows[0]); assert.equal(f.document.querySelector('[role="alert"]'), null)
+    }
+    const retained = swatches[0]!.style.backgroundColor
+    f.view.dispose(); f.applyTheme(projections[0]!); await flush()
+    assert.equal(swatches[0]!.style.backgroundColor, retained)
+  } finally { f.close() }
+})
+
+test('swatch contrast packets are bounded and owned while one-sided public colors stand in for either theme', async () => {
+  let reads = 0
+  const getter = Object.defineProperty({ dark: 'red' }, 'light', { enumerable: true, get: () => { reads++; return 'blue' } })
+  for (const color of [getter, [], { light: 'red', dark: 'blue', [Symbol('extra')]: true },
+    Object.assign(Object.create({ inherited: true }), { light: 'red', dark: 'blue' }), { light: '\ud800' }]) assert.throws(() => tile('Invalid', { color }), /Grid color/u)
+  assert.equal(reads, 0)
+  const dynamic = { light: '#123456', adjustContrast: false }, projected = tile('One Side', { color: dynamic }).props
+  dynamic.light = 'red'
+  assert.equal(projected.contentColorLight, '#123456'); assert.equal(projected.contentColorDark, '#123456'); assert.equal(projected.contentColorAdjustContrast, false)
+  const tint = tile('One-Sided Tint', { source: 'owned.png', tintColor: { dark: 'red' } }).props
+  assert.equal(tint.contentTintLight, 'red'); assert.equal(tint.contentTintDark, 'red'); assert.equal(tint.contentTintAdjustContrast, true)
+  const valid = { contentColorLight: 'red', contentColorDark: 'blue', contentColorAdjustContrast: true }
+  for (const invalid of [null, undefined, 'true', 1]) assert.equal(isUserRaycastGridColorProjection({ ...valid, contentColorAdjustContrast: invalid }), false)
+  assert.equal(isUserRaycastGridColorProjection({ contentColorLight: 'red', contentColorDark: 'blue' }), true, 'Existing no-flag packets remain valid')
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+  assert.equal(isUserRaycastGridImageProjection({ contentLight: png, contentDark: png, contentColorAdjustContrast: true }), false)
+  const f = await setup(frame([{ type: 'raycast-grid-item', props: { id: 'Orphan', title: 'Orphan', contentColorAdjustContrast: true }, children: [] }]))
+  try { assert.equal(f.document.querySelector('[role="img"],img'), null); assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/u) } finally { f.close() }
+})
+
+test('a malformed live swatch palette has bounded feedback and a fresh valid render recovers', async () => {
+  const theme = { mode: 'dark' as const, skinId: null, revision: 0 }, root = frame([tile('Swatch', { color: '#202020' })])
+  const f = await setup(root, theme), errors: string[] = []
+  f.dom.window.addEventListener('error', (event: ErrorEvent) => errors.push(event.message))
+  try {
+    const retained = f.document.querySelector<HTMLElement>('[data-grid-color-light]')!
+    f.document.documentElement.style.setProperty('--dsw-alias-label-primary', 'invalid'); await flush()
+    assert.deepEqual(errors, []); assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /cannot be displayed/u)
+    assert.equal(f.document.querySelector('[role="img"]'), null)
+    f.applyTheme(theme); f.emit(root); await flush()
+    assert.equal(f.document.querySelector('[role="alert"]'), null); assert.ok(f.document.querySelector('[role="img"]'))
+    assert.equal(retained.isConnected, false)
+    f.outcome('Owned action rejected'); f.emit(root); await flush()
     assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Owned action rejected')
   } finally { f.close() }
 })
@@ -248,7 +336,7 @@ test('Grid tint data is complete, bounded and inert, with literal null and expli
   let reads = 0
   const getterTint = Object.defineProperty({ dark: 'red' }, 'light', { enumerable: true, get: () => { reads++; return 'blue' } })
   const invalid = ['url(https://example.invalid/)', 'var(--private)', 'red;background:url(https://example.invalid/)', 'x'.repeat(257), '\ud800', [], 4,
-    { light: 'red' }, { dark: 'red' }, { light: 'red', dark: 'blue', adjustContrast: 'false' }, { light: 'red', dark: 'blue', extra: true }, getterTint,
+    {}, { adjustContrast: true }, { light: 'red', dark: 'blue', adjustContrast: 'false' }, { light: 'red', dark: 'blue', extra: true }, getterTint,
     Object.assign(Object.create({ inherited: true }), { light: 'red', dark: 'blue' }), Object.assign({ light: 'red', dark: 'blue' }, { [Symbol('extra')]: true })]
   for (const tintColor of invalid) assert.throws(() => tile('Invalid', { source: png, tintColor }), /Grid image/u)
   assert.equal(reads, 0)

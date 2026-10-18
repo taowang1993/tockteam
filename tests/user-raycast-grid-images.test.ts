@@ -14,6 +14,10 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager } from '../src/user-raycast-manager.ts'
 import { createUserRaycastGridImage, paintUserRaycastGridImage } from '../src/user-raycast-grid-image-renderer.ts'
 import { userRaycastBrowserImagePalette } from '../src/user-raycast-image-browser-palette.ts'
+import { createUserRaycastGridColor, paintUserRaycastGridColor } from '../src/user-raycast-grid-color-renderer.ts'
+import { isUserRaycastGridColorProjection } from '../src/user-raycast-grid-content.ts'
+import { launcherOriginalThemeTokens, type LauncherThemeProjection } from '../src/launcher-theme.ts'
+import { userRaycastImageTint } from '../src/user-raycast-image-tint.ts'
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
 const data = `data:image/png;base64,${png.toString('base64')}`
@@ -78,7 +82,11 @@ test('a selected approved command sends inert artwork from snapshot assets throu
         React.createElement(Grid.Item, {id:'undefined-tint',title:'Undefined Tint',content:{source:'pixel.png',tintColor:undefined}}),
         React.createElement(Grid.Item, {id:'svg-tint',title:'SVG Tint',content:{source:'palette.svg',tintColor:'raycast-blue'}}),
         React.createElement(Grid.Item, {id:'builtin-tint',title:'Built-in Tint',content:{source:Icon.Star,tintColor:'raycast-blue'}}),
-        React.createElement(Grid.Item, {id:'emoji-tint',title:'Emoji Tint',content:{source:'🙂',tintColor:'raycast-blue'}}));
+        React.createElement(Grid.Item, {id:'emoji-tint',title:'Emoji Tint',content:{source:'🙂',tintColor:'raycast-blue'}}),
+        React.createElement(Grid.Item, {id:'dynamic-swatch-default',title:'Dynamic Swatch Default',content:{value:{color:{light:'#777777',dark:'#888888'}},tooltip:'Dynamic swatch'}}),
+        React.createElement(Grid.Item, {id:'modern-swatch-native',title:'Modern Swatch Native',content:{value:{color:{light:'oklch(0.65 0.12 40)',dark:'oklch(0.72 0.14 220)',adjustContrast:false}},tooltip:'Native modern swatch'}}),
+        React.createElement(Grid.Item, {id:'static-swatch-oklch',title:'Static Swatch OKLCH',content:{value:{color:'oklch(0.7 0.15 30)'},tooltip:'Static OKLCH swatch'}}),
+        React.createElement(Grid.Item, {id:'one-sided-swatch',title:'One Sided Swatch',content:{value:{color:{light:'#33aa55'}},tooltip:'One sided swatch'}}));
     `)
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
@@ -89,7 +97,7 @@ test('a selected approved command sends inert artwork from snapshot assets throu
     const nodes: any[] = []
     const collect = (node: any): void => { if (node.type === 'raycast-grid-item') nodes.push(node); for (const child of node.children ?? []) if (typeof child === 'object') collect(child) }
     collect(ready.root)
-    assert.equal(nodes.length, 17); assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
+    assert.equal(nodes.length, 21); assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
     for (const node of nodes.slice(1, 3)) {
       assert.equal(isUserRaycastGridImageProjection(node.props), true)
       assert.equal(node.props.contentLight, canonicalUserRaycastSVG(svgData))
@@ -193,6 +201,24 @@ test('a selected approved command sends inert artwork from snapshot assets throu
       assert.equal(props.contentTintLight, 'raycast-blue'); assert.equal(props.contentTintDark, 'raycast-blue')
       assert.equal(props.contentTintAdjustContrast, true)
     }
+    const dynamicSwatch = nodes[17].props, modernSwatch = nodes[18].props, staticOklchSwatch = nodes[19].props, oneSidedSwatch = nodes[20].props
+    for (const props of [dynamicSwatch, modernSwatch, staticOklchSwatch, oneSidedSwatch]) {
+      assert.equal(isUserRaycastGridColorProjection(props), true)
+      assert.equal(isUserRaycastGridImageProjection(props), false)
+      for (const key of ['contentLight', 'contentDark', 'contentTintLight', 'contentTintDark', 'contentFallbackLight', 'contentFallbackDark']) assert.equal(Object.hasOwn(props, key), false)
+    }
+    assert.equal(dynamicSwatch.contentColorLight, '#777777')
+    assert.equal(dynamicSwatch.contentColorDark, '#888888')
+    assert.equal(dynamicSwatch.contentColorAdjustContrast, true)
+    assert.equal(modernSwatch.contentColorLight, 'oklch(0.65 0.12 40)')
+    assert.equal(modernSwatch.contentColorDark, 'oklch(0.72 0.14 220)')
+    assert.equal(modernSwatch.contentColorAdjustContrast, false)
+    assert.equal(staticOklchSwatch.contentColorLight, 'oklch(0.7 0.15 30)')
+    assert.equal(staticOklchSwatch.contentColorDark, 'oklch(0.7 0.15 30)')
+    assert.equal(staticOklchSwatch.contentColorAdjustContrast, true)
+    assert.equal(oneSidedSwatch.contentColorLight, '#33aa55')
+    assert.equal(oneSidedSwatch.contentColorDark, '#33aa55')
+    assert.equal(oneSidedSwatch.contentColorAdjustContrast, true)
     const tintedDom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true })
     try {
       const { document } = tintedDom.window
@@ -223,6 +249,38 @@ test('a selected approved command sends inert artwork from snapshot assets throu
         }
       }
     } finally { tintedDom.window.close() }
+    const colorDom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true })
+    try {
+      const { document } = colorDom.window
+      const applyOriginalTheme = (mode: 'light' | 'dark'): void => {
+        document.documentElement.style.colorScheme = mode
+        for (const [name, value] of Object.entries(launcherOriginalThemeTokens(mode))) document.documentElement.style.setProperty(name, value)
+      }
+      const theme = (mode: 'light' | 'dark'): LauncherThemeProjection => ({ mode, skinId: null, revision: 0 })
+      applyOriginalTheme('dark')
+      for (const [props, expectedValue] of [[dynamicSwatch, { light: dynamicSwatch.contentColorLight, dark: dynamicSwatch.contentColorDark }],
+        [staticOklchSwatch, { light: staticOklchSwatch.contentColorLight, dark: staticOklchSwatch.contentColorDark }],
+        [oneSidedSwatch, { light: oneSidedSwatch.contentColorLight, dark: oneSidedSwatch.contentColorDark }]] as const) {
+        applyOriginalTheme('dark')
+        const expected = userRaycastImageTint(expectedValue, theme('dark'))!
+        const normalized = document.createElement('span'); normalized.style.backgroundColor = expected
+        const swatch = createUserRaycastGridColor(document, props, () => true, () => assert.fail('adjusted Grid swatch failed'))
+        document.body.append(swatch); paintUserRaycastGridColor(swatch)
+        assert.equal(swatch.style.backgroundColor, normalized.style.backgroundColor, JSON.stringify({ props, expected, actual: swatch.style.backgroundColor, context: theme('dark') }))
+        if (props === dynamicSwatch) {
+          applyOriginalTheme('light')
+          paintUserRaycastGridColor(swatch)
+          const lightExpected = document.createElement('span')
+          lightExpected.style.backgroundColor = userRaycastImageTint(expectedValue, theme('light'))!
+          assert.equal(swatch.style.backgroundColor, lightExpected.style.backgroundColor)
+          assert.equal(document.body.contains(swatch), true, 'Palette repaint updates the existing swatch')
+        }
+      }
+      applyOriginalTheme('dark')
+      const nativeSwatch = createUserRaycastGridColor(document, modernSwatch, () => true, () => assert.fail('native Grid swatch failed'))
+      document.body.append(nativeSwatch); paintUserRaycastGridColor(nativeSwatch)
+      assert.equal(nativeSwatch.style.backgroundColor, modernSwatch.contentColorDark)
+    } finally { colorDom.window.close() }
     assert.equal(JSON.stringify(ready.root).includes(root), false)
   } finally {
     await manager.close()

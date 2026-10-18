@@ -5,7 +5,8 @@ import { createUserRaycastInstallations } from './launcher-user-raycast-installa
 import { createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
 import { isUserRaycastFileNames } from './user-raycast-files.ts'
 import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.ts'
-import { isUserRaycastGridColorProjection, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
+import { USER_RAYCAST_GRID_COLOR_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
+import { createUserRaycastGridColor, paintUserRaycastGridColor } from './user-raycast-grid-color-renderer.ts'
 import { createUserRaycastGridImage, paintUserRaycastGridImage } from './user-raycast-grid-image-renderer.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
 import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
@@ -67,12 +68,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   rendered.className = 'min-h-0 overflow-auto'
   const gridColorError = 'This Grid color cannot be displayed.'
   const gridImageError = 'This Grid image cannot be displayed.'
-  const paintGridColor = (swatch: HTMLElement): void => {
-    swatch.style.backgroundColor = (document.documentElement.style.colorScheme === 'light' ? swatch.dataset.gridColorLight : swatch.dataset.gridColorDark) ?? ''
-  }
   const themeObserver = new document.defaultView!.MutationObserver(() => {
     if (disposed) return
-    for (const swatch of rendered.querySelectorAll<HTMLElement>('[data-grid-color-light]')) paintGridColor(swatch)
+    for (const swatch of rendered.querySelectorAll<HTMLElement>('[data-grid-color-light]')) paintUserRaycastGridColor(swatch)
     for (const image of rendered.querySelectorAll<HTMLElement>('[data-grid-image-light]')) paintUserRaycastGridImage(image)
   })
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
@@ -996,24 +994,19 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           if (isGrid) { row.style.aspectRatio = layout.aspectRatio; row.style.padding = layout.padding }
           row.dataset.itemId = id; row.setAttribute('role', 'row'); row.setAttribute('aria-selected', String(id === selectedItem)); row.tabIndex = id === selectedItem ? 0 : -1
           row.addEventListener('click', event => { if (!(event.target as HTMLElement).closest('button')) selectItem(id) })
-          if (isGrid && ['contentColorLight', 'contentColorDark'].some(key => Object.hasOwn(item.props, key))) {
-            const content = document.createElement('div'), swatch = document.createElement('div')
+          if (isGrid && USER_RAYCAST_GRID_COLOR_FIELDS.some(key => Object.hasOwn(item.props, key))) {
+            const content = document.createElement('div')
             content.dataset.slot = 'grid-content'; content.setAttribute('role', 'gridcell'); content.className = 'box-border w-full shrink-0'
             content.style.aspectRatio = layout.aspectRatio; content.style.padding = layout.padding
-            swatch.setAttribute('role', 'img'); swatch.style.width = swatch.style.height = '100%'
-            let valid = isUserRaycastGridColorProjection(item.props)
-            if (valid) for (const value of [item.props.contentColorLight, item.props.contentColorDark]) {
-              swatch.style.backgroundColor = ''; swatch.style.backgroundColor = String(value)
-              if (!swatch.style.backgroundColor) valid = false
-            }
-            if (valid) {
-              swatch.dataset.gridColorLight = String(item.props.contentColorLight); swatch.dataset.gridColorDark = String(item.props.contentColorDark)
-              swatch.title = String(item.props.contentTooltip ?? ''); swatch.setAttribute('aria-label', String(item.props.contentTooltip ?? item.props.title ?? 'Color Content'))
-              paintGridColor(swatch); content.append(swatch); row.style.aspectRatio = row.style.padding = ''
-            } else { content.dataset.gridColorError = 'true'; content.textContent = 'Unsupported Grid Color'; setFeedback(gridColorError, 'alert') }
+            const fail = (): void => { content.dataset.gridColorError = 'true'; content.textContent = 'Unsupported Grid Color'; setFeedback(gridColorError, 'alert') }
+            try {
+              const sessionId = active!.sessionId
+              content.append(createUserRaycastGridColor(document, item.props, () => !disposed && active?.sessionId === sessionId, fail))
+              row.style.aspectRatio = row.style.padding = ''
+            } catch { fail() }
             row.append(content)
           }
-          if (isGrid && !['contentColorLight', 'contentColorDark'].some(key => Object.hasOwn(item.props, key))
+          if (isGrid && !USER_RAYCAST_GRID_COLOR_FIELDS.some(key => Object.hasOwn(item.props, key))
             && USER_RAYCAST_GRID_IMAGE_FIELDS.some(key => Object.hasOwn(item.props, key))) {
             const content = document.createElement('div')
             content.dataset.slot = 'grid-content'; content.setAttribute('role', 'gridcell'); content.className = 'box-border w-full shrink-0'
