@@ -120,7 +120,7 @@ test('closing clears both deadlines and a deliberately fired stale callback cann
   assert.equal(f.nativeCalls(), 0)
 })
 
-test('hiding the last actionable Toast clears its action timer; background and actionless runs do not retain feedback', { timeout: 20000 }, async t => {
+test('hiding clears the action timer; background stays silent and passive feedback keeps its fixed window', { timeout: 20000 }, async t => {
   const clock = feedbackClock(), f = await commandOwnerFixture(t, toastSource(), 'no-view', {}, 'toast-hide-deadline', { feedbackClock: clock })
   void f.open().catch(() => {})
   await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'run')
@@ -141,7 +141,11 @@ test('hiding the last actionable Toast clears its action timer; background and a
   const noActionsClock = feedbackClock(), noActions = await commandOwnerFixture(t, `exports.default=async()=>{await api.showToast({title:'Done'})}`, 'no-view', {}, 'toast-no-action-deadline', { feedbackClock: noActionsClock })
   void noActions.open().catch(() => {})
   const ordinary = await noActions.waitRuntime(message => message.type === 'outcome' && message.eventId === 'run')
-  assert.equal(ordinary.feedbackPending, undefined)
+  assert.equal(ordinary.feedbackPending, true)
+  const [passiveDeadline] = noActionsClock.active()
+  assert.ok(passiveDeadline); assert.equal(passiveDeadline.delay, 30_000)
+  noActionsClock.fire(passiveDeadline)
+  await noActions.waitRuntime(message => message.type === 'retired')
   await stopped(noActions)
   assert.deepEqual(noActionsClock.active(), [])
 })
@@ -190,13 +194,18 @@ test('Toast updates and completed callbacks do not renew the post-run interactio
   assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })
 
-test('removing the final action retires a completed runtime and clears its interaction deadline', { timeout: 15000 }, async t => {
+test('removing the final callback keeps its visible Toast dismissible until confirmed removal', { timeout: 15000 }, async t => {
   const clock = feedbackClock(), f = await commandOwnerFixture(t, toastSource('toast.primaryAction=undefined'), 'no-view', {}, 'toast-remove-action', { feedbackClock: clock })
   await f.open(); await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'run')
   const toast = await f.waitRuntime(message => message.type === 'toast'), interaction = clock.active().find(timer => timer.delay === 30_000)!
   f.owner.send({ webContentsId: 61 }, actionEvent(toast))
   const update = await f.waitRuntime(message => message.type === 'toast' && message.toastOperation === 'update')
   assert.equal(update.primaryAction, undefined)
+  await f.waitRuntime(message => message.type === 'outcome' && message.eventId === toast.primaryAction!.eventId)
+  assert.equal(f.runtimeMessages.some(message => message.type === 'retired'), false)
+  assert.deepEqual(clock.active(), [interaction])
+  f.owner.send({ webContentsId: 61 }, { sessionId: update.sessionId, revision: update.revision, eventId: 'toast-dismiss', kind: 'toastDismiss', toastId: update.toastId!, toastRevision: update.toastRevision! })
+  await f.waitRuntime(message => message.type === 'toast-dismissed' && message.disposition === 'dismissed')
   await f.waitRuntime(message => message.type === 'retired'); await stopped(f)
   assert.equal(interaction.cleared, true); assert.deepEqual(clock.active(), [])
   assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
