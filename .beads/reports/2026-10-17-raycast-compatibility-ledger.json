@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "15b1c315794ceca5039aa43e357e10663bb42ec6641358131ee7356beef77efa"
+      "sha256": "12ea593a1b6645a67a6a0bb2229c6cc731adcc389097991534deaf3ccb701e88"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -125,9 +125,29 @@
     { "path": "scripts/user-raycast-common-shortcuts-proof.mjs", "sha256": "6964f66c043531b31e6f2c296b69bf14ed592cdcb1930908bc8384890e1985d8" },
     { "path": "scripts/user-raycast-file-picker-proof.mjs", "sha256": "3d67735530f2986ad05da2b6fc3e5f0b5fbcec758a2a9ad0ec35eec8f3f26978" },
     { "path": "scripts/user-raycast-command-metadata-proof.mjs", "sha256": "24677501da191cde777057d648877b49bff88d27d2030105eba3d0b1a202e55e" },
-    { "path": "scripts/launcher-extension-settings-proof.mts", "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc" }
+    { "path": "scripts/launcher-extension-settings-proof.mts", "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc" },
+    { "path": "tests/user-raycast-installed-inventory.test.ts", "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73" }
   ],
   "verification": {
+    "installedCommandInventory": {
+      "beads": "tockteam-qwzg.8.13.5",
+      "sourceCommit": "86dd57ad",
+      "finiteHostApiComplete": true,
+      "parentComplete": false,
+      "newTestsPassed": 15,
+      "relatedPassed": 110,
+      "failed": 0,
+      "skipped": 0,
+      "countsAreAdditive": false,
+      "typecheckExit": 0,
+      "confirmedInterimFindingsFixed": 2,
+      "mutatesOrImportsOnRead": false,
+      "legacyDataMoved": false,
+      "multipleInstallCustodyComplete": false,
+      "interExtensionDispatchApproved": false,
+      "scope": "Authenticated current installed Host metadata only, including disabled state, immutable declared commands and exact owner-or-author namespace. Explicit unbuilt/unsupported/private-data reasons; one full-bundle authentication, no code execution or data migration. Not UI, multiple-install, cross-extension permission, full Desktop/root/build/installed/native/account/human acceptance",
+      "evidence": ".beads/reports/2026-10-18-raycast-installed-command-inventory.md"
+    },
     "proofWaitAudit": {
       "beads": "tockteam-qwzg.7.1",
       "complete": false,
