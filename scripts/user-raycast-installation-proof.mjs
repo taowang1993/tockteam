@@ -18,16 +18,23 @@ export async function prepareInstallationPreview(root, scope) {
   const prepared = JSON.parse(readFileSync(join(root, 'prepared.json'))), second = join(root, 'second-command'); mkdirSync(second, { mode: 0o700 })
   const prefix = `Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,500);const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};`
   const source = prefix + `exports.default=function Source(){const[state,setState]=React.useState('Ready');return React.createElement(api.List,{actions:React.createElement(api.ActionPanel,null,React.createElement(api.Action,{title:'Launch Installed Target',onAction:async()=>{try{await api.launchCommand({name:'show',extensionName:'independent-target',ownerOrAuthorName:'Target Author',type:api.LaunchType.UserInitiated,context:{private:'Never Show This Context'}})}catch{setState('Launch Declined')}}))},React.createElement(api.List.Item,{id:'source',title:'First Installed Extension',subtitle:state}))}`
-  const target = prefix + `exports.default=function Target(){const[value,setValue]=React.useState('Reading');React.useEffect(()=>{api.LocalStorage.getItem('Keep').then(setValue)},[]);return React.createElement(api.Form,null,React.createElement(api.Form.TextField,{id:'draft',title:'Target Draft',defaultValue:'Independent Draft'}),React.createElement(api.Form.Description,{title:'Private Installation Data',text:String(value)}),React.createElement(api.Form.Description,{title:'Owned Command',text:api.environment.commandName}))}`
+  const target = prefix + `exports.default=function Target(){const[value,setValue]=React.useState('Reading');React.useEffect(()=>{api.LocalStorage.getItem('Keep').then(setValue)},[]);const prefs=api.getPreferenceValues();return React.createElement(api.Form,null,React.createElement(api.Form.TextField,{id:'draft',title:'Target Draft',defaultValue:'Independent Draft'}),React.createElement(api.Form.Description,{title:'Private Installation Data',text:String(value)}),React.createElement(api.Form.Description,{title:'Owned Command',text:api.environment.commandName}),React.createElement(api.Form.Description,{title:'Saved Preference',text:prefs.display}))}`
   writeFileSync(join(root, 'command', 'package.json'), JSON.stringify({ name: 'command-owner-proof', title: 'First Installed Extension', author: 'Fixture Author', commands: [{ name: 'show', title: 'First Command', mode: 'view', arguments: [{ name: 'query', type: 'text', placeholder: 'Primary Query' }] }] }), { mode: 0o600 })
   writeFileSync(join(root, 'command', 'show.js'), source, { mode: 0o600 })
   const longTitle = 'Second Installed Extension — Étude 李 — ' + 'Long Name '.repeat(8)
-  save(join(second, 'package.json'), JSON.stringify({ name: 'independent-target', title: longTitle, author: 'Target Author', commands: [{ name: 'show', title: 'Second Command', mode: 'view' }] })); save(join(second, 'show.js'), target)
+  save(join(second, 'package.json'), JSON.stringify({ name: 'independent-target', title: longTitle, author: 'Target Author', preferences: [
+    { name: 'display', type: 'textfield', title: 'Display Name', description: 'Only this first-party fixture reads this setting.', default: 'Default Display' },
+    { name: 'secret', type: 'password', title: 'Test Password', default: 'Not a Real Password' },
+    { name: 'flag', type: 'checkbox', title: 'Fixture Option', label: 'Use Fixture Option', default: true },
+    { name: 'choice', type: 'dropdown', title: 'Fixture Choice', default: '', data: [{ title: 'Automatic', value: '' }, { title: 'Explicit', value: 'one' }] },
+    { name: 'file', type: 'file', title: 'Fixture File' }, { name: 'directory', type: 'directory', title: 'Fixture Folder' },
+    { name: 'application', type: 'appPicker', title: 'Fixture Application' },
+  ], commands: [{ name: 'show', title: 'Second Command', mode: 'view' }] })); save(join(second, 'show.js'), target)
   const { UserRaycastInstall } = await import('../src/user-raycast-install.ts')
   prepared.commandDigest = new UserRaycastInstall(join(root, 'installation-admission')).prepare(join(root, 'command'), 'show').digest
   prepared.secondDigest = new UserRaycastInstall(join(root, 'second-admission')).prepare(second, 'show').digest
   prepared.installationSelection = true; prepared.mode = 'isolated-installation-selection'; prepared.commandOwner = false
-  prepared.projectionMethod = 'Two actual independently stored first-party installs through unchanged selected production catalog/selection/command-owner constructors, state/select/open/mutate/close, production preload/IPC/guard, real Node children and inert renderer. Permission replies and one close refusal are controlled fixture responses: no actual native dialog or dismissal, full Desktop/root search/menu, third-party, installed or human acceptance.'
+  prepared.projectionMethod = 'Two actual independently stored first-party installs through unchanged selected production catalog/selection/command-owner constructors, state/select/preferencesGet/preferencesUpdate/open/mutate/close, production preload/IPC/guard, real Node children and inert renderer. The preference editor uses saved overrides and redacted passwords; application selection stays unavailable. Permission replies and close refusals are controlled fixture responses: no actual native dialog or dismissal, full Desktop/root search/menu, third-party, installed or human acceptance.'
   const renderer = await build({ stdin: { contents: `import{createUserRaycastView}from'./src/user-raycast-renderer.ts';const view=createUserRaycastView(document,window.fixtureBridge,()=>{});document.querySelector('main').append(view.element);window.argumentView={dispose:()=>view.dispose()};document.body.dataset.proofMode='isolated-installation-selection';\n` + searchDropdownThemeFixture('Installed Extensions'), resolveDir: repo, loader: 'ts' }, bundle: true, platform: 'browser', format: 'iife', write: false, metafile: true })
   writeFileSync(join(prepared.scene, 'fixture.js'), renderer.outputFiles[0].contents, { mode: 0o600 }); prepared.inputPins = pins(renderer)
   const preload = await build({ stdin: { contents: `import{contextBridge,ipcRenderer}from'electron';import{createLauncherPreloadBridge}from'./src/launcher-preload-bridge.ts';contextBridge.exposeInMainWorld('fixtureBridge',createLauncherPreloadBridge({invoke:(channel,args)=>args===undefined?ipcRenderer.invoke(channel):ipcRenderer.invoke(channel,args),on:(channel,listener)=>ipcRenderer.on(channel,listener),removeListener:(channel,listener)=>ipcRenderer.removeListener(channel,listener)}));contextBridge.exposeInMainWorld('argumentProof',{snapshot:()=>ipcRenderer.invoke('argument-proof','snapshot'),closeOwner:()=>ipcRenderer.invoke('argument-proof','close-owner'),appearance:mode=>{if(!['light','dark'].includes(mode))throw Error('Invalid appearance');return ipcRenderer.invoke('argument-proof',mode)},operation:name=>{if(!['hold-close','fail-close','release-close','allow-once','cancel-consent'].includes(name))throw Error('Invalid proof operation');return ipcRenderer.invoke('argument-proof',name)}});`, resolveDir: repo, loader: 'ts' }, bundle: true, platform: 'node', format: 'cjs', external: ['electron'], write: false, metafile: true })
@@ -40,8 +47,8 @@ export async function prepareInstallationPreview(root, scope) {
   writeFileSync(join(root, 'prepared.json'), JSON.stringify(prepared, null, 2) + '\n', { mode: 0o600 }); check(scope)
 }
 
-export function measureInstallations() {
-  const root = document.querySelector('[data-user-raycast-installations]'), canvas = document.createElement('canvas'), context = canvas.getContext('2d', { willReadFrequently: true }); canvas.width = canvas.height = 1
+export function measureInstallations(selector = '[data-user-raycast-installations]') {
+  const root = document.querySelector(selector), canvas = document.createElement('canvas'), context = canvas.getContext('2d', { willReadFrequently: true }); canvas.width = canvas.height = 1
   const rgba = color => { context.clearRect(0, 0, 1, 1); context.fillStyle = color; context.fillRect(0, 0, 1, 1); return [...context.getImageData(0, 0, 1, 1).data] }
   const over = (a, b) => a.slice(0, 3).map((value, index) => value * a[3] / 255 + b[index] * (1 - a[3] / 255)).concat(255)
   const background = element => { const layers = []; for (let at = element; at; at = at.parentElement) layers.push(rgba(getComputedStyle(at).backgroundColor)); return layers.reverse().reduce((back, front) => over(front, back), [255, 255, 255, 255]) }
@@ -49,7 +56,7 @@ export function measureInstallations() {
   const contrast = (a, b) => (Math.max(light(a), light(b)) + .05) / (Math.min(light(a), light(b)) + .05)
   const bounds = element => { const box = element.getBoundingClientRect(); return { x: box.x, right: box.right, width: box.width, height: box.height, scroll: element.scrollWidth, client: element.clientWidth } }
   return { viewport: [innerWidth, innerHeight], bounds: bounds(root), busy: root.getAttribute('aria-busy'), systemDark: matchMedia('(prefers-color-scheme:dark)').matches, reducedMotion: matchMedia('(prefers-reduced-motion:reduce)').matches,
-    controls: [...root.querySelectorAll('select,button,p')].map(element => { const style = getComputedStyle(element), bg = background(element); return { tag: element.tagName, bounds: bounds(element), disabled: element.matches(':disabled'), font: style.fontFamily, inheritedFont: getComputedStyle(root).fontFamily, contrast: contrast(over(rgba(style.color), bg), bg), focused: document.activeElement === element, focusVisible: element.matches(':focus-visible'), outline: parseFloat(style.outlineWidth), focusContrast: contrast(over(rgba(style.outlineColor), bg), bg) } }) }
+    controls: [...root.querySelectorAll('input,select,button,label,p')].map(element => { const style = getComputedStyle(element), bg = background(element); return { tag: element.tagName, bounds: bounds(element), disabled: element.matches(':disabled'), font: style.fontFamily, inheritedFont: getComputedStyle(root).fontFamily, contrast: contrast(over(rgba(style.color), bg), bg), focused: document.activeElement === element, focusVisible: element.matches(':focus-visible'), outline: parseFloat(style.outlineWidth), focusContrast: contrast(over(rgba(style.outlineColor), bg), bg) } }) }
 }
 
 export async function captureInstallationPreview(root, scope) {
@@ -86,6 +93,28 @@ export async function captureInstallationPreview(root, scope) {
       await picker().selectOption(targetId); assert.equal((await snapshot()).state.selectedId, 'legacy'); await select().focus(); await select().press('Enter'); await button('Enable').waitFor()
       let host = await snapshot(); assert.equal(host.state.selectedId, targetId); assert.equal(host.state.enabled, false); assert.equal(host.count, 0); assert.equal(await page.locator('[data-user-raycast-action="open"]').count(), 0)
       await shot('installed-extension-' + theme.file + '.png', theme)
+      const settings = page.locator('[data-user-raycast-preferences]'), display = settings.getByRole('textbox', { name: 'Display Name', exact: true }), password = settings.getByLabel('Test Password', { exact: true }), savedDisplay = 'Saved Preference — ' + theme.file
+      await button('Edit Preferences').click(); await display.waitFor(); assert.equal(await settings.locator('[data-preference-name]').count(), 7)
+      assert.equal(await password.inputValue(), ''); assert.equal(await password.getAttribute('placeholder'), 'Saved Password'); assert.equal(await settings.getByRole('textbox', { name: 'Fixture Application', exact: true }).getAttribute('readonly'), '')
+      assert.equal(await settings.getByRole('combobox', { name: 'Fixture Choice', exact: true }).locator('option:checked').innerText(), 'Automatic')
+      await display.fill(savedDisplay); await password.fill('Not a Real Replacement Password')
+      if (theme.file === 'builtin-dark') {
+        await operation('hold-close'); await operation('fail-close'); await button('Save Preferences').click(); await wait(async () => (await window.argumentProof.snapshot()).closePending)
+        assert.equal(await picker().isDisabled(), true); assert.equal(await display.isDisabled(), true); await shot('installed-preferences-pending.png', theme)
+        await operation('release-close'); await settings.getByRole('alert').filter({ hasText: 'Your changes are still here.' }).waitFor(); assert.equal(await display.inputValue(), savedDisplay); assert.equal(await password.inputValue(), 'Not a Real Replacement Password')
+      }
+      await button('Save Preferences').click(); await settings.getByRole('status').filter({ hasText: 'Saved. Open the command again' }).waitFor()
+      assert.equal((await snapshot()).state.enabled, false); assert.equal((await snapshot()).count, 0)
+      await button('Close Preferences').click(); await button('Edit Preferences').click(); await display.waitFor(); assert.equal(await display.inputValue(), savedDisplay); assert.equal(await password.inputValue(), '')
+      await display.focus(); await page.keyboard.press('Tab'); const preferenceMeasurement = await page.evaluate(measureInstallations, '[data-user-raycast-preferences]')
+      for (const control of preferenceMeasurement.controls) { assert.equal(control.font, control.inheritedFont); if (!control.disabled) assert.ok(control.contrast >= 4.5, theme.label + ' preference contrast'); if (control.focused) assert.ok(control.focusVisible && control.outline >= 2 && control.focusContrast >= 3, theme.label + ' preference focus') }
+      await shot('installed-preferences-' + theme.file + '.png', theme); proof.observations.push({ phase: 'persisted-preferences', theme: theme.file, measurement: preferenceMeasurement, passwordsRedacted: true, disabledInstallStayedDisabled: true })
+      if (theme.file === 'builtin-dark') {
+        await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 949, deviceScaleFactor: 2, mobile: false }); const narrow = await page.evaluate(measureInstallations, '[data-user-raycast-preferences]')
+        for (const control of narrow.controls) assert.ok(control.bounds.x >= 0 && control.bounds.right <= 321 && control.bounds.scroll <= control.bounds.client + 1, 'Narrow preference control overflow')
+        proof.observations.push({ phase: '320-css-pixel-preferences', measurement: narrow }); await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1512, height: 949, deviceScaleFactor: 2, mobile: false })
+      }
+      await button('Close Preferences').click()
       if (theme.file === 'builtin-dark') {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 949, deviceScaleFactor: 2, mobile: false }); const narrow = await page.evaluate(measureInstallations)
         for (const control of narrow.controls) assert.ok(control.bounds.x >= 0 && control.bounds.right <= 321 && control.bounds.scroll <= control.bounds.client + 1, 'Narrow installed control overflow')
@@ -95,6 +124,7 @@ export async function captureInstallationPreview(root, scope) {
       const before = (await snapshot()).consents.length; await button('Launch Installed Target').click(); await wait(async () => (await window.argumentProof.snapshot()).consentPending)
       host = await snapshot(); assert.equal(host.count, 1); assert.equal(host.consents.length, before + 1); assert.doesNotMatch(JSON.stringify(host.consents.at(-1)), /Never Show This Context/); await operation('cancel-consent'); await page.getByText('First Installed ExtensionLaunch Declined', { exact: true }).waitFor()
       await button('Launch Installed Target').click(); await wait(async () => (await window.argumentProof.snapshot()).consentPending); assert.equal((await snapshot()).consents.length, before + 2); await operation('allow-once'); await page.getByRole('textbox', { name: 'Target Draft', exact: true }).waitFor(); await page.getByText('Second Only', { exact: true }).waitFor()
+      await page.getByText(savedDisplay, { exact: true }).waitFor()
       host = await snapshot(); assert.equal(host.state.selectedId, 'legacy'); assert.equal(host.count, 1); assert.deepEqual(host.custody, custody); assert.equal(host.nativeCalls, 0); assert.deepEqual(host.errors, []); assert.equal(host.messages.some(message => message.subtitle === 'RETIRED SOURCE RESUMED'), false)
       proof.themes.push({ theme, measurement, host }); if (theme.file === 'builtin-dark') await shot('installed-command-handoff.png', theme)
       await button('Disable').click(); await button('Enable').waitFor(); assert.equal((await snapshot()).count, 0); await button('Enable').click()
