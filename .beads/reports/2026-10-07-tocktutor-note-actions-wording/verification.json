@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-07T05:40:41.078Z",
+  "pass": true,
+  "task": "tockteam-tihz",
+  "protectedUIRecordsAfterPublication": 526,
+  "unrelatedGallerySectionsExact": 28,
+  "allObsidianFiguresExact": true,
+  "gallery": {
+    "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/tocktutor.html",
+    "sha256": "8b54cb9e949a68458941968333155208264c350cba5bc590b5adbd61c2ddfc6d"
+  },
+  "image": {
+    "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-note-wording/tocktutor-note-actions-menu.png",
+    "sha256": "51e668e30d5c6561dfd55bfebd76b95f4fde00691553c50b2ea2fc9cb5c23f6f"
+  },
+  "proof": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-note-actions-wording/proof.json",
+    "sha256": "9cfb5970ff0ee888ef0d5b49b3856acb51958f726424a726556a6b0becfdc951"
+  },
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-note-actions-wording/report.md",
+    "sha256": "cd14f0865ef58a214818f8e12def0af7b20b36497e591938f74e2e3a1f9cb96d"
+  },
+  "galleryPointerPending": false,
+  "frozenBuildFiles": 22,
+  "noteMenuLabels": [
+    "Backlinks in Document",
+    "Reading View",
+    "Source Mode",
+    "Split Right",
+    "Split Down",
+    "Open in New Window",
+    "Rename Note…",
+    "Move Note…",
+    "Bookmark Note…",
+    "Merge Entire Note With…",
+    "Add Property",
+    "Export PDF…",
+    "Find…",
+    "Replace…",
+    "Copy Path",
+    "Open Linked View",
+    "Reveal in Finder",
+    "Reveal Note in Navigation",
+    "Move Note to Trash"
+  ],
+  "actorsAbsent": 43,
+  "currentSourceBindingPreserved": true,
+  "liveRaycastAndParentReportsExcluded": true,
+  "humanVisualAcceptance": false,
+  "gitMutations": false
+}

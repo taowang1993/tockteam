@@ -1,0 +1,395 @@
+{
+  "ownedId": "d911f0f3-1bdc-4b06-a1a9-18d37ce0c6f6",
+  "rootPid": 11298,
+  "startedAt": "2026-10-07T16:28:00.764Z",
+  "selectedSurfaces": [
+    "graph"
+  ],
+  "sourceHashes": {
+    "graph.ts": "0eba89af30da30c97762ed873333c873af5a398e251e59d7e66797495e604fad",
+    "route.tsx": "7eb1c4a2586a472e23e0319d4efcb74a205573aa555da7cf829fbc265a8121c1",
+    "note-graph.tsx": "f8fe7a9120c32e5fe9219c9eb63eaa8ab6d09789e792e22fd10e1080cb4a824d"
+  },
+  "currentMainSha256": "4344e84bb2815b9913bd651ccca776bcdca1382a90cbd59913b4beb63e50369b",
+  "playwrightBinding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "errors": [],
+  "failedRequests": [],
+  "captures": [
+    {
+      "file": "tocktutor-graph-global.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-graph-reliability/tocktutor-graph-global.png",
+      "sha256": "770ced204d82b886ffd60174014cd2e9a7efddd5a345d727a447503600292c4f",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/comparison.md",
+        "phase": "ready",
+        "mode": "live-preview",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\ncomparison\nOrphan\npic.png\nPNG\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\n#review\n\nGraph View\nGlobal\nLocal\nSettings\ncomparison.md\nOrphan.md\nZ000.md\nZ001.md\nZ002.md\nZ003.md\nZ004.md\nZ005.md\nZ006.md\nZ007.md\nZ008.md\nZ009.md\nZ010.md\nZ011.md\nZ012.md\nZ013.md\nZ014.md\nZ015.md\nZ016.md\nZ017.md\nZ018.md\nZ019.md\nZ020.md\nZ021.md\nZ022.md\nZ023.md\nZ024.md\nZ025.md\nZ026.md\nZ027.md\nZ028.md\nZ029.md\nZ030.md\nZ031.md\nZ032.md\nZ033.md\nZ034.md\nZ035.md\nZ036.md\nZ037.md\nZ038.md\nZ039.md\nZ040.md\nZ041.md\nZ042.md\nZ043.md\nZ044.md\nZ045.md\nZ046.md\nZ047.md\nZ048.md\nZ049.md\nZ050.md\nZ051.md\nZ052.md\nZ053.md\nZ054.md\nZ055.md\nZ056.md\nZ057.md\nZ058.md\nZ059.md\nZ060.md\nZ061.md\nZ062.md\nZ063.md\nZ064.md\nZ065.md\nZ066.md\nZ067.md\nZ068.md\nZ069.md\nZ070.md\nZ071.md\nZ072.md\nZ073.md\nZ074.md\nZ075.md\nZ076.md\nZ077.md\nZ078.md\nZ079.md\nZ080.md\nZ081.md\nZ082.md\nZ083.md\nZ084.md\nZ085.md\nZ086.md\nZ087.md\nZ088.md\nZ089.md\nZ090.md\nZ091.md\nZ092.md\nZ093.md\nZ094.md\nZ095.md\nZ096.md\nZ097.md\nZ098.md\nZ099.md\nZ100.md\nZ101.md\nZ102.md\nZ103.md\nZ104.md\nZ105.md\nZ106.md\nZ107.md\nZ108.md\nZ109.md\nZ110.md\nZ111.md\nZ112.md\nZ113.md\nZ114.md\nZ115.md\nZ116.md\nZ117.md\nZ118.md\nZ119.md\nZ120.md\nZ121.md\nZ122.md\nZ123.md\nZ124.md\nZ125.md\nZ126.md\nZ127.md\nZ128.md\nZ129.md\nZ130.md\nZ131.md\nZ132.md\nZ133.md\nZ134.md\nZ135.md\nZ136.md\nZ137.md\nZ138.md\nZ139.md\nZ140.md\nZ141.md\nZ142.md\nZ143.md\nZ144.md\nZ145.md\nZ146.md\nZ147.md\nZ148.md\nZ149.md\nZ150.md\nZ151.md\nZ152.md\nZ153.md\nZ154.md\nZ155.md\nZ156.md\nZ157.md\nZ158.md\nZ159.md\nZ160.md\nZ161.md\nZ162.md\nZ163.md\nZ164.md\nZ165.md\nZ166.md\nZ167.md\nZ168.md\nZ169.md\nZ170.md\nZ171.md\nZ172.md\nZ173.md\nZ174.md\nZ175.md\nZ176.md\nZ177.md\ncomparison.md links to Z000.md. comparison.md links to Z002.md. Z000.md links to Z001.md. Z001.md links to Z002.md. Z002.md links to Z003.md. Z003.md links to Z004.md. Z004.md links to Z005.md. Z005.md links to Z006.md. Z006.md links to Z007.md. Z007.md links to Z008.md. Z008.md links to Z009.md. Z009.md links to Z010.md. Z010.md links to Z011.md. Z011.md links to Z012.md. Z012.md links to Z013.md. Z013.md links to Z014.md. Z014.md links to Z015.md. Z015.md links to Z016.md. Z016.md links to Z017.md. Z017.md links to Z018.md. Z018.md links to Z019.md. Z019.md links to Z020.md. Z020.md links to Z021.md. Z021.md links to Z022.md. Z022.md links to Z023.md. Z023.md links to Z024.md. Z024.md links to Z025.md. Z025.md links to Z026.md. Z026.md links to Z027.md. Z027.md links to Z028.md. Z028.md links to Z029.md. Z029.md links to Z030.md. Z030.md links to Z031.md. Z031.md links to Z032.md. Z032.md links to Z033.md. Z033.md links to Z034.md. Z034.md links to Z035.md. Z035.md links to Z036.md. Z036.md links to Z037.md. Z037.md links to Z038.md. Z038.md links to Z039.md. Z039.md links to Z040.md. Z040.md links to Z041.md. Z041.md links to Z042.md. Z042.md links to Z043.md. Z043.md links to Z044.md. Z044.md links to Z045.md. Z045.md links to Z046.md. Z046.md links to Z047.md. Z047.md links to Z048.md. Z048.md links to Z049.md. Z049.md links to Z050.md. Z050.md links to Z051.md. Z051.md links to Z052.md. Z052.md links to Z053.md. Z053.md links to Z054.md. Z054.md links to Z055.md. Z055.md links to Z056.md. Z056.md links to Z057.md. Z057.md links to Z058.md. Z058.md links to Z059.md. Z059.md links to Z060.md. Z060.md links to Z061.md. Z061.md links to Z062.md. Z062.md links to Z063.md. Z063.md links to Z064.md. Z064.md links to Z065.md. Z065.md links to Z066.md. Z066.md links to Z067.md. Z067.md links to Z068.md. Z068.md links to Z069.md. Z069.md links to Z070.md. Z070.md links to Z071.md. Z071.md links to Z072.md. Z072.md links to Z073.md. Z073.md links to Z074.md. Z074.md links to Z075.md. Z075.md links to Z076.md. Z076.md links to Z077.md. Z077.md links to Z078.md. Z078.md links to Z079.md. Z079.md links to Z080.md. Z080.md links to Z081.md. Z081.md links to Z082.md. Z082.md links to Z083.md. Z083.md links to Z084.md. Z084.md links to Z085.md. Z085.md links to Z086.md. Z086.md links to Z087.md. Z087.md links to Z088.md. Z088.md links to Z089.md. Z089.md links to Z090.md. Z090.md links to Z091.md. Z091.md links to Z092.md. Z092.md links to Z093.md. Z093.md links to Z094.md. Z094.md links to Z095.md. Z095.md links to Z096.md. Z096.md links to Z097.md. Z097.md links to Z098.md. Z098.md links to Z099.md. Z099.md links to Z100.md. Z100.md links to Z101.md. Z101.md links to Z102.md. Z102.md links to Z103.md. Z103.md links to Z104.md. Z104.md links to Z105.md. Z105.md links to Z106.md. Z106.md links to Z107.md. Z107.md links to Z108.md. Z108.md links to Z109.md. Z109.md links to Z110.md. Z110.md links to Z111.md. Z111.md links to Z112.md. Z112.md links to Z113.md. Z113.md links to Z114.md. Z114.md links to Z115.md. Z115.md links to Z116.md. Z116.md links to Z117.md. Z117.md links to Z118.md. Z118.md links to Z119.md. Z119.md links to Z120.md. Z120.md links to Z121.md. Z121.md links to Z122.md. Z122.md links to Z123.md. Z123.md links to Z124.md. Z124.md links to Z125.md. Z125.md links to Z126.md. Z126.md links to Z127.md. Z127.md links to Z128.md. Z128.md links to Z129.md. Z129.md links to Z130.md. Z130.md links to Z131.md. Z131.md links to Z132.md. Z132.md links to Z133.md. Z133.md links to Z134.md. Z134.md links to Z135.md. Z135.md links to Z136.md. Z136.md links to Z137.md. Z137.md links to Z138.md. Z138.md links to Z139.md. Z139.md links to Z140.md. Z140.md links to Z141.md. Z141.md links to Z142.md. Z142.md links to Z143.md. Z143.md links to Z144.md. Z144.md links to Z145.md. Z145.md links to Z146.md. Z146.md links to Z147.md. Z147.md links to Z148.md. Z148.md links to Z149.md. Z149.md links to Z150.md. Z150.md links to Z151.md. Z151.md links to Z152.md. Z152.md links to Z153.md. Z153.md links to Z154.md. Z154.md links to Z155.md. Z155.md links to Z156.md. Z156.md links to Z157.md. Z157.md links to Z158.md. Z158.md links to Z159.md. Z159.md links to Z160.md. Z160.md links to Z161.md. Z161.md links to Z162.md. Z162.md links to Z163.md. Z163.md links to Z164.md. Z164.md links to Z165.md. Z165.md links to Z166.md. Z166.md links to Z167.md. Z167.md links to Z168.md. Z168.md links to Z169.md. Z169.md links to Z170.md. Z170.md links to Z171.md. Z171.md links to Z172.md. Z172.md links to Z173.md. Z173.md links to Z174.md. Z174.md links to Z175.md. Z175.md links to Z176.md. Z176.md links to Z177.md. Z177.md links to comparison.md\nGraph Nodes (180)\ncomparison.md opened.\n1 backlink\nLive Preview\n17 words\n134 characters"
+      },
+      "nodes": 180,
+      "edges": 180,
+      "graphMode": "global",
+      "visibleMode": "Global Graph",
+      "modeEvidence": "The editor was placed in Live Preview before opening Graph View and remains mounted; the visible mode here is the named, visible graph canvas."
+    },
+    {
+      "file": "tocktutor-graph.png",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-graph-reliability/tocktutor-graph.png",
+      "sha256": "a1468635d8d542521e96f1536cb980db8f3442a3c907a46d298b273f2785378d",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/comparison.md",
+        "phase": "ready",
+        "mode": "live-preview",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\ncomparison\nOrphan\npic.png\nPNG\nZ000\nZ001\nZ002\nZ003\nZ004\nZ005\nZ006\nZ007\nZ008\nZ009\nZ010\nZ011\nZ012\nZ013\nZ014\nZ015\nZ016\nZ017\nZ018\nZ019\nZ020\nZ021\nZ022\nZ023\nZ024\nZ025\nZ026\nZ027\nZ028\nZ029\nZ030\nZ031\nZ032\nZ033\nZ034\nZ035\nZ036\nZ037\nZ038\nZ039\nZ040\nZ041\nZ042\nZ043\nZ044\nZ045\nZ046\nZ047\nZ048\nZ049\nZ050\nZ051\nZ052\nZ053\nZ054\nZ055\nZ056\nZ057\nZ058\nZ059\nZ060\nZ061\nZ062\nZ063\nZ064\nZ065\nZ066\nZ067\nZ068\nZ069\nZ070\nZ071\nZ072\nZ073\nZ074\nZ075\nZ076\nZ077\nZ078\nZ079\nZ080\nZ081\nZ082\nZ083\nZ084\nZ085\nZ086\nZ087\nZ088\nZ089\nZ090\nZ091\nZ092\nZ093\nZ094\nZ095\nZ096\nZ097\nZ098\nZ099\nZ100\nZ101\nZ102\nZ103\nZ104\nZ105\nZ106\nZ107\nZ108\nZ109\nZ110\nZ111\nZ112\nZ113\nZ114\nZ115\nZ116\nZ117\nZ118\nZ119\nZ120\nZ121\nZ122\nZ123\nZ124\nZ125\nZ126\nZ127\nZ128\nZ129\nZ130\nZ131\nZ132\nZ133\nZ134\nZ135\nZ136\nZ137\nZ138\nZ139\nZ140\nZ141\nZ142\nZ143\nZ144\nZ145\nZ146\nZ147\nZ148\nZ149\nZ150\nZ151\nZ152\nZ153\nZ154\nZ155\nZ156\nZ157\nZ158\nZ159\nZ160\nZ161\nZ162\nZ163\nZ164\nZ165\nZ166\nZ167\nZ168\nZ169\nZ170\nZ171\nZ172\nZ173\nZ174\nZ175\nZ176\nZ177\nvault\ncomparison\nMarkdown Rendering Lab\n\nGraph reliability: highlighting, and inline code in one paragraph.\n\nZ000\n\n \n\nZ002\n\n \n\nView Image\nResize\npx\n\n\n\n\n#review\n\nGraph View\nGlobal\nLocal\nSettings\ncomparison.md\nZ000.md\nZ001.md\nZ002.md\nZ003.md\nZ176.md\nZ177.md\ncomparison.md links to Z000.md. comparison.md links to Z002.md. Z000.md links to Z001.md. Z001.md links to Z002.md. Z002.md links to Z003.md. Z176.md links to Z177.md. Z177.md links to comparison.md\nGraph Nodes (7)\ncomparison.md opened.\n1 backlink\nLive Preview\n17 words\n134 characters"
+      },
+      "nodes": 7,
+      "edges": 7,
+      "graphMode": "local",
+      "visibleMode": "Local Graph",
+      "modeEvidence": "The editor was placed in Live Preview before opening Graph View and remains mounted; the visible mode here is the named, visible graph canvas."
+    }
+  ],
+  "loadedClients": [
+    {
+      "packageId": "@tockteam/skins",
+      "loadedUrl": "http://127.0.0.1:63349/plugins/",
+      "loadedSha256": "73a9b5d756c6ad6b875eb363328f2c36fb8f7bcefec50b1491c91eb983a59b46",
+      "loadedBytes": 16538257,
+      "copiedSha256": "b290202240dd24f121afbbe4515abb16d912eeee220a81e1969be00a4339daa2",
+      "copiedBytes": 1954591,
+      "framedSha256": "8f222e80fd6936aa49f2cf8d80d1aed9d16e638691c2a24401c8fdb236bf93bb",
+      "framedOffset": 12908205,
+      "exactFullBytesLoaded": true
+    },
+    {
+      "packageId": "@tockteam/tocktutor-workbench",
+      "loadedUrl": "http://127.0.0.1:63349/plugins/",
+      "loadedSha256": "73a9b5d756c6ad6b875eb363328f2c36fb8f7bcefec50b1491c91eb983a59b46",
+      "loadedBytes": 16538257,
+      "copiedSha256": "73bc9c48bc1537257c1ff5de8683b519e21cdb81cfadfcf429942abc1295a090",
+      "copiedBytes": 6402415,
+      "framedSha256": "1355afec9af910f845fd5353bbf0df9be70c9a5c7cf2ca87f471108b798ddd1e",
+      "framedOffset": 125532,
+      "exactFullBytesLoaded": true
+    }
+  ],
+  "cleanupPending": false,
+  "publication": true,
+  "scope": "Real Desktop graph fixture; CSS geometry emulated; not installed/native-window/shortcut/full-suite/human acceptance.",
+  "settings": {
+    "orphansImmediatelyHiddenAndRestored": true,
+    "tagsImmediatelyAddedAndRemoved": true,
+    "attachmentsImmediatelyAddedAndRemoved": true,
+    "cappedOutputVisiblyIncomplete": true,
+    "localUnsupportedControlsDisabled": true,
+    "depthOneNodes": 4,
+    "depthThreeNodes": 9,
+    "localDepthImmediatelyRefreshed": true
+  },
+  "appearances": [
+    {
+      "name": "Default",
+      "theme": "Light",
+      "text": [
+        97,
+        102,
+        107,
+        255
+      ],
+      "fill": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "contrast": 5.799289506181867,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": null,
+      "systemDark": true,
+      "insideViewport": true
+    },
+    {
+      "name": "Default",
+      "theme": "Dark",
+      "text": [
+        207,
+        211,
+        214,
+        255
+      ],
+      "fill": [
+        30,
+        30,
+        30,
+        255
+      ],
+      "contrast": 11.067896561378452,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": null,
+      "systemDark": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Navy",
+      "theme": "Light",
+      "text": [
+        57,
+        92,
+        103,
+        255
+      ],
+      "fill": [
+        245,
+        250,
+        251,
+        255
+      ],
+      "contrast": 6.877599363661155,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-navy",
+      "systemDark": true,
+      "insideViewport": true
+    },
+    {
+      "name": "Navy",
+      "theme": "Dark",
+      "text": [
+        185,
+        219,
+        228,
+        255
+      ],
+      "fill": [
+        11,
+        34,
+        48,
+        255
+      ],
+      "contrast": 11.134419781813875,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-navy",
+      "systemDark": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Jade",
+      "theme": "Light",
+      "text": [
+        57,
+        92,
+        72,
+        255
+      ],
+      "fill": [
+        246,
+        250,
+        245,
+        255
+      ],
+      "contrast": 7.115238024291395,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-jade",
+      "systemDark": true,
+      "insideViewport": true
+    },
+    {
+      "name": "Jade",
+      "theme": "Dark",
+      "text": [
+        185,
+        221,
+        206,
+        255
+      ],
+      "fill": [
+        11,
+        36,
+        30,
+        255
+      ],
+      "contrast": 11.122989699986702,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-jade",
+      "systemDark": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Ember",
+      "theme": "Light",
+      "text": [
+        97,
+        74,
+        51,
+        255
+      ],
+      "fill": [
+        255,
+        250,
+        244,
+        255
+      ],
+      "contrast": 7.9794265906464865,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-ember",
+      "systemDark": true,
+      "insideViewport": true
+    },
+    {
+      "name": "Ember",
+      "theme": "Dark",
+      "text": [
+        208,
+        169,
+        138,
+        255
+      ],
+      "fill": [
+        33,
+        26,
+        21,
+        255
+      ],
+      "contrast": 7.949428151220386,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-ember",
+      "systemDark": false,
+      "insideViewport": true
+    }
+  ],
+  "checksPassed": true,
+  "endedAt": "2026-10-07T16:28:20.751Z",
+  "publishedAt": "2026-10-07T16:57:20.743Z",
+  "rawProofSha256": "f4776d620c5990767212b79c8cb5eb9195bbb1d158557ac95d7961fa9ff6aaf2",
+  "privateRawProof": "/tmp/tocktutor-graph-proof.noindex-E7HkHE/graph-proof.json",
+  "cleanup": {
+    "id": "d911f0f3-1bdc-4b06-a1a9-18d37ce0c6f6",
+    "stopped": true,
+    "rootPid": 11298,
+    "recordedPids": [
+      11298,
+      11303,
+      11304,
+      11306,
+      11307,
+      11326,
+      11336,
+      11385,
+      11386,
+      11387,
+      11388,
+      11389,
+      11391,
+      11392,
+      11477,
+      11585,
+      11769,
+      11770,
+      11771,
+      11772,
+      11773,
+      11774,
+      11775,
+      11776,
+      11918,
+      11919,
+      11920,
+      11921,
+      12017,
+      12109,
+      12110
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-jGlV21",
+    "scope": "Authoritative extended_display.stop confirmed full owned app/runtime process-tree closure. A redundant manual ps cross-check was blocked by the shell guard; no bypass or unknown-process cleanup was attempted."
+  },
+  "acceptance": "Graph fixture and CSS-emulated browser-visible behavior only. Not installed, native-window, shortcut, full-product, peer Grid/commands, release, or human visual acceptance."
+}

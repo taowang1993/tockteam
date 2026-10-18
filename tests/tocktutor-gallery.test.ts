@@ -44,7 +44,7 @@ test('preserves the full TockTutor refresh and supersedes only explicitly retake
   for (const name of refresh.publicationAllowlist) {
     const capture = proof.captures[name]
     assert.equal(capture.captureScope, 'real-desktop', name)
-    const focused = [proof.quoteColorRefresh, proof.propertyColorsRefresh, proof.propertyAccessoriesRefresh, proof.livePreviewExpandedRefresh, proof.completedTaskRefresh].find(refresh => refresh?.publicationAllowlist.includes(name))
+    const focused = [proof.newNoteRefresh, proof.fileRecoveryDialogRefresh, proof.noteActionsPolishRefresh, proof.sourceModeRefresh, proof.quoteThinRefresh, proof.quoteColorRefresh, proof.propertyColorsRefresh, proof.propertyAccessoriesRefresh, proof.livePreviewExpandedRefresh, proof.completedTaskRefresh].find(refresh => refresh?.publicationAllowlist.includes(name))
     assert.equal(capture.refreshId, focused?.publicationAllowlist.includes(name) ? focused.id : refresh.id, name)
     assert.ok(Date.parse(capture.capturedAt) >= Date.parse(refresh.startedAt), name)
     assert.deepEqual(capture.geometry, { width: 1512, height: 949, deviceScaleFactor: 2 }, name)
@@ -249,11 +249,11 @@ test('matches the Properties dropdown to the sidebar and lightens only the autho
 })
 
 test('accounts for every gallery and supplemental capture without stale links', () => {
-  assert.match(html, /Visual Design Audit · 61 Captures/u)
+  assert.ok(html.includes(proof.gallery.captureCountLabel))
   assert.match(html, /Built-in Dark Theme · No Active Skin/u)
   assert.doesNotMatch(html, /UIUX Comparison/u)
   assert.doesNotMatch(html, /Tag and Tab Polish|id="polish"/u)
-  assert.equal(new Set(images).size, 61)
+  assert.equal(new Set(images).size, proof.gallery.uniqueImageSources)
   assert.equal(new Set(images).size, images.length, 'Each screenshot is shown only once')
   assert.deepEqual(images, links)
   const actual = readdirSync(resolve(root, 'screenshots')).sort()
@@ -825,6 +825,82 @@ test('refreshes supplemental captures with verified pixels and honest runtime ev
   assert.ok(proof.startupObservations.some((entry: { message: string }) => entry.message.includes('workspaces.startSession')))
 })
 
+test('retakes only Note Actions with verified icons, open fill, and eight appearances', () => {
+  const refresh = proof.noteActionsPolishRefresh
+  assert.ok(refresh, 'Note Actions has a fresh single-image retake')
+  assert.deepEqual(refresh.publicationAllowlist, ['tocktutor-note-actions-menu.png'])
+  assert.match(html, /Note Actions Retake/u)
+  const verified = JSON.parse(readFileSync(resolve(refresh.captureProof), 'utf8'))
+  const capture = proof.captures[refresh.publicationAllowlist[0]]
+  assert.deepEqual(capture, verified.capture)
+  assert.equal(capture.contentSha256, proof.captures['obsidian-note-actions.png'].contentSha256)
+  assert.equal(capture.mode, 'live-preview')
+  assert.deepEqual(capture.visibleState.geometry, [1512, 949, 2])
+  assert.equal(capture.visibleState.rootColorScheme, 'dark')
+  assert.equal(capture.visibleState.rootSkin, null)
+  assert.equal(capture.visibleState.bodySkin, null)
+  assert.equal(capture.visibleState.triggerBackground, capture.visibleState.menuBackground)
+  assert.equal(capture.visibleState.menus.length, 19)
+  for (const [label, icon] of Object.entries(verified.requestedIcons)) assert.ok(capture.visibleState.icons[label].split(' ').includes(icon), label)
+  assert.equal(verified.appearances.length, 8)
+  for (const appearance of verified.appearances) {
+    assert.equal(appearance.triggerBackground, appearance.menuBackground)
+    assert.ok(appearance.minimumTextContrast >= 4.5 && appearance.triggerContrast >= 3)
+    assert.notEqual(appearance.theme, appearance.systemTheme)
+    if (appearance.theme === 'dark') assert.equal(appearance.brighterThanPrevious, true)
+  }
+  assert.equal(verified.interactions.escapeFocusRestored, true)
+  assert.equal(verified.interactions.outsideDismissed, true)
+  assert.deepEqual(capture.runtimeErrors, [])
+  assert.deepEqual(capture.failedRequests, [])
+  assert.equal(verified.cleanup.stopped, true)
+  assert.deepEqual(verified.cleanup.remaining, [])
+  for (const [name, saved] of Object.entries(verified.preservedCaptures) as [string, { sha256: string; metadataSha256: string }][]) {
+    const newNotePrevious = proof.newNoteRefresh?.previousCaptures[name]?.sha256 === saved.sha256 ? proof.newNoteRefresh.previousCaptures[name] : undefined
+    const previous = newNotePrevious ?? proof.fileRecoveryDialogRefresh?.previousCaptures[name]
+    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : previous ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png') : resolve(root, 'screenshots', name)
+    assert.equal(sha256(readFileSync(image)), saved.sha256, name)
+    assert.equal(sha256(JSON.stringify(previous ?? proof.captures[name])), saved.metadataSha256, name)
+  }
+})
+
+test('retakes only Source Mode with current Desktop evidence and matching reference content', () => {
+  const refresh = proof.sourceModeRefresh
+  assert.ok(refresh, 'Source Mode has a fresh single-image retake')
+  assert.match(html, /Source Mode Retake/u)
+  assert.deepEqual(refresh.publicationAllowlist, ['tocktutor-editor-source.png'])
+  assert.deepEqual(Object.keys(refresh.previousCaptures), refresh.publicationAllowlist)
+  const verified = JSON.parse(readFileSync(resolve(refresh.captureProof), 'utf8'))
+  const capture = proof.captures[refresh.publicationAllowlist[0]]
+  assert.deepEqual(capture, verified.capture)
+  const bytes = readFileSync(resolve(root, 'screenshots', refresh.publicationAllowlist[0]))
+  assert.equal(sha256(bytes), capture.sha256)
+  assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [3024, 1898])
+  assert.equal(capture.route, '/tocktutor/UIUX%20Comparison.md')
+  assert.equal(capture.mode, 'source')
+  assert.equal(capture.contentSha256, proof.captures['obsidian-source-mode.png'].contentSha256)
+  assert.deepEqual(capture.geometry, { width: 1512, height: 949, deviceScaleFactor: 2 })
+  for (const name of ['sourceVisible', 'rawHeadingVisible', 'rawTagsVisible', 'rawParagraphVisible']) assert.equal(capture.visibleState[name], true, name)
+  assert.equal(capture.visibleState.rootColorScheme, 'dark')
+  assert.equal(capture.visibleState.rootSkin, null)
+  assert.equal(capture.visibleState.bodySkin, null)
+  assert.deepEqual(capture.runtimeErrors, [])
+  assert.deepEqual(capture.failedRequests, [])
+  assert.equal(verified.cleanup.stopped, true)
+  assert.deepEqual(verified.cleanup.remaining, [])
+  assert.equal(Object.keys(verified.preservedCaptures).length, 61)
+  for (const [name, saved] of Object.entries(verified.preservedCaptures)) {
+    const value = saved as { sha256: string; metadataSha256: string }
+    const newNotePrevious = proof.newNoteRefresh?.previousCaptures[name]?.sha256 === value.sha256 ? proof.newNoteRefresh.previousCaptures[name] : undefined
+    const recoveryPrevious = proof.fileRecoveryDialogRefresh?.previousCaptures[name]
+    const previous = newNotePrevious ?? recoveryPrevious ?? proof.noteActionsPolishRefresh?.previousCaptures[name]
+    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
+      : previous ? resolve(proof.noteActionsPolishRefresh.captureProof, '..', 'previous-menu.png') : resolve(root, 'screenshots', name)
+    assert.equal(sha256(readFileSync(image)), value.sha256, name)
+    assert.equal(sha256(JSON.stringify(previous ?? proof.captures[name])), value.metadataSha256, name)
+  }
+})
+
 test('preserves the historical Source Mode and note-history verification', () => {
   const proof = historical
   const source = proof.captures['tocktutor-editor-source.png']
@@ -950,14 +1026,18 @@ test('binds shared Markdown and structured documents to the captured content', (
   }
 })
 
-test('shows a purple Live Preview quote bar while preserving all other captures', () => {
-  const refresh = proof.quoteColorRefresh
+test('matches the quote bar to purple links and checked icons at Obsidian’s thin width', () => {
+  const refresh = proof.quoteThinRefresh ?? proof.quoteColorRefresh
   assert.deepEqual(refresh.publicationAllowlist, ['tocktutor-live-preview-lower.png'])
   const verified = JSON.parse(readFileSync(resolve(refresh.captureProof), 'utf8'))
   const capture = proof.captures[refresh.publicationAllowlist[0]]
   assert.deepEqual(capture, verified.capture)
   assert.equal(sha256(readFileSync(resolve(root, 'screenshots', refresh.publicationAllowlist[0]))), capture.sha256)
+  assert.equal(capture.visibleState.width, '2px')
   assert.equal(capture.visibleState.color, 'rgb(166, 138, 249)')
+  assert.equal(capture.visibleState.color, capture.visibleState.linkColor)
+  assert.equal(capture.visibleState.color, capture.visibleState.checkmarkFill)
+  assert.equal(verified.reference.cssWidth, 2)
   assert.equal(capture.visibleState.quoteVisible, true)
   assert.equal(capture.visibleState.propertiesExpanded, true)
   assert.equal(capture.visibleState.propertyCount, 9)
@@ -968,19 +1048,76 @@ test('shows a purple Live Preview quote bar while preserving all other captures'
   assert.equal(capture.contentSha256, sha256(readFileSync(resolve(root, 'comparison.md'))))
   assert.deepEqual(capture.runtimeErrors, [])
   assert.deepEqual(capture.failedRequests, [])
-  assert.notEqual(verified.red.color, capture.visibleState.color)
+  assert.equal(verified.red.color, capture.visibleState.color)
+  assert.equal(verified.red.width, '4px')
   assert.deepEqual(verified.red.quoteBounds, capture.visibleState.quoteBounds)
   assert.equal(verified.appearances.length, 8)
   for (const appearance of verified.appearances) {
+    assert.equal(appearance.width, '2px')
     assert.equal(appearance.color, appearance.expected)
+    assert.equal(appearance.color, appearance.linkColor)
+    assert.equal(appearance.color, appearance.checkmarkFill)
     assert.ok(appearance.contrast >= 3)
   }
   assert.equal(sha256(readFileSync(resolve(refresh.captureProof, '..', 'previous-lower.png'))), refresh.previousCaptures['tocktutor-live-preview-lower.png'].sha256)
   assert.equal(Object.keys(verified.preservedCaptures).length, 61)
   for (const [name, prior] of Object.entries(verified.preservedCaptures) as [string, { sha256: string; metadataSha256: string }][]) {
-    assert.equal(sha256(readFileSync(resolve(root, 'screenshots', name))), prior.sha256, name)
-    assert.equal(sha256(JSON.stringify(proof.captures[name])), prior.metadataSha256, name)
+    const newNotePrevious = proof.newNoteRefresh?.previousCaptures[name]?.sha256 === prior.sha256 ? proof.newNoteRefresh.previousCaptures[name] : undefined
+    const recoveryPrevious = proof.fileRecoveryDialogRefresh?.previousCaptures[name]
+    const sourcePrevious = proof.sourceModeRefresh?.previousCaptures[name]
+    const previous = newNotePrevious ?? recoveryPrevious ?? sourcePrevious ?? proof.noteActionsPolishRefresh?.previousCaptures[name]
+    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
+      : sourcePrevious ? resolve(proof.sourceModeRefresh.captureProof, '..', 'previous-source.png')
+      : previous ? resolve(proof.noteActionsPolishRefresh.captureProof, '..', 'previous-menu.png') : resolve(root, 'screenshots', name)
+    assert.equal(sha256(readFileSync(image)), prior.sha256, name)
+    assert.equal(sha256(JSON.stringify(previous ?? proof.captures[name])), prior.metadataSha256, name)
   }
   assert.ok(verified.cleanup.every((run: { stopped: boolean; remaining: number[] }) => run.stopped && !run.remaining.length))
   assert.match(html, /Purple Quote Bar/u)
+})
+
+test('retakes only File Recovery as a centered dialog with verified recovery, focus, and appearance evidence', () => {
+  const refresh = proof.fileRecoveryDialogRefresh
+  assert.ok(refresh, 'File Recovery has a fresh single-image dialog retake')
+  assert.deepEqual(refresh.publicationAllowlist, ['tocktutor-file-recovery.png'])
+  assert.deepEqual(Object.keys(refresh.previousCaptures), refresh.publicationAllowlist)
+  assert.match(html, /Recovery Dialog Retake/u)
+  const verified = JSON.parse(readFileSync(resolve(refresh.captureProof), 'utf8'))
+  const capture = proof.captures[refresh.publicationAllowlist[0]]
+  assert.deepEqual(capture, verified.capture)
+  const bytes = readFileSync(resolve(root, 'screenshots', refresh.publicationAllowlist[0]))
+  assert.equal(sha256(bytes), capture.sha256)
+  assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [3024, 1898])
+  assert.deepEqual(capture.visibleState.geometry, [1512, 949, 2])
+  assert.equal(capture.visibleState.rootColorScheme, 'dark')
+  assert.equal(capture.visibleState.rootSkin, null)
+  assert.equal(capture.visibleState.bodySkin, null)
+  assert.equal(capture.visibleState.dialog, 'File Recovery')
+  assert.equal(capture.visibleState.snapshotPreviewVisible, true)
+  assert.equal(capture.visibleState.dialogBounds.width, 1100)
+  assert.equal(capture.visibleState.dialogBounds.height, 804)
+  assert.equal(capture.visibleState.dialogBounds.x, 206)
+  assert.equal(capture.visibleState.dialogBounds.y, 72.5)
+  for (const name of ['workspace', 'commandPalette', 'sidebarTarget', 'refreshTargetPreserved', 'capture', 'restoreAsNew', 'clear', 'trashRestore', 'escapeFocusRestored', 'outsideDismissed', 'closeFocusRestored', 'keyboardSnapshots', 'inactiveDismissed']) {
+    assert.equal(verified.interactions[name], true, name)
+  }
+  assert.equal(verified.appearances.length, 8)
+  for (const appearance of verified.appearances) {
+    assert.ok(appearance.minimumTextContrast >= 4.5, `${appearance.name} text`)
+    assert.ok(appearance.minimumIconContrast >= 3, `${appearance.name} icons`)
+    assert.notEqual(appearance.theme, appearance.systemTheme)
+  }
+  assert.equal(verified.narrow.overflow, false)
+  assert.equal(verified.focus.visible, true)
+  assert.equal(verified.reducedMotion, true)
+  assert.deepEqual(capture.runtimeErrors, [])
+  assert.deepEqual(capture.failedRequests, [])
+  assert.equal(verified.cleanup.stopped, true)
+  assert.deepEqual(verified.cleanup.remaining, [])
+  for (const [name, saved] of Object.entries(verified.preservedCaptures) as [string, { sha256: string; metadataSha256: string }][]) {
+    const previous = proof.newNoteRefresh?.previousCaptures[name]?.sha256 === saved.sha256 ? proof.newNoteRefresh.previousCaptures[name] : undefined
+    const image = previous ? resolve(proof.newNoteRefresh.previousScreenshot) : resolve(root, 'screenshots', name)
+    assert.equal(sha256(readFileSync(image)), saved.sha256, name)
+    assert.equal(sha256(JSON.stringify(previous ?? proof.captures[name])), saved.metadataSha256, name)
+  }
 })

@@ -1,0 +1,88 @@
+{
+  "at": "2026-10-05T04:58:48.437Z",
+  "compiledAt": "2026-10-05T04:56:23Z",
+  "artifacts": {
+    "dist/main.js": {
+      "sha256": "8609873002993efc1534a89e412347321a2c0c0f0a4a7918c363a242727c926b",
+      "bytes": 3224096
+    },
+    "dist/client.js": {
+      "sha256": "bc2baa9098ad7583adcde659407aa151ae27249e7eab19c95899cb4391d8ed41",
+      "bytes": 651221
+    },
+    "dist/plugins/skins/client.js": {
+      "sha256": "9684845ed87040f36e89ac14167bbe48f590a457baf5f12480597428d014f2cb",
+      "bytes": 1863043
+    },
+    ".stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js": {
+      "sha256": "9684845ed87040f36e89ac14167bbe48f590a457baf5f12480597428d014f2cb",
+      "bytes": 1863043
+    },
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.js": {
+      "sha256": "34ca482547ca7429d5d08938b61b6839a26508a95a6afedb9cebb10f6db1686f",
+      "bytes": 6335989
+    },
+    ".stage/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/client.js": {
+      "sha256": "34ca482547ca7429d5d08938b61b6839a26508a95a6afedb9cebb10f6db1686f",
+      "bytes": 6335989
+    },
+    "plugins/tocktutor/build-manifest.json": {
+      "sha256": "b4b01e57d0cde57461951f01b7d7890a20f52b195d3019e4494a129e106623b6",
+      "bytes": 152495
+    },
+    "dsh-source.json": {
+      "sha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+      "bytes": 431
+    }
+  },
+  "trackedGeneratedChanges": [
+    "plugins/tocktutor/build-manifest.json",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.js",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.js.map",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.d.ts.map",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js.map"
+  ],
+  "unexpectedNonUiSourceChanges": [],
+  "head": "41bee1024197498ee72003fc43717959c2c72b22",
+  "indexEmpty": true,
+  "sourceSha256": "30378e0a5d0383886056db68450128086d7d8335cd7178f52a46d2e0921ba0e0",
+  "allNonUiSourceHashesVerifiedThroughStage": true,
+  "previousCompilation": {
+    "at": "2026-10-05T04:46:37Z",
+    "artifacts": {
+      "dist/main.js": {
+        "sha256": "8609873002993efc1534a89e412347321a2c0c0f0a4a7918c363a242727c926b",
+        "bytes": 3224096
+      },
+      "dist/client.js": {
+        "sha256": "bc2baa9098ad7583adcde659407aa151ae27249e7eab19c95899cb4391d8ed41",
+        "bytes": 651221
+      },
+      "dist/plugins/skins/client.js": {
+        "sha256": "7b43129f8fda5daaedef68c7b4f5044050e34c24687cebe0fcfccad96d2a60e3",
+        "bytes": 1862801
+      },
+      ".stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js": {
+        "sha256": "7b43129f8fda5daaedef68c7b4f5044050e34c24687cebe0fcfccad96d2a60e3",
+        "bytes": 1862801
+      },
+      "plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/client.js": {
+        "sha256": "d80694f06c03a404bf21059cb69a0c6d065d00dad97f7ac0c1709a6a6a923130",
+        "bytes": 6335986
+      },
+      ".stage/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/client.js": {
+        "sha256": "d80694f06c03a404bf21059cb69a0c6d065d00dad97f7ac0c1709a6a6a923130",
+        "bytes": 6335986
+      },
+      "plugins/tocktutor/build-manifest.json": {
+        "sha256": "3829388fee48e0316e14d3cc39f133ba1a6e3e1c5ddaa44a1a63a4de8e713677",
+        "bytes": 152495
+      },
+      "dsh-source.json": {
+        "sha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+        "bytes": 431
+      }
+    }
+  }
+}

@@ -1,0 +1,2129 @@
+{
+  "schemaVersion": 1,
+  "task": "tockteam-tihz",
+  "at": "2026-10-07T05:40:41.074Z",
+  "publicationAllowlist": [
+    "tocktutor-note-actions-menu.png"
+  ],
+  "capture": {
+    "surface": "note-actions",
+    "file": "tocktutor-note-actions-menu.png",
+    "path": "/private/tmp/tocktutor-note-wording-tihz-20261007.noindex-Ticyqm/captures-1791351248257-45949/tocktutor-note-actions-menu.png",
+    "sha256": "51e668e30d5c6561dfd55bfebd76b95f4fde00691553c50b2ea2fc9cb5c23f6f",
+    "bytes": 309747,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "at": "2026-10-07T05:34:09.864Z",
+    "state": {
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "phase": "ready",
+      "fontsReady": true,
+      "firstParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+      "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\ncomparison\nvault\ncomparison\nBacklinks in Document\nReading View\nSource Mode\nSplit Right\nSplit Down\nOpen in New Window\nRename Note…\nMove Note…\nBookmark Note…\nMerge Entire Note With…\nAdd Property\nExport PDF…\nFind…\nReplace…\nCopy Path\nOpen Linked View\nReveal in Finder\nReveal Note in Navigation\nMove Note to Trash\nProperties\nstatus\nfavorite\narea\ntags\ncomparison\ntypography\ndifficulty\nAdd Property\nMarkdown Rendering Lab\n\nUse bold, italic, bold italic, strikethrough, \n\nhighlighting\n\n, and inline code in one paragraph.\n\nOpen \n\nWelcome\n\n, follow \n\nan aliased note\n\n, or visit Obsidian Help.\n\nStructure\nLists\n1.\n\nCompare heading scale and paragraph rhythm.\n\n2.\n\nInspect nested content.\n\nA nested bullet\n\nA bullet with strong text\n\nCompleted task\n\nPending task with \n\nWelcome\n\n\n\n\nA short quote should begin close to its leading bar.\n\nA second paragraph tests spacing inside the same quote.\n\nData\n\nSyntax\n\n\t\n\nExpected Result\n\n\t\n\nState\n\n\n\n\n**text**\n\n\t\n\nBold text\n\n\t\n\nReady\n\n\n\n\n[[note]]\n\n\t\n\nInternal link\n\n\t\n\nReview\n\n\n\n\n> quote\n\n\t\n\nLeading bar\n\n\t\n\nReady\n\nCode and Notes\nconst lesson = \"markdown\"\nconsole.log(lesson)\n\nInline math uses \n𝐸\n=\n𝑚\n𝑐\n2\nE=mc\n2\n, while a footnote keeps context nearby.[^context]\n\n\nA soft line ends here.\nThis sentence follows without a blank line.\n\nSmall Heading\n\nFinal text tests the smallest heading, an automatic URL https://example.com, and punctuation—without changing application chrome.\n\ncontext\n\nFootnotes should remain readable without dominating the page.\n\n\n\n\ncomparison.md opened.\n0 backlinks\nLive Preview\n171 words\n1322 characters",
+      "activeTabs": [
+        "comparison.md"
+      ],
+      "visibleDialogs": [
+        "Pinned Summaryextended-display/Users/taowang/.agents/extensions/extended-display · Updated 10/7/2026"
+      ],
+      "horizontalOverflow": false
+    },
+    "after": {
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "phase": "ready",
+      "fontsReady": true,
+      "firstParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+      "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\ncomparison.md\nFiles\ncomparison\nvault\ncomparison\nBacklinks in Document\nReading View\nSource Mode\nSplit Right\nSplit Down\nOpen in New Window\nRename Note…\nMove Note…\nBookmark Note…\nMerge Entire Note With…\nAdd Property\nExport PDF…\nFind…\nReplace…\nCopy Path\nOpen Linked View\nReveal in Finder\nReveal Note in Navigation\nMove Note to Trash\nProperties\nstatus\nfavorite\narea\ntags\ncomparison\ntypography\ndifficulty\nAdd Property\nMarkdown Rendering Lab\n\nUse bold, italic, bold italic, strikethrough, \n\nhighlighting\n\n, and inline code in one paragraph.\n\nOpen \n\nWelcome\n\n, follow \n\nan aliased note\n\n, or visit Obsidian Help.\n\nStructure\nLists\n1.\n\nCompare heading scale and paragraph rhythm.\n\n2.\n\nInspect nested content.\n\nA nested bullet\n\nA bullet with strong text\n\nCompleted task\n\nPending task with \n\nWelcome\n\n\n\n\nA short quote should begin close to its leading bar.\n\nA second paragraph tests spacing inside the same quote.\n\nData\n\nSyntax\n\n\t\n\nExpected Result\n\n\t\n\nState\n\n\n\n\n**text**\n\n\t\n\nBold text\n\n\t\n\nReady\n\n\n\n\n[[note]]\n\n\t\n\nInternal link\n\n\t\n\nReview\n\n\n\n\n> quote\n\n\t\n\nLeading bar\n\n\t\n\nReady\n\nCode and Notes\nconst lesson = \"markdown\"\nconsole.log(lesson)\n\nInline math uses \n𝐸\n=\n𝑚\n𝑐\n2\nE=mc\n2\n, while a footnote keeps context nearby.[^context]\n\n\nA soft line ends here.\nThis sentence follows without a blank line.\n\nSmall Heading\n\nFinal text tests the smallest heading, an automatic URL https://example.com, and punctuation—without changing application chrome.\n\ncontext\n\nFootnotes should remain readable without dominating the page.\n\n\n\n\ncomparison.md opened.\n0 backlinks\nLive Preview\n171 words\n1322 characters",
+      "activeTabs": [
+        "comparison.md"
+      ],
+      "visibleDialogs": [
+        "Pinned Summaryextended-display/Users/taowang/.agents/extensions/extended-display · Updated 10/7/2026"
+      ],
+      "horizontalOverflow": false
+    },
+    "rendererGeometryEmulated": true,
+    "nativeAcceptance": false,
+    "publishedPath": ".agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-note-wording/tocktutor-note-actions-menu.png"
+  },
+  "capturedLabels": {
+    "labels": [
+      "Backlinks in Document",
+      "Reading View",
+      "Source Mode",
+      "Split Right",
+      "Split Down",
+      "Open in New Window",
+      "Rename Note…",
+      "Move Note…",
+      "Bookmark Note…",
+      "Merge Entire Note With…",
+      "Add Property",
+      "Export PDF…",
+      "Find…",
+      "Replace…",
+      "Copy Path",
+      "Open Linked View",
+      "Reveal in Finder",
+      "Reveal Note in Navigation",
+      "Move Note to Trash"
+    ],
+    "trashColor": "rgb(251, 70, 76)",
+    "iconColor": "rgb(251, 70, 76)",
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "theme": "dark",
+    "rootSkin": null,
+    "bodySkin": null
+  },
+  "appearances": [
+    {
+      "name": "Default",
+      "theme": "light",
+      "normal": {
+        "text": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "icon": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "fill": [
+          245,
+          245,
+          246,
+          255
+        ],
+        "textContrast": 5.764088191419175,
+        "iconContrast": 5.764088191419175,
+        "semanticRecipe": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "normalNavigationIcon": [
+          102,
+          104,
+          107,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "hover": {
+        "text": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "icon": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "fill": [
+          232,
+          233,
+          235,
+          255
+        ],
+        "textContrast": 5.169603648808533,
+        "iconContrast": 5.169603648808533,
+        "semanticRecipe": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "normalNavigationIcon": [
+          102,
+          104,
+          107,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "keyboard": {
+        "text": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "icon": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "fill": [
+          232,
+          233,
+          235,
+          255
+        ],
+        "textContrast": 5.169603648808533,
+        "iconContrast": 5.169603648808533,
+        "semanticRecipe": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "normalNavigationIcon": [
+          102,
+          104,
+          107,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Default",
+      "theme": "dark",
+      "normal": {
+        "text": [
+          251,
+          70,
+          76,
+          255
+        ],
+        "icon": [
+          251,
+          70,
+          76,
+          255
+        ],
+        "fill": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "textContrast": 4.828498892461981,
+        "iconContrast": 4.828498892461981,
+        "semanticRecipe": [
+          243,
+          122,
+          122,
+          255
+        ],
+        "normalNavigationIcon": [
+          165,
+          166,
+          167,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "hover": {
+        "text": [
+          251,
+          106,
+          111,
+          255
+        ],
+        "icon": [
+          251,
+          106,
+          111,
+          255
+        ],
+        "fill": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "textContrast": 4.713357365580152,
+        "iconContrast": 4.713357365580152,
+        "semanticRecipe": [
+          243,
+          122,
+          122,
+          255
+        ],
+        "normalNavigationIcon": [
+          165,
+          166,
+          167,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "keyboard": {
+        "text": [
+          251,
+          106,
+          111,
+          255
+        ],
+        "icon": [
+          251,
+          106,
+          111,
+          255
+        ],
+        "fill": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "textContrast": 4.713357365580152,
+        "iconContrast": 4.713357365580152,
+        "semanticRecipe": [
+          243,
+          122,
+          122,
+          255
+        ],
+        "normalNavigationIcon": [
+          165,
+          166,
+          167,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Navy",
+      "theme": "light",
+      "normal": {
+        "text": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "icon": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "fill": [
+          245,
+          250,
+          251,
+          255
+        ],
+        "textContrast": 6.517112966630512,
+        "iconContrast": 6.517112966630512,
+        "semanticRecipe": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "normalNavigationIcon": [
+          107,
+          125,
+          132,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "hover": {
+        "text": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "icon": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "fill": [
+          224,
+          236,
+          239,
+          255
+        ],
+        "textContrast": 5.688757248899855,
+        "iconContrast": 5.688757248899855,
+        "semanticRecipe": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "normalNavigationIcon": [
+          107,
+          125,
+          132,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "keyboard": {
+        "text": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "icon": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "fill": [
+          224,
+          236,
+          239,
+          255
+        ],
+        "textContrast": 5.688757248899855,
+        "iconContrast": 5.688757248899855,
+        "semanticRecipe": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "normalNavigationIcon": [
+          107,
+          125,
+          132,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Navy",
+      "theme": "dark",
+      "normal": {
+        "text": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "icon": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "fill": [
+          11,
+          34,
+          48,
+          255
+        ],
+        "textContrast": 7.264365351026663,
+        "iconContrast": 7.264365351026663,
+        "semanticRecipe": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          167,
+          174,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "hover": {
+        "text": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "icon": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "fill": [
+          20,
+          49,
+          65,
+          255
+        ],
+        "textContrast": 6.04370482102194,
+        "iconContrast": 6.04370482102194,
+        "semanticRecipe": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          167,
+          174,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "keyboard": {
+        "text": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "icon": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "fill": [
+          20,
+          49,
+          65,
+          255
+        ],
+        "textContrast": 6.04370482102194,
+        "iconContrast": 6.04370482102194,
+        "semanticRecipe": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          167,
+          174,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Jade",
+      "theme": "light",
+      "normal": {
+        "text": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "icon": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "fill": [
+          246,
+          250,
+          245,
+          255
+        ],
+        "textContrast": 6.44272036171942,
+        "iconContrast": 6.44272036171942,
+        "semanticRecipe": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "normalNavigationIcon": [
+          111,
+          128,
+          118,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "hover": {
+        "text": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "icon": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "fill": [
+          226,
+          237,
+          229,
+          255
+        ],
+        "textContrast": 5.655644436847189,
+        "iconContrast": 5.655644436847189,
+        "semanticRecipe": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "normalNavigationIcon": [
+          111,
+          128,
+          118,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "keyboard": {
+        "text": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "icon": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "fill": [
+          226,
+          237,
+          229,
+          255
+        ],
+        "textContrast": 5.655644436847189,
+        "iconContrast": 5.655644436847189,
+        "semanticRecipe": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "normalNavigationIcon": [
+          111,
+          128,
+          118,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Jade",
+      "theme": "dark",
+      "normal": {
+        "text": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "icon": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "fill": [
+          11,
+          36,
+          30,
+          255
+        ],
+        "textContrast": 7.3017251825933,
+        "iconContrast": 7.3017251825933,
+        "semanticRecipe": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          169,
+          162,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "hover": {
+        "text": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "icon": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "fill": [
+          19,
+          51,
+          41,
+          255
+        ],
+        "textContrast": 6.12109891323892,
+        "iconContrast": 6.12109891323892,
+        "semanticRecipe": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          169,
+          162,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "keyboard": {
+        "text": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "icon": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "fill": [
+          19,
+          51,
+          41,
+          255
+        ],
+        "textContrast": 6.12109891323892,
+        "iconContrast": 6.12109891323892,
+        "semanticRecipe": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          169,
+          162,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Ember",
+      "theme": "light",
+      "normal": {
+        "text": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "icon": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "fill": [
+          255,
+          250,
+          244,
+          255
+        ],
+        "textContrast": 6.96551044285708,
+        "iconContrast": 6.96551044285708,
+        "semanticRecipe": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "normalNavigationIcon": [
+          134,
+          121,
+          110,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "hover": {
+        "text": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "icon": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "fill": [
+          246,
+          234,
+          225,
+          255
+        ],
+        "textContrast": 6.119416491451591,
+        "iconContrast": 6.119416491451591,
+        "semanticRecipe": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "normalNavigationIcon": [
+          134,
+          121,
+          110,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "keyboard": {
+        "text": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "icon": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "fill": [
+          246,
+          234,
+          225,
+          255
+        ],
+        "textContrast": 6.119416491451591,
+        "iconContrast": 6.119416491451591,
+        "semanticRecipe": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "normalNavigationIcon": [
+          134,
+          121,
+          110,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Ember",
+      "theme": "dark",
+      "normal": {
+        "text": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "icon": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "fill": [
+          33,
+          26,
+          21,
+          255
+        ],
+        "textContrast": 7.865409689369483,
+        "iconContrast": 7.865409689369483,
+        "semanticRecipe": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "normalNavigationIcon": [
+          169,
+          158,
+          151,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "hover": {
+        "text": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "icon": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "fill": [
+          63,
+          44,
+          31,
+          255
+        ],
+        "textContrast": 6.045821070227536,
+        "iconContrast": 6.045821070227536,
+        "semanticRecipe": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "normalNavigationIcon": [
+          169,
+          158,
+          151,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "keyboard": {
+        "text": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "icon": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "fill": [
+          63,
+          44,
+          31,
+          255
+        ],
+        "textContrast": 6.045821070227536,
+        "iconContrast": 6.045821070227536,
+        "semanticRecipe": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "normalNavigationIcon": [
+          169,
+          158,
+          151,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move Note to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19,
+        "menuLabels": [
+          "Backlinks in Document",
+          "Reading View",
+          "Source Mode",
+          "Split Right",
+          "Split Down",
+          "Open in New Window",
+          "Rename Note…",
+          "Move Note…",
+          "Bookmark Note…",
+          "Merge Entire Note With…",
+          "Add Property",
+          "Export PDF…",
+          "Find…",
+          "Replace…",
+          "Copy Path",
+          "Open Linked View",
+          "Reveal in Finder",
+          "Reveal Note in Navigation",
+          "Move Note to Trash"
+        ]
+      },
+      "escapeFocusRestored": true
+    }
+  ],
+  "interactionChecks": {
+    "escapeFocusRestored": true,
+    "outsideDismissed": true,
+    "narrow": {
+      "x": 548.5,
+      "y": 80,
+      "right": 763.7890625,
+      "bottom": 641
+    },
+    "viewportRestored": true,
+    "noDestructiveActionInvoked": true
+  },
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "startupWarnings": [
+    {
+      "at": "2026-10-07T05:33:18.894Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "lineNumber": 2,
+      "sourceId": "nullelectron/js2c/sandbox_bundle"
+    },
+    {
+      "at": "2026-10-07T05:33:18.927Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "lineNumber": 2,
+      "sourceId": "nullelectron/js2c/sandbox_bundle"
+    },
+    {
+      "at": "2026-10-07T05:33:22.828Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "lineNumber": 2,
+      "sourceId": "nullelectron/js2c/sandbox_bundle"
+    },
+    {
+      "at": "2026-10-07T05:34:08.807Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "lineNumber": 2,
+      "sourceId": "nullelectron/js2c/sandbox_bundle"
+    },
+    {
+      "at": "2026-10-07T05:34:09.494Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+      "lineNumber": 3283,
+      "sourceId": "http://127.0.0.1:56871/plugins/"
+    }
+  ],
+  "captureWarnings": [
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+    "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ],
+  "matrixWarnings": [],
+  "loadedClients": [
+    {
+      "packageId": "@tockteam/skins",
+      "loadedUrl": "http://127.0.0.1:56871/plugins/",
+      "loadedSha256": "4d9eca2f9d96d17aa704359e240fdf9b5ac13b3c4fc7c44f2592230f6465cb86",
+      "loadedBytes": 16429970,
+      "copiedSha256": "c87679f98619566e8d66a730a21e6dea12c46ade64319920e91768d03f63bb90",
+      "copiedBytes": 1867820,
+      "framedSha256": "ccdebd3d6c894c5d567c51d4e27f6656372d629c401e30040df1259355e793cd",
+      "framedOffset": 12886689,
+      "exactFullBytesLoaded": true
+    },
+    {
+      "packageId": "@tockteam/tocktutor-workbench",
+      "loadedUrl": "http://127.0.0.1:56871/plugins/",
+      "loadedSha256": "4d9eca2f9d96d17aa704359e240fdf9b5ac13b3c4fc7c44f2592230f6465cb86",
+      "loadedBytes": 16429970,
+      "copiedSha256": "fb672c7e74855d7169f5e4115344528ffa136cec2e8518b06584a9c2b0cbb5bc",
+      "copiedBytes": 6380899,
+      "framedSha256": "fb540824823bd463bb5d79affa8077b6144172e7ac0b669b7352b7e076e5d2c7",
+      "framedOffset": 125532,
+      "exactFullBytesLoaded": true
+    }
+  ],
+  "playwrightBinding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "sourceScope": {
+    "productionWordReplacements": 11,
+    "otherProductionBytesPreserved": true,
+    "generalFilesSidebarRecoveryUnchanged": true,
+    "internalIdsAndActionsPreserved": true,
+    "freshWorkbenchOnly": true,
+    "skinAndDesktopShellReusedFrozen": true,
+    "frozenBuildFilesChecked": 22,
+    "freshInputRecords": 3002,
+    "source": [
+      {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+        "beforeSha256": "5608e64439f6bb5ac390e576f582f6eae164a43996043fe4b2d8b139479bac6d",
+        "afterSha256": "b501313c35110a59ad11851ea59f46eb45d9cb5216151dbb45e58151b6d1a113"
+      },
+      {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/merge-review.tsx",
+        "beforeSha256": "d28c1b529df5b12aed5956104bd70c1b91f96aef3bf228749351e58a00b732b8",
+        "afterSha256": "fe6e714dc6386c13fdbbe89311b824690b41a600a0c8ab95e2b4669fd9e30699"
+      },
+      {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+        "beforeSha256": "4f2f8c6d0201451f9d267304d1708d605534da9a96b754a8708d40f529bc1724",
+        "afterSha256": "c81deb38f7300554b811b3ef1ce7b8f5458ddb3d79815fafee2195e223c31e72"
+      },
+      {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-palette-actions.test.tsx",
+        "beforeSha256": "79c3734c57a0b4fb8b04140e952cb9a7813d37f71e6268488e181c2394650bf5",
+        "afterSha256": "b21d13847763c11e6cabe94e94b82226a0b7f934cb0692ccae5eabaec1709cc4"
+      },
+      {
+        "path": "scripts/tocktutor-note-actions-checks.mjs",
+        "beforeSha256": "4d8d3766d9f288f15eee0ba785ebc8ef43584e414f5a4569baf3fb247ef562fe",
+        "afterSha256": "cc138712afa7e28097005ca238c5dc64308e2f0093fa69a90631a222479f499e"
+      },
+      {
+        "path": "scripts/capture-tocktutor.mjs",
+        "beforeSha256": "aaffeecbfb45c0258ed85d591b40fb497c245a41f85aab1f627e774e7558a55b",
+        "afterSha256": "b742757974106d6aa00636f538b34693ace967713d9ef5d697c0f211d2e577b9"
+      }
+    ],
+    "liveRaycastAndParentReportExcluded": [
+      "src/trusted-raycast-compat-api.ts",
+      "src/user-raycast-manager.ts",
+      "src/user-raycast-renderer.ts",
+      "tests/user-raycast-detail-api.test.ts",
+      "tests/user-raycast-detail-renderer.test.ts",
+      "tests/user-raycast-detail-limits.test.ts",
+      ".beads/reports/2026-10-06-guarded-runner-repair.md"
+    ],
+    "sharedGeneratedOutputsWritten": false,
+    "gitMutations": false
+  },
+  "preservation": {
+    "protectedUIRecordsBeforePublication": 527,
+    "unrelatedGallerySections": 28,
+    "priorCapturesAndProofsImmutable": true,
+    "previousTrashColorCapture": ".agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-trash/tocktutor-note-actions-menu.png",
+    "previousTrashColorSha256": "6a1b543fa42ccf59a7778f6545d60f08885ebb6b302f6bbf63764a7234c6c0ea"
+  },
+  "reference": {
+    "path": ".agents/uiux/tocktutor/screenshots/obsidian-note-actions.png",
+    "sha256": "905955a1f28a5695eab6b6652912950fdb3cee26fe13c8d66c533a8160201288",
+    "unchanged": true
+  },
+  "checks": {
+    "menuFocused": 11,
+    "palette": 58,
+    "publicationCapture": 12,
+    "noEmit": true,
+    "redGreen": {
+      "redFailed": 2,
+      "greenPassed": 2
+    },
+    "fullAdjacent": {
+      "before": {
+        "passed": 196,
+        "failed": 2
+      },
+      "after": {
+        "passed": 196,
+        "failed": 2
+      },
+      "sameFailingTests": true
+    },
+    "reactDoctor": {
+      "projects": 1,
+      "diagnostics": 110,
+      "semanticNewFindings": 0,
+      "fingerprintChanges": [
+        {
+          "path": "src/merge-review.tsx",
+          "rule": "no-high-complexity-react-function",
+          "old": "21ce8c7bf53ebf1d11c9f86dfd3bda13179f3551624ba37578fb3d45eaa96546",
+          "now": "d533374037e4293ccbc20ad04f32159587b758ae314600d449d26bde01490cd0",
+          "message": "`MergeReviewContent` has cyclomatic complexity 28, cognitive complexity 28, and maximum nesting depth 3, so its React logic is hard to understand and change. Extract independent branches into components or hooks."
+        },
+        {
+          "path": "src/route.tsx",
+          "rule": "no-high-complexity-react-function",
+          "old": "71e5910f0883ff49ccee44356df6de3bea8dedb5fc5f3fc3eea66c9180c04c72",
+          "now": "44ba9a8fce417bc1bbbf25b07d823b0900237d99dceafc9d2d25320fedea807d",
+          "message": "`TockTutorRouteView` has cyclomatic complexity 318, cognitive complexity 394, and maximum nesting depth 8, so its React logic is hard to understand and change. Extract independent branches into components or hooks."
+        }
+      ],
+      "historicalBaseline": "co78 before-package report; initial tihz file-only invocation found no projects and is not proof",
+      "scoreQueried": false
+    }
+  },
+  "cleanup": {
+    "id": "fc2fbac9-b72a-4b87-980f-76181401b611",
+    "stopped": true,
+    "rootPid": 45002,
+    "recordedPids": [
+      45002,
+      45072,
+      45073,
+      45075,
+      45076,
+      45094,
+      45101,
+      45239,
+      45240,
+      45241,
+      45243,
+      45244,
+      45245,
+      45275,
+      45465,
+      45466,
+      45467,
+      45468,
+      45469,
+      45470,
+      45471,
+      45624,
+      45625,
+      45626,
+      45627,
+      45628,
+      45629,
+      45630,
+      45631,
+      45756,
+      45757,
+      45758,
+      45759,
+      45760,
+      45761,
+      45762,
+      45763,
+      45954,
+      45999,
+      46000
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-T2tfjW",
+    "inspectRootAlreadyStopped": 44476,
+    "independentlyAbsentPids": [
+      45002,
+      45072,
+      45073,
+      45075,
+      45076,
+      45094,
+      45101,
+      45239,
+      45240,
+      45241,
+      45243,
+      45244,
+      45245,
+      45275,
+      45465,
+      45466,
+      45467,
+      45468,
+      45469,
+      45470,
+      45471,
+      45624,
+      45625,
+      45626,
+      45627,
+      45628,
+      45629,
+      45630,
+      45631,
+      45756,
+      45757,
+      45758,
+      45759,
+      45760,
+      45761,
+      45762,
+      45763,
+      45954,
+      45999,
+      46000,
+      44476,
+      44862,
+      45949
+    ]
+  },
+  "scope": {
+    "humanVisualAcceptance": false,
+    "nativeAcceptance": false,
+    "defaultHomeAcceptance": false,
+    "installedAcceptance": false,
+    "sdkAcceptance": false,
+    "fullFlowAcceptance": false,
+    "b1Acceptance": false,
+    "releaseAcceptance": false
+  }
+}

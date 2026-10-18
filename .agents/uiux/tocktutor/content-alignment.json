@@ -3871,8 +3871,11 @@
     "skinId": null
   },
   "gallery": {
-    "uniqueImageSources": 61,
-    "captureCountLabel": "Visual Design Audit · 61 Captures",
+    "uniqueImageSources": 67,
+    "captureCountLabel": "Visual Design Audit · 67 Captures",
+    "latestCaptures": "latest-captures/2026-10-06/proof.json",
+    "latestCaptureCount": 3,
+    "totalCaptureAssetCount": 69,
     "screenshotDirectoryTotal": 62,
     "supplementalCaptures": [
       "tocktutor-web-viewer-reader.png"
@@ -3940,7 +3943,31 @@
       "tocktutor-web-viewer-reader.png",
       "tocktutor-web-viewer.png",
       "tocktutor-workspaces-panes.png"
-    ]
+    ],
+    "retainedNonInlineSources": [
+      "screenshots/tocktutor-command-palette.png",
+      "screenshots/tocktutor-web-viewer-reader.png"
+    ],
+    "surfaceReplacements": {
+      "command-palette": "latest-captures/2026-10-06/command-palette.png"
+    },
+    "newTabSurface": {
+      "number": 29,
+      "id": "new-tab",
+      "tocktutor": "latest-captures/2026-10-06/empty-tab.png",
+      "obsidian": "latest-captures/2026-10-06/obsidian-empty-tab.png",
+      "proof": "latest-captures/2026-10-06/proof.json"
+    },
+    "graphQueriesSupplement": {
+      "anchor": "graph-queries-and-color-groups",
+      "proof": "../../../.beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/proof.json",
+      "images": [
+        "../../../.beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/graph-path-query.png",
+        "../../../.beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/graph-color-groups.png",
+        "../../../.beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/linked-graph-color-groups.png",
+        "../../../.beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/graph-query-error.png"
+      ]
+    }
   },
   "fixtures": {
     "Attachments/pixel.png": {
@@ -4426,22 +4453,25 @@
       "surface": "search",
       "tocktutor": {
         "screenshot": "tocktutor-search.png",
-        "path": "UIUX Comparison.md",
+        "path": "comparison.md",
         "mode": "live-preview",
-        "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5"
+        "contentSha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2"
       },
       "obsidian": {
         "screenshot": "obsidian-search.png",
         "path": "UIUX Comparison.md",
         "mode": "live-preview",
         "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5"
-      }
+      },
+      "sameNoteBytes": false,
+      "sameMarkdownBody": true,
+      "referenceStatus": "historical-frontmatter-and-filename"
     },
     {
       "surface": "recovery",
       "tocktutor": {
         "screenshot": "tocktutor-file-recovery.png",
-        "path": "UIUX Comparison.md",
+        "path": "comparison.md",
         "mode": "live-preview",
         "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5"
       },
@@ -7962,10 +7992,10 @@
     "tocktutor-editor-source.png": {
       "product": "TockTutor Source-Built Desktop",
       "captureScope": "real-desktop",
-      "refreshId": "tockteam-tigk-2026-10-03",
-      "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+      "refreshId": "tockteam-oq82-2026-10-05",
+      "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
       "sourceDirty": true,
-      "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
+      "sourceProvenance": "Reused the frozen existing Desktop build, including the separately owned tooltip policy and quote-width correction. No app-source edits, rebuild, runtime staging, installed execution or SDK acceptance in this screenshot-only retake.",
       "route": "/tocktutor/UIUX%20Comparison.md",
       "path": "UIUX Comparison.md",
       "mode": "source",
@@ -7978,10 +8008,14 @@
       },
       "theme": "dark",
       "skin": null,
-      "capturedAt": "2026-10-03T00:04:03.485Z",
-      "sha256": "91648e172b5fee52750c7fda86f88f0620ef50f679d9f3af4adbc83ff9e45c78",
-      "bytes": 312827,
+      "capturedAt": "2026-10-05T04:15:41.716Z",
+      "sha256": "1e0a417297857eada8f3ad7bfbbfcef872ba522cedb24e3ad16ffbd50441e21a",
+      "bytes": 297661,
       "visibleState": {
+        "capturedAt": "2026-10-05T04:15:41.716Z",
+        "route": "/tocktutor/UIUX%20Comparison.md",
+        "path": "UIUX Comparison.md",
+        "documentMode": "source",
         "geometry": [
           1512,
           949,
@@ -7990,41 +8024,218 @@
         "rootColorScheme": "dark",
         "rootSkin": null,
         "bodySkin": null,
-        "systemDark": false,
-        "route": "/tocktutor/UIUX%20Comparison.md",
-        "path": "UIUX Comparison.md",
-        "documentMode": "source",
-        "status": "UIUX Comparison.md opened.\n1 backlink\nSource\n171 words\n1322 characters",
         "sourceVisible": true,
-        "renderedParagraph": null,
-        "visibleHeadings": [
-          "Files",
-          "UIUX Comparison"
+        "codeEditorVisible": true,
+        "rawHeadingVisible": true,
+        "rawTagsVisible": true,
+        "rawParagraphVisible": true,
+        "visibleLines": [
+          {
+            "text": "---",
+            "top": 161.5,
+            "bottom": 185.5,
+            "visible": true
+          },
+          {
+            "text": "status: review",
+            "top": 185.5,
+            "bottom": 209.5,
+            "visible": true
+          },
+          {
+            "text": "favorite: true",
+            "top": 209.5,
+            "bottom": 233.5,
+            "visible": true
+          },
+          {
+            "text": "area: markdown",
+            "top": 233.5,
+            "bottom": 257.5,
+            "visible": true
+          },
+          {
+            "text": "tags: [comparison, typography]",
+            "top": 257.5,
+            "bottom": 281.5,
+            "visible": true
+          },
+          {
+            "text": "difficulty: medium",
+            "top": 281.5,
+            "bottom": 305.5,
+            "visible": true
+          },
+          {
+            "text": "---",
+            "top": 305.5,
+            "bottom": 329.5,
+            "visible": true
+          },
+          {
+            "text": "",
+            "top": 329.5,
+            "bottom": 353.5,
+            "visible": true
+          },
+          {
+            "text": "# Markdown Rendering Lab",
+            "top": 353.5,
+            "bottom": 383.1953125,
+            "visible": true
+          },
+          {
+            "text": "",
+            "top": 383.1953125,
+            "bottom": 407.1953125,
+            "visible": true
+          },
+          {
+            "text": "Use **bold**, *italic*, ***bold italic***, ~~strikethrough~~, ==highlighting==, and `inline code` in one paragraph.",
+            "top": 407.1953125,
+            "bottom": 455.1953125,
+            "visible": true
+          },
+          {
+            "text": "",
+            "top": 455.1953125,
+            "bottom": 479.1953125,
+            "visible": true
+          },
+          {
+            "text": "Open [[Welcome]], follow [[Study Guide|an aliased note]], or visit [Obsidian Help](https://help.obsidian.md).",
+            "top": 479.1953125,
+            "bottom": 527.1953125,
+            "visible": true
+          },
+          {
+            "text": "",
+            "top": 527.1953125,
+            "bottom": 551.1953125,
+            "visible": true
+          },
+          {
+            "text": "## Structure",
+            "top": 551.1953125,
+            "bottom": 578.1953125,
+            "visible": true
+          },
+          {
+            "text": "",
+            "top": 578.1953125,
+            "bottom": 602.1953125,
+            "visible": true
+          },
+          {
+            "text": "### Lists",
+            "top": 602.1953125,
+            "bottom": 627.390625,
+            "visible": true
+          },
+          {
+            "text": "",
+            "top": 627.390625,
+            "bottom": 651.390625,
+            "visible": true
+          },
+          {
+            "text": "1. Compare heading scale and paragraph rhythm.",
+            "top": 651.390625,
+            "bottom": 675.390625,
+            "visible": true
+          },
+          {
+            "text": "2. Inspect nested content.",
+            "top": 675.390625,
+            "bottom": 699.390625,
+            "visible": true
+          },
+          {
+            "text": "   - A nested bullet",
+            "top": 699.390625,
+            "bottom": 723.390625,
+            "visible": true
+          },
+          {
+            "text": "   - A bullet with **strong text**",
+            "top": 723.390625,
+            "bottom": 747.390625,
+            "visible": true
+          },
+          {
+            "text": "",
+            "top": 747.390625,
+            "bottom": 771.390625,
+            "visible": true
+          },
+          {
+            "text": "- [x] Completed task",
+            "top": 771.390625,
+            "bottom": 795.390625,
+            "visible": true
+          },
+          {
+            "text": "- [ ] Pending task with [[Welcome]]",
+            "top": 795.390625,
+            "bottom": 819.390625,
+            "visible": true
+          },
+          {
+            "text": "",
+            "top": 819.390625,
+            "bottom": 843.390625,
+            "visible": true
+          },
+          {
+            "text": "> A short quote should begin close to its leading bar.",
+            "top": 843.390625,
+            "bottom": 867.390625,
+            "visible": true
+          },
+          {
+            "text": ">",
+            "top": 867.390625,
+            "bottom": 891.390625,
+            "visible": true
+          },
+          {
+            "text": "> A second paragraph tests spacing inside the same quote.",
+            "top": 891.390625,
+            "bottom": 915.390625,
+            "visible": true
+          }
         ],
+        "scrollTop": 0,
+        "fontFamily": "monospace",
+        "fontSize": "16px",
         "menus": [],
+        "status": "",
         "fontsReady": true,
-        "assertedText": "tags: [comparison, typography]",
+        "sourceModeChecked": true,
         "assertionPassed": true,
-        "textExcerpt": "tags: [comparison, typography]",
-        "codeEditorVisible": true
+        "runtimeErrors": [],
+        "failedRequests": [],
+        "warnings": [
+          "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+        ]
       },
       "runtimeErrors": [],
-      "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
       "failedRequests": [],
       "warnings": [
         "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
       ],
-      "proofFile": "batch1/proof.json"
+      "runtimeErrorMonitoring": "App-scoped Playwright pageerror, console-error and requestfailed listeners before TockTutor navigation through Source Mode selection and capture. Full console retained separately with zero errors and two existing warnings.",
+      "proofFile": ".beads/reports/2026-10-05-tocktutor-source-retake/proof.json"
     },
     "tocktutor-file-recovery.png": {
       "product": "TockTutor Source-Built Desktop",
       "captureScope": "real-desktop",
-      "refreshId": "tockteam-tigk-2026-10-03",
-      "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+      "refreshId": "tockteam-o7qf-file-recovery-dialog-2026-10-05",
+      "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
       "sourceDirty": true,
-      "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
-      "route": "/tocktutor/UIUX%20Comparison.md",
-      "path": "UIUX Comparison.md",
+      "sourceProvenance": "Frozen current Workbench and semantic Tailwind/skins browser bundles over an unchanged copied prior Desktop/runtime; not a pristine or fresh root/native/SDK/installed build. See fileRecoveryDialogRefresh.captureProof.",
+      "route": "/tocktutor/comparison.md",
+      "path": "comparison.md",
       "mode": "live-preview",
       "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5",
       "noteBytes": 1324,
@@ -8035,65 +8246,35 @@
       },
       "theme": "dark",
       "skin": null,
-      "capturedAt": "2026-10-03T00:10:57.503Z",
-      "sha256": "83d08061801d4167d002af76d015b1a8182537428d0402893cdab222c4b15606",
-      "bytes": 365174,
+      "capturedAt": "2026-10-05T15:40:42.020Z",
+      "sha256": "426943cacf546d803c70de81fd464b7956daa4f0d97ec2864df630aba057ab0b",
+      "bytes": 301499,
       "visibleState": {
+        "dialog": "File Recovery",
         "geometry": [
           1512,
           949,
           2
         ],
+        "dialogBounds": {
+          "x": 206,
+          "y": 72.5,
+          "width": 1100,
+          "height": 804
+        },
         "rootColorScheme": "dark",
         "rootSkin": null,
         "bodySkin": null,
-        "systemDark": false,
-        "route": "/tocktutor/UIUX%20Comparison.md",
-        "path": "UIUX Comparison.md",
         "documentMode": "live-preview",
-        "status": "UIUX Comparison.md opened.\n1 backlink\nLive Preview\n171 words\n1322 characters",
-        "sourceVisible": false,
-        "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
-        "visibleHeadings": [
-          "Files",
-          "UIUX Comparison",
-          "",
-          "Properties",
-          "Markdown Rendering Lab",
-          "Structure",
-          "Lists",
-          "File Recovery",
-          "Snapshots",
-          "Snapshot Preview",
-          "Trash"
-        ],
-        "menus": [],
-        "fontsReady": true,
-        "assertedText": "File Recovery",
-        "assertionPassed": true,
-        "textExcerpt": "File Recovery",
-        "codeEditorVisible": false
+        "snapshotPreviewVisible": true,
+        "snapshotText": "---\nstatus: review\nfavorite: true\narea: markdown\ntags: [comparison, typography]\ndifficulty: medium\n---\n\n# Markdown Rendering Lab\n\nUse **bold**, *italic*, ***bold italic***, ~~strikethrough~~, ==highlighting==, and `inline code` in one paragraph.\n\nOpen [[Welcome]], follow [[Study Guide|an aliased note]], or visit [Obsidian Help](https://help.obsidian.md).\n\n## Structure\n\n### Lists\n\n1. Compare heading scale and paragraph rhythm.\n2. Inspect nested content.\n   - A nested bullet\n   - A bullet with **strong text**\n\n- [x] Completed task\n- [ ] Pending task with [[Welcome]]\n\n> A short quote should begin close to its leading bar.\n>\n> A second paragraph tests spacing inside the same quote.\n\n## Data\n\n| Syntax | Expected Result | State |\n| :--- | :--- | ---: |\n| `**text**` | Bold text | Ready |\n| `[[note]]` | Internal link | Review |\n| `> quote` | Leading bar | Ready |\n\n## Code and Notes\n\n```ts\nconst lesson = \"markdown\"\nconsole.log(lesson)\n```\n\nInline math uses $E = mc^2$, while a footnote keeps context nearby.[^context]\n\nA soft line ends here.\nThis sentence follows without a blank line.\n\n---\n\n#### Small Heading\n\nFinal text tests the smallest heading, an automatic URL https://example.com, and punctuation—without changing application chrome.\n\n[^context]: Footnotes should remain readable without dominating the page.\n",
+        "minimumTextContrast": 5.099598024741477,
+        "minimumIconContrast": 5.099598024741477
       },
       "runtimeErrors": [],
-      "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
-      "failedRequests": [
-        {
-          "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
-          "failure": {
-            "errorText": "net::ERR_ABORTED"
-          }
-        },
-        {
-          "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
-          "failure": {
-            "errorText": "net::ERR_ABORTED"
-          }
-        }
-      ],
-      "warnings": [
-        "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
-      ],
-      "proofFile": "batch2/proof.json"
+      "failedRequests": [],
+      "runtimeErrorMonitoring": "App-scoped Playwright console error, pageerror and failed-request listeners from before app navigation through canonical capture, eight appearances, narrow dialog, reduced motion and keyboard focus.",
+      "navigationCancellations": []
     },
     "tocktutor-graph-global.png": {
       "product": "TockTutor Source-Built Desktop",
@@ -8496,10 +8677,10 @@
     "tocktutor-live-preview-lower.png": {
       "product": "TockTutor Source-Built Desktop",
       "captureScope": "real-desktop",
-      "refreshId": "tockteam-w56a-2026-10-05",
-      "sourceCommit": "09c1675e901c3cb36e99b37b6138903a0a6c3a5d",
+      "refreshId": "tockteam-rcxr-2026-10-05",
+      "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
       "sourceDirty": true,
-      "sourceProvenance": "Root build and quick stage with only the quote-color source addition. Existing tooltip changes remain separate and uncommitted. SDK source was held during compilation; later SDK edits are not part of this captured build or its acceptance.",
+      "sourceProvenance": "Root build and quick stage with only the quote width changed from 4px to 2px. Existing tooltip changes remain separate and uncommitted. SDK source was held from 03:49:31Z through 03:50:40Z; its compiled snapshot is not SDK acceptance. No later SDK source was rebuilt.",
       "route": "/tocktutor/comparison.md",
       "path": "comparison.md",
       "mode": "live-preview",
@@ -8512,11 +8693,11 @@
       },
       "theme": "dark",
       "skin": null,
-      "capturedAt": "2026-10-05T02:28:10.872Z",
-      "sha256": "6ba8f5b6493ad5b5caf926638efee2e5f9a8f5695b3a582f49256eaefc88d2ca",
-      "bytes": 269686,
+      "capturedAt": "2026-10-05T03:51:31.214Z",
+      "sha256": "152985b89ed20a6075317850b198ab86949d112e403dc711f469190598afab1f",
+      "bytes": 269628,
       "visibleState": {
-        "capturedAt": "2026-10-05T02:28:10.872Z",
+        "capturedAt": "2026-10-05T03:51:31.214Z",
         "route": "/tocktutor/comparison.md",
         "geometry": [
           1512,
@@ -8528,7 +8709,10 @@
         "bodySkin": null,
         "color": "rgb(166, 138, 249)",
         "expected": "rgb(166, 138, 249)",
-        "width": "4px",
+        "linkColor": "rgb(166, 138, 249)",
+        "checkmarkFill": "rgb(166, 138, 249)",
+        "opacity": "1",
+        "width": "2px",
         "top": "4px",
         "bottom": "4px",
         "radius": "100px",
@@ -8564,7 +8748,7 @@
         "Existing unpackaged Electron CSP warning",
         "Existing pinned DSH Vue compile-time feature-flags warning"
       ],
-      "proofFile": ".beads/reports/2026-10-05-tocktutor-quote-color/proof.json"
+      "proofFile": ".beads/reports/2026-10-05-tocktutor-quote-thin/proof.json"
     },
     "tocktutor-marketplace.png": {
       "product": "TockTutor Source-Built Desktop",
@@ -8908,10 +9092,10 @@
     "tocktutor-new-note.png": {
       "product": "TockTutor Source-Built Desktop",
       "captureScope": "real-desktop",
-      "refreshId": "tockteam-tigk-2026-10-03",
-      "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+      "refreshId": "tockteam-v67f-2026-10-05",
+      "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
       "sourceDirty": true,
-      "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
+      "sourceProvenance": "Private browser Workbench rebuild from an immutable source snapshot, using a copied previously built Desktop/runtime. No root/native/latest-client/cache or release acceptance claim.",
       "route": "/tocktutor/Untitled.md",
       "path": "Untitled.md",
       "mode": "live-preview",
@@ -8924,10 +9108,13 @@
       },
       "theme": "dark",
       "skin": null,
-      "capturedAt": "2026-10-03T00:10:43.979Z",
-      "sha256": "90627e0155fc780d33a48cfbd83f6c1a20d9cca9790b4b04b51bc2c0ad102af0",
-      "bytes": 123452,
+      "capturedAt": "2026-10-05T14:53:33.811Z",
+      "sha256": "4de9656493ceaf666ffb7276579c324dd8e190a090a9c4af3f2e30a67c666792",
+      "bytes": 109153,
       "visibleState": {
+        "route": "/tocktutor/Untitled.md",
+        "path": "Untitled.md",
+        "documentMode": "live-preview",
         "geometry": [
           1512,
           949,
@@ -8936,55 +9123,37 @@
         "rootColorScheme": "dark",
         "rootSkin": null,
         "bodySkin": null,
-        "systemDark": false,
-        "route": "/tocktutor/Untitled.md",
-        "path": "Untitled.md",
-        "documentMode": "live-preview",
-        "status": "Untitled.md opened.\n0 backlinks\nLive Preview\n0 words\n0 characters",
         "sourceVisible": false,
-        "renderedParagraph": null,
+        "fontsReady": true,
+        "title": "Untitled",
+        "propertiesVisible": false,
+        "noPropertiesMessage": false,
+        "addPropertyVisible": false,
+        "editorVisible": true,
+        "editorFocused": true,
+        "editorText": "",
         "visibleHeadings": [
           "Files",
           "Untitled",
-          "",
-          "Properties"
+          ""
         ],
         "menus": [],
-        "fontsReady": true,
-        "assertedText": "Untitled",
-        "assertionPassed": true,
-        "textExcerpt": "Untitled",
+        "horizontalOverflow": false,
         "createdThroughDialog": true,
-        "codeEditorVisible": false
+        "assertionPassed": true
       },
       "runtimeErrors": [],
-      "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
-      "failedRequests": [
-        {
-          "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
-          "failure": {
-            "errorText": "net::ERR_ABORTED"
-          }
-        },
-        {
-          "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
-          "failure": {
-            "errorText": "net::ERR_ABORTED"
-          }
-        }
-      ],
-      "warnings": [
-        "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
-      ],
-      "proofFile": "batch2/proof.json"
+      "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners during New Note creation/capture; full-session console check reported zero errors. Startup warnings and harness locator corrections are not runtime errors.",
+      "failedRequests": [],
+      "proofFile": ".beads/reports/2026-10-05-tocktutor-empty-properties/proof.json"
     },
     "tocktutor-note-actions-menu.png": {
       "product": "TockTutor Source-Built Desktop",
       "captureScope": "real-desktop",
-      "refreshId": "tockteam-tigk-2026-10-03",
-      "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+      "refreshId": "tockteam-88d9-2026-10-05",
+      "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
       "sourceDirty": true,
-      "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
+      "sourceProvenance": "Frozen dirty working-tree build after the scoped Note Actions source change. Nested/root builds and quick staging completed at 2026-10-05T04:56:23Z under coordinated custody. Existing quote/Source/tooltip and SDK sources preserved through compilation; build inclusion is not SDK acceptance. Artifact hashes are bound in the proof.",
       "route": "/tocktutor/comparison.md",
       "path": "comparison.md",
       "mode": "live-preview",
@@ -8997,34 +9166,81 @@
       },
       "theme": "dark",
       "skin": null,
-      "capturedAt": "2026-10-03T00:04:18.006Z",
-      "sha256": "3dcb13a9a7706366216155570684cbb0fefee0a485f9bcb2bd6c57effebdf9ff",
-      "bytes": 361320,
+      "capturedAt": "2026-10-05T04:58:12.068Z",
+      "sha256": "2007b45be79f0ad0c1c10ef0c95efc6c407fc2fef9c813c90fe5e5e558cadd5d",
+      "bytes": 337316,
       "visibleState": {
         "geometry": [
           1512,
           949,
           2
         ],
-        "rootColorScheme": "dark",
+        "theme": "dark",
         "rootSkin": null,
-        "bodySkin": null,
-        "systemDark": false,
-        "route": "/tocktutor/comparison.md",
-        "path": "comparison.md",
-        "documentMode": "live-preview",
-        "status": "comparison.md opened.\n0 backlinks\nLive Preview\n171 words\n1322 characters",
-        "sourceVisible": false,
-        "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
-        "visibleHeadings": [
-          "Files",
-          "comparison",
-          "",
-          "Properties",
-          "Markdown Rendering Lab",
-          "Structure",
-          "Lists"
+        "skin": null,
+        "systemDark": true,
+        "triggerExpanded": "true",
+        "triggerBackground": "rgb(30, 30, 30)",
+        "menuBackground": "rgb(30, 30, 30)",
+        "triggerContrast": 6.837046103216888,
+        "minimumTextContrast": 6.252302081578049,
+        "trashColor": "color(srgb 0.95451 0.478431 0.479216)",
+        "trashIconColor": "color(srgb 0.976471 0.980392 0.984314 / 0.62)",
+        "trashRgb": [
+          243,
+          122,
+          122,
+          255
         ],
+        "previousTrashColor": "rgb(242, 90, 90)",
+        "previousTrashRgb": [
+          242,
+          90,
+          90,
+          255
+        ],
+        "trashContrast": 6.252302081578049,
+        "trashIconContrast": 6.837046103216888,
+        "previousTrashContrast": 5.069263635334542,
+        "brighterThanPrevious": true,
+        "triggerBounds": {
+          "x": 1476,
+          "y": 46,
+          "width": 26,
+          "height": 28,
+          "right": 1502,
+          "bottom": 74
+        },
+        "menuBounds": {
+          "x": 1260.5,
+          "y": 80,
+          "width": 215.2890625,
+          "height": 561,
+          "right": 1475.7890625,
+          "bottom": 641
+        },
+        "checked": [],
+        "icons": {
+          "Backlinks in Document": "lucide lucide-link",
+          "Reading View": "lucide lucide-book-open",
+          "Source Mode": "lucide lucide-code-xml",
+          "Split Right": "lucide lucide-square-split-horizontal",
+          "Split Down": "lucide lucide-square-split-vertical",
+          "Open in New Window": "lucide lucide-picture-in-picture2",
+          "Rename Note": "lucide lucide-pen-line",
+          "Move Note": "lucide lucide-folder-tree",
+          "Bookmark Note…": "lucide lucide-bookmark",
+          "Merge Entire File With…": "lucide lucide-merge",
+          "Add Property": "lucide lucide-circle-plus",
+          "Export PDF": "lucide lucide-file-down",
+          "Find…": "lucide lucide-file-search",
+          "Replace…": "lucide lucide-replace",
+          "Copy Path": "lucide lucide-clipboard",
+          "Open Linked View": "lucide lucide-link",
+          "Reveal in Finder": "lucide lucide-external-link",
+          "Reveal File in Navigation": "lucide lucide-folder-open",
+          "Move File to Trash": "lucide lucide-trash2"
+        },
         "menus": [
           "Backlinks in Document",
           "Reading View",
@@ -9047,18 +9263,31 @@
           "Move File to Trash"
         ],
         "fontsReady": true,
-        "assertedText": "Backlinks in Document",
-        "assertionPassed": true,
-        "textExcerpt": "Backlinks in Document",
-        "codeEditorVisible": false
+        "reducedMotion": true,
+        "route": "/tocktutor/comparison.md",
+        "path": "comparison.md",
+        "documentMode": "live-preview",
+        "rootColorScheme": "dark",
+        "bodySkin": null,
+        "sourceVisible": false,
+        "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+        "status": "",
+        "visibleHeadings": [
+          "extended-display",
+          "comparison",
+          "Properties",
+          "Structure",
+          "Lists",
+          "Data",
+          "Note Tools"
+        ],
+        "assertionPassed": true
       },
       "runtimeErrors": [],
-      "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
       "failedRequests": [],
-      "warnings": [
-        "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
-      ],
-      "proofFile": "batch1/proof.json"
+      "warnings": [],
+      "runtimeErrorMonitoring": "App-scoped Playwright pageerror, console-error and requestfailed listeners before TockTutor navigation, interactions and all eight appearances. Full console retained separately: zero errors and two existing development warnings.",
+      "proofFile": ".beads/reports/2026-10-05-tocktutor-note-actions/proof.json"
     },
     "tocktutor-note-tools.png": {
       "product": "TockTutor Source-Built Desktop",
@@ -9295,17 +9524,17 @@
       "proofFile": "batch2/proof.json"
     },
     "tocktutor-search.png": {
-      "product": "TockTutor Source-Built Desktop",
+      "product": "TockTutor Source-Built Desktop with Private Workbench Overlay",
       "captureScope": "real-desktop",
-      "refreshId": "tockteam-tigk-2026-10-03",
-      "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+      "refreshId": "tockteam-y2sf-search-dividers-2026-10-05",
+      "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
       "sourceDirty": true,
-      "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
-      "route": "/tocktutor/UIUX%20Comparison.md",
-      "path": "UIUX Comparison.md",
+      "sourceProvenance": "Fresh private Workbench-only bundle over the previously copied source-built Desktop/runtime fixture. All 2999 actual bundle inputs matched at compile return. Recovery lifetime/box-sizing fixes and independent SDK/native source changes made after compilation are not included; this is Search presentation evidence, not complete current-source, SDK, native, installed or release acceptance.",
+      "route": "/tocktutor/comparison.md",
+      "path": "comparison.md",
       "mode": "live-preview",
-      "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5",
-      "noteBytes": 1324,
+      "contentSha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2",
+      "noteBytes": 1413,
       "geometry": {
         "width": 1512,
         "height": 949,
@@ -9313,50 +9542,125 @@
       },
       "theme": "dark",
       "skin": null,
-      "capturedAt": "2026-10-03T00:04:06.822Z",
-      "sha256": "c11b570706b8d77035179e9e4f8882a4d07f88a1e372af1061c16522fb4f2f47",
-      "bytes": 333312,
+      "capturedAt": "2026-10-05T14:31:25.353Z",
+      "sha256": "eda3d9970d0213f55a791ff3cb96fd686d3dcf83d035ded41ea7a3cf1188e243",
+      "bytes": 276618,
       "visibleState": {
         "geometry": [
           1512,
           949,
           2
         ],
+        "route": "/tocktutor/comparison.md",
         "rootColorScheme": "dark",
         "rootSkin": null,
         "bodySkin": null,
-        "systemDark": false,
-        "route": "/tocktutor/UIUX%20Comparison.md",
-        "path": "UIUX Comparison.md",
-        "documentMode": "live-preview",
-        "status": "8 search results.\n1 backlink\nLive Preview\n171 words\n1322 characters",
-        "sourceVisible": false,
-        "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
-        "visibleHeadings": [
-          "Files",
-          "UIUX Comparison",
-          "Data",
-          "Code and Notes",
-          "Small Heading",
-          "Search Notes",
-          "Markdown Rendering Lab",
-          "Structure",
-          "Lists"
-        ],
-        "menus": [],
+        "systemDark": true,
+        "reducedMotion": true,
+        "query": "Markdown",
+        "mode": "Keyword",
+        "modeHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "quickAnswer": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsArea": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsColumn": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewRegion": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewCard": {
+          "top": "1px",
+          "right": "1px",
+          "bottom": "1px",
+          "left": "1px"
+        },
+        "matchedLines": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "footer": {
+          "top": "1px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "dialogBounds": {
+          "x": 275,
+          "y": 153.5,
+          "width": 962,
+          "height": 642,
+          "top": 153.5,
+          "right": 1237,
+          "bottom": 795.5,
+          "left": 275
+        },
+        "resultsBounds": {
+          "x": 276,
+          "y": 294.5,
+          "width": 960,
+          "height": 460,
+          "top": 294.5,
+          "right": 1236,
+          "bottom": 754.5,
+          "left": 276
+        },
+        "footerBounds": {
+          "x": 276,
+          "y": 754.5,
+          "width": 960,
+          "height": 40,
+          "top": 754.5,
+          "right": 1236,
+          "bottom": 794.5,
+          "left": 276
+        },
+        "resultCount": 2,
+        "activeResult": "Open comparison.md",
+        "previewPath": "comparison.md",
+        "quickAnswerText": "Quick AnswerAsk",
+        "minimumTextContrast": 11.067896561378452,
         "fontsReady": true,
-        "assertedText": "Markdown",
-        "assertionPassed": true,
-        "textExcerpt": "Markdown",
-        "codeEditorVisible": true
+        "path": "comparison.md",
+        "documentMode": "live-preview",
+        "assertionPassed": true
       },
       "runtimeErrors": [],
-      "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
+      "runtimeErrorMonitoring": "Owned extended-display Electron and app-scoped Playwright pageerror, console-error and failed-request monitoring across the full 137-check Search run; zero final errors or failed requests. Existing warnings are recorded separately. Both owned app/runtime trees were stopped.",
       "failedRequests": [],
       "warnings": [
+        "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
         "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
       ],
-      "proofFile": "batch1/proof.json"
+      "proofFile": ".beads/reports/2026-10-05-tocktutor-search-dividers/proof.json"
     },
     "tocktutor-settings.png": {
       "product": "TockTutor Source-Built Desktop",
@@ -16181,5 +16485,557 @@
       }
     },
     "unrelatedExistingCapturesUnchanged": 61
+  },
+  "quoteThinRefresh": {
+    "id": "tockteam-rcxr-2026-10-05",
+    "status": "capture-verified-user-review-pending",
+    "publicationAllowlist": [
+      "tocktutor-live-preview-lower.png"
+    ],
+    "captureProof": ".beads/reports/2026-10-05-tocktutor-quote-thin/proof.json",
+    "previousCaptures": {
+      "tocktutor-live-preview-lower.png": {
+        "product": "TockTutor Source-Built Desktop",
+        "captureScope": "real-desktop",
+        "refreshId": "tockteam-w56a-2026-10-05",
+        "sourceCommit": "09c1675e901c3cb36e99b37b6138903a0a6c3a5d",
+        "sourceDirty": true,
+        "sourceProvenance": "Root build and quick stage with only the quote-color source addition. Existing tooltip changes remain separate and uncommitted. SDK source was held during compilation; later SDK edits are not part of this captured build or its acceptance.",
+        "route": "/tocktutor/comparison.md",
+        "path": "comparison.md",
+        "mode": "live-preview",
+        "contentSha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2",
+        "noteBytes": 1413,
+        "geometry": {
+          "width": 1512,
+          "height": 949,
+          "deviceScaleFactor": 2
+        },
+        "theme": "dark",
+        "skin": null,
+        "capturedAt": "2026-10-05T02:28:10.872Z",
+        "sha256": "6ba8f5b6493ad5b5caf926638efee2e5f9a8f5695b3a582f49256eaefc88d2ca",
+        "bytes": 269686,
+        "visibleState": {
+          "capturedAt": "2026-10-05T02:28:10.872Z",
+          "route": "/tocktutor/comparison.md",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "rootColorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "color": "rgb(166, 138, 249)",
+          "expected": "rgb(166, 138, 249)",
+          "width": "4px",
+          "top": "4px",
+          "bottom": "4px",
+          "radius": "100px",
+          "quoteText": "A short quote should begin close to its leading bar.\n\nA second paragraph tests spacing inside the same quote.",
+          "quoteVisible": true,
+          "quoteBounds": {
+            "x": 562,
+            "y": 118,
+            "width": 700,
+            "height": 64
+          },
+          "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+          "visibleHeadings": [
+            "Data",
+            "Code and Notes",
+            "Small Heading"
+          ],
+          "scrollTop": 812.5,
+          "propertyCount": 9,
+          "propertiesExpanded": true,
+          "sourceVisible": false,
+          "fontsReady": true,
+          "errors": [],
+          "failedRequests": [],
+          "region": "lower",
+          "documentMode": "live-preview",
+          "assertionPassed": true
+        },
+        "runtimeErrors": [],
+        "failedRequests": [],
+        "runtimeErrorMonitoring": "App-scoped Playwright pageerror, console-error and failed-request listeners before navigation, through eight appearances and capture. Cold-start warnings recorded separately.",
+        "warnings": [
+          "Existing unpackaged Electron CSP warning",
+          "Existing pinned DSH Vue compile-time feature-flags warning"
+        ],
+        "proofFile": ".beads/reports/2026-10-05-tocktutor-quote-color/proof.json"
+      }
+    },
+    "unrelatedExistingCapturesUnchanged": 61
+  },
+  "sourceModeRefresh": {
+    "id": "tockteam-oq82-2026-10-05",
+    "status": "capture-verified-user-review-pending",
+    "publicationAllowlist": [
+      "tocktutor-editor-source.png"
+    ],
+    "captureProof": ".beads/reports/2026-10-05-tocktutor-source-retake/proof.json",
+    "previousCaptures": {
+      "tocktutor-editor-source.png": {
+        "product": "TockTutor Source-Built Desktop",
+        "captureScope": "real-desktop",
+        "refreshId": "tockteam-tigk-2026-10-03",
+        "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+        "sourceDirty": true,
+        "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
+        "route": "/tocktutor/UIUX%20Comparison.md",
+        "path": "UIUX Comparison.md",
+        "mode": "source",
+        "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5",
+        "noteBytes": 1324,
+        "geometry": {
+          "width": 1512,
+          "height": 949,
+          "deviceScaleFactor": 2
+        },
+        "theme": "dark",
+        "skin": null,
+        "capturedAt": "2026-10-03T00:04:03.485Z",
+        "sha256": "91648e172b5fee52750c7fda86f88f0620ef50f679d9f3af4adbc83ff9e45c78",
+        "bytes": 312827,
+        "visibleState": {
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "rootColorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "systemDark": false,
+          "route": "/tocktutor/UIUX%20Comparison.md",
+          "path": "UIUX Comparison.md",
+          "documentMode": "source",
+          "status": "UIUX Comparison.md opened.\n1 backlink\nSource\n171 words\n1322 characters",
+          "sourceVisible": true,
+          "renderedParagraph": null,
+          "visibleHeadings": [
+            "Files",
+            "UIUX Comparison"
+          ],
+          "menus": [],
+          "fontsReady": true,
+          "assertedText": "tags: [comparison, typography]",
+          "assertionPassed": true,
+          "textExcerpt": "tags: [comparison, typography]",
+          "codeEditorVisible": true
+        },
+        "runtimeErrors": [],
+        "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
+        "failedRequests": [],
+        "warnings": [
+          "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+        ],
+        "proofFile": "batch1/proof.json"
+      }
+    },
+    "unrelatedExistingCapturesUnchanged": 61,
+    "reusesExistingBuild": true,
+    "appSourceEdits": false,
+    "rebuild": false
+  },
+  "noteActionsPolishRefresh": {
+    "id": "tockteam-88d9-2026-10-05",
+    "status": "capture-verified-user-review-pending",
+    "publicationAllowlist": [
+      "tocktutor-note-actions-menu.png"
+    ],
+    "captureProof": ".beads/reports/2026-10-05-tocktutor-note-actions/proof.json",
+    "previousCaptures": {
+      "tocktutor-note-actions-menu.png": {
+        "product": "TockTutor Source-Built Desktop",
+        "captureScope": "real-desktop",
+        "refreshId": "tockteam-tigk-2026-10-03",
+        "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+        "sourceDirty": true,
+        "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
+        "route": "/tocktutor/comparison.md",
+        "path": "comparison.md",
+        "mode": "live-preview",
+        "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5",
+        "noteBytes": 1324,
+        "geometry": {
+          "width": 1512,
+          "height": 949,
+          "deviceScaleFactor": 2
+        },
+        "theme": "dark",
+        "skin": null,
+        "capturedAt": "2026-10-03T00:04:18.006Z",
+        "sha256": "3dcb13a9a7706366216155570684cbb0fefee0a485f9bcb2bd6c57effebdf9ff",
+        "bytes": 361320,
+        "visibleState": {
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "rootColorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "systemDark": false,
+          "route": "/tocktutor/comparison.md",
+          "path": "comparison.md",
+          "documentMode": "live-preview",
+          "status": "comparison.md opened.\n0 backlinks\nLive Preview\n171 words\n1322 characters",
+          "sourceVisible": false,
+          "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+          "visibleHeadings": [
+            "Files",
+            "comparison",
+            "",
+            "Properties",
+            "Markdown Rendering Lab",
+            "Structure",
+            "Lists"
+          ],
+          "menus": [
+            "Backlinks in Document",
+            "Reading View",
+            "Source Mode",
+            "Split Right",
+            "Split Down",
+            "Open in New Window",
+            "Rename Note…",
+            "Move Note…",
+            "Bookmark Note…",
+            "Merge Entire File With…",
+            "Add Property",
+            "Export PDF…",
+            "Find…",
+            "Replace…",
+            "Copy Path",
+            "Open Linked View",
+            "Reveal in Finder",
+            "Reveal File in Navigation",
+            "Move File to Trash"
+          ],
+          "fontsReady": true,
+          "assertedText": "Backlinks in Document",
+          "assertionPassed": true,
+          "textExcerpt": "Backlinks in Document",
+          "codeEditorVisible": false
+        },
+        "runtimeErrors": [],
+        "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
+        "failedRequests": [],
+        "warnings": [
+          "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+        ],
+        "proofFile": "batch1/proof.json"
+      }
+    },
+    "unrelatedExistingCapturesUnchanged": 61,
+    "appSourceEdits": true,
+    "rebuild": true
+  },
+  "newNoteRefresh": {
+    "id": "tockteam-v67f-2026-10-05",
+    "status": "capture-verified-user-review-pending",
+    "publicationAllowlist": [
+      "tocktutor-new-note.png"
+    ],
+    "captureProof": ".beads/reports/2026-10-05-tocktutor-empty-properties/proof.json",
+    "previousScreenshot": ".beads/reports/2026-10-05-tocktutor-empty-properties/previous-new-note.png",
+    "previousCaptures": {
+      "tocktutor-new-note.png": {
+        "product": "TockTutor Source-Built Desktop",
+        "captureScope": "real-desktop",
+        "refreshId": "tockteam-tigk-2026-10-03",
+        "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+        "sourceDirty": true,
+        "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
+        "route": "/tocktutor/Untitled.md",
+        "path": "Untitled.md",
+        "mode": "live-preview",
+        "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "noteBytes": 0,
+        "geometry": {
+          "width": 1512,
+          "height": 949,
+          "deviceScaleFactor": 2
+        },
+        "theme": "dark",
+        "skin": null,
+        "capturedAt": "2026-10-03T00:10:43.979Z",
+        "sha256": "90627e0155fc780d33a48cfbd83f6c1a20d9cca9790b4b04b51bc2c0ad102af0",
+        "bytes": 123452,
+        "visibleState": {
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "rootColorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "systemDark": false,
+          "route": "/tocktutor/Untitled.md",
+          "path": "Untitled.md",
+          "documentMode": "live-preview",
+          "status": "Untitled.md opened.\n0 backlinks\nLive Preview\n0 words\n0 characters",
+          "sourceVisible": false,
+          "renderedParagraph": null,
+          "visibleHeadings": [
+            "Files",
+            "Untitled",
+            "",
+            "Properties"
+          ],
+          "menus": [],
+          "fontsReady": true,
+          "assertedText": "Untitled",
+          "assertionPassed": true,
+          "textExcerpt": "Untitled",
+          "createdThroughDialog": true,
+          "codeEditorVisible": false
+        },
+        "runtimeErrors": [],
+        "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
+        "failedRequests": [
+          {
+            "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          }
+        ],
+        "warnings": [
+          "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+        ],
+        "proofFile": "batch2/proof.json"
+      }
+    },
+    "unrelatedExistingCapturesUnchanged": 61,
+    "applicationLaunchedForGalleryUpdate": false,
+    "reusesVerifiedCapture": true,
+    "appSourceEdits": true,
+    "rebuild": "Private Workbench client only; no shared or root rebuild",
+    "sharedPayloadPending": true
+  },
+  "fileRecoveryDialogRefresh": {
+    "id": "tockteam-o7qf-file-recovery-dialog-2026-10-05",
+    "capturedAt": "2026-10-05T15:40:42.020Z",
+    "publicationAllowlist": [
+      "tocktutor-file-recovery.png"
+    ],
+    "captureProof": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-05-tocktutor-file-recovery-dialog-proof/proof.json",
+    "previousCaptures": {
+      "tocktutor-file-recovery.png": {
+        "product": "TockTutor Source-Built Desktop",
+        "captureScope": "real-desktop",
+        "refreshId": "tockteam-tigk-2026-10-03",
+        "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+        "sourceDirty": true,
+        "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
+        "route": "/tocktutor/UIUX%20Comparison.md",
+        "path": "UIUX Comparison.md",
+        "mode": "live-preview",
+        "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5",
+        "noteBytes": 1324,
+        "geometry": {
+          "width": 1512,
+          "height": 949,
+          "deviceScaleFactor": 2
+        },
+        "theme": "dark",
+        "skin": null,
+        "capturedAt": "2026-10-03T00:10:57.503Z",
+        "sha256": "83d08061801d4167d002af76d015b1a8182537428d0402893cdab222c4b15606",
+        "bytes": 365174,
+        "visibleState": {
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "rootColorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "systemDark": false,
+          "route": "/tocktutor/UIUX%20Comparison.md",
+          "path": "UIUX Comparison.md",
+          "documentMode": "live-preview",
+          "status": "UIUX Comparison.md opened.\n1 backlink\nLive Preview\n171 words\n1322 characters",
+          "sourceVisible": false,
+          "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+          "visibleHeadings": [
+            "Files",
+            "UIUX Comparison",
+            "",
+            "Properties",
+            "Markdown Rendering Lab",
+            "Structure",
+            "Lists",
+            "File Recovery",
+            "Snapshots",
+            "Snapshot Preview",
+            "Trash"
+          ],
+          "menus": [],
+          "fontsReady": true,
+          "assertedText": "File Recovery",
+          "assertionPassed": true,
+          "textExcerpt": "File Recovery",
+          "codeEditorVisible": false
+        },
+        "runtimeErrors": [],
+        "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
+        "failedRequests": [
+          {
+            "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          },
+          {
+            "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
+            "failure": {
+              "errorText": "net::ERR_ABORTED"
+            }
+          }
+        ],
+        "warnings": [
+          "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+        ],
+        "proofFile": "batch2/proof.json"
+      }
+    },
+    "scope": "Recovery-only picture and evidence. Source/private UI verification is not fresh root/native/SDK/installed/release or human visual acceptance."
+  },
+  "searchDividerRefresh": {
+    "id": "tockteam-y2sf-search-dividers-2026-10-05",
+    "status": "capture-verified-user-review-pending",
+    "publicationAllowlist": [
+      "tocktutor-search.png"
+    ],
+    "capturedAt": "2026-10-05T14:31:25.353Z",
+    "captureProof": ".beads/reports/2026-10-05-tocktutor-search-dividers/proof.json",
+    "previousScreenshot": ".beads/reports/2026-10-05-tocktutor-search-dividers/previous-search.png",
+    "previousCaptures": {
+      "tocktutor-search.png": {
+        "product": "TockTutor Source-Built Desktop",
+        "captureScope": "real-desktop",
+        "refreshId": "tockteam-tigk-2026-10-03",
+        "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+        "sourceDirty": true,
+        "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
+        "route": "/tocktutor/UIUX%20Comparison.md",
+        "path": "UIUX Comparison.md",
+        "mode": "live-preview",
+        "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5",
+        "noteBytes": 1324,
+        "geometry": {
+          "width": 1512,
+          "height": 949,
+          "deviceScaleFactor": 2
+        },
+        "theme": "dark",
+        "skin": null,
+        "capturedAt": "2026-10-03T00:04:06.822Z",
+        "sha256": "c11b570706b8d77035179e9e4f8882a4d07f88a1e372af1061c16522fb4f2f47",
+        "bytes": 333312,
+        "visibleState": {
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "rootColorScheme": "dark",
+          "rootSkin": null,
+          "bodySkin": null,
+          "systemDark": false,
+          "route": "/tocktutor/UIUX%20Comparison.md",
+          "path": "UIUX Comparison.md",
+          "documentMode": "live-preview",
+          "status": "8 search results.\n1 backlink\nLive Preview\n171 words\n1322 characters",
+          "sourceVisible": false,
+          "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+          "visibleHeadings": [
+            "Files",
+            "UIUX Comparison",
+            "Data",
+            "Code and Notes",
+            "Small Heading",
+            "Search Notes",
+            "Markdown Rendering Lab",
+            "Structure",
+            "Lists"
+          ],
+          "menus": [],
+          "fontsReady": true,
+          "assertedText": "Markdown",
+          "assertionPassed": true,
+          "textExcerpt": "Markdown",
+          "codeEditorVisible": true
+        },
+        "runtimeErrors": [],
+        "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
+        "failedRequests": [],
+        "warnings": [
+          "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+        ],
+        "proofFile": "batch1/proof.json"
+      }
+    },
+    "previousPair": {
+      "surface": "search",
+      "tocktutor": {
+        "screenshot": "tocktutor-search.png",
+        "path": "UIUX Comparison.md",
+        "mode": "live-preview",
+        "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5"
+      },
+      "obsidian": {
+        "screenshot": "obsidian-search.png",
+        "path": "UIUX Comparison.md",
+        "mode": "live-preview",
+        "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5"
+      }
+    },
+    "preservedReference": {
+      "geometry": {
+        "width": 1512,
+        "height": 949,
+        "deviceScaleFactor": 2
+      },
+      "theme": "dark",
+      "skin": null,
+      "route": "/index.html",
+      "runtimeErrors": [],
+      "path": "UIUX Comparison.md",
+      "mode": "live-preview",
+      "contentSha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5",
+      "bytes": 245603,
+      "sha256": "b7a1f61049b6fb005354b12d2eabc56f4e0c47972307cbeff48a0345adf12eaf",
+      "capturedAt": "2026-09-19T02:03:52.789Z",
+      "visibleState": {
+        "assertedText": "Markdown",
+        "textSha256": "44df0c5b3b1a2891e89f3c6cb51d7c475bed8a849ec1d8362b22ba35b0fe3073",
+        "textExcerpt": "Comparison Vault\n5 results\nFile name (A to Z)\nFile name (Z to A)\nModified time (new to old)\nModified time (old to new)\nCreated time (new to old)\nCreated time (old to new)\nMention\n1\nUIUX Comparison is our shared Markdown rendering note.\nUIUX Comparison\n3\narea: markdown\n# Markdown Rendering Lab\nconst lesson = \"markdown\"\nWelcome\n1\n- [x] Keep exact Markdown\nUIUX Comparison\nUIUX Comparison\nUIUX Comparison\nProperties\nreview\nmarkdown\ncomparison\ntypography\nmedium\nAdd property\n\n\nMarkdown Rendering Lab\n\n\nUse bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.\n\n\nOpen Welcome, follow an aliased note, or visit Obsidian Help.\n\n\nStructure\n\n\nLists\n\n\n1. Compare heading scale and paragraph rhythm.\n2. Inspect nested content.\n   - A nested bullet\n   - A bullet with strong text\n\n\n Completed task\n Pending task with Welcome\n\n\n> A short quote should begin close to its leading bar.\n>\n> A second paragraph tests spacing inside the same quote.\n1 backlink\n5 properties"
+      },
+      "runtimeErrorMonitoring": "Renderer error and unhandledrejection listeners during capture batches"
+    },
+    "reusesVerifiedCapture": true,
+    "applicationLaunchedForGalleryUpdate": false,
+    "appSourceEdits": false,
+    "rebuild": false,
+    "sourceChangePreviouslyVerified": true,
+    "sharedPayloadPending": true,
+    "unrelatedExistingCapturesUnchanged": 61,
+    "scope": "Search-only screenshot and evidence from the immutable private Workbench overlay. No current combined Root, native, SDK, Recovery, Sorting, installed, release or human visual acceptance; the shared app rebuild remains pending."
   }
 }

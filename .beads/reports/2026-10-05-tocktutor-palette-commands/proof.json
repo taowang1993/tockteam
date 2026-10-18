@@ -1,0 +1,224 @@
+{
+  "capturedAt": "2026-10-05T09:48:39.621Z",
+  "assertionPassed": true,
+  "route": "/tocktutor/One.md",
+  "geometry": [
+    1512,
+    949,
+    2
+  ],
+  "colorScheme": "dark",
+  "skinId": null,
+  "bodySkinId": null,
+  "mode": "source",
+  "dialogCount": 1,
+  "focused": true,
+  "fontsReady": true,
+  "labels": [
+    "Add Internal Link",
+    "Add Property",
+    "All Properties",
+    "Assistant",
+    "Attachments and Embeds",
+    "Backlinks",
+    "Bold Text",
+    "Bookmark Note…",
+    "Bookmarks",
+    "Close Current Tab",
+    "Copy Absolute Path",
+    "Copy Relative Path",
+    "Delete Current Line",
+    "Duplicate Current File",
+    "File Properties",
+    "File Recovery",
+    "Find in Current File…",
+    "Go Back",
+    "Go Forward",
+    "Go to Last Tab",
+    "Go to Next Tab",
+    "Go to Previous Tab",
+    "Go to Tab #1",
+    "Go to Tab #2",
+    "Go to Tab #3",
+    "Graph View",
+    "Highlight Text",
+    "Insert Table",
+    "Insert Tip Callout",
+    "Italic Text",
+    "Merge Entire File With…",
+    "Merge Recovery",
+    "Move File to Trash",
+    "Move Note…",
+    "New Base",
+    "New Note",
+    "Note Tools",
+    "Open Backlinks for Current Note",
+    "Open in Default App",
+    "Open Local Graph",
+    "Open Outgoing Links for Current File",
+    "Open Outline for Current File",
+    "Open Sandbox Vault",
+    "Open Today's Daily Note",
+    "Outgoing Links",
+    "Outline",
+    "Rename Note…",
+    "Reopen Closed Note",
+    "Reveal Current File in Navigation",
+    "Reveal in Finder",
+    "Reviews and Actions",
+    "Search Notes",
+    "Show File Explorer",
+    "Strikethrough Text",
+    "Tags",
+    "Toggle Focus Mode",
+    "Toggle Left Sidebar",
+    "Toggle Right Sidebar",
+    "Web Viewer",
+    "Workspaces and Panes"
+  ],
+  "newCommandCount": 30,
+  "nativeAvailability": [
+    {
+      "label": "Copy Absolute Path",
+      "disabled": "false"
+    },
+    {
+      "label": "Open in Default App",
+      "disabled": "false"
+    },
+    {
+      "label": "Reveal in Finder",
+      "disabled": "false"
+    }
+  ],
+  "nativeSystemEffectsTested": false,
+  "checks": [
+    "Add Property",
+    "Rename Note…",
+    "Move Note…",
+    "Merge Entire File With…",
+    "Find in Current File…",
+    "Go to Tab #1",
+    "Go to Next Tab",
+    "Go to Previous Tab",
+    "Go to Last Tab",
+    "Go to Tab #2",
+    "Go to Tab #3",
+    "Open Backlinks for Current Note"
+  ],
+  "tabChecks": [
+    {
+      "label": "Go to Tab #1",
+      "path": "One.md"
+    },
+    {
+      "label": "Go to Next Tab",
+      "path": "Two.md"
+    },
+    {
+      "label": "Go to Previous Tab",
+      "path": "One.md"
+    },
+    {
+      "label": "Go to Last Tab",
+      "path": "Three.md"
+    },
+    {
+      "label": "Go to Tab #2",
+      "path": "Two.md"
+    },
+    {
+      "label": "Go to Tab #3",
+      "path": "Three.md"
+    }
+  ],
+  "propertyFocus": true,
+  "escapeFocus": {
+    "tag": "BUTTON",
+    "inWorkbench": true
+  },
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "warnings": [],
+  "startupWarnings": [
+    "Existing Electron development CSP warning",
+    "Existing Vue compile-time feature-flag warning"
+  ],
+  "humanVisualAcceptance": "Pending",
+  "pinnedDsh": "0.1.2-rc.1",
+  "desktopRuntime": "Existing accepted Desktop main; private clone of .stage with fresh TockTutor-only package overlay; no SDK acceptance",
+  "screenshots": [
+    {
+      "name": "command-palette.png",
+      "sha256": "b0b5aa8d61283cf0d5bfad9ed5402c22228eed178abd7dbe90dd1daa431b26f3",
+      "cssGeometry": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pixelGeometry": [
+        3024,
+        1898
+      ],
+      "route": "/tocktutor/One.md",
+      "mode": "source",
+      "colorScheme": "dark",
+      "skinId": null,
+      "bodySkinId": null,
+      "visibleState": "60 commands, empty query, Search Commands focused"
+    },
+    {
+      "name": "find-in-current-file.png",
+      "sha256": "7c8e47555da4a553812951bfe3c6dcd41c5005901d34a19fcae62a2aa4a3f100",
+      "cssGeometry": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "pixelGeometry": [
+        3024,
+        1898
+      ],
+      "route": "/tocktutor/One.md",
+      "mode": "source",
+      "colorScheme": "dark",
+      "skinId": null,
+      "bodySkinId": null,
+      "visibleState": "Find in Note, Alpha query, focused search input"
+    }
+  ],
+  "allowlist": [
+    "command-palette.png",
+    "find-in-current-file.png"
+  ],
+  "processCleanup": [
+    {
+      "id": "6ab83d9c-604f-44c7-a4c9-f497024e5493",
+      "rootPid": 97524,
+      "recordedCount": 24,
+      "remaining": []
+    },
+    {
+      "id": "5534102a-f788-4019-a970-c48dc92ac369",
+      "rootPid": 1605,
+      "recordedCount": 25,
+      "remaining": []
+    }
+  ],
+  "placement": {
+    "displayId": 44,
+    "nonMain": true,
+    "bounds": {
+      "x": 1512,
+      "y": 96,
+      "width": 1366,
+      "height": 994
+    },
+    "focused": false
+  },
+  "limits": [
+    "Native external-app/clipboard effects were not triggered",
+    "Root product build, installed smoke and full root/test:tocktutor wrappers deferred under shared SDK fence",
+    "Full theme/skin matrix not rerun; no palette presentation/token changes in this feature"
+  ]
+}

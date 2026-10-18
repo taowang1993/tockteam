@@ -1,0 +1,418 @@
+{
+  "id": "tocktutor-latest-captures-2026-10-06",
+  "status": "partial",
+  "captureDate": "2026-10-06",
+  "publicationAllowlist": [
+    "command-palette.png",
+    "empty-tab.png",
+    "obsidian-empty-tab.png"
+  ],
+  "captureReceiptSha256": "971788245f148b11f66910d1740d8d6511ae2466ed672f4addde22c532924318",
+  "captures": [
+    {
+      "path": "command-palette.png",
+      "sha256": "90650bc0fdc23429e67f836047f7d36ca86cc4d22b591ea1938d77bc639e3002",
+      "pngWidth": 3024,
+      "pngHeight": 1898,
+      "route": "/tocktutor/One.md",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "docSkin": null,
+      "bodySkin": null,
+      "phase": "ready",
+      "mode": "Command Palette",
+      "content": "One.md; real command results",
+      "commandCount": 77,
+      "errorsAtCapture": [],
+      "bytes": 158616,
+      "captureFileModifiedAt": "2026-10-06T09:25:50.870Z"
+    },
+    {
+      "path": "empty-tab.png",
+      "sha256": "82afbffae966c9fb45e34110397310aa24cbe419c99276e243e84ad18fe9aee9",
+      "pngWidth": 3024,
+      "pngHeight": 1898,
+      "route": "/tocktutor",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "docSkin": null,
+      "bodySkin": null,
+      "phase": "ready",
+      "mode": "Empty New Tab",
+      "content": "No File Is Open; no file created",
+      "errorsAtCapture": [],
+      "bytes": 94462,
+      "captureFileModifiedAt": "2026-10-06T09:25:51.074Z"
+    }
+  ],
+  "stop": {
+    "id": "81f4860c-0b18-48a8-b9de-0553beb02163",
+    "stopped": true,
+    "rootPid": 37207,
+    "recordedPids": [
+      37207,
+      37209,
+      37210,
+      37212,
+      37215,
+      37219,
+      37223,
+      37345,
+      37346,
+      37347,
+      37348,
+      37349,
+      37350,
+      37351,
+      37439,
+      37773,
+      37774,
+      37775,
+      37776,
+      37777,
+      37778,
+      37779,
+      37780,
+      37915,
+      37916,
+      37917,
+      37918,
+      37919,
+      37920,
+      37921,
+      37922,
+      38000
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-XvPMd2",
+    "source": "Exact extended_display.stop return"
+  },
+  "independentClosure": {
+    "remaining": [],
+    "all32RecordedPidsAndRootGroupESRCH": true,
+    "supportedSnapshotSha256": "45511fc29274c936d0e0637c63418ca0521a1fa8c8298a2a350d0f9d450d90b7"
+  },
+  "actualGuardPlacement": [
+    {
+      "windowId": 1,
+      "displayId": 44,
+      "bounds": {
+        "x": 1512,
+        "y": 96,
+        "width": 1366,
+        "height": 994
+      },
+      "visible": true,
+      "focused": false
+    }
+  ],
+  "realHomeWorkspaceUnchanged": true,
+  "sourceBuildProofSha256": "7e18460a5835cd440234c542bba20e13a5c57611a76d294cf4b23b390d585a30",
+  "pending": [
+    "Search",
+    "Recovery",
+    "Files and Attachment",
+    "Backlinks",
+    "Graph",
+    "Native disclosure motion/full feature and human visual acceptance"
+  ],
+  "properties": "Cancelled",
+  "harnessErrors": [
+    {
+      "type": "capture-failure",
+      "message": "TimeoutError: locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('searchbox', { name: 'Search Notes', exact: true }) to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('searchbox', { name: 'Search Notes', exact: true }) to be visible\u001b[22m\n\n    at /private/tmp/tockteam-desktop-current.noindex-yMuPXx/capture-partial.mjs:20:119"
+    },
+    {
+      "type": "search-capture-failure",
+      "message": "TimeoutError: page.waitForFunction: Timeout 2000ms exceeded."
+    }
+  ],
+  "runtimeWarnings": [
+    {
+      "text": "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+      "url": "http://127.0.0.1:50948/plugins/"
+    }
+  ],
+  "galleryVerification": {
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "pngGeometry": [
+      3024,
+      1898
+    ],
+    "renderedImageCount": 63,
+    "retainedPhysicalPngCount": 64,
+    "bothNewImagesDecodedAndFullyVisible": true,
+    "bothFullResolutionLinksDecoded": true,
+    "runtimeErrorsDuringGalleryCheck": [],
+    "productRecaptured": false,
+    "screenshotSha256": "2533f792dad170984f33bce8324e1becf521db584c0a165259446d0b2d009f2d"
+  },
+  "galleryCleanup": {
+    "verificationId": "fe6e00b0-0536-4a82-b578-533e8c905b77",
+    "rootPid": 44538,
+    "recordedPids": [
+      44538,
+      44540,
+      44541,
+      44542
+    ],
+    "stopped": true,
+    "remaining": [],
+    "earlierCdpUnavailableRun": {
+      "verificationId": "d91844fe-6ac9-4fb4-a5f1-fc8608fc1003",
+      "rootPid": 43857,
+      "recordedPids": [
+        43857,
+        43861,
+        43862,
+        43863
+      ],
+      "stopped": true,
+      "remaining": [],
+      "qualification": "The first CDP connection was refused; no gallery screenshot was taken. The temporary entry retained its window and the next check waited for CDP readiness. The first run exceeded the initial two-minute target; it was stopped explicitly, not treated as timely or reclassified as the successful run."
+    },
+    "displayInspection": {
+      "verificationId": "59a71514-4172-4641-b0e1-b4870831688d",
+      "rootPid": 43812,
+      "recordedPids": [
+        43812,
+        43814,
+        43815
+      ],
+      "stopped": true,
+      "remaining": []
+    }
+  },
+  "humanVisualAcceptance": false,
+  "fullFlowAcceptance": false,
+  "installedAcceptance": false,
+  "finalizationOverrunMs": 9819,
+  "qualifications": [
+    "Only two completed original screenshots are published; no new product capture was launched for this gallery update.",
+    "One.md is the private preview fixture, not the shared Obsidian comparison note. Earlier comparisons and every older PNG are preserved.",
+    "Zero runtime errors refers to the two capture moments; later Search harness failures are not passed Search or confirmed product bugs.",
+    "Native global shortcuts were suppressed in the isolated verification entry and are not tested by these screenshots.",
+    "The source-built preview used a retained runtime fixture; these images do not establish installed, SDK, native, motion, full-feature, or human visual acceptance.",
+    "Final independent cleanup/fence finalization exceeded the original phase deadline by 9.819 seconds. Captures and GUI shutdown preceded that deadline; no extension or timely-finalization claim is made.",
+    "The producer image reader omitted these images while the separate reviewer reader returned both image attachments. Reviewer pixel inspection applies only to these two captures, not human acceptance."
+  ],
+  "newTabComparison": {
+    "sameFixture": true,
+    "noFileCreated": true,
+    "fixtureHashes": {
+      "One.md": "a0ce896d8ba27053fa6dff5c68b7e9a3e4987f65bc8a403cabf7abbec03dc21f",
+      "Two.md": "7e7d85f9eff5f3dc9d0d49dcf095d291ebc83ef9690880d69c47de18655735e3",
+      "Projects/Planning.md": "53d66c5f246ecab9cf45986ea7a3041a4ca2706f20e928ad77933a33c910e206",
+      "Templates/Outline.md": "baa8b6e64077f5b41f574b016461942bae39313683701ebc8e9f6416eb0aacba",
+      "Nested/photo.png": "b136d5d84c2a2378a587796957066d16180a1180bccdf3465451fb48aa8afb08"
+    },
+    "obsidian": {
+      "activeFile": null,
+      "viewType": "empty",
+      "focusedLeafIsMainEmpty": true,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "app://obsidian.md/index.html",
+      "bodyTheme": "theme-dark",
+      "rootColorScheme": "light dark",
+      "bodyColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "vaultPath": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-hKhBDx/vault",
+      "vaultFiles": [
+        "Nested/photo.png",
+        "One.md",
+        "Projects/Planning.md",
+        "Templates/Outline.md",
+        "Two.md"
+      ],
+      "emptyViewText": "New tab\nCreate new note (⌘ N)\nGo to file (⌘ O)\nClose",
+      "path": "obsidian-empty-tab.png",
+      "sha256": "8a7dc9a1f4f730a849d3a3af82cdfb3e153b4acc17befd19d4d0a79f81bf6a68",
+      "bytes": 73264,
+      "capturedAt": "2026-10-06T11:39:46.583Z",
+      "customCss": [],
+      "communityPlugins": [],
+      "cssTheme": null,
+      "fixtureHashes": {
+        "One.md": "a0ce896d8ba27053fa6dff5c68b7e9a3e4987f65bc8a403cabf7abbec03dc21f",
+        "Two.md": "7e7d85f9eff5f3dc9d0d49dcf095d291ebc83ef9690880d69c47de18655735e3",
+        "Projects/Planning.md": "53d66c5f246ecab9cf45986ea7a3041a4ca2706f20e928ad77933a33c910e206",
+        "Templates/Outline.md": "baa8b6e64077f5b41f574b016461942bae39313683701ebc8e9f6416eb0aacba",
+        "Nested/photo.png": "b136d5d84c2a2378a587796957066d16180a1180bccdf3465451fb48aa8afb08"
+      },
+      "errorsAtCapture": [],
+      "warnings": [],
+      "sameFixture": true,
+      "noFileCreated": true,
+      "installedVersion": "1.13.7"
+    },
+    "cleanup": {
+      "id": "4afcadfe-007d-412a-b6ca-eae2f83b768c",
+      "stopped": true,
+      "rootPid": 49868,
+      "recordedPids": [
+        49868,
+        49870,
+        49871,
+        49872,
+        49907,
+        49908
+      ],
+      "remaining": []
+    },
+    "independentClosure": {
+      "absent": [
+        49868,
+        49870,
+        49871,
+        49872,
+        49907,
+        49908,
+        -49868
+      ],
+      "remaining": []
+    },
+    "failedAttempts": [
+      {
+        "id": "648725e5-9a74-4be5-89ef-fb506a6a7126",
+        "rootPid": 49047,
+        "recordedPids": [
+          49047,
+          49049,
+          49050,
+          49051,
+          49151,
+          49152
+        ],
+        "remaining": [],
+        "stopped": true,
+        "reason": "Sidebar expansion changed focus to File Explorer; strict empty-main-leaf assertion failed. No PNG."
+      },
+      {
+        "id": "45a4626e-58de-4d14-b791-9d78c5eba6de",
+        "rootPid": 49493,
+        "recordedPids": [
+          49493,
+          49495,
+          49496,
+          49497,
+          49564,
+          49565
+        ],
+        "remaining": [],
+        "stopped": true,
+        "reason": "Harness incorrectly expected TockTutor wording No File Is Open. Actual Obsidian empty view says New tab, Create new note, Go to file, Close. No PNG."
+      }
+    ],
+    "qualification": "One successful fresh installed Obsidian empty-tab reference after two disclosed harness-only failures, each closed before an explicitly authorized retry. No New Note was created or changed. The earlier TockTutor source-built screenshot was reused without recapture; different controls and other open tabs are genuine. Human, native, and full-product acceptance remain pending."
+  },
+  "galleryCorrectionVerification": {
+    "at": "2026-10-06T11:41:51.745Z",
+    "captures": [
+      {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/tocktutor.html#command-palette",
+        "heading": "Command Palette",
+        "images": [
+          {
+            "src": "latest-captures/2026-10-06/command-palette.png",
+            "natural": [
+              3024,
+              1898
+            ],
+            "visible": true
+          },
+          {
+            "src": "screenshots/obsidian-command-palette.png",
+            "natural": [
+              3024,
+              1898
+            ],
+            "visible": true
+          }
+        ],
+        "path": "/tmp/tocktutor-new-tab-pair.noindex-euKVFJ/gallery-command-palette.png",
+        "sha256": "250e162766a82bec0a402fcb2adaed6f2a5d287a7f062e9e7a4b146b99df5844"
+      },
+      {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/tocktutor.html#new-tab",
+        "heading": "New Tab",
+        "images": [
+          {
+            "src": "latest-captures/2026-10-06/empty-tab.png",
+            "natural": [
+              3024,
+              1898
+            ],
+            "visible": true
+          },
+          {
+            "src": "latest-captures/2026-10-06/obsidian-empty-tab.png",
+            "natural": [
+              3024,
+              1898
+            ],
+            "visible": true
+          }
+        ],
+        "path": "/tmp/tocktutor-new-tab-pair.noindex-euKVFJ/gallery-new-tab.png",
+        "sha256": "65ac996f93d80d274a344e5abafdb6ebf440776c7b150db7c7cd986e32d23a2f"
+      }
+    ],
+    "errors": [],
+    "allThreeOriginalLinksDecoded": true,
+    "productRecaptured": false,
+    "cleanup": {
+      "id": "a2819e10-b30e-41aa-ba48-1d7f84702c03",
+      "stopped": true,
+      "rootPid": 50159,
+      "recordedPids": [
+        50159,
+        50161,
+        50162,
+        50163
+      ],
+      "remaining": []
+    },
+    "independentClosure": {
+      "absent": [
+        50159,
+        50161,
+        50162,
+        50163,
+        -50159
+      ],
+      "remaining": []
+    },
+    "renderedImageCount": 63,
+    "physicalPngCount": 65,
+    "latestSectionRemoved": true,
+    "newNoteUnchanged": true
+  }
+}

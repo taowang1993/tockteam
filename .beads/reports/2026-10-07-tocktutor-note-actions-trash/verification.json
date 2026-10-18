@@ -1,0 +1,96 @@
+{
+  "at": "2026-10-07T04:06:26.124Z",
+  "pass": true,
+  "task": "tockteam-co78",
+  "protectedRecordsChecked": 8863,
+  "unrelatedGallerySectionsPreserved": 28,
+  "allObsidianFiguresPreserved": true,
+  "gallery": {
+    "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/tocktutor.html",
+    "type": "file",
+    "realpath": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/tocktutor.html",
+    "sha256": "1908fa66052ccb6aaa75e2e63acb58a4eba0bf457a85ae9d1ceef34668c4973c",
+    "bytes": "67247",
+    "mode": "33188",
+    "uid": "501",
+    "dev": "16777234",
+    "ino": "349297608",
+    "mtimeNs": "1791345674431479432",
+    "ctimeNs": "1791345674431479432"
+  },
+  "image": {
+    "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-trash/tocktutor-note-actions-menu.png",
+    "type": "file",
+    "realpath": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-trash/tocktutor-note-actions-menu.png",
+    "sha256": "6a1b543fa42ccf59a7778f6545d60f08885ebb6b302f6bbf63764a7234c6c0ea",
+    "bytes": "308120",
+    "mode": "33188",
+    "uid": "501",
+    "dev": "16777234",
+    "ino": "349589989",
+    "mtimeNs": "1791345632448937813",
+    "ctimeNs": "1791345632448937813"
+  },
+  "proof": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-note-actions-trash/proof.json",
+    "type": "file",
+    "realpath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-note-actions-trash/proof.json",
+    "sha256": "f8f48bec75a421fa4d0789dbfad58d0a7d98b6ee4e3e7233cbd24700888b5da4",
+    "bytes": "37392",
+    "mode": "33188",
+    "uid": "501",
+    "dev": "16777234",
+    "ino": "349589990",
+    "mtimeNs": "1791345632451076836",
+    "ctimeNs": "1791345632451076836"
+  },
+  "report": {
+    "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-note-actions-trash/report.md",
+    "type": "file",
+    "realpath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-note-actions-trash/report.md",
+    "sha256": "ab459d757481cf5ef4ff3d70b9756471fba3dc9abf3a917e77e82a13e3d5ec69",
+    "bytes": "5707",
+    "mode": "33188",
+    "uid": "501",
+    "dev": "16777234",
+    "ino": "349589991",
+    "mtimeNs": "1791345930439596156",
+    "ctimeNs": "1791345930439596156"
+  },
+  "checks": {
+    "publicationAndCapture": 12,
+    "tailwindFocused": 3,
+    "noteActionsComponent": 10,
+    "noEmit": true,
+    "legacyGallery": {
+      "before": {
+        "pass": 22,
+        "fail": 9
+      },
+      "after": {
+        "pass": 22,
+        "fail": 9
+      },
+      "sameFailingTests": true,
+      "newlyFailing": 0
+    },
+    "preexistingAdjacentFailures": 3,
+    "preexistingWhitespaceLinePreserved": true,
+    "reactDoctor": {
+      "baselineDiagnostics": 110,
+      "matched": 109,
+      "semanticallyUnchangedComplexityFingerprint": 1,
+      "complexity": [
+        318,
+        394,
+        8
+      ],
+      "newMaterialFindings": 0,
+      "scoreQueried": false
+    }
+  },
+  "ownedRecordedActorsAbsent": 72,
+  "humanVisualAcceptance": false,
+  "fullFlowAcceptance": false,
+  "gitMutations": false
+}

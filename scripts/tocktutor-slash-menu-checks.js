@@ -131,7 +131,7 @@ async page => {
   await page.waitForFunction(() => document.querySelectorAll('.ProseMirror').length === 1);
   await page.keyboard.press('Meta+s');
   await page.waitForFunction(() => {
-    const tab = document.querySelector('[role="tab"][aria-selected="true"][title="Slash Editing.md"]');
+    const tab = document.querySelector('[role="tab"][aria-selected="true"]:is([title="Slash Editing.md"], [data-tockteam-button-title="Slash Editing.md"])');
     return tab && !tab.querySelector('[aria-label="Unsaved"]');
   });
   await page.getByRole('button', { name: 'Close Slash Editing.md', exact: true }).click();

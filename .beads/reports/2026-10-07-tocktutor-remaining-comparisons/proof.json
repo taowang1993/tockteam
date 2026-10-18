@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "capturedAndPublishedDate": "2026-10-07",
+  "authority": "Parent handover 71c57f62-9f02-4dc4-9681-9e4bd5873ddd and conditional custody clarifications; seven explicit new-image targets, six HTML sections and two new report files only.",
+  "captureSets": 6,
+  "captureImages": 7,
+  "captures": [
+    {
+      "set": "recovery7",
+      "file": "tocktutor-file-recovery.png",
+      "destination": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-file-recovery.png",
+      "sha256": "0dd6cf8c2fc8397ea528fb28e4cd6fd3be3dd323e68bf1d922f58ec55bc857b8",
+      "bytes": 294632,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "cssGeometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "File Recovery over Live Preview",
+      "theme": "dark",
+      "skinId": null,
+      "rootSkin": null,
+      "bodySkin": null,
+      "errors": 0,
+      "failedRequests": 0,
+      "normalizedExecutableBytesLoaded": true,
+      "rawVerbatimClientLoaded": false,
+      "rawLoaderSourceStartupExecutionProved": false,
+      "clients": [
+        {
+          "packageId": "@tockteam/tocktutor-workbench",
+          "rawSha256": "38614e0d2eccd3225bd0173b8e7982c8fe16422c7705c516d05b815b036fa7c5",
+          "mapSha256": "1e87314badf72febef920d868840cdb9c17bcd1f98e2150e5d37f0ae878fd08a",
+          "normalizedExecutableSha256": "890b999e604dc24bbb6601375991de1d5755871e441e12f19cb514a717595b3d",
+          "servedPayloadSha256": "bccdf39be52995efb4f29830fbb313c589e7915bd29fe28e6ac9d9589f7f938c",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 125532
+        },
+        {
+          "packageId": "@tockteam/skins",
+          "rawSha256": "87e7ef4208df8f7abb9acf3f22fd2113335a79e42bfe7c175840cbaf70eda3fe",
+          "mapSha256": "0284fde431e6c22e224be0e198932bdfce9df576750c34e7ca15a0b5e01ad7c7",
+          "normalizedExecutableSha256": "966515caf773981e6804b94ef34bbc39e78df4c2c37e08f073945d3660ba57b4",
+          "servedPayloadSha256": "19bbadb826fb8ca0e6745817a7245bb0168484283364499fb9226cb001f0a1b2",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 15227348
+        }
+      ],
+      "fixtureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/recovery7/fixture-proof.json",
+      "privateCaptureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/recovery7/capture-return.json",
+      "privateRecordedActorClosurePath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/recovery7/independent-closure.json",
+      "assistantVisualReview": true,
+      "humanAcceptance": false
+    },
+    {
+      "set": "search4",
+      "file": "tocktutor-search.png",
+      "destination": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-search.png",
+      "sha256": "29001d9adc902611a0dbde1322158c45fba23032ebdb44c31b99524fde3bdedc",
+      "bytes": 303963,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "cssGeometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "theme": "dark",
+      "skinId": null,
+      "rootSkin": null,
+      "bodySkin": null,
+      "errors": 0,
+      "failedRequests": 0,
+      "normalizedExecutableBytesLoaded": true,
+      "rawVerbatimClientLoaded": false,
+      "rawLoaderSourceStartupExecutionProved": false,
+      "clients": [
+        {
+          "packageId": "@tockteam/tocktutor-workbench",
+          "rawSha256": "38614e0d2eccd3225bd0173b8e7982c8fe16422c7705c516d05b815b036fa7c5",
+          "mapSha256": "1e87314badf72febef920d868840cdb9c17bcd1f98e2150e5d37f0ae878fd08a",
+          "normalizedExecutableSha256": "890b999e604dc24bbb6601375991de1d5755871e441e12f19cb514a717595b3d",
+          "servedPayloadSha256": "bccdf39be52995efb4f29830fbb313c589e7915bd29fe28e6ac9d9589f7f938c",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 125532
+        },
+        {
+          "packageId": "@tockteam/skins",
+          "rawSha256": "87e7ef4208df8f7abb9acf3f22fd2113335a79e42bfe7c175840cbaf70eda3fe",
+          "mapSha256": "0284fde431e6c22e224be0e198932bdfce9df576750c34e7ca15a0b5e01ad7c7",
+          "normalizedExecutableSha256": "966515caf773981e6804b94ef34bbc39e78df4c2c37e08f073945d3660ba57b4",
+          "servedPayloadSha256": "19bbadb826fb8ca0e6745817a7245bb0168484283364499fb9226cb001f0a1b2",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 15227348
+        }
+      ],
+      "fixtureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/search4/fixture-proof.json",
+      "privateCaptureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/search4/capture-return.json",
+      "privateRecordedActorClosurePath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/search4/independent-closure.json",
+      "assistantVisualReview": true,
+      "humanAcceptance": false
+    },
+    {
+      "set": "properties5",
+      "file": "tocktutor-properties.png",
+      "destination": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-properties.png",
+      "sha256": "31af942090f026968d12132e6fa3459d42783bee261d075f7ab54ebf703a02c5",
+      "bytes": 328681,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "cssGeometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "theme": "dark",
+      "skinId": null,
+      "rootSkin": null,
+      "bodySkin": null,
+      "errors": 0,
+      "failedRequests": 0,
+      "normalizedExecutableBytesLoaded": true,
+      "rawVerbatimClientLoaded": false,
+      "rawLoaderSourceStartupExecutionProved": false,
+      "clients": [
+        {
+          "packageId": "@tockteam/tocktutor-workbench",
+          "rawSha256": "38614e0d2eccd3225bd0173b8e7982c8fe16422c7705c516d05b815b036fa7c5",
+          "mapSha256": "1e87314badf72febef920d868840cdb9c17bcd1f98e2150e5d37f0ae878fd08a",
+          "normalizedExecutableSha256": "890b999e604dc24bbb6601375991de1d5755871e441e12f19cb514a717595b3d",
+          "servedPayloadSha256": "bccdf39be52995efb4f29830fbb313c589e7915bd29fe28e6ac9d9589f7f938c",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 125532
+        },
+        {
+          "packageId": "@tockteam/skins",
+          "rawSha256": "87e7ef4208df8f7abb9acf3f22fd2113335a79e42bfe7c175840cbaf70eda3fe",
+          "mapSha256": "0284fde431e6c22e224be0e198932bdfce9df576750c34e7ca15a0b5e01ad7c7",
+          "normalizedExecutableSha256": "966515caf773981e6804b94ef34bbc39e78df4c2c37e08f073945d3660ba57b4",
+          "servedPayloadSha256": "19bbadb826fb8ca0e6745817a7245bb0168484283364499fb9226cb001f0a1b2",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 15227348
+        }
+      ],
+      "fixtureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/properties5/fixture-proof.json",
+      "privateCaptureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/properties5/capture-return.json",
+      "privateRecordedActorClosurePath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/properties5/independent-closure.json",
+      "assistantVisualReview": true,
+      "humanAcceptance": false
+    },
+    {
+      "set": "graph3",
+      "file": "tocktutor-graph-global.png",
+      "destination": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph-global.png",
+      "sha256": "1d6d2528ac71a03c1a4080334c4a1032a647f7bf5b8dbff15dd829e87f3f421d",
+      "bytes": 144535,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "cssGeometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "theme": "dark",
+      "skinId": null,
+      "rootSkin": null,
+      "bodySkin": null,
+      "errors": 0,
+      "failedRequests": 0,
+      "normalizedExecutableBytesLoaded": true,
+      "rawVerbatimClientLoaded": false,
+      "rawLoaderSourceStartupExecutionProved": false,
+      "clients": [
+        {
+          "packageId": "@tockteam/tocktutor-workbench",
+          "rawSha256": "38614e0d2eccd3225bd0173b8e7982c8fe16422c7705c516d05b815b036fa7c5",
+          "mapSha256": "1e87314badf72febef920d868840cdb9c17bcd1f98e2150e5d37f0ae878fd08a",
+          "normalizedExecutableSha256": "890b999e604dc24bbb6601375991de1d5755871e441e12f19cb514a717595b3d",
+          "servedPayloadSha256": "bccdf39be52995efb4f29830fbb313c589e7915bd29fe28e6ac9d9589f7f938c",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 125532
+        },
+        {
+          "packageId": "@tockteam/skins",
+          "rawSha256": "87e7ef4208df8f7abb9acf3f22fd2113335a79e42bfe7c175840cbaf70eda3fe",
+          "mapSha256": "0284fde431e6c22e224be0e198932bdfce9df576750c34e7ca15a0b5e01ad7c7",
+          "normalizedExecutableSha256": "966515caf773981e6804b94ef34bbc39e78df4c2c37e08f073945d3660ba57b4",
+          "servedPayloadSha256": "19bbadb826fb8ca0e6745817a7245bb0168484283364499fb9226cb001f0a1b2",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 15227348
+        }
+      ],
+      "fixtureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/graph3/fixture-proof.json",
+      "privateCaptureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/graph3/capture-return.json",
+      "privateRecordedActorClosurePath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/graph3/independent-closure.json",
+      "assistantVisualReview": true,
+      "humanAcceptance": false
+    },
+    {
+      "set": "graph3",
+      "file": "tocktutor-graph.png",
+      "destination": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph.png",
+      "sha256": "e7fe1068d854172da4c166bc85fec7f8492948382633dab0857969871bde14a0",
+      "bytes": 155585,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "cssGeometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "theme": "dark",
+      "skinId": null,
+      "rootSkin": null,
+      "bodySkin": null,
+      "errors": 0,
+      "failedRequests": 0,
+      "normalizedExecutableBytesLoaded": true,
+      "rawVerbatimClientLoaded": false,
+      "rawLoaderSourceStartupExecutionProved": false,
+      "clients": [
+        {
+          "packageId": "@tockteam/tocktutor-workbench",
+          "rawSha256": "38614e0d2eccd3225bd0173b8e7982c8fe16422c7705c516d05b815b036fa7c5",
+          "mapSha256": "1e87314badf72febef920d868840cdb9c17bcd1f98e2150e5d37f0ae878fd08a",
+          "normalizedExecutableSha256": "890b999e604dc24bbb6601375991de1d5755871e441e12f19cb514a717595b3d",
+          "servedPayloadSha256": "bccdf39be52995efb4f29830fbb313c589e7915bd29fe28e6ac9d9589f7f938c",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 125532
+        },
+        {
+          "packageId": "@tockteam/skins",
+          "rawSha256": "87e7ef4208df8f7abb9acf3f22fd2113335a79e42bfe7c175840cbaf70eda3fe",
+          "mapSha256": "0284fde431e6c22e224be0e198932bdfce9df576750c34e7ca15a0b5e01ad7c7",
+          "normalizedExecutableSha256": "966515caf773981e6804b94ef34bbc39e78df4c2c37e08f073945d3660ba57b4",
+          "servedPayloadSha256": "19bbadb826fb8ca0e6745817a7245bb0168484283364499fb9226cb001f0a1b2",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 15227348
+        }
+      ],
+      "fixtureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/graph3/fixture-proof.json",
+      "privateCaptureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/graph3/capture-return.json",
+      "privateRecordedActorClosurePath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/graph3/independent-closure.json",
+      "assistantVisualReview": true,
+      "humanAcceptance": false
+    },
+    {
+      "set": "backlinks3",
+      "file": "tocktutor-backlinks-unlinked-expanded.png",
+      "destination": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-backlinks-unlinked-expanded.png",
+      "sha256": "c2bea3b2948f32a375c0d44e8e3df3c0469925dbcf70694abc3ff10f9b5e25e5",
+      "bytes": 313265,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "cssGeometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "theme": "dark",
+      "skinId": null,
+      "rootSkin": null,
+      "bodySkin": null,
+      "errors": 0,
+      "failedRequests": 0,
+      "normalizedExecutableBytesLoaded": true,
+      "rawVerbatimClientLoaded": false,
+      "rawLoaderSourceStartupExecutionProved": false,
+      "clients": [
+        {
+          "packageId": "@tockteam/tocktutor-workbench",
+          "rawSha256": "38614e0d2eccd3225bd0173b8e7982c8fe16422c7705c516d05b815b036fa7c5",
+          "mapSha256": "1e87314badf72febef920d868840cdb9c17bcd1f98e2150e5d37f0ae878fd08a",
+          "normalizedExecutableSha256": "890b999e604dc24bbb6601375991de1d5755871e441e12f19cb514a717595b3d",
+          "servedPayloadSha256": "bccdf39be52995efb4f29830fbb313c589e7915bd29fe28e6ac9d9589f7f938c",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 125532
+        },
+        {
+          "packageId": "@tockteam/skins",
+          "rawSha256": "87e7ef4208df8f7abb9acf3f22fd2113335a79e42bfe7c175840cbaf70eda3fe",
+          "mapSha256": "0284fde431e6c22e224be0e198932bdfce9df576750c34e7ca15a0b5e01ad7c7",
+          "normalizedExecutableSha256": "966515caf773981e6804b94ef34bbc39e78df4c2c37e08f073945d3660ba57b4",
+          "servedPayloadSha256": "19bbadb826fb8ca0e6745817a7245bb0168484283364499fb9226cb001f0a1b2",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 15227348
+        }
+      ],
+      "fixtureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/backlinks3/fixture-proof.json",
+      "privateCaptureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/backlinks3/capture-return.json",
+      "privateRecordedActorClosurePath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/backlinks3/independent-closure.json",
+      "assistantVisualReview": true,
+      "humanAcceptance": false
+    },
+    {
+      "set": "attachments1",
+      "file": "tocktutor-attachments-embeds.png",
+      "destination": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-attachments-embeds.png",
+      "sha256": "c6eb477a063f16af0e1a2a58cf688a1b5580014f43eb89c3027c4227b5c8c022",
+      "bytes": 237633,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "cssGeometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/Notes/Welcome.md",
+      "mode": "reading",
+      "theme": "dark",
+      "skinId": null,
+      "rootSkin": null,
+      "bodySkin": null,
+      "errors": 0,
+      "failedRequests": 0,
+      "normalizedExecutableBytesLoaded": true,
+      "rawVerbatimClientLoaded": false,
+      "rawLoaderSourceStartupExecutionProved": false,
+      "clients": [
+        {
+          "packageId": "@tockteam/tocktutor-workbench",
+          "rawSha256": "38614e0d2eccd3225bd0173b8e7982c8fe16422c7705c516d05b815b036fa7c5",
+          "mapSha256": "1e87314badf72febef920d868840cdb9c17bcd1f98e2150e5d37f0ae878fd08a",
+          "normalizedExecutableSha256": "890b999e604dc24bbb6601375991de1d5755871e441e12f19cb514a717595b3d",
+          "servedPayloadSha256": "bccdf39be52995efb4f29830fbb313c589e7915bd29fe28e6ac9d9589f7f938c",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 125532
+        },
+        {
+          "packageId": "@tockteam/skins",
+          "rawSha256": "87e7ef4208df8f7abb9acf3f22fd2113335a79e42bfe7c175840cbaf70eda3fe",
+          "mapSha256": "0284fde431e6c22e224be0e198932bdfce9df576750c34e7ca15a0b5e01ad7c7",
+          "normalizedExecutableSha256": "966515caf773981e6804b94ef34bbc39e78df4c2c37e08f073945d3660ba57b4",
+          "servedPayloadSha256": "19bbadb826fb8ca0e6745817a7245bb0168484283364499fb9226cb001f0a1b2",
+          "loadedResourceSha256": "0558a5e519ea4756606eb4488f6e12281e165f09785951aeb004a97e0781d5a6",
+          "payloadOffset": 15227348
+        }
+      ],
+      "fixtureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/attachments1/fixture-proof.json",
+      "privateCaptureProofPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/attachments1/capture-return.json",
+      "privateRecordedActorClosurePath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/attachments1/independent-closure.json",
+      "assistantVisualReview": true,
+      "humanAcceptance": false
+    }
+  ],
+  "sourcePostFence": {
+    "counts": {
+      "inputs": 7618,
+      "donorOutputs": 26,
+      "reused": 9,
+      "copiedOutputs": 26,
+      "metafiles": 13
+    },
+    "standaloneRecords": [
+      {
+        "role": "css",
+        "path": "/Users/taowang/projects/tockteam/plugins/skins/src/client/tailwind.css",
+        "sha256": "a1935fd341e0286475d618be0d022f2b0f0d904644fb2263b209b42c88854e65"
+      },
+      {
+        "role": "compiledCss",
+        "path": "/tmp/tockteam-desktop-current.noindex-yMuPXx/compiled-tailwind.css",
+        "sha256": "e2a4c33f95e0cfc807bd7e0fdf30b515d5cd7ee793710921dc4de48b91532579"
+      },
+      {
+        "role": "pin",
+        "path": "/Users/taowang/projects/tockteam/dsh-source.json",
+        "sha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b"
+      },
+      {
+        "role": "marker",
+        "path": "/tmp/tockteam-desktop-current.noindex-yMuPXx/resources/dsh-runtime/.tockteam-dsh-source",
+        "sha256": "8bffb7faba0960de07ed180a3d962375e0175106a45c608fd6f197f87996bd6d"
+      },
+      {
+        "role": "runtimePackage",
+        "path": "/tmp/tockteam-desktop-current.noindex-yMuPXx/resources/dsh-runtime/package.json",
+        "sha256": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b"
+      },
+      {
+        "role": "note",
+        "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/comparison.md",
+        "sha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2"
+      },
+      {
+        "role": "helper",
+        "path": "/Users/taowang/projects/tockteam/scripts/capture-tocktutor.mjs",
+        "sha256": "aaffeecbfb45c0258ed85d591b40fb497c245a41f85aab1f627e774e7558a55b"
+      },
+      {
+        "role": "test",
+        "path": "/Users/taowang/projects/tockteam/tests/tocktutor-capture.test.ts",
+        "sha256": "1aca3e963f330d9b2af2edc6d977c1240f991efa4ce42009a426a9872789e926"
+      },
+      {
+        "role": "electron",
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+        "sha256": "03e1f18f7d123bab134f38686759010e0f4c76d5d185704714696f0304cf059f"
+      },
+      {
+        "role": "electronPackage",
+        "path": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/package.json",
+        "sha256": "75391e54038ce5fd1006aa602057d09cc8fcef670b81e406c8e98cd3bea35bee"
+      }
+    ],
+    "loaderCurrentPhysical": [
+      {
+        "path": "/tmp/tockteam-desktop-current.noindex-yMuPXx/resources/dsh-runtime/node_modules/@deepseek-ai/dsh-client-modules/lib/index.js",
+        "type": "file",
+        "realpath": "/private/tmp/tockteam-desktop-current.noindex-yMuPXx/resources/dsh-runtime/node_modules/.pnpm/@deepseek-ai+dsh-client-modules@0.1.2-rc.1_@deepseek-ai+cordis@4.0.2/node_modules/@deepseek-ai/dsh-client-modules/lib/index.js",
+        "sha256": "a267ccad60db18009838626cf964d9022d9183f59a4be19330a9c447a0b0c8db",
+        "bytes": "36108",
+        "mode": "33188",
+        "uid": "501",
+        "dev": "16777234",
+        "ino": "346661041",
+        "mtimeNs": "1790956341040189838",
+        "ctimeNs": "1791275847892861734"
+      },
+      {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/resources/dsh-runtime/node_modules/@deepseek-ai/dsh-client-modules/lib/index.js",
+        "type": "file",
+        "realpath": "/private/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/resources/dsh-runtime/node_modules/.pnpm/@deepseek-ai+dsh-client-modules@0.1.2-rc.1_@deepseek-ai+cordis@4.0.2/node_modules/@deepseek-ai/dsh-client-modules/lib/index.js",
+        "sha256": "a267ccad60db18009838626cf964d9022d9183f59a4be19330a9c447a0b0c8db",
+        "bytes": "36108",
+        "mode": "33188",
+        "uid": "501",
+        "dev": "16777234",
+        "ino": "349003309",
+        "mtimeNs": "1791334259599717126",
+        "ctimeNs": "1791334259599734127"
+      }
+    ],
+    "loaderNonsharedInode": true,
+    "loaderLookupAndTupleBoundary": "Donor and copied Loader bytes match retained approved hash; current full tuple baseline here, not an invented earlier Loader tuple. No raw exact Loader source-execution claim.",
+    "playwrightBinding": {
+      "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+      "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+      "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+      "packageName": "@playwright/cli",
+      "bindings": [
+        {
+          "name": "playwright",
+          "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+          "version": "1.64.0-alpha-1790635538000",
+          "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+        },
+        {
+          "name": "playwright-core",
+          "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+          "version": "1.64.0-alpha-1790635538000",
+          "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+        }
+      ],
+      "packageVersion": "0.1.22",
+      "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+      "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+      "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+      "connectOnlyApiVerified": true
+    },
+    "selectedBuildSourceInputsOnly": true,
+    "sourceManagerIncluded": true,
+    "trustedRaycastApiRendererAndRootBuildInputsExcluded": true,
+    "compiledCssRebuilt": false,
+    "fullDonorInventoryFreshlyRehashed": false,
+    "nineReusedTargetRecords": {
+      "resources/dsh-runtime/package.json": {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/resources/dsh-runtime/package.json",
+        "sha256": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "bytes": 21995,
+        "mode": "33188",
+        "notSharedDonorInode": true
+      },
+      "resources/dsh-runtime/lib/bin.js": {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/resources/dsh-runtime/lib/bin.js",
+        "sha256": "dc23f6c5dd7df8834e3e38bdb9609d77b459834681ae9b7133b417b0c35f3166",
+        "bytes": 8021,
+        "mode": "33261",
+        "notSharedDonorInode": true
+      },
+      "resources/node-runtime/bin/node": {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/resources/node-runtime/bin/node",
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "bytes": 121911744,
+        "mode": "33261",
+        "notSharedDonorInode": true
+      },
+      "desktop/dist/launcher.html": {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/desktop/dist/launcher.html",
+        "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+        "bytes": 4232,
+        "mode": "33188",
+        "notSharedDonorInode": true
+      },
+      "desktop/dist/launcher.js": {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/desktop/dist/launcher.js",
+        "sha256": "35302203569ca63000c415f5beecfb53cef3bdadbce213148d4baff2ae977238",
+        "bytes": 416158,
+        "mode": "33188",
+        "notSharedDonorInode": true
+      },
+      "desktop/dist/launcher-preload.cjs": {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/desktop/dist/launcher-preload.cjs",
+        "sha256": "9ca2818c40404b8a9c414e611e9ce490e39218c52eb7d2af5a47481ae92f2e32",
+        "bytes": 126263,
+        "mode": "33188",
+        "notSharedDonorInode": true
+      },
+      "resources/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/mermaid-frame.js": {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/resources/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/mermaid-frame.js",
+        "sha256": "cfaa19eea5eaf9d7670ef179dc192688633c981df4dd730d3b877d3ad98af335",
+        "bytes": 3075070,
+        "mode": "33188",
+        "notSharedDonorInode": true
+      },
+      "resources/dsh-runtime/node_modules/@tockteam/desktop/package.json": {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/resources/dsh-runtime/node_modules/@tockteam/desktop/package.json",
+        "sha256": "c616859df7e80a3ccab19d9bdfdf2c056fd90f06e239c9355aa6fcafee457237",
+        "bytes": 3124,
+        "mode": "33188",
+        "notSharedDonorInode": true
+      },
+      "resources/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/package.json": {
+        "path": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/resources/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/package.json",
+        "sha256": "c96297192b34f8b1bc77490b52c0261cf39af8eeadd54707ee336daf7c931184",
+        "bytes": 2603,
+        "mode": "33188",
+        "notSharedDonorInode": true
+      }
+    },
+    "offlineSharedTest": {
+      "command": "node --test /Users/taowang/projects/tockteam/tests/tocktutor-capture.test.ts",
+      "passed": 8,
+      "scope": "Offline capture contract tests, not runtime/native/SDK acceptance"
+    },
+    "privateQueue1": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/p3-queue-check-1/queue-return.json",
+    "privateQueue2": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/p3-queue-check-2/queue-return.json"
+  },
+  "protectedFiles": {
+    "count": 1371,
+    "privateSnapshotPath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/p3-queue-check-2/protected-files.json",
+    "snapshotSha256": "a305e8e67bc3fb9fffa0e06d077289419940320f765de514b79a41e6e8da9a7b",
+    "boundary": "Fresh CURRENT prepublication bytes/stat/link baseline. HTML separately matches adopted handover SHA; other files are NOT independently proven unchanged since handover in absence of an earlier adopted manifest. No atime or parent-directory timestamp claim.",
+    "accessTimesAndApprovedParentDirectoryTimestampsExcluded": true
+  },
+  "gallery": {
+    "beforeSha256": "daba2ac26d07a215b14fba06894a0a6c38a3b7377b5b2c2d51d0f4b69c1b27f8",
+    "expectedAfterSha256": "e114f086ae987d5b5250a3c90811f3e85fa7a6dcf1b4f7df8dbde1cab0806158",
+    "htmlDiff": {
+      "approvedSections": [
+        "search",
+        "recovery",
+        "properties",
+        "backlinks",
+        "graph",
+        "attachments"
+      ],
+      "unchangedOtherSections": 23,
+      "allObsidianFiguresExactlyPreserved": true,
+      "oneNewNoticeOnly": true
+    },
+    "canonicalScreenshotsModified": false,
+    "contentAlignmentModified": false,
+    "allObsidianFiguresUnchanged": true
+  },
+  "publication": {
+    "newFilesOnly": true,
+    "sevenImagesAndTwoReportsBeforeHtml": true,
+    "htmlAtomicRenameLast": true,
+    "ownershipChecks": "Exclusive coordinated custody, adopted HTML hash plus full tuple check immediately before rename. This is not an OS compare-and-swap primitive against uncooperative writers.",
+    "dataLimitBytes": 8388608,
+    "workLimitMs": 180000,
+    "closureLimitMs": 240000,
+    "phaseOwnerId": "d7c76924-dd76-49e3-98c0-4ea76c70ac7b",
+    "privateFinalClosurePath": "/tmp/tocktutor-recovery-f51-20261007.noindex-bytecopy-016f55/runs/p4-publication-1/independent-closure.json",
+    "closureAtProofCreation": "Publication worker/controller must be verified stopped by the separate final receipt after this document is published."
+  },
+  "referenceQualifications": {
+    "sameHistoricalFullNoteEquality": false,
+    "comparisonSha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2",
+    "auxiliaryDelta": "Exactly one UIUX Comparison → comparison replacement per retained auxiliary definition",
+    "WelcomeSha256": "d8604ce74b20976b7497542d67bfe8ab546c54140de77a450d19edad6f62181c",
+    "WelcomeBytes": 656,
+    "pixelSha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+    "pixelBytes": 68,
+    "wikiInput": "![[../Attachments/pixel.png|16x16]]",
+    "actualPixelDecodeHashMatched": true,
+    "naturalPixels": [
+      1,
+      1
+    ],
+    "renderedCssPixels": [
+      16,
+      16
+    ],
+    "attachmentReference": "Closest Reference; current utility/pane differences; historical Welcome revision unknown",
+    "searchLivePreview": "Background editor only, not foreground-editor acceptance",
+    "backlinks": "Selected text/path hint plus editor/pane/prose; path may be null; no immutable tab-ID continuity claim"
+  },
+  "preservation": {
+    "failedEvidenceKept": true,
+    "P2CloneFailure": "ENOSYS preserved; P2r separate ordinary-byte-copy phase, not fallback",
+    "P1AndRecoverySearchPropertiesGraphFailuresKept": true,
+    "Backlinks2KeptAsLimitedPredecessor": true,
+    "oldProofFilesKept": true,
+    "NewNotePaletteNewTabKept": true
+  },
+  "acceptance": {
+    "confirmedNewProductBugs": 0,
+    "cssEmulatedGeometry": true,
+    "nativeWindow": false,
+    "recordedActorCleanupOnly": true,
+    "unknownDescendantAbsence": false,
+    "narrowNetworkConfinement": false,
+    "rootProductBuild": false,
+    "B1Raycast": false,
+    "installed": false,
+    "fullSDK": false,
+    "allThemeRetest": false,
+    "humanVisual": false,
+    "issueClosed": false,
+    "gitMutation": false,
+    "finalFenceRelease": "Only by final notification after protected readback and independent closure; does not release B1"
+  }
+}

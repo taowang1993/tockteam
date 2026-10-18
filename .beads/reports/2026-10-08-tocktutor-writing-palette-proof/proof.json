@@ -1,0 +1,546 @@
+{
+  "ownedId": "81d9d0f8-a723-4133-be53-9a5e80314b76",
+  "rootPid": 48973,
+  "startedAt": "2026-10-08T00:15:35.037Z",
+  "captures": [
+    {
+      "file": "writing-preferences.png",
+      "path": "/tmp/tocktutor-writing-proof.noindex-lf5jXh/writing-preferences.png",
+      "sha256": "c7156cbb4cc18124e0cd000ea9a7d7c80c476dee89fc1b63f3b4b4de6b2d224d",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/comparison.md",
+        "phase": "ready",
+        "visibleModes": [
+          "source"
+        ],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•comparison.md\nFiles\ncomparison\nvault\ncomparison\n# Workshop Notes\n\n\nKeep this note draft while trying the new commands.\n\n\nEditor draft stays safe.\n\n\nUnsaved changes.\n0 backlinks\nSource\n15 words\n96 characters\nCommand Palette\nSearch Commands\nCommands\nToggle Full Screen\nToggle Maximize\nToggle Backlinks in Document\nToggle Focus Mode\nToggle Left Sidebar\nToggle Readable Line Length\nToggle Right Sidebar\nToggle Spellcheck\nToggle Theme\nOpen Outgoing Links for Current Note\n↑↓\nto navigate\n↵\nto use\nesc\nto dismiss"
+      },
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-writing-palette-proof/writing-preferences.png"
+    },
+    {
+      "file": "wide-reading.png",
+      "path": "/tmp/tocktutor-writing-proof.noindex-lf5jXh/wide-reading.png",
+      "sha256": "aa2a92b3f76717d477b413ae04597d945b3af631a97bc47643d94d4f4b5f3e2e",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/comparison.md",
+        "phase": "ready",
+        "visibleModes": [
+          "reading"
+        ],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•comparison.md\nFiles\ncomparison\nvault\ncomparison\ncomparison\nWorkshop Notes\n\nKeep this note draft while trying the new commands.\n\nEditor draft stays safe.\n\nUnsaved changes.\n0 backlinks\nReading\n15 words\n96 characters"
+      },
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-writing-palette-proof/wide-reading.png"
+    },
+    {
+      "file": "last-note-focus.png",
+      "path": "/tmp/tocktutor-writing-proof.noindex-lf5jXh/last-note-focus.png",
+      "sha256": "4216399a63d9ce1f6de49174b51a94894979642b315dddb2b00bca67be25804c",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/comparison.md",
+        "phase": "ready",
+        "visibleModes": [
+          "source",
+          "live-preview"
+        ],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•comparison.md\nCompanion.md\nFiles\nCompanion\ncomparison\nvault\ncomparison\n# Workshop Notes\n\n\nKeep this note draft while trying the new commands.\n\n\nEditor draft stays safe.\n\n\nCompanion\n\n\n\n\nUnsaved changes.\n0 backlinks\nSource\n15 words\n96 characters"
+      },
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-writing-palette-proof/last-note-focus.png"
+    },
+    {
+      "file": "current-tab-note.png",
+      "path": "/tmp/tocktutor-writing-proof.noindex-lf5jXh/current-tab-note.png",
+      "sha256": "93de244633baca1dba901bfe51932ce38e72d75c22530240a43f6886ec6cd86a",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/comparison.md",
+        "phase": "ready",
+        "visibleModes": [
+          "source",
+          "live-preview"
+        ],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•comparison.md\nCompanion.md\nFiles\nCompanion\ncomparison\nvault\ncomparison\n# Workshop Notes\n\n\nKeep this note draft while trying the new commands.\n\n\nEditor draft stays safe.\n\n\nCompanion\n\n\n\n\nUnsaved changes.\n0 backlinks\nSource\n15 words\n96 characters\nNew Note in Current Tab\nNote Path\nCancel\nNew Note in Current Tab"
+      },
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-writing-palette-proof/current-tab-note.png"
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "cancelledTreeReads": [
+    {
+      "url": "http://127.0.0.1:54832/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-navigation"
+    },
+    {
+      "url": "http://127.0.0.1:54832/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-navigation"
+    },
+    {
+      "url": "http://127.0.0.1:54832/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-navigation"
+    },
+    {
+      "url": "http://127.0.0.1:54832/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-current"
+    },
+    {
+      "url": "http://127.0.0.1:54832/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-current"
+    },
+    {
+      "url": "http://127.0.0.1:54832/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-current"
+    }
+  ],
+  "cancelledAssistantReads": [
+    {
+      "url": "http://127.0.0.1:54832/api/tocktutorAssistant/audit",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-navigation"
+    },
+    {
+      "url": "http://127.0.0.1:54832/api/tocktutorAssistant/listProposals",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-navigation"
+    }
+  ],
+  "sourcePins": {
+    "/Users/taowang/projects/tockteam/src/desktop-native-policy.ts": "f6c5f75fff13f576880b17860dcf06fbc934700d692ae9fe02c74f88bb98d8b2",
+    "/Users/taowang/projects/tockteam/scripts/tocktutor-creation-palette-proof.mjs": "33442e23ac7c6bbcd517981ecef8f7a89595eea774e790dd68d599c643cf4f20",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts": "c31e24532077272decc0f919e095e51763d07f35ece0f5b3e384f50797857ede",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx": "cffc95e53f2c389bfa91c387bbec9d1d6507fa2149ca3ec9cce6c7edcd3d1bf9",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts": "2c3490250518fd48a366bceacee757992f71bc35d85c6a0d78d95c4347b9442b",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts": "ae258a7c77e5cbac71d749e7be447e7b782b7ce2b4aea3e5f0203b0ed965aa22",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts": "819a0b52c3cfcf039eba9c524bedb1dd9e0fff1749950de5ff0a49a12a27ab9c",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts": "af6785e1a79054548f0138a386ae63e11a1279b531ea2d880003370309eb1525",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/session.ts": "e02e1ed29bfa4914059399770f6b5b76b68ea0f8b22a4be4d4d37600f22bc2a5",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor.tsx": "029fb8a96fe9f5da424ff624d32fcd0b7f00393d2b2d64939f73a1f7bc2436fc",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/source-editor-runtime.tsx": "adcc33cc014225f6e53058c24eeb2754602f3dc6141a63a25995ccd52671c7f6",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/editor-surface.tsx": "53e4e0cd543a79f27e81f5653174b4e063b5736c3351291303934fd98eb02a7f",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx": "b8e3371f252c6b8cfac4a63c2c5cef8bf2783e14cb955120b4c917a097753098",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor-runtime.tsx": "c2bf26a15e06d0bbd427190aa5e2885b47659cd82958749abe3e3b43c162e411",
+    "/Users/taowang/projects/tockteam/scripts/tocktutor-writing-palette-proof.mjs": "2e9080a9fddf096e25c15f715e34ef066b62c5ec4dfcef45756eb9ea3df5aff5",
+    "/Users/taowang/projects/tockteam/scripts/capture-tocktutor.mjs": "b742757974106d6aa00636f538b34693ace967713d9ef5d697c0f211d2e577b9"
+  },
+  "runtimePins": {
+    "/tmp/tocktutor-writing-proof.noindex-lf5jXh/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/index.js": "cd80215c283ec76ca641b327b816dcaf951f7557d52dc17563e219cb20676c95",
+    "/tmp/tocktutor-writing-proof.noindex-lf5jXh/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/index.d.ts": "3de0051110def079d1e1ad587b212d6db96a8f9b10a0f7a34671eca997fdb309"
+  },
+  "loadedClients": [
+    {
+      "packageId": "@tockteam/skins",
+      "loadedUrl": "http://127.0.0.1:54832/plugins/",
+      "loadedSha256": "32e3364bb3b4f951c41e1f160e6a4a728ba9efb0a00488743161501f444d3896",
+      "loadedBytes": 16541879,
+      "copiedSha256": "72e4fede32428c053fd634f2b7018508687024fedc4295770e1226b2008b8b3f",
+      "copiedBytes": 1955404,
+      "framedSha256": "a9ef3df680b91ff4dd0fb9e94ef3d7845e1fe3183dc0dd958e23d6e8ba75667c",
+      "framedOffset": 12911014,
+      "exactFullBytesLoaded": true
+    },
+    {
+      "packageId": "@tockteam/tocktutor-workbench",
+      "loadedUrl": "http://127.0.0.1:54832/plugins/",
+      "loadedSha256": "32e3364bb3b4f951c41e1f160e6a4a728ba9efb0a00488743161501f444d3896",
+      "loadedBytes": 16541879,
+      "copiedSha256": "f927f9b4f3a2d0e55690365944f68c94987bb50558f7da7f3c83b67c992eff32",
+      "copiedBytes": 6405224,
+      "framedSha256": "2d4795517d7ab51f53d87aa5bde47ae59b29b8b069d8dcba251811128fae2ac9",
+      "framedOffset": 125532,
+      "exactFullBytesLoaded": true
+    }
+  ],
+  "binding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "scope": "Real isolated Desktop writing commands, preferences, reload, save and pane focus; emulated CSS geometry. No native spelling accuracy, clipboard, shortcut registration, installed/full-suite/SDK or human acceptance.",
+  "cancellationScope": "Only exact owned-origin listTree ERR_ABORTED during explicit file creation/reload, and assistant audit/listProposals ERR_ABORTED during the explicit create-pane/last-note focus sequence. assistant-panel.tsx:336-346 aborts these read-only requests when the prior panel unmounts. Every cancellation remains recorded; all other failures, including any save/create request, are fatal.",
+  "cleanupPending": false,
+  "publication": true,
+  "verifiedFixtureAtStart": true,
+  "defaultSourceWidth": {
+    "width": 768,
+    "maxWidth": "768px"
+  },
+  "sourceUndoRetained": true,
+  "wideSource": {
+    "width": 1184,
+    "maxWidth": "none"
+  },
+  "wideTitle": {
+    "width": 1144,
+    "maxWidth": "none"
+  },
+  "commandCount": 93,
+  "wideReading": {
+    "width": 1144,
+    "maxWidth": "none"
+  },
+  "wideLivePreview": {
+    "width": 1144,
+    "maxWidth": "none"
+  },
+  "lastNoteReturnedToPriorPaneWithDraft": true,
+  "savedDraftExactlyAndReusedCurrentTab": true,
+  "sessions": {
+    "before": {
+      "layout": {
+        "axis": "horizontal",
+        "ratio": 0.5,
+        "children": [
+          {
+            "groupId": "pane-1"
+          },
+          {
+            "groupId": "group-1"
+          }
+        ]
+      },
+      "routeId": "/tocktutor",
+      "vault": {
+        "id": "vault:45f1157ff84e7b8bd0e2b116e652b7d5a44c0abac4abeae5733559636bfdf774",
+        "generation": 1
+      },
+      "focusedGroupId": "pane-1",
+      "groups": [
+        {
+          "id": "pane-1",
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "path": "comparison.md",
+              "pinned": false,
+              "mode": "source",
+              "lastEditingMode": "source",
+              "revision": 3,
+              "savedRevision": 0,
+              "dirty": true
+            }
+          ]
+        },
+        {
+          "id": "group-1",
+          "activeTabId": "tab-2",
+          "tabs": [
+            {
+              "id": "tab-2",
+              "path": "Companion.md",
+              "pinned": false,
+              "mode": "wysiwyg",
+              "lastEditingMode": "wysiwyg",
+              "revision": 0,
+              "savedRevision": 0,
+              "dirty": false
+            }
+          ]
+        }
+      ],
+      "editorRevision": 3
+    },
+    "after": {
+      "layout": {
+        "axis": "horizontal",
+        "ratio": 0.5,
+        "children": [
+          {
+            "groupId": "pane-1"
+          },
+          {
+            "groupId": "group-1"
+          }
+        ]
+      },
+      "routeId": "/tocktutor",
+      "vault": {
+        "id": "vault:45f1157ff84e7b8bd0e2b116e652b7d5a44c0abac4abeae5733559636bfdf774",
+        "generation": 1
+      },
+      "focusedGroupId": "pane-1",
+      "groups": [
+        {
+          "id": "pane-1",
+          "activeTabId": "tab-1",
+          "tabs": [
+            {
+              "id": "tab-1",
+              "path": "Current.md",
+              "pinned": false,
+              "mode": "wysiwyg",
+              "lastEditingMode": "wysiwyg",
+              "revision": 0,
+              "savedRevision": 0,
+              "dirty": false
+            }
+          ]
+        },
+        {
+          "id": "group-1",
+          "activeTabId": "tab-2",
+          "tabs": [
+            {
+              "id": "tab-2",
+              "path": "Companion.md",
+              "pinned": false,
+              "mode": "wysiwyg",
+              "lastEditingMode": "wysiwyg",
+              "revision": 0,
+              "savedRevision": 0,
+              "dirty": false
+            }
+          ]
+        }
+      ],
+      "editorRevision": 3
+    }
+  },
+  "preferencesSurvivedReload": true,
+  "appearances": [
+    {
+      "name": "Default",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": null,
+      "contrast": 18.896452054380127,
+      "focus": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Default",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": null,
+      "contrast": 15.95286574315298,
+      "focus": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Navy",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-navy",
+      "contrast": 12.980894386787863,
+      "focus": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Navy",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-navy",
+      "contrast": 14.999134677756654,
+      "focus": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Jade",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-jade",
+      "contrast": 12.539701567157891,
+      "focus": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Jade",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-jade",
+      "contrast": 15.216209781330681,
+      "focus": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Ember",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-ember",
+      "contrast": 13.198254227619962,
+      "focus": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Ember",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-ember",
+      "contrast": 15.355121898532204,
+      "focus": true,
+      "overflow": false,
+      "insideViewport": true
+    }
+  ],
+  "finalFiles": {
+    "comparison.md": "c77a2d3e742b021114670423c2393856881643aac93a1e9ccca3538956472da6",
+    "Companion.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Current.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checksPassed": true,
+  "endedAt": "2026-10-08T00:15:42.506Z",
+  "cleanup": {
+    "id": "81d9d0f8-a723-4133-be53-9a5e80314b76",
+    "stopped": true,
+    "rootPid": 48973,
+    "recordedPids": [
+      48973,
+      48979,
+      48980,
+      48981,
+      48983,
+      48999,
+      49005,
+      49007,
+      49205,
+      49207,
+      49220,
+      49221,
+      49456,
+      49457,
+      49458,
+      49459,
+      49460,
+      49461,
+      49463,
+      49614,
+      49615,
+      49616,
+      49617,
+      49618,
+      49619,
+      49620,
+      49621,
+      49715,
+      49731,
+      49815,
+      49816
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-NLWoPm"
+  },
+  "publishedAt": "2026-10-08T00:17:01.543Z"
+}

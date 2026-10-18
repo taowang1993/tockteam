@@ -1,0 +1,419 @@
+{
+  "ownedId": "c96a11ef-9e65-4ff5-9dab-543b56f58d79",
+  "rootPid": 22677,
+  "startedAt": "2026-10-07T17:39:13.769Z",
+  "captures": [
+    {
+      "file": "creation-commands.png",
+      "path": "/tmp/tocktutor-creation-palette.noindex-oVKKlm/creation-commands.png",
+      "sha256": "94bffe35773749978d535e3109617f7ac0b154e91e22b9751ca3fe42aadaaaac",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/comparison.md",
+        "phase": "ready",
+        "visibleModes": [
+          "source"
+        ],
+        "activePath": "comparison.md",
+        "inputs": [
+          {
+            "label": "Search Commands",
+            "value": "New"
+          }
+        ],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•comparison.md\nFiles\ncomparison\nvault\ncomparison\n# Workshop Notes\n\n\nKeep this note draft while trying the new commands.\n\n\nUnpublished original draft.\n\n\nUnsaved changes.\n0 backlinks\nSource\n14 words\n99 characters\nCommand Palette\nSearch Commands\nCommands\nNew Base\nNew Canvas\nNew Folder\nNew Note\nNew Note to the Right\nNew Tab\nOpen Current Note in New Window\nMerge Entire Note With…\nMinimize Window\n↑↓\nto navigate\n↵\nto use\nesc\nto dismiss"
+      },
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-creation-palette-proof/creation-commands.png"
+    },
+    {
+      "file": "new-folder.png",
+      "path": "/tmp/tocktutor-creation-palette.noindex-oVKKlm/new-folder.png",
+      "sha256": "6178eb023b1822e2e12a145e83b534e53cdd21e8e82c51bb795d69f441ec0ae3",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/comparison.md",
+        "phase": "ready",
+        "visibleModes": [
+          "source"
+        ],
+        "activePath": "comparison.md",
+        "inputs": [
+          {
+            "label": "Folder Path",
+            "value": "Palette Notes"
+          }
+        ],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•comparison.md\nFiles\ncomparison\nvault\ncomparison\n# Workshop Notes\n\n\nKeep this note draft while trying the new commands.\n\n\nUnpublished original draft.\n\n\nUnsaved changes.\n0 backlinks\nSource\n14 words\n99 characters\nNew Folder\nFolder Path\nCancel\nNew Folder"
+      },
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-creation-palette-proof/new-folder.png"
+    },
+    {
+      "file": "new-canvas.png",
+      "path": "/tmp/tocktutor-creation-palette.noindex-oVKKlm/new-canvas.png",
+      "sha256": "02526623b4bd9e53500983a67080c74a1d734aff4b09c1f420c66be143aa7f8a",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Palette%20Notes/Map.canvas",
+        "phase": "ready",
+        "visibleModes": [
+          "canvas"
+        ],
+        "activePath": "Palette Notes/Map.canvas",
+        "inputs": [],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•comparison.md\nMap.canvas\nFiles\nPalette Notes\nMap\nCANVAS\ncomparison\nvault\nMap\nAdd Text Card\nAdd Link Card\nAdd File Card\nAdd Group\n100%\nPalette Notes/Map.canvas opened.\n0 backlinks\nLive Preview\n2 words\n24 characters"
+      },
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-creation-palette-proof/new-canvas.png"
+    },
+    {
+      "file": "new-note-to-right.png",
+      "path": "/tmp/tocktutor-creation-palette.noindex-oVKKlm/new-note-to-right.png",
+      "sha256": "cdd351d7a11081b1681fb485f515effa2dbf1232b4b2c3e7504db0b71d1f59cc",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Palette%20Notes/Companion.md",
+        "phase": "ready",
+        "visibleModes": [
+          "source",
+          "live-preview"
+        ],
+        "activePath": "Palette Notes/Companion.md",
+        "inputs": [],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•comparison.md\nMap.canvas\nCompanion.md\nFiles\nPalette Notes\nCompanion\nMap\nCANVAS\ncomparison\nvault\ncomparison\n# Workshop Notes\n\n\nKeep this note draft while trying the new commands.\n\n\nUnpublished original draft.\n\n\nCompanion\n\n\n\n\nPalette Notes/Companion.md opened.\n0 backlinks\nLive Preview\n0 words\n0 characters"
+      },
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-07-tocktutor-creation-palette-proof/new-note-to-right.png"
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "supersededTreeReads": [
+    {
+      "url": "http://127.0.0.1:51268/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "folder"
+    },
+    {
+      "url": "http://127.0.0.1:51268/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "folder"
+    },
+    {
+      "url": "http://127.0.0.1:51268/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "canvas"
+    },
+    {
+      "url": "http://127.0.0.1:51268/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "canvas"
+    },
+    {
+      "url": "http://127.0.0.1:51268/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "canvas"
+    },
+    {
+      "url": "http://127.0.0.1:51268/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-right"
+    },
+    {
+      "url": "http://127.0.0.1:51268/api/tocktutorWorkbench/listTree",
+      "error": "net::ERR_ABORTED",
+      "mutation": "note-right"
+    }
+  ],
+  "cancellationScope": "Only owned-origin listTree ERR_ABORTED during these explicit creation workflows; refreshTree cancels superseded reads. All other request failures remain fatal. Fresh rendered files and actual final vault bytes must still match.",
+  "loadedClients": [
+    {
+      "packageId": "@tockteam/skins",
+      "loadedUrl": "http://127.0.0.1:51268/plugins/",
+      "loadedSha256": "02d3ef839c1e22d74d272b32c67f621a9dcfd3b3cc2147f5d35d1190918982fb",
+      "loadedBytes": 16535925,
+      "copiedSha256": "b290202240dd24f121afbbe4515abb16d912eeee220a81e1969be00a4339daa2",
+      "copiedBytes": 1954591,
+      "framedSha256": "8f222e80fd6936aa49f2cf8d80d1aed9d16e638691c2a24401c8fdb236bf93bb",
+      "framedOffset": 12905873,
+      "exactFullBytesLoaded": true
+    },
+    {
+      "packageId": "@tockteam/tocktutor-workbench",
+      "loadedUrl": "http://127.0.0.1:51268/plugins/",
+      "loadedSha256": "02d3ef839c1e22d74d272b32c67f621a9dcfd3b3cc2147f5d35d1190918982fb",
+      "loadedBytes": 16535925,
+      "copiedSha256": "036f17ce3fae2d86d6e832b53446439abafe9ac4b62aa68301d282d1e55cd5b5",
+      "copiedBytes": 6400083,
+      "framedSha256": "3658ae3add333c2a23d5ffc89a33951060eac9a6e957411ad8e043dca4d89cf0",
+      "framedOffset": 125532,
+      "exactFullBytesLoaded": true
+    }
+  ],
+  "sourcePins": {
+    "/Users/taowang/projects/tockteam/src/desktop-native-policy.ts": "f6c5f75fff13f576880b17860dcf06fbc934700d692ae9fe02c74f88bb98d8b2",
+    "/Users/taowang/projects/tockteam/scripts/tocktutor-creation-palette-proof.mjs": "33442e23ac7c6bbcd517981ecef8f7a89595eea774e790dd68d599c643cf4f20",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts": "c31e24532077272decc0f919e095e51763d07f35ece0f5b3e384f50797857ede",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx": "13cf2a32b0fb8b6523e8a78b79b8c64af4ed6e66ff4e2a864c0457bc1be6f17a",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts": "2c3490250518fd48a366bceacee757992f71bc35d85c6a0d78d95c4347b9442b",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts": "ae258a7c77e5cbac71d749e7be447e7b782b7ce2b4aea3e5f0203b0ed965aa22",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts": "819a0b52c3cfcf039eba9c524bedb1dd9e0fff1749950de5ff0a49a12a27ab9c"
+  },
+  "runtimePins": {
+    "/tmp/tocktutor-creation-palette.noindex-oVKKlm/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/index.js": "cd80215c283ec76ca641b327b816dcaf951f7557d52dc17563e219cb20676c95",
+    "/tmp/tocktutor-creation-palette.noindex-oVKKlm/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/index.d.ts": "3de0051110def079d1e1ad587b212d6db96a8f9b10a0f7a34671eca997fdb309"
+  },
+  "currentMainSha256": "b586e3effe719c0b691a1badfc18bc2246b32e80b226694be23425e0fca57c66",
+  "binding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "scope": "Real isolated Desktop command/Host flows. CSS geometry emulated. Clipboard write is intercepted ONLY on the owned renderer; no native clipboard, OS protocol handoff, shortcuts, installed/full-suite or human acceptance.",
+  "cleanupPending": false,
+  "publication": true,
+  "appearances": [
+    {
+      "name": "Default",
+      "theme": "Light",
+      "scheme": "light",
+      "skin": null,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "systemDark": true,
+      "textContrast": 18.896452054380127,
+      "inputContrast": 21,
+      "focused": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Default",
+      "theme": "Dark",
+      "scheme": "dark",
+      "skin": null,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "systemDark": false,
+      "textContrast": 15.95286574315298,
+      "inputContrast": 11.201788790415135,
+      "focused": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Navy",
+      "theme": "Light",
+      "scheme": "light",
+      "skin": "tockteam-skin-navy",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "systemDark": true,
+      "textContrast": 12.980894386787863,
+      "inputContrast": 21,
+      "focused": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Navy",
+      "theme": "Dark",
+      "scheme": "dark",
+      "skin": "tockteam-skin-navy",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "systemDark": false,
+      "textContrast": 14.999134677756654,
+      "inputContrast": 11.201788790415135,
+      "focused": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Jade",
+      "theme": "Light",
+      "scheme": "light",
+      "skin": "tockteam-skin-jade",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "systemDark": true,
+      "textContrast": 12.539701567157891,
+      "inputContrast": 21,
+      "focused": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Jade",
+      "theme": "Dark",
+      "scheme": "dark",
+      "skin": "tockteam-skin-jade",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "systemDark": false,
+      "textContrast": 15.216209781330681,
+      "inputContrast": 11.201788790415135,
+      "focused": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Ember",
+      "theme": "Light",
+      "scheme": "light",
+      "skin": "tockteam-skin-ember",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "systemDark": true,
+      "textContrast": 13.198254227619962,
+      "inputContrast": 21,
+      "focused": true,
+      "overflow": false,
+      "insideViewport": true
+    },
+    {
+      "name": "Ember",
+      "theme": "Dark",
+      "scheme": "dark",
+      "skin": "tockteam-skin-ember",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "systemDark": false,
+      "textContrast": 15.355121898532204,
+      "inputContrast": 11.201788790415135,
+      "focused": true,
+      "overflow": false,
+      "insideViewport": true
+    }
+  ],
+  "commandCount": 89,
+  "canvasBoardEditable": true,
+  "copiedLink": "tocktutor://open?vault=vault%3A211e9bb85b940a73a7369ba7d6f555038c513a7addf4b3a345246efca111dbf0&file=comparison.md",
+  "draftPreserved": true,
+  "realHostFolderAndDocumentCreation": true,
+  "checksPassed": true,
+  "endedAt": "2026-10-07T17:39:19.199Z",
+  "cleanup": {
+    "id": "c96a11ef-9e65-4ff5-9dab-543b56f58d79",
+    "stopped": true,
+    "rootPid": 22677,
+    "recordedPids": [
+      22677,
+      22683,
+      22684,
+      22685,
+      22687,
+      22697,
+      22708,
+      22876,
+      22880,
+      23116,
+      23117,
+      23118,
+      23119,
+      23120,
+      23121,
+      23122,
+      23123,
+      23281,
+      23282,
+      23283,
+      23284,
+      23401,
+      23433,
+      23434
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-u39iSc"
+  },
+  "publishedAt": "2026-10-07T17:42:06.261Z"
+}

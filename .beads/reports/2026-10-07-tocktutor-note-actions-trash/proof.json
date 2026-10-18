@@ -1,0 +1,1640 @@
+{
+  "schemaVersion": 1,
+  "task": "tockteam-co78",
+  "publishedAt": "2026-10-07T04:00:32.446Z",
+  "publicationAllowlist": [
+    "tocktutor-note-actions-menu.png"
+  ],
+  "capture": {
+    "file": "tocktutor-note-actions-menu.png",
+    "publishedPath": ".agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-trash/tocktutor-note-actions-menu.png",
+    "sha256": "6a1b543fa42ccf59a7778f6545d60f08885ebb6b302f6bbf63764a7234c6c0ea",
+    "bytes": 308120,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "at": "2026-10-07T03:46:55.486Z",
+    "state": {
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "phase": "ready",
+      "fontsReady": true,
+      "firstParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+      "activeTabs": [
+        "comparison.md"
+      ],
+      "horizontalOverflow": false
+    },
+    "after": {
+      "route": "/tocktutor/comparison.md",
+      "mode": "live-preview",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "phase": "ready",
+      "fontsReady": true,
+      "firstParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+      "activeTabs": [
+        "comparison.md"
+      ],
+      "horizontalOverflow": false
+    },
+    "rendererGeometryEmulated": true
+  },
+  "capturedColor": {
+    "at": "2026-10-07T03:46:55.530Z",
+    "color": "rgb(251, 70, 76)",
+    "iconColor": "rgb(251, 70, 76)",
+    "highlighted": false,
+    "label": "Move File to Trash",
+    "route": "/tocktutor/comparison.md",
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "theme": "dark",
+    "rootSkin": null,
+    "skin": null,
+    "afterExactCapture": true
+  },
+  "appearances": [
+    {
+      "name": "Default",
+      "theme": "light",
+      "normal": {
+        "text": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "icon": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "fill": [
+          245,
+          245,
+          246,
+          255
+        ],
+        "textContrast": 5.764088191419175,
+        "iconContrast": 5.764088191419175,
+        "semanticRecipe": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "normalNavigationIcon": [
+          102,
+          104,
+          107,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "hover": {
+        "text": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "icon": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "fill": [
+          232,
+          233,
+          235,
+          255
+        ],
+        "textContrast": 5.169603648808533,
+        "iconContrast": 5.169603648808533,
+        "semanticRecipe": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "normalNavigationIcon": [
+          102,
+          104,
+          107,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "keyboard": {
+        "text": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "icon": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "fill": [
+          232,
+          233,
+          235,
+          255
+        ],
+        "textContrast": 5.169603648808533,
+        "iconContrast": 5.169603648808533,
+        "semanticRecipe": [
+          192,
+          19,
+          19,
+          255
+        ],
+        "normalNavigationIcon": [
+          102,
+          104,
+          107,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Default",
+      "theme": "dark",
+      "normal": {
+        "text": [
+          251,
+          70,
+          76,
+          255
+        ],
+        "icon": [
+          251,
+          70,
+          76,
+          255
+        ],
+        "fill": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "textContrast": 4.828498892461981,
+        "iconContrast": 4.828498892461981,
+        "semanticRecipe": [
+          243,
+          122,
+          122,
+          255
+        ],
+        "normalNavigationIcon": [
+          165,
+          166,
+          167,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "hover": {
+        "text": [
+          251,
+          106,
+          111,
+          255
+        ],
+        "icon": [
+          251,
+          106,
+          111,
+          255
+        ],
+        "fill": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "textContrast": 4.713357365580152,
+        "iconContrast": 4.713357365580152,
+        "semanticRecipe": [
+          243,
+          122,
+          122,
+          255
+        ],
+        "normalNavigationIcon": [
+          165,
+          166,
+          167,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "keyboard": {
+        "text": [
+          251,
+          106,
+          111,
+          255
+        ],
+        "icon": [
+          251,
+          106,
+          111,
+          255
+        ],
+        "fill": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "textContrast": 4.713357365580152,
+        "iconContrast": 4.713357365580152,
+        "semanticRecipe": [
+          243,
+          122,
+          122,
+          255
+        ],
+        "normalNavigationIcon": [
+          165,
+          166,
+          167,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": null,
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Navy",
+      "theme": "light",
+      "normal": {
+        "text": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "icon": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "fill": [
+          245,
+          250,
+          251,
+          255
+        ],
+        "textContrast": 6.517112966630512,
+        "iconContrast": 6.517112966630512,
+        "semanticRecipe": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "normalNavigationIcon": [
+          107,
+          125,
+          132,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "hover": {
+        "text": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "icon": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "fill": [
+          224,
+          236,
+          239,
+          255
+        ],
+        "textContrast": 5.688757248899855,
+        "iconContrast": 5.688757248899855,
+        "semanticRecipe": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "normalNavigationIcon": [
+          107,
+          125,
+          132,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "keyboard": {
+        "text": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "icon": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "fill": [
+          224,
+          236,
+          239,
+          255
+        ],
+        "textContrast": 5.688757248899855,
+        "iconContrast": 5.688757248899855,
+        "semanticRecipe": [
+          148,
+          62,
+          79,
+          255
+        ],
+        "normalNavigationIcon": [
+          107,
+          125,
+          132,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Navy",
+      "theme": "dark",
+      "normal": {
+        "text": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "icon": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "fill": [
+          11,
+          34,
+          48,
+          255
+        ],
+        "textContrast": 7.264365351026663,
+        "iconContrast": 7.264365351026663,
+        "semanticRecipe": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          167,
+          174,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "hover": {
+        "text": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "icon": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "fill": [
+          20,
+          49,
+          65,
+          255
+        ],
+        "textContrast": 6.04370482102194,
+        "iconContrast": 6.04370482102194,
+        "semanticRecipe": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          167,
+          174,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "keyboard": {
+        "text": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "icon": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "fill": [
+          20,
+          49,
+          65,
+          255
+        ],
+        "textContrast": 6.04370482102194,
+        "iconContrast": 6.04370482102194,
+        "semanticRecipe": [
+          251,
+          140,
+          157,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          167,
+          174,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-navy",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Jade",
+      "theme": "light",
+      "normal": {
+        "text": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "icon": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "fill": [
+          246,
+          250,
+          245,
+          255
+        ],
+        "textContrast": 6.44272036171942,
+        "iconContrast": 6.44272036171942,
+        "semanticRecipe": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "normalNavigationIcon": [
+          111,
+          128,
+          118,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "hover": {
+        "text": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "icon": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "fill": [
+          226,
+          237,
+          229,
+          255
+        ],
+        "textContrast": 5.655644436847189,
+        "iconContrast": 5.655644436847189,
+        "semanticRecipe": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "normalNavigationIcon": [
+          111,
+          128,
+          118,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "keyboard": {
+        "text": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "icon": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "fill": [
+          226,
+          237,
+          229,
+          255
+        ],
+        "textContrast": 5.655644436847189,
+        "iconContrast": 5.655644436847189,
+        "semanticRecipe": [
+          149,
+          63,
+          75,
+          255
+        ],
+        "normalNavigationIcon": [
+          111,
+          128,
+          118,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Jade",
+      "theme": "dark",
+      "normal": {
+        "text": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "icon": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "fill": [
+          11,
+          36,
+          30,
+          255
+        ],
+        "textContrast": 7.3017251825933,
+        "iconContrast": 7.3017251825933,
+        "semanticRecipe": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          169,
+          162,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "hover": {
+        "text": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "icon": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "fill": [
+          19,
+          51,
+          41,
+          255
+        ],
+        "textContrast": 6.12109891323892,
+        "iconContrast": 6.12109891323892,
+        "semanticRecipe": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          169,
+          162,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "keyboard": {
+        "text": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "icon": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "fill": [
+          19,
+          51,
+          41,
+          255
+        ],
+        "textContrast": 6.12109891323892,
+        "iconContrast": 6.12109891323892,
+        "semanticRecipe": [
+          251,
+          141,
+          155,
+          255
+        ],
+        "normalNavigationIcon": [
+          148,
+          169,
+          162,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-jade",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Ember",
+      "theme": "light",
+      "normal": {
+        "text": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "icon": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "fill": [
+          255,
+          250,
+          244,
+          255
+        ],
+        "textContrast": 6.96551044285708,
+        "iconContrast": 6.96551044285708,
+        "semanticRecipe": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "normalNavigationIcon": [
+          134,
+          121,
+          110,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "hover": {
+        "text": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "icon": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "fill": [
+          246,
+          234,
+          225,
+          255
+        ],
+        "textContrast": 6.119416491451591,
+        "iconContrast": 6.119416491451591,
+        "semanticRecipe": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "normalNavigationIcon": [
+          134,
+          121,
+          110,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "keyboard": {
+        "text": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "icon": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "fill": [
+          246,
+          234,
+          225,
+          255
+        ],
+        "textContrast": 6.119416491451591,
+        "iconContrast": 6.119416491451591,
+        "semanticRecipe": [
+          149,
+          56,
+          58,
+          255
+        ],
+        "normalNavigationIcon": [
+          134,
+          121,
+          110,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "light",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "escapeFocusRestored": true
+    },
+    {
+      "name": "Ember",
+      "theme": "dark",
+      "normal": {
+        "text": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "icon": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "fill": [
+          33,
+          26,
+          21,
+          255
+        ],
+        "textContrast": 7.865409689369483,
+        "iconContrast": 7.865409689369483,
+        "semanticRecipe": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "normalNavigationIcon": [
+          169,
+          158,
+          151,
+          255
+        ],
+        "highlighted": false,
+        "focused": false,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "hover": {
+        "text": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "icon": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "fill": [
+          63,
+          44,
+          31,
+          255
+        ],
+        "textContrast": 6.045821070227536,
+        "iconContrast": 6.045821070227536,
+        "semanticRecipe": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "normalNavigationIcon": [
+          169,
+          158,
+          151,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "keyboard": {
+        "text": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "icon": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "fill": [
+          63,
+          44,
+          31,
+          255
+        ],
+        "textContrast": 6.045821070227536,
+        "iconContrast": 6.045821070227536,
+        "semanticRecipe": [
+          255,
+          143,
+          150,
+          255
+        ],
+        "normalNavigationIcon": [
+          169,
+          158,
+          151,
+          255
+        ],
+        "highlighted": true,
+        "focused": true,
+        "theme": "dark",
+        "rootSkin": null,
+        "skin": "tockteam-skin-ember",
+        "systemDark": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "label": "Move File to Trash",
+        "stroke": "currentColor",
+        "menuCount": 19
+      },
+      "escapeFocusRestored": true
+    }
+  ],
+  "interactions": {
+    "outsideDismissed": true,
+    "narrow": {
+      "x": 548.5,
+      "y": 80,
+      "right": 763.7890625,
+      "bottom": 641
+    },
+    "viewportRestored": true,
+    "noDestructiveActionInvoked": true
+  },
+  "minimumTextContrast": 4.713357365580152,
+  "reference": {
+    "path": ".agents/uiux/tocktutor/screenshots/obsidian-note-actions.png",
+    "sha256": "905955a1f28a5695eab6b6652912950fdb3cee26fe13c8d66c533a8160201288",
+    "unchanged": true,
+    "color": "Approximately #fb464c after ICC-aware sRGB conversion; reference raster rounding differs by about one green-channel value."
+  },
+  "note": {
+    "path": "comparison.md",
+    "bytes": 1324,
+    "sha256": "3a55316a7e1628a2a4e7c7167662556322c10ae1691a7cfe519856cbade091e5",
+    "exactCanonicalFixtureCopy": true,
+    "newFullObsidianFileByteEqualityClaim": false
+  },
+  "runtimeWitness": {
+    "clients": [
+      {
+        "packageId": "@tockteam/skins",
+        "rawSha256": "7453e1f8031fb9bbacb407be7e68724e6e2febc900c52fefdddcb7401c8b1bce",
+        "rawBytes": 1868022,
+        "mapSha256": "47623712280d67292ede8ff8f985eb450a9251b4e9178efaf7f26ac4fc72b04b",
+        "removedDirectives": [
+          {
+            "kind": "sourceMappingURL",
+            "rule": "(?:\\r?\\n)?\\/\\/# sourceMappingURL=[^\\r\\n]*(?:\\r?\\n)?$",
+            "exactBytesBase64": "Ci8vIyBzb3VyY2VNYXBwaW5nVVJMPWNsaWVudC5qcy5tYXAK",
+            "sha256": "1dce46198cbc1bc5f8e94013f61108e1e8c683e68a62a4639660411664b93777",
+            "bytes": 36
+          }
+        ],
+        "normalizedExecutableSha256": "2f49475631fa437c41088cfe4e5bde6e1a1bd51841f3eb8801546246e6b03c68",
+        "normalizedExecutableBytes": 1867987,
+        "registrationPrefix": "window.__ModuleLoader__.load({ id: \"@tockteam/skins\", factory: (require) => { var module = { exports: {} }; var exports = module.exports;\n",
+        "registrationFooter": "return module.exports; } });\n",
+        "comboSuffixHex": "3b0a",
+        "normalizedPayloadSha256": "ccdebd3d6c894c5d567c51d4e27f6656372d629c401e30040df1259355e793cd",
+        "observedScript": "http://127.0.0.1:49598/plugins/",
+        "observedScriptSha256": "171b9b45168282b231d95c1062878c557c5cee5ead50d08b4db37ece0b987dd5",
+        "observedBytes": 16429970,
+        "payloadOffset": 12886689,
+        "wholeNormalizedPayloadMatched": true,
+        "exactRawOutputLoaded": false
+      },
+      {
+        "packageId": "@tockteam/tocktutor-workbench",
+        "rawSha256": "654d22ef8626a4039895e3142245756ac353fe17a17092f139af54c8dcdc5852",
+        "rawBytes": 6381115,
+        "mapSha256": "562b9500414f72b514130edb5318e70cc7a10e7535f20b22666776738d09357e",
+        "removedDirectives": [
+          {
+            "kind": "sourceMappingURL",
+            "rule": "(?:\\r?\\n)?\\/\\/# sourceMappingURL=[^\\r\\n]*(?:\\r?\\n)?$",
+            "exactBytesBase64": "Ci8vIyBzb3VyY2VNYXBwaW5nVVJMPWNsaWVudC5qcy5tYXAK",
+            "sha256": "1dce46198cbc1bc5f8e94013f61108e1e8c683e68a62a4639660411664b93777",
+            "bytes": 36
+          }
+        ],
+        "normalizedExecutableSha256": "05ac5c621b90dfb7962037d64fdfa8681b6dc0d3da70d3ada51f015f448c3443",
+        "normalizedExecutableBytes": 6381080,
+        "registrationPrefix": "window.__ModuleLoader__.load({ id: \"@tockteam/tocktutor-workbench\", factory: (require) => { var module = { exports: {} }; var exports = module.exports;\n",
+        "registrationFooter": "return module.exports; } });\n",
+        "comboSuffixHex": "3b0a",
+        "normalizedPayloadSha256": "f7f6caad92f86014bbb8a8b76676ede1986d639384bc3565b1ee66cfb987ccae",
+        "observedScript": "http://127.0.0.1:49598/plugins/",
+        "observedScriptSha256": "171b9b45168282b231d95c1062878c557c5cee5ead50d08b4db37ece0b987dd5",
+        "observedBytes": 16429970,
+        "payloadOffset": 125532,
+        "wholeNormalizedPayloadMatched": true,
+        "exactRawOutputLoaded": false
+      }
+    ],
+    "loaderHash": "a267ccad60db18009838626cf964d9022d9183f59a4be19330a9c447a0b0c8db",
+    "exactLoaderExecutionClaim": false,
+    "freshSelectedClients": true,
+    "sharedGeneratedOutputsTouched": false,
+    "privatePreparationSha256": "5a14e4a3b43235588944a60bfe077765214b2051ef3fe01482db6450366da172"
+  },
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "startupWarnings": [
+    {
+      "at": "2026-10-07T03:46:42.771Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "lineNumber": 2,
+      "sourceId": "nullelectron/js2c/sandbox_bundle"
+    },
+    {
+      "at": "2026-10-07T03:46:42.797Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "lineNumber": 2,
+      "sourceId": "nullelectron/js2c/sandbox_bundle"
+    },
+    {
+      "at": "2026-10-07T03:46:45.320Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "lineNumber": 2,
+      "sourceId": "nullelectron/js2c/sandbox_bundle"
+    },
+    {
+      "at": "2026-10-07T03:46:54.435Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "lineNumber": 2,
+      "sourceId": "nullelectron/js2c/sandbox_bundle"
+    },
+    {
+      "at": "2026-10-07T03:46:55.116Z",
+      "event": "renderer-console",
+      "contentsId": 1,
+      "level": 2,
+      "message": "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+      "lineNumber": 3283,
+      "sourceId": "http://127.0.0.1:49598/plugins/"
+    }
+  ],
+  "warnings": [],
+  "placement": {
+    "pid": 38489,
+    "events": [
+      {
+        "windowId": 1,
+        "displayId": 44,
+        "bounds": {
+          "x": 1512,
+          "y": 96,
+          "width": 1366,
+          "height": 994
+        },
+        "visible": true,
+        "focused": false
+      }
+    ],
+    "ready": true,
+    "display": {
+      "accelerometerSupport": "unknown",
+      "bounds": {
+        "x": 1512,
+        "y": 66,
+        "width": 1366,
+        "height": 1024
+      },
+      "colorDepth": 24,
+      "colorSpace": "{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}",
+      "depthPerComponent": 8,
+      "detected": true,
+      "displayFrequency": 60,
+      "id": 44,
+      "internal": false,
+      "label": "OpenDisplay — iPad",
+      "maximumCursorSize": {
+        "width": 0,
+        "height": 0
+      },
+      "monochrome": false,
+      "nativeOrigin": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "scaleFactor": 2,
+      "size": {
+        "width": 1366,
+        "height": 1024
+      },
+      "workArea": {
+        "x": 1512,
+        "y": 96,
+        "width": 1366,
+        "height": 994
+      },
+      "workAreaSize": {
+        "width": 1366,
+        "height": 994
+      },
+      "touchSupport": "unknown"
+    }
+  },
+  "cleanup": {
+    "id": "4293aa08-49b4-4589-8ea7-43d92d2153e1",
+    "stopped": true,
+    "rootPid": 38489,
+    "recordedPids": [
+      38489,
+      38493,
+      38494,
+      38495,
+      38496,
+      38500,
+      38557,
+      38771,
+      38775,
+      39014,
+      39015,
+      39016,
+      39017,
+      39018,
+      39019,
+      39020,
+      39021,
+      39163,
+      39164,
+      39165,
+      39166,
+      39304
+    ],
+    "recordedProcesses": [
+      {
+        "pid": 38489,
+        "birth": "Wed Oct  7 11:46:42 2026"
+      },
+      {
+        "pid": 38493,
+        "birth": "Wed Oct  7 11:46:42 2026"
+      },
+      {
+        "pid": 38494,
+        "birth": "Wed Oct  7 11:46:42 2026"
+      },
+      {
+        "pid": 38495,
+        "birth": "Wed Oct  7 11:46:42 2026"
+      },
+      {
+        "pid": 38496,
+        "birth": "Wed Oct  7 11:46:42 2026"
+      },
+      {
+        "pid": 38500,
+        "birth": "Wed Oct  7 11:46:43 2026"
+      },
+      {
+        "pid": 38557,
+        "birth": "Wed Oct  7 11:46:44 2026"
+      },
+      {
+        "pid": 38771,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 38775,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 39014,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 39015,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 39016,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 39017,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 39018,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 39019,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 39020,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 39021,
+        "birth": "Wed Oct  7 11:46:45 2026"
+      },
+      {
+        "pid": 39163,
+        "birth": "Wed Oct  7 11:46:46 2026"
+      },
+      {
+        "pid": 39164,
+        "birth": "Wed Oct  7 11:46:46 2026"
+      },
+      {
+        "pid": 39165,
+        "birth": "Wed Oct  7 11:46:46 2026"
+      },
+      {
+        "pid": 39166,
+        "birth": "Wed Oct  7 11:46:46 2026"
+      },
+      {
+        "pid": 39304,
+        "birth": "Wed Oct  7 11:46:54 2026"
+      }
+    ],
+    "remaining": [],
+    "evidenceSource": "extended_display.stop Tool Response",
+    "driverRootPid": 39297,
+    "independentRecordedActorsAbsent": 72
+  },
+  "priorAttempts": [
+    {
+      "kind": "Freshness admission failed before any CDP work",
+      "rootPid": 36406,
+      "stopped": true
+    },
+    {
+      "kind": "Eight appearances passed; second onboarding wait prevented capture",
+      "rootPid": 37510,
+      "stopped": true
+    }
+  ],
+  "preservation": {
+    "protectedRecordsCheckedBeforePublication": 8864,
+    "existingSourceAndTestHunksPreserved": true,
+    "canonicalScreenshotsUnchanged": true,
+    "sixSetPublicationUnchanged": true,
+    "onlyGallerySection": "note-actions",
+    "galleryBeforeSha256": "e114f086ae987d5b5250a3c90811f3e85fa7a6dcf1b4f7df8dbde1cab0806158"
+  },
+  "sourcePaths": [
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+    "plugins/skins/src/client/tailwind.css",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/route-panel-controls.test.tsx",
+    "tests/tailwind.test.ts"
+  ],
+  "verificationHelpers": [
+    "scripts/tocktutor-note-actions-checks.mjs",
+    "tests/tocktutor-trash-color-gallery.test.ts"
+  ],
+  "review": {
+    "references": [
+      "Code Simplification",
+      "Security and Hardening",
+      "Performance Optimization"
+    ],
+    "newMaterialFindings": 0
+  },
+  "scope": {
+    "sourceAndIsolatedRendererOnly": true,
+    "humanVisualAcceptance": false,
+    "fullFlowAcceptance": false,
+    "installedAcceptance": false,
+    "nativeShortcutAcceptance": false,
+    "defaultHomeAcceptance": false,
+    "sdkAcceptance": false,
+    "b1Unchanged": true,
+    "gitMutations": false
+  }
+}

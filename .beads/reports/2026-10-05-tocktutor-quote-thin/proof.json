@@ -1,0 +1,864 @@
+{
+  "id": "tockteam-rcxr-2026-10-05",
+  "status": "capture-verified-user-review-pending",
+  "publicationAllowlist": [
+    "tocktutor-live-preview-lower.png"
+  ],
+  "capture": {
+    "product": "TockTutor Source-Built Desktop",
+    "captureScope": "real-desktop",
+    "refreshId": "tockteam-rcxr-2026-10-05",
+    "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
+    "sourceDirty": true,
+    "sourceProvenance": "Root build and quick stage with only the quote width changed from 4px to 2px. Existing tooltip changes remain separate and uncommitted. SDK source was held from 03:49:31Z through 03:50:40Z; its compiled snapshot is not SDK acceptance. No later SDK source was rebuilt.",
+    "route": "/tocktutor/comparison.md",
+    "path": "comparison.md",
+    "mode": "live-preview",
+    "contentSha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2",
+    "noteBytes": 1413,
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2
+    },
+    "theme": "dark",
+    "skin": null,
+    "capturedAt": "2026-10-05T03:51:31.214Z",
+    "sha256": "152985b89ed20a6075317850b198ab86949d112e403dc711f469190598afab1f",
+    "bytes": 269628,
+    "visibleState": {
+      "capturedAt": "2026-10-05T03:51:31.214Z",
+      "route": "/tocktutor/comparison.md",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "rootColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "color": "rgb(166, 138, 249)",
+      "expected": "rgb(166, 138, 249)",
+      "linkColor": "rgb(166, 138, 249)",
+      "checkmarkFill": "rgb(166, 138, 249)",
+      "opacity": "1",
+      "width": "2px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "quoteText": "A short quote should begin close to its leading bar.\n\nA second paragraph tests spacing inside the same quote.",
+      "quoteVisible": true,
+      "quoteBounds": {
+        "x": 562,
+        "y": 118,
+        "width": 700,
+        "height": 64
+      },
+      "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+      "visibleHeadings": [
+        "Data",
+        "Code and Notes",
+        "Small Heading"
+      ],
+      "scrollTop": 812.5,
+      "propertyCount": 9,
+      "propertiesExpanded": true,
+      "sourceVisible": false,
+      "fontsReady": true,
+      "errors": [],
+      "failedRequests": [],
+      "region": "lower",
+      "documentMode": "live-preview",
+      "assertionPassed": true
+    },
+    "runtimeErrors": [],
+    "failedRequests": [],
+    "runtimeErrorMonitoring": "App-scoped Playwright pageerror, console-error and failed-request listeners before navigation, through eight appearances and capture. Cold-start warnings recorded separately.",
+    "warnings": [
+      "Existing unpackaged Electron CSP warning",
+      "Existing pinned DSH Vue compile-time feature-flags warning"
+    ],
+    "proofFile": ".beads/reports/2026-10-05-tocktutor-quote-thin/proof.json"
+  },
+  "previousCapture": {
+    "product": "TockTutor Source-Built Desktop",
+    "captureScope": "real-desktop",
+    "refreshId": "tockteam-w56a-2026-10-05",
+    "sourceCommit": "09c1675e901c3cb36e99b37b6138903a0a6c3a5d",
+    "sourceDirty": true,
+    "sourceProvenance": "Root build and quick stage with only the quote-color source addition. Existing tooltip changes remain separate and uncommitted. SDK source was held during compilation; later SDK edits are not part of this captured build or its acceptance.",
+    "route": "/tocktutor/comparison.md",
+    "path": "comparison.md",
+    "mode": "live-preview",
+    "contentSha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2",
+    "noteBytes": 1413,
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2
+    },
+    "theme": "dark",
+    "skin": null,
+    "capturedAt": "2026-10-05T02:28:10.872Z",
+    "sha256": "6ba8f5b6493ad5b5caf926638efee2e5f9a8f5695b3a582f49256eaefc88d2ca",
+    "bytes": 269686,
+    "visibleState": {
+      "capturedAt": "2026-10-05T02:28:10.872Z",
+      "route": "/tocktutor/comparison.md",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "rootColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "color": "rgb(166, 138, 249)",
+      "expected": "rgb(166, 138, 249)",
+      "width": "4px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "quoteText": "A short quote should begin close to its leading bar.\n\nA second paragraph tests spacing inside the same quote.",
+      "quoteVisible": true,
+      "quoteBounds": {
+        "x": 562,
+        "y": 118,
+        "width": 700,
+        "height": 64
+      },
+      "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+      "visibleHeadings": [
+        "Data",
+        "Code and Notes",
+        "Small Heading"
+      ],
+      "scrollTop": 812.5,
+      "propertyCount": 9,
+      "propertiesExpanded": true,
+      "sourceVisible": false,
+      "fontsReady": true,
+      "errors": [],
+      "failedRequests": [],
+      "region": "lower",
+      "documentMode": "live-preview",
+      "assertionPassed": true
+    },
+    "runtimeErrors": [],
+    "failedRequests": [],
+    "runtimeErrorMonitoring": "App-scoped Playwright pageerror, console-error and failed-request listeners before navigation, through eight appearances and capture. Cold-start warnings recorded separately.",
+    "warnings": [
+      "Existing unpackaged Electron CSP warning",
+      "Existing pinned DSH Vue compile-time feature-flags warning"
+    ],
+    "proofFile": ".beads/reports/2026-10-05-tocktutor-quote-color/proof.json"
+  },
+  "preservedCaptures": {
+    "obsidian-assistant.png": {
+      "sha256": "0d8b6b156c77089f93773f73d30e1e2ed947bdfc7d7003f433baa30287888f73",
+      "metadataSha256": "0f3fda1dc2255843641c71d84b64478637319b4fd4cc9f61de110897ecd6e587"
+    },
+    "obsidian-attachments-embeds.png": {
+      "sha256": "9a80e504c2ebf66df4a91bddc235dae1b4c371ed2fc2ed136a1576887662ac89",
+      "metadataSha256": "4b4c645cd829d284d6606220bd223681a88996897a3406e2e868eaf814eacee5"
+    },
+    "obsidian-backlinks-unlinked-expanded.png": {
+      "sha256": "c77977cf403b7fd611a9e10fe3cb4d9e65459bd6e4ce19adfcc0eb8f3d92744e",
+      "metadataSha256": "313ea5ea2cc9eccf481c4e911228ac88f130fa2c72a4a712310a6119a853a818"
+    },
+    "obsidian-base.png": {
+      "sha256": "59e539ec93ba1973ff059fb43d034e219cb9b213d7fa66d8bbb51c72b333e6f5",
+      "metadataSha256": "a24909669c067604bdfcd0b9fc2725ab8922dda26f2cad83f9c40ecf366e0207"
+    },
+    "obsidian-bookmarks.png": {
+      "sha256": "990830e335903258b8048ae4b4f2fe89046069ebf44cb70b3a5d270dc509311e",
+      "metadataSha256": "eec084b4df28891b411aeaa98914ca3b4cf089319b44ec0ab33da9868cc4f2c0"
+    },
+    "obsidian-canvas.png": {
+      "sha256": "ad64a2546cee12b440e23dc5e237217cae74354f2fac9e29c61aa9199308f2f5",
+      "metadataSha256": "56e195617365d7cf514a4e6b9850dce85a541be78a7f2c65e319f0ebe3428932"
+    },
+    "obsidian-command-palette.png": {
+      "sha256": "8833e31f6b3885f750029f2ae8ce162c90a35ffbc6de0eca24f1691c949b7498",
+      "metadataSha256": "7c01476d489b089168155a765048a2c32f7709db22632a3fa433e12c3388587b"
+    },
+    "obsidian-file-recovery.png": {
+      "sha256": "ae8f9cbc5023cf36dd88e9188577fd30464e6569bf8f8dde25b8295fa5982d3a",
+      "metadataSha256": "33082a2964f0a9f433104ed1d7e75e5620f2d20beb1defe8605bb66ff61e2224"
+    },
+    "obsidian-graph-global.png": {
+      "sha256": "204c7ee69315270c1e93ba2ca8a67800c6452d196f71be96fd9b41a92ec84baa",
+      "metadataSha256": "873f41dcac35915337d55a91b7fd9c9ed6eaa99755d1d8e0184c1a73f8977db4"
+    },
+    "obsidian-graph-local.png": {
+      "sha256": "a24817e90019ff20308b67ee084f0bd48975c6fc570e0adc1bb31bb0d1928df4",
+      "metadataSha256": "d3969dea8f7f411ec7ccae0d982e3f45406f0509eba0814773134e54d3deab9e"
+    },
+    "obsidian-image-resizing.png": {
+      "sha256": "0f6facd1f69a7de6a9b9b6c3bc003122fb8982c200a11ddea028eae289136a35",
+      "metadataSha256": "8916151b5669f9590a02a11cac4a7258842eaefc7d57f5c94aeb51f02cdd8faf"
+    },
+    "obsidian-image-viewer.png": {
+      "sha256": "ff17a09d1b236882acc3b233427e608540821a937cc05390c2e901f59d9bc945",
+      "metadataSha256": "c400a3747c6f48958cda2276fd71a8f1788c56b2b90dfd54e04240e0f47d0422"
+    },
+    "obsidian-imported-properties.png": {
+      "sha256": "22c5efa5ffe4dfa97c1a0f29b23dca62f3757c1dc0b9e1c64e3799c7044fa236",
+      "metadataSha256": "0d979fbc868f0cb513739b8d0cf15c1b2f4ebeab82dbb005e9ded526d3a5988a"
+    },
+    "obsidian-live-preview-lower.png": {
+      "sha256": "4231cf9d02613e731e9000cb2459359c240e3c909f9d8126db79e6612a4c623c",
+      "metadataSha256": "8e87056a3fec7b8f0a32df86ad624d18dbb2163d348ec0b11de8d1427ed6f92c"
+    },
+    "obsidian-main-editor.png": {
+      "sha256": "daa9eb94e4651602736e27ac3be3fd3cffed7370401a8ea3c697fe4915fffa36",
+      "metadataSha256": "142f10ebbe673b280291054f2faf53b8e5540ed9eab0ecb9ce68af91fd0e415f"
+    },
+    "obsidian-mermaid-editing.png": {
+      "sha256": "15c5292142e21b2f09e83247e77dcc897868039c846b2c288c7c0b38f4028975",
+      "metadataSha256": "588f04b63a928f108c3911897c3cac5480cf786dc51ccf98db23836b9840e00c"
+    },
+    "obsidian-new-note.png": {
+      "sha256": "347c50dd184b1ef28ac9c0466e6aee4348788b85c39ca07f2c55629742b8235b",
+      "metadataSha256": "b4e7e0104e7785041c21d2b587b59af6d9ddfd2d54f982c9422259cb0a1670ed"
+    },
+    "obsidian-note-actions.png": {
+      "sha256": "905955a1f28a5695eab6b6652912950fdb3cee26fe13c8d66c533a8160201288",
+      "metadataSha256": "cbccb1ccdc48c6f488b34542470169c20aa6fa01f3f6f58639093c63c6509f7a"
+    },
+    "obsidian-note-tools.png": {
+      "sha256": "3f30581007db3b17733ba39d95c23387153a0625b6ecf6a7ab5ec265d1d64114",
+      "metadataSha256": "fba2b1c9ef0d6ef144af28ebd4d7e2b7485c4f6f146603a744ca412ac7692687"
+    },
+    "obsidian-properties.png": {
+      "sha256": "fa987f76a48797f19707f33734398bf305eda53c8c24691e449bacf952d894bb",
+      "metadataSha256": "c1ec821086182f2c5eeb753ccd3c131f12dee88a68e6c78a122bf31c6e447dd8"
+    },
+    "obsidian-reading-view.png": {
+      "sha256": "4d4f8565f983eadfcc238af3851092c9a14bc28da6186d8b51484f3f07a0e543",
+      "metadataSha256": "6177cc37b6928502a702a86372eb32c5850e7655b5a01d2a9e36b8d0e1a76461"
+    },
+    "obsidian-search.png": {
+      "sha256": "b7a1f61049b6fb005354b12d2eabc56f4e0c47972307cbeff48a0345adf12eaf",
+      "metadataSha256": "a519ea8ca0bac7af4591173f3437e49e42cc593fdcdfd7e86b50c859fcccbeb9"
+    },
+    "obsidian-settings-community-plugins.png": {
+      "sha256": "ea2785f94ac4731a40b6f22502f85520530b93ff175b603789ee56ea82181132",
+      "metadataSha256": "65e068d92c2a9aba1ba2396b3b0a70b5802b979be7be38346fb80b2bb18b9be6"
+    },
+    "obsidian-settings-general.png": {
+      "sha256": "8a656a2c352a02df037db235bcb84a5448a8f96be1eb2300eced6de5401ba0a0",
+      "metadataSha256": "4611a76fe47c9256b0c936f3a22eb12fdf1e01f5fa852809df9ba928ba6684cc"
+    },
+    "obsidian-source-mode.png": {
+      "sha256": "aba333f988d0abcb156a856237a67dfabaf55becbb14fa2dc9f8b953625d2ac9",
+      "metadataSha256": "0e1d4a52e8d6fcf3261b77bb4f0112b16955e3b392a60fa60b63465385b30d0c"
+    },
+    "obsidian-tags.png": {
+      "sha256": "73e231f020aaad3a24ad13f8759ae0ce22bff9a95de7cbc0553b8549f50163ab",
+      "metadataSha256": "ad45af73560d59b11e27f6220ddccc9635655c9d0868fe57a5dc4ee3ce2f1365"
+    },
+    "obsidian-vault-switcher.png": {
+      "sha256": "f58cde64836f5b5e91142949b97a49f5caf21c394423d5467fbab64d8520764b",
+      "metadataSha256": "067ade85b5d9e363a90e4ce418fa97c624efdeaa2034fa23fab1ca3d2054b74a"
+    },
+    "obsidian-web-viewer.png": {
+      "sha256": "e7e1f12317d33479aef00a2e25647665887fd0195c44e37133d21d3ccbf33b34",
+      "metadataSha256": "10fdcd185d8a27a5495195c7e55d5c5094f75b09bff3abd79f3dd5380c62656e"
+    },
+    "obsidian-workspaces-panes.png": {
+      "sha256": "c7550e8bf635f0e15b3d8e72b2936788f7c4e62e0bb4daab734268c14deb3007",
+      "metadataSha256": "8ea136233678cccf3c8039424ac96bdaaaf8103b1e9467ad33dd7e89936f040b"
+    },
+    "tocktutor-assistant.png": {
+      "sha256": "82b205274a1e9d9c438e47f48098a4a63ee75363b48e64660ff337d33cea7b74",
+      "metadataSha256": "25b393551633225b622504c054777a2a340deb3d9018b141c5a0cd832638cd3b"
+    },
+    "tocktutor-attachments-embeds.png": {
+      "sha256": "7e4eb93c3a9eeede4c640da19d31df39fc45133518f4f0f46dcf1a542dd10d60",
+      "metadataSha256": "bf895e0869c97d57fc2adec7f7131b42d94817dfb3d9284eb2b329f7c1a189b1"
+    },
+    "tocktutor-backlinks-unlinked-expanded.png": {
+      "sha256": "44e5478a22ff1fe566741a63a74f40e012e7c3ab0ba6fda2e0669d636bbd39a4",
+      "metadataSha256": "8128b0ce4e04451dfe87b61894e7f4e07d8bfe56a87e7b938f68c780bb6751fc"
+    },
+    "tocktutor-base.png": {
+      "sha256": "aa1a09fa8a160134e86de5df9d93460378197d0d05d8f6afa749ec9926849c3a",
+      "metadataSha256": "d9217d8a3b8211b4076a86468a33296af3a256f8db3e35c83b7f4a59f3daf8da"
+    },
+    "tocktutor-bookmarks.png": {
+      "sha256": "912750f81fb131d4d20a594ee7db80a37f54be31a3b242afb629470d61808308",
+      "metadataSha256": "6491e1dbf44f65b68b29796dcd2339a5817b95347105f68654fc928df0da380d"
+    },
+    "tocktutor-canvas.png": {
+      "sha256": "517a66cfafcebb3f18cfd0162627ee56cc1d702fbf5a04ecc6850c74a644b30b",
+      "metadataSha256": "f56df6f20d6dd1e62793e9b66230df094745cd38fee17266a316e6cf714002fe"
+    },
+    "tocktutor-command-palette.png": {
+      "sha256": "c6060837ff5f479727bdcfd4bc6dd8d4efbcd0e6533eae94fc267b53edc746c3",
+      "metadataSha256": "76dd4986b30c336de5b95fe75ab5c8701c2b9e85f00c2736cea54d7a3463a84f"
+    },
+    "tocktutor-editor-live-preview.png": {
+      "sha256": "d4205d92ce8403f59edd0d09e39ab0dc608d870bbfb3454331a8c4420dc99b5a",
+      "metadataSha256": "e0b07576bd6169a833e78bbe5dc4fdb3371e6602f78e6e893ec919291e8ecdf2"
+    },
+    "tocktutor-editor-reading.png": {
+      "sha256": "47255c478d6213a99737ef96b931bed778b135c2ae5438ce21fa2bde2414f393",
+      "metadataSha256": "9b427083836487b8685f69ea7cd3b59b94187e21c8df066b8995b8ae3b62ca89"
+    },
+    "tocktutor-editor-source.png": {
+      "sha256": "91648e172b5fee52750c7fda86f88f0620ef50f679d9f3af4adbc83ff9e45c78",
+      "metadataSha256": "09be7d24ff8df7f6db5a85f36a38ed1b293a8d6ce3e05cc91a24f921425beee5"
+    },
+    "tocktutor-file-recovery.png": {
+      "sha256": "83d08061801d4167d002af76d015b1a8182537428d0402893cdab222c4b15606",
+      "metadataSha256": "7023b28be5a13f660df8bd4e24e6b5cf213c8adec89cb96a90b40b84deb9ab02"
+    },
+    "tocktutor-graph-global.png": {
+      "sha256": "16a70566b334b07928b039a3aa90f9c0ee30332dbfc820b1aea67e6b8bd5277b",
+      "metadataSha256": "a67b1e4d8fed8c0b3803f3d6f7955c83c8a504be4cd87ea8dbf63c28283cccd0"
+    },
+    "tocktutor-graph.png": {
+      "sha256": "d50ed238381bb1d82598e64583fc97724073843bfa0f26b987c03ec5c0668242",
+      "metadataSha256": "8478d7bdb39c806e4eb57c47f767a7c80d4002ec17c3b14579e78da04435ff01"
+    },
+    "tocktutor-image-resizing.png": {
+      "sha256": "acc4efe65a531110d23a460c1862b524270e78e9affe0f78646c15d6cd8ec185",
+      "metadataSha256": "e2a9c34984e0e378cfecb8ee839c2fa1381e701acc425ca79bcbde7fdd2ce8c9"
+    },
+    "tocktutor-image-viewer.png": {
+      "sha256": "bd11c7edb1699a25c1fb9e507f6fa8b6b044ba0ceb4be622b585e034416a8344",
+      "metadataSha256": "923c9124e0e7a305cc9ead6c0f132effa38d781f5cda19005db6c17ddd4792c1"
+    },
+    "tocktutor-imported-properties.png": {
+      "sha256": "b1f542750c1afee4590789f33c742b991aa1e16c59814bcd6d1a032959542a74",
+      "metadataSha256": "de30533baf0f48aad432e0c54c1e0d9fc4966b8d3c413d6aafab823405bafe52"
+    },
+    "tocktutor-marketplace.png": {
+      "sha256": "8b484c040870bdd84f133ce29fecb93fd0d1577bd182e2ae5b2fa7efe4155e9e",
+      "metadataSha256": "bd7649fb1e14bd8a49e526fda0cc86e9d1b54d5c977dafe32cb8f39fe6e6f92e"
+    },
+    "tocktutor-mermaid-editing.png": {
+      "sha256": "5aed671e0747503d9b250c90879e7131448f768aaa696738880f543f62f9ad0e",
+      "metadataSha256": "712892adfa70bfbc5b04f03269fa53bfa2714a3f91ea28c18821319198343de5"
+    },
+    "tocktutor-mermaid-live-preview.png": {
+      "sha256": "c4ff04da3ffccf5e7bdd1cb0e1c957da90fbede5e1057c8400c58582a5dc0959",
+      "metadataSha256": "bc8e2ceb723ca2d79e6ce701a99d9b8a3539131ece76fd90e922a43c80179fe1"
+    },
+    "tocktutor-mermaid-reading.png": {
+      "sha256": "5bb406e545ccffd84b93eaaea08c0882c01921b67b94f2350e3a89e02137c47b",
+      "metadataSha256": "ba51aec2adc4a19abb019f1070157e3c3acf8b15315e611192649bb02c3ccaac"
+    },
+    "tocktutor-new-note.png": {
+      "sha256": "90627e0155fc780d33a48cfbd83f6c1a20d9cca9790b4b04b51bc2c0ad102af0",
+      "metadataSha256": "3fde216bad14ba0a83731fd3f197f7e709b2854fa4fae13e697d5eb7ce467438"
+    },
+    "tocktutor-note-actions-menu.png": {
+      "sha256": "3dcb13a9a7706366216155570684cbb0fefee0a485f9bcb2bd6c57effebdf9ff",
+      "metadataSha256": "936d4ee716467aed1d539f6ecaa27f618b1db4f4526a282a5ac464ccdea1dda8"
+    },
+    "tocktutor-note-tools.png": {
+      "sha256": "4e88d634c2d76e88d7b88028321a4fa06ec8b464adf361488598be8c6ccfa51e",
+      "metadataSha256": "541a1e9668dd0829ed0038207b37c0ec99aed8714c063becc8a9b68d1079ca4c"
+    },
+    "tocktutor-properties.png": {
+      "sha256": "d8178a57f87a7d1ae83d5268ed1fb8cf06d1af4a25ac7fd483158ef95cbb7b61",
+      "metadataSha256": "d29ecc01cc6cfd81918d0fd0b25b63727e6258930b154d13575f8b3600e354b7"
+    },
+    "tocktutor-reviews-actions.png": {
+      "sha256": "e539b83a2ba50708d11b8c5b31b3477abcd7d17c9cb2672226ecf967aced2a9b",
+      "metadataSha256": "516aa8e13d0ea4b4d37c27533c09198d28e702926c52346353928bce76b6660b"
+    },
+    "tocktutor-search.png": {
+      "sha256": "c11b570706b8d77035179e9e4f8882a4d07f88a1e372af1061c16522fb4f2f47",
+      "metadataSha256": "765db0b0ec3db22ba26d9088a7c42147bff96700d1ef80f8112f4b7b7a0ea169"
+    },
+    "tocktutor-settings.png": {
+      "sha256": "12db4040f69bd91ddfff8065781af2ff81423ccff5280e58fc50e839e191ad10",
+      "metadataSha256": "3a2555760decb1432ee8e74c4d8549600b75feebcca3d9878b7f4b9a226254bd"
+    },
+    "tocktutor-tags.png": {
+      "sha256": "71e604ce56f3c6c53a4548fdec8368591aff5404b1b78e3bf8a02d0e1f2003a7",
+      "metadataSha256": "63e00b9178b85394e02052225fe3d03d05ce7002355dd45618999be9252e0b2c"
+    },
+    "tocktutor-vault-switcher.png": {
+      "sha256": "46fe52165c64d8fa5f9f7b0e3d6512151f7c3ee4c07d497556f03bd1a893d10e",
+      "metadataSha256": "ecf10c7f63b7ca45c072390c1d2bbce5d7289edf919a004216a28ab250b1dbcd"
+    },
+    "tocktutor-web-viewer-reader.png": {
+      "sha256": "a65a7849dbc3b9be9480ff34194f63720f97900b6cbe96d16d31ee3f6caa512e",
+      "metadataSha256": "76e2a155a1f1885060ca74dceeeaf1241fac9ebf0c1ac484c148f894b156f7dd"
+    },
+    "tocktutor-web-viewer.png": {
+      "sha256": "a4a083772f9cc333dd78ecf88bb6e5eb2cc4af04ad7f6c673216675e6b0a88f7",
+      "metadataSha256": "ae0de0e4fd6659d47d36788cf48804f534fd9acb0982b98515a9cd7e24264e47"
+    },
+    "tocktutor-workspaces-panes.png": {
+      "sha256": "65d784a11ebf9097cc4d1af5f7caf62f13fc8bdc301e96221f362532cbef32b2",
+      "metadataSha256": "308ed75abf81a28d1fbb249daccf7081a04652622cea84ec72d023df2bbe1f1f"
+    }
+  },
+  "unrelatedExistingCapturesUnchanged": 61,
+  "sourceCSS": {
+    "beforeSha256": "9fc3d4a9939e5f7a83a379d2b86e3df9953c14ce405cc06db2820f73c148e340",
+    "afterSha256": "5d7ee6fb676eed74481cca94f88914da118a197b86fec06d4c21099a3dd00971",
+    "formerLine": "& .milkdown .ProseMirror blockquote::before { background-color: var(--dsw-specific-markdown-accent); }",
+    "changedLine": "& .milkdown .ProseMirror blockquote::before { width: 2px; background-color: var(--dsw-specific-markdown-accent); }",
+    "unrelatedChangesPreserved": true
+  },
+  "comparisonFixture": {
+    "path": "comparison.md",
+    "sha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2",
+    "bytes": 1413,
+    "copiedBytesUnchanged": true
+  },
+  "red": {
+    "capturedAt": "2026-10-05T02:28:10.872Z",
+    "route": "/tocktutor/comparison.md",
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "rootColorScheme": "dark",
+    "rootSkin": null,
+    "bodySkin": null,
+    "color": "rgb(166, 138, 249)",
+    "expected": "rgb(166, 138, 249)",
+    "width": "4px",
+    "top": "4px",
+    "bottom": "4px",
+    "radius": "100px",
+    "quoteText": "A short quote should begin close to its leading bar.\n\nA second paragraph tests spacing inside the same quote.",
+    "quoteVisible": true,
+    "quoteBounds": {
+      "x": 562,
+      "y": 118,
+      "width": 700,
+      "height": 64
+    },
+    "renderedParagraph": "Use bold, italic, bold italic, strikethrough, highlighting, and inline code in one paragraph.",
+    "visibleHeadings": [
+      "Data",
+      "Code and Notes",
+      "Small Heading"
+    ],
+    "scrollTop": 812.5,
+    "propertyCount": 9,
+    "propertiesExpanded": true,
+    "sourceVisible": false,
+    "fontsReady": true,
+    "errors": [],
+    "failedRequests": [],
+    "region": "lower",
+    "documentMode": "live-preview",
+    "assertionPassed": true
+  },
+  "appearances": [
+    {
+      "name": "Default",
+      "systemTheme": "dark",
+      "color": "rgb(112, 93, 207)",
+      "expected": "rgb(112, 93, 207)",
+      "linkColor": "rgb(112, 93, 207)",
+      "checkmarkFill": "rgb(112, 93, 207)",
+      "width": "2px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "contrast": 5.053314851835332,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "light",
+      "skin": null
+    },
+    {
+      "name": "Default",
+      "systemTheme": "light",
+      "color": "rgb(166, 138, 249)",
+      "expected": "rgb(166, 138, 249)",
+      "linkColor": "rgb(166, 138, 249)",
+      "checkmarkFill": "rgb(166, 138, 249)",
+      "width": "2px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "contrast": 6.62139709553179,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "dark",
+      "skin": null
+    },
+    {
+      "name": "Navy",
+      "systemTheme": "dark",
+      "color": "rgb(112, 93, 207)",
+      "expected": "rgb(112, 93, 207)",
+      "linkColor": "rgb(112, 93, 207)",
+      "checkmarkFill": "rgb(112, 93, 207)",
+      "width": "2px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "contrast": 4.519549698459454,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "light",
+      "skin": "tockteam-skin-navy"
+    },
+    {
+      "name": "Navy",
+      "systemTheme": "light",
+      "color": "rgb(166, 138, 249)",
+      "expected": "rgb(166, 138, 249)",
+      "linkColor": "rgb(166, 138, 249)",
+      "checkmarkFill": "rgb(166, 138, 249)",
+      "width": "2px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "contrast": 6.503739746273287,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "dark",
+      "skin": "tockteam-skin-navy"
+    },
+    {
+      "name": "Jade",
+      "systemTheme": "dark",
+      "color": "rgb(112, 93, 207)",
+      "expected": "rgb(112, 93, 207)",
+      "linkColor": "rgb(112, 93, 207)",
+      "checkmarkFill": "rgb(112, 93, 207)",
+      "width": "2px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "contrast": 4.485031135785819,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "light",
+      "skin": "tockteam-skin-jade"
+    },
+    {
+      "name": "Jade",
+      "systemTheme": "light",
+      "color": "rgb(166, 138, 249)",
+      "expected": "rgb(166, 138, 249)",
+      "linkColor": "rgb(166, 138, 249)",
+      "checkmarkFill": "rgb(166, 138, 249)",
+      "width": "2px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "contrast": 6.525887978266781,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "dark",
+      "skin": "tockteam-skin-jade"
+    },
+    {
+      "name": "Ember",
+      "systemTheme": "dark",
+      "color": "rgb(112, 93, 207)",
+      "expected": "rgb(112, 93, 207)",
+      "linkColor": "rgb(112, 93, 207)",
+      "checkmarkFill": "rgb(112, 93, 207)",
+      "width": "2px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "contrast": 4.540471360464175,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "light",
+      "skin": "tockteam-skin-ember"
+    },
+    {
+      "name": "Ember",
+      "systemTheme": "light",
+      "color": "rgb(166, 138, 249)",
+      "expected": "rgb(166, 138, 249)",
+      "linkColor": "rgb(166, 138, 249)",
+      "checkmarkFill": "rgb(166, 138, 249)",
+      "width": "2px",
+      "top": "4px",
+      "bottom": "4px",
+      "radius": "100px",
+      "contrast": 6.807125000611729,
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "dark",
+      "skin": "tockteam-skin-ember"
+    }
+  ],
+  "reference": {
+    "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/screenshots/obsidian-live-preview-lower.png",
+    "pixels": [
+      3024,
+      1898
+    ],
+    "bars": [
+      {
+        "x": 1141,
+        "y": 228,
+        "height": 144,
+        "rgb": [
+          131,
+          94,
+          236
+        ],
+        "width": 4
+      }
+    ],
+    "sha256": "4231cf9d02613e731e9000cb2459359c240e3c909f9d8126db79e6612a4c623c",
+    "deviceScaleFactor": 2,
+    "cssWidth": 2,
+    "appearance": {
+      "region": "lower",
+      "capturedAt": "2026-10-04T00:06:33.520Z",
+      "route": "app://obsidian.md/index.html",
+      "path": "comparison.md",
+      "documentMode": "live-preview",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "theme": "obsidian",
+      "rootColorScheme": "",
+      "bodyColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "customTheme": "",
+      "propertiesExpanded": true,
+      "propertiesVisible": false,
+      "propertyCount": 9,
+      "scrollTop": 958,
+      "visibleHeadings": [
+        "Data",
+        "Code and Notes",
+        "Small Heading"
+      ],
+      "headingPositions": [
+        {
+          "text": "Data",
+          "top": 209.921875
+        },
+        {
+          "text": "Code and Notes",
+          "top": 454.171875
+        },
+        {
+          "text": "Small Heading",
+          "top": 804.0390625
+        }
+      ],
+      "assertionPassed": true,
+      "sha256": "4231cf9d02613e731e9000cb2459359c240e3c909f9d8126db79e6612a4c623c",
+      "bytes": 214381
+    }
+  },
+  "previousRaster": {
+    "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/screenshots/tocktutor-live-preview-lower.png",
+    "pixels": [
+      3024,
+      1898
+    ],
+    "bars": [
+      {
+        "x": 1124,
+        "y": 246,
+        "height": 108,
+        "rgb": [
+          166,
+          138,
+          249
+        ],
+        "width": 8
+      }
+    ]
+  },
+  "pixelDiff": {
+    "changedPixels": 456,
+    "bounds": {
+      "x": 1124,
+      "y": 244,
+      "width": 8,
+      "height": 112
+    },
+    "onlyQuoteBar": true
+  },
+  "screenshotPixelSample": {
+    "x": 1124,
+    "y": 260,
+    "purpleRGB": [
+      166,
+      138,
+      249
+    ],
+    "purplePixels": 4,
+    "followingCanvasPixels": 2,
+    "canvasRGB": [
+      21,
+      21,
+      23
+    ]
+  },
+  "requestImage": {
+    "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-clipboard-0818d1aa-7d9c-415c-aa57-63afc4e47f99.png",
+    "sha256": "7f8c06864b924832e06c2e90b187421b22ef1660955f44ef1253ffcc94d82fac",
+    "pixels": [
+      2868,
+      2124
+    ],
+    "readAttempted": true
+  },
+  "earlierColorProof": ".beads/reports/2026-10-05-tocktutor-quote-color/proof.json",
+  "compiledArtifacts": {
+    "capturedAt": "2026-10-05T03:50:39.684Z",
+    "artifactHashes": {
+      "plugins/skins/src/client/tailwind.css": "5d7ee6fb676eed74481cca94f88914da118a197b86fec06d4c21099a3dd00971",
+      "dist/plugins/skins/client.js": "7a64d0082776ef247c35c1157763eb284df68070f11e56b14369048f09f57915",
+      ".stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js": "7a64d0082776ef247c35c1157763eb284df68070f11e56b14369048f09f57915",
+      "dist/main.js": "8609873002993efc1534a89e412347321a2c0c0f0a4a7918c363a242727c926b",
+      "src/trusted-raycast-compat-api.ts": "295d5f533e51fcc36b66fea7c6706cc7d3ec343f1394477ef48fa49239f50140",
+      ".stage/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/client.js": "27efae7edf007c224475f1f072b1a44a585a51ca3a05b4bc7c54a71d17552854"
+    }
+  },
+  "placement": {
+    "pid": 63432,
+    "events": [
+      {
+        "windowId": 1,
+        "displayId": 44,
+        "bounds": {
+          "x": 1512,
+          "y": 96,
+          "width": 1366,
+          "height": 994
+        },
+        "visible": true,
+        "focused": false
+      }
+    ],
+    "ready": true,
+    "display": {
+      "accelerometerSupport": "unknown",
+      "bounds": {
+        "x": 1512,
+        "y": 66,
+        "width": 1366,
+        "height": 1024
+      },
+      "colorDepth": 24,
+      "colorSpace": "{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}",
+      "depthPerComponent": 8,
+      "detected": true,
+      "displayFrequency": 60,
+      "id": 44,
+      "internal": false,
+      "label": "OpenDisplay — iPad",
+      "maximumCursorSize": {
+        "width": 0,
+        "height": 0
+      },
+      "monochrome": false,
+      "nativeOrigin": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "scaleFactor": 2,
+      "size": {
+        "width": 1366,
+        "height": 1024
+      },
+      "workArea": {
+        "x": 1512,
+        "y": 96,
+        "width": 1366,
+        "height": 994
+      },
+      "workAreaSize": {
+        "width": 1366,
+        "height": 994
+      },
+      "touchSupport": "unknown"
+    },
+    "port": 56703
+  },
+  "cleanup": [
+    {
+      "id": "3419d23f-0b7e-4d63-98f1-b63a737e8eac",
+      "rootPid": 63432,
+      "stopped": true,
+      "recordedPids": [
+        63432,
+        63434,
+        63435,
+        63437,
+        63438,
+        63442,
+        63453,
+        63638,
+        63642,
+        63864,
+        63865,
+        63866,
+        63867,
+        63868,
+        63869,
+        63870,
+        63871,
+        64030,
+        64031,
+        64170,
+        64384,
+        64385
+      ],
+      "remaining": [],
+      "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-vsn37K"
+    }
+  ],
+  "playwrightDetached": true,
+  "sdkAcceptanceClaimed": false,
+  "verification": {
+    "focusedCSS": "node --test --test-name-pattern=\"browser Tailwind utilities\" tests/tailwind.test.ts — RED failed; GREEN passed",
+    "typecheck": "pnpm run typecheck — passed",
+    "build": "pnpm run build — passed",
+    "stage": "node scripts/stage-dsh.mjs --quick — passed",
+    "manifest": "node scripts/tocktutor-build-manifest.mjs --check — passed",
+    "galleryBaseline": "node --test tests/tocktutor-gallery.test.ts tests/tocktutor-content-alignment.test.ts — 24 passed, 5 pre-existing failures related to prior Reading refresh/query handling.",
+    "focusedPublication": "node --test --test-name-pattern='matches the quote bar' tests/tocktutor-gallery.test.ts — RED failed on 4px versus 2px; GREEN passed after publication, including all 61 unrelated screenshot and metadata hashes.",
+    "galleryFinal": "node --test tests/tocktutor-gallery.test.ts tests/tocktutor-content-alignment.test.ts — 24 passed and the same 5 pre-existing failures, unchanged from this run’s baseline.",
+    "tailwindSuite": "node --test tests/tailwind.test.ts — 5 passed, 1 pre-existing utility-list failure for separately owned tockteam-no-button-hints.",
+    "fullRootSuite": "Not run: concurrent SDK/cache work owns its execution; focused UI checks only in the coordinated window.",
+    "visualReview": "Image attachments could not be decoded by the agent read tool. Exact rendered geometry, computed color and actual screenshot RGB were verified; user visual review is pending."
+  }
+}

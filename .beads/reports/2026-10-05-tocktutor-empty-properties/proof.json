@@ -1,0 +1,244 @@
+{
+  "id": "tockteam-v67f-2026-10-05",
+  "status": "gallery-published-shared-payload-pending",
+  "publicationAllowlist": [
+    "tocktutor-new-note.png"
+  ],
+  "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
+  "sourceDirty": true,
+  "sourceHashes": {
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/live-preview-editor.tsx": "c5537c261425036d9f54f593004627a271f88d8740a53153cf79522a5772fcdc",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-ui.test.tsx": "ace9d05b9ff863fe6226388673e777d1a603957f71756ba0750344fa7c3f6960",
+    "plugins/tocktutor/packages/tockteam-tocktutor-workbench/tests/properties-suggestions.test.tsx": "6f68ef36e9d9180a2f39d954435259fd4e7ab4d372a5b2e1564494bd65224289"
+  },
+  "sourceProvenance": "Private browser Workbench rebuild from an immutable source snapshot, using a copied previously built Desktop/runtime. No root/native/latest-client/cache or release acceptance claim.",
+  "capture": {
+    "product": "TockTutor Source-Built Desktop",
+    "captureScope": "real-desktop",
+    "refreshId": "tockteam-v67f-2026-10-05",
+    "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
+    "sourceDirty": true,
+    "sourceProvenance": "Private browser Workbench rebuild from an immutable source snapshot, using a copied previously built Desktop/runtime. No root/native/latest-client/cache or release acceptance claim.",
+    "route": "/tocktutor/Untitled.md",
+    "path": "Untitled.md",
+    "mode": "live-preview",
+    "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "noteBytes": 0,
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2
+    },
+    "theme": "dark",
+    "skin": null,
+    "capturedAt": "2026-10-05T14:53:33.811Z",
+    "sha256": "4de9656493ceaf666ffb7276579c324dd8e190a090a9c4af3f2e30a67c666792",
+    "bytes": 109153,
+    "visibleState": {
+      "route": "/tocktutor/Untitled.md",
+      "path": "Untitled.md",
+      "documentMode": "live-preview",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "rootColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "sourceVisible": false,
+      "fontsReady": true,
+      "title": "Untitled",
+      "propertiesVisible": false,
+      "noPropertiesMessage": false,
+      "addPropertyVisible": false,
+      "editorVisible": true,
+      "editorFocused": true,
+      "editorText": "",
+      "visibleHeadings": [
+        "Files",
+        "Untitled",
+        ""
+      ],
+      "menus": [],
+      "horizontalOverflow": false,
+      "createdThroughDialog": true,
+      "assertionPassed": true
+    },
+    "runtimeErrors": [],
+    "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners during New Note creation/capture; full-session console check reported zero errors. Startup warnings and harness locator corrections are not runtime errors.",
+    "failedRequests": [],
+    "proofFile": ".beads/reports/2026-10-05-tocktutor-empty-properties/proof.json"
+  },
+  "interactions": {
+    "sidebarEmpty": true,
+    "sidebarAddAvailable": true,
+    "sidebarDraftCanCancel": true,
+    "menuAddAvailable": true,
+    "firstBlankPropertyShows": true,
+    "propertyValue": "",
+    "errors": []
+  },
+  "cleanup": {
+    "guardId": "0dbbb168-34c4-413d-9d28-aee14ad081f4",
+    "rootPid": 50678,
+    "pids": [
+      50678,
+      50680,
+      50681,
+      50682,
+      50685,
+      50709,
+      50729,
+      50746,
+      50747,
+      50748,
+      50749,
+      50750,
+      50751,
+      50924,
+      50987,
+      50988,
+      50989,
+      50990,
+      50991,
+      50992,
+      50993,
+      50994,
+      51375,
+      51376,
+      51377,
+      51378,
+      51379
+    ],
+    "remaining": [],
+    "portClosed": true,
+    "cliDetached": true,
+    "verified": true
+  },
+  "inputBinding": {
+    "inputCount": 2999,
+    "inputDrift": [],
+    "headerHash": "c5537c261425036d9f54f593004627a271f88d8740a53153cf79522a5772fcdc",
+    "outputs": {
+      "/tmp/tocktutor-empty-properties.noindex-RG1AVx/resources/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/client.js.map": "d6270344121d16b88a08ddb79383a6dba89b469bc9e3c0e77ae4d88e8a8d8bcf",
+      "/tmp/tocktutor-empty-properties.noindex-RG1AVx/resources/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/client.js": "b27eee38819380e6530c8767706275ce6ab8b5db030c01e1aba23eef7900b75d"
+    },
+    "rootSourceInputs": []
+  },
+  "preservation": {
+    "sourceDrift": [],
+    "changedScreenshots": [],
+    "screenshotCount": 62,
+    "galleryWrites": 0
+  },
+  "verification": {
+    "red": "pnpm -C plugins/tocktutor/packages/tockteam-tocktutor-workbench exec vitest run tests/properties-ui.test.tsx --environment jsdom",
+    "redResult": "6 expected failures; 20 passes",
+    "focused": "pnpm -C plugins/tocktutor/packages/tockteam-tocktutor-workbench exec vitest run tests/properties-ui.test.tsx tests/properties-suggestions.test.tsx tests/properties-sidebar.test.tsx tests/property-type-ui.test.tsx --environment jsdom",
+    "focusedResult": "44 passes",
+    "integration": "pnpm -C plugins/tocktutor/packages/tockteam-tocktutor-workbench exec vitest run tests/route-linked-panes.test.tsx tests/editor-adapters.test.tsx tests/properties-controller.test.tsx --environment jsdom",
+    "integrationResult": "131 passes",
+    "typechecks": [
+      "pnpm -C plugins/tocktutor/packages/tockteam-tocktutor-workbench exec tsc --noEmit",
+      "pnpm run typecheck"
+    ],
+    "typecheckResult": "Both passed",
+    "reactDoctor": "No new diff issues; maintainability/score incomplete",
+    "galleryBaseline": "26 passed, 5 failed before publication; existing Reading capture/query-link historical assertions, not this change."
+  },
+  "limitations": [
+    "Only built-in dark/no-skin was freshly captured; no new theme styling was introduced.",
+    "Shared tracked Workbench payload and manifest regeneration await coordinated ownership.",
+    "An invisible, inert Pinned Summary produced a capture-harness false positive; visibility filtering was corrected without changing the application. Sidebar interaction locator corrections were harness-only.",
+    "Visual acceptance remains pending.",
+    "Gallery publication is approved; visual acceptance and delivery through the shared app payload remain pending."
+  ],
+  "firstAttempt": "The creation and empty-note checks passed; an invisible, inert Pinned Summary caused the global-dialog visibility check to reject capture. Corrected visibility detection, not application state.",
+  "previousCapture": {
+    "product": "TockTutor Source-Built Desktop",
+    "captureScope": "real-desktop",
+    "refreshId": "tockteam-tigk-2026-10-03",
+    "sourceCommit": "f635857ba26d37feafaa72bde25fe168bed5f7da",
+    "sourceDirty": true,
+    "sourceProvenance": "Reused frozen working-tree build; not a pristine commit build. See tocktutorGalleryRefresh.builtArtifactHashes.",
+    "route": "/tocktutor/Untitled.md",
+    "path": "Untitled.md",
+    "mode": "live-preview",
+    "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "noteBytes": 0,
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "deviceScaleFactor": 2
+    },
+    "theme": "dark",
+    "skin": null,
+    "capturedAt": "2026-10-03T00:10:43.979Z",
+    "sha256": "90627e0155fc780d33a48cfbd83f6c1a20d9cca9790b4b04b51bc2c0ad102af0",
+    "bytes": 123452,
+    "visibleState": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "rootColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "systemDark": false,
+      "route": "/tocktutor/Untitled.md",
+      "path": "Untitled.md",
+      "documentMode": "live-preview",
+      "status": "Untitled.md opened.\n0 backlinks\nLive Preview\n0 words\n0 characters",
+      "sourceVisible": false,
+      "renderedParagraph": null,
+      "visibleHeadings": [
+        "Files",
+        "Untitled",
+        "",
+        "Properties"
+      ],
+      "menus": [],
+      "fontsReady": true,
+      "assertedText": "Untitled",
+      "assertionPassed": true,
+      "textExcerpt": "Untitled",
+      "createdThroughDialog": true,
+      "codeEditorVisible": false
+    },
+    "runtimeErrors": [],
+    "runtimeErrorMonitoring": "Playwright pageerror and console-error listeners installed before opening TockTutor; startup console and guard placement recorded separately.",
+    "failedRequests": [
+      {
+        "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:57302/api/tocktutorWorkbench/listTree",
+        "failure": {
+          "errorText": "net::ERR_ABORTED"
+        }
+      }
+    ],
+    "warnings": [
+      "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+    ],
+    "proofFile": "batch2/proof.json"
+  },
+  "previousScreenshot": ".beads/reports/2026-10-05-tocktutor-empty-properties/previous-new-note.png",
+  "publication": {
+    "approvedBy": "Explicit user request: Update tocktutor.html with the new screenshot.",
+    "publishedAt": "2026-10-05T15:54:01.805Z",
+    "publicationAllowlist": [
+      "tocktutor-new-note.png"
+    ],
+    "metadataScope": [
+      "captures.tocktutor-new-note.png",
+      "newNoteRefresh"
+    ],
+    "unrelatedExistingCapturesUnchanged": 61
+  }
+}

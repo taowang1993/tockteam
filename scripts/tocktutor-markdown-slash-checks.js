@@ -79,7 +79,7 @@ async page => {
   check(await editor.locator('a[href="../Attachments/existing.pdf"]').count() === 1, 'existing attachment inserts without another upload');
   await page.keyboard.press('Meta+s');
   await page.waitForFunction(() => {
-    const tab = document.querySelector('[role="tab"][aria-selected="true"][title="Drafts/Source.md"]');
+    const tab = document.querySelector('[role="tab"][aria-selected="true"]:is([title="Drafts/Source.md"], [data-tockteam-button-title="Drafts/Source.md"])');
     return tab && !tab.querySelector('[aria-label="Unsaved"]');
   });
   check(true, 'source save clears active-tab Unsaved marker');

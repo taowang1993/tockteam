@@ -1,0 +1,641 @@
+{
+  "ownedId": "416e2899-6a71-40c9-91a4-1f734cb71f87",
+  "rootPid": 76680,
+  "startedAt": "2026-10-08T01:49:16.118Z",
+  "sourcePins": {
+    "/Users/taowang/projects/tockteam/src/desktop-native-policy.ts": "f6c5f75fff13f576880b17860dcf06fbc934700d692ae9fe02c74f88bb98d8b2",
+    "/Users/taowang/projects/tockteam/scripts/tocktutor-creation-palette-proof.mjs": "33442e23ac7c6bbcd517981ecef8f7a89595eea774e790dd68d599c643cf4f20",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts": "c31e24532077272decc0f919e095e51763d07f35ece0f5b3e384f50797857ede",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx": "792af214152f4161b947b6ee11b8d1b74c903fa028eb75a556e551ea4f4f6337",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts": "2c3490250518fd48a366bceacee757992f71bc35d85c6a0d78d95c4347b9442b",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts": "ae258a7c77e5cbac71d749e7be447e7b782b7ce2b4aea3e5f0203b0ed965aa22",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts": "819a0b52c3cfcf039eba9c524bedb1dd9e0fff1749950de5ff0a49a12a27ab9c",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts": "3e1d691045ebfca33882237424f0153fa65681a3029d08c09e3fbd1cb7c428b7",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts": "ec7b18b53bab4d76a5dd98dd6723a8743cec948388b043fd82cedc1c81fbb370",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx": "9b39d3653c1a79b6617f921015cf9f8c08da55fc2b132afd955c2216fdcfe8a3",
+    "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx": "cc6f32549978f6f949f74bc321412a506604dbc06f98bd9b667d7efa4a72f6ef",
+    "/Users/taowang/projects/tockteam/scripts/tocktutor-graph-filters-proof.mjs": "23a372e76bc3ab3de8255d1bd84e4c4066d75f1b4a1c1ce32266b9db94c5248a"
+  },
+  "runtimePins": {
+    "/tmp/tocktutor-local-graph-proof.noindex-dBhUge/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/index.js": "cd80215c283ec76ca641b327b816dcaf951f7557d52dc17563e219cb20676c95",
+    "/tmp/tocktutor-local-graph-proof.noindex-dBhUge/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/index.d.ts": "3de0051110def079d1e1ad587b212d6db96a8f9b10a0f7a34671eca997fdb309"
+  },
+  "currentMainSha256": "73918e836b1629d37953b0e5855b627210f7013483e6a85936720f013d714095",
+  "binding": {
+    "requested": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli/package.json",
+    "packageName": "@playwright/cli",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "4289ada283f77263a17f5b5690a72be41f1ed39224f9a97745fd794938af2942"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/package.json",
+        "version": "1.64.0-alpha-1790635538000",
+        "sha256": "2bd07b7443af06d1b836219e64f7fb40b722ee7764c9e1b1cc11147a601083fb"
+      }
+    ],
+    "packageVersion": "0.1.22",
+    "manifestSha256": "1c545fd0ee14db9faed985aebfd205f9d6c2b2da5fbc8d142a7af8e26ee9c510",
+    "modulePath": "/Users/taowang/Library/pnpm/global/v11/57d-18dbd0ba945efa38-0/node_modules/.pnpm/playwright@1.64.0-alpha-1790635538000/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "captures": [
+    {
+      "file": "local-directions.png",
+      "path": "/tmp/tocktutor-local-graph-proof.noindex-dBhUge/local-directions.png",
+      "sha256": "6262afb165acb6f39e8a75ecbbe524900411e3207f499b1927fa91d3c88a002e",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Hub.md",
+        "phase": "ready",
+        "mode": "graph",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\nHub.md\nFiles\nArchive\nHidden\nFolder\nNested\nAlpha\nBackground\nCANVAS\nBeta\ncomparison\nGamma\nHub\nInbound\nIsland\nSelf\nvault\nHub\nHub\n\nAlpha\n\n \n\nBeta\n\n\n\n\nA small map for testing saved note connections.\n\nGraph View\nGlobal\nLocal\nSettings\nOrphans\nTags\nAttachments\n\nTags and attachments are available in Global Graph.\n\nLocal Depth\n1\n2\n3\nLocal Links\nBoth Directions\nIncoming Links\nOutgoing Links\nNeighbor Links\n\nShow connections between neighboring notes.\n\nFilter Note Paths\nGroup Nodes\nNone\nFolder\nColor Nodes\nDefault\nFolder\n−\n50%\n+\n←\n↑\n↓\n→\nArchive/Hidden.md\nBeta.md\nHub.md\nInbound.md\nArchive/Hidden.md links to Hub.md. Beta.md links to Hub.md. Inbound.md links to Hub.md\nGraph Nodes (4)\nHub.md opened.\n3 backlinks\nLive Preview\n11 words\n75 characters"
+      },
+      "nodes": 4,
+      "edges": 3,
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-local-graph-filters/local-directions.png"
+    },
+    {
+      "file": "local-neighbors.png",
+      "path": "/tmp/tocktutor-local-graph-proof.noindex-dBhUge/local-neighbors.png",
+      "sha256": "76ab896c8e3797e13270902e272941444011cbb553d36477b6cef92dfa2d4602",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Hub.md",
+        "phase": "ready",
+        "mode": "graph",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\nHub.md\nFiles\nArchive\nHidden\nFolder\nNested\nAlpha\nBackground\nCANVAS\nBeta\ncomparison\nGamma\nHub\nInbound\nIsland\nSelf\nvault\nHub\nHub\n\nAlpha\n\n \n\nBeta\n\n\n\n\nA small map for testing saved note connections.\n\nGraph View\nGlobal\nLocal\nSettings\nOrphans\nTags\nAttachments\n\nTags and attachments are available in Global Graph.\n\nLocal Depth\n1\n2\n3\nLocal Links\nBoth Directions\nIncoming Links\nOutgoing Links\nNeighbor Links\n\nShow connections between neighboring notes.\n\nFilter Note Paths\nGroup Nodes\nNone\nFolder\nColor Nodes\nDefault\nFolder\n−\n50%\n+\n←\n↑\n↓\n→\nAlpha.md\nArchive/Hidden.md\nBeta.md\nHub.md\nInbound.md\nAlpha.md links to Beta.md. Archive/Hidden.md links to Hub.md. Beta.md links to Hub.md. Hub.md links to Alpha.md. Hub.md links to Beta.md. Inbound.md links to Hub.md\nGraph Nodes (5)\nHub.md opened.\n3 backlinks\nLive Preview\n11 words\n75 characters"
+      },
+      "nodes": 5,
+      "edges": 6,
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-local-graph-filters/local-neighbors.png"
+    },
+    {
+      "file": "linked-local-graph.png",
+      "path": "/tmp/tocktutor-local-graph-proof.noindex-dBhUge/linked-local-graph.png",
+      "sha256": "8f3a52f691ea5ec91f12739f28514473d3396369c91a43957ad490d4f6a8e312",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Hub.md",
+        "phase": "ready",
+        "mode": "source-with-linked-graph",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•Hub.md\nBeta.md\nFiles\nArchive\nHidden\nFolder\nNested\nAlpha\nBackground\nCANVAS\nBeta\ncomparison\nGamma\nHub\nInbound\nIsland\nSelf\nvault\nHub\n# Hub\n\n\n[[Alpha]] [[Beta]]\n\n\nA small map for testing saved note connections.\n\n\nUnpublished graph-filter draft.\nLocal Graph · Hub.md\nBound · Pinned\nSave\nUnlink\nUnpin\nClose\nRelationships reflect the saved note. Save to refresh.\nSettings\nAlpha.md\nBeta.md\nHub.md\nHub.md links to Alpha.md. Hub.md links to Beta.md\nGraph Nodes (3)\nUnsaved changes.\n3 backlinks\nSource\n15 words\n107 characters"
+      },
+      "nodes": 3,
+      "edges": 2,
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-local-graph-filters/linked-local-graph.png"
+    },
+    {
+      "file": "filtered-orphans.png",
+      "path": "/tmp/tocktutor-local-graph-proof.noindex-dBhUge/filtered-orphans.png",
+      "sha256": "ab67c77fd3b3ecbf6336f4a2fee06daab2a34ac7d45039f91cde0d06bd28b699",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Hub.md",
+        "phase": "ready",
+        "mode": "source-with-linked-graph",
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•Hub.md\nBeta.md\nFiles\nArchive\nHidden\nFolder\nNested\nAlpha\nBackground\nCANVAS\nBeta\ncomparison\nGamma\nHub\nInbound\nIsland\nSelf\nvault\nHub\n# Hub\n\n\n[[Alpha]] [[Beta]]\n\n\nA small map for testing saved note connections.\n\n\nUnpublished graph-filter draft.\nLocal Graph · Hub.md\nBound · Pinned\nSave\nUnlink\nUnpin\nClose\nRelationships reflect the saved note. Save to refresh.\nSettings\nNo graph nodes match these filters.\nGraph Nodes (0)\nGraph View\nGlobal\nLocal\nSettings\nOrphans\nTags\nAttachments\nLocal Depth\n1\n2\n3\nFilter Note Paths\nGroup Nodes\nNone\nFolder\nColor Nodes\nDefault\nFolder\n−\n50%\n+\n←\n↑\n↓\n→\nNo graph nodes match these filters.\nGraph Nodes (0)\nHub.md opened with its recovered draft.\n3 backlinks\nSource\n15 words\n107 characters"
+      },
+      "nodes": 0,
+      "edges": 0,
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-08-tocktutor-local-graph-filters/filtered-orphans.png"
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "cancellations": [],
+  "loadedClients": [
+    {
+      "packageId": "@tockteam/skins",
+      "loadedUrl": "http://127.0.0.1:62574/plugins/",
+      "loadedSha256": "8985a6a9f56cccc502989fd19a736d40b929b78db259beb26571f9e7d8f8a95c",
+      "loadedBytes": 16545537,
+      "copiedSha256": "72e4fede32428c053fd634f2b7018508687024fedc4295770e1226b2008b8b3f",
+      "copiedBytes": 1955404,
+      "framedSha256": "a9ef3df680b91ff4dd0fb9e94ef3d7845e1fe3183dc0dd958e23d6e8ba75667c",
+      "framedOffset": 12914672,
+      "exactFullBytesLoaded": true
+    },
+    {
+      "packageId": "@tockteam/tocktutor-workbench",
+      "loadedUrl": "http://127.0.0.1:62574/plugins/",
+      "loadedSha256": "8985a6a9f56cccc502989fd19a736d40b929b78db259beb26571f9e7d8f8a95c",
+      "loadedBytes": 16545537,
+      "copiedSha256": "c84d596b6f56e773aa722d0b6cd0b5a2e16ee33c70b1eae24bcfa2e26803d84f",
+      "copiedBytes": 6408882,
+      "framedSha256": "2bd3850ccdb6e5f7e1a14a8e2c02f6e3b632bcb4ddd1569de422987ebe97f1c1",
+      "framedOffset": 125532,
+      "exactFullBytesLoaded": true
+    }
+  ],
+  "scope": "Real private Desktop graph controls and Host graph service, exact loaded client bytes; CSS geometry emulated. No bridge/DTO mocks, installed/native-window/full SDK or human acceptance.",
+  "cancellationScope": "Exact owned-origin graph/listTree read ERR_ABORTED only during the listed direction, depth, note navigation, reload or appearance changes; exact links/outline ERR_ABORTED only during note navigation, where loadRelationships aborts its prior pair. All cancellations remain recorded. No save or other mutation failure is exempt.",
+  "cleanupPending": false,
+  "publication": true,
+  "bothWithoutNeighbors": {
+    "nodes": 5,
+    "edges": 5
+  },
+  "incomingWithoutNeighbors": {
+    "nodes": 4,
+    "edges": 3
+  },
+  "outgoingWithoutNeighbors": {
+    "nodes": 3,
+    "edges": 2
+  },
+  "outgoingWithNeighbors": {
+    "nodes": 3,
+    "edges": 3
+  },
+  "bothWithNeighbors": {
+    "nodes": 5,
+    "edges": 6
+  },
+  "linkedDirectionFocusAndNeighborControl": true,
+  "linkedFollowsExactOwner": true,
+  "pinnedLinkedOwnerRetained": true,
+  "depthTwoTraversalAndCycle": {
+    "nodes": 4,
+    "edges": 5
+  },
+  "preferencesAndDraftSurviveReload": true,
+  "appearances": [
+    {
+      "name": "Default",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": null,
+      "rootSkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "value": "outgoing",
+      "focused": true,
+      "focusVisible": true,
+      "focusStyle": {
+        "outlineStyle": "none",
+        "outlineWidth": "2px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.391423 -0.000522524 -0.0056043 / 0.5) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "help": "Show connections between neighboring notes.",
+      "selectContrast": 18.896452054380127,
+      "labelContrast": 18.896452054380127,
+      "helpContrast": 5.799289506181867,
+      "checkedMarkContrast": 18.896452054380127,
+      "overflow": false,
+      "insidePane": true,
+      "controlsInsidePanel": true
+    },
+    {
+      "name": "Default",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": null,
+      "rootSkin": null,
+      "systemDark": false,
+      "reducedMotion": true,
+      "value": "outgoing",
+      "focused": true,
+      "focusVisible": true,
+      "focusStyle": {
+        "outlineStyle": "none",
+        "outlineWidth": "2px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.831345 -0.000315279 -0.00185084 / 0.5) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "help": "Show connections between neighboring notes.",
+      "selectContrast": 15.95286574315298,
+      "labelContrast": 15.95286574315298,
+      "helpContrast": 11.067896561378452,
+      "checkedMarkContrast": 18.082282383551934,
+      "overflow": false,
+      "insidePane": true,
+      "controlsInsidePanel": true
+    },
+    {
+      "name": "Navy",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-navy",
+      "rootSkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "value": "outgoing",
+      "focused": true,
+      "focusVisible": true,
+      "focusStyle": {
+        "outlineStyle": "none",
+        "outlineWidth": "2px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.582543 -0.055242 -0.0449275 / 0.5) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "help": "Show connections between neighboring notes.",
+      "selectContrast": 12.980894386787863,
+      "labelContrast": 12.980894386787863,
+      "helpContrast": 6.877599363661155,
+      "checkedMarkContrast": 6.495286296385493,
+      "overflow": false,
+      "insidePane": true,
+      "controlsInsidePanel": true
+    },
+    {
+      "name": "Navy",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-navy",
+      "rootSkin": null,
+      "systemDark": false,
+      "reducedMotion": true,
+      "value": "outgoing",
+      "focused": true,
+      "focusVisible": true,
+      "focusStyle": {
+        "outlineStyle": "none",
+        "outlineWidth": "2px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.663871 -0.0774623 -0.0664078 / 0.5) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "help": "Show connections between neighboring notes.",
+      "selectContrast": 14.999134677756654,
+      "labelContrast": 14.999134677756654,
+      "helpContrast": 11.134419781813875,
+      "checkedMarkContrast": 9.668356927793951,
+      "overflow": false,
+      "insidePane": true,
+      "controlsInsidePanel": true
+    },
+    {
+      "name": "Jade",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-jade",
+      "rootSkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "value": "outgoing",
+      "focused": true,
+      "focusVisible": true,
+      "focusStyle": {
+        "outlineStyle": "none",
+        "outlineWidth": "2px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.584646 -0.07219 0.0240766 / 0.5) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "help": "Show connections between neighboring notes.",
+      "selectContrast": 12.539701567157891,
+      "labelContrast": 12.539701567157891,
+      "helpContrast": 7.115238024291395,
+      "checkedMarkContrast": 6.327357784412685,
+      "overflow": false,
+      "insidePane": true,
+      "controlsInsidePanel": true
+    },
+    {
+      "name": "Jade",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-jade",
+      "rootSkin": null,
+      "systemDark": false,
+      "reducedMotion": true,
+      "value": "outgoing",
+      "focused": true,
+      "focusVisible": true,
+      "focusStyle": {
+        "outlineStyle": "none",
+        "outlineWidth": "2px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.673018 -0.113032 0.033689 / 0.5) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "help": "Show connections between neighboring notes.",
+      "selectContrast": 15.216209781330681,
+      "labelContrast": 15.216209781330681,
+      "helpContrast": 11.122989699986702,
+      "checkedMarkContrast": 10.334566488412754,
+      "overflow": false,
+      "insidePane": true,
+      "controlsInsidePanel": true
+    },
+    {
+      "name": "Ember",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-ember",
+      "rootSkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "value": "outgoing",
+      "focused": true,
+      "focusVisible": true,
+      "focusStyle": {
+        "outlineStyle": "none",
+        "outlineWidth": "2px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.608082 0.0481956 0.0773937 / 0.5) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "help": "Show connections between neighboring notes.",
+      "selectContrast": 13.198254227619962,
+      "labelContrast": 13.198254227619962,
+      "helpContrast": 7.9794265906464865,
+      "checkedMarkContrast": 6.016250779894747,
+      "overflow": false,
+      "insidePane": true,
+      "controlsInsidePanel": true
+    },
+    {
+      "name": "Ember",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-ember",
+      "rootSkin": null,
+      "systemDark": false,
+      "reducedMotion": true,
+      "value": "outgoing",
+      "focused": true,
+      "focusVisible": true,
+      "focusStyle": {
+        "outlineStyle": "none",
+        "outlineWidth": "2px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.657463 0.0600544 0.0922107 / 0.5) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "help": "Show connections between neighboring notes.",
+      "selectContrast": 15.355121898532204,
+      "labelContrast": 15.355121898532204,
+      "helpContrast": 7.949428151220386,
+      "checkedMarkContrast": 8.930198334550125,
+      "overflow": false,
+      "insidePane": true,
+      "controlsInsidePanel": true
+    }
+  ],
+  "narrow": {
+    "geometry": [
+      780,
+      949,
+      2
+    ],
+    "scheme": "dark",
+    "skin": null,
+    "rootSkin": null,
+    "systemDark": true,
+    "reducedMotion": true,
+    "value": "outgoing",
+    "focused": true,
+    "focusVisible": true,
+    "focusStyle": {
+      "outlineStyle": "none",
+      "outlineWidth": "2px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.831345 -0.000315279 -0.00185084 / 0.5) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    "help": "Show connections between neighboring notes.",
+    "selectContrast": 15.95286574315298,
+    "labelContrast": 15.95286574315298,
+    "helpContrast": 11.067896561378452,
+    "checkedMarkContrast": null,
+    "overflow": false,
+    "insidePane": true,
+    "controlsInsidePanel": true
+  },
+  "hiddenFilteredOrphan": {
+    "nodes": 0,
+    "edges": 0
+  },
+  "restoredFilteredOrphan": {
+    "nodes": 1,
+    "edges": 0
+  },
+  "selfLinkIsConnection": {
+    "nodes": 1,
+    "edges": 1
+  },
+  "originalVaultBytesUnchanged": true,
+  "unsavedDraftPreserved": true,
+  "checksPassed": true,
+  "endedAt": "2026-10-08T01:49:26.817Z",
+  "cleanup": {
+    "id": "416e2899-6a71-40c9-91a4-1f734cb71f87",
+    "stopped": true,
+    "rootPid": 76680,
+    "recordedPids": [
+      76680,
+      76687,
+      76688,
+      76690,
+      76691,
+      76702,
+      76707,
+      76708,
+      76867,
+      76881,
+      76882,
+      77106,
+      77107,
+      77108,
+      77110,
+      77111,
+      77259,
+      77260,
+      77261,
+      77262,
+      77263,
+      77406,
+      77418,
+      77458,
+      77459
+    ],
+    "recordedProcesses": [
+      {
+        "pid": 76680,
+        "birth": "Thu Oct  8 09:49:05 2026"
+      },
+      {
+        "pid": 76687,
+        "birth": "Thu Oct  8 09:49:06 2026"
+      },
+      {
+        "pid": 76688,
+        "birth": "Thu Oct  8 09:49:06 2026"
+      },
+      {
+        "pid": 76690,
+        "birth": "Thu Oct  8 09:49:07 2026"
+      },
+      {
+        "pid": 76691,
+        "birth": "Thu Oct  8 09:49:07 2026"
+      },
+      {
+        "pid": 76702,
+        "birth": "Thu Oct  8 09:49:10 2026"
+      },
+      {
+        "pid": 76707,
+        "birth": "Thu Oct  8 09:49:11 2026"
+      },
+      {
+        "pid": 76708,
+        "birth": "Thu Oct  8 09:49:11 2026"
+      },
+      {
+        "pid": 76867,
+        "birth": "Thu Oct  8 09:49:12 2026"
+      },
+      {
+        "pid": 76881,
+        "birth": "Thu Oct  8 09:49:12 2026"
+      },
+      {
+        "pid": 76882,
+        "birth": "Thu Oct  8 09:49:12 2026"
+      },
+      {
+        "pid": 77106,
+        "birth": "Thu Oct  8 09:49:12 2026"
+      },
+      {
+        "pid": 77107,
+        "birth": "Thu Oct  8 09:49:12 2026"
+      },
+      {
+        "pid": 77108,
+        "birth": "Thu Oct  8 09:49:12 2026"
+      },
+      {
+        "pid": 77110,
+        "birth": "Thu Oct  8 09:49:12 2026"
+      },
+      {
+        "pid": 77111,
+        "birth": "Thu Oct  8 09:49:12 2026"
+      },
+      {
+        "pid": 77259,
+        "birth": "Thu Oct  8 09:49:13 2026"
+      },
+      {
+        "pid": 77260,
+        "birth": "Thu Oct  8 09:49:13 2026"
+      },
+      {
+        "pid": 77261,
+        "birth": "Thu Oct  8 09:49:13 2026"
+      },
+      {
+        "pid": 77262,
+        "birth": "Thu Oct  8 09:49:13 2026"
+      },
+      {
+        "pid": 77263,
+        "birth": "Thu Oct  8 09:49:13 2026"
+      },
+      {
+        "pid": 77406,
+        "birth": "Thu Oct  8 09:49:16 2026"
+      },
+      {
+        "pid": 77418,
+        "birth": "Thu Oct  8 09:49:20 2026"
+      },
+      {
+        "pid": 77458,
+        "birth": "Thu Oct  8 09:49:32 2026"
+      },
+      {
+        "pid": 77459,
+        "birth": "Thu Oct  8 09:49:32 2026"
+      }
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-qeejz3"
+  },
+  "publishedAt": "2026-10-08T01:51:39.089Z"
+}

@@ -1,0 +1,1522 @@
+{
+  "id": "tockteam-y2sf",
+  "status": "source-and-private-desktop-verified; shared-payload-build-pending; user-visual-review-pending",
+  "publicationAllowlist": [
+    "tocktutor-search.png"
+  ],
+  "sourceCommit": "41bee1024197498ee72003fc43717959c2c72b22",
+  "sourceDirty": true,
+  "change": "Five Search-only border class removals. The preview card outline and the footer divider remain; no behavior, colors, geometry, or search features were redesigned.",
+  "sourceProvenance": "Fresh private Workbench-only bundle over the previously copied source-built Desktop/runtime fixture. All 2999 actual bundle inputs matched at compile return. Recovery lifetime/box-sizing fixes and independent SDK/native source changes made after compilation are not included; this is Search presentation evidence, not complete current-source, SDK, native, installed or release acceptance.",
+  "workbenchOutput": {
+    "path": "/private/tmp/tocktutor-search-y2sf.noindex-dDxain/resources/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/client.js",
+    "sha256": "842598cf0f62446c1c586f031569529a3b7e70f581302394383a503c66241aa5",
+    "bytes": "6367620",
+    "mtimeNs": "1791210360436822356",
+    "ctimeNs": "1791210360436822356",
+    "ino": "344740512",
+    "dev": "16777234",
+    "mode": "33188"
+  },
+  "sourceEdit": {
+    "at": "2026-10-05T14:24:33.058Z",
+    "displayLeaseDeadline": "2026-10-05T14:31:33.058Z",
+    "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+    "sha256": "22fede1e3b6ff00297e0204f6f0b58f4cbddc51b88ccc20fa204ff1c2fd24a79",
+    "bytes": "422907",
+    "mtimeNs": "1791210234919793627",
+    "ctimeNs": "1791210234919793627",
+    "ino": "235488473",
+    "mode": "33188",
+    "onlyFiveClassChanges": true
+  },
+  "capture": {
+    "product": "TockTutor Source-Built Desktop with Private Workbench Overlay",
+    "capturedAt": "2026-10-05T14:31:25.353Z",
+    "canonical": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/comparison.md",
+      "rootColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "query": "Markdown",
+      "mode": "Keyword",
+      "modeHeader": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "quickAnswer": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "resultsArea": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "resultsColumn": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "previewRegion": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "previewHeader": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "previewCard": {
+        "top": "1px",
+        "right": "1px",
+        "bottom": "1px",
+        "left": "1px"
+      },
+      "matchedLines": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "footer": {
+        "top": "1px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "dialogBounds": {
+        "x": 275,
+        "y": 153.5,
+        "width": 962,
+        "height": 642,
+        "top": 153.5,
+        "right": 1237,
+        "bottom": 795.5,
+        "left": 275
+      },
+      "resultsBounds": {
+        "x": 276,
+        "y": 294.5,
+        "width": 960,
+        "height": 460,
+        "top": 294.5,
+        "right": 1236,
+        "bottom": 754.5,
+        "left": 276
+      },
+      "footerBounds": {
+        "x": 276,
+        "y": 754.5,
+        "width": 960,
+        "height": 40,
+        "top": 754.5,
+        "right": 1236,
+        "bottom": 794.5,
+        "left": 276
+      },
+      "resultCount": 2,
+      "activeResult": "Open comparison.md",
+      "previewPath": "comparison.md",
+      "quickAnswerText": "Quick AnswerAsk",
+      "minimumTextContrast": 11.067896561378452,
+      "fontsReady": true
+    },
+    "empty": {
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "route": "/tocktutor/comparison.md",
+      "rootColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "query": "no-match-y2sf-47ad3b",
+      "mode": "Keyword",
+      "modeHeader": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "quickAnswer": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "resultsArea": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "resultsColumn": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "previewRegion": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "previewHeader": null,
+      "previewCard": {
+        "top": "1px",
+        "right": "1px",
+        "bottom": "1px",
+        "left": "1px"
+      },
+      "matchedLines": null,
+      "footer": {
+        "top": "1px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "dialogBounds": {
+        "x": 275,
+        "y": 153.5,
+        "width": 962,
+        "height": 642,
+        "top": 153.5,
+        "right": 1237,
+        "bottom": 795.5,
+        "left": 275
+      },
+      "resultsBounds": {
+        "x": 276,
+        "y": 294.5,
+        "width": 960,
+        "height": 460,
+        "top": 294.5,
+        "right": 1236,
+        "bottom": 754.5,
+        "left": 276
+      },
+      "footerBounds": {
+        "x": 276,
+        "y": 754.5,
+        "width": 960,
+        "height": 40,
+        "top": 754.5,
+        "right": 1236,
+        "bottom": 794.5,
+        "left": 276
+      },
+      "resultCount": 0,
+      "previewPath": null,
+      "quickAnswerText": "Quick AnswerAsk",
+      "minimumTextContrast": 11.067896561378452,
+      "fontsReady": true
+    },
+    "narrow": {
+      "geometry": [
+        800,
+        800,
+        2
+      ],
+      "route": "/tocktutor/comparison.md",
+      "rootColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "query": "Markdown",
+      "mode": "Keyword",
+      "modeHeader": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "quickAnswer": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "resultsArea": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "resultsColumn": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "previewRegion": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "previewHeader": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "previewCard": {
+        "top": "1px",
+        "right": "1px",
+        "bottom": "1px",
+        "left": "1px"
+      },
+      "matchedLines": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "footer": {
+        "top": "1px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      },
+      "dialogBounds": {
+        "x": 15,
+        "y": 79,
+        "width": 770,
+        "height": 642,
+        "top": 79,
+        "right": 785,
+        "bottom": 721,
+        "left": 15
+      },
+      "resultsBounds": {
+        "x": 16,
+        "y": 220,
+        "width": 768,
+        "height": 460,
+        "top": 220,
+        "right": 784,
+        "bottom": 680,
+        "left": 16
+      },
+      "footerBounds": {
+        "x": 16,
+        "y": 680,
+        "width": 768,
+        "height": 40,
+        "top": 680,
+        "right": 784,
+        "bottom": 720,
+        "left": 16
+      },
+      "resultCount": 2,
+      "activeResult": "Open comparison.md",
+      "previewPath": "comparison.md",
+      "quickAnswerText": "Quick AnswerAsk",
+      "minimumTextContrast": 11.067896561378452,
+      "fontsReady": true
+    },
+    "appearances": [
+      {
+        "name": "Default",
+        "theme": "Light",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/comparison.md",
+        "rootColorScheme": "light",
+        "rootSkin": null,
+        "bodySkin": null,
+        "systemDark": true,
+        "reducedMotion": true,
+        "query": "Markdown",
+        "mode": "Keyword",
+        "modeHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "quickAnswer": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsArea": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsColumn": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewRegion": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewCard": {
+          "top": "1px",
+          "right": "1px",
+          "bottom": "1px",
+          "left": "1px"
+        },
+        "matchedLines": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "footer": {
+          "top": "1px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "dialogBounds": {
+          "x": 275,
+          "y": 153.5,
+          "width": 962,
+          "height": 642,
+          "top": 153.5,
+          "right": 1237,
+          "bottom": 795.5,
+          "left": 275
+        },
+        "resultsBounds": {
+          "x": 276,
+          "y": 294.5,
+          "width": 960,
+          "height": 460,
+          "top": 294.5,
+          "right": 1236,
+          "bottom": 754.5,
+          "left": 276
+        },
+        "footerBounds": {
+          "x": 276,
+          "y": 754.5,
+          "width": 960,
+          "height": 40,
+          "top": 754.5,
+          "right": 1236,
+          "bottom": 794.5,
+          "left": 276
+        },
+        "resultCount": 2,
+        "activeResult": "Open comparison.md",
+        "previewPath": "comparison.md",
+        "quickAnswerText": "Quick AnswerAsk",
+        "minimumTextContrast": 5.322704663147297,
+        "fontsReady": true
+      },
+      {
+        "name": "Default",
+        "theme": "Dark",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/comparison.md",
+        "rootColorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "systemDark": false,
+        "reducedMotion": true,
+        "query": "Markdown",
+        "mode": "Keyword",
+        "modeHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "quickAnswer": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsArea": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsColumn": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewRegion": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewCard": {
+          "top": "1px",
+          "right": "1px",
+          "bottom": "1px",
+          "left": "1px"
+        },
+        "matchedLines": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "footer": {
+          "top": "1px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "dialogBounds": {
+          "x": 275,
+          "y": 153.5,
+          "width": 962,
+          "height": 642,
+          "top": 153.5,
+          "right": 1237,
+          "bottom": 795.5,
+          "left": 275
+        },
+        "resultsBounds": {
+          "x": 276,
+          "y": 294.5,
+          "width": 960,
+          "height": 460,
+          "top": 294.5,
+          "right": 1236,
+          "bottom": 754.5,
+          "left": 276
+        },
+        "footerBounds": {
+          "x": 276,
+          "y": 754.5,
+          "width": 960,
+          "height": 40,
+          "top": 754.5,
+          "right": 1236,
+          "bottom": 794.5,
+          "left": 276
+        },
+        "resultCount": 2,
+        "activeResult": "Open comparison.md",
+        "previewPath": "comparison.md",
+        "quickAnswerText": "Quick AnswerAsk",
+        "minimumTextContrast": 11.067896561378452,
+        "fontsReady": true
+      },
+      {
+        "name": "Navy",
+        "theme": "Light",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/comparison.md",
+        "rootColorScheme": "light",
+        "rootSkin": null,
+        "bodySkin": "tockteam-skin-navy",
+        "systemDark": true,
+        "reducedMotion": true,
+        "query": "Markdown",
+        "mode": "Keyword",
+        "modeHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "quickAnswer": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsArea": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsColumn": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewRegion": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewCard": {
+          "top": "1px",
+          "right": "1px",
+          "bottom": "1px",
+          "left": "1px"
+        },
+        "matchedLines": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "footer": {
+          "top": "1px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "dialogBounds": {
+          "x": 275,
+          "y": 153.5,
+          "width": 962,
+          "height": 642,
+          "top": 153.5,
+          "right": 1237,
+          "bottom": 795.5,
+          "left": 275
+        },
+        "resultsBounds": {
+          "x": 276,
+          "y": 294.5,
+          "width": 960,
+          "height": 460,
+          "top": 294.5,
+          "right": 1236,
+          "bottom": 754.5,
+          "left": 276
+        },
+        "footerBounds": {
+          "x": 276,
+          "y": 754.5,
+          "width": 960,
+          "height": 40,
+          "top": 754.5,
+          "right": 1236,
+          "bottom": 794.5,
+          "left": 276
+        },
+        "resultCount": 2,
+        "activeResult": "Open comparison.md",
+        "previewPath": "comparison.md",
+        "quickAnswerText": "Quick AnswerAsk",
+        "minimumTextContrast": 6.877599363661155,
+        "fontsReady": true
+      },
+      {
+        "name": "Navy",
+        "theme": "Dark",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/comparison.md",
+        "rootColorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": "tockteam-skin-navy",
+        "systemDark": false,
+        "reducedMotion": true,
+        "query": "Markdown",
+        "mode": "Keyword",
+        "modeHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "quickAnswer": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsArea": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsColumn": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewRegion": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewCard": {
+          "top": "1px",
+          "right": "1px",
+          "bottom": "1px",
+          "left": "1px"
+        },
+        "matchedLines": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "footer": {
+          "top": "1px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "dialogBounds": {
+          "x": 275,
+          "y": 153.5,
+          "width": 962,
+          "height": 642,
+          "top": 153.5,
+          "right": 1237,
+          "bottom": 795.5,
+          "left": 275
+        },
+        "resultsBounds": {
+          "x": 276,
+          "y": 294.5,
+          "width": 960,
+          "height": 460,
+          "top": 294.5,
+          "right": 1236,
+          "bottom": 754.5,
+          "left": 276
+        },
+        "footerBounds": {
+          "x": 276,
+          "y": 754.5,
+          "width": 960,
+          "height": 40,
+          "top": 754.5,
+          "right": 1236,
+          "bottom": 794.5,
+          "left": 276
+        },
+        "resultCount": 2,
+        "activeResult": "Open comparison.md",
+        "previewPath": "comparison.md",
+        "quickAnswerText": "Quick AnswerAsk",
+        "minimumTextContrast": 11.134419781813875,
+        "fontsReady": true
+      },
+      {
+        "name": "Jade",
+        "theme": "Light",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/comparison.md",
+        "rootColorScheme": "light",
+        "rootSkin": null,
+        "bodySkin": "tockteam-skin-jade",
+        "systemDark": true,
+        "reducedMotion": true,
+        "query": "Markdown",
+        "mode": "Keyword",
+        "modeHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "quickAnswer": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsArea": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsColumn": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewRegion": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewCard": {
+          "top": "1px",
+          "right": "1px",
+          "bottom": "1px",
+          "left": "1px"
+        },
+        "matchedLines": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "footer": {
+          "top": "1px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "dialogBounds": {
+          "x": 275,
+          "y": 153.5,
+          "width": 962,
+          "height": 642,
+          "top": 153.5,
+          "right": 1237,
+          "bottom": 795.5,
+          "left": 275
+        },
+        "resultsBounds": {
+          "x": 276,
+          "y": 294.5,
+          "width": 960,
+          "height": 460,
+          "top": 294.5,
+          "right": 1236,
+          "bottom": 754.5,
+          "left": 276
+        },
+        "footerBounds": {
+          "x": 276,
+          "y": 754.5,
+          "width": 960,
+          "height": 40,
+          "top": 754.5,
+          "right": 1236,
+          "bottom": 794.5,
+          "left": 276
+        },
+        "resultCount": 2,
+        "activeResult": "Open comparison.md",
+        "previewPath": "comparison.md",
+        "quickAnswerText": "Quick AnswerAsk",
+        "minimumTextContrast": 7.115238024291395,
+        "fontsReady": true
+      },
+      {
+        "name": "Jade",
+        "theme": "Dark",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/comparison.md",
+        "rootColorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": "tockteam-skin-jade",
+        "systemDark": false,
+        "reducedMotion": true,
+        "query": "Markdown",
+        "mode": "Keyword",
+        "modeHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "quickAnswer": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsArea": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsColumn": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewRegion": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewCard": {
+          "top": "1px",
+          "right": "1px",
+          "bottom": "1px",
+          "left": "1px"
+        },
+        "matchedLines": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "footer": {
+          "top": "1px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "dialogBounds": {
+          "x": 275,
+          "y": 153.5,
+          "width": 962,
+          "height": 642,
+          "top": 153.5,
+          "right": 1237,
+          "bottom": 795.5,
+          "left": 275
+        },
+        "resultsBounds": {
+          "x": 276,
+          "y": 294.5,
+          "width": 960,
+          "height": 460,
+          "top": 294.5,
+          "right": 1236,
+          "bottom": 754.5,
+          "left": 276
+        },
+        "footerBounds": {
+          "x": 276,
+          "y": 754.5,
+          "width": 960,
+          "height": 40,
+          "top": 754.5,
+          "right": 1236,
+          "bottom": 794.5,
+          "left": 276
+        },
+        "resultCount": 2,
+        "activeResult": "Open comparison.md",
+        "previewPath": "comparison.md",
+        "quickAnswerText": "Quick AnswerAsk",
+        "minimumTextContrast": 11.122989699986702,
+        "fontsReady": true
+      },
+      {
+        "name": "Ember",
+        "theme": "Light",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/comparison.md",
+        "rootColorScheme": "light",
+        "rootSkin": null,
+        "bodySkin": "tockteam-skin-ember",
+        "systemDark": true,
+        "reducedMotion": true,
+        "query": "Markdown",
+        "mode": "Keyword",
+        "modeHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "quickAnswer": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsArea": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsColumn": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewRegion": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewCard": {
+          "top": "1px",
+          "right": "1px",
+          "bottom": "1px",
+          "left": "1px"
+        },
+        "matchedLines": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "footer": {
+          "top": "1px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "dialogBounds": {
+          "x": 275,
+          "y": 153.5,
+          "width": 962,
+          "height": 642,
+          "top": 153.5,
+          "right": 1237,
+          "bottom": 795.5,
+          "left": 275
+        },
+        "resultsBounds": {
+          "x": 276,
+          "y": 294.5,
+          "width": 960,
+          "height": 460,
+          "top": 294.5,
+          "right": 1236,
+          "bottom": 754.5,
+          "left": 276
+        },
+        "footerBounds": {
+          "x": 276,
+          "y": 754.5,
+          "width": 960,
+          "height": 40,
+          "top": 754.5,
+          "right": 1236,
+          "bottom": 794.5,
+          "left": 276
+        },
+        "resultCount": 2,
+        "activeResult": "Open comparison.md",
+        "previewPath": "comparison.md",
+        "quickAnswerText": "Quick AnswerAsk",
+        "minimumTextContrast": 7.9794265906464865,
+        "fontsReady": true
+      },
+      {
+        "name": "Ember",
+        "theme": "Dark",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "route": "/tocktutor/comparison.md",
+        "rootColorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": "tockteam-skin-ember",
+        "systemDark": false,
+        "reducedMotion": true,
+        "query": "Markdown",
+        "mode": "Keyword",
+        "modeHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "quickAnswer": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsArea": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "resultsColumn": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewRegion": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewHeader": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "previewCard": {
+          "top": "1px",
+          "right": "1px",
+          "bottom": "1px",
+          "left": "1px"
+        },
+        "matchedLines": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "footer": {
+          "top": "1px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "dialogBounds": {
+          "x": 275,
+          "y": 153.5,
+          "width": 962,
+          "height": 642,
+          "top": 153.5,
+          "right": 1237,
+          "bottom": 795.5,
+          "left": 275
+        },
+        "resultsBounds": {
+          "x": 276,
+          "y": 294.5,
+          "width": 960,
+          "height": 460,
+          "top": 294.5,
+          "right": 1236,
+          "bottom": 754.5,
+          "left": 276
+        },
+        "footerBounds": {
+          "x": 276,
+          "y": 754.5,
+          "width": 960,
+          "height": 40,
+          "top": 754.5,
+          "right": 1236,
+          "bottom": 794.5,
+          "left": 276
+        },
+        "resultCount": 2,
+        "activeResult": "Open comparison.md",
+        "previewPath": "comparison.md",
+        "quickAnswerText": "Quick AnswerAsk",
+        "minimumTextContrast": 7.949428151220386,
+        "fontsReady": true
+      }
+    ],
+    "checks": [
+      "Default Dark: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: only the footer has a structural divider",
+      "Default Dark: dialog stays inside the viewport",
+      "Default Dark: results do not overlap the footer",
+      "Default Dark: labels retain readable contrast",
+      "canonical geometry, built-in dark, and no skin",
+      "canonical query and real note preview are loaded",
+      "preview retains its quiet card outline",
+      "arrow keys retain active-result navigation",
+      "preview can be hidden and restored",
+      "Related and Keyword controls remain available",
+      "nested Search Options dismissal preserves the search dialog",
+      "Empty Results: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Empty Results: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Empty Results: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Empty Results: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Empty Results: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Empty Results: only the footer has a structural divider",
+      "Empty Results: dialog stays inside the viewport",
+      "Empty Results: results do not overlap the footer",
+      "Empty Results: labels retain readable contrast",
+      "empty search keeps its controls and footer",
+      "Escape returns focus to the opener",
+      "Narrow Window: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Narrow Window: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Narrow Window: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Narrow Window: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Narrow Window: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Narrow Window: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Narrow Window: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Narrow Window: only the footer has a structural divider",
+      "Narrow Window: dialog stays inside the viewport",
+      "Narrow Window: results do not overlap the footer",
+      "Narrow Window: labels retain readable contrast",
+      "Default Light: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Light: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Light: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Light: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Light: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Light: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Light: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Light: only the footer has a structural divider",
+      "Default Light: dialog stays inside the viewport",
+      "Default Light: results do not overlap the footer",
+      "Default Light: labels retain readable contrast",
+      "Default Light: app appearance is independent of the opposite system theme",
+      "Default Dark: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Default Dark: only the footer has a structural divider",
+      "Default Dark: dialog stays inside the viewport",
+      "Default Dark: results do not overlap the footer",
+      "Default Dark: labels retain readable contrast",
+      "Default Dark: app appearance is independent of the opposite system theme",
+      "Navy Light: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Light: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Light: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Light: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Light: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Light: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Light: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Light: only the footer has a structural divider",
+      "Navy Light: dialog stays inside the viewport",
+      "Navy Light: results do not overlap the footer",
+      "Navy Light: labels retain readable contrast",
+      "Navy Light: app appearance is independent of the opposite system theme",
+      "Navy Dark: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Dark: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Dark: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Dark: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Dark: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Dark: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Dark: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Navy Dark: only the footer has a structural divider",
+      "Navy Dark: dialog stays inside the viewport",
+      "Navy Dark: results do not overlap the footer",
+      "Navy Dark: labels retain readable contrast",
+      "Navy Dark: app appearance is independent of the opposite system theme",
+      "Jade Light: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Light: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Light: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Light: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Light: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Light: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Light: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Light: only the footer has a structural divider",
+      "Jade Light: dialog stays inside the viewport",
+      "Jade Light: results do not overlap the footer",
+      "Jade Light: labels retain readable contrast",
+      "Jade Light: app appearance is independent of the opposite system theme",
+      "Jade Dark: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Dark: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Dark: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Dark: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Dark: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Dark: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Dark: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Jade Dark: only the footer has a structural divider",
+      "Jade Dark: dialog stays inside the viewport",
+      "Jade Dark: results do not overlap the footer",
+      "Jade Dark: labels retain readable contrast",
+      "Jade Dark: app appearance is independent of the opposite system theme",
+      "Ember Light: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Light: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Light: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Light: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Light: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Light: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Light: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Light: only the footer has a structural divider",
+      "Ember Light: dialog stays inside the viewport",
+      "Ember Light: results do not overlap the footer",
+      "Ember Light: labels retain readable contrast",
+      "Ember Light: app appearance is independent of the opposite system theme",
+      "Ember Dark: modeHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Dark: quickAnswer has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Dark: resultsArea has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Dark: resultsColumn has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Dark: previewRegion has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Dark: previewHeader has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Dark: matchedLines has no internal divider ({\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"})",
+      "Ember Dark: only the footer has a structural divider",
+      "Ember Dark: dialog stays inside the viewport",
+      "Ember Dark: results do not overlap the footer",
+      "Ember Dark: labels retain readable contrast",
+      "Ember Dark: app appearance is independent of the opposite system theme",
+      "no runtime errors or unexpected failed requests: {\"errors\":[],\"unexpectedFailedRequests\":[]}"
+    ],
+    "runtimeErrors": [],
+    "failedRequests": [],
+    "expectedRequestCancellations": [],
+    "unexpectedFailedRequests": [],
+    "warnings": [
+      "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+      "Feature flags __VUE_OPTIONS_API__, __VUE_PROD_DEVTOOLS__, __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ are not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+    ],
+    "screenshotPath": "tocktutor-search.png",
+    "width": 3024,
+    "height": 1898,
+    "bytes": 276618,
+    "sha256": "eda3d9970d0213f55a791ff3cb96fd686d3dcf83d035ded41ea7a3cf1188e243",
+    "notePath": "comparison.md",
+    "noteBytes": 1413,
+    "noteSha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2",
+    "documentMode": "live-preview"
+  },
+  "verification": {
+    "componentCommand": "pnpm -C plugins/tocktutor/packages/tockteam-tocktutor-workbench exec vitest run tests/route-panel-controls.test.tsx --environment jsdom -t 'search|Search|preview pane|result shortcuts'",
+    "componentResult": "53 passed; 85 unrelated tests skipped",
+    "typecheckCommand": "pnpm -C plugins/tocktutor/packages/tockteam-tocktutor-workbench exec tsc --noEmit",
+    "typecheckResult": "passed",
+    "rootTypecheckBeforeChange": "pnpm exec tsc --noEmit — passed",
+    "browserCommand": "playwright-cli --raw run-code --filename=scripts/tocktutor-search-layout-checks.js on an owned extended_display endpoint with the isolated comparison.md open",
+    "browserBeforeStyle": "Old private snapshot failed: modeHeader still has an internal divider: 0px, 0px, 1px, 0px. This was run after the mechanical live source edit, not claimed as test-first TDD.",
+    "browserAfterStyle": "passed; all seven measured main-area regions have zero borders; footer top border is 1px; preview outline is 1px",
+    "fullBrowserProof": "137 assertions across canonical dark/no-skin, empty results, narrow 800×800, keyboard/preview/filter interactions and all eight app appearances with opposite system appearance. Final run has zero runtime errors and zero failed requests.",
+    "testHarnessCorrections": "Used the observed radio semantics for Keyword/Related, reset the isolated app to Default Dark before the canonical capture, and did not wait for global network idle because the app keeps polling. No app code or required layout assertions were changed to pass the check.",
+    "tddException": "Five mechanical Tailwind class deletions add no behavioral code; existing component checks and an explicit before/after computed-style regression were used.",
+    "whitespace": "Own five-line patch is clean. Existing owner-confirmed trailing whitespace at route.tsx:6315 is preserved.",
+    "selfReview": {
+      "nonStyleAstUnchanged": true,
+      "astSha256": "0a81a256b35afefaa5a5aa075d0c60857bb74d1161a030ba1d99f4ab2a501c3b",
+      "baseline": {
+        "errorCount": 2,
+        "warningCount": 107,
+        "affectedFileCount": 19,
+        "totalDiagnosticCount": 109,
+        "score": null,
+        "scoreLabel": null
+      },
+      "current": {
+        "errorCount": 2,
+        "warningCount": 108,
+        "affectedFileCount": 20,
+        "totalDiagnosticCount": 110,
+        "score": null,
+        "scoreLabel": null
+      }
+    },
+    "sharedBuildCustody": "Owner request delivered, but no reply arrived within the ten-minute waiter window. No shared payload, manifest or Git mutation performed; the delivered request may still be acted on later."
+  },
+  "cleanup": {
+    "at": "2026-10-05T14:31:58.400Z",
+    "stopped": true,
+    "red": {
+      "id": "c30ba665-89ff-4896-9c85-e19c8425d268",
+      "rootPid": 42337,
+      "recordedPidCount": 34,
+      "remaining": []
+    },
+    "green": {
+      "id": "92e3284b-676e-4aa5-95c7-9b2895af0278",
+      "rootPid": 43599,
+      "cdpPort": 54428,
+      "recordedPids": [
+        43599,
+        43601,
+        43602,
+        43603,
+        43604,
+        43607,
+        43613,
+        43615,
+        43825,
+        44081,
+        44082,
+        44083,
+        44084,
+        44085,
+        44086,
+        44087,
+        44088,
+        44244,
+        44245,
+        44246,
+        44247,
+        44248,
+        44249,
+        44250,
+        44251,
+        44357,
+        44910,
+        45797,
+        45909,
+        45910
+      ],
+      "remaining": [],
+      "cdpConnectionRefused": true,
+      "cliDetached": true
+    },
+    "screenshot": {
+      "sha256": "eda3d9970d0213f55a791ff3cb96fd686d3dcf83d035ded41ea7a3cf1188e243",
+      "bytes": 276618,
+      "width": 3024,
+      "height": 1898
+    },
+    "checks": 137,
+    "appearances": 8,
+    "runtimeErrors": [],
+    "unexpectedFailedRequests": [],
+    "expectedRequestCancellations": []
+  },
+  "limitations": [
+    "Only the new report screenshot was published. Existing dirty gallery HTML, JSON, screenshots and tests were not touched.",
+    "Shared Workbench payloads/build manifest and Git changes remain pending owner coordination. No root build, stage, generator wrapper, installer, installed smoke, user profile, Keychain or active user app was used."
+  ],
+  "galleryPublication": {
+    "startedAt": "2026-10-05T23:51:24.388Z",
+    "finishedAt": "2026-10-05T23:51:24.525Z",
+    "approval": {
+      "scope": "Search-only Gallery Publication",
+      "owner": "01a0f5f3",
+      "messageId": "55b70496-b64e-4fa4-a337-35925a2acb85",
+      "approvedAt": "2026-10-05T23:50:51.722Z",
+      "deadline": "2026-10-05T23:51:51.722Z",
+      "appSourceBuildGuiGitAllowed": false
+    },
+    "outputAllowlist": [
+      "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/tocktutor.html",
+      "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/content-alignment.json",
+      "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/screenshots/tocktutor-search.png"
+    ],
+    "targets": [
+      {
+        "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/tocktutor.html",
+        "before": "21ab569a8029f599040f99ab854d39ae3c3bbadec318e7926716312df36a97e0",
+        "after": {
+          "sha256": "1c5cd4db77b91cb92e4cc42bbdcd2c95047f50e0faeb63c57567b1784329b283",
+          "bytes": "57672",
+          "mtimeNs": "1791244042999045091",
+          "ctimeNs": "1791244284389776537",
+          "ino": "346300853",
+          "mode": "33188"
+        }
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/content-alignment.json",
+        "before": "a3c5cf82861811bc7213d395551d345c7b88bf782681fa4d4db26357369aabba",
+        "after": {
+          "sha256": "e8ef90b590cbf9fe646feb31a99d25b71ca20bba97e212971b1feff17734f9ab",
+          "bytes": "622756",
+          "mtimeNs": "1791244120529224083",
+          "ctimeNs": "1791244284390314387",
+          "ino": "346300854",
+          "mode": "33188"
+        }
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.agents/uiux/tocktutor/screenshots/tocktutor-search.png",
+        "before": "c11b570706b8d77035179e9e4f8882a4d07f88a1e372af1061c16522fb4f2f47",
+        "after": {
+          "sha256": "eda3d9970d0213f55a791ff3cb96fd686d3dcf83d035ded41ea7a3cf1188e243",
+          "bytes": "276618",
+          "mtimeNs": "1791243980546296149",
+          "ctimeNs": "1791244284390997074",
+          "ino": "346300856",
+          "mode": "33188"
+        }
+      }
+    ],
+    "archive": {
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-05-tocktutor-search-dividers/previous-search.png",
+      "sha256": "c11b570706b8d77035179e9e4f8882a4d07f88a1e372af1061c16522fb4f2f47"
+    },
+    "protectedCount": 2733,
+    "protectedSnapshotSha256": "5c0d06210096bab9cdcc20a19710c49e3b77e58ac7f9ac84111b8af60849fc63",
+    "outsideFullTuplesUnchanged": true,
+    "unrelatedScreenshotsUnchanged": 61,
+    "outsideJsonRawBytesUnchanged": true,
+    "outsideHtmlRawBytesUnchanged": true,
+    "noGuiLaunched": true,
+    "noSourceBuildOrGitChanges": true
+  }
+}

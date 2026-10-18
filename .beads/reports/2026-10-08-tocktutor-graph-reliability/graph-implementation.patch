@@ -1,0 +1,303 @@
+diff --git a/tmp/tocktutor-graph-reliability.noindex-HwbgLy/graph.before.ts b/tmp/tocktutor-graph-reliability.noindex-HwbgLy/graph.final.ts
+index 2e25751d..6d69543e 100644
+--- a/tmp/tocktutor-graph-reliability.noindex-HwbgLy/graph.before.ts
++++ b/tmp/tocktutor-graph-reliability.noindex-HwbgLy/graph.final.ts
+@@ -1,7 +1,68 @@
+-import type { VaultGraphResult } from './types.ts'
++import type { VaultGraphRequest, VaultGraphResult } from './types.ts'
+ 
+ export const MAX_GRAPH_NODES = 180
+ export const MAX_GRAPH_EDGES = 512
++export const MAX_GRAPH_PAGES = 32
++
++/** Collect the combined node/link stream without widening drawing or work limits. */
++export async function loadGraphPages(
++  request: VaultGraphRequest,
++  signal: AbortSignal,
++  fetchPage: (request: VaultGraphRequest, signal: AbortSignal) => Promise<VaultGraphResult>,
++): Promise<VaultGraphResult> {
++  const nodes = new Map<string, VaultGraphResult['nodes'][number]>()
++  const edges = new Map<string, VaultGraphResult['edges'][number]>()
++  const missing: VaultGraphResult['missing'] = []
++  const orphans = new Set<string>()
++  const warnings = new Set<string>()
++  const cursors = new Set<string>()
++  let cursor: string | null = null
++  let bounded = false
++  let scanReason: VaultGraphResult['truncationReason'] = null
++  for (let index = 0; index < MAX_GRAPH_PAGES; index += 1) {
++    signal.throwIfAborted()
++    const page = await fetchPage({ ...request, limit: MAX_GRAPH_NODES, ...(cursor ? { cursor } : {}) }, signal)
++    signal.throwIfAborted()
++    if (page.generation !== request.expectedVault.generation || page.path !== (request.path ?? null)
++      || !Array.isArray(page.nodes) || page.nodes.length > MAX_GRAPH_NODES
++      || !Array.isArray(page.edges) || page.edges.length > MAX_GRAPH_EDGES
++      || !Array.isArray(page.missing) || page.missing.length > MAX_GRAPH_NODES
++      || !Array.isArray(page.orphans) || page.orphans.length > MAX_GRAPH_NODES
++      || !Array.isArray(page.warnings)) throw new Error('Graph returned an invalid result.')
++    const next = request.scope === 'global' ? page.cursor ?? null : null
++    if (next !== null && (typeof next !== 'string' || next.length === 0 || next.length > 4_096 || cursors.has(next))) {
++      throw new Error('Graph returned an invalid cursor.')
++    }
++    for (const node of page.nodes) {
++      if (typeof node.path !== 'string' || !safePath(node.path)) throw new Error('Graph returned an invalid node.')
++      if (nodes.has(node.path)) continue
++      if (nodes.size < MAX_GRAPH_NODES) nodes.set(node.path, node)
++      else bounded = true
++    }
++    for (const edge of page.edges) {
++      if (!nodes.has(edge.sourcePath) || !nodes.has(edge.targetPath)) continue
++      const key = JSON.stringify([edge.sourcePath, edge.targetPath, edge.line, edge.kind, edge.fragment])
++      if (edges.has(key)) continue
++      if (edges.size < MAX_GRAPH_EDGES) edges.set(key, edge)
++      else bounded = true
++    }
++    for (const record of page.missing) {
++      if (missing.length < MAX_GRAPH_NODES) missing.push(record)
++      else bounded = true
++    }
++    for (const path of page.orphans) if (nodes.has(path)) orphans.add(path)
++    for (const warning of page.warnings.slice(0, 20)) if (warnings.size < 20) warnings.add(warning.slice(0, 240))
++    if (page.truncationReason && page.truncationReason !== 'result-limit') scanReason ??= page.truncationReason
++    if (next === null || index + 1 === MAX_GRAPH_PAGES) {
++      const complete = next === null && page.complete === true && !page.truncated && !bounded && scanReason === null
++      return { ...page, nodes: [...nodes.values()], edges: [...edges.values()], missing, orphans: [...orphans], warnings: [...warnings],
++        complete, truncated: !complete, truncationReason: scanReason ?? (complete ? null : 'result-limit') }
++    }
++    cursors.add(next)
++    cursor = next
++  }
++  throw new Error('Graph page limit exceeded.')
++}
+ 
+ export interface GraphProjection {
+   activePath: string | null
+diff --git a/tmp/tocktutor-graph-reliability.noindex-HwbgLy/route.before.tsx b/tmp/tocktutor-graph-reliability.noindex-HwbgLy/route.final.tsx
+index 5747a3a2..686ada06 100644
+--- a/tmp/tocktutor-graph-reliability.noindex-HwbgLy/route.before.tsx
++++ b/tmp/tocktutor-graph-reliability.noindex-HwbgLy/route.final.tsx
+@@ -122,7 +122,7 @@ import {
+ import { renderMarkdownHtml } from './rich-markdown.ts'
+ import { isValidPropertyName, parseFrontmatterProperties, removeFrontmatterProperty, renameFrontmatterProperty, setFrontmatterProperty, preparePropertyTypeChange, obsidianPropertyType, type EditablePropertyType, type PropertyValue } from './properties.ts'
+ import { addBookmark, editBookmark as updateBookmark, getBookmark, loadBookmarks, remapBookmarks, removeBookmark as removeStoredBookmark, saveBookmarks, type Bookmark as TockTutorBookmark } from './bookmarks.ts'
+-import { layoutGraph, projectGraph, type GraphPosition } from './graph.ts'
++import { layoutGraph, loadGraphPages, projectGraph, type GraphPosition } from './graph.ts'
+ import { BUILTIN_TEMPLATES, buildCaptureNote, buildJournalNote, expandTemplate, uniqueNotePath } from './capture.ts'
+ import { buildOrganizationProposal, type OrganizationProposal } from './organize.ts'
+ import { convertMarkdownFormats, extractSelectionToNote } from './composer.ts'
+@@ -396,7 +396,9 @@ export interface WorkbenchRouteSnapshot {
+   focusedPaneId: string
+   focusMode?: boolean
+   graph?: VaultGraphResult | null
++  graphError?: string | null
+   graphLayout?: readonly GraphPosition[]
++  graphLoading?: boolean
+   graphMode?: 'global' | 'local'
+   links?: VaultLinksResult | null
+   linksLoading?: boolean
+@@ -795,7 +797,9 @@ function initialSnapshot(): WorkbenchRouteSnapshot {
+     focusedPaneId: 'pane-1',
+     focusMode: false,
+     graph: null,
++    graphError: null,
+     graphLayout: Object.freeze([]),
++    graphLoading: false,
+     graphMode: 'global',
+     links: null,
+     message: 'Loading the active vault.',
+@@ -887,6 +891,7 @@ export class WorkbenchRouteController {
+   private propertyTypesRevision: string | null | undefined
+   private propertyTypeWrite: AbortController | null = null
+   private facetsAbort: AbortController | null = null
++  private graphAbort: AbortController | null = null
+   private readonly propertyInputDrafts = new Map<string, Map<string, string>>()
+   private shellSession: WorkbenchSession = createWorkbenchSession(ROUTE_PREFIX, null, 'pane-1')
+   private readonly recentlyClosed: RouteTabSummary[] = []
+@@ -1674,38 +1679,44 @@ export class WorkbenchRouteController {
+     }
+   }
+ 
++  private graphLayout(graph: VaultGraphResult): readonly GraphPosition[] {
++    return Object.freeze(layoutGraph(projectGraph(graph, { includeOrphans: this.snapshot.settings?.graphIncludeOrphans ?? true, query: '' }), {
++      centerForce: 0.1, iterations: 32, linkDistance: 120, linkForce: 0.08, repelForce: 1_800,
++    }).map(node => Object.freeze(node)))
++  }
++
+   async loadGraph(mode: 'global' | 'local'): Promise<boolean> {
+     const vault = this.snapshot.vault
+-    if (vault === null || (mode === 'local' && this.snapshot.path === null)) return false
+-    const operation = this.nextOperation()
++    const path = mode === 'local' ? this.snapshot.path : null
++    if (this.disposed || this.snapshot.phase !== 'ready' || vault === null || (mode === 'local' && path === null)) return false
++    const pane = this.snapshot.focusedPaneId, lifetime = this.paneLifetimeFor(pane)
++    const document = this.activeDocument(), epoch = document?.epoch
++    this.graphAbort?.abort()
++    const abort = new AbortController()
++    this.graphAbort = abort
++    const current = (): boolean => !this.disposed && !abort.signal.aborted && this.graphAbort === abort && sameVault(this.snapshot.vault, vault)
++      && (mode === 'global' || this.snapshot.path === path && this.snapshot.focusedPaneId === pane && this.paneLifetimeFor(pane) === lifetime
++        && (!document || this.documentCurrent(document, epoch)))
++    this.update({ graph: null, graphError: null, graphLayout: Object.freeze([]), graphLoading: true, graphMode: mode })
+     try {
+-      const graph = remoteValue(await this.remote.tocktutorWorkbench.graph({
++      const graph = await loadGraphPages({
+         ...(mode === 'local'
+-          ? { depth: this.snapshot.settings?.graphDepth ?? 2, direction: 'both', path: this.snapshot.path!, scope: 'local' }
++          ? { depth: this.snapshot.settings?.graphDepth ?? 2, direction: 'both', path: path!, scope: 'local' }
+           : {
+               includeAttachments: this.snapshot.settings?.graphIncludeAttachments ?? false,
+               includeTags: this.snapshot.settings?.graphIncludeTags ?? false,
+-              limit: 180,
+               scope: 'global',
+             }),
+         expectedVault: vault,
+-      }, operation.signal))
+-      if (!this.current(operation.id, vault)
+-        || graph.generation !== vault.generation
+-        || !Array.isArray(graph.nodes)
+-        || !Array.isArray(graph.edges)) return false
+-      const projected = projectGraph(graph, { includeOrphans: this.snapshot.settings?.graphIncludeOrphans ?? true, query: '' })
+-      const graphLayout = layoutGraph(projected, {
+-        centerForce: 0.1,
+-        iterations: 32,
+-        linkDistance: 120,
+-        linkForce: 0.08,
+-        repelForce: 1_800,
+-      })
+-      this.update({ graph, graphLayout: Object.freeze(graphLayout.map(node => Object.freeze(node))), graphMode: mode })
++      }, abort.signal, async (request, signal) => remoteValue(await this.remote.tocktutorWorkbench.graph(request, signal)))
++      if (!current()) return false
++      this.update({ graph, graphLayout: this.graphLayout(graph) })
+       return true
+     } catch {
++      if (current()) this.update({ graphError: 'Graph could not be loaded. Retry to refresh the map.' })
+       return false
++    } finally {
++      if (this.graphAbort === abort) { this.graphAbort = null; this.update({ graphLoading: false }) }
+     }
+   }
+ 
+@@ -1954,7 +1965,7 @@ export class WorkbenchRouteController {
+     const document = path && this.snapshot.vault ? this.documents.get(this.documentKey(this.snapshot.vault, path)) : undefined
+     const mode = pane?.tabs.find(tab => pane.activeTabId === undefined ? tab.path === path : tab.id === pane.activeTabId)?.mode ?? 'live-preview'
+     const empty = pane?.linkedView ? initialSnapshot() : null
+-    return { ...this.snapshot, ...(empty ? { ...Object.fromEntries(DOCUMENT_FIELDS.map(field => [field, empty[field]])), graph: null, graphLayout: [], graphMode: 'local' as const } : {}), source: '', revision: null, documentKind: null, documentUnavailable: false, saveStatus: 'saved',
++    return { ...this.snapshot, ...(empty ? { ...Object.fromEntries(DOCUMENT_FIELDS.map(field => [field, empty[field]])), graph: null, graphError: null, graphLayout: [], graphLoading: false, graphMode: 'local' as const } : {}), source: '', revision: null, documentKind: null, documentUnavailable: false, saveStatus: 'saved',
+       ...document?.state, ...this.paneViews.get(id), ...(pane?.linkedView ? this.linkedLoads.get(id)?.state : {}), localEditRevision: this.paneViews.get(id)?.localEditRevision ?? 0, mode, path, focusedPaneId: id }
+   }
+ 
+@@ -2298,7 +2309,7 @@ export class WorkbenchRouteController {
+         if (!current()) return false
+         if (!this.documentCurrent(document, epoch)) throw new Error('This note changed while its graph was loading. Retry against the current note.')
+         if (graph.generation !== vault.generation || graph.path !== path) throw new Error('The graph response no longer matches this note.')
+-        const graphLayout = layoutGraph(projectGraph(graph, { includeOrphans: true, query: '' }), { centerForce: .1, iterations: 32, linkDistance: 120, linkForce: .08, repelForce: 1800 })
++        const graphLayout = this.graphLayout(graph)
+         load.state = { ...load.state, graph, graphLayout, graphMode: 'local' }
+       } else if (pane.linkedView.kind === 'backlinks' || pane.linkedView.kind === 'outgoing-links') {
+         await this.hydrateDocument(document)
+@@ -2652,6 +2663,8 @@ export class WorkbenchRouteController {
+     this.propertyTypesAbort = null
+     this.facetsAbort?.abort()
+     this.facetsAbort = null
++    this.graphAbort?.abort()
++    this.graphAbort = null
+     this.cancelTreeRefresh()
+     for (const load of this.linkedLoads.values()) load.abort.abort()
+     this.linkedLoads.clear()
+@@ -2691,7 +2704,9 @@ export class WorkbenchRouteController {
+       facetsStatus: 'idle',
+       focusedPaneId: 'pane-1',
+       graph: null,
++      graphError: null,
+       graphLayout: Object.freeze([]),
++      graphLoading: false,
+       graphMode: 'global',
+       links: null,
+       message: 'Loading the active vault.',
+@@ -3598,11 +3613,27 @@ export class WorkbenchRouteController {
+ 
+   updateSettings(change: Partial<TockTutorSettings>): boolean {
+     const vault = this.snapshot.vault
+-    if (vault === null || this.storage === null) return false
++    if (this.disposed || vault === null || this.storage === null) return false
++    const previous = this.snapshot.settings
+     const settings = saveTockTutorSettings(this.storage, vault.id, change)
+-    this.nextOperation()
++    // Graph preferences must not cancel unrelated note navigation or saves.
++    if (!Object.keys(change).every(key => key.startsWith('graph'))) this.nextOperation()
+     this.update({ searchAnswer: { status: 'idle', answer: '', citations: [] }, settings })
+     if (settings.backlinksInDocument) void this.loadRelationships()
++    const depthChanged = previous?.graphDepth !== settings.graphDepth
++    const orphansChanged = previous?.graphIncludeOrphans !== settings.graphIncludeOrphans
++    const globalChanged = previous?.graphIncludeTags !== settings.graphIncludeTags || previous?.graphIncludeAttachments !== settings.graphIncludeAttachments
++    const mode = this.snapshot.graphMode ?? 'global'
++    if ((this.snapshot.graph || this.snapshot.graphLoading) && (mode === 'global' ? globalChanged : depthChanged)) void this.loadGraph(mode)
++    else if (orphansChanged && this.snapshot.graph) this.update({ graphLayout: this.graphLayout(this.snapshot.graph) })
++    for (const pane of this.snapshot.panes) {
++      if (pane.linkedView?.kind !== 'graph') continue
++      if (depthChanged) void this.loadLinkedView(pane.id)
++      else if (orphansChanged) {
++        const load = this.linkedLoads.get(pane.id)
++        if (load?.state.graph) { load.state = { ...load.state, graphLayout: this.graphLayout(load.state.graph) }; this.update({}) }
++      }
++    }
+     return true
+   }
+ 
+@@ -4839,6 +4870,7 @@ export class WorkbenchRouteController {
+     this.propertyTypesAbort?.abort()
+     this.propertyTypeWrite?.abort()
+     this.facetsAbort?.abort()
++    this.graphAbort?.abort()
+     this.propertyInputDrafts.clear()
+     this.cancelRecoveryOperations()
+     this.cancelEmbedOperation()
+diff --git a/tmp/tocktutor-graph-reliability.noindex-HwbgLy/note-graph.before.tsx b/tmp/tocktutor-graph-reliability.noindex-HwbgLy/note-graph.final.tsx
+index a92c7c4e..48f6d1d0 100644
+--- a/tmp/tocktutor-graph-reliability.noindex-HwbgLy/note-graph.before.tsx
++++ b/tmp/tocktutor-graph-reliability.noindex-HwbgLy/note-graph.final.tsx
+@@ -1,3 +1,4 @@
++import { Alert } from '@tockteam/ui/alert'
+ import { Button } from '@tockteam/ui/button'
+ import { Checkbox } from '@tockteam/ui/checkbox'
+ import { Input } from '@tockteam/ui/input'
+@@ -42,7 +43,7 @@ export function NoteGraphPanel(props: Pick<TockTutorRouteViewProps, 'snapshot' |
+   const graphGroups = Object.entries(Object.groupBy(graphNodes, node => snapshot.settings?.graphGroupBy === 'folder' ? graphFolder(node.path) : 'All Notes'))
+     .toSorted(([left], [right]) => left.localeCompare(right))
+   return (
+-          <section aria-label="Graph View" className="relative h-full min-h-64 min-w-0 overflow-hidden">
++          <section aria-label="Graph View" aria-busy={snapshot.graphLoading === true} className="relative h-full min-h-64 min-w-0 overflow-hidden">
+             <div aria-label="Graph Toolbar" className="absolute top-3 right-3 z-10 flex items-center gap-1 rounded-md border-0 bg-[var(--tockteam-shell-chrome,var(--tt-panel))] p-1">
+               <span hidden={props.localOnly} aria-label="Graph Scope" className="flex gap-1" role="group">
+                 <Button unstyled aria-pressed={snapshot.graphMode === 'global'} className="m-0 cursor-pointer rounded border-0 bg-transparent px-2 py-1 text-xs hover:text-[var(--tt-accent)] aria-pressed:font-semibold aria-pressed:text-[var(--tt-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tt-accent)]" onClick={() => { props.onLoadGraph?.('global') }} type="button">Global</Button>
+@@ -54,8 +55,9 @@ export function NoteGraphPanel(props: Pick<TockTutorRouteViewProps, 'snapshot' |
+                   {props.onSettingsChange && (
+                   <div className="grid grid-cols-2 gap-2">
+                     <Label unstyled className="flex items-center gap-1">Orphans<Checkbox checked={snapshot.settings?.graphIncludeOrphans ?? true} onCheckedChange={checked => { props.onSettingsChange?.({ graphIncludeOrphans: checked === true }) }} /></Label>
+-                    <Label unstyled className="flex items-center gap-1">Tags<Checkbox checked={snapshot.settings?.graphIncludeTags ?? false} onCheckedChange={checked => { props.onSettingsChange?.({ graphIncludeTags: checked === true }) }} /></Label>
+-                    <Label unstyled className="flex items-center gap-1">Attachments<Checkbox checked={snapshot.settings?.graphIncludeAttachments ?? false} onCheckedChange={checked => { props.onSettingsChange?.({ graphIncludeAttachments: checked === true }) }} /></Label>
++                    <Label unstyled className="flex items-center gap-1">Tags<Checkbox checked={snapshot.settings?.graphIncludeTags ?? false} disabled={snapshot.graphMode === 'local'} onCheckedChange={checked => { props.onSettingsChange?.({ graphIncludeTags: checked === true }) }} /></Label>
++                    <Label unstyled className="flex items-center gap-1">Attachments<Checkbox checked={snapshot.settings?.graphIncludeAttachments ?? false} disabled={snapshot.graphMode === 'local'} onCheckedChange={checked => { props.onSettingsChange?.({ graphIncludeAttachments: checked === true }) }} /></Label>
++                    {snapshot.graphMode === 'local' && <p className="col-span-2 m-0 text-xs text-[var(--tt-muted)]">Tags and attachments are available in Global Graph.</p>}
+                     <Label unstyled className="flex items-center gap-1">Local Depth<NativeSelect unstyled value={String(snapshot.settings?.graphDepth ?? 2)} onChange={event => { const depth = Number(event.target.value); if (depth === 1 || depth === 2 || depth === 3) props.onSettingsChange?.({ graphDepth: depth }) }}><NativeSelectOption value="1">1</NativeSelectOption><NativeSelectOption value="2">2</NativeSelectOption><NativeSelectOption value="3">3</NativeSelectOption></NativeSelect></Label>
+                     <Label unstyled className="col-span-2 grid gap-1">Filter Note Paths<Input unstyled aria-label="Filter Graph Note Paths" className="rounded border border-[var(--tt-border)] bg-transparent p-1" maxLength={1_000} onChange={event => { props.onSettingsChange?.({ graphQuery: event.target.value }) }} type="search" value={snapshot.settings?.graphQuery ?? ''} /></Label>
+                     <Label unstyled className="grid gap-1">Group Nodes<NativeSelect unstyled aria-label="Group Graph Nodes" className="rounded border border-[var(--tt-border)] bg-transparent p-1" onChange={event => { props.onSettingsChange?.({ graphGroupBy: event.target.value === 'folder' ? 'folder' : 'none' }) }} value={snapshot.settings?.graphGroupBy ?? 'none'}><NativeSelectOption value="none">None</NativeSelectOption><NativeSelectOption value="folder">Folder</NativeSelectOption></NativeSelect></Label>
+@@ -73,7 +75,9 @@ export function NoteGraphPanel(props: Pick<TockTutorRouteViewProps, 'snapshot' |
+                 </div>
+               </details>
+             </div>
+-            {graphNodes.length > 0 ? (
++            {snapshot.graphLoading ? <Alert unstyled className="absolute inset-0 grid place-items-center text-xs text-[var(--tt-muted)]" role="status">Loading Graph…</Alert>
++              : snapshot.graphError ? <Alert unstyled className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-xs text-[var(--tt-muted)]" role="status"><span>{snapshot.graphError}</span><Button variant="ghost" size="sm" onClick={() => { props.onLoadGraph?.(snapshot.graphMode ?? 'global') }} type="button">Retry Graph</Button></Alert>
++                : graphNodes.length > 0 ? (
+               <div aria-label={`${snapshot.graphMode === 'local' ? 'Local' : 'Global'} Graph Canvas`} className="tocktutor-graph-canvas absolute inset-0 overflow-hidden bg-[color-mix(in_srgb,var(--tt-text)_2%,var(--tt-panel))]" role="group">
+                 <div data-graph-layer="true" className="absolute inset-0" style={{ transform: `translate(${String(graphPan.x)}px, ${String(graphPan.y)}px) scale(${String(graphZoom)})`, transformOrigin: 'center' }}>
+                   <svg aria-hidden="true" className="pointer-events-none absolute inset-0 !h-full !w-full overflow-visible text-[var(--tt-muted)]" preserveAspectRatio="none" viewBox="0 0 100 100">
+@@ -96,6 +100,7 @@ export function NoteGraphPanel(props: Pick<TockTutorRouteViewProps, 'snapshot' |
+                 </div>
+               </div>
+             ) : <span className="absolute inset-0 grid place-items-center text-xs text-[var(--tt-muted)]">{(snapshot.graphLayout?.length ?? 0) > 0 ? 'No graph nodes match this filter.' : snapshot.graph ? 'No graph nodes.' : 'Open Global or Local Graph.'}</span>}
++            {!props.localOnly && snapshot.graph && (snapshot.graph.complete === false || snapshot.graph.truncated) && <Alert unstyled className="absolute bottom-3 right-3 z-10 max-w-64 rounded-md bg-[var(--tt-panel)] p-2 text-xs text-[var(--tt-muted)]" role="status">Graph results are incomplete because the map or vault scan reached its limit.</Alert>}
+             <details className="absolute bottom-3 left-3 z-10 max-w-[min(22rem,calc(100%-24px))] rounded-md border border-[var(--tt-border)] bg-[color-mix(in_srgb,var(--tt-panel)_92%,transparent)] shadow-lg backdrop-blur-sm">
+               <summary className="cursor-pointer list-none px-2 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tt-accent)]">Graph Nodes ({String(graphNodes.length)})</summary>
+               <div className="max-h-48 min-w-56 overflow-auto border-t border-[var(--tt-border)] p-2">

@@ -1,0 +1,3082 @@
+{
+  "ownedId": "4b9973b9-e78e-4969-b4fc-34080f2c8e05",
+  "rootPid": 75227,
+  "startedAt": "2026-10-16T21:13:03.954Z",
+  "sourcePins": {
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/src/desktop-native-policy.ts": "f6c5f75fff13f576880b17860dcf06fbc934700d692ae9fe02c74f88bb98d8b2",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/scripts/tocktutor-creation-palette-proof.mjs": "33442e23ac7c6bbcd517981ecef8f7a89595eea774e790dd68d599c643cf4f20",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockbot-note-runtime/src/index.ts": "c31e24532077272decc0f919e095e51763d07f35ece0f5b3e384f50797857ede",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx": "65a5a7fad5ea05cc4d517dbf912db03c12fe842ebb2c4bbc03100f8795a1f17a",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/host-read.ts": "2c3490250518fd48a366bceacee757992f71bc35d85c6a0d78d95c4347b9442b",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/types.ts": "ae258a7c77e5cbac71d749e7be447e7b782b7ce2b4aea3e5f0203b0ed965aa22",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts": "819a0b52c3cfcf039eba9c524bedb1dd9e0fff1749950de5ff0a49a12a27ab9c",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/settings.ts": "df2c5da78680e3055184d204407d594cfc9818b9ec8bd148922e9a504f69a179",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph.ts": "76e1f4d0680861349f766305931d563b83157117f89a418ba5aa113a51d07445",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-graph.tsx": "7ba7d430de2b1d953a5f7416d2770e19e417527076410ab046b47fcc0e44ff8e",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/linked-note-pane.tsx": "20ef83d428ca419b8081d728f381dc80985d82a57e9398eb6a32d9feed0805b8",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/scripts/tocktutor-graph-filters-proof.mjs": "23a372e76bc3ab3de8255d1bd84e4c4066d75f1b4a1c1ce32266b9db94c5248a",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/scripts/tocktutor-graph-queries-proof.mjs": "f602c050d3beac41886bb38d76460056fef62069e111b568d63d6e217d8bd444",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/source/plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/graph-settings.tsx": "b378a4dfbe3516a218f9f89fd3a7161cbe693208abd0ac6503c9cb85241da833"
+  },
+  "runtimePins": {
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/index.js": "cd80215c283ec76ca641b327b816dcaf951f7557d52dc17563e219cb20676c95",
+    "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/artifact/resources/dsh-runtime/node_modules/tockbot-note-runtime/lib/index.d.ts": "3de0051110def079d1e1ad587b212d6db96a8f9b10a0f7a34671eca997fdb309"
+  },
+  "captures": [
+    {
+      "file": "graph-path-query.png",
+      "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/graph-path-query.png",
+      "sha256": "6d12a9fef12b5e6b3ee86acc9c5bd433bf8e6bb6c421590cbc2f6881b92b3bdb",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Hub.md",
+        "phase": "ready",
+        "mode": "live-preview-with-graph",
+        "query": [
+          "path:Folder"
+        ],
+        "groupFields": [],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\nHub.md\nFiles\nArchive\nHidden\nFolder\nNested\nResearch Notes\nTopic\nAlpha\nBackground\nCANVAS\nBeta\ncomparison\nGamma\nHub\nInbound\nIsland\nSelf\nvault\nHub\nHub\n\nAlpha\n\n \n\nBeta\n\n\n\n\nA small map for testing saved note connections.\n\nGraph View\nGlobal\nLocal\nSettings\nOrphans\nTags\nAttachments\nLocal Depth\n1\n2\n3\nFilter Graph\n\nUse path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.\n\nColor Groups\n\nThe first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.\n\nAdd Group\n\nUp to 16 groups. A new group is saved only when its query and color are valid.\n\nGroup Nodes\nNone\nFolder\nColor Nodes\nDefault\nFolder\n−\n100%\n+\n←\n↑\n↓\n→\nFolder/Nested.md\nGraph Nodes (1)\nHub.md opened.\n4 backlinks\nLive Preview\n11 words\n75 characters",
+        "graphScope": [
+          "Global Graph Canvas"
+        ]
+      },
+      "nodes": 1,
+      "edges": 0,
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/graph-path-query.png"
+    },
+    {
+      "file": "graph-color-groups.png",
+      "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/graph-color-groups.png",
+      "sha256": "76bbff2b59af7dea031684794e68e7655e4736bc5e9cca339af43c99fc105828",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Hub.md",
+        "phase": "ready",
+        "mode": "live-preview-with-graph",
+        "query": [
+          ""
+        ],
+        "groupFields": [
+          [
+            "Hidden",
+            "#0066ff"
+          ],
+          [
+            "path:Archive",
+            "#ff8800"
+          ]
+        ],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\nHub.md\nFiles\nArchive\nHidden\nFolder\nNested\nResearch Notes\nTopic\nAlpha\nBackground\nCANVAS\nBeta\ncomparison\nGamma\nHub\nInbound\nIsland\nSelf\nvault\nHub\nHub\n\nAlpha\n\n \n\nBeta\n\n\n\n\nA small map for testing saved note connections.\n\nGraph View\nGlobal\nLocal\nSettings\nOrphans\nTags\nAttachments\nLocal Depth\n1\n2\n3\nFilter Graph\n\nUse path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.\n\nColor Groups\n\nThe first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.\n\nQuery\nColor\nMove Up\nMove Down\nDelete Group\nQuery\nColor\nMove Up\nMove Down\nDelete Group\nAdd Group\n\nUp to 16 groups. A new group is saved only when its query and color are valid.\n\nGroup Nodes\nNone\nFolder\nColor Nodes\nDefault\nFolder\n−\n100%\n+\n←\n↑\n↓\n→\nAlpha.md\nArchive/Hidden.md\nBackground.canvas\nBeta.md\ncomparison.md\nFolder/Nested.md\nGamma.md\nHub.md\nInbound.md\nIsland.md\nResearch Notes/Topic.md\nSelf.md\nAlpha.md links to Beta.md. Alpha.md links to Gamma.md. Archive/Hidden.md links to Hub.md. Beta.md links to Hub.md. Folder/Nested.md links to Alpha.md. Gamma.md links to Alpha.md. Hub.md links to Alpha.md. Hub.md links to Beta.md. Inbound.md links to Hub.md. Research Notes/Topic.md links to Hub.md. Self.md links to Self.md\nGraph Nodes (12)\nHub.md opened.\n4 backlinks\nLive Preview\n11 words\n75 characters",
+        "graphScope": [
+          "Global Graph Canvas"
+        ]
+      },
+      "nodes": 12,
+      "edges": 11,
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/graph-color-groups.png"
+    },
+    {
+      "file": "linked-graph-color-groups.png",
+      "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/linked-graph-color-groups.png",
+      "sha256": "d72febe54bd23b9b1defbd7ac9166e06ad3c522576b7f469da1dd5a6c231adcb",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Hub.md",
+        "phase": "ready",
+        "mode": "source-with-graph",
+        "query": [
+          ""
+        ],
+        "groupFields": [
+          [
+            "Hidden",
+            "#0066ff"
+          ],
+          [
+            "path:Archive",
+            "#ff8800"
+          ],
+          [
+            "path:Hub",
+            "#ff0000"
+          ]
+        ],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•Hub.md\nFiles\nArchive\nHidden\nFolder\nNested\nResearch Notes\nTopic\nAlpha\nBackground\nCANVAS\nBeta\ncomparison\nGamma\nHub\nInbound\nIsland\nSelf\nvault\nHub\n# Hub\n\n\n[[Alpha]] [[Beta]]\n\n\nA small map for testing saved note connections.\n\n\nUnpublished graph-query draft.\nLocal Graph · Hub.md\nBound · Pinned\nSave\nUnlink\nUnpin\nClose\nRelationships reflect the saved note. Save to refresh.\nSettings\nAlpha.md\nArchive/Hidden.md\nBeta.md\nFolder/Nested.md\nGamma.md\nHub.md\nInbound.md\nResearch Notes/Topic.md\nAlpha.md links to Beta.md. Alpha.md links to Gamma.md. Archive/Hidden.md links to Hub.md. Beta.md links to Hub.md. Folder/Nested.md links to Alpha.md. Gamma.md links to Alpha.md. Hub.md links to Alpha.md. Hub.md links to Beta.md. Inbound.md links to Hub.md. Research Notes/Topic.md links to Hub.md\nGraph Nodes (8)\nUnsaved changes.\n4 backlinks\nSource\n15 words\n106 characters",
+        "graphScope": [
+          "Local Graph Canvas"
+        ]
+      },
+      "nodes": 8,
+      "edges": 10,
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/linked-graph-color-groups.png"
+    },
+    {
+      "file": "graph-query-error.png",
+      "path": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-graph-verify-20261016.noindex-x2DuWn/graph-query-error.png",
+      "sha256": "7c398795abfaa61b3b705c538d9f158a4ffa5357aea84606473bfad60e4adee0",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "rootSkin": null,
+        "bodySkin": null,
+        "fontsReady": true,
+        "route": "/tocktutor/Hub.md",
+        "phase": "ready",
+        "mode": "source-with-graph",
+        "query": [
+          "path:Folder",
+          "path:"
+        ],
+        "groupFields": [
+          [
+            "Hidden",
+            "#0066ff"
+          ],
+          [
+            "path:Archive",
+            "#ff8800"
+          ],
+          [
+            "path:Hub",
+            "#ff0000"
+          ],
+          [
+            "Hidden",
+            "#0066ff"
+          ],
+          [
+            "path:Archive",
+            "#ff8800"
+          ],
+          [
+            "path:Hub",
+            "#ff0000"
+          ]
+        ],
+        "text": "Shortcut Unavailable · Option+Space\nWorkspaces\nextended-display\nNew Session\nTockCoder\nextended-display\nStandard Mode\nDescribe what you want to build... / commands, @ files or sessions\nWorkspace Write\nFree Models Router\nDefault\nTerminal\nNo shell is running\nNew Shell\nDetails\nClick a tool row in the message flow to view its details\n•Hub.md\nFiles\nArchive\nHidden\nFolder\nNested\nResearch Notes\nTopic\nAlpha\nBackground\nCANVAS\nBeta\ncomparison\nGamma\nHub\nInbound\nIsland\nSelf\nvault\nHub\n# Hub\n\n\n[[Alpha]] [[Beta]]\n\n\nA small map for testing saved note connections.\n\n\nUnpublished graph-query draft.\nLocal Graph · Hub.md\nBound · Pinned\nSave\nUnlink\nUnpin\nClose\nRelationships reflect the saved note. Save to refresh.\nSettings\nFolder/Nested.md\nGraph Nodes (1)\nGraph View\nGlobal\nLocal\nSettings\nOrphans\nTags\nAttachments\nLocal Depth\n1\n2\n3\nFilter Graph\n\nUse path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.\n\nEnter a path after path:. The last applied filter is unchanged.\nColor Groups\n\nThe first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.\n\nQuery\nColor\nMove Up\nMove Down\nDelete Group\nQuery\nColor\nMove Up\nMove Down\nDelete Group\nQuery\nColor\nMove Up\nMove Down\nDelete Group\nAdd Group\n\nUp to 16 groups. A new group is saved only when its query and color are valid.\n\nGroup Nodes\nNone\nFolder\nColor Nodes\nDefault\nFolder\n−\n100%\n+\n←\n↑\n↓\n→\nFolder/Nested.md\nGraph Nodes (1)\nHub.md opened with its recovered draft.\n4 backlinks\nSource\n15 words\n106 characters",
+        "graphScope": [
+          "Global Graph Canvas"
+        ]
+      },
+      "nodes": 1,
+      "edges": 0,
+      "publishedPath": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/graph-query-error.png"
+    }
+  ],
+  "loadedClients": [
+    {
+      "packageId": "@tockteam/skins",
+      "loadedUrl": "http://127.0.0.1:62235/plugins/",
+      "loadedSha256": "403a18c482d825baafa348ab5d3c681b92a7a1e7ce5b7253d59c2d30b835e735",
+      "loadedBytes": 16637199,
+      "copiedSha256": "d89d53970205047bc289f2cd82a343a577a8aede9b8ae8f52fdc806d93a24125",
+      "copiedBytes": 1951494,
+      "framedSha256": "fef81eb11bae6a54ea6e14092556593b958f2fbf8f9fed9c142bc75f94db9045",
+      "framedOffset": 13023595,
+      "exactFullBytesLoaded": true
+    },
+    {
+      "packageId": "@tockteam/tocktutor-workbench",
+      "loadedUrl": "http://127.0.0.1:62235/plugins/",
+      "loadedSha256": "403a18c482d825baafa348ab5d3c681b92a7a1e7ce5b7253d59c2d30b835e735",
+      "loadedBytes": 16637199,
+      "copiedSha256": "0976a00ad98208e393ae8667c58886a513fcb5dc352cc980b6202e4cb46684d0",
+      "copiedBytes": 6511647,
+      "framedSha256": "26c3b221ecf2d12af2919ebe72291a60b3c7c85c00a547e1b24e1a10fca8b5e0",
+      "framedOffset": 125532,
+      "exactFullBytesLoaded": true
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "cancellations": [],
+  "scope": "Real isolated production Desktop and Host graph. CSS geometry emulated; no DTO/bridge mock, native chooser, installed/full SDK or human visual acceptance.",
+  "cleanupPending": false,
+  "publication": true,
+  "initialQueryCase": {
+    "mode": "Global",
+    "busy": "false",
+    "query": "",
+    "checkboxes": [
+      {
+        "name": "Orphans",
+        "checked": "true"
+      },
+      {
+        "name": "Tags",
+        "checked": "false"
+      },
+      {
+        "name": "Attachments",
+        "checked": "false"
+      }
+    ],
+    "nodeSummary": "Graph Nodes (12)",
+    "nodes": [
+      "Alpha.md Graph Node",
+      "Archive/Hidden.md Graph Node",
+      "Background.canvas Graph Node",
+      "Beta.md Graph Node",
+      "comparison.md Graph Node",
+      "Folder/Nested.md Graph Node",
+      "Gamma.md Graph Node",
+      "Hub.md Graph Node",
+      "Inbound.md Graph Node",
+      "Island.md Graph Node",
+      "Research Notes/Topic.md Graph Node",
+      "Self.md Graph Node"
+    ],
+    "errors": []
+  },
+  "appearanceOnly": true,
+  "draftRecoveryResponse": {
+    "type": "server-response",
+    "rpcId": "82b005fb-af2c-4cf6-923f-dd7f1edce542",
+    "result": {
+      "ok": true,
+      "value": {
+        "generation": 1,
+        "ok": true,
+        "updatedAt": 1792185187651
+      }
+    }
+  },
+  "orderAndDraftSurviveReload": true,
+  "appearances": [
+    {
+      "name": "Default",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": null,
+      "rootSkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "focused": true,
+      "focusVisible": true,
+      "focus": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.265882 0.272 0.284235) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "textSamples": [
+        {
+          "text": "Orphans",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Tags",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Attachments",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Local Depth123",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Filter Graph",
+          "foreground": "color(srgb 0.752157 0.0729412 0.0760784)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            192,
+            19,
+            19
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 6.280193675340688
+        },
+        {
+          "text": "Use path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.",
+          "foreground": "rgb(97, 102, 107)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            97,
+            102,
+            107
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.799289506181867
+        },
+        {
+          "text": "Enter a path after path:. The last applied filter is unchanged.",
+          "foreground": "color(srgb 0.752157 0.0729412 0.0760784)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            192,
+            19,
+            19
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 6.280193675340688
+        },
+        {
+          "text": "The first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.",
+          "foreground": "rgb(97, 102, 107)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            97,
+            102,
+            107
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.799289506181867
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Up to 16 groups. A new group is saved only when its query and color are valid.",
+          "foreground": "rgb(97, 102, 107)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            97,
+            102,
+            107
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.799289506181867
+        },
+        {
+          "text": "Group NodesNoneFolder",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        },
+        {
+          "text": "Color NodesDefaultFolder",
+          "foreground": "rgb(15, 17, 21)",
+          "background": "rgb(255, 255, 255)",
+          "foregroundRgb": [
+            15,
+            17,
+            21
+          ],
+          "backgroundRgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 18.896452054380127
+        }
+      ],
+      "textContrast": 5.799289506181867,
+      "inputContrast": 15.000863726751062,
+      "overflow": false,
+      "insidePane": true,
+      "controlOverflow": false
+    },
+    {
+      "name": "Default",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": null,
+      "rootSkin": null,
+      "systemDark": false,
+      "reducedMotion": true,
+      "focused": true,
+      "focusVisible": true,
+      "focus": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.779765 0.782824 0.787608) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "textSamples": [
+        {
+          "text": "Orphans",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Tags",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Attachments",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Local Depth123",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Filter Graph",
+          "foreground": "color(srgb 0.95451 0.478431 0.479216)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            243,
+            122,
+            122
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 6.252302081578049
+        },
+        {
+          "text": "Use path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.",
+          "foreground": "rgb(207, 211, 214)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            207,
+            211,
+            214
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 11.067896561378452
+        },
+        {
+          "text": "Enter a path after path:. The last applied filter is unchanged.",
+          "foreground": "color(srgb 0.95451 0.478431 0.479216)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            243,
+            122,
+            122
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 6.252302081578049
+        },
+        {
+          "text": "The first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.",
+          "foreground": "rgb(207, 211, 214)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            207,
+            211,
+            214
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 11.067896561378452
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Up to 16 groups. A new group is saved only when its query and color are valid.",
+          "foreground": "rgb(207, 211, 214)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            207,
+            211,
+            214
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 11.067896561378452
+        },
+        {
+          "text": "Group NodesNoneFolder",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        },
+        {
+          "text": "Color NodesDefaultFolder",
+          "foreground": "rgb(249, 250, 251)",
+          "background": "rgb(30, 30, 30)",
+          "foregroundRgb": [
+            249,
+            250,
+            251
+          ],
+          "backgroundRgb": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.95286574315298
+        }
+      ],
+      "textContrast": 6.252302081578049,
+      "inputContrast": 11.051616156986062,
+      "overflow": false,
+      "insidePane": true,
+      "controlOverflow": false
+    },
+    {
+      "name": "Navy",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-navy",
+      "rootSkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "focused": true,
+      "focusVisible": true,
+      "focus": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.272235 0.52251 0.595451) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "textSamples": [
+        {
+          "text": "Orphans",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Tags",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Attachments",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Local Depth123",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Filter Graph",
+          "foreground": "color(srgb 0.579608 0.242353 0.30902)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            148,
+            62,
+            79
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 6.517112966630512
+        },
+        {
+          "text": "Use path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.",
+          "foreground": "rgb(57, 92, 103)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            57,
+            92,
+            103
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 6.877599363661155
+        },
+        {
+          "text": "Enter a path after path:. The last applied filter is unchanged.",
+          "foreground": "color(srgb 0.579608 0.242353 0.30902)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            148,
+            62,
+            79
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 6.517112966630512
+        },
+        {
+          "text": "The first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.",
+          "foreground": "rgb(57, 92, 103)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            57,
+            92,
+            103
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 6.877599363661155
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Up to 16 groups. A new group is saved only when its query and color are valid.",
+          "foreground": "rgb(57, 92, 103)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            57,
+            92,
+            103
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 6.877599363661155
+        },
+        {
+          "text": "Group NodesNoneFolder",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        },
+        {
+          "text": "Color NodesDefaultFolder",
+          "foreground": "rgb(23, 49, 58)",
+          "background": "rgb(245, 250, 251)",
+          "foregroundRgb": [
+            23,
+            49,
+            58
+          ],
+          "backgroundRgb": [
+            245,
+            250,
+            251
+          ],
+          "contrast": 12.980894386787863
+        }
+      ],
+      "textContrast": 6.517112966630512,
+      "inputContrast": 9.31231984375759,
+      "overflow": false,
+      "insidePane": true,
+      "controlOverflow": false
+    },
+    {
+      "name": "Navy",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-navy",
+      "rootSkin": null,
+      "systemDark": false,
+      "reducedMotion": true,
+      "focused": true,
+      "focusVisible": true,
+      "focus": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.229333 0.633333 0.74902) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "textSamples": [
+        {
+          "text": "Orphans",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Tags",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Attachments",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Local Depth123",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Filter Graph",
+          "foreground": "color(srgb 0.982745 0.54902 0.614118)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            251,
+            140,
+            157
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 7.264365351026663
+        },
+        {
+          "text": "Use path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.",
+          "foreground": "rgb(185, 219, 228)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            185,
+            219,
+            228
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 11.134419781813875
+        },
+        {
+          "text": "Enter a path after path:. The last applied filter is unchanged.",
+          "foreground": "color(srgb 0.982745 0.54902 0.614118)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            251,
+            140,
+            157
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 7.264365351026663
+        },
+        {
+          "text": "The first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.",
+          "foreground": "rgb(185, 219, 228)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            185,
+            219,
+            228
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 11.134419781813875
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Up to 16 groups. A new group is saved only when its query and color are valid.",
+          "foreground": "rgb(185, 219, 228)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            185,
+            219,
+            228
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 11.134419781813875
+        },
+        {
+          "text": "Group NodesNoneFolder",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        },
+        {
+          "text": "Color NodesDefaultFolder",
+          "foreground": "rgb(233, 248, 251)",
+          "background": "rgb(11, 34, 48)",
+          "foregroundRgb": [
+            233,
+            248,
+            251
+          ],
+          "backgroundRgb": [
+            11,
+            34,
+            48
+          ],
+          "contrast": 14.999134677756654
+        }
+      ],
+      "textContrast": 7.264365351026663,
+      "inputContrast": 10.854157386889064,
+      "overflow": false,
+      "insidePane": true,
+      "controlOverflow": false
+    },
+    {
+      "name": "Jade",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-jade",
+      "rootSkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "focused": true,
+      "focusVisible": true,
+      "focus": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.312 0.540863 0.429098) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "textSamples": [
+        {
+          "text": "Orphans",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Tags",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Attachments",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Local Depth123",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Filter Graph",
+          "foreground": "color(srgb 0.582745 0.24549 0.295686)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            149,
+            63,
+            75
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 6.44272036171942
+        },
+        {
+          "text": "Use path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.",
+          "foreground": "rgb(57, 92, 72)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            57,
+            92,
+            72
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 7.115238024291395
+        },
+        {
+          "text": "Enter a path after path:. The last applied filter is unchanged.",
+          "foreground": "color(srgb 0.582745 0.24549 0.295686)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            149,
+            63,
+            75
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 6.44272036171942
+        },
+        {
+          "text": "The first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.",
+          "foreground": "rgb(57, 92, 72)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            57,
+            92,
+            72
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 7.115238024291395
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Up to 16 groups. A new group is saved only when its query and color are valid.",
+          "foreground": "rgb(57, 92, 72)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            57,
+            92,
+            72
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 7.115238024291395
+        },
+        {
+          "text": "Group NodesNoneFolder",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        },
+        {
+          "text": "Color NodesDefaultFolder",
+          "foreground": "rgb(27, 53, 41)",
+          "background": "rgb(246, 250, 245)",
+          "foregroundRgb": [
+            27,
+            53,
+            41
+          ],
+          "backgroundRgb": [
+            246,
+            250,
+            245
+          ],
+          "contrast": 12.539701567157891
+        }
+      ],
+      "textContrast": 6.44272036171942,
+      "inputContrast": 9.094534641582378,
+      "overflow": false,
+      "insidePane": true,
+      "controlOverflow": false
+    },
+    {
+      "name": "Jade",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-jade",
+      "rootSkin": null,
+      "systemDark": false,
+      "reducedMotion": true,
+      "focused": true,
+      "focusVisible": true,
+      "focus": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.256863 0.67702 0.508392) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "textSamples": [
+        {
+          "text": "Orphans",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Tags",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Attachments",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Local Depth123",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Filter Graph",
+          "foreground": "color(srgb 0.982745 0.551373 0.607843)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            251,
+            141,
+            155
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 7.3017251825933
+        },
+        {
+          "text": "Use path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.",
+          "foreground": "rgb(185, 221, 206)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            185,
+            221,
+            206
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 11.122989699986702
+        },
+        {
+          "text": "Enter a path after path:. The last applied filter is unchanged.",
+          "foreground": "color(srgb 0.982745 0.551373 0.607843)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            251,
+            141,
+            155
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 7.3017251825933
+        },
+        {
+          "text": "The first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.",
+          "foreground": "rgb(185, 221, 206)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            185,
+            221,
+            206
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 11.122989699986702
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Up to 16 groups. A new group is saved only when its query and color are valid.",
+          "foreground": "rgb(185, 221, 206)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            185,
+            221,
+            206
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 11.122989699986702
+        },
+        {
+          "text": "Group NodesNoneFolder",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        },
+        {
+          "text": "Color NodesDefaultFolder",
+          "foreground": "rgb(233, 251, 243)",
+          "background": "rgb(11, 36, 30)",
+          "foregroundRgb": [
+            233,
+            251,
+            243
+          ],
+          "backgroundRgb": [
+            11,
+            36,
+            30
+          ],
+          "contrast": 15.216209781330681
+        }
+      ],
+      "textContrast": 7.3017251825933,
+      "inputContrast": 10.83290268338985,
+      "overflow": false,
+      "insidePane": true,
+      "controlOverflow": false
+    },
+    {
+      "name": "Ember",
+      "theme": "Light",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "light",
+      "skin": "tockteam-skin-ember",
+      "rootSkin": null,
+      "systemDark": true,
+      "reducedMotion": true,
+      "focused": true,
+      "focusVisible": true,
+      "focus": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.672784 0.456549 0.286667) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "textSamples": [
+        {
+          "text": "Orphans",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Tags",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Attachments",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Local Depth123",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Filter Graph",
+          "foreground": "color(srgb 0.585882 0.221176 0.228235)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            149,
+            56,
+            58
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 6.96551044285708
+        },
+        {
+          "text": "Use path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.",
+          "foreground": "rgb(97, 74, 51)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            97,
+            74,
+            51
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 7.9794265906464865
+        },
+        {
+          "text": "Enter a path after path:. The last applied filter is unchanged.",
+          "foreground": "color(srgb 0.585882 0.221176 0.228235)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            149,
+            56,
+            58
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 6.96551044285708
+        },
+        {
+          "text": "The first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.",
+          "foreground": "rgb(97, 74, 51)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            97,
+            74,
+            51
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 7.9794265906464865
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Up to 16 groups. A new group is saved only when its query and color are valid.",
+          "foreground": "rgb(97, 74, 51)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            97,
+            74,
+            51
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 7.9794265906464865
+        },
+        {
+          "text": "Group NodesNoneFolder",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        },
+        {
+          "text": "Color NodesDefaultFolder",
+          "foreground": "rgb(59, 42, 27)",
+          "background": "rgb(255, 250, 244)",
+          "foregroundRgb": [
+            59,
+            42,
+            27
+          ],
+          "backgroundRgb": [
+            255,
+            250,
+            244
+          ],
+          "contrast": 13.198254227619962
+        }
+      ],
+      "textContrast": 6.96551044285708,
+      "inputContrast": 9.680016034736106,
+      "overflow": false,
+      "insidePane": true,
+      "controlOverflow": false
+    },
+    {
+      "name": "Ember",
+      "theme": "Dark",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "scheme": "dark",
+      "skin": "tockteam-skin-ember",
+      "rootSkin": null,
+      "systemDark": false,
+      "reducedMotion": true,
+      "focused": true,
+      "focusVisible": true,
+      "focus": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.768392 0.497961 0.289569) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "textSamples": [
+        {
+          "text": "Orphans",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Tags",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Attachments",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Local Depth123",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Filter Graph",
+          "foreground": "color(srgb 0.998431 0.561569 0.588235)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            255,
+            143,
+            150
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 7.865409689369483
+        },
+        {
+          "text": "Use path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.",
+          "foreground": "rgb(208, 169, 138)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            208,
+            169,
+            138
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 7.949428151220386
+        },
+        {
+          "text": "Enter a path after path:. The last applied filter is unchanged.",
+          "foreground": "color(srgb 0.998431 0.561569 0.588235)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            255,
+            143,
+            150
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 7.865409689369483
+        },
+        {
+          "text": "The first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.",
+          "foreground": "rgb(208, 169, 138)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            208,
+            169,
+            138
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 7.949428151220386
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Query",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Color",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Up to 16 groups. A new group is saved only when its query and color are valid.",
+          "foreground": "rgb(208, 169, 138)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            208,
+            169,
+            138
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 7.949428151220386
+        },
+        {
+          "text": "Group NodesNoneFolder",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        },
+        {
+          "text": "Color NodesDefaultFolder",
+          "foreground": "rgb(253, 240, 230)",
+          "background": "rgb(33, 26, 21)",
+          "foregroundRgb": [
+            253,
+            240,
+            230
+          ],
+          "backgroundRgb": [
+            33,
+            26,
+            21
+          ],
+          "contrast": 15.355121898532204
+        }
+      ],
+      "textContrast": 7.865409689369483,
+      "inputContrast": 10.110686880942966,
+      "overflow": false,
+      "insidePane": true,
+      "controlOverflow": false
+    }
+  ],
+  "narrow": {
+    "geometry": [
+      780,
+      949,
+      2
+    ],
+    "scheme": "dark",
+    "skin": null,
+    "rootSkin": null,
+    "systemDark": true,
+    "reducedMotion": true,
+    "focused": true,
+    "focusVisible": true,
+    "focus": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, color(srgb 0.779765 0.782824 0.787608) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "textSamples": [
+      {
+        "text": "Orphans",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Tags",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Attachments",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Local Depth123",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Filter Graph",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Use path:Folder or path:\"Research Notes\". Other text matches paths literally; content and tag search are not supported.",
+        "foreground": "rgb(207, 211, 214)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          207,
+          211,
+          214
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 11.067896561378452
+      },
+      {
+        "text": "The first matching group wins. Local source notes keep their accent. Invalid saved groups are not applied.",
+        "foreground": "rgb(207, 211, 214)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          207,
+          211,
+          214
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 11.067896561378452
+      },
+      {
+        "text": "Query",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Color",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Query",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Color",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Query",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Color",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Up to 16 groups. A new group is saved only when its query and color are valid.",
+        "foreground": "rgb(207, 211, 214)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          207,
+          211,
+          214
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 11.067896561378452
+      },
+      {
+        "text": "Group NodesNoneFolder",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      },
+      {
+        "text": "Color NodesDefaultFolder",
+        "foreground": "rgb(249, 250, 251)",
+        "background": "rgb(30, 30, 30)",
+        "foregroundRgb": [
+          249,
+          250,
+          251
+        ],
+        "backgroundRgb": [
+          30,
+          30,
+          30
+        ],
+        "contrast": 15.95286574315298
+      }
+    ],
+    "textContrast": 11.067896561378452,
+    "inputContrast": 11.051616156986062,
+    "overflow": false,
+    "insidePane": true,
+    "controlOverflow": false
+  },
+  "finalQueryCase": {
+    "inherited": {
+      "mode": "Global",
+      "busy": "false",
+      "query": "",
+      "checkboxes": [
+        {
+          "name": "Orphans",
+          "checked": "true"
+        },
+        {
+          "name": "Tags",
+          "checked": "false"
+        },
+        {
+          "name": "Attachments",
+          "checked": "false"
+        }
+      ],
+      "nodeSummary": "Graph Nodes (0)",
+      "nodes": [],
+      "errors": []
+    },
+    "established": {
+      "mode": "Global",
+      "busy": "false",
+      "query": "",
+      "checkboxes": [
+        {
+          "name": "Orphans",
+          "checked": "true"
+        },
+        {
+          "name": "Tags",
+          "checked": "false"
+        },
+        {
+          "name": "Attachments",
+          "checked": "false"
+        }
+      ],
+      "nodeSummary": "Graph Nodes (12)",
+      "nodes": [
+        "Alpha.md Graph Node",
+        "Archive/Hidden.md Graph Node",
+        "Background.canvas Graph Node",
+        "Beta.md Graph Node",
+        "comparison.md Graph Node",
+        "Folder/Nested.md Graph Node",
+        "Gamma.md Graph Node",
+        "Hub.md Graph Node",
+        "Inbound.md Graph Node",
+        "Island.md Graph Node",
+        "Research Notes/Topic.md Graph Node",
+        "Self.md Graph Node"
+      ],
+      "errors": []
+    },
+    "invalidDraft": {
+      "mode": "Global",
+      "busy": "false",
+      "query": "path:",
+      "checkboxes": [
+        {
+          "name": "Orphans",
+          "checked": "true"
+        },
+        {
+          "name": "Tags",
+          "checked": "false"
+        },
+        {
+          "name": "Attachments",
+          "checked": "false"
+        }
+      ],
+      "nodeSummary": "Graph Nodes (1)",
+      "nodes": [
+        "Folder/Nested.md Graph Node"
+      ],
+      "errors": [
+        "Enter a path after path:. The last applied filter is unchanged."
+      ]
+    }
+  },
+  "originalVaultBytesUnchanged": true,
+  "unsavedDraftPreserved": true,
+  "appearanceContrastFailures": [],
+  "checksPassed": true,
+  "endedAt": "2026-10-16T21:13:12.924Z",
+  "cleanup": {
+    "source": "Summary of the current extended_display.stop response; the native tool response is the authoritative process-birth record.",
+    "id": "4b9973b9-e78e-4969-b4fc-34080f2c8e05",
+    "stopped": true,
+    "rootPid": 75227,
+    "recordedPids": [
+      75227,
+      75229,
+      75230,
+      75234,
+      75235,
+      75249,
+      75253,
+      75254,
+      75413,
+      75415,
+      75416,
+      75417,
+      75418,
+      75419,
+      75420,
+      75450,
+      75608,
+      75609,
+      75610,
+      75611,
+      75612,
+      75613,
+      75614,
+      75743,
+      75744,
+      75745,
+      75746,
+      75747,
+      75749,
+      75750,
+      75751,
+      75866,
+      75867,
+      75868,
+      75869,
+      75870,
+      75871,
+      75872,
+      75874,
+      76233,
+      76247,
+      76311,
+      76312
+    ],
+    "remaining": [],
+    "artifacts": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/pi-extended-display-JQEqbz"
+  },
+  "publishedAt": "2026-10-16T21:15:15.717Z"
+}
