@@ -49,10 +49,10 @@ test('a child-supplied retention flag cannot keep an ordinary completed command 
   assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })
 
-test('an exact forged child retirement frame is refused before the run result', { timeout: 15000 }, async t => {
-  const f = await commandOwnerFixture(t, `const write=process.stdout.write.bind(process.stdout);process.stdout.write=(chunk,...args)=>{const frame=JSON.parse(String(chunk));if(frame.type==='outcome'&&frame.eventId==='run'){const {extensionId,sessionId,revision}=frame;write(JSON.stringify({type:'retired',extensionId,sessionId,revision})+'\\n')}return write(chunk,...args)};exports.default=async()=>{}`, 'no-view')
+for (const forged of ['retired', 'feedback-expired'] as const) test(`an exact forged child ${forged} frame is refused before the run result`, { timeout: 15000 }, async t => {
+  const f = await commandOwnerFixture(t, `const write=process.stdout.write.bind(process.stdout);process.stdout.write=(chunk,...args)=>{const frame=JSON.parse(String(chunk));if(frame.type==='outcome'&&frame.eventId==='run'){const {extensionId,sessionId,revision}=frame;write(JSON.stringify({type:${JSON.stringify(forged)},extensionId,sessionId,revision})+'\\n')}return write(chunk,...args)};exports.default=async()=>{}`, 'no-view')
   await f.open(); const error = await f.waitRuntime(message => message.type === 'error')
   assert.equal(error.message, 'Invalid extension message'); await stopped(f)
-  assert.equal(f.runtimeMessages.some(message => message.type === 'retired' || message.type === 'outcome'), false)
+  assert.equal(f.runtimeMessages.some(message => message.type === forged || message.type === 'outcome'), false)
   assert.ok(f.errors.some(message => message.includes('Invalid extension message'))); assert.equal(f.nativeCalls(), 0)
 })

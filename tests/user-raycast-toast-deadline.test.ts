@@ -47,6 +47,7 @@ test('an idle actionable no-view Toast retires at the fixed thirty-second post-r
   const [deadline] = clock.active()
   assert.ok(deadline); assert.equal(deadline.delay, 30_000)
   clock.fire(deadline!)
+  assert.deepEqual(f.runtimeMessages.find(message => message.type === 'feedback-expired'), { type: 'feedback-expired', extensionId: run.extensionId, sessionId: run.sessionId, revision: run.revision })
   await f.waitRuntime(message => message.type === 'retired')
   await stopped(f)
   assert.equal(f.runtimeMessages.filter(message => message.type === 'outcome' && message.eventId === 'run').length, 1)

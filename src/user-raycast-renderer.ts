@@ -792,6 +792,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       paintSubtitle(); return
     }
     if (message.type === 'error') { retireView(); active = undefined; setFeedback(message.message ?? 'Extension failed', 'alert'); return }
+    if (message.type === 'feedback-expired') {
+      if (isUserRaycastViewMessage(message) && active && message.extensionId === active.extensionId && message.sessionId === active.sessionId && message.revision === active.revision) toasts.expire()
+      return
+    }
     if (message.type === 'toast-dismissed') {
       if (isUserRaycastViewMessage(message) && active && message.extensionId === active.extensionId && message.sessionId === active.sessionId) toasts.dismissed(message)
       return
@@ -1177,5 +1181,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; toasts.clear(); argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

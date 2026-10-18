@@ -23,7 +23,7 @@ import type { UserRaycastCandidate, UserRaycastInstall } from './user-raycast-in
 export type UserRaycastOwner = Readonly<{ webContentsId: number }>
 export type UserRaycastCommandLaunchOrigin = Readonly<{ extensionId: string; command: string; digest: string; sessionId: string; mode: 'view' | 'no-view' | 'menu-bar'; launchType: UserRaycastLaunchType }>
 export type UserRaycastCommandLaunchProvider = (owner: UserRaycastOwner, origin: UserRaycastCommandLaunchOrigin, request: UserRaycastCommandLaunch, isCurrent: () => boolean, signal: AbortSignal) => void | Promise<void>
-export type UserRaycastMessage = Readonly<{ extensionId: string; sessionId: string; revision: number; type: 'ready' | 'patch' | 'error' | 'outcome' | 'toast' | 'auth-url' | 'metadata' | 'launching' | 'retired' | 'toast-dismissed'; disposition?: 'dismissed' | 'superseded'; feedbackPending?: true; launch?: UserRaycastLaunchInfo; mode?: 'view' | 'no-view' | 'menu-bar'; digest?: string; command?: string; subtitle?: string | null; root?: unknown; message?: string; eventId?: string; succeeded?: boolean; title?: string; style?: string; url?: string; feedbackKind?: 'toast' | 'hud' }> & Partial<UserRaycastToastProjection>
+export type UserRaycastMessage = Readonly<{ extensionId: string; sessionId: string; revision: number; type: 'ready' | 'patch' | 'error' | 'outcome' | 'toast' | 'auth-url' | 'metadata' | 'launching' | 'retired' | 'feedback-expired' | 'toast-dismissed'; disposition?: 'dismissed' | 'superseded'; feedbackPending?: true; launch?: UserRaycastLaunchInfo; mode?: 'view' | 'no-view' | 'menu-bar'; digest?: string; command?: string; subtitle?: string | null; root?: unknown; message?: string; eventId?: string; succeeded?: boolean; title?: string; style?: string; url?: string; feedbackKind?: 'toast' | 'hud' }> & Partial<UserRaycastToastProjection>
 type PendingField = { requestId: string; eventId: string; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; controller?: AbortController }
 type PendingRead = { revision: number; controller: AbortController; timer: ReturnType<typeof setTimeout> }
 type ReadIdentity = Readonly<{ extensionId: string; sessionId: string; revision: number; requestId: string }>
@@ -362,7 +362,9 @@ export class UserRaycastManager {
               if (retained) session.feedbackTimer = this.setFeedbackTimer(() => {
                 if (this.session !== session) return
                 delete session.feedbackTimer
-                session.feedbackExpired = true; session.toasts.clear(); this.finishFeedback(session)
+                session.feedbackExpired = true; session.toasts.clear()
+                this.options.onMessage(owner, { type: 'feedback-expired', extensionId: chosen.extensionId, sessionId: id, revision: session.revision })
+                this.finishFeedback(session)
               }, USER_RAYCAST_TOAST_AFTER_RUN_MS)
               // A child cannot grant itself retention or attach Host-only completion fields.
               this.options.onMessage(owner, { type: 'outcome', extensionId: chosen.extensionId, sessionId: id, revision: message.revision, eventId: message.eventId!, succeeded: message.succeeded, message: message.message, ...(retained ? { feedbackPending: true } : {}) })

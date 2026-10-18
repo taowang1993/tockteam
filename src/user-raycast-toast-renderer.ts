@@ -1,8 +1,10 @@
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import type { UserRaycastToastAction } from './user-raycast-toast-contract.ts'
-import { USER_RAYCAST_TOAST_LIMIT } from './user-raycast-toast-contract.ts'
+import { USER_RAYCAST_TOAST_LIMIT, USER_RAYCAST_TOAST_VISIBLE_MS } from './user-raycast-toast-contract.ts'
 
 type Frame = UserRaycastMessage & { toastId: string; toastRevision: number }
+export type UserRaycastToastClock = Readonly<{ now: () => number; setTimer: (callback: () => void, delay: number) => number; clearTimer: (timer: number) => void }>
+type Row = { frame: Frame; card: HTMLElement; title: HTMLElement; message: HTMLElement; status: HTMLElement; actions: HTMLElement; dismiss: HTMLButtonElement; dismissing?: Frame; controls: Map<string, HTMLButtonElement>; hovered: boolean; remaining: number; startedAt?: number; timer?: number; expiryFailed: boolean }
 /** Inert owned Toast rows; all callbacks return through the existing accepted-action channel. */
 export function createUserRaycastToasts(document: Document, options: {
   run: (frame: Frame, action: UserRaycastToastAction, current: () => boolean) => Promise<void>;
@@ -10,17 +12,54 @@ export function createUserRaycastToasts(document: Document, options: {
   restoreFocus: () => void;
   decorate: (button: HTMLButtonElement, action: UserRaycastToastAction) => void;
   error: (error: unknown) => void;
+  clock?: UserRaycastToastClock;
 }) {
+  const window = document.defaultView!
+  const clock = options.clock ?? { now: () => window.performance.now(), setTimer: (callback: () => void, delay: number) => window.setTimeout(callback, delay), clearTimer: (timer: number) => window.clearTimeout(timer) }
   const element = document.createElement('section')
   element.setAttribute('aria-label', 'Extension Notifications'); element.hidden = true
   element.className = 'sticky bottom-0 z-20 flex min-w-0 flex-col gap-2 bg-background py-2'
-  const rows = new Map<string, { frame: Frame; card: HTMLElement; title: HTMLElement; message: HTMLElement; status: HTMLElement; actions: HTMLElement; dismiss: HTMLButtonElement; dismissing?: Frame; controls: Map<string, HTMLButtonElement> }>()
+  const rows = new Map<string, Row>()
   const pending = new Map<string, { eventId: string }>()
-  let blocked = false
-  const available = () => { for (const row of rows.values()) { row.dismiss.disabled = blocked || row.dismissing !== undefined; for (const control of row.controls.values()) control.disabled = blocked || row.dismissing !== undefined || pending.has(row.frame.toastId) || pending.size >= USER_RAYCAST_TOAST_LIMIT } }
-  const clear = (): void => { for (const row of rows.values()) { row.dismiss.disabled = true; for (const control of row.controls.values()) control.disabled = true }; rows.clear(); pending.clear(); element.replaceChildren(); element.hidden = true }
-  const remove = (row: NonNullable<ReturnType<typeof rows.get>>): void => {
+  let blocked = false, disposed = false
+  const pause = (row: Row): void => {
+    if (row.timer === undefined) return
+    clock.clearTimer(row.timer); delete row.timer
+    row.remaining = Math.max(0, row.remaining - Math.max(0, clock.now() - row.startedAt!)); delete row.startedAt
+  }
+  const paused = (row: Row): boolean => disposed || blocked || document.hidden || row.frame.style === 'animated' || row.hovered || row.card.contains(document.activeElement)
+    || pending.has(row.frame.toastId) || row.dismissing !== undefined || row.expiryFailed || !row.card.isConnected || !!row.card.closest('[hidden], [inert], [aria-hidden="true"]')
+  const schedule = (row: Row): void => {
+    if (rows.get(row.frame.toastId) !== row || paused(row)) { pause(row); return }
+    if (row.timer !== undefined) return
+    const frame = row.frame
+    row.startedAt = clock.now()
+    const timer = clock.setTimer(() => {
+      if (rows.get(frame.toastId) !== row || row.frame !== frame || row.timer !== timer) return
+      delete row.timer; delete row.startedAt; row.remaining = 0
+      if (!paused(row)) requestDismiss(row, true)
+    }, row.remaining)
+    row.timer = timer
+  }
+  const available = () => { for (const row of rows.values()) { row.dismiss.disabled = blocked || row.dismissing !== undefined; for (const control of row.controls.values()) control.disabled = blocked || row.dismissing !== undefined || pending.has(row.frame.toastId) || pending.size >= USER_RAYCAST_TOAST_LIMIT; schedule(row) } }
+  const requestDismiss = (row: Row, automatic = false): void => {
+    const accepted = row.frame
+    if (disposed || blocked || rows.get(accepted.toastId) !== row || row.dismissing || !row.dismiss.isConnected || row.dismiss.closest('[hidden], [inert], [aria-hidden="true"]')) return
+    pause(row); row.dismissing = accepted; available()
+    const current = () => rows.get(accepted.toastId)?.frame === accepted && row.dismiss.isConnected
+    void Promise.resolve().then(() => {
+      if (current()) return options.dismiss(accepted, current)
+      if (row.dismissing === accepted) { delete row.dismissing; available() }
+    }).catch(error => {
+      if (rows.get(accepted.toastId) !== row || row.dismissing !== accepted) return
+      delete row.dismissing; if (automatic) row.expiryFailed = true
+      available(); options.error(error)
+    })
+  }
+  const clear = (): void => { for (const row of rows.values()) { pause(row); row.dismiss.disabled = true; for (const control of row.controls.values()) control.disabled = true }; rows.clear(); pending.clear(); element.replaceChildren(); element.hidden = true }
+  const remove = (row: Row): void => {
     const focused = row.card.contains(document.activeElement)
+    pause(row)
     row.dismiss.disabled = true; for (const control of row.controls.values()) control.disabled = true
     row.card.remove(); rows.delete(row.frame.toastId); element.hidden = rows.size === 0
     if (focused) options.restoreFocus()
@@ -38,6 +77,7 @@ export function createUserRaycastToasts(document: Document, options: {
     pending.delete(entry[0]); available(); return true
   }
   const update = (frame: Frame): 'applied' | 'discarded' => {
+    if (disposed) return 'discarded'
     let row = rows.get(frame.toastId)
     if (row && (row.frame.sessionId !== frame.sessionId || frame.toastRevision <= row.frame.toastRevision)) return 'discarded'
     if (frame.toastOperation === 'hide') {
@@ -55,23 +95,24 @@ export function createUserRaycastToasts(document: Document, options: {
       dismiss.type = 'button'; dismiss.textContent = 'Dismiss'; dismiss.setAttribute('aria-label', 'Dismiss Notification'); dismiss.dataset.toastDismiss = ''
       dismiss.className = 'self-end rounded-md border border-border px-2 py-1 text-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
       dismiss.addEventListener('click', () => {
-        const currentRow = rows.get(frame.toastId), accepted = currentRow?.frame
-        if (blocked || !currentRow || !accepted || currentRow.dismissing || !dismiss.isConnected || dismiss.closest('[hidden], [inert], [aria-hidden="true"]')) return
-        currentRow.dismissing = accepted; available()
-        const current = () => rows.get(accepted.toastId)?.frame === accepted && dismiss.isConnected
-        void Promise.resolve().then(() => {
-          if (current()) return options.dismiss(accepted, current)
-          if (currentRow.dismissing === accepted) { delete currentRow.dismissing; available() }
-        }).catch(error => {
-          if (currentRow.dismissing !== accepted) return
-          delete currentRow.dismissing; available(); options.error(error)
-        })
+        const currentRow = rows.get(frame.toastId)
+        if (currentRow) requestDismiss(currentRow)
       })
-      card.append(status, title, message, actions, dismiss); row = { frame, card, title, message, status, actions, dismiss, controls: new Map() }; rows.set(frame.toastId, row); element.append(card)
+      card.addEventListener('mouseenter', () => { const current = rows.get(frame.toastId); if (current?.card === card) { current.hovered = true; schedule(current) } })
+      card.addEventListener('mouseleave', () => { const current = rows.get(frame.toastId); if (current?.card === card) { current.hovered = false; schedule(current) } })
+      card.addEventListener('focusin', () => { const current = rows.get(frame.toastId); if (current?.card === card) schedule(current) })
+      card.addEventListener('focusout', () => queueMicrotask(() => { const current = rows.get(frame.toastId); if (current?.card === card) schedule(current) }))
+      card.append(status, title, message, actions, dismiss); row = { frame, card, title, message, status, actions, dismiss, controls: new Map(), hovered: false, remaining: USER_RAYCAST_TOAST_VISIBLE_MS, expiryFailed: false }; rows.set(frame.toastId, row); element.append(card)
     }
+    pause(row); row.remaining = USER_RAYCAST_TOAST_VISIBLE_MS; row.expiryFailed = false
     row.frame = frame; row.title.textContent = frame.title ?? ''; row.message.textContent = frame.message ?? ''; row.message.hidden = !frame.message
     row.card.dataset.toastStyle = frame.style; row.card.setAttribute('role', frame.style === 'failure' ? 'alert' : 'status')
     row.status.textContent = frame.style === 'animated' ? 'Working' : frame.style === 'failure' ? 'Error' : 'Success'
+    if (frame.style === 'animated') {
+      const indicator = document.createElement('span'); indicator.setAttribute('aria-hidden', 'true'); indicator.dataset.toastWorking = ''
+      indicator.className = 'mr-1 inline-block size-3 rounded-full border-2 border-current border-r-transparent align-middle motion-safe:animate-spin'
+      row.status.prepend(indicator)
+    }
     for (const role of ['primaryAction', 'secondaryAction'] as const) {
       const action = frame[role]; let control = row.controls.get(role)
       if (!action) { control?.remove(); row.controls.delete(role); continue }
@@ -94,5 +135,6 @@ export function createUserRaycastToasts(document: Document, options: {
     row.actions.hidden = row.controls.size === 0; element.hidden = false; available()
     return 'applied'
   }
-  return { element, update, dismissed, clear, complete, setBlocked: (value: boolean) => { blocked = value; available() } }
+  document.addEventListener('visibilitychange', available)
+  return { element, update, dismissed, clear, complete, expire: () => { for (const row of rows.values()) remove(row) }, setBlocked: (value: boolean) => { blocked = value; available() }, dispose: () => { disposed = true; clear(); document.removeEventListener('visibilitychange', available) } }
 }

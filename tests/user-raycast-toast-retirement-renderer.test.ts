@@ -107,15 +107,28 @@ test('starting another session retires old controls and ignores late old results
   assert.equal(f.opens, 1)
 })
 
-test('retired and feedback-pending messages have strict discriminated shapes', () => {
-  assert.equal(isUserRaycastViewMessage(retire()), true)
-  for (const invalid of [
-    { ...retire(), message: 'Injected' }, { ...retire(), eventId: 'run' }, { ...retire(), succeeded: true },
-    { type: 'retired', extensionId: 'toast-fixture', sessionId: '', revision: 1 },
-    { ...retire(), revision: -1 }, { ...retire(), revision: Number.MAX_SAFE_INTEGER + 1 },
-  ]) assert.equal(isUserRaycastViewMessage(invalid), false)
+test('retirement, cutoff and feedback-pending messages have strict discriminated shapes', () => {
+  for (const type of ['retired', 'feedback-expired']) {
+    const message = { ...retire(), type }
+    assert.equal(isUserRaycastViewMessage(message), true)
+    for (const patch of [{ message: 'Injected' }, { eventId: 'run' }, { succeeded: true }, { sessionId: '' }, { revision: -1 }, { revision: Number.MAX_SAFE_INTEGER + 1 }]) assert.equal(isUserRaycastViewMessage({ ...message, ...patch }), false)
+  }
   assert.equal(isUserRaycastViewMessage(result(true, 'Complete', true)), true)
   for (const invalid of [result(true, 'Complete', false), result(true, 'Complete', 'true'), { ...result(true, 'Complete', true), eventId: 'toast-action-1' }, { ...result(true, 'Complete', true), feedbackPending: 1 }]) {
     assert.equal(isUserRaycastViewMessage(invalid), false)
   }
+})
+
+test('the Host feedback cutoff removes notification controls while an accepted callback still finishes', async t => {
+  const f = await fixture(t); f.emit({ ...shown, style: 'animated' }); f.emit(result(true, 'Complete', true))
+  const control = f.document.querySelector<HTMLButtonElement>('[data-toast-action]')!
+  control.click(); await flush(); assert.equal(f.events.length, 1)
+  const expired = { ...identity, revision: 0, type: 'feedback-expired' }
+  f.emit({ ...expired, sessionId: 'foreign' }); f.emit({ ...expired, revision: 1 })
+  assert.ok(f.document.querySelector('[data-toast-id]'))
+  f.emit(expired)
+  assert.equal(f.document.querySelector('[data-toast-id]'), null)
+  assert.equal(control.disabled, true); control.click(); await flush(); assert.equal(f.events.length, 1)
+  f.emit({ ...identity, type: 'outcome', revision: 0, eventId: 'toast-action-1', succeeded: true, message: '' })
+  f.emit(retire()); assert.equal(feedback(f).textContent, 'Command Complete')
 })

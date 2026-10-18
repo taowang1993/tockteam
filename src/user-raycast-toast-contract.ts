@@ -4,7 +4,8 @@ export type UserRaycastToastAction = Readonly<{ title: string; eventId: string; 
 export type UserRaycastToastProjection = Readonly<{ toastId: string; toastRevision: number; toastOperation: 'show' | 'update' | 'hide'; primaryAction?: UserRaycastToastAction; secondaryAction?: UserRaycastToastAction }>
 export const USER_RAYCAST_TOAST_LIMIT = 32
 export const USER_RAYCAST_TOAST_BYTES = 64 * 1024
-// TockTeam resource policies, not SDK-specified durations.
+// TockTeam interaction/resource policies, not SDK-specified durations.
+export const USER_RAYCAST_TOAST_VISIBLE_MS = 5_000
 export const USER_RAYCAST_TOAST_AFTER_RUN_MS = 30_000
 export const USER_RAYCAST_TOAST_ACTION_MS = 60_000
 export const USER_RAYCAST_TOAST_PRESENTATION_MS = 10_000

@@ -279,7 +279,7 @@ export function isUserRaycastViewMessage(value: unknown): value is UserRaycastMe
     && value.sessionId.length > 0 && value.revision === 0 && isUserRaycastLaunchInfo(value.launch) && ['view', 'no-view', 'menu-bar'].includes(value.mode as string)
   if (value.type === 'auth-url') return value.extensionId === 'linear' && isUserRaycastAuthUrl(value.url)
   if (value.type === 'ready' || value.type === 'patch') return record(value.root) && value.root.type === 'root' && Array.isArray(value.root.children)
-  if (value.type === 'retired') return value.sessionId.length > 0 && exact(value, ['type', 'extensionId', 'sessionId', 'revision'])
+  if (value.type === 'retired' || value.type === 'feedback-expired') return value.sessionId.length > 0 && exact(value, ['type', 'extensionId', 'sessionId', 'revision'])
   if (value.type === 'toast-dismissed') return value.sessionId.length > 0 && exact(value, ['type', 'extensionId', 'sessionId', 'revision', 'toastId', 'toastRevision', 'disposition'])
     && typeof value.toastId === 'string' && /^toast-[1-9]\d{0,15}$/.test(value.toastId) && Number.isSafeInteger(value.toastRevision) && (value.toastRevision as number) > 0
     && (value.disposition === 'dismissed' || value.disposition === 'superseded')
