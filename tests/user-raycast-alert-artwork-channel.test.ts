@@ -24,7 +24,7 @@ test('alert artwork requests resolve through the same pending alert read without
   void pending.catch(() => {})
   const alertStart = frames[0] as Record<string, unknown>
   const artworkFrame = {
-    type: 'alert-artwork-request', extensionId: 'sample-extension', sessionId: 'session-1', revision: 12,
+    type: 'alert-artwork-request', mode: 'dark', extensionId: 'sample-extension', sessionId: 'session-1', revision: 12,
     requestId: alertStart.requestId,
   }
   try {
@@ -51,6 +51,27 @@ test('alert artwork requests resolve through the same pending alert read without
   }
 })
 
+test('artwork uses the exact displayed theme and cannot switch that theme within one question', async () => {
+  const frames: any[] = [], modes: unknown[] = []
+  const channel = createUserRaycastReadChannel({ extensionId: 'theme-extension', sessionId: 'theme-session', revision: () => 2 }, frame => frames.push(frame), {
+    channel: 'alert', label: 'Confirmation', isRequest: (value: unknown): value is object => !!value && typeof value === 'object', snapshot: (_request: object, value: unknown) => value,
+    resolveArtwork: async (_request: object, _signal: AbortSignal, mode: unknown) => { modes.push(mode); return 'theme artwork' },
+  } as any)
+  const pending = channel.lookup({ icon: { light: 'good.svg', dark: 'missing.svg' } })
+  void pending.catch(() => {})
+  const frame = { type: 'alert-artwork-request', extensionId: 'theme-extension', sessionId: 'theme-session', revision: 2, requestId: frames[0].requestId, mode: 'light' }
+  try {
+    assert.doesNotThrow(() => channel.receive(frame))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.deepEqual(modes, ['light'])
+    assert.throws(() => channel.receive({ ...frame, mode: 'dark' }), /theme|mode|unowned|invalid/iu)
+    assert.throws(() => channel.receive({ ...frame, mode: 'system' }), /theme|mode|unowned|invalid/iu)
+    assert.deepEqual(modes, ['light'])
+    channel.receive({ type: 'alert-result', extensionId: 'theme-extension', sessionId: 'theme-session', revision: 2, requestId: frames[0].requestId, succeeded: true, result: false })
+    assert.equal(await pending, false)
+  } finally { channel.close() }
+})
+
 test('artwork frames validate full ownership and shape before calling the resolver', async () => {
   const request = Object.freeze({ title: 'Confirm This?', icon: Object.freeze({ source: 'approved-asset' }) })
   const frames: object[] = [], calls: unknown[] = []
@@ -62,7 +83,7 @@ test('artwork frames validate full ownership and shape before calling the resolv
   const pending = channel.lookup(request)
   void pending.catch(() => {})
   const started = frames[0] as Record<string, unknown>
-  const valid = { type: 'alert-artwork-request', extensionId: 'sample-extension', sessionId: 'session-2', revision: 7, requestId: started.requestId }
+  const valid = { type: 'alert-artwork-request', mode: 'dark', extensionId: 'sample-extension', sessionId: 'session-2', revision: 7, requestId: started.requestId }
   const accessor = { ...valid }
   Object.defineProperty(accessor, 'requestId', { enumerable: true, get: () => started.requestId })
   const symbolic = { ...valid, [Symbol('untrusted')]: true }
@@ -97,7 +118,7 @@ test('alert retirement aborts active artwork work and suppresses late resolution
   void pending.catch(() => {})
   const started = frames[0] as Record<string, unknown>
   try {
-    assert.equal(channel.receive({ type: 'alert-artwork-request', extensionId: 'sample-extension', sessionId: 'session-3', revision: 3, requestId: started.requestId }), true)
+    assert.equal(channel.receive({ type: 'alert-artwork-request', mode: 'dark', extensionId: 'sample-extension', sessionId: 'session-3', revision: 3, requestId: started.requestId }), true)
     await new Promise(resolve => setImmediate(resolve))
     assert.equal(calls.length, 1)
     assert.equal(calls[0]!.signal.aborted, false)
@@ -122,7 +143,7 @@ test('closing a read aborts artwork work and ignores its late rejection', async 
   const pending = channel.lookup(request)
   void pending.catch(() => {})
   const started = frames[0] as Record<string, unknown>
-  channel.receive({ type: 'alert-artwork-request', extensionId: 'sample-extension', sessionId: 'session-4', revision: 4, requestId: started.requestId })
+  channel.receive({ type: 'alert-artwork-request', mode: 'dark', extensionId: 'sample-extension', sessionId: 'session-4', revision: 4, requestId: started.requestId })
   await new Promise(resolve => setImmediate(resolve))
   channel.close()
   await assert.rejects(pending, /closed/u)
@@ -146,7 +167,7 @@ test('late artwork requests for a retired well-formed alert are ignored', async 
   channel.receive({ type: 'alert-result', extensionId: 'sample-extension', sessionId: 'session-5', revision: 5,
     requestId: started.requestId, succeeded: true, result: true })
   assert.equal(await pending, true)
-  assert.equal(channel.receive({ type: 'alert-artwork-request', extensionId: 'sample-extension', sessionId: 'session-5', revision: 5, requestId: started.requestId }), true)
+  assert.equal(channel.receive({ type: 'alert-artwork-request', mode: 'dark', extensionId: 'sample-extension', sessionId: 'session-5', revision: 5, requestId: started.requestId }), true)
   assert.equal(resolveCalls, 0)
   assert.equal(frames.length, 1)
   channel.close()
@@ -169,7 +190,7 @@ test('artwork failures and unbounded payloads return only the fixed safe error',
     void pending.catch(() => {})
     const started = frames[0] as Record<string, unknown>
     try {
-      assert.equal(channel.receive({ type: 'alert-artwork-request', extensionId: 'sample-extension', sessionId: 'bounded', revision: 9, requestId: started.requestId }), true)
+      assert.equal(channel.receive({ type: 'alert-artwork-request', mode: 'dark', extensionId: 'sample-extension', sessionId: 'bounded', revision: 9, requestId: started.requestId }), true)
       await new Promise(resolve => setImmediate(resolve))
       assert.deepEqual(frames[1], { type: 'alert-artwork-result', extensionId: 'sample-extension', sessionId: 'bounded', revision: 9,
         requestId: started.requestId, succeeded: false, message: 'Confirmation artwork failed' })
@@ -202,7 +223,7 @@ test('the original alert deadline still aborts artwork work and does not renew o
   void pending.catch(() => {})
   const started = frames[0] as Record<string, unknown>
   try {
-    assert.equal(channel.receive({ type: 'alert-artwork-request', extensionId: 'sample-extension', sessionId: 'deadline', revision: 2, requestId: started.requestId }), true)
+    assert.equal(channel.receive({ type: 'alert-artwork-request', mode: 'dark', extensionId: 'sample-extension', sessionId: 'deadline', revision: 2, requestId: started.requestId }), true)
     await new Promise(resolve => setImmediate(resolve))
     assert.equal(signal?.aborted, false)
     t.mock.timers.tick(59999)
@@ -229,7 +250,7 @@ test('artwork requests share the existing eight pending alert reads and do not c
   assert.equal(frames.length, 8)
   await assert.rejects(channel.lookup(request), /busy/u)
   const first = frames[0] as Record<string, unknown>
-  assert.equal(channel.receive({ type: 'alert-artwork-request', extensionId: 'sample-extension', sessionId: 'capacity', revision: 5, requestId: first.requestId }), true)
+  assert.equal(channel.receive({ type: 'alert-artwork-request', mode: 'dark', extensionId: 'sample-extension', sessionId: 'capacity', revision: 5, requestId: first.requestId }), true)
   await new Promise(resolve => setImmediate(resolve))
   assert.equal(frames.length, 9, 'artwork response uses the existing channel and request slot')
   channel.close()

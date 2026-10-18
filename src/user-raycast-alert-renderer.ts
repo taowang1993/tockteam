@@ -1,3 +1,5 @@
+import { bindUserRaycastAlertArtwork } from './user-raycast-alert-art-renderer.ts'
+
 export type UserRaycastAlertAnswer = Readonly<{ confirmed: boolean; remember: boolean }>
 
 /** Bind the static alert document without importing Host, SDK, or Node modules. */
@@ -14,6 +16,7 @@ export function bindUserRaycastAlert(document: Document, submit: (answer: UserRa
     throw new Error('Alert document is incomplete')
   }
   let disposed = false, submitted = false
+  const disposeArtwork = bindUserRaycastAlertArtwork(document, () => !disposed && !submitted)
   const checkbox = remember instanceof view.HTMLInputElement ? remember : undefined
   const controls = (): HTMLElement[] => [dismiss, primary, ...(checkbox ? [checkbox] : [])].filter(control => !control.disabled)
   const finish = (confirmed: boolean): void => {
@@ -44,6 +47,7 @@ export function bindUserRaycastAlert(document: Document, submit: (answer: UserRa
   return () => {
     if (disposed) return
     disposed = true
+    disposeArtwork()
     primary.removeEventListener('click', onPrimary)
     dismiss.removeEventListener('click', onDismiss)
     document.removeEventListener('keydown', onKeydown)

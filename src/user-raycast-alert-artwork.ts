@@ -2,6 +2,7 @@ import { resolveUserRaycastImageAsset } from './user-raycast-image-assets.ts'
 import { isUserRaycastRasterSource } from './user-raycast-grid-content.ts'
 import { snapshotUserRaycastAlertOptions, type UserRaycastAlertIcon } from './user-raycast-alert-contract.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
+import type { LauncherThemeProjection } from './launcher-theme.ts'
 
 const isArtwork = (value: unknown): value is string => isUserRaycastRasterSource(value) || isUserRaycastSVGSource(value)
 const invalid = (): never => { throw new Error('Invalid or unsupported confirmation artwork') }
@@ -24,24 +25,41 @@ export function snapshotUserRaycastAlertArtwork(value: unknown): UserRaycastAler
   return icon
 }
 
-const resolveSource = (source: string | Readonly<{ light: string; dark: string }>, assets: string): string | Readonly<{ light: string; dark: string }> =>
-  typeof source === 'string'
-    ? resolveUserRaycastImageAsset(source, assets)
-    : Object.freeze({ light: resolveUserRaycastImageAsset(source.light, assets), dark: resolveUserRaycastImageAsset(source.dark, assets) })
-
 /** Resolve child-owned artwork before crossing into Host or browser presentation. */
-export async function resolveUserRaycastAlertArtwork(icon: UserRaycastAlertIcon, assets: string, signal: AbortSignal): Promise<UserRaycastAlertIcon> {
+export async function resolveUserRaycastAlertArtwork(icon: UserRaycastAlertIcon, assets: string, signal: AbortSignal, mode: LauncherThemeProjection['mode']): Promise<UserRaycastAlertIcon> {
   signal.throwIfAborted()
+  if (mode !== 'light' && mode !== 'dark') return invalid()
   const normalized = snapshotUserRaycastAlertOptions({ title: '', icon }).request.icon
   if (normalized === undefined || typeof normalized === 'object' && 'fileIcon' in normalized) return invalid()
-  const resolved: UserRaycastAlertIcon = typeof normalized === 'string'
-    ? resolveUserRaycastImageAsset(normalized, assets)
-    : Object.freeze({
-      source: resolveSource(normalized.source, assets),
-      ...(normalized.fallback === undefined ? {} : { fallback: normalized.fallback === null ? null : resolveSource(normalized.fallback, assets) }),
-      ...(normalized.mask === undefined ? {} : { mask: normalized.mask }),
-      ...(normalized.tintColor === undefined ? {} : { tintColor: normalized.tintColor }),
-    })
+  const resolve = (source: string | Readonly<{ light: string; dark: string }>): string => {
+    const selected = typeof source === 'string' ? source : source[mode]
+    signal.throwIfAborted()
+    const result = resolveUserRaycastImageAsset(selected, assets)
+    signal.throwIfAborted()
+    if (!isArtwork(result)) return invalid()
+    return result
+  }
+  if (typeof normalized === 'string') {
+    try { return snapshotUserRaycastAlertArtwork(resolve(normalized)) }
+    catch { signal.throwIfAborted(); return invalid() }
+  }
+
+  let primary: string | undefined
+  try { primary = resolve(normalized.source) }
+  catch { signal.throwIfAborted() }
+  let fallback: string | null | undefined
+  if (normalized.fallback === null) fallback = null
+  else if (normalized.fallback !== undefined) {
+    try { fallback = resolve(normalized.fallback) }
+    catch { signal.throwIfAborted() }
+  }
   signal.throwIfAborted()
+  const source = primary ?? (typeof fallback === 'string' ? fallback : undefined)
+  if (source === undefined) return invalid()
+  const resolved: UserRaycastAlertIcon = Object.freeze({ source,
+    ...(primary !== undefined && fallback !== undefined ? { fallback } : {}),
+    ...(normalized.mask === undefined ? {} : { mask: normalized.mask }),
+    ...(normalized.tintColor === undefined ? {} : { tintColor: normalized.tintColor }),
+  })
   return snapshotUserRaycastAlertArtwork(resolved)
 }

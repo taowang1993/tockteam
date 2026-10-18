@@ -6,6 +6,7 @@ import { createUserRaycastDesktopAlerts } from '../src/user-raycast-desktop-aler
 import type { UserRaycastAlertDesktopOwner, UserRaycastAlertWindow } from '../src/user-raycast-desktop-alert.ts'
 import type { UserRaycastAlertOrigin, UserRaycastAlertPresentation } from '../src/user-raycast-alert-presentation.ts'
 import type { UserRaycastAlertRequest } from '../src/user-raycast-alert-contract.ts'
+import type { LauncherThemeProjection } from '../src/launcher-theme.ts'
 
 function deferred<T>() {
   let resolve!: (value: T | PromiseLike<T>) => void
@@ -68,13 +69,13 @@ const request: UserRaycastAlertRequest & { origin: UserRaycastAlertOrigin } = {
 }
 const theme = () => ({ mode: 'dark' as const, skinId: null, revision: 2 })
 
-function fixture(watchFailure = false) {
+function fixture(watchFailure = false, selectedTheme: () => LauncherThemeProjection = theme) {
   const windows: FakeWindow[] = []
   const owners: Array<{ owner: unknown; menu: boolean }> = []
   let retained = 0, released = 0
   const watched: Array<() => void> = []
   const alert = createUserRaycastDesktopAlerts({
-    preloadPath: '/tmp/tockteam-alert-preload.js', theme,
+    preloadPath: '/tmp/tockteam-alert-preload.js', theme: selectedTheme,
     createWindow: options => { const window = new FakeWindow(options as Record<string, unknown>); windows.push(window); return window as unknown as UserRaycastAlertWindow },
     captureOwner: (owner, menu) => {
       owners.push({ owner, menu })
@@ -129,7 +130,7 @@ test('invalid resolved artwork rejects the result but keeps the hidden window in
   const invalid = [
     '/private/icon.png', 'https://example.invalid/icon.png', { fileIcon: '/private/icon.png' },
     { source: '/private/icon.png', unexpected: true },
-    { source: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', mask: 'circle' },
+    { source: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', mask: 'square' },
   ]
   for (const [index, artwork] of invalid.entries()) await t.test(`projection ${index + 1}`, async () => {
     const f = fixture(), withArtwork = { ...request, icon: { fileIcon: '/approved/icon.png' }, resolveArtwork: async () => artwork }
@@ -157,7 +158,7 @@ test('valid resolved artwork is embedded as data and the loaded document can ans
     assert.equal(window.visible, false, 'artwork resolution finishes before the native window is shown')
     assert.equal(window.loadCalls.length, 1)
     const html = decodeURIComponent(window.loadCalls[0]!.slice(window.loadCalls[0]!.indexOf(',') + 1))
-    assert.match(html, new RegExp(`<img id="alert-art"[^>]+src="${pngData.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`))
+    assert.match(html, new RegExp(`<img id="alert-art"[^>]+data-source="${pngData.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`))
     await loaded(window)
     assert.equal(window.visible, true)
     answer(window, { confirmed: true, remember: true })
@@ -381,12 +382,38 @@ test('a later request from a different captured owner cannot borrow the first ow
   assert.equal(f.released, 2)
 })
 
-test('unsupported image fallback semantics are refused before creating a native dialog', async () => {
+test('resolved image fallback and transforms are embedded before the native dialog is shown', async () => {
   const f = fixture(), data = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
-  const attempted = f.alert.present({ webContentsId: 53 }, { ...request, icon: { source: data, fallback: data } }, () => true, new AbortController().signal)
-  try { await assert.rejects(attempted, /artwork|supported/u) }
-  finally { const handle = await attempted.catch(() => undefined); await handle?.close() }
-  assert.equal(f.windows.length, 0); assert.equal(f.retained, 0)
+  const handle = await f.alert.present({ webContentsId: 53 }, { ...request, icon: { source: data, fallback: data, mask: 'circle', tintColor: 'raycast-red' } }, () => true, new AbortController().signal)
+  try {
+    await tick()
+    const window = f.windows[0]!, html = decodeURIComponent(window.loadCalls[0]!.split(',').slice(1).join(','))
+    assert.match(html, /id="alert-art-fallback"[^>]*data-source="data:image\/gif;base64,/u)
+    assert.match(html, /data-mask="circle"/u)
+    assert.match(html, /id="alert-art-tint"/u)
+    assert.equal(window.visible, false)
+    await loaded(window)
+    answer(window, { confirmed: false, remember: false })
+    assert.deepEqual(await handle.result, { confirmed: false, remember: false })
+  } finally { await handle.close() }
+  assert.equal(f.released, 1)
+})
+
+test('queued artwork resolves using its captured theme even if the launcher theme changes before promotion', async () => {
+  const selected: { mode: 'light' | 'dark'; skinId: null; revision: number } = { mode: 'dark', skinId: null, revision: 9 }
+  const f = fixture(false, () => selected), modes: string[] = []
+  const first = await presentation(f), data = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
+  let second: UserRaycastAlertPresentation | undefined
+  try {
+    second = await f.alert.present({ webContentsId: 54 }, { ...request, icon: 'icon.gif', resolveArtwork: async selected => { modes.push(selected); return { source: data, mask: 'circle' } } }, () => true, new AbortController().signal)
+    selected.mode = 'light'
+    assert.deepEqual(modes, [])
+    await first.close(); await tick()
+    assert.deepEqual(modes, ['dark'])
+    const window = f.windows[1]!, html = decodeURIComponent(window.loadCalls[0]!.slice(window.loadCalls[0]!.indexOf(',') + 1))
+    assert.match(html, /color-scheme:dark/u)
+    assert.doesNotMatch(html, /color-scheme:light/u)
+  } finally { await first.close(); await second?.close() }
 })
 
 test('failed owner observation cannot show a dialog even when its document finishes loading', async () => {

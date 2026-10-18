@@ -47,7 +47,7 @@ test('alert document validates normalized requests, themes, and data artwork onl
     assert.throws(() => userRaycastAlertDocument(request(), projection as never), /theme|projection/iu)
   }
   for (const art of ['/private/icon.png', 'https://example.test/icon.png', 'data:text/html,<script>x</script>']) {
-    assert.throws(() => userRaycastAlertDocument(request(), theme(), art), /art|image|source/iu)
+    assert.throws(() => userRaycastAlertDocument(request(), theme(), art), /art|image|icon|source/iu)
   }
   const complete = request()
   for (const field of ['title', 'message', 'primaryAction', 'dismissAction', 'rememberUserChoice']) {
@@ -117,9 +117,12 @@ test('remember checkbox is optional and icons only render as admitted data image
   plain.window.close()
   const icon = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
   const withIcon = new JSDOM(userRaycastAlertDocument(request({ icon }), theme(), icon))
+  assert.equal(withIcon.window.document.querySelector('#alert-art')?.getAttribute('data-source'), icon)
+  assert.equal(withIcon.window.document.querySelector('#alert-art')?.hasAttribute('src'), false)
+  const dispose = bindUserRaycastAlert(withIcon.window.document, () => {})
   assert.equal(withIcon.window.document.querySelector('#alert-art')?.getAttribute('src'), icon)
   assert.equal(withIcon.window.document.querySelector('label[for="alert-remember"]')?.textContent?.trim(), 'Do Not Show This Message Again')
-  withIcon.window.close()
+  dispose(); withIcon.window.close()
 })
 
 test('empty action labels receive accessible names and malformed existing documents are refused', () => {

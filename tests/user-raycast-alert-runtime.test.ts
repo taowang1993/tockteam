@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { commandOwnerFixture, sourceAction } from './fixtures/user-raycast-command-owner.ts'
+import { userRaycastAlertDocument } from '../src/user-raycast-alert-document.ts'
+import type { LauncherThemeProjection } from '../src/launcher-theme.ts'
+import { canonicalUserRaycastSVG } from '../src/user-raycast-svg.ts'
+
+const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom') as {
+  JSDOM: new (html: string, options?: { pretendToBeVisual?: boolean }) => { window: Window & typeof globalThis & { close(): void } }
+}
 
 test('a view keeps its accepted action while awaiting a confirmation and the selected callback retains its original effect', { timeout: 15000 }, async t => {
   const started = Promise.withResolvers<void>(), answer = Promise.withResolvers<{ confirmed: boolean; remember: boolean }>(), closed = Promise.withResolvers<void>(), cleanup = Promise.withResolvers<void>()
@@ -52,8 +60,8 @@ test('startup artwork resolves through the existing child and a remembered answe
       assert.equal(request.icon, 'owned.svg')
       assert.equal(typeof request.resolveArtwork, 'function')
       const result = Promise.withResolvers<{ confirmed: boolean; remember: boolean }>(), closed = Promise.withResolvers<void>()
-      const artwork = request.resolveArtwork!()
-      assert.equal(request.resolveArtwork!(), artwork, 'one exact artwork request is shared')
+      const artwork = request.resolveArtwork!('dark')
+      assert.equal(request.resolveArtwork!('dark'), artwork, 'one exact artwork request is shared')
       void artwork.then(value => { resolved.push(value); result.resolve({ confirmed: false, remember: true }) }, result.reject)
       return { result: result.promise, closed: closed.promise, close: () => { closed.resolve() } }
     },
@@ -68,6 +76,56 @@ test('startup artwork resolves through the existing child and a remembered answe
     assert.match(Buffer.from(data.split(',')[1]!, 'base64').toString('utf8'), /fill="#258754"/)
     assert.equal(JSON.stringify(resolved).includes('owned.svg'), false)
     assert.ok(JSON.stringify((await f.ready()).root).includes('Artwork Startup Finished'))
+    assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
+  } finally { await f.owner.close() }
+})
+
+test('child startup artwork resolves the selected dark fallback, preserving transforms in the desktop document before answer', { timeout: 15000 }, async t => {
+  let captured: any, artwork: unknown, answerSent = false
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><circle cx="8" cy="8" r="6" fill="#258754"/></svg>'
+  const fallbackData = canonicalUserRaycastSVG(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`)
+  const f = await commandOwnerFixture(t, { module: `const answer=await api.confirmAlert({title:'Theme-Aware Startup Artwork',icon:{source:{light:'light-primary.svg',dark:'missing-dark-primary.svg'},fallback:{light:'missing-unused-fallback.svg',dark:'dark-fallback.svg'},mask:'roundedRectangle',tintColor:{light:'#ffffff',dark:'#123456',adjustContrast:false}}});if(answer!==true)throw Error('Wrong Artwork Answer');export default()=>React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Artwork Fallback Finished'}))` }, 'view', {}, 'alert-theme-owned-artwork', {
+    assets: { 'light-primary.svg': svg, 'dark-fallback.svg': svg },
+    alert: async (_owner, request) => {
+      captured = request
+      assert.equal(typeof request.resolveArtwork, 'function')
+      const resolved = await request.resolveArtwork!('dark')
+      artwork = resolved
+      assert.deepEqual(resolved, {
+        source: fallbackData,
+        mask: 'roundedRectangle', tintColor: { light: '#ffffff', dark: '#123456', adjustContrast: false },
+      }, 'the selected missing primary uses its selected fallback and preserves transforms')
+      assert.equal(JSON.stringify(resolved).includes('missing-dark-primary.svg'), false)
+      assert.equal(JSON.stringify(resolved).includes('missing-unused-fallback.svg'), false)
+      assert.equal(JSON.stringify(resolved).includes('light-primary.svg'), false)
+
+      const { origin: _origin, resolveArtwork: _resolve, ...display } = request
+      const theme: LauncherThemeProjection = { mode: 'dark', skinId: null, revision: 3 }
+      const dom = new JSDOM(userRaycastAlertDocument(display, theme, resolved), { pretendToBeVisual: true })
+      const { document } = dom.window
+      const frame = document.querySelector<HTMLElement>('#alert-art-frame')!
+      const image = document.querySelector<HTMLImageElement>('#alert-art')!
+      const style = document.querySelector('style')!.textContent!
+      const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]')!.getAttribute('content')!
+      assert.equal(frame.dataset.mask, 'roundedRectangle')
+      assert.equal(image.getAttribute('data-source'), fallbackData)
+      assert.equal(image.hasAttribute('src'), false, 'the browser binder assigns the inert data source after installing errors')
+      assert.ok(style.includes('--dsw-alias-bg-overlay:#1B1B1B'))
+      assert.ok(style.includes('mask-image:url("data:image/svg+xml;base64,'))
+      assert.ok(style.includes('#123456ff'))
+      assert.match(csp, /img-src data:/u); assert.match(csp, /style-src 'sha256-/u)
+      assert.doesNotMatch(dom.window.document.documentElement.outerHTML, /(?:file:\/\/|https?:\/\/)/iu)
+      dom.window.close()
+      assert.equal(answerSent, false, 'artwork/document validation completes before the confirmation answer')
+      return { result: Promise.resolve({ confirmed: true, remember: false }), closed: Promise.resolve(), close: async () => {} }
+    },
+  })
+  try {
+    await f.open()
+    answerSent = true
+    assert.equal(typeof artwork, 'object')
+    assert.equal(captured.origin.revision, 0)
+    assert.ok(JSON.stringify((await f.ready()).root).includes('Artwork Fallback Finished'))
     assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
   } finally { await f.owner.close() }
 })

@@ -2,13 +2,11 @@ import { randomUUID } from 'node:crypto'
 import { isAbsolute } from 'node:path'
 import type { BrowserWindowConstructorOptions } from 'electron'
 import { applyLauncherSessionPolicy } from './launcher-security.ts'
-import type { LauncherThemeProjection } from './launcher-theme.ts'
+import { parseLauncherThemeProjection, type LauncherThemeProjection } from './launcher-theme.ts'
 import { snapshotUserRaycastAlertRequest, type UserRaycastAlertIcon } from './user-raycast-alert-contract.ts'
 import { snapshotUserRaycastAlertChoice, USER_RAYCAST_ALERT_CHOICE_CHANNEL, type UserRaycastAlertChoice } from './user-raycast-alert-choice.ts'
 import { USER_RAYCAST_ALERT_LIMIT, type UserRaycastAlertPresentation, type UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'
 import { userRaycastAlertDocument, USER_RAYCAST_ALERT_DOCUMENT_HEIGHT, USER_RAYCAST_ALERT_DOCUMENT_WIDTH } from './user-raycast-alert-document.ts'
-import { isUserRaycastRasterSource } from './user-raycast-grid-content.ts'
-import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
 import { snapshotUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 
 type Listener = (...args: any[]) => void
@@ -25,17 +23,6 @@ export type UserRaycastAlertDesktopOwner = Readonly<{
 }>
 type Owned = UserRaycastAlertPresentation & { start: () => void; started: boolean; failedCleanup: boolean }
 
-function dataArtwork(icon: UserRaycastAlertIcon | undefined, mode: LauncherThemeProjection['mode']): string | undefined {
-  if (icon === undefined) return
-  let source: unknown = icon
-  if (typeof icon === 'object') {
-    if (!('source' in icon) || icon.fallback != null || icon.mask != null || icon.tintColor != null) throw Error('This confirmation artwork is not yet supported')
-    source = typeof icon.source === 'string' ? icon.source : icon.source[mode]
-  }
-  if (typeof source !== 'string' || !isUserRaycastRasterSource(source) && !isUserRaycastSVGSource(source)) throw Error('This confirmation artwork is not yet supported')
-  return source
-}
-
 /** One shared Desktop queue, with early cleanup custody and no renderer-facing native API. */
 export function createUserRaycastDesktopAlerts(options: {
   preloadPath: string; theme: () => LauncherThemeProjection; createWindow: (options: BrowserWindowConstructorOptions) => UserRaycastAlertWindow;
@@ -50,9 +37,9 @@ export function createUserRaycastDesktopAlerts(options: {
       if (!current()) throw Error('Confirmation owner is no longer current')
       if (queue.some(entry => entry.failedCleanup)) throw Error('Previous confirmation cleanup must be retried')
       if (queue.length >= USER_RAYCAST_ALERT_LIMIT) throw Error('Desktop confirmations are busy')
-      const { origin: _origin, resolveArtwork, ...display } = value, request = snapshotUserRaycastAlertRequest(display), theme = options.theme()
+      const { origin: _origin, resolveArtwork, ...display } = value, request = snapshotUserRaycastAlertRequest(display), theme = parseLauncherThemeProjection(options.theme())
       if (resolveArtwork !== undefined && (typeof resolveArtwork !== 'function' || request.icon === undefined)) throw Error('Invalid confirmation artwork resolver')
-      const documentURL = (icon: UserRaycastAlertIcon | undefined): string => `data:text/html;charset=utf-8,${encodeURIComponent(userRaycastAlertDocument(request, theme, dataArtwork(icon, theme.mode)))}`
+      const documentURL = (icon: UserRaycastAlertIcon | undefined): string => `data:text/html;charset=utf-8,${encodeURIComponent(userRaycastAlertDocument(request, theme, icon))}`
       let url = resolveArtwork === undefined ? documentURL(request.icon) : undefined
       const area = captured.workArea
       if (![area.x, area.y, area.width, area.height].every(Number.isFinite) || area.width <= 0 || area.height <= 0) throw Error('Confirmation display is unavailable')
@@ -124,7 +111,7 @@ export function createUserRaycastDesktopAlerts(options: {
             } catch (error) { result.reject(error) }
           })
           if (resolveArtwork) {
-            const artwork = await Promise.race([resolveArtwork(), cancelled.promise])
+            const artwork = await Promise.race([resolveArtwork(theme.mode), cancelled.promise])
             if (stopping || !current() || window.isDestroyed()) throw Error('Confirmation owner is no longer current')
             url = documentURL(snapshotUserRaycastAlertArtwork(artwork))
           }

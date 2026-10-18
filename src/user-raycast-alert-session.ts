@@ -4,7 +4,7 @@ import { snapshotUserRaycastAlertChoice } from './user-raycast-alert-choice.ts'
 import { USER_RAYCAST_ALERT_ANSWER_MS, USER_RAYCAST_ALERT_LIMIT, type UserRaycastAlertChoices, type UserRaycastAlertPresentation, type UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'
 import type { UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
 
-type Entry = { request: UserRaycastAlertRequest; revision: number; requestId: string; controller: AbortController; replied: boolean; started?: true; providerDone?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; presentation?: UserRaycastAlertPresentation; stopping?: Promise<void>; stopped?: true; cleanupFailed?: true; cleanupError?: unknown; artwork?: PromiseWithResolvers<UserRaycastAlertIcon> & { settled?: true } }
+type Entry = { request: UserRaycastAlertRequest; revision: number; requestId: string; controller: AbortController; replied: boolean; started?: true; providerDone?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; presentation?: UserRaycastAlertPresentation; stopping?: Promise<void>; stopped?: true; cleanupFailed?: true; cleanupError?: unknown; artwork?: PromiseWithResolvers<UserRaycastAlertIcon> & { mode: 'light' | 'dark'; settled?: true } }
 
 /** One finite question lane on the existing child pipe. It never acquires a native-effect actor. */
 export function createUserRaycastAlertSession(options: {
@@ -54,15 +54,16 @@ export function createUserRaycastAlertSession(options: {
     })
     return entry.stopping
   }
-  const resolveArtwork = (entry: Entry): Promise<UserRaycastAlertIcon> => {
+  const resolveArtwork = (entry: Entry, mode: 'light' | 'dark'): Promise<UserRaycastAlertIcon> => {
     if (!current(entry) || active !== entry || !options.canPresent() || entry.request.icon === undefined) return Promise.reject(Error('Confirmation artwork is no longer current'))
-    if (entry.artwork) return entry.artwork.promise
-    const waiting = Promise.withResolvers<UserRaycastAlertIcon>(); entry.artwork = waiting
+    if (mode !== 'light' && mode !== 'dark') return Promise.reject(Error('Invalid confirmation artwork theme'))
+    if (entry.artwork) return entry.artwork.mode === mode ? entry.artwork.promise : Promise.reject(Error('Confirmation artwork theme changed'))
+    const waiting = { ...Promise.withResolvers<UserRaycastAlertIcon>(), mode }; entry.artwork = waiting
     const abort = (): void => waiting.reject(Error('Confirmation artwork cancelled'))
     entry.controller.signal.addEventListener('abort', abort, { once: true })
     const remove = (): void => entry.controller.signal.removeEventListener('abort', abort)
     void waiting.promise.then(remove, remove)
-    try { options.send({ type: 'alert-artwork-request', extensionId: options.extensionId, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId }) }
+    try { options.send({ type: 'alert-artwork-request', extensionId: options.extensionId, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId, mode }) }
     catch { waiting.reject(Error('Confirmation artwork is unavailable')) }
     return waiting.promise
   }
@@ -70,7 +71,7 @@ export function createUserRaycastAlertSession(options: {
     try {
       if (!current(entry) || !options.canPresent() || !options.present) throw Error('Confirmation is unavailable or no longer current')
       const presentation = await options.present(options.owner, Object.freeze({ ...entry.request, origin: Object.freeze({ extensionId: options.extensionId, command: options.command, digest: options.digest, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId }),
-        ...(entry.request.icon === undefined ? {} : { resolveArtwork: () => resolveArtwork(entry) }) }), () => current(entry), entry.controller.signal)
+        ...(entry.request.icon === undefined ? {} : { resolveArtwork: (mode: 'light' | 'dark') => resolveArtwork(entry, mode) }) }), () => current(entry), entry.controller.signal)
       entry.providerDone = true
       if (!presentation || typeof presentation.close !== 'function' || !presentation.closed || typeof presentation.closed.then !== 'function') throw Error('Invalid confirmation presentation')
       entry.presentation = presentation

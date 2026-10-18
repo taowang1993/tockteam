@@ -6,6 +6,8 @@ import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
 import { build, stop } from 'esbuild'
 import ts from 'typescript'
+import { userRaycastAlertDocument } from '../src/user-raycast-alert-document.ts'
+import { snapshotUserRaycastAlertOptions } from '../src/user-raycast-alert-contract.ts'
 // @ts-expect-error First-party argument proof helper extracts unchanged Main expressions.
 import { argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs'
 
@@ -133,7 +135,7 @@ test('Main passes the captured manager arguments and only menu-bar commands rece
   assert.equal(typeof created.present, 'function')
 })
 
-test('the isolated alert preload bundle contains only its renderer and choice contract, then sends one frozen choice', async () => {
+test('the isolated alert preload bundle contains only its renderer, image validation, and choice contract, then sends one frozen choice', async () => {
   try {
     const result = await build({
       entryPoints: [join(repo, 'src/user-raycast-alert-preload.ts')], bundle: true, platform: 'node', format: 'cjs',
@@ -141,16 +143,29 @@ test('the isolated alert preload bundle contains only its renderer and choice co
     })
     const inputPaths = Object.keys(result.metafile!.inputs).map(path => resolve(repo, path)).sort()
     assert.deepEqual(inputPaths, [
-      join(repo, 'src/user-raycast-alert-choice.ts'), join(repo, 'src/user-raycast-alert-preload.ts'), join(repo, 'src/user-raycast-alert-renderer.ts'),
+      join(repo, 'src/user-raycast-alert-art-renderer.ts'), join(repo, 'src/user-raycast-alert-choice.ts'),
+      join(repo, 'src/user-raycast-alert-preload.ts'), join(repo, 'src/user-raycast-alert-renderer.ts'),
+      join(repo, 'src/user-raycast-grid-content.ts'), join(repo, 'src/user-raycast-svg-content.ts'),
     ].sort())
     assert.equal(result.outputFiles.length, 1)
     assert.ok(!result.outputFiles[0]!.text.includes('node:crypto'))
-    const html = '<!doctype html><html><body data-alert-primary-style="default"><main role="dialog" aria-modal="true"><h1 id="alert-title">Confirm</h1><p id="alert-message">Proceed?</p><button id="alert-dismiss">Cancel</button><button id="alert-primary">Continue</button><input id="alert-remember" type="checkbox"><p id="alert-status"></p></main></body></html>'
+    assert.deepEqual(Object.values(result.metafile!.outputs).flatMap(output => output.imports.map(item => item.path)), ['electron'])
+    const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+    const gif = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
+    const icon = { source: png, fallback: gif, mask: 'circle' as const, tintColor: 'raycast-red' }
+    const request = snapshotUserRaycastAlertOptions({ title: 'Confirm', rememberUserChoice: true, icon }).request
+    const html = userRaycastAlertDocument(request, { mode: 'dark', skinId: null, revision: 1 }, icon)
     const dom = new JSDOM(html, { runScripts: 'outside-only' }), sends: unknown[] = []
     const ipcRenderer = { send: (channel: string, answer: unknown) => sends.push({ channel, answer }) }
-    const context = { require: (name: string) => { assert.equal(name, 'electron'); return { ipcRenderer } }, exports: {}, module: { exports: {} }, document: dom.window.document, window: dom.window }
+    const context = { require: (name: string) => { assert.equal(name, 'electron'); return { ipcRenderer } }, exports: {}, module: { exports: {} }, document: dom.window.document, window: dom.window, atob, btoa, TextEncoder, TextDecoder }
     runInNewContext(result.outputFiles[0]!.text, context)
     if (dom.window.document.readyState === 'loading') dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'))
+    const art = dom.window.document.getElementById('alert-art')!, backup = dom.window.document.getElementById('alert-art-fallback')!
+    assert.equal(art.getAttribute('src'), png)
+    assert.equal(backup.hasAttribute('src'), false)
+    art.dispatchEvent(new dom.window.Event('error'))
+    assert.equal(dom.window.document.getElementById('alert-art-frame')!.dataset.image, 'fallback')
+    assert.equal(backup.getAttribute('src'), gif)
     ;(dom.window.document.getElementById('alert-remember') as HTMLInputElement).checked = true
     dom.window.document.getElementById('alert-primary')!.click()
     dom.window.document.getElementById('alert-primary')!.click()

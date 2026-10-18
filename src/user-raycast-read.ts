@@ -1,6 +1,7 @@
 type ReadOwner = Readonly<{ extensionId: string; sessionId: string; revision: () => number }>
-type ReadCodec<Request> = Readonly<{ channel: 'application' | 'clipboard' | 'metadata' | 'launch' | 'hud' | 'alert'; label: string; timeoutMs?: number; isRequest: (value: unknown) => value is Request; snapshot: (request: Request, value: unknown) => unknown; resolveArtwork?: (request: Request, signal: AbortSignal) => Promise<unknown> }>
-type PendingRead<Request> = { revision: number; request: Request; resolve: (value: unknown) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; artwork?: AbortController }
+type ArtworkMode = 'light' | 'dark'
+type ReadCodec<Request> = Readonly<{ channel: 'application' | 'clipboard' | 'metadata' | 'launch' | 'hud' | 'alert'; label: string; timeoutMs?: number; isRequest: (value: unknown) => value is Request; snapshot: (request: Request, value: unknown) => unknown; resolveArtwork?: (request: Request, signal: AbortSignal, mode: ArtworkMode) => Promise<unknown> }>
+type PendingRead<Request> = { revision: number; request: Request; resolve: (value: unknown) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; artwork?: { controller: AbortController; mode: ArtworkMode } }
 
 /** Bounded private transport; codecs and Host owners admit each data operation, never a native-action slot. */
 export function createUserRaycastReadChannel<Request extends object>(owner: ReadOwner, send: (frame: object) => void, codec: ReadCodec<Request>) {
@@ -14,7 +15,7 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
   const pending = new Map<string, PendingRead<Request>>()
   const close = (): void => {
     closed = true
-    for (const waiting of pending.values()) { clearTimeout(waiting.timer); waiting.artwork?.abort(); waiting.reject(new Error(`${label} is closed`)) }
+    for (const waiting of pending.values()) { clearTimeout(waiting.timer); waiting.artwork?.controller.abort(); waiting.reject(new Error(`${label} is closed`)) }
     pending.clear()
   }
   return {
@@ -28,7 +29,7 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
       if (!Number.isSafeInteger(current) || current < -1 || !Number.isSafeInteger(sequence + 1)) throw new Error(`Invalid ${label.toLowerCase()} revision or sequence`)
       const requestId = `${channel}-${++sequence}`, revision = Math.max(0, current)
       const timer = setTimeout(() => {
-        pending.get(requestId)?.artwork?.abort(); pending.delete(requestId); reject(new Error(`${label} timed out`))
+        pending.get(requestId)?.artwork?.controller.abort(); pending.delete(requestId); reject(new Error(`${label} timed out`))
         try { send({ type: `${channel}-cancel`, extensionId, sessionId, revision, requestId }) }
         catch { close() }
       }, timeoutMs)
@@ -48,9 +49,9 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
         if (typeof key !== 'string' || !property?.enumerable || !Object.hasOwn(property, 'value')) throw new Error(`Invalid ${label.toLowerCase()} result`)
         frame[key] = property.value
       }
-      const expected = artwork ? 'extensionId,requestId,revision,sessionId,type'
+      const expected = artwork ? 'extensionId,mode,requestId,revision,sessionId,type'
         : frame.succeeded === true ? 'extensionId,requestId,result,revision,sessionId,succeeded,type' : 'extensionId,message,requestId,revision,sessionId,succeeded,type'
-      if (Object.keys(frame).sort().join(',') !== expected || !artwork && typeof frame.succeeded !== 'boolean'
+      if (Object.keys(frame).sort().join(',') !== expected || artwork && frame.mode !== 'light' && frame.mode !== 'dark' || !artwork && typeof frame.succeeded !== 'boolean'
         || frame.extensionId !== extensionId || frame.sessionId !== sessionId || !Number.isSafeInteger(frame.revision) || (frame.revision as number) < 0
         || typeof frame.requestId !== 'string' || !identity.test(frame.requestId) || !Number.isSafeInteger(sequenceOf(frame.requestId)) || sequenceOf(frame.requestId) > sequence
         || !artwork && !frame.succeeded && (typeof frame.message !== 'string' || frame.message.length > 512)) throw new Error(`Unowned ${label.toLowerCase()} result`)
@@ -59,8 +60,11 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
       if (!waiting) return true
       if (waiting.revision !== frame.revision) throw new Error(`Unowned ${label.toLowerCase()} result`)
       if (artwork) {
-        if (waiting.artwork) return true
-        const controller = new AbortController(); waiting.artwork = controller
+        if (waiting.artwork) {
+          if (waiting.artwork.mode !== frame.mode) throw Error('Confirmation artwork theme changed')
+          return true
+        }
+        const controller = new AbortController(), mode = frame.mode as ArtworkMode; waiting.artwork = { controller, mode }
         const current = (): boolean => !closed && !controller.signal.aborted && pending.get(frame.requestId as string) === waiting
         const respond = (payload: object): void => {
           if (!current()) return
@@ -71,7 +75,7 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
         // It cannot complete the confirmation or create another native-effect actor.
         void Promise.resolve().then(async () => {
           if (!current()) return
-          const result = await resolveArtwork!(waiting.request, controller.signal)
+          const result = await resolveArtwork!(waiting.request, controller.signal, mode)
           if (!current()) return
           const encoded = JSON.stringify(result)
           if (encoded === undefined || new TextEncoder().encode(encoded).byteLength > 512 * 1024) throw Error('Invalid artwork payload')
@@ -79,7 +83,7 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
         }).catch(() => respond({ succeeded: false, message: 'Confirmation artwork failed' }))
         return true
       }
-      waiting.artwork?.abort()
+      waiting.artwork?.controller.abort()
       clearTimeout(waiting.timer); pending.delete(frame.requestId)
       if (!frame.succeeded) waiting.reject(new Error(frame.message as string))
       else {

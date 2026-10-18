@@ -135,12 +135,12 @@ test('artwork resolution is lazy, coalesced and bound to the admitted question w
   try {
     f.session.receive(request(1, 4, { request: { ...request(1).request, icon: 'owned.gif' } }))
     const call = await waitFor(() => f.calls[0])
-    const resolveArtwork = (call.request as any).resolveArtwork as (() => Promise<unknown>) | undefined
+    const resolveArtwork = (call.request as any).resolveArtwork as ((mode: 'light' | 'dark') => Promise<unknown>) | undefined
     assert.equal(typeof resolveArtwork, 'function')
     assert.equal(f.sent.length, 0, 'admission and queueing perform no image work')
-    const pending = resolveArtwork!()
-    assert.equal(resolveArtwork!(), pending)
-    assert.deepEqual(f.sent, [{ type: 'alert-artwork-request', extensionId: 'fixture-extension', sessionId: 'session-a', revision: 4, requestId: 'alert-1' }])
+    const pending = resolveArtwork!('dark')
+    assert.equal(resolveArtwork!('dark'), pending)
+    assert.deepEqual(f.sent, [{ type: 'alert-artwork-request', mode: 'dark', extensionId: 'fixture-extension', sessionId: 'session-a', revision: 4, requestId: 'alert-1' }])
     assert.equal(f.clock.timers.length, 1)
     for (const override of [{ revision: 5 }, { sessionId: 'foreign' }, { requestId: 'alert-2' }, { extra: true }]) {
       assert.throws(() => f.session.receive(artworkResult(artwork, override)), /Unowned confirmation|Invalid confirmation/u)
@@ -154,13 +154,40 @@ test('artwork resolution is lazy, coalesced and bound to the admitted question w
   } finally { await f.session.close() }
 })
 
+test('one question coalesces its artwork theme and preserves the original answer and cleanup lane', async () => {
+  const handle = presentation(), f = harness({ present: async (owner, request, current, signal) => {
+    f.calls.push({ owner, request, current, signal }); return handle.value
+  } })
+  try {
+    f.session.receive(request(1, 4, { request: { ...request(1).request, icon: 'owned.gif' } }))
+    const call = await waitFor(() => f.calls[0])
+    const resolveArtwork = (call.request as any).resolveArtwork as (mode: string) => Promise<unknown>
+    const first = resolveArtwork('dark')
+    assert.strictEqual(resolveArtwork('dark'), first)
+    await assert.rejects(resolveArtwork('light'), /theme changed/iu)
+    await assert.rejects(resolveArtwork('sepia'), /invalid.*theme|theme changed/iu)
+    assert.deepEqual(f.sent, [{ type: 'alert-artwork-request', mode: 'dark', extensionId: 'fixture-extension', sessionId: 'session-a', revision: 4, requestId: 'alert-1' }])
+    assert.equal(f.clock.timers.length, 1, 'artwork mode attempts do not create another deadline')
+
+    assert.equal(f.session.receive(artworkResult(artwork)), true)
+    assert.deepEqual(await first, artwork)
+    assert.equal(f.sent.filter((frame: any) => frame.type === 'alert-artwork-request').length, 1)
+    handle.result.resolve(answer(true))
+    const result = await waitFor(() => f.sent.find((frame: any) => frame.type === 'alert-result'))
+    assert.deepEqual(result, { type: 'alert-result', extensionId: 'fixture-extension', sessionId: 'session-a', revision: 4, requestId: 'alert-1', succeeded: true, result: true })
+    assert.equal(f.clock.timers[0]!.cleared, true)
+    assert.equal(f.begins(), 1); assert.equal(f.ends(), 1); assert.equal(f.session.busy, false)
+    await f.session.close()
+  } finally { await f.session.close() }
+})
+
 test('artwork cancellation rejects its wait and late results cannot recreate a presentation', async () => {
   const f = harness()
   try {
     f.session.receive(request(1, 4, { request: { ...request(1).request, icon: 'owned.gif' } }))
     const call = await waitFor(() => f.calls[0])
     assert.equal(typeof (call.request as any).resolveArtwork, 'function')
-    const pending = (call.request as any).resolveArtwork() as Promise<unknown>
+    const pending = (call.request as any).resolveArtwork('dark') as Promise<unknown>
     f.session.receive(cancellation(1))
     await assert.rejects(pending, /cancel|closed|current/iu)
     assert.equal(f.session.receive(artworkResult(artwork)), true)
@@ -177,7 +204,7 @@ test('raw artwork locators and unsolicited artwork replies cannot cross the Host
     const call = await waitFor(() => f.calls[0])
     assert.equal(typeof (call.request as any).resolveArtwork, 'function')
     assert.throws(() => f.session.receive(artworkResult(artwork)), /Unowned confirmation/u)
-    const pending = (call.request as any).resolveArtwork() as Promise<unknown>
+    const pending = (call.request as any).resolveArtwork('dark') as Promise<unknown>
     assert.equal(f.session.receive(artworkResult('https://private.invalid/image.png')), true)
     await assert.rejects(pending, /artwork/iu)
     assert.equal(f.sent.filter((frame: any) => frame.type === 'alert-result').length, 0)

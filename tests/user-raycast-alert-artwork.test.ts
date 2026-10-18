@@ -38,23 +38,45 @@ test('alert artwork snapshots reject file icons, named icons, paths, URLs, and m
   assert.throws(() => snapshotUserRaycastAlertArtwork(`data:image/png;base64,${'A'.repeat(100_000)}`), /alert icon|artwork|invalid/iu)
 })
 
-test('approved child assets resolve all theme variants and fallback while preserving mask and tint', async () => {
+test('theme selection ignores the unused asset variant and keeps a valid primary when fallback is missing', async () => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-alert-art-')), assets = join(root, 'assets')
   mkdirSync(assets)
   writeFileSync(join(assets, 'light.png'), png)
-  writeFileSync(join(assets, 'dark.svg'), svg)
   const controller = new AbortController()
   try {
     const icon = {
-      source: { light: 'light.png', dark: 'dark.svg' }, fallback: { light: 'dark.svg', dark: 'light.png' },
+      source: { light: 'light.png', dark: 'missing-unused.png' }, fallback: { light: 'missing-fallback.png', dark: 'missing-unused-fallback.png' },
       mask: 'circle', tintColor: { light: '#fff', dark: '#111', adjustContrast: false },
     } as unknown as UserRaycastAlertIcon
-    const result = await resolveUserRaycastAlertArtwork(icon, assets, controller.signal)
+    const result = await resolveUserRaycastAlertArtwork(icon, assets, controller.signal, 'light')
     assert.deepEqual(result, {
-      source: { light: pngData, dark: canonicalUserRaycastSVG(svgData) }, fallback: { light: canonicalUserRaycastSVG(svgData), dark: pngData },
+      source: pngData,
       mask: 'circle', tintColor: { light: '#fff', dark: '#111', adjustContrast: false },
     })
     assert.equal(JSON.stringify(result).includes(assets), false)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('a valid selected fallback replaces a missing primary and is not repeated as a fallback', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-alert-art-fallback-')), assets = join(root, 'assets')
+  mkdirSync(assets)
+  writeFileSync(join(assets, 'dark.svg'), svg)
+  try {
+    const result = await resolveUserRaycastAlertArtwork({
+      source: { light: 'missing-light.png', dark: 'missing-primary.png' }, fallback: { light: 'unused.svg', dark: 'dark.svg' },
+      mask: 'roundedRectangle', tintColor: null,
+    } as unknown as UserRaycastAlertIcon, assets, new AbortController().signal, 'dark')
+    assert.deepEqual(result, { source: canonicalUserRaycastSVG(svgData), mask: 'roundedRectangle', tintColor: null })
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('selected primary and selected fallback both failing rejects the artwork', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-alert-art-no-fallback-')), assets = join(root, 'assets')
+  mkdirSync(assets)
+  try {
+    await assert.rejects(resolveUserRaycastAlertArtwork({
+      source: { light: 'missing-primary.png', dark: 'missing-unused.png' }, fallback: { light: 'missing-fallback.png', dark: 'missing-unused-fallback.png' },
+    } as unknown as UserRaycastAlertIcon, assets, new AbortController().signal, 'light'), /missing|ENOENT|artwork/iu)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
@@ -68,9 +90,9 @@ test('alert artwork resolution rejects traversal, symlinks, unsupported data, an
   const signal = new AbortController().signal
   try {
     for (const source of ['../outside.png', 'linked.png', 'invalid.svg', 'oversized.png', 'https://example.invalid/a.png', 'raycast-name']) {
-      await assert.rejects(resolveUserRaycastAlertArtwork({ source } as unknown as UserRaycastAlertIcon, assets, signal), /invalid|unsupported|linked|assets|SVG|regular file|size bound/iu)
+      await assert.rejects(resolveUserRaycastAlertArtwork({ source } as unknown as UserRaycastAlertIcon, assets, signal, 'light'), /invalid|unsupported|linked|assets|SVG|regular file|size bound/iu)
     }
     const cancelled = new AbortController(); cancelled.abort()
-    await assert.rejects(resolveUserRaycastAlertArtwork(pngData, assets, cancelled.signal), /abort/iu)
+    await assert.rejects(resolveUserRaycastAlertArtwork(pngData, assets, cancelled.signal, 'light'), /abort/iu)
   } finally { rmSync(root, { recursive: true, force: true }) }
 })

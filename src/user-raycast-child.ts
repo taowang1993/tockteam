@@ -149,9 +149,9 @@ const alertPresentations = createUserRaycastReadChannel({ extensionId, sessionId
   channel: 'alert', label: 'Confirmation', timeoutMs: USER_RAYCAST_ALERT_ANSWER_MS,
   isRequest: (value: unknown): value is UserRaycastAlertRequest => { try { snapshotUserRaycastAlertRequest(value); return true } catch { return false } },
   snapshot: (_request, value) => typeof value === 'boolean' ? value : undefined,
-  resolveArtwork: async (request, signal) => {
+  resolveArtwork: async (request, signal, mode) => {
     if (request.icon === undefined) throw Error('Confirmation artwork is unavailable')
-    return resolveUserRaycastAlertArtwork(request.icon, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, signal)
+    return resolveUserRaycastAlertArtwork(request.icon, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, signal, mode)
   },
 })
 const serialize = (value: Node | string): unknown => {
