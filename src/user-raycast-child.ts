@@ -17,6 +17,7 @@ import { createUserRaycastCache } from './user-raycast-cache.ts'
 import { createUserRaycastApplicationLookup } from './user-raycast-application-lookup.ts'
 import { createUserRaycastClipboardLookup } from './user-raycast-clipboard.ts'
 import { createUserRaycastReadChannel } from './user-raycast-read.ts'
+import { snapshotUserRaycastHudRequest, type UserRaycastHudRequest, type UserRaycastHudOptions } from './user-raycast-hud-contract.ts'
 import { USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { isUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import { resolveUserRaycastImageAsset } from './user-raycast-image-assets.ts'
@@ -68,7 +69,7 @@ const settleNativeRequests = async (context: ActionContext): Promise<void> => {
 }
 console.log = (...values: unknown[]) => console.error(...values)
 const send = (value: object): void => { process.stdout.write(`${JSON.stringify(value)}\n`) }
-type Feedback = Readonly<{ title: string; message: string; style: 'failure' | 'success' | 'animated'; feedbackKind: 'toast' | 'hud' }> & Partial<UserRaycastToastProjection>
+type Feedback = Readonly<{ title: string; message: string; style: 'failure' | 'success' | 'animated'; feedbackKind: 'toast' | 'hud'; hudOptions?: UserRaycastHudOptions }> & Partial<UserRaycastToastProjection>
 const startupFeedback: Feedback[] = []
 let startupFeedbackBytes = 0
 const sendFeedback = (feedback: Feedback): void => {
@@ -87,7 +88,10 @@ const sendFeedback = (feedback: Feedback): void => {
 }
 const flushStartupFeedback = (): void => {
   const pending = startupFeedback.splice(0); startupFeedbackBytes = 0
-  for (const feedback of pending) sendFeedback(feedback)
+  for (const feedback of pending) {
+    if (feedback.feedbackKind === 'hud') void hudPresentations.lookup({ title: feedback.title, options: feedback.hudOptions! }).catch(reportError)
+    else sendFeedback(feedback)
+  }
 }
 let toastRevision = 0, acknowledgedToast = 0
 const liveToasts = new Map<string, { revision: number; bytes: number; onDismiss: () => void }>()
@@ -131,6 +135,10 @@ const metadataUpdates = createUserRaycastReadChannel({ extensionId, sessionId, r
 })
 const commandLaunches = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
   channel: 'launch', label: 'Command launch', isRequest: isUserRaycastCommandLaunch,
+  snapshot: (_request, value) => value === null ? null : undefined,
+})
+const hudPresentations = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
+  channel: 'hud', label: 'HUD presentation', isRequest: (value: unknown): value is UserRaycastHudRequest => snapshotUserRaycastHudRequest(value) !== undefined,
   snapshot: (_request, value) => value === null ? null : undefined,
 })
 const serialize = (value: Node | string): unknown => {
@@ -296,7 +304,10 @@ api.configureCompatibility({
     try { if (typeof callback === 'function') await callback('') }
     finally { renderer.flushSyncWork(); emitAfterLayout() }
   } } : {}),
-  hud: (message: string) => sendFeedback({ title: message.slice(0, 512), message: '', style: 'success', feedbackKind: 'hud' }),
+  hud: async (title: string, options: UserRaycastHudOptions) => {
+    if (!ready) { sendFeedback({ title, message: '', style: 'success', feedbackKind: 'hud', hudOptions: options }); return }
+    await hudPresentations.lookup({ title, options })
+  },
 })
 if (extensionId === 'linear') process.once('SIGTERM', () => {
   void api.revokeUserRaycastOAuthTokens().then(() => process.exit(0), (error: unknown) => {
@@ -367,7 +378,7 @@ const readLines = createTrustedRaycastLineReader(TRUSTED_RAYCAST_INPUT_FRAME_BYT
 process.stdin.on('data', (chunk: string) => {
   for (const line of readLines(chunk)) {
     const event = JSON.parse(line) as { type?: string; revision?: number; toastId?: string; toastRevision?: number; toastOperation?: string; disposition?: string; eventId?: string; kind?: string; value?: UserRaycastFieldValue; clickType?: string; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
-    if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event)) continue
+    if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || hudPresentations.receive(event)) continue
     if (event.type === 'toast-dismiss') {
       if (Object.keys(event).sort().join(',') !== 'sessionId,toastId,toastRevision,type' || event.sessionId !== sessionId
         || typeof event.toastId !== 'string' || !/^toast-[1-9]\d{0,15}$/.test(event.toastId) || !Number.isSafeInteger(event.toastRevision)
@@ -480,7 +491,7 @@ process.stdin.on('data', (chunk: string) => {
 process.stdin.on('end', () => {
   for (const pending of toastPresentations.values()) pending.reject(new Error('Toast owner closed'))
   toastPresentations.clear()
-  applicationReads.close(); clipboardReads.close(); metadataUpdates.close(); commandLaunches.close(); process.exit(0)
+  applicationReads.close(); clipboardReads.close(); metadataUpdates.close(); commandLaunches.close(); hudPresentations.close(); process.exit(0)
 })
 // Every imported byte is from an approved digest snapshot. No build or source probe runs before approval.
 const imported = await import(pathToFileURL(join(process.cwd(), 'source', `${command}.js`)).href)
