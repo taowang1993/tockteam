@@ -12,6 +12,8 @@ import { prepareUserRaycastLaunch, UserRaycastCommandLaunchError, type UserRayca
 import { userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
 import { createUserRaycastAlertChoices } from './user-raycast-alert-choices.ts'
 import type { UserRaycastAlertChoices } from './user-raycast-alert-presentation.ts'
+import { userRaycastInvalidPreferences, userRaycastPreferenceDefinitions, userRaycastPreferencePatch, userRaycastPreferenceValues } from './user-raycast-preferences.ts'
+import { createUserRaycastPreferenceStore, type UserRaycastSavedPreferences } from './user-raycast-preference-store.ts'
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const COMMAND = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/
@@ -289,6 +291,45 @@ export class UserRaycastInstall {
     })
     const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)
     return Object.freeze({ candidate: snapshot.candidate, enabled: decision.enabled, ...(ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName }), commands: Object.freeze(commands) })
+  }
+  private preferenceContext(command: string, expectedDigest: string) {
+    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    if (!snapshot || snapshot.candidate.digest !== expectedDigest || decision.digest !== expectedDigest) throw Error('Extension preference identity changed')
+    const selected = candidate(snapshot.files, command), manifest: unknown = JSON.parse(snapshot.files.get('package.json')!.toString('utf8'))
+    const definitions = userRaycastPreferenceDefinitions(manifest, selected.command), root = canonicalSupportRoot(this.root)
+    const current = (): void => {
+      const next = canonicalSupportRoot(this.root), installed = this.inspect('current')
+      if (next.path !== root.path || !sameDirectory(next.identity, root.identity) || next.ancestors.length !== root.ancestors.length
+        || root.ancestors.some((before, index) => before.path !== next.ancestors[index]!.path || !sameDirectory(before, next.ancestors[index]!))
+        || !installed || installed.extensionId !== selected.extensionId || installed.digest !== expectedDigest || this.readDecision().digest !== expectedDigest) throw Error('Extension preference identity changed')
+    }
+    const store = (create: boolean) => {
+      current()
+      const state = this.path('state')
+      if (create) this.statePath(selected.extensionId)
+      else {
+        try { if (!lstatSync(state).isDirectory()) throw Error('Preference storage must be a real directory') }
+        catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return; throw error }
+      }
+      return createUserRaycastPreferenceStore(join(state, `${selected.extensionId}.json.preferences.v1.json`), selected.extensionId, current)
+    }
+    const result = (saved: UserRaycastSavedPreferences) => {
+      current()
+      const values = userRaycastPreferenceValues(definitions, saved.values)
+      return Object.freeze({ extensionId: selected.extensionId, command: selected.command, digest: selected.digest, definitions, values, revision: saved.revision, invalidSaved: userRaycastInvalidPreferences(definitions, saved.values),
+        missingRequired: Object.freeze(definitions.filter(definition => definition.required && (!Object.hasOwn(values, definition.name) || values[definition.name] === '')).map(definition => definition.name)) })
+    }
+    return { definitions, store, result }
+  }
+  /** Private Host metadata for an exact approved command, including disabled installations. Never imports code or creates state on discovery. */
+  preferences(command: string, expectedDigest: string) {
+    const context = this.preferenceContext(command, expectedDigest)
+    return context.result(context.store(false)?.read() ?? { revision: null, values: Object.freeze({}) })
+  }
+  updatePreferences(command: string, expectedDigest: string, revision: string | null, patch: unknown): ReturnType<UserRaycastInstall['preferences']> {
+    const context = this.preferenceContext(command, expectedDigest), edits = userRaycastPreferencePatch(context.definitions, patch)
+    const saved = context.store(true)!.update(revision, edits, values => { userRaycastPreferenceValues(context.definitions, values) })
+    return context.result(saved)
   }
   /** Admit a command intent before any old runtime is retired; execution still rechecks the pinned digest. */
   prepareCommandLaunch(selectedCommand?: string, input?: UserRaycastLaunchInput, expectedDigest?: string): UserRaycastPreparedCommand {

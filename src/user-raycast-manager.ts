@@ -193,15 +193,11 @@ export class UserRaycastManager {
       const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)
       const appearance = this.options.appearanceForSession?.(owner, chosen.mode ?? 'view')
       if (appearance !== undefined && !isUserRaycastAppearance(appearance)) throw new Error('Invalid command appearance')
-      const defaults: Record<string, string | boolean> = {}
-      const commandPreferences = manifest.commands?.find(item => item.name === chosen.command)?.preferences
-      for (const entry of [...(Array.isArray(manifest.preferences) ? manifest.preferences : []), ...(Array.isArray(commandPreferences) ? commandPreferences : [])]) {
-        if (!entry || typeof entry !== 'object') continue
-        const pref = entry as { name?: unknown; default?: unknown }
-        if (typeof pref.name === 'string' && /^[a-zA-Z][a-zA-Z0-9_]{0,63}$/.test(pref.name) && (typeof pref.default === 'boolean' || typeof pref.default === 'string' && pref.default.length <= 512)) defaults[pref.name] = pref.default
-      }
-      const preferences = JSON.stringify(defaults)
-      if (Buffer.byteLength(preferences) > 16384) throw new Error('Extension preferences exceed their bound')
+      const { definitions, values, missingRequired, invalidSaved } = this.options.install.preferences(chosen.command, chosen.digest)
+      if (invalidSaved.length) throw new Error('Review this command’s saved extension preferences before opening it')
+      if (missingRequired.length) throw new Error('Complete this command’s required extension preferences before opening it')
+      if (definitions.some(definition => definition.kind === 'appPicker' && Object.hasOwn(values, definition.name))) throw new Error('Application preferences need a supported application picker')
+      const preferences = JSON.stringify(values)
       const applicationLookup = this.options.applicationLookupForSession ? this.options.applicationLookupForSession(owner, chosen.mode ?? 'view') : this.options.applicationLookup
       if (applicationLookup !== undefined && typeof applicationLookup !== 'function') throw new Error('Invalid application lookup provider')
       const clipboardRead = this.options.clipboardRead
