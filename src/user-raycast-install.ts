@@ -22,6 +22,8 @@ export type UserRaycastInstalledCommand = Readonly<
   | { command: string; unavailableReason: 'not-built' | 'unsupported-mode' | 'unsupported-menu-icon' | 'unsupported-metadata' | 'metadata-unavailable'; mode?: never; launch?: never }
 >
 export type UserRaycastInstalledInventory = Readonly<{ candidate: UserRaycastCandidate; enabled: boolean; ownerOrAuthorName?: string; commands: readonly UserRaycastInstalledCommand[] }>
+export type UserRaycastInstallIdentity = Readonly<{ candidate: UserRaycastCandidate; ownerOrAuthorName?: string }>
+type InstallSnapshot = { candidate: UserRaycastCandidate; files: Map<string, Buffer> }
 type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown }
 type Decision = { digest: string; enabled: boolean }
 export type UserRaycastCacheLocators = Readonly<{
@@ -106,6 +108,11 @@ function candidate(files: Map<string, Buffer>, selectedCommand?: string, verifie
   })
 }
 
+function installationIdentity(snapshot: InstallSnapshot): UserRaycastInstallIdentity {
+  const ownerOrAuthorName = userRaycastOwnerOrAuthorName(JSON.parse(snapshot.files.get('package.json')!.toString('utf8')))
+  return Object.freeze({ candidate: snapshot.candidate, ...(ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName }) })
+}
+
 function commandLaunchInfo(selected: UserRaycastCandidate, command: ManifestCommand, readSubtitle: () => string | undefined): UserRaycastLaunchInfo {
   const definitions = snapshotUserRaycastArgumentDefinitions(command.arguments)
   if (!definitions || command.title !== undefined && (typeof command.title !== 'string' || !command.title.isWellFormed() || Buffer.byteLength(command.title) > 512)) throw new Error('This command declares unsupported argument metadata.')
@@ -139,7 +146,7 @@ export class UserRaycastInstall {
     } catch { /* No approved installation. */ }
     return { digest: '', enabled: false }
   }
-  private inspectSnapshot(directory: string): { candidate: UserRaycastCandidate; files: Map<string, Buffer> } | undefined {
+  private inspectSnapshot(directory: string): InstallSnapshot | undefined {
     try {
       const files = readFiles(directory), selection = files.get('selection.json')
       if (!selection || selection.length > 4096) return
@@ -234,9 +241,28 @@ export class UserRaycastInstall {
     const candidate = this.inspect('stage')
     return Object.freeze({ ...(candidate ? { candidate } : {}), ...(current?.mode ? { mode: current.mode } : {}), digest: current?.digest ?? '', enabled: trust.enabled, hasPrevious: this.inspect('previous') !== undefined, installed: current !== undefined && current.digest === trust.digest })
   }
+  /** Inert staged identity only; this is never an installed or enabled command. */
+  reviewCandidate(): UserRaycastInstallIdentity | undefined {
+    const snapshot = this.inspectSnapshot(this.path('stage'))
+    return snapshot ? installationIdentity(snapshot) : undefined
+  }
+  /** Authenticated installed identity without reading or depending on mutable private command state. */
+  installedIdentity(): UserRaycastInstallIdentity | undefined {
+    const snapshot = this.inspectSnapshot(this.path('current'))
+    return snapshot && snapshot.candidate.digest === this.readDecision().digest ? installationIdentity(snapshot) : undefined
+  }
   prepare(folder: string, command?: string): UserRaycastCandidate {
     this.ensureRoot()
-    const files = readFiles(folder)
+    return this.prepareFiles(readFiles(folder), command)
+  }
+  /** Host-only transfer of an already reviewed immutable candidate; never reread its live source. */
+  prepareReviewed(source: UserRaycastInstall, expectedDigest: string): UserRaycastCandidate {
+    const snapshot = source.inspectSnapshot(source.path('stage'))
+    if (!snapshot || snapshot.candidate.digest !== expectedDigest) throw new Error('Reviewed candidate changed; review it again')
+    this.ensureRoot()
+    return this.prepareFiles(snapshot.files, snapshot.candidate.command)
+  }
+  private prepareFiles(files: Map<string, Buffer>, command?: string): UserRaycastCandidate {
     if (files.size >= MAX_FILES || [...files.values()].reduce((total, bytes) => total + bytes.length, 0) > MAX_BYTES - 4096) throw new Error('Extension bundle leaves no room for selection metadata')
     const selected = candidate(files, command)
     const temporary = this.path(`stage.${randomUUID()}`)
