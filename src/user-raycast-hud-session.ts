@@ -2,8 +2,9 @@ import { snapshotUserRaycastHudRequest, USER_RAYCAST_HUD_LIMIT, USER_RAYCAST_HUD
 import type { UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import type { UserRaycastHudAppliedEvent } from './user-raycast-contract.ts'
+import { createUserRaycastCloseReceipt } from './user-raycast-close-receipt.ts'
 
-type Entry = { revision: number; requestId: string; controller: AbortController; replied: boolean; finished?: true; stopped?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; stopping?: Promise<void>; applying?: Promise<void>; confirmation?: { resolve: () => void; reject: (error: Error) => void; pop: boolean }; presentation?: UserRaycastHudPresentation }
+type Entry = { revision: number; requestId: string; controller: AbortController; replied: boolean; finished?: true; stopped?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; stopping?: Promise<void>; applying?: Promise<void>; confirmation?: ReturnType<typeof createUserRaycastCloseReceipt>; presentation?: UserRaycastHudPresentation }
 /** A finite feedback adapter over the existing child pipe; it grants no native-action slot. */
 export function createUserRaycastHudSession(options: {
   extensionId: string; sessionId: string; owner: Readonly<{ webContentsId: number }>; revision: () => number;
@@ -21,7 +22,8 @@ export function createUserRaycastHudSession(options: {
     if (entries.get(entry.requestId) !== entry) return
     entry.controller.abort(Error('HUD closed'))
     // A dispatched UI change still needs its exact reply, even if its popup was cancelled.
-    if (entry.confirmation && !closed) { entry.finished = true; return }
+    if (entry.confirmation?.pending && !closed) { entry.finished = true; return }
+    entry.confirmation?.dispose()
     clearDeadline(entry); entries.delete(entry.requestId); options.end()
   }
   const reply = (entry: Entry, succeeded: boolean, error?: unknown): void => {
@@ -86,14 +88,13 @@ export function createUserRaycastHudSession(options: {
           if (!current()) throw Error('HUD owner is no longer current')
           // An independent menu has no renderer root to clear or hide.
           if (options.menu || options.owner.webContentsId < 0) return
-          const confirmation = Promise.withResolvers<void>()
-          entry.confirmation = { resolve: () => confirmation.resolve(), reject: confirmation.reject, pop: request.options.popToRootType !== 'suspended' }
-          const aborted = () => confirmation.reject(Error('HUD close options cancelled'))
-          entry.controller.signal.addEventListener('abort', aborted, { once: true })
-          try {
-            options.emit({ type: 'hud-close', extensionId: options.extensionId, sessionId: options.sessionId, revision: entry.revision, hudRequestId: entry.requestId, hudOptions: request.options })
-            await confirmation.promise
-          } finally { entry.controller.signal.removeEventListener('abort', aborted) }
+          const confirmation = createUserRaycastCloseReceipt({ sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId,
+            options: request.options, signal: entry.controller.signal, current: () => !closed && options.current(),
+            onApplied: value => { if (value.popToRootType !== 'suspended') options.onPopToRoot?.() },
+          })
+          entry.confirmation = confirmation
+          options.emit({ type: 'hud-close', extensionId: options.extensionId, sessionId: options.sessionId, revision: entry.revision, hudRequestId: entry.requestId, hudOptions: request.options })
+          await confirmation.promise
         })()
         return entry.applying
       }
@@ -136,9 +137,8 @@ export function createUserRaycastHudSession(options: {
     receiveApplied: (event: UserRaycastHudAppliedEvent): void => {
       const entry = entries.get(event.hudRequestId), confirmation = entry?.confirmation
       if (closed || !options.current() || !entry || !confirmation || event.sessionId !== options.sessionId || event.revision !== entry.revision) throw Error('HUD close receipt is stale or invalid')
+      confirmation.receiveApplied({ sessionId: event.sessionId, revision: event.revision, requestId: event.hudRequestId, disposition: event.disposition })
       delete entry.confirmation
-      if (event.disposition === 'discarded') confirmation.reject(Error('HUD close options were discarded'))
-      else { if (confirmation.pop) options.onPopToRoot?.(); confirmation.resolve() }
       if (entry.finished) finish(entry)
     },
     get busy(): boolean { return entries.size > 0 },
