@@ -208,12 +208,13 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
 let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
 let commandMetadata: Compatibility['updateCommandMetadata']
 let commandLauncher: Compatibility['launchCommand']
+let preferenceOpener: (() => void | Promise<void>) | undefined
 let toastLifecycle: Compatibility['toastLifecycle']
 let hud: ((title: string, options: UserRaycastHudOptions) => void | Promise<void>) | undefined
 let alert: ((request: UserRaycastAlertRequest) => boolean | Promise<boolean>) | undefined
@@ -235,6 +236,9 @@ export function configureCompatibility(value: Compatibility): void {
   const launcher = Object.getOwnPropertyDescriptor(value, 'launchCommand')
   if (launcher && (!Object.hasOwn(launcher, 'value') || launcher.value !== undefined && typeof launcher.value !== 'function')
     || !launcher && 'launchCommand' in value) throw new Error('Invalid command launch provider')
+  const preferencesProvider = Object.getOwnPropertyDescriptor(value, 'openPreferences')
+  if (preferencesProvider && (!Object.hasOwn(preferencesProvider, 'value') || preferencesProvider.value !== undefined && typeof preferencesProvider.value !== 'function')
+    || !preferencesProvider && 'openPreferences' in value) throw Error('Invalid extension preferences provider')
   const toasts = Object.getOwnPropertyDescriptor(value, 'toastLifecycle')
   if (toasts && (!Object.hasOwn(toasts, 'value') || toasts.value !== undefined && typeof toasts.value !== 'function')
     || !toasts && 'toastLifecycle' in value) throw new Error('Invalid Toast lifecycle provider')
@@ -268,6 +272,7 @@ export function configureCompatibility(value: Compatibility): void {
   clipboardRead = clipboard?.value
   commandMetadata = metadata?.value
   commandLauncher = launcher?.value
+  preferenceOpener = preferencesProvider?.value
   toastLifecycle = toasts?.value
   hud = hudProvider?.value
   alert = alertProvider?.value
@@ -795,7 +800,14 @@ export const Clipboard = {
   read: async (options?: { offset?: number }): Promise<UserRaycastClipboardContent> => await readClipboard({ kind: 'content' }, options) as UserRaycastClipboardContent,
   readText: async (options?: { offset?: number }): Promise<string | undefined> => (await readClipboard({ kind: 'text' }, options) as string | null) ?? undefined,
 }
-export function openExtensionPreferences(): void { compatibility.openPreferences?.() }
+export async function openExtensionPreferences(): Promise<void> {
+  if (arguments.length) throw Error('openExtensionPreferences accepts no arguments')
+  const provider = preferenceOpener, owner = compatibilityOwner
+  if (!provider) return unsupported('openExtensionPreferences')
+  try { await provider() }
+  catch (error) { if (owner !== compatibilityOwner) throw Error('Extension preferences are no longer current'); throw error }
+  if (owner !== compatibilityOwner) throw Error('Extension preferences are no longer current')
+}
 let preferences: Record<string, unknown> | undefined
 export function getPreferenceValues<T>(): T {
   preferences ??= (() => { try { const parsed: unknown = JSON.parse(process.env.TRUSTED_RAYCAST_PREFERENCES ?? '{}'); return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Record<string, unknown> : {} } catch { return {} } })()

@@ -7,6 +7,8 @@ export type UserRaycastPreferenceRequest = Readonly<{ id: string; digest: string
 export type UserRaycastPreferenceUpdate = Readonly<UserRaycastPreferenceRequest & { revision: string | null; patch: Readonly<Record<string, UserRaycastPreferenceValue | null>> }>
 export type UserRaycastPreferencePick = Readonly<UserRaycastPreferenceRequest & { revision: string | null; name: string }>
 export type UserRaycastPreferencePicked = Readonly<UserRaycastPreferencePick & { path: string | null }>
+export type UserRaycastPreferencePresentation = Readonly<UserRaycastPreferenceRequest & { type: 'open'; editorId: string; title: string }>
+export type UserRaycastPreferencePresented = Readonly<{ editorId: string; applied: boolean }>
 export type UserRaycastPreferenceView = Readonly<UserRaycastPreferenceRequest & {
   revision: string | null; definitions: readonly UserRaycastPreferenceDefinition[]; values: Readonly<Record<string, UserRaycastPreferenceValue>>
   passwords: readonly string[]; missingRequired: readonly string[]; invalidSaved: readonly string[]
@@ -27,6 +29,10 @@ const array = (value: unknown): unknown[] => {
     return field.value
   })
 }
+/** A child can request only its own preferences; the Host supplies every target identity. */
+export function isUserRaycastPreferenceOpenRequest(value: unknown): value is Record<string, never> {
+  return record(value) && Object.keys(value).length === 0
+}
 function identity(value: Record<string, unknown>): UserRaycastPreferenceRequest {
   const selection = snapshotUserRaycastSelection({ id: value.id, digest: value.digest })
   if (!selection || !command(value.command)) return invalid()
@@ -35,6 +41,18 @@ function identity(value: Record<string, unknown>): UserRaycastPreferenceRequest 
 export function snapshotUserRaycastPreferenceRequest(value: unknown): UserRaycastPreferenceRequest {
   if (!record(value, ['id', 'digest', 'command']) || Object.keys(value).length !== 3) return invalid()
   return identity(value)
+}
+export function snapshotUserRaycastPreferencePresented(value: unknown): UserRaycastPreferencePresented {
+  if (!record(value, ['editorId', 'applied']) || Object.keys(value).length !== 2 || typeof value.editorId !== 'string'
+    || !/^[a-f0-9]{32}$/.test(value.editorId) || typeof value.applied !== 'boolean') return invalid()
+  return Object.freeze({ editorId: value.editorId, applied: value.applied })
+}
+export function snapshotUserRaycastPreferencePresentation(value: unknown): UserRaycastPreferencePresentation {
+  if (!record(value, ['type', 'editorId', 'title', 'id', 'digest', 'command']) || Object.keys(value).length !== 6 || value.type !== 'open'
+    || typeof value.title !== 'string' || !value.title || !value.title.isWellFormed() || /[\u0000-\u001f\u007f]/u.test(value.title)
+    || new TextEncoder().encode(value.title).length > 8192) return invalid()
+  const { editorId } = snapshotUserRaycastPreferencePresented({ editorId: value.editorId, applied: true })
+  return Object.freeze({ ...identity(value), type: 'open', editorId, title: value.title })
 }
 function pick(value: Record<string, unknown>): UserRaycastPreferencePick {
   if (!revision(value.revision) || typeof value.name !== 'string' || !value.name || !value.name.isWellFormed()

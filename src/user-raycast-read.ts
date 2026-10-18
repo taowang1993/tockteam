@@ -1,13 +1,13 @@
 type ReadOwner = Readonly<{ extensionId: string; sessionId: string; revision: () => number }>
 type ArtworkMode = 'light' | 'dark'
-type ReadCodec<Request> = Readonly<{ channel: 'application' | 'clipboard' | 'metadata' | 'launch' | 'hud' | 'alert'; label: string; timeoutMs?: number; isRequest: (value: unknown) => value is Request; snapshot: (request: Request, value: unknown) => unknown; resolveArtwork?: (request: Request, signal: AbortSignal, mode: ArtworkMode) => Promise<unknown> }>
+type ReadCodec<Request> = Readonly<{ channel: 'application' | 'clipboard' | 'metadata' | 'launch' | 'hud' | 'alert' | 'preferences'; label: string; timeoutMs?: number; isRequest: (value: unknown) => value is Request; snapshot: (request: Request, value: unknown) => unknown; resolveArtwork?: (request: Request, signal: AbortSignal, mode: ArtworkMode) => Promise<unknown> }>
 type PendingRead<Request> = { revision: number; request: Request; resolve: (value: unknown) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; artwork?: { controller: AbortController; mode: ArtworkMode } }
 
 /** Bounded private transport; codecs and Host owners admit each data operation, never a native-action slot. */
 export function createUserRaycastReadChannel<Request extends object>(owner: ReadOwner, send: (frame: object) => void, codec: ReadCodec<Request>) {
   const { extensionId, sessionId, revision: currentRevision } = owner, { channel, label, isRequest, snapshot, resolveArtwork } = codec
   if (resolveArtwork !== undefined && (channel !== 'alert' || typeof resolveArtwork !== 'function')) throw Error('Artwork resolution requires the confirmation channel')
-  const requestType = { application: 'application-lookup', clipboard: 'clipboard-read', metadata: 'command-metadata', launch: 'command-launch', hud: 'hud-presentation', alert: 'alert-presentation' }[channel]
+  const requestType = { application: 'application-lookup', clipboard: 'clipboard-read', metadata: 'command-metadata', launch: 'command-launch', hud: 'hud-presentation', alert: 'alert-presentation', preferences: 'preferences-open' }[channel]
   const timeoutMs = codec.timeoutMs ?? 10000
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 60000) throw Error('Invalid private request deadline')
   const identity = new RegExp(`^${channel}-[1-9]\\d{0,15}$`), sequenceOf = (value: string): number => Number(value.slice(channel.length + 1))
