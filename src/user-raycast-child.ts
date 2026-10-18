@@ -54,7 +54,14 @@ const menuProjections = new Map<number, Map<string, (value?: string | null) => u
 let acknowledgedMenuRevision = -1
 let activeFieldContext: ActionContext | undefined
 let nativeSequence = 0
-const nativePending = new Map<string, { context: ActionContext; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
+const nativePending = new Map<string, { context: ActionContext; completion: Promise<void>; resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
+const settleNativeRequests = async (context: ActionContext): Promise<void> => {
+  for (;;) {
+    const pending = [...nativePending.values()].filter(request => request.context === context)
+    if (!pending.length) return
+    await Promise.all(pending.map(request => request.completion))
+  }
+}
 console.log = (...values: unknown[]) => console.error(...values)
 const send = (value: object): void => { process.stdout.write(`${JSON.stringify(value)}\n`) }
 type Feedback = Readonly<{ title: string; message: string; style: 'failure' | 'success' | 'animated'; feedbackKind: 'toast' | 'hud' }> & Partial<UserRaycastToastProjection>
@@ -245,9 +252,13 @@ api.configureCompatibility({
     const bounded = copy ? typeof request.text === 'string' && Buffer.byteLength(request.text) <= 131072 : trash ? isUserRaycastTrashPaths(request.paths) : app ? isUserRaycastApplicationOpenTarget(request.target) && isUserRaycastApplication(request.application) : filesystem ? isUserRaycastFilePath(request.path) : isUserRaycastWebUrl(request.url)
     const currentAction = actionContext.getStore()
     if (!isCurrentAction(currentAction) || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
+    if (nativePending.size >= USER_RAYCAST_TOAST_LIMIT + 1 || nativeSequence >= Number.MAX_SAFE_INTEGER) { reject(new Error('Native requests are busy')); return }
     const requestId = `native-${++nativeSequence}`
-    const timer = setTimeout(() => { nativePending.delete(requestId); reject(new Error(`${label} timed out`)) }, 10000)
-    nativePending.set(requestId, { context: currentAction, resolve, reject, timer })
+    const completion = Promise.withResolvers<void>()
+    const resolveRequest = (): void => { resolve(); completion.resolve() }
+    const rejectRequest = (error: Error): void => { reject(error); completion.resolve() }
+    const timer = setTimeout(() => { nativePending.delete(requestId); rejectRequest(new Error(`${label} timed out`)) }, 10000)
+    nativePending.set(requestId, { context: currentAction, completion: completion.promise, resolve: resolveRequest, reject: rejectRequest, timer })
     send({ type: 'native', extensionId, sessionId, revision: currentAction.revision, eventId: currentAction.eventId, requestId, kind: request.kind, ...(copy ? { text: request.text } : trash ? { paths: request.paths } : app ? { target: request.target, application: request.application } : filesystem ? { path: request.path } : { url: request.url }) })
   }),
   selection: async () => { throw new Error('Selected text is unsupported for user extensions') },
@@ -306,10 +317,12 @@ const runAction = (work: ActionWork): void => {
   if (work.toastId) activeToasts.set(currentAction, work.toastId); else activeAction = currentAction
   Promise.resolve().then(() => actionContext.run(currentAction, work.invoke)).then(async () => {
     await settleNavigationReturns(currentAction)
+    await settleNativeRequests(currentAction)
     renderer.flushSyncWork(); await Promise.resolve()
     send({ type: 'outcome', extensionId, sessionId, ...currentAction, succeeded: true, message: '' })
   }).catch(async error => {
     try { await settleNavigationReturns(currentAction) } catch { /* This action already failed. */ }
+    await settleNativeRequests(currentAction)
     renderer.flushSyncWork(); await Promise.resolve()
     send({ type: 'outcome', extensionId, sessionId, ...currentAction, succeeded: false, message: String(error).slice(0, 512) })
   }).finally(() => {
@@ -349,8 +362,15 @@ process.stdin.on('data', (chunk: string) => {
       continue
     }
     if (event.type === 'native-result') {
+      const sequence = typeof event.requestId === 'string' && /^native-[1-9]\d{0,15}$/.test(event.requestId) ? Number(event.requestId.slice(7)) : NaN
+      if (!Number.isSafeInteger(sequence) || sequence > nativeSequence || !Number.isSafeInteger(event.revision) || event.revision! < 0
+        || typeof event.eventId !== 'string' || !event.eventId || event.eventId.length > 128 || typeof event.succeeded !== 'boolean'
+        || Object.keys(event).sort().join(',') !== (event.succeeded ? 'eventId,requestId,revision,succeeded,type' : 'eventId,message,requestId,revision,succeeded,type')
+        || !event.succeeded && (typeof event.message !== 'string' || event.message.length > 512)) throw new Error('Invalid native outcome')
       const waiting = typeof event.requestId === 'string' ? nativePending.get(event.requestId) : undefined
-      if (!waiting || !isCurrentAction(waiting.context) || event.revision !== waiting.context.revision || event.eventId !== waiting.context.eventId || typeof event.succeeded !== 'boolean') throw new Error('Stale native outcome')
+      // An issued request may have reached its local timeout while the Host was still completing it.
+      if (!waiting) continue
+      if (!isCurrentAction(waiting.context) || event.revision !== waiting.context.revision || event.eventId !== waiting.context.eventId) throw new Error('Stale native outcome')
       clearTimeout(waiting.timer); nativePending.delete(event.requestId!)
       if (event.succeeded) waiting.resolve(); else waiting.reject(new Error(event.message ?? 'Copy failed'))
       continue
@@ -442,5 +462,11 @@ if (mode === 'view' || mode === 'menu-bar') {
 } else {
   const currentAction = activeRun = { eventId: 'run', revision: 0 }
   emit()
-  Promise.resolve().then(() => actionContext.run(currentAction, () => Command(launchProps))).then(() => send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: true, message: '' }), error => send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: false, message: String(error).slice(0, 512) })).finally(() => { activeRun = undefined })
+  Promise.resolve().then(() => actionContext.run(currentAction, () => Command(launchProps))).then(async () => {
+    await settleNativeRequests(currentAction)
+    send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: true, message: '' })
+  }, async error => {
+    await settleNativeRequests(currentAction)
+    send({ type: 'outcome', extensionId, sessionId, revision: 0, eventId: 'run', succeeded: false, message: String(error).slice(0, 512) })
+  }).finally(() => { activeRun = undefined })
 }

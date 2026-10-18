@@ -141,3 +141,25 @@ test('a Toast action dispatches without waiting for an unrelated pending field a
   release(); await flush()
   assert.deepEqual(dispatchedDuringPendingField, [{ kind: 'toastAction', eventId: 'toast-action-1' }])
 })
+
+test('hidden accepted Toast callbacks retain bounded slots until their own matching outcomes', async t => {
+  const f = await fixture(t)
+  for (let index = 0; index < 32; index++) {
+    const frame = { ...shown, toastId: `toast-${index + 1}`, toastRevision: index * 2 + 1, primaryAction: { title: 'Continue', eventId: `toast-action-${index + 1}` } }
+    f.emit(frame)
+    f.document.querySelector<HTMLButtonElement>('[data-toast-id] button')!.click(); await flush()
+    const { primaryAction: _action, ...hidden } = frame
+    f.emit({ ...hidden, toastOperation: 'hide', toastRevision: index * 2 + 2 })
+  }
+  assert.equal(f.events.length, 32)
+  f.emit({ ...shown, toastId: 'toast-33', toastRevision: 65, primaryAction: { title: 'Replacement', eventId: 'toast-action-33' } })
+  const replacement = f.document.querySelector<HTMLButtonElement>('[data-toast-id="toast-33"] button')!
+  assert.equal(replacement.disabled, true)
+  f.emit({ ...identity, sessionId: 'foreign', type: 'outcome', eventId: 'toast-action-1', succeeded: true, message: '' })
+  assert.equal(replacement.disabled, true, 'a foreign outcome cannot release a current callback slot')
+  f.emit({ ...identity, type: 'outcome', eventId: 'toast-action-1', succeeded: true, message: '' })
+  assert.equal(replacement.disabled, false)
+  replacement.click(); await flush(); assert.equal(f.events.length, 33)
+  assert.equal(replacement.disabled, true)
+  replacement.click(); await flush(); assert.equal(f.events.length, 33)
+})
