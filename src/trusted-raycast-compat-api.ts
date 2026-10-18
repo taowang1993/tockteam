@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url'
 import { afterSucceededEffect } from './trusted-raycast-effect-callback.ts'
 import { createUserRaycastToastApi, type ToastLifecycle } from './user-raycast-toast.ts'
 import { isUserRaycastHudTitle, snapshotUserRaycastHudOptions, type UserRaycastHudInput, type UserRaycastHudOptions } from './user-raycast-hud-contract.ts'
+import { snapshotUserRaycastAlertOptions, type UserRaycastAlertRequest, type AlertOptions } from './user-raycast-alert-contract.ts'
+export { Alert, AlertActionStyle, type AlertOptions, type AlertActionOptions } from './user-raycast-alert-contract.ts'
 export { PopToRootType } from './user-raycast-hud-contract.ts'
 export { ToastStyle, type ToastOptions, type ToastActionOptions } from './user-raycast-toast.ts'
 export { AI, BrowserExtension, WindowManagement } from './user-raycast-unavailable-services.ts'
@@ -174,7 +176,7 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
 let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
@@ -182,6 +184,7 @@ let commandMetadata: Compatibility['updateCommandMetadata']
 let commandLauncher: Compatibility['launchCommand']
 let toastLifecycle: Compatibility['toastLifecycle']
 let hud: ((title: string, options: UserRaycastHudOptions) => void | Promise<void>) | undefined
+let alert: ((request: UserRaycastAlertRequest) => boolean | Promise<boolean>) | undefined
 let compatibilityOwner = Symbol()
 let commandEnvironment: CommandEnvironment | undefined
 export let queryEpoch = 0
@@ -206,6 +209,9 @@ export function configureCompatibility(value: Compatibility): void {
   const hudProvider = Object.getOwnPropertyDescriptor(value, 'hud')
   if (hudProvider && (!Object.hasOwn(hudProvider, 'value') || hudProvider.value !== undefined && typeof hudProvider.value !== 'function')
     || !hudProvider && 'hud' in value) throw new Error('Invalid HUD provider')
+  const alertProvider = Object.getOwnPropertyDescriptor(value, 'confirmAlert')
+  if (alertProvider && (!Object.hasOwn(alertProvider, 'value') || alertProvider.value !== undefined && typeof alertProvider.value !== 'function')
+    || !alertProvider && 'confirmAlert' in value) throw new Error('Invalid alert provider')
   const creator = value.environment == null ? undefined : Object.getOwnPropertyDescriptor(value.environment, 'ownerOrAuthorName')
   // Validate this optional member before spreading any provider or replacing active delegates.
   if (creator && (!Object.hasOwn(creator, 'value') || creator.value !== undefined && !isUserRaycastCreatorName(creator.value))) throw new Error('Invalid command environment')
@@ -232,6 +238,7 @@ export function configureCompatibility(value: Compatibility): void {
   commandLauncher = launcher?.value
   toastLifecycle = toasts?.value
   hud = hudProvider?.value
+  alert = alertProvider?.value
   compatibilityOwner = Symbol()
   commandEnvironment = snapshot
 }
@@ -682,6 +689,17 @@ export async function showHUD(title: string, options?: UserRaycastHudInput): Pro
   if (!provider) return unsupported('showHUD')
   await provider(title, snapshot)
   if (owner !== compatibilityOwner) throw Error('HUD owner is no longer current')
+}
+export async function confirmAlert(options: AlertOptions): Promise<boolean> {
+  const owner = compatibilityOwner, provider = alert, snapshot = snapshotUserRaycastAlertOptions(options)
+  if (owner !== compatibilityOwner) throw Error('Alert owner is no longer current')
+  if (!provider) return unsupported('confirmAlert')
+  const selected = await provider(snapshot.request)
+  if (owner !== compatibilityOwner) throw Error('Alert owner is no longer current')
+  if (typeof selected !== 'boolean') throw Error('Invalid alert answer')
+  await (selected ? snapshot.primary : snapshot.dismiss)?.()
+  if (owner !== compatibilityOwner) throw Error('Alert owner is no longer current')
+  return selected
 }
 export class Cache {
   // Distribution defaults; the public SDK does not specify these literal values.
