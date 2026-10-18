@@ -1,5 +1,6 @@
 type Node = { type: string; props: Record<string, unknown>; children: Node[] }
 type MenuItem = { label?: string; enabled?: boolean; type?: 'separator'; submenu?: MenuItem[]; click?: () => void }
+export const USER_RAYCAST_MENU_ACTION_LIMIT = 32
 
 export function validMenuIcon(bytes: Buffer | undefined): bytes is Buffer {
   return !!bytes && bytes.length >= 24 && bytes.length <= 1024 * 1024

@@ -15,6 +15,7 @@ import { createUserRaycastCache } from './user-raycast-cache.ts'
 import { createUserRaycastApplicationLookup } from './user-raycast-application-lookup.ts'
 import { createUserRaycastClipboardLookup } from './user-raycast-clipboard.ts'
 import { createUserRaycastReadChannel } from './user-raycast-read.ts'
+import { USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { isUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import { resolveUserRaycastImageAsset } from './user-raycast-image-assets.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
@@ -41,6 +42,10 @@ let activeField = false
 type ActionContext = Readonly<{ eventId: string; revision: number }>
 const actionContext = new AsyncLocalStorage<ActionContext>()
 let activeAction: ActionContext | undefined
+type ActionWork = { context: ActionContext; invoke: () => unknown }
+const menuQueue: ActionWork[] = []
+const menuProjections = new Map<number, Map<string, (value?: string | null) => unknown>>()
+let acknowledgedMenuRevision = -1
 let activeFieldContext: ActionContext | undefined
 let nativeSequence = 0
 const nativePending = new Map<string, { resolve: () => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
@@ -132,7 +137,12 @@ const emit = (): void => {
   const projection = serialize(root) as Node
   projection.props.collectionItemLimit = api.MAX_COLLECTION_ITEMS
   projection.props.collectionLimited = collectionItems > api.MAX_COLLECTION_ITEMS
-  send({ type: ready ? 'patch' : 'ready', extensionId, sessionId, revision: ++revision, root: projection })
+  const nextRevision = ++revision
+  if (mode === 'menu-bar') {
+    if (menuProjections.size >= USER_RAYCAST_MENU_ACTION_LIMIT) throw new Error('Menu render acknowledgement limit exceeded')
+    menuProjections.set(nextRevision, new Map([...menuActions].map(id => [id, handles.get(id)!])))
+  }
+  send({ type: ready ? 'patch' : 'ready', extensionId, sessionId, revision: nextRevision, root: projection })
   ready = true
 }
 const reportError = (error: unknown): void => send({ type: 'error', extensionId, sessionId, revision: ++revision, message: String(error).slice(0, 512) })
@@ -240,6 +250,22 @@ const hostConfig: any = {
 }
 const renderer = Reconciler(hostConfig)
 const container = renderer.createContainer(root, 0, null, false, null, '', reportError, reportError, reportError)
+const runAction = (work: ActionWork): void => {
+  const currentAction = activeAction = work.context
+  Promise.resolve().then(() => actionContext.run(currentAction, work.invoke)).then(async () => {
+    await settleNavigationReturns(currentAction)
+    renderer.flushSyncWork(); await Promise.resolve()
+    send({ type: 'outcome', extensionId, sessionId, ...currentAction, succeeded: true, message: '' })
+  }).catch(async error => {
+    try { await settleNavigationReturns(currentAction) } catch { /* This action already failed. */ }
+    renderer.flushSyncWork(); await Promise.resolve()
+    send({ type: 'outcome', extensionId, sessionId, ...currentAction, succeeded: false, message: String(error).slice(0, 512) })
+  }).finally(() => {
+    activeAction = undefined
+    const next = menuQueue.shift()
+    if (next) runAction(next)
+  })
+}
 const apiUrl = pathToFileURL(join(process.cwd(), 'api.mjs')).href
 registerHooks({ resolve(specifier, context, nextResolve) {
   if (specifier === '@raycast/api') return { url: apiUrl, shortCircuit: true }
@@ -252,6 +278,13 @@ process.stdin.on('data', (chunk: string) => {
   for (const line of readLines(chunk)) {
     const event = JSON.parse(line) as { type?: string; revision?: number; eventId?: string; kind?: string; value?: UserRaycastFieldValue; clickType?: string; requestId?: string; sessionId?: string; succeeded?: boolean; message?: string }
     if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event)) continue
+    if (event.type === 'menu-projection-ack') {
+      if (mode !== 'menu-bar' || Object.keys(event).sort().join(',') !== 'revision,sessionId,type' || event.sessionId !== sessionId
+        || !Number.isSafeInteger(event.revision) || event.revision! < acknowledgedMenuRevision || !menuProjections.has(event.revision!)) throw new Error('Invalid menu render acknowledgement')
+      acknowledgedMenuRevision = event.revision!
+      for (const prior of menuProjections.keys()) if (prior < acknowledgedMenuRevision) menuProjections.delete(prior)
+      continue
+    }
     if (event.type === 'native-result') {
       const waiting = typeof event.requestId === 'string' ? nativePending.get(event.requestId) : undefined
       if (!waiting || event.revision !== activeAction?.revision || event.eventId !== activeAction?.eventId || typeof event.succeeded !== 'boolean') throw new Error('Stale native outcome')
@@ -293,31 +326,29 @@ process.stdin.on('data', (chunk: string) => {
       }).finally(() => { activeField = false; activeFieldContext = undefined })
       continue
     }
+    if (event.kind === 'menuAction') {
+      const { type: _type, ...input } = event
+      const action = menuProjections.get(event.revision!)?.get(event.eventId!)
+      if (!isUserRaycastEvent(input) || input.sessionId !== sessionId || mode !== 'menu-bar' || !action || activeField) throw new Error('Invalid or stale typed menu action')
+      if (menuQueue.length + Number(activeAction !== undefined) >= USER_RAYCAST_MENU_ACTION_LIMIT) throw new Error('Menu action queue is full')
+      const clickType = event.clickType!, work = { context: { eventId: event.eventId!, revision: event.revision! }, invoke: () => action(clickType) }
+      if (activeAction) menuQueue.push(work); else runAction(work)
+      continue
+    }
     if (event.revision !== revision || event.sessionId !== undefined && event.sessionId !== sessionId) throw new Error('Stale user extension event')
     if (event.kind === 'searchChanged') {
       if (typeof event.value !== 'string' || event.value.length > 16384) throw new Error('Invalid search input')
       if (event.value !== api.queryText) { api.advanceQuery(event.value); searchHandler?.(event.value) }
       continue
     }
-    const pickingDate = event.kind === 'datePicked', menuClick = event.kind === 'menuAction'
-    const action = (event.kind === 'action' || pickingDate || menuClick) && typeof event.eventId === 'string' ? handles.get(event.eventId) : undefined
-    if (pickingDate || menuClick) {
+    const pickingDate = event.kind === 'datePicked'
+    const action = (event.kind === 'action' || pickingDate) && typeof event.eventId === 'string' ? handles.get(event.eventId) : undefined
+    if (pickingDate) {
       const { type: _type, ...input } = event
-      if (!isUserRaycastEvent(input) || input.sessionId !== sessionId || (menuClick ? mode !== 'menu-bar' || !menuActions.has(event.eventId!) : !dateActions.has(event.eventId!))) throw new Error('Invalid or stale typed action')
+      if (!isUserRaycastEvent(input) || input.sessionId !== sessionId || !dateActions.has(event.eventId!)) throw new Error('Invalid or stale typed action')
     } else if (dateActions.has(event.eventId!)) throw new Error('Date action requires a typed selection')
     if (!action || activeAction || activeField) throw new Error('Stale or busy user extension action')
-    const currentAction = activeAction = { eventId: event.eventId!, revision }
-    const actionRevision = revision
-    Promise.resolve().then(() => actionContext.run(currentAction, () => pickingDate ? action(event.value as string | null) : menuClick ? action(event.clickType) : action())).then(async () => {
-      await settleNavigationReturns(currentAction)
-      renderer.flushSyncWork()
-      await Promise.resolve()
-      send({ type: 'outcome', extensionId, sessionId, revision: actionRevision, eventId: event.eventId, succeeded: true, message: '' })
-    }).catch(async error => {
-      try { await settleNavigationReturns(currentAction) } catch { /* This action already failed. */ }
-      renderer.flushSyncWork(); await Promise.resolve()
-      send({ type: 'outcome', extensionId, sessionId, revision: actionRevision, eventId: event.eventId, succeeded: false, message: String(error).slice(0, 512) })
-    }).finally(() => { activeAction = undefined })
+    runAction({ context: { eventId: event.eventId!, revision }, invoke: () => pickingDate ? action(event.value as string | null) : action() })
   }
 })
 process.stdin.on('end', () => { applicationReads.close(); clipboardReads.close(); metadataUpdates.close(); commandLaunches.close(); process.exit(0) })

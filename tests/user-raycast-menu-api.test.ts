@@ -13,12 +13,27 @@ import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 after(() => stop())
-async function fixture(t: TestContext, source: string, mode: 'view' | 'menu-bar' = 'menu-bar') {
+async function fixture(t: TestContext, source: string, mode: 'view' | 'menu-bar' = 'menu-bar', options: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'applicationLookup'> & { delayMenuClickUntilRender?: boolean } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-menu-api-')), runtime = join(root, 'runtime'), folder = join(root, 'source'), owner = { webContentsId: 73 }, install = new UserRaycastInstall(join(root, 'installed'))
+  const { delayMenuClickUntilRender, ...providers } = options
+  // A real pipe wrapper delays a previously admitted click until the child has rendered again.
+  // It preserves input order: the held click is forwarded before the newer acknowledgement.
+  const nodePath = delayMenuClickUntilRender ? join(root, 'delayed-input.cjs') : process.execPath
+  if (delayMenuClickUntilRender) writeFileSync(nodePath, `#!${process.execPath}
+const {spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),readline=require('node:readline');
+const child=spawn(${JSON.stringify(process.execPath)},process.argv.slice(2),{stdio:['pipe','pipe','pipe']});
+child.stdout.pipe(process.stdout);child.stderr.pipe(process.stderr);child.on('exit',code=>process.exit(code??1));
+let held,delayed=false;
+readline.createInterface({input:process.stdin}).on('line',line=>{const message=JSON.parse(line);
+if(!delayed&&message.type==='event'&&message.kind==='menuAction'){held=message;delayed=true;fs.writeFileSync(path.join(process.env.TMPDIR,'release-click'),'1');return}
+if(held&&message.type==='menu-projection-ack'&&message.revision>held.revision){child.stdin.write(JSON.stringify(held)+'\\n');held=undefined}
+child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
+`, { mode: 0o700 })
   const messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
+  const manager = new UserRaycastManager({ install, runtime, nodePath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     onMessage: (_owner, message) => { if (manager.childPid) groups.add(manager.childPid); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: () => { throw Error('Native effects prohibited') }, openWebURL: () => { throw Error('Native effects prohibited') },
+    ...providers,
   })
   t.after(async () => { try { await manager.close(); for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic('Stopped menu API fixture groups: ' + [...groups].join(', ')) } finally { rmSync(root, { recursive: true, force: true }) } })
   await buildUserRaycast(runtime); mkdirSync(folder)
@@ -32,11 +47,13 @@ async function fixture(t: TestContext, source: string, mode: 'view' | 'menu-bar'
   const send = (event: unknown) => manager.send(owner, event as UserRaycastEvent)
   const item = (title: string) => { const value = nodes(latest().root as Node).find(node => node.type === 'raycast-menu-item' && node.props.title === title); assert.ok(value, title); return value }
   const click = async (title: string, clickType: 'left-click' | 'right-click', succeeded = true) => {
-    const frame = latest(), eventId = String(item(title).props.actionEventId); send({ sessionId: frame.sessionId, revision: frame.revision, eventId, kind: 'menuAction', clickType })
-    await wait(() => messages.some(message => message.type === 'outcome' && message.eventId === eventId && message.revision === frame.revision))
+    const frame = latest(), eventId = String(item(title).props.actionEventId), matching = () => messages.filter(message => message.type === 'outcome' && message.eventId === eventId && message.revision === frame.revision)
+    const completed = matching().length
+    send({ sessionId: frame.sessionId, revision: frame.revision, eventId, kind: 'menuAction', clickType })
+    await wait(() => matching().length > completed)
     assert.equal(messages.findLast(message => message.type === 'outcome')!.succeeded, succeeded)
   }
-  return { manager, owner, messages, latest, wait, send, item, click }
+  return { manager, owner, messages, errors, latest, wait, send, item, click }
 }
 
 test('the public menu API preserves generic sections, submenus, separators and inert presentation without exposing callbacks', { timeout: 15000 }, async t => {
@@ -54,7 +71,7 @@ test('only current menu handles receive exact left/right click events and asynch
   const f = await fixture(t, `exports.default=()=>{const[last,setLast]=React.useState('Ready');return React.createElement(api.MenuBarExtra,{title:last},React.createElement(api.MenuBarExtra.Item,{title:'Click',onAction:async event=>{if(Object.keys(event).join(',')!=='type')throw Error('Unexpected menu authority');await new Promise(resolve=>setTimeout(resolve,30));setLast(event.type)}}),React.createElement(api.MenuBarExtra.Item,{title:'Reject',onAction:async()=>{throw Error('Menu Callback Rejected')}}),React.createElement(api.MenuBarExtra.Item,{title:'Static'}))}`)
   const before = f.latest(), handle = String(f.item('Click').props.actionEventId)
   const pending = f.click('Click', 'right-click')
-  assert.throws(() => f.send({ sessionId: before.sessionId, revision: before.revision, eventId: handle, kind: 'menuAction', clickType: 'left-click' }), /busy/)
+  assert.throws(() => f.send({ sessionId: before.sessionId, revision: before.revision, eventId: handle, kind: 'action' }), /busy/)
   await pending; await f.wait(() => nodes(f.latest().root as Node).some(node => node.props.title === 'right-click'))
   assert.throws(() => f.send({ sessionId: before.sessionId, revision: before.revision, eventId: handle, kind: 'menuAction', clickType: 'left-click' }), /stale/)
   const frame = f.latest()
@@ -64,6 +81,50 @@ test('only current menu handles receive exact left/right click events and asynch
   assert.equal(Object.hasOwn(f.item('Static').props, 'actionEventId'), false)
   await f.click('Reject', 'left-click', false); assert.match(f.messages.findLast(message => message.type === 'outcome')!.message!, /Menu Callback Rejected/)
   await f.click('Click', 'left-click'); await f.wait(() => nodes(f.latest().root as Node).some(node => node.props.title === 'left-click'))
+})
+
+test('32 accepted menu actions settle in order with independent awaited native results and explicit saturation', { timeout: 15000 }, async t => {
+  const firstRead = Promise.withResolvers<unknown>(), nativeStarted = Promise.withResolvers<void>(), nativeResult = Promise.withResolvers<void>()
+  let reads = 0; const copies: string[] = []
+  const f = await fixture(t, `exports.default=()=>{const[count,setCount]=React.useState(0);return React.createElement(api.MenuBarExtra,{title:String(count)},React.createElement(api.MenuBarExtra.Item,{title:'Run',onAction:async event=>{setCount(value=>value+1);await api.getApplications();await api.Clipboard.copy(event.type)}}))}`, 'menu-bar', {
+    applicationLookup: () => ++reads === 1 ? firstRead.promise : [],
+    copyText: async (_owner, text) => { copies.push(text); if (copies.length === 1) { nativeStarted.resolve(); await nativeResult.promise } },
+  })
+  const frame = f.latest(), event = { sessionId: frame.sessionId, revision: frame.revision, eventId: f.item('Run').props.actionEventId, kind: 'menuAction', clickType: 'left-click' }
+  const expected = Array.from({ length: 32 }, (_, index) => index % 2 ? 'right-click' : 'left-click')
+  for (const clickType of expected) f.send({ ...event, clickType })
+  assert.throws(() => f.send(event), /queue.*full/i)
+  firstRead.resolve([]); await nativeStarted.promise
+  assert.deepEqual(copies, ['left-click']); assert.equal(f.messages.some(message => message.type === 'outcome'), false, 'Callbacks await actual native acknowledgement')
+  nativeResult.resolve()
+  await f.wait(() => f.messages.filter(message => message.type === 'outcome').length === 32)
+  assert.deepEqual(copies, expected); assert.ok(f.messages.filter(message => message.type === 'outcome').every(message => message.succeeded))
+  await f.click('Run', 'right-click'); assert.equal(copies.length, 33, 'Capacity recovers after accepted work settles')
+  await f.wait(() => nodes(f.latest().root as Node).some(node => node.props.title === '33'))
+})
+
+test('a rejected queued callback releases only its own action and later accepted clicks still complete', { timeout: 15000 }, async t => {
+  const gate = Promise.withResolvers<unknown>(); let reads = 0; const copies: string[] = []
+  const f = await fixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Queue'},React.createElement(api.MenuBarExtra.Item,{title:'Run',onAction:async event=>{await api.getApplications();if(event.type==='right-click')throw Error('Controlled queue rejection');await api.Clipboard.copy('Later Action')}}))`, 'menu-bar', {
+    applicationLookup: () => ++reads === 1 ? gate.promise : [], copyText: (_owner, text) => { copies.push(text) },
+  })
+  const frame = f.latest(), event = { sessionId: frame.sessionId, revision: frame.revision, eventId: f.item('Run').props.actionEventId, kind: 'menuAction' }
+  f.send({ ...event, clickType: 'right-click' }); f.send({ ...event, clickType: 'left-click' }); gate.resolve([])
+  await f.wait(() => f.messages.filter(message => message.type === 'outcome').length === 2)
+  const outcomes = f.messages.filter(message => message.type === 'outcome')
+  assert.deepEqual(outcomes.map(message => message.succeeded), [false, true]); assert.match(outcomes[0]!.message!, /Controlled queue rejection/)
+  assert.deepEqual(copies, ['Later Action'])
+})
+
+test('a click already admitted by the Host keeps its exact old callback when it crosses a newer render on the pipe', { timeout: 15000 }, async t => {
+  const copies: string[] = []
+  const f = await fixture(t, `exports.default=()=>{const[value,setValue]=React.useState('Original');React.useEffect(()=>{const timer=setInterval(()=>{if(require('node:fs').existsSync(require('node:path').join(process.env.TMPDIR,'release-click'))){clearInterval(timer);setValue('New Render')}},5);return()=>clearInterval(timer)},[]);return React.createElement(api.MenuBarExtra,{title:value},React.createElement(api.MenuBarExtra.Item,{title:'Run',onAction:()=>api.Clipboard.copy(value)}))}`, 'menu-bar', {
+    delayMenuClickUntilRender: true, copyText: (_owner, text) => { copies.push(text) },
+  })
+  await f.click('Run', 'left-click')
+  assert.deepEqual(copies, ['Original'])
+  assert.ok(nodes(f.latest().root as Node).some(node => node.props.title === 'New Render'))
+  await f.click('Run', 'right-click'); assert.deepEqual(copies, ['Original', 'New Render'])
 })
 
 for (const [name, body] of [

@@ -6,7 +6,7 @@ import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, realpat
 import { tmpdir } from 'node:os'
 import { isAbsolute, join, resolve as resolvePath } from 'node:path'
 import { admitTrustedRaycastArtifact, readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
-import { isUserRaycastMenuTree, validMenuIcon } from './user-raycast-menu.ts'
+import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { isUserRaycastAppearance, userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
 import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys, type UserRaycastFilePickerOptions } from './user-raycast-files.ts'
 import { userRaycastCommandLaunchFailure, isUserRaycastCommandLaunch, snapshotUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchType } from './user-raycast-launch.ts'
@@ -31,7 +31,8 @@ type MetadataMessage = ReadIdentity & ({ type: 'command-metadata'; request: User
 type FilePickerProvider = (owner: UserRaycastOwner, options: UserRaycastFilePickerOptions, isCurrent: () => boolean, signal: AbortSignal) => Promise<readonly string[] | null>
 type ApplicationLookupProvider = (owner: UserRaycastOwner, request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => unknown
 type ClipboardReadProvider = (owner: UserRaycastOwner, request: UserRaycastClipboardRequest, isCurrent: () => boolean, signal: AbortSignal) => unknown
-type Session = { metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; readSequences: { application: number; clipboard: number; launch: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: { eventId: string; revision: number; nativeUsed: boolean }; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
+type AcceptedAction = { eventId: string; revision: number; nativeUsed: boolean }
+type Session = { metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; readSequences: { application: number; clipboard: number; launch: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
 type FieldOutcome = { type: 'field-outcome'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string; succeeded: boolean; message: string }
 type NativeRequest = { type: 'native'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string } & ({ kind: 'copy'; text: string } | { kind: 'openWeb'; url: string } | { kind: 'showInFinder'; path: string } | { kind: 'openFile'; path: string } | { kind: 'trash'; paths: readonly string[] } | { kind: 'openApplication'; target: string; application: UserRaycastApplication })
 const frameBytes = 1024 * 1024
@@ -173,7 +174,7 @@ export class UserRaycastManager {
       const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
       let resolve!: () => void; let reject!: (error: Error) => void
       const ready = new Promise<void>((yes, no) => { resolve = yes; reject = no })
-      const session: Session = { ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), readSequences: { application: 0, clipboard: 0, launch: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), dateActions: new Map(), searchable: false, fields: new Map(), ...(chosen.mode === 'no-view' ? { action: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
+      const session: Session = { ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), readSequences: { application: 0, clipboard: 0, launch: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), menuQueue: [], dateActions: new Map(), searchable: false, fields: new Map(), ...(chosen.mode === 'no-view' ? { action: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
       this.session = session
       const fail = (error: Error): void => {
         if (this.session !== session) return
@@ -317,6 +318,12 @@ export class UserRaycastManager {
               if (typeof navigation === 'string') session.navigation = navigation; else delete session.navigation
               const selection = (message.root as { props: Record<string, unknown> }).props.selectionEventId
               if (typeof selection === 'string' && chosen.mode === undefined) session.selection = { eventId: selection, ids }; else delete session.selection
+              // The ordered input pipe places already accepted clicks before this acknowledgement.
+              // The child can then release older render callbacks without retargeting those clicks.
+              if (chosen.mode === 'menu-bar') {
+                if (child.stdin.writableLength > 32768) throw new Error('Extension input is busy')
+                child.stdin.write(`${JSON.stringify({ type: 'menu-projection-ack', sessionId: id, revision: message.revision })}\n`)
+              }
               this.options.onMessage(owner, message)
               if (!session.settled) { session.settled = true; session.resolve() }
             } else if (message.type === 'field-outcome') {
@@ -325,7 +332,8 @@ export class UserRaycastManager {
               clearTimeout(waiting.timer); delete session.field; waiting.controller?.abort()
               if (message.succeeded) waiting.resolve(); else waiting.reject(new Error(message.message))
             } else if (message.type === 'outcome' && message.revision === session.action?.revision && message.eventId === session.action.eventId && typeof message.succeeded === 'boolean' && typeof message.message === 'string' && message.message.length <= 512) {
-              delete session.action
+              const next = session.menuQueue.shift()
+              if (next) session.action = next; else delete session.action
               this.options.onMessage(owner, message)
               if (message.eventId === 'run') void this.close().catch(closeError => this.options.onError?.(owner, closeError))
             }
@@ -370,7 +378,9 @@ export class UserRaycastManager {
   send(owner: UserRaycastOwner, event: UserRaycastEvent): void | Promise<void> {
     const session = this.session
     if (!session || owner.webContentsId !== session.owner.webContentsId || event.sessionId !== undefined && event.sessionId !== session.id) throw new Error('Extension owner is stale')
-    if (!isUserRaycastEvent(event) || event.revision !== session.revision || session.action || session.field) throw new Error('Extension event is stale or busy')
+    const menuClick = event.kind === 'menuAction' && session.candidate.mode === 'menu-bar'
+    if (!isUserRaycastEvent(event) || event.revision !== session.revision || session.action && !menuClick || session.field) throw new Error('Extension event is stale or busy')
+    if (menuClick && session.menuQueue.length + Number(session.action !== undefined) >= USER_RAYCAST_MENU_ACTION_LIMIT) throw new Error('Menu action queue is full')
     if (session.child.stdin.writableLength > 32768) throw new Error('Extension input is busy')
     if (event.kind === 'fileRequested') return this.chooseFiles(session, event)
     if (event.kind === 'selectionChanged' || event.kind === 'searchChanged' && event.requestId !== undefined || event.kind === 'fieldChanged' || event.kind === 'fieldFocused' || event.kind === 'fieldBlurred' || event.kind === 'fieldSearchChanged') {
@@ -399,7 +409,11 @@ export class UserRaycastManager {
     if (event.kind === 'menuAction' && (session.candidate.mode !== 'menu-bar' || !session.menuActions.has(event.eventId))) throw new Error('Menu action is stale or invalid')
     if (event.kind === 'action' && (session.dateActions.has(event.eventId) || !session.actions.has(event.eventId) && event.eventId !== session.navigation)) throw new Error('Extension action is stale')
     // Back has one dedicated bounded handle, not permission to use clipboard/native effects.
-    if (event.kind === 'action' || event.kind === 'datePicked' || event.kind === 'menuAction') session.action = { eventId: event.eventId, revision: event.revision, nativeUsed: event.eventId === session.navigation }
+    if (event.kind === 'action' || event.kind === 'datePicked' || event.kind === 'menuAction') {
+      const action = { eventId: event.eventId, revision: event.revision, nativeUsed: event.eventId === session.navigation }
+      if (menuClick && session.action) session.menuQueue.push(action)
+      else session.action = action
+    }
     session.child.stdin.write(`${JSON.stringify({ type: 'event', ...event })}\n`)
   }
   private chooseFiles(session: Session, event: UserRaycastFileEvent): Promise<void> {

@@ -31,7 +31,7 @@ test('an explicitly rendered menu carries native Option alternates and current t
   assert.equal(snapshot.rows[3].kind, 'submenu'); assert.deepEqual(snapshot.rows[3].children, []); assert.equal(snapshot.rows[4].eventId, '')
   f.click(snapshot.generation, 'action-1', 'right-click')
   assert.deepEqual(f.events, [{ sessionId: 'menu-session', revision: 0, eventId: 'action-1', kind: 'menuAction', clickType: 'right-click' }])
-  assert.equal(f.snapshots.at(-1)!.busy, true)
+  assert.equal(f.snapshots.at(-1)!.busy, false, 'One running action leaves room for later accepted clicks')
   f.menu.accept(f.owner, { type: 'outcome', extensionId: 'menu-fixture', sessionId: 'menu-session', revision: 0, eventId: 'action-1', succeeded: false, message: 'Rejected' })
   assert.equal(f.snapshots.at(-1)!.busy, false)
   f.click(f.snapshots.at(-1)!.generation, 'action-0', 'left-click'); assert.equal(f.events.at(-1)!.kind, 'menuAction'); assert.equal((f.events.at(-1) as { clickType: string }).clickType, 'left-click')
@@ -46,13 +46,43 @@ test('old generations, forged handles, foreign owners and unrelated outcomes nev
   assert.deepEqual(f.events, [])
   assert.throws(() => f.menu.accept({ webContentsId: 99 }, frame(root, 2)), /still active/)
   assert.throws(() => f.menu.accept(f.owner, frame(root, 2, 'foreign-session')), /still active/)
-  f.click(current.generation, 'action-0', 'right-click'); f.click(current.generation, 'action-0', 'left-click'); assert.equal(f.events.length, 1)
-  f.menu.accept(f.owner, { type: 'outcome', extensionId: 'foreign-extension', sessionId: 'menu-session', revision: 1, eventId: 'action-0', succeeded: true }); assert.equal(f.snapshots.at(-1)!.busy, true)
-  f.menu.accept(f.owner, frame(root, 2)); assert.equal(f.snapshots.at(-1)!.busy, true)
+  f.click(current.generation, 'action-0', 'right-click'); assert.equal(f.events.length, 1)
+  f.menu.accept(f.owner, { type: 'outcome', extensionId: 'foreign-extension', sessionId: 'menu-session', revision: 1, eventId: 'action-0', succeeded: true })
+  f.menu.accept(f.owner, frame(root, 2))
   f.menu.accept(f.owner, { type: 'outcome', extensionId: 'menu-fixture', sessionId: 'menu-session', revision: 1, eventId: 'action-0', succeeded: true }); assert.equal(f.snapshots.at(-1)!.busy, false)
   f.menu.close('foreign-session'); assert.equal(f.stopped(), 0)
   f.menu.close('menu-session'); f.click(f.snapshots.at(-1)!.generation, 'action-0', 'left-click'); assert.equal(f.events.length, 1)
   f.menu.accept(f.owner, frame(root, 0, 'next-session')); assert.equal(f.created(), 2); f.menu.close()
+})
+
+test('the native queue accepts 32 clicks and only a matching first outcome releases capacity across renders', () => {
+  const f = fixture(), root = tree([item('Run', { actionEventId: 'action-0' })])
+  f.menu.accept(f.owner, frame(root)); const held = f.snapshots.at(-1)!
+  for (let i = 0; i < 33; i++) f.click(held.generation, 'action-0', i % 2 ? 'right-click' : 'left-click')
+  assert.equal(f.events.length, 32); assert.equal(f.snapshots.at(-1)!.busy, true)
+  f.menu.accept(f.owner, frame(root, 1)); const latest = f.snapshots.at(-1)!
+  const outcome: UserRaycastMessage = { type: 'outcome', extensionId: 'menu-fixture', sessionId: 'menu-session', revision: 0, eventId: 'action-0', succeeded: true }
+  for (const wrong of [{ ...outcome, extensionId: 'foreign' }, { ...outcome, sessionId: 'foreign' }, { ...outcome, revision: 1 }, { ...outcome, eventId: 'action-1' }]) f.menu.accept(f.owner, wrong)
+  f.menu.accept({ webContentsId: 99 }, outcome)
+  assert.equal(f.snapshots.at(-1)!.busy, true)
+  f.click(latest.generation, 'action-0', 'left-click'); assert.equal(f.events.length, 32)
+  f.menu.accept(f.owner, outcome); assert.equal(f.snapshots.at(-1)!.busy, false)
+  f.click(held.generation, 'action-0', 'left-click'); assert.equal(f.events.length, 32, 'Freed capacity does not revive an old native snapshot')
+  f.click(latest.generation, 'action-0', 'right-click'); assert.equal(f.events.length, 33)
+  assert.deepEqual(f.events.at(-1), { sessionId: 'menu-session', revision: 1, eventId: 'action-0', kind: 'menuAction', clickType: 'right-click' })
+  f.menu.close(); f.click(latest.generation, 'action-0', 'left-click'); assert.equal(f.events.length, 33)
+})
+
+test('a null render revokes new clicks while keeping accepted work owned until its outcomes settle', () => {
+  const f = fixture(), root = tree([item('Run', { actionEventId: 'action-0' })])
+  f.menu.accept(f.owner, frame(root)); const held = f.snapshots.at(-1)!
+  for (let i = 0; i < 32; i++) f.click(held.generation, 'action-0', 'left-click')
+  f.menu.accept(f.owner, frame(node('root'), 1)); f.click(held.generation, 'action-0', 'left-click'); assert.equal(f.events.length, 32)
+  f.menu.accept(f.owner, frame(root, 2)); assert.equal(f.snapshots.at(-1)!.busy, true)
+  for (let i = 0; i < 32; i++) f.menu.accept(f.owner, { type: 'outcome', extensionId: 'menu-fixture', sessionId: 'menu-session', revision: 0, eventId: 'action-0', succeeded: true })
+  assert.equal(f.snapshots.at(-1)!.busy, false)
+  const restored = f.snapshots.at(-1)!
+  f.click(restored.generation, 'action-0', 'right-click'); assert.equal(f.events.length, 33); f.menu.close()
 })
 
 test('failed native cleanup retains custody, revokes callbacks and blocks new projection until explicit retry succeeds', () => {

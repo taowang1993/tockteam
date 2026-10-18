@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { isUserRaycastMenuTree, validMenuIcon } from './user-raycast-menu.ts'
+import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { userRaycastShortcut } from './user-raycast-shortcut.ts'
 import type { UserRaycastEvent } from './user-raycast-contract.ts'
 import type { UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
@@ -50,27 +50,27 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
 }>) {
   let native: UserRaycastMacMenu | undefined, cleanupPending = false
   let current: { owner: UserRaycastOwner; sessionId: string; extensionId: string; revision: number; model?: UserRaycastMacMenuSnapshot } | undefined
-  let pending: { sessionId: string; revision: number; eventId: string } | undefined
+  const pending: Array<{ sessionId: string; revision: number; eventId: string }> = []
   const report = (error: unknown) => { try { options.onError(error instanceof Error ? error : new Error('Menu action failed')) } catch { /* Native callbacks must not throw into AppKit. */ } }
   const fail = (error: unknown) => { try { close() } catch { /* Cleanup custody stays retryable. */ }; report(error) }
-  const publish = () => { if (native && current?.model) native.update(JSON.stringify({ ...current.model, busy: pending !== undefined })) }
+  const publish = () => { if (native && current?.model) native.update(JSON.stringify({ ...current.model, busy: pending.length >= USER_RAYCAST_MENU_ACTION_LIMIT })) }
   const click: UserRaycastMacMenuClick = (generation, eventId, clickType) => {
     const captured = current
-    if (!captured?.model || cleanupPending || pending || captured.model.generation !== generation || clickType !== 'left-click' && clickType !== 'right-click') return
+    if (!captured?.model || cleanupPending || pending.length >= USER_RAYCAST_MENU_ACTION_LIMIT || captured.model.generation !== generation || clickType !== 'left-click' && clickType !== 'right-click') return
     const owned = (rows: UserRaycastMacMenuRow[]): boolean => rows.some(row => row.kind === 'item' && row.eventId !== '' && row.eventId === eventId || owned(row.children))
     if (!owned(captured.model.rows)) return
-    pending = { sessionId: captured.sessionId, revision: captured.revision, eventId }
-    const action = pending
+    const action = { sessionId: captured.sessionId, revision: captured.revision, eventId }
+    pending.push(action)
     try {
       publish()
       const result = options.send(captured.owner, { sessionId: captured.sessionId, revision: captured.revision, eventId, kind: 'menuAction', clickType })
-      Promise.resolve(result).catch(error => { if (pending === action) fail(error) })
+      Promise.resolve(result).catch(error => { if (pending.includes(action)) fail(error) })
     } catch (error) { fail(error) }
   }
   const close = (sessionId?: string): void => {
     if (sessionId !== undefined && current?.sessionId !== sessionId) return
     // Revoke first; retain the native handle if its cleanup needs a retry.
-    pending = undefined
+    pending.length = 0
     if (current) delete current.model
     cleanupPending = native !== undefined
     native?.close(); native = undefined; current = undefined; cleanupPending = false
@@ -79,7 +79,8 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     if (message.type !== 'ready' && message.type !== 'patch') {
       if (!current || current.sessionId !== message.sessionId || current.extensionId !== message.extensionId || current.owner.webContentsId !== owner.webContentsId) return
       if (message.type === 'error') { close(message.sessionId); return }
-      if (message.type === 'outcome' && pending?.sessionId === message.sessionId && pending.revision === message.revision && pending.eventId === message.eventId) { pending = undefined; publish() }
+      const action = pending[0]
+      if (message.type === 'outcome' && action?.sessionId === message.sessionId && action.revision === message.revision && action.eventId === message.eventId) { pending.shift(); publish() }
       return
     }
     if (cleanupPending) throw new Error('Native menu cleanup is pending')
@@ -90,7 +91,7 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     if (!image && (message.root as Node).children.length) { const icon = options.icon(); if (!validMenuIcon(icon)) throw new Error('Approved menu icon is invalid'); image = icon.toString('base64') }
     const model = project(message.root as Node, image)
     current = { owner: Object.freeze({ ...owner }), sessionId: message.sessionId, extensionId: message.extensionId, revision: message.revision, ...(model ? { model } : {}) }
-    if (!model) { pending = undefined; cleanupPending = native !== undefined; native?.close(); native = undefined; cleanupPending = false }
+    if (!model) { cleanupPending = native !== undefined; native?.close(); native = undefined; cleanupPending = false }
     else { native ??= options.createNative(click); publish() }
   } }
 }

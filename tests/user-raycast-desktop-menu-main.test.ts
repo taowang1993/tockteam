@@ -16,3 +16,59 @@ test('production Main routes an explicitly activated generic menu into current n
   await f.mutate('disable'); assert.equal(f.menusClosed(), 1); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.install.status().enabled, false)
   f.menuClick(snapshot.generation, alternate.eventId, 'left-click'); assert.equal(f.owner.liveCommandCount, 0); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })
+
+test('reopened menu clicks await earlier work and keep the callback captured before later React updates', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `exports.default=()=>{const[state,setState]=React.useState(0);return React.createElement(api.MenuBarExtra,{title:String(state)},React.createElement(api.MenuBarExtra.Item,{title:'Run',onAction:async event=>{setState(state+1);await api.updateCommandMetadata({subtitle:'Start:'+state+':'+event.type});await api.getApplications();setState(state+2);await api.updateCommandMetadata({subtitle:'End:'+state+':'+event.type})}}))}`, 'menu-bar')
+  const gate = Promise.withResolvers<unknown>(), started = Promise.withResolvers<void>(); let reads = 0
+  f.holdApplications(() => { reads++; started.resolve(); return reads === 1 ? gate.promise : Promise.resolve([]) })
+  await f.open(); await f.ready()
+  const initial = f.menuSnapshots.at(-1)!, first = initial.rows[0]!
+  f.menuClick(initial.generation, first.eventId, 'left-click')
+  await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'Start:0:left-click')
+  await f.waitRuntime(message => message.type === 'patch' && (message.root as any)?.children[0]?.props.title === '1')
+  await started.promise
+  const reopened = f.menuSnapshots.at(-1)!
+  assert.equal(reopened.title, '1')
+  assert.equal(reopened.busy, false, 'A reopened menu keeps accepting clicks until its bounded queue is full')
+  f.menuClick(reopened.generation, reopened.rows[0]!.eventId, 'right-click')
+  f.menuClick(reopened.generation, reopened.rows[0]!.eventId, 'left-click')
+  assert.equal(reads, 1, 'Accepted later clicks must wait for the running action')
+  gate.resolve([])
+  await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === 'End:1:left-click')
+  await f.waitRuntime(message => message.type === 'outcome' && f.runtimeMessages.filter(entry => entry.type === 'outcome').length === 3)
+  assert.deepEqual(f.runtimeMessages.filter(message => message.type === 'metadata').map(message => message.subtitle), [
+    'Start:0:left-click', 'End:0:left-click', 'Start:1:right-click', 'End:1:right-click', 'Start:1:left-click', 'End:1:left-click',
+  ])
+  assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+})
+
+test('Disable cancels the running and queued menu work before any later callback can publish metadata', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Queue'},React.createElement(api.MenuBarExtra.Item,{title:'Run',onAction:async event=>{await api.getApplications();await api.updateCommandMetadata({subtitle:'Must Not Complete '+event.type})}}))`, 'menu-bar')
+  const gate = Promise.withResolvers<unknown>(), started = Promise.withResolvers<void>()
+  f.holdApplications(() => { started.resolve(); return gate.promise })
+  await f.open(); await f.ready(); const initial = f.menuSnapshots.at(-1)!
+  f.menuClick(initial.generation, initial.rows[0]!.eventId, 'left-click'); await started.promise
+  f.menuClick(initial.generation, initial.rows[0]!.eventId, 'right-click')
+  await f.mutate('disable'); gate.resolve([]); await Promise.resolve()
+  assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.managers[0]!.childPid, undefined); assert.equal(f.menusClosed(), 1)
+  assert.equal(f.runtimeMessages.some(message => message.type === 'metadata' || message.type === 'outcome'), false)
+  f.menuClick(initial.generation, initial.rows[0]!.eventId, 'left-click'); assert.equal(f.owner.liveCommandCount, 0)
+  assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+})
+
+test('accepted menu callbacks finish after a null render without restoring a stale native item', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, `exports.default=()=>{const[hidden,setHidden]=React.useState(false);return hidden?null:React.createElement(api.MenuBarExtra,{title:'Queue'},React.createElement(api.MenuBarExtra.Item,{title:'Hide',onAction:async event=>{setHidden(true);await api.getApplications();await api.updateCommandMetadata({subtitle:'Finished '+event.type})}}))}`, 'menu-bar')
+  const gate = Promise.withResolvers<unknown>(), started = Promise.withResolvers<void>(); let reads = 0
+  f.holdApplications(() => { started.resolve(); return ++reads === 1 ? gate.promise : Promise.resolve([]) })
+  await f.open(); await f.ready(); const initial = f.menuSnapshots.at(-1)!
+  f.menuClick(initial.generation, initial.rows[0]!.eventId, 'left-click')
+  f.menuClick(initial.generation, initial.rows[0]!.eventId, 'right-click')
+  await started.promise
+  await f.waitRuntime(message => message.type === 'patch' && (message.root as any)?.children.length === 0)
+  assert.equal(f.menusClosed(), 1); const published = f.menuSnapshots.length
+  f.menuClick(initial.generation, initial.rows[0]!.eventId, 'left-click'); gate.resolve([])
+  await f.waitRuntime(message => message.type === 'outcome' && f.runtimeMessages.filter(entry => entry.type === 'outcome').length === 2)
+  assert.deepEqual(f.runtimeMessages.filter(message => message.type === 'metadata').map(message => message.subtitle), ['Finished left-click', 'Finished right-click'])
+  assert.equal(f.menuSnapshots.length, published); assert.equal(f.owner.liveCommandCount, 1)
+  assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
+})
