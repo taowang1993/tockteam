@@ -148,11 +148,14 @@ TockTeam uses Tailwind CSS at build time to generate a browser-only utility
 layer mapped to DSH semantic theme tokens. TockTeam TUI continues to use its
 native renderer and the shared TockTeam skin palette.
 
-## CommonMark Text Parsing
+## CommonMark and Table Parsing
 
 TockLauncher's bounded Detail text renderer uses `mdast-util-from-markdown`
-`2.0.3` and `micromark` `4.0.2`, with their existing locked MIT dependencies.
-It creates passive native DOM text; raw HTML, links, and images are not executed.
+`2.0.3` and `micromark` `4.0.2`, plus `mdast-util-gfm-table` `2.0.0` and
+`micromark-extension-gfm-table` `2.1.1`, with their locked MIT dependencies.
+It creates native DOM text and tables; raw HTML stays literal, images are not
+loaded, and web links use the existing child-owned action path. Exact package
+licenses and their inventory are retained under `dist/user-raycast/third-party-notices`.
 The following retained copyright notices and MIT grant cover the parsing
 libraries and their supporting utilities and type definitions:
 
@@ -162,6 +165,10 @@ MIT License
 Copyright (c) Titus Wormer <tituswormer@gmail.com>
 Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>
 Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>
+Copyright (c) 2015 Titus Wormer <mailto:tituswormer@gmail.com>
+Copyright (c) 2017 Titus Wormer <tituswormer@gmail.com>
+Copyright (c) 2017 Victor Felder <victor@draft.li>
+Copyright (c) 2020 Titus Wormer <tituswormer@gmail.com>
 Copyright (c) 2023 Titus Wormer <tituswormer@gmail.com>
 Copyright (c) Microsoft Corporation.
 Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)

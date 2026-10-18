@@ -138,3 +138,58 @@ test('table cell links keep Markdown source order and owned pending, failure, re
     assert.equal(f.events.at(-1)?.revision, 1, 'a patched table link dispatches against the current revision')
   } finally { f.close() }
 })
+
+test('tables preserve nested block context and Unicode while malformed delimiters and fenced examples remain text', async () => {
+  for (const [markdown, container] of [
+    ['> | 名称 | 值 |\n> | --- | --- |\n> | 苹果 | 😀 |', 'blockquote'],
+    ['- Item\n\n  | Name | Value |\n  | --- | --- |\n  | Apple | 😀 |', 'li'],
+  ]) {
+    const f = await setup(root(detail(markdown!)))
+    try {
+      const table = f.document.querySelector(`${container} table`)
+      assert.ok(table); assert.equal(table!.querySelector('tbody td:last-child')?.textContent, '😀')
+      assert.equal(table!.querySelectorAll('thead th[scope="col"]').length, 2)
+    } finally { f.close() }
+  }
+  for (const markdown of ['| Header | Missing |\n| --- |\n| Value |', '| Header |\n| Value |', '```markdown\n| Header |\n| --- |\n| Value |\n```']) {
+    const f = await setup(root(detail(markdown)))
+    try {
+      const content = f.document.querySelector('[data-slot="detail-text"]')!
+      assert.equal(content.querySelector('table'), null); assert.ok(content.textContent?.includes('| Header |'))
+    } finally { f.close() }
+  }
+})
+
+test('table images stay unavailable and surplus-cell private handles cannot expose hidden actions', async () => {
+  const markdown = '| Header |\n| --- |\n| [Visible](https://example.test/visible) ![Picture](data:image/png;base64,a) | [Hidden](https://example.test/hidden) |'
+  const f = await setup(root(detail(markdown, markdownLink(0))))
+  try {
+    const table = () => f.document.querySelector<HTMLTableElement>('[data-slot="detail-markdown-table"]')!
+    assert.equal(table().querySelector('[role="link"]')?.textContent, 'Visible')
+    assert.equal(table().querySelector('[data-slot="detail-image-unavailable"]')?.textContent, 'Image Unavailable')
+    assert.equal(table().textContent?.includes('Hidden'), false)
+    assert.equal(table().querySelectorAll('img, script, iframe, a, [src], [href]').length, 0)
+    f.emit(root(detail(markdown, markdownLink(0), markdownLink(1)))); await flush()
+    assert.equal(table().querySelectorAll('[role="link"]').length, 0, 'extra hidden-cell handles reject the complete action packet')
+    assert.equal(table().querySelectorAll('[data-slot="detail-link-unavailable"]').length, 1)
+    assert.equal(f.events.length, 0)
+  } finally { f.close() }
+})
+
+test('a focused selected-detail table keeps ordinary scroll keys without changing collection selection', async () => {
+  const f = await setup(root(node('raycast-list', { isShowingDetail: true, selectedItemId: 'first' }, [
+    node('raycast-list-item', { id: 'first', title: 'First' }, [detail('| Header |\n| --- |\n| First |')]),
+    node('raycast-list-item', { id: 'second', title: 'Second' }, [detail('| Header |\n| --- |\n| Second |')]),
+  ])))
+  try {
+    const scroll = f.document.querySelector<HTMLElement>('[data-slot="detail-markdown-table-scroll"]')!
+    scroll.focus(); assert.equal(f.document.activeElement, scroll)
+    for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown']) {
+      const event = new f.dom.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+      scroll.dispatchEvent(event); await flush()
+      assert.equal(event.defaultPrevented, false, `${key} remains available to native scrolling`)
+      assert.equal(f.document.querySelector('[aria-label="Selected Item Detail"] tbody td')?.textContent, 'First')
+    }
+    assert.equal(f.events.length, 0)
+  } finally { f.close() }
+})
