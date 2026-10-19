@@ -5,7 +5,7 @@ import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { isUserRaycastSourceCandidate } from '../src/user-raycast-contract.ts'
+import { isUserRaycastSourceCandidate, isUserRaycastSourceSelection } from '../src/user-raycast-contract.ts'
 import { UserRaycastRegistry } from '../src/user-raycast-registry.ts'
 import { buildUserRaycastSource } from '../src/user-raycast-source-build.ts'
 import { digestFiles, readFiles, UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -57,7 +57,7 @@ test('a selected source folder preserves its distinct package identity through r
   writeFileSync(receiptPath, receipt)
   assert.deepEqual(registry.inspect(), candidate)
   const originalManifest = files.get('package.json')!, originalSourceLock = files.get('package-lock.json')!
-  for (const invalidName of ['UpperCase', '../escape', '@scope/name', '', 'a'.repeat(65)]) {
+  for (const invalidName of ['UpperCase', '../escape', '@scope/name', '', 'a'.repeat(65), ...['\n', '\r', '\u2028', '\u2029'].map(end => name + end)]) {
     files.set('package.json', Buffer.from(JSON.stringify({ ...JSON.parse(originalManifest.toString()), name: invalidName })))
     files.set('package-lock.json', Buffer.from(JSON.stringify({ name: invalidName, lockfileVersion: 3 })))
     await assert.rejects(registry.prepare(folder, 'browse'), /manifest|unsupported/i)
@@ -114,5 +114,12 @@ test('source review accepts independent folder names but retains the exact publi
   assert.equal(isUserRaycastSourceCandidate({ ...candidate, source: candidate.source.replace('reviewed-source-folder', candidate.extensionId) }), true, 'Same-name legacy candidates retain their original shape')
   for (const source of [candidate.source + '/', candidate.source + '?q=1', candidate.source + '#x', candidate.source.replace('https:', 'http:'), candidate.source.replace('github.com', 'github.com.evil.invalid'), candidate.source.replace(revision, 'f'.repeat(40)), candidate.source.replace('reviewed-source-folder', '../reviewed-package'), candidate.source.replace('reviewed-source-folder', 'UpperCase'), candidate.source.replace('reviewed-source-folder', 'a%2fb')]) {
     assert.equal(isUserRaycastSourceCandidate({ ...candidate, source }), false, source)
+  }
+  for (const end of ['\n', '\r', '\u2028', '\u2029']) {
+    assert.equal(isUserRaycastSourceCandidate({ ...candidate, source: candidate.source + end }), false, 'A source URL ends at its final folder character')
+    assert.equal(isUserRaycastSourceCandidate({ ...candidate, extensionId: candidate.extensionId + end }), false, 'Package identity excludes trailing line terminators')
+    assert.equal(isUserRaycastSourceSelection({ extensionId: 'folder' + end, command: 'browse' }), false, 'The selected folder excludes trailing line terminators')
+    assert.equal(isUserRaycastSourceCandidate({ ...candidate, revision: revision + end }), false, 'Source revision is exactly forty characters')
+    assert.equal(isUserRaycastSourceCandidate({ ...candidate, tree: tree + end }), false, 'Source tree is exactly forty characters')
   }
 })
