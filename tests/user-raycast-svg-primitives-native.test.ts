@@ -13,6 +13,7 @@ import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
 
 const nativeSource = String.raw`#include "user-raycast-menu-svg.h"
 #include "user-raycast-menu-svg-primitives.h"
+#include "user-raycast-menu-svg-bounds.h"
 #include <cstdlib>
 #include <iomanip>
 #include <iostream>
@@ -33,24 +34,36 @@ int main() {
   std::string line;
   while (std::getline(std::cin, line)) { @autoreleasepool {
     std::istringstream row(line);
-    std::string widthText, heightText, emText, exText, json;
-    if (!(row >> widthText >> heightText >> emText >> exText)) { std::cout << "null\n"; continue; }
+    std::string widthText, heightText, emText, exText, purposeText, json;
+    if (!(row >> widthText >> heightText >> emText >> exText >> purposeText)) { std::cout << "null\n"; continue; }
     std::getline(row, json);
     if (!json.empty() && json[0] == '\t') json.erase(0, 1);
     double width = std::strtod(widthText.c_str(), nullptr), height = std::strtod(heightText.c_str(), nullptr);
     double em = std::strtod(emText.c_str(), nullptr), ex = std::strtod(exText.c_str(), nullptr);
+    Purpose purpose = purposeText == "geometry" ? Purpose::Geometry : Purpose::Paint;
     NSData *data = [NSData dataWithBytes:json.data() length:json.size()];
     auto model = UserRaycastMenuSVG::read(data);
     if (!model) { std::cout << "null\n"; continue; }
     NSMutableArray *output = [NSMutableArray array];
     for (NSDictionary *node in model->value[@"nodes"]) {
-      auto primitive = resolve(node, width, height, em, ex);
+      auto primitive = resolve(node, width, height, em, ex, purpose);
       if (!primitive) { [output addObject:NSNull.null]; continue; }
       NSMutableArray *values = [NSMutableArray arrayWithCapacity:6];
       for (double value : primitive->values) [values addObject:@(value)];
       id path = primitive->path ?: NSNull.null;
+      id boundsValue = NSNull.null;
+      if (purpose == Purpose::Geometry) {
+        UserRaycastMenuSVGGeometry::Matrix matrix{1, 0, 0, 1, 0, 0};
+        NSArray *transform = [node[@"transform"] isKindOfClass:NSArray.class] ? node[@"transform"] : nil;
+        if (transform.count == matrix.size()) for (NSUInteger i = 0; i < transform.count; i++) matrix[i] = [transform[i] doubleValue];
+        auto bounds = UserRaycastMenuSVGBounds::resolve(*primitive, matrix);
+        if (bounds) {
+          const auto& box = bounds->box;
+          boundsValue = @{@"empty": @(bounds->empty), @"box": @[@(box.x), @(box.y), @(box.width), @(box.height)]};
+        }
+      }
       [output addObject:@{@"kind": kindName(primitive->kind), @"values": values, @"path": path,
-        @"pathIdentity": @(primitive->kind == Kind::Path && primitive->path == node[@"path"])}];
+        @"pathIdentity": @(primitive->kind == Kind::Path && primitive->path == node[@"path"]), @"bounds": boundsValue}];
     }
     NSData *result = [NSJSONSerialization dataWithJSONObject:output options:0 error:nil];
     if (!result) { std::cout << "null\n"; continue; }
@@ -60,8 +73,8 @@ int main() {
 }`
 
 type Metrics = Readonly<{ width: number; height: number; em: number; ex: number }>
-type Expected = Readonly<{ kind: 'Empty' | 'Path' | 'Rectangle' | 'Ellipse' | 'Line'; values?: readonly number[]; path?: unknown; pathIdentity?: boolean }> | null
-type Vector = Readonly<{ name: string; svg: string; expected: Expected; metrics?: Metrics }>
+type Expected = Readonly<{ kind: 'Empty' | 'Path' | 'Rectangle' | 'Ellipse' | 'Line'; values?: readonly number[]; path?: unknown; pathIdentity?: boolean; bounds?: Readonly<{ empty: boolean; box: readonly number[] }> }> | null
+type Vector = Readonly<{ name: string; svg: string; expected: Expected; metrics?: Metrics; geometry?: boolean }>
 const viewport: Metrics = { width: 200, height: 100, em: 10, ex: 5 }
 const vectors: readonly Vector[] = [
   { name: 'rectangle percentage radii copy before clamp', svg: '<svg><rect x="10%" y="20%" width="50%" height="40%" rx="50%"/></svg>', expected: { kind: 'Rectangle', values: [20, 20, 100, 40, 50, 20] } },
@@ -92,6 +105,22 @@ const vectors: readonly Vector[] = [
   { name: 'negative font metrics are rejected', svg: '<svg><line x1="1em" x2="2"/></svg>', expected: null, metrics: { ...viewport, em: -1 } },
   { name: 'nonfinite font metrics are rejected', svg: '<svg><line x1="1ex" x2="2"/></svg>', expected: null, metrics: { ...viewport, ex: Number.NaN } },
   { name: 'pixel lengths do not need font metrics', svg: '<svg><line x1="1px" x2="2px"/></svg>', expected: null, metrics: { ...viewport, em: Number.POSITIVE_INFINITY } },
+  { name: 'geometry purpose retains a positioned zero-width rectangle', svg: '<svg><rect x="10" y="20" width="0" height="4"/></svg>', expected: { kind: 'Rectangle', values: [10, 20, 0, 4, 0, 0], bounds: { empty: false, box: [10, 20, 0, 4] } }, geometry: true },
+  { name: 'geometry purpose retains a positioned zero-height rectangle', svg: '<svg><rect x="3" y="7" width="5" height="0"/></svg>', expected: { kind: 'Rectangle', values: [3, 7, 5, 0, 0, 0], bounds: { empty: false, box: [3, 7, 5, 0] } }, geometry: true },
+  { name: 'geometry purpose retains a rectangle with both dimensions zero', svg: '<svg><rect x="-2" y="9" width="0" height="0"/></svg>', expected: { kind: 'Rectangle', values: [-2, 9, 0, 0, 0, 0], bounds: { empty: false, box: [-2, 9, 0, 0] } }, geometry: true },
+  { name: 'zero-width rectangle radius resolves then clamps to zero', svg: '<svg><rect x="10" y="20" width="0" height="8" rx="3"/></svg>', expected: { kind: 'Rectangle', values: [10, 20, 0, 8, 0, 3], bounds: { empty: false, box: [10, 20, 0, 8] } }, geometry: true },
+  { name: 'zero-width rectangle affine bounds include its transformed edge', svg: '<svg><rect x="10" y="20" width="0" height="4" transform="matrix(1 0 2 1 0 0)"/></svg>', expected: { kind: 'Rectangle', values: [10, 20, 0, 4, 0, 0], bounds: { empty: false, box: [50, 20, 8, 4] } }, geometry: true },
+  { name: 'zero-radius positioned circle retains center geometry', svg: '<svg><circle cx="5" cy="6" r="0"/></svg>', expected: { kind: 'Ellipse', values: [5, 6, 0, 0, 0, 0], bounds: { empty: false, box: [5, 6, 0, 0] } }, geometry: true },
+  { name: 'circle with missing radius retains its center as geometry', svg: '<svg><circle cx="5" cy="6"/></svg>', expected: { kind: 'Ellipse', values: [5, 6, 0, 0, 0, 0], bounds: { empty: false, box: [5, 6, 0, 0] } }, geometry: true },
+  { name: 'ellipse keeps its positive vertical axis when horizontal radius is zero', svg: '<svg><ellipse cx="3" cy="4" rx="0" ry="4" transform="matrix(1 0 2 1 0 0)"/></svg>', expected: { kind: 'Ellipse', values: [3, 4, 0, 4, 0, 0], bounds: { empty: false, box: [3, 0, 16, 8] } }, geometry: true },
+  { name: 'ellipse keeps its positive horizontal axis when vertical radius is zero', svg: '<svg><ellipse cx="3" cy="4" rx="4" ry="0"/></svg>', expected: { kind: 'Ellipse', values: [3, 4, 4, 0, 0, 0], bounds: { empty: false, box: [-1, 4, 8, 0] } }, geometry: true },
+  { name: 'ellipse with both radii absent retains its positioned center', svg: '<svg><ellipse cx="3" cy="4"/></svg>', expected: { kind: 'Ellipse', values: [3, 4, 0, 0, 0, 0], bounds: { empty: false, box: [3, 4, 0, 0] } }, geometry: true },
+  { name: 'ellipse copies a zero missing radius', svg: '<svg><ellipse cx="3" cy="4" ry="0"/></svg>', expected: { kind: 'Ellipse', values: [3, 4, 0, 0, 0, 0], bounds: { empty: false, box: [3, 4, 0, 0] } }, geometry: true },
+  { name: 'ellipse copies a positive missing radius', svg: '<svg><ellipse cx="3" cy="4" ry="2"/></svg>', expected: { kind: 'Ellipse', values: [3, 4, 2, 2, 0, 0], bounds: { empty: false, box: [1, 2, 4, 4] } }, geometry: true },
+  { name: 'zero-axis geometry resolves percentages and font units', svg: '<svg><rect x="10%" y="2em" width="0%" height="4ex"/></svg>', expected: { kind: 'Rectangle', values: [20, 20, 0, 20, 0, 0], bounds: { empty: false, box: [20, 20, 0, 20] } }, geometry: true },
+  { name: 'geometry endpoint overflow remains rejected', svg: '<svg><rect x="999999999" width="2" height="1"/></svg>', expected: null, geometry: true },
+  { name: 'invalid supplied metrics remain rejected for geometry', svg: '<svg><rect x="10" y="20" width="0" height="4"/></svg>', expected: null, geometry: true, metrics: { ...viewport, ex: Number.NaN } },
+  { name: 'geometry path retains the validated path array and exact bounds', svg: '<svg><path d="M1 2L3 4"/></svg>', expected: { kind: 'Path', path: [[0, 1, 2], [1, 3, 4]], pathIdentity: true, bounds: { empty: false, box: [1, 2, 2, 2] } }, geometry: true },
 ]
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
@@ -144,7 +173,7 @@ test('native SVG primitive resolver matches the validated host geometry model', 
     const input = models.map(({ vector, model }) => {
       const metrics = vector.metrics ?? viewport
       const fmt = (value: number): string => Number.isNaN(value) ? 'nan' : value === Number.POSITIVE_INFINITY ? 'inf' : value === Number.NEGATIVE_INFINITY ? '-inf' : String(value)
-      return `${fmt(metrics.width)} ${fmt(metrics.height)} ${fmt(metrics.em)} ${fmt(metrics.ex)}\t${JSON.stringify(model)}\n`
+      return `${fmt(metrics.width)} ${fmt(metrics.height)} ${fmt(metrics.em)} ${fmt(metrics.ex)} ${vector.geometry ? 'geometry' : 'paint'}\t${JSON.stringify(model)}\n`
     }).join('')
     reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
     const result = await runOwned(reader, input, 15_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
@@ -162,7 +191,7 @@ test('native SVG primitive resolver matches the validated host geometry model', 
       }
       const expected = vector.expected
       assert.ok(value && typeof value === 'object', `${vector.name}: returns a primitive`)
-      const primitive = value as { kind: string; values: unknown; path: unknown; pathIdentity: boolean }
+      const primitive = value as { kind: string; values: unknown; path: unknown; pathIdentity: boolean; bounds: unknown }
       assert.equal(primitive.kind, expected.kind, `${vector.name}: kind`)
       closeValues(primitive.values, expected.values ?? [0, 0, 0, 0, 0, 0], vector.name)
       if (expected.kind === 'Path') {
@@ -171,6 +200,9 @@ test('native SVG primitive resolver matches the validated host geometry model', 
       } else {
         assert.equal(primitive.path, null, `${vector.name}: nonpath primitive has no path array`)
         assert.equal(primitive.pathIdentity, false)
+      }
+      if (expected.bounds) {
+        assert.deepEqual(primitive.bounds, { empty: expected.bounds.empty, box: expected.bounds.box }, `${vector.name}: analytical geometry bounds`)
       }
     })
     assert.ok(actual.every(results => results[0] === null), 'the SVG container itself is not a primitive')

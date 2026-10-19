@@ -10,6 +10,8 @@
 
 namespace UserRaycastMenuSVGPrimitives {
 enum class Kind { Empty, Path, Rectangle, Ellipse, Line };
+// Bounds retain positioned zero-size geometry even when painting skips it.
+enum class Purpose { Paint, Geometry };
 struct Primitive {
   Kind kind = Kind::Empty;
   std::array<double, 6> values{};
@@ -56,7 +58,8 @@ inline Primitive empty() { return Primitive{}; }
 inline bool extrema(double center, double radius) { return endpoint(center - radius) && endpoint(center + radius); }
 }
 
-inline std::optional<Primitive> resolve(NSDictionary *node, double viewportWidth, double viewportHeight, double em, double ex) {
+inline std::optional<Primitive> resolve(NSDictionary *node, double viewportWidth, double viewportHeight, double em, double ex,
+                                       Purpose purpose=Purpose::Paint) {
   if (![node isKindOfClass:NSDictionary.class] || !detail::finiteViewport(viewportWidth, viewportHeight) ||
       !detail::bounded(em) || !detail::bounded(ex) || em < 0 || ex < 0) return std::nullopt;
   id kindValue = node[@"kind"];
@@ -77,7 +80,7 @@ inline std::optional<Primitive> resolve(NSDictionary *node, double viewportWidth
         !detail::axisLength(node, @"y", viewportHeight, em, ex, 0, y, unused) ||
         !detail::axisLength(node, @"width", viewportWidth, em, ex, 0, width, unused, true) ||
         !detail::axisLength(node, @"height", viewportHeight, em, ex, 0, height, unused, true)) return std::nullopt;
-    if (!width || !height) return detail::empty();
+    if ((!width || !height) && purpose==Purpose::Paint) return detail::empty();
     const double right = x + width, bottom = y + height;
     if (!detail::endpoint(x) || !detail::endpoint(y) || !detail::endpoint(right) || !detail::endpoint(bottom)) return std::nullopt;
     if (!detail::axisLength(node, @"rx", width, em, ex, 0, first, hasFirst, true) ||
@@ -94,7 +97,7 @@ inline std::optional<Primitive> resolve(NSDictionary *node, double viewportWidth
         !detail::axisLength(node, @"cy", viewportHeight, em, ex, 0, y, unused)) return std::nullopt;
     const double diagonal = std::sqrt((viewportWidth * viewportWidth + viewportHeight * viewportHeight) / 2);
     if (!detail::axisLength(node, @"r", diagonal, em, ex, 0, first, hasFirst, true)) return std::nullopt;
-    if (!first) return detail::empty();
+    if (!first && purpose==Purpose::Paint) return detail::empty();
     if (!detail::endpoint(x) || !detail::endpoint(y) || !detail::extrema(x, first) || !detail::extrema(y, first)) return std::nullopt;
     Primitive result; result.kind = Kind::Ellipse; result.values = {x, y, first, first, 0, 0}; return result;
   }
@@ -104,10 +107,10 @@ inline std::optional<Primitive> resolve(NSDictionary *node, double viewportWidth
         !detail::axisLength(node, @"cy", viewportHeight, em, ex, 0, y, unused) ||
         !detail::axisLength(node, @"rx", viewportWidth, em, ex, 0, first, hasFirst, true) ||
         !detail::axisLength(node, @"ry", viewportHeight, em, ex, 0, second, hasSecond, true)) return std::nullopt;
-    if (!hasFirst && !hasSecond) return detail::empty();
+    if (!hasFirst && !hasSecond && purpose==Purpose::Paint) return detail::empty();
     if (!hasFirst) first = second;
     else if (!hasSecond) second = first;
-    if (!first || !second) return detail::empty();
+    if ((!first || !second) && purpose==Purpose::Paint) return detail::empty();
     if (!detail::endpoint(x) || !detail::endpoint(y) || !detail::extrema(x, first) || !detail::extrema(y, second)) return std::nullopt;
     Primitive result; result.kind = Kind::Ellipse; result.values = {x, y, first, second, 0, 0}; return result;
   }
