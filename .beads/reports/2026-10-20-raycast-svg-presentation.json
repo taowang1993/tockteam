@@ -1,0 +1,2141 @@
+{
+  "schemaVersion": 1,
+  "verification": {
+    "sourceCommit": "b217d682f7501c9358d0abb69e261f0aab07ab02",
+    "beads": "tockteam-qwzg.8.14.13.3",
+    "parentBeads": "tockteam-qwzg.8.14.13",
+    "report": ".beads/reports/2026-10-20-raycast-svg-presentation.md",
+    "proof": ".beads/reports/2026-10-20-raycast-svg-presentation.json",
+    "parentPassed": 89,
+    "independentPassed": 23,
+    "countsOverlap": true,
+    "typecheckExit": 0,
+    "confirmedFindings": 5,
+    "fixedFindings": 5,
+    "openConfirmedFindings": 0,
+    "nativeAdmission": false,
+    "nativeDrawing": false,
+    "fullSVGSupport": false,
+    "fullAcceptance": false
+  },
+  "sourcePins": [
+    {
+      "path": "src/user-raycast-svg-declarations.ts",
+      "sha256": "27ff32d4b9ded2142b2e7c0f3aee33638aa026f0610718a6e59eb3a47f927a36"
+    },
+    {
+      "path": "src/user-raycast-svg-style.ts",
+      "sha256": "6d5f77092ea059e4bcf91f6c449a2d453a2024a89c2198f22ca37e9976d844df"
+    },
+    {
+      "path": "src/user-raycast-svg-font-values.ts",
+      "sha256": "b3d3a251662042a168d2f761cf7f59a8ac4b31b74cea33fd74c4984908dfad56"
+    },
+    {
+      "path": "src/user-raycast-svg-values.ts",
+      "sha256": "df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b"
+    },
+    {
+      "path": "src/user-raycast-svg-content.ts",
+      "sha256": "0788023de4b0dad135061578221ca88c8d4d0ba8da9dc82a4e2ff17bf2900630"
+    },
+    {
+      "path": "src/user-raycast-svg-palette.ts",
+      "sha256": "2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81"
+    },
+    {
+      "path": "tests/user-raycast-svg-declarations.test.ts",
+      "sha256": "0988f7bf51188147415167170c232bec46b52acf65de268fb7b86644f5b2211c"
+    },
+    {
+      "path": "tests/user-raycast-svg-style.test.ts",
+      "sha256": "6c478ca605b6e269e1a1d287166aca76bafb593e622a813054909771002c7af3"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-values.test.ts",
+      "sha256": "b43470b19ab00d53fa60591d7c10fc18ee08d41cc55d921bbdc88b02abbe9410"
+    },
+    {
+      "path": "tests/user-raycast-svg-values.test.ts",
+      "sha256": "1371d79ef110ea2d75853d5a74195341860fe9b5ef673949664f55232f4172d9"
+    },
+    {
+      "path": "tests/user-raycast-image-browser-palette.test.ts",
+      "sha256": "e0cda9eeff8f8f808a9c275a6060fd8284e9bb66332e60ec755f83c296d9f644"
+    }
+  ],
+  "inputPins": [
+    {
+      "path": "src/user-raycast-css-color.ts",
+      "sha256": "c7a3d9fd73cb506471849c7d0ea78d7f8b622ba84de9f574e94330dfa44fd910"
+    },
+    {
+      "path": "src/user-raycast-image-color.ts",
+      "sha256": "e626333384089a451523ea6fd1a210ebc2c597fb6e01d0b59e49d6d59c953afe"
+    },
+    {
+      "path": "src/user-raycast-svg.ts",
+      "sha256": "20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a"
+    },
+    {
+      "path": "src/user-raycast-image-tint.ts",
+      "sha256": "eeba1650ceb5f90fb50c8234b97518703efb25868248a75e6cd4013623731501"
+    },
+    {
+      "path": "src/user-raycast-grid-content.ts",
+      "sha256": "74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7"
+    },
+    {
+      "path": "src/user-raycast-image-emoji.ts",
+      "sha256": "acd306f76a05cff3f9d2c0bba0e97c567696c7d97b4f0c5784e57dcd17cde1ba"
+    }
+  ],
+  "runs": [
+    {
+      "label": "raycast-svg-style-red-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-style.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 1",
+        "ℹ pass 0",
+        "ℹ fail 1",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-red-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-red-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-red-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-green-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-style.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 1",
+        "ℹ pass 1",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-green-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-green-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-green-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-properties-red-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-style.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 3",
+        "ℹ pass 1",
+        "ℹ fail 2",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-properties-red-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-properties-red-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-properties-red-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-properties-green-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-style.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 3",
+        "ℹ pass 3",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-properties-green-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-properties-green-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-properties-green-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-bounds-red-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-style.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 4",
+        "ℹ pass 3",
+        "ℹ fail 1",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-bounds-red-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-bounds-red-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-bounds-red-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-bounds-green-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-style.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 4",
+        "ℹ pass 4",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-bounds-green-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-bounds-green-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-bounds-green-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-types-20261020-a",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "summary": [
+        "tests/user-raycast-svg-font-values.test.ts(7,25): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'.",
+        "tests/user-raycast-svg-font-values.test.ts(13,11): error TS2339: Property 'userRaycastSVGFontFamily' does not exist on type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'.",
+        "tests/user-raycast-svg-font-values.test.ts(27,11): error TS2339: Property 'userRaycastSVGFontFamily' does not exist on type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'.",
+        "tests/user-raycast-svg-font-values.test.ts(36,11): error TS2339: Property 'userRaycastSVGFontSize' does not exist on type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'.",
+        "tests/user-raycast-svg-font-values.test.ts(45,11): error TS2339: Property 'userRaycastSVGFontWeight' does not exist on type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'."
+      ],
+      "rootPath": "/tmp/raycast-svg-style-types-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-types-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-types-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-font-identity-red-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-font-values.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 5",
+        "ℹ pass 4",
+        "ℹ fail 1",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-font-identity-red-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-font-identity-red-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-font-identity-red-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-font-identity-green-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-font-values.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 5",
+        "ℹ pass 5",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-font-identity-green-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-font-identity-green-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-font-identity-green-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-fonts-red-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-style.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 5",
+        "ℹ pass 4",
+        "ℹ fail 1",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-fonts-red-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-fonts-red-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-fonts-red-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-length-case-red-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-values.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 3",
+        "ℹ pass 2",
+        "ℹ fail 1",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-length-case-red-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-length-case-red-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-length-case-red-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-fonts-green-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-style.test.ts",
+        "tests/user-raycast-svg-values.test.ts",
+        "tests/user-raycast-svg-font-values.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 13",
+        "ℹ pass 13",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-fonts-green-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-fonts-green-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-fonts-green-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-regression-20261020-a",
+      "args": [
+        "--test",
+        "--test-concurrency=2",
+        "--test-timeout=90000",
+        "tests/user-raycast-svg-style.test.ts",
+        "tests/user-raycast-svg-font-values.test.ts",
+        "tests/user-raycast-svg-values.test.ts",
+        "tests/user-raycast-svg-color.test.ts",
+        "tests/user-raycast-svg-path.test.ts",
+        "tests/user-raycast-svg-geometry.test.ts",
+        "tests/user-raycast-svg-document.test.ts",
+        "tests/user-raycast-svg.test.ts",
+        "tests/user-raycast-image-color.test.ts",
+        "tests/user-raycast-image-tint.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 38",
+        "ℹ pass 38",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-regression-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-regression-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-regression-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-types-20261020-b",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "summary": [],
+      "rootPath": "/tmp/raycast-svg-style-types-20261020-b-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-types-20261020-b-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-types-20261020-b.log"
+    },
+    {
+      "label": "raycast-svg-declarations-red-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-declarations.test.ts",
+        "tests/user-raycast-svg-style.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 9",
+        "ℹ pass 6",
+        "ℹ fail 3",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-declarations-red-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-declarations-red-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-declarations-red-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-declarations-green-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-declarations.test.ts",
+        "tests/user-raycast-svg-style.test.ts",
+        "tests/user-raycast-svg.test.ts",
+        "tests/user-raycast-image-browser-palette.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 18",
+        "ℹ pass 18",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-declarations-green-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-declarations-green-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-declarations-green-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-regression-20261020-b",
+      "args": [
+        "--test",
+        "--test-concurrency=2",
+        "--test-timeout=90000",
+        "tests/user-raycast-svg.test.ts",
+        "tests/user-raycast-svg-document.test.ts",
+        "tests/user-raycast-svg-path.test.ts",
+        "tests/user-raycast-svg-geometry.test.ts",
+        "tests/user-raycast-svg-color.test.ts",
+        "tests/user-raycast-svg-values.test.ts",
+        "tests/user-raycast-svg-font-values.test.ts",
+        "tests/user-raycast-svg-style.test.ts",
+        "tests/user-raycast-svg-declarations.test.ts",
+        "tests/user-raycast-image-browser-palette.test.ts",
+        "tests/user-raycast-image-color.test.ts",
+        "tests/user-raycast-image-tint.test.ts",
+        "tests/user-raycast-menu-artwork.test.ts",
+        "tests/user-raycast-grid-content.test.ts",
+        "tests/user-raycast-grid-images.test.ts",
+        "tests/user-raycast-image-resource-fallback-core.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 87",
+        "ℹ pass 87",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-regression-20261020-b-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-regression-20261020-b-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-regression-20261020-b.log"
+    },
+    {
+      "label": "raycast-svg-style-types-20261020-c",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "summary": [],
+      "rootPath": "/tmp/raycast-svg-style-types-20261020-c-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-types-20261020-c-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-types-20261020-c.log"
+    },
+    {
+      "label": "raycast-svg-emoji-font-red-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-font-values.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 6",
+        "ℹ pass 5",
+        "ℹ fail 1",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-emoji-font-red-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-svg-emoji-font-red-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-svg-emoji-font-red-20261020-a.log"
+    },
+    {
+      "label": "raycast-svg-style-regression-20261020-c",
+      "args": [
+        "--test",
+        "--test-concurrency=2",
+        "--test-timeout=90000",
+        "tests/user-raycast-svg.test.ts",
+        "tests/user-raycast-svg-document.test.ts",
+        "tests/user-raycast-svg-path.test.ts",
+        "tests/user-raycast-svg-geometry.test.ts",
+        "tests/user-raycast-svg-color.test.ts",
+        "tests/user-raycast-svg-values.test.ts",
+        "tests/user-raycast-svg-font-values.test.ts",
+        "tests/user-raycast-svg-style.test.ts",
+        "tests/user-raycast-svg-declarations.test.ts",
+        "tests/user-raycast-image-browser-palette.test.ts",
+        "tests/user-raycast-image-color.test.ts",
+        "tests/user-raycast-image-tint.test.ts",
+        "tests/user-raycast-menu-artwork.test.ts",
+        "tests/user-raycast-grid-content.test.ts",
+        "tests/user-raycast-grid-images.test.ts",
+        "tests/user-raycast-image-resource-fallback-core.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 89",
+        "ℹ pass 89",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-svg-style-regression-20261020-c-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-regression-20261020-c-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-regression-20261020-c.log"
+    },
+    {
+      "label": "raycast-svg-style-types-20261020-d",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "summary": [],
+      "rootPath": "/tmp/raycast-svg-style-types-20261020-d-root.json",
+      "manifestPath": "/tmp/raycast-svg-style-types-20261020-d-manifest.json",
+      "logPath": "/tmp/raycast-svg-style-types-20261020-d.log"
+    },
+    {
+      "label": "raycast-font-values-red-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-font-values.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 4",
+        "ℹ pass 0",
+        "ℹ fail 4",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-font-values-red-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-font-values-red-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-font-values-red-20261020-a.log"
+    },
+    {
+      "label": "raycast-font-values-green-20261020-a",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-font-values.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 4",
+        "ℹ pass 2",
+        "ℹ fail 2",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-font-values-green-20261020-a-root.json",
+      "manifestPath": "/tmp/raycast-font-values-green-20261020-a-manifest.json",
+      "logPath": "/tmp/raycast-font-values-green-20261020-a.log"
+    },
+    {
+      "label": "raycast-font-values-green-20261020-b",
+      "args": [
+        "--test",
+        "tests/user-raycast-svg-font-values.test.ts"
+      ],
+      "summary": [
+        "ℹ tests 4",
+        "ℹ pass 4",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "rootPath": "/tmp/raycast-font-values-green-20261020-b-root.json",
+      "manifestPath": "/tmp/raycast-font-values-green-20261020-b-manifest.json",
+      "logPath": "/tmp/raycast-font-values-green-20261020-b.log"
+    }
+  ],
+  "parentCustody": {
+    "path": "/tmp/raycast-svg-style-parent-custody-20261020-a.json",
+    "sha256": "a1d8963df994c35a449d982c15409f4a8a31dfac93a264cb647d7b4be98339ff",
+    "observations": {
+      "createdAt": "2026-10-19T21:07:19.530Z",
+      "scope": "Exactly the 24 parent/helper wrapper and root groups from the SVG presentation checkpoint. No fixture-owned or reviewer-owned groups, no historical-turn identities, no signals.",
+      "records": [
+        {
+          "label": "raycast-svg-style-red-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-red-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-red-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-red-20261020-a.log",
+          "root": {
+            "wrapper": 7077,
+            "rootGroup": 7078,
+            "log": "/tmp/raycast-svg-style-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "f68088378f8b9b455b4802e34e58008ba41d6975c414ac3793e729da6d16fad3"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "rootSHA256": "1012f9de476a122a020daeab6b2b101c8f0972403806bf9d821b8b839b375f4f",
+          "manifestSHA256": "f8f57a03c531f1f859f1b1c58e53021ea9d656d9acaace7dedbe91c62a88bf21",
+          "logSHA256": "75ffbbb3f3c2705bd996fb168f5f7691d9eb36d35e70d427c0b8fd752c3709a8",
+          "summary": [
+            "ℹ tests 1",
+            "ℹ pass 0",
+            "ℹ fail 1",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-green-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-green-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-green-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-green-20261020-a.log",
+          "root": {
+            "wrapper": 7086,
+            "rootGroup": 7087,
+            "log": "/tmp/raycast-svg-style-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "f68088378f8b9b455b4802e34e58008ba41d6975c414ac3793e729da6d16fad3"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "rootSHA256": "9635fc643bf1fe6fd335efd55cdf481cde2fe97054be8481f036e983245e5617",
+          "manifestSHA256": "f8f57a03c531f1f859f1b1c58e53021ea9d656d9acaace7dedbe91c62a88bf21",
+          "logSHA256": "615a13cc9ee04dcc3ddf7935a93ce22f3c09512c3599772d80f25cad84552d22",
+          "summary": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-properties-red-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-properties-red-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-properties-red-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-properties-red-20261020-a.log",
+          "root": {
+            "wrapper": 7158,
+            "rootGroup": 7159,
+            "log": "/tmp/raycast-svg-style-properties-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "e6ff27d07bb99d281e135bd122247a2e1a745aa746eb5111f2c1555577240eb8"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "rootSHA256": "945e5bd4ca5fe2ad27f0a40f34422837a256c42430c41e1abb7a4a75c5c7b423",
+          "manifestSHA256": "a9a9ac0e8c620b773e871fb7b2b35722a1bf25c5cedaec85702f57b11963f531",
+          "logSHA256": "b400959166fc404d7db5244f07cd8bcb9dde337342e710778fe82e998c139cdf",
+          "summary": [
+            "ℹ tests 3",
+            "ℹ pass 1",
+            "ℹ fail 2",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-properties-green-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-properties-green-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-properties-green-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-properties-green-20261020-a.log",
+          "root": {
+            "wrapper": 7173,
+            "rootGroup": 7174,
+            "log": "/tmp/raycast-svg-style-properties-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "e6ff27d07bb99d281e135bd122247a2e1a745aa746eb5111f2c1555577240eb8"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "rootSHA256": "24f812512208f487582829d2df689384fcd4c5e366431fa538feec0d692ef93d",
+          "manifestSHA256": "a9a9ac0e8c620b773e871fb7b2b35722a1bf25c5cedaec85702f57b11963f531",
+          "logSHA256": "818506e730a38b2a39b82425c99c93579ac84e984dc830764664483aab740166",
+          "summary": [
+            "ℹ tests 3",
+            "ℹ pass 3",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-bounds-red-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-bounds-red-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-bounds-red-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-bounds-red-20261020-a.log",
+          "root": {
+            "wrapper": 7201,
+            "rootGroup": 7202,
+            "log": "/tmp/raycast-svg-style-bounds-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "5cf6a1da0c67217512c207bfa800e03f3251eca6cee36195d71f8c3ca2b32ff9"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "rootSHA256": "2e1541752a8fbf927e78552277871b5eece701cea7fc5dac19fc2599f71b3823",
+          "manifestSHA256": "2351c04e7bf75e1dde957b7728ced8f041b2e18aa187fac84b4f6a7c649ef421",
+          "logSHA256": "fba7324e5e1e8cab48508a42da8ab69f7edaed6507f2455d3e02d8c235c831a4",
+          "summary": [
+            "ℹ tests 4",
+            "ℹ pass 3",
+            "ℹ fail 1",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-bounds-green-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-bounds-green-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-bounds-green-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-bounds-green-20261020-a.log",
+          "root": {
+            "wrapper": 7221,
+            "rootGroup": 7222,
+            "log": "/tmp/raycast-svg-style-bounds-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "5cf6a1da0c67217512c207bfa800e03f3251eca6cee36195d71f8c3ca2b32ff9"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "rootSHA256": "15be44dcb948dcbde15c960908e7f9ff18a8e1ded8296da70a1cde25492ab0f6",
+          "manifestSHA256": "2351c04e7bf75e1dde957b7728ced8f041b2e18aa187fac84b4f6a7c649ef421",
+          "logSHA256": "d05e9efb4416dd08ad22d8e478d8b9ea95a081762370301afad5312b6c67474f",
+          "summary": [
+            "ℹ tests 4",
+            "ℹ pass 4",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-types-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-types-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-types-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-types-20261020-a.log",
+          "root": {
+            "wrapper": 7240,
+            "rootGroup": 7241,
+            "log": "/tmp/raycast-svg-style-types-20261020-a.log",
+            "files": []
+          },
+          "manifest": {
+            "files": [],
+            "args": [
+              "node_modules/typescript/bin/tsc",
+              "--noEmit",
+              "--pretty",
+              "false"
+            ]
+          },
+          "rootSHA256": "14b89abdd98194c1628e03c7049e38f377fe7589e07b8792daa0943f39db49e8",
+          "manifestSHA256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+          "logSHA256": "6886320ecc7249018e0f6d4cd74930cdc211e4e4914802038a63cd029c657e7a",
+          "summary": [
+            "tests/user-raycast-svg-font-values.test.ts(7,25): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'.",
+            "tests/user-raycast-svg-font-values.test.ts(13,11): error TS2339: Property 'userRaycastSVGFontFamily' does not exist on type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'.",
+            "tests/user-raycast-svg-font-values.test.ts(27,11): error TS2339: Property 'userRaycastSVGFontFamily' does not exist on type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'.",
+            "tests/user-raycast-svg-font-values.test.ts(36,11): error TS2339: Property 'userRaycastSVGFontSize' does not exist on type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'.",
+            "tests/user-raycast-svg-font-values.test.ts(45,11): error TS2339: Property 'userRaycastSVGFontWeight' does not exist on type 'typeof import(\"/Users/taowang/projects/tockteam/src/user-raycast-svg-font-values\", { with: { \"resolution-mode\": \"import\" } }) | {}'."
+          ]
+        },
+        {
+          "label": "raycast-svg-font-identity-red-20261020-a",
+          "rootPath": "/tmp/raycast-svg-font-identity-red-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-font-identity-red-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-font-identity-red-20261020-a.log",
+          "root": {
+            "wrapper": 7273,
+            "rootGroup": 7274,
+            "log": "/tmp/raycast-svg-font-identity-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "2f6cb05dc24dfa2e8c78977eead2dd9ac5efc336892ed1a1557cc53ad122ec5f"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "rootSHA256": "f577fb5ed5f2f602a3a0aea7ac7a435eaafa787e3cc04b821fd1af587493f33d",
+          "manifestSHA256": "df59880e7298e1f0cc3a4801f994053ec741cf19217514192b9d45a248145b7e",
+          "logSHA256": "1034b3b07cde94ac0a0391dc74a08565ebc1bde862733f3da20ef5b461269fd7",
+          "summary": [
+            "ℹ tests 5",
+            "ℹ pass 4",
+            "ℹ fail 1",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-font-identity-green-20261020-a",
+          "rootPath": "/tmp/raycast-svg-font-identity-green-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-font-identity-green-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-font-identity-green-20261020-a.log",
+          "root": {
+            "wrapper": 7279,
+            "rootGroup": 7280,
+            "log": "/tmp/raycast-svg-font-identity-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "420215aee659bde73ebf9469071109e3d1028d8eed7344282b37e302108f0063"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "rootSHA256": "00c59ed0621502c844129e10075213b5db0e8c28ee3dd008bf692f7cefa7035c",
+          "manifestSHA256": "4c1c0170353b65bdc76b72f66e12d09059da3d6e2a3d59e9dbf10292219e001a",
+          "logSHA256": "a9a6fff952ccdfba1531524ea28fa494dbb66bcdeffafb9eb2d79afe44b74302",
+          "summary": [
+            "ℹ tests 5",
+            "ℹ pass 5",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-fonts-red-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-fonts-red-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-fonts-red-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-fonts-red-20261020-a.log",
+          "root": {
+            "wrapper": 7300,
+            "rootGroup": 7302,
+            "log": "/tmp/raycast-svg-style-fonts-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "6c696f27c2c4d0c8c7b8fab79573c616857bb26b4688328bf39057ed01d29cbb"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "rootSHA256": "9ab9c6ba0ffeb1b1664cdabf4499d5ea54d69e51641b2a03daed822ad4d0e971",
+          "manifestSHA256": "1e9614369d921d714ddf924443e68f0998f2b29a8d27a91ace4c9cf467ed496f",
+          "logSHA256": "255ac52773d4452b87e2f1ed9972ba5aeae8e52096a00dcc6a9fa6d8ff25ebe9",
+          "summary": [
+            "ℹ tests 5",
+            "ℹ pass 4",
+            "ℹ fail 1",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-length-case-red-20261020-a",
+          "rootPath": "/tmp/raycast-svg-length-case-red-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-length-case-red-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-length-case-red-20261020-a.log",
+          "root": {
+            "wrapper": 7301,
+            "rootGroup": 7303,
+            "log": "/tmp/raycast-svg-length-case-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-values.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-values.test.ts",
+                "sha256": "1371d79ef110ea2d75853d5a74195341860fe9b5ef673949664f55232f4172d9"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-values.test.ts"
+            ]
+          },
+          "rootSHA256": "f285fdc025b766584ef8f47d123621a93a1bc2e4371ba714ac3085402b2e8450",
+          "manifestSHA256": "6c4580a305343bc0cb807ae9684b3f5c2d3d310f85a1b3775fd1e3d35dea494d",
+          "logSHA256": "e9c6a3f55eb07e157b5fd3731b8db6f5395f0a828fca89e01aed1a43e903689d",
+          "summary": [
+            "ℹ tests 3",
+            "ℹ pass 2",
+            "ℹ fail 1",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-fonts-green-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-fonts-green-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-fonts-green-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-fonts-green-20261020-a.log",
+          "root": {
+            "wrapper": 7312,
+            "rootGroup": 7313,
+            "log": "/tmp/raycast-svg-style-fonts-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg-values.test.ts",
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "6c696f27c2c4d0c8c7b8fab79573c616857bb26b4688328bf39057ed01d29cbb"
+              },
+              {
+                "path": "tests/user-raycast-svg-values.test.ts",
+                "sha256": "1371d79ef110ea2d75853d5a74195341860fe9b5ef673949664f55232f4172d9"
+              },
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "420215aee659bde73ebf9469071109e3d1028d8eed7344282b37e302108f0063"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg-values.test.ts",
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "rootSHA256": "490f8ce6c4434ed330081bd255cb60a351d75298609fe476ba001bdff78cbe60",
+          "manifestSHA256": "18962a927f475e696e9d61a87e7ba2a0b1d3732d340c2f193e04f5f662a2704c",
+          "logSHA256": "e828fbaf2cca4764308dfaea55b2f5516f0269aaa8c3bc71b7b566ff85998394",
+          "summary": [
+            "ℹ tests 13",
+            "ℹ pass 13",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-regression-20261020-a",
+          "rootPath": "/tmp/raycast-svg-style-regression-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-regression-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-regression-20261020-a.log",
+          "root": {
+            "wrapper": 7321,
+            "rootGroup": 7324,
+            "log": "/tmp/raycast-svg-style-regression-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg-font-values.test.ts",
+              "tests/user-raycast-svg-values.test.ts",
+              "tests/user-raycast-svg-color.test.ts",
+              "tests/user-raycast-svg-path.test.ts",
+              "tests/user-raycast-svg-geometry.test.ts",
+              "tests/user-raycast-svg-document.test.ts",
+              "tests/user-raycast-svg.test.ts",
+              "tests/user-raycast-image-color.test.ts",
+              "tests/user-raycast-image-tint.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "e0d39e766db24e371451fefa794328187e5f0c429717108e488d87f3cc6bcd78"
+              },
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "420215aee659bde73ebf9469071109e3d1028d8eed7344282b37e302108f0063"
+              },
+              {
+                "path": "tests/user-raycast-svg-values.test.ts",
+                "sha256": "1371d79ef110ea2d75853d5a74195341860fe9b5ef673949664f55232f4172d9"
+              },
+              {
+                "path": "tests/user-raycast-svg-color.test.ts",
+                "sha256": "b4bb90b7c7b20f3c8cc5a6af52d1fb1fad78decdc4e33abf0d697b404bb9862b"
+              },
+              {
+                "path": "tests/user-raycast-svg-path.test.ts",
+                "sha256": "9eb20be9d511fa9e8ebe8d64e2acc640fbb62203456445864d8729c884e0aba5"
+              },
+              {
+                "path": "tests/user-raycast-svg-geometry.test.ts",
+                "sha256": "89c1236d75917e69ecc331019f97847e1d67adf048580294de0a98829beda181"
+              },
+              {
+                "path": "tests/user-raycast-svg-document.test.ts",
+                "sha256": "ba34e2c421a2c48232087880e535f48aeb8a80a195905c0399c13299e4c700c2"
+              },
+              {
+                "path": "tests/user-raycast-svg.test.ts",
+                "sha256": "00e24c0721c740968766675c56d1989cb0334b2a9058bb552d2063944f3d4415"
+              },
+              {
+                "path": "tests/user-raycast-image-color.test.ts",
+                "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+              },
+              {
+                "path": "tests/user-raycast-image-tint.test.ts",
+                "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+              }
+            ],
+            "args": [
+              "--test",
+              "--test-concurrency=2",
+              "--test-timeout=90000",
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg-font-values.test.ts",
+              "tests/user-raycast-svg-values.test.ts",
+              "tests/user-raycast-svg-color.test.ts",
+              "tests/user-raycast-svg-path.test.ts",
+              "tests/user-raycast-svg-geometry.test.ts",
+              "tests/user-raycast-svg-document.test.ts",
+              "tests/user-raycast-svg.test.ts",
+              "tests/user-raycast-image-color.test.ts",
+              "tests/user-raycast-image-tint.test.ts"
+            ]
+          },
+          "rootSHA256": "2c27fd4375cc6cc88d7ad59b5443bfe87cfca90137f024e4a2e747e59d660cec",
+          "manifestSHA256": "25ee21ab144ef0e43bf596b451be274c83792fc42f74e19188f114b09b1729ad",
+          "logSHA256": "dfd34ac0f8e9c8dd8ad4856b5a51b34bd959da0f0e9a258cd2fa617d0f5077ad",
+          "summary": [
+            "ℹ tests 38",
+            "ℹ pass 38",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-types-20261020-b",
+          "rootPath": "/tmp/raycast-svg-style-types-20261020-b-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-types-20261020-b-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-types-20261020-b.log",
+          "root": {
+            "wrapper": 7322,
+            "rootGroup": 7323,
+            "log": "/tmp/raycast-svg-style-types-20261020-b.log",
+            "files": []
+          },
+          "manifest": {
+            "files": [],
+            "args": [
+              "node_modules/typescript/bin/tsc",
+              "--noEmit",
+              "--pretty",
+              "false"
+            ]
+          },
+          "rootSHA256": "c784f08c7d313dbbb27f2140125f83bb84c8697f6d46e198b6a1c4194b27a75a",
+          "manifestSHA256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+          "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "summary": []
+        },
+        {
+          "label": "raycast-svg-declarations-red-20261020-a",
+          "rootPath": "/tmp/raycast-svg-declarations-red-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-declarations-red-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-declarations-red-20261020-a.log",
+          "root": {
+            "wrapper": 7485,
+            "rootGroup": 7486,
+            "log": "/tmp/raycast-svg-declarations-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-declarations.test.ts",
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-declarations.test.ts",
+                "sha256": "0988f7bf51188147415167170c232bec46b52acf65de268fb7b86644f5b2211c"
+              },
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "bd3fa09e6ab84ec4d84617b7f3a165550aebd23b94305ef7bb87ec6ccd61447c"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-declarations.test.ts",
+              "tests/user-raycast-svg-style.test.ts"
+            ]
+          },
+          "rootSHA256": "523c379674377d16c5096ab3e055b63d358db1599bdc904122ba32ac2cb87dc4",
+          "manifestSHA256": "42dceac72c9905efb993e61108b8abd3fc0eff0ea78b44b8dee943e82e15d01d",
+          "logSHA256": "b67069044eaf7fa563439d2b58498c7f3a6b913856daa6a36fcf4657b5e5dd36",
+          "summary": [
+            "ℹ tests 9",
+            "ℹ pass 6",
+            "ℹ fail 3",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-declarations-green-20261020-a",
+          "rootPath": "/tmp/raycast-svg-declarations-green-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-declarations-green-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-declarations-green-20261020-a.log",
+          "root": {
+            "wrapper": 7503,
+            "rootGroup": 7504,
+            "log": "/tmp/raycast-svg-declarations-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-declarations.test.ts",
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg.test.ts",
+              "tests/user-raycast-image-browser-palette.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-declarations.test.ts",
+                "sha256": "0988f7bf51188147415167170c232bec46b52acf65de268fb7b86644f5b2211c"
+              },
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "bd3fa09e6ab84ec4d84617b7f3a165550aebd23b94305ef7bb87ec6ccd61447c"
+              },
+              {
+                "path": "tests/user-raycast-svg.test.ts",
+                "sha256": "00e24c0721c740968766675c56d1989cb0334b2a9058bb552d2063944f3d4415"
+              },
+              {
+                "path": "tests/user-raycast-image-browser-palette.test.ts",
+                "sha256": "30d7f7e76c4e526d2e3357773cce61e254a311d725c6ceb933c185b3e0ce3f5a"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-declarations.test.ts",
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg.test.ts",
+              "tests/user-raycast-image-browser-palette.test.ts"
+            ]
+          },
+          "rootSHA256": "45a29a2c0e5fce0b36ce74b1ebd291327afe63aca49f8a9be7fb2bd93b4000a6",
+          "manifestSHA256": "bad35a184b0ca5af02fb6945a1a011cc24414febfdc2903a744746168e7a4461",
+          "logSHA256": "b9227e33161c3faab168c68a5eb5eb5d1492239a8e6e47ff39a6c831bafbd203",
+          "summary": [
+            "ℹ tests 18",
+            "ℹ pass 18",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-regression-20261020-b",
+          "rootPath": "/tmp/raycast-svg-style-regression-20261020-b-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-regression-20261020-b-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-regression-20261020-b.log",
+          "root": {
+            "wrapper": 7541,
+            "rootGroup": 7544,
+            "log": "/tmp/raycast-svg-style-regression-20261020-b.log",
+            "files": [
+              "tests/user-raycast-svg.test.ts",
+              "tests/user-raycast-svg-document.test.ts",
+              "tests/user-raycast-svg-path.test.ts",
+              "tests/user-raycast-svg-geometry.test.ts",
+              "tests/user-raycast-svg-color.test.ts",
+              "tests/user-raycast-svg-values.test.ts",
+              "tests/user-raycast-svg-font-values.test.ts",
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg-declarations.test.ts",
+              "tests/user-raycast-image-browser-palette.test.ts",
+              "tests/user-raycast-image-color.test.ts",
+              "tests/user-raycast-image-tint.test.ts",
+              "tests/user-raycast-menu-artwork.test.ts",
+              "tests/user-raycast-grid-content.test.ts",
+              "tests/user-raycast-grid-images.test.ts",
+              "tests/user-raycast-image-resource-fallback-core.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg.test.ts",
+                "sha256": "00e24c0721c740968766675c56d1989cb0334b2a9058bb552d2063944f3d4415"
+              },
+              {
+                "path": "tests/user-raycast-svg-document.test.ts",
+                "sha256": "ba34e2c421a2c48232087880e535f48aeb8a80a195905c0399c13299e4c700c2"
+              },
+              {
+                "path": "tests/user-raycast-svg-path.test.ts",
+                "sha256": "9eb20be9d511fa9e8ebe8d64e2acc640fbb62203456445864d8729c884e0aba5"
+              },
+              {
+                "path": "tests/user-raycast-svg-geometry.test.ts",
+                "sha256": "89c1236d75917e69ecc331019f97847e1d67adf048580294de0a98829beda181"
+              },
+              {
+                "path": "tests/user-raycast-svg-color.test.ts",
+                "sha256": "b4bb90b7c7b20f3c8cc5a6af52d1fb1fad78decdc4e33abf0d697b404bb9862b"
+              },
+              {
+                "path": "tests/user-raycast-svg-values.test.ts",
+                "sha256": "1371d79ef110ea2d75853d5a74195341860fe9b5ef673949664f55232f4172d9"
+              },
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "420215aee659bde73ebf9469071109e3d1028d8eed7344282b37e302108f0063"
+              },
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "bd3fa09e6ab84ec4d84617b7f3a165550aebd23b94305ef7bb87ec6ccd61447c"
+              },
+              {
+                "path": "tests/user-raycast-svg-declarations.test.ts",
+                "sha256": "0988f7bf51188147415167170c232bec46b52acf65de268fb7b86644f5b2211c"
+              },
+              {
+                "path": "tests/user-raycast-image-browser-palette.test.ts",
+                "sha256": "e0cda9eeff8f8f808a9c275a6060fd8284e9bb66332e60ec755f83c296d9f644"
+              },
+              {
+                "path": "tests/user-raycast-image-color.test.ts",
+                "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+              },
+              {
+                "path": "tests/user-raycast-image-tint.test.ts",
+                "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+              },
+              {
+                "path": "tests/user-raycast-menu-artwork.test.ts",
+                "sha256": "f9c86743e0602bdc6dd8bd04c9e2d68963ebe6bb4f006ae69bd54f9ad8730a39"
+              },
+              {
+                "path": "tests/user-raycast-grid-content.test.ts",
+                "sha256": "7b7039b7666421a3dbe8a1ea45b8b234a26ccf98870ccebfb47e39c586617cc4"
+              },
+              {
+                "path": "tests/user-raycast-grid-images.test.ts",
+                "sha256": "01b450d0786ab76622c7db5bff66dd30aa98c526d3cd4efb5aada052dcb853e9"
+              },
+              {
+                "path": "tests/user-raycast-image-resource-fallback-core.test.ts",
+                "sha256": "d5562e75772741818c0fb83583e3f19542d7f5f1eb492f328758c78a55a6eabf"
+              }
+            ],
+            "args": [
+              "--test",
+              "--test-concurrency=2",
+              "--test-timeout=90000",
+              "tests/user-raycast-svg.test.ts",
+              "tests/user-raycast-svg-document.test.ts",
+              "tests/user-raycast-svg-path.test.ts",
+              "tests/user-raycast-svg-geometry.test.ts",
+              "tests/user-raycast-svg-color.test.ts",
+              "tests/user-raycast-svg-values.test.ts",
+              "tests/user-raycast-svg-font-values.test.ts",
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg-declarations.test.ts",
+              "tests/user-raycast-image-browser-palette.test.ts",
+              "tests/user-raycast-image-color.test.ts",
+              "tests/user-raycast-image-tint.test.ts",
+              "tests/user-raycast-menu-artwork.test.ts",
+              "tests/user-raycast-grid-content.test.ts",
+              "tests/user-raycast-grid-images.test.ts",
+              "tests/user-raycast-image-resource-fallback-core.test.ts"
+            ]
+          },
+          "rootSHA256": "5ac94e6d5de9529053e8ddabc7ff9c7d36b2b4270d713c4420932b88a0d1f5b4",
+          "manifestSHA256": "6a20e33ab79ad7e442effc54bbefbcec44588073e8739057dfa4e49845cbeca2",
+          "logSHA256": "c30641f37a5a936d878fb3fdf4d835aaf8d07562e74b89319d7111a74369135d",
+          "summary": [
+            "ℹ tests 87",
+            "ℹ pass 87",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-types-20261020-c",
+          "rootPath": "/tmp/raycast-svg-style-types-20261020-c-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-types-20261020-c-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-types-20261020-c.log",
+          "root": {
+            "wrapper": 7542,
+            "rootGroup": 7543,
+            "log": "/tmp/raycast-svg-style-types-20261020-c.log",
+            "files": []
+          },
+          "manifest": {
+            "files": [],
+            "args": [
+              "node_modules/typescript/bin/tsc",
+              "--noEmit",
+              "--pretty",
+              "false"
+            ]
+          },
+          "rootSHA256": "495f6caeabe1345a4390cd969dc3bbb0380a4f9116dfe828fcf9c4ff388f83f5",
+          "manifestSHA256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+          "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "summary": []
+        },
+        {
+          "label": "raycast-svg-emoji-font-red-20261020-a",
+          "rootPath": "/tmp/raycast-svg-emoji-font-red-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-svg-emoji-font-red-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-svg-emoji-font-red-20261020-a.log",
+          "root": {
+            "wrapper": 7717,
+            "rootGroup": 7718,
+            "log": "/tmp/raycast-svg-emoji-font-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "b43470b19ab00d53fa60591d7c10fc18ee08d41cc55d921bbdc88b02abbe9410"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "rootSHA256": "5edf807c255e85d58502f50fddac94c29e6026a2309fbaa6f2e91c8e1a6cbcf1",
+          "manifestSHA256": "32401dc091b241488c8594fdabe54dd6c90a059d65adb28e3994c56ea697cb39",
+          "logSHA256": "42f4e85de068ce8f60abefb0d6f2199f1a1652df24f96dc2ec76a03d75ef8361",
+          "summary": [
+            "ℹ tests 6",
+            "ℹ pass 5",
+            "ℹ fail 1",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-regression-20261020-c",
+          "rootPath": "/tmp/raycast-svg-style-regression-20261020-c-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-regression-20261020-c-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-regression-20261020-c.log",
+          "root": {
+            "wrapper": 7723,
+            "rootGroup": 7726,
+            "log": "/tmp/raycast-svg-style-regression-20261020-c.log",
+            "files": [
+              "tests/user-raycast-svg.test.ts",
+              "tests/user-raycast-svg-document.test.ts",
+              "tests/user-raycast-svg-path.test.ts",
+              "tests/user-raycast-svg-geometry.test.ts",
+              "tests/user-raycast-svg-color.test.ts",
+              "tests/user-raycast-svg-values.test.ts",
+              "tests/user-raycast-svg-font-values.test.ts",
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg-declarations.test.ts",
+              "tests/user-raycast-image-browser-palette.test.ts",
+              "tests/user-raycast-image-color.test.ts",
+              "tests/user-raycast-image-tint.test.ts",
+              "tests/user-raycast-menu-artwork.test.ts",
+              "tests/user-raycast-grid-content.test.ts",
+              "tests/user-raycast-grid-images.test.ts",
+              "tests/user-raycast-image-resource-fallback-core.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg.test.ts",
+                "sha256": "00e24c0721c740968766675c56d1989cb0334b2a9058bb552d2063944f3d4415"
+              },
+              {
+                "path": "tests/user-raycast-svg-document.test.ts",
+                "sha256": "ba34e2c421a2c48232087880e535f48aeb8a80a195905c0399c13299e4c700c2"
+              },
+              {
+                "path": "tests/user-raycast-svg-path.test.ts",
+                "sha256": "9eb20be9d511fa9e8ebe8d64e2acc640fbb62203456445864d8729c884e0aba5"
+              },
+              {
+                "path": "tests/user-raycast-svg-geometry.test.ts",
+                "sha256": "89c1236d75917e69ecc331019f97847e1d67adf048580294de0a98829beda181"
+              },
+              {
+                "path": "tests/user-raycast-svg-color.test.ts",
+                "sha256": "b4bb90b7c7b20f3c8cc5a6af52d1fb1fad78decdc4e33abf0d697b404bb9862b"
+              },
+              {
+                "path": "tests/user-raycast-svg-values.test.ts",
+                "sha256": "1371d79ef110ea2d75853d5a74195341860fe9b5ef673949664f55232f4172d9"
+              },
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "b43470b19ab00d53fa60591d7c10fc18ee08d41cc55d921bbdc88b02abbe9410"
+              },
+              {
+                "path": "tests/user-raycast-svg-style.test.ts",
+                "sha256": "6c478ca605b6e269e1a1d287166aca76bafb593e622a813054909771002c7af3"
+              },
+              {
+                "path": "tests/user-raycast-svg-declarations.test.ts",
+                "sha256": "0988f7bf51188147415167170c232bec46b52acf65de268fb7b86644f5b2211c"
+              },
+              {
+                "path": "tests/user-raycast-image-browser-palette.test.ts",
+                "sha256": "e0cda9eeff8f8f808a9c275a6060fd8284e9bb66332e60ec755f83c296d9f644"
+              },
+              {
+                "path": "tests/user-raycast-image-color.test.ts",
+                "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+              },
+              {
+                "path": "tests/user-raycast-image-tint.test.ts",
+                "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+              },
+              {
+                "path": "tests/user-raycast-menu-artwork.test.ts",
+                "sha256": "f9c86743e0602bdc6dd8bd04c9e2d68963ebe6bb4f006ae69bd54f9ad8730a39"
+              },
+              {
+                "path": "tests/user-raycast-grid-content.test.ts",
+                "sha256": "7b7039b7666421a3dbe8a1ea45b8b234a26ccf98870ccebfb47e39c586617cc4"
+              },
+              {
+                "path": "tests/user-raycast-grid-images.test.ts",
+                "sha256": "01b450d0786ab76622c7db5bff66dd30aa98c526d3cd4efb5aada052dcb853e9"
+              },
+              {
+                "path": "tests/user-raycast-image-resource-fallback-core.test.ts",
+                "sha256": "d5562e75772741818c0fb83583e3f19542d7f5f1eb492f328758c78a55a6eabf"
+              }
+            ],
+            "args": [
+              "--test",
+              "--test-concurrency=2",
+              "--test-timeout=90000",
+              "tests/user-raycast-svg.test.ts",
+              "tests/user-raycast-svg-document.test.ts",
+              "tests/user-raycast-svg-path.test.ts",
+              "tests/user-raycast-svg-geometry.test.ts",
+              "tests/user-raycast-svg-color.test.ts",
+              "tests/user-raycast-svg-values.test.ts",
+              "tests/user-raycast-svg-font-values.test.ts",
+              "tests/user-raycast-svg-style.test.ts",
+              "tests/user-raycast-svg-declarations.test.ts",
+              "tests/user-raycast-image-browser-palette.test.ts",
+              "tests/user-raycast-image-color.test.ts",
+              "tests/user-raycast-image-tint.test.ts",
+              "tests/user-raycast-menu-artwork.test.ts",
+              "tests/user-raycast-grid-content.test.ts",
+              "tests/user-raycast-grid-images.test.ts",
+              "tests/user-raycast-image-resource-fallback-core.test.ts"
+            ]
+          },
+          "rootSHA256": "8a043d152ecddcd3fd4048e83435ba886f75dce1b2b9837fadfb975333826695",
+          "manifestSHA256": "6082c2ec1c04f42651970435c69747c8efe77122607eac0698e6acab6952d8e1",
+          "logSHA256": "043911c2c164de1aa8a7c50aa1881de2189c5c7d1d2d211781606b3e36e172c8",
+          "summary": [
+            "ℹ tests 89",
+            "ℹ pass 89",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-svg-style-types-20261020-d",
+          "rootPath": "/tmp/raycast-svg-style-types-20261020-d-root.json",
+          "manifestPath": "/tmp/raycast-svg-style-types-20261020-d-manifest.json",
+          "logPath": "/tmp/raycast-svg-style-types-20261020-d.log",
+          "root": {
+            "wrapper": 7724,
+            "rootGroup": 7725,
+            "log": "/tmp/raycast-svg-style-types-20261020-d.log",
+            "files": []
+          },
+          "manifest": {
+            "files": [],
+            "args": [
+              "node_modules/typescript/bin/tsc",
+              "--noEmit",
+              "--pretty",
+              "false"
+            ]
+          },
+          "rootSHA256": "b106b60e3d8ecdd116fbfbf696c75a12d242948ae5fafdad2ae524ff6270f76e",
+          "manifestSHA256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+          "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "summary": []
+        },
+        {
+          "label": "raycast-font-values-red-20261020-a",
+          "rootPath": "/tmp/raycast-font-values-red-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-font-values-red-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-font-values-red-20261020-a.log",
+          "root": {
+            "wrapper": 7166,
+            "rootGroup": 7167,
+            "log": "/tmp/raycast-font-values-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "785909fae697b2d81f725783ac36cebb4f585935bf116156c6522129bc6bb7ee"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "rootSHA256": "3d4cfb43953e260c87d8552a866a5995fd70a560a8c915c60bc906cd888bd09a",
+          "manifestSHA256": "170c3d9d968df570699547375897f10a7d7eebbc69480e4b9cba2b827dce8782",
+          "logSHA256": "dde60000abd5dd3906c1eb9950253a4e55cb051c28eaecd611088c55df48c229",
+          "summary": [
+            "ℹ tests 4",
+            "ℹ pass 0",
+            "ℹ fail 4",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-font-values-green-20261020-a",
+          "rootPath": "/tmp/raycast-font-values-green-20261020-a-root.json",
+          "manifestPath": "/tmp/raycast-font-values-green-20261020-a-manifest.json",
+          "logPath": "/tmp/raycast-font-values-green-20261020-a.log",
+          "root": {
+            "wrapper": 7196,
+            "rootGroup": 7197,
+            "log": "/tmp/raycast-font-values-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "785909fae697b2d81f725783ac36cebb4f585935bf116156c6522129bc6bb7ee"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "rootSHA256": "0f5e3bc3d7a7824586a31b87d4521639b01af361e640cfc6cd323bba4f9427dc",
+          "manifestSHA256": "170c3d9d968df570699547375897f10a7d7eebbc69480e4b9cba2b827dce8782",
+          "logSHA256": "4d999aa479dfdd007a7f0b76c03ec86d96a671866a425a3117bd9bd6203dbdf7",
+          "summary": [
+            "ℹ tests 4",
+            "ℹ pass 2",
+            "ℹ fail 2",
+            "ℹ skipped 0"
+          ]
+        },
+        {
+          "label": "raycast-font-values-green-20261020-b",
+          "rootPath": "/tmp/raycast-font-values-green-20261020-b-root.json",
+          "manifestPath": "/tmp/raycast-font-values-green-20261020-b-manifest.json",
+          "logPath": "/tmp/raycast-font-values-green-20261020-b.log",
+          "root": {
+            "wrapper": 7217,
+            "rootGroup": 7218,
+            "log": "/tmp/raycast-font-values-green-20261020-b.log",
+            "files": [
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-font-values.test.ts",
+                "sha256": "d25acca34b73753500511f8ef4ca4bf0d0777e6e9e33c9be1f572562ee35dd31"
+              }
+            ],
+            "args": [
+              "--test",
+              "tests/user-raycast-svg-font-values.test.ts"
+            ]
+          },
+          "rootSHA256": "6153e059b5d91e93f0330cc6da1617384e8f195f9906f040f207ae68a6f5bffb",
+          "manifestSHA256": "d4169055388cafc489e206d5d8d22762e45da3f43c0eb613e8ec220970891359",
+          "logSHA256": "f78295d3e6650ea408e511e6fb86a0e7adfa39642acb872e78188ba722252904",
+          "summary": [
+            "ℹ tests 4",
+            "ℹ pass 4",
+            "ℹ fail 0",
+            "ℹ skipped 0"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "pid": 7077,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7078,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7078,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7086,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7087,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7087,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7158,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7159,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7159,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7173,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7174,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7174,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7201,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7202,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7202,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7221,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7222,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7222,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7240,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7241,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7241,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7273,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7274,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7274,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7279,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7280,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7280,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7300,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7302,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7302,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7301,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7303,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7303,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7312,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7313,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7313,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7321,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7324,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7324,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7322,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7323,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7323,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7485,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7486,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7486,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7503,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7504,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7504,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7541,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7544,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7544,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7542,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7543,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7543,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7717,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7718,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7718,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7723,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7726,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7726,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7724,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7725,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7725,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7166,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7167,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7167,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7196,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7197,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7197,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7217,
+          "result": "ESRCH"
+        },
+        {
+          "pid": 7218,
+          "result": "ESRCH"
+        },
+        {
+          "pid": -7218,
+          "result": "ESRCH"
+        }
+      ]
+    },
+    "note": "Already-recorded once-only72 ESRCH probes for24 parent/helper wrappers/root/negative groups; no repeated probes during report generation. Fixture and reviewer groups excluded."
+  },
+  "independentReceiptPins": [
+    {
+      "path": "/tmp/raycast-svg-style-independent-review-20261020-a.json",
+      "sha256": "cb49f80e1792f07e4d11cad84748b0e0ef79bcf297b8ed79fe79da3452baa55c"
+    },
+    {
+      "path": "/tmp/raycast-svg-style-independent-review-20261020-b.json",
+      "sha256": "a5ae930f4b62ef70bc6b47bdbbc4feac45c66fb54bd254e0b0c42973430b71bc"
+    },
+    {
+      "path": "/tmp/raycast-svg-style-independent-review-20261020-c.json",
+      "sha256": "f73091b860d7495bfef843ecf052f587b2a5fdeeb432049057a1f793491d688d"
+    }
+  ],
+  "independentReview": {
+    "task": "Final independent review of SVG presentation and font normalization checkpoint C",
+    "sourceCheckpoint": {
+      "head": "62c982ca6a7d25041a3a0b7116943388d0213f18",
+      "reviewedPaths": [
+        {
+          "path": "src/user-raycast-svg-declarations.ts",
+          "sha256": "27ff32d4b9ded2142b2e7c0f3aee33638aa026f0610718a6e59eb3a47f927a36"
+        },
+        {
+          "path": "src/user-raycast-svg-style.ts",
+          "sha256": "6d5f77092ea059e4bcf91f6c449a2d453a2024a89c2198f22ca37e9976d844df"
+        },
+        {
+          "path": "src/user-raycast-svg-font-values.ts",
+          "sha256": "b3d3a251662042a168d2f761cf7f59a8ac4b31b74cea33fd74c4984908dfad56"
+        },
+        {
+          "path": "src/user-raycast-svg-values.ts",
+          "sha256": "df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b"
+        },
+        {
+          "path": "src/user-raycast-svg-content.ts",
+          "sha256": "0788023de4b0dad135061578221ca88c8d4d0ba8da9dc82a4e2ff17bf2900630"
+        },
+        {
+          "path": "src/user-raycast-svg-palette.ts",
+          "sha256": "2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81"
+        },
+        {
+          "path": "tests/user-raycast-svg-declarations.test.ts",
+          "sha256": "0988f7bf51188147415167170c232bec46b52acf65de268fb7b86644f5b2211c"
+        },
+        {
+          "path": "tests/user-raycast-svg-style.test.ts",
+          "sha256": "6c478ca605b6e269e1a1d287166aca76bafb593e622a813054909771002c7af3"
+        },
+        {
+          "path": "tests/user-raycast-svg-font-values.test.ts",
+          "sha256": "b43470b19ab00d53fa60591d7c10fc18ee08d41cc55d921bbdc88b02abbe9410"
+        },
+        {
+          "path": "tests/user-raycast-svg-values.test.ts",
+          "sha256": "1371d79ef110ea2d75853d5a74195341860fe9b5ef673949664f55232f4172d9"
+        },
+        {
+          "path": "tests/user-raycast-image-browser-palette.test.ts",
+          "sha256": "e0cda9eeff8f8f808a9c275a6060fd8284e9bb66332e60ec755f83c296d9f644"
+        }
+      ],
+      "importedHelpers": [
+        {
+          "path": "src/user-raycast-css-color.ts",
+          "sha256": "c7a3d9fd73cb506471849c7d0ea78d7f8b622ba84de9f574e94330dfa44fd910"
+        },
+        {
+          "path": "src/user-raycast-image-color.ts",
+          "sha256": "e626333384089a451523ea6fd1a210ebc2c597fb6e01d0b59e49d6d59c953afe"
+        },
+        {
+          "path": "src/user-raycast-svg.ts",
+          "sha256": "20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a"
+        },
+        {
+          "path": "src/user-raycast-image-tint.ts",
+          "sha256": "eeba1650ceb5f90fb50c8234b97518703efb25868248a75e6cd4013623731501"
+        },
+        {
+          "path": "src/user-raycast-grid-content.ts",
+          "sha256": "74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7"
+        },
+        {
+          "path": "src/user-raycast-image-emoji.ts",
+          "sha256": "acd306f76a05cff3f9d2c0bba0e97c567696c7d97b4f0c5784e57dcd17cde1ba"
+        }
+      ]
+    },
+    "reviewReferences": {
+      "applied": true,
+      "files": [
+        "/Users/taowang/.agents/skills/review/SKILL.md",
+        "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+      ]
+    },
+    "currentVerdict": {
+      "confirmedFindingCount": 0,
+      "findings": []
+    },
+    "fixedFindings": [
+      {
+        "severity": "P2",
+        "issue": "Quoted semicolons inside font-family values were split at the SVG admission, palette rewrite, and style normalization boundaries.",
+        "status": "Fixed in shared declaration splitter; current admission, palette, and JSDOM tests cover preservation.",
+        "historicalReceipt": "/tmp/raycast-svg-style-independent-review-20261020-a.json",
+        "confirmationReceipt": "/tmp/raycast-svg-style-independent-review-20261020-b.json"
+      },
+      {
+        "severity": "P2",
+        "issue": "The simple generic-family set treated emoji as a generic keyword, rejecting the existing Apple Color Emoji / Segoe UI Emoji fallback chain.",
+        "status": "Fixed by treating emoji and fangsong as literal-family tokens under the reviewed CSS keyword set; current unit and owned-emoji SVG regressions pass."
+      }
+    ],
+    "verification": {
+      "command": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/tmp/tockteam-raycast-swatch-run.mjs",
+        "raycast-svg-style-independent-20261020-c",
+        "--test",
+        "--test-concurrency=2",
+        "--test-timeout=90000",
+        "tests/user-raycast-svg-declarations.test.ts",
+        "tests/user-raycast-svg-style.test.ts",
+        "tests/user-raycast-svg-font-values.test.ts",
+        "tests/user-raycast-svg-values.test.ts",
+        "tests/user-raycast-image-browser-palette.test.ts"
+      ],
+      "exitCode": 0,
+      "tests": {
+        "total": 23,
+        "passed": 23,
+        "failed": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "log": {
+          "path": "/tmp/raycast-svg-style-independent-20261020-c.log",
+          "sha256": "7ead40e392261047b0e51e9bb51cc198c432b49c45de550bcf71e0030657bbde"
+        },
+        "manifest": {
+          "path": "/tmp/raycast-svg-style-independent-20261020-c-manifest.json",
+          "sha256": "f7d23b2dae0106d7554e7461f16411e0049860d7f836072d84988411fff87ee2"
+        },
+        "root": {
+          "path": "/tmp/raycast-svg-style-independent-20261020-c-root.json",
+          "sha256": "aaad4642d4e378c733a00e8d0d7eeb08234efd32b821cca01bb005c65da786c3"
+        }
+      }
+    },
+    "processCustody": {
+      "probesPerformedOnceAfterTerminal": true,
+      "checks": [
+        {
+          "operation": "process.kill(7875, 0)",
+          "identity": "wrapper pid 7875",
+          "outcome": "ESRCH"
+        },
+        {
+          "operation": "process.kill(-7876, 0)",
+          "identity": "negative root-group pid -7876",
+          "outcome": "ESRCH"
+        }
+      ],
+      "noOtherPidsProbed": true
+    },
+    "unverifiedConcerns": [
+      "No native scene consumer, font lookup, font metrics, compositing, or rendered pixel fidelity was exercised.",
+      "The existing safeValue policy still rejects some inert characters inside quoted font names, including @ and comment delimiters; this remains a constrained input policy and was not changed in checkpoint C."
+    ],
+    "scopeLimitations": [
+      "No typecheck was run by this reviewer.",
+      "The browser-path checks are JSDOM-only; no real browser, GUI, native, system, network, third-party, or installed effects were used."
+    ]
+  },
+  "findings": [
+    {
+      "severity": "P2",
+      "impact": "Quoted semicolons rejected valid admitted font data or split color-like text inside a literal font name.",
+      "paths": [
+        "src/user-raycast-svg-content.ts",
+        "src/user-raycast-svg-palette.ts",
+        "src/user-raycast-svg-style.ts"
+      ],
+      "status": "Fixed; shared splitter, Host and JSDOM regression, independent A→B→C."
+    },
+    {
+      "severity": "P2",
+      "impact": "Initial string-only family output lost the difference between quoted literal serif and the generic serif family.",
+      "paths": [
+        "src/user-raycast-svg-font-values.ts"
+      ],
+      "status": "Fixed; tagged literal/generic entries, behavioral RED/GREEN."
+    },
+    {
+      "severity": "P2",
+      "impact": "Misclassifying emoji as a generic token rejected the existing owned Apple Color Emoji / Segoe UI Emoji fallback chain.",
+      "paths": [
+        "src/user-raycast-svg-font-values.ts"
+      ],
+      "status": "Fixed; actual owned emoji SVG and literal-list RED/GREEN, independent C."
+    },
+    {
+      "severity": "P3",
+      "impact": "Initial font parser rejected valid tabs between unquoted family-name words.",
+      "paths": [
+        "src/user-raycast-svg-font-values.ts"
+      ],
+      "status": "Fixed; helper GreenA failure and GreenB regression."
+    },
+    {
+      "severity": "P3",
+      "impact": "Dynamic-import catch in initial test scaffolding failed noEmit and could conceal import failures.",
+      "paths": [
+        "tests/user-raycast-svg-font-values.test.ts"
+      ],
+      "status": "Fixed; static imports; final noEmit0."
+    }
+  ],
+  "setupCorrections": [
+    "Initial helper size expectation XLarge was invalid CSS; corrected to X-Large. This was test setup, not a production defect or behavioral RED."
+  ],
+  "ledgerPins": 597,
+  "limitations": [
+    "No native scene consumer/admission, font lookup, metrics, compositing, decode or drawing was exercised.",
+    "JSDOM tests verify browser data handling without a real browser or screenshot. Supported extended-display tool metadata discovery returned no matches; no display inventory or GUI launch occurred.",
+    "Existing safeValue restrictions on at-signs, escapes, comment delimiters and external resources remain. Typed font helpers can describe more inert names than the admitted source policy accepts.",
+    "Broader89 selection includes owned first-party Grid child and temporary private runtime builds, plus JSDOM. Fixture teardown owns exact process-group retirement and temp cleanup; these are not purely in-process tests.",
+    "No new dependency/runtime, actual native/account/Keychain/clipboard/OS-input effect, third-party extension execution, installed/profile mutation, worktree or push."
+  ]
+}
