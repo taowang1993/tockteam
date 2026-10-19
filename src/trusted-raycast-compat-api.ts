@@ -1,4 +1,5 @@
 import React from 'react'
+import { createHash } from 'node:crypto'
 import { userRaycastMenuSymbol } from './user-raycast-menu-symbol.ts'
 import type { PathLike } from 'node:fs'
 import { resolve } from 'node:path'
@@ -37,7 +38,7 @@ export { Icon, Color }
 import { createUserRaycastOAuthClients } from './user-raycast-oauth-client.ts'
 import type { UserRaycastOAuthCredentialProvider, UserRaycastOAuthRegistrationProvider, UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
 import type { UserRaycastLocalStorageValue } from './user-raycast-storage.ts'
-import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, type UserRaycastFieldKind, type UserRaycastFieldValue } from './user-raycast-contract.ts'
+import { USER_RAYCAST_PROJECTION_NODE_LIMIT, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, type UserRaycastFieldKind, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
 const element = (type: string, props: Record<string, unknown> | null, children: React.ReactNode[] = []) => React.createElement(type, props, ...children)
 const component = (type: string) => (props: Record<string, unknown>) => element(type, props, React.Children.toArray(props.children as React.ReactNode))
@@ -326,22 +327,35 @@ export function configureCompatibility(value: Compatibility): void {
 
 // The selected child keeps these screens mounted; only its active screen crosses the inert boundary.
 const navigationStack: unknown[] = [], navigationKeys: number[] = []
+const navigationFormRoutes: Array<string | undefined> = []
 const navigationReturnCallbacks = new Map<number, () => unknown>()
 let navigationSequence = 0
 let navigationRenderer: ((view: unknown, stack: readonly unknown[], keys: readonly number[]) => void) | undefined
 let runNavigationReturnCallback: ((callback: () => unknown) => void) | undefined
+const pushedFormRoute = (view: unknown): string | undefined => {
+  const parent = navigationStack.length === 0 ? 'root' : navigationFormRoutes.at(-1)
+  if (parent === undefined || !React.isValidElement(view) || view.key === null || Buffer.byteLength(view.key) > 4096) return undefined
+  // Hash the complete keyed ancestry without persisting extension keys or guessing from props.
+  const route = createHash('sha256').update(JSON.stringify(['tockteam.form-route.v1', parent, view.key])).digest('hex')
+  return navigationFormRoutes.includes(route) ? undefined : route
+}
 const renderNavigationTop = (): void => {
   searchHandler = undefined
   searchable = false
   ;(globalThis as { __trustedRaycastSearch?: ((value: string) => void) | undefined }).__trustedRaycastSearch = undefined
-  navigationRenderer?.(navigationStack.length > 0 ? navigationStack[navigationStack.length - 1] : undefined, Object.freeze([...navigationStack]), Object.freeze([...navigationKeys]))
+  const stack = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? [...navigationStack] : navigationStack.map((view, index) => {
+    const route = navigationFormRoutes[index]
+    return route === undefined ? view : React.createElement(NavigationFormScope, { route, children: view as React.ReactNode })
+  })
+  navigationRenderer?.(navigationStack.at(-1), Object.freeze(stack), Object.freeze([...navigationKeys]))
 }
 const pushView = (view: unknown, onPop?: () => unknown): void => {
   if (onPop !== undefined && typeof onPop !== 'function') throw new Error('Invalid navigation return callback')
   if (navigationStack.length >= 32) throw new Error('Navigation stack limit exceeded')
   if (navigationSequence >= Number.MAX_SAFE_INTEGER) throw new Error('Navigation identity limit exceeded')
+  const formRoute = pushedFormRoute(view)
   const key = ++navigationSequence
-  navigationStack.push(view); navigationKeys.push(key)
+  navigationStack.push(view); navigationKeys.push(key); navigationFormRoutes.push(formRoute)
   if (onPop) navigationReturnCallbacks.set(key, onPop)
   renderNavigationTop()
 }
@@ -355,7 +369,7 @@ const popNavigationView = (key: number): void => {
   try { if (callback) { if (runNavigationReturnCallback) runNavigationReturnCallback(callback); else callback() } }
   finally {
     const index = navigationKeys.indexOf(key)
-    if (index !== -1) { navigationKeys.splice(index, 1); navigationStack.splice(index, 1) }
+    if (index !== -1) { navigationKeys.splice(index, 1); navigationStack.splice(index, 1); navigationFormRoutes.splice(index, 1) }
     renderNavigationTop()
   }
 }
@@ -367,6 +381,12 @@ export function useNavigation(): { push: (view: unknown, onPop?: () => void) => 
 
 // Each mounted Form owns its values; no process-global registry outlives that form.
 type StoredFormValue = readonly [UserRaycastFieldKind, UserRaycastFieldValue]
+const NavigationFormContext = React.createContext<{ route: string; slots: Map<string, number> } | null>(null)
+// Private child binding: only explicitly keyed pushed screens receive this scope.
+function NavigationFormScope({ route, children }: { route: string; children: React.ReactNode }): React.ReactNode {
+  const [scope] = React.useState(() => ({ route, slots: new Map<string, number>() }))
+  return React.createElement(NavigationFormContext.Provider, { value: scope }, children)
+}
 const FormContext = React.createContext<{ values: Map<string, UserRaycastFieldValue>; dates: Map<string, unknown>; stored: Map<string, UserRaycastFieldKind>; load(): Map<string, StoredFormValue>; save?: (value: string) => void } | null>(null)
 const DropdownDefaultContext = React.createContext<((value: string) => void) | null>(null)
 const copyFormValue = (value: UserRaycastFieldValue): UserRaycastFieldValue => Array.isArray(value) ? [...value] : value
@@ -407,9 +427,18 @@ const readStoredForm = (raw: string | undefined): Map<string, StoredFormValue> =
   } catch { throw new Error('Stored form values are invalid') }
 }
 let handleSequence = 0
-const form = (props: Record<string, unknown>) => {
-  // ponytail: useId scopes stable mounted form order; add persistent view identity for dynamic navigation.
-  const formId = React.useId()
+const FormRoot = (props: Record<string, unknown>) => {
+  // Keep legacy root/unidentified keys; keyed routes use stable mounted-Form order.
+  const mountedId = React.useId(), scope = React.useContext(NavigationFormContext)
+  const [formId] = React.useState(() => {
+    if (scope === null) return mountedId
+    let slot = scope.slots.get(mountedId)
+    if (slot === undefined) {
+      if (scope.slots.size >= USER_RAYCAST_PROJECTION_NODE_LIMIT) throw new Error('Form identity limit exceeded')
+      slot = scope.slots.size; scope.slots.set(mountedId, slot)
+    }
+    return `route:${scope.route}:form:${slot}`
+  })
   const [state] = React.useState(() => {
     const cache = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? undefined : compatibility.cache?.(`form:${process.env.TOCKTEAM_USER_RAYCAST_COMMAND}`)
     let previous: Map<string, StoredFormValue> | undefined
@@ -538,7 +567,7 @@ const formDescription = (props: Record<string, unknown>) => {
   return element('raycast-form-description', { text: props.text, ...(props.title === undefined ? {} : { title: props.title }) })
 }
 const formSeparator = () => element('raycast-form-separator', {})
-export const Form = Object.assign(form, {
+export const Form = Object.assign(FormRoot, {
   Description: formDescription, Separator: formSeparator, FilePicker: filePicker,
   DatePicker: Object.assign(datePicker, { Type: Object.freeze({ Date: 'date', DateTime: 'date_time' }), isFullDay: isFullDayFormDate }),
   TextField: basicFormField('text', ''), PasswordField: basicFormField('password', ''),

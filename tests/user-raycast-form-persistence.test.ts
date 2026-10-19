@@ -194,3 +194,122 @@ test('distinct keyed pushed Forms do not inherit another editor’s choice after
  t.diagnostic(`Distinct Form identities across restart: ${JSON.stringify({first:firstId,other:f.nodes('raycast-form')[0].props.formId})}`)
  assert.equal(f.field('locale').props.value,'en','a different keyed editor retains its own default without borrowing another screen’s saved value')
 })
+
+test('the same keyed child Form stays isolated under different keyed ancestors after a cold restart', { timeout: 20000 }, async t => {
+ const f=await fixture(t)
+ const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
+ function Editor({title}){const{pop}=useNavigation();return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save Child',onSubmit:()=>pop()}))},React.createElement(Form.Dropdown,{id:'locale',title,defaultValue:'en',storeValue:true},...['en','fr','de'].map(value=>React.createElement(Form.Dropdown.Item,{key:value,value,title:value}))));}
+ function Parent({name}){const{push,pop}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:name,actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Shared Child',onAction:()=>push(React.createElement(Editor,{key:'shared-child',title:name}))}),React.createElement(Action,{title:'Back',onAction:pop}))}));}
+ exports.default=function Root(){const{push}=useNavigation();return React.createElement(List,null,...['Alpha','Beta'].map(name=>React.createElement(List.Item,{key:name,title:name,actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open '+name,onAction:()=>push(React.createElement(Parent,{key:name,name}))}))})));};`
+ const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),label);assert.deepEqual(f.errors,[])}
+ f.select('keyed-ancestor-forms',source);await f.open()
+ const openChild=async(parent:string)=>{assert.equal((await f.act('Open '+parent)).succeeded,true);await until(()=>f.nodes('raycast-action').some(node=>node.props.title==='Open Shared Child'),`${parent} parent is rendered`);assert.equal((await f.act('Open Shared Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,`${parent} child is rendered`)}
+ await openChild('Alpha');const alphaId=f.nodes('raycast-form')[0].props.formId
+ await f.edit('locale','fr');assert.equal((await f.act('Save Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0,'Alpha child returns to its parent')
+ assert.equal(f.cache('keyed-ancestor-forms').get(alphaId),JSON.stringify([['locale','dropdown','fr']]))
+ assert.equal((await f.act('Back')).succeeded,true);await openChild('Beta')
+ const betaId=f.nodes('raycast-form')[0].props.formId
+ assert.notEqual(betaId,alphaId,'the shared child key is scoped by its explicitly keyed parent')
+ assert.equal(f.field('locale').props.value,'en','Beta must not inherit Alpha’s saved value')
+ await f.edit('locale','de');assert.equal((await f.act('Save Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0,'Beta child returns to its parent')
+ assert.equal(f.cache('keyed-ancestor-forms').get(betaId),JSON.stringify([['locale','dropdown','de']]))
+ assert.equal((await f.act('Back')).succeeded,true);await f.open()
+ await openChild('Alpha');assert.equal(f.field('locale').props.value,'fr','Alpha restores after a cold child restart');assert.equal((await f.act('Save Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0,'restored Alpha child returns')
+ assert.equal((await f.act('Back')).succeeded,true);await openChild('Beta');assert.equal(f.field('locale').props.value,'de','Beta restores its distinct value after a cold child restart')
+})
+
+test('stable-order Forms on a keyed screen retain separate values across rerender, pop and cold restart', { timeout: 20000 }, async t => {
+ const f=await fixture(t)
+ const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
+ function Screen(){const{pop}=useNavigation();const[count,setCount]=React.useState(0);const make=(key,title,initial)=>React.createElement(Form,{key,actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save '+title,onSubmit:()=>setCount(value=>value+1)}))},React.createElement(Form.Dropdown,{id:'locale',title,defaultValue:initial,storeValue:true},...['en','fr','de'].map(value=>React.createElement(Form.Dropdown.Item,{key:value,value,title:value}))));return React.createElement(React.Fragment,null,make('first','First','en'),make('second','Second','fr'),React.createElement(List,null,React.createElement(List.Item,{title:'Saved '+count,actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Back From Forms',onAction:pop}))})));}
+ exports.default=function Root(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Open Forms',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Forms',onAction:()=>push(React.createElement(Screen,{key:'settings'}))}))}));};`
+ const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),label);assert.deepEqual(f.errors,[])}
+ const enter=async()=>{assert.equal((await f.act('Open Forms')).succeeded,true);await until(()=>f.nodes('raycast-form').length===2,'the keyed screen renders both Forms')}
+ f.select('stable-keyed-forms',source);await f.open();await enter()
+ const ids=()=>f.nodes('raycast-form').map(node=>node.props.formId),before=ids()
+ assert.equal(new Set(before).size,2,'each mounted Form has its own stored identity')
+ await f.edit('locale','fr',0);assert.equal((await f.act('Save First')).succeeded,true)
+ await until(()=>f.nodes('raycast-list-item').some(node=>node.props.title==='Saved 1'),'submission rerenders the still-mounted screen')
+ assert.deepEqual(ids(),before,'rerender preserves stable Form order and identity')
+ assert.equal(f.field('locale',1).props.value,'fr','the second Form keeps its own default through rerender')
+ await f.edit('locale','de',1);assert.equal((await f.act('Save Second')).succeeded,true)
+ await until(()=>f.nodes('raycast-list-item').some(node=>node.props.title==='Saved 2'),'second submission rerenders both Forms')
+ assert.deepEqual(ids(),before)
+ assert.equal(f.cache('stable-keyed-forms').get(before[0]),JSON.stringify([['locale','dropdown','fr']]))
+ assert.equal(f.cache('stable-keyed-forms').get(before[1]),JSON.stringify([['locale','dropdown','de']]))
+ assert.equal((await f.act('Back From Forms')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0,'the keyed screen is popped')
+ await enter();assert.deepEqual(ids(),before);assert.equal(f.field('locale',0).props.value,'fr');assert.equal(f.field('locale',1).props.value,'de')
+ await f.open();await enter();assert.deepEqual(ids(),before);assert.equal(f.field('locale',0).props.value,'fr','the first ordered Form restores after a cold restart');assert.equal(f.field('locale',1).props.value,'de','the second ordered Form restores after a cold restart')
+})
+
+test('root and unkeyed Forms keep legacy IDs while keyed routes ignore and preserve ambiguous legacy entries', { timeout: 20000 }, async t => {
+ const f=await fixture(t)
+ const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
+ function Editor(){const{pop}=useNavigation();return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save Editor',onSubmit:()=>pop()}))},React.createElement(Form.Dropdown,{id:'locale',defaultValue:'en',storeValue:true},...['en','fr','de'].map(value=>React.createElement(Form.Dropdown.Item,{key:value,value,title:value}))));}
+ exports.default=function Root(){const{push}=useNavigation();return React.createElement(React.Fragment,null,React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save Root',onSubmit:()=>{}}))},React.createElement(Form.Dropdown,{id:'root-choice',defaultValue:'en',storeValue:true},React.createElement(Form.Dropdown.Item,{value:'en',title:'en'}),React.createElement(Form.Dropdown.Item,{value:'fr',title:'fr'}))),React.createElement(List,null,React.createElement(List.Item,{title:'Editors',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Legacy Editor',onAction:()=>push(React.createElement(Editor))}),React.createElement(Action,{title:'Open Keyed Editor',onAction:()=>push(React.createElement(Editor,{key:'stable-editor'}))}))})));};`
+ const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),label);assert.deepEqual(f.errors,[])}
+ const legacyPattern=/^:r[0-9a-z]+:$/
+ f.select('legacy-keyed-form-boundary',source);await f.open()
+ const rootId=f.nodes('raycast-form')[0].props.formId
+ assert.match(rootId,legacyPattern,'the unkeyed root Form keeps its historical React ID')
+ await f.edit('root-choice','fr');assert.equal((await f.act('Save Root')).succeeded,true)
+ await f.open();assert.equal(f.field('root-choice').props.value,'fr','root Form restores through the legacy ID')
+ assert.equal((await f.act('Open Legacy Editor')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the unkeyed editor is rendered')
+ const legacyId=f.nodes('raycast-form')[0].props.formId
+ assert.match(legacyId,legacyPattern,'the unkeyed pushed Form keeps its historical React ID')
+ await f.edit('locale','fr');assert.equal((await f.act('Save Editor')).succeeded,true);await until(()=>f.nodes('raycast-text-field').some(node=>node.props.id==='root-choice'),'the unkeyed editor returns to root')
+ const oldBytes=f.cache('legacy-keyed-form-boundary').get(legacyId)
+ assert.equal(oldBytes,JSON.stringify([['locale','dropdown','fr']]))
+ assert.equal((await f.act('Open Keyed Editor')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the keyed editor is rendered')
+ const keyedId=f.nodes('raycast-form')[0].props.formId
+ assert.notEqual(keyedId,legacyId,'keyed persistence must not alias the ambiguous legacy rN entry')
+ assert.equal(f.field('locale').props.value,'en','keyed route ignores the old unkeyed route value')
+ await f.edit('locale','de');assert.equal((await f.act('Save Editor')).succeeded,true);await until(()=>f.nodes('raycast-text-field').some(node=>node.props.id==='root-choice'),'the keyed editor returns to root')
+ assert.equal(f.cache('legacy-keyed-form-boundary').get(legacyId),oldBytes,'keyed writes leave the ambiguous legacy entry untouched')
+ await f.open();assert.equal(f.field('root-choice').props.value,'fr','root legacy data survives the route write')
+ assert.equal((await f.act('Open Legacy Editor')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1,'the legacy editor reopens')
+ assert.equal(f.nodes('raycast-form')[0].props.formId,legacyId);assert.equal(f.field('locale').props.value,'fr','legacy data was not deleted or rewritten by the keyed route')
+})
+
+test('keyed Form identity slots are bounded for the full lifetime of a mounted screen', { timeout: 45000 }, async t => {
+ const f=await fixture(t)
+ const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
+ function Screen(){const[batch,setBatch]=React.useState(0);return React.createElement(React.Fragment,null,...Array.from({length:64},(_,index)=>React.createElement(Form,{key:batch+':'+index})),React.createElement(List,null,React.createElement(List.Item,{title:'Batch '+batch,actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Next Batch',onAction:()=>setBatch(value=>value+1)}))})));}
+ exports.default=function Root(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Open Keyed Screen',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Keyed Screen',onAction:()=>push(React.createElement(Screen,{key:'long-lived-screen'}))}))}));};`
+ const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+5000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),`${label}: ${f.errors.join('; ')}`);assert.deepEqual(f.errors,[])}
+ f.select('bounded-keyed-form-slots',source);await f.open()
+ assert.equal((await f.act('Open Keyed Screen')).succeeded,true)
+ await until(()=>f.nodes('raycast-form').length===64,'the keyed screen renders 64 empty Forms')
+ // Each committed batch remounts 64 distinct Forms while the keyed screen stays mounted.
+ for(let batch=1;batch<128;batch++){
+  assert.equal((await f.act('Next Batch')).succeeded,true)
+  await until(()=>f.nodes('raycast-list-item')[0]?.props.title===`Batch ${batch}`&&f.nodes('raycast-form').length===64,`batch ${batch} commits within the ordinary projection bound`)
+ }
+ const next=f.nodes('raycast-action').find(node=>node.props.title==='Next Batch')
+ assert.ok(next,'the screen remains actionable at the 8,192-slot boundary')
+ f.manager.send(owner,{sessionId:f.latest().sessionId,revision:f.latest().revision,eventId:next.props.actionEventId,kind:'action'})
+ const deadline=Date.now()+5000
+ while(f.errors.length===0&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10))
+ assert.match(f.errors.join('\n'),/Form identity limit exceeded/,'the 129th batch is rejected before allocating another Form slot')
+})
+
+test('only complete bounded keyed ancestry creates a persistent route, including explicit empty keys', { timeout: 20000 }, async t => {
+ const f=await fixture(t)
+ const until=async(predicate:()=>boolean)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate());assert.deepEqual(f.errors,[])}
+ for(const [index,keys] of [[null,'child'],['parent',null],['parent','🌿'.repeat(1025)],['','']].entries()){
+  const source=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');const keys=${JSON.stringify(keys)};
+   function Editor(){const{pop}=useNavigation();return React.createElement(React.StrictMode,null,React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save',onSubmit:pop}))},React.createElement(Form.Dropdown,{id:'locale',defaultValue:'en',storeValue:true},...['en','fr'].map(value=>React.createElement(Form.Dropdown.Item,{key:value,value,title:value})))));}
+   function Parent(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Parent',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Child',onAction:()=>push(React.createElement(Editor,keys[1]===null?{}:{key:keys[1]}))}))}));}
+   exports.default=function Root(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Root',actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Parent',onAction:()=>push(React.createElement(Parent,keys[0]===null?{}:{key:keys[0]}))}))}));};`
+  f.select(`bounded-route-${index}`,source);await f.open()
+  assert.equal((await f.act('Open Parent')).succeeded,true);await until(()=>f.nodes('raycast-action').some(node=>node.props.title==='Open Child'))
+  assert.equal((await f.act('Open Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1)
+  const id=f.nodes('raycast-form')[0].props.formId
+  assert.match(id,index===3?/^route:[0-9a-f]{64}:form:0$/:/^:r[0-9a-z]+:$/)
+  if(index===3){
+   await f.edit('locale','fr');assert.equal((await f.act('Save')).succeeded,true);await until(()=>f.nodes('raycast-form').length===0)
+   assert.equal((await f.act('Open Child')).succeeded,true);await until(()=>f.nodes('raycast-form').length===1)
+   assert.equal(f.nodes('raycast-form')[0].props.formId,id);assert.equal(f.field('locale').props.value,'fr','empty explicit keys restore under StrictMode without consuming another Form slot')
+  }
+ }
+})
