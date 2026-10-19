@@ -1,0 +1,1334 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d59029136915d3735f98c9825458691e9d7bf4d4",
+  "baselineSourceCheckpoint": "4d25d0c4",
+  "beads": "tockteam-qwzg.8.3.12",
+  "goalComplete": false,
+  "requirementAuditComplete": false,
+  "sourceHashes": {
+    "src/launcher-user-raycast-fields.ts": "09228110e3d9b161bd5e34f5ab14cc36148dd300317940f90784f4b05d69fe12",
+    "src/user-raycast-renderer.ts": "f10d31a1e4f121242e8865002e420e1830d7569aa38fdd8f28d2dec5179e9036",
+    "tests/user-raycast-form-navigation.test.ts": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea"
+  },
+  "runtime": {
+    "node": "24.20.0",
+    "sqlite": "3.53.4",
+    "binarySha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "baseline": {
+    "path": "/tmp/tockteam-raycast-form-navigation-baseline-20261019.json",
+    "sha256": "764ccf8bfef4bf92bd0144f47476dcd11f9a7c561ca2dfe22ace8762f22ef0aa",
+    "oldPins": 371,
+    "unchangedOldPins": 369,
+    "changed": [
+      "src/launcher-user-raycast-fields.ts",
+      "src/user-raycast-renderer.ts"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "P2",
+      "path": "src/user-raycast-renderer.ts:669",
+      "impact": "Forms had no common field-arrow order or cyclic Tab navigation.",
+      "status": "Fixed at source/DOM scope; native and full Form parity remain open."
+    },
+    {
+      "severity": "P2",
+      "path": "src/launcher-user-raycast-fields.ts:224",
+      "impact": "IME-final keys with keyCode229 and isComposingfalse could open or commit a Form choice before the shell guard.",
+      "status": "Fixed at source/DOM scope for Form search, open row and chevron."
+    }
+  ],
+  "redGreen": [
+    {
+      "requirement": "Current form arrows and cyclic Tab/ShiftTab",
+      "red": "raycast-form-navigation-basic-red-20261019",
+      "green": "raycast-form-navigation-basic-green-20261019"
+    },
+    {
+      "requirement": "Closed primary choices follow form arrows; open lists own arrows",
+      "red": "raycast-form-navigation-choice-red-20261019",
+      "green": "raycast-form-navigation-choice-green-20261019"
+    },
+    {
+      "requirement": "ShiftTab closes and clears a Form popup before cycling",
+      "red": "raycast-form-navigation-shift-tab-red-20261019",
+      "green": "raycast-form-navigation-shift-tab-green-20261019"
+    },
+    {
+      "requirement": "Tag remove controls and multiple footer actions remain Tab reachable",
+      "red": "raycast-form-navigation-accessibility-red-20261019",
+      "green": "raycast-form-navigation-accessibility-green-20261019"
+    },
+    {
+      "requirement": "IME-final keyCode229 is left to the input method",
+      "red": "raycast-form-navigation-ime-red-20261019",
+      "green": "raycast-form-navigation-ime-green-20261019"
+    }
+  ],
+  "runs": [
+    {
+      "label": "raycast-form-navigation-baseline-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-baseline-20261019-root.json",
+      "rootSha256": "0dfa6b63623bd0406eb6985f8300b962302c5af4c7395121df03fbdfa64c4a44",
+      "manifestPath": "/tmp/raycast-form-navigation-baseline-20261019-manifest.json",
+      "manifestSha256": "c532c123c2a24c268fd5aa9dc7edeb17c0b02072e9b659e99318ed5935c482fd",
+      "logSha256": "ea4ce6d2147bd6d2cb212bbdcc1b54d4ec5b2fbd2ad23ce503774ac0bb026b4c",
+      "wrapper": 45011,
+      "rootGroup": 45012,
+      "log": "/tmp/raycast-form-navigation-baseline-20261019.log",
+      "files": [
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-field-focus.test.ts"
+      ],
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-field-focus.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "sha256": "f890a4dae215838614ddb03870815a1e746c6fa9fae3a9754b5b01c52fe0abbc"
+        },
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "bd69bc98af96b23e49322e3e92d178df596c8fa80442d552aa9582418dc6b372"
+        },
+        {
+          "path": "tests/user-raycast-field-focus.test.ts",
+          "sha256": "26e5995e07f76bafb07dbac954a8248ab682ce9401e9078cbeb72b2149f5fc2d"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-basic-red-20261019",
+      "exitCode": 1,
+      "rootPath": "/tmp/raycast-form-navigation-basic-red-20261019-root.json",
+      "rootSha256": "c6f9f07b1ce93245ec26138b20ee7566325b9b6347a2ea612493a6fce07f779f",
+      "manifestPath": "/tmp/raycast-form-navigation-basic-red-20261019-manifest.json",
+      "manifestSha256": "ef83276a61b8ef8ae28e6e393f4c3d96ae5b2f7f9117c82033887152b96bf5bf",
+      "logSha256": "b5656d62b68b05e0010501d56a658ceb7c44b3290d8d09351f6fbb319308f3ee",
+      "wrapper": 45285,
+      "rootGroup": 45286,
+      "log": "/tmp/raycast-form-navigation-basic-red-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "2aecc4f9c85945e509e0eab419633b2c7b990779c818e687f0624b9ed1e39dc4"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-basic-green-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-basic-green-20261019-root.json",
+      "rootSha256": "0b18d7d7ed0974f0ff821401c0e5eef2e94dc38ae873eed2ef3a1816a0007df9",
+      "manifestPath": "/tmp/raycast-form-navigation-basic-green-20261019-manifest.json",
+      "manifestSha256": "ef83276a61b8ef8ae28e6e393f4c3d96ae5b2f7f9117c82033887152b96bf5bf",
+      "logSha256": "c1f771f200f13d014dfec54a10d03e91450147c3349b0b3a40db6b5b28314419",
+      "wrapper": 45305,
+      "rootGroup": 45306,
+      "log": "/tmp/raycast-form-navigation-basic-green-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "2aecc4f9c85945e509e0eab419633b2c7b990779c818e687f0624b9ed1e39dc4"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-choice-red-20261019",
+      "exitCode": 1,
+      "rootPath": "/tmp/raycast-form-navigation-choice-red-20261019-root.json",
+      "rootSha256": "ce67aa4b2fa254a66d258ea06c61cc26df9bd3716a801b004329ef468949f177",
+      "manifestPath": "/tmp/raycast-form-navigation-choice-red-20261019-manifest.json",
+      "manifestSha256": "4eee51d4269cac7f176b40c7401ec95b8786ef280df64ec73bff1993f572c4e1",
+      "logSha256": "924d857c861b50d98739dfd638182524aa94ffc8e34a7e806664a36c493483f4",
+      "wrapper": 45818,
+      "rootGroup": 45819,
+      "log": "/tmp/raycast-form-navigation-choice-red-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-name-pattern=closed form choices",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "8321f7e7053dee6c7c72671385b6811b14188679b1411f7b98d3d571d4d1318d"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-choice-green-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-choice-green-20261019-root.json",
+      "rootSha256": "a7109a86aa8f33e61e8aeaab766a09d1f6684b3af09e55af5b102f00d60350fe",
+      "manifestPath": "/tmp/raycast-form-navigation-choice-green-20261019-manifest.json",
+      "manifestSha256": "4ef7e1ecc89352d5e3b5762b0a902f167cf98f1da3d3c00cb86359b393580fd4",
+      "logSha256": "9f9c2092fc41c8bf5c557b7c0c800399cecdcfdb1639d304dc7f5c89725434ac",
+      "wrapper": 45830,
+      "rootGroup": 45831,
+      "log": "/tmp/raycast-form-navigation-choice-green-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "8321f7e7053dee6c7c72671385b6811b14188679b1411f7b98d3d571d4d1318d"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-shift-tab-red-20261019",
+      "exitCode": 1,
+      "rootPath": "/tmp/raycast-form-navigation-shift-tab-red-20261019-root.json",
+      "rootSha256": "b4bd24cad77dcf0f9da08320a5d867df7787d046f7e0df71c101f3059929ee9a",
+      "manifestPath": "/tmp/raycast-form-navigation-shift-tab-red-20261019-manifest.json",
+      "manifestSha256": "0dadeb3c61f5f48d577c9a551df13061badb7ffc1de649fb500ab69e1c92d993",
+      "logSha256": "e3351702f82d56b43785a9c12974b898773a4438d653699297fbbab07d4bf96a",
+      "wrapper": 46049,
+      "rootGroup": 46050,
+      "log": "/tmp/raycast-form-navigation-shift-tab-red-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-name-pattern=Shift.Tab closes",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "1d142277c9cc13c08fe010c6a8d84661f4637c1c3d332fcafe4ac7addea25db9"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-shift-tab-green-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-shift-tab-green-20261019-root.json",
+      "rootSha256": "e5a918d16cdca02aa38f8a11f4a216a7c58657b3ef6f8b9bce26bd1e59b9eeaf",
+      "manifestPath": "/tmp/raycast-form-navigation-shift-tab-green-20261019-manifest.json",
+      "manifestSha256": "ff1d12e92e779acc08aea0bf66f6f2ec5922efbd92375be428c89ba909ab6849",
+      "logSha256": "dc42880408e65646bdf0efc8ea71d4219565db8bf7ebb7c5891bb0f255fa4e94",
+      "wrapper": 46057,
+      "rootGroup": 46058,
+      "log": "/tmp/raycast-form-navigation-shift-tab-green-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "1d142277c9cc13c08fe010c6a8d84661f4637c1c3d332fcafe4ac7addea25db9"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-accessibility-red-20261019",
+      "exitCode": 1,
+      "rootPath": "/tmp/raycast-form-navigation-accessibility-red-20261019-root.json",
+      "rootSha256": "226b6afc209fd7023cb5eadadd29697df849483f1dac383bc261dc92cf7518c8",
+      "manifestPath": "/tmp/raycast-form-navigation-accessibility-red-20261019-manifest.json",
+      "manifestSha256": "73c2678f8f0fcd7f52ac8bd16c24800a561d7a2aa9435441e717f865fa315702",
+      "logSha256": "3e06202552ee7217d0d93a69947729d92c912d4fb37e0829c3648183dd3c833b",
+      "wrapper": 46267,
+      "rootGroup": 46268,
+      "log": "/tmp/raycast-form-navigation-accessibility-red-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-name-pattern=Tab navigation retains",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "4f333faf003c0fbd97cc7af2241ec876751e83af24d165a0939e5b63e368241b"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-accessibility-green-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-accessibility-green-20261019-root.json",
+      "rootSha256": "dd407819be483794263b333862013be11dc87f968df46d60dd050659533a9913",
+      "manifestPath": "/tmp/raycast-form-navigation-accessibility-green-20261019-manifest.json",
+      "manifestSha256": "bd1c898c7616a4b0683b197331863fe8adb801e50c3929e2a60d326e1055e120",
+      "logSha256": "6915bbbef4aba7291a63ac5550b4d72e8afe6f2703bb6652af4de908786e2137",
+      "wrapper": 46292,
+      "rootGroup": 46293,
+      "log": "/tmp/raycast-form-navigation-accessibility-green-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "4f333faf003c0fbd97cc7af2241ec876751e83af24d165a0939e5b63e368241b"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-types-interim-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-types-interim-20261019-root.json",
+      "rootSha256": "cb15ff8a62fb95987f1ba2910e1e7b1d38a2fc6a96a4af42eaff0af913a54a3b",
+      "manifestPath": "/tmp/raycast-form-navigation-types-interim-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapper": 46360,
+      "rootGroup": 46366,
+      "log": "/tmp/raycast-form-navigation-types-interim-20261019.log",
+      "files": [],
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-guards-20261019",
+      "exitCode": 1,
+      "rootPath": "/tmp/raycast-form-navigation-guards-20261019-root.json",
+      "rootSha256": "7d2f52c10b8f266ce81becccb2b0ac70b6687db8561898445aaf51ae73c3c3a8",
+      "manifestPath": "/tmp/raycast-form-navigation-guards-20261019-manifest.json",
+      "manifestSha256": "061afd492587d718337bac63264454d3752d173da071a14e3f133d0f0d6c7036",
+      "logSha256": "ae4f3bd0b321041984fa8d0ebf74dbd00a7dfa93482e6bf7dd3db4ed44b2616f",
+      "wrapper": 46589,
+      "rootGroup": 46590,
+      "log": "/tmp/raycast-form-navigation-guards-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 7,
+      "pass": 6,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "f8ddc800da054a2982a7e2d0f17c08afd598d309ca570b634416c6b59e643c7d"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-ime-red-20261019",
+      "exitCode": 1,
+      "rootPath": "/tmp/raycast-form-navigation-ime-red-20261019-root.json",
+      "rootSha256": "5ff2f66681d94c9b7a147c719d0e48021f237b5facbb478a52b47c64b1dbe421",
+      "manifestPath": "/tmp/raycast-form-navigation-ime-red-20261019-manifest.json",
+      "manifestSha256": "0508c70c60d2f53350b62ba4082fdb1182186f12ca4a4efbfaf7e0ee1ef2aa08",
+      "logSha256": "bbebd43ffd8dbf72412ebd83573ba2a940cb7263a8688bd33d7daa6a891e1f38",
+      "wrapper": 46912,
+      "rootGroup": 46913,
+      "log": "/tmp/raycast-form-navigation-ime-red-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-name-pattern=keyCode 229",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "50510b8fedf51a0332755dfc00e6b3af82af4bd535c69d18b3dc27bdaedfb7af"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-ime-green-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-ime-green-20261019-root.json",
+      "rootSha256": "c9b5abb7c35e78f19b9e010c1005d4b6e0f4c0b85a3a4bd8bd18e62b4c937a78",
+      "manifestPath": "/tmp/raycast-form-navigation-ime-green-20261019-manifest.json",
+      "manifestSha256": "356f80a1643b17f92ca97d5cc790665763677547ecdf686b5547fcee95ff35cb",
+      "logSha256": "36a5e7f8fc7a1a306dc68899d8a5812b0cab3b2dc1bb0878ea78032fc2ee8720",
+      "wrapper": 46921,
+      "rootGroup": 46922,
+      "log": "/tmp/raycast-form-navigation-ime-green-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "50510b8fedf51a0332755dfc00e6b3af82af4bd535c69d18b3dc27bdaedfb7af"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-graphs-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-graphs-20261019-root.json",
+      "rootSha256": "5287d8f4619f83e2159f7c6326d75bac57dd4010dc78ab98054a653c145c9f08",
+      "manifestPath": "/tmp/raycast-form-navigation-graphs-20261019-manifest.json",
+      "manifestSha256": "6932728a95ceba140c7c4d124a1cd9334e4cac8d6907b7ba3456b50abb9f7951",
+      "logSha256": "0b53a0d79990f59738a0c0ccf3df2d7aa72640f6ef506859d3dfc9ea8cc2fa21",
+      "wrapper": 46721,
+      "rootGroup": 46722,
+      "log": "/tmp/raycast-form-navigation-graphs-20261019.log",
+      "files": [],
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "/tmp/tockteam-raycast-form-navigation-graphs-20261019.mjs"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-final-focused-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-final-focused-20261019-root.json",
+      "rootSha256": "1e6c2eb31722318115387036541a9c4b733bb94b3b8649f9fc9189b172d37176",
+      "manifestPath": "/tmp/raycast-form-navigation-final-focused-20261019-manifest.json",
+      "manifestSha256": "c50f803cfc3fb24466f20352c3299b91a520fbe67e7099cc0da715c3acca1a9b",
+      "logSha256": "6efb70bb03552ca982c33f09cf9ad6a2206ec55d5cfd5ca7b29e51d2c8a8c7fd",
+      "wrapper": 46936,
+      "rootGroup": 46937,
+      "log": "/tmp/raycast-form-navigation-final-focused-20261019.log",
+      "files": [
+        "tests/user-raycast-form-choice-image-boundaries.test.ts",
+        "tests/user-raycast-form-choice-images-child.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-form-date-renderer.test.ts",
+        "tests/user-raycast-form-date-reset.test.ts",
+        "tests/user-raycast-form-date.test.ts",
+        "tests/user-raycast-form-editing.test.ts",
+        "tests/user-raycast-form-files-renderer.test.ts",
+        "tests/user-raycast-form-files.test.ts",
+        "tests/user-raycast-form-ipc.test.ts",
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-form-persistence.test.ts",
+        "tests/user-raycast-form-presentation.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-form-values.test.ts",
+        "tests/user-raycast-field-focus.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-search-dropdown-renderer.test.ts",
+        "tests/user-raycast-dropdown-images-renderer.test.ts",
+        "tests/user-raycast-navigation-renderer.test.ts",
+        "tests/user-raycast-command-owner-renderer.test.ts",
+        "tests/user-raycast-renderer.test.ts"
+      ],
+      "tests": 199,
+      "pass": 199,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-form-choice-image-boundaries.test.ts",
+        "tests/user-raycast-form-choice-images-child.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-form-date-renderer.test.ts",
+        "tests/user-raycast-form-date-reset.test.ts",
+        "tests/user-raycast-form-date.test.ts",
+        "tests/user-raycast-form-editing.test.ts",
+        "tests/user-raycast-form-files-renderer.test.ts",
+        "tests/user-raycast-form-files.test.ts",
+        "tests/user-raycast-form-ipc.test.ts",
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-form-persistence.test.ts",
+        "tests/user-raycast-form-presentation.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-form-values.test.ts",
+        "tests/user-raycast-field-focus.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-search-dropdown-renderer.test.ts",
+        "tests/user-raycast-dropdown-images-renderer.test.ts",
+        "tests/user-raycast-navigation-renderer.test.ts",
+        "tests/user-raycast-command-owner-renderer.test.ts",
+        "tests/user-raycast-renderer.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-choice-image-boundaries.test.ts",
+          "sha256": "1056fed8104e6da1b4a76bad2483acaa8fa8cf2cc7a5de7c6618a5d1f0fdaaa2"
+        },
+        {
+          "path": "tests/user-raycast-form-choice-images-child.test.ts",
+          "sha256": "bfe0881a1ba6aa91faa9ad75009a71979b4b7b214d353656ea2bf6d85cfa94af"
+        },
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "bd69bc98af96b23e49322e3e92d178df596c8fa80442d552aa9582418dc6b372"
+        },
+        {
+          "path": "tests/user-raycast-form-date-renderer.test.ts",
+          "sha256": "d60fb1b168f128555ca6af526ef25be02c6e164b777d52d105a0d89a409075ac"
+        },
+        {
+          "path": "tests/user-raycast-form-date-reset.test.ts",
+          "sha256": "821d9cf8b9c2150c2b81a08c1a04637497e48efe9c5a82c2b95afa650fa144c1"
+        },
+        {
+          "path": "tests/user-raycast-form-date.test.ts",
+          "sha256": "76cd95745e2fcc94dd301f078f3e77a9041dd23a6a9f6bef961634a6ff0861ed"
+        },
+        {
+          "path": "tests/user-raycast-form-editing.test.ts",
+          "sha256": "e8e773389a257c6cd186daafab60476a0e0a922cc4e4cb74c9430a03e3d4b6cb"
+        },
+        {
+          "path": "tests/user-raycast-form-files-renderer.test.ts",
+          "sha256": "c02136c339d4daa7098a22ee99fa0a7b22966eb8e74023af2a279d7b5f7bbe31"
+        },
+        {
+          "path": "tests/user-raycast-form-files.test.ts",
+          "sha256": "7b2ff57e5546aa3508717807c110f2a99dc1f610b5a807088f09ee777f326618"
+        },
+        {
+          "path": "tests/user-raycast-form-ipc.test.ts",
+          "sha256": "3567b49bf0b12d297cd9330fd0cc444c120410d757f8f1f528dd3c97c8628fdf"
+        },
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "13defbc7ad409f951d1d16ee57c9cbd04286a978ad8c02b57bfbc08df95d1d2b"
+        },
+        {
+          "path": "tests/user-raycast-form-persistence.test.ts",
+          "sha256": "c40fc7f9d88f3d54f7df45c933891d60f505f5654c782a31e5a50fe58deb79ef"
+        },
+        {
+          "path": "tests/user-raycast-form-presentation.test.ts",
+          "sha256": "842409dff375a8c91a08d654145f3125bd365cc2dc8d32027973dbac8a3a0a12"
+        },
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "sha256": "f890a4dae215838614ddb03870815a1e746c6fa9fae3a9754b5b01c52fe0abbc"
+        },
+        {
+          "path": "tests/user-raycast-form-values.test.ts",
+          "sha256": "3cb088d99a076264ebaeb506b2a53a794f931172f09e2a479f119cd25a657d5d"
+        },
+        {
+          "path": "tests/user-raycast-field-focus.test.ts",
+          "sha256": "26e5995e07f76bafb07dbac954a8248ab682ce9401e9078cbeb72b2149f5fc2d"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "d87cbe65ccc3f8fece2e41123e11a83e4e8d6ae12d69479b09571d547075f262"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+        },
+        {
+          "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "sha256": "e3f0a6f3782633b3ce62d1f82fae24fa9f7fe816c8cee808ac80beaf8c3fa877"
+        },
+        {
+          "path": "tests/user-raycast-navigation-renderer.test.ts",
+          "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-renderer.test.ts",
+          "sha256": "79718118b035bd860f69551dfb6eecb2c0cc7ce308292a5de1fb0a6e626d3502"
+        },
+        {
+          "path": "tests/user-raycast-renderer.test.ts",
+          "sha256": "fb5b3066c9e3ceb50551dd942203221a9894bf17d7a6c7c5fdc95b4cfde663b6"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-final-types-20261019",
+      "exitCode": 2,
+      "rootPath": "/tmp/raycast-form-navigation-final-types-20261019-root.json",
+      "rootSha256": "5b68d345f607ab30781dd6b2ac02cdf0e799d73b3ac96811e804cc6a536bf6db",
+      "manifestPath": "/tmp/raycast-form-navigation-final-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logSha256": "172d2040cc98644380b4a6155c3b62c52de5e0d676ea92ec6071c511cc84687c",
+      "wrapper": 46957,
+      "rootGroup": 46959,
+      "log": "/tmp/raycast-form-navigation-final-types-20261019.log",
+      "files": [],
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-final-graphs-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-final-graphs-20261019-root.json",
+      "rootSha256": "11435d2ab2320126b031213cbea13c4a013147d2d2afb5c28bef7986abd1816f",
+      "manifestPath": "/tmp/raycast-form-navigation-final-graphs-20261019-manifest.json",
+      "manifestSha256": "5a6076fefa5a6955a2274efc0c33ea8da6089a2c6ed82ab58e30c2b587364586",
+      "logSha256": "8e5434259f42e493d6adc604c8b519eea5b905c47597e15a449b71db8b10a580",
+      "wrapper": 47275,
+      "rootGroup": 47280,
+      "log": "/tmp/raycast-form-navigation-final-graphs-20261019.log",
+      "files": [],
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "/tmp/tockteam-raycast-form-navigation-graphs-20261019.mjs",
+        "/tmp/tockteam-raycast-form-navigation-final-graphs-20261019.json"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-final-focused-corrected-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-final-focused-corrected-20261019-root.json",
+      "rootSha256": "c2c4199f0f451630c600f076f360053b0e56de24d8d911d8602dad3ec00e43e8",
+      "manifestPath": "/tmp/raycast-form-navigation-final-focused-corrected-20261019-manifest.json",
+      "manifestSha256": "b81c1d1e2eb4963fd26890e6c3cca646dd5b2e8477c3f106ff2b5cdfc976ec33",
+      "logSha256": "52f1cb6206d1e040060a7a7aafc86b86575391e134608f9a9a45ef53cf39aff2",
+      "wrapper": 47380,
+      "rootGroup": 47381,
+      "log": "/tmp/raycast-form-navigation-final-focused-corrected-20261019.log",
+      "files": [
+        "tests/user-raycast-form-choice-image-boundaries.test.ts",
+        "tests/user-raycast-form-choice-images-child.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-form-date-renderer.test.ts",
+        "tests/user-raycast-form-date-reset.test.ts",
+        "tests/user-raycast-form-date.test.ts",
+        "tests/user-raycast-form-editing.test.ts",
+        "tests/user-raycast-form-files-renderer.test.ts",
+        "tests/user-raycast-form-files.test.ts",
+        "tests/user-raycast-form-ipc.test.ts",
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-form-persistence.test.ts",
+        "tests/user-raycast-form-presentation.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-form-values.test.ts",
+        "tests/user-raycast-field-focus.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-search-dropdown-renderer.test.ts",
+        "tests/user-raycast-dropdown-images-renderer.test.ts",
+        "tests/user-raycast-navigation-renderer.test.ts",
+        "tests/user-raycast-command-owner-renderer.test.ts",
+        "tests/user-raycast-renderer.test.ts"
+      ],
+      "tests": 199,
+      "pass": 199,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-form-choice-image-boundaries.test.ts",
+        "tests/user-raycast-form-choice-images-child.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-form-date-renderer.test.ts",
+        "tests/user-raycast-form-date-reset.test.ts",
+        "tests/user-raycast-form-date.test.ts",
+        "tests/user-raycast-form-editing.test.ts",
+        "tests/user-raycast-form-files-renderer.test.ts",
+        "tests/user-raycast-form-files.test.ts",
+        "tests/user-raycast-form-ipc.test.ts",
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-form-persistence.test.ts",
+        "tests/user-raycast-form-presentation.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-form-values.test.ts",
+        "tests/user-raycast-field-focus.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-search-dropdown-renderer.test.ts",
+        "tests/user-raycast-dropdown-images-renderer.test.ts",
+        "tests/user-raycast-navigation-renderer.test.ts",
+        "tests/user-raycast-command-owner-renderer.test.ts",
+        "tests/user-raycast-renderer.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-choice-image-boundaries.test.ts",
+          "sha256": "1056fed8104e6da1b4a76bad2483acaa8fa8cf2cc7a5de7c6618a5d1f0fdaaa2"
+        },
+        {
+          "path": "tests/user-raycast-form-choice-images-child.test.ts",
+          "sha256": "bfe0881a1ba6aa91faa9ad75009a71979b4b7b214d353656ea2bf6d85cfa94af"
+        },
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "bd69bc98af96b23e49322e3e92d178df596c8fa80442d552aa9582418dc6b372"
+        },
+        {
+          "path": "tests/user-raycast-form-date-renderer.test.ts",
+          "sha256": "d60fb1b168f128555ca6af526ef25be02c6e164b777d52d105a0d89a409075ac"
+        },
+        {
+          "path": "tests/user-raycast-form-date-reset.test.ts",
+          "sha256": "821d9cf8b9c2150c2b81a08c1a04637497e48efe9c5a82c2b95afa650fa144c1"
+        },
+        {
+          "path": "tests/user-raycast-form-date.test.ts",
+          "sha256": "76cd95745e2fcc94dd301f078f3e77a9041dd23a6a9f6bef961634a6ff0861ed"
+        },
+        {
+          "path": "tests/user-raycast-form-editing.test.ts",
+          "sha256": "e8e773389a257c6cd186daafab60476a0e0a922cc4e4cb74c9430a03e3d4b6cb"
+        },
+        {
+          "path": "tests/user-raycast-form-files-renderer.test.ts",
+          "sha256": "c02136c339d4daa7098a22ee99fa0a7b22966eb8e74023af2a279d7b5f7bbe31"
+        },
+        {
+          "path": "tests/user-raycast-form-files.test.ts",
+          "sha256": "7b2ff57e5546aa3508717807c110f2a99dc1f610b5a807088f09ee777f326618"
+        },
+        {
+          "path": "tests/user-raycast-form-ipc.test.ts",
+          "sha256": "3567b49bf0b12d297cd9330fd0cc444c120410d757f8f1f528dd3c97c8628fdf"
+        },
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea"
+        },
+        {
+          "path": "tests/user-raycast-form-persistence.test.ts",
+          "sha256": "c40fc7f9d88f3d54f7df45c933891d60f505f5654c782a31e5a50fe58deb79ef"
+        },
+        {
+          "path": "tests/user-raycast-form-presentation.test.ts",
+          "sha256": "842409dff375a8c91a08d654145f3125bd365cc2dc8d32027973dbac8a3a0a12"
+        },
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "sha256": "f890a4dae215838614ddb03870815a1e746c6fa9fae3a9754b5b01c52fe0abbc"
+        },
+        {
+          "path": "tests/user-raycast-form-values.test.ts",
+          "sha256": "3cb088d99a076264ebaeb506b2a53a794f931172f09e2a479f119cd25a657d5d"
+        },
+        {
+          "path": "tests/user-raycast-field-focus.test.ts",
+          "sha256": "26e5995e07f76bafb07dbac954a8248ab682ce9401e9078cbeb72b2149f5fc2d"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "d87cbe65ccc3f8fece2e41123e11a83e4e8d6ae12d69479b09571d547075f262"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+        },
+        {
+          "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "sha256": "e3f0a6f3782633b3ce62d1f82fae24fa9f7fe816c8cee808ac80beaf8c3fa877"
+        },
+        {
+          "path": "tests/user-raycast-navigation-renderer.test.ts",
+          "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-renderer.test.ts",
+          "sha256": "79718118b035bd860f69551dfb6eecb2c0cc7ce308292a5de1fb0a6e626d3502"
+        },
+        {
+          "path": "tests/user-raycast-renderer.test.ts",
+          "sha256": "fb5b3066c9e3ceb50551dd942203221a9894bf17d7a6c7c5fdc95b4cfde663b6"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-final-types-corrected-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-final-types-corrected-20261019-root.json",
+      "rootSha256": "cc76af29db409df127340c97868a69c6c25b5a10335086c3533213bfafddcb8e",
+      "manifestPath": "/tmp/raycast-form-navigation-final-types-corrected-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapper": 47378,
+      "rootGroup": 47379,
+      "log": "/tmp/raycast-form-navigation-final-types-corrected-20261019.log",
+      "files": [],
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-independent-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-independent-20261019-root.json",
+      "rootSha256": "62096a7df282b82419cfa2a1ff33216c517c2355d25a1eb04f7b725ae934ac74",
+      "manifestPath": "/tmp/raycast-form-navigation-independent-20261019-manifest.json",
+      "manifestSha256": "f59c80c2009a453cc354051e695eb282644af82d4da680850c8c943bdf547966",
+      "logSha256": "c79cca3d64f90c9aa1ac02e7043f4245e69406f602317b4f40b63c10f03d821b",
+      "wrapper": 47344,
+      "rootGroup": 47345,
+      "log": "/tmp/raycast-form-navigation-independent-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-navigation-renderer.test.ts",
+        "tests/user-raycast-search-dropdown-renderer.test.ts"
+      ],
+      "tests": 80,
+      "pass": 80,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-navigation-renderer.test.ts",
+        "tests/user-raycast-search-dropdown-renderer.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "13defbc7ad409f951d1d16ee57c9cbd04286a978ad8c02b57bfbc08df95d1d2b"
+        },
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "sha256": "f890a4dae215838614ddb03870815a1e746c6fa9fae3a9754b5b01c52fe0abbc"
+        },
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "bd69bc98af96b23e49322e3e92d178df596c8fa80442d552aa9582418dc6b372"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "d87cbe65ccc3f8fece2e41123e11a83e4e8d6ae12d69479b09571d547075f262"
+        },
+        {
+          "path": "tests/user-raycast-navigation-renderer.test.ts",
+          "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-form-navigation-independent-corrected-20261019",
+      "exitCode": 0,
+      "rootPath": "/tmp/raycast-form-navigation-independent-corrected-20261019-root.json",
+      "rootSha256": "6032c18a26fc6076e3fc2e6c174452ad6f9a454986b41c890c69822e7dddeaa9",
+      "manifestPath": "/tmp/raycast-form-navigation-independent-corrected-20261019-manifest.json",
+      "manifestSha256": "8102c3c1958340fcb05796af917ea8cdd7f308c765845016cb8738659f0f955d",
+      "logSha256": "437516568ebcc597f476f79ae60d9cd6d48bb31b370db6527b687fbfc84b664f",
+      "wrapper": 47820,
+      "rootGroup": 47821,
+      "log": "/tmp/raycast-form-navigation-independent-corrected-20261019.log",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-form-navigation.test.ts",
+          "sha256": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea"
+        }
+      ],
+      "stopped": true
+    }
+  ],
+  "finalParent": "raycast-form-navigation-final-focused-corrected-20261019",
+  "finalCompiler": "raycast-form-navigation-final-types-corrected-20261019",
+  "review": {
+    "allThreeReferences": true,
+    "independentSourceFindingsAfterFix": 0,
+    "independentTests": 80,
+    "correctedAnnotationIndependentTests": 10,
+    "countsOverlap": true,
+    "annotationOnlyChangeAfter80": true
+  },
+  "graph": {
+    "path": "/tmp/tockteam-raycast-form-navigation-final-graphs-20261019.json",
+    "sha256": "ac3b9bab902d0239410dc73d3a120f58bf7ae94e1e2c6560d0fb6abb3e351df5",
+    "write": false,
+    "serviceStopped": true,
+    "matchingInputs": 1772,
+    "entries": [
+      {
+        "entry": "src/user-raycast-renderer.ts",
+        "inputCount": 1724,
+        "beforeBytes": 253407,
+        "afterBytes": 254741,
+        "deltaBytes": 1334,
+        "externals": []
+      },
+      {
+        "entry": "src/launcher.ts",
+        "inputCount": 1772,
+        "beforeBytes": 508060,
+        "afterBytes": 509397,
+        "deltaBytes": 1337,
+        "externals": []
+      }
+    ]
+  },
+  "cleanup": {
+    "runnerCount": 21,
+    "wrapperAndRootGroupsStopped": true,
+    "reportedCommandGroupsStopped": [
+      46970,
+      46971,
+      46978,
+      46985,
+      46986,
+      46992,
+      46996,
+      46998,
+      47000,
+      47007,
+      47008,
+      47010,
+      47014,
+      47017,
+      47019,
+      47022,
+      47025,
+      47028,
+      47031,
+      47032,
+      47037,
+      47039,
+      47040,
+      47045,
+      47047,
+      47049,
+      47054,
+      47056,
+      47057,
+      47064,
+      47065,
+      47071,
+      47072,
+      47080,
+      47081,
+      47083,
+      47087,
+      47089,
+      47091,
+      47097,
+      47099,
+      47104,
+      47106,
+      47107,
+      47112,
+      47114,
+      47115,
+      47122,
+      47123,
+      47124,
+      47130,
+      47131,
+      47132,
+      47133,
+      47138,
+      47140,
+      47141,
+      47146,
+      47147,
+      47148,
+      47149,
+      47153,
+      47155,
+      47156,
+      47157,
+      47160,
+      47163,
+      47164,
+      47165,
+      47168,
+      47170,
+      47173,
+      47175,
+      47176,
+      47177,
+      47180,
+      47184,
+      47185,
+      47188,
+      47190,
+      47191,
+      47195,
+      47196,
+      47197,
+      47201,
+      47203,
+      47207,
+      47209,
+      47210,
+      47213,
+      47215,
+      47216,
+      47220,
+      47222,
+      47223,
+      47228,
+      47229,
+      47230,
+      47234,
+      47236,
+      47237,
+      47239,
+      47241,
+      47244,
+      47245,
+      47248,
+      47249,
+      47252,
+      47253,
+      47255,
+      47257,
+      47259,
+      47261,
+      47264,
+      47266,
+      47268,
+      47270,
+      47272,
+      47274,
+      47300,
+      47316,
+      47318,
+      47320,
+      47322,
+      47324,
+      47326,
+      47328,
+      47330,
+      47332,
+      47412,
+      47414,
+      47419,
+      47426,
+      47428,
+      47434,
+      47438,
+      47439,
+      47442,
+      47447,
+      47448,
+      47452,
+      47457,
+      47460,
+      47463,
+      47465,
+      47468,
+      47471,
+      47473,
+      47475,
+      47480,
+      47482,
+      47483,
+      47489,
+      47490,
+      47492,
+      47500,
+      47501,
+      47502,
+      47510,
+      47511,
+      47516,
+      47518,
+      47525,
+      47526,
+      47528,
+      47533,
+      47534,
+      47537,
+      47542,
+      47543,
+      47549,
+      47550,
+      47552,
+      47557,
+      47558,
+      47559,
+      47611,
+      47612,
+      47613,
+      47614,
+      47618,
+      47620,
+      47622,
+      47626,
+      47628,
+      47629,
+      47630,
+      47633,
+      47636,
+      47637,
+      47638,
+      47642,
+      47643,
+      47645,
+      47646,
+      47650,
+      47652,
+      47653,
+      47654,
+      47656,
+      47662,
+      47663,
+      47664,
+      47665,
+      47670,
+      47671,
+      47672,
+      47676,
+      47677,
+      47678,
+      47685,
+      47686,
+      47687,
+      47691,
+      47693,
+      47696,
+      47698,
+      47699,
+      47702,
+      47704,
+      47705,
+      47709,
+      47711,
+      47712,
+      47717,
+      47718,
+      47719,
+      47724,
+      47725,
+      47726,
+      47729,
+      47730,
+      47756,
+      47757,
+      47760,
+      47761,
+      47772,
+      47774,
+      47776,
+      47778,
+      47780,
+      47782,
+      47784,
+      47786,
+      47789,
+      47791,
+      47793,
+      47795,
+      47797,
+      47799,
+      47801,
+      47803,
+      47805,
+      47807,
+      47809,
+      47811,
+      47813,
+      47815
+    ],
+    "completeChildLaunchJournalAvailable": false
+  },
+  "fixtureCorrections": [
+    "The intermediate guard test manually disabled a text input, then focus restored declared availability. It was corrected to a genuinely unavailable public FilePicker declaration; this was not product RED.",
+    "The first final compiler found TS7022 on a local test query inference. An explicit string annotation fixes it; both final199 and compiler0 were rerun, with independent10 on the final test hash."
+  ],
+  "scope": {
+    "pureDomAndFirstPartyChildOnly": true,
+    "productBuild": false,
+    "stage": false,
+    "installed": false,
+    "gui": false,
+    "nativeEffects": false,
+    "thirdPartyExecution": false,
+    "push": false,
+    "worktree": false,
+    "reactSourceChanged": false
+  },
+  "limitations": [
+    "Default first-field entry focus is separately confirmed and open under tockteam-qwzg.8.3.13.",
+    "Full Return/keypadEnter/repeat/checkbox/file and dropdown/chip horizontal-key parity remain incomplete or unverified; this slice does not claim them.",
+    "Tab deliberately preserves native auxiliary control and multiple footer button access until the full searchable CmdK action panel is implemented; exact field-only footer parity is not claimed.",
+    "Actual guarded browser/Desktop screenshots, painted focus, native keyboard/IME/accessibility, real commands, signed/installed and human acceptance remain unverified. No supported extended-display guard tool was exposed; this is not a fresh display refusal or inventory.",
+    "React Doctor was not run because the change contains no React source; no React score claim is made.",
+    "Process proof covers every recorded runner group and reported fixture command group, not an independently complete child-launch journal."
+  ]
+}

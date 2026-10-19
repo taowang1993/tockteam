@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Node characterization test-only931fa025 saved: actualfirstpartyselectedchild file/HTTP/TCP/WASMadd42 and nondetachedincrementalstdin descendantnormalcleanup; initial2/independent2 explicit0, related37/37complete summary (PTYexitreceipt notretained), compiler0.370prod/sourcepins unchanged plusnewtest=371. Sixnewfixtures/4runnerroots/68reportedgroups/3reporteddescendants stopped. Full37inventory11implementationgaps unchanged, fullGoal/requirementAuditComplete false; broaderNode/realcommand/guardedDesktop/native/installed/human/final gates open.",
+  "checkpoint": "Form navigation source d5902913 saved: current displayed primary arrows, cyclic Tab preserving auxiliary/multiple footer controls, popup ShiftTab and Form-only final-composition guards. Public5RED/GREEN, final199/compiler0, independent80 plus final10;372pins. Full37 audit/goal false; first-entry focus .8.3.13, full keyboard/actions/native/guardedDesktop/installed/human/final gates open.",
   "goal": {
     "active": true,
     "id": null,
@@ -67,11 +67,11 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "bf61f7be5aadadb796a1d140d917ac297b06c59ee847eb3d778dc47ce0c161ec"
+      "sha256": "f10d31a1e4f121242e8865002e420e1830d7569aa38fdd8f28d2dec5179e9036"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
-      "sha256": "4d64e5337f6cc97afa125b37bfdbea57c032fa44fb0abc7482d97912772f1101"
+      "sha256": "09228110e3d9b161bd5e34f5ab14cc36148dd300317940f90784f4b05d69fe12"
     },
     {
       "path": "src/user-raycast-files.ts",
@@ -1500,6 +1500,10 @@
     {
       "path": "tests/user-raycast-node-runtime.test.ts",
       "sha256": "a699fcdff7c91fb7c731e2836dd1f0ae04e45816323f2ce003dc47b91f77dbc7"
+    },
+    {
+      "path": "tests/user-raycast-form-navigation.test.ts",
+      "sha256": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea"
     }
   ],
   "verification": {
@@ -6939,6 +6943,20 @@
       "broaderExitReceiptRetained": false,
       "sourcePins": 371,
       "goalComplete": false
+    },
+    "formKeyboardNavigation": {
+      "sourceCommit": "d59029136915d3735f98c9825458691e9d7bf4d4",
+      "evidence": ".beads/reports/2026-10-19-raycast-form-navigation.md",
+      "proof": ".beads/reports/2026-10-19-raycast-form-navigation.json",
+      "beads": "tockteam-qwzg.8.3.12",
+      "publicRedGreenSteps": 5,
+      "parentTests": 199,
+      "independentTests": 80,
+      "finalAnnotationIndependentTests": 10,
+      "compilerExit": 0,
+      "native": false,
+      "installed": false,
+      "humanAcceptance": false
     }
   },
   "requirements": [
@@ -7175,7 +7193,8 @@
       "verification": {
         "source": "tests/user-raycast-form-renderer.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "formKeyboardNavigation": ".beads/reports/2026-10-19-raycast-form-navigation.md"
       },
       "beads": "tockteam-qwzg.8.3",
       "limitations": "Current pure DOM source tests; final Desktop/installed and complete keyboard flow remain",
@@ -7195,7 +7214,10 @@
           "form-traversal"
         ],
         "freshTestsRun": false
-      }
+      },
+      "completedMembers": [
+        "Current displayed primary arrows and cyclic native control Tab access, popup ownership/ShiftTab and final-composition guards; public DOM source checks only."
+      ]
     },
     {
       "id": "forms-choices",
@@ -7210,7 +7232,8 @@
         "source": "tests/user-raycast-form-renderer.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "formChoicePickers": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md"
+        "formChoicePickers": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md",
+        "formKeyboardNavigation": ".beads/reports/2026-10-19-raycast-form-navigation.md"
       },
       "beads": "tockteam-qwzg.8.3.5",
       "limitations": "Rich single/multi choice controls, shared icons, ranking/sections, keyboard/IME/focus/buttons/pending values/submission/validation and saturated-search reset have bounded source/JSDOM/offline first-party-child proof. Closed single selection is currently an input placeholder, so exact exposed selected-value and native/AT announcement remain concerns. Native separate-panel material, pixels, keyboard/accessibility, guarded screenshots, signed/installed and human acceptance remain open.",
@@ -7229,7 +7252,10 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
-      }
+      },
+      "completedMembers": [
+        "Current displayed primary arrows and cyclic native control Tab access, popup ownership/ShiftTab and final-composition guards; public DOM source checks only."
+      ]
     },
     {
       "id": "forms-date",
@@ -7318,10 +7344,11 @@
       "verification": {
         "source": "tests/user-raycast-form-renderer.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "formKeyboardNavigation": ".beads/reports/2026-10-19-raycast-form-navigation.md"
       },
       "beads": "tockteam-qwzg.8.3.7",
-      "limitations": "Presentation exists; complete documented keyboard/long-form accessibility remains unverified",
+      "limitations": "Source/DOM field traversal is now checked; default first-field entry focus (.8.3.13), full Return/keypad/repeat/checkbox/file/horizontal keys, searchable actions and actual long-form/native/installed/accessibility acceptance remain open. Auxiliary and multiple footer controls remain in the Tab cycle until the full action panel exists.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -7338,8 +7365,18 @@
         "confirmedGapIds": [
           "form-traversal"
         ],
-        "freshTestsRun": false
-      }
+        "freshTestsRun": false,
+        "currentGapDisposition": {
+          "form-traversal": {
+            "sourceCommit": "d59029136915d3735f98c9825458691e9d7bf4d4",
+            "evidence": ".beads/reports/2026-10-19-raycast-form-navigation.md",
+            "status": "Finite traversal source gap addressed; full keyboard/native acceptance remains partial."
+          }
+        }
+      },
+      "completedMembers": [
+        "Current displayed primary arrows and cyclic native control Tab access, popup ownership/ShiftTab and final-composition guards; public DOM source checks only."
+      ]
     },
     {
       "id": "forms-remembered",
