@@ -1,0 +1,2081 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "13846500efab676ec27221a4eaf20941eca5f892",
+  "sourceCommit": "b5d3cc43119e81a7888df8340f461940d4582f27",
+  "beads": "tockteam-qwzg.8.7.10.3.5",
+  "sources": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "d694cc725636dffebc0ac0061c441c0321a0d15a05e250ed6d45e3edd40ad94c"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "sha256": "4a492c32fea221a4c4f5cd4d1898e4c1bf5fb72784eb156a1b41545f0bc17210"
+    },
+    {
+      "path": "src/user-raycast-command-state.ts",
+      "sha256": "b40103597dd1e96c9554f5493c7e62b4e915917b8d9a06984c750bce6045e383"
+    },
+    {
+      "path": "src/user-raycast-desktop-menu.ts",
+      "sha256": "4a05677585cfa2bd4499c14d6077784aadd9267bf68d3c96803ab4084fa848c1"
+    },
+    {
+      "path": "src/user-raycast-file-icon.ts",
+      "sha256": "985d892a5c48be8b3fc62c3c59d89b2e6a854f454115591a4db5158730ee1ff0"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "a0a814593b9f47fdf27b77f424a1050f3967af19f821b606b5a762b605cfbc03"
+    },
+    {
+      "path": "src/user-raycast-mac-menu.ts",
+      "sha256": "a0a871ec1da24bf4e1f1aac2e3e0d7d7bd3c37f80a15ac6aedac9687c0bf3f2c"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "sha256": "543062613687436f909e0d060ae2bf2395696c72cefcc9a48b905e981fdde5af"
+    },
+    {
+      "path": "src/user-raycast-menu-native.mm",
+      "sha256": "de60edab8855e4aa168b7766d4df66ef78c3520f10e2fc55a99ce9f77cfd4899"
+    },
+    {
+      "path": "src/user-raycast-menu-state.ts",
+      "sha256": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489"
+    },
+    {
+      "path": "src/user-raycast-menu.ts",
+      "sha256": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b"
+    },
+    {
+      "path": "tests/user-raycast-desktop-menu.test.ts",
+      "sha256": "db7d07ad6f41731d3514e54cd7e37a5a975fe95e99e645edf31f9fbe79421889"
+    },
+    {
+      "path": "tests/user-raycast-menu-api.test.ts",
+      "sha256": "816f7c32560a8accb4b48e8fb0191960d8518042aa2544c35f94ccaa7dc2f2a0"
+    },
+    {
+      "path": "tests/user-raycast-menu-build.test.ts",
+      "sha256": "c4085690eef5eabcb2b7134398a02fd54fdfe225a0ad61efa8ec9fe926723605"
+    },
+    {
+      "path": "tests/user-raycast-menu-state.test.ts",
+      "sha256": "9ce52b039b14ae674d7b9801a0c38c76511584dcbbfa2fcef4a956c077eb763b"
+    },
+    {
+      "path": "src/user-raycast-menu-artwork.ts",
+      "sha256": "faee032222d68988d43dbc6b9ea6ce0794a63830775ddee1c3f1661075e9476a"
+    },
+    {
+      "path": "src/user-raycast-menu-symbol.ts",
+      "sha256": "b19285899d23c30d2a457db39272c2d1af9445c0930b9a73c0975cb9cfb72f84"
+    },
+    {
+      "path": "tests/user-raycast-menu-artwork.test.ts",
+      "sha256": "1598bdb06ab00fcf8056ecca268a6753f32ed8eb07276ae050981256b39bbb62"
+    },
+    {
+      "path": "tests/user-raycast-menu-image-contract.test.ts",
+      "sha256": "b70c5368d34f70c87d719ca04cbac84cb7037246f90aa03e0c88f60c0c38eeb2"
+    },
+    {
+      "path": "tests/user-raycast-menu-image-runtime.test.ts",
+      "sha256": "f09791e74895d23d9e3f1be4307a4d9da982ac48fe4f5234a3e554fcfc016508"
+    }
+  ],
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "scope": "Finite PNG-only native-menu source slice, existing private first-party command/image collection and original in-process public-AppKit module. Other formats and native/GUI/installed/full acceptance remain open.",
+  "verification": {
+    "sourceCommit": "b5d3cc43119e81a7888df8340f461940d4582f27",
+    "beads": "tockteam-qwzg.8.7.10.3.5",
+    "evidence": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
+    "proof": ".beads/reports/2026-10-19-raycast-menu-png-artwork.json",
+    "focusedAndRelated": "234/234 final-b plus5/5 disjoint shared-state boundary tests;239 total",
+    "independent": "66/66 final source",
+    "types": "global noEmit parent and independent exit0",
+    "countsOverlap": true,
+    "frozenHashesMatched": 20,
+    "reviewReferences": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "confirmedFindings": 1,
+    "fixed": 1,
+    "unresolved": 0,
+    "finitePNGSourceAcceptance": true,
+    "sharedImageCollection": true,
+    "httpPNG": true,
+    "fileIconPNG": true,
+    "coldSavedPNGSource": true,
+    "nativeABI": 4,
+    "inProcessPublicAppKit": true,
+    "isolatedUniversalCompileAndConstructorRefusal": true,
+    "nativeSVG": false,
+    "nativeOtherRasterFormats": false,
+    "actualNativeImageDecodeOrDraw": false,
+    "actualFinderIconQuery": false,
+    "nativeAcceptance": false,
+    "browserOrElectronGUI": false,
+    "screenshot": false,
+    "installed": false,
+    "fullAcceptance": false
+  },
+  "commands": {
+    "parent": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-png-final-20261019-b --test --test-concurrency=1 tests/user-raycast-menu-api.test.ts tests/user-raycast-menu-image-contract.test.ts tests/user-raycast-menu-image-runtime.test.ts tests/user-raycast-menu-artwork.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-menu-prepared-controller.test.ts tests/user-raycast-menu-state.test.ts tests/user-raycast-menu-action-keys.test.ts tests/user-raycast-menu-build.test.ts tests/user-raycast-menu-idle-main.test.ts tests/user-raycast-menu-open-queue-main.test.ts tests/user-raycast-menu-prepared-main.test.ts tests/user-raycast-menu-refresh-main.test.ts tests/user-raycast-menu-refresh-owner.test.ts tests/user-raycast-menu-refresh-queue.test.ts tests/user-raycast-menu-refresh-scheduler.test.ts tests/user-raycast-menu-refresh-state.test.ts tests/user-raycast-menu-lifetime.test.ts tests/user-raycast-menu-projection.test.ts tests/user-raycast-menu-event.test.ts tests/user-raycast-desktop-menu-main.test.ts tests/user-raycast-desktop-menus.test.ts tests/user-raycast-menu-discovery.test.ts tests/user-raycast-menu.test.ts tests/user-raycast-build.test.ts tests/user-raycast-file-icon-reader.test.ts tests/user-raycast-file-icon-images.test.ts tests/user-raycast-file-icon-channel.test.ts tests/user-raycast-file-icon-resources.test.ts tests/user-raycast-image-resource-fallback.test.ts tests/user-raycast-image-resource-fallback-core.test.ts tests/user-raycast-image-resource-leases.test.ts tests/user-raycast-remote-image-packets.test.ts tests/user-raycast-remote-images-child.test.ts",
+    "sharedState": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-png-shared-state-20261019 --test tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+    "independent": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-png-independent-20261019-final --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-menu-image-contract.test.ts tests/user-raycast-menu-image-runtime.test.ts tests/user-raycast-menu-artwork.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-menu-state.test.ts tests/user-raycast-menu-api.test.ts",
+    "types": ".stage/node-runtime/bin/node node_modules/typescript/lib/tsc.js --noEmit",
+    "independentTypes": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-png-independent-20261019-types-final node_modules/typescript/bin/tsc --noEmit"
+  },
+  "tdd": [
+    {
+      "command": ".stage/node-runtime/bin/node --test --test-name-pattern='menu buttons, rows and submenus retain' tests/user-raycast-menu-api.test.ts",
+      "red": "1 selected failure: iconLight undefined before implementation",
+      "green": "1 selected pass after shared normalization/serialization/Host contract"
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test --test-name-pattern='resolved PNG artwork reaches' tests/user-raycast-desktop-menu.test.ts",
+      "red": "1 selected failure: missing native artwork descriptor",
+      "green": "1 selected pass after native projection"
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test --test-name-pattern='optional menu artwork preserves' tests/user-raycast-menu-state.test.ts",
+      "red": "1 selected failure (earlier equivalent test name): Saved menu state could not be updated",
+      "green": "1 selected pass; previous file byte-identical on capacity overflow"
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test --test-name-pattern='PNG-shaped container' tests/user-raycast-menu-artwork.test.ts",
+      "red": "Host already rejected the missing header; private projector incorrectly emitted it",
+      "green": "private projector independently rejects it; defense consistency only"
+    }
+  ],
+  "review": {
+    "confirmedFindings": 1,
+    "fixed": 1,
+    "unresolved": 0,
+    "capacityFinding": "P2: optional artwork overflow raised during saving derived button metadata; preserve prior bytes on capacity only, without weakening other state errors.",
+    "helperConsistency": "Missing IHDR was already rejected by both production entry points. Stronger private projector guard is not a reachable product finding.",
+    "reviewer": "preference_application_lifecycle_review",
+    "allThreeReferences": true
+  },
+  "setupCorrections": [
+    "Initial helper contract test already GREEN because production implementation landed concurrently; not RED.",
+    "Runtime helper a/b used CJS exports.default inside ESM fixture; corrected to CJS string, not a product failure.",
+    "Contract exact-text fixture initially overcounted titles/action IDs; corrected.",
+    "Artwork tint fixture used a public object instead of normalized fields; metadata byte fixture ignored stripping; corrected.",
+    "Typecheck initial button index signature and new test indexed access corrected; final global noEmit0."
+  ],
+  "cleanup": {
+    "parentAudit": {
+      "createdAt": "2026-10-19T15:32:30.210Z",
+      "receipts": [
+        {
+          "name": "raycast-menu-png-focused-20261019-a",
+          "wrapper": 58600,
+          "rootGroup": 58602,
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "files": [
+            "tests/user-raycast-menu-api.test.ts",
+            "tests/user-raycast-menu-image-contract.test.ts",
+            "tests/user-raycast-menu-image-runtime.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-menu-prepared-controller.test.ts",
+            "tests/user-raycast-menu-state.test.ts",
+            "tests/user-raycast-menu-action-keys.test.ts",
+            "tests/user-raycast-menu-build.test.ts"
+          ],
+          "summary": [
+            "ℹ tests 71",
+            "ℹ pass 71",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 9986.203917"
+          ]
+        },
+        {
+          "name": "raycast-menu-png-final-20261019-a",
+          "wrapper": 59159,
+          "rootGroup": 59161,
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "files": [
+            "tests/user-raycast-menu-api.test.ts",
+            "tests/user-raycast-menu-image-contract.test.ts",
+            "tests/user-raycast-menu-image-runtime.test.ts",
+            "tests/user-raycast-menu-artwork.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-menu-prepared-controller.test.ts",
+            "tests/user-raycast-menu-state.test.ts",
+            "tests/user-raycast-menu-action-keys.test.ts",
+            "tests/user-raycast-menu-build.test.ts",
+            "tests/user-raycast-menu-idle-main.test.ts",
+            "tests/user-raycast-menu-open-queue-main.test.ts",
+            "tests/user-raycast-menu-prepared-main.test.ts",
+            "tests/user-raycast-menu-refresh-main.test.ts",
+            "tests/user-raycast-menu-refresh-owner.test.ts",
+            "tests/user-raycast-menu-refresh-queue.test.ts",
+            "tests/user-raycast-menu-refresh-scheduler.test.ts",
+            "tests/user-raycast-menu-refresh-state.test.ts",
+            "tests/user-raycast-menu-lifetime.test.ts",
+            "tests/user-raycast-menu-projection.test.ts",
+            "tests/user-raycast-menu-event.test.ts",
+            "tests/user-raycast-desktop-menu-main.test.ts",
+            "tests/user-raycast-desktop-menus.test.ts",
+            "tests/user-raycast-menu-discovery.test.ts",
+            "tests/user-raycast-menu.test.ts",
+            "tests/user-raycast-build.test.ts",
+            "tests/user-raycast-file-icon-reader.test.ts",
+            "tests/user-raycast-file-icon-images.test.ts",
+            "tests/user-raycast-file-icon-channel.test.ts",
+            "tests/user-raycast-file-icon-resources.test.ts",
+            "tests/user-raycast-image-resource-fallback.test.ts",
+            "tests/user-raycast-image-resource-fallback-core.test.ts",
+            "tests/user-raycast-image-resource-leases.test.ts",
+            "tests/user-raycast-remote-image-packets.test.ts",
+            "tests/user-raycast-remote-images-child.test.ts"
+          ],
+          "summary": [
+            "ℹ tests 233",
+            "ℹ pass 233",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 46130.936708"
+          ]
+        },
+        {
+          "name": "raycast-menu-png-final-20261019-b",
+          "wrapper": 59799,
+          "rootGroup": 59801,
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "files": [
+            "tests/user-raycast-menu-api.test.ts",
+            "tests/user-raycast-menu-image-contract.test.ts",
+            "tests/user-raycast-menu-image-runtime.test.ts",
+            "tests/user-raycast-menu-artwork.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-menu-prepared-controller.test.ts",
+            "tests/user-raycast-menu-state.test.ts",
+            "tests/user-raycast-menu-action-keys.test.ts",
+            "tests/user-raycast-menu-build.test.ts",
+            "tests/user-raycast-menu-idle-main.test.ts",
+            "tests/user-raycast-menu-open-queue-main.test.ts",
+            "tests/user-raycast-menu-prepared-main.test.ts",
+            "tests/user-raycast-menu-refresh-main.test.ts",
+            "tests/user-raycast-menu-refresh-owner.test.ts",
+            "tests/user-raycast-menu-refresh-queue.test.ts",
+            "tests/user-raycast-menu-refresh-scheduler.test.ts",
+            "tests/user-raycast-menu-refresh-state.test.ts",
+            "tests/user-raycast-menu-lifetime.test.ts",
+            "tests/user-raycast-menu-projection.test.ts",
+            "tests/user-raycast-menu-event.test.ts",
+            "tests/user-raycast-desktop-menu-main.test.ts",
+            "tests/user-raycast-desktop-menus.test.ts",
+            "tests/user-raycast-menu-discovery.test.ts",
+            "tests/user-raycast-menu.test.ts",
+            "tests/user-raycast-build.test.ts",
+            "tests/user-raycast-file-icon-reader.test.ts",
+            "tests/user-raycast-file-icon-images.test.ts",
+            "tests/user-raycast-file-icon-channel.test.ts",
+            "tests/user-raycast-file-icon-resources.test.ts",
+            "tests/user-raycast-image-resource-fallback.test.ts",
+            "tests/user-raycast-image-resource-fallback-core.test.ts",
+            "tests/user-raycast-image-resource-leases.test.ts",
+            "tests/user-raycast-remote-image-packets.test.ts",
+            "tests/user-raycast-remote-images-child.test.ts"
+          ],
+          "summary": [
+            "ℹ tests 234",
+            "ℹ pass 234",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 46879.9255"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "identity": 58600,
+          "esrch": true,
+          "code": "ESRCH"
+        },
+        {
+          "identity": -58602,
+          "esrch": true,
+          "code": "ESRCH"
+        },
+        {
+          "identity": 59159,
+          "esrch": true,
+          "code": "ESRCH"
+        },
+        {
+          "identity": -59161,
+          "esrch": true,
+          "code": "ESRCH"
+        },
+        {
+          "identity": 59799,
+          "esrch": true,
+          "code": "ESRCH"
+        },
+        {
+          "identity": -59801,
+          "esrch": true,
+          "code": "ESRCH"
+        }
+      ],
+      "roots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-OuA6Ne",
+          "dev": "16777234",
+          "ino": "477598567",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-08G2gM",
+          "dev": "16777234",
+          "ino": "477599487",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-PEBqwh",
+          "dev": "16777234",
+          "ino": "477601284",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-56NBFP",
+          "dev": "16777234",
+          "ino": "477602218",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bKqG9H",
+          "dev": "16777234",
+          "ino": "477602299",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9krSSm",
+          "dev": "16777234",
+          "ino": "477602380",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-E59md0",
+          "dev": "16777234",
+          "ino": "477603300",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-NeWAch",
+          "dev": "16777234",
+          "ino": "477604232",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-pEnWYQ",
+          "dev": "16777234",
+          "ino": "477605151",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-SlWChF",
+          "dev": "16777234",
+          "ino": "477606075",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-wJtWIO",
+          "dev": "16777234",
+          "ino": "477606993",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Kyzn4r",
+          "dev": "16777234",
+          "ino": "477607912",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-AwVRlq",
+          "dev": "16777234",
+          "ino": "477608831",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-KWDmgt",
+          "dev": "16777234",
+          "ino": "477610600",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-build.noindex-seytES",
+          "dev": "16777234",
+          "ino": "477633362",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lYVdTC",
+          "dev": "16777234",
+          "ino": "477633720",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-OpZ2DF",
+          "dev": "16777234",
+          "ino": "477635480",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-gYtXyP",
+          "dev": "16777234",
+          "ino": "477636401",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-cAgEwi",
+          "dev": "16777234",
+          "ino": "477637321",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-viQbTR",
+          "dev": "16777234",
+          "ino": "477638241",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-QRQUf5",
+          "dev": "16777234",
+          "ino": "477639998",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Puamkb",
+          "dev": "16777234",
+          "ino": "477640920",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-UMRAeu",
+          "dev": "16777234",
+          "ino": "477641842",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Xyq1ud",
+          "dev": "16777234",
+          "ino": "477642762",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-F90aw1",
+          "dev": "16777234",
+          "ino": "477644553",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-x8wMcv",
+          "dev": "16777234",
+          "ino": "477645498",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-l7mFlh",
+          "dev": "16777234",
+          "ino": "477646440",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-kGQtnw",
+          "dev": "16777234",
+          "ino": "477647380",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-MX3wKW",
+          "dev": "16777234",
+          "ino": "477648324",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-XU6rns",
+          "dev": "16777234",
+          "ino": "477649264",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-0Z7xNF",
+          "dev": "16777234",
+          "ino": "477651891",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-PtUDDd",
+          "dev": "16777234",
+          "ino": "477652832",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-eftV22",
+          "dev": "16777234",
+          "ino": "477653774",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-jzUJAM",
+          "dev": "16777234",
+          "ino": "477656396",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-hDdQYu",
+          "dev": "16777234",
+          "ino": "477658155",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-8BbuKt",
+          "dev": "16777234",
+          "ino": "477659922",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-QeghK1",
+          "dev": "16777234",
+          "ino": "477666340",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Js3elq",
+          "dev": "16777234",
+          "ino": "477671080",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-GtFoxY",
+          "dev": "16777234",
+          "ino": "477674977",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-HmIU9L",
+          "dev": "16777234",
+          "ino": "477679057",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-nGPIlT",
+          "dev": "16777234",
+          "ino": "477682646",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-obSFq0",
+          "dev": "16777234",
+          "ino": "477685602",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-RrbEfL",
+          "dev": "16777234",
+          "ino": "477688098",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lflX7Y",
+          "dev": "16777234",
+          "ino": "477689921",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-qBCtko",
+          "dev": "16777234",
+          "ino": "477691853",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-EcNE9H",
+          "dev": "16777234",
+          "ino": "477693556",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-KqwXOt",
+          "dev": "16777234",
+          "ino": "477695329",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Gcr64K",
+          "dev": "16777234",
+          "ino": "477696247",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-7P1Hs5",
+          "dev": "16777234",
+          "ino": "477697166",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-bs82Uv",
+          "dev": "16777234",
+          "ino": "477699423",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-MFGOxp",
+          "dev": "16777234",
+          "ino": "477700330",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-uN8C65",
+          "dev": "16777234",
+          "ino": "477701240",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-4131bo",
+          "dev": "16777234",
+          "ino": "477702145",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-oj31Iu",
+          "dev": "16777234",
+          "ino": "477703050",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-lBvOcW",
+          "dev": "16777234",
+          "ino": "477703955",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-1qjZFg",
+          "dev": "16777234",
+          "ino": "477704862",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-RNg0rM",
+          "dev": "16777234",
+          "ino": "477705769",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-jfcn0Z",
+          "dev": "16777234",
+          "ino": "477706674",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Cbv96X",
+          "dev": "16777234",
+          "ino": "477707579",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-XslxsH",
+          "dev": "16777234",
+          "ino": "477708487",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-ZxBEyS",
+          "dev": "16777234",
+          "ino": "477709393",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-RyWUxR",
+          "dev": "16777234",
+          "ino": "477710298",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-lFLYsE",
+          "dev": "16777234",
+          "ino": "477711203",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-ORB4j5",
+          "dev": "16777234",
+          "ino": "477712108",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-IHomyN",
+          "dev": "16777234",
+          "ino": "477713014",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-XESyeV",
+          "dev": "16777234",
+          "ino": "477714215",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-2ur08c",
+          "dev": "16777234",
+          "ino": "477715147",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-VgH7q4",
+          "dev": "16777234",
+          "ino": "477715228",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-UUzyZu",
+          "dev": "16777234",
+          "ino": "477715308",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-B1eooF",
+          "dev": "16777234",
+          "ino": "477716244",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-NXV9ls",
+          "dev": "16777234",
+          "ino": "477717174",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-FGiALE",
+          "dev": "16777234",
+          "ino": "477718094",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-2woR3i",
+          "dev": "16777234",
+          "ino": "477719018",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-wRcxZJ",
+          "dev": "16777234",
+          "ino": "477719936",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-0qNCD2",
+          "dev": "16777234",
+          "ino": "477720865",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-yeDWMu",
+          "dev": "16777234",
+          "ino": "477721790",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-A91WYL",
+          "dev": "16777234",
+          "ino": "477723560",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-build.noindex-VMbOr4",
+          "dev": "16777234",
+          "ino": "477746300",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-hXAoA3",
+          "dev": "16777234",
+          "ino": "477746658",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-y7OJXe",
+          "dev": "16777234",
+          "ino": "477748418",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ZTINyf",
+          "dev": "16777234",
+          "ino": "477749340",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-4ePtXP",
+          "dev": "16777234",
+          "ino": "477750261",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-OO6imC",
+          "dev": "16777234",
+          "ino": "477751180",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-h2Xc4o",
+          "dev": "16777234",
+          "ino": "477754144",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-yiMWqT",
+          "dev": "16777234",
+          "ino": "477759024",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-MJ2AZn",
+          "dev": "16777234",
+          "ino": "477762414",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-C1wiwz",
+          "dev": "16777234",
+          "ino": "477765143",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-83plv0",
+          "dev": "16777234",
+          "ino": "477770480",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-K8NSt4",
+          "dev": "16777234",
+          "ino": "477772336",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ccGS81",
+          "dev": "16777234",
+          "ino": "477774185",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-2FT5fW",
+          "dev": "16777234",
+          "ino": "477776930",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JEGv1r",
+          "dev": "16777234",
+          "ino": "477779679",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-F7OTLY",
+          "dev": "16777234",
+          "ino": "477782109",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-v2RvCi",
+          "dev": "16777234",
+          "ino": "477785046",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-PUcCeP",
+          "dev": "16777234",
+          "ino": "477785989",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-oapwbX",
+          "dev": "16777234",
+          "ino": "477786931",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-AOwC5D",
+          "dev": "16777234",
+          "ino": "477789553",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-QARhja",
+          "dev": "16777234",
+          "ino": "477791311",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-unS1lm",
+          "dev": "16777234",
+          "ino": "477793077",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-IBo2Kg",
+          "dev": "16777234",
+          "ino": "477794841",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-wHfum1",
+          "dev": "16777234",
+          "ino": "477796602",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-yCKm0g",
+          "dev": "16777234",
+          "ino": "477798362",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-dPRHL6",
+          "dev": "16777234",
+          "ino": "477800125",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bPLigg",
+          "dev": "16777234",
+          "ino": "477801911",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-omfaqP",
+          "dev": "16777234",
+          "ino": "477802833",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-cLJPxg",
+          "dev": "16777234",
+          "ino": "477803750",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Y7ajo6",
+          "dev": "16777234",
+          "ino": "477804667",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-TuWo6e",
+          "dev": "16777234",
+          "ino": "477805584",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-gn3AHS",
+          "dev": "16777234",
+          "ino": "477806506",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-C70pGe",
+          "dev": "16777234",
+          "ino": "477808277",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-pyk2Rc",
+          "dev": "16777234",
+          "ino": "477809195",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-fQ8uoV",
+          "dev": "16777234",
+          "ino": "477810115",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-3mDpBy",
+          "dev": "16777234",
+          "ino": "477812370",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-KGxoIZ",
+          "dev": "16777234",
+          "ino": "477813277",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-QblnhX",
+          "dev": "16777234",
+          "ino": "477814196",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-ocpArY",
+          "dev": "16777234",
+          "ino": "477815101",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-abonNN",
+          "dev": "16777234",
+          "ino": "477816006",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-pt9Daa",
+          "dev": "16777234",
+          "ino": "477816913",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-oL3BOL",
+          "dev": "16777234",
+          "ino": "477817826",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-uRS4Ew",
+          "dev": "16777234",
+          "ino": "477818731",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-VZ99p1",
+          "dev": "16777234",
+          "ino": "477819639",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-ydkgum",
+          "dev": "16777234",
+          "ino": "477820551",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-jQgfEs",
+          "dev": "16777234",
+          "ino": "477821459",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-yyVltf",
+          "dev": "16777234",
+          "ino": "477822364",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-gNYeSh",
+          "dev": "16777234",
+          "ino": "477823270",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-rNxFuX",
+          "dev": "16777234",
+          "ino": "477824175",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-nXPunD",
+          "dev": "16777234",
+          "ino": "477825081",
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-eAIab8",
+          "dev": "16777234",
+          "ino": "477825986",
+          "absent": true
+        }
+      ],
+      "childGroupTeardownAssertions": [
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58608"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58610"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58612"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58614"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58616"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58618"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58620"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58622"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58649"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58662, 58665"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58667"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58672"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58675"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58677"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58681"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58684"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58688"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58716"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 58718"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 58734"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-focused-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 58736"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59167"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: "
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: "
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59169"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59174"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59177"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59193"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59196"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59198"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59200"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59202,59204"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59206"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59229"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59231"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59233"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59235"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59237"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59239"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59241"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59243"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59245"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59247, 59249"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59251"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59254"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59259"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59261"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59263"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59265"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59267"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59269"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped menu API fixture groups: 59272"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59287,59289"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59291"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59293"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59295"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59297,59299"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59301"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59306"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59309"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59322,59324"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59326"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59329"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59331"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59333"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59335"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59337,59339,59341"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59343"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59345"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59347,59350,59352"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59361,59363"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59365,59367"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59385,59390"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59400,59404"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59409,59414"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59419,59425"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59429,59432"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59440"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59447"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59453"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59457"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59461"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59467,59469"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59471"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59473"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped command-owner groups: 59475,59477"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59489"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59492"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59494"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59496"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59498"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59500"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59502"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59504"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59506"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59508"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59511"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59513"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59515"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59517"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59519"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-a.log",
+          "line": "ℹ Stopped remote-image child groups: 59521"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59807"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: "
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: "
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59810"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59814"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59816"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59818"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59821"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59831"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59833"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59835,59837"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59839"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59862"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59864"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59866"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59868"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59870"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59872"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59874"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59876"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59878"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59880, 59882"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59884"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59887"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59890"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59892"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59894"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59896"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59898"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59902"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped menu API fixture groups: 59905"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59921,59923"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59925"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59927"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59929"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59931,59941"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59950"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59963"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59972"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59984,59991"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59994"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 59999"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60005"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60011"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60017"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60023,60025,60027"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60029"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60031"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60033,60035,60037"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60043,60045"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60047,60049"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60054,60056"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60059,60061"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60063,60066"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60068,60070"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60074,60076"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60080"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60082"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60084"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60086"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60088"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60092,60094"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60096"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60098"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped command-owner groups: 60100,60104"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60113"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60115"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60119"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60121"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60123"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60125"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60135"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60137"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60140"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60142"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60144"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60146"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60151"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60153"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60155"
+        },
+        {
+          "log": "/tmp/raycast-menu-png-final-20261019-b.log",
+          "line": "ℹ Stopped remote-image child groups: 60157"
+        }
+      ],
+      "childGroupsReprobed": false,
+      "completeDescendantPIDJournal": false,
+      "frozen": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "sha256": "d694cc725636dffebc0ac0061c441c0321a0d15a05e250ed6d45e3edd40ad94c",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-child.ts",
+          "sha256": "4a492c32fea221a4c4f5cd4d1898e4c1bf5fb72784eb156a1b41545f0bc17210",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-command-state.ts",
+          "sha256": "b40103597dd1e96c9554f5493c7e62b4e915917b8d9a06984c750bce6045e383",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-desktop-menu.ts",
+          "sha256": "4a05677585cfa2bd4499c14d6077784aadd9267bf68d3c96803ab4084fa848c1",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-file-icon.ts",
+          "sha256": "985d892a5c48be8b3fc62c3c59d89b2e6a854f454115591a4db5158730ee1ff0",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-install.ts",
+          "sha256": "a0a814593b9f47fdf27b77f424a1050f3967af19f821b606b5a762b605cfbc03",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-mac-menu.ts",
+          "sha256": "a0a871ec1da24bf4e1f1aac2e3e0d7d7bd3c37f80a15ac6aedac9687c0bf3f2c",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "sha256": "543062613687436f909e0d060ae2bf2395696c72cefcc9a48b905e981fdde5af",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "sha256": "de60edab8855e4aa168b7766d4df66ef78c3520f10e2fc55a99ce9f77cfd4899",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-menu-state.ts",
+          "sha256": "b982aeb63f6c07aa48bf623bf84f4cb11f8f8fed2c5315ea811bad59cdb5c489",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-menu.ts",
+          "sha256": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b",
+          "matches": true
+        },
+        {
+          "path": "tests/user-raycast-desktop-menu.test.ts",
+          "sha256": "db7d07ad6f41731d3514e54cd7e37a5a975fe95e99e645edf31f9fbe79421889",
+          "matches": true
+        },
+        {
+          "path": "tests/user-raycast-menu-api.test.ts",
+          "sha256": "816f7c32560a8accb4b48e8fb0191960d8518042aa2544c35f94ccaa7dc2f2a0",
+          "matches": true
+        },
+        {
+          "path": "tests/user-raycast-menu-build.test.ts",
+          "sha256": "c4085690eef5eabcb2b7134398a02fd54fdfe225a0ad61efa8ec9fe926723605",
+          "matches": true
+        },
+        {
+          "path": "tests/user-raycast-menu-state.test.ts",
+          "sha256": "9ce52b039b14ae674d7b9801a0c38c76511584dcbbfa2fcef4a956c077eb763b",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-menu-artwork.ts",
+          "sha256": "faee032222d68988d43dbc6b9ea6ce0794a63830775ddee1c3f1661075e9476a",
+          "matches": true
+        },
+        {
+          "path": "src/user-raycast-menu-symbol.ts",
+          "sha256": "b19285899d23c30d2a457db39272c2d1af9445c0930b9a73c0975cb9cfb72f84",
+          "matches": true
+        },
+        {
+          "path": "tests/user-raycast-menu-artwork.test.ts",
+          "sha256": "1598bdb06ab00fcf8056ecca268a6753f32ed8eb07276ae050981256b39bbb62",
+          "matches": true
+        },
+        {
+          "path": "tests/user-raycast-menu-image-contract.test.ts",
+          "sha256": "b70c5368d34f70c87d719ca04cbac84cb7037246f90aa03e0c88f60c0c38eeb2",
+          "matches": true
+        },
+        {
+          "path": "tests/user-raycast-menu-image-runtime.test.ts",
+          "sha256": "f09791e74895d23d9e3f1be4307a4d9da982ac48fe4f5234a3e554fcfc016508",
+          "matches": true
+        }
+      ],
+      "allFrozenMatched": true
+    },
+    "sharedStateAudit": {
+      "receipt": {
+        "wrapper": 60213,
+        "rootGroup": 60214,
+        "log": "/tmp/raycast-menu-png-shared-state-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts"
+        ]
+      },
+      "checks": [
+        {
+          "identity": 60213,
+          "esrch": true,
+          "code": "ESRCH"
+        },
+        {
+          "identity": -60214,
+          "esrch": true,
+          "code": "ESRCH"
+        }
+      ],
+      "roots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-3TVcA7",
+          "dev": 16777234,
+          "ino": 477827012,
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-MxSTao",
+          "dev": 16777234,
+          "ino": 477827035,
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-SMoYJL",
+          "dev": 16777234,
+          "ino": 477827059,
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-Q7Wn2Z",
+          "dev": 16777234,
+          "ino": 477827083,
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-wIyKq8",
+          "dev": 16777234,
+          "ino": 477827129,
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-muuEVH",
+          "dev": 16777234,
+          "ino": 477827152,
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-bEDCrH",
+          "dev": 16777234,
+          "ino": 477827175,
+          "absent": true
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-HtwjSx",
+          "dev": 16777234,
+          "ino": 477827199,
+          "absent": true
+        }
+      ],
+      "summary": [
+        "ℹ tests 5",
+        "ℹ pass 5",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0"
+      ],
+      "completeDescendantPIDJournal": false
+    },
+    "parentWrapperGroupESRCHCount": 8,
+    "parentLoggedRootsAbsent": 136,
+    "independent": {
+      "receipts": [
+        {
+          "wrapper": 59932,
+          "rootGroup": 59933,
+          "log": "/tmp/raycast-menu-png-independent-20261019-final.log",
+          "files": [
+            "tests/user-raycast-menu-image-contract.test.ts",
+            "tests/user-raycast-menu-image-runtime.test.ts",
+            "tests/user-raycast-menu-artwork.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-menu-state.test.ts",
+            "tests/user-raycast-menu-api.test.ts"
+          ]
+        },
+        {
+          "wrapper": 60071,
+          "rootGroup": 60072,
+          "log": "/tmp/raycast-menu-png-independent-20261019-types-final.log",
+          "files": []
+        }
+      ],
+      "reviewerReportedWrapperGroupESRCH": 4,
+      "reviewerReportedLoggedRootsAbsent": 2,
+      "parentReprobed": false
+    },
+    "helperAndChildPIDsReprobed": false,
+    "completeDescendantPIDJournal": false
+  },
+  "ledger": {
+    "sourcePins": 530,
+    "allMatched": true,
+    "referenceMatched": true,
+    "uniqueRequirements": 37,
+    "complete": false,
+    "requirementAuditComplete": false
+  },
+  "runtime": {
+    "path": ".stage/node-runtime/bin/node",
+    "version": "v24.20.0",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "notPerformed": [
+    "Actual AppKit image decode or menu presentation",
+    "Actual NSWorkspace Finder icon query",
+    "Browser/Electron GUI or screenshot",
+    "Product build/stage/install or installed smoke",
+    "Third-party selected command execution",
+    "Account/clipboard/Keychain/OS-input interaction",
+    "Push"
+  ]
+}
