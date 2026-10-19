@@ -29,7 +29,7 @@ import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
 import { UserRaycastManager } from './user-raycast-manager.ts'
 import { UserRaycastCommandOwner } from './user-raycast-command-owner.ts'
-import { UserRaycastMenuRefreshScheduler } from './user-raycast-menu-refresh-scheduler.ts'
+import { UserRaycastMenuRefreshScheduler, type UserRaycastRefreshCommand } from './user-raycast-menu-refresh-scheduler.ts'
 import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import { isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments } from './user-raycast-deep-link.ts'
 import { resolveUserRaycastDeepLinkTarget } from './user-raycast-deep-link-target.ts'
@@ -2658,6 +2658,7 @@ function initializeLauncher(): void {
       },
       onError: (_owner, error) => { appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
       onMenuRun: command => userRaycastRefresh?.recordRun(command),
+      onNoViewRun: command => userRaycastRefresh?.recordNoViewRun(command),
       onRetire: (_owner, sessionId, command, released) => {
         if (command.mode !== 'menu-bar' || sessionId === undefined) return
         if (released && command.menu) userRaycastDesktopMenu?.suspend(sessionId)
@@ -2785,22 +2786,30 @@ function initializeLauncher(): void {
     }),
     })
     userRaycastRefresh = new UserRaycastMenuRefreshScheduler({
-      commands: () => [...userRaycastCatalog!.iterateMenuEntries()].flatMap(item => {
-        if (!item.inventory?.enabled || item.inventory.candidate.extensionId === 'color-picker') return []
+      commands: () => [...userRaycastCatalog!.iterateMenuEntries()].flatMap((item): UserRaycastRefreshCommand[] => {
+        if (!item.inventory?.enabled) return []
+        const install = userRaycastCatalog!.installation(item.id), commands: UserRaycastRefreshCommand[] = []
         try {
-          const install = userRaycastCatalog!.installation(item.id)
-          return install.menuRecords().map(saved => ({ id: item.id, install, saved }))
+          if (item.inventory.candidate.extensionId !== 'color-picker') commands.push(...install.menuRecords().map(saved => ({ id: item.id, install, saved })))
         } catch {
           appendLog('desktop', 'An extension menu could not refresh. Review the installed extension and try again.')
-          return []
         }
+        try {
+          if (install.mayHaveNoViewRefreshState(item.inventory.candidate.extensionId)) commands.push(...install.noViewRefreshRecords().map(({ record: saved }) => ({ id: item.id, install, saved, kind: 'no-view' as const })))
+        }
+        catch { appendLog('desktop', 'An extension command could not refresh. Review the installed extension and try again.') }
+        return commands
       }),
       blocked: () => quitting || userRaycastSourceBusy || userRaycastSelection?.busy === true,
       run: (install, saved, signal, started) => {
         if (!userRaycast || quitting || userRaycastSourceBusy || userRaycastSelection?.busy) throw new UserRaycastCommandLaunchError('cancelled')
         return userRaycast.refreshSavedMenu(Object.freeze({ webContentsId: -1 }), install, saved, signal, started)
       },
-      onError: () => appendLog('desktop', 'An extension menu could not refresh. Review the installed extension and try again.'),
+      runNoView: (install, saved, signal, started) => {
+        if (!userRaycast || quitting || userRaycastSourceBusy || userRaycastSelection?.busy) throw new UserRaycastCommandLaunchError('cancelled')
+        return userRaycast.refreshNoViewCommand(Object.freeze({ webContentsId: -1 }), install, saved, signal, started)
+      },
+      onError: () => appendLog('desktop', 'An extension command could not refresh. Review the installed extension and try again.'),
     })
     restoreUserRaycastMenus()
   }

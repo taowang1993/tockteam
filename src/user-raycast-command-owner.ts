@@ -8,7 +8,8 @@ import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, 
 import { isUserRaycastWindowCloseRequest, type UserRaycastWindowCloseProvider } from './user-raycast-window-contract.ts'
 
 type Lane = 'foreground' | 'transient'
-export type UserRaycastMenuCommand = Readonly<{ install: UserRaycastInstall; command: string; digest: string; launch: UserRaycastLaunchProps }>
+export type UserRaycastCommandRun = Readonly<{ install: UserRaycastInstall; command: string; digest: string; launch: UserRaycastLaunchProps }>
+export type UserRaycastMenuCommand = UserRaycastCommandRun
 export type UserRaycastCommandContext = Readonly<{ mode: 'view' | 'no-view' | 'menu-bar'; launchType: 'userInitiated' | 'background'; scheduled?: true; menu?: UserRaycastMenuCommand }>
 export type UserRaycastCommandLaunchApproval = Readonly<{
   source: Readonly<{ extensionId: string; command: string; digest: string; sessionId: string; ownerOrAuthorName?: string }>
@@ -17,7 +18,7 @@ export type UserRaycastCommandLaunchApproval = Readonly<{
 type Target = Readonly<{ install: UserRaycastInstall; command: UserRaycastPreparedCommand; savedLaunch?: UserRaycastLaunchProps; refresh?: { signal?: AbortSignal; started?: () => void } }>
 type Callbacks = Readonly<{ onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; onSession: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand: UserRaycastCommandLaunchProvider; openPreferences: UserRaycastPreferenceOpenProvider; closeMainWindow: UserRaycastWindowCloseProvider; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError: (owner: UserRaycastOwner, error: Error) => void }>
 type Transaction = { owner: UserRaycastOwner; controller: AbortController; slot?: Slot }
-type Slot = { finishMenuRun?: (error?: unknown) => void; starting?: Promise<void>; completion?: ReturnType<typeof Promise.withResolvers<void>>; failure?: Error; savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
+type Slot = { finishRun?: (error?: unknown) => void; runSucceeded?: boolean; starting?: Promise<void>; completion?: ReturnType<typeof Promise.withResolvers<void>>; failure?: Error; savedButton?: UserRaycastMenuButton | null; owner: UserRaycastOwner; lane: Lane; install: UserRaycastInstall; command: UserRaycastPreparedCommand; context: UserRaycastCommandContext; manager: UserRaycastManager; transaction: Transaction; cleanupFailed?: boolean; sessionId?: string; retirement?: Promise<void>; handoff?: Promise<void> }
 type Source = { slot: Slot; origin: UserRaycastCommandLaunchOrigin; crossExtension: boolean; current: () => boolean; signal: AbortSignal }
 type SavedOpen = { owner: UserRaycastOwner; install: UserRaycastInstall; saved: UserRaycastSavedMenu; fresh?: true; refresh?: { started?: () => void }; signal?: AbortSignal; commit?: () => void; abort?: () => void; resolve: () => void; reject: (error: unknown) => void }
 
@@ -42,6 +43,7 @@ export class UserRaycastCommandOwner {
     onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage, command: UserRaycastCommandContext) => void
     onError?: (owner: UserRaycastOwner, error: Error, command: UserRaycastCommandContext) => void
     onMenuRun?: (command: UserRaycastMenuCommand) => ((error?: unknown) => void) | undefined
+    onNoViewRun?: (command: UserRaycastCommandRun) => ((error?: unknown) => void) | undefined
     onRetire?: (owner: UserRaycastOwner, sessionId: string | undefined, command: UserRaycastCommandContext, released?: Promise<void>) => void | Promise<void>
   }>
   constructor(options: UserRaycastCommandOwner['options']) { this.options = options }
@@ -315,7 +317,10 @@ export class UserRaycastCommandOwner {
           if (message.sessionId !== slot.sessionId || message.extensionId !== prepared.candidate.extensionId) return
           if (message.type === 'ready' && this.transition === transaction) this.transition = undefined
           if (message.type === 'error') { errorForwarded = true; slot.failure ??= new Error(message.message ?? 'Extension menu refresh failed') }
-          if (headless && message.type === 'outcome' && message.eventId === 'run' && message.succeeded === false) slot.failure ??= new Error('The background refresh failed.')
+          if (context.mode === 'no-view' && message.type === 'outcome' && message.eventId === 'run') {
+            if (message.succeeded === true) slot.runSucceeded = true
+            if (message.succeeded === false) { slot.runSucceeded = false; slot.failure ??= new Error('The background refresh failed.') }
+          }
           if (lane === 'foreground' && !headless || context.mode === 'menu-bar' || message.type === 'metadata') this.options.onMessage(actual, message, context)
           if (savedMenu && this.slots.has(slot) && !slot.retirement && (message.type === 'ready' || message.type === 'patch')) {
             const button = userRaycastMenuButton(message.root)
@@ -333,7 +338,13 @@ export class UserRaycastCommandOwner {
       transaction.slot = slot; this.slots.add(slot)
       if (!current()) throw new UserRaycastCommandLaunchError('cancelled')
       target.refresh?.started?.()
-      if (savedMenu && !target.refresh) { const finish = this.options.onMenuRun?.(context.menu!); if (finish) slot.finishMenuRun = finish }
+      if (savedMenu && !target.refresh) { const finish = this.options.onMenuRun?.(context.menu!); if (finish) slot.finishRun = finish }
+      if (context.mode === 'no-view' && prepared.launch.launchType === 'userInitiated' && prepared.interval !== undefined) {
+        try {
+          const finish = this.options.onNoViewRun?.({ install, command: prepared.candidate.command, digest: prepared.candidate.digest, launch: prepared.launch })
+          if (finish) slot.finishRun = finish
+        } catch { this.options.onError?.(owner, new Error('Background refresh history could not be saved.'), context) }
+      }
       try { slot.starting = manager.start(transaction.owner, prepared.launch, prepared.candidate.digest, prepared.candidate.command); await slot.starting }
       catch (error) { if (slot.handoff) await slot.handoff; else throw error }
       if (!current() && !slot.handoff) throw new UserRaycastCommandLaunchError('cancelled')
@@ -361,7 +372,15 @@ export class UserRaycastCommandOwner {
       if (failed?.status === 'rejected') throw failed.reason
       this.slots.delete(slot)
       released?.resolve()
-      try { slot.finishMenuRun?.(slot.failure) } catch (error) { this.options.onError?.(slot.owner, error instanceof Error ? error : new Error('Menu refresh history could not be saved'), slot.context) }
+      try {
+        let outcome = slot.failure
+        if (slot.context.mode === 'no-view') {
+          if (slot.runSucceeded === true) outcome = undefined
+          else if (slot.runSucceeded === false) outcome ??= new Error('The background refresh failed.')
+          else outcome ??= new UserRaycastCommandLaunchError('cancelled')
+        }
+        slot.finishRun?.(outcome)
+      } catch (error) { this.options.onError?.(slot.owner, error instanceof Error ? error : new Error('Command refresh history could not be saved'), slot.context) }
       if (slot.failure) slot.completion?.reject(slot.failure); else slot.completion?.resolve()
       this.pumpSavedMenus()
     })

@@ -188,18 +188,20 @@ export class UserRaycastInstall {
     if (!existsSync(state)) return
     return createUserRaycastMenuState(join(state, `${extensionId}.json.menu-commands.v1.json`), extensionId)
   }
+  private noViewRefreshState(extensionId: string, create = false) {
+    if (!ID.test(extensionId)) throw new Error('Invalid refresh storage identity')
+    if (create) this.statePath(extensionId)
+    const state = this.path('state')
+    if (!existsSync(state)) return
+    return createUserRaycastNoViewRefreshState(join(state, extensionId + '.json.command-refresh.v1.json'), extensionId)
+  }
   private noViewRefreshContext(command: string, expectedDigest: string) {
     const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
     if (!snapshot || snapshot.candidate.digest !== expectedDigest || decision.digest !== expectedDigest) throw new Error('Refresh command identity changed or is not approved')
     const selected = candidate(snapshot.files, command), manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
     const definition = manifest.commands.find(item => item.name === command)!, interval = userRaycastRefreshInterval(definition.interval, 'no-view')
     if (selected.mode !== 'no-view' || interval === undefined) throw new Error('This command has no background refresh interval')
-    const store = (create = false) => {
-      if (create) this.statePath(selected.extensionId)
-      const state = this.path('state')
-      if (!existsSync(state)) return
-      return createUserRaycastNoViewRefreshState(join(state, selected.extensionId + '.json.command-refresh.v1.json'), selected.extensionId)
-    }
+    const store = (create = false) => this.noViewRefreshState(selected.extensionId, create)
     const validate = (entry: UserRaycastNoViewRefresh | undefined) => {
       if (entry?.launch && JSON.stringify(prepareUserRaycastLaunch(definition, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved refresh inputs changed')
       return entry
@@ -211,6 +213,18 @@ export class UserRaycastInstall {
     const context = this.noViewRefreshContext(command, expectedDigest)
     const record = context.validate(context.store()?.read().find(entry => entry.command === command && entry.digest === expectedDigest))
     return Object.freeze({ interval: context.interval, ...(record ? { record } : {}) })
+  }
+  /** Inert scheduler inventory, authenticated once per installation and never an activation. */
+  noViewRefreshRecords(): readonly Readonly<{ record: UserRaycastNoViewRefresh; interval: number }>[] {
+    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    if (!snapshot || !decision.enabled || snapshot.candidate.digest !== decision.digest) return Object.freeze([])
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
+    return Object.freeze((this.noViewRefreshState(snapshot.candidate.extensionId)?.read() ?? []).filter(record => record.enabled && record.digest === snapshot.candidate.digest).map(record => {
+      const definition = manifest.commands.find(command => command.name === record.command), interval = userRaycastRefreshInterval(definition?.interval, 'no-view')
+      if (!definition || definition.mode !== 'no-view' || interval === undefined || !record.launch
+        || JSON.stringify(prepareUserRaycastLaunch(definition, record.launch)) !== JSON.stringify(record.launch)) throw new Error('Saved refresh command changed')
+      return Object.freeze({ record, interval })
+    }))
   }
   private changeNoViewRefresh(command: string, expectedDigest: string, enabledRequired: boolean, change: (entry: UserRaycastNoViewRefresh | undefined) => UserRaycastNoViewRefresh | undefined): UserRaycastNoViewRefresh | undefined {
     const context = this.noViewRefreshContext(command, expectedDigest)
@@ -300,6 +314,25 @@ export class UserRaycastInstall {
       const current = canonicalSupportRoot(this.root)
       return current.path !== root.path || !sameDirectory(current.identity, root.identity) || current.ancestors.length !== root.ancestors.length
         || root.ancestors.some((before, index) => before.path !== current.ancestors[index]!.path || !sameDirectory(before, current.ancestors[index]!))
+    } catch { return true }
+  }
+  /** Negative discovery only: present or uncertain sidecars still require full bundle authentication. */
+  mayHaveNoViewRefreshState(extensionId: string): boolean {
+    if (!ID.test(extensionId)) return true
+    if (!this.mayHaveSavedMenuState()) {
+      try { lstatSync(this.path('state')); return true }
+      catch (error) { return (error as NodeJS.ErrnoException).code !== 'ENOENT' }
+    }
+    try {
+      const root = canonicalSupportRoot(this.path('state')), file = join(root.path, extensionId + '.json.command-refresh.v1.json')
+      try { lstatSync(file); return true }
+      catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') return true }
+      const current = canonicalSupportRoot(this.path('state'))
+      if (current.path !== root.path || !sameDirectory(current.identity, root.identity) || current.ancestors.length !== root.ancestors.length
+        || root.ancestors.some((before, index) => before.path !== current.ancestors[index]!.path || !sameDirectory(before, current.ancestors[index]!))) return true
+      // A concurrent creation can only delay discovery, never grant execution authority.
+      try { lstatSync(file); return true }
+      catch (error) { return (error as NodeJS.ErrnoException).code !== 'ENOENT' }
     } catch { return true }
   }
   /** Inert cold reads never activate a command, create files, or import its JavaScript. */

@@ -92,3 +92,17 @@ test('run history is one-shot and revision-owned even when two runs start in the
   assert.throws(() => f.install.beginNoViewRefresh('daily', f.selected.digest, off.revision, now), /refresh|enabled|off|active/i)
   assert.equal(f.install.finishNoViewRefresh('other', f.selected.digest, off.revision, false), false)
 })
+
+test('cold refresh inventory exposes only current opted-in no-view records without creating or executing anything', t => {
+  const f = fixture(t), now = Date.parse('2026-10-19T12:00:00.000Z')
+  assert.deepEqual(f.install.noViewRefreshRecords(), [])
+  assert.equal(existsSync(join(f.installPath, 'state')), false)
+  const daily = f.install.setNoViewRefresh('daily', f.selected.digest, true)
+  const required = f.install.recordNoViewManualRun('required', f.selected.digest, { arguments: { query: 'Saved Input' } }, now)
+  f.install.setNoViewRefresh('other', f.selected.digest, false)
+  const records = f.install.noViewRefreshRecords()
+  assert.deepEqual(records, [{ record: daily, interval: 60000 }, { record: required, interval: 90000 }])
+  assert.equal(Object.isFrozen(records), true); assert.equal(Object.isFrozen(records[0]), true)
+  assert.deepEqual(new UserRaycastInstall(f.installPath).noViewRefreshRecords(), records)
+  f.install.disable(); assert.deepEqual(f.install.noViewRefreshRecords(), [])
+})
