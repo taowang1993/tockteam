@@ -10,17 +10,6 @@ namespace UserRaycastMenuSVGWalk {
 using UserRaycastMenuSVGGeometry::Matrix;
 using UserRaycastMenuSVGGeometry::Box;
 struct Clip { Box box; Matrix matrix; };
-inline bool exLength(id value) {
-  return [value isKindOfClass:NSArray.class] && [value count] == 2 && [value[1] isEqual:@"ex"];
-}
-inline bool needsFontQuery(NSDictionary *node, NSDictionary *style) {
-  // Actual font metrics are a later renderer slice. Never substitute an
-  // invented x-height for ex, even for an otherwise supported primitive.
-  for (NSString *key in node[@"lengths"]) for (id value in node[@"lengths"][key]) if (exLength(value)) return true;
-  for (NSString *key in @[@"font-size", @"stroke-width", @"stroke-dashoffset", @"letter-spacing"]) if (exLength(style[key])) return true;
-  for (id value in style[@"stroke-dasharray"]) if (exLength(value)) return true;
-  return false;
-}
 inline bool point(const Matrix& matrix, double x, double y, double reach = 0) {
   using UserRaycastMenuSVGGeometry::bounded;
   double px = matrix[0]*x + matrix[2]*y + matrix[4], py = matrix[1]*x + matrix[3]*y + matrix[5];
@@ -98,7 +87,8 @@ template<class Sink> struct Walker {
     if (depth>64 || active[index] || ++budget.nodes>8192) return false;
     active[index]=true; Active visiting{active,index};
     NSDictionary *cascaded = UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent);
-    if (needsFontQuery(node,cascaded)) return false;
+    // Actual x-height queries belong to the later font renderer slice.
+    if (UserRaycastMenuSVGStyle::needsFontQuery(node,cascaded)) return false;
     auto computed = UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
     if (!computed) return false;
     NSDictionary *style = *computed;

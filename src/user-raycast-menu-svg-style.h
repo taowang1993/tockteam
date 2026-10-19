@@ -34,6 +34,15 @@ inline NSDictionary *cascade(NSDictionary *specified, NSDictionary *parent) {
   }
   return result.copy;
 }
+inline bool exLength(id value) {
+  return [value isKindOfClass:NSArray.class] && [value count] == 2 && [value[1] isEqual:@"ex"];
+}
+inline bool needsFontQuery(NSDictionary *node, NSDictionary *cascaded) {
+  for (NSString *key in node[@"lengths"]) for (id value in node[@"lengths"][key]) if (exLength(value)) return true;
+  for (NSString *key in @[@"font-size", @"stroke-width", @"stroke-dashoffset", @"letter-spacing"]) if (exLength(cascaded[key])) return true;
+  for (id value in cascaded[@"stroke-dasharray"]) if (exLength(value)) return true;
+  return false;
+}
 inline std::optional<double> fontSize(id value, double parentEm, double parentEx) {
   using namespace UserRaycastMenuSVGGeometry;
   if (!bounded(parentEm) || !bounded(parentEx) || parentEm < 0 || parentEx < 0) return {};
