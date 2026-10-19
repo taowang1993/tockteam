@@ -1,0 +1,312 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict'
+import { createHash, randomUUID } from 'node:crypto'
+import { chmodSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const mode = process.argv[2]
+if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity') {
+  console.error('Usage: node scripts/user-raycast-roster-benchmark.mjs --smoke|--max-capacity (Node >=24)')
+  process.exitCode = 2
+} else {
+  const repoRoot = realpathSync(fileURLToPath(new URL('..', import.meta.url)))
+  const { UserRaycastInstall } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-install.ts')).href)
+  const { UserRaycastInstallCatalog } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-catalog.ts')).href)
+  const { UserRaycastInstallSelection } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-install-selection.ts')).href)
+  const { createUserRaycastLauncherSearch } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-launcher-search.ts')).href)
+  const { parseUserRaycastDeepLink } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-deep-link.ts')).href)
+  const { resolveUserRaycastDeepLinkTarget } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-deep-link-target.ts')).href)
+
+  const MAX_BUNDLE_BYTES = 16 * 1024 * 1024 - 4096
+  const MAX_MANIFEST_BYTES = 128 * 1024
+  const MAX_SOURCE_FILES = 127
+  const MAX_COMMANDS = 128
+  const createdRoot = join(tmpdir(), `tockteam-user-raycast-roster-${randomUUID()}.noindex`)
+  mkdirSync(createdRoot, { mode: 0o700 })
+  chmodSync(createdRoot, 0o700)
+  const rootStat = lstatSync(createdRoot)
+  const rootIdentity = Object.freeze({ dev: rootStat.dev, ino: rootStat.ino })
+  const rootRealPath = realpathSync(createdRoot)
+  console.log(JSON.stringify({ event: 'fixture-start', ownedRootReceipt: { path: createdRoot, ...rootIdentity } }))
+  const controller = new AbortController()
+  const abort = () => controller.abort()
+  const ensureCurrent = () => { if (controller.signal.aborted) throw Error('Benchmark cancelled') }
+  process.on('SIGINT', abort)
+  process.on('SIGTERM', abort)
+  let report
+  let failure
+
+  const sourceHash = path => createHash('sha256').update(readFileSync(join(repoRoot, path))).digest('hex')
+  let sourceSha256
+  const measure = async call => {
+    ensureCurrent()
+    let active = true
+    let previous = performance.now()
+    let firstGapMs
+    let maxEventLoopGapMs = 0
+    let nextTick
+    const tick = () => {
+      if (!active) return
+      const now = performance.now()
+      const gap = now - previous
+      previous = now
+      firstGapMs ??= gap
+      maxEventLoopGapMs = Math.max(maxEventLoopGapMs, gap)
+      nextTick = setImmediate(tick)
+    }
+    nextTick = setImmediate(tick)
+    const started = performance.now()
+    try {
+      const result = call()
+      const value = result && typeof result.then === 'function' ? await result : result
+      ensureCurrent()
+      const wallMs = performance.now() - started
+      // Keep the gap observer active until at least one tick after a synchronous operation.
+      await new Promise(resolve => setImmediate(resolve))
+      ensureCurrent()
+      active = false
+      clearImmediate(nextTick)
+      return Object.freeze({ value, wallMs, initialTimerLatenessMs: firstGapMs ?? null, maxEventLoopGapMs })
+    } finally {
+      active = false
+      clearImmediate(nextTick)
+    }
+  }
+  const manifestBytes = ({ extensionId, title, owner, commands, version, padToLimit = false }) => {
+    const data = { name: extensionId, title, author: owner, version, commands, ...(padToLimit ? { padding: '' } : {}) }
+    if (padToLimit) {
+      const empty = Buffer.byteLength(JSON.stringify(data))
+      if (empty > MAX_MANIFEST_BYTES) throw Error(`Manifest metadata exceeds ${MAX_MANIFEST_BYTES} bytes before inert padding`)
+      data.padding = 'x'.repeat(MAX_MANIFEST_BYTES - empty)
+    }
+    const output = Buffer.from(JSON.stringify(data))
+    if (padToLimit) assert.equal(output.length, MAX_MANIFEST_BYTES)
+    return output
+  }
+  const commandList = (count, builtCount = count, longMetadata = false) => Array.from({ length: count }, (_, index) => {
+    const name = `bench${String(index).padStart(3, '0')}`
+    const built = index < builtCount
+    return {
+      name,
+      mode: 'view',
+      ...(longMetadata ? { title: 'T'.repeat(512), subtitle: 'S'.repeat(400) } : {}),
+      ...(built ? {} : { description: 'Declared but intentionally unbuilt' }),
+    }
+  })
+  const jsContents = totalBytes => {
+    return Array.from({ length: 126 }, (_, index) => {
+      const length = index === 0 ? totalBytes - 125 * 4 : 4
+      return Buffer.concat([Buffer.from('/*'), Buffer.alloc(length - 4, 0x78), Buffer.from('*/')])
+    })
+  }
+  const writeSource = (folder, { extensionId, owner, commandCount = 1, builtCount = commandCount, version = '1', maxBundle = false }) => {
+    mkdirSync(folder, { mode: 0o700 })
+    const commands = maxBundle ? commandList(MAX_COMMANDS, 126, true) : commandList(commandCount, builtCount)
+    const title = 'B'.repeat(maxBundle ? 128 : 64)
+    const manifest = manifestBytes({ extensionId, owner, title, commands, version, padToLimit: maxBundle })
+    writeFileSync(join(folder, 'package.json'), manifest, { flag: 'wx', mode: 0o600 })
+    if (maxBundle) {
+      const contents = jsContents(MAX_BUNDLE_BYTES - manifest.length)
+      contents.forEach((content, index) => writeFileSync(join(folder, `${commands[index].name}.js`), content, { flag: 'wx', mode: 0o600 }))
+      const inputBytes = manifest.length + contents.reduce((sum, content) => sum + content.length, 0)
+      assert.equal(inputBytes, MAX_BUNDLE_BYTES)
+      assert.equal(contents.length + 1, MAX_SOURCE_FILES)
+    } else {
+      for (let index = 0; index < builtCount; index++) {
+        const name = commands[index].name
+        writeFileSync(join(folder, `${name}.js`), `/* inert benchmark fixture ${extensionId} ${name} */`, { flag: 'wx', mode: 0o600 })
+      }
+    }
+    return Object.freeze({ commands, inputBytes: manifest.length + commands.slice(0, builtCount).reduce((sum, command) => {
+      try { return sum + readFileSync(join(folder, `${command.name}.js`)).length } catch { return sum }
+    }, 0), manifestBytes: manifest.length })
+  }
+  const scanOwnedTree = root => {
+    let bytes = 0, files = 0, directories = 1, entries = 0
+    const walk = (directory, depth = 0) => {
+      if (depth > 24) throw Error('Fixture exceeds its cleanup depth bound')
+      for (const name of readdirSync(directory)) {
+        if (++entries > 100000) throw Error('Fixture exceeds its cleanup entry bound')
+        const path = join(directory, name), stat = lstatSync(path)
+        if (stat.isSymbolicLink()) throw Error('Unexpected fixture link; preserving data for inspection')
+        if (stat.isDirectory()) { directories++; walk(path, depth + 1) }
+        else if (stat.isFile()) { files++; bytes += stat.size }
+        else throw Error('Unexpected fixture entry; preserving data for inspection')
+      }
+    }
+    walk(root)
+    return { bytes, files, directories, symlinks: 0 }
+  }
+
+  try {
+    sourceSha256 = Object.fromEntries([
+      'src/user-raycast-catalog.ts', 'src/user-raycast-install.ts', 'src/user-raycast-install-selection.ts',
+      'src/user-raycast-launcher-search.ts', 'src/user-raycast-deep-link.ts', 'src/user-raycast-deep-link-target.ts',
+      'scripts/user-raycast-roster-benchmark.mjs',
+    ].map(path => [path, sourceHash(path)]))
+    const smoke = mode === '--smoke'
+    const keyedCount = smoke ? 2 : 64
+    const largeTarget = !smoke
+    const catalogRoot = join(createdRoot, 'catalog')
+    const legacyRoot = join(createdRoot, 'legacy')
+    const catalog = new UserRaycastInstallCatalog({ root: catalogRoot, legacyRoot })
+    const keyed = []
+    for (let index = 0; index < keyedCount; index++) {
+      ensureCurrent()
+      const extensionId = `benchmark-${String(index).padStart(3, '0')}`
+      const owner = `Benchmark Owner ${String(index).padStart(3, '0')}`
+      const folder = join(createdRoot, `source-${String(index).padStart(3, '0')}`)
+      const config = largeTarget
+        ? { extensionId, owner, commandCount: MAX_COMMANDS, builtCount: 126, maxBundle: true }
+        : { extensionId, owner, commandCount: smoke && index === 0 ? 3 : 1, builtCount: smoke && index === 0 ? 3 : 1 }
+      const first = writeSource(folder, { ...config, version: '1' })
+      const candidate = await catalog.prepare(folder, 'bench000')
+      ensureCurrent()
+      const installed = await catalog.approve(candidate.digest)
+      ensureCurrent()
+      installed.install.enable()
+      let finalDigest = candidate.digest
+      if (largeTarget) {
+        // Re-stage the same bounded input with distinct inert bytes to retain a full previous version.
+        rmSync(folder, { recursive: true, force: false })
+        const version2 = writeSource(folder, { ...config, version: '2' })
+        assert.equal(version2.inputBytes, first.inputBytes)
+        const updated = await catalog.prepare(folder, 'bench000')
+        ensureCurrent()
+        const refreshed = await catalog.approve(updated.digest)
+        ensureCurrent()
+        refreshed.install.enable()
+        assert.equal(refreshed.id, installed.id)
+        assert.equal(refreshed.install.status().hasPrevious, true)
+        finalDigest = updated.digest
+      }
+      keyed.push(Object.freeze({ id: installed.id, install: installed.install, extensionId, owner, command: 'bench000', digest: finalDigest }))
+      if ((index + 1) % 8 === 0 || smoke) console.log(JSON.stringify({ event: 'seed-progress', keyedInstallations: index + 1 }))
+    }
+
+    const legacyExtensionId = 'benchmark-legacy'
+    const legacyOwner = 'Benchmark Legacy Owner'
+    const legacySource = join(createdRoot, 'source-legacy')
+    const legacyConfig = largeTarget
+      ? { extensionId: legacyExtensionId, owner: legacyOwner, commandCount: MAX_COMMANDS, builtCount: 126, maxBundle: true }
+      : { extensionId: legacyExtensionId, owner: legacyOwner, commandCount: 1 }
+    writeSource(legacySource, legacyConfig)
+    const legacyInstall = new UserRaycastInstall(legacyRoot)
+    ensureCurrent()
+    const legacyCandidate = legacyInstall.prepare(legacySource, 'bench000')
+    legacyInstall.approve(legacyCandidate.digest)
+    legacyInstall.enable()
+    if (largeTarget) {
+      rmSync(legacySource, { recursive: true, force: false })
+      writeSource(legacySource, { ...legacyConfig, version: '2' })
+      const updated = legacyInstall.prepare(legacySource, 'bench000')
+      legacyInstall.approve(updated.digest)
+      legacyInstall.enable()
+      assert.equal(legacyInstall.status().hasPrevious, true)
+    }
+
+    const search = createUserRaycastLauncherSearch(() => catalog)
+    const fallbackCount = Math.min(32, keyed.length)
+    const choices = Object.freeze(keyed.slice(0, fallbackCount).map(target => Object.freeze({ installationId: target.id, command: target.command })))
+    const fallbackSearch = createUserRaycastLauncherSearch(() => catalog, { readFallbacks: () => choices, writeFallbacks: () => undefined })
+    const selection = new UserRaycastInstallSelection({ catalog, close: async () => {}, blocked: () => false })
+    const selectedBefore = catalog.selected().id
+    const selectedPrimaryBefore = catalog.selected().install.launchInfo()?.command
+    const targetIdentity = keyed[0]
+    assert.ok(targetIdentity)
+    const ownerSegment = encodeURIComponent(targetIdentity.owner)
+    const parsedLink = parseUserRaycastDeepLink(`tockteam://extensions/${ownerSegment}/${targetIdentity.extensionId}/${targetIdentity.command}`)
+    assert.ok(parsedLink, 'the benchmark deep link should pass the real public parser')
+
+    const samples = smoke ? 1 : 3
+    const expectedRows = largeTarget ? (keyedCount + 1) * 126 : 3 + keyedCount - 1 + 1
+    const observed = { rootLoadIndexedItems: [], chosenFallbackSearch: [], readOnlyOwnLinkResolution: [], managementSelectionState: [] }
+    const timing = observation => ({ wallMs: observation.wallMs, initialTimerLatenessMs: observation.initialTimerLatenessMs, maxEventLoopGapMs: observation.maxEventLoopGapMs })
+    for (let sample = 0; sample < samples; sample++) {
+      ensureCurrent()
+      const searchObservation = await measure(() => search.loadIndexedItems(controller.signal))
+      assert.equal(searchObservation.value.length, expectedRows)
+      observed.rootLoadIndexedItems.push({ ...timing(searchObservation), rowCount: searchObservation.value.length })
+      const fallbackObservation = await measure(() => fallbackSearch.searchFallbacks('bench'))
+      assert.equal(fallbackObservation.value.length, fallbackCount)
+      observed.chosenFallbackSearch.push({ ...timing(fallbackObservation), resultCount: fallbackObservation.value.length })
+      const resolutionObservation = await measure(() => resolveUserRaycastDeepLinkTarget(catalog, parsedLink, () => !controller.signal.aborted))
+      assert.equal(resolutionObservation.value.installationId, targetIdentity.id)
+      assert.equal(resolutionObservation.value.command, targetIdentity.command)
+      assert.equal(resolutionObservation.value.digest, targetIdentity.digest)
+      observed.readOnlyOwnLinkResolution.push({ ...timing(resolutionObservation), installationId: resolutionObservation.value.installationId })
+      const selectionObservation = await measure(() => selection.state())
+      assert.equal(selectionObservation.value.selectedId, selectedBefore)
+      assert.equal(selectionObservation.value.installations?.length, keyedCount + 1)
+      observed.managementSelectionState.push({ ...timing(selectionObservation), installationCount: selectionObservation.value.installations.length })
+      console.log(JSON.stringify({ event: 'sample-finished', sample: sample + 1, samples }))
+    }
+    assert.equal(catalog.selected().id, selectedBefore, 'read-only measurements must not change management selection')
+    assert.equal(catalog.selected().install.launchInfo()?.command, selectedPrimaryBefore, 'read-only measurements must preserve the saved primary command')
+
+    report = {
+      mode: smoke ? 'smoke' : 'max-capacity',
+      samples,
+      baseline: 'current-working-tree',
+      sourceSha256,
+      fixture: {
+        keyedInstallations: keyedCount,
+        legacyInstallations: 1,
+        rootLoadRows: expectedRows,
+        distinctChosenFallbacks: fallbackCount,
+        maxCandidateInputBytes: largeTarget ? MAX_BUNDLE_BYTES : null,
+        maxManifestBytes: largeTarget ? MAX_MANIFEST_BYTES : null,
+        maxDeclaredCommands: largeTarget ? MAX_COMMANDS : null,
+        maxBuiltCommands: largeTarget ? 126 : null,
+        maxUnbuiltCommands: largeTarget ? 2 : null,
+        maxSourceFilesIncludingPackage: largeTarget ? MAX_SOURCE_FILES : null,
+        savedSelectionAddsOneFile: largeTarget,
+        maxCurrentAndPreviousEachNearCapacity: largeTarget,
+        installationsWithNearCapacityCurrentAndPrevious: largeTarget ? keyedCount + 1 : 0,
+        maxManifestPadding: largeTarget ? 'Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.' : null,
+        selectedCommandTitleBytes: largeTarget ? 512 : null,
+        selectedCommandSubtitleBytes: largeTarget ? 400 : null,
+        inertJavaScript: 'JavaScript fixtures contain comment bytes only and are never imported or executed.',
+        totalFixtureBytesOnDisk: scanOwnedTree(createdRoot).bytes,
+      },
+      measurements: observed,
+      memory: process.memoryUsage(),
+      limitations: [
+        'Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.',
+        '128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.',
+        'Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.',
+        'No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior.',
+      ],
+    }
+    for (const [path, digest] of Object.entries(sourceSha256)) assert.equal(sourceHash(path), digest, `Source changed during measurement: ${path}`)
+  } catch (error) {
+    failure = error instanceof Error ? error.message : String(error)
+  }
+
+  process.removeListener('SIGINT', abort)
+  process.removeListener('SIGTERM', abort)
+  let cleanup
+  try {
+    const current = lstatSync(createdRoot)
+    if (current.isSymbolicLink() || !current.isDirectory() || current.dev !== rootIdentity.dev || current.ino !== rootIdentity.ino || realpathSync(createdRoot) !== rootRealPath) {
+      throw Error('Fixture root identity changed; preserving it for inspection')
+    }
+    const tree = scanOwnedTree(createdRoot)
+    const checked = lstatSync(createdRoot)
+    if (checked.dev !== rootIdentity.dev || checked.ino !== rootIdentity.ino || realpathSync(createdRoot) !== rootRealPath) throw Error('Fixture identity changed during cleanup check')
+    rmSync(createdRoot, { recursive: true, force: false })
+    cleanup = Object.freeze({ removed: !existsSync(createdRoot), verifiedIdentity: true, ...tree })
+  } catch (error) {
+    cleanup = Object.freeze({ removed: false, verifiedIdentity: false, error: error instanceof Error ? error.message : String(error) })
+    failure ??= cleanup.error
+  }
+  const output = {
+    ...(report ?? {}),
+    ...(failure ? { error: failure } : {}),
+    ownedRootReceipt: Object.freeze({ path: createdRoot, ...rootIdentity, cleanup }),
+  }
+  console.log(JSON.stringify(output))
+  if (failure) process.exitCode = 1
+}
