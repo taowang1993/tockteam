@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c8b3b50bdf378035b760798a1c6dc11ed5293121",
+  "baselineSourceCheckpoint": "d780f5d6",
+  "beads": "tockteam-qwzg.8.2.21",
+  "finiteSourceScopeComplete": true,
+  "goalComplete": false,
+  "requirementAuditComplete": false,
+  "sourceHashes": {
+    "src/trusted-raycast-compat-api.ts": "ca9a66959c8284d16a27999c0a1f0b7df8d96acdaf10cce6e286f931dcf4b8ea",
+    "src/user-raycast-child.ts": "c1535cb136a770c885fa4cab9927574a68be1906e2c9abe27ae0eef5feb86972",
+    "tests/user-raycast-environment.test.ts": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6",
+    "tests/user-raycast-text-size.test.ts": "aa6486218174c32e81d899c93463b2bf9f53c1c0799ab9c172f40dec073fee2a"
+  },
+  "runtime": {
+    "node": "24.20.0",
+    "sqlite": "3.53.4",
+    "binarySha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "baseline": {
+    "path": "/tmp/tockteam-raycast-text-size-baseline-20261019.json",
+    "sha256": "7c23a3aa5fb14a2d4c3f17d3d7dd94f1694f83602e9fd385d7232b0b334b337e",
+    "oldPins": 376,
+    "unchangedOldPins": 373,
+    "changed": [
+      "src/trusted-raycast-compat-api.ts",
+      "src/user-raycast-child.ts",
+      "tests/user-raycast-environment.test.ts"
+    ],
+    "newlyPinned": [
+      "tests/user-raycast-text-size.test.ts"
+    ]
+  },
+  "sdk": {
+    "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-feedback-reference-yENqOv/raycast-api-2.0.3.d.ts",
+    "version": "2.0.3",
+    "bytes": 317955,
+    "sha256": "1784c5f2adec5676e34d75950ebe25c12c4615df0d91a4ed596903a18bf4a2b3",
+    "field": "Environment.textSize",
+    "declaration": "medium | large",
+    "installed": false,
+    "executed": false
+  },
+  "findings": [
+    {
+      "severity": "P3",
+      "path": "src/trusted-raycast-compat-api.ts:612; src/user-raycast-child.ts:420",
+      "impact": "The SDK did not expose the current launcher text-size level to selected extensions.",
+      "status": "Finite API and selected first-party-child source gap addressed; full environment/product acceptance remains open."
+    }
+  ],
+  "interpretation": "TockLauncher has fixed normal typography and no global text-size setting. The selected child truthfully maps that logical level to medium, not pixel equivalence or OS accessibility scaling. No new preference, Main provider or environment variable is introduced; legacy/bundled providers without this value remain explicitly unsupported.",
+  "redGreen": [
+    {
+      "requirement": "Public immutable getter snapshot",
+      "red": "raycast-text-size-api-red-20261019",
+      "green": "raycast-text-size-api-green-20261019",
+      "sourceAtRed": "d780f5d6"
+    },
+    {
+      "requirement": "Closed-union descriptor safety and own non-enumerable copy",
+      "red": "raycast-text-size-provider-red-20261019",
+      "green": "raycast-text-size-provider-green-20261019",
+      "sourceAtRed": "Intermediate getter-only implementation; not separately source-hash pinned."
+    },
+    {
+      "requirement": "Selected view/no-view/menu startup binding before import",
+      "red": "raycast-text-size-child-observed-red-20261019",
+      "green": "raycast-text-size-child-green-20261019",
+      "sourceAtRed": "Intermediate API-complete, child-unbound implementation; not separately source-hash pinned."
+    }
+  ],
+  "weakerInitialChildObservation": {
+    "label": "raycast-text-size-child-red-20261019",
+    "tests": 3,
+    "fail": 3,
+    "limitation": "Only generic Extension exited was exposed. The fixture was improved to catch the exact SDK unsupported error as an observable unavailable marker; a fresh RED then showed unavailable versus medium in all three modes before the child binding changed."
+  },
+  "runs": [
+    {
+      "label": "raycast-text-size-doctor-before-20261019",
+      "observedExitCode": 0,
+      "rootPath": "/tmp/raycast-text-size-doctor-before-20261019-root.json",
+      "rootSha256": "30d001683b274f2b70f85e4e4839e0e25b36eb6b9eb79dc97c6ec19d307ad427",
+      "manifestPath": "/tmp/raycast-text-size-doctor-before-20261019-manifest.json",
+      "manifestSha256": "e48c6c069fd35ade8b5b7de9645b44768e923676fc97a7e6fe7a812b17634a37",
+      "logSha256": "db685b281d9cc9ac060a57d25d4badd2774e1c9efd80bd4b31193c04ecde4b67",
+      "wrapper": 53411,
+      "rootGroup": 53412,
+      "log": "/tmp/raycast-text-size-doctor-before-20261019.log",
+      "files": [],
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "/Users/taowang/Library/pnpm/global/v11/dee312ef3cea605e84c126c42e9d2f43b934e32e06c6746b080ca8664d159999/node_modules/react-doctor/bin/react-doctor.js",
+        "src/trusted-raycast-compat-api.ts",
+        "src/user-raycast-child.ts",
+        "--no-score",
+        "--no-supply-chain",
+        "--no-cache",
+        "--no-parallel",
+        "--json",
+        "--max-duration",
+        "45"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-api-red-20261019",
+      "observedExitCode": 1,
+      "rootPath": "/tmp/raycast-text-size-api-red-20261019-root.json",
+      "rootSha256": "786ef0cf6d1c36a3fce3ba7ad09ce6ac9f0de1e6e085b539f3a5115dbcb8046d",
+      "manifestPath": "/tmp/raycast-text-size-api-red-20261019-manifest.json",
+      "manifestSha256": "207355fb5b740eae3cd981eabedb8a011902fcde2ee5600b44969c5d27452ffc",
+      "logSha256": "a7219e9f4cb46244f02b57206c4d1adb5838c9c638b8d0333a4c265b5595c5f4",
+      "wrapper": 53422,
+      "rootGroup": 53423,
+      "log": "/tmp/raycast-text-size-api-red-20261019.log",
+      "files": [
+        "tests/user-raycast-text-size.test.ts"
+      ],
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-text-size.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-text-size.test.ts",
+          "sha256": "e19944fee3c0646079ec8a15aac33fd83bc055b5ba3a7db60a685632a632e0b9"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-api-green-20261019",
+      "observedExitCode": 0,
+      "rootPath": "/tmp/raycast-text-size-api-green-20261019-root.json",
+      "rootSha256": "890b5c6daa9c4e4ab49a223f7fa79c758dfd0177fee296dd4510df079947f46d",
+      "manifestPath": "/tmp/raycast-text-size-api-green-20261019-manifest.json",
+      "manifestSha256": "207355fb5b740eae3cd981eabedb8a011902fcde2ee5600b44969c5d27452ffc",
+      "logSha256": "b42d1c74a7aa91f515763d0870b151a08780510f18724c4814fc90c6c206e6d5",
+      "wrapper": 53439,
+      "rootGroup": 53440,
+      "log": "/tmp/raycast-text-size-api-green-20261019.log",
+      "files": [
+        "tests/user-raycast-text-size.test.ts"
+      ],
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-text-size.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-text-size.test.ts",
+          "sha256": "e19944fee3c0646079ec8a15aac33fd83bc055b5ba3a7db60a685632a632e0b9"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-provider-red-20261019",
+      "observedExitCode": 1,
+      "rootPath": "/tmp/raycast-text-size-provider-red-20261019-root.json",
+      "rootSha256": "9fdf3e86f6d51c03cc8da5cb2a888cd03fc4ad49a753aa1af946b1f6030309db",
+      "manifestPath": "/tmp/raycast-text-size-provider-red-20261019-manifest.json",
+      "manifestSha256": "e4ad64851fb13172386d80570807acb37c6320a56d0dc155aa3c9ad88b3a0c9b",
+      "logSha256": "a7b90938c59ca6e0c782d9a74cec1f85cd174d57bffd8ed77a0b395e153f4601",
+      "wrapper": 53628,
+      "rootGroup": 53629,
+      "log": "/tmp/raycast-text-size-provider-red-20261019.log",
+      "files": [
+        "tests/user-raycast-text-size.test.ts"
+      ],
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-name-pattern=missing text size|non-enumerable own text size",
+        "tests/user-raycast-text-size.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-text-size.test.ts",
+          "sha256": "ab379f4642660f84c442acba43a8acea1549f1f7580325b95ffd821edf0c6a7e"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-provider-green-20261019",
+      "observedExitCode": 0,
+      "rootPath": "/tmp/raycast-text-size-provider-green-20261019-root.json",
+      "rootSha256": "d19ff3871d65d6069026983b72d95bdd37b60d30277f6c32fc88ae4610d3b1a5",
+      "manifestPath": "/tmp/raycast-text-size-provider-green-20261019-manifest.json",
+      "manifestSha256": "9b39e7da9443e381706267c0c3bc8acdb8f61906053fd93ba0563e6b33242abf",
+      "logSha256": "128061756d348c8d251adfe580586fc16ba5a3ba2d627fc823112f93a070d2d8",
+      "wrapper": 53633,
+      "rootGroup": 53634,
+      "log": "/tmp/raycast-text-size-provider-green-20261019.log",
+      "files": [
+        "tests/user-raycast-text-size.test.ts"
+      ],
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-text-size.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-text-size.test.ts",
+          "sha256": "ab379f4642660f84c442acba43a8acea1549f1f7580325b95ffd821edf0c6a7e"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-child-red-20261019",
+      "observedExitCode": 1,
+      "rootPath": "/tmp/raycast-text-size-child-red-20261019-root.json",
+      "rootSha256": "95a13688280a1b7603cc08a2db912f476e3aa6ec09aa38034f6f7b3626f7f8af",
+      "manifestPath": "/tmp/raycast-text-size-child-red-20261019-manifest.json",
+      "manifestSha256": "c31a406b4bfb50a4235c4d3df9f895db9e778e24f1b2514f2d3dc192c89edb04",
+      "logSha256": "5eb72091a6e30d4adb774d0c7f23f8a5b6bcee5fab5b5ef83a454154fe92d9fb",
+      "wrapper": 53639,
+      "rootGroup": 53640,
+      "log": "/tmp/raycast-text-size-child-red-20261019.log",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "tests": 3,
+      "pass": 0,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=3",
+        "--test-timeout=90000",
+        "--test-name-pattern=selected .* commands expose immutable SDK identity",
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-environment.test.ts",
+          "sha256": "96f7324c5da361c395b56576b370cdd33832ca7458c8a5f5855981a1519f6e4a"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-child-observed-red-20261019",
+      "observedExitCode": 1,
+      "rootPath": "/tmp/raycast-text-size-child-observed-red-20261019-root.json",
+      "rootSha256": "d809cd991c900c73152ad7f40160d2ded0c6fedb8f9dc59ddfa1d56c0e724c1d",
+      "manifestPath": "/tmp/raycast-text-size-child-observed-red-20261019-manifest.json",
+      "manifestSha256": "aefcde1f31677755fcdf26d7aa25f4d412a27b05300df274bb11c5a9e97113d4",
+      "logSha256": "deb899bd0fd6f69a29184c6661c436b780b4cd51ed8c95eabd3fe640383ac565",
+      "wrapper": 53666,
+      "rootGroup": 53667,
+      "log": "/tmp/raycast-text-size-child-observed-red-20261019.log",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "tests": 3,
+      "pass": 0,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=3",
+        "--test-timeout=90000",
+        "--test-name-pattern=selected .* commands expose immutable SDK identity",
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-environment.test.ts",
+          "sha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-child-green-20261019",
+      "observedExitCode": 0,
+      "rootPath": "/tmp/raycast-text-size-child-green-20261019-root.json",
+      "rootSha256": "6eedd78ac7981a107cb6e41bab764f29cc8ccd34a3be3a3dee64b025a7f2684d",
+      "manifestPath": "/tmp/raycast-text-size-child-green-20261019-manifest.json",
+      "manifestSha256": "aefcde1f31677755fcdf26d7aa25f4d412a27b05300df274bb11c5a9e97113d4",
+      "logSha256": "2fdd8ddbb01a5a95b29a4a4b77d0fef5d3ee22c4d85045cea4d643bdf85ef113",
+      "wrapper": 53684,
+      "rootGroup": 53685,
+      "log": "/tmp/raycast-text-size-child-green-20261019.log",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=3",
+        "--test-timeout=90000",
+        "--test-name-pattern=selected .* commands expose immutable SDK identity",
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-environment.test.ts",
+          "sha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-final-focused-20261019",
+      "observedExitCode": 0,
+      "rootPath": "/tmp/raycast-text-size-final-focused-20261019-root.json",
+      "rootSha256": "ad4c00549223befe72cb8e71026253202fb470ed786cbdbca1464999ab325265",
+      "manifestPath": "/tmp/raycast-text-size-final-focused-20261019-manifest.json",
+      "manifestSha256": "11e0d2a02cf8edeab0ac48413b8393d3badeebe94b11048785d0d5461097f910",
+      "logSha256": "a00b4bb1a88b4926f81d4b727d4b341ba2f22f996d99b4e20fd6fdc5caff6ab1",
+      "wrapper": 53908,
+      "rootGroup": 53913,
+      "log": "/tmp/raycast-text-size-final-focused-20261019.log",
+      "files": [
+        "tests/user-raycast-text-size.test.ts",
+        "tests/user-raycast-environment.test.ts",
+        "tests/user-raycast-appearance.test.ts",
+        "tests/user-raycast-launch-context.test.ts",
+        "tests/user-raycast-owner-author.test.ts",
+        "tests/user-raycast-launch.test.ts",
+        "tests/user-raycast-launch-input.test.ts",
+        "tests/user-raycast-command-launch-api.test.ts",
+        "tests/user-raycast-command-metadata-api.test.ts",
+        "tests/user-raycast-preferences-open-api.test.ts",
+        "tests/trusted-raycast-view-contract.test.ts",
+        "tests/trusted-raycast-kaomoji-view-contract.test.ts",
+        "tests/trusted-raycast-composition.test.ts",
+        "tests/trusted-raycast-package-contract.test.ts"
+      ],
+      "tests": 93,
+      "pass": 84,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-text-size.test.ts",
+        "tests/user-raycast-environment.test.ts",
+        "tests/user-raycast-appearance.test.ts",
+        "tests/user-raycast-launch-context.test.ts",
+        "tests/user-raycast-owner-author.test.ts",
+        "tests/user-raycast-launch.test.ts",
+        "tests/user-raycast-launch-input.test.ts",
+        "tests/user-raycast-command-launch-api.test.ts",
+        "tests/user-raycast-command-metadata-api.test.ts",
+        "tests/user-raycast-preferences-open-api.test.ts",
+        "tests/trusted-raycast-view-contract.test.ts",
+        "tests/trusted-raycast-kaomoji-view-contract.test.ts",
+        "tests/trusted-raycast-composition.test.ts",
+        "tests/trusted-raycast-package-contract.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-text-size.test.ts",
+          "sha256": "aa6486218174c32e81d899c93463b2bf9f53c1c0799ab9c172f40dec073fee2a"
+        },
+        {
+          "path": "tests/user-raycast-environment.test.ts",
+          "sha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6"
+        },
+        {
+          "path": "tests/user-raycast-appearance.test.ts",
+          "sha256": "a8572469d23dcb0947acc18dfa0ce05a9e03cd2507503e40aa757b71c18a3545"
+        },
+        {
+          "path": "tests/user-raycast-launch-context.test.ts",
+          "sha256": "d39dd00cd6ad6797ee8e7822a7e492f33c98e2b35cca70481f14babbe53812c5"
+        },
+        {
+          "path": "tests/user-raycast-owner-author.test.ts",
+          "sha256": "0768b1c8891eda0177e52f641e7bbaff8e2f4d625ed961c67fbd496c35551d3b"
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "sha256": "9222e4c9fef819115eced4113ac1b1a4159c0b78abb1a13e02780a3c9b152809"
+        },
+        {
+          "path": "tests/user-raycast-launch-input.test.ts",
+          "sha256": "b54452403e7949394cc1cf04accf48d0624a6a7e0389f55aa0d0fa4e7a7069f7"
+        },
+        {
+          "path": "tests/user-raycast-command-launch-api.test.ts",
+          "sha256": "e7914c7202e3b35dc10f55ff6005625ba57641746cf95ee31f75a15986063343"
+        },
+        {
+          "path": "tests/user-raycast-command-metadata-api.test.ts",
+          "sha256": "1ada84e740d73bf0fc50e56004f4f08405b7585b2703b3d416ee3c7d6dd44271"
+        },
+        {
+          "path": "tests/user-raycast-preferences-open-api.test.ts",
+          "sha256": "82d2d44da9d39202c72d010a8d53d8cf20f735dae7a07308e333220790e68ece"
+        },
+        {
+          "path": "tests/trusted-raycast-view-contract.test.ts",
+          "sha256": "44422d98bbdf07a20c1999cd1cd579cbc6c314b8201f8fbb72e8b88fdccfbee9"
+        },
+        {
+          "path": "tests/trusted-raycast-kaomoji-view-contract.test.ts",
+          "sha256": "8fea902879919415b01ba3e60c59c43d249f6c52090bcc9f5ccba84b5af9359f"
+        },
+        {
+          "path": "tests/trusted-raycast-composition.test.ts",
+          "sha256": "00257ca02b3f858f5a3d454137dc6f7488088afde1eaffc6ef124447fd3a4e0c"
+        },
+        {
+          "path": "tests/trusted-raycast-package-contract.test.ts",
+          "sha256": "cc3bf4423e1c4052ca992a1dce96fad2981a900eafd99a43cbe34a2f5c8b07e6"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-final-types-20261019",
+      "observedExitCode": 0,
+      "rootPath": "/tmp/raycast-text-size-final-types-20261019-root.json",
+      "rootSha256": "2e389cf699eb6b279d95831a22610920a1225381399f77144f84a675e99ab483",
+      "manifestPath": "/tmp/raycast-text-size-final-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapper": 53909,
+      "rootGroup": 53912,
+      "log": "/tmp/raycast-text-size-final-types-20261019.log",
+      "files": [],
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-doctor-after-20261019",
+      "observedExitCode": 0,
+      "rootPath": "/tmp/raycast-text-size-doctor-after-20261019-root.json",
+      "rootSha256": "2e9d1cf4487d2a236d4a414d67e11c70a83a54b6c12a4e405ff572a2e46de361",
+      "manifestPath": "/tmp/raycast-text-size-doctor-after-20261019-manifest.json",
+      "manifestSha256": "e48c6c069fd35ade8b5b7de9645b44768e923676fc97a7e6fe7a812b17634a37",
+      "logSha256": "3188c4ad1668d0b96716c763d0f1a33121937d7ed0ebeceeef3df87e87f89e40",
+      "wrapper": 53910,
+      "rootGroup": 53911,
+      "log": "/tmp/raycast-text-size-doctor-after-20261019.log",
+      "files": [],
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "/Users/taowang/Library/pnpm/global/v11/dee312ef3cea605e84c126c42e9d2f43b934e32e06c6746b080ca8664d159999/node_modules/react-doctor/bin/react-doctor.js",
+        "src/trusted-raycast-compat-api.ts",
+        "src/user-raycast-child.ts",
+        "--no-score",
+        "--no-supply-chain",
+        "--no-cache",
+        "--no-parallel",
+        "--json",
+        "--max-duration",
+        "45"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-final-graphs-20261019",
+      "observedExitCode": 0,
+      "rootPath": "/tmp/raycast-text-size-final-graphs-20261019-root.json",
+      "rootSha256": "446f6acd4842e7c2cf88a718215dc153963f400765acceb328bd607b6f2a9392",
+      "manifestPath": "/tmp/raycast-text-size-final-graphs-20261019-manifest.json",
+      "manifestSha256": "9e968d406e19afad8e7c7668595a010dc047b1761342c8b51e466e377a3716e6",
+      "logSha256": "b8b0304b2ab87e252ce480ddd97656b21e4c5dcbc8dcefbc589ddc3fe3e4a1e2",
+      "wrapper": 54203,
+      "rootGroup": 54204,
+      "log": "/tmp/raycast-text-size-final-graphs-20261019.log",
+      "files": [],
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "/tmp/tockteam-raycast-text-size-graphs-20261019.mjs"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-text-size-independent-final-20261019",
+      "observedExitCode": 0,
+      "rootPath": "/tmp/raycast-text-size-independent-final-20261019-root.json",
+      "rootSha256": "ad9ddc5649dcebb9ac97c8668c23217fe912b289074e86f42a4038f604e18f64",
+      "manifestPath": "/tmp/raycast-text-size-independent-final-20261019-manifest.json",
+      "manifestSha256": "af223aed0ce3c7afd74139736b29a076e54d07f3db3ab87f7d5f83fbd669f7fb",
+      "logSha256": "fda2f0ca6663b927d5ecbcc329ca90146e2fb9f9fee0f53d75967fa7d9f077e4",
+      "wrapper": 53947,
+      "rootGroup": 53948,
+      "log": "/tmp/raycast-text-size-independent-final-20261019.log",
+      "files": [
+        "tests/user-raycast-text-size.test.ts",
+        "tests/user-raycast-environment.test.ts",
+        "tests/user-raycast-appearance.test.ts",
+        "tests/user-raycast-launch-context.test.ts",
+        "tests/user-raycast-owner-author.test.ts"
+      ],
+      "tests": 47,
+      "pass": 47,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-text-size.test.ts",
+        "tests/user-raycast-environment.test.ts",
+        "tests/user-raycast-appearance.test.ts",
+        "tests/user-raycast-launch-context.test.ts",
+        "tests/user-raycast-owner-author.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-text-size.test.ts",
+          "sha256": "aa6486218174c32e81d899c93463b2bf9f53c1c0799ab9c172f40dec073fee2a"
+        },
+        {
+          "path": "tests/user-raycast-environment.test.ts",
+          "sha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6"
+        },
+        {
+          "path": "tests/user-raycast-appearance.test.ts",
+          "sha256": "a8572469d23dcb0947acc18dfa0ce05a9e03cd2507503e40aa757b71c18a3545"
+        },
+        {
+          "path": "tests/user-raycast-launch-context.test.ts",
+          "sha256": "d39dd00cd6ad6797ee8e7822a7e492f33c98e2b35cca70481f14babbe53812c5"
+        },
+        {
+          "path": "tests/user-raycast-owner-author.test.ts",
+          "sha256": "0768b1c8891eda0177e52f641e7bbaff8e2f4d625ed961c67fbd496c35551d3b"
+        }
+      ],
+      "stopped": true
+    }
+  ],
+  "finalParent": "raycast-text-size-final-focused-20261019",
+  "skipped": [
+    "﹣ configured archive preserves all 35 source files and notice/dependency inventory (0.121459ms) # set TRUSTED_RAYCAST_ARTIFACT_TAR for source hash checks",
+    "﹣ selected view manual commands receive matching truthful SDK and top-level launch information (0.354167ms) # Requires a separately authorized owned verification run",
+    "﹣ selected no-view manual commands receive matching truthful SDK and top-level launch information (0.048833ms) # Requires a separately authorized owned verification run",
+    "﹣ selected menu-bar manual commands receive matching truthful SDK and top-level launch information (0.067166ms) # Requires a separately authorized owned verification run",
+    "﹣ SDK launch metadata rejects unsupported and malformed providers without replacing active capability state (0.042ms) # Requires a separately authorized owned verification run",
+    "﹣ view launch inputs survive the approved snapshot and reach import-time context and immutable command props (0.048667ms) # Requires a separately authorized owned verification run",
+    "﹣ no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props (0.037542ms) # Requires a separately authorized owned verification run",
+    "﹣ menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props (0.036209ms) # Requires a separately authorized owned verification run",
+    "﹣ rejected launch inputs never import a command or create support data and do not prevent a valid next launch (0.030958ms) # Requires a separately authorized owned verification run"
+  ],
+  "finalCompiler": "raycast-text-size-final-types-20261019",
+  "review": {
+    "allThreeReferences": true,
+    "unresolvedSourceFindings": 0,
+    "independentTests": 47,
+    "countsOverlap": true
+  },
+  "graph": {
+    "path": "/tmp/tockteam-raycast-text-size-final-graphs-20261019.json",
+    "sha256": "ec61c1ea6d94aad8c138b936e2a687018603913ce79b68ec49b378f763cf1e9f",
+    "write": false,
+    "serviceStopped": true,
+    "entries": [
+      {
+        "entry": "src/trusted-raycast-compat-api.ts",
+        "inputCount": 24,
+        "beforeBytes": 151484,
+        "afterBytes": 152005,
+        "deltaBytes": 521,
+        "externals": [
+          "node:crypto",
+          "node:http",
+          "node:path",
+          "node:url",
+          "react"
+        ]
+      },
+      {
+        "entry": "src/user-raycast-child.ts",
+        "inputCount": 168,
+        "beforeBytes": 708804,
+        "afterBytes": 708910,
+        "deltaBytes": 106,
+        "externals": [
+          "./api.mjs",
+          "node:async_hooks",
+          "node:crypto",
+          "node:fs",
+          "node:module",
+          "node:path",
+          "node:sqlite",
+          "node:url",
+          "react",
+          "react-reconciler"
+        ]
+      }
+    ]
+  },
+  "reactDoctor": {
+    "version": "0.9.18",
+    "beforeAndAfterExit": 0,
+    "projects": 0,
+    "score": null,
+    "scoreOrRegressionEstablished": false,
+    "installedOrUpdated": false
+  },
+  "cleanup": {
+    "runnerCount": 13,
+    "wrapperAndRootGroupsStopped": true,
+    "reportedCommandGroupCount": 154,
+    "reportedCommandGroupsStopped": [
+      53644,
+      53646,
+      53648,
+      53671,
+      53673,
+      53675,
+      53689,
+      53691,
+      53693,
+      53695,
+      53697,
+      53699,
+      53701,
+      53703,
+      53705,
+      53707,
+      53709,
+      53711,
+      53713,
+      53715,
+      53717,
+      53719,
+      53721,
+      53723,
+      53725,
+      53727,
+      53729,
+      53731,
+      53733,
+      53735,
+      53938,
+      53940,
+      53942,
+      53944,
+      53946,
+      53957,
+      53958,
+      53961,
+      53962,
+      53965,
+      53966,
+      53970,
+      53971,
+      53974,
+      53975,
+      53978,
+      53979,
+      53982,
+      53983,
+      53986,
+      53987,
+      53990,
+      53991,
+      53994,
+      53995,
+      53998,
+      53999,
+      54002,
+      54003,
+      54008,
+      54009,
+      54012,
+      54013,
+      54016,
+      54017,
+      54020,
+      54021,
+      54024,
+      54025,
+      54028,
+      54029,
+      54032,
+      54033,
+      54036,
+      54037,
+      54040,
+      54041,
+      54044,
+      54045,
+      54048,
+      54049,
+      54052,
+      54053,
+      54055,
+      54058,
+      54059,
+      54062,
+      54063,
+      54066,
+      54067,
+      54070,
+      54071,
+      54075,
+      54076,
+      54079,
+      54080,
+      54083,
+      54084,
+      54087,
+      54088,
+      54091,
+      54092,
+      54095,
+      54096,
+      54099,
+      54100,
+      54103,
+      54104,
+      54107,
+      54108,
+      54111,
+      54112,
+      54115,
+      54116,
+      54119,
+      54120,
+      54123,
+      54124,
+      54127,
+      54128,
+      54131,
+      54132,
+      54135,
+      54136,
+      54139,
+      54140,
+      54145,
+      54146,
+      54149,
+      54150,
+      54153,
+      54154,
+      54157,
+      54158,
+      54161,
+      54162,
+      54166,
+      54167,
+      54170,
+      54171,
+      54173,
+      54175,
+      54178,
+      54179,
+      54182,
+      54183,
+      54186,
+      54187,
+      54191,
+      54194,
+      54196,
+      54198,
+      54200,
+      54202
+    ],
+    "completeChildLaunchJournalAvailable": false
+  },
+  "scope": {
+    "privateFirstPartyRuntimeOnly": true,
+    "gui": false,
+    "nativeEffects": false,
+    "thirdPartyExecution": false,
+    "productBuild": false,
+    "stage": false,
+    "installed": false,
+    "push": false,
+    "worktree": false
+  },
+  "limitations": [
+    "No pixel equivalence, font scaling, accessibility setting, native/guarded Desktop, signed/installed, real-command or human acceptance proof follows.",
+    "Nine broader cases explicitly skipped: eight separately guarded launch tests and one configured-archive source check. No guard or archive input was fabricated to remove a skip.",
+    "React Doctor returned no discovered projects and a null score; no score or health-regression conclusion is established.",
+    "Cleanup verifies recorded runner/root groups and reported fixture command groups, not an independently complete child-launch journal."
+  ]
+}

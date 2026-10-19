@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Form activation source 683a7ff1: checkbox Enter, held Return cancellation, Form IME/prevented/AltGraph guards and closed choice repeat suppression; six public RED/GREEN steps, parent217/compiler0, independent63;376pins. Goal/full37 audit false; actual native Space/file keys, horizontal choices, actions, windowresume, guardedDesktop/installed/human/final gates remain open.",
+  "checkpoint": "Text-size source c8b3b50b after Form activation683a7ff1: immutable validated medium/large API snapshot, selected-child fixed normal logical medium before import. Public3RED/GREEN, parent84pass9skip93total/compiler0, independent47;377pins. Full37 audit and goal false; native/guardedDesktop/installed/real-command/human/final gates open.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,11 +51,11 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "e18b12cc9c856a91d462db541b9989d6410ad672f10aa1607299ca7ca9aad9e7"
+      "sha256": "ca9a66959c8284d16a27999c0a1f0b7df8d96acdaf10cce6e286f931dcf4b8ea"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "87f18d9f45b0566e087bd374203b490e6123f405e468da9125310355c3e3499d"
+      "sha256": "c1535cb136a770c885fa4cab9927574a68be1906e2c9abe27ae0eef5feb86972"
     },
     {
       "path": "src/user-raycast-manager.ts",
@@ -511,7 +511,7 @@
     },
     {
       "path": "tests/user-raycast-environment.test.ts",
-      "sha256": "c1d01e4f4b0852cad76cf3b4c517e68102c68c4632cef9f80b18a61da487ae22"
+      "sha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6"
     },
     {
       "path": "tests/user-raycast-finder.test.ts",
@@ -1520,6 +1520,10 @@
     {
       "path": "tests/user-raycast-form-activation.test.ts",
       "sha256": "4b79e43a2a601bb8c4c9d7f9227e055ae3b29fb867e937aa4add020c4c86fe90"
+    },
+    {
+      "path": "tests/user-raycast-text-size.test.ts",
+      "sha256": "aa6486218174c32e81d899c93463b2bf9f53c1c0799ab9c172f40dec073fee2a"
     }
   ],
   "verification": {
@@ -7000,6 +7004,21 @@
       "native": false,
       "installed": false,
       "humanAcceptance": false
+    },
+    "textSize": {
+      "sourceCommit": "c8b3b50bdf378035b760798a1c6dc11ed5293121",
+      "evidence": ".beads/reports/2026-10-19-raycast-text-size.md",
+      "proof": ".beads/reports/2026-10-19-raycast-text-size.json",
+      "beads": "tockteam-qwzg.8.2.21",
+      "finiteSourceScopeComplete": true,
+      "parentPassed": 84,
+      "parentSkipped": 9,
+      "parentTotal": 93,
+      "independentPassed": 47,
+      "compilerExit": 0,
+      "native": false,
+      "installed": false,
+      "humanAcceptance": false
     }
   },
   "requirements": [
@@ -7828,14 +7847,16 @@
         "source": "tests/user-raycast-{environment,appearance,appearance-runtime,launch}.test.ts",
         "ownedRuntime": ".beads/reports/2026-10-17-raycast-appearance.md",
         "ownedPreview": "not-verified",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "textSize": ".beads/reports/2026-10-19-raycast-text-size.md"
       },
       "beads": "tockteam-qwzg.8.2",
       "completedMembers": [
         "Identity/path and truthful appearance snapshots",
-        "Deeply immutable optional legacy environment.launchContext from validated launch JSON, available before import; no invented missing context"
+        "Deeply immutable optional legacy environment.launchContext from validated launch JSON, available before import; no invented missing context",
+        "Immutable validated medium/large API snapshot; selected first-party child maps fixed normal launcher typography to medium before import. Logical source/API level, not pixel or accessibility scaling proof."
       ],
-      "limitations": "Current owned first-party child retains appearance 4/4 and adds launch 8/8 including view/no-view/menu context import/run snapshots and next-owner metadata. Main extraction is finite, not full product binding. Text size and complete launch/dispatch metadata remain",
+      "limitations": "Text-size source omission addressed at logical API/selected first-party-child scope. Existing appearance/identity/launch checkpoints remain finite, not final complete product binding. Full environment/launch/dispatch metadata, guarded native/Desktop, signed/installed, real-command and human acceptance remain open; no Raycast app version or accessibility scaling is invented.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -7855,7 +7876,14 @@
         "confirmedGapIds": [
           "environment-text-size"
         ],
-        "freshTestsRun": false
+        "freshTestsRun": false,
+        "currentGapDisposition": {
+          "environment-text-size": {
+            "sourceCommit": "c8b3b50bdf378035b760798a1c6dc11ed5293121",
+            "evidence": ".beads/reports/2026-10-19-raycast-text-size.md",
+            "status": "Finite source omission addressed; full environment/product acceptance remains partial."
+          }
+        }
       }
     },
     {
