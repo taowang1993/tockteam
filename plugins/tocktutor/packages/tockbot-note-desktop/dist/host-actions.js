@@ -184,6 +184,18 @@ function assertClaim(runtime, expected, identity) {
         throw new Error('Desktop caller authorization is stale for the requested vault.');
     }
 }
+function awaitWithSignal(promise, signal) {
+    signal.throwIfAborted();
+    return new Promise((resolve, reject) => {
+        const cleanup = () => signal.removeEventListener('abort', abort);
+        const abort = () => {
+            cleanup();
+            reject(signal.reason ?? new Error('The Desktop action was cancelled.'));
+        };
+        signal.addEventListener('abort', abort, { once: true });
+        promise.then(value => { cleanup(); resolve(value); }, error => { cleanup(); reject(error); });
+    });
+}
 /** Caller-bound Host gateway for the bounded TockTutor native action seat. */
 let TockTutorDesktopGateway = (() => {
     let _classSuper = TypertRemoteService;
@@ -636,19 +648,42 @@ let TockTutorDesktopGateway = (() => {
             assertCurrentVault(this.ctx.noteVault, expectedVault);
             return this.lifetime.run(async (ownerSignal) => {
                 const identity = await this.claimForVault(authorization, 'reveal-entry', expectedVault, ownerSignal);
-                const recovered = this.revealed.get(authorization);
-                if (recovered !== undefined
-                    && sameIdentity(recovered.identity, identity)
-                    && recovered.path === path
-                    && recovered.vault.id === expectedVault.id
-                    && recovered.vault.generation === expectedVault.generation)
+                let recovered = this.revealed.get(authorization);
+                if (recovered !== undefined) {
+                    if (!sameIdentity(recovered.identity, identity)
+                        || recovered.path !== path
+                        || recovered.vault.id !== expectedVault.id
+                        || recovered.vault.generation !== expectedVault.generation)
+                        throw new Error('Desktop action changed during response recovery.');
+                    if (recovered.complete)
+                        return { status: 'revealed' };
+                    if (recovered.pending !== undefined)
+                        return awaitWithSignal(recovered.pending, ownerSignal);
+                }
+                else {
+                    if (this.revealed.size >= 128) {
+                        const completedAuthorization = [...this.revealed].find(([, record]) => record.pending === undefined)?.[0];
+                        if (completedAuthorization === undefined)
+                            throw new Error('Desktop reveal capacity is unavailable.');
+                        this.revealed.delete(completedAuthorization);
+                    }
+                    recovered = { complete: false, identity, path, vault: expectedVault };
+                    this.revealed.set(authorization, recovered);
+                }
+                const reveal = (async () => {
+                    await this.ctx.noteVault.revealEntry({ expectedVault, path }, ownerSignal);
+                    assertCurrentVault(this.ctx.noteVault, expectedVault);
+                    recovered.complete = true;
                     return { status: 'revealed' };
-                await this.ctx.noteVault.revealEntry({ expectedVault, path }, ownerSignal);
-                assertCurrentVault(this.ctx.noteVault, expectedVault);
-                this.revealed.set(authorization, { identity, path, vault: expectedVault });
-                if (this.revealed.size > 128)
-                    this.revealed.delete(this.revealed.keys().next().value);
-                return { status: 'revealed' };
+                })();
+                recovered.pending = reveal;
+                try {
+                    return await reveal;
+                }
+                finally {
+                    if (recovered.pending === reveal)
+                        delete recovered.pending;
+                }
             }, signal);
         }
         async revealVault(authorization, expectedVault, signal) {

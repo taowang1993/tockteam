@@ -562,8 +562,10 @@ export class WorkbenchRouteController {
             this.openSearch(request.query ?? '');
             return 'handled';
         }
-        if (request.paneType === 'split' && !await this.prepareDispatchPane())
-            return 'failed';
+        if (request.paneType === 'split') {
+            if (!await this.prepareDispatchPane(revision, vault))
+                return this.dispatchCurrent(revision, vault) ? 'failed' : 'stale';
+        }
         if (request.action === 'open') {
             if (request.file === undefined) {
                 if (this.snapshot.saveStatus !== 'saved' && !await this.save())
@@ -622,10 +624,12 @@ export class WorkbenchRouteController {
             return 'failed';
         return await this.createDispatchedDocument(path, request.content ?? '', request.silent === true, revision, vault, request.ifExists);
     }
-    async prepareDispatchPane() {
+    async prepareDispatchPane(revision, vault) {
         if (this.snapshot.panes.length >= MAX_PANE_GROUPS)
             return false;
         if (this.snapshot.saveStatus !== 'saved' && !await this.save())
+            return false;
+        if (!this.dispatchCurrent(revision, vault))
             return false;
         const used = new Set(this.snapshot.panes.map(pane => pane.id));
         const id = Array.from({ length: MAX_PANE_GROUPS }, (_, index) => `pane-${String(index + 1)}`)
@@ -655,6 +659,8 @@ export class WorkbenchRouteController {
             let operation = 'created';
             if (ifExists !== undefined) {
                 const existingResult = await this.remote.tocktutorWorkbench.openDocument(path, vault);
+                if (!this.dispatchCurrent(revision, vault))
+                    return 'stale';
                 let existing = null;
                 try {
                     existing = remoteValue(existingResult);

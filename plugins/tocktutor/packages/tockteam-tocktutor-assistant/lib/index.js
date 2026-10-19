@@ -88,6 +88,7 @@ export class NoteAssistant extends Service {
     proposalAgents = new Map();
     proposalState;
     proposalPersistence = Promise.resolve();
+    stagingProposals = new Set();
     decisionTasks = new Set();
     searchCandidateMaps = new Map();
     decisionAdmissionOpen = true;
@@ -272,30 +273,30 @@ export class NoteAssistant extends Service {
         return { permissionEpoch: this.permissionEpoch, settings, vault: { generation: state.generation, id: state.id } };
     }
     async stageMainTockDriverProposal(input, facts, signal) {
-        const current = this.mainTockDriverFacts(signal, facts.vault.id);
-        if (current.vault.generation !== facts.vault.generation
-            || current.permissionEpoch !== facts.permissionEpoch
-            || current.settings.provider !== facts.settings.provider
-            || current.settings.model !== facts.settings.model)
-            throw new AssistantTurnBindingError('STALE_TURN');
-        const summary = this.proposalQueue.stage({
-            vaultId: facts.vault.id,
-            vaultGeneration: facts.vault.generation,
-            destination: input.destination,
-            operation: input.operation,
-            ...(input.source === undefined ? {} : { source: input.source }),
-            expectedTarget: input.expectedTarget,
-            content: input.content,
-            childInstanceId: MAIN_TOCKDRIVER_BINDING,
-            turnId: MAIN_TOCKDRIVER_BINDING,
-            requestId: MAIN_TOCKDRIVER_BINDING,
-            provider: facts.settings.provider,
-            model: facts.settings.model,
-            writePermission: 'propose',
-            permissionEpoch: facts.permissionEpoch,
+        return this.persistStagedProposal(() => {
+            const current = this.mainTockDriverFacts(signal, facts.vault.id);
+            if (current.vault.generation !== facts.vault.generation
+                || current.permissionEpoch !== facts.permissionEpoch
+                || current.settings.provider !== facts.settings.provider
+                || current.settings.model !== facts.settings.model)
+                throw new AssistantTurnBindingError('STALE_TURN');
+            return {
+                vaultId: facts.vault.id,
+                vaultGeneration: facts.vault.generation,
+                destination: input.destination,
+                operation: input.operation,
+                ...(input.source === undefined ? {} : { source: input.source }),
+                expectedTarget: input.expectedTarget,
+                content: input.content,
+                childInstanceId: MAIN_TOCKDRIVER_BINDING,
+                turnId: MAIN_TOCKDRIVER_BINDING,
+                requestId: MAIN_TOCKDRIVER_BINDING,
+                provider: facts.settings.provider,
+                model: facts.settings.model,
+                writePermission: 'propose',
+                permissionEpoch: facts.permissionEpoch,
+            };
         });
-        await this.persistProposalState();
-        return summary;
     }
     async stageMainTockDriverWrite(args, signal) {
         const facts = this.mainTockDriverFacts(signal, args.vaultId);
@@ -338,38 +339,65 @@ export class NoteAssistant extends Service {
         return publicTockDriverWriteResult(summary, { vaultId: facts.vault.id }, organized.destination, organized.title, 'create');
     }
     async stageBoundProposal(proposal) {
-        this.observeSettings(this.settings.get());
-        if (!this.turnBindings.isCurrentProposal({
-            vaultId: proposal.vaultId,
-            vaultGeneration: proposal.vaultGeneration,
-            childInstanceId: proposal.childInstanceId,
-            turnId: proposal.turnId,
-            requestId: proposal.requestId,
-            provider: proposal.provider,
-            model: proposal.model,
-            permission: proposal.writePermission,
-            permissionEpoch: proposal.permissionEpoch,
-        }))
-            throw new AssistantTurnBindingError('STALE_TURN');
+        proposal = structuredClone(proposal);
+        const summary = await this.persistStagedProposal(() => {
+            this.observeSettings(this.settings.get());
+            if (!this.decisionAdmissionOpen || !this.turnBindings.isCurrentProposal({
+                vaultId: proposal.vaultId,
+                vaultGeneration: proposal.vaultGeneration,
+                childInstanceId: proposal.childInstanceId,
+                turnId: proposal.turnId,
+                requestId: proposal.requestId,
+                provider: proposal.provider,
+                model: proposal.model,
+                permission: proposal.writePermission,
+                permissionEpoch: proposal.permissionEpoch,
+            }))
+                throw new AssistantTurnBindingError('STALE_TURN');
+            return proposal;
+        });
         const agent = this.turnBindings.agentForTurn(proposal.turnId);
-        const summary = this.proposalQueue.stage(proposal);
         if (agent !== undefined) {
             if (this.proposalAgents.size >= 100)
                 this.proposalAgents.clear();
             this.proposalAgents.set(summary.proposalId, agent);
         }
-        await this.persistProposalState();
         return summary;
     }
-    persistProposalState() {
+    runProposalPersistence(run) {
         const store = this.proposalState;
         if (store === undefined)
             return Promise.reject(new Error('Assistant proposal state is unavailable.'));
-        const serialized = this.proposalQueue.serialize();
-        const permissionEpoch = this.permissionEpoch;
-        const operation = this.proposalPersistence.then(() => store.saveSerialized(serialized, permissionEpoch));
-        this.proposalPersistence = operation.catch(() => undefined);
+        const operation = this.proposalPersistence.then(() => run(store));
+        this.proposalPersistence = operation.then(() => undefined, () => undefined);
         return operation;
+    }
+    persistStagedProposal(input) {
+        // Later persistence must observe rollback before it can serialize another stage.
+        return this.runProposalPersistence(async (store) => {
+            const summary = this.proposalQueue.stage(input());
+            this.stagingProposals.add(summary.proposalId);
+            try {
+                await store.saveSerialized(this.proposalQueue.serialize(), this.permissionEpoch);
+                return summary;
+            }
+            catch (error) {
+                if (this.proposalQueue.list().some(proposal => proposal.proposalId === summary.proposalId)) {
+                    this.proposalQueue.reject(summary.proposalId, 'Proposal storage failed.');
+                }
+                // A failed storage call may already have published. Withdraw it before
+                // returning an error; later writes also serialize this corrected queue.
+                await store.saveSerialized(this.proposalQueue.serialize(), this.permissionEpoch).catch(() => undefined);
+                throw error;
+            }
+            finally {
+                this.stagingProposals.delete(summary.proposalId);
+            }
+        });
+    }
+    persistProposalState() {
+        // Capture state when this write starts, after earlier staging attempts settle.
+        return this.runProposalPersistence(store => store.saveSerialized(this.proposalQueue.serialize(), this.permissionEpoch));
     }
     scheduleProposalPersistence() {
         if (this.proposalState === undefined)
@@ -719,13 +747,13 @@ export class NoteAssistant extends Service {
         return this.stageBoundProposal(input);
     }
     async listProposals() {
-        const proposals = this.proposalQueue.list();
+        await this.persistProposalState();
+        const proposals = this.proposalQueue.list().filter(proposal => !this.stagingProposals.has(proposal.proposalId));
         const pending = new Set(proposals.map(proposal => proposal.proposalId));
         for (const proposalId of this.proposalAgents.keys()) {
             if (!pending.has(proposalId))
                 this.proposalAgents.delete(proposalId);
         }
-        await this.persistProposalState();
         return proposals;
     }
     async invalidateProposals(context) {
@@ -760,6 +788,8 @@ export class NoteAssistant extends Service {
         return this.pennivoChild.active();
     }
     approveProposal(proposalId, signal) {
+        if (this.stagingProposals.has(proposalId))
+            return Promise.reject(new Error('The proposal is still being saved.'));
         if (!this.decisionAdmissionOpen) {
             return Promise.reject(new Error('The assistant is unloading.'));
         }
@@ -805,6 +835,8 @@ export class NoteAssistant extends Service {
         return task.finally(() => { this.decisionTasks.delete(task); });
     }
     rejectProposal(proposalId, reason) {
+        if (this.stagingProposals.has(proposalId))
+            return Promise.reject(new Error('The proposal is still being saved.'));
         if (!this.decisionAdmissionOpen) {
             return Promise.reject(new Error('The assistant is unloading.'));
         }

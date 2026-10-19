@@ -81,6 +81,7 @@ export declare class NoteAssistant extends Service implements AssistantRemoteHos
     private readonly proposalAgents;
     private proposalState?;
     private proposalPersistence;
+    private readonly stagingProposals;
     private readonly decisionTasks;
     private readonly searchCandidateMaps;
     private decisionAdmissionOpen;
@@ -96,6 +97,8 @@ export declare class NoteAssistant extends Service implements AssistantRemoteHos
     private stageMainTockDriverWrite;
     private organizeMainTockDriverCapture;
     private stageBoundProposal;
+    private runProposalPersistence;
+    private persistStagedProposal;
     private persistProposalState;
     private scheduleProposalPersistence;
     private restoredCreateTargetExists;

@@ -7,6 +7,8 @@ const ACCEPTED_ASSETS = new Set([
     '3gp', 'avif', 'bmp', 'flac', 'gif', 'jpeg', 'jpg', 'm4a', 'mkv', 'mov',
     'mp3', 'mp4', 'ogg', 'ogv', 'pdf', 'png', 'wav', 'webm', 'webp',
 ]);
+// Conversion-local destination sets only grow; completed conversions release their hints.
+const destinationSuffixHints = new WeakMap();
 const GENERAL_ARCHIVE_LIMITS = {
     maxArchiveBytes: 500 * 1024 * 1024,
     maxCompressionRatio: 100,
@@ -54,11 +56,22 @@ function uniqueDestination(base, used) {
     const dot = normalized.lastIndexOf('.');
     const prefix = dot > normalized.lastIndexOf('/') ? normalized.slice(0, dot) : normalized;
     const suffix = dot > normalized.lastIndexOf('/') ? normalized.slice(dot) : '';
-    for (let number = 1; number <= 10_000; number += 1) {
+    const familyKey = JSON.stringify([
+        prefix.normalize('NFKC').toLocaleLowerCase('en-US'),
+        suffix.normalize('NFKC').toLocaleLowerCase('en-US'),
+    ]);
+    let hints = destinationSuffixHints.get(used);
+    if (hints === undefined) {
+        hints = new Map();
+        destinationSuffixHints.set(used, hints);
+    }
+    const firstCandidate = hints.get(familyKey) ?? 1;
+    for (let number = firstCandidate; number <= 10_000; number += 1) {
         const candidate = number === 1 ? normalized : `${prefix}-${String(number)}${suffix}`;
         const alias = destinationAliasKey(candidate);
         if (!used.has(alias)) {
             used.add(alias);
+            hints.set(familyKey, number + 1);
             return candidate;
         }
     }
@@ -85,10 +98,14 @@ function finalize(files, skipped, sourceEntries, warnings = []) {
         ],
     };
 }
-function yamlScalar(value) {
-    if (/^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?)$/u.test(value) && !/^-?0\d/u.test(value))
+function yamlScalar(value, preserveString = false) {
+    if (!preserveString && /^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?)$/u.test(value) && !/^-?0\d/u.test(value))
         return value;
     return JSON.stringify(value);
+}
+function yamlTagScalar(value) {
+    const bounded = value.normalize('NFC').replace(/[\u0000-\u001f\u007f]/gu, '').slice(0, 96) || 'Untitled';
+    return yamlScalar(bounded, true);
 }
 function parseCsv(source) {
     const rows = [];
@@ -671,7 +688,7 @@ export function planGoogleKeep(bytes) {
             '---',
             ...(created === undefined ? [] : [`created: ${yamlScalar(created)}`]),
             ...(updated === undefined ? [] : [`updated: ${yamlScalar(updated)}`]),
-            ...(labels.length === 0 ? [] : ['tags:', ...labels.map(label => `  - ${safeSegment(label)}`)]),
+            ...(labels.length === 0 ? [] : ['tags:', ...labels.map(label => `  - ${yamlScalar(label, true)}`)]),
             ...(note.isPinned === true ? ['pinned: true'] : []),
             ...(note.isArchived === true ? ['archived: true'] : []),
             ...(note.isTrashed === true ? ['trashed: true'] : []),
@@ -848,7 +865,7 @@ export function planEvernote(bytes, sourceName) {
             body = body.replaceAll(`__EN_MEDIA_${hash}__`, `![[Attachments/${title}/${name}]]`);
         }
         body = body.replace(/__EN_MEDIA_[0-9a-f]+__/gu, '');
-        const tags = [...note.matchAll(/<tag>([^]*?)<\/tag>/giu)].map(tag => safeSegment(decodeEntities(tag[1] ?? '')));
+        const tags = [...note.matchAll(/<tag>([^]*?)<\/tag>/giu)].map(tag => decodeEntities(tag[1] ?? ''));
         const created = evernoteDate(xmlText(note, 'created'));
         const updated = evernoteDate(xmlText(note, 'updated'));
         const sourceUrlValue = xmlText(note, 'source-url');
@@ -858,7 +875,7 @@ export function planEvernote(bytes, sourceName) {
             ...(created === undefined ? [] : [`created: ${yamlScalar(created)}`]),
             ...(updated === undefined ? [] : [`updated: ${yamlScalar(updated)}`]),
             ...(sourceUrl === undefined ? [] : [`source-url: ${yamlScalar(sourceUrl)}`]),
-            ...(tags.length === 0 ? [] : ['tags:', ...tags.map(tag => `  - ${tag}`)]),
+            ...(tags.length === 0 ? [] : ['tags:', ...tags.map(tag => `  - ${yamlTagScalar(tag)}`)]),
             '---', '', `# ${title}`, '', body, '',
         ].join('\n');
         output.push({ bytes: encoder.encode(content), destination: uniqueDestination(`${root}/${title}.md`, used), kind: 'document', sourceKey: `note:${String(index)}` });
@@ -957,6 +974,21 @@ export function planBear(bytes) {
     const skipped = [];
     const consumed = new Set();
     const assets = new Map();
+    const assetsByDirectory = new Map();
+    for (const candidate of entries) {
+        const segments = candidate.path.split('/');
+        for (let index = 0; index < segments.length - 1; index += 1) {
+            if (segments[index] !== 'assets')
+                continue;
+            const parent = segments.slice(0, index).join('/');
+            const directory = parent === '' ? '' : `${parent}/`;
+            const group = assetsByDirectory.get(directory);
+            if (group === undefined)
+                assetsByDirectory.set(directory, [candidate]);
+            else
+                group.push(candidate);
+        }
+    }
     const notes = [];
     for (const entry of entries) {
         if (!/(?:^|\/)text\.md$/iu.test(entry.path))
@@ -983,7 +1015,7 @@ export function planBear(bytes) {
         const destination = uniqueDestination(`Imported/Bear/${folder}${title}.md`, used);
         notes.push({ destination, entry, metadata, source, title });
         const assetPrefix = `${directory}assets/`;
-        for (const asset of entries.filter(candidate => candidate.path.startsWith(assetPrefix))) {
+        for (const asset of assetsByDirectory.get(directory) ?? []) {
             consumed.add(asset.path);
             if (!ACCEPTED_ASSETS.has(extension(asset.path))) {
                 skipped.push({ label: asset.path, reason: 'unsupported-attachment' });
@@ -1014,7 +1046,7 @@ export function planBear(bytes) {
             '---',
             ...(metadata.created === undefined ? [] : [`created: ${yamlScalar(metadata.created)}`]),
             ...(metadata.updated === undefined ? [] : [`updated: ${yamlScalar(metadata.updated)}`]),
-            ...(metadata.tags.length === 0 ? [] : ['tags:', ...metadata.tags.map(tag => `  - ${safeSegment(tag)}`)]),
+            ...(metadata.tags.length === 0 ? [] : ['tags:', ...metadata.tags.map(tag => `  - ${yamlTagScalar(tag)}`)]),
             ...(metadata.archived ? [`archived: ${metadata.archivedAt === undefined ? 'true' : yamlScalar(metadata.archivedAt)}`] : []),
             ...(metadata.trashed ? [`trashed: ${metadata.trashedAt === undefined ? 'true' : yamlScalar(metadata.trashedAt)}`] : []),
             '---', '',

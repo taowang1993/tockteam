@@ -156,7 +156,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_activateVault_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":319,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":337,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/activateVaultTarget',
@@ -192,7 +192,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_activateVaultTarget_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":366,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":384,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/closeAllPopOuts',
@@ -228,7 +228,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_closeAllPopOuts_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":494,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":512,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/closePopOut',
@@ -274,7 +274,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_closePopOut_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":449,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":467,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/copyAbsolutePath',
@@ -320,7 +320,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_copyAbsolutePath_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":669,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":687,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/exportNote',
@@ -376,7 +376,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_exportNote_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":564,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":582,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/moveVault',
@@ -412,7 +412,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_moveVault_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":769,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":806,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/openInDefaultApp',
@@ -458,7 +458,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_openInDefaultApp_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":643,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":661,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/openPopOut',
@@ -504,7 +504,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_openPopOut_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":409,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":427,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/printNote',
@@ -550,7 +550,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_printNote_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":531,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":549,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/removeVault',
@@ -586,7 +586,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_removeVault_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":802,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":839,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/renameVault',
@@ -632,7 +632,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_renameVault_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":743,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":780,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/requestMicrophone',
@@ -668,7 +668,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_requestMicrophone_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":620,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":638,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/revealEntry',
@@ -714,7 +714,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_revealEntry_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":694,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":712,"column":9},
     },
     {
       id: 'tockbot-note-desktop#tocktutorDesktop/revealVault',
@@ -750,7 +750,7 @@ export const TYPERT = {
         typeSymbol: 'tockbot-note-desktop/types#NativeActionResult',
         schema: tockbot_note_desktop_tocktutorDesktop_revealVault_result$schema,
       },
-      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":723,"column":9},
+      sourceLocation: {"file":"packages/desktop-adapter/src/host-actions.ts","line":760,"column":9},
     },
   ],
   model: {
