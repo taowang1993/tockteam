@@ -360,6 +360,16 @@ const emit = (): void => {
   markdownImages.commit(markdownImageTargets)
   ready = true
   flushStartupFeedback()
+  if (pendingFallbackSearch !== undefined && viewKey === 0 && searchHandler) {
+    const value = pendingFallbackSearch, callback = searchHandler
+    queueMicrotask(() => {
+      if (pendingFallbackSearch !== value) return
+      if (startupFailed || viewKey === 0 && api.queryText !== value) { pendingFallbackSearch = undefined; return }
+      if (viewKey !== 0 || visibleCollection(root)?.props.onSearchTextChange !== callback) return
+      pendingFallbackSearch = undefined
+      try { void Promise.resolve(callback(value)).catch(reportError) } catch (error) { reportError(error) }
+    })
+  }
 }
 const reportError = (error: unknown): void => {
   markdownImages.clear()
@@ -403,6 +413,8 @@ const storage = createUserRaycastStorage(process.env.TOCKTEAM_USER_RAYCAST_STATE
 const cache = createUserRaycastCache(JSON.parse(process.env.TOCKTEAM_USER_RAYCAST_CACHE!), storage.legacyCache)
 const manifest = JSON.parse(readFileSync(join(process.cwd(), 'source', 'package.json'), 'utf8')) as { commands: Array<{ name: string }> }
 const launchProps = prepareUserRaycastLaunch(manifest.commands.find(item => item.name === command), JSON.parse(process.env.TOCKTEAM_USER_RAYCAST_LAUNCH ?? '{}'))
+let pendingFallbackSearch = mode === 'view' && launchProps.fallbackText ? launchProps.fallbackText : undefined
+if (pendingFallbackSearch !== undefined) api.advanceQuery(pendingFallbackSearch)
 api.configureCompatibility({
   environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, supportPath: process.env.TOCKTEAM_USER_RAYCAST_SUPPORT, ownerOrAuthorName: process.env.TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME },
   authUrl: (url: string) => send({ type: 'auth-url', extensionId, sessionId, revision: Math.max(0, revision), url }),
