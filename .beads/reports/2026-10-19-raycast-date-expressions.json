@@ -1,0 +1,6860 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a75bb7e4fe78ed9348ab4f61fe27cfde5ae0cd32",
+  "baselineCommit": "d90f588b7edfe92aebc89c021a2f9b7e92c0d058",
+  "commits": [
+    "6153ee39fa8fe52e26592094b89b9a9dceb98f29",
+    "1cae15a90ca9a1e84dbf3201aef08cbace4514d2",
+    "2d5b047ee105c8e5e7e678f347dfe63c0abe9e4e",
+    "a75bb7e4fe78ed9348ab4f61fe27cfde5ae0cd32"
+  ],
+  "beads": "tockteam-qwzg.8.3.6.6",
+  "beadsStatus": "in_progress",
+  "sources": [
+    {
+      "path": "src/user-raycast-date-expression.ts",
+      "sha256": "e7d8daee54d1740525c9efee5035022c4a097eb45da6797a9c7b3bb8fc51ee2b",
+      "bytes": 16460
+    },
+    {
+      "path": "tests/user-raycast-date-expression.test.ts",
+      "sha256": "3a48c45b6cee072ce935568babc7c6fbe8b5963420bcc24851c046268a74fa41",
+      "bytes": 7186
+    },
+    {
+      "path": "tests/user-raycast-date-expression-calendar.test.ts",
+      "sha256": "a0e90115519b1f16d9cfab9638926299d1cca170aa3251951c4af427415b789f",
+      "bytes": 3765
+    },
+    {
+      "path": "src/user-raycast-date-renderer.ts",
+      "sha256": "bfa2fc6f63b485f6c386f2681708220598f990d8bcd68b49317d60fc16b84e54",
+      "bytes": 13576
+    },
+    {
+      "path": "tests/user-raycast-date-suggestions.test.ts",
+      "sha256": "51c1db0afb26489575a3ac4c4b7821fc2fb2e958765aa825308b201a001b3ebb",
+      "bytes": 11145
+    },
+    {
+      "path": "scripts/build.mjs",
+      "sha256": "5c5f7e64693342a6418c7d490810dd7f230850f401a0183590fcf34ae9c9d478",
+      "bytes": 15669
+    },
+    {
+      "path": "src/launcher-user-raycast-fields.ts",
+      "sha256": "64e50c7d0bc6c0bd9a46081786655758024481d3269912d46c32f629acc67b7c",
+      "bytes": 26751
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "sha256": "8a65fe50350bbabbd6b28035a3a2320c632c044636e0ecb6b2069ddd84b0010c",
+      "bytes": 130759
+    },
+    {
+      "path": "tests/fixtures/user-raycast-action-panel.ts",
+      "sha256": "1fa53b1b29ae7505636bd24a8d720a85d9b053e1824d6e4bb9f3e34c51edd0e1",
+      "bytes": 4474
+    },
+    {
+      "path": "tests/user-raycast-action-panel-renderer.test.ts",
+      "sha256": "c7bc0afc23b86e98f512c7fcb6369ebced4131d7ad497682f8a174f4395c391d",
+      "bytes": 10244
+    },
+    {
+      "path": "tests/user-raycast-date-controls-renderer.test.ts",
+      "sha256": "b7a52ca434eeccf915e7693bdec19d64b03e441ca89d37cdd6864593b825e345",
+      "bytes": 21418
+    },
+    {
+      "path": "tests/user-raycast-form-date-renderer.test.ts",
+      "sha256": "b8c7bc5797745f25ede9216eaa1e937d50ae98d624e5aa7d906a1d4382d3040f",
+      "bytes": 15080
+    },
+    {
+      "path": "tests/user-raycast-form-date-reset.test.ts",
+      "sha256": "1b2a20d4d0560e41e72c139ce2f2418f84c58ab94632c8b437441e304b5a587f",
+      "bytes": 4741
+    },
+    {
+      "path": "tests/user-raycast-pick-date-renderer.test.ts",
+      "sha256": "f1829c85f5b1c1ff123cb837e9064b3b5eca9499df58240049a61064648b16eb",
+      "bytes": 11473
+    },
+    {
+      "path": "tests/user-raycast-date-expression-renderer.test.ts",
+      "sha256": "e65854e5f9289ec683615c2945217c4b919882fd493e6f937850490e755274b4",
+      "bytes": 8729
+    },
+    {
+      "path": "tests/user-raycast-date-expression-runtime.test.ts",
+      "sha256": "87fdb5da68bef13e6dc40d0a786f45a81684a4fef9e72525e6bf94f83d7fe1fa",
+      "bytes": 13207
+    }
+  ],
+  "documentation": {
+    "path": ".agents/references/tocklauncher.md",
+    "sha256": "4c9b2cfd361f6a190fdf341d58fb5c6a9480655b7a95904c3c310092396d83ae",
+    "bytes": 110639
+  },
+  "references": [
+    {
+      "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+      "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+      "bytes": 69105,
+      "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+      "use": "Behavior documentation only; no implementation or artwork copied"
+    },
+    {
+      "path": "/Users/taowang/research/launcher/raycast-docs/api-reference/user-interface/form.md",
+      "sha256": "1d0e7a41512a25acc08624d11a5c7dbd3b8c7daa1990682929572602b8049377",
+      "bytes": 38918
+    },
+    {
+      "path": "/Users/taowang/research/launcher/raycast-docs/.gitbook/assets/form-datepicker.webp",
+      "sha256": "f7135059c4b89b434d324cdd6aa3a6445ec53a8f8f825449b82b0a827c7e7e98",
+      "bytes": 14184
+    },
+    {
+      "url": "https://www.raycast.com/changelog/page/4",
+      "notes": "Official v1.73.0 compound durations and v1.65.0 future time-only preference; product notes do not replace the SDK 2.0.3 baseline"
+    }
+  ],
+  "verification": {
+    "parentFocused": 69,
+    "parentRelated": {
+      "total": 262,
+      "passed": 261,
+      "skipped": 1,
+      "skip": "TRUSTED_RAYCAST_ARTIFACT_TAR unset; optional archive source-hash check"
+    },
+    "independent": {
+      "total": 81,
+      "passed": 81,
+      "files": 13
+    },
+    "compilerExit": 0,
+    "finalLabels": {
+      "focused": "raycast-date-expression-final4-focused-20261019",
+      "related": "raycast-date-expression-final2-related-20261019",
+      "types": "raycast-date-expression-final4-types-20261019",
+      "independent": "raycast-date-expression-post-fold-independent-20261019"
+    },
+    "countsOverlap": true,
+    "selectedMainOwnerManagerAndFreshFirstPartyChild": true,
+    "jsdom": true,
+    "productionCssScan": true
+  },
+  "review": {
+    "allThreeReferences": true,
+    "confirmedFindings": 8,
+    "unresolvedConfirmed": 0,
+    "independentReviewer": "/root/preference_application_lifecycle_review",
+    "finalManifestMatchedCurrentFiles": true,
+    "earlier10And65CountsHistorical": true
+  },
+  "receipts": [
+    {
+      "label": "raycast-date-expression-calendar-edges-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-calendar-edges-20261019.log",
+        "sha256": "547d4e5c51802d72492ee0da4f9d64d5744c87f5c5c21266f37c700de37ff507",
+        "bytes": 613
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-calendar-edges-20261019-root.json",
+        "sha256": "26100d82838445c999c8a9c5c96c4ce97353ab2b87b746ad4e948940dc16b5d5",
+        "bytes": 190,
+        "wrapper": 13395,
+        "rootGroup": 13396
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-calendar-edges-20261019-manifest.json",
+        "sha256": "f09d2e73966bdc9aeff8004606d891e4ce3a061d530fa0e9353fd671e7359cc7",
+        "bytes": 358,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-core-final1-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-core-final1-20261019.log",
+        "sha256": "c7c690d6d7006b8edadb7da7fb58e05428395f0c3ba3c452c60fcf64ff9fb6b5",
+        "bytes": 1114
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-core-final1-20261019-root.json",
+        "sha256": "808e6ce2df2b767960ed659cb824e060009b5a12f14b6485fe4c09798e4f83de",
+        "bytes": 237,
+        "wrapper": 14661,
+        "rootGroup": 14666
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-core-final1-20261019-manifest.json",
+        "sha256": "37f7142b3c1839f2816245172bb43f14d7c66698b488696671b7a3f9ceb9e702",
+        "bytes": 564,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-draft-regression1-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-draft-regression1-20261019.log",
+        "sha256": "d9c2d6a2e6d793dc54faf9392f7d2cf92165297730fa789b42caf0f4a39adc16",
+        "bytes": 8876
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-draft-regression1-20261019-root.json",
+        "sha256": "b47cb676f6a76054b248aa32621c185612e723bc6cfd2064acf22edd1f3ab6cf",
+        "bytes": 551,
+        "wrapper": 14333,
+        "rootGroup": 14343
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-draft-regression1-20261019-manifest.json",
+        "sha256": "912929eb935466984aea1a35fcf239a3772aa1a34ab3cdfe4d83a26085fb4721",
+        "bytes": 1816,
+        "fileCount": 8
+      },
+      "totals": {
+        "tests": 47,
+        "pass": 45,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-draft-types-20261019",
+      "exitReported": 2,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-draft-types-20261019.log",
+        "sha256": "fe13c27f9b6724828d1c570c66fb318175eed156cccd122819da92c40749c569",
+        "bytes": 93
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-draft-types-20261019-root.json",
+        "sha256": "0d81838118d73edb1a6ad6092def8636434d179937691e1d31adb51aee14e782",
+        "bytes": 126,
+        "wrapper": 13149,
+        "rootGroup": 13150
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-draft-types-20261019-manifest.json",
+        "sha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+        "bytes": 89,
+        "fileCount": 0
+      },
+      "totals": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-draft2-types-20261019",
+      "exitReported": 2,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-draft2-types-20261019.log",
+        "sha256": "ed43e2b8e2c6e6ea15e590d34ee0977b6ff69640604b469b56c8f57995d0caa1",
+        "bytes": 114
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-draft2-types-20261019-root.json",
+        "sha256": "c82b884617c81ddddacc8807779e15e2f4358b5307b38076dad844cf5399619e",
+        "bytes": 127,
+        "wrapper": 13501,
+        "rootGroup": 13502
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-draft2-types-20261019-manifest.json",
+        "sha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+        "bytes": 89,
+        "fileCount": 0
+      },
+      "totals": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-final-related-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-final-related-20261019.log",
+        "sha256": "3db8be0812448d07cb57d2f3dcacad4ec63af5d054a99e70a383bf5c2f6a6efe",
+        "bytes": 43827
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-final-related-20261019-root.json",
+        "sha256": "99ae1c0ac5002168f304e2a657a1e7b0f294761ea28b612177179ed6675a6b73",
+        "bytes": 2046,
+        "wrapper": 15031,
+        "rootGroup": 15037
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-final-related-20261019-manifest.json",
+        "sha256": "26d207ade9695b2352ff387faaba7847a8a7c3bddc320bafcefb61e73b058aa1",
+        "bytes": 7888,
+        "fileCount": 37
+      },
+      "totals": {
+        "tests": 258,
+        "pass": 255,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "label": "raycast-date-expression-final-types-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-final-types-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-final-types-20261019-root.json",
+        "sha256": "d03b21ba191f465ccf3499095c862408bb421437a50d73754213879117aeff41",
+        "bytes": 126,
+        "wrapper": 15033,
+        "rootGroup": 15035
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-final-types-20261019-manifest.json",
+        "sha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+        "bytes": 89,
+        "fileCount": 0
+      },
+      "totals": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-final1-focused-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-final1-focused-20261019.log",
+        "sha256": "63fd37180a03d7a0e38f7105d1af1ee0ddc9e49ed1bdfe34429f1df2a5416c36",
+        "bytes": 12363
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-final1-focused-20261019-root.json",
+        "sha256": "870dd9172d76225bcbdf39502ad5154d8c6ecf18ae074130faefaa2aff9d645d",
+        "bytes": 710,
+        "wrapper": 14834,
+        "rootGroup": 14842
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-final1-focused-20261019-manifest.json",
+        "sha256": "4b1241dad019405f760818645dfa12826c5bb1ec1ca20a42a8bebb1526aa9410",
+        "bytes": 2458,
+        "fileCount": 11
+      },
+      "totals": {
+        "tests": 65,
+        "pass": 61,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-final2-focused-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-final2-focused-20261019.log",
+        "sha256": "6b0f65142182b5a9ed912d19c5649854e31b4de11fd66f12a630d5a334451409",
+        "bytes": 9363
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-final2-focused-20261019-root.json",
+        "sha256": "2b227b246449ec2ab9278fa686449c58445c23c46f72a33d918d4afd93a9041a",
+        "bytes": 710,
+        "wrapper": 14908,
+        "rootGroup": 14909
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-final2-focused-20261019-manifest.json",
+        "sha256": "b493fdc2d0d44982701cbb4f31b3d6034f5cc5916a61be297671fc1d2980a98a",
+        "bytes": 2458,
+        "fileCount": 11
+      },
+      "totals": {
+        "tests": 65,
+        "pass": 65,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-final2-related-20261019",
+      "exitReported": 0,
+      "final": true,
+      "log": {
+        "path": "/tmp/raycast-date-expression-final2-related-20261019.log",
+        "sha256": "3507b67d250e8b5eedb8d350947071b44c2981cf9b2b3b219c4b527ebbb75fdd",
+        "bytes": 42616
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-final2-related-20261019-root.json",
+        "sha256": "a372c75949108169e5bb2bfac5be455aa7a11a8915d2d8f5a474379e038b7181",
+        "bytes": 2047,
+        "wrapper": 15799,
+        "rootGroup": 15800
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-final2-related-20261019-manifest.json",
+        "sha256": "2f8dae0f0c41a03a9623b6e7979cad4382b42ac620f8ac28613b40c272abbdc8",
+        "bytes": 7888,
+        "fileCount": 37,
+        "files": [
+          {
+            "path": "tests/user-raycast-form-activation.test.ts",
+            "sha256": "4b79e43a2a601bb8c4c9d7f9227e055ae3b29fb867e937aa4add020c4c86fe90"
+          },
+          {
+            "path": "tests/user-raycast-form-choice-image-boundaries.test.ts",
+            "sha256": "1056fed8104e6da1b4a76bad2483acaa8fa8cf2cc7a5de7c6618a5d1f0fdaaa2"
+          },
+          {
+            "path": "tests/user-raycast-form-choice-images-child.test.ts",
+            "sha256": "bfe0881a1ba6aa91faa9ad75009a71979b4b7b214d353656ea2bf6d85cfa94af"
+          },
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "bd69bc98af96b23e49322e3e92d178df596c8fa80442d552aa9582418dc6b372"
+          },
+          {
+            "path": "tests/user-raycast-form-date-renderer.test.ts",
+            "sha256": "b8c7bc5797745f25ede9216eaa1e937d50ae98d624e5aa7d906a1d4382d3040f"
+          },
+          {
+            "path": "tests/user-raycast-form-date-reset.test.ts",
+            "sha256": "1b2a20d4d0560e41e72c139ce2f2418f84c58ab94632c8b437441e304b5a587f"
+          },
+          {
+            "path": "tests/user-raycast-form-date.test.ts",
+            "sha256": "04202359f1f8930ad994f844c418b074fc3963a7f77d506c7b3ff1991136e5b1"
+          },
+          {
+            "path": "tests/user-raycast-form-editing.test.ts",
+            "sha256": "e8e773389a257c6cd186daafab60476a0e0a922cc4e4cb74c9430a03e3d4b6cb"
+          },
+          {
+            "path": "tests/user-raycast-form-entry-focus.test.ts",
+            "sha256": "b1f8bb3f4c8b087da497b29e7f9b7357f4645144ad5987048e5a3c37cc6b8d63"
+          },
+          {
+            "path": "tests/user-raycast-form-files-renderer.test.ts",
+            "sha256": "c02136c339d4daa7098a22ee99fa0a7b22966eb8e74023af2a279d7b5f7bbe31"
+          },
+          {
+            "path": "tests/user-raycast-form-files.test.ts",
+            "sha256": "7b2ff57e5546aa3508717807c110f2a99dc1f610b5a807088f09ee777f326618"
+          },
+          {
+            "path": "tests/user-raycast-form-ipc.test.ts",
+            "sha256": "3567b49bf0b12d297cd9330fd0cc444c120410d757f8f1f528dd3c97c8628fdf"
+          },
+          {
+            "path": "tests/user-raycast-form-navigation.test.ts",
+            "sha256": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea"
+          },
+          {
+            "path": "tests/user-raycast-form-persistence.test.ts",
+            "sha256": "c40fc7f9d88f3d54f7df45c933891d60f505f5654c782a31e5a50fe58deb79ef"
+          },
+          {
+            "path": "tests/user-raycast-form-presentation.test.ts",
+            "sha256": "842409dff375a8c91a08d654145f3125bd365cc2dc8d32027973dbac8a3a0a12"
+          },
+          {
+            "path": "tests/user-raycast-form-renderer.test.ts",
+            "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17"
+          },
+          {
+            "path": "tests/user-raycast-form-values.test.ts",
+            "sha256": "3cb088d99a076264ebaeb506b2a53a794f931172f09e2a479f119cd25a657d5d"
+          },
+          {
+            "path": "tests/user-raycast-date-controls-renderer.test.ts",
+            "sha256": "b7a52ca434eeccf915e7693bdec19d64b03e441ca89d37cdd6864593b825e345"
+          },
+          {
+            "path": "tests/user-raycast-date-controls-runtime.test.ts",
+            "sha256": "8c57694cb37bf701ed8ea9f83803c684207511a0eea035babf93fc21b43b01fd"
+          },
+          {
+            "path": "tests/user-raycast-date.test.ts",
+            "sha256": "0b6580957005c08b4752893e48148f6050022f005ca0e45e82509a48ea41b316"
+          },
+          {
+            "path": "tests/user-raycast-pick-date-renderer.test.ts",
+            "sha256": "f1829c85f5b1c1ff123cb837e9064b3b5eca9499df58240049a61064648b16eb"
+          },
+          {
+            "path": "tests/user-raycast-pick-date.test.ts",
+            "sha256": "f187b954dd4c566c99711a5bff7eeb415d19f6ee8f1f34d6cfcf057a7d96a2f2"
+          },
+          {
+            "path": "tests/user-raycast-field-focus.test.ts",
+            "sha256": "26e5995e07f76bafb07dbac954a8248ab682ce9401e9078cbeb72b2149f5fc2d"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+            "sha256": "2f2dbace879889acf02cba936cc5b062a309acd4ddabcd108c56b10de69315d3"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-build.test.ts",
+            "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-renderer.test.ts",
+            "sha256": "c7bc0afc23b86e98f512c7fcb6369ebced4131d7ad497682f8a174f4395c391d"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-runtime.test.ts",
+            "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+          },
+          {
+            "path": "tests/user-raycast-action-shortcuts.test.ts",
+            "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+          },
+          {
+            "path": "tests/trusted-raycast-projection.test.ts",
+            "sha256": "1e6734157a550c1bd4d5a499f08bde6eeec516919697ffa5a2bd789da8b3cdbb"
+          },
+          {
+            "path": "tests/trusted-raycast-view-contract.test.ts",
+            "sha256": "44422d98bbdf07a20c1999cd1cd579cbc6c314b8201f8fbb72e8b88fdccfbee9"
+          },
+          {
+            "path": "tests/trusted-raycast-ipc-contract.test.ts",
+            "sha256": "1f3795670abbb8508b2dd6fd2c2324c6e47d604dda24fafa0fb77a46237432cc"
+          },
+          {
+            "path": "tests/trusted-raycast-package-contract.test.ts",
+            "sha256": "cc3bf4423e1c4052ca992a1dce96fad2981a900eafd99a43cbe34a2f5c8b07e6"
+          },
+          {
+            "path": "tests/user-raycast-date-expression.test.ts",
+            "sha256": "3a48c45b6cee072ce935568babc7c6fbe8b5963420bcc24851c046268a74fa41"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-calendar.test.ts",
+            "sha256": "a0e90115519b1f16d9cfab9638926299d1cca170aa3251951c4af427415b789f"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-renderer.test.ts",
+            "sha256": "e65854e5f9289ec683615c2945217c4b919882fd493e6f937850490e755274b4"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-runtime.test.ts",
+            "sha256": "87fdb5da68bef13e6dc40d0a786f45a81684a4fef9e72525e6bf94f83d7fe1fa"
+          },
+          {
+            "path": "tests/user-raycast-date-suggestions.test.ts",
+            "sha256": "51c1db0afb26489575a3ac4c4b7821fc2fb2e958765aa825308b201a001b3ebb"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-choice-image-boundaries.test.ts",
+          "tests/user-raycast-form-choice-images-child.test.ts",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-date-reset.test.ts",
+          "tests/user-raycast-form-date.test.ts",
+          "tests/user-raycast-form-editing.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-form-files.test.ts",
+          "tests/user-raycast-form-ipc.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-persistence.test.ts",
+          "tests/user-raycast-form-presentation.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-values.test.ts",
+          "tests/user-raycast-date-controls-renderer.test.ts",
+          "tests/user-raycast-date-controls-runtime.test.ts",
+          "tests/user-raycast-date.test.ts",
+          "tests/user-raycast-pick-date-renderer.test.ts",
+          "tests/user-raycast-pick-date.test.ts",
+          "tests/user-raycast-field-focus.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-build.test.ts",
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts",
+          "tests/user-raycast-action-shortcuts.test.ts",
+          "tests/trusted-raycast-projection.test.ts",
+          "tests/trusted-raycast-view-contract.test.ts",
+          "tests/trusted-raycast-ipc-contract.test.ts",
+          "tests/trusted-raycast-package-contract.test.ts",
+          "tests/user-raycast-date-expression.test.ts",
+          "tests/user-raycast-date-expression-calendar.test.ts",
+          "tests/user-raycast-date-expression-renderer.test.ts",
+          "tests/user-raycast-date-expression-runtime.test.ts",
+          "tests/user-raycast-date-suggestions.test.ts"
+        ]
+      },
+      "totals": {
+        "tests": 262,
+        "pass": 261,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "label": "raycast-date-expression-final3-focused-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-final3-focused-20261019.log",
+        "sha256": "3439318f1574c6e9f40dbf7cbb1de794329c4a028e5068ee4e9abb6f95aceb7e",
+        "bytes": 9373
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-final3-focused-20261019-root.json",
+        "sha256": "69e8716dd28d685ea01186052eee54f15ce047449caaa9cc44bf8da494142149",
+        "bytes": 710,
+        "wrapper": 15032,
+        "rootGroup": 15036
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-final3-focused-20261019-manifest.json",
+        "sha256": "b493fdc2d0d44982701cbb4f31b3d6034f5cc5916a61be297671fc1d2980a98a",
+        "bytes": 2458,
+        "fileCount": 11
+      },
+      "totals": {
+        "tests": 65,
+        "pass": 65,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-final4-focused-20261019",
+      "exitReported": 0,
+      "final": true,
+      "log": {
+        "path": "/tmp/raycast-date-expression-final4-focused-20261019.log",
+        "sha256": "4f7971bfd03b6b7b551d0977d8925610b09518dbdd25c5428a9d734fced94896",
+        "bytes": 9841
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-final4-focused-20261019-root.json",
+        "sha256": "f545fba9be74b052967c43f68e21d2fc56f720355b896200f1ccb223967734a0",
+        "bytes": 710,
+        "wrapper": 15698,
+        "rootGroup": 15699
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-final4-focused-20261019-manifest.json",
+        "sha256": "3d4ef20b11584eac7daac914180f4cc05916bee5ba12baa7d8e96e5121774865",
+        "bytes": 2458,
+        "fileCount": 11,
+        "files": [
+          {
+            "path": "tests/user-raycast-date.test.ts",
+            "sha256": "0b6580957005c08b4752893e48148f6050022f005ca0e45e82509a48ea41b316"
+          },
+          {
+            "path": "tests/user-raycast-date-expression.test.ts",
+            "sha256": "3a48c45b6cee072ce935568babc7c6fbe8b5963420bcc24851c046268a74fa41"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-calendar.test.ts",
+            "sha256": "a0e90115519b1f16d9cfab9638926299d1cca170aa3251951c4af427415b789f"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-renderer.test.ts",
+            "sha256": "e65854e5f9289ec683615c2945217c4b919882fd493e6f937850490e755274b4"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-runtime.test.ts",
+            "sha256": "87fdb5da68bef13e6dc40d0a786f45a81684a4fef9e72525e6bf94f83d7fe1fa"
+          },
+          {
+            "path": "tests/user-raycast-date-suggestions.test.ts",
+            "sha256": "51c1db0afb26489575a3ac4c4b7821fc2fb2e958765aa825308b201a001b3ebb"
+          },
+          {
+            "path": "tests/user-raycast-form-date-renderer.test.ts",
+            "sha256": "b8c7bc5797745f25ede9216eaa1e937d50ae98d624e5aa7d906a1d4382d3040f"
+          },
+          {
+            "path": "tests/user-raycast-date-controls-renderer.test.ts",
+            "sha256": "b7a52ca434eeccf915e7693bdec19d64b03e441ca89d37cdd6864593b825e345"
+          },
+          {
+            "path": "tests/user-raycast-date-controls-runtime.test.ts",
+            "sha256": "8c57694cb37bf701ed8ea9f83803c684207511a0eea035babf93fc21b43b01fd"
+          },
+          {
+            "path": "tests/user-raycast-pick-date-renderer.test.ts",
+            "sha256": "f1829c85f5b1c1ff123cb837e9064b3b5eca9499df58240049a61064648b16eb"
+          },
+          {
+            "path": "tests/user-raycast-pick-date.test.ts",
+            "sha256": "f187b954dd4c566c99711a5bff7eeb415d19f6ee8f1f34d6cfcf057a7d96a2f2"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-date.test.ts",
+          "tests/user-raycast-date-expression.test.ts",
+          "tests/user-raycast-date-expression-calendar.test.ts",
+          "tests/user-raycast-date-expression-renderer.test.ts",
+          "tests/user-raycast-date-expression-runtime.test.ts",
+          "tests/user-raycast-date-suggestions.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-date-controls-renderer.test.ts",
+          "tests/user-raycast-date-controls-runtime.test.ts",
+          "tests/user-raycast-pick-date-renderer.test.ts",
+          "tests/user-raycast-pick-date.test.ts"
+        ]
+      },
+      "totals": {
+        "tests": 69,
+        "pass": 69,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-final4-types-20261019",
+      "exitReported": 0,
+      "final": true,
+      "log": {
+        "path": "/tmp/raycast-date-expression-final4-types-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-final4-types-20261019-root.json",
+        "sha256": "0da9bd6042dc13826da9aa09e414516c5a2e8751108cc2bd1dd29d28692a79da",
+        "bytes": 127,
+        "wrapper": 15718,
+        "rootGroup": 15720
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-final4-types-20261019-manifest.json",
+        "sha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+        "bytes": 89,
+        "fileCount": 0,
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "totals": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-green-calendar-limit-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-green-calendar-limit-20261019.log",
+        "sha256": "58766fca227ab5437d6c589831992d21c6f0f8c70251f197e3fb4a2fcb6864d3",
+        "bytes": 1596
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-green-calendar-limit-20261019-root.json",
+        "sha256": "39ee0a5c08571b98395f999f5cdb782cc0ada8d8e058bc336daf49a3ff39fbe4",
+        "bytes": 305,
+        "wrapper": 15686,
+        "rootGroup": 15687
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-green-calendar-limit-20261019-manifest.json",
+        "sha256": "205e872ea0ca20dd87c7b57565f09482da55ff6135c8d8dded8b94b7148d305d",
+        "bytes": 788,
+        "fileCount": 3
+      },
+      "totals": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-green-decimal-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-green-decimal-20261019.log",
+        "sha256": "22e63a4ffcd630ef09163e29fcca0e090355be20681705ce8529de96eebb730c",
+        "bytes": 1111
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-green-decimal-20261019-root.json",
+        "sha256": "5d509fdb0d04808d6333e6efd7fce337274573e54d5a647ce3e95247abf0c2fd",
+        "bytes": 239,
+        "wrapper": 13817,
+        "rootGroup": 13823
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-green-decimal-20261019-manifest.json",
+        "sha256": "14f6fa90644c6712210f7773b507b4d146d38dc584eb640257da0659174ada41",
+        "bytes": 564,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-green-future-fold-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-green-future-fold-20261019.log",
+        "sha256": "6607299096d85c6408ddc5e2ab0336b6f2085fa38a1447cc6a45fa8e2c05cb50",
+        "bytes": 1471
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-green-future-fold-20261019-root.json",
+        "sha256": "4e7eff529d0338fdeead30fb3e4e52d569592c2f6dbeaaed1d197e3439e22949",
+        "bytes": 244,
+        "wrapper": 15602,
+        "rootGroup": 15603
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-green-future-fold-20261019-manifest.json",
+        "sha256": "e736620c19f47ffaaa540546e2451048c89636c9b9e5537cc11f7a175dd6c168",
+        "bytes": 566,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-green-partial-preset-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-green-partial-preset-20261019.log",
+        "sha256": "eeb093d6e1b1ffbb7b846fd6f2d0df0f4fa2d572db80172e4fbce281e6c5a063",
+        "bytes": 483
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-green-partial-preset-20261019-root.json",
+        "sha256": "4c55bc0a8cd556d9e0ef420134d8632dd30a448dfaaa91c267235c4733882622",
+        "bytes": 196,
+        "wrapper": 14819,
+        "rootGroup": 14820
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-green-partial-preset-20261019-manifest.json",
+        "sha256": "93a9a23eabfc5e1f23cb395f1a0db512396c8630df5e21ea4c55a529d932e3c2",
+        "bytes": 358,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-green-phrases-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-green-phrases-20261019.log",
+        "sha256": "181805056b895eb80322c84556dcfc67c7bad0b7a0c625863cce83c0cc24692d",
+        "bytes": 1330
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-green-phrases-20261019-root.json",
+        "sha256": "09df89a720c63b90ec58e39c78461357d8ec82f7d0d7b9dbabdc9d20383adac7",
+        "bytes": 180,
+        "wrapper": 13109,
+        "rootGroup": 13110
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-green-phrases-20261019-manifest.json",
+        "sha256": "5ef059b9e7dbbc18ba1069c207b98001cc28eb93962247a76e10026488577ba3",
+        "bytes": 340,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-green-presets-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-green-presets-20261019.log",
+        "sha256": "50bb3264eec2650536e1da52141187a481c560151aacb8bebb1e96f4023e0827",
+        "bytes": 908
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-green-presets-20261019-root.json",
+        "sha256": "56b84a06737bc31cce9bce3e7ef9133d57da3393fa3cd84ca883b46256658b3b",
+        "bytes": 239,
+        "wrapper": 13497,
+        "rootGroup": 13498
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-green-presets-20261019-manifest.json",
+        "sha256": "ef67eacabad7244025a1b553e83d70efc33bcf7a444ceb653bb08097173c75ba",
+        "bytes": 564,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-green-tomorrow-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-green-tomorrow-20261019.log",
+        "sha256": "e8e5aad43c762147f6a28c99bac6400c30f930e372da1032e49f86f258e2db1e",
+        "bytes": 208
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-green-tomorrow-20261019-root.json",
+        "sha256": "2e3e3185f67278589634b08205155a12144ad68f41e78cedbbd0050a580a2827",
+        "bytes": 181,
+        "wrapper": 12871,
+        "rootGroup": 12873
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-green-tomorrow-20261019-manifest.json",
+        "sha256": "8ad54bf8fb23b973a99896573b9f78fe43f869202d842d73a2429eec719a8f65",
+        "bytes": 340,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-green2-phrases-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-green2-phrases-20261019.log",
+        "sha256": "10ccb6b4d3bb22b61475b55411a62e2e1146eebc2d3ec4924c865d1b33d90f08",
+        "bytes": 1303
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-green2-phrases-20261019-root.json",
+        "sha256": "1c42f83cc7537b9c162a7007edff2776e0596fa4f7c4b65e6de4f7ba28eb76ca",
+        "bytes": 181,
+        "wrapper": 13180,
+        "rootGroup": 13181
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-green2-phrases-20261019-manifest.json",
+        "sha256": "5ef059b9e7dbbc18ba1069c207b98001cc28eb93962247a76e10026488577ba3",
+        "bytes": 340,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-green3-phrases-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-green3-phrases-20261019.log",
+        "sha256": "d4dd6d7492b8ba4d58cc500dc84ca0fb253590e1dcfcd1929aa44abc4a246efc",
+        "bytes": 311
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-green3-phrases-20261019-root.json",
+        "sha256": "baf51ef1733570811bac293b7824ff4c89d98e8822370ed0b06401bd83a5e866",
+        "bytes": 181,
+        "wrapper": 13258,
+        "rootGroup": 13259
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-green3-phrases-20261019-manifest.json",
+        "sha256": "5ef059b9e7dbbc18ba1069c207b98001cc28eb93962247a76e10026488577ba3",
+        "bytes": 340,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-independent-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-independent-20261019.log",
+        "sha256": "bbce7b7bb3563dfd3d8ee2bc35326be8aa91934fb7c0a857bc6ba2ca8c0ca8b0",
+        "bytes": 1111
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-independent-20261019-root.json",
+        "sha256": "98f5af0553732dfcfae248506b41db476f0b41c38cd17cce36abedc8002e22d1",
+        "bytes": 237,
+        "wrapper": 13980,
+        "rootGroup": 13981
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-independent-20261019-manifest.json",
+        "sha256": "14f6fa90644c6712210f7773b507b4d146d38dc584eb640257da0659174ada41",
+        "bytes": 564,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-independent-final-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-independent-final-20261019.log",
+        "sha256": "d16aa05c1d17df31fdb45f0dbdbe650298859e55fc1a309103cb6e9831ce1463",
+        "bytes": 9360
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-independent-final-20261019-root.json",
+        "sha256": "abf0b5aca945db6c3fefa7150b7f211be2d7a13fca7daf774e633d2f43dc5d93",
+        "bytes": 713,
+        "wrapper": 14952,
+        "rootGroup": 14953
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-independent-final-20261019-manifest.json",
+        "sha256": "681d7954c56178a0557217ea098236ca82d2cac77c3ce52c3f1d792485049e57",
+        "bytes": 2458,
+        "fileCount": 11
+      },
+      "totals": {
+        "tests": 65,
+        "pass": 65,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-independent-postfreeze-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-independent-postfreeze-20261019.log",
+        "sha256": "f53ee237f58b0a9ccea5b86c009e7296501e7b1f0d6e61a9720ac196da242c80",
+        "bytes": 9366
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-independent-postfreeze-20261019-root.json",
+        "sha256": "21168d70dd308970b567febdc6da36efce124783190ea4479ad42f5270bc771a",
+        "bytes": 718,
+        "wrapper": 15177,
+        "rootGroup": 15178
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-independent-postfreeze-20261019-manifest.json",
+        "sha256": "681d7954c56178a0557217ea098236ca82d2cac77c3ce52c3f1d792485049e57",
+        "bytes": 2458,
+        "fileCount": 11
+      },
+      "totals": {
+        "tests": 65,
+        "pass": 65,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-integration-green1-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-integration-green1-20261019.log",
+        "sha256": "33dfe317ae89ea9c025241b461ade38964049c51620151115f788fba1c2db40f",
+        "bytes": 399
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-integration-green1-20261019-root.json",
+        "sha256": "02923ff64fe5262343f57f9f7c982c310fe33f992a593630308a67790e3f888f",
+        "bytes": 194,
+        "wrapper": 14269,
+        "rootGroup": 14270
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-integration-green1-20261019-manifest.json",
+        "sha256": "d8820edafbf91c667f07049f93ebfc4c06958478a0175440f9c0fc0b1b653b40",
+        "bytes": 358,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-integration-red-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-integration-red-20261019.log",
+        "sha256": "3629efee7d3b04ebb8b8a19bcf83868e1b06f7a212b6d1d6c3059499578be8e2",
+        "bytes": 1745
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-integration-red-20261019-root.json",
+        "sha256": "eeceda470f6c466f834ac952b4aa840bc16f5c8f3a6fc8f48e0f96442f17c7cf",
+        "bytes": 191,
+        "wrapper": 14238,
+        "rootGroup": 14239
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-integration-red-20261019-manifest.json",
+        "sha256": "d8820edafbf91c667f07049f93ebfc4c06958478a0175440f9c0fc0b1b653b40",
+        "bytes": 358,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 3,
+        "pass": 1,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-post-fold-independent-20261019",
+      "exitReported": 0,
+      "final": true,
+      "log": {
+        "path": "/tmp/raycast-date-expression-post-fold-independent-20261019.log",
+        "sha256": "3de12711fca362302c7ddcdd827a664826bbef5df1aace3e77635e2d1222e716",
+        "bytes": 11259
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-post-fold-independent-20261019-root.json",
+        "sha256": "99a6acdc370b656b6d795ddeb8651a15475725c4e5ccf8a9e62a56a2a5462e06",
+        "bytes": 823,
+        "wrapper": 16130,
+        "rootGroup": 16132
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-post-fold-independent-20261019-manifest.json",
+        "sha256": "90ccffc5307b038c3613001c992bd1f9a3a25333e784e10332f03179928a3caf",
+        "bytes": 2882,
+        "fileCount": 13,
+        "files": [
+          {
+            "path": "tests/user-raycast-date.test.ts",
+            "sha256": "0b6580957005c08b4752893e48148f6050022f005ca0e45e82509a48ea41b316"
+          },
+          {
+            "path": "tests/user-raycast-date-expression.test.ts",
+            "sha256": "3a48c45b6cee072ce935568babc7c6fbe8b5963420bcc24851c046268a74fa41"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-calendar.test.ts",
+            "sha256": "a0e90115519b1f16d9cfab9638926299d1cca170aa3251951c4af427415b789f"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-renderer.test.ts",
+            "sha256": "e65854e5f9289ec683615c2945217c4b919882fd493e6f937850490e755274b4"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-runtime.test.ts",
+            "sha256": "87fdb5da68bef13e6dc40d0a786f45a81684a4fef9e72525e6bf94f83d7fe1fa"
+          },
+          {
+            "path": "tests/user-raycast-date-suggestions.test.ts",
+            "sha256": "51c1db0afb26489575a3ac4c4b7821fc2fb2e958765aa825308b201a001b3ebb"
+          },
+          {
+            "path": "tests/user-raycast-form-date-renderer.test.ts",
+            "sha256": "b8c7bc5797745f25ede9216eaa1e937d50ae98d624e5aa7d906a1d4382d3040f"
+          },
+          {
+            "path": "tests/user-raycast-date-controls-renderer.test.ts",
+            "sha256": "b7a52ca434eeccf915e7693bdec19d64b03e441ca89d37cdd6864593b825e345"
+          },
+          {
+            "path": "tests/user-raycast-date-controls-runtime.test.ts",
+            "sha256": "8c57694cb37bf701ed8ea9f83803c684207511a0eea035babf93fc21b43b01fd"
+          },
+          {
+            "path": "tests/user-raycast-pick-date-renderer.test.ts",
+            "sha256": "f1829c85f5b1c1ff123cb837e9064b3b5eca9499df58240049a61064648b16eb"
+          },
+          {
+            "path": "tests/user-raycast-pick-date.test.ts",
+            "sha256": "f187b954dd4c566c99711a5bff7eeb415d19f6ee8f1f34d6cfcf057a7d96a2f2"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-renderer.test.ts",
+            "sha256": "c7bc0afc23b86e98f512c7fcb6369ebced4131d7ad497682f8a174f4395c391d"
+          },
+          {
+            "path": "tests/user-raycast-form-date-reset.test.ts",
+            "sha256": "1b2a20d4d0560e41e72c139ce2f2418f84c58ab94632c8b437441e304b5a587f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "--test-reporter=spec",
+          "tests/user-raycast-date.test.ts",
+          "tests/user-raycast-date-expression.test.ts",
+          "tests/user-raycast-date-expression-calendar.test.ts",
+          "tests/user-raycast-date-expression-renderer.test.ts",
+          "tests/user-raycast-date-expression-runtime.test.ts",
+          "tests/user-raycast-date-suggestions.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-date-controls-renderer.test.ts",
+          "tests/user-raycast-date-controls-runtime.test.ts",
+          "tests/user-raycast-pick-date-renderer.test.ts",
+          "tests/user-raycast-pick-date.test.ts",
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-form-date-reset.test.ts"
+        ]
+      },
+      "totals": {
+        "tests": 81,
+        "pass": 81,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-red-calendar-limit-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-red-calendar-limit-20261019.log",
+        "sha256": "bbd378ed451a3c38d607b2e4bf4ec0d6dc53334a551dac51c933a43af3bbf5ba",
+        "bytes": 1610
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-red-calendar-limit-20261019-root.json",
+        "sha256": "d470963c1d9a3e1dfeecc1b4adac1660ea708491749c1220314d6c7c99d02b7f",
+        "bytes": 185,
+        "wrapper": 15682,
+        "rootGroup": 15683
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-red-calendar-limit-20261019-manifest.json",
+        "sha256": "ddcb17f14f8173c9506fb1927c7362ab1ccb227f1eb3a279e3166356c1853b7f",
+        "bytes": 340,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 5,
+        "pass": 4,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-red-decimal-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-red-decimal-20261019.log",
+        "sha256": "5cecd09598603029b06cc1e7dff37e138b926c70a9df3e87d2a73e5b6ee964f5",
+        "bytes": 2110
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-red-decimal-20261019-root.json",
+        "sha256": "e9c9a5f85ba6e80069a5061d819f486f475204990388b4d9ecaac355d459a97a",
+        "bytes": 237,
+        "wrapper": 13733,
+        "rootGroup": 13734
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-red-decimal-20261019-manifest.json",
+        "sha256": "14f6fa90644c6712210f7773b507b4d146d38dc584eb640257da0659174ada41",
+        "bytes": 564,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-red-future-fold-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-red-future-fold-20261019.log",
+        "sha256": "5453767364f8aab3e407f876c2e67c8160dc13cddcdd0cd1e46f3e92a871ca53",
+        "bytes": 2050
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-red-future-fold-20261019-root.json",
+        "sha256": "ce670f5baae977a2b66f486cc7be2b3070888d3cf92154259eb8a009cdad4a1a",
+        "bytes": 191,
+        "wrapper": 15571,
+        "rootGroup": 15572
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-red-future-fold-20261019-manifest.json",
+        "sha256": "f06284046071905a13e973400a88118e407f18f3d5759005624dfee8e51a3683",
+        "bytes": 358,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 6,
+        "pass": 5,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-red-ordinal-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-red-ordinal-20261019.log",
+        "sha256": "77010e42f8b15caecb8ecdc1da6a61a9fe8d584486bb4678426dca436ce81861",
+        "bytes": 2062
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-red-ordinal-20261019-root.json",
+        "sha256": "193749674897bb28b34a3a6d8e5abde85f4c543b99730e93ad614a523fbc7fbe",
+        "bytes": 237,
+        "wrapper": 14381,
+        "rootGroup": 14382
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-red-ordinal-20261019-manifest.json",
+        "sha256": "37f7142b3c1839f2816245172bb43f14d7c66698b488696671b7a3f9ceb9e702",
+        "bytes": 564,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-red-partial-preset-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-red-partial-preset-20261019.log",
+        "sha256": "e7d42079eed73bfaf68cd1e86c85607dcb807529b793df1bb42dfa990bb35714",
+        "bytes": 1225
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-red-partial-preset-20261019-root.json",
+        "sha256": "7431a6ade57d1f5cd602ad8f1e3752848423dfbfef220a979cd3b422cf673f94",
+        "bytes": 194,
+        "wrapper": 14813,
+        "rootGroup": 14814
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-red-partial-preset-20261019-manifest.json",
+        "sha256": "93a9a23eabfc5e1f23cb395f1a0db512396c8630df5e21ea4c55a529d932e3c2",
+        "bytes": 358,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 4,
+        "pass": 3,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-red-phrases-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-red-phrases-20261019.log",
+        "sha256": "c60d3ff719d91ebe61326f0f538b7dc9dc6b757d69e0cf273722d58fb0c8e7d6",
+        "bytes": 1281
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-red-phrases-20261019-root.json",
+        "sha256": "339e7a0bb8d2264528989c36c05d4cb9934d738f3e1f0d27756f9ac4d71cc102",
+        "bytes": 178,
+        "wrapper": 12994,
+        "rootGroup": 12995
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-red-phrases-20261019-manifest.json",
+        "sha256": "5ef059b9e7dbbc18ba1069c207b98001cc28eb93962247a76e10026488577ba3",
+        "bytes": 340,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-red-presets-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-red-presets-20261019.log",
+        "sha256": "bbfacdb0e30d812266f2d90471aa703b624a24df724200ff561ae8ed86493530",
+        "bytes": 2121
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-red-presets-20261019-root.json",
+        "sha256": "b49565da87c5946e62e93773ee755addfea44518a994f48c6e4347aa9b3b30c4",
+        "bytes": 178,
+        "wrapper": 13415,
+        "rootGroup": 13416
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-red-presets-20261019-manifest.json",
+        "sha256": "ea7572116b658a4d1ac58fec97249736a020fcf956299d00bf33c3615330a99c",
+        "bytes": 340,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 3,
+        "pass": 2,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-red-tomorrow-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-red-tomorrow-20261019.log",
+        "sha256": "ef2c79869742078d375b685bab7258b0262e8db50ef1614b00562578cd26037a",
+        "bytes": 1053
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-red-tomorrow-20261019-root.json",
+        "sha256": "3902ea2ebf578f7c7b0f2a47d0a924caae11f23f75684551497162c2c39fe522",
+        "bytes": 179,
+        "wrapper": 12706,
+        "rootGroup": 12707
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-red-tomorrow-20261019-manifest.json",
+        "sha256": "8ad54bf8fb23b973a99896573b9f78fe43f869202d842d73a2429eec719a8f65",
+        "bytes": 340,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-regression2-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-regression2-20261019.log",
+        "sha256": "a7dc1bb318e2140220ce523dee69886c1e62bb8273c887ad93a9de40b6ad5851",
+        "bytes": 7107
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-regression2-20261019-root.json",
+        "sha256": "0530699e14fbed46445c3e7775edb8106ddcf72a0d42ea427e82e68c10437094",
+        "bytes": 545,
+        "wrapper": 14473,
+        "rootGroup": 14474
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-regression2-20261019-manifest.json",
+        "sha256": "7a50bf3704a9d432a0863305dd460b01df932cdbff42150026f11efb257d208e",
+        "bytes": 1816,
+        "fileCount": 8
+      },
+      "totals": {
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-runtime-20261019-01",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-runtime-20261019-01.log",
+        "sha256": "591e5308257646af2e2ec46f62cf83633b3ca0d193da5ae2c6173a11242e2772",
+        "bytes": 1379
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-runtime-20261019-01-root.json",
+        "sha256": "e8e14e5add16f2f610c3095ad50d5a64add13edbde8563d963d9d74d47d4df21",
+        "bytes": 185,
+        "wrapper": 14446,
+        "rootGroup": 14447
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-runtime-20261019-01-manifest.json",
+        "sha256": "a4e1c5f4cf495c30e9134c8a19e289212cc57ba7a351d1cfd32edb0fe08edd9b",
+        "bytes": 356,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-runtime-20261019-02",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-runtime-20261019-02.log",
+        "sha256": "5a3ad3f8c89d7ee12452b9fb7394c1b431a2e6eb182ff04ff0d8d58aaa76fa2b",
+        "bytes": 11707
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-runtime-20261019-02-root.json",
+        "sha256": "41a19d524217b6f86ae3dbdb0372fa9716e0991b64dfea5e0b6d7f62e747f9a6",
+        "bytes": 185,
+        "wrapper": 14457,
+        "rootGroup": 14458
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-runtime-20261019-02-manifest.json",
+        "sha256": "d7af9caac6f70308559a2c739e704baa05ada5958064558afc8c3c694a19318b",
+        "bytes": 356,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-runtime-20261019-03",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-runtime-20261019-03.log",
+        "sha256": "402662c6f905f7834d95f3505b348baf301a9d20a72506d9e468ea927a810370",
+        "bytes": 532
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-runtime-20261019-03-root.json",
+        "sha256": "640ce36c7a25c6b4c2af9121c687ef6ff38587a77e9fbab66de833cc06293968",
+        "bytes": 185,
+        "wrapper": 14506,
+        "rootGroup": 14507
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-runtime-20261019-03-manifest.json",
+        "sha256": "e21053f9e1e9f9774e5c0ea6433546bf46f19e3d144d19b69594e61e65e58d38",
+        "bytes": 356,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-types3-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-types3-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-types3-20261019-root.json",
+        "sha256": "af4aeecab09c11b94faa6fecc27c92f672f590404745214cbdebb1bc1f5e549f",
+        "bytes": 121,
+        "wrapper": 13818,
+        "rootGroup": 13822
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-types3-20261019-manifest.json",
+        "sha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+        "bytes": 89,
+        "fileCount": 0
+      },
+      "totals": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-ui-fixes1-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-ui-fixes1-20261019.log",
+        "sha256": "0582129e8ff3ae16fdece4cbaaf4d0fe280b40db69f7ae50705bb161b02c0ace",
+        "bytes": 934
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-ui-fixes1-20261019-root.json",
+        "sha256": "1dd15e6f3f3e752bf0d9964dd069e838af0b206274cc91d6f176db56cb3a1b80",
+        "bytes": 236,
+        "wrapper": 14584,
+        "rootGroup": 14585
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-ui-fixes1-20261019-manifest.json",
+        "sha256": "51673260010d77a52c8d1bbffb5f4c0ace858a0ddeec57f1327cc8b6c03c8c4d",
+        "bytes": 566,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-ui-green1-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-ui-green1-20261019.log",
+        "sha256": "ef089ba9cefc88bd8d1bce3173eec337dcec1552b7324992cef9abc8051de5ef",
+        "bytes": 219
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-ui-green1-20261019-root.json",
+        "sha256": "0efc0692b8aca13e6e1439d4d7e87a024c112a60cb1663c59e3401a9bad2f4bd",
+        "bytes": 185,
+        "wrapper": 14151,
+        "rootGroup": 14152
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-ui-green1-20261019-manifest.json",
+        "sha256": "c6e66f53790b8fbdfcbcbc0d3aab7587df8846908100530dc6268aff358f37d8",
+        "bytes": 358,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-ui-red-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-ui-red-20261019.log",
+        "sha256": "93f975ec4a375176077d2f24238594efa3fa0e1d79bfe24d952a2bf60549c036",
+        "bytes": 1045
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-ui-red-20261019-root.json",
+        "sha256": "245ad4130ca3830567db5937ad5e3a498364b3c4eae13b723993acc108bd071e",
+        "bytes": 182,
+        "wrapper": 14056,
+        "rootGroup": 14057
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-ui-red-20261019-manifest.json",
+        "sha256": "c6e66f53790b8fbdfcbcbc0d3aab7587df8846908100530dc6268aff358f37d8",
+        "bytes": 358,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-ui-types1-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-ui-types1-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-ui-types1-20261019-root.json",
+        "sha256": "485bad7eb7ef46229d4fee1ed2dbd2b88fa27b18befbc4f9b30871f1477e890f",
+        "bytes": 124,
+        "wrapper": 14332,
+        "rootGroup": 14342
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-ui-types1-20261019-manifest.json",
+        "sha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+        "bytes": 89,
+        "fileCount": 0
+      },
+      "totals": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-ui-types2-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-ui-types2-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-ui-types2-20261019-root.json",
+        "sha256": "4e84db6f929efe1fef278258b6dfc06b2f2f03ec5b6870b6a9c01c3c40f58be0",
+        "bytes": 124,
+        "wrapper": 14662,
+        "rootGroup": 14667
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-ui-types2-20261019-manifest.json",
+        "sha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+        "bytes": 89,
+        "fileCount": 0
+      },
+      "totals": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-ui-types3-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-ui-types3-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-ui-types3-20261019-root.json",
+        "sha256": "230c04c402987c1a08892d965a2c657070c2f9789348bbd8d60e1fbd7060f44d",
+        "bytes": 124,
+        "wrapper": 14835,
+        "rootGroup": 14841
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-ui-types3-20261019-manifest.json",
+        "sha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+        "bytes": 89,
+        "fileCount": 0
+      },
+      "totals": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-vectors1-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-vectors1-20261019.log",
+        "sha256": "c6c096c65cbb43b13353c9df62d9c14a387d5a85f4fefe0c8be6ab4fb79027fa",
+        "bytes": 2074
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-vectors1-20261019-root.json",
+        "sha256": "141b874c5c8ff743d4177aaca3ac108c6cb0dea3fb2fbc5eda2911bdac98c37b",
+        "bytes": 234,
+        "wrapper": 13578,
+        "rootGroup": 13579
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-vectors1-20261019-manifest.json",
+        "sha256": "263fd8cacdd65ec10ed5b0b23bed34f3d49835809d87fae40934e439a1db91cc",
+        "bytes": 564,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-expression-vectors2-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-expression-vectors2-20261019.log",
+        "sha256": "6c552e771ad69f64a911c09b813fe4d697906fc937d8f788b06a593266ce0659",
+        "bytes": 1114
+      },
+      "root": {
+        "path": "/tmp/raycast-date-expression-vectors2-20261019-root.json",
+        "sha256": "0ea70c375d948ab57ad483acf821756da8552e935b3710045e50cdd71cd48371",
+        "bytes": 234,
+        "wrapper": 13650,
+        "rootGroup": 13651
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-expression-vectors2-20261019-manifest.json",
+        "sha256": "64d39f2c7abe6ac93c4130ce41d5783d97f8d4458c878ad1b7b386e50dd88dca",
+        "bytes": 564,
+        "fileCount": 2
+      },
+      "totals": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-suggestions-controller-20261019",
+      "exitReported": 1,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-suggestions-controller-20261019.log",
+        "sha256": "d0eadfaecc5fc32aeae18ebc17174a123d3da52e52f00107760652acd8b2475b",
+        "bytes": 4290
+      },
+      "root": {
+        "path": "/tmp/raycast-date-suggestions-controller-20261019-root.json",
+        "sha256": "c7e77778e2749057461c387989deb1c2e2c6c1a02a645cc7c788b8f4866bdb73",
+        "bytes": 179,
+        "wrapper": 14521,
+        "rootGroup": 14522
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-suggestions-controller-20261019-manifest.json",
+        "sha256": "c38eae6051b48f9b78af46df0bb2661a0b82bd0c5996c240aefe956c03cee577",
+        "bytes": 342,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 5,
+        "pass": 3,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "raycast-date-suggestions-controller-r2-20261019",
+      "exitReported": 0,
+      "final": false,
+      "log": {
+        "path": "/tmp/raycast-date-suggestions-controller-r2-20261019.log",
+        "sha256": "b4658ee4f30caa782e1ed122340c637bc354ca40cf04c93ca1339a8a9fb632ba",
+        "bytes": 752
+      },
+      "root": {
+        "path": "/tmp/raycast-date-suggestions-controller-r2-20261019-root.json",
+        "sha256": "3b02423d62d1e5219700b1a61dcc5644631a4d1107e9ae439fc22c794090a617",
+        "bytes": 182,
+        "wrapper": 14697,
+        "rootGroup": 14698
+      },
+      "manifest": {
+        "path": "/tmp/raycast-date-suggestions-controller-r2-20261019-manifest.json",
+        "sha256": "3d2e1a321ec9040172c062584b6b3bbb6d4b72435e5c0928bb1fb15fb6836f78",
+        "bytes": 342,
+        "fileCount": 1
+      },
+      "totals": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "processChecks": [
+    {
+      "target": 12706,
+      "result": "ESRCH"
+    },
+    {
+      "target": -12706,
+      "result": "ESRCH"
+    },
+    {
+      "target": 12707,
+      "result": "ESRCH"
+    },
+    {
+      "target": -12707,
+      "result": "ESRCH"
+    },
+    {
+      "target": 12871,
+      "result": "ESRCH"
+    },
+    {
+      "target": -12871,
+      "result": "ESRCH"
+    },
+    {
+      "target": 12873,
+      "result": "ESRCH"
+    },
+    {
+      "target": -12873,
+      "result": "ESRCH"
+    },
+    {
+      "target": 12994,
+      "result": "ESRCH"
+    },
+    {
+      "target": -12994,
+      "result": "ESRCH"
+    },
+    {
+      "target": 12995,
+      "result": "ESRCH"
+    },
+    {
+      "target": -12995,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13109,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13109,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13110,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13110,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13149,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13149,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13150,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13150,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13180,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13180,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13181,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13181,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13258,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13258,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13259,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13259,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13395,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13395,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13396,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13396,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13415,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13415,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13416,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13416,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13497,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13497,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13498,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13498,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13501,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13501,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13502,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13502,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13578,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13578,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13579,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13579,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13650,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13650,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13651,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13651,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13733,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13733,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13734,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13734,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13817,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13817,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13818,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13818,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13822,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13822,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13823,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13823,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13980,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13980,
+      "result": "ESRCH"
+    },
+    {
+      "target": 13981,
+      "result": "ESRCH"
+    },
+    {
+      "target": -13981,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14056,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14056,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14057,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14057,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14151,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14151,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14152,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14152,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14238,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14238,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14239,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14239,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14269,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14269,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14270,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14270,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14332,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14332,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14333,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14333,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14342,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14342,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14343,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14343,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14359,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14359,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14360,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14360,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14362,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14362,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14367,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14367,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14369,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14369,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14371,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14371,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14373,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14373,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14381,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14381,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14382,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14382,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14446,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14446,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14447,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14447,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14451,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14451,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14457,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14457,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14458,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14458,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14462,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14462,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14473,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14473,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14474,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14474,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14491,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14491,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14492,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14492,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14494,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14494,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14496,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14496,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14498,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14498,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14500,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14500,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14502,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14502,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14506,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14506,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14507,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14507,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14511,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14511,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14521,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14521,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14522,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14522,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14584,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14584,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14585,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14585,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14661,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14661,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14662,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14662,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14666,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14666,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14667,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14667,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14697,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14697,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14698,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14698,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14813,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14813,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14814,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14814,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14819,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14819,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14820,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14820,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14834,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14834,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14835,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14835,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14841,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14841,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14842,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14842,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14859,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14859,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14860,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14860,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14866,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14866,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14868,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14868,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14870,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14870,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14872,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14872,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14874,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14874,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14876,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14876,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14908,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14908,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14909,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14909,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14925,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14925,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14926,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14926,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14931,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14931,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14933,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14933,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14935,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14935,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14937,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14937,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14939,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14939,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14941,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14941,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14952,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14952,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14953,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14953,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14967,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14967,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14968,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14968,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14973,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14973,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14975,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14975,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14977,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14977,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14979,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14979,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14981,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14981,
+      "result": "ESRCH"
+    },
+    {
+      "target": 14985,
+      "result": "ESRCH"
+    },
+    {
+      "target": -14985,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15031,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15031,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15032,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15032,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15033,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15033,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15035,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15035,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15036,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15036,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15037,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15037,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15063,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15063,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15065,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15065,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15066,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15066,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15075,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15075,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15080,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15080,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15084,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15084,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15093,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15093,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15096,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15096,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15097,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15097,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15102,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15102,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15104,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15104,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15105,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15105,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15108,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15108,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15109,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15109,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15111,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15111,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15114,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15114,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15129,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15129,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15130,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15130,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15131,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15131,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15136,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15136,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15137,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15137,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15139,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15139,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15142,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15142,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15148,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15148,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15149,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15149,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15150,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15150,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15155,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15155,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15156,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15156,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15157,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15157,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15160,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15160,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15164,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15164,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15167,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15167,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15169,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15169,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15172,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15172,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15174,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15174,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15175,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15175,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15176,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15176,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15177,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15177,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15178,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15178,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15188,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15188,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15189,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15189,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15190,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15190,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15191,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15191,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15202,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15202,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15204,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15204,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15205,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15205,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15206,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15206,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15217,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15217,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15218,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15218,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15219,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15219,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15220,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15220,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15221,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15221,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15222,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15222,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15227,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15227,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15231,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15231,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15233,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15233,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15234,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15234,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15235,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15235,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15236,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15236,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15241,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15241,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15243,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15243,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15244,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15244,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15245,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15245,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15247,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15247,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15248,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15248,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15251,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15251,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15255,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15255,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15257,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15257,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15258,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15258,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15259,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15259,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15260,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15260,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15264,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15264,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15268,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15268,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15269,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15269,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15270,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15270,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15273,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15273,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15277,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15277,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15282,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15282,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15283,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15283,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15286,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15286,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15287,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15287,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15288,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15288,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15294,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15294,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15295,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15295,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15296,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15296,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15297,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15297,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15298,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15298,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15305,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15305,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15306,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15306,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15307,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15307,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15308,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15308,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15313,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15313,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15314,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15314,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15315,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15315,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15321,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15321,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15322,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15322,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15323,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15323,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15324,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15324,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15329,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15329,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15330,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15330,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15332,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15332,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15337,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15337,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15338,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15338,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15339,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15339,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15340,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15340,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15348,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15348,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15349,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15349,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15350,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15350,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15351,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15351,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15356,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15356,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15357,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15357,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15358,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15358,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15359,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15359,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15363,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15363,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15365,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15365,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15366,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15366,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15367,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15367,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15369,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15369,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15372,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15372,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15373,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15373,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15376,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15376,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15377,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15377,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15381,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15381,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15382,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15382,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15384,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15384,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15385,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15385,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15390,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15390,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15391,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15391,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15392,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15392,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15393,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15393,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15398,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15398,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15399,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15399,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15400,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15400,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15407,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15407,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15409,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15409,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15413,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15413,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15414,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15414,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15415,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15415,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15419,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15419,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15420,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15420,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15421,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15421,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15425,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15425,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15426,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15426,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15427,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15427,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15431,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15431,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15432,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15432,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15433,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15433,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15438,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15438,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15439,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15439,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15440,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15440,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15446,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15446,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15448,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15448,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15449,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15449,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15452,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15452,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15454,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15454,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15455,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15455,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15458,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15458,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15459,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15459,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15462,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15462,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15463,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15463,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15466,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15466,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15467,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15467,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15469,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15469,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15471,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15471,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15473,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15473,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15476,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15476,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15477,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15477,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15479,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15479,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15481,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15481,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15487,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15487,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15489,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15489,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15491,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15491,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15493,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15493,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15495,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15495,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15497,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15497,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15499,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15499,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15501,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15501,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15503,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15503,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15505,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15505,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15509,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15509,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15511,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15511,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15513,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15513,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15515,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15515,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15517,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15517,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15519,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15519,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15571,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15571,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15572,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15572,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15602,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15602,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15603,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15603,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15682,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15682,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15683,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15683,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15686,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15686,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15687,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15687,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15698,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15698,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15699,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15699,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15713,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15713,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15714,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15714,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15718,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15718,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15720,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15720,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15721,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15721,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15723,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15723,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15725,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15725,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15727,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15727,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15729,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15729,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15731,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15731,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15799,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15799,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15800,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15800,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15814,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15814,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15830,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15830,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15840,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15840,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15841,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15841,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15846,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15846,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15848,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15848,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15851,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15851,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15852,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15852,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15855,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15855,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15860,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15860,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15862,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15862,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15865,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15865,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15867,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15867,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15868,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15868,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15871,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15871,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15877,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15877,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15878,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15878,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15879,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15879,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15884,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15884,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15885,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15885,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15886,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15886,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15888,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15888,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15893,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15893,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15895,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15895,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15897,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15897,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15898,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15898,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15902,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15902,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15903,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15903,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15905,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15905,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15907,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15907,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15910,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15910,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15911,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15911,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15912,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15912,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15919,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15919,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15920,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15920,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15921,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15921,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15922,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15922,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15927,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15927,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15928,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15928,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15929,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15929,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15930,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15930,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15933,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15933,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15935,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15935,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15937,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15937,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15938,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15938,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15941,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15941,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15942,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15942,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15947,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15947,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15948,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15948,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15949,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15949,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15950,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15950,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15955,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15955,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15956,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15956,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15957,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15957,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15958,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15958,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15963,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15963,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15968,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15968,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15976,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15976,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15991,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15991,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15992,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15992,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15996,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15996,
+      "result": "ESRCH"
+    },
+    {
+      "target": 15997,
+      "result": "ESRCH"
+    },
+    {
+      "target": -15997,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16002,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16002,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16003,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16003,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16005,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16005,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16008,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16008,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16010,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16010,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16011,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16011,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16012,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16012,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16017,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16017,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16018,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16018,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16019,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16019,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16020,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16020,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16025,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16025,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16026,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16026,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16027,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16027,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16033,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16033,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16034,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16034,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16035,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16035,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16036,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16036,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16041,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16041,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16042,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16042,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16044,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16044,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16049,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16049,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16050,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16050,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16051,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16051,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16052,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16052,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16057,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16057,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16058,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16058,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16059,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16059,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16060,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16060,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16064,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16064,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16066,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16066,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16067,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16067,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16068,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16068,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16072,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16072,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16074,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16074,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16075,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16075,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16076,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16076,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16078,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16078,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16082,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16082,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16083,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16083,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16085,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16085,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16086,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16086,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16090,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16090,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16091,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16091,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16093,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16093,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16094,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16094,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16099,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16099,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16100,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16100,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16101,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16101,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16102,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16102,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16107,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16107,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16108,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16108,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16109,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16109,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16113,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16113,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16115,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16115,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16119,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16119,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16120,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16120,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16121,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16121,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16125,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16125,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16126,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16126,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16127,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16127,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16130,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16130,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16132,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16132,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16133,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16133,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16138,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16138,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16139,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16139,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16144,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16144,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16145,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16145,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16146,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16146,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16155,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16155,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16158,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16158,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16160,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16160,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16161,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16161,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16168,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16168,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16173,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16173,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16175,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16175,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16176,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16176,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16181,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16181,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16184,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16184,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16185,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16185,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16186,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16186,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16187,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16187,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16189,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16189,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16193,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16193,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16195,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16195,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16196,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16196,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16197,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16197,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16201,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16201,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16202,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16202,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16203,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16203,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16206,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16206,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16208,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16208,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16209,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16209,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16211,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16211,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16215,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16215,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16216,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16216,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16217,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16217,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16220,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16220,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16221,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16221,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16225,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16225,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16227,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16227,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16229,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16229,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16231,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16231,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16233,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16233,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16235,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16235,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16237,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16237,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16239,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16239,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16241,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16241,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16243,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16243,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16245,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16245,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16247,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16247,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16249,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16249,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16251,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16251,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16253,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16253,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16255,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16255,
+      "result": "ESRCH"
+    },
+    {
+      "target": 16257,
+      "result": "ESRCH"
+    },
+    {
+      "target": -16257,
+      "result": "ESRCH"
+    }
+  ],
+  "rootChecks": [
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-3sZbvh",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-4PbP7g",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9egZZY",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9rKIXl",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-CAUI4z",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-CVdcOq",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-DaWoOs",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Gunagf",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-HT4WWW",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-QlQZYS",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-R3m0kG",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-SqCGUO",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Wr8Orn",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-YDod2d",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ZnDhc6",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bKU97T",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bNvz5M",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-i1odjh",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lEEddD",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lr6zKX",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-nvzlb0",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ufdRvQ",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vRnexP",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vZ7ay4",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xeSwUp",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-18gGnn",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-1p3MOP",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-1u3Xkx",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-22JXKp",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-552YGP",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-5FyhBW",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-7X9yLP",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-8ji35K",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-9Ih4gA",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-AsEeo1",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-BENn5a",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-EAE6OH",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-EVkNOk",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-FUgUhZ",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-FwvB5b",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-IKCu37",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-IRbLD2",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-IgtZpM",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-Jb4lwr",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-JgH3rF",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-LIpiRS",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-LnNSnm",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-Mn7hLJ",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-MoBjXs",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-MyWWFC",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-NwkaLp",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-OeTVPO",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-QVdYLo",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-QgUHkh",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-QnoSl9",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-US3pfr",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-UWTKjb",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-Vo6iII",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-WWaGTn",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-XKbDK4",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-XNQSpM",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-Xh3gnz",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-YN6NFZ",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-ZY6bMx",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-ZmvxlF",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-ZyvPPb",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-d2WbpZ",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-ddiLG4",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-ecjDfH",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-fuE5v9",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-gTeu8w",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-hC2aub",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-hCS8hz",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-iWJvhh",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-irL0lv",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-joQFfh",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-l631sZ",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-oUyooK",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-otYluF",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-qB1lEB",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-qC7OyD",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-sHa5sl",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-ufh74Y",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-urWBIt",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-uwsaZb",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-vDja14",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-vIyFhe",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-wRxjay",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-yoZYzx",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-z2eQgX",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-zCcgad",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-0G3Uox",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-0zxvHO",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-1Ooy0F",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-1qSCiT",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-2tydM2",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-3yBbxV",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-4flhZ8",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-68xmRk",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-7OY7ry",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-7TYmvx",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-9gBvXy",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-ALx58k",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-DQNlmr",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-DYpByK",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-DgqhQa",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-GUJaL4",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-J3WHUv",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-KjBfKW",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-KwotZN",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-MHjrxd",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-PJeqgw",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-QMYg9B",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-RZsiyJ",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-RwUBEv",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-UAbEAD",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-VJ3MkC",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-aArryY",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-dn2dvd",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-fIzMYn",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-fKjGQT",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-fMj8uJ",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-fYJHTg",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-jYe5Ql",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-kMuFkU",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-mheIN3",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-ncdI10",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-qcmJES",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-qr4K89",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-rY89D1",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-sxtV4W",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-vGf4Ai",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-xSy8ih",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-aliases-0Vx6ow",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-aliases-IE0Hyy",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-boundary-tM6npA",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-boundary-wwYUMs",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-budget-JjxfDm",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-budget-kyNjPo",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-images-public-red-S8eEDG",
+      "absent": true
+    },
+    {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-images-public-red-tLgA4k",
+      "absent": true
+    }
+  ],
+  "createdIdentities": [
+    {
+      "label": "raycast-date-expression-draft-regression1-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-DaWoOs",
+      "dev": 16777234,
+      "ino": 475824882
+    },
+    {
+      "label": "raycast-date-expression-final-related-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-YDod2d",
+      "dev": 16777234,
+      "ino": 475865535
+    },
+    {
+      "label": "raycast-date-expression-final-related-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9rKIXl",
+      "dev": 16777234,
+      "ino": 475868262
+    },
+    {
+      "label": "raycast-date-expression-final1-focused-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xeSwUp",
+      "dev": 16777234,
+      "ino": 475840960
+    },
+    {
+      "label": "raycast-date-expression-final1-focused-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-R3m0kG",
+      "dev": 16777234,
+      "ino": 475840981
+    },
+    {
+      "label": "raycast-date-expression-final2-focused-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Wr8Orn",
+      "dev": 16777234,
+      "ino": 475848258
+    },
+    {
+      "label": "raycast-date-expression-final2-focused-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-HT4WWW",
+      "dev": 16777234,
+      "ino": 475848281
+    },
+    {
+      "label": "raycast-date-expression-final2-related-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-SqCGUO",
+      "dev": 16777234,
+      "ino": 476033646
+    },
+    {
+      "label": "raycast-date-expression-final2-related-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lEEddD",
+      "dev": 16777234,
+      "ino": 476034565
+    },
+    {
+      "label": "raycast-date-expression-final3-focused-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-CVdcOq",
+      "dev": 16777234,
+      "ino": 475862792
+    },
+    {
+      "label": "raycast-date-expression-final3-focused-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Gunagf",
+      "dev": 16777234,
+      "ino": 475862813
+    },
+    {
+      "label": "raycast-date-expression-final4-focused-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bKU97T",
+      "dev": 16777234,
+      "ino": 476025426
+    },
+    {
+      "label": "raycast-date-expression-final4-focused-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lr6zKX",
+      "dev": 16777234,
+      "ino": 476025449
+    },
+    {
+      "label": "raycast-date-expression-independent-final-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-nvzlb0",
+      "dev": 16777234,
+      "ino": 475855532
+    },
+    {
+      "label": "raycast-date-expression-independent-final-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-bNvz5M",
+      "dev": 16777234,
+      "ino": 475855553
+    },
+    {
+      "label": "raycast-date-expression-independent-postfreeze-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-i1odjh",
+      "dev": 16777234,
+      "ino": 475900203
+    },
+    {
+      "label": "raycast-date-expression-independent-postfreeze-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-3sZbvh",
+      "dev": 16777234,
+      "ino": 475901458
+    },
+    {
+      "label": "raycast-date-expression-post-fold-independent-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vZ7ay4",
+      "dev": 16777234,
+      "ino": 476147264
+    },
+    {
+      "label": "raycast-date-expression-post-fold-independent-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ufdRvQ",
+      "dev": 16777234,
+      "ino": 476151294
+    },
+    {
+      "label": "raycast-date-expression-regression2-20261019",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9egZZY",
+      "dev": 16777234,
+      "ino": 475833158
+    },
+    {
+      "label": "raycast-date-expression-runtime-20261019-01",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-CAUI4z",
+      "dev": 16777234,
+      "ino": 475831277
+    },
+    {
+      "label": "raycast-date-expression-runtime-20261019-02",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-QlQZYS",
+      "dev": 16777234,
+      "ino": 475832205
+    },
+    {
+      "label": "raycast-date-expression-runtime-20261019-03",
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ZnDhc6",
+      "dev": 16777234,
+      "ino": 475839511
+    }
+  ],
+  "cleanup": {
+    "receipts": 51,
+    "uniqueRecordedIdentities": 510,
+    "esrchProbes": 1020,
+    "journaledRootsAbsent": 141,
+    "limitation": "Runner roots and identities/root paths reported by current-turn helpers were rechecked. There is no complete descendant launch journal; some older helper fixtures do not record root identities/removal. This is not an audit of unrecorded processes or unrelated sessions."
+  },
+  "ledger": {
+    "sourcePins": 475,
+    "unchanged": 459,
+    "updated": [
+      "src/user-raycast-renderer.ts",
+      "src/launcher-user-raycast-fields.ts",
+      "scripts/build.mjs",
+      "tests/user-raycast-form-date-renderer.test.ts",
+      "tests/fixtures/user-raycast-action-panel.ts",
+      "tests/user-raycast-action-panel-renderer.test.ts",
+      "tests/user-raycast-date-controls-renderer.test.ts"
+    ],
+    "added": [
+      "src/user-raycast-date-expression.ts",
+      "tests/user-raycast-date-expression.test.ts",
+      "tests/user-raycast-date-expression-calendar.test.ts",
+      "src/user-raycast-date-renderer.ts",
+      "tests/user-raycast-date-suggestions.test.ts",
+      "tests/user-raycast-form-date-reset.test.ts",
+      "tests/user-raycast-pick-date-renderer.test.ts",
+      "tests/user-raycast-date-expression-renderer.test.ts",
+      "tests/user-raycast-date-expression-runtime.test.ts"
+    ]
+  },
+  "runtime": {
+    "node": "v24.20.0",
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "actualBrowser": false,
+  "actualDesktop": false,
+  "actualNativeEffects": false,
+  "installed": false,
+  "humanAcceptance": false,
+  "productBuild": false,
+  "productStage": false,
+  "pushed": false,
+  "goalComplete": false,
+  "unverified": [
+    "Complete feature-drawn calendar and native popup/focus/accessibility parity",
+    "Guarded current screenshots, Desktop/installed and human acceptance",
+    "Native badInput with empty value may show No Date placeholder alongside invalid input; unverified browser-only presentation concern, no dispatch/clear observed",
+    "At least ten further pinned real commands and all other unchanged 37-group obligations"
+  ]
+}
