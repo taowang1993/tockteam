@@ -50,7 +50,8 @@ test('removal aborts fetch and ignores a late result even when the same destinat
   } finally { resources.close() }
 })
 
-test('a finite deadline frees a slot even if an adapter ignores abort, and late responses cannot publish', async () => {
+test('a finite deadline frees a slot even if an adapter ignores abort, and late responses cannot publish', async t => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: 1000 })
   const signals: AbortSignal[] = [], late: Array<(value: Response) => void> = []
   let changes = 0
   const resources = createUserRaycastMarkdownImageResources('/not-read', () => changes++, { timeoutMs: 10, fetch: adapter((_url, options) => {
@@ -59,10 +60,31 @@ test('a finite deadline frees a slot even if an adapter ignores abort, and late 
   const targets = Array.from({ length: 5 }, (_, index) => target(`${index}.png`))
   try {
     targets.forEach(item => resources.read(item)); resources.commit(targets)
-    await wait(() => changes === 5)
-    assert.equal(signals.length, 4, 'queued work shares the finite document deadline'); assert.ok(signals.every(signal => signal.aborted))
+    assert.equal(signals.length, 4)
+    t.mock.timers.tick(10); await turn()
+    assert.equal(changes, 5)
+    assert.equal(signals.length, 4, 'queued work expires at its original admission deadline'); assert.ok(signals.every(signal => signal.aborted))
     late.forEach(resolve => resolve(new Response(pixel))); await turn()
     assert.equal(changes, 5); assert.ok(targets.every(item => resources.read(item).status === 'unavailable'))
+  } finally { resources.close() }
+})
+
+test('queued image work admitted later keeps its own original finite deadline', async t => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: 1000 })
+  const starts: number[] = [], signals: AbortSignal[] = []
+  const resources = createUserRaycastMarkdownImageResources('/not-read', () => {}, { timeoutMs: 10, fetch: adapter((_url, options) => {
+    starts.push(Date.now()); signals.push(options.signal!); return new Promise(() => {})
+  }) })
+  const targets = Array.from({ length: 5 }, (_, index) => target(`staggered-${index}.png`))
+  try {
+    targets.slice(0, 4).forEach(item => resources.read(item))
+    t.mock.timers.tick(1); resources.read(targets[4]!)
+    resources.commit(targets); assert.deepEqual(starts, [1001, 1001, 1001, 1001])
+    t.mock.timers.tick(9); await turn()
+    assert.deepEqual(starts, [1001, 1001, 1001, 1001, 1010], 'the later resource can use its remaining millisecond')
+    assert.equal(resources.read(targets[4]!).status, 'loading')
+    t.mock.timers.tick(1); await turn()
+    assert.ok(signals.every(signal => signal.aborted)); assert.ok(targets.every(item => resources.read(item).status === 'unavailable'))
   } finally { resources.close() }
 })
 
