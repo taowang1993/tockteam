@@ -45,3 +45,5 @@ Unverified concerns and remaining work:
 - Embedded raster, clips/masks, text/ex metrics, special/non-scaling strokes and selected degenerate capped paths remain pending. Unsupported visible content still discards the whole optional SVG. Full 22-kind/25-style support and parent .13.6 stay open.
 - Main provider-approved OAuth, two pending human policy answers, the full 37-group audit and final build/stage/guarded GUI/installed/human gates remain open. No account, Keychain, clipboard or OS-input effect, third-party execution, profile rewrite, worktree or push occurred.
 - The installed app is unchanged. Restart Electron after a later approved build and install to view these changes.
+
+Follow-up: [embedded raster source/data checkpoint](2026-10-20-raycast-svg-native-images.md) adds image placement/cache/drawing source; native output and full acceptance remain open.
