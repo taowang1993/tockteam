@@ -7,24 +7,17 @@
 #include "user-raycast-menu-svg-gradient.h"
 #include "user-raycast-menu-svg-work.h"
 #include "user-raycast-menu-svg-image.h"
+#include "user-raycast-menu-svg-layout.h"
 
 // Walk the already validated model directly. The sink is either the native
 // drawing context or a data-only test observer; no second scene is serialized.
 namespace UserRaycastMenuSVGWalk {
 using UserRaycastMenuSVGGeometry::Matrix;
 using UserRaycastMenuSVGGeometry::Box;
-struct Clip { Box box; Matrix matrix; };
-inline bool point(const Matrix& matrix, double x, double y, double reach = 0) {
-  using UserRaycastMenuSVGGeometry::bounded;
-  double px = matrix[0]*x + matrix[2]*y + matrix[4], py = matrix[1]*x + matrix[3]*y + matrix[5];
-  double dx = reach*(std::abs(matrix[0])+std::abs(matrix[2])), dy = reach*(std::abs(matrix[1])+std::abs(matrix[3]));
-  return bounded(px-dx) && bounded(px+dx) && bounded(py-dy) && bounded(py+dy);
-}
-inline bool boundary(const Clip& clip) {
-  const auto& b = clip.box;
-  return point(clip.matrix,b.x,b.y) && point(clip.matrix,b.x+b.width,b.y)
-    && point(clip.matrix,b.x,b.y+b.height) && point(clip.matrix,b.x+b.width,b.y+b.height);
-}
+using UserRaycastMenuSVGLayout::Clip;
+using UserRaycastMenuSVGLayout::InstanceSize;
+using UserRaycastMenuSVGLayout::boundary;
+using UserRaycastMenuSVGLayout::point;
 inline bool shapeBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive, const Matrix& matrix,
                         bool stroke, const UserRaycastMenuSVGPaint::Stroke& metrics) {
   using UserRaycastMenuSVGPrimitives::Kind;
@@ -87,7 +80,6 @@ struct Active {
   std::array<bool,512>& nodes; NSUInteger index;
   ~Active() { nodes[index]=false; }
 };
-struct InstanceSize { std::optional<double> width, height; };
 template<class Sink> struct Walker {
   NSArray *nodes;
   Sink& sink;
@@ -115,63 +107,12 @@ template<class Sink> struct Walker {
     double em = [style[@"font-size"][0] doubleValue], opacity = [style[@"opacity"] doubleValue];
     if (opacity==0) return true;
     if (![style[@"clip-path"] isEqual:@"none"] || ![style[@"mask"] isEqual:@"none"]) return false;
-    Matrix local{1,0,0,1,0,0};
-    if (node[@"transform"]) for (NSUInteger i=0; i<6; ++i) local[i]=[node[@"transform"][i] doubleValue];
-    std::optional<Clip> clip;
-    bool viewportNode=[kind isEqual:@"svg"] || ([kind isEqual:@"symbol"] && instanced);
-    if (viewportNode) {
-      double x=0,y=0,w=width,h=height; bool hasWidth=false,hasHeight=false,unused=false;
-      std::optional<Box> box;
-      if (node[@"viewBox"]) { NSArray *b=node[@"viewBox"]; box=Box{[b[0] doubleValue],[b[1] doubleValue],[b[2] doubleValue],[b[3] doubleValue]}; }
-      // The image viewport is32px. Intrinsic dimensions determine its aspect;
-      // absent dimensions use the viewBox ratio or this fixed image viewport.
-      if (index==0 && box) { w=box->width; h=box->height; }
-      if (overrideSize.width) { w=*overrideSize.width; hasWidth=true; }
-      else if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,0,w,w,hasWidth,true)) return false;
-      if (overrideSize.height) { h=*overrideSize.height; hasHeight=true; }
-      else if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,0,h,h,hasHeight,true)) return false;
-      if (index==0 && box) {
-        if (hasWidth && !hasHeight) h=w*box->height/box->width;
-        else if (hasHeight && !hasWidth) w=h*box->width/box->height;
-      }
-      if (!bounded(w)||!bounded(h)||w<0||h<0||w>4096||h>4096||w*h>8*1024*1024) return false;
-      if (!w || !h) return true;
-      if (index==0) {
-        double scale=std::min(32/w,32/h);
-        auto fit=multiply(matrix,Matrix{scale,0,0,scale,(32-w*scale)/2,(32-h*scale)/2}); if (!fit) return false; matrix=*fit;
-      } else {
-        if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"x",width,em,0,0,x,unused)
-          || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"y",height,em,0,0,y,unused)) return false;
-      }
-      auto transformed=multiply(matrix,local); if (!transformed) return false;
-      auto positioned=multiply(*transformed,Matrix{1,0,0,1,x,y}); if (!positioned) return false;
-      clip=Clip{Box{0,0,w,h},*positioned}; if (!boundary(*clip)) return false;
-      NSArray *aspect=node[@"aspect"];
-      auto mapping=viewport(box,w,h,[aspect[0] doubleValue],[aspect[1] doubleValue],[aspect[2] unsignedIntValue]); if (!mapping) return false;
-      auto mapped=multiply(*positioned,*mapping); if (!mapped) return false; matrix=*mapped;
-      width=box ? box->width : w; height=box ? box->height : h;
-    } else {
-      auto transformed=multiply(matrix,local); if (!transformed) return false; matrix=*transformed;
-    }
-    // A singular transform paints no area and must never reach CGContext's CTM.
-    if (matrix[0]*matrix[3]-matrix[1]*matrix[2]==0) return true;
-    bool instance=[kind isEqual:@"use"];
-    NSInteger target=instance ? [node[@"link"] integerValue] : -1;
-    InstanceSize instanceSize;
-    if (instance) {
-      if (target<0) return true;
-      double x=0,y=0; bool unused=false;
-      if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"x",width,em,0,0,x,unused)
-        || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"y",height,em,0,0,y,unused)) return false;
-      auto positioned=multiply(matrix,Matrix{1,0,0,1,x,y}); if (!positioned) return false; matrix=*positioned;
-      if (UserRaycastMenuSVG::one(nodes[NSUInteger(target)][@"kind"],@[@"svg",@"symbol"])) {
-        double w=0,h=0; bool hasWidth=false,hasHeight=false;
-        if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,0,0,w,hasWidth,true)
-          || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,0,0,h,hasHeight,true)) return false;
-        if (hasWidth) instanceSize.width=w;
-        if (hasHeight) instanceSize.height=h;
-      }
-    }
+    auto layout=UserRaycastMenuSVGLayout::resolve(nodes,index,matrix,width,height,em,instanced,overrideSize);
+    if (!layout) return false;
+    matrix=layout->matrix; auto clip=layout->clip; width=layout->width; height=layout->height;
+    bool viewportNode=layout->viewportNode, instance=layout->instance;
+    NSInteger target=layout->target; InstanceSize instanceSize=layout->instanceSize;
+    if (layout->empty) return true;
     bool container=instance || viewportNode || [kind isEqual:@"g"];
     bool image=[kind isEqual:@"image"];
     std::optional<UserRaycastMenuSVGImage::Placement> picture;
