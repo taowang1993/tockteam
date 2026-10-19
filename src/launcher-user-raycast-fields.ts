@@ -89,6 +89,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   const chevron = icon(ChevronDown); chevron.setAttribute('aria-hidden', 'true'); chevron.classList.add('size-4', 'shrink-0')
   triggerLabel.className = 'min-w-0 flex-1 truncate'; trigger.append(triggerLabel, chevron)
   let open = false, disposed = false, highlighted = 0
+  let composition: 'idle' | 'active' | 'dismissed' = 'idle'
   const optionControls = new Map<number, HTMLButtonElement>()
   const tags = new Map<string, { chip: HTMLSpanElement; text: HTMLSpanElement; remove: HTMLButtonElement }>()
   const decorate = (container: HTMLElement, option: HTMLOptionElement | undefined): void => {
@@ -123,6 +124,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   const visibility = (visible: boolean): void => { panel.hidden = !visible; panel.classList.toggle('hidden', !visible); panel.classList.toggle('flex', visible) }
   const clearQuery = (): void => { if (search.value || field.searchText) { search.value = ''; search.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true })) } }
   const close = (restore: boolean): void => {
+    if (form && open && composition === 'active') composition = 'dismissed'
     if (form && !disposed && open) clearQuery()
     open = false; visibility(false); trigger.setAttribute('aria-expanded', 'false'); search.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant')
     if (!disposed) paint()
@@ -231,6 +233,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   }
   const show = (preserveInput = false): void => {
     if (!current() || trigger.disabled) return
+    if (!preserveInput && composition === 'dismissed') composition = 'idle'
     if (open) { paint(); return }
     if (form && !multiple && !preserveInput) search.value = field.searchText ?? ''
     open = true; visibility(true); trigger.setAttribute('aria-expanded', 'true')
@@ -248,10 +251,19 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     search.addEventListener('click', () => show())
     // Open before the field's query handler paints. Native composition starts
     // with the query, and subsequent patches never replace an open draft/caret.
-    search.addEventListener('compositionstart', () => show())
-    search.addEventListener('beforeinput', event => { if (!multiple && !open && !event.defaultPrevented) show() }, true)
-    search.addEventListener('input', event => { if (!event.isComposing) show(true) }, true)
-    search.addEventListener('compositionend', () => show(true), true)
+    search.addEventListener('compositionstart', () => { composition = 'active'; show() })
+    const dismissedInput = (event: Event): boolean => {
+      if (composition !== 'dismissed' || open) return false
+      // Focus loss can finish composition after dismissal. Retire those edits
+      // before the field query handler sees the restored selected label.
+      event.stopImmediatePropagation(); paint(); return true
+    }
+    search.addEventListener('beforeinput', event => {
+      if ((event.isComposing || event.inputType.includes('Composition')) && dismissedInput(event)) { if (event.cancelable) event.preventDefault(); return }
+      if (!multiple && !open && !event.defaultPrevented) show()
+    }, true)
+    search.addEventListener('input', event => { if (!dismissedInput(event) && !event.isComposing) show(true) }, true)
+    search.addEventListener('compositionend', event => { if (!dismissedInput(event)) { composition = 'idle'; show(true) } }, true)
     search.addEventListener('keydown', event => {
       if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.metaKey || event.ctrlKey || event.altKey || event.getModifierState('AltGraph')) return
       if (event.shiftKey) return

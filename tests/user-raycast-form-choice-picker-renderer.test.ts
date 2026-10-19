@@ -247,6 +247,38 @@ test('closing during an empty composition draft still resets the last committed 
   } finally { f.close() }
 })
 
+test('late composition events cannot reopen a dismissed picker or submit its display label as a query', async () => {
+  const f = await setup()
+  try {
+    f.emit(1, formTree('en', [], undefined, [], { searchable: true, filtering: true }))
+    const language = f.picker('Language')
+    for (const finalInputFirst of [false, true]) {
+      language.click(); f.query(language, 'fr'); await flush()
+      language.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+      language.value = 'Fren'; language.dispatchEvent(new f.dom.window.InputEvent('input', { isComposing: true, bubbles: true }))
+      f.document.body.dispatchEvent(new f.dom.window.MouseEvent('pointerdown', { bubbles: true })); await flush()
+      const before = f.events.filter(event => event.kind === 'fieldSearchChanged').map(event => event.value)
+      assert.equal(language.value, 'English')
+      const finish = () => language.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { data: 'Fren', bubbles: true }))
+      const input = () => {
+        const beforeInput = new f.dom.window.InputEvent('beforeinput', { inputType: 'insertCompositionText', data: 'Fren', bubbles: true, cancelable: true })
+        language.dispatchEvent(beforeInput)
+        assert.equal(beforeInput.defaultPrevented, true, 'a dismissed composition cannot apply another native edit')
+        // Also deliver an input as if a non-cancellable native edit had applied.
+        language.value = 'Fren'; language.dispatchEvent(new f.dom.window.InputEvent('input', { inputType: 'insertCompositionText', data: 'Fren', bubbles: true }))
+      }
+      if (finalInputFirst) { input(); finish() } else { finish(); input() }
+      await flush()
+      assert.equal(language.getAttribute('aria-expanded'), 'false', 'finishing dismissed composition cannot reopen the popup')
+      assert.equal(language.value, 'English')
+      assert.deepEqual(f.events.filter(event => event.kind === 'fieldSearchChanged').map(event => event.value), before, 'late composition events cannot dispatch a query after its clear')
+      language.click(); assert.equal(language.value, '')
+      assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English', 'French'])
+      f.document.body.dispatchEvent(new f.dom.window.MouseEvent('pointerdown', { bubbles: true }))
+    }
+  } finally { f.close() }
+})
+
 test('form dropdown and tag picker expose searchable, accessible choice controls', async () => {
   const f = await setup()
   try {
