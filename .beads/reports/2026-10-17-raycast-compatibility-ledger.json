@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Calendar source00f25d59 plus visible-alert test repair 50aa6a92: parent122/122 and independent11/11 overlapping, global noEmit0. The two prior action-panel baseline failures were hidden-dialog selector mistakes, corrected without production changes. Guarded browser/paint/AT/Desktop/native/installed/human and full37-group acceptance remain open.",
+  "checkpoint": "OAuth token foundation 3043858c: both public token input forms, full metadata, scope-array normalization, private snapshots and30s expiry margin; parent46, independent44 before final bound correction and16 after overlapping, noEmit0. Generic provider callbacks/secure credentials/uninstall and historical Linear cleanup, guarded/native/installed/human/full37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "d694cc725636dffebc0ac0061c441c0321a0d15a05e250ed6d45e3edd40ad94c"
+      "sha256": "99d60a48c4e437ce84a1427d99645d44590ada3751fc8f71ae59506e8088cb36"
     },
     {
       "path": "src/user-raycast-child.ts",
@@ -2188,6 +2188,22 @@
     {
       "path": "tests/user-raycast-calendar.test.ts",
       "sha256": "16e65d753ff11541a40ebc5b78d50aee30117370a5ffc04f3ab048b335aa10c0"
+    },
+    {
+      "path": "src/user-raycast-oauth-tokens.ts",
+      "sha256": "12b4da84cdf1e7d7ebd7fc00b2c214bd349632e95c36279017ed3fa5e7bad943"
+    },
+    {
+      "path": "tests/user-raycast-oauth-token-runtime.test.ts",
+      "sha256": "a9ddaa7a3a1a7a50942afc0a08a7a734f2c4101b9f4b5568b4194493763e0ce5"
+    },
+    {
+      "path": "tests/user-raycast-oauth-token-set.test.ts",
+      "sha256": "cc17707553afd324c7ceb42a2709793dfe95afc7e8c910286b4a186f1bf69568"
+    },
+    {
+      "path": "tests/user-raycast-oauth-tokens.test.ts",
+      "sha256": "26ba821b41c7aa3186ef6be660f0dd84ab80543ddf54f85f329e729b018d9d95"
     }
   ],
   "verification": {
@@ -8397,6 +8413,39 @@
       "actualGUI": false,
       "installed": false,
       "fullAcceptance": false
+    },
+    "oauthTokenSets": {
+      "sourceCommit": "3043858cf01e06d9a2e9566a4c78f11d159b2803",
+      "beads": "tockteam-qwzg.8.37.1",
+      "beadsStatus": "closed-at-token-foundation-source-scope",
+      "report": ".beads/reports/2026-10-20-raycast-oauth-token-sets.md",
+      "proof": ".beads/reports/2026-10-20-raycast-oauth-token-sets.json",
+      "parentPassed": 46,
+      "independentBeforeBoundDelta": 44,
+      "independentAfterBoundDelta": 16,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "confirmedFindings": 4,
+      "fixed": 4,
+      "unresolvedTokenSourceFindings": 0,
+      "inputScopeArrays": true,
+      "scopeOutput": "space-delimited string",
+      "expiryBufferSeconds": 30,
+      "freshTokenAndDateSnapshots": true,
+      "legacyNoTokens": "null",
+      "inMemoryOnly": true,
+      "genericCallbackProviders": false,
+      "securePersistentCredentials": false,
+      "keychain": false,
+      "realAccount": false,
+      "installed": false,
+      "fullAcceptance": false,
+      "bundledContracts": {
+        "passed": 6,
+        "skipped": 1,
+        "failed": 0,
+        "skipReason": "Configured artifact archive check has no TRUSTED_RAYCAST_ARTIFACT_TAR; no archive/runtime executed"
+      }
     }
   },
   "requirements": [
@@ -9845,10 +9894,11 @@
       "verification": {
         "source": "tests/user-raycast-oauth.test.ts",
         "ownedPreview": "not-verified",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "currentTokenSets": ".beads/reports/2026-10-20-raycast-oauth-token-sets.md"
       },
       "beads": "tockteam-qwzg.6.6",
-      "limitations": "Linear-only direct callback helper; generic providers/secure credentials and historical cleanup gate remain",
+      "limitations": "Shared TokenResponse/TokenSetOptions metadata and snapshot source is implemented, including string-array scopes normalized to the documented TokenSet string and30-second early expiry. The public client still uses the Linear-only direct callback helper and in-memory tokens. Generic provider-approved independent callbacks, secure per-extension/provider credential persistence/uninstall and the historical live Linear cleanup gate remain incomplete.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -9867,7 +9917,10 @@
           "pkce-general"
         ],
         "freshTestsRun": false
-      }
+      },
+      "completedMembers": [
+        "Canonical bounded token inputs, scope/expiry/updatedAt metadata, independent returned token/Date snapshots, original-token cleanup and30-second expiry boundary; source/fake-provider/private first-party-child proof only."
+      ]
     },
     {
       "id": "images-enums",
