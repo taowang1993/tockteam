@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Action panel source348905d7 plus whitespace-only0ab6a4c0: contextual CmdK/local fuzzy search/sections/all current actions and owned picker/feedback retirement;40focused/233related/40independent overlapping,tsc0,post-trim5. Guarded visual/native/installed/37-group goal remains incomplete.",
+  "checkpoint": "Calendar-day data sourcefec72710: explicit local-day wire survives typed callbacks/controlled echoes/Cache restore, strict calendar validation and timezone errors;44focused/202of203related(1explicit skip)/44independent overlapping,tsc0. All Day/expressions/presets/calendar UI/native/installed/37-group goal remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "9b1f737c4b0d6782744ed549c4a0f1408b99bbe37299e093a665e7ab026af00f"
+      "sha256": "36a8c3f9da4bd49094513d1a54a422dcabb74d3bfaff0e9eeca773dbb5d1adbe"
     },
     {
       "path": "src/user-raycast-child.ts",
@@ -59,15 +59,15 @@
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "77808590748ba9f52799e75650677452d555908c6ce8689893f140b53eb62413"
+      "sha256": "b5ef2f2089b8bc72554ff7d858c2cf9c4028e4790ec8d2b5d837f04e59486a47"
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "2143e8ce6a6af9b3701344b5f0019804c0b5d9fa49d76b96c9450ab6e35e4f11"
+      "sha256": "5437ef405093294bb6ed9002c2bd756de7f4e6c48f6716460b8a5a5eedef8237"
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "035952b7d09720ed7f48e2706df2a57841f9b22ac8d8089aa04a0c5c4cbc33e6"
+      "sha256": "d7aafca05174d2bf723df1c79dcda356424b8057c04b0ae44ad446b8f6617e5b"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -1511,7 +1511,7 @@
     },
     {
       "path": "tests/user-raycast-form-date-renderer.test.ts",
-      "sha256": "4f8f479cb1f208bbd0a03a2dfb2c5087c811cdd40bee4957d68025561c4ca99c"
+      "sha256": "2ab60e8f6dbe78a4559003070589803407ebbc51f8a1530681c13b6b4856ac39"
     },
     {
       "path": "tests/user-raycast-form-entry-focus.test.ts",
@@ -1856,6 +1856,22 @@
     {
       "path": "tests/user-raycast-action-panel-runtime.test.ts",
       "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+    },
+    {
+      "path": "src/user-raycast-date.ts",
+      "sha256": "d29940860a578120aaf93c496392c03e45e70602c5ef86f8a3060d4cd60d1d8c"
+    },
+    {
+      "path": "tests/user-raycast-date.test.ts",
+      "sha256": "cc19ba7daccac2fa1626d539b7332564f79058d639544cbd30c5658817b5de64"
+    },
+    {
+      "path": "tests/user-raycast-form-date.test.ts",
+      "sha256": "04202359f1f8930ad994f844c418b074fc3963a7f77d506c7b3ff1991136e5b1"
+    },
+    {
+      "path": "tests/user-raycast-pick-date.test.ts",
+      "sha256": "f187b954dd4c566c99711a5bff7eeb415d19f6ee8f1f34d6cfcf057a7d96a2f2"
     }
   ],
   "verification": {
@@ -7622,6 +7638,27 @@
       "installed": false,
       "humanAcceptance": false,
       "goalComplete": false
+    },
+    "formCalendarDayData": {
+      "sourceCommit": "fec72710461d59cc9164f63a74485b1558af27fc",
+      "report": ".beads/reports/2026-10-19-raycast-calendar-day-data.md",
+      "proof": ".beads/reports/2026-10-19-raycast-calendar-day-data.json",
+      "beads": "tockteam-qwzg.8.3.6.4",
+      "beadsStatus": "closed-at-finite-source-scope",
+      "parentFocused": 44,
+      "parentRelated": {
+        "total": 203,
+        "passed": 202,
+        "skipped": 1
+      },
+      "independent": 44,
+      "compilerExit": 0,
+      "sourcePins": 464,
+      "actualBrowser": false,
+      "actualDesktop": false,
+      "installed": false,
+      "humanAcceptance": false,
+      "goalComplete": false
     }
   },
   "requirements": [
@@ -7942,10 +7979,11 @@
       "verification": {
         "source": "tests/user-raycast-{form-date,pick-date-renderer}.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "currentCalendarDayData": ".beads/reports/2026-10-19-raycast-calendar-day-data.md"
       },
       "beads": "tockteam-qwzg.8.3.6",
-      "limitations": "Owned date/instant subset exists; full-day UI, natural expressions and complete visible calendar remain",
+      "limitations": "Explicit local-day data/callback/controlled echo/save/restore path now exists alongside legacy ISO instants; visible full-day UI, natural expressions/presets, complete calendar and current native/installed/human acceptance remain.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -7962,7 +8000,13 @@
         "confirmedGapIds": [
           "date-expression"
         ],
-        "freshTestsRun": false
+        "freshTestsRun": false,
+        "currentDataProgress": {
+          "report": ".beads/reports/2026-10-19-raycast-calendar-day-data.md",
+          "sourceCommit": "fec72710461d59cc9164f63a74485b1558af27fc",
+          "addressed": "Explicit day-only DateTime values preserve full-day meaning through the existing private scalar and typed callbacks",
+          "stillOpen": "date-expression plus full-day/preset/calendar UI and native acceptance"
+        }
       }
     },
     {
