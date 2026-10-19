@@ -5,6 +5,8 @@ import { chmodSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync,
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { runInNewContext } from 'node:vm'
+import ts from 'typescript'
 
 const mode = process.argv[2]
 if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity') {
@@ -18,6 +20,10 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
   const { createUserRaycastLauncherSearch } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-launcher-search.ts')).href)
   const { parseUserRaycastDeepLink } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-deep-link.ts')).href)
   const { resolveUserRaycastDeepLinkTarget } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-deep-link-target.ts')).href)
+  const { createUserRaycastDesktopMenus } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-desktop-menus.ts')).href)
+  const { UserRaycastMenuRefreshScheduler } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-menu-refresh-scheduler.ts')).href)
+  const { UserRaycastCommandLaunchError } = await import(pathToFileURL(join(repoRoot, 'src/user-raycast-launch.ts')).href)
+  const { argumentMainBindings } = await import(pathToFileURL(join(repoRoot, 'scripts/user-raycast-argument-proof.mjs')).href)
 
   const MAX_BUNDLE_BYTES = 16 * 1024 * 1024 - 4096
   const MAX_MANIFEST_BYTES = 128 * 1024
@@ -144,6 +150,11 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
     sourceSha256 = Object.fromEntries([
       'src/user-raycast-catalog.ts', 'src/user-raycast-install.ts', 'src/user-raycast-install-selection.ts',
       'src/user-raycast-launcher-search.ts', 'src/user-raycast-deep-link.ts', 'src/user-raycast-deep-link-target.ts',
+      'src/user-raycast-desktop-menus.ts', 'src/user-raycast-desktop-menu.ts', 'src/user-raycast-menu.ts',
+      'src/user-raycast-shortcut.ts', 'src/user-raycast-launch.ts', 'src/user-raycast-menu-action-keys.ts',
+      'src/user-raycast-image-constants.ts', 'src/user-raycast-menu-state.ts', 'src/trusted-raycast-artifact-admission.ts',
+      'src/user-raycast-owned-directory.ts', 'src/user-raycast-menu-refresh-scheduler.ts', 'src/user-raycast-refresh-policy.ts',
+      'src/main.ts', 'scripts/user-raycast-argument-proof.mjs',
       'scripts/user-raycast-roster-benchmark.mjs',
     ].map(path => [path, sourceHash(path)]))
     const smoke = mode === '--smoke'
@@ -222,7 +233,7 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
 
     const samples = smoke ? 1 : 3
     const expectedRows = largeTarget ? (keyedCount + 1) * 126 : 3 + keyedCount - 1 + 1
-    const observed = { rootLoadIndexedItems: [], chosenFallbackSearch: [], readOnlyOwnLinkResolution: [], managementSelectionState: [], preferencePreparationToPublish: [] }
+    const observed = { rootLoadIndexedItems: [], chosenFallbackSearch: [], readOnlyOwnLinkResolution: [], managementSelectionState: [], preferencePreparationToPublish: [], inertDesktopMenuRestore: [], mainMenuRefreshSync: [] }
     const timing = observation => ({ wallMs: observation.wallMs, initialTimerLatenessMs: observation.initialTimerLatenessMs, maxEventLoopGapMs: observation.maxEventLoopGapMs })
     for (let sample = 0; sample < samples; sample++) {
       ensureCurrent()
@@ -329,6 +340,54 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
         if (completionObserved) await completed()
       }
       observed.preferencePreparationToPublish.push({ ...timing(preferenceObservation), publicationCount, dismissedEditorId: closeEditorId })
+
+      const nativeBoundaryCalls = Object.fromEntries(['createNative', 'icon', 'open', 'send', 'onTracking', 'onError'].map(name => [name, 0]))
+      const denyNativeBoundary = name => (..._args) => {
+        nativeBoundaryCalls[name]++
+        throw Error(`Unexpected inert-menu boundary call: ${name}`)
+      }
+      const desktopMenus = createUserRaycastDesktopMenus({
+        catalog,
+        createNative: denyNativeBoundary('createNative'),
+        icon: denyNativeBoundary('icon'),
+        open: denyNativeBoundary('open'),
+        send: denyNativeBoundary('send'),
+        onTracking: denyNativeBoundary('onTracking'),
+        onError: denyNativeBoundary('onError'),
+      })
+      let menuRestoreObservation
+      try {
+        menuRestoreObservation = await measure(() => desktopMenus.restore())
+        assert.deepEqual(nativeBoundaryCalls, { createNative: 0, icon: 0, open: 0, send: 0, onTracking: 0, onError: 0 })
+      } finally {
+        desktopMenus.close()
+      }
+      observed.inertDesktopMenuRestore.push({ ...timing(menuRestoreObservation), nativeBoundaryCalls })
+
+      const mainRefreshSource = argumentMainBindings({ menuRefresh: true }).refreshSetup
+      const refreshBoundaries = { refreshCalls: 0, errors: [] }
+      const refreshContext = {
+        UserRaycastMenuRefreshScheduler,
+        UserRaycastCommandLaunchError,
+        userRaycastCatalog: catalog,
+        userRaycastSelection: selection,
+        userRaycast: { refreshSavedMenu: (..._args) => { refreshBoundaries.refreshCalls++; throw Error('Unexpected inert-menu refresh execution') } },
+        appendLog: (_channel, message) => refreshBoundaries.errors.push(message),
+        quitting: false,
+        userRaycastSourceBusy: false,
+      }
+      const refreshSetup = runInNewContext(ts.transpileModule(`(${mainRefreshSource})`, {
+        compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS },
+      }).outputText, refreshContext)
+      let refreshObservation
+      try {
+        refreshObservation = await measure(() => refreshSetup.sync())
+        assert.equal(refreshBoundaries.refreshCalls, 0)
+        assert.deepEqual(refreshBoundaries.errors, [])
+      } finally {
+        await refreshSetup.stop()
+      }
+      observed.mainMenuRefreshSync.push({ ...timing(refreshObservation), refreshCalls: refreshBoundaries.refreshCalls, loggedErrors: refreshBoundaries.errors.length })
       console.log(JSON.stringify({ event: 'sample-finished', sample: sample + 1, samples }))
     }
     assert.equal(catalog.selected().id, selectedBefore, 'read-only measurements must not change management selection')
@@ -357,6 +416,7 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
         selectedCommandTitleBytes: largeTarget ? 512 : null,
         selectedCommandSubtitleBytes: largeTarget ? 400 : null,
         inertJavaScript: 'JavaScript fixtures contain comment bytes only and are never imported or executed.',
+        menuFixture: 'All installed commands are view commands; there are no saved or activated menu records.',
         totalFixtureBytesOnDisk: scanOwnedTree(createdRoot).bytes,
       },
       measurements: observed,
@@ -366,6 +426,7 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
         '128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.',
         'Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.',
         'No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior.',
+        'Menu restoration and extracted Main refresh sync use a view-only roster with no activated menus. They measure inert roster discovery only, not per-active-menu reconciliation, native menu behavior, or runtime refresh.',
       ],
     }
     for (const [path, digest] of Object.entries(sourceSha256)) assert.equal(sourceHash(path), digest, `Source changed during measurement: ${path}`)
