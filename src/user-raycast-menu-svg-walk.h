@@ -6,6 +6,7 @@
 #include "user-raycast-menu-svg-bounds.h"
 #include "user-raycast-menu-svg-gradient.h"
 #include "user-raycast-menu-svg-work.h"
+#include "user-raycast-menu-svg-image.h"
 
 // Walk the already validated model directly. The sink is either the native
 // drawing context or a data-only test observer; no second scene is serialized.
@@ -75,6 +76,7 @@ inline bool paintBounds(const UserRaycastMenuSVGGradient::Paint& paint, const Ma
 struct Budget {
   size_t nodes=0, commands=0, offscreen=0, pixels=1024;
   bool shape(size_t count) { if (count>32768-commands) return false; commands+=count; return true; }
+  bool image(size_t count) { if (count>1024*1024-pixels) return false; pixels+=count; return true; }
   bool layer() { if (offscreen>=128 || pixels>1024*1024-1024) return false; ++offscreen; pixels+=1024; return true; }
 };
 template<class Sink> struct Scope {
@@ -90,6 +92,7 @@ template<class Sink> struct Walker {
   NSArray *nodes;
   Sink& sink;
   UserRaycastMenuSVGGradient::Resources& resources;
+  UserRaycastMenuSVGImage::Resources& images;
   Budget budget;
   std::array<bool,512> active{};
   bool visit(NSUInteger index, NSDictionary *parent, Matrix matrix, double width, double height, size_t depth,
@@ -170,10 +173,19 @@ template<class Sink> struct Walker {
       }
     }
     bool container=instance || viewportNode || [kind isEqual:@"g"];
+    bool image=[kind isEqual:@"image"];
+    std::optional<UserRaycastMenuSVGImage::Placement> picture;
     std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive;
     std::optional<UserRaycastMenuSVGGradient::Paint> fill,stroke;
     std::optional<UserRaycastMenuSVGPaint::Stroke> metrics;
-    if (!container) {
+    if (image) {
+      picture=images.resolve(index,width,height,em,0); if (!picture) return false;
+      if (picture->empty) return true;
+      auto mapped=multiply(matrix,picture->matrix);
+      if (!mapped || !boundary(Clip{picture->box,matrix})) return false;
+      for (double x:{0.0,double(picture->raster->width)}) for (double y:{0.0,double(picture->raster->height)}) if (!point(*mapped,x,y)) return false;
+      if (!budget.image(picture->raster->width*picture->raster->height*picture->raster->frames) || !budget.shape(6)) return false;
+    } else if (!container) {
       primitive=UserRaycastMenuSVGPrimitives::resolve(node,width,height,em,0); if (!primitive) return false;
       if (primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Empty) return true;
       auto bounds=UserRaycastMenuSVGBounds::resolve(*primitive); if (!bounds) return false;
@@ -199,6 +211,7 @@ template<class Sink> struct Walker {
       for (NSNumber *child in node[@"children"]) if (!visit(child.unsignedIntegerValue,style,matrix,width,height,depth+1,false,{},tree,refs)) return false;
       return true;
     }
+    if (image) return sink.image(*picture,matrix,node[@"image"][@"encoded"]);
     return sink.paint(*primitive,matrix,*fill,*stroke,*metrics,[style[@"fill-rule"] isEqual:@"evenodd"]);
   }
 };
@@ -206,7 +219,8 @@ template<class Sink> bool walk(const UserRaycastMenuSVG::Model& model, Sink& sin
   // Only models returned by the strict reader may enter this function. Both
   // production and the data-only test fixture use that same admission gate.
   UserRaycastMenuSVGGradient::Resources resources(model);
-  Walker<Sink> walker{model.value[@"nodes"],sink,resources,{}};
+  UserRaycastMenuSVGImage::Resources images(model);
+  Walker<Sink> walker{model.value[@"nodes"],sink,resources,images,{}};
   return walker.visit(0,UserRaycastMenuSVGStyle::initial(),Matrix{1,0,0,-1,0,32},32,32,0);
 }
 }

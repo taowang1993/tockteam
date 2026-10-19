@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
+import { menuJPEG } from './fixtures/user-raycast-menu-rasters.ts'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
 // @ts-expect-error First-party cleanup owns the exact detached child and its process group.
@@ -57,10 +58,12 @@ NSDictionary *paintObject(const Paint& paint) {
   return @{@"kind":paint.kind==Kind::Linear ? @"Linear" : @"Radial",@"matrix":matrixArray(paint.matrix),@"geometry":geometry,@"stops":stops};
 }
 struct Observer {
-  NSInteger failPush = -1; bool failPaint = false; NSUInteger attempts = 0;
+  NSInteger failPush = -1; bool failPaint = false, failImage = false; NSUInteger attempts = 0;
   NSMutableArray *pushes = [NSMutableArray array];
   NSMutableArray *pops = [NSMutableArray array];
   NSMutableArray *paints = [NSMutableArray array];
+  NSMutableArray *images = [NSMutableArray array];
+  NSMutableSet *sources = [NSMutableSet set];
   bool push(const std::optional<Clip>& clip, double opacity) {
     if (NSInteger(attempts++)==failPush) return false;
     id box = NSNull.null, matrix = NSNull.null;
@@ -72,6 +75,14 @@ struct Observer {
     return true;
   }
   void pop(bool layer) { [pops addObject:@(layer)]; }
+  bool image(const UserRaycastMenuSVGImage::Placement& placement, const Matrix& matrix, NSString *) {
+    const auto& b=placement.box; const auto& r=*placement.raster;
+    [sources addObject:[NSValue valueWithPointer:placement.raster.get()]];
+    [images addObject:@{@"box":@[@(b.x),@(b.y),@(b.width),@(b.height)],@"mapping":matrixArray(placement.matrix),
+      @"matrix":matrixArray(matrix),@"width":@(r.width),@"height":@(r.height),@"frames":@(r.frames),
+      @"bytes":@(r.bytes.size()),@"orientation":@(placement.orientation)}];
+    return !failPaint && !failImage;
+  }
   bool paint(const Primitive& primitive, const Matrix& matrix, const Paint& fill, const Paint& stroke,
              const Stroke& metrics, bool evenodd) {
     NSMutableArray *dashes = [NSMutableArray arrayWithCapacity:metrics.dashes.size()];
@@ -95,10 +106,11 @@ int main() {
     Observer observer;
     if (row[@"failPush"]) observer.failPush=[row[@"failPush"] integerValue];
     observer.failPaint=[row[@"failPaint"] boolValue];
+    observer.failImage=[row[@"failImage"] boolValue];
     bool walked = walk(*model, observer);
     NSDictionary *result = @{
       @"read": @YES, @"walked": @(walked), @"pushes": observer.pushes,
-      @"pops": observer.pops, @"paints": observer.paints,
+      @"pops": observer.pops, @"paints": observer.paints, @"images": observer.images, @"sourceCount":@(observer.sources.count),
       @"balanced": @(observer.pushes.count == observer.pops.count)
     };
     NSData *output = [NSJSONSerialization dataWithJSONObject:result options:0 error:nil];
@@ -110,8 +122,8 @@ int main() {
 
 type Color = { none?: boolean; rgba?: number[]; kind?: string; matrix?: number[]; geometry?: number[]; stops?: { offset: number; rgba: number[] }[] }
 type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean }
-type Observation = { read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[] }
-type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean }
+type Observation = { read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[] }
+type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean; failImage?: boolean }
 function dataClose(actual: unknown, expected: unknown): void {
   if (typeof expected === 'number') { assert.ok(typeof actual === 'number' && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`); return }
   if (Array.isArray(expected)) { assert.ok(Array.isArray(actual)); assert.equal(actual.length, expected.length); expected.forEach((value, index) => dataClose(actual[index], value)); return }
@@ -235,6 +247,30 @@ add('nested reference searches the surrounding copy before the original', `<svg 
 add('an inherited nested reference stays in its declaring outer copy', `<svg color="blue"><defs><g id="icon"><defs><linearGradient id="g">${currentStops}</linearGradient></defs><use href="#leaf" fill="url(#g)"/></g><g id="leaf" color="green"><rect width="4" height="5" fill="inherit"/></g></defs><use href="#icon" color="red"/></svg>`, actual => {
   dataClose(actual.paints[0]!.fill.stops?.map(s => s.rgba), [[1, 0, 0, 1], [1, 0, 0, 1]])
 }, { paintCount: 1 })
+add('embedded raster image reaches the drawing sink', `<svg><image x="2" y="3" width="20" height="10" preserveAspectRatio="none" href="${menuJPEG}"/></svg>`, actual => {
+  assert.equal(actual.images.length, 1); const image = actual.images[0]!
+  dataClose(image.box, [2, 3, 20, 10]); dataClose(image.mapping, [10, 0, 0, -5, 2, 13]); dataClose(image.matrix, [1, 0, 0, -1, 0, 32])
+  assert.equal(image.width, 2); assert.equal(image.height, 2); assert.equal(image.frames, 1); assert.equal(image.orientation, 1); assert.ok(image.bytes > 0)
+}, { paintCount: 0 })
+add('reused image copies share raster bytes and retain independent placement', `<svg><defs><image id="p" width="1em" href="${menuJPEG}"/></defs><use href="#p" font-size="10"/><use href="#p" font-size="20" x="12"/></svg>`, actual => {
+  assert.equal(actual.images.length, 2); assert.equal(actual.sourceCount, 1)
+  dataClose(actual.images.map(image => image.box), [[0, 0, 10, 10], [0, 0, 20, 20]])
+  dataClose(actual.images.map(image => image.matrix), [[1, 0, 0, -1, 0, 32], [1, 0, 0, -1, 12, 32]])
+}, { paintCount: 0 })
+add('image group opacity surrounds the image sink call', `<svg><g opacity=".5"><image href="${menuJPEG}"/></g></svg>`, actual => {
+  assert.equal(actual.images.length, 1); dataClose(actual.pushes.map(push => push.opacity), [1, .5, 1]); dataClose(actual.pops, [false, true, false])
+}, { paintCount: 0 })
+add('image paint and stroke declarations do not expand shape resources', `<svg><defs><linearGradient id="g"><stop stop-color="red"/></linearGradient></defs><image href="${menuJPEG}" fill="url(#g)" stroke="red" stroke-linejoin="arcs" stroke-dasharray="1e-12 1e-12"/></svg>`, actual => assert.equal(actual.images.length, 1), { paintCount: 0 })
+add('zero and missing images make no sink call', `<svg><image width="0" href="${menuJPEG}"/><image/></svg>`, actual => {
+  assert.equal(actual.images.length, 0); assert.equal(actual.sourceCount, 0)
+}, { paintCount: 0 })
+add('later image sink refusal discards the whole optional scene', `<svg><rect width="1" height="1"/><image href="${menuJPEG}"/></svg>`, actual => {
+  assert.equal(actual.images.length, 1)
+}, { paintCount: 1, walked: false, failImage: true })
+add('image sink refusal restores all entered opacity scopes', `<svg><g opacity=".5"><image href="${menuJPEG}"/></g></svg>`, actual => {
+  assert.equal(actual.images.length, 1); dataClose(actual.pops, [false, true, false])
+}, { paintCount: 0, walked: false, failPaint: true })
+add('transformed image extent is checked before its sink call', `<svg><image width="2" height="2" transform="scale(1000000000)" href="${menuJPEG}"/></svg>`, actual => assert.equal(actual.images.length, 0), { paintCount: 0, walked: false })
 for (const [name, content] of [
   ['visible text', '<text>pending</text>'],
   ['clip reference', '<defs><clipPath id="c"><rect width="1" height="1"/></clipPath></defs><rect width="1" height="1" clip-path="url(#c)"/>'],
@@ -276,7 +312,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 test('native SVG walker maps validated artwork and restores scopes on omission', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
   const input = vectors.map(vector => {
-    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint }) }
+    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint, failImage: vector.failImage }) }
     catch (error) { throw new Error(`Host-model setup failed for ${vector.name}`, { cause: error }) }
   }).join('\n') + '\n'
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-walk-'))

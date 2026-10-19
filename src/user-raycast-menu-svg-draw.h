@@ -46,6 +46,7 @@ inline CGMutablePathRef path(const UserRaycastMenuSVGPrimitives::Primitive& prim
 struct Sink {
   CGContextRef context;
   CGColorSpaceRef space;
+  NSMutableDictionary<NSString *, NSBitmapImageRep *> *images=[NSMutableDictionary dictionary];
   struct State {
     CGContextRef context;
     explicit State(CGContextRef value): context(value) { CGContextSaveGState(context); }
@@ -72,6 +73,37 @@ struct Sink {
   void pop(bool layer) {
     if (layer) CGContextEndTransparencyLayer(context);
     CGContextRestoreGState(context);
+  }
+  bool image(const UserRaycastMenuSVGImage::Placement& placement,
+             const UserRaycastMenuSVGGeometry::Matrix& matrix, NSString *source) {
+    if (placement.empty) return true;
+    if (!placement.raster) return false;
+    const auto& raster=*placement.raster;
+    NSBitmapImageRep *rep=images[source];
+    if (!rep) {
+      NSDictionary *types=@{@"image/png":@"public.png",@"image/jpeg":@"public.jpeg",@"image/gif":@"com.compuserve.gif",@"image/webp":@"org.webmproject.webp"};
+      NSString *mime=nil;
+      for (NSString *type in types) if ([source hasPrefix:[NSString stringWithFormat:@"data:%@;base64,",type]]) { mime=type; break; }
+      // Match the existing menu decoder policy: use only a built-in direct
+      // representation, never a user-installed image filter service.
+      if (!mime || ![NSBitmapImageRep.imageUnfilteredTypes containsObject:types[mime]]) return false;
+      NSData *bytes=[NSData dataWithBytes:raster.bytes.data() length:raster.bytes.size()];
+      rep=[[NSBitmapImageRep alloc] initWithData:bytes];
+      if (!rep || rep.pixelsWide!=NSInteger(raster.width) || rep.pixelsHigh!=NSInteger(raster.height)) return false;
+      NSNumber *frames=[rep valueForProperty:NSImageFrameCount];
+      if (frames && (![frames isKindOfClass:NSNumber.class] || frames.doubleValue<1 || frames.doubleValue>raster.frames
+        || frames.doubleValue!=frames.unsignedIntegerValue)) return false;
+      if (frames) [rep setProperty:NSImageCurrentFrame withValue:@0];
+      images[source]=rep;
+    }
+    CGImageRef bitmap=rep.CGImage;
+    if (!bitmap || CGImageGetWidth(bitmap)!=raster.width || CGImageGetHeight(bitmap)!=raster.height) return false;
+    State state(context); CGContextConcatCTM(context,transform(matrix));
+    const auto& b=placement.box;
+    CGContextBeginPath(context); CGContextClipToRect(context,CGRectMake(b.x,b.y,b.width,b.height));
+    CGContextConcatCTM(context,transform(placement.matrix));
+    CGContextDrawImage(context,CGRectMake(0,0,raster.width,raster.height),bitmap);
+    return true;
   }
   static void evaluate(void *info, const CGFloat *input, CGFloat *output) {
     const auto& paint=*static_cast<const UserRaycastMenuSVGGradient::Paint *>(info);
