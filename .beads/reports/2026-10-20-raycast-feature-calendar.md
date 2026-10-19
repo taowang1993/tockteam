@@ -47,7 +47,9 @@ Corrections to test setup are separate from product findings. New tests initiall
 
 ## Separate Baseline Failures
 
-The broader parent run was 109/113, including two calendar integration checks subsequently corrected and two action-panel image-feedback assertions at `tests/user-raycast-action-panel-renderer.test.ts:103` and `:135`. Both image assertions also fail with the exact saved baseline renderer/date-renderer loaded through a private standard-library hook: **9/11**. The independent broader run reproduced the same two failures, **119/121**. Their cause remains uninvestigated and is tracked separately as `tockteam-qwzg.8.9.31.1`; they are not counted as confirmed calendar defects or hidden by the passing date selections.
+The broader parent run was 109/113, including two calendar integration checks subsequently corrected and two action-panel image-feedback assertions at `tests/user-raycast-action-panel-renderer.test.ts:103` and `:135`. Both image assertions also failed with the exact saved baseline renderer/date-renderer loaded through a private standard-library hook: **9/11**. The independent broader run reproduced the same two failures, **119/121**. At this source checkpoint their cause was uninvestigated; they were tracked separately as `tockteam-qwzg.8.9.31.1`, without being counted as confirmed calendar defects or hidden by the passing date selections.
+
+Follow-up commit `50aa6a92` established that those tests selected an empty alert in a closed dialog. Reusing the existing visible-alert helper repairs the checks without changing production behavior. The combined selection now passes **122/122**; see [Visible Action Alert Checks](2026-10-20-raycast-visible-alert-checks.md) and its proof for diagnosis and exact commands. The earlier results above remain historical evidence.
 
 ## Cleanup and Open Acceptance
 

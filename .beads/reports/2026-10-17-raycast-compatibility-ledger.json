@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Shared feature calendar source 00f25d59: Form.DatePicker and Action.PickDate share bounded day/month/year navigation, exact date/time/All Day choices and current-owner lifecycle. Parent104, independent110 overlapping, global noEmit0;3pre-save defects fixed. Two action-panel baseline test failures tracked separately. Guarded browser/paint/AT/Desktop/native/installed/human and full37-group acceptance remain open.",
+  "checkpoint": "Calendar source00f25d59 plus visible-alert test repair 50aa6a92: parent122/122 and independent11/11 overlapping, global noEmit0. The two prior action-panel baseline failures were hidden-dialog selector mistakes, corrected without production changes. Guarded browser/paint/AT/Desktop/native/installed/human and full37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -1843,7 +1843,7 @@
     },
     {
       "path": "tests/user-raycast-action-panel-renderer.test.ts",
-      "sha256": "c7bc0afc23b86e98f512c7fcb6369ebced4131d7ad497682f8a174f4395c391d"
+      "sha256": "a8b6c51cd74c32a2b8085d650a0006417d334e15821622ad8785377cf97ae353"
     },
     {
       "path": "tests/user-raycast-action-panel-boundaries.test.ts",
@@ -8375,8 +8375,28 @@
       "installed": false,
       "humanAcceptance": false,
       "fullAcceptance": false,
-      "knownBaselineTestFailures": 2,
-      "baselineFollowup": "tockteam-qwzg.8.9.31.1"
+      "knownBaselineTestFailures": 0,
+      "baselineFollowup": "tockteam-qwzg.8.9.31.1",
+      "historicalBaselineTestFailures": 2,
+      "baselineFollowupResolved": true,
+      "baselineResolutionReport": ".beads/reports/2026-10-20-raycast-visible-alert-checks.md"
+    },
+    "actionPanelVisibleAlertChecks": {
+      "sourceCommit": "50aa6a92b00b251c4cec1e024ea93919e713ed66",
+      "beads": "tockteam-qwzg.8.9.31.1",
+      "report": ".beads/reports/2026-10-20-raycast-visible-alert-checks.md",
+      "proof": ".beads/reports/2026-10-20-raycast-visible-alert-checks.json",
+      "scope": "Test-only repair of five alert selectors using existing visibility-aware helper; production source unchanged",
+      "parentPassed": 122,
+      "independentPassed": 11,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "confirmedProductDefects": 0,
+      "confirmedTestDefects": 1,
+      "remainingBaselineFailures": 0,
+      "actualGUI": false,
+      "installed": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [

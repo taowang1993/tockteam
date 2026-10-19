@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-19T16:44:20.525Z",
+  "sourceCommit": "50aa6a92b00b251c4cec1e024ea93919e713ed66",
+  "productionCalendarCommit": "00f25d596089555c27ada06ae2f79c002227af58",
+  "sources": [
+    {
+      "path": "tests/user-raycast-action-panel-renderer.test.ts",
+      "sha256": "a8b6c51cd74c32a2b8085d650a0006417d334e15821622ad8785377cf97ae353"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-unhidden-alert.ts",
+      "sha256": "600d03463f495e5c282b91e5848390fd43faaacfed87950dc451a92fff9bcfa4"
+    }
+  ],
+  "verification": {
+    "sourceCommit": "50aa6a92b00b251c4cec1e024ea93919e713ed66",
+    "beads": "tockteam-qwzg.8.9.31.1",
+    "report": ".beads/reports/2026-10-20-raycast-visible-alert-checks.md",
+    "proof": ".beads/reports/2026-10-20-raycast-visible-alert-checks.json",
+    "scope": "Test-only repair of five alert selectors using existing visibility-aware helper; production source unchanged",
+    "parentPassed": 122,
+    "independentPassed": 11,
+    "countsOverlap": true,
+    "typecheckExit": 0,
+    "confirmedProductDefects": 0,
+    "confirmedTestDefects": 1,
+    "remainingBaselineFailures": 0,
+    "actualGUI": false,
+    "installed": false,
+    "fullAcceptance": false
+  },
+  "runs": {
+    "parent": {
+      "name": "calendar-actions-final-20261020-e",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs calendar-actions-final-20261020-e --test --test-concurrency=4 --test-timeout=45000 tests/user-raycast-calendar.test.ts tests/user-raycast-calendar-renderer.test.ts tests/user-raycast-date.test.ts tests/user-raycast-date-expression.test.ts tests/user-raycast-date-expression-calendar.test.ts tests/user-raycast-date-suggestions.test.ts tests/user-raycast-date-expression-renderer.test.ts tests/user-raycast-date-controls-renderer.test.ts tests/user-raycast-date-controls-runtime.test.ts tests/user-raycast-date-expression-runtime.test.ts tests/user-raycast-form-date.test.ts tests/user-raycast-form-date-renderer.test.ts tests/user-raycast-form-date-reset.test.ts tests/user-raycast-pick-date.test.ts tests/user-raycast-pick-date-renderer.test.ts tests/user-raycast-field-focus.test.ts tests/user-raycast-action-panel-renderer.test.ts tests/user-raycast-action-panel-boundaries.test.ts tests/user-raycast-action-panel-runtime.test.ts tests/user-raycast-action-images.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-calendar.test.ts",
+            "sha256": "16e65d753ff11541a40ebc5b78d50aee30117370a5ffc04f3ab048b335aa10c0"
+          },
+          {
+            "path": "tests/user-raycast-calendar-renderer.test.ts",
+            "sha256": "076414e3a9e9397201a222f5a9d0a2626df83377b5c68dba8929288cfe2376c2"
+          },
+          {
+            "path": "tests/user-raycast-date.test.ts",
+            "sha256": "0b6580957005c08b4752893e48148f6050022f005ca0e45e82509a48ea41b316"
+          },
+          {
+            "path": "tests/user-raycast-date-expression.test.ts",
+            "sha256": "3a48c45b6cee072ce935568babc7c6fbe8b5963420bcc24851c046268a74fa41"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-calendar.test.ts",
+            "sha256": "a0e90115519b1f16d9cfab9638926299d1cca170aa3251951c4af427415b789f"
+          },
+          {
+            "path": "tests/user-raycast-date-suggestions.test.ts",
+            "sha256": "447f5ad12b07b76ab584f4d201d1f42f5df443fba57efcc7e3a46e6c59198263"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-renderer.test.ts",
+            "sha256": "e65854e5f9289ec683615c2945217c4b919882fd493e6f937850490e755274b4"
+          },
+          {
+            "path": "tests/user-raycast-date-controls-renderer.test.ts",
+            "sha256": "f480963ab5f5670be51435e3ec9a8012e0194a61ef1b26cdef4f2cf2ed9b7a20"
+          },
+          {
+            "path": "tests/user-raycast-date-controls-runtime.test.ts",
+            "sha256": "8c57694cb37bf701ed8ea9f83803c684207511a0eea035babf93fc21b43b01fd"
+          },
+          {
+            "path": "tests/user-raycast-date-expression-runtime.test.ts",
+            "sha256": "abaa28c50c6cb43f23e23c241a325695a8caa3a23e78f137c622dc466328920d"
+          },
+          {
+            "path": "tests/user-raycast-form-date.test.ts",
+            "sha256": "04202359f1f8930ad994f844c418b074fc3963a7f77d506c7b3ff1991136e5b1"
+          },
+          {
+            "path": "tests/user-raycast-form-date-renderer.test.ts",
+            "sha256": "92bbca4ed448310631aa1ebb1215693284bfe637604da84d3a632ff9f968860b"
+          },
+          {
+            "path": "tests/user-raycast-form-date-reset.test.ts",
+            "sha256": "dd0f7d034a0595b7f620483296383b616f9894963f8d88b2b425d8b85b71309d"
+          },
+          {
+            "path": "tests/user-raycast-pick-date.test.ts",
+            "sha256": "f187b954dd4c566c99711a5bff7eeb415d19f6ee8f1f34d6cfcf057a7d96a2f2"
+          },
+          {
+            "path": "tests/user-raycast-pick-date-renderer.test.ts",
+            "sha256": "8934b4319628cccc8cdf6465f562231ee102028c65f09359a909065ac696b2bc"
+          },
+          {
+            "path": "tests/user-raycast-field-focus.test.ts",
+            "sha256": "26e5995e07f76bafb07dbac954a8248ab682ce9401e9078cbeb72b2149f5fc2d"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-renderer.test.ts",
+            "sha256": "a8b6c51cd74c32a2b8085d650a0006417d334e15821622ad8785377cf97ae353"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+            "sha256": "2f2dbace879889acf02cba936cc5b062a309acd4ddabcd108c56b10de69315d3"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-runtime.test.ts",
+            "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+          },
+          {
+            "path": "tests/user-raycast-action-images.test.ts",
+            "sha256": "8e843202d55611eaf3d08d8b95ede9e9ef8893d2279b0f607c202de50533d062"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=45000",
+          "tests/user-raycast-calendar.test.ts",
+          "tests/user-raycast-calendar-renderer.test.ts",
+          "tests/user-raycast-date.test.ts",
+          "tests/user-raycast-date-expression.test.ts",
+          "tests/user-raycast-date-expression-calendar.test.ts",
+          "tests/user-raycast-date-suggestions.test.ts",
+          "tests/user-raycast-date-expression-renderer.test.ts",
+          "tests/user-raycast-date-controls-renderer.test.ts",
+          "tests/user-raycast-date-controls-runtime.test.ts",
+          "tests/user-raycast-date-expression-runtime.test.ts",
+          "tests/user-raycast-form-date.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-date-reset.test.ts",
+          "tests/user-raycast-pick-date.test.ts",
+          "tests/user-raycast-pick-date-renderer.test.ts",
+          "tests/user-raycast-field-focus.test.ts",
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts",
+          "tests/user-raycast-action-images.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 70595,
+        "rootGroup": 70596,
+        "log": "/tmp/calendar-actions-final-20261020-e.log",
+        "files": [
+          "tests/user-raycast-calendar.test.ts",
+          "tests/user-raycast-calendar-renderer.test.ts",
+          "tests/user-raycast-date.test.ts",
+          "tests/user-raycast-date-expression.test.ts",
+          "tests/user-raycast-date-expression-calendar.test.ts",
+          "tests/user-raycast-date-suggestions.test.ts",
+          "tests/user-raycast-date-expression-renderer.test.ts",
+          "tests/user-raycast-date-controls-renderer.test.ts",
+          "tests/user-raycast-date-controls-runtime.test.ts",
+          "tests/user-raycast-date-expression-runtime.test.ts",
+          "tests/user-raycast-form-date.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-date-reset.test.ts",
+          "tests/user-raycast-pick-date.test.ts",
+          "tests/user-raycast-pick-date-renderer.test.ts",
+          "tests/user-raycast-field-focus.test.ts",
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts",
+          "tests/user-raycast-action-images.test.ts"
+        ]
+      },
+      "logSha256": "8118c1ac0ecdd3d85672af81fe16b929c1e4aa0712227041f1bc918d9f70fab6",
+      "summary": [
+        "ℹ tests 122",
+        "ℹ pass 122",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 9752.347125"
+      ]
+    },
+    "types": {
+      "name": "action-feedback-types-20261020-a",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs action-feedback-types-20261020-a node_modules/typescript/lib/tsc.js --noEmit",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/lib/tsc.js",
+          "--noEmit"
+        ]
+      },
+      "receipt": {
+        "wrapper": 70611,
+        "rootGroup": 70613,
+        "log": "/tmp/action-feedback-types-20261020-a.log",
+        "files": []
+      },
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "focused": {
+      "name": "action-feedback-green-20261020-a",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs action-feedback-green-20261020-a --test --test-concurrency=4 --test-timeout=30000 tests/user-raycast-action-panel-renderer.test.ts tests/user-raycast-action-images.test.ts tests/user-raycast-action-panel-boundaries.test.ts tests/user-raycast-action-panel-runtime.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-action-panel-renderer.test.ts",
+            "sha256": "a8b6c51cd74c32a2b8085d650a0006417d334e15821622ad8785377cf97ae353"
+          },
+          {
+            "path": "tests/user-raycast-action-images.test.ts",
+            "sha256": "8e843202d55611eaf3d08d8b95ede9e9ef8893d2279b0f607c202de50533d062"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+            "sha256": "2f2dbace879889acf02cba936cc5b062a309acd4ddabcd108c56b10de69315d3"
+          },
+          {
+            "path": "tests/user-raycast-action-panel-runtime.test.ts",
+            "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=30000",
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 70416,
+        "rootGroup": 70417,
+        "log": "/tmp/action-feedback-green-20261020-a.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts"
+        ]
+      },
+      "logSha256": "101e140288ba919b204411ca9d03ce869f2dabe97c83cd2f78ef4307c62a0680",
+      "summary": [
+        "ℹ tests 24",
+        "ℹ pass 24",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 864.19"
+      ]
+    },
+    "independent": {
+      "name": "action-feedback-independent-20261020-b",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs action-feedback-independent-20261020-b --test --test-concurrency=4 --test-timeout=90000 --test-reporter=spec tests/user-raycast-action-panel-renderer.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-action-panel-renderer.test.ts",
+            "sha256": "a8b6c51cd74c32a2b8085d650a0006417d334e15821622ad8785377cf97ae353"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "--test-reporter=spec",
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 70558,
+        "rootGroup": 70559,
+        "log": "/tmp/action-feedback-independent-20261020-b.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ]
+      },
+      "logSha256": "022fb63f7ab70e33170d9099028ffde43cf4db1ecfe7c1e650674fd5f3dd4186",
+      "summary": [
+        "ℹ tests 11",
+        "ℹ pass 11",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 442.107583"
+      ]
+    }
+  },
+  "diagnosis": {
+    "baselineProof": ".beads/reports/2026-10-20-raycast-feature-calendar.json",
+    "baselineResult": "9/11; selectors inspect an empty alert under a closed confirmation dialog",
+    "probeLog": "/tmp/action-feedback-probe-20261020-a.log",
+    "probeLogSha256": "e08ea306717a01fcca93884585f064863a155cce5495f6317c69ed42b7c6d109",
+    "probeSourceSha256": "93df0e1330db744582e4b0e29acb88d1683ec38f0ebbb5ec67774b8cbb5f3bd1",
+    "observations": [
+      "[DEBUG-action-icon-20261020] {\"label\":\"before\",\"alerts\":[{\"text\":\"\",\"hidden\":true}],\"markers\":0}",
+      "[DEBUG-action-icon-20261020] {\"label\":\"shown\",\"alerts\":[{\"text\":\"\",\"hidden\":true}],\"markers\":0}",
+      "[DEBUG-action-icon-20261020] {\"label\":\"error\",\"alerts\":[{\"text\":\"\",\"hidden\":true},{\"text\":\"This action icon cannot be displayed.\",\"hidden\":false}],\"visible\":\"This action icon cannot be displayed.\",\"markers\":1}",
+      "[DEBUG-action-icon-20261020] {\"label\":\"filtered\",\"alerts\":[{\"text\":\"\",\"hidden\":true}],\"markers\":0}",
+      "[DEBUG-action-icon-20261020] {\"label\":\"late error\",\"alerts\":[{\"text\":\"\",\"hidden\":true}],\"markers\":0}"
+    ],
+    "hypotheses": [
+      "late removed-icon callback",
+      "decode/resource readiness timing",
+      "feedback cleared by another update"
+    ],
+    "conclusion": "All product hypotheses falsified by visible state; hidden dialog alert was selected before the current feedback. Reuse existing visibility-aware helper."
+  },
+  "review": {
+    "allThreeReferencesApplied": true,
+    "independentConfirmedFindings": 0,
+    "hashesMatch": true,
+    "productionChanged": false
+  },
+  "cleanup": {
+    "parent": [
+      {
+        "name": "action-feedback-probe-20261020-a",
+        "wrapper": 70401,
+        "rootGroup": 70403,
+        "stopped": [
+          {
+            "pid": 70401,
+            "stopped": true
+          },
+          {
+            "pid": 70403,
+            "stopped": true
+          },
+          {
+            "pid": -70403,
+            "stopped": true
+          }
+        ],
+        "roots": []
+      },
+      {
+        "name": "action-feedback-green-20261020-a",
+        "wrapper": 70416,
+        "rootGroup": 70417,
+        "stopped": [
+          {
+            "pid": 70416,
+            "stopped": true
+          },
+          {
+            "pid": 70417,
+            "stopped": true
+          },
+          {
+            "pid": -70417,
+            "stopped": true
+          }
+        ],
+        "roots": [
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-obUKkE",
+            "absent": true
+          }
+        ]
+      },
+      {
+        "name": "calendar-actions-final-20261020-e",
+        "wrapper": 70595,
+        "rootGroup": 70596,
+        "stopped": [
+          {
+            "pid": 70595,
+            "stopped": true
+          },
+          {
+            "pid": 70596,
+            "stopped": true
+          },
+          {
+            "pid": -70596,
+            "stopped": true
+          }
+        ],
+        "roots": [
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-XFXDLx",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9pEXSx",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-KeRi2W",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-jqXCyX",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-NGBgPL",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-GWw7Uq",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-Gp7Onn",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-Tq5qvG",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-aqnycl",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-m1H1lt",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-eu3I8e",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-cAyS43",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-6EgosZ",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-rZMlxF",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-ut08ku",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-o2Ubta",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-SDUFDx",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-EJlR88",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-64WgFc",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-bpthIk",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-UE1UGH",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-i2i4Kr",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-form-date-fCtILL",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-gjEZJj",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-7iHfcU",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-RE7xEm",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-ITPXHX",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-rIR9bL",
+            "absent": true
+          },
+          {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-date-action-H0FSDv",
+            "absent": true
+          }
+        ]
+      },
+      {
+        "name": "action-feedback-types-20261020-a",
+        "wrapper": 70611,
+        "rootGroup": 70613,
+        "stopped": [
+          {
+            "pid": 70611,
+            "stopped": true
+          },
+          {
+            "pid": 70613,
+            "stopped": true
+          },
+          {
+            "pid": -70613,
+            "stopped": true
+          }
+        ],
+        "roots": []
+      }
+    ],
+    "parentRootReceipts": 30,
+    "independent": "Reviewer reported wrapper70558 and group70559 ESRCH; not parent re-probed",
+    "previousCalendar": "Previously audited calendar wrappers/groups/roots not re-probed",
+    "prototypeRemoved": true,
+    "limitations": "Owned groups/logged roots only; no complete descendant journal"
+  },
+  "ledger": {
+    "pins": 543,
+    "groups": 37,
+    "complete": false,
+    "requirementAuditComplete": false
+  }
+}
