@@ -1,0 +1,33 @@
+# Registered Loopback OAuth Authorization
+
+Source commits `52a93f2d`, `b6bc13b8`, `e3383dff` and `0eddf6cf` complete the generic public Web authorization path for an explicitly Host-registered independent loopback callback. The existing private child/Manager channel admits the current command, provider registration and URL presenter. The client accepts only its authentic single-use requests, preserves PKCE identity, and returns the authorization code after successful presentation and listener cleanup. The renderer receives no private OAuth frames, code or verifier.
+
+The Host holds a bounded lease until the child confirms listener cleanup. Closing cancels presentation and stops the child independently. If presentation ignores cancellation, cleanup fails visibly and retains custody until a later retry succeeds. Background no-view commands cannot present sign-in; an accepted menu action can finish after its fake menu closes. No new runtime, dependency or permission framework was added.
+
+Main still supplies **no production generic registration or presenter**. These are source checks with first-party fake providers and owned loopback callbacks, not a real account login or installed-product proof. App/AppURI/custom-scheme routes remain incomplete; no Raycast URL scheme is claimed.
+
+## Findings
+
+Total confirmed development findings: **4**, all fixed and regression-verified. **0 open confirmed findings** after final independent review. These are development defects found while building this slice, not four separately established shipped incidents.
+
+1. **P2 — Presentation could finish late or fail after a callback had already been accepted.** A code could be returned without successful URL presentation; cancellation/deadline could be lost. Affected path: `src/user-raycast-oauth.ts`. Fixed in `52a93f2d` by waiting for presentation and callback while retaining interruption. Three failing checks now pass.
+2. **P2 — Retired client work could publish a code during listener closure.** Reconfiguration or token removal in cleanup could leave the old result usable. Affected path: `src/user-raycast-oauth-client.ts`. Fixed in `b6bc13b8` with captured-owner/cancellation checks after cleanup. Both failing cases now pass.
+3. **P2 — Presentation could complete after visible authority ended.** The Host could grant a lease after its asynchronous presenter outlived that authority. Affected path: `src/user-raycast-oauth-authorization-session.ts`. Fixed in `e3383dff` with the post-wait check; the failing regression now passes.
+4. **P2 — Replaced or withdrawn registrations could complete pending presentation.** Independent review reproduced successful completion under stale provider registration. Affected path: `src/user-raycast-oauth-authorization-session.ts`. Fixed in `0eddf6cf` by comparing current endpoint/client/callback both in the presenter predicate and after it returns. Replace/revoke RED 0/2 became GREEN; independent review verified the fix.
+
+## Verification
+
+Final parent checks passed **197/197**, independent checks **61/61**, and focused Host/current-registration checks **27/27**. Counts overlap. Final noEmit exited 0 with an empty log. Bundled projection/IPC/package checks passed 8 and skipped 1 unconfigured archive at `e3383dff`; the later registration revalidation leaves that checked surface unchanged. All 13 changed-path hashes and final test manifests match the saved source. Parent and independent reviewer applied all three required references: code simplification, security and hardening, performance optimization.
+
+```sh
+.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-authorize-regression-20261020-c --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-oauth-authorization.test.ts tests/user-raycast-oauth-authorizations.test.ts tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-credential-capacity.test.ts tests/user-raycast-oauth-credential-channel.test.ts tests/user-raycast-oauth-credential-quota.test.ts tests/user-raycast-oauth-credentials-install.test.ts tests/user-raycast-oauth-credentials.test.ts tests/user-raycast-oauth-persistence-runtime.test.ts tests/user-raycast-oauth-persistence.test.ts tests/user-raycast-oauth-registration-channel.test.ts tests/user-raycast-oauth-registration-runtime.test.ts tests/user-raycast-oauth-registration.test.ts tests/user-raycast-oauth-request-callback.test.ts tests/user-raycast-oauth-runtime.test.ts tests/user-raycast-oauth-token-runtime.test.ts tests/user-raycast-oauth-token-set.test.ts tests/user-raycast-oauth-tokens.test.ts tests/user-raycast-oauth.test.ts tests/user-raycast-build.test.ts tests/user-raycast-readiness-deadline.test.ts tests/user-raycast-menu-lifetime.test.ts tests/user-raycast-menu-idle-main.test.ts tests/user-raycast-hud-runtime.test.ts tests/user-raycast-alert-runtime.test.ts
+.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-authorize-types-20261020-g node_modules/typescript/lib/tsc.js --noEmit
+```
+
+The public unavailable-authorization check and real-child private-transport check failed before implementation. Each of the four timing/currentness defects also has a separate failing regression. Fixture expectation and typing failures are recorded separately in JSON. Limits cover eight active leases, timeout, exact completion identity, cancellation and cleanup retry. Existing readiness/menu/action deadlines remain and can expire before the 120-second callback/lease budget; no uniform completion or performance improvement is claimed.
+
+## Cleanup and Remaining Work
+
+Current parent audits record **31 wrappers, 93 ESRCH probes and 420 absent disposable-root receipts**. A separate first audit adopted the three current Host-helper development runs and recorded 9 ESRCH probes. Other helper/reviewer wrapper/group probes are recorded in JSON. Earlier completed credential/persistence/registration and historical IDs were not re-probed. These are current owned-group receipts, not a complete historical descendant journal.
+
+Beads `tockteam-qwzg.8.37.6` closes only at registered-loopback authorization source scope. OAuth and the full goal remain active. The ledger has **569 matching source pins and 37 unique groups**; both full-completion flags remain false. Production provider approval/configuration/presentation, other redirect routes, logout preferences, the historical actual Linear cleanup warning, and native/guarded Desktop/installed/real-command/human acceptance remain open. No real provider/account/Keychain/native/GUI/screenshot, product build/stage/install or push occurred. Installed Electron is unchanged; restart it after a later permitted updated build/install.
