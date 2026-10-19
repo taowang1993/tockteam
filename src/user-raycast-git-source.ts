@@ -6,10 +6,11 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, isAbsolute, join } from 'node:path'
 import { UserRaycastFiles } from './user-raycast-file-modes.ts'
+import { USER_RAYCAST_SOURCE_LIMITS } from './user-raycast-source-limits.ts'
 
 const remote = 'https://github.com/raycast/extensions.git'
 const SHA = /^[a-f0-9]{40}$/
-const MAX_BYTES = 16 * 1024 * 1024
+const MAX_BYTES = USER_RAYCAST_SOURCE_LIMITS.bytes
 
 /** Rate-limit fallback: no checkout, hooks, credential helpers, or user Git settings. */
 export async function fetchUserRaycastGitSource(extensionId: string, options: Readonly<{ repositoryUrl?: string; gitPath?: string; allowLocalTest?: boolean }> = {}, signal?: AbortSignal): Promise<{ revision: string; tree: string; files: UserRaycastFiles }> {
@@ -53,7 +54,7 @@ export async function fetchUserRaycastGitSource(extensionId: string, options: Re
     if (!selected) throw new Error('Selected public extension was not found')
     const listing = (await git(['ls-tree', '-r', 'HEAD', `extensions/${extensionId}`])).toString('utf8').trim()
     const lines = listing ? listing.split('\n') : []
-    if (!lines.length || lines.length > 128) throw new Error('Public Git source exceeds its file bound')
+    if (!lines.length || lines.length > USER_RAYCAST_SOURCE_LIMITS.files) throw new Error('Public Git source exceeds its file bound')
     const files = new UserRaycastFiles()
     let total = 0
     for (const line of lines) {

@@ -37,7 +37,7 @@ export async function buildUserRaycastSource(options: Readonly<{ source: string;
   const { source, candidate, workspace, nodePath, npmPath = 'npm', signal } = options
   if (signal?.aborted) throw new Error('Extension build was canceled')
   if (!isAbsolute(workspace) || !lstatSync(workspace).isDirectory() || !isAbsolute(nodePath) || !lstatSync(nodePath).isFile() || ['source', 'built', 'output', 'home'].some(name => existsSync(join(workspace, name)))) throw new Error('Build workspace or Node runtime is unavailable')
-  const files = readFiles(source)
+  const files = readFiles(source, 'source')
   if (digestFiles(files) !== candidate.digest || candidate.license !== 'MIT' || !userRaycastSourceFolder(candidate.source, candidate.revision)) throw new Error('Public source changed before building')
   const manifest = JSON.parse(files.get('package.json')?.toString('utf8') ?? 'null') as Record<string, unknown> | null
   const lock = JSON.parse(files.get('package-lock.json')?.toString('utf8') ?? 'null') as Record<string, unknown> | null

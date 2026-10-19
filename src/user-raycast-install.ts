@@ -3,6 +3,7 @@ import { closeSync, existsSync, fchmodSync, fsyncSync, lstatSync, mkdirSync, ope
 import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile, readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
 import { UserRaycastFiles, userRaycastFileMode, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
+import { USER_RAYCAST_SOURCE_LIMITS } from './user-raycast-source-limits.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
 import { createUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
@@ -44,8 +45,12 @@ export type UserRaycastCacheLocators = Readonly<{
   ancestors: ReturnType<typeof canonicalSupportRoot>['ancestors']
 }>
 
-export function readFiles(directory: string): UserRaycastFiles {
+export function readFiles(directory: string, kind: 'built' | 'source' = 'built'): UserRaycastFiles {
+  if (kind !== 'built' && kind !== 'source') throw new Error('Invalid extension file limits')
   if (!isAbsolute(directory) || !lstatSync(directory).isDirectory()) throw new Error('Extension folder must be a real directory')
+  const maximumFiles = kind === 'source' ? USER_RAYCAST_SOURCE_LIMITS.files : MAX_FILES
+  const maximumEntries = kind === 'source' ? USER_RAYCAST_SOURCE_LIMITS.entries : MAX_ENTRIES
+  const maximumBytes = kind === 'source' ? USER_RAYCAST_SOURCE_LIMITS.bytes : MAX_BYTES
   const files = new UserRaycastFiles()
   let total = 0
   let entries = 0
@@ -55,7 +60,7 @@ export function readFiles(directory: string): UserRaycastFiles {
     const folder = opendirSync(join(directory, relative))
     try {
       for (let entry = folder.readSync(); entry !== null; entry = folder.readSync()) {
-        if (++entries > MAX_ENTRIES) throw new Error('Extension folder exceeds its directory-entry bound')
+        if (++entries > maximumEntries) throw new Error('Extension folder exceeds its directory-entry bound')
         names.push(entry.name)
       }
     } finally { folder.closeSync() }
@@ -66,8 +71,8 @@ export function readFiles(directory: string): UserRaycastFiles {
       const stat = lstatSync(path)
       if (stat.isSymbolicLink()) throw new Error('Extension folder contains a link')
       if (stat.isDirectory()) { walk(child, depth + 1); continue }
-      const maxBytes = Math.min(MAX_BYTES - total, child === 'selection.json' ? 4096 : MAX_BYTES)
-      if (!stat.isFile() || files.size >= MAX_FILES || stat.size > maxBytes) throw new Error('Extension folder exceeds its regular-file bound')
+      const maxBytes = Math.min(maximumBytes - total, child === 'selection.json' ? 4096 : maximumBytes)
+      if (!stat.isFile() || files.size >= maximumFiles || stat.size > maxBytes) throw new Error('Extension folder exceeds its regular-file bound')
       const { bytes, mode } = readTrustedRaycastFileSnapshot(path, maxBytes)
       if (mode & 0o7000) throw new Error('Extension folder contains a privileged file mode')
       total += bytes.length

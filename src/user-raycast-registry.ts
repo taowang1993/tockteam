@@ -6,23 +6,33 @@ import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { fetchUserRaycastGitSource } from './user-raycast-git-source.ts'
 import { createUserRaycastDirectory, UserRaycastFiles, writeUserRaycastFile, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
 import { userRaycastSourceFolder } from './user-raycast-source-url.ts'
+import { USER_RAYCAST_SOURCE_LIMITS } from './user-raycast-source-limits.ts'
 
 const SHA = /^[a-f0-9]{40}$/
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const COMMAND = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/
-const MAX_SOURCE_BYTES = 16 * 1024 * 1024
+const MAX_SOURCE_BYTES = USER_RAYCAST_SOURCE_LIMITS.bytes
 export type UserRaycastSourceCandidate = Readonly<{ command: string; digest: string; extensionId: string; title: string; license: 'MIT'; revision: string; tree: string; files: number; bytes: number; source: string; mode: 'view' | 'no-view' | 'menu-bar'; version?: string }>
 type TreeEntry = { path: string; type: string; mode?: string; size?: number; sha: string }
 const record = (value: unknown): Record<string, unknown> => { if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid public source metadata'); return value as Record<string, unknown> }
 const pinned = (value: unknown): string => { if (typeof value !== 'string' || !SHA.test(value)) throw new Error('Invalid public source revision'); return value }
 
 function sourceCandidate(files: UserRaycastFiles, folder: string, command: string, revision: string, tree: string): UserRaycastSourceCandidate {
+  const entries = new Set<string>()
+  let bytes = 0
+  if (!files.size || files.size > USER_RAYCAST_SOURCE_LIMITS.files) throw new Error('Public source exceeds its file bound')
+  for (const [path, contents] of files) {
+    let prefix = ''
+    for (const part of path.split('/')) { prefix = prefix ? `${prefix}/${part}` : part; entries.add(prefix) }
+    bytes += contents.length
+    if (entries.size > USER_RAYCAST_SOURCE_LIMITS.entries || bytes > MAX_SOURCE_BYTES) throw new Error('Public source exceeds its directory-entry or byte bound')
+  }
   const manifestBytes = files.get('package.json'), lockBytes = files.get('package-lock.json')
   if (!manifestBytes || manifestBytes.length > 128 * 1024 || !lockBytes || lockBytes.length > 4 * 1024 * 1024) throw new Error('Public source lacks a bounded manifest or lock')
   const manifest = record(JSON.parse(manifestBytes.toString('utf8'))), lock = record(JSON.parse(lockBytes.toString('utf8')))
   const selectedCommand = Array.isArray(manifest.commands) ? manifest.commands.map(record).find(item => item.name === command) : undefined
   if (typeof manifest.name !== 'string' || !ID.test(manifest.name) || manifest.license !== 'MIT' || typeof manifest.title !== 'string' || !manifest.title || manifest.title.length > 128 || !selectedCommand || !['view', 'no-view', 'menu-bar'].includes(selectedCommand.mode as string) || !['.tsx', '.ts', '.jsx', '.js'].some(ext => files.has(`src/${command}${ext}`)) || lock.name !== manifest.name || !Number.isSafeInteger(lock.lockfileVersion) || (lock.lockfileVersion as number) < 2) throw new Error('Public source manifest, license or selected command is unsupported')
-  return Object.freeze({ command, digest: digestFiles(files), extensionId: manifest.name, title: manifest.title, license: 'MIT', revision, tree, files: files.size, bytes: [...files.values()].reduce((sum, bytes) => sum + bytes.length, 0), mode: selectedCommand.mode as 'view' | 'no-view' | 'menu-bar', source: `https://github.com/raycast/extensions/tree/${revision}/extensions/${folder}`, ...(typeof manifest.version === 'string' && manifest.version.length <= 64 ? { version: manifest.version } : {}) })
+  return Object.freeze({ command, digest: digestFiles(files), extensionId: manifest.name, title: manifest.title, license: 'MIT', revision, tree, files: files.size, bytes, mode: selectedCommand.mode as 'view' | 'no-view' | 'menu-bar', source: `https://github.com/raycast/extensions/tree/${revision}/extensions/${folder}`, ...(typeof manifest.version === 'string' && manifest.version.length <= 64 ? { version: manifest.version } : {}) })
 }
 
 /** Read-only public-source admission. Building and applying require separate Host approvals. */
@@ -63,7 +73,7 @@ export class UserRaycastRegistry {
     const entries = await this.tree(selected, signal, true)
     const regular = entries.filter(entry => entry.type === 'blob')
     if (entries.some(entry => entry.path === '.npmrc' || entry.path === 'npm-shrinkwrap.json')) throw new Error('Public source includes an unsupported package configuration')
-    if (regular.length === 0 || regular.length > 128 || entries.length > 256 || regular.reduce((sum, entry) => sum + (entry.size ?? MAX_SOURCE_BYTES + 1), 0) > MAX_SOURCE_BYTES) throw new Error('Public source exceeds its file or byte bound')
+    if (regular.length === 0 || regular.length > USER_RAYCAST_SOURCE_LIMITS.files || entries.length > USER_RAYCAST_SOURCE_LIMITS.entries || regular.reduce((sum, entry) => sum + (entry.size ?? MAX_SOURCE_BYTES + 1), 0) > MAX_SOURCE_BYTES) throw new Error('Public source exceeds its file or byte bound')
     const files = new UserRaycastFiles()
     for (const entry of entries) {
       if (!entry || typeof entry.path !== 'string' || !/^[a-zA-Z0-9_.@\/-]+$/.test(entry.path) || entry.path.startsWith('/') || entry.path.split('/').some(part => !part || part === '.' || part === '..' || part.length > 128) || entry.path.split('/').length > 8 || !SHA.test(entry.sha)) throw new Error('Public source path is invalid')
@@ -83,7 +93,7 @@ export class UserRaycastRegistry {
   inspect(): UserRaycastSourceCandidate | undefined {
     try {
       const candidate = record(JSON.parse(readTrustedRaycastFile(this.path('stage/candidate.json'), 4096).toString('utf8')))
-      const files = readFiles(this.path('stage/source'))
+      const files = readFiles(this.path('stage/source'), 'source')
       const folder = userRaycastSourceFolder(candidate.source, candidate.revision)
       if (!folder || typeof candidate.command !== 'string' || !COMMAND.test(candidate.command)) return undefined
       const expected = sourceCandidate(files, folder, candidate.command, pinned(candidate.revision), pinned(candidate.tree))
@@ -97,18 +107,22 @@ export class UserRaycastRegistry {
   }
   async prepare(extensionId: string, command: string, signal?: AbortSignal): Promise<UserRaycastSourceCandidate> {
     if (!ID.test(extensionId) || !COMMAND.test(command)) throw new Error('Invalid public source selection')
+    const deadline = AbortSignal.any([signal ?? new AbortController().signal, AbortSignal.timeout(USER_RAYCAST_SOURCE_LIMITS.timeoutMs)])
+    deadline.throwIfAborted()
     if (existsSync(this.root) && !lstatSync(this.root).isDirectory()) throw new Error('Registry root must be a real directory')
     mkdirSync(this.root, { recursive: true, mode: 0o700 })
-    const { revision, tree: selected, files } = await this.fromApi(extensionId, signal).catch(async error => {
-      if (error instanceof Error && error.message.startsWith('GitHub public source limit reached')) return await fetchUserRaycastGitSource(extensionId, this.gitOptions, signal)
+    const { revision, tree: selected, files } = await this.fromApi(extensionId, deadline).catch(async error => {
+      if (error instanceof Error && error.message.startsWith('GitHub public source limit reached')) return await fetchUserRaycastGitSource(extensionId, this.gitOptions, deadline)
       throw error
     })
+    deadline.throwIfAborted()
     const candidate = sourceCandidate(files, extensionId, command, revision, selected)
     const temporary = this.path(`stage.${randomUUID()}`)
     createUserRaycastDirectory(temporary)
     try {
       writeUserRaycastFiles(join(temporary, 'source'), files)
       writeUserRaycastFile(join(temporary, 'candidate.json'), JSON.stringify(candidate))
+      deadline.throwIfAborted()
       const old = this.path(`old.${randomUUID()}`)
       if (existsSync(this.path('stage'))) renameSync(this.path('stage'), old)
       try { renameSync(temporary, this.path('stage')) } catch (error) { if (existsSync(old)) renameSync(old, this.path('stage')); throw error }

@@ -2,6 +2,7 @@ import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import { userRaycastSourceFolder } from './user-raycast-source-url.ts'
+import { USER_RAYCAST_SOURCE_LIMITS } from './user-raycast-source-limits.ts'
 import { isUserRaycastFilePath, snapshotUserRaycastFilePaths } from './user-raycast-files.ts'
 import { isUserRaycastToastProjection } from './user-raycast-toast-contract.ts'
 import { snapshotUserRaycastHudOptions } from './user-raycast-hud-contract.ts'
@@ -209,8 +210,8 @@ export function isUserRaycastSourceCandidate(value: unknown): value is UserRayca
     && isUserRaycastSourceSelection({ extensionId: value.extensionId, command: value.command }) && digest(value.digest)
     && typeof value.title === 'string' && value.title.length > 0 && value.title.length <= 128 && value.license === 'MIT'
     && typeof value.revision === 'string' && /^[a-f0-9]{40}$/.test(value.revision) && typeof value.tree === 'string' && /^[a-f0-9]{40}$/.test(value.tree)
-    && Number.isSafeInteger(value.files) && (value.files as number) > 0 && (value.files as number) <= 128
-    && Number.isSafeInteger(value.bytes) && (value.bytes as number) > 0 && (value.bytes as number) <= 16 * 1024 * 1024
+    && Number.isSafeInteger(value.files) && (value.files as number) > 0 && (value.files as number) <= USER_RAYCAST_SOURCE_LIMITS.files
+    && Number.isSafeInteger(value.bytes) && (value.bytes as number) > 0 && (value.bytes as number) <= USER_RAYCAST_SOURCE_LIMITS.bytes
     && (value.mode === 'view' || value.mode === 'no-view' || value.mode === 'menu-bar')
     && userRaycastSourceFolder(value.source, value.revision) !== undefined
     && (value.version === undefined || typeof value.version === 'string' && value.version.length <= 64)
