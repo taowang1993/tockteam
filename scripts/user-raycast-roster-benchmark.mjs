@@ -222,7 +222,7 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
 
     const samples = smoke ? 1 : 3
     const expectedRows = largeTarget ? (keyedCount + 1) * 126 : 3 + keyedCount - 1 + 1
-    const observed = { rootLoadIndexedItems: [], chosenFallbackSearch: [], readOnlyOwnLinkResolution: [], managementSelectionState: [] }
+    const observed = { rootLoadIndexedItems: [], chosenFallbackSearch: [], readOnlyOwnLinkResolution: [], managementSelectionState: [], preferencePreparationToPublish: [] }
     const timing = observation => ({ wallMs: observation.wallMs, initialTimerLatenessMs: observation.initialTimerLatenessMs, maxEventLoopGapMs: observation.maxEventLoopGapMs })
     for (let sample = 0; sample < samples; sample++) {
       ensureCurrent()
@@ -241,6 +241,94 @@ if (process.argv.length !== 3 || mode !== '--smoke' && mode !== '--max-capacity'
       assert.equal(selectionObservation.value.selectedId, selectedBefore)
       assert.equal(selectionObservation.value.installations?.length, keyedCount + 1)
       observed.managementSelectionState.push({ ...timing(selectionObservation), installationCount: selectionObservation.value.installations.length })
+
+      const targetInstall = targetIdentity.install
+      const owner = Number.parseInt(randomUUID().replaceAll('-', '').slice(0, 12), 16)
+      const editorId = randomUUID().replaceAll('-', '')
+      const editorController = new AbortController()
+      const publicationGate = Promise.withResolvers()
+      let publicationCount = 0, published = false, publishedView
+      let completionObserved, closeEditorId
+      let publishTimeout
+      const preparationDeadlineMs = 30_000
+      const setPreparationFailure = error => { if (!published) publicationGate.reject(error) }
+      const cancelPreparation = () => {
+        editorController.abort()
+        setPreparationFailure(Error('Preference editor preparation was cancelled'))
+      }
+      const completed = async () => {
+        let timeout
+        try {
+          return await Promise.race([completionObserved, new Promise((_, reject) => {
+            timeout = setTimeout(() => reject(Error('Preference editor completion did not settle')), preparationDeadlineMs)
+          })])
+        } finally { clearTimeout(timeout) }
+      }
+      const preparation = async () => {
+        controller.signal.addEventListener('abort', cancelPreparation, { once: true })
+        publishTimeout = setTimeout(() => {
+          cancelPreparation()
+        }, preparationDeadlineMs)
+        try {
+          const pending = selection.openPreferences(targetInstall, targetIdentity.command, targetIdentity.digest, {
+            owner,
+            editorId,
+            isCurrent: () => !controller.signal.aborted && !editorController.signal.aborted,
+            signal: editorController.signal,
+            publish: view => {
+              try {
+                assert.equal(publicationCount, 0, 'the exact editor view is published once')
+                assert.equal(view.type, 'open')
+                assert.equal(view.editorId, editorId)
+                assert.equal(view.id, targetIdentity.id)
+                assert.equal(view.digest, targetIdentity.digest)
+                assert.equal(view.command, targetIdentity.command)
+                publicationCount++
+                published = true
+                publishedView = view
+                publicationGate.resolve()
+              } catch (error) {
+                publicationGate.reject(error)
+                throw error
+              }
+            },
+            close: id => { closeEditorId = id },
+          })
+          // Attach rejection handling immediately; completion is intentionally held until exact dismissal.
+          completionObserved = Promise.resolve(pending).then(
+            value => {
+              if (!published) setPreparationFailure(Error('Preference editor completed without publishing'))
+              return Object.freeze({ fulfilled: true, value })
+            },
+            error => {
+              setPreparationFailure(error)
+              return Object.freeze({ fulfilled: false, error })
+            },
+          )
+        } catch (error) {
+          setPreparationFailure(error)
+        }
+        return publicationGate.promise
+      }
+
+      let preferenceObservation
+      try {
+        preferenceObservation = await measure(preparation)
+        assert.equal(publicationCount, 1)
+        assert.equal(publishedView?.editorId, editorId)
+        assert.equal(selection.dismissPreferences(owner, editorId), true, 'dismissal addresses only the exact measured editor')
+        assert.equal(closeEditorId, editorId)
+        const completion = await completed()
+        assert.equal(completion.fulfilled, false, 'dismissal rejects the pending presentation completion')
+        assert.match(String(completion.error), /closed before they could be shown/u)
+      } finally {
+        clearTimeout(publishTimeout)
+        controller.signal.removeEventListener('abort', cancelPreparation)
+        editorController.abort()
+        selection.dismissPreferences(owner, editorId)
+        if (completionObserved) await completed()
+      }
+      observed.preferencePreparationToPublish.push({ ...timing(preferenceObservation), publicationCount, dismissedEditorId: closeEditorId })
       console.log(JSON.stringify({ event: 'sample-finished', sample: sample + 1, samples }))
     }
     assert.equal(catalog.selected().id, selectedBefore, 'read-only measurements must not change management selection')

@@ -6,7 +6,7 @@ import { userRaycastPreferencePatch } from './user-raycast-preferences.ts'
 import type { UserRaycastInstall } from './user-raycast-install.ts'
 
 type PreferenceEditorOptions = Readonly<{ owner: number; editorId: string; isCurrent: () => boolean; signal: AbortSignal; publish: (view: UserRaycastPreferencePresentation) => void; close: (editorId: string) => void }>
-type PreferenceEditor = { request: UserRaycastPreferenceRequest; owner: number; editorId: string; close: (editorId: string) => void;
+type PreferenceEditor = { request?: UserRaycastPreferenceRequest; owner: number; editorId: string; close: (editorId: string) => void;
   pending?: { completion: ReturnType<typeof Promise.withResolvers<void>>; isCurrent: () => boolean; signal: AbortSignal; abort: () => void } }
 
 /** One Desktop mutation owner over the catalog; no runtime, import or enablement on selection. */
@@ -70,40 +70,56 @@ export class UserRaycastInstallSelection {
   /** Only the exact Host-opened editor may address a command outside the management selection. */
   hasPreferencesEditor(owner: number | undefined, request: UserRaycastPreferenceRequest): boolean {
     const editor = this.editor
-    return !!editor && owner === editor.owner && request.id === editor.request.id && request.digest === editor.request.digest
+    return !!editor?.request && owner === editor.owner && request.id === editor.request.id && request.digest === editor.request.digest
       && request.command === editor.request.command && !this.options.blocked()
       && (!editor.pending || !editor.pending.signal.aborted && editor.pending.isCurrent())
   }
   private preferenceTarget(request: UserRaycastPreferenceRequest, owner?: number) {
     return this.target({ id: request.id, digest: request.digest }, !this.hasPreferencesEditor(owner, request))
   }
-  openPreferences(install: UserRaycastInstall, command: string, digest: string, options: PreferenceEditorOptions): Promise<void> {
-    try {
-      options = Object.freeze({ ...options })
-      if (this.busy || this.editor) throw Error('Extension preferences are already open or busy')
+  async openPreferences(install: UserRaycastInstall, command: string, digest: string, options: PreferenceEditorOptions): Promise<void> {
+    options = Object.freeze({ ...options })
+    if (this.busy || this.editor) throw Error('Extension preferences are already open or busy')
+    this.current(options.isCurrent)
+    if (!Number.isSafeInteger(options.owner) || options.owner < 0 || options.signal.aborted) throw Error('Preference owner is no longer current')
+    const pending = Promise.withResolvers<void>()
+    // Dismissal can reject the completion while the read is still yielding.
+    void pending.promise.catch(() => {})
+    const abort = () => { if (this.editor === editor) this.dismissPreferences(options.owner, options.editorId) }
+    // Reserve admission now; command authority is granted only immediately before publication.
+    const editor: PreferenceEditor = { owner: options.owner, editorId: options.editorId, close: options.close,
+      pending: { completion: pending, isCurrent: options.isCurrent, signal: options.signal, abort } }
+    this.editor = editor
+    options.signal.addEventListener('abort', abort, { once: true })
+    const current = () => {
       this.current(options.isCurrent)
-      if (!Number.isSafeInteger(options.owner) || options.owner < 0 || options.signal.aborted) throw Error('Preference owner is no longer current')
-      const matches = this.options.catalog.entries().filter(entry => this.options.catalog.installation(entry.id).sameInstallation(install))
-      if (matches.length !== 1) throw Error('Preference installation is no longer current')
-      const request = snapshotUserRaycastPreferenceRequest({ id: matches[0]!.id, command, digest })
+      if (this.editor !== editor || options.signal.aborted) throw Error('Preference owner is no longer current')
+    }
+    try {
+      current(); await setImmediate(); current()
+      let match: { id: string; digest: string; title: string } | undefined, matches = 0
+      for (const entry of this.options.catalog.iterateEntries()) {
+        if ((entry.inventory || entry.recoveryAvailable) && this.options.catalog.installation(entry.id).sameInstallation(install)) {
+          matches++
+          if (entry.inventory) match = { id: entry.id, digest: entry.inventory.candidate.digest, title: entry.inventory.candidate.title }
+        }
+        await setImmediate(); current()
+      }
+      if (matches !== 1 || !match || match.digest !== digest) throw Error('Preference installation is no longer current')
+      const request = snapshotUserRaycastPreferenceRequest({ id: match.id, command, digest })
       const target = this.target({ id: request.id, digest })
       if (!target.install.status().enabled) throw Error('Preference installation is disabled')
       target.install.preferences(command, digest)
-      const view = snapshotUserRaycastPreferencePresentation({ ...request, type: 'open', editorId: options.editorId, title: matches[0]!.inventory!.candidate.title })
-      const pending = Promise.withResolvers<void>()
-      const abort = () => this.dismissPreferences(options.owner, options.editorId)
-      const editor: PreferenceEditor = { request, owner: options.owner, editorId: options.editorId, close: options.close,
-        pending: { completion: pending, isCurrent: options.isCurrent, signal: options.signal, abort } }
-      this.editor = editor
-      options.signal.addEventListener('abort', abort, { once: true })
-      try { this.current(options.isCurrent); if (options.signal.aborted) throw Error('Preference owner is no longer current'); options.publish(view) }
-      catch (error) { this.dismissPreferences(options.owner, options.editorId); void pending.promise.catch(() => {}); throw error }
-      return pending.promise
-    } catch (error) { return Promise.reject(error) }
+      const view = snapshotUserRaycastPreferencePresentation({ ...request, type: 'open', editorId: options.editorId, title: match.title })
+      current()
+      editor.request = request
+      options.publish(view)
+      await pending.promise
+    } catch (error) { if (this.editor === editor) this.dismissPreferences(options.owner, options.editorId); throw error }
   }
   preferencesPresented(owner: number, value: UserRaycastPreferencePresented): void {
     const request = snapshotUserRaycastPreferencePresented(value), editor = this.editor
-    if (!editor || editor.editorId !== request.editorId || !editor.pending) return
+    if (!editor?.request || editor.editorId !== request.editorId || !editor.pending) return
     if (owner !== editor.owner) throw Error('Preference owner is no longer current')
     try {
       if (!request.applied || !this.hasPreferencesEditor(owner, editor.request)) throw Error('Extension preferences could not be shown')
