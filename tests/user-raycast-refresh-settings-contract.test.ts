@@ -20,7 +20,7 @@ test('public status admits bounded inert no-view refresh settings for the select
 test('public status rejects malformed, duplicate, out-of-range, and private refresh fields', () => {
   const invalidRows = [
     (({ configured: _configured, ...value }) => value)(row()), row({ configured: 1 }),
-    row({ enabled: true }), row({ lastRun: 0 }), row({ lastError: 'Previous refresh failed.' }),
+    row({ enabled: true }), row({ lastError: 'Previous refresh failed.' }),
     row({ extra: true }), row({ path: '/private/profile' }), row({ launch: { arguments: { secret: 'private' } } }),
     row({ command: '' }), row({ command: 'x'.repeat(65) }), row({ title: '' }), row({ title: '李'.repeat(171) }),
     row({ interval: 59_999 }), row({ interval: 365 * 86_400_000 + 1 }), row({ interval: 60_000.5 }),

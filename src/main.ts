@@ -2809,6 +2809,10 @@ function initializeLauncher(): void {
         if (!userRaycast || quitting || userRaycastSourceBusy || userRaycastSelection?.busy) throw new UserRaycastCommandLaunchError('cancelled')
         return userRaycast.refreshNoViewCommand(Object.freeze({ webContentsId: -1 }), install, saved, signal, started)
       },
+      runNoViewOnce: (install, target, signal, started) => {
+        if (!userRaycast || quitting || userRaycastSourceBusy || userRaycastSelection?.busy) throw new UserRaycastCommandLaunchError('cancelled')
+        return userRaycast.refreshNoViewCommandOnce(Object.freeze({ webContentsId: -1 }), install, target, signal, started)
+      },
       onNoViewChange: () => { if (!quitting) void launcherRescan?.(undefined, undefined, 'installed-command-refresh').catch(() => appendLog('desktop', 'Installed command refresh status could not be refreshed')) },
       onError: () => appendLog('desktop', 'An extension command could not refresh. Review the installed extension and try again.'),
     })

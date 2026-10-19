@@ -3,7 +3,7 @@ import type { UserRaycastCommandRun, UserRaycastMenuCommand } from './user-rayca
 import type { UserRaycastInstall } from './user-raycast-install.ts'
 import { UserRaycastCommandLaunchError } from './user-raycast-launch.ts'
 import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
-import type { UserRaycastNoViewRefresh } from './user-raycast-no-view-refresh.ts'
+import type { UserRaycastNoViewRefresh, UserRaycastNoViewRefreshTarget } from './user-raycast-no-view-refresh.ts'
 import { userRaycastRefreshDelay } from './user-raycast-refresh-policy.ts'
 
 type Command = Readonly<{ id: string; install: UserRaycastInstall; saved: UserRaycastSavedMenu; kind?: 'menu' }>
@@ -12,7 +12,9 @@ export type UserRaycastRefreshCommand = Command | NoViewCommand
 type Captured = (Command & { kind: 'menu'; interval: number }) | (NoViewCommand & { kind: 'no-view'; interval: number })
 type Entry = Captured & { key: string; phase: number; due: number }
 type MenuEntry = Extract<Entry, { kind: 'menu' }>
-type Flight = { entry: Entry; controller: AbortController; pending: Promise<void>; revision?: string; deadline?: number; timedOut?: true }
+type OnceEntry = Readonly<{ id: string; install: UserRaycastInstall; target: UserRaycastNoViewRefreshTarget; key: string; interval: number }>
+type Flight = { controller: AbortController; pending: Promise<void>; revision?: string; deadline?: number; timedOut?: true }
+  & ({ origin: 'scheduled'; entry: Entry } | { origin: 'once'; entry: OnceEntry })
 type LaunchIdentity = Pick<UserRaycastSavedMenu, 'command' | 'digest'> & Partial<Pick<UserRaycastSavedMenu, 'launch'>>
 const sameLaunch = (left: LaunchIdentity, right: LaunchIdentity) => left.command === right.command && left.digest === right.digest && JSON.stringify(left.launch) === JSON.stringify(right.launch)
 const history = (entry: Captured): { lastRun?: number; failures: number } => entry.kind === 'menu' ? entry.saved.refresh ?? { failures: 0 } : entry.saved
@@ -26,6 +28,7 @@ export class UserRaycastMenuRefreshScheduler {
     blocked: () => boolean
     run: (install: UserRaycastInstall, saved: UserRaycastSavedMenu, signal: AbortSignal, started: () => void) => Promise<void>
     runNoView?: (install: UserRaycastInstall, saved: UserRaycastNoViewRefresh, signal: AbortSignal, started: () => void) => Promise<void>
+    runNoViewOnce?: (install: UserRaycastInstall, target: UserRaycastNoViewRefreshTarget, signal: AbortSignal, started: () => void) => Promise<void>
     onError?: (error: unknown) => void
     onNoViewChange?: () => void
     now?: () => number
@@ -54,7 +57,7 @@ export class UserRaycastMenuRefreshScheduler {
     if (!this.active || !this.flight && !this.entries.size) return
     const flight = this.flight
     // Generic menu lifetime already belongs to its Owner and may be adopted by a real opening.
-    if (flight && (flight.entry.kind !== 'no-view' || flight.controller.signal.aborted)) return
+    if (flight && (flight.origin === 'scheduled' && flight.entry.kind !== 'no-view' || flight.controller.signal.aborted)) return
     const due = flight ? flight.deadline! : at ?? Math.min(...[...this.entries.values()].map(entry => entry.due))
     const delay = Math.min(2_147_483_647, Math.max(1, due - this.now()))
     this.timer = { token: (this.options.setTimer ?? setTimeout)(() => {
@@ -109,7 +112,13 @@ export class UserRaycastMenuRefreshScheduler {
         } catch (error) { this.report(error) }
       }
       this.entries = next
-      if (this.flight) {
+      if (this.flight?.origin === 'once') {
+        const flight = this.flight, { install, target, interval } = flight.entry
+        try {
+          const actual = install.prepareNoViewRefreshNow(target.command, target.digest)
+          if (actual.interval !== interval || actual.revision !== (flight.revision ?? target.revision) || JSON.stringify(actual.launch) !== JSON.stringify(target.launch)) flight.controller.abort()
+        } catch (error) { flight.controller.abort(); this.report(error) }
+      } else if (this.flight) {
         const current = next.get(this.flight.entry.key)
         if (!current || current.kind !== this.flight.entry.kind || !current.install.sameInstallation(this.flight.entry.install) || !sameLaunch(current.saved, this.flight.entry.saved)
           || current.kind === 'no-view' && this.flight.entry.kind === 'no-view' && current.saved.revision !== (this.flight.revision ?? this.flight.entry.saved.revision)) this.flight.controller.abort()
@@ -155,6 +164,47 @@ export class UserRaycastMenuRefreshScheduler {
       finally { this.reconcile(); this.notifyNoViewChange() }
     }
   }
+  /** A one-shot bypasses the due time, never the shared flight, deadline or exact saved-input admission. */
+  async refreshNow(id: string, install: UserRaycastInstall, command: string, digest: string, isCurrent: () => boolean): Promise<void> {
+    if (!this.active || !this.options.runNoViewOnce || this.flight || this.options.blocked()) throw new UserRaycastCommandLaunchError('busy')
+    if (!isCurrent()) throw new UserRaycastCommandLaunchError('cancelled')
+    const target = install.prepareNoViewRefreshNow(command, digest), now = this.now(), controller = new AbortController()
+    const flight: Flight = { origin: 'once', entry: { id, install, target, key: JSON.stringify([id, digest, command]), interval: target.interval },
+      controller, pending: Promise.resolve(), deadline: now + Math.min(60_000, Math.max(1000, target.interval - 5000)) }
+    const admission = Promise.withResolvers<void>()
+    void admission.promise.catch(() => {})
+    let finish: ((error?: unknown) => void) | undefined
+    this.flight = flight
+    const complete = (error?: unknown): void => {
+      const outcome = flight.timedOut ? new Error('The background refresh timed out.') : error
+      admission.reject(outcome ?? new UserRaycastCommandLaunchError('cancelled'))
+      finish?.(outcome)
+      if (outcome !== undefined && !cancelled(outcome)) this.report(outcome)
+    }
+    flight.pending = Promise.resolve().then(() => {
+      if (!this.active || controller.signal.aborted || this.options.blocked() || !isCurrent()) throw new UserRaycastCommandLaunchError('cancelled')
+      return this.options.runNoViewOnce!(install, target, controller.signal, () => {
+        if (finish || !this.active || controller.signal.aborted || this.options.blocked() || !isCurrent()) throw new UserRaycastCommandLaunchError('cancelled')
+        const saved = install.beginNoViewRefreshNow(target, this.now())
+        flight.revision = saved.revision
+        finish = error => { if (!cancelled(error)) install.finishNoViewRefresh(saved.command, saved.digest, saved.revision, error !== undefined) }
+        this.reconcile(); this.notifyNoViewChange()
+        if (!this.active || controller.signal.aborted || !isCurrent()) throw new UserRaycastCommandLaunchError('cancelled')
+        admission.resolve()
+      })
+    }).then(() => complete(), error => complete(error)).catch(error => this.report(error)).finally(() => this.releaseFlight(flight))
+    this.arm()
+    return admission.promise
+  }
+  private releaseFlight(flight: Flight): void {
+    if (this.flight !== flight) return
+    this.flight = undefined
+    this.reconcile()
+    const current = this.entries.get(flight.entry.key)
+    if (current && current.due <= this.now()) current.due = this.now() + userRaycastRefreshDelay(current.interval, history(current).failures) + current.phase
+    this.arm()
+    if (flight.origin === 'once' || flight.entry.kind === 'no-view') this.notifyNoViewChange()
+  }
   private wake(expected: number): void {
     if (!this.active || this.flight) return
     this.reconcile()
@@ -169,7 +219,7 @@ export class UserRaycastMenuRefreshScheduler {
     }
     const entry = [...this.entries.values()].filter(entry => entry.due <= now).sort((left, right) => left.due - right.due || left.key.localeCompare(right.key))[0]
     if (!entry) { this.arm(); return }
-    const controller = new AbortController(), flight: Flight = { entry, controller, pending: Promise.resolve(),
+    const controller = new AbortController(), flight: Flight = { origin: 'scheduled', entry, controller, pending: Promise.resolve(),
       ...(entry.kind === 'no-view' ? { deadline: now + Math.min(60_000, Math.max(1000, entry.interval - 5000)) } : {}) }
     this.flight = flight
     let finish: ((error?: unknown) => void) | undefined
@@ -195,15 +245,7 @@ export class UserRaycastMenuRefreshScheduler {
       }
       return entry.kind === 'menu' ? this.options.run(entry.install, entry.saved, controller.signal, started)
         : this.options.runNoView!(entry.install, entry.saved, controller.signal, started)
-    }).then(() => complete(), error => complete(error)).catch(error => this.report(error)).finally(() => {
-      if (this.flight !== flight) return
-      this.flight = undefined
-      this.reconcile()
-      const current = this.entries.get(entry.key)
-      if (current && current.due <= this.now()) current.due = this.now() + userRaycastRefreshDelay(current.interval, history(current).failures) + current.phase
-      this.arm()
-      if (entry.kind === 'no-view') this.notifyNoViewChange()
-    })
+    }).then(() => complete(), error => complete(error)).catch(error => this.report(error)).finally(() => this.releaseFlight(flight))
     this.arm()
   }
   async stop(): Promise<void> {

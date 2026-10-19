@@ -6,11 +6,17 @@ export type UserRaycastNoViewRefresh = Readonly<{
   command: string
   digest: string
   enabled: boolean
+  defaultChoice?: true
   revision: string
   launch?: UserRaycastLaunchProps
   lastRun?: number
   failures: number
   lastError?: string
+}>
+
+/** Private captured inputs for a one-shot request; an absent revision means no saved record. */
+export type UserRaycastNoViewRefreshTarget = Readonly<{
+  command: string; digest: string; interval: number; launch: UserRaycastLaunchProps; revision?: string
 }>
 
 const invalid = (): never => { throw new Error('Saved refresh state is invalid or exceeds its bound') }
@@ -26,7 +32,7 @@ function record(value: unknown, allowed?: readonly string[], required: readonly 
 }
 
 function snapshot(value: unknown): UserRaycastNoViewRefresh {
-  const entry = record(value, ['command', 'digest', 'enabled', 'revision', 'launch', 'lastRun', 'failures', 'lastError'], ['command', 'digest', 'enabled', 'revision', 'failures'])
+  const entry = record(value, ['command', 'digest', 'enabled', 'defaultChoice', 'revision', 'launch', 'lastRun', 'failures', 'lastError'], ['command', 'digest', 'enabled', 'revision', 'failures'])
   if (typeof entry.command !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(entry.command)
     || typeof entry.digest !== 'string' || !/^[a-f0-9]{64}$/.test(entry.digest) || typeof entry.enabled !== 'boolean'
     || typeof entry.revision !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(entry.revision)
@@ -43,10 +49,10 @@ function snapshot(value: unknown): UserRaycastNoViewRefresh {
     // these values against the exact current manifest's real argument declarations.
     launch = prepareUserRaycastLaunch({ mode: 'no-view', arguments: Object.keys(args).map(name => ({ name, type: 'text' })) }, input)
   }
-  if (entry.enabled && !launch) return invalid()
+  if (entry.enabled && !launch || Object.hasOwn(entry, 'defaultChoice') && (entry.defaultChoice !== true || entry.enabled || !launch || entry.lastRun === undefined)) return invalid()
   return Object.freeze({ command: entry.command, digest: entry.digest, enabled: entry.enabled, revision: entry.revision,
     failures: entry.failures, ...(launch ? { launch } : {}), ...(entry.lastRun === undefined ? {} : { lastRun: entry.lastRun as number }),
-    ...(entry.lastError === undefined ? {} : { lastError: entry.lastError as string }) })
+    ...(entry.lastError === undefined ? {} : { lastError: entry.lastError as string }), ...(entry.defaultChoice === true ? { defaultChoice: true } : {}) })
 }
 
 /** Derived Host choices/history share menu state's guarded writer, never its record file. */

@@ -3,7 +3,7 @@ import type { UserRaycastInstall, UserRaycastPreparedCommand } from './user-rayc
 import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
 import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
 import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
-import type { UserRaycastNoViewRefresh } from './user-raycast-no-view-refresh.ts'
+import type { UserRaycastNoViewRefresh, UserRaycastNoViewRefreshTarget } from './user-raycast-no-view-refresh.ts'
 import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, UserRaycastPreferenceOpenProvider, UserRaycastManager, UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
 import { isUserRaycastWindowCloseRequest, type UserRaycastWindowCloseProvider } from './user-raycast-window-contract.ts'
 
@@ -103,7 +103,18 @@ export class UserRaycastCommandOwner {
     if (signal?.aborted || this.busy) throw new UserRaycastCommandLaunchError('cancelled')
     const actual = install.noViewRefresh(saved.command, saved.digest).record
     if (!actual?.enabled || !actual.launch || actual.revision !== saved.revision || JSON.stringify(actual.launch) !== JSON.stringify(saved.launch)) throw new UserRaycastCommandLaunchError('cancelled')
-    const command = install.prepareCommandLaunch(actual.command, { ...actual.launch, launchType: 'background' }, actual.digest)
+    return this.runNoViewRefresh(owner, install, { command: actual.command, digest: actual.digest, launch: actual.launch }, signal, started)
+  }
+  /** Explicit one-shot requests keep their captured choice; they cannot loosen scheduled opt-in. */
+  async refreshNoViewCommandOnce(owner: UserRaycastOwner, install: UserRaycastInstall, target: UserRaycastNoViewRefreshTarget, signal?: AbortSignal, started?: () => void): Promise<void> {
+    if (owner.webContentsId !== -1) throw new UserRaycastCommandLaunchError('not-permitted')
+    if (signal?.aborted || this.busy) throw new UserRaycastCommandLaunchError('cancelled')
+    const actual = install.prepareNoViewRefreshNow(target.command, target.digest)
+    if (actual.revision !== target.revision || actual.interval !== target.interval || JSON.stringify(actual.launch) !== JSON.stringify(target.launch)) throw new UserRaycastCommandLaunchError('cancelled')
+    return this.runNoViewRefresh(owner, install, actual, signal, started)
+  }
+  private runNoViewRefresh(owner: UserRaycastOwner, install: UserRaycastInstall, target: Pick<UserRaycastNoViewRefreshTarget, 'command' | 'digest' | 'launch'>, signal?: AbortSignal, started?: () => void): Promise<void> {
+    const command = install.prepareCommandLaunch(target.command, { ...target.launch, launchType: 'background' }, target.digest)
     if (command.candidate.mode !== 'no-view' || command.interval === undefined) throw new UserRaycastCommandLaunchError('not-permitted')
     return this.launch(owner, { install, command, refresh: { ...(signal ? { signal } : {}), ...(started ? { started } : {}) } })
   }

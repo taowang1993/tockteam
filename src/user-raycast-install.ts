@@ -15,7 +15,7 @@ import { createUserRaycastAlertChoices } from './user-raycast-alert-choices.ts'
 import type { UserRaycastAlertChoices } from './user-raycast-alert-presentation.ts'
 import { userRaycastInvalidPreferences, userRaycastPreferenceDefinitions, userRaycastPreferencePatch, userRaycastPreferenceValues } from './user-raycast-preferences.ts'
 import { createUserRaycastPreferenceStore, type UserRaycastSavedPreferences } from './user-raycast-preference-store.ts'
-import { createUserRaycastNoViewRefreshState, type UserRaycastNoViewRefresh } from './user-raycast-no-view-refresh.ts'
+import { createUserRaycastNoViewRefreshState, type UserRaycastNoViewRefresh, type UserRaycastNoViewRefreshTarget } from './user-raycast-no-view-refresh.ts'
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const COMMAND = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/
@@ -215,6 +215,14 @@ export class UserRaycastInstall {
     const record = context.validate(context.store()?.read().find(entry => entry.command === command && entry.digest === expectedDigest))
     return Object.freeze({ interval: context.interval, ...(record ? { record } : {}) })
   }
+  /** Inert one-shot admission snapshot; never creates a saved choice or imports command code. */
+  prepareNoViewRefreshNow(command: string, expectedDigest: string): UserRaycastNoViewRefreshTarget {
+    const context = this.noViewRefreshContext(command, expectedDigest)
+    if (!context.enabled) throw new Error('The refresh extension is disabled')
+    const record = context.validate(context.store()?.read().find(entry => entry.command === command && entry.digest === expectedDigest))
+    const launch = record?.launch ?? prepareUserRaycastLaunch(context.definition)
+    return Object.freeze({ command, digest: expectedDigest, interval: context.interval, launch, ...(record ? { revision: record.revision } : {}) })
+  }
   /** Inert scheduler inventory, authenticated once per installation and never an activation. */
   noViewRefreshRecords(): readonly Readonly<{ record: UserRaycastNoViewRefresh; interval: number }>[] {
     const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
@@ -244,7 +252,7 @@ export class UserRaycastInstall {
       if (!arguments_ || typeof title !== 'string' || !title.length || !title.isWellFormed() || Buffer.byteLength(title) > 512) return []
       const record = records.find(entry => entry.command === definition.name && entry.digest === expectedDigest)
       if (record?.launch && JSON.stringify(prepareUserRaycastLaunch(definition, record.launch)) !== JSON.stringify(record.launch) || record?.enabled && !record.launch) throw new Error('Saved refresh inputs changed')
-      return [Object.freeze({ command: definition.name, title, interval: userRaycastRefreshInterval(definition.interval, 'no-view')!, configured: record !== undefined, enabled: record?.enabled ?? false,
+      return [Object.freeze({ command: definition.name, title, interval: userRaycastRefreshInterval(definition.interval, 'no-view')!, configured: record !== undefined && !record.defaultChoice, enabled: record?.enabled ?? false,
         requiresManualRun: !record?.launch && arguments_.some(argument => argument.required),
         ...(record?.lastRun === undefined ? {} : { lastRun: record.lastRun }), ...(record?.lastError === undefined ? {} : { lastError: NO_VIEW_REFRESH_ERROR }) })]
     }))
@@ -272,9 +280,10 @@ export class UserRaycastInstall {
     const supplied = input === undefined && (!enabled || previous?.launch) ? undefined : prepareUserRaycastLaunch(context.definition, input)
     if (supplied && supplied.launchType !== 'userInitiated') throw new Error('Automatic refresh cannot opt itself in')
     return this.changeNoViewRefresh(command, expectedDigest, enabled, previous => {
-      if (previous?.enabled === enabled && input === undefined) return previous
+      if (previous?.enabled === enabled && input === undefined && !previous.defaultChoice) return previous
       const launch = supplied ?? previous?.launch ?? (enabled ? prepareUserRaycastLaunch(context.definition) : undefined)
-      return Object.freeze({ ...previous, command, digest: expectedDigest, enabled, revision: randomUUID(), failures: previous?.failures ?? 0, ...(launch ? { launch } : {}) })
+      const { defaultChoice: _defaultChoice, ...retained } = previous ?? {}
+      return Object.freeze({ ...retained, command, digest: expectedDigest, enabled, revision: randomUUID(), failures: previous?.failures ?? 0, ...(launch ? { launch } : {}) })
     })!
   }
   /** Called only when an explicit foreground run is actually admitted; this does not execute it. */
@@ -282,8 +291,22 @@ export class UserRaycastInstall {
     if (!Number.isSafeInteger(now) || now < 0 || now > 8_640_000_000_000_000) throw new Error('Refresh clock is unavailable')
     const context = this.noViewRefreshContext(command, expectedDigest), launch = prepareUserRaycastLaunch(context.definition, input)
     if (launch.launchType !== 'userInitiated') throw new Error('Automatic refresh cannot opt itself in')
-    return this.changeNoViewRefresh(command, expectedDigest, true, previous => Object.freeze({ ...previous, command, digest: expectedDigest, launch,
-      enabled: previous?.enabled ?? true, revision: randomUUID(), lastRun: now, failures: previous?.failures ?? 0 }))!
+    return this.changeNoViewRefresh(command, expectedDigest, true, previous => {
+      const { defaultChoice, ...retained } = previous ?? {}
+      return Object.freeze({ ...retained, command, digest: expectedDigest, launch,
+        enabled: defaultChoice ? true : previous?.enabled ?? true, revision: randomUUID(), lastRun: now, failures: previous?.failures ?? 0 })
+    })!
+  }
+  /** Called after the Owner claims the one-shot slot; choice and exact captured inputs must still match. */
+  beginNoViewRefreshNow(target: UserRaycastNoViewRefreshTarget, now: number): UserRaycastNoViewRefresh {
+    if (!Number.isSafeInteger(now) || now < 0 || now > 8_640_000_000_000_000) throw new Error('Refresh clock is unavailable')
+    const captured = this.prepareNoViewRefreshNow(target.command, target.digest)
+    if (captured.revision !== target.revision || captured.interval !== target.interval || JSON.stringify(captured.launch) !== JSON.stringify(target.launch)) throw new Error('Refresh request changed')
+    return this.changeNoViewRefresh(target.command, target.digest, true, previous => {
+      if (previous?.revision !== target.revision || JSON.stringify(previous?.launch ?? captured.launch) !== JSON.stringify(target.launch)) throw new Error('Refresh request changed')
+      return Object.freeze({ ...previous, command: target.command, digest: target.digest, launch: captured.launch, enabled: previous?.enabled ?? false,
+        ...(!previous || previous.defaultChoice ? { defaultChoice: true as const } : {}), revision: randomUUID(), lastRun: now, failures: previous?.failures ?? 0 })
+    })!
   }
   /** A scheduled run can only consume an enabled, unchanged choice and its already saved inputs. */
   beginNoViewRefresh(command: string, expectedDigest: string, revision: string, now: number): UserRaycastNoViewRefresh {

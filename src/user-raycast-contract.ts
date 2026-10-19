@@ -229,7 +229,7 @@ function isUserRaycastRefreshSetting(value: unknown): value is UserRaycastRefres
     && commandIdentity(value.command) && argumentText(value.title, 512) && value.title.length > 0
     && typeof value.interval === 'number' && Number.isSafeInteger(value.interval) && value.interval >= 60_000 && value.interval <= 365 * 86_400_000
     && typeof value.configured === 'boolean' && typeof value.enabled === 'boolean' && typeof value.requiresManualRun === 'boolean' && !(value.enabled && value.requiresManualRun)
-    && (value.configured || value.enabled === false && !Object.hasOwn(value, 'lastRun') && !Object.hasOwn(value, 'lastError'))
+    && (value.configured || value.enabled === false && (!Object.hasOwn(value, 'lastError') || Object.hasOwn(value, 'lastRun')))
     && (!Object.hasOwn(value, 'lastRun') || typeof value.lastRun === 'number' && Number.isSafeInteger(value.lastRun) && value.lastRun >= 0 && value.lastRun <= 8_640_000_000_000_000)
     && (!Object.hasOwn(value, 'lastError') || argumentText(value.lastError, 512) && value.lastError.length > 0)
 }

@@ -91,7 +91,7 @@ test('public status returns only validated refresh settings and rejects malforme
     status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, enabled: false, requiresManualRun: true }] }),
     status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: 1, enabled: false, requiresManualRun: true }] }),
     status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: false, enabled: true, requiresManualRun: false }] }),
-    status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: false, enabled: false, requiresManualRun: true, lastRun: 0 }] }),
+    status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: false, enabled: false, requiresManualRun: true, lastRun: -1 }] }),
     status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: false, enabled: false, requiresManualRun: true, lastError: 'Saved private error?' }] }),
     status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, enabled: true, requiresManualRun: true }] }),
     status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: false, enabled: false, requiresManualRun: true, launch: { arguments: { password: 'private' } } }] }),
