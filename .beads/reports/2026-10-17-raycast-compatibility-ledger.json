@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Clipboard PDF preparation 08db07c5: captured-byte public CoreGraphics first page, crop/rotation/encryption/bounds fallback, shared capped TIFF; parent212/1skip, native22, independent38, tsc0,402pins. Clipboard .8.32 and full37 audit/goal remain incomplete; hard-I/O/decoder/native/installed/human gates open.",
+  "checkpoint": "Selected-text source17ba24db: bounded private read/owned Main target/public AX helper; parent151focused and earlier241/1skip regression, shared helper retained cleanup/idempotence12, tsc0, independent review,414pins. Selected-text/native/installed/human/full37 audit and goal remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -23,7 +23,7 @@
     },
     {
       "path": "src/user-raycast-read.ts",
-      "sha256": "e6516ecf48ed1d6ae28b9389e92985830ef6f5dcd63dbaa37caccf29c3f2d7a2"
+      "sha256": "c126760a9ebbf904df353a6743899329a60121e4cba87b3b246c8cdc804d7b84"
     },
     {
       "path": "src/user-raycast-clipboard.ts",
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "3f3db7682666a39727d7eb58cf4a950d0fbbc0ccc04534b1e346622826667f37"
+      "sha256": "20cdfab1db0554e49ec1401960a7b70918d271f7a6a36fc38d208bb9f2380829"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -51,15 +51,15 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "b028c0cfdccaa2351852f14fb99a709e79983e7899b0a773f324c2a4307f3fa8"
+      "sha256": "7b29203d87f9bfbcc8fcb1ddaf262132101e1e890525782e813ce6d602f963e0"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "efef637d2675ca5dca09e417c1decf6cf3c5c2bac35777cf5f7d0c0cccc50ed0"
+      "sha256": "ef3299382460a0be755c8ffa291bed9360bb7e82be65d4eaffc502edec71a590"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "2958900696381fbcd11d0ed79b2e58d7f1635a4d67faa19071a7a469fa732925"
+      "sha256": "670c52630f96f60638d53f26fde729bad875b8e31c90754071f0a2d6baa424e0"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -87,7 +87,7 @@
     },
     {
       "path": "src/user-raycast-applications.ts",
-      "sha256": "4d9b6ed93a5abe3934149a5695f15b194370737113f24734639bc55967b9d8bd"
+      "sha256": "fb70c1f46b3acae0a07b5d52073c086ec133796577a2e27c20554a287b6049b5"
     },
     {
       "path": "src/user-raycast-install.ts",
@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "73d8981247fbb1c8244fd2efd32a70d70d8951fccdc672563a2a720418244ff1"
+      "sha256": "bb7b55a9254d6a1cfc9366149dae3b3f9d982ec82a3280f10ca7492be04d824a"
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -191,7 +191,7 @@
     },
     {
       "path": "scripts/user-raycast-argument-proof.mjs",
-      "sha256": "70945f29431fed1ac4f2dcb428a88b1154711745a0869ad5d8e50dcac18eb125"
+      "sha256": "cbc6fd90ef97647e4b9d741fa4bc97704a68f5478a7d5c52ea9512531cc79a95"
     },
     {
       "path": "scripts/user-raycast-installation-proof.mjs",
@@ -235,7 +235,7 @@
     },
     {
       "path": "scripts/user-raycast-applications-build.mjs",
-      "sha256": "af6b006a6f66096cba305d41c3dcc34c168ad7d1bb3ae0391361f9a2f9b54209"
+      "sha256": "0c6e7dc72a9e1995d6ae18cd17c40f1437e3ded3e97e98a6c095225b4c7d15b6"
     },
     {
       "path": "tests/user-raycast-command-owner-runtime.test.ts",
@@ -395,7 +395,7 @@
     },
     {
       "path": "tests/user-raycast-action-aliases.test.ts",
-      "sha256": "0f250826164d92f851eca7613e730208a558b4dbfa5e6f75de95aed7f50922c9"
+      "sha256": "a6bd9a617a9924b7d24342c73e24d801e18d892ba30b7bf0d9c19549ba09e60b"
     },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
@@ -1163,7 +1163,7 @@
     },
     {
       "path": "src/user-raycast-applications.m",
-      "sha256": "743f22533646213598e5dd593ae7cc5f23b97f394f05067b2f29c9cb29aee974"
+      "sha256": "534db7ef93921f7f9edf80f4f727a7190b2e857cdbed21493b407e4387ca894f"
     },
     {
       "path": "src/user-raycast-preference-applications.ts",
@@ -1624,6 +1624,54 @@
     {
       "path": "tests/fixtures/user-raycast-clipboard-pdf.ts",
       "sha256": "7540e8e9c32301af9d4cd5c58e7631abaa385c75fb0ef61abd7a4f212f0c4561"
+    },
+    {
+      "path": "src/user-raycast-application-helper.ts",
+      "sha256": "4433bb7e44c38efa265324110bf37a644f0f4136152608b30e2e10ed272ec961"
+    },
+    {
+      "path": "src/user-raycast-selected-text.ts",
+      "sha256": "b959e3edb76a83ade3b1f6754b146dd3f66aa31116ec8c17aecab902c8e1369f"
+    },
+    {
+      "path": "src/user-raycast-selection.ts",
+      "sha256": "5dc1c100a8fbff566f43947b2ddbbb44a959e97cb8c32890fb02f728f9ad7e2e"
+    },
+    {
+      "path": "tests/user-raycast-application-helper.test.ts",
+      "sha256": "198ddc78bf5beb36b26d104c6b3ea3d07314fb44a7ddc6fa8391f9dfdec575de"
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-manager.test.ts",
+      "sha256": "31d3637c74913ba42c3e654e4e3bae6d271bff5ebb77beb2f6c43e54ef3c2f09"
+    },
+    {
+      "path": "tests/user-raycast-applications-build.test.ts",
+      "sha256": "72d9871ee76f947ecfa86ae0c96fc081d1a91728d58ff25fe5ce0d8e69282a0b"
+    },
+    {
+      "path": "tests/user-raycast-selected-text-cleanup.test.ts",
+      "sha256": "bd71ad0fc5b1a5f08b1dbac4dd2cfab488550dbe84616799491e6361f662c421"
+    },
+    {
+      "path": "tests/user-raycast-selected-text-main.test.ts",
+      "sha256": "75d8815e99bce7f43a7671ce11840b533f8bde66259f997994cc44d4a47122c4"
+    },
+    {
+      "path": "tests/user-raycast-selected-text.test.ts",
+      "sha256": "cf7610407acf8927804a703b1bac66660445b3897982d06db74ce17fbd7e47bb"
+    },
+    {
+      "path": "tests/user-raycast-selection-api.test.ts",
+      "sha256": "3f59ebcfc834f3f009127a3e79063d0ca83105dbaf818f541957c014a659723f"
+    },
+    {
+      "path": "tests/user-raycast-selection-child.test.ts",
+      "sha256": "f357bfafc782789242945650709102e8f00fab4713f74ac4a0c633e33860be6e"
+    },
+    {
+      "path": "tests/user-raycast-selection-runtime.test.ts",
+      "sha256": "adb4405147e81d5c5e594be4a5f0878b4b0b492661e4ddc14d807eac6869b30b"
     }
   ],
   "verification": {
@@ -7212,6 +7260,41 @@
       "installed": false,
       "humanAcceptance": false,
       "goalComplete": false
+    },
+    "selectedTextReads": {
+      "sourceCommit": "17ba24dbf193da06a61de26cded98330f7061589",
+      "evidence": ".beads/reports/2026-10-19-raycast-selected-text.md",
+      "proof": ".beads/reports/2026-10-19-raycast-selected-text.json",
+      "beads": "tockteam-qwzg.8.33",
+      "beadsStatus": "in_progress",
+      "selectedTextSourceVerified": true,
+      "finiteSourceScopeComplete": false,
+      "parentFocusedPassed": 151,
+      "parentRegressionPassed": 241,
+      "parentRegressionSkipped": 1,
+      "regressionPredatesOnlyRetirementGuard": true,
+      "independentPassed": 163,
+      "countsAreAdditive": false,
+      "compilerExit": 0,
+      "universalCompileAndInvalidInputOnly": true,
+      "actualAxRead": false,
+      "native": false,
+      "installed": false,
+      "humanAcceptance": false,
+      "goalComplete": false
+    },
+    "applicationReadHelperLifetime": {
+      "sourceCommit": "17ba24dbf193da06a61de26cded98330f7061589",
+      "evidence": ".beads/reports/2026-10-19-raycast-selected-text.md",
+      "proof": ".beads/reports/2026-10-19-raycast-selected-text.json",
+      "beads": "tockteam-qwzg.8.33.1",
+      "finiteSourceStatus": "closed",
+      "controlledStopFailureReproduced": true,
+      "retainsExactChildUntilConfirmed": true,
+      "blocksReplacementOnFailure": true,
+      "confirmedRetirementIsTerminal": true,
+      "mainSharedOwner": true,
+      "realNativeFailureVerified": false
     }
   },
   "requirements": [
@@ -8093,7 +8176,8 @@
         "source": "tests/user-raycast-clipboard-{api,child,native}.test.ts; shared read/Main/Manager tests; tests/user-raycast-clipboard-write-{api,native,runtime}.test.ts; tests/user-raycast-clipboard-content.test.ts; tests/user-raycast-clipboard-prepared.test.ts; native worker/opaque receipt + real-child replacement race extensions",
         "ownedRuntime": ".beads/reports/2026-10-19-raycast-clipboard-pdf.md (captured-byte first-page PDF pure/native receipt tests); prior asynchronous/structured/read evidence retained",
         "ownedPreview": "not-verified",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "selectedTextReads": ".beads/reports/2026-10-19-raycast-selected-text.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
@@ -8103,9 +8187,10 @@
         "Source-only clear/number/text/HTML/PathLike/concealed/transient copy and aliases, immutable128KiB wire, existing current action/native one-slot and callback acknowledgement; .8.32 remains in progress",
         "Private universal bridge compile/plain-Node refusal and pure full-path/PNG pixels/JPEG content-recognized optional TIFF preparation without NSApplication/pasteboard; parent193/1skip, post-review14, independent71",
         "Off-Main native ABI2 pure preparation, env/module-tagged single-use receipt, fresh original Main action guard, idempotent discard/GC, two reservations held through work/publication; private worker-gate and real-child window/owner replacement checks; .8.32 still in_progress",
-        "Optional PDF first-page TIFF from captured bytes, finite crop/media/rotation/canvas checks and encrypted/invalid/over-budget file fallback; private pixel/asynchronous/universal checks, .8.32 still in_progress"
+        "Optional PDF first-page TIFF from captured bytes, finite crop/media/rotation/canvas checks and encrypted/invalid/over-budget file fallback; private pixel/asynchronous/universal checks, .8.32 still in_progress",
+        "getSelectedText source route through owned SDK/private child/Manager/Main, fixed original external process incarnation and public read-only AX selected text; exact bounded replies and late/window/digest/cancel guards, shared helper cleanup retry. Fake-only runtime/policy tests and private universal malformed-input refusal; .8.33 remains in_progress"
       ],
-      "limitations": "Clipboard .8.32 in_progress: off-Main raster/PDF first-page preparation verified; no full NSImage/vector/animation/native fidelity guarantee. PDF recognition requires a byte-zero header; encrypted, unsupported or over-budget PDF remains a file copy with URL/full path. CoreGraphics drawing has no completion status and damaged accepted data may be blank/partial. No hard kernel-I/O/shutdown/decoder CPU/heap quota; two shared-pool/two32MiB output reservations are not whole-process memory limits. Actual Clipboard/Electron/signed/installed/human proof remains open; no clear/write rollback or universal privacy promise. History1-5, paste, selected text/Finder and full target/OS-input lifecycle remain open.",
+      "limitations": "Clipboard .8.32 in_progress: off-Main raster/PDF first-page preparation verified; no full NSImage/vector/animation/native fidelity guarantee. PDF recognition requires a byte-zero header; encrypted, unsupported or over-budget PDF remains a file copy with URL/full path. CoreGraphics drawing has no completion status and damaged accepted data may be blank/partial. No hard kernel-I/O/shutdown/decoder CPU/heap quota; two shared-pool/two32MiB output reservations are not whole-process memory limits. Actual Clipboard/Electron/signed/installed/human proof remains open; no clear/write rollback or universal privacy promise. History1-5, paste, Finder selection and full target/OS-input lifecycle remain open. Selected text now has finite private source/transport/Host target and AX implementation evidence, but actual AX permission/fidelity, own TockTeam selection, atomic capture, Electron/signed/installed/human proof remain open under .8.33.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -8139,10 +8224,11 @@
       "verification": {
         "source": "tests/user-raycast-{application-lookup-*,native-applications*}.test.ts",
         "ownedPreview": ".beads/reports/2026-10-17-raycast-native-application-reads.md",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "helperCleanup": ".beads/reports/2026-10-19-raycast-selected-text.md"
       },
       "beads": "tockteam-qwzg.8.9.27",
-      "limitations": "Finite native helper and first-party child proofs; full actual Main/installed binding and x86_64 execution not proven",
+      "limitations": "Finite native helper and first-party child proofs; full actual Main/installed binding and x86_64 execution not proven; shared application/selection helper process custody now has controlled failed-stop retention/retry source tests, not demonstrated native stop failure",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
