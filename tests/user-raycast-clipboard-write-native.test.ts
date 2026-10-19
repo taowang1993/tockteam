@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import {
+  MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES,
+  requestUserRaycastClipboardWrite,
+  snapshotUserRaycastClipboardWrite,
+} from '../src/user-raycast-clipboard-write.ts'
+import { writeUserRaycastMacClipboard } from '../src/user-raycast-mac-clipboard.ts'
+
+const { buildUserRaycastMacClipboard } = await import(new URL('../scripts/user-raycast-clipboard-build.mjs', import.meta.url).href)
+
+test('clipboard snapshots freeze clear, text and HTML requests in the private wire shape', () => {
+  const clear = snapshotUserRaycastClipboardWrite({ kind: 'clear' })
+  assert.deepEqual(clear, { kind: 'clear' })
+  assert.equal(Object.isFrozen(clear), true)
+  const copy = snapshotUserRaycastClipboardWrite({ kind: 'copy', content: { text: 'hello', html: '<b>hello</b>' }, concealed: true })
+  assert.deepEqual(copy, { kind: 'copy', content: { text: 'hello', html: '<b>hello</b>' }, concealed: true })
+  assert.equal(Object.isFrozen(copy), true)
+  if (copy?.kind === 'copy') assert.equal(Object.isFrozen(copy.content), true)
+})
+
+test('clipboard snapshots reject extra, inherited and accessor fields without invoking getters', () => {
+  let reads = 0
+  const getter = Object.defineProperty({ kind: 'clear' }, 'extra', { enumerable: true, get() { reads += 1; return 'no' } })
+  const inherited = Object.assign(Object.create({ concealed: false }), { kind: 'copy', content: { text: 'x' }, concealed: false })
+  assert.equal(snapshotUserRaycastClipboardWrite(getter), undefined)
+  assert.equal(snapshotUserRaycastClipboardWrite(inherited), undefined)
+  assert.equal(snapshotUserRaycastClipboardWrite({ kind: 'copy', content: { html: '<b>x</b>', file: '/tmp/x' }, concealed: false }), undefined)
+  assert.equal(reads, 0)
+})
+
+test('clipboard requests write once and report refusal while allowing a later accepted request', () => {
+  const writes: string[] = []
+  let accept = false
+  const deps = { isCurrent: () => true, write: (wire: string) => { writes.push(wire); return accept } }
+  assert.throws(() => requestUserRaycastClipboardWrite({ kind: 'copy', content: { text: 'private' }, concealed: true }, deps), /not accepted/i)
+  assert.equal(writes.length, 1)
+  accept = true
+  requestUserRaycastClipboardWrite({ kind: 'copy', content: { text: 'private' }, concealed: true }, deps)
+  assert.equal(writes.length, 2)
+  assert.deepEqual(JSON.parse(writes[1]!), { kind: 'copy', content: { text: 'private' }, concealed: true })
+})
+
+test('clipboard requests check current ownership before and after the one write', () => {
+  let current = false
+  let writes = 0
+  const deps = { isCurrent: () => current, write: (_wire: string) => { writes += 1; return true } }
+  assert.throws(() => requestUserRaycastClipboardWrite({ kind: 'clear' }, deps), /no longer current/i)
+  assert.equal(writes, 0)
+  current = true
+  deps.write = wire => { writes += 1; current = false; assert.equal(wire, '{"kind":"clear"}'); return true }
+  assert.throws(() => requestUserRaycastClipboardWrite({ kind: 'clear' }, deps), /no longer current/i)
+  assert.equal(writes, 1)
+})
+
+test('clipboard wire limit counts cumulative UTF-8 bytes exactly', () => {
+  const fixed = Buffer.byteLength(JSON.stringify({ kind: 'copy', content: { text: '', html: '' }, concealed: false }))
+  const remaining = MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES - fixed
+  const exact = { kind: 'copy', content: { text: 'x', html: 'é'.repeat(Math.floor((remaining - 1) / 2)) }, concealed: false }
+  if ((remaining - 1) % 2) exact.content.text += 'x'
+  assert.equal(Buffer.byteLength(JSON.stringify(exact)), MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES)
+  assert.notEqual(snapshotUserRaycastClipboardWrite(exact), undefined)
+  exact.content.text += 'x'
+  assert.equal(snapshotUserRaycastClipboardWrite(exact), undefined)
+})
+
+test('the native clipboard loader refuses a plain Node caller before reading a module', () => {
+  assert.throws(() => writeUserRaycastMacClipboard('/private/not-a-clipboard/clipboard-native.node', '{}'), /Desktop Main/)
+})
+
+test('the first-party universal clipboard bridge compiles privately and refuses plain Node writes', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-build.noindex-'))
+  const compilerRoots: number[] = []
+  try {
+    await assert.rejects(buildUserRaycastMacClipboard('relative'), /absolute/i)
+    await buildUserRaycastMacClipboard(root, { onProcess: (pid: number) => compilerRoots.push(pid) })
+    assert.equal(compilerRoots.length, 1)
+    assert.deepEqual(readdirSync(root), ['clipboard-native.node'])
+    const path = join(root, 'clipboard-native.node'), binary = readFileSync(path)
+    assert.equal(binary.readUInt32BE(0), 0xcafebabe)
+    assert.equal(binary.readUInt32BE(4), 2)
+    assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
+    const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; write: (wire: string) => boolean }
+    assert.equal(bridge.abiVersion, 1)
+    assert.throws(() => bridge.write('{}'), /existing Desktop application/i)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+    for (const pid of compilerRoots) {
+      assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
+      assert.throws(() => process.kill(-pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
+    }
+    if (compilerRoots.length) t.diagnostic(`private root=${root}; manifest=clipboard-native.node; compiler PID=${compilerRoots[0]}; process group=-${compilerRoots[0]}=ESRCH`)
+  }
+})

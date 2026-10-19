@@ -31,6 +31,7 @@ import { parseUserRaycastDetailContent } from './user-raycast-detail-content.ts'
 import type { UserRaycastMarkdownImageTarget } from './user-raycast-markdown-image.ts'
 import { createUserRaycastMarkdownImageResources } from './user-raycast-markdown-image-resources.ts'
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
+import { snapshotUserRaycastClipboardWrite, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
 import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
@@ -426,10 +427,11 @@ api.configureCompatibility({
   openPreferences: async () => { await preferenceOpens.lookup({}) },
   closeMainWindow: async (options: UserRaycastHudOptions) => { await windowCloses.lookup(options) },
   confirmAlert: async (request: UserRaycastAlertRequest) => await alertPresentations.lookup(request) as boolean,
-  native: (request: { kind: string; text?: string; url?: string; path?: string; paths?: readonly string[]; target?: string; application?: UserRaycastApplication }) => new Promise<void>((resolve, reject) => {
-    if (request.kind !== 'copy' && request.kind !== 'openWeb' && request.kind !== 'showInFinder' && request.kind !== 'openFile' && request.kind !== 'trash' && request.kind !== 'openApplication') { reject(new Error(`Raycast native effect ${request.kind} is unsupported for user extensions`)); return }
-    const copy = request.kind === 'copy', finder = request.kind === 'showInFinder', trash = request.kind === 'trash', app = request.kind === 'openApplication', filesystem = finder || request.kind === 'openFile', label = copy ? 'Copy' : finder ? 'Finder' : trash ? 'Trash' : app ? 'Application opening' : filesystem ? 'File opening' : 'Browser'
-    const bounded = copy ? typeof request.text === 'string' && Buffer.byteLength(request.text) <= 131072 : trash ? isUserRaycastTrashPaths(request.paths) : app ? isUserRaycastApplicationOpenTarget(request.target) && isUserRaycastApplication(request.application) : filesystem ? isUserRaycastFilePath(request.path) : isUserRaycastWebUrl(request.url)
+  native: (request: { kind: string; clipboard?: UserRaycastClipboardWrite; text?: string; url?: string; path?: string; paths?: readonly string[]; target?: string; application?: UserRaycastApplication }) => new Promise<void>((resolve, reject) => {
+    if (request.kind !== 'copy' && request.kind !== 'clipboard' && request.kind !== 'openWeb' && request.kind !== 'showInFinder' && request.kind !== 'openFile' && request.kind !== 'trash' && request.kind !== 'openApplication') { reject(new Error(`Raycast native effect ${request.kind} is unsupported for user extensions`)); return }
+    const clipboard = request.kind === 'clipboard', write = clipboard ? snapshotUserRaycastClipboardWrite(request.clipboard) : undefined
+    const copy = request.kind === 'copy', finder = request.kind === 'showInFinder', trash = request.kind === 'trash', app = request.kind === 'openApplication', filesystem = finder || request.kind === 'openFile', label = clipboard ? 'Clipboard' : copy ? 'Copy' : finder ? 'Finder' : trash ? 'Trash' : app ? 'Application opening' : filesystem ? 'File opening' : 'Browser'
+    const bounded = clipboard ? write !== undefined : copy ? typeof request.text === 'string' && Buffer.byteLength(request.text) <= 131072 : trash ? isUserRaycastTrashPaths(request.paths) : app ? isUserRaycastApplicationOpenTarget(request.target) && isUserRaycastApplication(request.application) : filesystem ? isUserRaycastFilePath(request.path) : isUserRaycastWebUrl(request.url)
     const currentAction = actionContext.getStore()
     if (!isCurrentAction(currentAction) || nativeAdmissionClosed.has(currentAction) || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
     if (nativePending.size >= USER_RAYCAST_TOAST_LIMIT + 1 || nativeSequence >= Number.MAX_SAFE_INTEGER) { reject(new Error('Native requests are busy')); return }
@@ -439,7 +441,7 @@ api.configureCompatibility({
     const rejectRequest = (error: Error): void => { reject(error); completion.resolve() }
     const timer = setTimeout(() => { nativePending.delete(requestId); rejectRequest(new Error(`${label} timed out`)) }, 10000)
     nativePending.set(requestId, { context: currentAction, completion: completion.promise, resolve: resolveRequest, reject: rejectRequest, timer })
-    send({ type: 'native', extensionId, sessionId, revision: currentAction.revision, eventId: currentAction.eventId, requestId, kind: request.kind, ...(copy ? { text: request.text } : trash ? { paths: request.paths } : app ? { target: request.target, application: request.application } : filesystem ? { path: request.path } : { url: request.url }) })
+    send({ type: 'native', extensionId, sessionId, revision: currentAction.revision, eventId: currentAction.eventId, requestId, kind: request.kind, ...(clipboard ? { clipboard: write } : copy ? { text: request.text } : trash ? { paths: request.paths } : app ? { target: request.target, application: request.application } : filesystem ? { path: request.path } : { url: request.url }) })
   }),
   selection: async () => { throw new Error('Selected text is unsupported for user extensions') },
   toast: (toast: Omit<Feedback, 'feedbackKind'>) => sendFeedback({ ...toast, feedbackKind: 'toast' }),

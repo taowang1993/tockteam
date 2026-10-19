@@ -20,6 +20,8 @@ import { loadTrustedRaycastCanIUsePreferences, saveTrustedRaycastCanIUsePreferen
 import { trustedRaycastCandidateRoot, trustedRaycastDataPaths } from './trusted-raycast-paths.ts'
 import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from './user-raycast-install-selection.ts'
+import { requestUserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
+import { writeUserRaycastMacClipboard } from './user-raycast-mac-clipboard.ts'
 import { USER_RAYCAST_PREFERENCE_IPC } from './user-raycast-preference-contract.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
@@ -2686,6 +2688,11 @@ function initializeLauncher(): void {
         },
       }),
       ...callbacks,
+      writeClipboard: (owner, request, actionIsCurrent) => requestUserRaycastClipboardWrite(request, {
+        isCurrent: () => !quitting && !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (command.mode === 'menu-bar'
+          || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
+        write: wire => writeUserRaycastMacClipboard(join(trustedCandidateRoot, 'user-raycast', 'clipboard-native.node'), wire),
+      }),
       copyText: (owner, text) => {
         if (trustedRaycastDenyEffectsProofEnabled || command.mode !== 'menu-bar' && !BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && window.webContents.id === owner.webContentsId)) throw new Error('Copy is unavailable for this owner')
         clipboard.writeText(text)
