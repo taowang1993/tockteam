@@ -179,6 +179,26 @@ test('accepts only an issued request and allows an issued request to authorize o
   await assertPortCanBeRebound(port)
 })
 
+test('a callback cannot complete sign-in before URL presentation succeeds', async () => {
+  const port = await freePort(), request = makeRequest(port)
+  await assert.rejects(authorizeUserRaycastPkceRequest(request, {
+    timeoutMs: 1000,
+    onAuthorizeUrl: async url => { await completeFromUrl(url); throw Error('Presentation was declined') },
+  }), /Presentation was declined/u)
+  await assertPortCanBeRebound(port)
+})
+
+for (const mode of ['timeout', 'cancel'] as const) test('a received callback still respects '+mode+' while presentation is pending', async () => {
+  const port = await freePort(), request = makeRequest(port), hold = Promise.withResolvers<void>(), controller = new AbortController()
+  try {
+    await assert.rejects(authorizeUserRaycastPkceRequest(request, {
+      timeoutMs: 30, signal: controller.signal,
+      onAuthorizeUrl: async url => { await completeFromUrl(url); if (mode === 'cancel') controller.abort(); await hold.promise },
+    }), mode === 'cancel' ? /was canceled/u : /timed out/u)
+    await assertPortCanBeRebound(port)
+  } finally { hold.resolve() }
+})
+
 test('ignores wrong method, host, path, and state, then rejects ambiguous or unsafe callback values', async t => {
   const port = await freePort()
   const request = makeRequest(port)

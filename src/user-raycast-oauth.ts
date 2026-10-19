@@ -140,6 +140,9 @@ async function listenForCode(data: RequestData, options: AuthorizeOptions): Prom
   let rejectCode!: (error: Error) => void
   const received = new Promise<string>((resolve, reject) => { resolveCode = resolve; rejectCode = reject })
   void received.catch(() => {}) // Binding/cancellation may settle before the listener is ready.
+  const interrupted = Promise.withResolvers<never>()
+  void interrupted.promise.catch(() => {})
+  const fail = (error: Error): void => { rejectCode(error); interrupted.reject(error) }
   let admitted = false
   const server = createServer({ maxHeaderSize: 8192, requestTimeout: 5000, headersTimeout: 5000 }, (request, response) => {
     response.setHeader('cache-control', 'no-store'); response.setHeader('content-type', 'text/plain; charset=utf-8'); response.setHeader('referrer-policy', 'no-referrer')
@@ -159,20 +162,19 @@ async function listenForCode(data: RequestData, options: AuthorizeOptions): Prom
     admitted = true
     response.writeHead(200).end('Sign-in complete. You can return to TockTeam.', () => resolveCode(code[0]!))
   })
-  server.on('error', () => rejectCode(new Error('OAuth callback listener failed')))
-  const cancel = () => rejectCode(new Error('OAuth sign-in was canceled'))
+  server.on('error', () => fail(new Error('OAuth callback listener failed')))
+  const cancel = () => fail(new Error('OAuth sign-in was canceled'))
   options.signal?.addEventListener('abort', cancel, { once: true })
   let timeout: ReturnType<typeof setTimeout> | undefined
   try {
     await new Promise<void>((resolve, reject) => { server.once('error', reject); server.listen(Number(callbackURI.port), '127.0.0.1', () => { server.off('error', reject); resolve() }) })
     callbackURI.port = String((server.address() as { port: number }).port)
     const redirectURI = callbackURI.href, url = options.url ?? authorizationUrl(data, redirectURI)
-    timeout = setTimeout(() => rejectCode(new Error('OAuth sign-in timed out')), timeoutMs)
-    await Promise.race([Promise.resolve().then(() => {
+    timeout = setTimeout(() => fail(new Error('OAuth sign-in timed out')), timeoutMs)
+    const [code] = await Promise.race([Promise.all([received, Promise.resolve().then(() => {
       if (options.signal?.aborted) throw new Error('OAuth sign-in was canceled')
       return options.onAuthorizeUrl(url)
-    }), received.then(() => undefined)])
-    const code = await received
+    })]), interrupted.promise])
     return { code, codeVerifier: data.codeVerifier, redirectURI }
   } finally {
     clearTimeout(timeout)
