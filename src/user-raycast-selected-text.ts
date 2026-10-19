@@ -1,12 +1,12 @@
 import { isUserRaycastFilePath } from './user-raycast-contract.ts'
 import { resolve } from 'node:path'
 import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'
-import { isUserRaycastSelectionRequest, snapshotUserRaycastSelectedText, type UserRaycastSelectionRequest } from './user-raycast-selection.ts'
+import { isUserRaycastSelectionRequest, snapshotUserRaycastSelectionResult, type UserRaycastSelectionRequest, type UserRaycastSelectionResult } from './user-raycast-selection.ts'
 
 export type UserRaycastSelectionTarget = Readonly<{ pid: number; startedAt: number; bundleId: string; path: string }>
 export type UserRaycastNativeSelectionRequest = Readonly<{ kind: 'selection-target'; excludeProcessId: number }>
-  | Readonly<{ kind: 'selected-text'; target: UserRaycastSelectionTarget }>
-type Read = (request: UserRaycastSelectionRequest, isCurrent: () => boolean, signal: AbortSignal) => Promise<string>
+  | Readonly<{ kind: 'selected-text' | 'selected-finder-items'; target: UserRaycastSelectionTarget }>
+type Read = (request: UserRaycastSelectionRequest, isCurrent: () => boolean, signal: AbortSignal) => Promise<UserRaycastSelectionResult>
 type Options = Readonly<{ helperPath: string; platform?: NodeJS.Platform; ownProcessId?: number; query?: (request: UserRaycastNativeSelectionRequest, signal: AbortSignal) => Promise<unknown> }>
 
 export function snapshotUserRaycastSelectionTarget(value: unknown): UserRaycastSelectionTarget | undefined {
@@ -24,7 +24,7 @@ export function snapshotUserRaycastSelectionTarget(value: unknown): UserRaycastS
   return Object.freeze(fields) as UserRaycastSelectionTarget
 }
 
-/** Desktop owns the target and helper. A child can request text, never choose a process or AX object. */
+/** Desktop owns the target and helper. A child can request a selection, never choose a process or native object. */
 export function createUserRaycastSelectedTextReader(options: Options): Readonly<{ capture: () => Promise<void>; clear: () => void; close: () => Promise<void>; forSession: (mode: 'view' | 'no-view' | 'menu-bar', launchType?: 'userInitiated' | 'background') => Read }> {
   if (!isUserRaycastFilePath(options.helperPath)) throw Error('Invalid selected text helper path')
   const platform = options.platform ?? process.platform, ownProcessId = options.ownProcessId ?? process.pid
@@ -35,17 +35,17 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
   let opening = new AbortController(), captured: UserRaycastSelectionTarget | undefined, closed = false
   const clear = (): void => { captured = undefined; opening.abort(); opening = new AbortController() }
   const check = (isCurrent: () => boolean, signal: AbortSignal): void => {
-    if (closed) throw Error('Selected text is closed')
-    if (platform !== 'darwin') throw Error('Selected text is unsupported on this platform')
-    if (signal.aborted || !isCurrent()) throw Error('Selected text is no longer current')
+    if (closed) throw Error('Selection is closed')
+    if (platform !== 'darwin') throw Error('Selection is unsupported on this platform')
+    if (signal.aborted || !isCurrent()) throw Error('Selection is no longer current')
   }
   const run = (request: UserRaycastNativeSelectionRequest, signal: AbortSignal, current: () => boolean): Promise<unknown> => {
     check(current, signal)
-    if (active.size >= 8) return Promise.reject(Error('Selected text is busy'))
+    if (active.size >= 8) return Promise.reject(Error('Selection is busy'))
     const work = Promise.resolve().then(async () => {
       check(current, signal)
       try { return await query(Object.freeze(request), signal) }
-      catch { check(current, signal); throw Error('Selected text could not be read from the captured application') }
+      catch { check(current, signal); throw Error('Selection could not be read from the captured application') }
     }).finally(() => active.delete(work))
     active.add(work); return work
   }
@@ -74,22 +74,24 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
       return async (request, isCurrent, ownerSignal) => {
         const signal = AbortSignal.any([ownerSignal, lifetime.signal, ...(dynamic ? [] : [originalOpening])])
         check(isCurrent, signal)
-        if (!isUserRaycastSelectionRequest(request)) throw Error('Invalid selected text request')
+        if (!isUserRaycastSelectionRequest(request)) throw Error('Invalid selection request')
         const selected = dynamic ? await target(signal, isCurrent) : prior
         check(isCurrent, signal)
         if (!selected) throw Error('No application selection target is available')
-        const value = await run({ kind: 'selected-text', target: selected }, signal, isCurrent)
+        const finder = request.kind === 'finder', label = finder ? 'Finder selection' : 'Selected text'
+        if (finder && (selected.bundleId !== 'com.apple.finder' || selected.path !== '/System/Library/CoreServices/Finder.app')) throw Error('Finder must be frontmost before opening this command')
+        const value = await run({ kind: finder ? 'selected-finder-items' : 'selected-text', target: selected }, signal, isCurrent)
         check(isCurrent, signal)
-        const result = snapshotUserRaycastSelectedText(value)
+        const result = snapshotUserRaycastSelectionResult(request, value)
         if (result !== undefined) return result
         if (value && typeof value === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(value)) && Reflect.ownKeys(value).length === 1) {
           const unavailable = Object.getOwnPropertyDescriptor(value, 'unavailable')
           if (unavailable?.enumerable && Object.hasOwn(unavailable, 'value')) {
-            const messages: Record<string, string> = { permission: 'macOS Accessibility permission is required for selected text', 'no-selection': 'No text is selected in the captured application', target: 'The captured selection target is unavailable', unavailable: 'Selected text could not be read from the captured application' }
+            const messages: Record<string, string> = { permission: finder ? 'macOS Automation permission is required for Finder selection' : 'macOS Accessibility permission is required for selected text', 'no-selection': finder ? 'Finder selection could not be read' : 'No text is selected in the captured application', target: 'The captured selection target is unavailable', unavailable: `${label} could not be read from the captured application` }
             if (typeof unavailable.value === 'string' && Object.hasOwn(messages, unavailable.value)) throw Error(messages[unavailable.value])
           }
         }
-        throw Error('Selected text returned invalid or oversized results')
+        throw Error(`${label} returned invalid or oversized results`)
       }
     },
   }

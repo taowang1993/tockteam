@@ -109,9 +109,9 @@ test('native helper failures expose no private path or captured process metadata
     throw Error('Internal /private/user-data/applications-helper failed for pid101 and example.Editor')
   })
   t.after(() => r.close()); await r.capture()
-  await assert.rejects(r.forSession('view')(input, current, signal()), error => error instanceof Error && error.message === 'Selected text could not be read from the captured application')
+  await assert.rejects(r.forSession('view')(input, current, signal()), error => error instanceof Error && error.message === 'Selection could not be read from the captured application')
   failCapture = true
-  await assert.rejects(r.forSession('menu-bar')(input, current, signal()), error => error instanceof Error && error.message === 'Selected text could not be read from the captured application')
+  await assert.rejects(r.forSession('menu-bar')(input, current, signal()), error => error instanceof Error && error.message === 'Selection could not be read from the captured application')
 })
 
 test('the reader limits outstanding helper jobs to eight and recovers after completion', async t => {

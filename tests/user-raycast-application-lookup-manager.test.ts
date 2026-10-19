@@ -504,7 +504,7 @@ for (const [label, frame] of [
   let calls = 0
   const f = await fixture(t, undefined, { selectionReadForSession: () => () => { calls++; return 'must stay unreachable' } })
   f.send({ type: 'selection-read', requestId: 'selection-1', request: { kind: 'text' }, ...frame }); await flush()
-  assert.equal(calls, 0); assert.equal(f.errors.length, 1); assert.match(f.errors[0]!.message, /identity|Unowned selected text request/)
+  assert.equal(calls, 0); assert.equal(f.errors.length, 1); assert.match(f.errors[0]!.message, /identity|Unowned selection request/)
   assert.deepEqual(f.replies, [])
 })
 
@@ -513,7 +513,7 @@ test('a replayed selected-text request cannot trigger a second provider read', a
   const f = await fixture(t, undefined, { selectionReadForSession: () => () => { calls++; return 'only once' } })
   f.readSelection(1); await flush(); f.readSelection(1); await flush()
   assert.equal(calls, 1); assert.equal(f.replies.length, 1); assert.equal(f.replies[0]!.result, 'only once')
-  assert.equal(f.errors.length, 1); assert.match(f.errors[0]!.message, /Unowned selected text request/)
+  assert.equal(f.errors.length, 1); assert.match(f.errors[0]!.message, /Unowned selection request/)
 })
 
 test('malformed, empty and oversized selected text is refused without poisoning a later read', async t => {
@@ -537,7 +537,7 @@ test('late selected-text results lose disabled, changed-digest and closed-sessio
     const original = f.identity; f.readSelection(1); await flush(); f.install.disable()
     assert.equal(current(), false); assert.equal(signal.aborted, false)
     release('Disabled late text'); await flush()
-    assert.deepEqual(f.replies, [{ type: 'selection-result', ...original, revision: 0, requestId: 'selection-1', succeeded: false, message: 'Selected text is no longer current' }])
+    assert.deepEqual(f.replies, [{ type: 'selection-result', ...original, revision: 0, requestId: 'selection-1', succeeded: false, message: 'Selection is no longer current' }])
     assert.equal(JSON.stringify(f.messages).includes('Disabled late text'), false)
   })
   await t.test('changed install digest', async t => {
@@ -551,7 +551,7 @@ test('late selected-text results lose disabled, changed-digest and closed-sessio
     const replacement = f.install.prepare(f.source, 'run'); f.install.approve(replacement.digest); f.install.enable()
     assert.notEqual(f.install.status().digest, oldDigest); assert.equal(f.install.status().enabled, true); assert.equal(current(), false)
     release('Changed digest late text'); await flush()
-    assert.deepEqual(f.replies, [{ type: 'selection-result', ...original, revision: 0, requestId: 'selection-1', succeeded: false, message: 'Selected text is no longer current' }])
+    assert.deepEqual(f.replies, [{ type: 'selection-result', ...original, revision: 0, requestId: 'selection-1', succeeded: false, message: 'Selection is no longer current' }])
     assert.equal(JSON.stringify(f.messages).includes('Changed digest late text'), false)
   })
   await t.test('closed owner', async t => {
@@ -562,5 +562,119 @@ test('late selected-text results lose disabled, changed-digest and closed-sessio
     f.readSelection(1); await flush(); await f.manager.closeOwner(f.owner)
     assert.equal(signal.aborted, true); release('Closed late text'); await flush()
     assert.deepEqual(f.replies, []); assert.equal(JSON.stringify(f.messages).includes('Closed late text'), false); assert.deepEqual(f.errors, [])
+  })
+})
+
+test('the shared selection channel accepts private Finder path snapshots and empty results', async t => {
+  const paths = [{ path: '/fixture/Document.txt' }, { path: '/fixture/Folder' }]
+  const requests: unknown[] = []
+  let result: unknown = paths
+  const f = await fixture(t, undefined, { selectionReadForSession: () => (_owner, request, current, signal) => {
+    assert.equal(current(), true); assert.equal(signal.aborted, false); requests.push(request); return result
+  } })
+  f.readSelection(1, { kind: 'finder' }); await flush()
+  assert.deepEqual(f.replies[0], { type: 'selection-result', ...f.identity, revision: 0, requestId: 'selection-1', succeeded: true, result: paths })
+  assert.equal(JSON.stringify(f.messages).includes('/fixture/Document.txt'), false)
+  assert.deepEqual(f.copies, [])
+  result = []; f.readSelection(2, { kind: 'finder' }); await flush()
+  assert.deepEqual(f.replies[1], { type: 'selection-result', ...f.identity, revision: 0, requestId: 'selection-2', succeeded: true, result: [] })
+  assert.deepEqual(requests, [{ kind: 'finder' }, { kind: 'finder' }])
+  assert.deepEqual(f.errors, [])
+})
+
+test('Finder selection rejects wrong result types and malformed path records, then recovers', async t => {
+  const accessor = Object.defineProperty({}, 'path', { enumerable: true, get() { throw Error('Accessor must not run') } })
+  const extra = { path: '/fixture/Extra.txt', label: 'not path-only' }
+  const duplicate = [{ path: '/fixture/Same.txt' }, { path: '/fixture/Same.txt' }]
+  const symbolRecord = Object.assign({ path: '/fixture/Symbol.txt' }, { [Symbol('extra')]: true })
+  const hole = Array(1)
+  const cases: Array<[string, unknown]> = [
+    ['string', 'not a Finder result'], ['array of strings', ['/fixture/Document.txt']],
+    ['relative path', [{ path: 'relative.txt' }]], ['non-normalized path', [{ path: '/fixture/../Secret.txt' }]],
+    ['oversized UTF-8 path', [{ path: `/fixture/${'é'.repeat(2048)}` }]], ['extra record key', [extra]],
+    ['accessor record', [accessor]], ['duplicate path', duplicate], ['symbol record key', [symbolRecord]],
+    ['array hole', hole], ['too many records', Array.from({ length: 257 }, (_, index) => ({ path: `/fixture/${index}.txt` }))],
+    ['oversized JSON', [{ path: `/fixture/${'x'.repeat(65536)}` }]],
+  ]
+  let result: unknown
+  const f = await fixture(t, undefined, { selectionReadForSession: () => () => result })
+  for (const [sequence, [label, value]] of cases.entries()) {
+    result = value; f.readSelection(sequence + 1, { kind: 'finder' }); await flush()
+    assert.equal(f.replies[sequence]!.succeeded, false, label)
+    assert.match(String(f.replies[sequence]!.message), /invalid or oversized/, label)
+  }
+  result = [{ path: '/fixture/Recovered.txt' }]; f.readSelection(cases.length + 1, { kind: 'finder' }); await flush()
+  assert.deepEqual(f.replies.at(-1)!.result, result); assert.equal(f.replies.at(-1)!.succeeded, true)
+  assert.deepEqual(f.errors, [])
+})
+
+test('Finder and text share the selection read bound, cancellation and late-result guards', async t => {
+  const pending: Array<{ request: unknown; release: (value: unknown) => void; current: () => boolean; signal: AbortSignal }> = []
+  const f = await fixture(t, undefined, { selectionReadForSession: () => (_owner, request, current, signal) => new Promise(resolve => {
+    pending.push({ request, current, signal, release: resolve })
+  }) })
+  f.readSelection(1, { kind: 'finder' }); f.readSelection(2, { kind: 'text' }); await flush()
+  assert.deepEqual(pending.map(item => item.request), [{ kind: 'finder' }, { kind: 'text' }])
+  f.send({ type: 'selection-cancel', requestId: 'selection-1' }); await flush()
+  assert.equal(pending[0]!.signal.aborted, true); assert.equal(pending[0]!.current(), false)
+  assert.equal(pending[1]!.signal.aborted, false); assert.equal(pending[1]!.current(), true)
+  pending[0]!.release([{ path: '/fixture/Late.txt' }]); pending[1]!.release('current text'); await flush()
+  assert.equal(f.replies.length, 1); assert.deepEqual(f.replies[0]!.result, 'current text')
+  f.readSelection(3, { kind: 'finder' }); await flush(); pending[2]!.release([]); await flush()
+  assert.deepEqual(f.replies[1]!.result, []); assert.deepEqual(f.errors, [])
+})
+
+test('Finder selection requests share all eight pending manager slots without borrowing the action slot', async t => {
+  const pending: Array<{ channel: string; request: unknown; release: (value: unknown) => void; current: () => boolean; signal: AbortSignal }> = []
+  const provider = (channel: string) => (_owner: unknown, request: unknown, current: () => boolean, signal: AbortSignal) => new Promise(resolve => {
+    pending.push({ channel, request, current, signal, release: resolve })
+  })
+  const f = await fixture(t, provider('application'), { clipboardRead: provider('clipboard'), selectionReadForSession: () => provider('selection') })
+  f.read(1); f.readClipboard(1); f.readSelection(1, { kind: 'finder' }); f.readSelection(2, { kind: 'text' })
+  f.read(2); f.readClipboard(2); f.readSelection(3, { kind: 'finder' }); f.readSelection(4, { kind: 'text' })
+  f.readSelection(5, { kind: 'finder' }); await flush()
+  assert.equal(pending.length, 8)
+  assert.deepEqual(pending.map(item => item.channel), ['application', 'clipboard', 'selection', 'selection', 'application', 'clipboard', 'selection', 'selection'])
+  assert.deepEqual(pending[2]!.request, { kind: 'finder' }); assert.deepEqual(pending[3]!.request, { kind: 'text' })
+  assert.equal(f.replies[0]!.requestId, 'selection-5'); assert.match(String(f.replies[0]!.message), /busy/)
+  f.send({ type: 'selection-cancel', requestId: 'selection-1' }); await flush()
+  assert.equal(pending[2]!.signal.aborted, true); assert.equal(pending[3]!.signal.aborted, false)
+  pending[2]!.release([{ path: '/fixture/Cancelled.txt' }]); pending[0]!.release([app]); await flush()
+  f.readSelection(6, { kind: 'finder' }); await flush(); assert.equal(pending.length, 9)
+  pending[8]!.release([{ path: '/fixture/Recovered.txt' }]); await flush()
+  assert.deepEqual(f.replies.at(-1)!.result, [{ path: '/fixture/Recovered.txt' }]); assert.deepEqual(f.errors, [])
+  await f.manager.close(); assert.ok(pending.every(item => !item.current()))
+})
+
+test('a Finder result cannot cross a revision, session replacement or disabled-install boundary', async t => {
+  await t.test('revision change', async t => {
+    let release!: (value: unknown) => void, current!: () => boolean
+    const f = await fixture(t, undefined, { selectionReadForSession: () => (_owner, _request, isCurrent) => {
+      current = isCurrent; return new Promise(resolve => { release = resolve })
+    } })
+    f.readSelection(1, { kind: 'finder' }); await flush()
+    f.send({ type: 'patch', revision: 1, root: { type: 'root', props: {}, children: [] } })
+    assert.equal(current(), true); release([{ path: '/fixture/Revision.txt' }]); await flush()
+    assert.equal(f.replies[0]!.revision, 0); assert.deepEqual(f.replies[0]!.result, [{ path: '/fixture/Revision.txt' }])
+  })
+  await t.test('replacement session', async t => {
+    const pending: Array<{ release: (value: unknown) => void; current: () => boolean }> = []
+    const f = await fixture(t, undefined, { starts: 2, selectionReadForSession: () => (_owner, _request, current) => new Promise(resolve => { pending.push({ release: resolve, current }) }) })
+    const first = f.identity.sessionId; f.readSelection(1, { kind: 'finder' }); await flush()
+    await f.manager.close(); await f.manager.start(f.owner); assert.notEqual(f.identity.sessionId, first)
+    f.readSelection(1, { kind: 'finder' }); await flush(); assert.equal(pending[0]!.current(), false); assert.equal(pending[1]!.current(), true)
+    pending[0]!.release([{ path: '/fixture/Old.txt' }]); await flush(); assert.equal(f.replies.length, 0)
+    pending[1]!.release([{ path: '/fixture/New.txt' }]); await flush()
+    assert.deepEqual(f.replies[0]!.result, [{ path: '/fixture/New.txt' }]); assert.equal(f.replies[0]!.sessionId, f.identity.sessionId)
+  })
+  await t.test('disabled install', async t => {
+    let release!: (value: unknown) => void, current!: () => boolean
+    const f = await fixture(t, undefined, { selectionReadForSession: () => (_owner, _request, isCurrent) => {
+      current = isCurrent; return new Promise(resolve => { release = resolve })
+    } })
+    f.readSelection(1, { kind: 'finder' }); await flush(); f.install.disable()
+    assert.equal(current(), false); release([{ path: '/fixture/Disabled.txt' }]); await flush()
+    assert.equal(f.replies[0]!.succeeded, false); assert.equal(f.replies[0]!.message, 'Selection is no longer current')
+    assert.equal(JSON.stringify(f.messages).includes('/fixture/Disabled.txt'), false)
   })
 })

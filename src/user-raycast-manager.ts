@@ -23,7 +23,7 @@ import { isUserRaycastAppearance, userRaycastOwnerOrAuthorName } from './user-ra
 import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys, type UserRaycastFilePickerOptions } from './user-raycast-files.ts'
 import { UserRaycastCommandLaunchError, userRaycastCommandLaunchFailure, isUserRaycastCommandLaunch, snapshotUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchType } from './user-raycast-launch.ts'
 import { isUserRaycastClipboardRequest, snapshotUserRaycastClipboard, type UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
-import { isUserRaycastSelectionRequest, snapshotUserRaycastSelectedText, type UserRaycastSelectionRequest } from './user-raycast-selection.ts'
+import { isUserRaycastSelectionRequest, snapshotUserRaycastSelectionResult, type UserRaycastSelectionRequest } from './user-raycast-selection.ts'
 import { isUserRaycastGridColorProjection, isUserRaycastGridImageProjection, isUserRaycastRasterSource, USER_RAYCAST_GRID_COLOR_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
 import { hasUserRaycastItemIcon, userRaycastItemIconContent, USER_RAYCAST_ITEM_ICON_FIELDS } from './user-raycast-item-icon.ts'
 import { isUserRaycastListAccessoryProjection, USER_RAYCAST_LIST_ACCESSORY_LIMIT } from './user-raycast-list-accessories.ts'
@@ -75,7 +75,7 @@ const readRequestSequence = (channel: 'application' | 'clipboard' | 'selection' 
 const pendingWindowClose = (session: Session): boolean => session.windowReceipts.size > 0 || [...session.reads.keys()].some(key => key.startsWith('window-'))
 const readChannels = { 'application-lookup': 'application', 'application-cancel': 'application', 'clipboard-read': 'clipboard', 'clipboard-cancel': 'clipboard', 'selection-read': 'selection', 'selection-cancel': 'selection',
   'command-launch': 'launch', 'launch-cancel': 'launch', 'preferences-open': 'preferences', 'preferences-cancel': 'preferences', 'window-close': 'window', 'window-cancel': 'window' } as const
-const readLabels = { application: 'Application lookup', clipboard: 'Clipboard read', selection: 'Selected text', launch: 'Command launch', preferences: 'Extension preferences', window: 'Window closing' } as const
+const readLabels = { application: 'Application lookup', clipboard: 'Clipboard read', selection: 'Selection', launch: 'Command launch', preferences: 'Extension preferences', window: 'Window closing' } as const
 const isDetailText = (value: unknown): value is string => typeof value === 'string' && Buffer.byteLength(value) <= 16384
 const types = new Set(['root', 'raycast-list', 'raycast-list-item', 'raycast-list-accessory', 'raycast-section', 'raycast-detail', 'raycast-detail-markdown-link', 'raycast-detail-markdown-image', 'raycast-detail-metadata', 'raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-tag', 'raycast-detail-link', 'raycast-empty', 'raycast-dropdown', 'raycast-dropdown-item', 'raycast-grid', 'raycast-grid-item', 'raycast-grid-accessory', 'raycast-action-panel', 'raycast-action-section', 'raycast-action', 'raycast-menu-bar', 'raycast-menu-section', 'raycast-menu-item', 'raycast-menu-submenu', 'raycast-menu-separator', 'raycast-form', 'raycast-text-field', 'raycast-form-dropdown', 'raycast-form-dropdown-item', 'raycast-form-description', 'raycast-form-separator'])
 const validImage = (props: Record<string, unknown>): boolean => isUserRaycastGridImageProjection(props)
@@ -217,7 +217,7 @@ export class UserRaycastManager {
       const applicationLookup = this.options.applicationLookupForSession ? this.options.applicationLookupForSession(owner, chosen.mode ?? 'view') : this.options.applicationLookup
       if (applicationLookup !== undefined && typeof applicationLookup !== 'function') throw new Error('Invalid application lookup provider')
       const selectionRead = this.options.selectionReadForSession?.(owner, chosen.mode ?? 'view', launch.launchType)
-      if (selectionRead !== undefined && typeof selectionRead !== 'function') throw new Error('Invalid selected text provider')
+      if (selectionRead !== undefined && typeof selectionRead !== 'function') throw new Error('Invalid selection provider')
       const clipboardRead = this.options.clipboardRead
       if (clipboardRead !== undefined && typeof clipboardRead !== 'function') throw new Error('Invalid Clipboard read provider')
       const launchCommand = this.options.launchCommand
@@ -411,7 +411,7 @@ export class UserRaycastManager {
                   return session.clipboardRead(owner, request as UserRaycastClipboardRequest, isCurrent, controller.signal)
                 }
                 if (message.type === 'selection-read') {
-                  if (!session.selectionRead) throw new Error('Selected text is unavailable')
+                  if (!session.selectionRead) throw new Error('Selection is unavailable')
                   return session.selectionRead(owner, request as UserRaycastSelectionRequest, isCurrent, controller.signal)
                 }
                 if (!session.applicationLookup) throw new Error('Application lookup is unavailable')
@@ -420,7 +420,7 @@ export class UserRaycastManager {
                 if (!live()) return
                 if (!isCurrent()) throw new Error(`${label} is no longer current`)
                 const result = message.type === 'command-launch' || message.type === 'preferences-open' || message.type === 'window-close' ? value === undefined ? null : undefined : message.type === 'clipboard-read' ? snapshotUserRaycastClipboard(request as UserRaycastClipboardRequest, value)
-                  : message.type === 'selection-read' ? snapshotUserRaycastSelectedText(value) : (request as UserRaycastApplicationLookup).kind === 'all' || (request as UserRaycastApplicationLookup).kind === 'suitable' ? snapshotUserRaycastApplications(value) : value == null ? null : snapshotUserRaycastApplicationInfo(value)
+                  : message.type === 'selection-read' ? snapshotUserRaycastSelectionResult(request as UserRaycastSelectionRequest, value) : (request as UserRaycastApplicationLookup).kind === 'all' || (request as UserRaycastApplicationLookup).kind === 'suitable' ? snapshotUserRaycastApplications(value) : value == null ? null : snapshotUserRaycastApplicationInfo(value)
                 if (result === undefined) throw new Error(`${label} returned invalid or oversized results`)
                 complete(true, result)
               }).catch(error => complete(false, undefined, message.type === 'window-close' ? 'Window closing is unavailable or no longer current' : message.type === 'command-launch' ? userRaycastCommandLaunchFailure(error) : error instanceof Error ? error.message.slice(0, 512) : `${label} failed`))

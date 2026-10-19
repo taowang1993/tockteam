@@ -446,6 +446,7 @@ api.configureCompatibility({
     send({ type: 'native', extensionId, sessionId, revision: currentAction.revision, eventId: currentAction.eventId, requestId, kind: request.kind, ...(clipboard ? { clipboard: write } : copy ? { text: request.text } : trash ? { paths: request.paths } : app ? { target: request.target, application: request.application } : filesystem ? { path: request.path } : { url: request.url }) })
   }),
   selection: async () => await selectionReads.lookup({ kind: 'text' }) as string,
+  finderSelection: async () => await selectionReads.lookup({ kind: 'finder' }),
   toast: (toast: Omit<Feedback, 'feedbackKind'>) => sendFeedback({ ...toast, feedbackKind: 'toast' }),
   toastLifecycle,
   cache,

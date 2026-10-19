@@ -2681,9 +2681,9 @@ function initializeLauncher(): void {
           const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !signal.aborted
             && owner.webContentsId === capturedOwner.webContentsId && readIsCurrent() && (command.mode === 'menu-bar'
               || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
-          if (!current()) throw Error('Selected text is unavailable for this owner')
+          if (!current()) throw Error('Selection is unavailable for this owner')
           const value = await read(request, current, signal)
-          if (!current()) throw Error('Selected text is unavailable for this owner')
+          if (!current()) throw Error('Selection is unavailable for this owner')
           return value
         }
       },

@@ -31,7 +31,7 @@ test('selection request admission refuses extra, inherited, hidden and accessor 
   const hidden = Object.defineProperty({}, 'kind', { value: 'text' })
   for (const input of [getter, inherited, hidden, { kind: 'text', extra: true }, { kind: 'text', [Symbol('extra')]: true }, null, []]) {
     const result = await settle(f.transport.lookup(input as { kind: 'text' }))
-    assert.match(result.error!, /Invalid selected text request/i)
+    assert.match(result.error!, /Invalid selection request/i)
   }
   assert.equal(reads, 0)
   assert.deepEqual(f.frames, [])
@@ -41,7 +41,7 @@ test('selection results enforce the original request identity and exact result e
   const f = fixture(t), pending = settle(f.transport.lookup({ kind: 'text' })), request = f.frames[0]!
   assert.equal(f.transport.receive({ type: 'native-result', extensionId: owner.extensionId, sessionId: owner.sessionId, revision: 4, requestId: 'selection-1', succeeded: true, result: 'wrong channel' }), false)
   for (const changes of [{ sessionId: 'other-session' }, { extensionId: 'other-extension' }, { revision: 3 }, { requestId: 'selection-2' }, { succeeded: 1 }]) {
-    assert.throws(() => f.reply(request, 'not accepted', changes), /Invalid|Unowned selected text result/i)
+    assert.throws(() => f.reply(request, 'not accepted', changes), /Invalid|Unowned selection result/i)
   }
   assert.equal(f.reply(request, 'wrong channel', { type: 'application-result' }), false)
   f.setRevision(5)
@@ -54,7 +54,7 @@ test('selected text rejects empty, malformed, lossy and oversized provider resul
   for (const value of ['', null, undefined, 1, {}, [], 'x'.repeat(65535), '李'.repeat(21845), '\ud800']) {
     const pending = settle(f.transport.lookup({ kind: 'text' }))
     f.reply(f.frames.at(-1)!, value)
-    assert.equal((await pending).error, 'Selected text returned invalid or oversized results')
+    assert.equal((await pending).error, 'Selection returned invalid or oversized results')
   }
 
   const atLimit = 'x'.repeat(65534)
@@ -66,7 +66,7 @@ test('selected text rejects empty, malformed, lossy and oversized provider resul
 
 test('selection reads are bounded to eight pending requests and do not spend another sequence when busy', async t => {
   const f = fixture(t), reads = Array.from({ length: 8 }, () => settle(f.transport.lookup({ kind: 'text' })))
-  assert.match((await settle(f.transport.lookup({ kind: 'text' }))).error!, /Selected text is busy/)
+  assert.match((await settle(f.transport.lookup({ kind: 'text' }))).error!, /Selection is busy/)
   assert.equal(f.frames.length, 8)
   assert.equal(f.reply(f.frames[0]!, 'first'), true)
   assert.deepEqual(await reads[0], { value: 'first' })
@@ -85,7 +85,7 @@ test('timeouts send one cancellation, ignore late text, and permit a fresh looku
   assert.equal(f.frames.length, 1)
   t.mock.timers.tick(1)
   assert.deepEqual(f.frames[1], { type: 'selection-cancel', extensionId: owner.extensionId, sessionId: owner.sessionId, revision: 4, requestId: 'selection-1' })
-  assert.match((await timed).error!, /Selected text timed out/)
+  assert.match((await timed).error!, /Selection timed out/)
   assert.equal(f.reply(f.frames[0]!, 'late old text'), true)
   const fresh = settle(f.transport.lookup({ kind: 'text' }))
   assert.equal(f.frames[2]!.requestId, 'selection-2')
@@ -98,7 +98,7 @@ test('timeouts send one cancellation, ignore late text, and permit a fresh looku
 test('closing a selection channel rejects every pending read and future request', async t => {
   const f = fixture(t), pending = settle(f.transport.lookup({ kind: 'text' }))
   f.transport.close(); f.transport.close()
-  assert.match((await pending).error!, /Selected text is closed/)
-  assert.match((await settle(f.transport.lookup({ kind: 'text' }))).error!, /Selected text is closed/)
+  assert.match((await pending).error!, /Selection is closed/)
+  assert.match((await settle(f.transport.lookup({ kind: 'text' }))).error!, /Selection is closed/)
   assert.equal(f.frames.length, 1)
 })

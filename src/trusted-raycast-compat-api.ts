@@ -17,7 +17,7 @@ import { snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys } from 
 import type { UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
 import type { UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { createUserRaycastClipboardApi } from './user-raycast-clipboard-api.ts'
-import { snapshotUserRaycastSelectedText } from './user-raycast-selection.ts'
+import { snapshotUserRaycastSelectedText, snapshotUserRaycastFinderItems } from './user-raycast-selection.ts'
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
 import { projectUserRaycastItemIcon } from './user-raycast-item-icon.ts'
 import { projectUserRaycastEmptyView } from './user-raycast-empty-view.ts'
@@ -211,7 +211,7 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { closeMainWindow?: (options: UserRaycastHudOptions) => void | Promise<void>; confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { closeMainWindow?: (options: UserRaycastHudOptions) => void | Promise<void>; confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; finderSelection?: () => unknown; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
 let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
@@ -826,6 +826,17 @@ export async function getSelectedText(): Promise<string> {
   const result = snapshotUserRaycastSelectedText(value)
   if (result === undefined) throw Error('Selected text is empty, invalid or oversized')
   return result
+}
+export async function getSelectedFinderItems(): Promise<Array<{ path: string }>> {
+  const owner = compatibilityOwner, selection = compatibility.finderSelection
+  if (!selection) throw Error('Finder selection is unavailable')
+  const current = (): void => { if (owner !== compatibilityOwner) throw Error('Finder selection is no longer current') }
+  let value: unknown
+  try { value = await selection() } catch (error) { current(); throw error }
+  current()
+  const result = snapshotUserRaycastFinderItems(value)
+  if (result === undefined) throw Error('Finder selection returned invalid or oversized results')
+  return result.map(item => ({ path: item.path }))
 }
 export async function launchCommand(options: UserRaycastCommandLaunchOptions): Promise<void> {
   const provider = commandLauncher, owner = compatibilityOwner, request = snapshotUserRaycastCommandLaunch(options, true)
