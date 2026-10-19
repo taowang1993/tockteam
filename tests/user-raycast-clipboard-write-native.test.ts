@@ -58,6 +58,23 @@ test('clipboard requests check current ownership before and after the one write'
   assert.equal(writes, 1)
 })
 
+test('clipboard requests await asynchronous native preparation and pass the original ownership check', async () => {
+  let called = 0
+  let observedCurrent: (() => boolean) | undefined
+  const isCurrent = () => true
+  await assert.doesNotReject(async () => requestUserRaycastClipboardWrite({ kind: 'clear' }, {
+    isCurrent,
+    write: async (wire: string, current?: () => boolean) => {
+      assert.equal(wire, '{"kind":"clear"}')
+      observedCurrent = current
+      await Promise.resolve(); called++
+      return true
+    },
+  }))
+  assert.equal(called, 1)
+  assert.equal(observedCurrent, isCurrent)
+})
+
 test('clipboard wire limit counts cumulative UTF-8 bytes exactly', () => {
   const fixed = Buffer.byteLength(JSON.stringify({ kind: 'copy', content: { text: '', html: '' }, concealed: false }))
   const remaining = MAX_USER_RAYCAST_CLIPBOARD_WRITE_BYTES - fixed
@@ -70,7 +87,7 @@ test('clipboard wire limit counts cumulative UTF-8 bytes exactly', () => {
 })
 
 test('the native clipboard loader refuses a plain Node caller before reading a module', () => {
-  assert.throws(() => writeUserRaycastMacClipboard('/private/not-a-clipboard/clipboard-native.node', '{}'), /Desktop Main/)
+  assert.throws(() => writeUserRaycastMacClipboard('/private/not-a-clipboard/clipboard-native.node', '{}', () => true), /Desktop Main/)
 })
 
 test('clipboard compiler observer failure closes its process group and removes private output', { skip: process.platform !== 'darwin', timeout: 90_000 }, () => {
@@ -115,9 +132,27 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
     assert.equal(binary.readUInt32BE(0), 0xcafebabe)
     assert.equal(binary.readUInt32BE(4), 2)
     assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
-    const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; write: (wire: string) => boolean }
-    assert.equal(bridge.abiVersion, 1)
+    const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; write: (value: unknown) => boolean; prepare?: (wire: string) => Promise<unknown>; discard?: (value: unknown) => void }
+    assert.equal(bridge.abiVersion, 2)
     assert.throws(() => bridge.write('{}'), /existing Desktop application/i)
+    assert.equal(typeof bridge.prepare, 'function', 'native content preparation must be asynchronous and separately owned')
+    assert.ok(bridge.prepare); assert.ok(bridge.discard)
+    const prepared: unknown[] = []
+    try {
+      const pending = bridge.prepare('{"kind":"clear"}')
+      assert.ok(pending instanceof Promise)
+      prepared.push(await pending)
+      prepared.push(await bridge.prepare('{"kind":"copy","content":{"text":"private fixture"},"concealed":true}'))
+      assert.notEqual(prepared[0], prepared[1])
+      assert.throws(() => bridge.prepare!('{"kind":"clear"}'), /busy/)
+      assert.throws(() => bridge.write(prepared[0]), /existing Desktop application/i)
+      bridge.discard(prepared[0]); bridge.discard(prepared[0])
+      prepared.push(await bridge.prepare('{"kind":"clear"}'))
+      for (const value of prepared) bridge.discard(value)
+      await assert.rejects(bridge.prepare('{}'), /Invalid Clipboard/)
+      prepared.push(await bridge.prepare('{"kind":"clear"}'))
+      assert.throws(() => bridge.discard!({}), /Invalid prepared Clipboard/)
+    } finally { for (const value of prepared) bridge.discard(value) }
   } finally {
     rmSync(root, { recursive: true, force: true })
     for (const pid of compilerRoots) {

@@ -11,7 +11,11 @@ import { deflateSync } from 'node:zlib'
 const { userRaycastMacToolchain } = await import(new URL('../scripts/user-raycast-applications-build.mjs', import.meta.url).href)
 const { stopOwnedChild } = await import(new URL('../scripts/trusted-raycast-process.mjs', import.meta.url).href)
 type Prepared = { clear: boolean; types: Record<string, string>; images: Record<string, { width: number; height: number; rgba?: number[] }>; hasApplication: boolean }
-type Fixture = { prepare: (wire: string) => string; fixtureJPEG: () => string }
+type Fixture = {
+  prepare: (wire: string) => string; fixtureJPEG: () => string
+  prepareAsync: (wire: string) => Promise<unknown>; prepareGated: (wire: string) => Promise<unknown>
+  openGate: () => void; workerState: () => string; consumePrepared: (prepared: unknown) => string; discard: (prepared: unknown) => void
+}
 
 // A first-party two-pixel PNG, with controllable dimensions for metadata-only limit probes.
 function png(width = 2, height = 1) {
@@ -93,6 +97,42 @@ test('native Clipboard content prepares all representations without an applicati
         '{"kind":"copy","content":{"file":"relative"},"concealed":false}', '{"kind":"copy","content":{"text":"x"},"concealed":0}',
         JSON.stringify({ kind: 'copy', content: { text: 'é'.repeat(65536) }, concealed: false }),
         JSON.stringify({ kind: 'copy', content: { file: '/tmp/\0bad' }, concealed: false })]) assert.throws(() => fixture.prepare(wire), /Invalid/)
+    })
+    await t.test('native preparation leaves Main free while two worker jobs are gated, then receipts are consumed once', async () => {
+      const wire = JSON.stringify({ kind: 'copy', content: { text: 'Worker 文', html: '<b>worker</b>' }, concealed: true })
+      const first = fixture.prepareGated(wire), second = fixture.prepareGated('{"kind":"clear"}')
+      const outcomes = Promise.allSettled([first, second])
+      const handles: unknown[] = []
+      try {
+        let observations = 0
+        while (JSON.parse(fixture.workerState()).started !== 2 && observations < 100) {
+          await new Promise(resolve => setTimeout(resolve, 5)); observations++
+        }
+        assert.deepEqual(JSON.parse(fixture.workerState()), { started: 2, onMain: false, hasApplication: false })
+        // This callback runs while both native jobs are still waiting for Main to open their gate.
+        await new Promise<void>(resolve => setImmediate(resolve))
+        assert.throws(() => fixture.prepareAsync('{"kind":"clear"}'), /busy/)
+        fixture.openGate()
+        for (const outcome of await outcomes) { assert.equal(outcome.status, 'fulfilled'); if (outcome.status === 'fulfilled') handles.push(outcome.value) }
+        const content = JSON.parse(fixture.consumePrepared(handles[0]))
+        assert.equal(content.hasApplication, false)
+        assert.equal(Buffer.from(content.types['public.utf8-plain-text'], 'base64').toString(), 'Worker 文')
+        assert.equal(Buffer.from(content.types['public.html'], 'base64').toString(), '<b>worker</b>')
+        assert.equal(content.types['org.nspasteboard.ConcealedType'], '')
+        assert.throws(() => fixture.consumePrepared(handles[0]), /already consumed/)
+        assert.throws(() => fixture.consumePrepared({}), /Invalid prepared/)
+        const clear = JSON.parse(fixture.consumePrepared(handles[1]))
+        assert.deepEqual(clear, { clear: true, types: {}, hasApplication: false })
+        handles.push(await fixture.prepareAsync('{"kind":"clear"}'))
+        fixture.discard(handles[2]); fixture.discard(handles[2])
+        assert.throws(() => fixture.consumePrepared(handles[2]), /already consumed/)
+        await assert.rejects(fixture.prepareAsync('{}'), /Invalid Clipboard/)
+        handles.push(await fixture.prepareAsync('{"kind":"clear"}'))
+      } finally {
+        fixture.openGate()
+        for (const outcome of await outcomes) if (outcome.status === 'fulfilled') fixture.discard(outcome.value)
+        for (const handle of handles) fixture.discard(handle)
+      }
     })
     t.diagnostic(`private root=${root}; compiler PID=${compiler.pid}; process group=-${compiler.pid}=ESRCH; no NSApplication/pasteboard; entries=${readdirSync(root).join(',')}`)
   } finally {

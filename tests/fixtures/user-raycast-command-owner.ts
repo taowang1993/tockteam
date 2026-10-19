@@ -25,9 +25,10 @@ import type { UserRaycastToastAppliedEvent } from '../../src/user-raycast-contra
 import { colorPickerMenu } from '../../src/user-raycast-menu.ts'
 import { inertUserRaycastHudPresenter } from './user-raycast-hud.ts'
 import { requestUserRaycastClipboardWrite } from '../../src/user-raycast-clipboard-write.ts'
+import { publishPreparedUserRaycastClipboard } from '../../src/user-raycast-mac-clipboard.ts'
 
 type OwnerOptions = ConstructorParameters<typeof UserRaycastCommandOwner>[0]
-export async function commandOwnerFixture(t: TestContext, code: string | { module: string }, sourceMode = 'view', overrides: Pick<OwnerOptions, 'resolveInstall' | 'approveLaunch' | 'onRetire'> = {}, extensionId = 'owner-fixture', refreshOptions: { interval?: string; clock?: Pick<ConstructorParameters<typeof UserRaycastMenuRefreshScheduler>[0], 'now' | 'setTimer' | 'clearTimer'>; feedbackClock?: ConstructorParameters<typeof UserRaycastManager>[0]['feedbackClock']; clipboardWrite?: (wire: string) => boolean; native?: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'openWebURL'>; autoApplyToasts?: boolean; hud?: UserRaycastHudPresenter; alert?: UserRaycastAlertPresenter; assets?: Readonly<Record<string, string>> } = {}) {
+export async function commandOwnerFixture(t: TestContext, code: string | { module: string }, sourceMode = 'view', overrides: Pick<OwnerOptions, 'resolveInstall' | 'approveLaunch' | 'onRetire'> = {}, extensionId = 'owner-fixture', refreshOptions: { interval?: string; clock?: Pick<ConstructorParameters<typeof UserRaycastMenuRefreshScheduler>[0], 'now' | 'setTimer' | 'clearTimer'>; feedbackClock?: ConstructorParameters<typeof UserRaycastManager>[0]['feedbackClock']; clipboardWrite?: (wire: string) => boolean; clipboardPrepare?: (wire: string) => Promise<void>; clipboardDiscard?: (wire: string) => void; native?: Pick<ConstructorParameters<typeof UserRaycastManager>[0], 'copyText' | 'openWebURL'>; autoApplyToasts?: boolean; hud?: UserRaycastHudPresenter; alert?: UserRaycastAlertPresenter; assets?: Readonly<Record<string, string>> } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-command-owner-')), source = join(root, 'source'), install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], runtimeMessages: UserRaycastMessage[] = [], errors: string[] = [], pids = new Set<number>(), managers: UserRaycastManager[] = []
   const waiting = new Set<{ predicate: (message: UserRaycastMessage) => boolean; runtime: boolean; resolve: (message: UserRaycastMessage) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>()
   const receive = (message: UserRaycastMessage, runtime = false): void => { (runtime ? runtimeMessages : messages).push(message); for (const entry of waiting) if (entry.runtime === runtime && entry.predicate(message)) { clearTimeout(entry.timer); waiting.delete(entry); entry.resolve(message) } }
@@ -86,7 +87,14 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
       return { update: (json: string) => { const snapshot = JSON.parse(json) as UserRaycastMacMenuSnapshot; menuSnapshots.push(snapshot); native.snapshots.push(snapshot) }, close: () => { native.closed = true; menusClosed++ } }
     },
     nativeImage: { createFromBuffer: (bytes: Buffer) => ({ resize: () => ({ isEmpty: () => false, toPNG: () => bytes }) }) },
-    requestUserRaycastClipboardWrite, writeUserRaycastMacClipboard: (path: string, wire: string) => { assert.equal(path, join(root, "user-raycast", "clipboard-native.node")); clipboardWrites.push(JSON.parse(wire)); return refreshOptions.clipboardWrite?.(wire) ?? true },
+    requestUserRaycastClipboardWrite, writeUserRaycastMacClipboard: (path: string, wire: string, isCurrent: () => boolean) => {
+      assert.equal(path, join(root, 'user-raycast', 'clipboard-native.node'))
+      return publishPreparedUserRaycastClipboard(wire, isCurrent, {
+        prepare: async value => { await refreshOptions.clipboardPrepare?.(value); return value },
+        write: prepared => { clipboardWrites.push(JSON.parse(prepared as string)); return refreshOptions.clipboardWrite?.(prepared as string) ?? true },
+        discard: prepared => refreshOptions.clipboardDiscard?.(prepared as string),
+      })
+    },
     clipboard: { writeText: deny, readText: deny, availableFormats: deny }, shell: { openExternal: deny, openPath: deny, trashItem: deny, showItemInFolder: deny },
   }
   const bindings = argumentMainBindings({ commandOwner: true, nativeMenu: true, menuRefresh: true })

@@ -2691,7 +2691,7 @@ function initializeLauncher(): void {
       writeClipboard: (owner, request, actionIsCurrent) => requestUserRaycastClipboardWrite(request, {
         isCurrent: () => !quitting && !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (command.mode === 'menu-bar'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
-        write: wire => writeUserRaycastMacClipboard(join(trustedCandidateRoot, 'user-raycast', 'clipboard-native.node'), wire),
+        write: (wire, isCurrent) => writeUserRaycastMacClipboard(join(trustedCandidateRoot, 'user-raycast', 'clipboard-native.node'), wire, isCurrent),
       }),
       copyText: (owner, text) => {
         if (trustedRaycastDenyEffectsProofEnabled || command.mode !== 'menu-bar' && !BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && window.webContents.id === owner.webContentsId)) throw new Error('Copy is unavailable for this owner')

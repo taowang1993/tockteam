@@ -65,10 +65,14 @@ export function copyUserRaycastClipboardContent(value: unknown, options?: unknow
 }
 
 /** One current Host operation publishes the complete item, including its privacy marker. */
-export function requestUserRaycastClipboardWrite(value: unknown, deps: Readonly<{ isCurrent: () => boolean; write: (wire: string) => boolean }>): void {
+export function requestUserRaycastClipboardWrite(value: unknown, deps: Readonly<{ isCurrent: () => boolean; write: (wire: string, isCurrent: () => boolean) => boolean | Promise<boolean> }>): void | Promise<void> {
   const request = snapshotUserRaycastClipboardWrite(value)
   if (!request) throw Error('Invalid Clipboard write request')
   if (!deps.isCurrent()) throw Error('Clipboard write is no longer current')
-  if (deps.write(JSON.stringify(request)) !== true) throw Error('Clipboard write was not accepted')
-  if (!deps.isCurrent()) throw Error('Clipboard write is no longer current')
+  const finish = (accepted: boolean): void => {
+    if (accepted !== true) throw Error('Clipboard write was not accepted')
+    if (!deps.isCurrent()) throw Error('Clipboard write is no longer current')
+  }
+  const result = deps.write(JSON.stringify(request), deps.isCurrent)
+  return typeof result === 'boolean' ? finish(result) : Promise.resolve(result).then(finish)
 }

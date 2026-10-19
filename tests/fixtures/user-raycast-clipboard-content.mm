@@ -1,7 +1,11 @@
 #define NAPI_VERSION 8
 #include <node_api.h>
 #include "../../src/user-raycast-clipboard-content.h"
+#include "../../src/user-raycast-clipboard-preparation.h"
 #import <ImageIO/ImageIO.h>
+#include <condition_variable>
+#include <chrono>
+#include <mutex>
 #include <string>
 
 static napi_value json(napi_env env, id value) {
@@ -66,11 +70,54 @@ static napi_value fixtureJPEG(napi_env env, napi_callback_info) {
     return result;
   }
 }
+// The fixture gates the exact production worker/receipt code without any pasteboard function.
+static std::mutex GateMutex;
+static std::condition_variable GateChanged;
+static bool GateOpen = false;
+static std::atomic<unsigned> WorkersStarted{0};
+static std::atomic<bool> WorkerOnMain{false};
+static NSDictionary<NSString *, NSData *> *gatedContent(NSString *wire, BOOL *clear) {
+  WorkerOnMain = NSThread.isMainThread;
+  ++WorkersStarted;
+  std::unique_lock<std::mutex> lock(GateMutex);
+  if (!GateChanged.wait_for(lock, std::chrono::seconds(5), [] { return GateOpen; })) return nil;
+  lock.unlock(); return UserRaycastClipboard::prepare(wire, clear);
+}
+static napi_value prepareAsync(napi_env env, napi_callback_info info) { return UserRaycastClipboardPreparation::prepare(env, info); }
+static napi_value prepareGated(napi_env env, napi_callback_info info) { return UserRaycastClipboardPreparation::prepare(env, info, gatedContent); }
+static napi_value openGate(napi_env env, napi_callback_info) {
+  { std::lock_guard<std::mutex> lock(GateMutex); GateOpen = true; } GateChanged.notify_all();
+  napi_value value; return napi_get_undefined(env, &value) == napi_ok ? value : nullptr;
+}
+static napi_value workerState(napi_env env, napi_callback_info) {
+  return json(env, @{@"started": @(WorkersStarted.load()), @"onMain": @(WorkerOnMain.load()), @"hasApplication": @(NSApp != nil)});
+}
+static napi_value consumePrepared(napi_env env, napi_callback_info info) {
+  @autoreleasepool {
+    auto receipt = UserRaycastClipboardPreparation::handle(env, info);
+    if (!receipt) return nullptr;
+    @try {
+      BOOL clear = NO;
+      NSDictionary *values = UserRaycastClipboardPreparation::take(env, info, &clear);
+      if (!values) return nullptr;
+      NSMutableDictionary *types = [NSMutableDictionary new];
+      for (NSString *type in values) types[type] = [values[type] base64EncodedStringWithOptions:0];
+      return json(env, @{@"clear": @(clear), @"types": types, @"hasApplication": @(NSApp != nil)});
+    } @finally { receipt->discard(); }
+  }
+}
 NAPI_MODULE_INIT() {
   napi_value operation, jpeg;
   if (napi_create_function(env, "prepare", NAPI_AUTO_LENGTH, prepare, nullptr, &operation) != napi_ok
     || napi_set_named_property(env, exports, "prepare", operation) != napi_ok
     || napi_create_function(env, "fixtureJPEG", NAPI_AUTO_LENGTH, fixtureJPEG, nullptr, &jpeg) != napi_ok
     || napi_set_named_property(env, exports, "fixtureJPEG", jpeg) != napi_ok) return nullptr;
+  struct Operation { const char *name; napi_callback callback; };
+  for (const Operation &operation : {Operation{"prepareAsync", prepareAsync}, {"prepareGated", prepareGated}, {"openGate", openGate}, {"workerState", workerState},
+    {"consumePrepared", consumePrepared}, {"discard", UserRaycastClipboardPreparation::discard}}) {
+    napi_value function;
+    if (napi_create_function(env, operation.name, NAPI_AUTO_LENGTH, operation.callback, nullptr, &function) != napi_ok
+      || napi_set_named_property(env, exports, operation.name, function) != napi_ok) return nullptr;
+  }
   return exports;
 }
