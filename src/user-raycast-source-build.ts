@@ -72,9 +72,7 @@ export async function buildUserRaycastSource(options: Readonly<{ source: string;
   if (signal?.aborted) throw new Error('Extension build was canceled')
   const result = readUserRaycastBuildOutput(output, commands, Buffer.from(JSON.stringify({ ...commandManifest, repository: candidate.source })))
   for (const path of files.keys()) if (path.startsWith('assets/') && !result.has(path)) throw new Error('Extension build omitted an approved asset')
-  const menuIcon = typeof name === 'string' && /^[a-zA-Z0-9_.-]{1,128}\.png$/.test(name) ? result.get(`assets/${name}`) : undefined
-  if (candidate.mode === 'menu-bar' && !validMenuIcon(menuIcon)) throw new Error('Built menu icon is missing or unsupported')
-  if (manifest.commands.some(command => command?.mode === 'menu-bar') && validMenuIcon(menuIcon)) result.set('icon.png', menuIcon!)
+  if (candidate.mode === 'menu-bar' && !validMenuIcon(result.get('icon.png'))) throw new Error('Built menu icon is missing or unsupported')
   writeUserRaycastFiles(built, result)
   readFiles(built)
   return built

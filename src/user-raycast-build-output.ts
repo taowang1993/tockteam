@@ -3,11 +3,12 @@ import { isAbsolute, join } from 'node:path'
 import { readFiles } from './user-raycast-install.ts'
 import { readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
 import { UserRaycastFiles } from './user-raycast-file-modes.ts'
+import { validMenuIcon } from './user-raycast-menu.ts'
 
 /** Admit only the supported distribution layout, without reading or publishing source maps. */
 export function readUserRaycastBuildOutput(directory: string, commands: readonly string[], manifest: Buffer): UserRaycastFiles {
   if (!isAbsolute(directory) || !lstatSync(directory).isDirectory()) throw new Error('Extension build output is not a real directory')
-  const expected = JSON.parse(manifest.toString('utf8')) as { name: string }
+  const expected = JSON.parse(manifest.toString('utf8')) as { name: string; icon?: unknown; commands: { mode?: unknown }[] }
   const allowed = new Set(['package.json', 'assets', 'HELP.md', ...commands.flatMap(name => [`${name}.js`, `${name}.js.map`])])
   const present = new Set<string>(), entries = opendirSync(directory)
   try {
@@ -41,6 +42,10 @@ export function readUserRaycastBuildOutput(directory: string, commands: readonly
     const { bytes, mode } = readTrustedRaycastFileSnapshot(join(directory, `${command}.js`), 16 * 1024 * 1024 - 4096 - total)
     if (mode & 0o7000) throw new Error('Extension build output contains a privileged command')
     add(`${command}.js`, bytes, (mode & 0o100) !== 0)
+  }
+  if (expected.commands.some(command => command.mode === 'menu-bar') && typeof expected.icon === 'string' && /^[a-zA-Z0-9_.-]{1,128}\.png$/.test(expected.icon)) {
+    const icon = files.get(`assets/${expected.icon}`)
+    if (validMenuIcon(icon)) add('icon.png', icon!)
   }
   return files
 }

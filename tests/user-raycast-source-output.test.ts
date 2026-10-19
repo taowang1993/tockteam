@@ -77,7 +77,7 @@ fs.writeFileSync(path.join(cwd, 'node_modules/@raycast/api/bin/run.js'), ray);
 
   const workspace = join(root, 'workspace')
   mkdirSync(workspace)
-  const build = (signal?: AbortSignal) => buildUserRaycastSource({ source, candidate, workspace, nodePath: process.execPath, npmPath: npm, signal })
+  const build = (signal?: AbortSignal) => buildUserRaycastSource({ source, candidate, workspace, nodePath: process.execPath, npmPath: npm, ...(signal ? { signal } : {}) })
   return { root, source, candidate, workspace, npm, assetBytes, originalAsset, sourceCommands, generatedHelper, build }
 }
 
@@ -136,4 +136,13 @@ test('command builds omit the unsupported AI provider without changing approved 
   assert.deepEqual(emitted.ai, { instructions: ai.instructions })
   assert.deepEqual(JSON.parse(readFileSync(join(f.source, 'package.json'), 'utf8')).ai, ai)
   assert.equal(digestFiles(readFiles(f.source)), f.candidate.digest)
+})
+
+test('the compatibility menu icon cannot exhaust the room reserved for installation metadata', async t => {
+  const f = fixture(t, { manifest: { icon: 'icon.png', commands: [{ name: 'show', mode: 'view' }, { name: 'background', mode: 'menu-bar' }] } })
+  writeFileSync(join(f.source, 'assets/icon.png'), readFileSync(resolve('assets/icon.png')))
+  for (let index = 0; index < 121; index++) writeFileSync(join(f.source, 'assets', `data-${index}.bin`), Buffer.from([index]))
+  const candidate = { ...f.candidate, digest: digestFiles(readFiles(f.source)), files: 127 }
+  await assert.rejects(buildUserRaycastSource({ source: f.source, candidate, workspace: f.workspace, nodePath: process.execPath, npmPath: f.npm }), /installable|bound/i)
+  assert.equal(existsSync(join(f.workspace, 'built')), false, 'Uninstallable output is rejected before publishing its private candidate tree')
 })
