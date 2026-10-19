@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Native menu raster source390a49bf: bounded JPEG/GIF/WebP+PNG MIME/orientation handoff, shared image pool and cold state, ABI5 public-AppKit module; parent84, independent41/40 overlapping,324 metadata vectors+12 transforms,noEmit0,3P3 fixed. SVG and actual native/guarded/installed/human/full37-group acceptance remain open.",
+  "checkpoint": "Live menu source d9a77534: immediate fresh rows/callbacks through attached public-AppKit ABI6 menu, button-only deferral, settled loading appearance and current matching loading actions. Parent157, independent51 overlapping, global noEmit0;1pre-saveP2 fixed. Actual native setters/tracking/pixels/anchor, SVG, guarded/installed/human/full37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -243,7 +243,7 @@
     },
     {
       "path": "src/user-raycast-desktop-menu.ts",
-      "sha256": "4a05677585cfa2bd4499c14d6077784aadd9267bf68d3c96803ab4084fa848c1"
+      "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164"
     },
     {
       "path": "src/user-raycast-shortcut.ts",
@@ -251,11 +251,11 @@
     },
     {
       "path": "src/user-raycast-mac-menu.ts",
-      "sha256": "c80f2906a164e42a28f402d71b174b4f75643e78fdda8082d433ee22785e1806"
+      "sha256": "61c8e031d5bb35c8f6cdb7b8eb79ecd6a0a52e39daa99972605eb884ea180139"
     },
     {
       "path": "src/user-raycast-menu-native.mm",
-      "sha256": "3d190e95db166a6953f1c1f5e41d7a23f7022bfbcb66430d98c02b3febe48f48"
+      "sha256": "f1c935eb195ed71626ea80df5a0ed053a6d3c9d1bf9c76c1e7331935595612e2"
     },
     {
       "path": "scripts/user-raycast-menu-build.mjs",
@@ -271,7 +271,7 @@
     },
     {
       "path": "tests/user-raycast-menu-build.test.ts",
-      "sha256": "9266928701980540536028fd1c99f852a513a4d4f8b415720b34d2df7635aa23"
+      "sha256": "1bc6a6f7c52cf08e27e63a00a3d62735f816d298eecacd16026cd0ddf12d9bc6"
     },
     {
       "path": "src/user-raycast-menu-lifetime.ts",
@@ -295,11 +295,11 @@
     },
     {
       "path": "tests/user-raycast-desktop-menus.test.ts",
-      "sha256": "73f595de2232ac5aafb0e1a8a78f41c8932f4ac33bf6d0c4180b18036f6106eb"
+      "sha256": "245fdb47d45ff82a02c30c003545d16e75198d71c435d9b9cef512194d78d57c"
     },
     {
       "path": "tests/user-raycast-menu-idle-main.test.ts",
-      "sha256": "bbfda2da8faec5bd5942fde1c87b2c4dd57a06f734a6013628db5afb57fe5529"
+      "sha256": "5ca98fa9a694d6cde234f780e1bb51890138e1164db14565f03a2906080a7a0d"
     },
     {
       "path": "tests/user-raycast-menu-open-queue-main.test.ts",
@@ -315,7 +315,7 @@
     },
     {
       "path": "tests/user-raycast-menu-prepared-controller.test.ts",
-      "sha256": "870203371e9b5cb5cee0431222ebbf1b81eeb530e61f07ed37e51af0764d94f5"
+      "sha256": "05517648ac7e6ab9cdba5cfd44226282d758f83d18dd7dd9e3706998d9235e60"
     },
     {
       "path": "tests/user-raycast-menu-prepared-main.test.ts",
@@ -2160,6 +2160,18 @@
     {
       "path": "tests/user-raycast-menu-raster.test.ts",
       "sha256": "1c905d65d1c63ae78248dc69def5fab27e53f41175d40344c6e5208269da753e"
+    },
+    {
+      "path": "src/user-raycast-menu-reconcile.h",
+      "sha256": "6907f47cc3bd24362267981bfa0223821f95203fd52898b80ad58c1f0ca3d329"
+    },
+    {
+      "path": "tests/user-raycast-menu-live-runtime.test.ts",
+      "sha256": "a9a8cb92e03377e6e61a74210f14f9135490d55c186597c84f062a70d9cae9ba"
+    },
+    {
+      "path": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "sha256": "034d33dc91954f6df2decdbee297eab29d72aace92c5f02fccec68f96aa95fe5"
     }
   ],
   "verification": {
@@ -8292,6 +8304,38 @@
       "installed": false,
       "humanAcceptance": false,
       "fullAcceptance": false
+    },
+    "menuLiveRows": {
+      "sourceCommit": "d9a775342a8bda611bef13ad12cf4476d8f78c00",
+      "beads": "tockteam-qwzg.8.14.12",
+      "evidence": ".beads/reports/2026-10-20-raycast-menu-live-rows.md",
+      "proof": ".beads/reports/2026-10-20-raycast-menu-live-rows.json",
+      "parent": "157/157 =87 focused+70 disjoint related",
+      "independent": "51/51 overlapping",
+      "types": "global noEmit exit0",
+      "inertReconciliation": "1 test,7 stdlib fake-port cases; included in parent87",
+      "nativeABI": 6,
+      "confirmedFindings": 1,
+      "fixed": 1,
+      "unresolvedConfirmed": 0,
+      "finiteLiveRowsSourceAcceptance": true,
+      "hostPublishesFreshWhileTracking": true,
+      "loadingKeepsSettledAppearance": true,
+      "currentLoadingCallbacksRemainUsable": true,
+      "sharedInertAlgorithm": true,
+      "attachedRootRetainedInSource": true,
+      "buttonOnlyDeferredInSource": true,
+      "isolatedUniversalCompileAndConstructorRefusal": true,
+      "actualObjectiveCSetterExecution": false,
+      "actualAppKitTracking": false,
+      "actualButtonAnchorProof": false,
+      "actualImageDraw": false,
+      "nativeAcceptance": false,
+      "browserOrElectronGUI": false,
+      "screenshot": false,
+      "installed": false,
+      "humanAcceptance": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -8435,7 +8479,7 @@
         "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md"
       },
       "beads": "tockteam-qwzg.8.7",
-      "limitations": "Current bounded approved asset/data/built-in/emoji sources, independent per-theme template/fallback, live closed-nine SVG palettes, custom Grid image tint and live Grid swatch contrast have source/DOM/actual first-party-child evidence. Admitted literal families retain native notation for opt-out; shared automatic contrast uses independent clipped sRGB conversions. Full Color formats/ImageLike, pixel parity and actual painting/theme/native/installed matrix remain open. Grid.Item optional icon/tooltip accessory and its conditional footer now have bounded source/DOM/offline first-party-child evidence. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and ABI5 public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints.",
+      "limitations": "Current bounded approved asset/data/built-in/emoji sources, independent per-theme template/fallback, live closed-nine SVG palettes, custom Grid image tint and live Grid swatch contrast have source/DOM/actual first-party-child evidence. Admitted literal families retain native notation for opt-out; shared automatic contrast uses independent clipped sRGB conversions. Full Color formats/ImageLike, pixel parity and actual painting/theme/native/installed matrix remain open. Grid.Item optional icon/tooltip accessory and its conditional footer now have bounded source/DOM/offline first-party-child evidence. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -9503,13 +9547,14 @@
         "menuRosterBaseline": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
         "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
         "nativeMenuPNGArtwork": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
-        "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md"
+        "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+        "menuLiveRows": ".beads/reports/2026-10-20-raycast-menu-live-rows.md"
       },
       "beads": "tockteam-qwzg.8",
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
       "genericMenuRefreshBeads": "tockteam-qwzg.8.14",
       "macMenuBeads": "tockteam-qwzg.8.14.2",
-      "limitations": "Primitive native projection, saved/idle/prepared rows, action/open queues and activated generic refresh/backoff are source/first-party-child/fake-native verified. Actual AppKit sizing/shortcuts/Option/mouse/keyboard/tracking/accessibility and Electron/signed loading remain unverified. General immediate native reconciliation, complex/asynchronous icons, SDK/Color Picker lifecycle parity, full feedback/provider flows and full Desktop/installed/human acceptance remain incomplete. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and ABI5 public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints.",
+      "limitations": "Primitive native projection, saved/idle/prepared rows, action/open queues and activated generic refresh/backoff are source/first-party-child/fake-native verified. Actual AppKit sizing/shortcuts/Option/mouse/keyboard/tracking/accessibility and Electron/signed loading remain unverified. Full native UI acceptance, SVG artwork, SDK/Color Picker lifecycle parity, full feedback/provider flows and full Desktop/installed/human acceptance remain incomplete. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified.",
       "completedMembers": [
         "Up to 32 accepted current clicks run FIFO with original callbacks/revisions and independently awaited fake-native outcomes; null and Disable ownership verified through selected Main and real first-party children",
         "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified",
@@ -9567,10 +9612,11 @@
         "menuRosterBaseline": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
         "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
         "nativeMenuPNGArtwork": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
-        "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md"
+        "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+        "menuLiveRows": ".beads/reports/2026-10-20-raycast-menu-live-rows.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. General live native text/row/icon reconciliation, full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and ABI5 public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints.",
+      "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. Full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified.",
       "completedMembers": [
         "Explicit activation remains separate from install/enablement; current transient menu ownership, accepted callback serialization, null removal and Disable cleanup have first-party source/runtime evidence",
         "Source-wired60s loading/closed-action deadlines, settled-open exemption, private native-handle/session tracking, Color Picker public Menu events and timeout/late-result/whole-group cleanup; real native/Electron/installed behavior still unverified",
@@ -9796,7 +9842,7 @@
         "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter items, Form choices and List/Grid EmptyView images now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline. EmptyView actions reuse the existing owned lane; actual paint, full remote/Finder and markdown images, native/AT/installed and human acceptance remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Private Finder-icon reader source foundation now compiles through the existing helper and has fake-native ownership/strict PNG proof; its ImageLike/resource-pool connection and actual NSWorkspace/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Confirmation HTTP/Finder ImageLike sources now have shared-collection, actual first-party command/owned-loopback and fake-native/Desktop evidence in 2026-10-19-raycast-alert-image-sources.md. Earlier confirmation image-gap statements describe their historical checkpoints. General native-menu remote/Finder artwork and actual Finder/GUI/browser paint/installed/human acceptance remain open. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and ABI5 public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints.",
+      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter items, Form choices and List/Grid EmptyView images now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline. EmptyView actions reuse the existing owned lane; actual paint, full remote/Finder and markdown images, native/AT/installed and human acceptance remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Private Finder-icon reader source foundation now compiles through the existing helper and has fake-native ownership/strict PNG proof; its ImageLike/resource-pool connection and actual NSWorkspace/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Confirmation HTTP/Finder ImageLike sources now have shared-collection, actual first-party command/owned-loopback and fake-native/Desktop evidence in 2026-10-19-raycast-alert-image-sources.md. Earlier confirmation image-gap statements describe their historical checkpoints. General native-menu remote/Finder artwork and actual Finder/GUI/browser paint/installed/human acceptance remain open. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",

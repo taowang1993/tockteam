@@ -1,0 +1,1745 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-19T16:21:27.442Z",
+  "baselineCommit": "587171d1563114f2fa26ff02b5b3b2c87fd8f4c6",
+  "sourceCommit": "d9a775342a8bda611bef13ad12cf4476d8f78c00",
+  "beads": "tockteam-qwzg.8.14.12",
+  "sources": [
+    {
+      "path": "src/user-raycast-desktop-menu.ts",
+      "sha256": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164"
+    },
+    {
+      "path": "src/user-raycast-mac-menu.ts",
+      "sha256": "61c8e031d5bb35c8f6cdb7b8eb79ecd6a0a52e39daa99972605eb884ea180139"
+    },
+    {
+      "path": "src/user-raycast-menu-native.mm",
+      "sha256": "f1c935eb195ed71626ea80df5a0ed053a6d3c9d1bf9c76c1e7331935595612e2"
+    },
+    {
+      "path": "src/user-raycast-menu-reconcile.h",
+      "sha256": "6907f47cc3bd24362267981bfa0223821f95203fd52898b80ad58c1f0ca3d329"
+    },
+    {
+      "path": "tests/user-raycast-menu-build.test.ts",
+      "sha256": "1bc6a6f7c52cf08e27e63a00a3d62735f816d298eecacd16026cd0ddf12d9bc6"
+    },
+    {
+      "path": "tests/user-raycast-menu-prepared-controller.test.ts",
+      "sha256": "05517648ac7e6ab9cdba5cfd44226282d758f83d18dd7dd9e3706998d9235e60"
+    },
+    {
+      "path": "tests/user-raycast-menu-idle-main.test.ts",
+      "sha256": "5ca98fa9a694d6cde234f780e1bb51890138e1164db14565f03a2906080a7a0d"
+    },
+    {
+      "path": "tests/user-raycast-desktop-menus.test.ts",
+      "sha256": "245fdb47d45ff82a02c30c003545d16e75198d71c435d9b9cef512194d78d57c"
+    },
+    {
+      "path": "tests/user-raycast-menu-live-runtime.test.ts",
+      "sha256": "a9a8cb92e03377e6e61a74210f14f9135490d55c186597c84f062a70d9cae9ba"
+    },
+    {
+      "path": "tests/user-raycast-menu-reconcile-native.test.ts",
+      "sha256": "034d33dc91954f6df2decdbee297eab29d72aace92c5f02fccec68f96aa95fe5"
+    }
+  ],
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "nodeRuntime": {
+    "path": ".stage/node-runtime/bin/node",
+    "version": "24.20.0",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "verification": {
+    "sourceCommit": "d9a775342a8bda611bef13ad12cf4476d8f78c00",
+    "beads": "tockteam-qwzg.8.14.12",
+    "evidence": ".beads/reports/2026-10-20-raycast-menu-live-rows.md",
+    "proof": ".beads/reports/2026-10-20-raycast-menu-live-rows.json",
+    "parent": "157/157 =87 focused+70 disjoint related",
+    "independent": "51/51 overlapping",
+    "types": "global noEmit exit0",
+    "inertReconciliation": "1 test,7 stdlib fake-port cases; included in parent87",
+    "nativeABI": 6,
+    "confirmedFindings": 1,
+    "fixed": 1,
+    "unresolvedConfirmed": 0,
+    "finiteLiveRowsSourceAcceptance": true,
+    "hostPublishesFreshWhileTracking": true,
+    "loadingKeepsSettledAppearance": true,
+    "currentLoadingCallbacksRemainUsable": true,
+    "sharedInertAlgorithm": true,
+    "attachedRootRetainedInSource": true,
+    "buttonOnlyDeferredInSource": true,
+    "isolatedUniversalCompileAndConstructorRefusal": true,
+    "actualObjectiveCSetterExecution": false,
+    "actualAppKitTracking": false,
+    "actualButtonAnchorProof": false,
+    "actualImageDraw": false,
+    "nativeAcceptance": false,
+    "browserOrElectronGUI": false,
+    "screenshot": false,
+    "installed": false,
+    "humanAcceptance": false,
+    "fullAcceptance": false
+  },
+  "runs": {
+    "parentFocused": {
+      "name": "raycast-menu-live-final-20261020-c",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-live-final-20261020-c --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-menu-prepared-controller.test.ts tests/user-raycast-menu-live-runtime.test.ts tests/user-raycast-menu-prepared-main.test.ts tests/user-raycast-menu-open-queue-main.test.ts tests/user-raycast-menu-idle-main.test.ts tests/user-raycast-menu-lifetime.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-desktop-menu-main.test.ts tests/user-raycast-menu-api.test.ts tests/user-raycast-menu-build.test.ts tests/user-raycast-menu-reconcile-native.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-prepared-controller.test.ts",
+            "sha256": "05517648ac7e6ab9cdba5cfd44226282d758f83d18dd7dd9e3706998d9235e60"
+          },
+          {
+            "path": "tests/user-raycast-menu-live-runtime.test.ts",
+            "sha256": "a9a8cb92e03377e6e61a74210f14f9135490d55c186597c84f062a70d9cae9ba"
+          },
+          {
+            "path": "tests/user-raycast-menu-prepared-main.test.ts",
+            "sha256": "28070d56698667eb660f25933c116e31fc092741cf49da9cc5e9be7baa3301d6"
+          },
+          {
+            "path": "tests/user-raycast-menu-open-queue-main.test.ts",
+            "sha256": "2a2d38c1d614667c7d5c60dd5d76793203007fb2e6c6ad8dab335d539c1b1673"
+          },
+          {
+            "path": "tests/user-raycast-menu-idle-main.test.ts",
+            "sha256": "5ca98fa9a694d6cde234f780e1bb51890138e1164db14565f03a2906080a7a0d"
+          },
+          {
+            "path": "tests/user-raycast-menu-lifetime.test.ts",
+            "sha256": "a5927698ef2cdb2d5831da383daa7b379e649b17b0d21a4e135b7aa3abf2b1e5"
+          },
+          {
+            "path": "tests/user-raycast-desktop-menu.test.ts",
+            "sha256": "6c482da1abef2966c68b1ba5b4ef7687b6f77aeba4a3bed74ac94a335e25ee03"
+          },
+          {
+            "path": "tests/user-raycast-desktop-menu-main.test.ts",
+            "sha256": "0c24e4fe551bd1f61cec66dd7bc1297157729a961c9dc9a22d93b1516e373ed4"
+          },
+          {
+            "path": "tests/user-raycast-menu-api.test.ts",
+            "sha256": "816f7c32560a8accb4b48e8fb0191960d8518042aa2544c35f94ccaa7dc2f2a0"
+          },
+          {
+            "path": "tests/user-raycast-menu-build.test.ts",
+            "sha256": "1bc6a6f7c52cf08e27e63a00a3d62735f816d298eecacd16026cd0ddf12d9bc6"
+          },
+          {
+            "path": "tests/user-raycast-menu-reconcile-native.test.ts",
+            "sha256": "034d33dc91954f6df2decdbee297eab29d72aace92c5f02fccec68f96aa95fe5"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-menu-prepared-controller.test.ts",
+          "tests/user-raycast-menu-live-runtime.test.ts",
+          "tests/user-raycast-menu-prepared-main.test.ts",
+          "tests/user-raycast-menu-open-queue-main.test.ts",
+          "tests/user-raycast-menu-idle-main.test.ts",
+          "tests/user-raycast-menu-lifetime.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts",
+          "tests/user-raycast-desktop-menu-main.test.ts",
+          "tests/user-raycast-menu-api.test.ts",
+          "tests/user-raycast-menu-build.test.ts",
+          "tests/user-raycast-menu-reconcile-native.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 66187,
+        "rootGroup": 66189,
+        "log": "/tmp/raycast-menu-live-final-20261020-c.log",
+        "files": [
+          "tests/user-raycast-menu-prepared-controller.test.ts",
+          "tests/user-raycast-menu-live-runtime.test.ts",
+          "tests/user-raycast-menu-prepared-main.test.ts",
+          "tests/user-raycast-menu-open-queue-main.test.ts",
+          "tests/user-raycast-menu-idle-main.test.ts",
+          "tests/user-raycast-menu-lifetime.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts",
+          "tests/user-raycast-desktop-menu-main.test.ts",
+          "tests/user-raycast-menu-api.test.ts",
+          "tests/user-raycast-menu-build.test.ts",
+          "tests/user-raycast-menu-reconcile-native.test.ts"
+        ]
+      },
+      "log": "/tmp/raycast-menu-live-final-20261020-c.log",
+      "logSha256": "4e8a5fbc270fbb94116f4b25840c68c85516ad51db47224c1354475772fab859",
+      "summary": [
+        "ℹ tests 87",
+        "ℹ pass 87",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 28250.926541"
+      ],
+      "exitCode": 0
+    },
+    "parentRelated": {
+      "name": "raycast-menu-live-refresh-20261020-final-b",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-live-refresh-20261020-final-b --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-menu-refresh-main.test.ts tests/user-raycast-menu-refresh-owner.test.ts tests/user-raycast-menu-refresh-queue.test.ts tests/user-raycast-menu-refresh-scheduler.test.ts tests/user-raycast-menu-refresh-state.test.ts tests/user-raycast-menu-state.test.ts tests/user-raycast-desktop-menus.test.ts tests/user-raycast-menu-discovery.test.ts tests/user-raycast-menu-projection.test.ts tests/user-raycast-menu-event.test.ts tests/user-raycast-menu-action-keys.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-refresh-main.test.ts",
+            "sha256": "082d41a70c965528c0668fe76f818f7afd1e0d5528caa3f08771691f63e9a8e1"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-owner.test.ts",
+            "sha256": "e00bdb3e2dc8cff68b1b7eeb5563162f01c9479ace29b63f4e3174292131bd5f"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-queue.test.ts",
+            "sha256": "26abad80c26675e908c90f55485d6692e8b540a767251e86cafa95db6d2b0b4d"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+            "sha256": "bd221a94e6856c8543f4a654d2a1d26fea943a6fa78ab82c7382f03841947ce3"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-state.test.ts",
+            "sha256": "18794d3ea9107e6d4eabcf0979b892ecdcde97d9453af9207629785aaf942dc7"
+          },
+          {
+            "path": "tests/user-raycast-menu-state.test.ts",
+            "sha256": "9ce52b039b14ae674d7b9801a0c38c76511584dcbbfa2fcef4a956c077eb763b"
+          },
+          {
+            "path": "tests/user-raycast-desktop-menus.test.ts",
+            "sha256": "245fdb47d45ff82a02c30c003545d16e75198d71c435d9b9cef512194d78d57c"
+          },
+          {
+            "path": "tests/user-raycast-menu-discovery.test.ts",
+            "sha256": "ba44f46d6e823e22fb5abc17a4ae1f84a66983600e5f7bb1fc99f62c4d9392dd"
+          },
+          {
+            "path": "tests/user-raycast-menu-projection.test.ts",
+            "sha256": "ec3cf69b8039b6d8a50d5b860c1dd753de8c1ad7d255dd98ac0b2b06605eb74c"
+          },
+          {
+            "path": "tests/user-raycast-menu-event.test.ts",
+            "sha256": "a4fc3ca9e68eb010650be4518571c1517d1d00aa911c4833b1dc750354fdccda"
+          },
+          {
+            "path": "tests/user-raycast-menu-action-keys.test.ts",
+            "sha256": "472cb2e372e9052c1fefebbd4deb5a13fc3e64ef35fcd081ec08b1ba485e67e7"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-menu-refresh-main.test.ts",
+          "tests/user-raycast-menu-refresh-owner.test.ts",
+          "tests/user-raycast-menu-refresh-queue.test.ts",
+          "tests/user-raycast-menu-refresh-scheduler.test.ts",
+          "tests/user-raycast-menu-refresh-state.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-desktop-menus.test.ts",
+          "tests/user-raycast-menu-discovery.test.ts",
+          "tests/user-raycast-menu-projection.test.ts",
+          "tests/user-raycast-menu-event.test.ts",
+          "tests/user-raycast-menu-action-keys.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 66440,
+        "rootGroup": 66441,
+        "log": "/tmp/raycast-menu-live-refresh-20261020-final-b.log",
+        "files": [
+          "tests/user-raycast-menu-refresh-main.test.ts",
+          "tests/user-raycast-menu-refresh-owner.test.ts",
+          "tests/user-raycast-menu-refresh-queue.test.ts",
+          "tests/user-raycast-menu-refresh-scheduler.test.ts",
+          "tests/user-raycast-menu-refresh-state.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-desktop-menus.test.ts",
+          "tests/user-raycast-menu-discovery.test.ts",
+          "tests/user-raycast-menu-projection.test.ts",
+          "tests/user-raycast-menu-event.test.ts",
+          "tests/user-raycast-menu-action-keys.test.ts"
+        ]
+      },
+      "log": "/tmp/raycast-menu-live-refresh-20261020-final-b.log",
+      "logSha256": "d01b6ae7dbf7a261359a8b5f118e00d11b7ae211415525eb755a61a2ea4abb24",
+      "summary": [
+        "ℹ tests 70",
+        "ℹ pass 70",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 13395.89275"
+      ],
+      "exitCode": 0
+    },
+    "types": {
+      "name": "raycast-menu-live-types-20261020-final",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-live-types-20261020-final node_modules/typescript/bin/tsc --noEmit",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "receipt": {
+        "wrapper": 66444,
+        "rootGroup": 66446,
+        "log": "/tmp/raycast-menu-live-types-20261020-final.log",
+        "files": []
+      },
+      "log": "/tmp/raycast-menu-live-types-20261020-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [],
+      "exitCode": 0
+    },
+    "independent": {
+      "name": "raycast-live-menu-independent-final-20261020",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-live-menu-independent-final-20261020 --test --test-concurrency=4 --test-timeout=90000 --test-reporter=spec tests/user-raycast-menu-prepared-controller.test.ts tests/user-raycast-menu-live-runtime.test.ts tests/user-raycast-menu-reconcile-native.test.ts tests/user-raycast-menu-idle-main.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-desktop-menu-main.test.ts tests/user-raycast-menu-prepared-main.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-prepared-controller.test.ts",
+            "sha256": "05517648ac7e6ab9cdba5cfd44226282d758f83d18dd7dd9e3706998d9235e60"
+          },
+          {
+            "path": "tests/user-raycast-menu-live-runtime.test.ts",
+            "sha256": "a9a8cb92e03377e6e61a74210f14f9135490d55c186597c84f062a70d9cae9ba"
+          },
+          {
+            "path": "tests/user-raycast-menu-reconcile-native.test.ts",
+            "sha256": "034d33dc91954f6df2decdbee297eab29d72aace92c5f02fccec68f96aa95fe5"
+          },
+          {
+            "path": "tests/user-raycast-menu-idle-main.test.ts",
+            "sha256": "5ca98fa9a694d6cde234f780e1bb51890138e1164db14565f03a2906080a7a0d"
+          },
+          {
+            "path": "tests/user-raycast-desktop-menu.test.ts",
+            "sha256": "6c482da1abef2966c68b1ba5b4ef7687b6f77aeba4a3bed74ac94a335e25ee03"
+          },
+          {
+            "path": "tests/user-raycast-desktop-menu-main.test.ts",
+            "sha256": "0c24e4fe551bd1f61cec66dd7bc1297157729a961c9dc9a22d93b1516e373ed4"
+          },
+          {
+            "path": "tests/user-raycast-menu-prepared-main.test.ts",
+            "sha256": "28070d56698667eb660f25933c116e31fc092741cf49da9cc5e9be7baa3301d6"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "--test-reporter=spec",
+          "tests/user-raycast-menu-prepared-controller.test.ts",
+          "tests/user-raycast-menu-live-runtime.test.ts",
+          "tests/user-raycast-menu-reconcile-native.test.ts",
+          "tests/user-raycast-menu-idle-main.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts",
+          "tests/user-raycast-desktop-menu-main.test.ts",
+          "tests/user-raycast-menu-prepared-main.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 66462,
+        "rootGroup": 66463,
+        "log": "/tmp/raycast-live-menu-independent-final-20261020.log",
+        "files": [
+          "tests/user-raycast-menu-prepared-controller.test.ts",
+          "tests/user-raycast-menu-live-runtime.test.ts",
+          "tests/user-raycast-menu-reconcile-native.test.ts",
+          "tests/user-raycast-menu-idle-main.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts",
+          "tests/user-raycast-desktop-menu-main.test.ts",
+          "tests/user-raycast-menu-prepared-main.test.ts"
+        ]
+      },
+      "log": "/tmp/raycast-live-menu-independent-final-20261020.log",
+      "logSha256": "f6222287f66651069aa5dcbdf0c3e730d41c26eb4eb8e3d3c9f480c62774f276",
+      "summary": [
+        "ℹ tests 51",
+        "ℹ pass 51",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 5338.423334"
+      ],
+      "exitCode": 0
+    },
+    "helperPure": {
+      "name": "menu-live-reconcile-20261020-a",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs menu-live-reconcile-20261020-a --test --test-concurrency=1 --test-timeout=90000 --test-reporter=spec tests/user-raycast-menu-reconcile-native.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-reconcile-native.test.ts",
+            "sha256": "034d33dc91954f6df2decdbee297eab29d72aace92c5f02fccec68f96aa95fe5"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "--test-reporter=spec",
+          "tests/user-raycast-menu-reconcile-native.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 65505,
+        "rootGroup": 65506,
+        "log": "/tmp/menu-live-reconcile-20261020-a.log",
+        "files": [
+          "tests/user-raycast-menu-reconcile-native.test.ts"
+        ]
+      },
+      "log": "/tmp/menu-live-reconcile-20261020-a.log",
+      "logSha256": "be05bc11fe32fe1495b25d538ea48972ded39101b18f22dda1ad3d6b321994b8",
+      "summary": [
+        "ℹ tests 1",
+        "ℹ pass 1",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 689.294792"
+      ],
+      "exitCode": 0
+    },
+    "helperRuntime": {
+      "name": "menu-live-runtime-20261020-a",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs menu-live-runtime-20261020-a --test --test-timeout=20000 tests/user-raycast-menu-live-runtime.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-live-runtime.test.ts",
+            "sha256": "a9a8cb92e03377e6e61a74210f14f9135490d55c186597c84f062a70d9cae9ba"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=20000",
+          "tests/user-raycast-menu-live-runtime.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 65066,
+        "rootGroup": 65067,
+        "log": "/tmp/menu-live-runtime-20261020-a.log",
+        "files": [
+          "tests/user-raycast-menu-live-runtime.test.ts"
+        ]
+      },
+      "log": "/tmp/menu-live-runtime-20261020-a.log",
+      "logSha256": "8a22fcd3e86bb924f9117b53fcb52d17d58a82e2c12c3286961deb642422edb6",
+      "summary": [
+        "ℹ tests 1",
+        "ℹ pass 1",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 1020.541583"
+      ],
+      "exitCode": 0
+    }
+  },
+  "tdd": [
+    {
+      "file": "tests/user-raycast-menu-prepared-controller.test.ts",
+      "test": "fresh settled rows replace",
+      "red": "same prepared generation while tracking",
+      "green": "fresh rows/generation/callback while tracking"
+    },
+    {
+      "file": "tests/user-raycast-menu-prepared-controller.test.ts",
+      "test": "a loading render keeps settled",
+      "red": "settled row absent during loading",
+      "green": "settled appearance under fresh inert generation; clicks map to next exact semantic callback"
+    },
+    {
+      "file": "tests/user-raycast-menu-prepared-controller.test.ts",
+      "test": "retained loading rows can invoke",
+      "red": "matching current action held until loading ended",
+      "green": "matching FIFO prefix dispatches under current revision while unmatched suffix stays queued"
+    }
+  ],
+  "review": {
+    "reviewer": "preference_application_lifecycle_review",
+    "allThreeReferences": true,
+    "references": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "confirmedFindings": 1,
+    "fixed": 1,
+    "finalAdditionalConfirmedFindings": 0,
+    "findings": [
+      {
+        "severity": "P2",
+        "path": "src/user-raycast-desktop-menu.ts",
+        "problem": "New retained-loading state blocked callbacks already declared by current render, preventing actions that end loading",
+        "verification": "Public RED->GREEN; both prior failing Main behavior tests pass; final157 plus independent51",
+        "status": "fixed before save"
+      }
+    ],
+    "featureGaps": "Frozen fresh rows and erased settled loading appearance were planned feature gaps; not counted as introduced defects.",
+    "expectationMigrations": {
+      "files": [
+        "tests/user-raycast-menu-idle-main.test.ts",
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "reason": "Host now publishes fresh data/generation while open; native adapter owns actual button deferral",
+      "rosterInIndependentRun": false,
+      "rosterSeparatelyReviewed": true
+    },
+    "coverageLimits": "Inert fake port executes exact shared matching loop, not Objective-C property setters, AppKit tracking, image pixels, anchor deferral or native performance."
+  },
+  "preFinalCorrections": [
+    "Runtime fixture loading generation/shortcut bitmask expectations corrected before first run",
+    "Test assertion never[] narrowing fixed; final noEmit0",
+    "First focused Main failures exposed confirmed loading-action regression",
+    "Later idle and roster failures were old frozen-Host expectations migrated for explicit live-data requirement"
+  ],
+  "cleanup": {
+    "parentAudit": {
+      "createdAt": "2026-10-19T16:19:38.517Z",
+      "receipts": [
+        {
+          "name": "raycast-menu-live-compile-20261020-a",
+          "wrapper": 64889,
+          "rootGroup": 64890,
+          "log": "/tmp/raycast-menu-live-compile-20261020-a.log",
+          "files": [
+            "tests/user-raycast-menu-build.test.ts",
+            "tests/user-raycast-menu-prepared-controller.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 64889,
+              "stopped": true
+            },
+            {
+              "pid": 64890,
+              "stopped": true
+            },
+            {
+              "pid": -64890,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-build.noindex-cufugw",
+              "dev": 16777234,
+              "ino": 477878202,
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 9",
+            "ℹ pass 9",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 2696.76525"
+          ]
+        },
+        {
+          "name": "raycast-menu-live-focused-20261020-a",
+          "wrapper": 65291,
+          "rootGroup": 65294,
+          "log": "/tmp/raycast-menu-live-focused-20261020-a.log",
+          "files": [
+            "tests/user-raycast-menu-prepared-controller.test.ts",
+            "tests/user-raycast-menu-live-runtime.test.ts",
+            "tests/user-raycast-menu-prepared-main.test.ts",
+            "tests/user-raycast-menu-open-queue-main.test.ts",
+            "tests/user-raycast-menu-idle-main.test.ts",
+            "tests/user-raycast-menu-lifetime.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-desktop-menu-main.test.ts",
+            "tests/user-raycast-menu-api.test.ts",
+            "tests/user-raycast-menu-build.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 65291,
+              "stopped": true
+            },
+            {
+              "pid": 65294,
+              "stopped": true
+            },
+            {
+              "pid": -65294,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-oCliCf",
+              "dev": 16777234,
+              "ino": 477879376,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-e0YOOf",
+              "dev": 16777234,
+              "ino": 477880319,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-qDvIqS",
+              "dev": 16777234,
+              "ino": 477880400,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-uHrUqx",
+              "dev": 16777234,
+              "ino": 477880480,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-6JiZPk",
+              "dev": 16777234,
+              "ino": 477881400,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ZspChi",
+              "dev": 16777234,
+              "ino": 477882330,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-csCvAn",
+              "dev": 16777234,
+              "ino": 477883249,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-wIICNm",
+              "dev": 16777234,
+              "ino": 477884172,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-kJCWdD",
+              "dev": 16777234,
+              "ino": 477885090,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-aZuF0g",
+              "dev": 16777234,
+              "ino": 477886009,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vBYyf2",
+              "dev": 16777234,
+              "ino": 477886953,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-y6vjbs",
+              "dev": 16777234,
+              "ino": 477888723,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-build.noindex-pOhBf8",
+              "dev": 16777234,
+              "ino": 477907700,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-XCmuXd",
+              "dev": 16777234,
+              "ino": 477907721,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vdXqDK",
+              "dev": 16777234,
+              "ino": 477909481,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-dwPhea",
+              "dev": 16777234,
+              "ino": 477910403,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-7gP3Vo",
+              "dev": 16777234,
+              "ino": 477911327,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-CsMERN",
+              "dev": 16777234,
+              "ino": 477912255,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9hvQEJ",
+              "dev": 16777234,
+              "ino": 477914016,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-TH39W0",
+              "dev": 16777234,
+              "ino": 477914934,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-uBAMfL",
+              "dev": 16777234,
+              "ino": 477915856,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-nicpLh",
+              "dev": 16777234,
+              "ino": 477917642,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-OFZ6OY",
+              "dev": 16777234,
+              "ino": 477918584,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-4adrAM",
+              "dev": 16777234,
+              "ino": 477919525,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-MilIcw",
+              "dev": 16777234,
+              "ino": 477920466,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-1XPCHt",
+              "dev": 16777234,
+              "ino": 477921409,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-rwSrkg",
+              "dev": 16777234,
+              "ino": 477922349,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-nro4vJ",
+              "dev": 16777234,
+              "ino": 477924975,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-2CDzq8",
+              "dev": 16777234,
+              "ino": 477925916,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-AKNVzv",
+              "dev": 16777234,
+              "ino": 477926858,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-j4Tek8",
+              "dev": 16777234,
+              "ino": 477929480,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JukfMU",
+              "dev": 16777234,
+              "ino": 477931255,
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 85",
+            "ℹ pass 82",
+            "ℹ fail 3",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 36108.397541"
+          ]
+        },
+        {
+          "name": "raycast-menu-live-types-20261020-a",
+          "wrapper": 65292,
+          "rootGroup": 65293,
+          "log": "/tmp/raycast-menu-live-types-20261020-a.log",
+          "files": [],
+          "stopped": [
+            {
+              "pid": 65292,
+              "stopped": true
+            },
+            {
+              "pid": 65293,
+              "stopped": true
+            },
+            {
+              "pid": -65293,
+              "stopped": true
+            }
+          ],
+          "roots": [],
+          "summary": []
+        },
+        {
+          "name": "raycast-menu-live-focused-20261020-b",
+          "wrapper": 65869,
+          "rootGroup": 65870,
+          "log": "/tmp/raycast-menu-live-focused-20261020-b.log",
+          "files": [
+            "tests/user-raycast-menu-prepared-controller.test.ts",
+            "tests/user-raycast-menu-live-runtime.test.ts",
+            "tests/user-raycast-menu-prepared-main.test.ts",
+            "tests/user-raycast-menu-open-queue-main.test.ts",
+            "tests/user-raycast-menu-idle-main.test.ts",
+            "tests/user-raycast-menu-lifetime.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-desktop-menu-main.test.ts",
+            "tests/user-raycast-menu-api.test.ts",
+            "tests/user-raycast-menu-build.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 65869,
+              "stopped": true
+            },
+            {
+              "pid": 65870,
+              "stopped": true
+            },
+            {
+              "pid": -65870,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-63ieoa",
+              "dev": 16777234,
+              "ino": 477933102,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-HBuQet",
+              "dev": 16777234,
+              "ino": 477934034,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JvoKko",
+              "dev": 16777234,
+              "ino": 477934115,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9YEnpa",
+              "dev": 16777234,
+              "ino": 477934195,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-olQTMf",
+              "dev": 16777234,
+              "ino": 477935118,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-AssTMn",
+              "dev": 16777234,
+              "ino": 477936051,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-KFv5CF",
+              "dev": 16777234,
+              "ino": 477936974,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-j1Eykx",
+              "dev": 16777234,
+              "ino": 477937897,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Kjeg8M",
+              "dev": 16777234,
+              "ino": 477938815,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-5YiiqI",
+              "dev": 16777234,
+              "ino": 477939734,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-unOfl3",
+              "dev": 16777234,
+              "ino": 477940654,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-mZsh2h",
+              "dev": 16777234,
+              "ino": 477942424,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-build.noindex-jXT7wO",
+              "dev": 16777234,
+              "ino": 477961351,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-c54V1u",
+              "dev": 16777234,
+              "ino": 477961364,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JAajvN",
+              "dev": 16777234,
+              "ino": 477963123,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-2cehiz",
+              "dev": 16777234,
+              "ino": 477964044,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-mDYl6p",
+              "dev": 16777234,
+              "ino": 477964964,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-W1iYmM",
+              "dev": 16777234,
+              "ino": 477965884,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-2D8IW7",
+              "dev": 16777234,
+              "ino": 477967642,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-FM8XSp",
+              "dev": 16777234,
+              "ino": 477968560,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Q2NA8p",
+              "dev": 16777234,
+              "ino": 477969482,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ZY6vAU",
+              "dev": 16777234,
+              "ino": 477971270,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-50Dyc0",
+              "dev": 16777234,
+              "ino": 477972212,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-joy081",
+              "dev": 16777234,
+              "ino": 477973153,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-HOVy6J",
+              "dev": 16777234,
+              "ino": 477974095,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-VU74qw",
+              "dev": 16777234,
+              "ino": 477975038,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-RnkFio",
+              "dev": 16777234,
+              "ino": 477975978,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-jmjFHy",
+              "dev": 16777234,
+              "ino": 477978603,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-dXswJH",
+              "dev": 16777234,
+              "ino": 477979544,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lnacYT",
+              "dev": 16777234,
+              "ino": 477980486,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Oxj56y",
+              "dev": 16777234,
+              "ino": 477983109,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vyDuaG",
+              "dev": 16777234,
+              "ino": 477984868,
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 86",
+            "ℹ pass 85",
+            "ℹ fail 1",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 25722.455709"
+          ]
+        },
+        {
+          "name": "raycast-menu-live-types-20261020-b",
+          "wrapper": 65877,
+          "rootGroup": 65878,
+          "log": "/tmp/raycast-menu-live-types-20261020-b.log",
+          "files": [],
+          "stopped": [
+            {
+              "pid": 65877,
+              "stopped": true
+            },
+            {
+              "pid": 65878,
+              "stopped": true
+            },
+            {
+              "pid": -65878,
+              "stopped": true
+            }
+          ],
+          "roots": [],
+          "summary": []
+        },
+        {
+          "name": "raycast-menu-live-idle-20261020-c",
+          "wrapper": 66090,
+          "rootGroup": 66091,
+          "log": "/tmp/raycast-menu-live-idle-20261020-c.log",
+          "files": [
+            "tests/user-raycast-menu-idle-main.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 66090,
+              "stopped": true
+            },
+            {
+              "pid": 66091,
+              "stopped": true
+            },
+            {
+              "pid": -66091,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-h1WXeg",
+              "dev": 16777234,
+              "ino": 477986743,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-mWCHe8",
+              "dev": 16777234,
+              "ino": 477988514,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-d1ekVe",
+              "dev": 16777234,
+              "ino": 477989435,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-RrTJ2w",
+              "dev": 16777234,
+              "ino": 477990355,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-SoudZw",
+              "dev": 16777234,
+              "ino": 477991275,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-2QxiKV",
+              "dev": 16777234,
+              "ino": 477993042,
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 6",
+            "ℹ pass 6",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 4327.585583"
+          ]
+        },
+        {
+          "name": "raycast-menu-live-final-20261020-c",
+          "wrapper": 66187,
+          "rootGroup": 66189,
+          "log": "/tmp/raycast-menu-live-final-20261020-c.log",
+          "files": [
+            "tests/user-raycast-menu-prepared-controller.test.ts",
+            "tests/user-raycast-menu-live-runtime.test.ts",
+            "tests/user-raycast-menu-prepared-main.test.ts",
+            "tests/user-raycast-menu-open-queue-main.test.ts",
+            "tests/user-raycast-menu-idle-main.test.ts",
+            "tests/user-raycast-menu-lifetime.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-desktop-menu-main.test.ts",
+            "tests/user-raycast-menu-api.test.ts",
+            "tests/user-raycast-menu-build.test.ts",
+            "tests/user-raycast-menu-reconcile-native.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 66187,
+              "stopped": true
+            },
+            {
+              "pid": 66189,
+              "stopped": true
+            },
+            {
+              "pid": -66189,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-5KoVWN",
+              "dev": 16777234,
+              "ino": 477994144,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-iv4WdX",
+              "dev": 16777234,
+              "ino": 477995299,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-8ESfl8",
+              "dev": 16777234,
+              "ino": 477995437,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-aMkSBC",
+              "dev": 16777234,
+              "ino": 477995519,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-1Dz6O2",
+              "dev": 16777234,
+              "ino": 477996743,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-fg5arH",
+              "dev": 16777234,
+              "ino": 477997715,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-qBjDCI",
+              "dev": 16777234,
+              "ino": 477999518,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-qu9RVd",
+              "dev": 16777234,
+              "ino": 478000478,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-krHIKV",
+              "dev": 16777234,
+              "ino": 478002238,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Hn6B1M",
+              "dev": 16777234,
+              "ino": 478003182,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-OrjJl3",
+              "dev": 16777234,
+              "ino": 478004997,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-cu7lSl",
+              "dev": 16777234,
+              "ino": 478007632,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-build.noindex-l1q9sw",
+              "dev": 16777234,
+              "ino": 478041782,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-2R1JcH",
+              "dev": 16777234,
+              "ino": 478042284,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-X62S0D",
+              "dev": 16777234,
+              "ino": 478044045,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-p27m1I",
+              "dev": 16777234,
+              "ino": 478044966,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-mmWZdt",
+              "dev": 16777234,
+              "ino": 478045886,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-0QX373",
+              "dev": 16777234,
+              "ino": 478046807,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-m6lwKT",
+              "dev": 16777234,
+              "ino": 478048564,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-f1hM6g",
+              "dev": 16777234,
+              "ino": 478049498,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-dBew6R",
+              "dev": 16777234,
+              "ino": 478050424,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-GhVtmI",
+              "dev": 16777234,
+              "ino": 478052214,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-f7ubcL",
+              "dev": 16777234,
+              "ino": 478053156,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-prXQUM",
+              "dev": 16777234,
+              "ino": 478054099,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-wH9FgJ",
+              "dev": 16777234,
+              "ino": 478055039,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-RMLBUP",
+              "dev": 16777234,
+              "ino": 478055982,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-YREVoc",
+              "dev": 16777234,
+              "ino": 478056922,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-qDtCpY",
+              "dev": 16777234,
+              "ino": 478059547,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-8xjC2S",
+              "dev": 16777234,
+              "ino": 478060489,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-f7Eu7U",
+              "dev": 16777234,
+              "ino": 478061432,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-MEvHCV",
+              "dev": 16777234,
+              "ino": 478064053,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xDk5Jd",
+              "dev": 16777234,
+              "ino": 478065813,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-reconcile-5tWZlX.noindex",
+              "dev": 16777234,
+              "ino": 478067577,
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 87",
+            "ℹ pass 87",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 28250.926541"
+          ]
+        },
+        {
+          "name": "raycast-menu-live-refresh-20261020-final",
+          "wrapper": 66188,
+          "rootGroup": 66190,
+          "log": "/tmp/raycast-menu-live-refresh-20261020-final.log",
+          "files": [
+            "tests/user-raycast-menu-refresh-main.test.ts",
+            "tests/user-raycast-menu-refresh-owner.test.ts",
+            "tests/user-raycast-menu-refresh-queue.test.ts",
+            "tests/user-raycast-menu-refresh-scheduler.test.ts",
+            "tests/user-raycast-menu-refresh-state.test.ts",
+            "tests/user-raycast-menu-state.test.ts",
+            "tests/user-raycast-desktop-menus.test.ts",
+            "tests/user-raycast-menu-discovery.test.ts",
+            "tests/user-raycast-menu-projection.test.ts",
+            "tests/user-raycast-menu-event.test.ts",
+            "tests/user-raycast-menu-action-keys.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 66188,
+              "stopped": true
+            },
+            {
+              "pid": 66190,
+              "stopped": true
+            },
+            {
+              "pid": -66190,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-M3S3MK",
+              "dev": 16777234,
+              "ino": 477997740,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-362euw",
+              "dev": 16777234,
+              "ino": 478003158,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-a7azkv",
+              "dev": 16777234,
+              "ino": 478007607,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9vPzYn",
+              "dev": 16777234,
+              "ino": 478010638,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vf1Hra",
+              "dev": 16777234,
+              "ino": 478014754,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-QXFPrx",
+              "dev": 16777234,
+              "ino": 478020150,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-3Ow0H4",
+              "dev": 16777234,
+              "ino": 478023620,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-cykllN",
+              "dev": 16777234,
+              "ino": 478025836,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-mdp7tH",
+              "dev": 16777234,
+              "ino": 478027352,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-dqGCS6",
+              "dev": 16777234,
+              "ino": 478028281,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-8UX2oG",
+              "dev": 16777234,
+              "ino": 478030092,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-PTcWNz",
+              "dev": 16777234,
+              "ino": 478033146,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Zep8zh",
+              "dev": 16777234,
+              "ino": 478035490,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-KHTV41",
+              "dev": 16777234,
+              "ino": 478037683,
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 70",
+            "ℹ pass 69",
+            "ℹ fail 1",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 12586.3805"
+          ]
+        },
+        {
+          "name": "raycast-menu-live-refresh-20261020-final-b",
+          "wrapper": 66440,
+          "rootGroup": 66441,
+          "log": "/tmp/raycast-menu-live-refresh-20261020-final-b.log",
+          "files": [
+            "tests/user-raycast-menu-refresh-main.test.ts",
+            "tests/user-raycast-menu-refresh-owner.test.ts",
+            "tests/user-raycast-menu-refresh-queue.test.ts",
+            "tests/user-raycast-menu-refresh-scheduler.test.ts",
+            "tests/user-raycast-menu-refresh-state.test.ts",
+            "tests/user-raycast-menu-state.test.ts",
+            "tests/user-raycast-desktop-menus.test.ts",
+            "tests/user-raycast-menu-discovery.test.ts",
+            "tests/user-raycast-menu-projection.test.ts",
+            "tests/user-raycast-menu-event.test.ts",
+            "tests/user-raycast-menu-action-keys.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 66440,
+              "stopped": true
+            },
+            {
+              "pid": 66441,
+              "stopped": true
+            },
+            {
+              "pid": -66441,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-j1x70p",
+              "dev": 16777234,
+              "ino": 478068312,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-uu4G5n",
+              "dev": 16777234,
+              "ino": 478070095,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-kHNIze",
+              "dev": 16777234,
+              "ino": 478071869,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-C9Kqn4",
+              "dev": 16777234,
+              "ino": 478077401,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-wGbY1g",
+              "dev": 16777234,
+              "ino": 478084628,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9tlSBF",
+              "dev": 16777234,
+              "ino": 478091879,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-DcYAB2",
+              "dev": 16777234,
+              "ino": 478095959,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-EgO2RV",
+              "dev": 16777234,
+              "ino": 478099082,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-VF378N",
+              "dev": 16777234,
+              "ino": 478101814,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-j6S6Dl",
+              "dev": 16777234,
+              "ino": 478102734,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-uyo038",
+              "dev": 16777234,
+              "ino": 478103657,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-tE0LWY",
+              "dev": 16777234,
+              "ino": 478105428,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-8u5I7B",
+              "dev": 16777234,
+              "ino": 478106346,
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lWJhRJ",
+              "dev": 16777234,
+              "ino": 478107266,
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 70",
+            "ℹ pass 70",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 13395.89275"
+          ]
+        },
+        {
+          "name": "raycast-menu-live-types-20261020-final",
+          "wrapper": 66444,
+          "rootGroup": 66446,
+          "log": "/tmp/raycast-menu-live-types-20261020-final.log",
+          "files": [],
+          "stopped": [
+            {
+              "pid": 66444,
+              "stopped": true
+            },
+            {
+              "pid": 66446,
+              "stopped": true
+            },
+            {
+              "pid": -66446,
+              "stopped": true
+            }
+          ],
+          "roots": [],
+          "summary": []
+        },
+        {
+          "name": "menu-live-runtime-20261020-a",
+          "wrapper": 65066,
+          "rootGroup": 65067,
+          "log": "/tmp/menu-live-runtime-20261020-a.log",
+          "files": [
+            "tests/user-raycast-menu-live-runtime.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 65066,
+              "stopped": true
+            },
+            {
+              "pid": 65067,
+              "stopped": true
+            },
+            {
+              "pid": -65067,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-69YFHu",
+              "dev": 16777234,
+              "ino": 477878288,
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 1",
+            "ℹ pass 1",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 1020.541583"
+          ]
+        }
+      ]
+    },
+    "helperPure": {
+      "helperVerified": true,
+      "wrapper": 65505,
+      "rootGroup": 65506,
+      "wrapperAndGroup": "ESRCH reported by helper; not re-probed",
+      "rootDev": 16777234,
+      "rootIno": 477889665,
+      "privateRootRemoved": true,
+      "compilerAndFixtureGroups": "ESRCH asserted in test"
+    },
+    "independent": {
+      "reviewerVerified": true,
+      "wrapper": 66462,
+      "rootGroup": 66463,
+      "wrapperAndGroup": "ESRCH reported by reviewer; not re-probed",
+      "fixtureLogs": "owned roots removed and groups stopped"
+    },
+    "limitations": "No complete historical descendant PID journal. No prior raster/PNG/older-turn PID re-probes."
+  },
+  "remaining": [
+    "actual AppKit tracking-time setters and submenu/removal/highlighting behavior",
+    "reserved icon slot, text/image pixels, shortcut/Option/mouse/keyboard/accessibility",
+    "actual deferred button anchoring and performance",
+    "SVG native image support, actual decoder availability/drawing",
+    "Electron/signed/installed/human and full37-group acceptance"
+  ],
+  "svgInvestigation": {
+    "readOnly": true,
+    "guaranteedAppKitRuntimeSVGDecodeEstablished": false,
+    "conditionalDirectSVGTypeNotAdded": true,
+    "newFrameworkOrPrivateCoreSVG": false,
+    "sources": [
+      "https://developer.apple.com/documentation/appkit/nsimage/init(data:)",
+      "https://developer.apple.com/documentation/appkit/nsimagerep/imageunfilteredtypes",
+      "https://developer.apple.com/documentation/xcode-release-notes/xcode-12-release-notes/"
+    ]
+  },
+  "ledger": {
+    "pins": 539,
+    "uniqueRequirementGroups": 37,
+    "complete": false,
+    "requirementAuditComplete": false
+  }
+}
