@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
@@ -177,13 +178,13 @@ test('malformed action image packets fail locally, recover on a valid patch, and
       const control = f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="invalid"]')
       assert.ok(control, `${name}: retain the action button`)
       assert.ok(control.querySelector('[data-action-icon-error]'), `${name}: show a local icon error marker`)
-      assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'This action icon cannot be displayed.', `${name}: show owned feedback`)
+      assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This action icon cannot be displayed.', `${name}: show owned feedback`)
       assert.equal(control.querySelector('img'), null, `${name}: do not load malformed content`)
 
       const recovered = action('invalid')
       f.emit(root(recovered)); await flush()
       assert.ok(f.document.querySelector('[data-user-raycast-action="invalid"] [data-slot="action-icon"] img'), `${name}: corrected patch restores the artwork`)
-      assert.equal(f.document.querySelector('[role="alert"]'), null, `${name}: valid patch clears its own feedback`)
+      assert.equal(userRaycastUnhiddenAlert(f.document), null, `${name}: valid patch clears its own feedback`)
     }
 
   } finally { f.close() }
@@ -197,7 +198,7 @@ test('the permitted template rendering mode accepts valid raster image resources
     const control = f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="raster-template"]')!
     assert.ok(control.querySelector('[data-slot="action-icon"] img'))
     assert.equal(control.querySelector('[data-action-icon-error]'), null)
-    assert.equal(f.document.querySelector('[role="alert"]'), null)
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
   } finally { f.close() }
 })
 
@@ -209,10 +210,10 @@ test('valid icon recovery does not clear identical feedback owned by an unrelate
   const f = await setup(root(invalid))
   try {
     await flush()
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'This action icon cannot be displayed.')
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This action icon cannot be displayed.')
     f.outcome('This action icon cannot be displayed.', false, 'independent-failure'); await flush()
     f.emit(root(action('ownership'))); await flush()
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'This action icon cannot be displayed.', 'a valid patch must not clear identical feedback owned by an action outcome')
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This action icon cannot be displayed.', 'a valid patch must not clear identical feedback owned by an action outcome')
   } finally { f.close() }
 })
 
@@ -246,7 +247,7 @@ test('action icons work with toolbar and selected Detail buttons, click and shor
     assert.equal(control.style.color, 'var(--dsw-alias-state-error-primary)')
     active.outcome('Action Failed', false, 'interactive'); await flush()
     assert.equal(control.disabled, false, 'an outcome releases the pending action')
-    assert.equal(active.document.querySelector('[role="alert"]')?.textContent, 'Action Failed')
+    assert.equal(userRaycastUnhiddenAlert(active.document)?.textContent, 'Action Failed')
 
     const shortcut = new active.dom.window.KeyboardEvent('keydown', { key: 'j', metaKey: true, bubbles: true, cancelable: true })
     control.dispatchEvent(shortcut); await flush()

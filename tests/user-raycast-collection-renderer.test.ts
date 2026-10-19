@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
@@ -331,7 +332,7 @@ test('selection failures are visible and acknowledged callbacks finish before it
   const root = { ...frame([{ ...item('First', { id: 'first' }), children: [{ type: 'raycast-action', props: { title: 'Run', actionEventId: 'run' }, children: [] }] }, item('Second', { id: 'second' })]), props: { searchable: true, selectionEventId: 'selection-0' } }
   const f = await setup(root, async event => { if (event.kind === 'selectionChanged' && event.value === 'first') throw Error('Rejected Selection'); if (blocked && event.kind === 'selectionChanged') await held })
   try {
-    assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /Rejected Selection/)
+    assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /Rejected Selection/)
     blocked = true; f.document.querySelector<HTMLElement>('[data-item-id="second"]')!.click(); await flush()
     f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="run"]')!.click(); await flush()
     assert.equal(f.events.some(event => event.kind === 'action'), false)
@@ -381,11 +382,11 @@ test('a successful collection retry clears only its acknowledged error, not the 
   const root = { ...frame([item('First', { id: 'first' }), item('Second', { id: 'second' }), item('Third', { id: 'third' })]), props: { searchable: true, selectionEventId: 'selection-0' } }
   const f = await setup(root, async event => { if (event.kind !== 'selectionChanged') return; if (event.value === 'first') throw Error('Initial Selection Rejected'); if (event.value === 'second') await held; if (event.value === 'third') throw Error('Later Selection Rejected') })
   try {
-    assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /Initial Selection Rejected/)
+    assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /Initial Selection Rejected/)
     f.document.querySelector<HTMLElement>('[data-item-id="second"]')!.click(); await flush()
-    assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /Initial Selection Rejected/, 'A pending retry must not claim success')
-    release(); await flush(); await flush(); assert.equal(f.document.querySelector('[role="alert"]'), null, 'Only a completed current-screen retry clears the old error')
-    f.document.querySelector<HTMLElement>('[data-item-id="third"]')!.click(); await flush(); assert.match(f.document.querySelector('[role="alert"]')?.textContent ?? '', /Later Selection Rejected/)
+    assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /Initial Selection Rejected/, 'A pending retry must not claim success')
+    release(); await flush(); await flush(); assert.equal(userRaycastUnhiddenAlert(f.document), null, 'Only a completed current-screen retry clears the old error')
+    f.document.querySelector<HTMLElement>('[data-item-id="third"]')!.click(); await flush(); assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /Later Selection Rejected/)
   } finally { release(); f.close() }
 })
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { createRequire, registerHooks } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { test } from 'node:test'
@@ -66,7 +67,8 @@ test('public List item icons use bounded leading artwork and literal tooltips wi
     assert.equal(row.querySelector('[data-slot="item-title"]')?.textContent, 'Image Row')
     assert.ok(row.textContent?.includes('Caption')); assert.equal(icon.contains(row.querySelector('[data-slot="item-title"]')), false)
     assert.equal(f.document.querySelector('[data-item-id="Plain Row"] [data-slot="item-icon"]'), null)
-    assert.equal(f.document.querySelector('[role="alert"],script,iframe'), null)
+    assert.equal(f.document.querySelector('script,iframe'), null)
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
   } finally { f.close() }
 })
 
@@ -87,7 +89,7 @@ test('List icons retain the same focused row while tint and inline SVG palettes 
       assert.equal(f.document.activeElement, row); assert.equal(row.querySelector('[data-slot="item-icon"]'), icon)
       assert.equal(icon.querySelector('[data-grid-image-light]')?.getAttribute('aria-hidden'), 'true')
       assert.equal(icon.querySelector('img')!.alt, '')
-      assert.equal(f.document.querySelector('[role="alert"]'), null)
+      assert.equal(userRaycastUnhiddenAlert(f.document), null)
     }
     assert.equal(source.isConnected, false, 'A theme-variant change replaces its own decode, not the row')
     row.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
@@ -107,10 +109,10 @@ test('a bad live List tint palette reports owned feedback and recovers on a fres
     const old = f.document.querySelector('img')!
     f.document.documentElement.style.setProperty('--dsw-alias-label-primary', 'invalid'); await flush()
     assert.deepEqual(errors, []); assert.equal(f.document.querySelector('img'), null)
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'This item icon cannot be displayed.')
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This item icon cannot be displayed.')
     f.applyTheme({ mode: 'dark', skinId: null, revision: 1 }); f.emit(root); await flush()
     const current = f.document.querySelector('img')!
-    assert.ok(current); assert.equal(f.document.querySelector('[role="alert"]'), null)
+    assert.ok(current); assert.equal(userRaycastUnhiddenAlert(f.document), null)
     old.dispatchEvent(new f.dom.window.Event('error'))
     assert.equal(f.document.querySelector('img'), current)
   } finally { f.close() }
@@ -131,7 +133,7 @@ test('List fallback icons survive palette-only changes and ignore stale decode f
     const current = icon.querySelector('img')!
     assert.notEqual(current, shownFallback); assert.equal(current.src, png)
     shownFallback.dispatchEvent(new f.dom.window.Event('error')); primary.dispatchEvent(new f.dom.window.Event('error'))
-    assert.equal(icon.querySelector('img'), current); assert.equal(f.document.querySelector('[role="alert"]'), null)
+    assert.equal(icon.querySelector('img'), current); assert.equal(userRaycastUnhiddenAlert(f.document), null)
     f.view.dispose(); current.dispatchEvent(new f.dom.window.Event('error'))
     assert.equal(icon.querySelector('img'), current)
   } finally { f.close() }
@@ -149,19 +151,22 @@ test('malformed private List icon packets fail locally and a corrected patch cle
     ]) {
       f.emit(frame([{ type: 'raycast-list-item', props: { id: 'Bad', title: 'Bad', ...props }, children: [] }])); await flush()
       assert.equal(f.document.querySelector('img'), null); assert.ok(f.document.querySelector('[data-item-icon-error]'))
-      assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'This item icon cannot be displayed.')
+      assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This item icon cannot be displayed.')
     }
     f.emit(frame([valid])); await flush()
-    assert.ok(f.document.querySelector('[data-slot="item-icon"] img')); assert.equal(f.document.querySelector('[role="alert"]'), null)
+    assert.ok(f.document.querySelector('[data-slot="item-icon"] img')); assert.equal(userRaycastUnhiddenAlert(f.document), null)
     f.outcome('Owned action rejected'); f.emit(frame([valid])); await flush()
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Owned action rejected')
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Owned action rejected')
   } finally { f.close() }
 })
 
 test('optional List icon wrappers admit null values and bound their own tooltip descriptors', async () => {
   for (const icon of [undefined, null, { value: null, tooltip: 'Empty' }, { value: undefined, tooltip: 'Empty' }]) {
     const f = await setup(frame([item('Empty', icon)]))
-    try { assert.equal(f.document.querySelector('[data-slot="item-icon"], [role="alert"]'), null) } finally { f.close() }
+    try {
+      assert.equal(f.document.querySelector('[data-slot="item-icon"]'), null)
+      assert.equal(userRaycastUnhiddenAlert(f.document), null)
+    } finally { f.close() }
   }
   let reads = 0
   const getter = Object.defineProperty({ tooltip: 'Unsafe' }, 'value', { enumerable: true, get: () => { reads++; return png } })

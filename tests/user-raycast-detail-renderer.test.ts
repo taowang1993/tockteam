@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { createRequire } from 'node:module'
 import { test, type TestContext } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
@@ -80,7 +81,7 @@ test('Detail tag callbacks are accessible, pending, recoverable and literal whil
   control().click(); await flush()
   assert.deepEqual(f.events, [{ sessionId: 'session', revision: 1, eventId: 'action-tag', kind: 'action' }]); assert.equal(control().disabled, true)
   control().click(); await flush(); assert.equal(f.events.length, 1)
-  f.outcome(false); assert.equal(control().disabled, false); assert.equal(f.document.querySelector('[role="alert"]')!.textContent, 'Action failed')
+  f.outcome(false); assert.equal(control().disabled, false); assert.equal(userRaycastUnhiddenAlert(f.document)!.textContent, 'Action failed')
   control().click(); await flush(); f.outcome(); assert.equal(control().disabled, false)
 })
 
@@ -151,14 +152,14 @@ test('Detail action failure recovers and loading/text patches retire old control
   const f = await setup(t, tree('Before', true), async () => { if (failing) throw Error('Fixture action rejected') })
   const old = f.document.querySelector<HTMLButtonElement>('[aria-label="Extension Detail"] button')!
   old.click(); await flush()
-  assert.equal(old.disabled, false); assert.match(f.document.querySelector('[role="alert"]')!.textContent!, /Fixture action rejected/)
+  assert.equal(old.disabled, false); assert.match(userRaycastUnhiddenAlert(f.document)!.textContent!, /Fixture action rejected/)
   failing = false; f.emit(tree('After', false))
   const region = f.document.querySelector<HTMLElement>('[aria-label="Extension Detail"]')!
   assert.equal(region.getAttribute('aria-busy'), 'false'); assert.equal(region.querySelector('[data-slot="detail-text"]')?.textContent, 'After')
   const before = f.events.length; old.click(); await flush(); assert.equal(f.events.length, before)
   const current = region.querySelector<HTMLButtonElement>('button')!
   current.click(); await flush(); assert.equal(current.disabled, true); assert.equal(f.events.at(-1)?.revision, 1)
-  f.outcome(false); assert.equal(current.disabled, false); assert.equal(f.document.querySelector('[role="alert"]')!.textContent, 'Action failed')
+  f.outcome(false); assert.equal(current.disabled, false); assert.equal(userRaycastUnhiddenAlert(f.document)!.textContent, 'Action failed')
   current.click(); await flush(); f.outcome(); assert.equal(current.disabled, false)
 })
 
@@ -173,7 +174,7 @@ test('a waiting Detail action cannot use its handle after queued selection repla
   f.emit(tree('second')); release(); await flush(); await flush()
   assert.equal(f.events.some(event => event.kind === 'action'), false)
   assert.equal(f.document.querySelector('[aria-label="Selected Item Detail"] [data-slot="detail-text"]')?.textContent, 'second')
-  assert.match(f.document.querySelector('[role="alert"]')!.textContent!, /Detail action is no longer visible/)
+  assert.match(userRaycastUnhiddenAlert(f.document)!.textContent!, /Detail action is no longer visible/)
 })
 
 test('standalone Detail uses its owning Back handle and ignores a replacement session or disposed view', async t => {

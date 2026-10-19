@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
@@ -105,7 +106,7 @@ test('EmptyView artwork is decorative, contained, masked, tinted and stable acro
       const svg = Buffer.from(image.src.split(',')[1]!, 'base64').toString('utf8')
       assert.ok(svg.includes(`fill="${userRaycastImageTint('raycast-primary-text', palette)}"`), `${palette.mode}/${palette.skinId}: template follows theme tokens`)
       assert.equal(f.document.activeElement, f.document.body)
-      assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]'), null)
+      assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]'), null)
     }
   } finally { f.close() }
 })
@@ -159,12 +160,12 @@ test('query and loading transitions retire stale EmptyView image callbacks', asy
     assert.ok(image, f.document.body.innerHTML)
     input.value = 'No Colors'; input.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await flush()
     image!.dispatchEvent(new f.dom.window.Event('error')); await flush()
-    assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]'), null, 'a pre-query decode cannot report a new error')
+    assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]'), null, 'a pre-query decode cannot report a new error')
     const afterQuery = f.document.querySelector<HTMLImageElement>('[data-slot="empty-view-icon"] img')!
     f.emit(frame([empty('query', { iconLight: png, iconDark: png })], false, { isLoading: true })); await flush()
     assert.equal(f.document.querySelector('[data-slot="empty-view-icon"]'), null)
     afterQuery.dispatchEvent(new f.dom.window.Event('error')); await flush()
-    assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]'), null, 'loading retires image callbacks from the old empty state')
+    assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]'), null, 'loading retires image callbacks from the old empty state')
     assert.ok(f.document.querySelector('[data-slot="collection-loading"]'))
   } finally { f.close() }
 })
@@ -185,15 +186,15 @@ test('EmptyView malformed icon packets never load and corrected patches clear on
       const owner = f.document.querySelector<HTMLElement>('[data-slot="empty-view"]')!
       assert.equal(owner.querySelector('[data-slot="empty-view-icon"] img'), null, `${name}: invalid resource is never loaded`)
       assert.ok(owner.matches('[data-empty-image-error]'), `${name}: mark the owning empty-view frame`)
-      assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]')?.textContent, 'Some empty view artwork could not be displayed.')
+      assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]')?.textContent, 'Some empty view artwork could not be displayed.')
       f.emit(frame([valid])); await flush()
       assert.ok(f.document.querySelector('[data-slot="empty-view-icon"] img'))
-      assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]'), null)
+      assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]'), null)
     }
     f.emit(frame([empty('valid', { iconLight: png })])); await flush()
     f.outcome('unrelated', false, 'Some empty view artwork could not be displayed.'); await flush()
     f.emit(frame([valid])); await flush()
-    assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]')?.textContent, 'Some empty view artwork could not be displayed.', 'art recovery cannot clear identical action-owned feedback')
+    assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]')?.textContent, 'Some empty view artwork could not be displayed.', 'art recovery cannot clear identical action-owned feedback')
   } finally { f.close() }
 })
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
@@ -184,15 +185,15 @@ test('malformed Detail Label and Tag icon packets never load and valid patches r
       const owner = f.document.querySelector(kind === 'label' ? 'dd' : '[data-user-raycast-action="action-0"]')!
       assert.equal(owner.querySelector('[data-slot="detail-metadata-icon"] img'), null, `${name}/${kind}: invalid resource is not loaded`)
       assert.ok(owner.textContent?.includes(kind === 'label' ? 'Ada Lovelace' : 'Open Profile'), `${name}/${kind}: retain readable metadata`)
-      assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Some Detail metadata could not be displayed.', `${name}/${kind}: report owned feedback`)
+      assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Some Detail metadata could not be displayed.', `${name}/${kind}: report owned feedback`)
       f.emit(tree(kind === 'label' ? labelIcon() : tagList(tagIcon()))); await flush()
       assert.ok(f.document.querySelector('[data-slot="detail-metadata-icon"] img'), `${name}/${kind}: valid patch restores icon`)
-      assert.equal(f.document.querySelector('[role="alert"]'), null, `${name}/${kind}: valid patch clears its error`)
+      assert.equal(userRaycastUnhiddenAlert(f.document), null, `${name}/${kind}: valid patch clears its error`)
     }
     f.emit(tree(broken({ ...imageProps(), iconRenderingLight: 'stretch', iconRenderingDark: 'stretch' }, 'label'))); await flush()
     f.outcome('unrelated-action', false, 'Some Detail metadata could not be displayed.'); await flush()
     f.emit(tree(labelIcon())); await flush()
-    assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Some Detail metadata could not be displayed.', 'recovery does not clear matching text owned by an unrelated action outcome')
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Some Detail metadata could not be displayed.', 'recovery does not clear matching text owned by an unrelated action outcome')
   } finally { f.close() }
 })
 
@@ -237,7 +238,7 @@ test('selected-item Detail Tag icons follow the selected row and retire old cont
     const secondImage = second.querySelector('img')!
     firstImage.dispatchEvent(new f.dom.window.Event('error')); await flush()
     assert.equal(second.querySelector('img'), secondImage, 'a retired pane image cannot repaint the selected tag')
-    assert.equal(f.document.querySelector('[role="alert"]'), null)
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
     first.click(); await flush()
     assert.equal(f.events.length, 0, 'a retired selected Detail callback cannot run')
     second.click(); await flush()

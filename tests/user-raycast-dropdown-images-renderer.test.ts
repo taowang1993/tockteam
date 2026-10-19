@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
@@ -88,7 +89,7 @@ test('List and Grid filter choices render optional icons beside unchanged labels
       assert.equal(icon.querySelector('img')?.alt, '')
       assert.equal(icon.title, 'Image Type')
       assert.equal(choices[0]!.getAttribute('aria-label'), null)
-      assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]'), null)
+      assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]'), null)
     } finally { f.close() }
   }
 })
@@ -129,7 +130,7 @@ test('dropdown template and tint icons follow all eight palettes without disturb
         assert.equal(image.alt, '')
       }
       assert.equal(f.document.activeElement, search, `${palette.mode}/${palette.skinId}: keep filter query focused`)
-      assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]'), null)
+      assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]'), null)
     }
     assert.equal(f.trigger(), trigger)
     assert.equal(f.choices()[0], choice)
@@ -162,7 +163,7 @@ test('fallback dropdown icons promote on failure and stale decodes cannot change
     const current = f.trigger().querySelector<HTMLImageElement>('[data-slot="dropdown-icon"] img')!
     shownFallback.dispatchEvent(new f.dom.window.Event('error')); staleChoiceIcon.dispatchEvent(new f.dom.window.Event('error'))
     assert.equal(f.trigger().querySelector('img'), current, 'retired fallback and choice callbacks cannot repaint the patched filter')
-    assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]'), null)
+    assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]'), null)
 
     f.emit(root); await flush()
     f.query('Choice'); await flush()
@@ -203,12 +204,12 @@ test('invalid dropdown icon pairs never load, and a corrected patch clears only 
       const errorFrame = f.document.querySelector('[data-dropdown-icon-error="true"]')
       assert.ok(errorFrame, `${name}: mark the invalid icon owner`)
       assert.equal(errorFrame!.querySelector('img'), null, `${name}: do not create an image that could load`)
-      assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]')?.textContent, 'Some filter icons could not be displayed.')
+      assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]')?.textContent, 'Some filter icons could not be displayed.')
       const corrected = frame()
       corrected.children[0]!.children[0]!.children = [valid, option('plain', 'Plain Text')]
       f.emit(corrected); await flush()
       assert.equal(f.document.querySelector('[data-dropdown-icon-error="true"]'), null)
-      assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]'), null)
+      assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]'), null)
       assert.ok(f.document.querySelector('[data-slot="dropdown-icon"] img'))
     }
     const bad = option('image', 'Images', { iconLight: png })
@@ -217,7 +218,7 @@ test('invalid dropdown icon pairs never load, and a corrected patch clears only 
     f.outcome('Some filter icons could not be displayed.'); await flush()
     const corrected = frame(); corrected.children[0]!.children[0]!.children = [valid]
     f.emit(corrected); await flush()
-    assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]')?.textContent, 'Some filter icons could not be displayed.', 'matching text from an unrelated action outcome remains owned by that outcome')
+    assert.equal(userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]')?.textContent, 'Some filter icons could not be displayed.', 'matching text from an unrelated action outcome remains owned by that outcome')
   } finally { f.close() }
 })
 
