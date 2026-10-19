@@ -34,7 +34,7 @@ inline std::optional<Region> resolve(UserRaycastMenuSVGGradient::Resources& reso
   if (!matrix) return {};
   if ((*matrix)[0]*(*matrix)[3]-(*matrix)[1]*(*matrix)[2]==0) { Region empty; empty.kind=Kind::Empty; return empty; }
   scope=resources.scopeAt(index,scope);
-  NSDictionary *style=resources.styleAt(index,scope); if (!style) return {};
+  NSDictionary *style=resources.styleAt(index,scope,0,UserRaycastMenuSVGPrimitives::Purpose::Geometry); if (!style) return {};
   Region result; result.kind=Kind::Resource; result.index=index; result.matrix=*matrix;
   // clipPath changes coordinates but creates no viewport. Child percentages
   // retain the nearest SVG viewport even in object-bounding-box units.

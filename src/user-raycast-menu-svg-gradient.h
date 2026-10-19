@@ -16,20 +16,25 @@ struct Paint {
   std::vector<Stop> stops;
 };
 // Ephemeral use-shadow scopes; the serialized model and source indices stay
-// immutable. Inherited paint references retain the scope of their declaration.
+// immutable. Inherited references retain the scope of their declaration.
 struct Scope {
   NSUInteger root;
   NSDictionary *style;
   Scope *parent;
   NSMutableDictionary *computed=nil;
+  NSMutableDictionary *geometryComputed=nil;
 };
-struct References { Scope *fill=nullptr, *stroke=nullptr; };
+struct References { Scope *fill=nullptr, *stroke=nullptr, *clip=nullptr, *mask=nullptr; };
 inline References references(NSDictionary *specified, References inherited, Scope *scope) {
   for (NSString *key in @[@"fill",@"stroke"]) {
     id value=specified[key];
     bool inherit=!value || [@[@"inherit",@"unset",@"revert",@"revert-layer"] containsObject:value];
     if (!inherit) ([key isEqual:@"fill"] ? inherited.fill : inherited.stroke)=scope;
   }
+  // Clipping and masking are noninherited: only an explicit inherit keeps the
+  // parent's declaration scope. Their other defaulting values resolve here.
+  if (![specified[@"clip-path"] isEqual:@"inherit"]) inherited.clip=scope;
+  if (![specified[@"mask"] isEqual:@"inherit"]) inherited.mask=scope;
   return inherited;
 }
 struct Resources {
@@ -37,11 +42,13 @@ struct Resources {
   std::array<NSInteger,512> parents{};
   std::array<NSUInteger,512> ends{};
   NSMutableArray *computed;
+  NSMutableArray *geometryComputed;
   size_t work=0, styles=0;
-  explicit Resources(const UserRaycastMenuSVG::Model& model) : nodes(model.value[@"nodes"]), computed([NSMutableArray arrayWithCapacity:nodes.count]) {
+  explicit Resources(const UserRaycastMenuSVG::Model& model) : nodes(model.value[@"nodes"]), computed([NSMutableArray arrayWithCapacity:nodes.count]), geometryComputed([NSMutableArray arrayWithCapacity:nodes.count]) {
     parents.fill(-1);
     for (NSUInteger i=0;i<nodes.count;++i) {
       [computed addObject:NSNull.null];
+      [geometryComputed addObject:NSNull.null];
       ends[i]=i+1;
       for (id child in nodes[i][@"children"]) if ([child isKindOfClass:NSNumber.class]) parents[[child unsignedIntegerValue]]=NSInteger(i);
     }
@@ -52,23 +59,32 @@ struct Resources {
     while (scope && !(scope->root<=index && index<ends[scope->root])) scope=scope->parent;
     return scope;
   }
-  NSDictionary *styleAt(NSUInteger index, Scope *scope=nullptr, size_t depth=0) {
+  NSDictionary *styleAt(NSUInteger index, Scope *scope=nullptr, size_t depth=0,
+                        UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint) {
     if (index>=nodes.count || depth>32) return nil;
     scope=scopeAt(index,scope);
     if (scope && index==scope->root) return scope->style;
-    id cached=scope ? scope->computed[@(index)] : computed[index];
+    bool geometry=purpose==UserRaycastMenuSVGPrimitives::Purpose::Geometry;
+    NSMutableArray *cache=geometry ? geometryComputed : computed;
+    NSMutableDictionary *scopeCache=scope ? (geometry ? scope->geometryComputed : scope->computed) : nil;
+    id cached=scope ? scopeCache[@(index)] : cache[index];
     if (cached && cached!=NSNull.null) return cached;
     if (++styles>8192) return nil;
-    NSDictionary *parent=parents[index]<0 ? UserRaycastMenuSVGStyle::initial() : styleAt(NSUInteger(parents[index]),scope,depth+1);
+    NSDictionary *parent=parents[index]<0 ? UserRaycastMenuSVGStyle::initial() : styleAt(NSUInteger(parents[index]),scope,depth+1,purpose);
     if (!parent) return nil;
     NSDictionary *node=nodes[index], *cascaded=UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent);
+    if (geometry) cascaded=UserRaycastMenuSVGStyle::geometryContext(cascaded);
     if (UserRaycastMenuSVGStyle::needsFontQuery(node,cascaded)) return nil;
     auto style=UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
     if (!style) return nil;
     if (scope) {
-      if (!scope->computed) scope->computed=[NSMutableDictionary dictionary];
-      scope->computed[@(index)]=*style;
-    } else computed[index]=*style;
+      if (!scopeCache) {
+        scopeCache=[NSMutableDictionary dictionary];
+        if (geometry) scope->geometryComputed=scopeCache;
+        else scope->computed=scopeCache;
+      }
+      scopeCache[@(index)]=*style;
+    } else cache[index]=*style;
     return *style;
   }
 };

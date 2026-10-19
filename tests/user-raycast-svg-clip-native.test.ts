@@ -39,6 +39,16 @@ int main() {
     if ([payload[@"workUsed"] isKindOfClass:NSNumber.class]) resources.work=[payload[@"workUsed"] unsignedIntegerValue];
     NSArray *nodes = model->value[@"nodes"];
     NSDictionary *shape = [nodes lastObject];
+    if ([payload[@"referenceScope"] boolValue]) {
+      Scope parent{0,UserRaycastMenuSVGStyle::initial(),nullptr};
+      Scope current{nodes.count-1,UserRaycastMenuSVGStyle::initial(),&parent};
+      UserRaycastMenuSVGGradient::References inherited{&parent,&parent,&parent,&parent};
+      auto references=UserRaycastMenuSVGGradient::references(shape[@"style"] ?: @{},inherited,&current);
+      auto name=[&](Scope *scope) -> NSString * { return scope==&parent ? @"parent" : scope==&current ? @"current" : @"none"; };
+      NSDictionary *scopes=@{@"fill":name(references.fill),@"stroke":name(references.stroke),@"clip":name(references.clip),@"mask":name(references.mask)};
+      NSData *output=[NSJSONSerialization dataWithJSONObject:@{@"read":@YES,@"scopes":scopes} options:0 error:nil];
+      std::cout.write(static_cast<const char *>(output.bytes),output.length); std::cout << '\n'; continue;
+    }
     NSArray *boxData=payload[@"box"], *viewportData=payload[@"viewport"];
     Box box=boxData ? Box{[boxData[0] doubleValue],[boxData[1] doubleValue],[boxData[2] doubleValue],[boxData[3] doubleValue]} : Box{10,20,30,40};
     double width=viewportData ? [viewportData[0] doubleValue] : 100;
@@ -77,6 +87,8 @@ int main() {
       @"fontSize": fontSize,
       @"scopeRoot": scopeRoot
     } mutableCopy];
+    if ([payload[@"inspectPaintStyle"] boolValue] && region->kind==Kind::Resource)
+      regionData[@"paintStyleAccepted"]=@(resources.styleAt(region->index,region->scope)!=nil);
     if ([payload[@"inspectClipRect"] boolValue] && region->kind==Kind::Resource) {
       NSArray *children=resources.nodes[region->index][@"children"];
       if ([children count]) {
@@ -129,6 +141,7 @@ type Region = Readonly<{
   fontSize: number | null
   scopeRoot: number | null
   childRect?: number[]
+  paintStyleAccepted?: boolean
 }>
 type Vector = Readonly<{
   name: string
@@ -141,6 +154,9 @@ type Vector = Readonly<{
   scopeParentFont?: number
   scopeParentRule?: string
   inspectClipRect?: boolean
+  inspectPaintStyle?: boolean
+  referenceScope?: boolean
+  expectedScopes?: Readonly<{ fill: string; stroke: string; clip: string; mask: string }>
 }>
 const identity = [1, 0, 0, 1, 0, 0]
 const none = (): Region => ({ kind: 'None', index: 0, matrix: identity, width: 0, height: 0, hasStyle: false, clipRule: null, fontSize: null, scopeRoot: null })
@@ -179,6 +195,9 @@ add('zero viewport width is rejected', xml('<clipPath id="clip"/>'), () => null,
 add('viewport above maximum side is rejected', xml('<clipPath id="clip"/>'), () => null, { viewport: [4097, 50] })
 add('viewport above maximum pixel area is rejected', xml('<clipPath id="clip"/>'), () => null, { viewport: [4096, 4096] })
 add('clip resource work budget exhaustion is rejected', xml('<clipPath id="clip"/>'), () => null, { workUsed: 8192 })
+add('unused stroke ex does not require a clip geometry font query or poison Paint style caches', xml('<clipPath id="clip" stroke-width="1ex"><rect width="1" height="1"/></clipPath>'), index => ({ ...resource(index, identity), paintStyleAccepted: false }), { inspectPaintStyle: true })
+add('unused overflowing stroke em does not reject clip definition geometry', xml('<clipPath id="clip" font-size="20px" stroke-width="1000000000em"><rect width="1" height="1"/></clipPath>'), index => ({ ...resource(index, identity, 100, 50, 'nonzero', 20), paintStyleAccepted: false }), { inspectPaintStyle: true })
+add('actual clip font-size ex still requires the deferred font query', xml('<clipPath id="clip" font-size="1ex"><rect width="1em" height="1em"/></clipPath>'), () => null)
 
 const ancestrySVG = '<svg><defs clip-rule="evenodd" font-size="20px"><clipPath id="clip" clipPathUnits="userSpaceOnUse"/></defs><rect width="30" height="40" clip-rule="nonzero" font-size="8px" clip-path="url(#clip)"/></svg>'
 add('definition clip-rule and font-size come from resource ancestry, not the referencing shape', ancestrySVG, index => resource(index, identity, 100, 50, 'evenodd', 20))
@@ -202,6 +221,14 @@ vectors.push({
   name: 'specified root values override the explicit copy caller context', model: specifiedCopyModel, scopeRoot: copyRoot, scopeParentFont: 24, scopeParentRule: 'evenodd',
   expected: resource(clipReference(specifiedCopyModel), identity, 100, 50, 'nonzero', 8, copyRoot),
 })
+const geometryCopyModel = makeModel(copyScopeSVG.replace('<clipPath id="inside"', '<clipPath stroke-width="1ex" id="inside"'))
+vectors.push({ name: 'geometry definition cache is separate inside a computed copy scope', model: geometryCopyModel, scopeRoot: copyRoot, scopeParentFont: 24, scopeParentRule: 'evenodd', inspectPaintStyle: true, expected: { ...resource(clipReference(geometryCopyModel), identity, 100, 50, 'evenodd', 24, copyRoot), paintStyleAccepted: false } })
+for (const keyword of ['', 'inherit', 'unset', 'revert', 'revert-layer', 'initial']) {
+  const attributes = keyword ? ['fill', 'stroke', 'clip-path', 'mask'].map(key => `${key}="${keyword}"`).join(' ') : ''
+  const inheritedPaint = ['', 'inherit', 'unset', 'revert', 'revert-layer'].includes(keyword)
+  vectors.push({ name: `reference declaration scopes for ${keyword || 'absent values'}`, model: makeModel(`<svg><rect ${attributes}/></svg>`), referenceScope: true, expected: null, expectedScopes: { fill: inheritedPaint ? 'parent' : 'current', stroke: inheritedPaint ? 'parent' : 'current', clip: keyword === 'inherit' ? 'parent' : 'current', mask: keyword === 'inherit' ? 'parent' : 'current' } })
+}
+vectors.push({ name: 'explicit effect references retain their declaration scope', model: makeModel('<svg><defs><clipPath id="c"/><mask id="m"/></defs><rect fill="none" stroke="none" clip-path="url(#c)" mask="url(#m)"/></svg>'), referenceScope: true, expected: null, expectedScopes: { fill: 'current', stroke: 'current', clip: 'current', mask: 'current' } })
 
 test('native SVG clip reference resolves bounded coordinate regions and definition context', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-clip-expanded-'))
@@ -222,6 +249,8 @@ test('native SVG clip reference resolves bounded coordinate regions and definiti
       name: vector.name, model: vector.model, box: vector.box, viewport: vector.viewport,
       workUsed: vector.workUsed, scopeRoot: vector.scopeRoot, scopeParentFont: vector.scopeParentFont,
       scopeParentRule: vector.scopeParentRule, inspectClipRect: vector.inspectClipRect,
+      inspectPaintStyle: vector.inspectPaintStyle,
+      referenceScope: vector.referenceScope,
     })).join('\n') + '\n'
     const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
     const result = await runOwned(reader, input, 15_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
@@ -230,11 +259,13 @@ test('native SVG clip reference resolves bounded coordinate regions and definiti
     const actual = result.stdout.trimEnd().split('\n').map(line => JSON.parse(line)) as {
       read: boolean
       region: Region | null
+      scopes?: Vector['expectedScopes']
     }[]
     assert.equal(actual.length, vectors.length)
     for (let index = 0; index < vectors.length; index++) {
       const vector = vectors[index]!, observed = actual[index]!
       assert.equal(observed.read, true, `${vector.name}: strict Foundation model read`)
+      if (vector.referenceScope) { assert.deepEqual(observed.scopes, vector.expectedScopes, vector.name); continue }
       if (vector.expected === null) assert.equal(observed.region, null, `${vector.name}: rejects invalid bounded input or exhausted budget`)
       else {
         assert.ok(observed.region, `${vector.name}: resolves a region`)

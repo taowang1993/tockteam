@@ -23,11 +23,7 @@ template<class Budget> struct Collector {
     if (([kind isEqual:@"symbol"] && !instanced) || UserRaycastMenuSVG::one(kind,@[@"defs",@"title",@"desc",@"linearGradient",@"radialGradient",@"stop",@"clipPath",@"mask"])) return true;
     if (depth>64 || active[index] || resources.work>8192 || budget.nodes>=8192-resources.work) return false;
     ++budget.nodes; active[index]=true; Active visiting{active,index};
-    NSMutableDictionary *cascaded=UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent).mutableCopy;
-    // Stroke and text spacing do not affect the supported basic shapes. Their
-    // relative units must not require font queries or overflow shape bounds.
-    for (NSString *key in @[@"stroke-width",@"stroke-dashoffset",@"stroke-dasharray",@"letter-spacing"])
-      cascaded[key]=UserRaycastMenuSVGStyle::initial()[key];
+    NSDictionary *cascaded=UserRaycastMenuSVGStyle::geometryContext(UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent));
     if (UserRaycastMenuSVGStyle::needsFontQuery(node,cascaded)) return false;
     auto computed=UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
     if (!computed) return false;
