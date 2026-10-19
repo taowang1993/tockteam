@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Refresh Settings Host bridge4737bdaf over mixed scheduler2da7c8d7: safe per-command metadata, private-input exclusion, exact enable/disable actions and failure-safe restoration;35focused/84related/93independent overlapping,tsc0. Rendered Settings, launcher status/actions/Refresh Now and full37-group/native/installed/human goal remain incomplete.",
+  "checkpoint": "Background Refresh Settings UI 4d85c89d over configured-choice fd2116b5: explicit default/On/Off, interval/history/error/reload and guarded recovery. 37focused/102related/37independent overlapping,tsc0; four pre-save defects fixed. Full37-group/browser/screenshot/native/installed/human goal remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -63,11 +63,11 @@
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "f027386f7fbc7356e8845b89744bf12605fe1ffe7d192c730833c676d9d11531"
+      "sha256": "4b438de55f00e5bbd0586c0af92b41d3742f1ccb831204366653cdbc399bbd3e"
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "8a65fe50350bbabbd6b28035a3a2320c632c044636e0ecb6b2069ddd84b0010c"
+      "sha256": "64db6c6e4adbf068dc250e01a636573c7d318bdafe4910b6353c71dda4fe78af"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "6fa2bf66ebd013c3de4cd4d0767fff506207da2fa4660231445cd953766aeb93"
+      "sha256": "e978d592cd8da55e9a939df574369f483def8bc49e3742a6548f0a8840f6c1a0"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -103,7 +103,7 @@
     },
     {
       "path": "scripts/build.mjs",
-      "sha256": "5c5f7e64693342a6418c7d490810dd7f230850f401a0183590fcf34ae9c9d478"
+      "sha256": "ff1cac55488ef7b9c13a0d7f72e7fb9b7c75899dd5f4b61878e37a7fc8c75681"
     },
     {
       "path": "src/user-raycast-command-owner.ts",
@@ -1967,11 +1967,11 @@
     },
     {
       "path": "tests/user-raycast-refresh-settings-contract.test.ts",
-      "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4"
+      "sha256": "348c9ec85e66496e675fcb7af8a5acb4bacd5be2f8d8b5374e7b878846cc8599"
     },
     {
       "path": "tests/user-raycast-refresh-settings.test.ts",
-      "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c"
+      "sha256": "dddcf83a461a5589d9fd7960beb9d1a57fd1460bc15ed7361805ddfdb80a5228"
     },
     {
       "path": "tests/user-raycast-refresh-settings-main.test.ts",
@@ -1979,7 +1979,19 @@
     },
     {
       "path": "tests/user-raycast-refresh-settings-ipc.test.ts",
-      "sha256": "c0301734c1365dae78dd00c5c46e5095d99972f8b24a1189a133527245e6e177"
+      "sha256": "c69525eee609e905ef0b40c7da376472b0f0dbafa0cb6744762c39b01266fd16"
+    },
+    {
+      "path": "src/launcher-user-raycast-refresh-settings.ts",
+      "sha256": "49b47739ff19c1bb5e2d3aec494985c3b010c3401a61892be6c0b1589bffec2c"
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-lifecycle.test.ts",
+      "sha256": "ac73463bc8265bb55e579043c983a577458dbf3f0814a7ce75890d998ca5491e"
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-renderer.test.ts",
+      "sha256": "e598ed7b33e7544b2c41215b1d25a974dcf7fbec85340a9ff442c5df72e4f550"
     }
   ],
   "verification": {
@@ -7864,6 +7876,23 @@
         "performance-optimization.md"
       ],
       "scope": "Host/public-contract Settings projection and enable/disable mutation only; no rendered Settings control, launcher row/action or Refresh Now implementation"
+    },
+    "refreshSettingsUi": {
+      "sourceCommit": "4d85c89d9eb1dc8f2fe193211f3c474464601cf1",
+      "evidence": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.md",
+      "proof": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.json",
+      "focused": "37/37 exit0",
+      "related": "102/102 exit0",
+      "independent": "37/37 exit0",
+      "types": "exit0",
+      "countsOverlap": true,
+      "independentBeforeAfterFrozenHashesMatched": 10,
+      "reviewReferences": [
+        "code-simplification.md",
+        "security-and-hardening.md",
+        "performance-optimization.md"
+      ],
+      "scope": "Per-command Background Refresh management controls and configured-default distinction; interval/history/error/reload/failure recovery in the existing imperative Desktop extension view. Source and bounded DOM/CSS/Host tests only."
     }
   },
   "requirements": [
@@ -9180,7 +9209,8 @@
         "noViewState": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md",
         "noViewOwner": ".beads/reports/2026-10-19-raycast-no-view-refresh-owner.md",
         "noViewScheduler": ".beads/reports/2026-10-19-raycast-no-view-refresh-scheduler.md",
-        "refreshSettingsBridge": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md"
+        "refreshSettingsBridge": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md",
+        "refreshSettingsUi": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
@@ -9189,9 +9219,10 @@
         "Inert Host no-view opt-in/history foundation: explicit off before required inputs, manual input snapshots, exact command/digest validation, current/previous recovery and one-shot revision outcomes. Source/install tests only; scheduler/Owner/UI wiring remains open.",
         "Host-only scheduled no-view Owner/Manager admission authenticates exact saved opt-in/inputs, runs without a window on the existing foreground slot, yields during startup or readiness to explicit foreground work, waits full retirement, rejects failed defaults and blocks automatic native providers. Only metadata is forwarded; read-only app queries use the private scheduled owner with live identity checks. First-party child/source proof; scheduler/manual recording/UI remain unwired.",
         "No-view and generic menu interval commands now share one phased nearest timer and scheduled flight. Actual manual no-view admission records opt-in/inputs and nonce-owned history; headless Main runs retain foreground priority, backoff, sleep coalescing, bounded deadlines and full cancellation/retirement. Optional invalid history cannot veto a manual run and remains unscheduled. Source/real first-party child/fake-native/mock-clock proof; Settings/row/actions remain open.",
-        "Selected-installation Host state now exposes bounded per-command no-view refresh title/interval/on-off/last-run/error and manual-input requirement without private launch data. Existing command-scoped mutation IPC/preload supports enable/disable with exact selection/digest/command, pre-teardown validation, full retirement/post-wait currentness, and healthy schedule restoration after failure. Disabled installations remain manageable; malformed optional state is preserved and reported generically. Source/private first-party bridge evidence only; rendered controls/launcher actions remain open."
+        "Selected-installation Host state now exposes bounded per-command no-view refresh title/interval/on-off/last-run/error and manual-input requirement without private launch data. Existing command-scoped mutation IPC/preload supports enable/disable with exact selection/digest/command, pre-teardown validation, full retirement/post-wait currentness, and healthy schedule restoration after failure. Disabled installations remain manageable; malformed optional state is preserved and reported generically. Source/private first-party bridge evidence only; rendered controls/launcher actions remain open.",
+        "Per-command Background Refresh Settings controls now distinguish Off Until the First Run from explicit On/Off, show interval/last refresh/generic errors, and read fresh details on demand. Exact rendered installation/digest/command, single-flight changes, required-input/global-disable limits, draft/focus preservation, late-result retirement and unknown-state recovery have source/DOM/Host/CSS evidence. Private saved inputs remain Host-only. No screenshot, browser/native/installed or human acceptance claim."
       ],
-      "limitations": "Mixed scheduling, actual manual opt-in/history and Host Settings projection/enable-disable bridge are source-wired. Rendered Settings controls, launcher status/error indicators, launcher actions and Refresh Now remain unwired. Maximum active-roster responsiveness, actual native/Electron/installed behavior, real-command acceptance and the full compatibility goal remain unverified.",
+      "limitations": "Mixed scheduling, manual opt-in/history, Host Settings bridge and rendered per-command Settings source are wired with bounded first-party proof. Launcher status/error indicators, launcher actions and Refresh Now remain unwired. Explicit Reload Details refreshes Settings history; no automatic polling claim. Maximum active-roster responsiveness, guarded browser/screenshot/native/Electron/installed behavior, real-command and human acceptance, and the full compatibility goal remain unverified.",
       "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
@@ -9230,6 +9261,11 @@
               "sourceCommit": "4737bdafba618d830d0772c234c87b2b4e2bd891",
               "evidence": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md",
               "status": "Host settings DTO and enable/disable mutation bridge only; rendered Settings, launcher status/actions and Refresh Now gap remains open."
+            },
+            "settingsUi": {
+              "sourceCommit": "4d85c89d9eb1dc8f2fe193211f3c474464601cf1",
+              "evidence": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.md",
+              "status": "Rendered per-command Settings source and bounded DOM/CSS proof saved; visual/native/installed acceptance, launcher status/actions and Refresh Now remain open."
             }
           }
         }
@@ -9237,7 +9273,8 @@
       "noViewRefreshBeads": "tockteam-qwzg.8.14.11",
       "noViewRefreshOwnerBeads": "tockteam-qwzg.8.14.11.2.1",
       "noViewRefreshSchedulerBeads": "tockteam-qwzg.8.14.11.2",
-      "refreshSettingsBridgeBeads": "tockteam-qwzg.8.14.11.3"
+      "refreshSettingsBridgeBeads": "tockteam-qwzg.8.14.11.3",
+      "refreshSettingsUiBeads": "tockteam-qwzg.8.14.11.4"
     },
     {
       "id": "oauth-pkce",
