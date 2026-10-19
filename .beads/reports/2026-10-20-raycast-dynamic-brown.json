@@ -1,0 +1,1856 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-20",
+  "sourceCommit": "80d237bbaf40ddc314d47085facc3e982c755c34",
+  "reviewBase": "8f924edf",
+  "sourcePins": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "28e9d960ddd9ba0b984f8faf5665027e9bd2ccc28825545f789a453ee296ed0b"
+    },
+    {
+      "path": "src/user-raycast-oauth-client.ts",
+      "sha256": "bf420980a2e232d698c5f24801a98c9676215d198ebe33bb9d869cad155484d3"
+    },
+    {
+      "path": "tests/user-raycast-action-aliases.test.ts",
+      "sha256": "199432ab6d47aad840d08629d27b7c24e60682cafe2d47da4fc9fc0d4be1d2e9"
+    },
+    {
+      "path": "tests/user-raycast-color-brown.test.ts",
+      "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+    },
+    {
+      "path": "tests/user-raycast-image-api.test.ts",
+      "sha256": "cf6c0bf06f45fdf53a7e41ff863a318d37e59c565491855fe11a899f0841f414"
+    }
+  ],
+  "newLedgerPins": [
+    {
+      "path": "tests/user-raycast-color-brown.test.ts",
+      "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+    }
+  ],
+  "beads": [
+    "tockteam-qwzg.8.38",
+    "tockteam-qwzg.8.4.5"
+  ],
+  "sdk": {
+    "version": "2.0.3",
+    "path": "/tmp/raycast-api-2.0.3-inspect/files/package/types/index.d.ts",
+    "sha256": "1784c5f2adec5676e34d75950ebe25c12c4615df0d91a4ed596903a18bf4a2b3",
+    "lines": "1466–1470",
+    "scope": "Inert type declaration only; no SDK runtime execution or exact native color tuple"
+  },
+  "ledger": {
+    "sourcePins": 570,
+    "requirements": 37,
+    "complete": false,
+    "requirementAuditComplete": false
+  },
+  "confirmedFindings": 3,
+  "fixed": 3,
+  "openConfirmedFindings": 0,
+  "findings": [
+    {
+      "severity": "P2",
+      "path": "src/trusted-raycast-compat-api.ts",
+      "kind": "missing-public-behavior",
+      "impact": "Color.Brown was undefined despite the pinned deprecated Dynamic declaration; commands using it could fail or lose their tint.",
+      "status": "fixed-and-regression-verified",
+      "commit": "80417b61",
+      "red": "color-brown-public-red-20261020-a"
+    },
+    {
+      "severity": "P2",
+      "path": "src/user-raycast-oauth-client.ts",
+      "kind": "verification-compatibility",
+      "impact": "TypeScript parameter-property syntax prevented existing direct-source API fixtures from loading in Node24 strip-only mode. The compiled application path was not shown broken.",
+      "status": "fixed-and-regression-verified",
+      "commit": "80d237bb",
+      "red": "color-brown-regression-20261020-a"
+    },
+    {
+      "severity": "P2",
+      "path": "tests/user-raycast-action-aliases.test.ts",
+      "kind": "verification-census",
+      "impact": "The exact first-party input census was stale after six already approved source modules were added, so all20 alias checks failed their setup gate.",
+      "status": "fixed-and-regression-verified",
+      "commit": "80d237bb",
+      "red": "color-brown-regression-20261020-a"
+    }
+  ],
+  "verification": {
+    "colorAndLegacy": {
+      "label": "color-brown-regression-20261020-b",
+      "passed": 105,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs color-brown-regression-20261020-b --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-color-brown.test.ts tests/user-raycast-image-api.test.ts tests/user-raycast-image-browser-palette.test.ts tests/user-raycast-image-color-modern.test.ts tests/user-raycast-image-color.test.ts tests/user-raycast-image-constants.test.ts tests/user-raycast-image-resource-fallback-core.test.ts tests/user-raycast-image-resource-fallback.test.ts tests/user-raycast-image-resource-leases.test.ts tests/user-raycast-image-tint.test.ts tests/user-raycast-grid-content.test.ts tests/user-raycast-grid-accessory.test.ts tests/user-raycast-list-accessories.test.ts tests/user-raycast-detail-api.test.ts tests/user-raycast-action-aliases.test.ts tests/user-raycast-build.test.ts",
+      "log": "/tmp/color-brown-regression-20261020-b.log",
+      "logSha256": "82cb9eb67419cbc9ad5e5cd6edb1274a690d22227d42f2a2ab7cc40898a40ccc",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-color-brown.test.ts",
+            "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+          },
+          {
+            "path": "tests/user-raycast-image-api.test.ts",
+            "sha256": "cf6c0bf06f45fdf53a7e41ff863a318d37e59c565491855fe11a899f0841f414"
+          },
+          {
+            "path": "tests/user-raycast-image-browser-palette.test.ts",
+            "sha256": "30d7f7e76c4e526d2e3357773cce61e254a311d725c6ceb933c185b3e0ce3f5a"
+          },
+          {
+            "path": "tests/user-raycast-image-color-modern.test.ts",
+            "sha256": "b3d482f3f52252ffee281da490f5dc1d7fb0046c7ad3903083d19daec713a621"
+          },
+          {
+            "path": "tests/user-raycast-image-color.test.ts",
+            "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+          },
+          {
+            "path": "tests/user-raycast-image-constants.test.ts",
+            "sha256": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+          },
+          {
+            "path": "tests/user-raycast-image-resource-fallback-core.test.ts",
+            "sha256": "d5562e75772741818c0fb83583e3f19542d7f5f1eb492f328758c78a55a6eabf"
+          },
+          {
+            "path": "tests/user-raycast-image-resource-fallback.test.ts",
+            "sha256": "3bf4e62eda40ee2206e226709668f42c25df4c6b44f084ac46a608191509091c"
+          },
+          {
+            "path": "tests/user-raycast-image-resource-leases.test.ts",
+            "sha256": "028ec49ac37959765ec916a6beae2b8560e5d405a503633c93bba0bf2768d4cb"
+          },
+          {
+            "path": "tests/user-raycast-image-tint.test.ts",
+            "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+          },
+          {
+            "path": "tests/user-raycast-grid-content.test.ts",
+            "sha256": "7b7039b7666421a3dbe8a1ea45b8b234a26ccf98870ccebfb47e39c586617cc4"
+          },
+          {
+            "path": "tests/user-raycast-grid-accessory.test.ts",
+            "sha256": "856508daa7f5f480727d8058aefcf19165af5914fcd2198d354d6bddec780a5a"
+          },
+          {
+            "path": "tests/user-raycast-list-accessories.test.ts",
+            "sha256": "4febb611232cbdf7f0a9f63e14a029c61afb016aad9c2344f5c58a540a1d2868"
+          },
+          {
+            "path": "tests/user-raycast-detail-api.test.ts",
+            "sha256": "a78f2c96392cb647f855843bd8e07acdf4002c15461a5038b32f12dbbc73877d"
+          },
+          {
+            "path": "tests/user-raycast-action-aliases.test.ts",
+            "sha256": "199432ab6d47aad840d08629d27b7c24e60682cafe2d47da4fc9fc0d4be1d2e9"
+          },
+          {
+            "path": "tests/user-raycast-build.test.ts",
+            "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts",
+          "tests/user-raycast-image-color-modern.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-resource-fallback-core.test.ts",
+          "tests/user-raycast-image-resource-fallback.test.ts",
+          "tests/user-raycast-image-resource-leases.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-accessory.test.ts",
+          "tests/user-raycast-list-accessories.test.ts",
+          "tests/user-raycast-detail-api.test.ts",
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "manifestSha256": "220b0f88ef699b512fc3c15ca81295c6815ee468c23d94de05d47aa152f60410",
+      "root": {
+        "wrapper": 89949,
+        "rootGroup": 89954,
+        "log": "/tmp/color-brown-regression-20261020-b.log",
+        "files": [
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts",
+          "tests/user-raycast-image-color-modern.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-resource-fallback-core.test.ts",
+          "tests/user-raycast-image-resource-fallback.test.ts",
+          "tests/user-raycast-image-resource-leases.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-accessory.test.ts",
+          "tests/user-raycast-list-accessories.test.ts",
+          "tests/user-raycast-detail-api.test.ts",
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "rootSha256": "88a0bc3ac1f770a62614659a1d8bb8ac79016285d2d730b62ce8c22cf4f94d20"
+    },
+    "oauth": {
+      "label": "color-brown-oauth-20261020-a",
+      "passed": 167,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs color-brown-oauth-20261020-a --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-oauth-authorization.test.ts tests/user-raycast-oauth-authorizations.test.ts tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-credential-capacity.test.ts tests/user-raycast-oauth-credential-channel.test.ts tests/user-raycast-oauth-credential-quota.test.ts tests/user-raycast-oauth-credentials-install.test.ts tests/user-raycast-oauth-credentials.test.ts tests/user-raycast-oauth-persistence-runtime.test.ts tests/user-raycast-oauth-persistence.test.ts tests/user-raycast-oauth-registration-channel.test.ts tests/user-raycast-oauth-registration-runtime.test.ts tests/user-raycast-oauth-registration.test.ts tests/user-raycast-oauth-request-callback.test.ts tests/user-raycast-oauth-runtime.test.ts tests/user-raycast-oauth-token-runtime.test.ts tests/user-raycast-oauth-token-set.test.ts tests/user-raycast-oauth-tokens.test.ts tests/user-raycast-oauth.test.ts",
+      "log": "/tmp/color-brown-oauth-20261020-a.log",
+      "logSha256": "7f1e22fcfb7d284dbf9cb78f5c59a3b7e2103430ffc33f59f51ccf7b193ed001",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "9b8b565c3ff41efbb1b339f0a2d63d6c7d926e037a916995523dea88d7360b56"
+          },
+          {
+            "path": "tests/user-raycast-oauth-authorizations.test.ts",
+            "sha256": "aff284f305dcabbe199571281484a6fe05bc65419cd7a1c9b8a0dfdd95165b24"
+          },
+          {
+            "path": "tests/user-raycast-oauth-cleanup.test.ts",
+            "sha256": "390472bc14428a6720991b2256fc3b5dc848a64138e07e1deb6c9ba66925f690"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credential-capacity.test.ts",
+            "sha256": "35189a44914adfa7e015f75c6fa50c3ecb21ce276ca5ae4d7c86a2c84715e868"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credential-channel.test.ts",
+            "sha256": "ef66551c56a37736c22cdf8b16720d935253fd98aae28d489eb3610c49751aea"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credential-quota.test.ts",
+            "sha256": "ce7b35d5cb83a1f5c41a1a56b91f8d4fb098d95d3cdb516d7c6dace51ca6eecf"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credentials-install.test.ts",
+            "sha256": "557f3ee6a7867c643247223daa74cfee4fe86da0a5eefb6f2ee490ea3dab38ca"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credentials.test.ts",
+            "sha256": "8d0886bd7dd350e89675ef38545fa651d43b1832e931318a3b54ec4f259fed04"
+          },
+          {
+            "path": "tests/user-raycast-oauth-persistence-runtime.test.ts",
+            "sha256": "b3fa42e43da04668d994df18d00796b9f11a20e1fe1dbc75998a0e2b3d556bce"
+          },
+          {
+            "path": "tests/user-raycast-oauth-persistence.test.ts",
+            "sha256": "ae35c2d395c45ec84c900e0f1bd89dbecc11618d94d0471b568fdbe0913aae80"
+          },
+          {
+            "path": "tests/user-raycast-oauth-registration-channel.test.ts",
+            "sha256": "b821c6c50feddf4ace854393ddbf3602e579c8f80a226c338e5ff3863555ba83"
+          },
+          {
+            "path": "tests/user-raycast-oauth-registration-runtime.test.ts",
+            "sha256": "196b5135bf3c10c1b9f7964fdf8519afd431fa0d80d35c0ce865cf221bd2e71d"
+          },
+          {
+            "path": "tests/user-raycast-oauth-registration.test.ts",
+            "sha256": "ecff6eda3ae4eb66c72245325dd08a5bf8b65a4d311ede761e09ae7d9a999d85"
+          },
+          {
+            "path": "tests/user-raycast-oauth-request-callback.test.ts",
+            "sha256": "8334ce473e8110e1407eb6a7618da071ee5042ca0d14783e7c4cc2dbf326a6d3"
+          },
+          {
+            "path": "tests/user-raycast-oauth-runtime.test.ts",
+            "sha256": "d00d4574d4923102d2d72fe5228d9c281a6d6df0e0b31a68440559bb03251674"
+          },
+          {
+            "path": "tests/user-raycast-oauth-token-runtime.test.ts",
+            "sha256": "a9ddaa7a3a1a7a50942afc0a08a7a734f2c4101b9f4b5568b4194493763e0ce5"
+          },
+          {
+            "path": "tests/user-raycast-oauth-token-set.test.ts",
+            "sha256": "cc17707553afd324c7ceb42a2709793dfe95afc7e8c910286b4a186f1bf69568"
+          },
+          {
+            "path": "tests/user-raycast-oauth-tokens.test.ts",
+            "sha256": "26ba821b41c7aa3186ef6be660f0dd84ab80543ddf54f85f329e729b018d9d95"
+          },
+          {
+            "path": "tests/user-raycast-oauth.test.ts",
+            "sha256": "c2e2b47be5232346ed4d1807662bc6a5b9228f8853648755016472efdd9d3f12"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-oauth-authorizations.test.ts",
+          "tests/user-raycast-oauth-cleanup.test.ts",
+          "tests/user-raycast-oauth-credential-capacity.test.ts",
+          "tests/user-raycast-oauth-credential-channel.test.ts",
+          "tests/user-raycast-oauth-credential-quota.test.ts",
+          "tests/user-raycast-oauth-credentials-install.test.ts",
+          "tests/user-raycast-oauth-credentials.test.ts",
+          "tests/user-raycast-oauth-persistence-runtime.test.ts",
+          "tests/user-raycast-oauth-persistence.test.ts",
+          "tests/user-raycast-oauth-registration-channel.test.ts",
+          "tests/user-raycast-oauth-registration-runtime.test.ts",
+          "tests/user-raycast-oauth-registration.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-runtime.test.ts",
+          "tests/user-raycast-oauth-token-runtime.test.ts",
+          "tests/user-raycast-oauth-token-set.test.ts",
+          "tests/user-raycast-oauth-tokens.test.ts",
+          "tests/user-raycast-oauth.test.ts"
+        ]
+      },
+      "manifestSha256": "baa2d88f7192f8f9d6840afd0113ac785e0f2ea3e289423b9fc0f52754d58538",
+      "root": {
+        "wrapper": 89951,
+        "rootGroup": 89953,
+        "log": "/tmp/color-brown-oauth-20261020-a.log",
+        "files": [
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-oauth-authorizations.test.ts",
+          "tests/user-raycast-oauth-cleanup.test.ts",
+          "tests/user-raycast-oauth-credential-capacity.test.ts",
+          "tests/user-raycast-oauth-credential-channel.test.ts",
+          "tests/user-raycast-oauth-credential-quota.test.ts",
+          "tests/user-raycast-oauth-credentials-install.test.ts",
+          "tests/user-raycast-oauth-credentials.test.ts",
+          "tests/user-raycast-oauth-persistence-runtime.test.ts",
+          "tests/user-raycast-oauth-persistence.test.ts",
+          "tests/user-raycast-oauth-registration-channel.test.ts",
+          "tests/user-raycast-oauth-registration-runtime.test.ts",
+          "tests/user-raycast-oauth-registration.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-runtime.test.ts",
+          "tests/user-raycast-oauth-token-runtime.test.ts",
+          "tests/user-raycast-oauth-token-set.test.ts",
+          "tests/user-raycast-oauth-tokens.test.ts",
+          "tests/user-raycast-oauth.test.ts"
+        ]
+      },
+      "rootSha256": "544d739a81f286d43659e0188a407233d47a9d3c40dbd69598affd41af9f53df"
+    },
+    "typecheck": {
+      "label": "color-brown-types-20261020-b",
+      "passed": null,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs color-brown-types-20261020-b node_modules/typescript/lib/tsc.js --noEmit",
+      "log": "/tmp/color-brown-types-20261020-b.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/lib/tsc.js",
+          "--noEmit"
+        ]
+      },
+      "manifestSha256": "648c97a50f12efa3cc2139010a62c6cddf1bef7cd2ed7a9a8a17ae3abeb9ebe7",
+      "root": {
+        "wrapper": 89950,
+        "rootGroup": 89952,
+        "log": "/tmp/color-brown-types-20261020-b.log",
+        "files": []
+      },
+      "rootSha256": "064906442708d0d7c44003b40de522007b590b1cb85ba9447184a59142eef33c"
+    },
+    "independent": {
+      "label": "color-brown-review-20261020-b",
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs color-brown-review-20261020-b --test --test-concurrency=1 tests/user-raycast-action-aliases.test.ts tests/user-raycast-image-api.test.ts tests/user-raycast-color-brown.test.ts tests/user-raycast-image-constants.test.ts tests/user-raycast-image-color.test.ts tests/user-raycast-image-tint.test.ts tests/user-raycast-oauth-registration.test.ts tests/user-raycast-oauth-authorizations.test.ts",
+      "log": "/tmp/color-brown-review-20261020-b.log",
+      "logSha256": "f6c9e3148619020c87721c40cdd466083e13ef9917f156cd970544ec6f94a350",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-action-aliases.test.ts",
+            "sha256": "199432ab6d47aad840d08629d27b7c24e60682cafe2d47da4fc9fc0d4be1d2e9"
+          },
+          {
+            "path": "tests/user-raycast-image-api.test.ts",
+            "sha256": "cf6c0bf06f45fdf53a7e41ff863a318d37e59c565491855fe11a899f0841f414"
+          },
+          {
+            "path": "tests/user-raycast-color-brown.test.ts",
+            "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+          },
+          {
+            "path": "tests/user-raycast-image-constants.test.ts",
+            "sha256": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+          },
+          {
+            "path": "tests/user-raycast-image-color.test.ts",
+            "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+          },
+          {
+            "path": "tests/user-raycast-image-tint.test.ts",
+            "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+          },
+          {
+            "path": "tests/user-raycast-oauth-registration.test.ts",
+            "sha256": "ecff6eda3ae4eb66c72245325dd08a5bf8b65a4d311ede761e09ae7d9a999d85"
+          },
+          {
+            "path": "tests/user-raycast-oauth-authorizations.test.ts",
+            "sha256": "aff284f305dcabbe199571281484a6fe05bc65419cd7a1c9b8a0dfdd95165b24"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-oauth-registration.test.ts",
+          "tests/user-raycast-oauth-authorizations.test.ts"
+        ]
+      },
+      "manifestSha256": "9d9f0df0a8f7e0b1b367a7bd092787673e5cf2608c3231c4267f0fa4a9a04365",
+      "root": {
+        "wrapper": 90266,
+        "rootGroup": 90267,
+        "log": "/tmp/color-brown-review-20261020-b.log",
+        "files": [
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-oauth-registration.test.ts",
+          "tests/user-raycast-oauth-authorizations.test.ts"
+        ]
+      },
+      "rootSha256": "fa0aad096cc90c78d3e699346fed63514478d7731623bfc38f3fdf3e5d856c9e"
+    }
+  },
+  "phases": [
+    {
+      "label": "color-brown-oauth-20261020-a",
+      "logSha256": "7f1e22fcfb7d284dbf9cb78f5c59a3b7e2103430ffc33f59f51ccf7b193ed001",
+      "root": {
+        "wrapper": 89951,
+        "rootGroup": 89953,
+        "log": "/tmp/color-brown-oauth-20261020-a.log",
+        "files": [
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-oauth-authorizations.test.ts",
+          "tests/user-raycast-oauth-cleanup.test.ts",
+          "tests/user-raycast-oauth-credential-capacity.test.ts",
+          "tests/user-raycast-oauth-credential-channel.test.ts",
+          "tests/user-raycast-oauth-credential-quota.test.ts",
+          "tests/user-raycast-oauth-credentials-install.test.ts",
+          "tests/user-raycast-oauth-credentials.test.ts",
+          "tests/user-raycast-oauth-persistence-runtime.test.ts",
+          "tests/user-raycast-oauth-persistence.test.ts",
+          "tests/user-raycast-oauth-registration-channel.test.ts",
+          "tests/user-raycast-oauth-registration-runtime.test.ts",
+          "tests/user-raycast-oauth-registration.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-runtime.test.ts",
+          "tests/user-raycast-oauth-token-runtime.test.ts",
+          "tests/user-raycast-oauth-token-set.test.ts",
+          "tests/user-raycast-oauth-tokens.test.ts",
+          "tests/user-raycast-oauth.test.ts"
+        ]
+      },
+      "rootSha256": "544d739a81f286d43659e0188a407233d47a9d3c40dbd69598affd41af9f53df",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "9b8b565c3ff41efbb1b339f0a2d63d6c7d926e037a916995523dea88d7360b56"
+          },
+          {
+            "path": "tests/user-raycast-oauth-authorizations.test.ts",
+            "sha256": "aff284f305dcabbe199571281484a6fe05bc65419cd7a1c9b8a0dfdd95165b24"
+          },
+          {
+            "path": "tests/user-raycast-oauth-cleanup.test.ts",
+            "sha256": "390472bc14428a6720991b2256fc3b5dc848a64138e07e1deb6c9ba66925f690"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credential-capacity.test.ts",
+            "sha256": "35189a44914adfa7e015f75c6fa50c3ecb21ce276ca5ae4d7c86a2c84715e868"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credential-channel.test.ts",
+            "sha256": "ef66551c56a37736c22cdf8b16720d935253fd98aae28d489eb3610c49751aea"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credential-quota.test.ts",
+            "sha256": "ce7b35d5cb83a1f5c41a1a56b91f8d4fb098d95d3cdb516d7c6dace51ca6eecf"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credentials-install.test.ts",
+            "sha256": "557f3ee6a7867c643247223daa74cfee4fe86da0a5eefb6f2ee490ea3dab38ca"
+          },
+          {
+            "path": "tests/user-raycast-oauth-credentials.test.ts",
+            "sha256": "8d0886bd7dd350e89675ef38545fa651d43b1832e931318a3b54ec4f259fed04"
+          },
+          {
+            "path": "tests/user-raycast-oauth-persistence-runtime.test.ts",
+            "sha256": "b3fa42e43da04668d994df18d00796b9f11a20e1fe1dbc75998a0e2b3d556bce"
+          },
+          {
+            "path": "tests/user-raycast-oauth-persistence.test.ts",
+            "sha256": "ae35c2d395c45ec84c900e0f1bd89dbecc11618d94d0471b568fdbe0913aae80"
+          },
+          {
+            "path": "tests/user-raycast-oauth-registration-channel.test.ts",
+            "sha256": "b821c6c50feddf4ace854393ddbf3602e579c8f80a226c338e5ff3863555ba83"
+          },
+          {
+            "path": "tests/user-raycast-oauth-registration-runtime.test.ts",
+            "sha256": "196b5135bf3c10c1b9f7964fdf8519afd431fa0d80d35c0ce865cf221bd2e71d"
+          },
+          {
+            "path": "tests/user-raycast-oauth-registration.test.ts",
+            "sha256": "ecff6eda3ae4eb66c72245325dd08a5bf8b65a4d311ede761e09ae7d9a999d85"
+          },
+          {
+            "path": "tests/user-raycast-oauth-request-callback.test.ts",
+            "sha256": "8334ce473e8110e1407eb6a7618da071ee5042ca0d14783e7c4cc2dbf326a6d3"
+          },
+          {
+            "path": "tests/user-raycast-oauth-runtime.test.ts",
+            "sha256": "d00d4574d4923102d2d72fe5228d9c281a6d6df0e0b31a68440559bb03251674"
+          },
+          {
+            "path": "tests/user-raycast-oauth-token-runtime.test.ts",
+            "sha256": "a9ddaa7a3a1a7a50942afc0a08a7a734f2c4101b9f4b5568b4194493763e0ce5"
+          },
+          {
+            "path": "tests/user-raycast-oauth-token-set.test.ts",
+            "sha256": "cc17707553afd324c7ceb42a2709793dfe95afc7e8c910286b4a186f1bf69568"
+          },
+          {
+            "path": "tests/user-raycast-oauth-tokens.test.ts",
+            "sha256": "26ba821b41c7aa3186ef6be660f0dd84ab80543ddf54f85f329e729b018d9d95"
+          },
+          {
+            "path": "tests/user-raycast-oauth.test.ts",
+            "sha256": "c2e2b47be5232346ed4d1807662bc6a5b9228f8853648755016472efdd9d3f12"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-oauth-authorizations.test.ts",
+          "tests/user-raycast-oauth-cleanup.test.ts",
+          "tests/user-raycast-oauth-credential-capacity.test.ts",
+          "tests/user-raycast-oauth-credential-channel.test.ts",
+          "tests/user-raycast-oauth-credential-quota.test.ts",
+          "tests/user-raycast-oauth-credentials-install.test.ts",
+          "tests/user-raycast-oauth-credentials.test.ts",
+          "tests/user-raycast-oauth-persistence-runtime.test.ts",
+          "tests/user-raycast-oauth-persistence.test.ts",
+          "tests/user-raycast-oauth-registration-channel.test.ts",
+          "tests/user-raycast-oauth-registration-runtime.test.ts",
+          "tests/user-raycast-oauth-registration.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-runtime.test.ts",
+          "tests/user-raycast-oauth-token-runtime.test.ts",
+          "tests/user-raycast-oauth-token-set.test.ts",
+          "tests/user-raycast-oauth-tokens.test.ts",
+          "tests/user-raycast-oauth.test.ts"
+        ]
+      },
+      "manifestSha256": "baa2d88f7192f8f9d6840afd0113ac785e0f2ea3e289423b9fc0f52754d58538"
+    },
+    {
+      "label": "color-brown-public-green-20261020-a",
+      "logSha256": "a11eae1ee2cdd9e71dd76f59833028d2194ad7d2f4d6ade9864e67ae3092aecd",
+      "root": {
+        "wrapper": 89638,
+        "rootGroup": 89641,
+        "log": "/tmp/color-brown-public-green-20261020-a.log",
+        "files": [
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-tint.test.ts"
+        ]
+      },
+      "rootSha256": "1fedeb7d42c764f1b1e668c1e5d2ffb089902106cb0fec45c721feb6a7adeba0",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-color-brown.test.ts",
+            "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+          },
+          {
+            "path": "tests/user-raycast-image-constants.test.ts",
+            "sha256": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+          },
+          {
+            "path": "tests/user-raycast-image-color.test.ts",
+            "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+          },
+          {
+            "path": "tests/user-raycast-image-tint.test.ts",
+            "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+          }
+        ],
+        "args": [
+          "--test",
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-tint.test.ts"
+        ]
+      },
+      "manifestSha256": "c4bb0a06c2664b312e2f6cc6943f1a9a87d619cd16b18496f84434c43651682f"
+    },
+    {
+      "label": "color-brown-public-red-20261020-a",
+      "logSha256": "0f060f8f613861870f32aa1580d822cb44e0186ba6db3bdd5f3a88896555ddee",
+      "root": {
+        "wrapper": 89623,
+        "rootGroup": 89624,
+        "log": "/tmp/color-brown-public-red-20261020-a.log",
+        "files": [
+          "tests/user-raycast-color-brown.test.ts"
+        ]
+      },
+      "rootSha256": "a1fe45db84e0b3983cb804a743abc1884dc179cad09610c4f040dcd79e06215e",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-color-brown.test.ts",
+            "sha256": "eba931cbe9a76a10835ae4f59068a98b0df3cde1df3ef5f7c9837431f327bf24"
+          }
+        ],
+        "args": [
+          "--test",
+          "tests/user-raycast-color-brown.test.ts"
+        ]
+      },
+      "manifestSha256": "9bbecbdae404510357e246e5bf6af544a69c89a2823a93195327a31bff39302f"
+    },
+    {
+      "label": "color-brown-regression-20261020-a",
+      "logSha256": "0ea2c12e2e9ae7a8b675992aee2521fe3862aa80d305aeccf5f56d9731ca55ed",
+      "root": {
+        "wrapper": 89794,
+        "rootGroup": 89795,
+        "log": "/tmp/color-brown-regression-20261020-a.log",
+        "files": [
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts",
+          "tests/user-raycast-image-color-modern.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-resource-fallback-core.test.ts",
+          "tests/user-raycast-image-resource-fallback.test.ts",
+          "tests/user-raycast-image-resource-leases.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-accessory.test.ts",
+          "tests/user-raycast-list-accessories.test.ts",
+          "tests/user-raycast-detail-api.test.ts",
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "rootSha256": "8fd04efbf3f1c2f81a234258bad7127a5f2c92548db60b0b3b0e3ff950dedf40",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-color-brown.test.ts",
+            "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+          },
+          {
+            "path": "tests/user-raycast-image-api.test.ts",
+            "sha256": "95588cba07ae25493a6c23fbea40e1a8e791d568b9e7b972ee00efdb5726cc70"
+          },
+          {
+            "path": "tests/user-raycast-image-browser-palette.test.ts",
+            "sha256": "30d7f7e76c4e526d2e3357773cce61e254a311d725c6ceb933c185b3e0ce3f5a"
+          },
+          {
+            "path": "tests/user-raycast-image-color-modern.test.ts",
+            "sha256": "b3d482f3f52252ffee281da490f5dc1d7fb0046c7ad3903083d19daec713a621"
+          },
+          {
+            "path": "tests/user-raycast-image-color.test.ts",
+            "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+          },
+          {
+            "path": "tests/user-raycast-image-constants.test.ts",
+            "sha256": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+          },
+          {
+            "path": "tests/user-raycast-image-resource-fallback-core.test.ts",
+            "sha256": "d5562e75772741818c0fb83583e3f19542d7f5f1eb492f328758c78a55a6eabf"
+          },
+          {
+            "path": "tests/user-raycast-image-resource-fallback.test.ts",
+            "sha256": "3bf4e62eda40ee2206e226709668f42c25df4c6b44f084ac46a608191509091c"
+          },
+          {
+            "path": "tests/user-raycast-image-resource-leases.test.ts",
+            "sha256": "028ec49ac37959765ec916a6beae2b8560e5d405a503633c93bba0bf2768d4cb"
+          },
+          {
+            "path": "tests/user-raycast-image-tint.test.ts",
+            "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+          },
+          {
+            "path": "tests/user-raycast-grid-content.test.ts",
+            "sha256": "7b7039b7666421a3dbe8a1ea45b8b234a26ccf98870ccebfb47e39c586617cc4"
+          },
+          {
+            "path": "tests/user-raycast-grid-accessory.test.ts",
+            "sha256": "856508daa7f5f480727d8058aefcf19165af5914fcd2198d354d6bddec780a5a"
+          },
+          {
+            "path": "tests/user-raycast-list-accessories.test.ts",
+            "sha256": "4febb611232cbdf7f0a9f63e14a029c61afb016aad9c2344f5c58a540a1d2868"
+          },
+          {
+            "path": "tests/user-raycast-detail-api.test.ts",
+            "sha256": "a78f2c96392cb647f855843bd8e07acdf4002c15461a5038b32f12dbbc73877d"
+          },
+          {
+            "path": "tests/user-raycast-action-aliases.test.ts",
+            "sha256": "a6bd9a617a9924b7d24342c73e24d801e18d892ba30b7bf0d9c19549ba09e60b"
+          },
+          {
+            "path": "tests/user-raycast-build.test.ts",
+            "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts",
+          "tests/user-raycast-image-color-modern.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-resource-fallback-core.test.ts",
+          "tests/user-raycast-image-resource-fallback.test.ts",
+          "tests/user-raycast-image-resource-leases.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-accessory.test.ts",
+          "tests/user-raycast-list-accessories.test.ts",
+          "tests/user-raycast-detail-api.test.ts",
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "manifestSha256": "144281de218a8058d81154e089c5a58494ade8f87d946b93c90b5d74f188ba1d"
+    },
+    {
+      "label": "color-brown-regression-20261020-b",
+      "logSha256": "82cb9eb67419cbc9ad5e5cd6edb1274a690d22227d42f2a2ab7cc40898a40ccc",
+      "root": {
+        "wrapper": 89949,
+        "rootGroup": 89954,
+        "log": "/tmp/color-brown-regression-20261020-b.log",
+        "files": [
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts",
+          "tests/user-raycast-image-color-modern.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-resource-fallback-core.test.ts",
+          "tests/user-raycast-image-resource-fallback.test.ts",
+          "tests/user-raycast-image-resource-leases.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-accessory.test.ts",
+          "tests/user-raycast-list-accessories.test.ts",
+          "tests/user-raycast-detail-api.test.ts",
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "rootSha256": "88a0bc3ac1f770a62614659a1d8bb8ac79016285d2d730b62ce8c22cf4f94d20",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-color-brown.test.ts",
+            "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+          },
+          {
+            "path": "tests/user-raycast-image-api.test.ts",
+            "sha256": "cf6c0bf06f45fdf53a7e41ff863a318d37e59c565491855fe11a899f0841f414"
+          },
+          {
+            "path": "tests/user-raycast-image-browser-palette.test.ts",
+            "sha256": "30d7f7e76c4e526d2e3357773cce61e254a311d725c6ceb933c185b3e0ce3f5a"
+          },
+          {
+            "path": "tests/user-raycast-image-color-modern.test.ts",
+            "sha256": "b3d482f3f52252ffee281da490f5dc1d7fb0046c7ad3903083d19daec713a621"
+          },
+          {
+            "path": "tests/user-raycast-image-color.test.ts",
+            "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+          },
+          {
+            "path": "tests/user-raycast-image-constants.test.ts",
+            "sha256": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+          },
+          {
+            "path": "tests/user-raycast-image-resource-fallback-core.test.ts",
+            "sha256": "d5562e75772741818c0fb83583e3f19542d7f5f1eb492f328758c78a55a6eabf"
+          },
+          {
+            "path": "tests/user-raycast-image-resource-fallback.test.ts",
+            "sha256": "3bf4e62eda40ee2206e226709668f42c25df4c6b44f084ac46a608191509091c"
+          },
+          {
+            "path": "tests/user-raycast-image-resource-leases.test.ts",
+            "sha256": "028ec49ac37959765ec916a6beae2b8560e5d405a503633c93bba0bf2768d4cb"
+          },
+          {
+            "path": "tests/user-raycast-image-tint.test.ts",
+            "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+          },
+          {
+            "path": "tests/user-raycast-grid-content.test.ts",
+            "sha256": "7b7039b7666421a3dbe8a1ea45b8b234a26ccf98870ccebfb47e39c586617cc4"
+          },
+          {
+            "path": "tests/user-raycast-grid-accessory.test.ts",
+            "sha256": "856508daa7f5f480727d8058aefcf19165af5914fcd2198d354d6bddec780a5a"
+          },
+          {
+            "path": "tests/user-raycast-list-accessories.test.ts",
+            "sha256": "4febb611232cbdf7f0a9f63e14a029c61afb016aad9c2344f5c58a540a1d2868"
+          },
+          {
+            "path": "tests/user-raycast-detail-api.test.ts",
+            "sha256": "a78f2c96392cb647f855843bd8e07acdf4002c15461a5038b32f12dbbc73877d"
+          },
+          {
+            "path": "tests/user-raycast-action-aliases.test.ts",
+            "sha256": "199432ab6d47aad840d08629d27b7c24e60682cafe2d47da4fc9fc0d4be1d2e9"
+          },
+          {
+            "path": "tests/user-raycast-build.test.ts",
+            "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts",
+          "tests/user-raycast-image-color-modern.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-resource-fallback-core.test.ts",
+          "tests/user-raycast-image-resource-fallback.test.ts",
+          "tests/user-raycast-image-resource-leases.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-accessory.test.ts",
+          "tests/user-raycast-list-accessories.test.ts",
+          "tests/user-raycast-detail-api.test.ts",
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "manifestSha256": "220b0f88ef699b512fc3c15ca81295c6815ee468c23d94de05d47aa152f60410"
+    },
+    {
+      "label": "color-brown-review-20261020-a",
+      "logSha256": "a07d0453c3a7e84192d1a66d2e33470be24b9fb428a2ff3e0c657891cc9c07ed",
+      "root": {
+        "wrapper": 89877,
+        "rootGroup": 89878,
+        "log": "/tmp/color-brown-review-20261020-a.log",
+        "files": [
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-tint.test.ts"
+        ]
+      },
+      "rootSha256": "4871d4e5755ca015f813f1c8ddd42f26eecd21d0ce075103376233ad95496721",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-color-brown.test.ts",
+            "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+          },
+          {
+            "path": "tests/user-raycast-image-constants.test.ts",
+            "sha256": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+          },
+          {
+            "path": "tests/user-raycast-image-color.test.ts",
+            "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+          },
+          {
+            "path": "tests/user-raycast-image-tint.test.ts",
+            "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+          }
+        ],
+        "args": [
+          "--test",
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-tint.test.ts"
+        ]
+      },
+      "manifestSha256": "c4bb0a06c2664b312e2f6cc6943f1a9a87d619cd16b18496f84434c43651682f"
+    },
+    {
+      "label": "color-brown-review-20261020-b",
+      "logSha256": "f6c9e3148619020c87721c40cdd466083e13ef9917f156cd970544ec6f94a350",
+      "root": {
+        "wrapper": 90266,
+        "rootGroup": 90267,
+        "log": "/tmp/color-brown-review-20261020-b.log",
+        "files": [
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-oauth-registration.test.ts",
+          "tests/user-raycast-oauth-authorizations.test.ts"
+        ]
+      },
+      "rootSha256": "fa0aad096cc90c78d3e699346fed63514478d7731623bfc38f3fdf3e5d856c9e",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-action-aliases.test.ts",
+            "sha256": "199432ab6d47aad840d08629d27b7c24e60682cafe2d47da4fc9fc0d4be1d2e9"
+          },
+          {
+            "path": "tests/user-raycast-image-api.test.ts",
+            "sha256": "cf6c0bf06f45fdf53a7e41ff863a318d37e59c565491855fe11a899f0841f414"
+          },
+          {
+            "path": "tests/user-raycast-color-brown.test.ts",
+            "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+          },
+          {
+            "path": "tests/user-raycast-image-constants.test.ts",
+            "sha256": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+          },
+          {
+            "path": "tests/user-raycast-image-color.test.ts",
+            "sha256": "5fa89123d54492b1207b34be4edbf9e51bd029f370f5ecceac257354cb6faaac"
+          },
+          {
+            "path": "tests/user-raycast-image-tint.test.ts",
+            "sha256": "6f1884f456c88f94807951dfd4a4b26032d638eac56355b550bb45a6a1bc7154"
+          },
+          {
+            "path": "tests/user-raycast-oauth-registration.test.ts",
+            "sha256": "ecff6eda3ae4eb66c72245325dd08a5bf8b65a4d311ede761e09ae7d9a999d85"
+          },
+          {
+            "path": "tests/user-raycast-oauth-authorizations.test.ts",
+            "sha256": "aff284f305dcabbe199571281484a6fe05bc65419cd7a1c9b8a0dfdd95165b24"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "tests/user-raycast-action-aliases.test.ts",
+          "tests/user-raycast-image-api.test.ts",
+          "tests/user-raycast-color-brown.test.ts",
+          "tests/user-raycast-image-constants.test.ts",
+          "tests/user-raycast-image-color.test.ts",
+          "tests/user-raycast-image-tint.test.ts",
+          "tests/user-raycast-oauth-registration.test.ts",
+          "tests/user-raycast-oauth-authorizations.test.ts"
+        ]
+      },
+      "manifestSha256": "9d9f0df0a8f7e0b1b367a7bd092787673e5cf2608c3231c4267f0fa4a9a04365"
+    },
+    {
+      "label": "color-brown-types-20261020-a",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root": {
+        "wrapper": 89639,
+        "rootGroup": 89640,
+        "log": "/tmp/color-brown-types-20261020-a.log",
+        "files": []
+      },
+      "rootSha256": "de2e95541cff60f51290dd695e21cca7fe812f8e033626313bcb919ce5ffcb08",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/lib/tsc.js",
+          "--noEmit"
+        ]
+      },
+      "manifestSha256": "648c97a50f12efa3cc2139010a62c6cddf1bef7cd2ed7a9a8a17ae3abeb9ebe7"
+    },
+    {
+      "label": "color-brown-types-20261020-b",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root": {
+        "wrapper": 89950,
+        "rootGroup": 89952,
+        "log": "/tmp/color-brown-types-20261020-b.log",
+        "files": []
+      },
+      "rootSha256": "064906442708d0d7c44003b40de522007b590b1cb85ba9447184a59142eef33c",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/lib/tsc.js",
+          "--noEmit"
+        ]
+      },
+      "manifestSha256": "648c97a50f12efa3cc2139010a62c6cddf1bef7cd2ed7a9a8a17ae3abeb9ebe7"
+    }
+  ],
+  "policy": {
+    "literal": "CSS brown",
+    "unadjustedSRGBA": "#a52a2aff",
+    "dynamic": {
+      "light": "brown",
+      "dark": "brown"
+    },
+    "contrast": "Existing TockTeam tint adjustment remains enabled by default",
+    "exactRaycastTuple": false,
+    "nineTokenSVGPaletteUnchanged": true,
+    "deprecatedNamespaceMemberIsNotANewEnumString": true
+  },
+  "review": {
+    "references": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "appliedByParentAndIndependentReviewer": true,
+    "independentAgent": "oauth_persistence_review",
+    "openConfirmedFindings": 0
+  },
+  "cleanup": {
+    "parentAuditPath": "/tmp/color-brown-parent-process-audit-20261020.json",
+    "parentAuditSha256": "e02ccc104b4e0c6de12a8258401601626220cbeabeebc937814adff38b371643",
+    "parentAudit": {
+      "state": "finished",
+      "scope": "Current Brown and SDK-fixture parent runs only. No OAuth-phase, helper/reviewer or historical process is re-probed.",
+      "names": [
+        "color-brown-oauth-20261020-a-root.json",
+        "color-brown-public-green-20261020-a-root.json",
+        "color-brown-public-red-20261020-a-root.json",
+        "color-brown-regression-20261020-a-root.json",
+        "color-brown-regression-20261020-b-root.json",
+        "color-brown-types-20261020-a-root.json",
+        "color-brown-types-20261020-b-root.json"
+      ],
+      "records": [
+        {
+          "name": "color-brown-oauth-20261020-a-root.json",
+          "wrapper": 89951,
+          "rootGroup": 89953,
+          "log": "/tmp/color-brown-oauth-20261020-a.log",
+          "files": [
+            "tests/user-raycast-oauth-authorization.test.ts",
+            "tests/user-raycast-oauth-authorizations.test.ts",
+            "tests/user-raycast-oauth-cleanup.test.ts",
+            "tests/user-raycast-oauth-credential-capacity.test.ts",
+            "tests/user-raycast-oauth-credential-channel.test.ts",
+            "tests/user-raycast-oauth-credential-quota.test.ts",
+            "tests/user-raycast-oauth-credentials-install.test.ts",
+            "tests/user-raycast-oauth-credentials.test.ts",
+            "tests/user-raycast-oauth-persistence-runtime.test.ts",
+            "tests/user-raycast-oauth-persistence.test.ts",
+            "tests/user-raycast-oauth-registration-channel.test.ts",
+            "tests/user-raycast-oauth-registration-runtime.test.ts",
+            "tests/user-raycast-oauth-registration.test.ts",
+            "tests/user-raycast-oauth-request-callback.test.ts",
+            "tests/user-raycast-oauth-runtime.test.ts",
+            "tests/user-raycast-oauth-token-runtime.test.ts",
+            "tests/user-raycast-oauth-token-set.test.ts",
+            "tests/user-raycast-oauth-tokens.test.ts",
+            "tests/user-raycast-oauth.test.ts"
+          ],
+          "probes": [
+            {
+              "pid": 89951,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 89953,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -89953,
+              "attempted": true,
+              "code": "ESRCH"
+            }
+          ]
+        },
+        {
+          "name": "color-brown-public-green-20261020-a-root.json",
+          "wrapper": 89638,
+          "rootGroup": 89641,
+          "log": "/tmp/color-brown-public-green-20261020-a.log",
+          "files": [
+            "tests/user-raycast-color-brown.test.ts",
+            "tests/user-raycast-image-constants.test.ts",
+            "tests/user-raycast-image-color.test.ts",
+            "tests/user-raycast-image-tint.test.ts"
+          ],
+          "probes": [
+            {
+              "pid": 89638,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 89641,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -89641,
+              "attempted": true,
+              "code": "ESRCH"
+            }
+          ]
+        },
+        {
+          "name": "color-brown-public-red-20261020-a-root.json",
+          "wrapper": 89623,
+          "rootGroup": 89624,
+          "log": "/tmp/color-brown-public-red-20261020-a.log",
+          "files": [
+            "tests/user-raycast-color-brown.test.ts"
+          ],
+          "probes": [
+            {
+              "pid": 89623,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 89624,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -89624,
+              "attempted": true,
+              "code": "ESRCH"
+            }
+          ]
+        },
+        {
+          "name": "color-brown-regression-20261020-a-root.json",
+          "wrapper": 89794,
+          "rootGroup": 89795,
+          "log": "/tmp/color-brown-regression-20261020-a.log",
+          "files": [
+            "tests/user-raycast-color-brown.test.ts",
+            "tests/user-raycast-image-api.test.ts",
+            "tests/user-raycast-image-browser-palette.test.ts",
+            "tests/user-raycast-image-color-modern.test.ts",
+            "tests/user-raycast-image-color.test.ts",
+            "tests/user-raycast-image-constants.test.ts",
+            "tests/user-raycast-image-resource-fallback-core.test.ts",
+            "tests/user-raycast-image-resource-fallback.test.ts",
+            "tests/user-raycast-image-resource-leases.test.ts",
+            "tests/user-raycast-image-tint.test.ts",
+            "tests/user-raycast-grid-content.test.ts",
+            "tests/user-raycast-grid-accessory.test.ts",
+            "tests/user-raycast-list-accessories.test.ts",
+            "tests/user-raycast-detail-api.test.ts",
+            "tests/user-raycast-action-aliases.test.ts",
+            "tests/user-raycast-build.test.ts"
+          ],
+          "probes": [
+            {
+              "pid": 89794,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 89795,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -89795,
+              "attempted": true,
+              "code": "ESRCH"
+            }
+          ]
+        },
+        {
+          "name": "color-brown-regression-20261020-b-root.json",
+          "wrapper": 89949,
+          "rootGroup": 89954,
+          "log": "/tmp/color-brown-regression-20261020-b.log",
+          "files": [
+            "tests/user-raycast-color-brown.test.ts",
+            "tests/user-raycast-image-api.test.ts",
+            "tests/user-raycast-image-browser-palette.test.ts",
+            "tests/user-raycast-image-color-modern.test.ts",
+            "tests/user-raycast-image-color.test.ts",
+            "tests/user-raycast-image-constants.test.ts",
+            "tests/user-raycast-image-resource-fallback-core.test.ts",
+            "tests/user-raycast-image-resource-fallback.test.ts",
+            "tests/user-raycast-image-resource-leases.test.ts",
+            "tests/user-raycast-image-tint.test.ts",
+            "tests/user-raycast-grid-content.test.ts",
+            "tests/user-raycast-grid-accessory.test.ts",
+            "tests/user-raycast-list-accessories.test.ts",
+            "tests/user-raycast-detail-api.test.ts",
+            "tests/user-raycast-action-aliases.test.ts",
+            "tests/user-raycast-build.test.ts"
+          ],
+          "probes": [
+            {
+              "pid": 89949,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 89954,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -89954,
+              "attempted": true,
+              "code": "ESRCH"
+            }
+          ]
+        },
+        {
+          "name": "color-brown-types-20261020-a-root.json",
+          "wrapper": 89639,
+          "rootGroup": 89640,
+          "log": "/tmp/color-brown-types-20261020-a.log",
+          "files": [],
+          "probes": [
+            {
+              "pid": 89639,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 89640,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -89640,
+              "attempted": true,
+              "code": "ESRCH"
+            }
+          ]
+        },
+        {
+          "name": "color-brown-types-20261020-b-root.json",
+          "wrapper": 89950,
+          "rootGroup": 89952,
+          "log": "/tmp/color-brown-types-20261020-b.log",
+          "files": [],
+          "probes": [
+            {
+              "pid": 89950,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 89952,
+              "attempted": true,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -89952,
+              "attempted": true,
+              "code": "ESRCH"
+            }
+          ]
+        }
+      ],
+      "rootChecks": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-PLFWSH",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-96DdKx",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-CP3NYb",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-2iQXum",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-capacity-2uInIP",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-capacity-9Kglsg",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-capacity-wqhng3",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-capacity-FNfMZY",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-capacity-Z9ivMc",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-capacity-xwon0N",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-capacity-4Kxxft",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-capacity-4Xk04H",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-IRD75A",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-credentials-install-rG0ZWx",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-credentials-install-yu5N83",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-credentials-install-UduDMg",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-credentials-install-zcgfPl",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-9yvzUF",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-rRYo73",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-m4eUbL",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-2RdSyL",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-upIVOz",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-nCOqCv",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-qJ7NzB",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-0LDDWx",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-vIhVZJ",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-Rvy8LU",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-aeiibb",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-CUniAa",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-91s2Cb",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-ZyBQNB",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-lle7ZE",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-1fv7RE",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-UWtnqp-moved",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-UWtnqp",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-first-write-VMEGs2",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-first-write-VMEGs2-moved",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-JCGDh4",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-FvZf47",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-oauth-core-PApnHX",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Vhaz1F",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Ttm3Tx",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JdyDrB",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-obgFKT",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-oCDl7c",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-persistence-cGnKVO",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-persistence-PCDrnz",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-persistence-g5px17",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-persistence-Y8HCWW",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-persistence-ydGUHR",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-persistence-zCwC8o",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-persistence-HsvFqw",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-persistence-Om1i7V",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-cs4KDL",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-FyrjFu",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-LEBJit",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-FNMmC8",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-m1KanA",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xH0SXl",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-o9p0F7",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ExWgsT",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-qXlCIZ",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-VyQVgR",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-66CXRl",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-rkZsHM",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-fNbd1i",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-IJXnkk",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-K87Sx5",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-1iwrer",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-RHTF6U",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-yiTkEP",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-8U7usj",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-Q4nOoK",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-828phm",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-wjcrUZ",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-ca5eyu",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-TgqzOe",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-LsbTzv",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-Cr6sJH",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-RiqdcH",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-gZBiKq",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-x2nB2h",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-registration-IJkyB1",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-e7jEHQ",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-iaTsAC",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-bEMOZN",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-lnjTDv",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-Vu0XOQ",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-rWWt32",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-Qvn5a1",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-JXpuLb",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-B11xT0",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-AQ9My7",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-notices.noindex-dGB3vX",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-wJFqBu",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-action-aliases-43eOxM",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-notices.noindex-KxHCE1",
+          "attempted": true,
+          "code": "ENOENT"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-XVHsic",
+          "attempted": true,
+          "code": "ENOENT"
+        }
+      ],
+      "wrappers": 7,
+      "probes": 21,
+      "rootReceipts": 98,
+      "allStopped": true,
+      "allRecordedRootsAbsent": true
+    },
+    "independentA": {
+      "probes": [
+        {
+          "pid": 89877,
+          "code": "ESRCH"
+        },
+        {
+          "pid": -89878,
+          "code": "ESRCH"
+        }
+      ]
+    },
+    "independentB": {
+      "probes": [
+        {
+          "pid": 90266,
+          "code": "ESRCH"
+        },
+        {
+          "pid": -90267,
+          "code": "ESRCH"
+        }
+      ]
+    },
+    "limits": "Only current recorded wrapper/groups and roots are claimed. The failed legacy fixture removes its root in its after-hook but does not print that root before its setup failure. No missing launch/root history is invented; historical and OAuth authorization phase IDs were not re-probed."
+  },
+  "effects": {
+    "native": false,
+    "gui": false,
+    "screenshots": false,
+    "account": false,
+    "keychain": false,
+    "productBuildStage": false,
+    "installed": false,
+    "push": false,
+    "newDependency": false
+  },
+  "remaining": [
+    "Actual Brown and other image/color native paint fidelity",
+    "Native menu SVG and full remaining menu/provider behavior",
+    "Production generic OAuth registration/presentation and actual provider gates",
+    "Pending menu-after-restart behavior clarification",
+    "Full37-group member audit, permitted native/Desktop/installed/real-command/human acceptance"
+  ]
+}

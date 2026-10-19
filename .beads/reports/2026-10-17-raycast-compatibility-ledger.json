@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Registered loopback OAuth authorization source 0eddf6cf: public generic Web authorize, private current-registration Host presenter, bounded lease until child listener cleanup, cancellation and retained failed-cleanup custody. Parent197/197, independent61 overlap, noEmit0; four P2 development findings fixed. Main still supplies no production generic registration/presenter. Full37-group/native/installed/account/human acceptance incomplete.",
+  "checkpoint": "Dynamic Brown and SDK fixture verification source 80d237bb: frozen deprecated Color.Dynamic namespace export with unchanged nine-enum metadata; explicit-field OAuth constructor restores direct Node24 source imports, exact API fixture census33/externals5. Color/legacy105 + disjointOAuth167, independent62 overlap, noEmit0. Source-only; full37-group audit/native/installed/real-command/human acceptance remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "b427bfaf28736a0d817c8d6d01385af304db21a4962c61ecfb0fd10c11379a97"
+      "sha256": "28e9d960ddd9ba0b984f8faf5665027e9bd2ccc28825545f789a453ee296ed0b"
     },
     {
       "path": "src/user-raycast-child.ts",
@@ -395,7 +395,7 @@
     },
     {
       "path": "tests/user-raycast-action-aliases.test.ts",
-      "sha256": "a6bd9a617a9924b7d24342c73e24d801e18d892ba30b7bf0d9c19549ba09e60b"
+      "sha256": "199432ab6d47aad840d08629d27b7c24e60682cafe2d47da4fc9fc0d4be1d2e9"
     },
     {
       "path": "tests/user-raycast-toast-completion.test.ts",
@@ -727,7 +727,7 @@
     },
     {
       "path": "tests/user-raycast-image-api.test.ts",
-      "sha256": "95588cba07ae25493a6c23fbea40e1a8e791d568b9e7b972ee00efdb5726cc70"
+      "sha256": "cf6c0bf06f45fdf53a7e41ff863a318d37e59c565491855fe11a899f0841f414"
     },
     {
       "path": "tests/user-raycast-image-constants.test.ts",
@@ -2235,7 +2235,7 @@
     },
     {
       "path": "src/user-raycast-oauth-client.ts",
-      "sha256": "7cbe8f54b10bd66a1f04ada0634592ef6e92974ad15afbcb54d65b5266a89524"
+      "sha256": "bf420980a2e232d698c5f24801a98c9676215d198ebe33bb9d869cad155484d3"
     },
     {
       "path": "src/user-raycast-oauth-credential-contract.ts",
@@ -2292,6 +2292,10 @@
     {
       "path": "tests/user-raycast-oauth-authorizations.test.ts",
       "sha256": "aff284f305dcabbe199571281484a6fe05bc65419cd7a1c9b8a0dfdd95165b24"
+    },
+    {
+      "path": "tests/user-raycast-color-brown.test.ts",
+      "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
     }
   ],
   "verification": {
@@ -8743,6 +8747,46 @@
       "gui": false,
       "installed": false,
       "fullAcceptance": false
+    },
+    "deprecatedDynamicBrown": {
+      "sourceCommit": "80d237bbaf40ddc314d47085facc3e982c755c34",
+      "reviewBase": "8f924edf",
+      "beads": "tockteam-qwzg.8.38",
+      "verificationRepairBeads": "tockteam-qwzg.8.4.5",
+      "report": ".beads/reports/2026-10-20-raycast-dynamic-brown.md",
+      "proof": ".beads/reports/2026-10-20-raycast-dynamic-brown.json",
+      "publicDynamicBrown": true,
+      "deeplyFrozen": true,
+      "literalEnumValues": 9,
+      "publicNamespaceMembers": 10,
+      "canonicalEnumMetadataUnchanged": true,
+      "independentCSSBrownPolicy": true,
+      "exactRaycastNativeTupleClaimed": false,
+      "publicFirstPartyChild": true,
+      "iconAndAccessoryProjection": true,
+      "hostTintAppearances": 8,
+      "colorAndLegacyPassed": 105,
+      "oauthPassed": 167,
+      "parentSelectionsDisjoint": true,
+      "independentPassed": 62,
+      "independentCountOverlaps": true,
+      "typecheckExit": 0,
+      "exactApiInputs": 33,
+      "exactApiExternals": [
+        "node:crypto",
+        "node:http",
+        "node:path",
+        "node:url",
+        "react"
+      ],
+      "directNodeStripOnlyImports": true,
+      "confirmedFindings": 3,
+      "fixed": 3,
+      "openConfirmedFindings": 0,
+      "gui": false,
+      "screenshots": false,
+      "installed": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -10264,10 +10308,11 @@
         "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
         "confirmationImageSources": ".beads/reports/2026-10-19-raycast-alert-image-sources.md",
         "nativeMenuPNGArtwork": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
-        "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md"
+        "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+        "currentDeprecatedDynamicBrown": ".beads/reports/2026-10-20-raycast-dynamic-brown.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter items, Form choices and List/Grid EmptyView images now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline. EmptyView actions reuse the existing owned lane; actual paint, full remote/Finder and markdown images, native/AT/installed and human acceptance remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Private Finder-icon reader source foundation now compiles through the existing helper and has fake-native ownership/strict PNG proof; its ImageLike/resource-pool connection and actual NSWorkspace/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Confirmation HTTP/Finder ImageLike sources now have shared-collection, actual first-party command/owned-loopback and fake-native/Desktop evidence in 2026-10-19-raycast-alert-image-sources.md. Earlier confirmation image-gap statements describe their historical checkpoints. General native-menu remote/Finder artwork and actual Finder/GUI/browser paint/installed/human acceptance remain open. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints.",
+      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter items, Form choices and List/Grid EmptyView images now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline. EmptyView actions reuse the existing owned lane; actual paint, full remote/Finder and markdown images, native/AT/installed and human acceptance remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Private Finder-icon reader source foundation now compiles through the existing helper and has fake-native ownership/strict PNG proof; its ImageLike/resource-pool connection and actual NSWorkspace/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Confirmation HTTP/Finder ImageLike sources now have shared-collection, actual first-party command/owned-loopback and fake-native/Desktop evidence in 2026-10-19-raycast-alert-image-sources.md. Earlier confirmation image-gap statements describe their historical checkpoints. General native-menu remote/Finder artwork and actual Finder/GUI/browser paint/installed/human acceptance remain open. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Deprecated Color.Brown namespace source is now implemented in 2026-10-20-raycast-dynamic-brown.md; the earlier Brown-source gap is historical. Exact native Brown/color fidelity and rendered/installed acceptance remain open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -10287,7 +10332,10 @@
           "full-images"
         ],
         "freshTestsRun": false
-      }
+      },
+      "completedMembers": [
+        "Deprecated public Color.Brown is now a deeply frozen Dynamic namespace value, separate from the nine literal enum metadata entries. It uses TockTeam CSS brown through the existing contrast policy; public first-party-child icon/accessory projection and all eight Host tint appearances verified. Exact Raycast/native tuple and pixels remain unverified; earlier Brown-absence statements describe historical checkpoints."
+      ]
     },
     {
       "id": "install-recovery",
