@@ -80,15 +80,23 @@ template<class Sink> struct Scope {
   Sink& sink; bool layer;
   ~Scope() { sink.pop(layer); }
 };
+struct Active {
+  std::array<bool,512>& nodes; NSUInteger index;
+  ~Active() { nodes[index]=false; }
+};
+struct InstanceSize { std::optional<double> width, height; };
 template<class Sink> struct Walker {
   NSArray *nodes;
   Sink& sink;
   Budget budget;
-  bool visit(NSUInteger index, NSDictionary *parent, Matrix matrix, double width, double height, size_t depth) {
+  std::array<bool,512> active{};
+  bool visit(NSUInteger index, NSDictionary *parent, Matrix matrix, double width, double height, size_t depth,
+             bool instanced=false, InstanceSize overrideSize={}) {
     using namespace UserRaycastMenuSVGGeometry;
     NSDictionary *node = nodes[index]; NSString *kind = node[@"kind"];
-    if (UserRaycastMenuSVG::one(kind,@[@"defs",@"title",@"desc",@"symbol",@"linearGradient",@"radialGradient",@"stop",@"clipPath",@"mask"])) return true;
-    if (depth>64 || ++budget.nodes>8192) return false;
+    if (([kind isEqual:@"symbol"] && !instanced) || UserRaycastMenuSVG::one(kind,@[@"defs",@"title",@"desc",@"linearGradient",@"radialGradient",@"stop",@"clipPath",@"mask"])) return true;
+    if (depth>64 || active[index] || ++budget.nodes>8192) return false;
+    active[index]=true; Active visiting{active,index};
     NSDictionary *cascaded = UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent);
     if (needsFontQuery(node,cascaded)) return false;
     auto computed = UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
@@ -100,15 +108,18 @@ template<class Sink> struct Walker {
     Matrix local{1,0,0,1,0,0};
     if (node[@"transform"]) for (NSUInteger i=0; i<6; ++i) local[i]=[node[@"transform"][i] doubleValue];
     std::optional<Clip> clip;
-    if ([kind isEqual:@"svg"]) {
+    bool viewportNode=[kind isEqual:@"svg"] || ([kind isEqual:@"symbol"] && instanced);
+    if (viewportNode) {
       double x=0,y=0,w=width,h=height; bool hasWidth=false,hasHeight=false,unused=false;
       std::optional<Box> box;
       if (node[@"viewBox"]) { NSArray *b=node[@"viewBox"]; box=Box{[b[0] doubleValue],[b[1] doubleValue],[b[2] doubleValue],[b[3] doubleValue]}; }
       // The image viewport is32px. Intrinsic dimensions determine its aspect;
       // absent dimensions use the viewBox ratio or this fixed image viewport.
       if (index==0 && box) { w=box->width; h=box->height; }
-      if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,0,w,w,hasWidth,true)
-        || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,0,h,h,hasHeight,true)) return false;
+      if (overrideSize.width) { w=*overrideSize.width; hasWidth=true; }
+      else if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,0,w,w,hasWidth,true)) return false;
+      if (overrideSize.height) { h=*overrideSize.height; hasHeight=true; }
+      else if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,0,h,h,hasHeight,true)) return false;
       if (index==0 && box) {
         if (hasWidth && !hasHeight) h=w*box->height/box->width;
         else if (hasHeight && !hasWidth) w=h*box->width/box->height;
@@ -134,7 +145,24 @@ template<class Sink> struct Walker {
     }
     // A singular transform paints no area and must never reach CGContext's CTM.
     if (matrix[0]*matrix[3]-matrix[1]*matrix[2]==0) return true;
-    bool container=UserRaycastMenuSVG::one(kind,@[@"svg",@"g"]);
+    bool instance=[kind isEqual:@"use"];
+    NSInteger target=instance ? [node[@"link"] integerValue] : -1;
+    InstanceSize instanceSize;
+    if (instance) {
+      if (target<0) return true;
+      double x=0,y=0; bool unused=false;
+      if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"x",width,em,0,0,x,unused)
+        || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"y",height,em,0,0,y,unused)) return false;
+      auto positioned=multiply(matrix,Matrix{1,0,0,1,x,y}); if (!positioned) return false; matrix=*positioned;
+      if (UserRaycastMenuSVG::one(nodes[NSUInteger(target)][@"kind"],@[@"svg",@"symbol"])) {
+        double w=0,h=0; bool hasWidth=false,hasHeight=false;
+        if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,0,0,w,hasWidth,true)
+          || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,0,0,h,hasHeight,true)) return false;
+        if (hasWidth) instanceSize.width=w;
+        if (hasHeight) instanceSize.height=h;
+      }
+    }
+    bool container=instance || viewportNode || [kind isEqual:@"g"];
     std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive;
     std::optional<UserRaycastMenuSVGPaint::Solid> fill,stroke;
     std::optional<UserRaycastMenuSVGPaint::Stroke> metrics;
@@ -151,6 +179,7 @@ template<class Sink> struct Walker {
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;
     Scope<Sink> scope{sink,opacity<1};
+    if (instance) return visit(NSUInteger(target),style,matrix,width,height,depth+1,true,instanceSize);
     if (container) {
       for (NSNumber *child in node[@"children"]) if (!visit(child.unsignedIntegerValue,style,matrix,width,height,depth+1)) return false;
       return true;

@@ -150,8 +150,48 @@ add('one zero corner radius retains square-corner geometry data', '<svg><rect wi
 add('circle and ellipse resolve into native ellipse primitives', '<svg viewBox="0 0 100 100"><circle cx="50%" cy="50%" r="10%"/><ellipse cx="1" cy="2" rx="3" ry="4"/></svg>', actual => {
   dataClose(actual.paints.map(v => v.values), [[50, 50, 10, 10, 0, 0], [1, 2, 3, 4, 0, 0]])
 }, { paintCount: 2 })
+add('local instance inherits its caller color and position', '<svg viewBox="0 0 32 32"><defs><g fill="blue"><rect id="r" width="4" height="4"/></g></defs><use href="#r" x="5" y="6" fill="red"/></svg>', actual => {
+  matrix([1, 0, 0, -1, 5, 26])(actual); dataClose(actual.paints[0]!.values, [0, 0, 4, 4, 0, 0]); dataClose(actual.paints[0]!.fill.rgba, [1, 0, 0, 1])
+}, { paintCount: 1 })
+add('symbol instance owns its overridden viewport and viewBox clip', '<svg viewBox="0 0 32 32"><symbol id="s" viewBox="0 0 10 10"><rect width="100%" height="100%"/></symbol><use href="#s" x="4" y="8" width="20" height="10"/></svg>', actual => {
+  matrix([1, 0, 0, -1, 9, 24])(actual); dataClose(actual.paints[0]!.values, [0, 0, 10, 10, 0, 0])
+  dataClose(actual.pushes[2], { clip: { x: 0, y: 0, width: 20, height: 10 }, matrix: [1, 0, 0, -1, 4, 24], opacity: 1 })
+}, { paintCount: 1 })
+add('definition styles override inherited instance paint', '<svg><defs><g id="r" fill="blue"><rect width="4" height="4"/></g></defs><use href="#r" fill="red"/></svg>', actual => dataClose(actual.paints[0]!.fill.rgba, [0, 0, 1, 1]), { paintCount: 1 })
+add('two instances keep independent inherited colors', '<svg><defs><rect id="r" width="4" height="4"/></defs><use href="#r" fill="red"/><use href="#r" fill="blue" x="8"/></svg>', actual => {
+  dataClose(actual.paints.map(v => v.fill.rgba), [[1, 0, 0, 1], [0, 0, 1, 1]]); dataClose(actual.paints[1]!.matrix, [1, 0, 0, -1, 8, 32])
+}, { paintCount: 2 })
+add('instance and target transforms compose around x/y translation', '<svg><defs><rect id="r" width="4" height="4" transform="translate(2 3)"/></defs><use href="#r" x="5" y="6" transform="scale(2)"/></svg>', matrix([2, 0, 0, -2, 14, 14]), { paintCount: 1 })
+add('nested use instances inherit through each instance', '<svg><defs><rect id="r" width="4" height="4"/><use id="u" href="#r" x="2" fill="blue"/></defs><use href="#u" x="5" y="6" fill="red"/></svg>', actual => {
+  matrix([1, 0, 0, -1, 7, 26])(actual); dataClose(actual.paints[0]!.fill.rgba, [0, 0, 1, 1])
+}, { paintCount: 1 })
+add('missing local reference is empty', '<svg><use href="#missing"/></svg>', undefined, { paintCount: 0 })
+add('unreferenced symbol remains invisible', '<svg><symbol id="s"><rect width="4" height="4"/></symbol></svg>', undefined, { paintCount: 0 })
+add('use dimensions do not resize an ordinary shape', '<svg><defs><rect id="r" width="4" height="4"/></defs><use href="#r" width="0" height="0"/></svg>', actual => dataClose(actual.paints[0]!.values, [0, 0, 4, 4, 0, 0]), { paintCount: 1 })
+add('symbol defaults to the instance parent viewport', '<svg viewBox="0 0 32 32"><symbol id="s" viewBox="0 0 8 8"><rect width="100%" height="100%"/></symbol><use href="#s"/></svg>', actual => {
+  matrix([4, 0, 0, -4, 0, 32])(actual); dataClose(actual.paints[0]!.values, [0, 0, 8, 8, 0, 0])
+}, { paintCount: 1 })
+add('symbol intrinsic dimensions apply without overrides', '<svg><symbol id="s" width="20" height="10" viewBox="0 0 10 10"><rect width="10" height="10"/></symbol><use href="#s"/></svg>', matrix([1, 0, 0, -1, 5, 32]), { paintCount: 1 })
+add('symbol percentage overrides use the caller viewport', '<svg viewBox="0 0 32 32"><symbol id="s" viewBox="0 0 8 8"><rect width="100%" height="100%"/></symbol><use href="#s" x="25%" y="50%" width="50%" height="25%"/></svg>', matrix([1, 0, 0, -1, 12, 16]), { paintCount: 1 })
+add('font-relative viewport override uses the caller font', '<svg><symbol id="s" font-size="40" viewBox="0 0 10 10"><rect width="10" height="10"/></symbol><use href="#s" font-size="10" width="2em" height="1em"/></svg>', actual => {
+  matrix([1, 0, 0, -1, 5, 32])(actual); dataClose(actual.pushes[2]!.clip, { x: 0, y: 0, width: 20, height: 10 })
+}, { paintCount: 1 })
+add('single dimension override preserves the other target dimension', '<svg><symbol id="s" width="30" height="10" viewBox="0 0 10 10"><rect width="10" height="10"/></symbol><use href="#s" width="20"/></svg>', matrix([1, 0, 0, -1, 5, 32]), { paintCount: 1 })
+add('zero instance viewport paints nothing', '<svg><symbol id="s" viewBox="0 0 10 10"><rect width="10" height="10"/></symbol><use href="#s" width="0" height="10"/></svg>', undefined, { paintCount: 0 })
+add('referenced svg uses its own position and overridden dimensions', '<svg><defs><svg id="s" x="2" y="3" width="30" height="30" viewBox="0 0 10 10"><rect width="10" height="10"/></svg></defs><use href="#s" x="4" y="5" width="20" height="10"/></svg>', matrix([1, 0, 0, -1, 11, 24]), { paintCount: 1 })
+add('symbol slice retains an instance-specific clip', '<svg><symbol id="s" viewBox="0 0 10 10" preserveAspectRatio="xMidYMid slice"><rect width="10" height="10"/></symbol><use href="#s" width="20" height="10"/></svg>', actual => {
+  matrix([2, 0, 0, -2, 0, 37])(actual); dataClose(actual.pushes[2]!.clip, { x: 0, y: 0, width: 20, height: 10 })
+}, { paintCount: 1 })
+add('each instance group opacity wraps its clone', '<svg><defs><rect id="r" width="4" height="4"/></defs><use href="#r" opacity=".5"/><use href="#r" opacity=".25"/></svg>', actual => {
+  dataClose(actual.pushes.map(v => v.opacity), [1, .5, 1, .25, 1]); dataClose(actual.pops, [false, true, false, true, false])
+}, { paintCount: 2 })
+add('nested uninstanced symbols are not made visible by a parent instance', '<svg><defs><g id="r"><symbol><rect width="1" height="1"/></symbol><rect width="4" height="4"/></g></defs><use href="#r"/></svg>', undefined, { paintCount: 1 })
+add('unsupported visible content inside an instance omits the whole image', '<svg><defs><g id="r"><rect width="4" height="4"/><text>pending</text></g></defs><use href="#r"/></svg>', undefined, { walked: false, paintCount: 1 })
+add('instance translation overflow is rejected before native work', '<svg><defs><rect id="r" width="4" height="4"/></defs><use href="#r" x="1000000000"/></svg>', undefined, { walked: false, paintCount: 0 })
+add('derived instance viewport overflow is rejected before native work', '<svg><symbol id="s"><rect width="1" height="1"/></symbol><use href="#s" width="1000000000%"/></svg>', undefined, { walked: false, paintCount: 0 })
+add('derived primitive command work is charged across repeated instances', '<svg><defs><g id="r">' + '<rect width="1" height="1"/>'.repeat(32) + '</g></defs>' + '<use href="#r"/>'.repeat(128) + '</svg>', undefined, { walked: false, paintCount: 3276 })
 for (const [name, content] of [
-  ['visible text', '<text>pending</text>'], ['visible use', '<defs><rect id="r" width="1" height="1"/></defs><use href="#r"/>'],
+  ['visible text', '<text>pending</text>'],
   ['gradient paint', '<defs><linearGradient id="g"><stop/></linearGradient></defs><rect width="1" height="1" fill="url(#g)"/>'],
   ['clip reference', '<defs><clipPath id="c"><rect width="1" height="1"/></clipPath></defs><rect width="1" height="1" clip-path="url(#c)"/>'],
   ['mask reference', '<defs><mask id="m"><rect width="1" height="1"/></mask></defs><rect width="1" height="1" mask="url(#m)"/>'],
