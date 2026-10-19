@@ -1,0 +1,1475 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "158e1e75a891c91ca78dd4da413f7fdd6a3d14b5",
+  "baselineCommit": "cbb9d912",
+  "beads": "tockteam-qwzg.8.14.11.1",
+  "scope": "Inert Host state only; no scheduler/Owner/UI completion",
+  "sources": [
+    {
+      "path": "src/user-raycast-command-state.ts",
+      "sha256": "ced0064bf0709875c5379f0ba378e09ddcfce3b69b3d473331fe49181f44e35b",
+      "bytes": 4396
+    },
+    {
+      "path": "src/user-raycast-menu-state.ts",
+      "sha256": "ebe73140747bfe5c9e0d57e9ddeae2cae5a2951dcdea21295579f61619b8205a",
+      "bytes": 4128
+    },
+    {
+      "path": "src/user-raycast-no-view-refresh.ts",
+      "sha256": "a5fc42966df93c4c5992155c1e25818bfd46ec57ea38749b7ea30a9aa5db4a6e",
+      "bytes": 3773
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "cb7432e3a8028da4cad00cd767e20a9ecd3b5ddc1e42742156c0bb94e23ecee4",
+      "bytes": 48683
+    },
+    {
+      "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+      "sha256": "c06eb6bc7b156961144f177658d905f9759418d603bd933aa5c1dd05f4bfa180",
+      "bytes": 7371
+    },
+    {
+      "path": "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+      "sha256": "fa35c1dafe5fc6671ed79a165dd52610ca68dd3b063ebe2c8651763380f36272",
+      "bytes": 8448
+    }
+  ],
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "runtime": {
+    "version": "v24.20.0",
+    "binarySha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "verification": {
+    "focused": {
+      "tests": 26,
+      "passed": 26
+    },
+    "related": {
+      "tests": 60,
+      "passed": 60
+    },
+    "types": {
+      "exitCode": 0
+    },
+    "independent": {
+      "tests": 29,
+      "passed": 29,
+      "allThreeReviewReferences": true,
+      "currentSourceHashesMatched": 6
+    },
+    "countsOverlap": true
+  },
+  "receipts": [
+    {
+      "label": "raycast-no-view-refresh-red-manual-20261019",
+      "purpose": "behavioral-red",
+      "observedExitCode": 1,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 17281,
+        "rootGroup": 17282,
+        "log": "/tmp/raycast-no-view-refresh-red-manual-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-install.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+            "sha256": "1fce71f63e755a86231689743be05655cd39cc6834a521e0147e508244162108"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-install.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-red-manual-20261019.log",
+        "sha256": "e7a31c27d1b78c918eb46d6e94cc4f371e1638eb7977263f2445273128c395f6",
+        "bytes": 1333,
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-state-baseline-20261019",
+      "purpose": "baseline",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 17454,
+        "rootGroup": 17455,
+        "log": "/tmp/raycast-no-view-refresh-state-baseline-20261019.log",
+        "files": [
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-command-metadata-install.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-state.test.ts",
+            "sha256": "a84a9d701e47a8477e9d3b7b332a7bd581aa21c250de2475b42c989653b57d84"
+          },
+          {
+            "path": "tests/user-raycast-command-metadata-install.test.ts",
+            "sha256": "d720a8b6e1aed749548038ac70008ab3205e898074b315a58eeaad83473c5f8f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-command-metadata-install.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-state-baseline-20261019.log",
+        "sha256": "9d083043c4bfd0f0cdadd0edb28a2926b28de7e93b7447790a737b4163a12449",
+        "bytes": 2092,
+        "counts": {
+          "tests": 18,
+          "pass": 18,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-shared-state-green-20261019",
+      "purpose": "writer-extraction",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 17480,
+        "rootGroup": 17481,
+        "log": "/tmp/raycast-no-view-refresh-shared-state-green-20261019.log",
+        "files": [
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-command-metadata-install.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-state.test.ts",
+            "sha256": "a84a9d701e47a8477e9d3b7b332a7bd581aa21c250de2475b42c989653b57d84"
+          },
+          {
+            "path": "tests/user-raycast-command-metadata-install.test.ts",
+            "sha256": "d720a8b6e1aed749548038ac70008ab3205e898074b315a58eeaad83473c5f8f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-command-metadata-install.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-shared-state-green-20261019.log",
+        "sha256": "23754cd40cb9596c5bc663c58126fd26113997b7e49aabaf0615f7cbf1cfb732",
+        "bytes": 2089,
+        "counts": {
+          "tests": 18,
+          "pass": 18,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-green-manual-20261019",
+      "purpose": "manual-green",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 17582,
+        "rootGroup": 17583,
+        "log": "/tmp/raycast-no-view-refresh-green-manual-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-menu-state.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+            "sha256": "1fce71f63e755a86231689743be05655cd39cc6834a521e0147e508244162108"
+          },
+          {
+            "path": "tests/user-raycast-menu-state.test.ts",
+            "sha256": "a84a9d701e47a8477e9d3b7b332a7bd581aa21c250de2475b42c989653b57d84"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-menu-state.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-green-manual-20261019.log",
+        "sha256": "7508a00151e0c4b7094067b87fda92742f7f3d88992115f192f12684e5bb3ef3",
+        "bytes": 2116,
+        "counts": {
+          "tests": 16,
+          "pass": 16,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-red-opt-out-20261019",
+      "purpose": "behavioral-red",
+      "observedExitCode": 1,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 17701,
+        "rootGroup": 17702,
+        "log": "/tmp/raycast-no-view-refresh-red-opt-out-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-install.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+            "sha256": "9cacb3d5f8121beb912d2a2937058a11d0d98b2cb83fd4e115cf0dd558eef861"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-install.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-red-opt-out-20261019.log",
+        "sha256": "99fae3d34f0356259da04eb32947ca7a5f7608021bb752909207e38a26a8a889",
+        "bytes": 1885,
+        "counts": {
+          "tests": 2,
+          "pass": 1,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-green-opt-out-20261019",
+      "purpose": "opt-out-green",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 17785,
+        "rootGroup": 17786,
+        "log": "/tmp/raycast-no-view-refresh-green-opt-out-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-command-metadata-install.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+            "sha256": "9cacb3d5f8121beb912d2a2937058a11d0d98b2cb83fd4e115cf0dd558eef861"
+          },
+          {
+            "path": "tests/user-raycast-menu-state.test.ts",
+            "sha256": "a84a9d701e47a8477e9d3b7b332a7bd581aa21c250de2475b42c989653b57d84"
+          },
+          {
+            "path": "tests/user-raycast-command-metadata-install.test.ts",
+            "sha256": "d720a8b6e1aed749548038ac70008ab3205e898074b315a58eeaad83473c5f8f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-command-metadata-install.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-green-opt-out-20261019.log",
+        "sha256": "297cc02d4b7be05d7527b7331c5bac2e92ac13cb30553bd596478456f9b11761",
+        "bytes": 2885,
+        "counts": {
+          "tests": 20,
+          "pass": 20,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-draft-types-20261019",
+      "purpose": "draft-types",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 17829,
+        "rootGroup": 17830,
+        "log": "/tmp/raycast-no-view-refresh-draft-types-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-draft-types-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "counts": {}
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-red-history-20261019",
+      "purpose": "behavioral-red",
+      "observedExitCode": 1,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 18024,
+        "rootGroup": 18025,
+        "log": "/tmp/raycast-no-view-refresh-red-history-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-install.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+            "sha256": "e60fd9ee820c3abb7c4eac7713266b32aad65d5b81c52b13ed74c43abc3849ff"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-install.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-red-history-20261019.log",
+        "sha256": "4a8aabcc8a3875037642cf4222d11ccd4b59d7286b8f395b5a16f49150b41b99",
+        "bytes": 2264,
+        "counts": {
+          "tests": 3,
+          "pass": 2,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-boundaries-20261019",
+      "purpose": "fixture-expectations",
+      "observedExitCode": 1,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 18013,
+        "rootGroup": 18014,
+        "log": "/tmp/raycast-refresh-boundaries-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+            "sha256": "d556e30c3e81bf1c72f74f81c21cc7739c779cdc2ba7779b6d4131f853f60270"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-boundaries-20261019.log",
+        "sha256": "0a3525543b268e2a5db8a3e57ba36a096ff95fad7cc6f1e54b447d0b35a59eb1",
+        "bytes": 6078,
+        "counts": {
+          "tests": 5,
+          "pass": 3,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-boundaries-green2-20261019",
+      "purpose": "helper-boundaries",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 18091,
+        "rootGroup": 18092,
+        "log": "/tmp/raycast-refresh-boundaries-green2-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+            "sha256": "fa35c1dafe5fc6671ed79a165dd52610ca68dd3b063ebe2c8651763380f36272"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-boundaries-green2-20261019.log",
+        "sha256": "eddb6d3428a95cc5e53c4e7d7ff767385f3a3b78ed45d6dbc4e17c6e76c0e043",
+        "bytes": 3194,
+        "counts": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-green-history-20261019",
+      "purpose": "fixture-error-message",
+      "observedExitCode": 1,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 18178,
+        "rootGroup": 18179,
+        "log": "/tmp/raycast-no-view-refresh-green-history-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+          "tests/user-raycast-menu-state.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+            "sha256": "e60fd9ee820c3abb7c4eac7713266b32aad65d5b81c52b13ed74c43abc3849ff"
+          },
+          {
+            "path": "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+            "sha256": "fa35c1dafe5fc6671ed79a165dd52610ca68dd3b063ebe2c8651763380f36272"
+          },
+          {
+            "path": "tests/user-raycast-menu-state.test.ts",
+            "sha256": "a84a9d701e47a8477e9d3b7b332a7bd581aa21c250de2475b42c989653b57d84"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+          "tests/user-raycast-menu-state.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-green-history-20261019.log",
+        "sha256": "5057f97ea20294c08ac7a47271c857abb73c72481397d445a2f12494f7b7ea18",
+        "bytes": 7962,
+        "counts": {
+          "tests": 23,
+          "pass": 22,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-green-history2-20261019",
+      "purpose": "final-focused",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 18338,
+        "rootGroup": 18342,
+        "log": "/tmp/raycast-no-view-refresh-green-history2-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-command-metadata-install.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+            "sha256": "c06eb6bc7b156961144f177658d905f9759418d603bd933aa5c1dd05f4bfa180"
+          },
+          {
+            "path": "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+            "sha256": "fa35c1dafe5fc6671ed79a165dd52610ca68dd3b063ebe2c8651763380f36272"
+          },
+          {
+            "path": "tests/user-raycast-menu-state.test.ts",
+            "sha256": "a84a9d701e47a8477e9d3b7b332a7bd581aa21c250de2475b42c989653b57d84"
+          },
+          {
+            "path": "tests/user-raycast-command-metadata-install.test.ts",
+            "sha256": "d720a8b6e1aed749548038ac70008ab3205e898074b315a58eeaad83473c5f8f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-command-metadata-install.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-green-history2-20261019.log",
+        "sha256": "ee7743b11471e3bc4711568afb41ba0203793e9872c14f6ad66083eccccc3a84",
+        "bytes": 6347,
+        "counts": {
+          "tests": 26,
+          "pass": 26,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-draft2-types-20261019",
+      "purpose": "final-types",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 18339,
+        "rootGroup": 18343,
+        "log": "/tmp/raycast-no-view-refresh-draft2-types-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-draft2-types-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "counts": {}
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-foundation-related-20261019",
+      "purpose": "final-related",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 18451,
+        "rootGroup": 18454,
+        "log": "/tmp/raycast-no-view-refresh-foundation-related-20261019.log",
+        "files": [
+          "tests/user-raycast-install.test.ts",
+          "tests/user-raycast-argument-install.test.ts",
+          "tests/user-raycast-preferences-install.test.ts",
+          "tests/user-raycast-alert-choices-install.test.ts",
+          "tests/user-raycast-install-selection.test.ts",
+          "tests/user-raycast-menu-refresh-state.test.ts",
+          "tests/user-raycast-refresh-policy.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-install.test.ts",
+            "sha256": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0"
+          },
+          {
+            "path": "tests/user-raycast-argument-install.test.ts",
+            "sha256": "1c424e874eb4d5c23d7527eaf3dc4b3606434a6d90c4496a094ad3f3d8b64333"
+          },
+          {
+            "path": "tests/user-raycast-preferences-install.test.ts",
+            "sha256": "39b3e438fafb713442758bd2a62ceb9800de4d35736d0799bac09f2d57902859"
+          },
+          {
+            "path": "tests/user-raycast-alert-choices-install.test.ts",
+            "sha256": "8f8138e02211bd522fe1028b214b7e776eda9467635d259e9585fdbee342cf49"
+          },
+          {
+            "path": "tests/user-raycast-install-selection.test.ts",
+            "sha256": "6714021f5a5a402a702d6b1fc556ecbd847285918e9aa7602ba77bc498530b1a"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-state.test.ts",
+            "sha256": "18794d3ea9107e6d4eabcf0979b892ecdcde97d9453af9207629785aaf942dc7"
+          },
+          {
+            "path": "tests/user-raycast-refresh-policy.test.ts",
+            "sha256": "e4d1a4a8f725766f6d6bcf8f93f0eb191cc035c31a02d8a09053c5512dc7baa5"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=60000",
+          "--test-reporter=spec",
+          "tests/user-raycast-install.test.ts",
+          "tests/user-raycast-argument-install.test.ts",
+          "tests/user-raycast-preferences-install.test.ts",
+          "tests/user-raycast-alert-choices-install.test.ts",
+          "tests/user-raycast-install-selection.test.ts",
+          "tests/user-raycast-menu-refresh-state.test.ts",
+          "tests/user-raycast-refresh-policy.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-foundation-related-20261019.log",
+        "sha256": "e28b3ed36f5d0226d1c80360115b4c6efe1f1b859051260d0f2f9f9ba9603b55",
+        "bytes": 6314,
+        "counts": {
+          "tests": 60,
+          "pass": 60,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-no-view-refresh-independent-20261019",
+      "purpose": "independent",
+      "observedExitCode": 0,
+      "exitEvidence": "Parent terminal completion or independent reviewer runner code/signal receipt; root JSON itself has no exit status",
+      "root": {
+        "wrapper": 18542,
+        "rootGroup": 18543,
+        "log": "/tmp/raycast-no-view-refresh-independent-20261019.log",
+        "files": [
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-menu-refresh-state.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+            "sha256": "c06eb6bc7b156961144f177658d905f9759418d603bd933aa5c1dd05f4bfa180"
+          },
+          {
+            "path": "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+            "sha256": "fa35c1dafe5fc6671ed79a165dd52610ca68dd3b063ebe2c8651763380f36272"
+          },
+          {
+            "path": "tests/user-raycast-menu-state.test.ts",
+            "sha256": "a84a9d701e47a8477e9d3b7b332a7bd581aa21c250de2475b42c989653b57d84"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-state.test.ts",
+            "sha256": "18794d3ea9107e6d4eabcf0979b892ecdcde97d9453af9207629785aaf942dc7"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "--test-reporter=spec",
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-menu-refresh-state.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-no-view-refresh-independent-20261019.log",
+        "sha256": "df4b7a2881c0b1921c85eade47ef59bdc105b776169b0a11a884cf46a7fcbdb7",
+        "bytes": 6674,
+        "counts": {
+          "tests": 29,
+          "pass": 29,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    }
+  ],
+  "cleanup": {
+    "processChecks": [
+      {
+        "label": "raycast-no-view-refresh-red-manual-20261019",
+        "kind": "wrapper",
+        "pid": 17281,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-red-manual-20261019",
+        "kind": "root",
+        "pid": 17282,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-red-manual-20261019",
+        "kind": "group",
+        "pid": -17282,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-state-baseline-20261019",
+        "kind": "wrapper",
+        "pid": 17454,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-state-baseline-20261019",
+        "kind": "root",
+        "pid": 17455,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-state-baseline-20261019",
+        "kind": "group",
+        "pid": -17455,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-shared-state-green-20261019",
+        "kind": "wrapper",
+        "pid": 17480,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-shared-state-green-20261019",
+        "kind": "root",
+        "pid": 17481,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-shared-state-green-20261019",
+        "kind": "group",
+        "pid": -17481,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-manual-20261019",
+        "kind": "wrapper",
+        "pid": 17582,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-manual-20261019",
+        "kind": "root",
+        "pid": 17583,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-manual-20261019",
+        "kind": "group",
+        "pid": -17583,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-red-opt-out-20261019",
+        "kind": "wrapper",
+        "pid": 17701,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-red-opt-out-20261019",
+        "kind": "root",
+        "pid": 17702,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-red-opt-out-20261019",
+        "kind": "group",
+        "pid": -17702,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-opt-out-20261019",
+        "kind": "wrapper",
+        "pid": 17785,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-opt-out-20261019",
+        "kind": "root",
+        "pid": 17786,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-opt-out-20261019",
+        "kind": "group",
+        "pid": -17786,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-draft-types-20261019",
+        "kind": "wrapper",
+        "pid": 17829,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-draft-types-20261019",
+        "kind": "root",
+        "pid": 17830,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-draft-types-20261019",
+        "kind": "group",
+        "pid": -17830,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-red-history-20261019",
+        "kind": "wrapper",
+        "pid": 18024,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-red-history-20261019",
+        "kind": "root",
+        "pid": 18025,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-red-history-20261019",
+        "kind": "group",
+        "pid": -18025,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "kind": "wrapper",
+        "pid": 18013,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "kind": "root",
+        "pid": 18014,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "kind": "group",
+        "pid": -18014,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "kind": "wrapper",
+        "pid": 18091,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "kind": "root",
+        "pid": 18092,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "kind": "group",
+        "pid": -18092,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "kind": "wrapper",
+        "pid": 18178,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "kind": "root",
+        "pid": 18179,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "kind": "group",
+        "pid": -18179,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "kind": "wrapper",
+        "pid": 18338,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "kind": "root",
+        "pid": 18342,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "kind": "group",
+        "pid": -18342,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-draft2-types-20261019",
+        "kind": "wrapper",
+        "pid": 18339,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-draft2-types-20261019",
+        "kind": "root",
+        "pid": 18343,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-draft2-types-20261019",
+        "kind": "group",
+        "pid": -18343,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-foundation-related-20261019",
+        "kind": "wrapper",
+        "pid": 18451,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-foundation-related-20261019",
+        "kind": "root",
+        "pid": 18454,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-foundation-related-20261019",
+        "kind": "group",
+        "pid": -18454,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "kind": "wrapper",
+        "pid": 18542,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "kind": "root",
+        "pid": 18543,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "kind": "group",
+        "pid": -18543,
+        "result": "ESRCH"
+      }
+    ],
+    "journaledFixtures": [
+      {
+        "label": "raycast-no-view-refresh-red-manual-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-HeRgjf",
+        "dev": 16777234,
+        "ino": 476190288,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-manual-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-6HeSeQ",
+        "dev": 16777234,
+        "ino": 476191586,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-red-opt-out-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-ksXDy9",
+        "dev": 16777234,
+        "ino": 476192081,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-red-opt-out-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-l7FErd",
+        "dev": 16777234,
+        "ino": 476192102,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-opt-out-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-i6rQlX",
+        "dev": 16777234,
+        "ino": 476192432,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-opt-out-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-9K2Ylj",
+        "dev": 16777234,
+        "ino": 476192491,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-red-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-bYXFTO",
+        "dev": 16777234,
+        "ino": 476193138,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-red-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-iEEHXp",
+        "dev": 16777234,
+        "ino": 476193159,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-red-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-oTlo3D",
+        "dev": 16777234,
+        "ino": 476193185,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-ibR3Tt",
+        "dev": 16777234,
+        "ino": 476192915,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-cVrN8N",
+        "dev": 16777234,
+        "ino": 476192938,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-0TCKeJ",
+        "dev": 16777234,
+        "ino": 476192962,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-k5Hn9n",
+        "dev": 16777234,
+        "ino": 476192986,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-Vqde3I",
+        "dev": 16777234,
+        "ino": 476193032,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-9RdFVV",
+        "dev": 16777234,
+        "ino": 476193055,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-hwObWT",
+        "dev": 16777234,
+        "ino": 476193078,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-gUX5yG",
+        "dev": 16777234,
+        "ino": 476193102,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-MKFoBE",
+        "dev": 16777234,
+        "ino": 476193239,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-VTflCb",
+        "dev": 16777234,
+        "ino": 476193266,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-1TTyDo",
+        "dev": 16777234,
+        "ino": 476193290,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-W5GUU7",
+        "dev": 16777234,
+        "ino": 476193314,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-p7VRXH",
+        "dev": 16777234,
+        "ino": 476193362,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-eXdH9e",
+        "dev": 16777234,
+        "ino": 476193387,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-FHi7Dg",
+        "dev": 16777234,
+        "ino": 476193412,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-boundaries-green2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-aQzAta",
+        "dev": 16777234,
+        "ino": 476193437,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-3LbwkN",
+        "dev": 16777234,
+        "ino": 476193506,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-jmPi9X",
+        "dev": 16777234,
+        "ino": 476193548,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-NijrS9",
+        "dev": 16777234,
+        "ino": 476193600,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-acgWZO",
+        "dev": 16777234,
+        "ino": 476193705,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-kRmcJL",
+        "dev": 16777234,
+        "ino": 476193767,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-DuNitN",
+        "dev": 16777234,
+        "ino": 476193811,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-90ZYEl",
+        "dev": 16777234,
+        "ino": 476193856,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-xPAkfj",
+        "dev": 16777234,
+        "ino": 476193946,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-9EEQIE",
+        "dev": 16777234,
+        "ino": 476193984,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-kgaZf1",
+        "dev": 16777234,
+        "ino": 476194023,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-tRrU6P",
+        "dev": 16777234,
+        "ino": 476194051,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-rOvLud",
+        "dev": 16777234,
+        "ino": 476194584,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-6siwDY",
+        "dev": 16777234,
+        "ino": 476194642,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-Q9zpqD",
+        "dev": 16777234,
+        "ino": 476194711,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-oYrTHA",
+        "dev": 16777234,
+        "ino": 476194855,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-hjOlWW",
+        "dev": 16777234,
+        "ino": 476194904,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-k9KTEG",
+        "dev": 16777234,
+        "ino": 476194928,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-MlNYY6",
+        "dev": 16777234,
+        "ino": 476194952,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-CQytVW",
+        "dev": 16777234,
+        "ino": 476194998,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-CebxYC",
+        "dev": 16777234,
+        "ino": 476195021,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-7kmJQN",
+        "dev": 16777234,
+        "ino": 476195044,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-green-history2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-YQwPo0",
+        "dev": 16777234,
+        "ino": 476195068,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-j4Huag",
+        "dev": 16777234,
+        "ino": 476199244,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-WT0D7T",
+        "dev": 16777234,
+        "ino": 476199337,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-v0NFJR",
+        "dev": 16777234,
+        "ino": 476199455,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-V1n9nz",
+        "dev": 16777234,
+        "ino": 476199225,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-5toN0d",
+        "dev": 16777234,
+        "ino": 476199338,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-zrKg2R",
+        "dev": 16777234,
+        "ino": 476199409,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-7z5pmZ",
+        "dev": 16777234,
+        "ino": 476199466,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-xV6RKa",
+        "dev": 16777234,
+        "ino": 476199609,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-vDShEm",
+        "dev": 16777234,
+        "ino": 476199647,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-yJeSzM",
+        "dev": 16777234,
+        "ino": 476199701,
+        "absent": true
+      },
+      {
+        "label": "raycast-no-view-refresh-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-eUSBME",
+        "dev": 16777234,
+        "ino": 476199735,
+        "absent": true
+      }
+    ],
+    "completeDescendantJournal": false,
+    "onlyThisTurnRecordedIdentitiesAudited": true
+  },
+  "confirmedFindings": [],
+  "setupCorrections": [
+    "Initial boundary fixture expected unavailable identity and uninstall cold-read behavior incorrectly",
+    "History fixture expected a detailed rejection instead of the existing guarded writer generic error"
+  ],
+  "gates": {
+    "complete": false,
+    "requirementAuditComplete": false,
+    "requirementGroups": 37,
+    "automaticNoViewScheduling": false,
+    "settingsAndRowControls": false,
+    "gui": false,
+    "nativeEffects": false,
+    "productBuildStageInstall": false,
+    "thirdPartyExecution": false,
+    "push": false
+  },
+  "limitations": [
+    "No supported extended-display guard is exposed; no actual display inventory or screenshot was taken",
+    "Installed app unchanged; this foundation has no new visible UI",
+    "Source-bound only; full native/installed/human and real-command gates remain open"
+  ]
+}

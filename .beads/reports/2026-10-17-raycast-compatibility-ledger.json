@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Date phrases/presets source a75bb7e4: injected clock/calendar, primary Form/PickDate suggestions, full-day/timed intent, ranges/future folds/currentness;69focused/261of262related(1skip)/81independent overlapping,tsc0. Complete calendar and visual/native/installed/37-group goal remain incomplete.",
+  "checkpoint": "No-view refresh inert state foundation 158e1e75: exact approved command/digest, private captured inputs, explicit off and one-shot history;26focused/60related/29independent overlapping,tsc0. Automatic no-view scheduling/controls and full 37-group/native/installed/human goal remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "b99a5dd4558c31fbdad359b5437cfe4100a5e30cb2c6f480f0c96661a76f5dd5"
+      "sha256": "cb7432e3a8028da4cad00cd767e20a9ecd3b5ddc1e42742156c0bb94e23ecee4"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -283,7 +283,7 @@
     },
     {
       "path": "src/user-raycast-menu-state.ts",
-      "sha256": "5ffb9dc4b7958f10dc881171d36bb357865a3076b9e940397b46837e34cfae87"
+      "sha256": "ebe73140747bfe5c9e0d57e9ddeae2cae5a2951dcdea21295579f61619b8205a"
     },
     {
       "path": "tests/user-raycast-menu-state.test.ts",
@@ -1916,6 +1916,22 @@
     {
       "path": "tests/user-raycast-date-expression-runtime.test.ts",
       "sha256": "87fdb5da68bef13e6dc40d0a786f45a81684a4fef9e72525e6bf94f83d7fe1fa"
+    },
+    {
+      "path": "src/user-raycast-command-state.ts",
+      "sha256": "ced0064bf0709875c5379f0ba378e09ddcfce3b69b3d473331fe49181f44e35b"
+    },
+    {
+      "path": "src/user-raycast-no-view-refresh.ts",
+      "sha256": "a5fc42966df93c4c5992155c1e25818bfd46ec57ea38749b7ea30a9aa5db4a6e"
+    },
+    {
+      "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+      "sha256": "c06eb6bc7b156961144f177658d905f9759418d603bd933aa5c1dd05f4bfa180"
+    },
+    {
+      "path": "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+      "sha256": "fa35c1dafe5fc6671ed79a165dd52610ca68dd3b063ebe2c8651763380f36272"
     }
   ],
   "verification": {
@@ -7745,6 +7761,16 @@
       "installed": false,
       "humanAcceptance": false,
       "goalComplete": false
+    },
+    "noViewRefreshState": {
+      "sourceCommit": "158e1e75a891c91ca78dd4da413f7fdd6a3d14b5",
+      "evidence": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md",
+      "proof": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.json",
+      "focused": "26/26 exit0",
+      "related": "60/60 exit0",
+      "independent": "29/29 exit0, all three refs",
+      "types": "exit0",
+      "scope": "Inert Host state only; no scheduler/Owner/UI completion"
     }
   },
   "requirements": [
@@ -9057,14 +9083,16 @@
         "source": "tests/user-raycast-menu-refresh-*.test.ts; tests/user-raycast-refresh-policy.test.ts; tests/user-raycast-command-owner-runtime.test.ts",
         "ownedPreview": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-refresh.md"
+        "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
+        "noViewState": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
         "Explicit same-extension SDK background no-view launch, real start-before-completion acknowledgement, source/target ownership, two-slot accounting and drains; no scheduler claim",
-        "Explicitly activated generic interval menus share one phased nearest timer and existing Owner lane; exact saved inputs stay separate from background props, openings reuse the child, foreground/explicit work has priority, newer manual runs consume queued ticks, bounded cold last-run/failure state backs off, null retains the schedule, and management/shutdown cancel full owned work. Unreadable installations are isolated. Source/first-party Main/fake-native/mock-clock evidence only."
+        "Explicitly activated generic interval menus share one phased nearest timer and existing Owner lane; exact saved inputs stay separate from background props, openings reuse the child, foreground/explicit work has priority, newer manual runs consume queued ticks, bounded cold last-run/failure state backs off, null retains the schedule, and management/shutdown cancel full owned work. Unreadable installations are isolated. Source/first-party Main/fake-native/mock-clock evidence only.",
+        "Inert Host no-view opt-in/history foundation: explicit off before required inputs, manual input snapshots, exact command/digest validation, current/previous recovery and one-shot revision outcomes. Source/install tests only; scheduler/Owner/UI wiring remains open."
       ],
-      "limitations": "Automatic scheduling is source-wired only for explicitly activated generic menus. Shared interval parsing includes the no-view minute floor; no-view opt-in/settings/status UI and automatic no-view execution remain incomplete. Full interactive feedback/provider behavior, SDK/Color Picker parity, actual native/Electron/installed and final scope acceptance remain unverified.",
+      "limitations": "Automatic scheduling is source-wired only for explicitly activated generic menus. Inert no-view choice/history operations now exist, but actual manual-run recording, automatic no-view execution, Settings/row status and controls remain unwired. Full interactive feedback/provider behavior, SDK/Color Picker parity, actual native/Electron/installed and final scope acceptance remain unverified.",
       "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
@@ -9083,8 +9111,16 @@
         "confirmedGapIds": [
           "no-view-refresh"
         ],
-        "freshTestsRun": false
-      }
+        "freshTestsRun": false,
+        "currentGapDisposition": {
+          "no-view-refresh": {
+            "sourceCommit": "158e1e75a891c91ca78dd4da413f7fdd6a3d14b5",
+            "evidence": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md",
+            "status": "State foundation only; complete gap remains open."
+          }
+        }
+      },
+      "noViewRefreshBeads": "tockteam-qwzg.8.14.11"
     },
     {
       "id": "oauth-pkce",
