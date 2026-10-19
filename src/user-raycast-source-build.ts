@@ -70,7 +70,9 @@ export async function buildUserRaycastSource(options: Readonly<{ source: string;
   // helpers and the SDK's explicit unsupported Rust stub, without cross-building Windows binaries.
   await tool(nodePath, [cli, 'build', '-e', 'dev', '-o', output], sourceCopy, env, 180_000, signal)
   if (signal?.aborted) throw new Error('Extension build was canceled')
-  const result = readUserRaycastBuildOutput(output, commands, Buffer.from(JSON.stringify({ ...commandManifest, repository: candidate.source })))
+  // The SDK emits CommonJS and removes the source package's module interpretation.
+  const { type: _type, ...builtManifest } = commandManifest
+  const result = readUserRaycastBuildOutput(output, commands, Buffer.from(JSON.stringify({ ...builtManifest, repository: candidate.source })))
   for (const path of files.keys()) if (path.startsWith('assets/') && !result.has(path)) throw new Error('Extension build omitted an approved asset')
   if (candidate.mode === 'menu-bar' && !validMenuIcon(result.get('icon.png'))) throw new Error('Built menu icon is missing or unsupported')
   writeUserRaycastFiles(built, result)

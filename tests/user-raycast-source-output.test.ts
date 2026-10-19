@@ -7,13 +7,26 @@ import { buildUserRaycastSource } from '../src/user-raycast-source-build.ts'
 import { digestFiles, readFiles, UserRaycastInstall } from '../src/user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from '../src/user-raycast-registry.ts'
 
-function fixture(t: TestContext, options: { sdkTail?: string; manifest?: Record<string, unknown> } = {}) {
+function fixture(t: TestContext, options: { sdkTail?: string; npmTail?: string; manifest?: Record<string, unknown> } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-source-output-'))
+  const controller = new AbortController()
+  let active: Promise<string> | undefined
   const previousToken = process.env.NPM_TOKEN
   process.env.NPM_TOKEN = 'test-only-source-output-token'
-  t.after(() => {
+  t.after(async () => {
+    controller.abort()
+    await active?.catch(() => {})
     if (previousToken === undefined) delete process.env.NPM_TOKEN; else process.env.NPM_TOKEN = previousToken
-    rmSync(root, { recursive: true, force: true })
+    try {
+      for (const name of ['npm', 'ray']) {
+        const file = join(root, 'workspace/source', `${name}-process.json`)
+        if (!existsSync(file)) continue
+        const { pid, ppid } = JSON.parse(readFileSync(file, 'utf8')) as { pid: number; ppid: number }
+        assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' })
+        assert.throws(() => process.kill(-pid, 0), { code: 'ESRCH' })
+        t.diagnostic(`fake ${name} pid=${pid} ppid=${ppid}; process and group exited`)
+      }
+    } finally { rmSync(root, { recursive: true, force: true }) }
   })
 
   const source = join(root, 'source')
@@ -46,11 +59,13 @@ function fixture(t: TestContext, options: { sdkTail?: string; manifest?: Record<
   const rayCliSource = `#!/usr/bin/env node
 const fs = require('node:fs'); const path = require('node:path');
 const args = process.argv.slice(2);
+fs.writeFileSync('ray-process.json', JSON.stringify({pid:process.pid,ppid:process.ppid}));
 if (args[0] !== 'build' || !args.includes('-e') || !args.includes('dev') || !args.includes('-o')) process.exit(31);
 fs.writeFileSync('ray-args.json', JSON.stringify(args));
 const out = path.resolve(args[args.indexOf('-o') + 1]); fs.mkdirSync(path.join(out, 'assets'), {recursive:true});
 const manifest = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-fs.writeFileSync(path.join(out, 'package.json'), JSON.stringify(manifest));
+const emittedManifest = {...manifest};delete emittedManifest.type;
+fs.writeFileSync(path.join(out, 'package.json'), JSON.stringify(emittedManifest));
 for (const command of manifest.commands) fs.writeFileSync(path.join(out, command.name + '.js'), 'module.exports={default:()=>"' + command.name + '"}');
 if (manifest.ai && manifest.ai.modelProvider) {
   fs.writeFileSync('provider-built.marker', 'unsupported provider was built');
@@ -65,6 +80,7 @@ ${options.sdkTail ?? ''}
   writeFileSync(npm, `#!/usr/bin/env node
 const fs = require('node:fs'); const path = require('node:path');
 const cwd = process.cwd();
+fs.writeFileSync('npm-process.json', JSON.stringify({pid:process.pid,ppid:process.ppid}));
 fs.writeFileSync(path.join(cwd, 'npm-proof.json'), JSON.stringify({args: process.argv.slice(2), token: process.env.NPM_TOKEN, userconfig: process.env.npm_config_userconfig, globalconfig: process.env.npm_config_globalconfig}));
 fs.mkdirSync(path.join(cwd, 'node_modules/esbuild/bin'), {recursive:true});
 fs.writeFileSync(path.join(cwd, 'node_modules/esbuild/bin/esbuild'), "const fs=require('node:fs');fs.writeFileSync('esbuild-args.json',JSON.stringify(process.argv.slice(2)));fs.writeFileSync(process.argv.find(a=>a.startsWith('--outfile=')).slice(10), 'module.exports={default:()=>42}')");
@@ -72,12 +88,13 @@ fs.mkdirSync(path.join(cwd, 'node_modules/@raycast/api/bin'), {recursive:true});
 const ray = ${JSON.stringify(rayCliSource)};
 fs.writeFileSync(path.join(cwd, 'node_modules/@raycast/api/package.json'), JSON.stringify({name:'@raycast/api',version:'2.0.3',bin:{ray:'bin/run.js'}}));
 fs.writeFileSync(path.join(cwd, 'node_modules/@raycast/api/bin/run.js'), ray);
+${options.npmTail ?? ''}
 `)
   chmodSync(npm, 0o700)
 
   const workspace = join(root, 'workspace')
   mkdirSync(workspace)
-  const build = (signal?: AbortSignal) => buildUserRaycastSource({ source, candidate, workspace, nodePath: process.execPath, npmPath: npm, ...(signal ? { signal } : {}) })
+  const build = (signal?: AbortSignal) => active = buildUserRaycastSource({ source, candidate, workspace, nodePath: process.execPath, npmPath: npm, signal: AbortSignal.any([controller.signal, ...(signal ? [signal] : [])]) })
   return { root, source, candidate, workspace, npm, assetBytes, originalAsset, sourceCommands, generatedHelper, build }
 }
 
@@ -127,14 +144,27 @@ test('source build retains every declared command and approved assets through re
   assert.equal(existsSync(join(snapshot, 'selection.json')), false)
 })
 
-test('command builds omit the unsupported AI provider without changing approved AI metadata', async t => {
+test('command builds omit unsupported tools and AI providers without changing approved AI metadata', async t => {
   const ai = { modelProvider: 'fixture-provider.ts', instructions: 'Preserve this approved instruction' }
-  const f = fixture(t, { manifest: { ai } })
+  const tools = [{ name: 'fixture-tool', title: 'Unsupported Tool' }]
+  const f = fixture(t, { manifest: { ai, tools } })
   const built = await f.build()
   assert.equal(existsSync(join(f.workspace, 'source', 'provider-built.marker')), false, 'Unsupported provider code never reaches the SDK bundler')
   const emitted = JSON.parse(readFileSync(join(built, 'package.json'), 'utf8'))
   assert.deepEqual(emitted.ai, { instructions: ai.instructions })
+  assert.equal(emitted.tools, undefined)
+  assert.equal(JSON.parse(readFileSync(join(f.workspace, 'source/package.json'), 'utf8')).tools, undefined)
   assert.deepEqual(JSON.parse(readFileSync(join(f.source, 'package.json'), 'utf8')).ai, ai)
+  assert.deepEqual(JSON.parse(readFileSync(join(f.source, 'package.json'), 'utf8')).tools, tools)
+  assert.equal(digestFiles(readFiles(f.source)), f.candidate.digest)
+})
+
+test('a module source manifest does not mislabel the SDK CommonJS output', async t => {
+  const f = fixture(t, { manifest: { type: 'module' } })
+  const built = await f.build()
+  assert.equal(JSON.parse(readFileSync(join(built, 'package.json'), 'utf8')).type, undefined)
+  assert.equal(JSON.parse(readFileSync(join(f.workspace, 'source/package.json'), 'utf8')).type, 'module', 'Private source retains the original module semantics during compilation')
+  assert.equal(JSON.parse(readFileSync(join(f.source, 'package.json'), 'utf8')).type, 'module')
   assert.equal(digestFiles(readFiles(f.source)), f.candidate.digest)
 })
 
@@ -145,4 +175,111 @@ test('the compatibility menu icon cannot exhaust the room reserved for installat
   const candidate = { ...f.candidate, digest: digestFiles(readFiles(f.source)), files: 127 }
   await assert.rejects(buildUserRaycastSource({ source: f.source, candidate, workspace: f.workspace, nodePath: process.execPath, npmPath: f.npm }), /installable|bound/i)
   assert.equal(existsSync(join(f.workspace, 'built')), false, 'Uninstallable output is rejected before publishing its private candidate tree')
+})
+
+const rejectedOutputs = [
+  ['a missing command', "fs.rmSync(path.join(out, 'background.js'));", /ENOENT|missing/i],
+  ['a missing approved asset', "fs.rmSync(path.join(out, 'assets/nested/payload.bin'));", /omitted an approved asset/i],
+  ['a changed extension identity', "manifest.name='another-extension';fs.writeFileSync(path.join(out,'package.json'),JSON.stringify(manifest));", /identity or commands/i],
+  ['changed command declarations', "manifest.commands.reverse();fs.writeFileSync(path.join(out,'package.json'),JSON.stringify(manifest));", /identity or commands/i],
+  ['an unexpected entrypoint', "fs.writeFileSync(path.join(out,'unexpected.js'),'module.exports={}');", /unexpected path/i],
+  ['a linked command', "fs.rmSync(path.join(out,'background.js'));fs.symlinkSync(path.join(out,'show.js'),path.join(out,'background.js'));", /link or special/i],
+  ['a linked helper asset', "fs.symlinkSync(path.join(out,'show.js'),path.join(out,'assets/linked-helper'));", /link|regular/i],
+  ['a privileged helper', "fs.chmodSync(helper,0o4700);", /privileged|unsupported file mode/i],
+  ['an oversized command', "fs.truncateSync(path.join(out,'show.js'),16*1024*1024);", /bound|size/i],
+  ['an oversized helper', "fs.truncateSync(helper,16*1024*1024);", /bound|large|size/i],
+  ['a failed SDK build', 'process.exit(17);', /Build tool failed \(17\)/],
+  ['excessive build diagnostics', "process.stdout.write('x'.repeat(129*1024));", /output exceeded its bound/i],
+] as const
+
+function installedVersions(f: { root: string; source: string }) {
+  const old = join(f.root, 'old')
+  mkdirSync(old)
+  writeFileSync(join(old, 'package.json'), readFileSync(join(f.source, 'package.json')))
+  for (const name of ['show', 'background']) writeFileSync(join(old, `${name}.js`), 'module.exports={default:()=>"old"}')
+  const installRoot = join(f.root, 'install'), install = new UserRaycastInstall(installRoot)
+  install.approve(install.prepare(old, 'show').digest)
+  writeFileSync(join(old, 'show.js'), 'module.exports={default:()=>"current"}')
+  install.approve(install.prepare(old, 'show').digest)
+  install.enable()
+  writeFileSync(join(installRoot, 'retained-state.json'), JSON.stringify({ value: 'private 雪', secret: 'first-party-fixture' }))
+  const before = digestFiles(readFiles(installRoot)), status = install.status()
+  return () => {
+    assert.equal(digestFiles(readFiles(installRoot)), before)
+    assert.deepEqual(install.status(), status)
+  }
+}
+
+for (const [name, sdkTail, error] of rejectedOutputs) test(`source build rejects ${name} while retaining the installed versions and private state`, async t => {
+  const f = fixture(t, { sdkTail }), retained = installedVersions(f)
+  await assert.rejects(f.build(), error)
+  assert.equal(existsSync(join(f.workspace, 'built')), false, 'A failed build publishes no candidate tree')
+  retained()
+  assert.equal(digestFiles(readFiles(f.source)), f.candidate.digest)
+})
+
+test('source maps and help stay private even when source maps exceed the admitted bundle budget', async t => {
+  const f = fixture(t, { sdkTail: `
+for (const name of ['show','background']) {
+  const map = path.join(out,name+'.js.map');fs.writeFileSync(map,'');fs.truncateSync(map,32*1024*1024);
+}
+fs.writeFileSync(path.join(out,'HELP.md'),'Private build help');
+` })
+  const built = await f.build(), files = readFiles(built)
+  assert.deepEqual([...files.keys()].sort(), ['assets/generated-helper.js', 'assets/nested/payload.bin', 'background.js', 'package.json', 'show.js'])
+  assert.equal(lstatSync(join(f.workspace, 'output/show.js.map')).size, 32 * 1024 * 1024)
+  assert.equal(lstatSync(join(f.workspace, 'output/background.js.map')).size, 32 * 1024 * 1024)
+})
+
+for (const [name, npmTail, error] of [
+  ['a missing SDK', "fs.rmSync(path.join(cwd,'node_modules/@raycast'),{recursive:true});", /ENOENT|supported Raycast/i],
+  ['an unexpected CLI', "fs.writeFileSync(path.join(cwd,'node_modules/@raycast/api/package.json'),JSON.stringify({name:'@raycast/api',version:'2.0.3',bin:{ray:'other.js'}}));", /supported Raycast build tool/i],
+  ['a failed dependency installation', 'process.exit(19);', /Build tool failed \(19\)/],
+] as const) test(`source build refuses ${name} without a manual compiler or lifecycle fallback`, async t => {
+  const f = fixture(t, { npmTail })
+  await assert.rejects(f.build(), error)
+  assert.equal(existsSync(join(f.workspace, 'built')), false)
+  assert.equal(existsSync(join(f.workspace, 'source/esbuild-args.json')), false)
+  assert.equal(existsSync(join(f.workspace, 'source/ray-process.json')), false)
+  assert.equal(digestFiles(readFiles(f.source)), f.candidate.digest)
+})
+
+for (const command of [{ name: '../outside' }, { name: 'show' }, { name: 'missing' }]) test(`invalid or unbuildable command ${command.name} is rejected before dependency execution`, async t => {
+  const f = fixture(t, { manifest: { commands: [{ name: 'show', mode: 'view' }, { ...command, mode: 'no-view' }] } })
+  await assert.rejects(f.build(), /invalid, duplicate or missing command/i)
+  assert.equal(existsSync(join(f.workspace, 'source')), false)
+  assert.equal(digestFiles(readFiles(f.source)), f.candidate.digest)
+})
+
+test('canceling a build waits for the SDK and its helper process group and publishes no candidate', async t => {
+  const worker = `const fs=require('node:fs');fs.writeFileSync(process.argv[1],JSON.stringify({pid:process.pid,ppid:process.ppid}));setInterval(()=>fs.appendFileSync(process.argv[2],'x'),10);`
+  const f = fixture(t, { sdkTail: `
+const child=require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(worker)},path.join(out,'worker.json'),path.join(out,'heartbeat')],{stdio:'ignore'});
+process.on('SIGTERM',()=>{if(child.exitCode!==null||child.signalCode!==null)process.exit(0);child.once('close',()=>process.exit(0));child.kill('SIGTERM');});
+setInterval(()=>{},1000);
+` })
+  const retained = installedVersions(f)
+  const controller = new AbortController(), pending = f.build(AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)]))
+  // Attach the handler before polling so a setup failure cannot become an unhandled rejection.
+  const outcome = pending.then(value => ({ value }), error => ({ error }))
+  t.after(async () => { controller.abort(); await outcome })
+  const ready = join(f.workspace, 'output/worker.json'), deadline = Date.now() + 5_000
+  while (!existsSync(ready) && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
+  assert.equal(existsSync(ready), true, 'The independently written worker actually starts before cancellation')
+  const { pid, ppid } = JSON.parse(readFileSync(ready, 'utf8')) as { pid: number; ppid: number }
+  const sdk = JSON.parse(readFileSync(join(f.workspace, 'source/ray-process.json'), 'utf8')) as { pid: number }
+  assert.equal(ppid, sdk.pid)
+  controller.abort()
+  const result = await outcome
+  assert.ok('error' in result)
+  assert.match(String(result.error), /canceled/i)
+  assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' })
+  assert.throws(() => process.kill(-sdk.pid, 0), { code: 'ESRCH' })
+  const heartbeat = join(f.workspace, 'output/heartbeat'), bytes = existsSync(heartbeat) ? readFileSync(heartbeat) : undefined
+  await new Promise(resolve => setTimeout(resolve, 60))
+  assert.deepEqual(existsSync(heartbeat) ? readFileSync(heartbeat) : undefined, bytes)
+  assert.equal(existsSync(join(f.workspace, 'built')), false)
+  assert.equal(digestFiles(readFiles(f.source)), f.candidate.digest)
+  retained()
+  t.diagnostic(`SDK descendant pid=${pid} ppid=${ppid}; worker and complete SDK group exited without later writes`)
 })
