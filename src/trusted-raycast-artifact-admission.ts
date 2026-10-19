@@ -22,6 +22,11 @@ export type TrustedRaycastBuildIdentity = Readonly<{
 
 /** Read checked binary bytes without following links, including where O_NOFOLLOW is unavailable. */
 export function readTrustedRaycastFile(path: string, maxBytes = MAX_DERIVED_FILE): Buffer {
+  return readTrustedRaycastFileSnapshot(path, maxBytes).bytes
+}
+
+/** Keep mode and bytes bound to the same checked regular-file descriptor. */
+export function readTrustedRaycastFileSnapshot(path: string, maxBytes = MAX_DERIVED_FILE): Readonly<{ bytes: Buffer; mode: number }> {
   if (!Number.isSafeInteger(maxBytes) || maxBytes < 0) throw new Error('Invalid trusted Raycast size bound')
   const selected = lstatSync(path, { bigint: true })
   if (!selected.isFile()) throw new Error('trusted Raycast file is not a regular file')
@@ -31,7 +36,7 @@ export function readTrustedRaycastFile(path: string, maxBytes = MAX_DERIVED_FILE
   try {
     const stat = fstatSync(file, { bigint: true })
     if (!stat.isFile()) throw new Error('trusted Raycast file is not a regular file')
-    if (stat.dev !== selected.dev || stat.ino !== selected.ino) throw new Error('trusted Raycast file changed while opening')
+    if (stat.dev !== selected.dev || stat.ino !== selected.ino || stat.mode !== selected.mode) throw new Error('trusted Raycast file changed while opening')
     if (stat.size > BigInt(maxBytes)) throw new Error('trusted Raycast file exceeds its reviewed size bound')
     const bytes = Buffer.alloc(Number(stat.size))
     let offset = 0
@@ -41,8 +46,8 @@ export function readTrustedRaycastFile(path: string, maxBytes = MAX_DERIVED_FILE
       offset += read
     }
     const current = lstatSync(path, { bigint: true })
-    if (!current.isFile() || current.dev !== stat.dev || current.ino !== stat.ino || current.size !== stat.size) throw new Error('trusted Raycast file changed while reading')
-    return bytes
+    if (!current.isFile() || current.dev !== stat.dev || current.ino !== stat.ino || current.size !== stat.size || current.mode !== stat.mode) throw new Error('trusted Raycast file changed while reading')
+    return Object.freeze({ bytes, mode: Number(stat.mode & 0o7777n) })
   } finally { closeSync(file) }
 }
 

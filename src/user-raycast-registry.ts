@@ -4,6 +4,7 @@ import { isAbsolute, join } from 'node:path'
 import { digestFiles, readFiles } from './user-raycast-install.ts'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { fetchUserRaycastGitSource } from './user-raycast-git-source.ts'
+import { UserRaycastFiles, userRaycastFileMode } from './user-raycast-file-modes.ts'
 
 const SHA = /^[a-f0-9]{40}$/
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
@@ -44,7 +45,7 @@ export class UserRaycastRegistry {
     if (body.sha !== sha || body.truncated === true || !Array.isArray(body.tree)) throw new Error('Public source tree changed or was truncated')
     return body.tree as TreeEntry[]
   }
-  private async fromApi(extensionId: string, signal?: AbortSignal): Promise<{ revision: string; tree: string; files: Map<string, Buffer> }> {
+  private async fromApi(extensionId: string, signal?: AbortSignal): Promise<{ revision: string; tree: string; files: UserRaycastFiles }> {
     const revision = pinned(record(record(await this.json('git/ref/heads/main', 16384, signal)).object).sha)
     const rootTree = pinned(record(record(await this.json(`git/commits/${revision}`, 16384, signal)).tree).sha)
     const extensions = this.findTree(await this.tree(rootTree, signal), 'extensions')
@@ -53,11 +54,11 @@ export class UserRaycastRegistry {
     const regular = entries.filter(entry => entry.type === 'blob')
     if (entries.some(entry => entry.path === '.npmrc' || entry.path === 'npm-shrinkwrap.json')) throw new Error('Public source includes an unsupported package configuration')
     if (regular.length === 0 || regular.length > 128 || entries.length > 256 || regular.reduce((sum, entry) => sum + (entry.size ?? MAX_SOURCE_BYTES + 1), 0) > MAX_SOURCE_BYTES) throw new Error('Public source exceeds its file or byte bound')
-    const files = new Map<string, Buffer>()
+    const files = new UserRaycastFiles()
     for (const entry of entries) {
       if (!entry || typeof entry.path !== 'string' || !/^[a-zA-Z0-9_.\/-]+$/.test(entry.path) || entry.path.startsWith('/') || entry.path.split('/').some(part => !part || part === '.' || part === '..' || part.length > 128) || entry.path.split('/').length > 8 || !SHA.test(entry.sha)) throw new Error('Public source path is invalid')
       if (entry.type === 'tree') continue
-      if (entry.type !== 'blob' || entry.mode !== '100644' || !Number.isSafeInteger(entry.size) || entry.size! < 0 || entry.size! > MAX_SOURCE_BYTES || files.has(entry.path)) throw new Error('Public source contains an unsupported file')
+      if (entry.type !== 'blob' || !['100644', '100755'].includes(entry.mode ?? '') || !Number.isSafeInteger(entry.size) || entry.size! < 0 || entry.size! > MAX_SOURCE_BYTES || files.has(entry.path)) throw new Error('Public source contains an unsupported file')
       const blob = record(await this.json(`git/blobs/${entry.sha}`, Math.ceil(entry.size! * 1.5) + 4096, signal))
       if (blob.sha !== entry.sha || blob.size !== entry.size || blob.encoding !== 'base64' || typeof blob.content !== 'string') throw new Error('Public source blob changed')
       const encoded = blob.content.replace(/\s/g, '')
@@ -65,7 +66,7 @@ export class UserRaycastRegistry {
       const bytes = Buffer.from(encoded, 'base64')
       const actual = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
       if (bytes.length !== entry.size || actual !== entry.sha || bytes.toString('base64') !== encoded) throw new Error('Public source blob digest mismatch')
-      files.set(entry.path, bytes)
+      files.set(entry.path, bytes, entry.mode === '100755')
     }
     return { revision, tree: selected, files }
   }
@@ -99,7 +100,7 @@ export class UserRaycastRegistry {
     const temporary = this.path(`stage.${randomUUID()}`)
     mkdirSync(join(temporary, 'source'), { recursive: true, mode: 0o700 })
     try {
-      for (const [relative, bytes] of files) { const target = join(temporary, 'source', relative); mkdirSync(join(target, '..'), { recursive: true, mode: 0o700 }); writeFileSync(target, bytes, { flag: 'wx', mode: 0o600 }) }
+      for (const [relative, bytes] of files) { const target = join(temporary, 'source', relative); mkdirSync(join(target, '..'), { recursive: true, mode: 0o700 }); writeFileSync(target, bytes, { flag: 'wx', mode: userRaycastFileMode(files, relative) }) }
       writeFileSync(join(temporary, 'candidate.json'), JSON.stringify(candidate), { flag: 'wx', mode: 0o600 })
       const old = this.path(`old.${randomUUID()}`)
       if (existsSync(this.path('stage'))) renameSync(this.path('stage'), old)

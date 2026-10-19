@@ -6,6 +6,7 @@ import { dirname, isAbsolute, join } from 'node:path'
 import { digestFiles, readFiles } from './user-raycast-install.ts'
 import { validMenuIcon } from './user-raycast-menu.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
+import { userRaycastFileMode } from './user-raycast-file-modes.ts'
 
 async function tool(file: string, args: string[], cwd: string, env: NodeJS.ProcessEnv, timeout: number, signal?: AbortSignal): Promise<void> {
   if (signal?.aborted) throw new Error('Extension build was canceled')
@@ -42,7 +43,7 @@ export async function buildUserRaycastSource(options: Readonly<{ source: string;
   if (candidate.mode === 'menu-bar' && !validMenuIcon(icon)) throw new Error('Menu icon is missing or unsupported')
   const sourceCopy = join(workspace, 'source'), built = join(workspace, 'built'), home = join(workspace, 'home')
   mkdirSync(sourceCopy, { mode: 0o700 }); mkdirSync(built, { mode: 0o700 }); mkdirSync(home, { mode: 0o700 })
-  for (const [relative, bytes] of files) { const path = join(sourceCopy, relative); mkdirSync(dirname(path), { recursive: true, mode: 0o700 }); writeFileSync(path, bytes, { flag: 'wx', mode: 0o600 }) }
+  for (const [relative, bytes] of files) { const path = join(sourceCopy, relative); mkdirSync(dirname(path), { recursive: true, mode: 0o700 }); writeFileSync(path, bytes, { flag: 'wx', mode: userRaycastFileMode(files, relative) }) }
   const userconfig = join(home, 'user.npmrc'), globalconfig = join(home, 'global.npmrc')
   writeFileSync(userconfig, '', { flag: 'wx', mode: 0o600 }); writeFileSync(globalconfig, '', { flag: 'wx', mode: 0o600 })
   const env: NodeJS.ProcessEnv = { HOME: home, TMPDIR: home, PATH: `${dirname(nodePath)}:${process.env.PATH ?? '/usr/bin:/bin'}`, npm_config_cache: join(home, 'cache'), npm_config_userconfig: userconfig, npm_config_globalconfig: globalconfig, npm_config_ignore_scripts: 'true', npm_config_audit: 'false', npm_config_fund: 'false', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' }

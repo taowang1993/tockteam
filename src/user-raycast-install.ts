@@ -1,7 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, opendirSync, renameSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
-import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
+import { readTrustedRaycastFile, readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
+import { UserRaycastFiles, userRaycastFileMode } from './user-raycast-file-modes.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
 import { createUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
@@ -29,7 +30,7 @@ export type UserRaycastInstalledCommand = Readonly<
 >
 export type UserRaycastInstalledInventory = Readonly<{ candidate: UserRaycastCandidate; enabled: boolean; ownerOrAuthorName?: string; commands: readonly UserRaycastInstalledCommand[] }>
 export type UserRaycastInstallIdentity = Readonly<{ candidate: UserRaycastCandidate; ownerOrAuthorName?: string }>
-type InstallSnapshot = { candidate: UserRaycastCandidate; files: Map<string, Buffer> }
+type InstallSnapshot = { candidate: UserRaycastCandidate; files: UserRaycastFiles }
 type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown; interval?: unknown }
 type Decision = { digest: string; enabled: boolean }
 export type UserRaycastCacheLocators = Readonly<{
@@ -37,9 +38,9 @@ export type UserRaycastCacheLocators = Readonly<{
   ancestors: ReturnType<typeof canonicalSupportRoot>['ancestors']
 }>
 
-export function readFiles(directory: string): Map<string, Buffer> {
+export function readFiles(directory: string): UserRaycastFiles {
   if (!isAbsolute(directory) || !lstatSync(directory).isDirectory()) throw new Error('Extension folder must be a real directory')
-  const files = new Map<string, Buffer>()
+  const files = new UserRaycastFiles()
   let total = 0
   let entries = 0
   const walk = (relative: string, depth: number): void => {
@@ -61,9 +62,10 @@ export function readFiles(directory: string): Map<string, Buffer> {
       if (stat.isDirectory()) { walk(child, depth + 1); continue }
       const maxBytes = Math.min(MAX_BYTES - total, child === 'selection.json' ? 4096 : MAX_BYTES)
       if (!stat.isFile() || files.size >= MAX_FILES || stat.size > maxBytes) throw new Error('Extension folder exceeds its regular-file bound')
-      const bytes = readTrustedRaycastFile(path, maxBytes)
+      const { bytes, mode } = readTrustedRaycastFileSnapshot(path, maxBytes)
+      if (mode & 0o7000) throw new Error('Extension folder contains a privileged file mode')
       total += bytes.length
-      files.set(child, bytes)
+      files.set(child, bytes, (mode & 0o100) !== 0)
     }
   }
   walk('', 0)
@@ -72,14 +74,18 @@ export function readFiles(directory: string): Map<string, Buffer> {
 
 export function digestFiles(files: Map<string, Buffer>): string {
   const hash = createHash('sha256')
+  const executable = [...files.keys()].some(path => userRaycastFileMode(files, path) === 0o700)
+  // Keep existing non-executable approvals byte-identical; executable bundles have their own domain.
+  if (executable) hash.update('tockteam-executable-files-v1\0')
   for (const [path, bytes] of [...files].sort(([left], [right]) => left.localeCompare(right, 'en'))) {
+    if (executable) hash.update(userRaycastFileMode(files, path) === 0o700 ? 'x' : '-')
     hash.update(`${Buffer.byteLength(path)}:${path}:${bytes.length}:`)
     hash.update(bytes)
   }
   return hash.digest('hex')
 }
 
-function candidate(files: Map<string, Buffer>, selectedCommand?: string, verifiedDigest?: string): UserRaycastCandidate {
+function candidate(files: UserRaycastFiles, selectedCommand?: string, verifiedDigest?: string): UserRaycastCandidate {
   const raw = files.get('package.json')
   if (!raw || raw.length > 128 * 1024) throw new Error('Extension manifest is missing or oversized')
   const manifest: unknown = JSON.parse(raw.toString('utf8'))
@@ -419,7 +425,7 @@ export class UserRaycastInstall {
     this.ensureRoot()
     return this.prepareFiles(snapshot.files, snapshot.candidate.command)
   }
-  private prepareFiles(files: Map<string, Buffer>, command?: string): UserRaycastCandidate {
+  private prepareFiles(files: UserRaycastFiles, command?: string): UserRaycastCandidate {
     if (files.size >= MAX_FILES || [...files.values()].reduce((total, bytes) => total + bytes.length, 0) > MAX_BYTES - 4096) throw new Error('Extension bundle leaves no room for selection metadata')
     const selected = candidate(files, command)
     const temporary = this.path(`stage.${randomUUID()}`)
@@ -427,8 +433,8 @@ export class UserRaycastInstall {
     try {
       for (const [relative, bytes] of files) {
         const destination = join(temporary, relative)
-        mkdirSync(join(temporary, relative, '..'), { recursive: true })
-        writeFileSync(destination, bytes, { flag: 'wx', mode: 0o600 })
+        mkdirSync(join(temporary, relative, '..'), { recursive: true, mode: 0o700 })
+        writeFileSync(destination, bytes, { flag: 'wx', mode: userRaycastFileMode(files, relative) })
       }
       save(join(temporary, 'selection.json'), selected)
       if (this.inspectDirectory(temporary)?.digest !== selected.digest) throw new Error('Extension candidate changed during staging')
@@ -527,8 +533,8 @@ export class UserRaycastInstall {
     try {
       for (const [relative, bytes] of files) {
         const destination = join(directory, relative)
-        mkdirSync(join(directory, relative, '..'), { recursive: true })
-        writeFileSync(destination, bytes, { flag: 'wx', mode: 0o600 })
+        mkdirSync(join(directory, relative, '..'), { recursive: true, mode: 0o700 })
+        writeFileSync(destination, bytes, { flag: 'wx', mode: userRaycastFileMode(files, relative) })
       }
       return target
     } catch (error) { rmSync(directory, { recursive: true, force: true }); throw error }

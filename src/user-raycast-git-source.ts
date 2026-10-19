@@ -5,13 +5,14 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, isAbsolute, join } from 'node:path'
+import { UserRaycastFiles } from './user-raycast-file-modes.ts'
 
 const remote = 'https://github.com/raycast/extensions.git'
 const SHA = /^[a-f0-9]{40}$/
 const MAX_BYTES = 16 * 1024 * 1024
 
 /** Rate-limit fallback: no checkout, hooks, credential helpers, or user Git settings. */
-export async function fetchUserRaycastGitSource(extensionId: string, options: Readonly<{ repositoryUrl?: string; gitPath?: string; allowLocalTest?: boolean }> = {}, signal?: AbortSignal): Promise<{ revision: string; tree: string; files: Map<string, Buffer> }> {
+export async function fetchUserRaycastGitSource(extensionId: string, options: Readonly<{ repositoryUrl?: string; gitPath?: string; allowLocalTest?: boolean }> = {}, signal?: AbortSignal): Promise<{ revision: string; tree: string; files: UserRaycastFiles }> {
   if (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(extensionId)) throw new Error('Invalid public extension name')
   const url = options.repositoryUrl ?? remote
   if (url !== remote && !(options.allowLocalTest && url.startsWith('file://'))) throw new Error('Unsupported public Git source')
@@ -53,17 +54,17 @@ export async function fetchUserRaycastGitSource(extensionId: string, options: Re
     const listing = (await git(['ls-tree', '-r', 'HEAD', `extensions/${extensionId}`])).toString('utf8').trim()
     const lines = listing ? listing.split('\n') : []
     if (!lines.length || lines.length > 128) throw new Error('Public Git source exceeds its file bound')
-    const files = new Map<string, Buffer>()
+    const files = new UserRaycastFiles()
     let total = 0
     for (const line of lines) {
       const match = /^([0-7]{6}) blob ([a-f0-9]{40})\textensions\/[a-z0-9_-]+\/(.+)$/.exec(line)
-      if (!match || match[1] !== '100644') throw new Error('Public Git source contains an unsupported link or file mode')
+      if (!match || !['100644', '100755'].includes(match[1]!)) throw new Error('Public Git source contains an unsupported link or file mode')
       const [, , sha, relative] = match
       if (!relative || !/^[a-zA-Z0-9_.\/-]+$/.test(relative) || relative.split('/').some(part => !part || part === '.' || part === '..' || part.length > 128) || relative.split('/').length > 8 || files.has(relative) || relative === '.npmrc' || relative === 'npm-shrinkwrap.json') throw new Error('Public Git source path or package configuration is unsupported')
       const bytes = await git(['cat-file', 'blob', sha!], MAX_BYTES - total)
       if (createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex') !== sha) throw new Error('Public Git blob digest mismatch')
       total += bytes.length
-      files.set(relative, bytes)
+      files.set(relative, bytes, match[1] === '100755')
     }
     return { revision, tree: selected, files }
   } finally { rmSync(root, { recursive: true, force: true }) }
