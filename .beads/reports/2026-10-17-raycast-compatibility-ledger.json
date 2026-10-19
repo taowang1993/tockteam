@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Independent installed-command links source through f5335d8c and test-only shutdown-context correction82dbda7a, baseline afbc8d36. Strict own scheme parser/current identity resolution, bounded Main ingress, exact owner/digest admission, foreground/background routing and explicit menu-save consent have root174/174, independent116/116, repaired shutdown-context35/35 root+independent and compiler0 evidence. Saved-source329-file broader run2592passed/27skipped/2619total, zero failed/cancelled.365matching source pins,248matching first-party graph inputs and37unique groups. Actual guarded Desktop/native/URL registration/installed/real-command/human gates, draftValues reconciliation and maximum responsiveness remain open; Goal and requirement-audit completion stay false.",
+  "checkpoint": "Independent installed-command links source through f5335d8c and test-only shutdown-context correction82dbda7a, baseline afbc8d36. Strict own scheme parser/current identity resolution, bounded Main ingress, exact owner/digest admission, foreground/background routing and explicit menu-save consent have root174/174, independent116/116, repaired shutdown-context35/35 root+independent and compiler0 evidence. Saved-source329-file broader run2592passed/27skipped/2619total, zero failed/cancelled.365matching source pins,248matching first-party graph inputs and37unique groups. Actual guarded Desktop/native/URL registration/installed/real-command/human gates, maximum responsiveness remain open; draftValues scope is reconciled against the approved baseline without implementing unfinished-form restoration; Goal and requirement-audit completion stay false.",
   "goal": {
     "active": true,
     "id": null,
@@ -6429,9 +6429,24 @@
       "humanAcceptance": false,
       "rootProductBuildStageInstall": false,
       "maximumRosterResponsivenessMeasured": false,
-      "draftValuesScopeReconciled": false,
+      "draftValuesScopeReconciled": true,
       "pushed": false,
       "handoffComplete": false
+    },
+    "formDraftScope": {
+      "report": ".beads/reports/2026-10-19-raycast-draft-scope.md",
+      "beads": "tockteam-qwzg.8.13.11",
+      "sourceCommit": "d70ed5315f5b9f9d9ce7def325e14aaa7375e215",
+      "referenceRevision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+      "audit": "/tmp/tockteam-draft-scope-audit-20261019.json",
+      "originalSourceAndDocFilesChecked": 133,
+      "pinnedBytesMatch": true,
+      "literalDraftPropertyMatches": 0,
+      "independentReview": true,
+      "allThreeReviewReferences": true,
+      "productBehaviorChanged": false,
+      "acrossLaunchUnfinishedFormDrafts": "unsupported; not documented in the approved pinned Tinycast baseline",
+      "goalComplete": false
     }
   },
   "requirements": [
@@ -6955,7 +6970,8 @@
         "installed": "not-verified",
         "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md",
         "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
-        "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md"
+        "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md",
+        "formDraftScope": ".beads/reports/2026-10-19-raycast-draft-scope.md"
       },
       "beads": "tockteam-qwzg.8.10",
       "managementEntryBeads": "tockteam-qwzg.8.11 closed at finite verified scope",
@@ -6969,8 +6985,13 @@
         "User-chosen bounded view/no-view fallback rows deliver exact original search text transiently alongside declared arguments; every fallback-section action skips history. Real first-party List/Grid child prefill delivers once to the current root handler, preserves navigation state, and rejects a cleared or changed seed before delayed mount; source/DOM/controlled Main evidence only",
         "Bounded independent tockteam command-link parser, strict current exact/unique identity resolution and Main startup/open-url/second-instance routing reuse the existing owner, preserve management/primary, carry exact private args/fallback and normalized launch type, fence document/quit lifetime, and require explicit menu-save consent; controlled Main and real first-party children only"
       ],
-      "limitations": "Management, root search, chosen fallbacks and independent command-link inputs/view-prefill have finite source/DOM/first-party-child/fake-native evidence. draftValues scope reconciliation and actual guarded Desktop/native/OS URL registration/installed dispatch remain open. No supported extended-display control is exposed; no fresh inventory or native proof is claimed.",
-      "commandLinksBeads": "tockteam-qwzg.8.13.10"
+      "limitations": "Management, root search, chosen fallbacks and independent command-link inputs/view-prefill have finite source/DOM/first-party-child/fake-native evidence. Actual guarded Desktop/native/OS URL registration/installed dispatch remain open. Across-launch unfinished Form drafts (enableDrafts/draftValues) are unsupported and outside the pinned documented target; the scope reconciliation does not upgrade live-edit or accepted-submit persistence proof. No supported extended-display control is exposed; no fresh inventory or native proof is claimed.",
+      "commandLinksBeads": "tockteam-qwzg.8.13.10",
+      "scopeClarifications": {
+        "historicalDraftMember": "Transient in-form draft/caret/focus preservation, tracked under forms-basic; not restoration after command exit.",
+        "draftValues": "Raycast opt-in unfinished-form restoration is unsupported and not documented by the approved pinned Tinycast baseline. No invented launchCommand/deep-link draft field.",
+        "rememberedForms": "Accepted-submit storeValue persistence remains separately partial under forms-remembered."
+      }
     },
     {
       "id": "command-launch-metadata",
