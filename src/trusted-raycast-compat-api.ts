@@ -29,6 +29,7 @@ import { projectUserRaycastDetailLabel, projectUserRaycastDetailTag } from './us
 import { UserRaycastIcon as Icon, UserRaycastColor as Color } from './user-raycast-image-constants.ts'
 export { Icon, Color }
 import { authorizeUserRaycastPkce } from './user-raycast-oauth.ts'
+import { snapshotUserRaycastOAuthTokens, userRaycastOAuthTokenSet, type UserRaycastOAuthTokenValues, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
 import type { UserRaycastLocalStorageValue } from './user-raycast-storage.ts'
 import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldKind, type UserRaycastFieldValue, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 
@@ -545,11 +546,10 @@ export async function revokeUserRaycastOAuthTokens(): Promise<void> {
     throw Object.assign(new Error('Linear OAuth token revocation could not be confirmed', { cause: [...new Set(reasons)].sort() }), counts ? { cleanupCounts: counts } : {})
   }
 }
-type LinearTokenResponse = { access_token: string; refresh_token?: string; expires_in?: number; id_token?: string }
 class LinearPkceClient {
   readonly providerName = 'Linear'
   description = 'Connect your Linear account'
-  private tokens: { accessToken: string; refreshToken?: string; idToken?: string; isExpired: () => boolean } | null = null
+  private tokens: { values: UserRaycastOAuthTokenValues; updatedAt: number } | null = null
   private pending: AbortController | undefined
   private cleanup: Promise<void> | undefined
   constructor(options: { providerId?: string; redirectMethod?: string }) {
@@ -573,19 +573,18 @@ class LinearPkceClient {
       return { authorizationCode: result.code }
     } finally { this.pending = undefined }
   }
-  async getTokens() { return this.tokens }
-  async setTokens(raw: LinearTokenResponse): Promise<void> {
-    if (!raw || typeof raw.access_token !== 'string' || !raw.access_token || raw.access_token.length > 8192 || raw.refresh_token !== undefined && (typeof raw.refresh_token !== 'string' || raw.refresh_token.length > 8192)) throw new Error('Invalid Linear OAuth tokens')
+  async getTokens() { return this.tokens ? userRaycastOAuthTokenSet(this.tokens.values, this.tokens.updatedAt, () => Date.now()) : null }
+  async setTokens(raw: UserRaycastOAuthTokenOptions | UserRaycastOAuthTokenResponse): Promise<void> {
+    const values = snapshotUserRaycastOAuthTokens(raw)
     if (this.cleanup) await this.cleanup
     this.cleanup = undefined
-    const expiresAt = typeof raw.expires_in === 'number' && Number.isFinite(raw.expires_in) ? Date.now() + raw.expires_in * 1000 : Infinity
-    this.tokens = { accessToken: raw.access_token, ...(raw.refresh_token ? { refreshToken: raw.refresh_token } : {}), ...(raw.id_token ? { idToken: raw.id_token } : {}), isExpired: () => Date.now() >= expiresAt }
+    this.tokens = { values, updatedAt: Date.now() }
   }
   async removeTokens(): Promise<void> {
     this.pending?.abort()
     // Keep only the cleanup outcome: repeated/concurrent callers must not turn a failed revoke into success.
     if (this.cleanup) return this.cleanup
-    const tokens = this.tokens
+    const tokens = this.tokens?.values
     this.tokens = null
     if (!tokens) return
     const values = [...new Set([tokens.refreshToken, tokens.accessToken].filter((value): value is string => !!value))]
