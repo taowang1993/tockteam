@@ -8,7 +8,8 @@ export type UserRaycastOAuthRegistrationQuery = Readonly<{ providerId: string; r
 export type UserRaycastOAuthRegistrationProvider = (request: UserRaycastOAuthRegistrationQuery) => Promise<unknown>
 export type UserRaycastOAuthAuthorizationQuery = UserRaycastOAuthRegistrationQuery & Readonly<{ url: string }>
 export type UserRaycastOAuthAuthorizationProvider = (request: UserRaycastOAuthAuthorizationQuery, signal: AbortSignal) => Promise<unknown>
-export type UserRaycastOAuthRequest = UserRaycastOAuthCredentialRequest | Readonly<{ kind: 'registration'; providerId: string; redirectMethod: 'web' }>
+export type UserRaycastOAuthRequest = UserRaycastOAuthCredentialRequest | Readonly<{ kind: 'registration'; providerId: string; redirectMethod: 'web' }> | Readonly<{ kind: 'authorize'; providerId: string; redirectMethod: 'web'; url: string }>
+export type UserRaycastOAuthAuthorizationLease = Readonly<{ leaseId: string }>
 const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value.isWellFormed() && !/[\u0000-\u001f\u007f]/u.test(value) && Buffer.byteLength(value) <= 128
 const fields = (raw: unknown): Record<string, unknown> => {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error()
@@ -34,6 +35,11 @@ export function snapshotUserRaycastOAuthCredentialRequest(raw: unknown): UserRay
 export function snapshotUserRaycastOAuthRequest(raw: unknown): UserRaycastOAuthRequest | undefined {
   try {
     const input = fields(raw)
+    if (input.kind === 'authorize') {
+      if (Object.keys(input).sort().join(',') !== 'kind,providerId,redirectMethod,url' || !text(input.providerId) || input.redirectMethod !== 'web'
+        || typeof input.url !== 'string' || !input.url.isWellFormed() || /[\u0000-\u001f\u007f]/u.test(input.url) || Buffer.byteLength(input.url) > 4096 || input.url.length === 0) return
+      return Object.freeze({ kind: 'authorize', providerId: input.providerId, redirectMethod: 'web', url: input.url })
+    }
     if (input.kind !== 'registration') return snapshotUserRaycastOAuthCredentialRequest(input)
     if (Object.keys(input).sort().join(',') !== 'kind,providerId,redirectMethod' || !text(input.providerId) || input.redirectMethod !== 'web') return
     return Object.freeze({ kind: 'registration', providerId: input.providerId, redirectMethod: 'web' })
@@ -52,5 +58,13 @@ export function snapshotUserRaycastOAuthCredentialResult(request: UserRaycastOAu
   return request.kind === 'get' ? snapshotUserRaycastStoredOAuthTokens(raw) : raw === null ? null : undefined
 }
 export function snapshotUserRaycastOAuthResult(request: UserRaycastOAuthRequest, raw: unknown) {
+  if (request.kind === 'authorize') return snapshotUserRaycastOAuthAuthorizationLease(raw)
   return request.kind === 'registration' ? snapshotUserRaycastPkceRegistration(raw) : snapshotUserRaycastOAuthCredentialResult(request, raw)
+}
+export function snapshotUserRaycastOAuthAuthorizationLease(raw: unknown): UserRaycastOAuthAuthorizationLease | undefined {
+  try {
+    const input = fields(raw)
+    if (Object.keys(input).join(',') !== 'leaseId' || typeof input.leaseId !== 'string' || !/^oauth-[1-9]\d{0,15}$/u.test(input.leaseId) || !Number.isSafeInteger(Number(input.leaseId.slice(6)))) return
+    return Object.freeze({ leaseId: input.leaseId })
+  } catch { return undefined }
 }

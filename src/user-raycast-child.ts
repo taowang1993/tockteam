@@ -18,7 +18,7 @@ import { createUserRaycastApplicationLookup } from './user-raycast-application-l
 import { createUserRaycastClipboardLookup } from './user-raycast-clipboard.ts'
 import { createUserRaycastSelectionLookup } from './user-raycast-selection.ts'
 import { createUserRaycastReadChannel } from './user-raycast-read.ts'
-import { snapshotUserRaycastOAuthCredentialRequest, snapshotUserRaycastOAuthRequest, snapshotUserRaycastOAuthResult, type UserRaycastOAuthCredentialRequest, type UserRaycastOAuthRequest, type UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'
+import { snapshotUserRaycastOAuthCredentialRequest, snapshotUserRaycastOAuthRequest, snapshotUserRaycastOAuthResult, snapshotUserRaycastOAuthAuthorizationLease, type UserRaycastOAuthCredentialRequest, type UserRaycastOAuthRequest, type UserRaycastOAuthRegistrationQuery, type UserRaycastOAuthAuthorizationQuery } from './user-raycast-oauth-credential-contract.ts'
 import { isUserRaycastPreferenceOpenRequest } from './user-raycast-preference-contract.ts'
 import { isUserRaycastWindowCloseRequest } from './user-raycast-window-contract.ts'
 import { snapshotUserRaycastHudRequest, type UserRaycastHudRequest, type UserRaycastHudOptions } from './user-raycast-hud-contract.ts'
@@ -192,7 +192,7 @@ const preferenceOpens = createUserRaycastReadChannel({ extensionId, sessionId, r
   snapshot: (_request, value) => value === null ? null : undefined,
 })
 const oauthCredentials = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
-  channel: 'oauth', label: 'OAuth credentials',
+  channel: 'oauth', label: 'OAuth credentials', timeoutMs: 60000,
   isRequest: (value: unknown): value is UserRaycastOAuthRequest => snapshotUserRaycastOAuthRequest(value) !== undefined,
   snapshot: snapshotUserRaycastOAuthResult,
 })
@@ -492,6 +492,20 @@ api.configureCompatibility({
   // The launcher has fixed normal typography, represented by the SDK's medium level.
   environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, textSize: 'medium', appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, supportPath: process.env.TOCKTEAM_USER_RAYCAST_SUPPORT, ownerOrAuthorName: process.env.TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME },
   authUrl: (url: string) => send({ type: 'auth-url', extensionId, sessionId, revision: Math.max(0, revision), url }),
+  oauthAuthorizeUrl: async (query: UserRaycastOAuthAuthorizationQuery, signal: AbortSignal) => {
+    const captured = snapshotUserRaycastOAuthRequest({ ...query, kind: 'authorize' })
+    if (!captured) throw Error('Invalid OAuth authorization request')
+    const issuedRevision = Math.max(0, revision)
+    const lease = snapshotUserRaycastOAuthAuthorizationLease(await oauthCredentials.lookup(captured, signal))
+    if (!lease) throw Error('Invalid OAuth authorization lease')
+    const finish = (): void => {
+      signal.removeEventListener('abort', finish)
+      send({ type: 'oauth-finished', extensionId, sessionId, revision: issuedRevision, requestId: lease.leaseId })
+    }
+    signal.addEventListener('abort', finish, { once: true })
+    if (signal.aborted) finish()
+    return null
+  },
   oauthRegistration: async (query: UserRaycastOAuthRegistrationQuery) => {
     const captured = snapshotUserRaycastOAuthRequest({ ...query, kind: 'registration' })
     if (!captured) throw Error('Invalid OAuth registration request')

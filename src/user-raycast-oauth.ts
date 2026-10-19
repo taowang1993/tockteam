@@ -62,6 +62,24 @@ export function snapshotUserRaycastPkceRegistration(raw: unknown): UserRaycastPk
     return Object.freeze({ endpoint: endpointAddress(fields.endpoint?.value), clientId, redirectURI: callbackAddress(fields.redirectURI?.value) })
   } catch { return undefined }
 }
+/** Host presentation admits only the current independent registration and complete S256 identity. */
+export function isUserRaycastPkceAuthorizationUrl(raw: unknown, registration: UserRaycastPkceRegistration): raw is string {
+  try {
+    if (!text(raw, 4096)) return false
+    const url = new URL(raw), endpoint = new URL(registration.endpoint)
+    if (url.href !== raw || url.origin !== endpoint.origin || url.pathname !== endpoint.pathname || url.username || url.password || url.href.includes('#')) return false
+    if ([...reserved].some(key => url.searchParams.getAll(key).length !== 1)
+      || url.searchParams.get('client_id') !== registration.clientId || url.searchParams.get('redirect_uri') !== registration.redirectURI
+      || url.searchParams.get('response_type') !== 'code' || url.searchParams.get('code_challenge_method') !== 'S256'
+      || !/^[A-Za-z0-9_-]{43}$/u.test(url.searchParams.get('state')!) || !/^[A-Za-z0-9_-]{43}$/u.test(url.searchParams.get('code_challenge')!)
+      || !text(url.searchParams.get('scope'), 2048, true)) return false
+    const entries = [...url.searchParams]
+    for (const key of new Set(endpoint.searchParams.keys())) {
+      if (!reserved.has(key) && JSON.stringify(url.searchParams.getAll(key)) !== JSON.stringify(endpoint.searchParams.getAll(key))) return false
+    }
+    return entries.length <= 39 && entries.every(([key, value]) => /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/u.test(key) && text(value, 2048, true))
+  } catch { return false }
+}
 function requestData(raw: RequestOptions, allowDynamicPort = false): RequestData {
   try {
     const fields = properties(raw, 5)
