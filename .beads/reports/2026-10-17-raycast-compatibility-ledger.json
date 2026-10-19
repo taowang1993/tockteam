@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Live menu source d9a77534: immediate fresh rows/callbacks through attached public-AppKit ABI6 menu, button-only deferral, settled loading appearance and current matching loading actions. Parent157, independent51 overlapping, global noEmit0;1pre-saveP2 fixed. Actual native setters/tracking/pixels/anchor, SVG, guarded/installed/human/full37-group acceptance remain open.",
+  "checkpoint": "Shared feature calendar source 00f25d59: Form.DatePicker and Action.PickDate share bounded day/month/year navigation, exact date/time/All Day choices and current-owner lifecycle. Parent104, independent110 overlapping, global noEmit0;3pre-save defects fixed. Two action-panel baseline test failures tracked separately. Guarded browser/paint/AT/Desktop/native/installed/human and full37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "64db6c6e4adbf068dc250e01a636573c7d318bdafe4910b6353c71dda4fe78af"
+      "sha256": "2fbb3d975ef0aa014cfee7cb03580c71f89241f1f86048cd6d47655fa9dbb70b"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -103,7 +103,7 @@
     },
     {
       "path": "scripts/build.mjs",
-      "sha256": "ff1cac55488ef7b9c13a0d7f72e7fb9b7c75899dd5f4b61878e37a7fc8c75681"
+      "sha256": "e6c5bff66f3f31842dfeaea0b7d7c79e6731c2783dd3c0b3debaefa972cc8f5c"
     },
     {
       "path": "src/user-raycast-command-owner.ts",
@@ -1511,7 +1511,7 @@
     },
     {
       "path": "tests/user-raycast-form-date-renderer.test.ts",
-      "sha256": "b8c7bc5797745f25ede9216eaa1e937d50ae98d624e5aa7d906a1d4382d3040f"
+      "sha256": "92bbca4ed448310631aa1ebb1215693284bfe637604da84d3a632ff9f968860b"
     },
     {
       "path": "tests/user-raycast-form-entry-focus.test.ts",
@@ -1875,7 +1875,7 @@
     },
     {
       "path": "tests/user-raycast-date-controls-renderer.test.ts",
-      "sha256": "b7a52ca434eeccf915e7693bdec19d64b03e441ca89d37cdd6864593b825e345"
+      "sha256": "f480963ab5f5670be51435e3ec9a8012e0194a61ef1b26cdef4f2cf2ed9b7a20"
     },
     {
       "path": "tests/user-raycast-date-controls-runtime.test.ts",
@@ -1895,19 +1895,19 @@
     },
     {
       "path": "src/user-raycast-date-renderer.ts",
-      "sha256": "bfa2fc6f63b485f6c386f2681708220598f990d8bcd68b49317d60fc16b84e54"
+      "sha256": "0fa590b5004e9c6e4afa21bf95c99f0f33b47be827f7b9083f11fa74e9157d86"
     },
     {
       "path": "tests/user-raycast-date-suggestions.test.ts",
-      "sha256": "51c1db0afb26489575a3ac4c4b7821fc2fb2e958765aa825308b201a001b3ebb"
+      "sha256": "447f5ad12b07b76ab584f4d201d1f42f5df443fba57efcc7e3a46e6c59198263"
     },
     {
       "path": "tests/user-raycast-form-date-reset.test.ts",
-      "sha256": "1b2a20d4d0560e41e72c139ce2f2418f84c58ab94632c8b437441e304b5a587f"
+      "sha256": "dd0f7d034a0595b7f620483296383b616f9894963f8d88b2b425d8b85b71309d"
     },
     {
       "path": "tests/user-raycast-pick-date-renderer.test.ts",
-      "sha256": "f1829c85f5b1c1ff123cb837e9064b3b5eca9499df58240049a61064648b16eb"
+      "sha256": "8934b4319628cccc8cdf6465f562231ee102028c65f09359a909065ac696b2bc"
     },
     {
       "path": "tests/user-raycast-date-expression-renderer.test.ts",
@@ -1915,7 +1915,7 @@
     },
     {
       "path": "tests/user-raycast-date-expression-runtime.test.ts",
-      "sha256": "87fdb5da68bef13e6dc40d0a786f45a81684a4fef9e72525e6bf94f83d7fe1fa"
+      "sha256": "abaa28c50c6cb43f23e23c241a325695a8caa3a23e78f137c622dc466328920d"
     },
     {
       "path": "src/user-raycast-command-state.ts",
@@ -2172,6 +2172,22 @@
     {
       "path": "tests/user-raycast-menu-reconcile-native.test.ts",
       "sha256": "034d33dc91954f6df2decdbee297eab29d72aace92c5f02fccec68f96aa95fe5"
+    },
+    {
+      "path": "src/user-raycast-calendar-renderer.ts",
+      "sha256": "abeffafbb8ff6906351c1320a1d8f57a6c68553d4127697fb49b7f4e92e35062"
+    },
+    {
+      "path": "src/user-raycast-calendar.ts",
+      "sha256": "9a08334b351d189044581b29241ab3c541f6fa2ffd10d4918d2d99e95d6e32e9"
+    },
+    {
+      "path": "tests/user-raycast-calendar-renderer.test.ts",
+      "sha256": "076414e3a9e9397201a222f5a9d0a2626df83377b5c68dba8929288cfe2376c2"
+    },
+    {
+      "path": "tests/user-raycast-calendar.test.ts",
+      "sha256": "16e65d753ff11541a40ebc5b78d50aee30117370a5ffc04f3ab048b335aa10c0"
     }
   ],
   "verification": {
@@ -8336,6 +8352,31 @@
       "installed": false,
       "humanAcceptance": false,
       "fullAcceptance": false
+    },
+    "formFeatureCalendar": {
+      "sourceCommit": "00f25d596089555c27ada06ae2f79c002227af58",
+      "beads": "tockteam-qwzg.8.3.6.7",
+      "beadsStatus": "closed-at-finite-source-scope",
+      "report": ".beads/reports/2026-10-20-raycast-feature-calendar.md",
+      "proof": ".beads/reports/2026-10-20-raycast-feature-calendar.json",
+      "parentPassed": 104,
+      "independentPassed": 110,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "confirmedDefects": 3,
+      "fixed": 3,
+      "unresolvedCalendarSourceFindings": 0,
+      "sourceAcceptance": true,
+      "featureCalendar": true,
+      "actualBrowser": false,
+      "actualDesktop": false,
+      "actualAccessibility": false,
+      "screenshot": false,
+      "installed": false,
+      "humanAcceptance": false,
+      "fullAcceptance": false,
+      "knownBaselineTestFailures": 2,
+      "baselineFollowup": "tockteam-qwzg.8.9.31.1"
     }
   },
   "requirements": [
@@ -8674,10 +8715,11 @@
         "installed": "not-verified",
         "currentCalendarDayData": ".beads/reports/2026-10-19-raycast-calendar-day-data.md",
         "currentAllDayControls": ".beads/reports/2026-10-19-raycast-all-day-controls.md",
-        "currentDateExpressions": ".beads/reports/2026-10-19-raycast-date-expressions.md"
+        "currentDateExpressions": ".beads/reports/2026-10-19-raycast-date-expressions.md",
+        "currentFeatureCalendar": ".beads/reports/2026-10-20-raycast-feature-calendar.md"
       },
       "beads": "tockteam-qwzg.8.3.6",
-      "limitations": "All Day and bounded English expressions/presets now run through the primary Form/PickDate controls and existing callbacks. The complete feature-drawn calendar and current guarded visual/native/installed/human acceptance remain; the tested grammar is finite.",
+      "limitations": "Form and PickDate now share the feature-drawn six-week calendar, bounded English expressions/presets and All Day/time controls through existing owned callbacks. Source tests cover calendar navigation and lifecycle; current guarded browser/paint/AT/native/installed/human acceptance remains open, and expression grammar is finite.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -8717,7 +8759,10 @@
           "addressed": "Pure injected-clock/calendar grammar, documented presets and primary control suggestions with bound/currentness/queue/precision custody",
           "stillOpen": "Complete calendar/popup/accessibility/native fidelity and current visual/installed/human acceptance; full agreed date scope retained"
         }
-      }
+      },
+      "completedMembers": [
+        "Shared feature-drawn calendar with current selected/today/disabled days, arrows/week/month/year navigation, focused Enter/Space, current bounds, exact clock/fold/subsecond preservation and revocable owner/reset lifecycle; first-party source/DOM/SDK-child proof only."
+      ]
     },
     {
       "id": "forms-files",
