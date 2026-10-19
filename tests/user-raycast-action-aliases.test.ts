@@ -30,11 +30,13 @@ const inputNames = [
   'src/user-raycast-alert-contract.ts',
   'src/user-raycast-clipboard-api.ts', 'src/user-raycast-clipboard-write.ts',
   'src/user-raycast-clipboard.ts', 'src/user-raycast-common-shortcuts.ts', 'src/user-raycast-contract.ts',
+  'src/user-raycast-date.ts', 'src/user-raycast-file-icon-contract.ts',
   'src/user-raycast-environment.ts', 'src/user-raycast-files.ts', 'src/user-raycast-grid-accessory.ts', 'src/user-raycast-grid-content.ts', 'src/user-raycast-detail-metadata.ts', 'src/user-raycast-empty-view.ts',
   'src/user-raycast-hud-contract.ts',
   'src/user-raycast-image-constants.ts',
   'src/user-raycast-item-icon.ts',
   'src/user-raycast-launch.ts', 'src/user-raycast-list-accessories.ts', 'src/user-raycast-oauth.ts', 'src/user-raycast-read.ts', 'src/user-raycast-selection.ts', 'src/user-raycast-shortcut.ts',
+  'src/user-raycast-menu-symbol.ts', 'src/user-raycast-oauth-client.ts', 'src/user-raycast-oauth-credential-contract.ts', 'src/user-raycast-oauth-tokens.ts',
   'src/user-raycast-toast-contract.ts', 'src/user-raycast-toast.ts', 'src/user-raycast-unavailable-services.ts',
   'src/user-raycast-window-contract.ts',
 ].sort()

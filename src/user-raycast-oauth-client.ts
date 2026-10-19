@@ -42,7 +42,11 @@ export function createUserRaycastOAuthClients(host: Readonly<{
     private latestRequest: UserRaycastPkceRequest | undefined
     private pending: AbortController | undefined
     private authorization: Promise<{ authorizationCode: string }> | undefined
-    constructor(options: ReturnType<typeof snapshotUserRaycastOAuthClientOptions>, private readonly credentials: UserRaycastOAuthCredentialProvider, private readonly registration?: UserRaycastOAuthRegistrationProvider, private readonly authorizeUrl?: UserRaycastOAuthAuthorizationProvider) {
+    private readonly credentials: UserRaycastOAuthCredentialProvider
+    private readonly registration: UserRaycastOAuthRegistrationProvider | undefined
+    private readonly authorizeUrl: UserRaycastOAuthAuthorizationProvider | undefined
+    constructor(options: ReturnType<typeof snapshotUserRaycastOAuthClientOptions>, credentials: UserRaycastOAuthCredentialProvider, registration?: UserRaycastOAuthRegistrationProvider, authorizeUrl?: UserRaycastOAuthAuthorizationProvider) {
+      this.credentials = credentials; this.registration = registration; this.authorizeUrl = authorizeUrl
       this.providerId = options.providerId; this.providerName = options.providerName; this.description = options.description
       this.redirectMethod = options.redirectMethod
     }

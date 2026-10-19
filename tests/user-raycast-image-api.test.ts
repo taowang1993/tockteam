@@ -19,7 +19,10 @@ test('public image constants use the pinned SDK literals and preserve declared i
   assert.equal(api.Color.Red, 'raycast-red')
   assert.equal(api.Color.PrimaryText, 'raycast-primary-text')
   assert.equal(api.Color.SecondaryText, 'raycast-secondary-text')
-  assert.equal(Object.keys(api.Color).length, 9)
+  assert.equal(Object.values(api.Color).filter(value => typeof value === 'string').length, 9)
+  assert.equal(Object.keys(api.Color).length, 10)
+  assert.deepEqual(api.Color.Brown, { light: 'brown', dark: 'brown' })
+  assert.equal(Object.isFrozen(api.Color.Brown), true)
 })
 
 test('public image constants cannot manufacture arbitrary icon or color names', () => {
