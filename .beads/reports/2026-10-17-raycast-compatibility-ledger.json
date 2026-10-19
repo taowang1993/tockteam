@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Root background refresh status 39b8e686: safe On/Off/unavailable indicators and native error titles, same-inventory reads and finalized-history rescan. 27focused/87related/25independent overlapping,7button-policy,tsc0; four pre-save findings fixed. Launcher actions, Refresh Now and full37-group/visual/native/installed/human acceptance remain open.",
+  "checkpoint": "Root Background Refresh choice actions 7ab87d8a: opaque Enable/Disable results, exact nonselected target, full stop/recheck/restore/rescan. 25focused/57related/67independent overlapping,tsc0; zero confirmed new findings. Refresh Now/full37-group/visual/native/installed/human acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "d51d3662de79f87614934a24b67998dd983b62828b021c75ea8ea27c8d9d1806"
+      "sha256": "835db373d196381d16a06fcc2b679aeef454b6af8b0795b3cc6ad8fc6c66e150"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "adbb58fb3798ca88c7308356458d73c04dd5ed72fe993ee5a9cb63879e862790"
+      "sha256": "8b12acee665fc1c63da4a48054932dd8ad3795ebc540571f8c13fcad4f57b0f4"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "d8c4ac4e5951ee7c50380624aa782e431c19f92bf85807972968d5b451355c08"
+      "sha256": "a04ae1168e6965d190f967ed15ce4992c6b4e2e99a697e852abb5a039fe0e64b"
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -179,7 +179,7 @@
     },
     {
       "path": "src/user-raycast-install-selection.ts",
-      "sha256": "5cba344919bd12cf4829e256242b4e6586089f594cff6affaa9ff2a855dd037b"
+      "sha256": "6563e4260972cb300d62ba01d8297fe323d8ba335e788efe3c4dd497783d8d9c"
     },
     {
       "path": "src/launcher-user-raycast-installations.ts",
@@ -1335,7 +1335,7 @@
     },
     {
       "path": "src/user-raycast-launcher-search.ts",
-      "sha256": "43a5426e92325022f4bf5f01a939fdf2778f50f98eecc2b6503e1787276e6606"
+      "sha256": "cbd5c9eb4585545e3a036dea871de34a576e7cf9e84210627448cf0f0f9a7e7a"
     },
     {
       "path": "tests/launcher-command-input.test.ts",
@@ -2003,7 +2003,7 @@
     },
     {
       "path": "tests/launcher-root-refresh-renderer.test.ts",
-      "sha256": "204b324a24f9951d43c501c6facbbb1ad2ab77b14e68ef66f52587afc87b6fc4"
+      "sha256": "e8e25160f56898ce1ebcea74bfabf06a34978307bca266fdf06576a9da73a797"
     },
     {
       "path": "tests/user-raycast-root-refresh-contract.test.ts",
@@ -2016,6 +2016,18 @@
     {
       "path": "tests/user-raycast-root-refresh-search.test.ts",
       "sha256": "b0f1386ac428964d426643249809eb0c57a17759e816586a67c363ba82b14259"
+    },
+    {
+      "path": "tests/user-raycast-root-refresh-actions-main.test.ts",
+      "sha256": "b7c21e03f1353ab69b4ffa0e516f6ecd6232236c3c0d6d28c4580e3a6bbd5103"
+    },
+    {
+      "path": "tests/user-raycast-root-refresh-actions.test.ts",
+      "sha256": "cbf130115de58ee11da0d037dd42211030a1f7441f821acabd957c66b610238b"
+    },
+    {
+      "path": "tests/user-raycast-root-refresh-settings.test.ts",
+      "sha256": "11b04d1e5f93011f5fff0c9cb3a1ab8c8eae69d4728c810892109aba9fcfa938"
     }
   ],
   "verification": {
@@ -7936,6 +7948,23 @@
         "performance-optimization.md"
       ],
       "scope": "Safe root/fallback no-view refresh status and error tooltip, same-inventory metadata and completion rescan; source/DOM/CSS/first-party-child proof only. Actions remain open."
+    },
+    "rootRefreshActions": {
+      "sourceCommit": "7ab87d8a4f63ef418921cdff18514bc3e0cf1dad",
+      "evidence": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md",
+      "proof": ".beads/reports/2026-10-19-raycast-root-refresh-actions.json",
+      "focused": "25/25 exit0",
+      "related": "57/57 exit0",
+      "independent": "67/67 exit0",
+      "types": "exit0",
+      "countsOverlap": true,
+      "independentBeforeAfterFrozenHashesMatched": 9,
+      "reviewReferences": [
+        "code-simplification.md",
+        "security-and-hardening.md",
+        "performance-optimization.md"
+      ],
+      "scope": "Enable/Disable Background Refresh actions in root and fallback results using opaque action IDs and the existing mutation/Owner/scheduler lane; no Refresh Now yet."
     }
   },
   "requirements": [
@@ -9254,7 +9283,8 @@
         "noViewScheduler": ".beads/reports/2026-10-19-raycast-no-view-refresh-scheduler.md",
         "refreshSettingsBridge": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md",
         "refreshSettingsUi": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.md",
-        "rootRefreshStatus": ".beads/reports/2026-10-19-raycast-root-refresh-status.md"
+        "rootRefreshStatus": ".beads/reports/2026-10-19-raycast-root-refresh-status.md",
+        "rootRefreshActions": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
@@ -9265,9 +9295,10 @@
         "No-view and generic menu interval commands now share one phased nearest timer and scheduled flight. Actual manual no-view admission records opt-in/inputs and nonce-owned history; headless Main runs retain foreground priority, backoff, sleep coalescing, bounded deadlines and full cancellation/retirement. Optional invalid history cannot veto a manual run and remains unscheduled. Source/real first-party child/fake-native/mock-clock proof; Settings/row/actions remain open.",
         "Selected-installation Host state now exposes bounded per-command no-view refresh title/interval/on-off/last-run/error and manual-input requirement without private launch data. Existing command-scoped mutation IPC/preload supports enable/disable with exact selection/digest/command, pre-teardown validation, full retirement/post-wait currentness, and healthy schedule restoration after failure. Disabled installations remain manageable; malformed optional state is preserved and reported generically. Source/private first-party bridge evidence only; rendered controls/launcher actions remain open.",
         "Per-command Background Refresh Settings controls now distinguish Off Until the First Run from explicit On/Off, show interval/last refresh/generic errors, and read fresh details on demand. Exact rendered installation/digest/command, single-flight changes, required-input/global-disable limits, draft/focus preservation, late-result retirement and unknown-state recovery have source/DOM/Host/CSS evidence. Private saved inputs remain Host-only. No screenshot, browser/native/installed or human acceptance claim.",
-        "Root and fallback rows project bounded generic On/Off/unavailable status from one authenticated inventory snapshot. On uses one dot, Off dims that same dot, errors use a warning and native tooltip while ordinary button hints remain suppressed. Manual and scheduled completion refresh the index even without command metadata. Source/DOM/CSS/first-party-child evidence only; launcher actions and Refresh Now remain open."
+        "Root and fallback rows project bounded generic On/Off/unavailable status from one authenticated inventory snapshot. On uses one dot, Off dims that same dot, errors use a warning and native tooltip while ordinary button hints remain suppressed. Manual and scheduled completion refresh the index even without command metadata. Source/DOM/CSS/first-party-child evidence only; launcher actions and Refresh Now remain open.",
+        "Root/fallback results offer opaque Enable/Disable Background Refresh choice actions from current metadata. The existing mutation owner authenticates the exact nonselected installation/digest/command, awaits scheduler/child retirement, rechecks caller/global/required-input state, writes the choice and restores schedules/rescans. Management selection stays unchanged; current valid inputs are preserved. Source/DOM/first-party-child evidence only; Refresh Now remains open."
       ],
-      "limitations": "Mixed scheduling, manual opt-in/history, Host/Settings controls and root/fallback status indicators now have bounded first-party source proof. Launcher Enable/Disable and one-shot Refresh Now remain unimplemented. Explicit Reload Details refreshes Settings history; root completion rescan does not prove an already-open palette repaints. Maximum active-roster responsiveness, guarded browser/screenshot/native/Electron/installed behavior, real-command/human acceptance and the full compatibility goal remain unverified.",
+      "limitations": "Mixed scheduling, manual history, Host/Settings controls, root/fallback status and Enable/Disable choice actions have bounded first-party source proof. One-shot Refresh Now remains unimplemented and must preserve cold default/explicit Off, saved inputs, foreground priority and full retirement. Guarded browser/screenshots/native/Electron/signed/installed behavior, maximum active-roster responsiveness, real-command/human acceptance and full37-group audit remain open.",
       "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
@@ -9316,6 +9347,11 @@
               "sourceCommit": "39b8e68641d3e9f388178bfcc63f608973eaab0a",
               "evidence": ".beads/reports/2026-10-19-raycast-root-refresh-status.md",
               "status": "Root/fallback status source checkpoint only; actions, Refresh Now and full acceptance remain open."
+            },
+            "rootActions": {
+              "sourceCommit": "7ab87d8a4f63ef418921cdff18514bc3e0cf1dad",
+              "evidence": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md",
+              "status": "Enable/Disable result choice source checkpoint; one-shot Refresh Now and full acceptance remain open."
             }
           }
         }
@@ -9325,7 +9361,8 @@
       "noViewRefreshSchedulerBeads": "tockteam-qwzg.8.14.11.2",
       "refreshSettingsBridgeBeads": "tockteam-qwzg.8.14.11.3",
       "refreshSettingsUiBeads": "tockteam-qwzg.8.14.11.4",
-      "refreshStatusBeads": "tockteam-qwzg.8.14.11.5"
+      "refreshStatusBeads": "tockteam-qwzg.8.14.11.5",
+      "refreshActionsBeads": "tockteam-qwzg.8.14.11.5"
     },
     {
       "id": "oauth-pkce",
