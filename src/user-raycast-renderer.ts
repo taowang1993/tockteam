@@ -1,4 +1,5 @@
 import fuzzysort from 'fuzzysort'
+import { createUserRaycastActionPanel } from './user-raycast-action-panel.ts'
 import { createUserRaycastToasts } from './user-raycast-toast-renderer.ts'
 import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts'
 import { createUserRaycastInstallations } from './launcher-user-raycast-installations.ts'
@@ -38,6 +39,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const element = document.createElement('section')
   element.className = 'flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-4 text-foreground'
   element.setAttribute('aria-label', 'Raycast-Compatible Extensions')
+  element.tabIndex = -1
   if (options.presentation === 'feedback') element.dataset.userRaycastFeedback = 'true'
   else element.dataset.userRaycast = 'true'
   const title = document.createElement('h2')
@@ -93,7 +95,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const themeObserver = new document.defaultView!.MutationObserver(() => {
     if (disposed) return
     for (const swatch of rendered.querySelectorAll<HTMLElement>('[data-grid-color-light]')) paintUserRaycastGridColor(swatch)
-    for (const image of rendered.querySelectorAll<HTMLElement>('[data-grid-image-light]')) paintUserRaycastGridImage(image)
+    for (const image of element.querySelectorAll<HTMLElement>('[data-grid-image-light]')) paintUserRaycastGridImage(image)
     for (const entry of rendered.querySelectorAll<HTMLElement>('[data-slot="list-accessory"]')) paintUserRaycastListAccessory(entry)
     for (const entry of rendered.querySelectorAll<HTMLElement>('[data-slot="detail-metadata-value"]')) paintUserRaycastDetailMetadataValue(entry)
   })
@@ -117,7 +119,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (visible) row?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
   }
   const clearActionIconFeedback = (): void => {
-    if (actionIconFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-action-icon-error]')) setFeedback('', 'status')
+    if (actionIconFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-action-icon-error]') && !actionsMenu?.element.querySelector('[data-action-icon-error]')) setFeedback('', 'status')
   }
   const clearGridAccessoryFeedback = (): void => {
     if (gridAccessoryFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-grid-accessory-error]')) setFeedback('', 'status')
@@ -194,6 +196,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   let disposed = false
   let formMode = false
   let actionPending = false
+  let actionRoot: Node | undefined
+  let actionsMenu: ReturnType<typeof createUserRaycastActionPanel> | undefined
   let fieldSequence = 0
   let queuedFields = 0
   const maxQueuedFields = 32
@@ -275,6 +279,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     installations.update(state, busy || preferencesBusy)
     preferences.setBlocked(busy)
     rendered.hidden = preferences.opened
+    actionsMenu?.setBlocked(busy || preferencesBusy || preferences.opened || actionPending || !active)
+    if (preferences.opened) actionsMenu?.close(false)
     toasts.setBlocked(!active || preferences.opened)
     paintSubtitle()
     if (options.presentation) return
@@ -607,6 +613,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const setActionPending = (pending: boolean): void => {
     actionPending = pending
+    actionsMenu?.setBlocked(pending || busy || preferencesBusy || preferences.opened || !active)
+    if (pending) actionsMenu?.close(false)
     toasts.setBlocked(!active || preferences.opened)
     close.disabled = Boolean(navigationEventId && pending)
     const search = rendered.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')
@@ -664,7 +672,42 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     input.addEventListener('input', () => { try { read(); error.textContent = ''; apply.disabled = false } catch (failure) { error.textContent = input.value ? failure instanceof Error ? failure.message : 'Choose a valid date and time.' : ''; apply.disabled = true }; error.hidden = !error.textContent; input.setAttribute('aria-invalid', String(!error.hidden)) })
     group.addEventListener('keydown', event => { if (event.isComposing) return; if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dismiss() } else if (event.key === 'Enter' && event.target === input) { event.preventDefault(); event.stopPropagation(); apply.click() } })
     clear.disabled = cancel.disabled = false
-    actions.append(apply, clear, cancel); rendered.append(group); input.focus()
+    actions.append(apply, clear, cancel); (control.closest('[data-slot="action-panel"]') ?? rendered).append(group); input.focus()
+  }
+  actionsMenu = createUserRaycastActionPanel(document, {
+    retire: () => closeDatePicker?.(),
+    restoreFocus: () => element.focus(),
+    changed: clearActionIconFeedback,
+    create: (action, visible, formId) => {
+      const { sessionId, revision } = active!, screen = navigationKey, selection = selectedItem
+      const current = () => visible() && active?.sessionId === sessionId && active.revision === revision && navigationKey === screen && selectedItem === selection
+      const control = button(String(action.props.title ?? 'Run Action'), String(action.props.actionEventId), () => activateAction(action, control, sessionId, action.props.submitForm === true ? formId : undefined, current))
+      setActionPresentation(control, action.props); control.disabled = actionPending; return control
+    },
+  })
+  if (options.presentation !== 'feedback') element.append(actionsMenu.element)
+  const syncActions = (): void => {
+    const scopes: Array<{ node: Node; formId?: string }> = []
+    if (actionRoot && active && !preferences.opened) {
+      const projectedForms: Node[] = []; collect(actionRoot, 'raycast-form', projectedForms)
+      if (projectedForms.length) for (const node of projectedForms) scopes.push({ node, formId: String(node.props.formId) })
+      else {
+        const collections: Node[] = []; collect(actionRoot, 'raycast-list', collections); collect(actionRoot, 'raycast-grid', collections)
+        const collection = collections[0]
+        if (collection) {
+          const items: Node[] = []; collect(collection, 'raycast-list-item', items); collect(collection, 'raycast-grid-item', items)
+          const item = items.find((node, index) => (node.props.id ?? `legacy-item-${index}`) === selectedItem)
+          if (item) scopes.push({ node: { ...item, children: item.children.filter(child => typeof child === 'string' || child.type !== 'raycast-detail' || collection.type === 'raycast-list' && collection.props.isShowingDetail === true) } })
+          else if (rendered.querySelector('[data-slot="empty-view"]')) for (const node of collection.children) if (typeof node !== 'string' && node.type === 'raycast-empty') scopes.push({ node })
+          for (const node of collection.children) if (typeof node !== 'string' && node.type === 'raycast-action-panel') scopes.push({ node })
+        } else {
+          const details: Node[] = []; collect(actionRoot, 'raycast-detail', details)
+          if (details[0]) scopes.push({ node: details[0] })
+        }
+      }
+    }
+    actionsMenu!.update(scopes, JSON.stringify([active?.sessionId, navigationKey, selectedItem]))
+    actionsMenu!.setBlocked(busy || preferencesBusy || preferences.opened || actionPending || !active)
   }
   const reorder = (parent: HTMLElement, desired: HTMLElement[]): void => {
     // Remove retired siblings first so a text-only patch never moves a focused control.
@@ -804,6 +847,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     clearDropdownIconFeedback()
     clearEmptyImageFeedback()
     applyFocusRequests()
+    syncActions()
   }
   const captureContentActionFocus = () => {
     const control = document.activeElement as HTMLButtonElement | null
@@ -899,7 +943,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     const actions: Node[] = []
     for (const child of node.children) if (typeof child !== 'string' && child.type === 'raycast-action-panel') collect(child, 'raycast-action', actions)
-    const panel = document.createElement('div'); panel.className = 'flex flex-wrap gap-2 border-t border-border pt-3'
+    const panel = document.createElement('div'); panel.dataset.slot = 'detail-actions'; panel.className = 'flex flex-wrap gap-2 border-t border-border pt-3'
     for (const action of actions.slice(0, 16)) if (typeof action.props.actionEventId === 'string') {
       const id = action.props.actionEventId, screen = navigationKey
       const control = button(String(action.props.title ?? 'Run Action'), id, () => activateAction(action, control, sessionId, undefined, () => control.isConnected && navigationKey === screen))
@@ -913,6 +957,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     toasts.clear()
     completedRun = undefined
     closeDatePicker?.()
+    actionRoot = undefined; actionsMenu?.update([], '')
     for (const field of fields.values()) retireField(field)
     forms.clear(); formMode = false; actionPending = false; queuedFields = 0; fieldQueue = Promise.resolve(); navigationKey = navigationDepth = searchRequest = 0; navigationEventId = selectionEventId = undefined; reportedSelection = selectionSeed = collectionFailure = undefined; selectedItem = null; screenPositions.length = 0; searchText = ''; collectionPage = 0; rendered.replaceChildren()
     close.textContent = 'Back to Search'; close.disabled = false; delete close.dataset.userRaycastAction
@@ -986,7 +1031,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (message.type === 'retired') {
       if (!isUserRaycastViewMessage(message) || !active || message.extensionId !== active.extensionId || message.sessionId !== active.sessionId || message.revision !== active.revision) return
-      stopAccessoryClock(); active = undefined; toasts.clear(); setActionPending(false)
+      stopAccessoryClock(); active = undefined; actionRoot = undefined; actionsMenu?.update([], ''); toasts.clear(); setActionPending(false)
       if (completedRun) setFeedback(completedRun.text, completedRun.role)
       return
     }
@@ -1015,6 +1060,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (runtimeMode() === 'no-view') { rendered.replaceChildren(); setFeedback('Running Command'); return }
     if (message.type === 'ready' && feedback.textContent === 'Starting Command') setFeedback('', 'status')
     const root = message.root as Node
+    actionRoot = root
     if (feedback.textContent === gridColorError && rendered.querySelector('[data-grid-color-error]')) setFeedback('', 'status')
     const nextKey = Number(root.props.navigationKey ?? 0), nextDepth = Number(root.props.navigationDepth ?? 0), nextRequest = Number(root.props.searchRequest ?? 0)
     const changedScreen = nextKey !== navigationKey, clearedSearch = nextRequest !== searchRequest
@@ -1057,7 +1103,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (!collection) {
       const details: Node[] = []; collect(root, 'raycast-detail', details)
-      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); clearDetailMetadataFeedback(); clearDropdownIconFeedback(); clearEmptyImageFeedback(); restoreContentActionFocus(actionFocus); rendered.scrollTop = scroll; return }
+      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); clearDetailMetadataFeedback(); clearDropdownIconFeedback(); clearEmptyImageFeedback(); restoreContentActionFocus(actionFocus); rendered.scrollTop = scroll; syncActions(); return }
     }
     const isGrid = collection?.type === 'raycast-grid'
     const gridLayout = (section?: Node) => {
@@ -1326,6 +1372,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
       if (focused) focusSelection()
       restoreContentActionFocus(actionFocus)
+      syncActions()
       syncAccessoryClock()
       clearActionIconFeedback()
       clearGridAccessoryFeedback()
@@ -1394,8 +1441,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     else void bridge.userRaycastClose().then(onClose).catch(error => { setFeedback(String(error).slice(0, 512), 'alert') })
   }
   const keydown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || disposed) return
+    if (event.defaultPrevented || event.isComposing || event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || disposed) return
     const target = event.target as HTMLElement | null
+    if (event.key === 'Enter' && !busy && !actionPending && active && !formMode && !preferences.opened && !actionsMenu?.opened && !target?.closest('input, textarea, select, button, [contenteditable]:not([contenteditable="false"])')) {
+      const primary = rendered.querySelector<HTMLButtonElement>('[data-item-id][aria-selected="true"] button[data-user-raycast-action], [data-slot="detail-actions"] button[data-user-raycast-action], [aria-label="Empty View Actions"] button[data-user-raycast-action], [aria-label="Extension Actions"] button[data-user-raycast-action]')
+      if (primary && !primary.disabled && !primary.closest('[hidden], [inert], [aria-hidden="true"]')) { event.preventDefault(); event.stopPropagation(); primary.click() }
+      return
+    }
     if (event.key !== 'Escape' && !(event.key === 'Backspace' && !target?.closest('input, textarea, select, [data-user-raycast-file-field], [contenteditable]:not([contenteditable="false"])'))) return
     event.preventDefault(); event.stopPropagation()
     if (preferences.opened) goBack()
@@ -1409,14 +1461,17 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || !active) return
     const target = event.target as HTMLElement | null
     if (preferences.opened || target?.closest('[data-user-raycast-arguments]')) return
+    const windows = /^win/i.test(document.defaultView?.navigator.platform ?? ''), primary = windows ? event.ctrlKey && !event.metaKey : event.metaKey && !event.ctrlKey
+    if (primary && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k' && actionsMenu?.toggle()) { event.preventDefault(); event.stopPropagation(); return }
+    if (target?.closest('[data-slot="action-panel"]') && !event.metaKey && !event.ctrlKey && !event.altKey) return
     if (!actionPending && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'p' && searchAccessory?.row.isConnected) { event.preventDefault(); event.stopPropagation(); searchAccessory.accessory?.open(); return }
     const modifiers = Number(event.metaKey) | Number(event.ctrlKey) << 1 | Number(event.altKey) << 2 | Number(event.shiftKey) << 3
     if (!modifiers) return
     const key = event.key.toLowerCase(), editable = target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')
-    const windows = /^win/i.test(document.defaultView?.navigator.platform ?? ''), primary = windows ? 2 : 1
+    const primaryModifier = windows ? 2 : 1
     // Native editing uses exact platform gestures; Cmd+Shift+C and Cmd+Ctrl+C are command actions, not Copy.
-    const editsText = modifiers === primary && (windows ? ['a', 'c', 'v', 'x', 'y', 'z'] : ['a', 'c', 'v', 'x', 'z']).includes(key)
-      || modifiers === (primary | 8) && ['v', 'z'].includes(key)
+    const editsText = modifiers === primaryModifier && (windows ? ['a', 'c', 'v', 'x', 'y', 'z'] : ['a', 'c', 'v', 'x', 'z']).includes(key)
+      || modifiers === (primaryModifier | 8) && ['v', 'z'].includes(key)
       || !windows && (modifiers === 2 || modifiers === 10) && ['a', 'b', 'd', 'e', 'f', 'h', 'k', 'n', 'o', 'p', 't', 'u', 'v', 'w', 'y'].includes(key)
     const collectionSearch = editable === rendered.querySelector('[aria-label="Search Extension"]')
     const navigatesControl = ['arrowleft', 'arrowright', 'home', 'end', 'backspace', 'delete', 'tab'].includes(key)
@@ -1424,7 +1479,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if ((event.metaKey || event.ctrlKey) && !event.altKey && ['+', '=', '-', '0'].includes(key)) return
     if (editable && (!(modifiers & 7) || navigatesControl || editsText)) return
     const physical = event.altKey && /^(Key[A-Z]|Digit[0-9])$/.test(event.code) ? event.code.replace(/^(Key|Digit)/, '').toLowerCase() : undefined
-    const control = [...toasts.element.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]'), ...rendered.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]')].find(control => {
+    const control = [...toasts.element.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]'), ...(actionsMenu?.opened ? actionsMenu.element : rendered).querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]')].find(control => {
       const shortcut = actionShortcuts.get(control), row = control.closest<HTMLElement>('[data-item-id]')
       return shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical) && control.isConnected && !control.disabled && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!row || row.dataset.itemId === selectedItem)
     })
@@ -1436,5 +1491,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

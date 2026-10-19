@@ -16,7 +16,7 @@ const vector = (fill: string): string => `data:image/svg+xml;base64,${Buffer.fro
 type Node = { type: string; props: Record<string, unknown>; children: Node[] }
 const action = (id: string): Node => ({ type: 'raycast-action', props: {
   title: `Action ${id}`, actionEventId: id, style: 'destructive',
-  shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'k' }),
+  shortcut: JSON.stringify({ modifiers: ['cmd'], key: 'j' }),
   iconLight: png, iconDark: png, iconMask: 'circle',
 }, children: [] })
 const actionPanel = (...actions: Node[]): Node => ({ type: 'raycast-action-panel', props: {}, children: actions })
@@ -63,7 +63,7 @@ test('collection, Detail, and Form action icons render as decorative contained a
       const control = f.document.querySelector<HTMLButtonElement>(`button[data-user-raycast-action="${fixture.id}"]`)
       assert.ok(control, `${fixture.name}: action button should render`)
       assert.equal(control.getAttribute('aria-label'), `Action ${fixture.id}`, `${fixture.name}: retain the exact accessible title`)
-      assert.equal(control.getAttribute('aria-keyshortcuts'), 'Meta+K', `${fixture.name}: retain the shortcut`)
+      assert.equal(control.getAttribute('aria-keyshortcuts'), 'Meta+J', `${fixture.name}: retain the shortcut`)
       assert.equal(control.style.color, 'var(--dsw-alias-state-error-primary)', `${fixture.name}: retain destructive styling`)
       assert.equal(control.getAttribute('aria-description'), 'Destructive Action', `${fixture.name}: retain the destructive description`)
       assert.ok(control.textContent?.includes(`Action ${fixture.id}`), `${fixture.name}: keep the readable action title`)
@@ -248,7 +248,7 @@ test('action icons work with toolbar and selected Detail buttons, click and shor
     assert.equal(control.disabled, false, 'an outcome releases the pending action')
     assert.equal(active.document.querySelector('[role="alert"]')?.textContent, 'Action Failed')
 
-    const shortcut = new active.dom.window.KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true, cancelable: true })
+    const shortcut = new active.dom.window.KeyboardEvent('keydown', { key: 'j', metaKey: true, bubbles: true, cancelable: true })
     control.dispatchEvent(shortcut); await flush()
     assert.equal(shortcut.defaultPrevented, true)
     assert.equal(active.events.length, 2, 'the shortcut reuses the visible button action')

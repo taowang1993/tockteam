@@ -86,7 +86,7 @@ test('browser zoom gestures remain native even if a visible action binds them', 
 })
 
 test('malformed shortcuts remain inert without breaking the visible action or injecting markup', async t => {
-  const invalid: unknown[] = [null, 'bad JSON', [], {}, { key: 'k', modifiers: [] }, { key: 'k', modifiers: ['other'] }, { key: 'k', modifiers: ['cmd', 'cmd'] }, { key: 'k', modifiers: ['opt', 'alt'] }, { key: 'k', modifiers: ['cmd', 'windows'] }, { key: 'k', modifiers: ['cmd'], extra: true }, { key: '<img src=x>', modifiers: ['cmd'] }, { key: 'constructor', modifiers: ['cmd'] }, { key: '__proto__', modifiers: ['cmd'] }, { key: 'toString', modifiers: ['cmd'] }, { key: 'f1', modifiers: ['cmd'] }, { key: '💡', modifiers: ['cmd'] }, { key: 1, modifiers: ['cmd'] }, { key: 'k', modifiers: 'cmd' }, { macOS: null, Windows: { key: 'k', modifiers: ['cmd'] } }, ' '.repeat(2049)]
+  const invalid: unknown[] = [null, 'bad JSON', [], {}, { key: 'j', modifiers: [] }, { key: 'j', modifiers: ['other'] }, { key: 'j', modifiers: ['cmd', 'cmd'] }, { key: 'j', modifiers: ['opt', 'alt'] }, { key: 'j', modifiers: ['cmd', 'windows'] }, { key: 'j', modifiers: ['cmd'], extra: true }, { key: '<img src=x>', modifiers: ['cmd'] }, { key: 'constructor', modifiers: ['cmd'] }, { key: '__proto__', modifiers: ['cmd'] }, { key: 'toString', modifiers: ['cmd'] }, { key: 'f1', modifiers: ['cmd'] }, { key: '💡', modifiers: ['cmd'] }, { key: 1, modifiers: ['cmd'] }, { key: 'j', modifiers: 'cmd' }, { macOS: null, Windows: { key: 'j', modifiers: ['cmd'] } }, ' '.repeat(2049)]
   for (const [index, shortcut] of invalid.entries()) {
     const f = await fixture(t, detail(action(`invalid-${index}`, shortcut, '<img> Literal Action')))
     const button = f.document.querySelector<HTMLButtonElement>(`[data-user-raycast-action="invalid-${index}"]`)
@@ -94,7 +94,7 @@ test('malformed shortcuts remain inert without breaking the visible action or in
     assert.equal(button.hasAttribute('aria-keyshortcuts'), false)
     assert.equal(button.textContent, '<img> Literal Action')
     assert.equal(f.document.querySelector('img,script'), null)
-    const event = f.key('k', { metaKey: true }); await flush()
+    const event = f.key('j', { metaKey: true }); await flush()
     assert.equal(event.defaultPrevented, false); assert.deepEqual(f.events, [])
     button.click(); await flush(); assert.equal(f.events.length, 1)
   }
@@ -110,8 +110,8 @@ test('documented special keys and modifier aliases use native key names without 
     assert.deepEqual(f.events.at(-1), { sessionId: 'session', revision: index + 8, eventId: 'special', kind: 'action' })
   }
   for (const [index, modifier] of ['alt', 'windows', 'shift'].entries()) {
-    f.message('patch', index + 40, detail(action('alias', { modifiers: [modifier], key: 'k' })))
-    const event = f.key('K', { altKey: modifier === 'alt', metaKey: modifier === 'windows', shiftKey: modifier === 'shift' }); await flush()
+    f.message('patch', index + 40, detail(action('alias', { modifiers: [modifier], key: 'j' })))
+    const event = f.key('J', { altKey: modifier === 'alt', metaKey: modifier === 'windows', shiftKey: modifier === 'shift' }); await flush()
     assert.equal(event.defaultPrevented, true); assert.equal(f.events.at(-1).eventId, 'alias')
   }
   f.message('patch', 50, detail(action('option-character', { modifiers: ['opt'], key: 'k' })))
@@ -119,18 +119,18 @@ test('documented special keys and modifier aliases use native key names without 
 })
 
 test('the current platform branch supplies the shortcut and its accessible hint', async t => {
-  const shortcut = { macOS: { modifiers: ['cmd'], key: 'k' }, Windows: { modifiers: ['ctrl'], key: 'w' } }
+  const shortcut = { macOS: { modifiers: ['cmd'], key: 'j' }, Windows: { modifiers: ['ctrl'], key: 'w' } }
   const f = await fixture(t, detail(action('platform', shortcut)))
-  assert.equal(f.document.querySelector('[aria-keyshortcuts]')?.getAttribute('aria-keyshortcuts'), 'Meta+K')
+  assert.equal(f.document.querySelector('[aria-keyshortcuts]')?.getAttribute('aria-keyshortcuts'), 'Meta+J')
   f.key('w', { ctrlKey: true }); await flush(); assert.equal(f.events.length, 0)
-  f.key('k', { metaKey: true }); await flush(); assert.equal(f.events.length, 1)
+  f.key('j', { metaKey: true }); await flush(); assert.equal(f.events.length, 1)
   Object.defineProperty(f.dom.window.navigator, 'platform', { value: 'Win32', configurable: true })
   f.message('patch', 8, detail(action('platform', shortcut)))
   assert.equal(f.document.querySelector('[aria-keyshortcuts]')?.getAttribute('aria-keyshortcuts'), 'Control+W')
   assert.equal(f.document.querySelector('kbd')?.textContent, 'Ctrl+W')
-  f.key('k', { metaKey: true }); await flush(); assert.equal(f.events.length, 1)
+  f.key('j', { metaKey: true }); await flush(); assert.equal(f.events.length, 1)
   f.key('w', { ctrlKey: true }); await flush(); assert.equal(f.events.length, 2)
-  f.message('patch', 9, detail(action('older-windows', { macOS: { modifiers: ['cmd'], key: 'k' }, windows: { modifiers: ['ctrl'], key: 'l' } })))
+  f.message('patch', 9, detail(action('older-windows', { macOS: { modifiers: ['cmd'], key: 'j' }, windows: { modifiers: ['ctrl'], key: 'l' } })))
   f.key('l', { ctrlKey: true }); await flush(); assert.equal(f.events.at(-1).eventId, 'older-windows')
 })
 
@@ -148,42 +148,42 @@ test('mismatched, composing, repeated, prevented, AltGraph, disabled and hidden 
 })
 
 for (const type of ['raycast-list', 'raycast-grid']) test(`${type} shortcuts run only for the current selected visible item`, async t => {
-  const item = (id: string): Node => ({ type: type === 'raycast-grid' ? 'raycast-grid-item' : 'raycast-list-item', props: { id, title: id }, children: [{ type: 'raycast-action-panel', props: {}, children: [action(id, { modifiers: ['cmd'], key: 'k' })] }] })
+  const item = (id: string): Node => ({ type: type === 'raycast-grid' ? 'raycast-grid-item' : 'raycast-list-item', props: { id, title: id }, children: [{ type: 'raycast-action-panel', props: {}, children: [action(id, { modifiers: ['cmd'], key: 'j' })] }] })
   const f = await fixture(t, { type, props: { selectedItemId: 'second' }, children: [item('first'), item('second')] })
-  f.key('k', { metaKey: true }); await flush(); assert.equal(f.events.at(-1).eventId, 'second')
+  f.key('j', { metaKey: true }); await flush(); assert.equal(f.events.at(-1).eventId, 'second')
   f.document.querySelector<HTMLElement>('[data-item-id="first"]')!.click()
-  f.key('k', { metaKey: true }); await flush(); assert.equal(f.events.at(-1).eventId, 'first')
+  f.key('j', { metaKey: true }); await flush(); assert.equal(f.events.at(-1).eventId, 'first')
   assert.equal(f.events.length, 2)
 })
 
 test('replacement, session ownership and disposal retire the old keyboard target', async t => {
-  const shortcut = { modifiers: ['cmd'], key: 'k' }, f = await fixture(t, detail(action('old', shortcut)))
+  const shortcut = { modifiers: ['cmd'], key: 'j' }, f = await fixture(t, detail(action('old', shortcut)))
   const old = f.document.querySelector<HTMLButtonElement>('[aria-keyshortcuts]')!
   f.message('patch', 8, detail(action('current', shortcut)))
-  f.key('k', { metaKey: true }, old); await flush(); assert.equal(f.events.length, 0)
-  f.key('k', { metaKey: true }); await flush(); assert.deepEqual(f.events.at(-1), { sessionId: 'session', revision: 8, eventId: 'current', kind: 'action' })
+  f.key('j', { metaKey: true }, old); await flush(); assert.equal(f.events.length, 0)
+  f.key('j', { metaKey: true }); await flush(); assert.deepEqual(f.events.at(-1), { sessionId: 'session', revision: 8, eventId: 'current', kind: 'action' })
   f.message('ready', 0, detail(action('next-session', shortcut)), 'next-session')
-  f.key('k', { metaKey: true }); await flush(); assert.deepEqual(f.events.at(-1), { sessionId: 'next-session', revision: 0, eventId: 'next-session', kind: 'action' })
-  f.view.dispose(); f.key('k', { metaKey: true }); await flush(); assert.equal(f.events.length, 2)
+  f.key('j', { metaKey: true }); await flush(); assert.deepEqual(f.events.at(-1), { sessionId: 'next-session', revision: 0, eventId: 'next-session', kind: 'action' })
+  f.view.dispose(); f.key('j', { metaKey: true }); await flush(); assert.equal(f.events.length, 2)
 })
 
 test('a pending shortcut runs once and a rejected action can recover through the same control', async t => {
   let settle: (() => void) | undefined, rejected = false
-  const f = await fixture(t, detail(action('waiting', { modifiers: ['cmd'], key: 'k' })), async () => {
+  const f = await fixture(t, detail(action('waiting', { modifiers: ['cmd'], key: 'j' })), async () => {
     if (rejected) throw new Error('Shortcut Failed')
     await new Promise<void>(resolve => { settle = resolve })
   })
   t.after(() => settle?.())
-  f.key('k', { metaKey: true }); f.key('k', { metaKey: true }); await flush()
+  f.key('j', { metaKey: true }); f.key('j', { metaKey: true }); await flush()
   assert.equal(f.events.length, 1); assert.equal(f.document.querySelector<HTMLButtonElement>('[aria-keyshortcuts]')!.disabled, true)
   settle!(); await flush(); f.outcome(false, 'waiting', 'Intentional Callback Failure')
   assert.equal(f.document.querySelector<HTMLButtonElement>('[aria-keyshortcuts]')!.disabled, false)
-  rejected = true; f.key('k', { metaKey: true }); await flush(); assert.equal(f.events.length, 2); assert.match(f.view.element.textContent ?? '', /Shortcut Failed/)
+  rejected = true; f.key('j', { metaKey: true }); await flush(); assert.equal(f.events.length, 2); assert.match(f.view.element.textContent ?? '', /Shortcut Failed/)
   assert.equal(f.document.querySelector<HTMLButtonElement>('[aria-keyshortcuts]')!.disabled, false)
 })
 
 test('native typing and editing stay with fields while a Form shortcut drains the queued edit', async t => {
-  const shortcuts = [{ modifiers: ['shift'], key: 'k' }, { modifiers: ['cmd'], key: 'a' }, { modifiers: ['cmd'], key: 'arrowLeft' }, { modifiers: ['cmd'], key: 'return' }, { modifiers: ['cmd'], key: 'k' }]
+  const shortcuts = [{ modifiers: ['shift'], key: 'k' }, { modifiers: ['cmd'], key: 'a' }, { modifiers: ['cmd'], key: 'arrowLeft' }, { modifiers: ['cmd'], key: 'return' }, { modifiers: ['cmd'], key: 'j' }]
   const form = (value = ''): Node => ({ type: 'raycast-form', props: { formId: 'form' }, children: [{ type: 'raycast-text-field', props: { id: 'name', title: 'Name', fieldKind: 'text', fieldEventId: 'field-name', value }, children: [] }, ...shortcuts.map((shortcut, index) => action(`form-${index}`, shortcut))] })
   let release: (() => void) | undefined
   const f = await fixture(t, form(), async event => { if (event.kind === 'fieldChanged') await new Promise<void>(resolve => { release = resolve }) })
@@ -197,7 +197,7 @@ test('native typing and editing stay with fields while a Form shortcut drains th
   await flush(); assert.equal(f.events.length, baseline, 'Native editing keys do not dispatch form events')
   input.value = 'Edited'; input.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await flush()
   assert.equal(f.events.length, baseline + 1); assert.equal(f.events[baseline].kind, 'fieldChanged')
-  f.key('k', { metaKey: true }, input); await flush(); assert.equal(f.events.length, baseline + 1, 'action must wait for the field')
+  f.key('j', { metaKey: true }, input); await flush(); assert.equal(f.events.length, baseline + 1, 'action must wait for the field')
   f.message('patch', 8, form('Edited')); release!(); await flush()
   assert.deepEqual(f.events.at(-1), { sessionId: 'session', revision: 8, eventId: 'form-4', kind: 'action' })
   assert.deepEqual(f.events.slice(baseline).map(event => event.kind), ['fieldChanged', 'action'])
@@ -206,10 +206,10 @@ test('native typing and editing stay with fields while a Form shortcut drains th
 })
 
 test('a detached or inert Form cannot activate an otherwise current shortcut', async t => {
-  const f = await fixture(t, { type: 'raycast-form', props: { formId: 'form' }, children: [action('owned-form', { modifiers: ['cmd'], key: 'k' })] })
-  f.view.element.remove(); const detached = f.key('k', { metaKey: true }); await flush()
+  const f = await fixture(t, { type: 'raycast-form', props: { formId: 'form' }, children: [action('owned-form', { modifiers: ['cmd'], key: 'j' })] })
+  f.view.element.remove(); const detached = f.key('j', { metaKey: true }); await flush()
   assert.equal(detached.defaultPrevented, false); assert.equal(f.events.length, 0)
   f.document.body.append(f.view.element); f.view.element.setAttribute('inert', '')
-  const inert = f.key('k', { metaKey: true }); await flush(); assert.equal(inert.defaultPrevented, false); assert.equal(f.events.length, 0)
-  f.view.element.removeAttribute('inert'); f.key('k', { metaKey: true }); await flush(); assert.equal(f.events.length, 1)
+  const inert = f.key('j', { metaKey: true }); await flush(); assert.equal(inert.defaultPrevented, false); assert.equal(f.events.length, 0)
+  f.view.element.removeAttribute('inert'); f.key('j', { metaKey: true }); await flush(); assert.equal(f.events.length, 1)
 })
