@@ -6,6 +6,7 @@ import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { UserRaycastCommandLaunchError } from '../src/user-raycast-launch.ts'
 import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
+import { menuJPEG, menuGIF, menuWebP } from './fixtures/user-raycast-menu-rasters.ts'
 
 const node = (type: string, props: Record<string, unknown> = {}, children: unknown[] = []) => ({ type, props, children })
 const item = (title: string, props: Record<string, unknown> = {}) => node('raycast-menu-item', { title, ...props })
@@ -30,8 +31,8 @@ test('resolved PNG artwork reaches native buttons, rows and submenus without cha
     f.menu.accept(f.owner, frame(tree([node('raycast-menu-submenu', { title: 'More', ...icon }, [item('Run', { ...icon, actionEventId: 'action-0' })])], icon)))
     const snapshot = f.snapshots.at(-1)!
     for (const value of [snapshot, snapshot.rows[0], snapshot.rows[0].children[0]]) {
-      assert.equal(value.artwork.light, fileIconPNG.split(',')[1])
-      assert.equal(value.artwork.dark, fileIconPNG.split(',')[1])
+      assert.equal(value.artwork.light, fileIconPNG)
+      assert.equal(value.artwork.dark, fileIconPNG)
       assert.equal(value.artwork.tintLight, '#123456ff')
       assert.equal(value.artwork.tintDark, '#abcdefff')
       assert.equal(value.artwork.mask, 'circle')
@@ -40,8 +41,48 @@ test('resolved PNG artwork reaches native buttons, rows and submenus without cha
     assert.equal(f.events.at(-1)!.kind, 'menuAction')
     f.menu.close()
     f.menu.restore({ title: 'Saved', tooltip: '', icon: '', ...icon })
-    assert.equal(f.snapshots.at(-1)!.artwork.light, fileIconPNG.split(',')[1])
+    assert.equal(f.snapshots.at(-1)!.artwork.light, fileIconPNG)
   } finally { f.menu.close() }
+})
+
+test('JPEG, GIF and WebP menu icons reach the native boundary with PNG fallback and owned actions', () => {
+  for (const source of [menuJPEG, menuGIF, menuWebP]) {
+    const f = fixture()
+    try {
+      const icon = { iconLight: source, iconDark: source, iconFallbackLight: fileIconPNG, iconFallbackDark: fileIconPNG }
+      f.menu.accept(f.owner, frame(tree([item('Run', { ...icon, actionEventId: 'action-0' })], icon)))
+      const value = f.snapshots.at(-1)!
+      assert.match(value.artwork.light, /^data:image\/(?:jpeg|gif|webp);base64,/)
+      assert.equal(value.rows[0].artwork.light, value.artwork.light)
+      assert.equal(value.artwork.fallbackLight, fileIconPNG)
+      assert.equal(value.artwork.orientationLight, 1)
+      f.click(value.generation, 'action-0', 'left-click')
+      assert.equal(f.events.at(-1)!.kind, 'menuAction')
+      f.menu.close(); f.menu.restore({ title: 'Saved', tooltip: '', icon: '', ...icon })
+      assert.equal(f.snapshots.at(-1)!.artwork.light, value.artwork.light)
+    } finally { f.menu.close() }
+  }
+})
+
+test('JPEG orientation survives native appearance, fallback and cold-button projection without retaining EXIF', () => {
+  const jpeg = (orientation: number): string => {
+    const data = Buffer.alloc(32); data.write('Exif\0\0MM'); data.writeUInt16BE(42, 8); data.writeUInt32BE(8, 10)
+    data.writeUInt16BE(1, 14); data.writeUInt16BE(0x112, 16); data.writeUInt16BE(3, 18); data.writeUInt32BE(1, 20); data.writeUInt16BE(orientation, 24)
+    const segment = Buffer.alloc(data.length + 4); segment.writeUInt16BE(0xffe1); segment.writeUInt16BE(data.length + 2, 2); data.copy(segment, 4)
+    const original = Buffer.from(menuJPEG.split(',')[1]!, 'base64')
+    return 'data:image/jpeg;base64,' + Buffer.concat([original.subarray(0, 2), segment, original.subarray(2)]).toString('base64')
+  }
+  for (let orientation = 1; orientation <= 8; orientation++) {
+    const f = fixture(), icon = { iconLight: jpeg(orientation), iconDark: jpeg(9 - orientation), iconFallbackLight: fileIconPNG, iconFallbackDark: jpeg(orientation) }
+    try {
+      f.menu.accept(f.owner, frame(tree([item('Oriented', icon)], icon)))
+      const value = f.snapshots.at(-1)!.artwork
+      assert.deepEqual([value.orientationLight, value.orientationDark, value.fallbackOrientationLight, value.fallbackOrientationDark], [orientation, 9 - orientation, 1, orientation])
+      assert.equal(Buffer.from(value.light.split(',')[1], 'base64').includes(Buffer.from('Exif')), false)
+      f.menu.close(); f.menu.restore({ title: 'Saved', tooltip: '', icon: '', ...icon })
+      assert.deepEqual(f.snapshots.at(-1)!.artwork, value)
+    } finally { f.menu.close() }
+  }
 })
 
 test('pinned SDK icon values reach native menus while saved legacy names retain their symbols', () => {

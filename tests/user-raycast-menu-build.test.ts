@@ -21,7 +21,7 @@ test('the first-party universal bridge compiles in isolation and refuses to crea
     assert.equal(binary.readUInt32BE(0), 0xcafebabe); assert.equal(binary.readUInt32BE(4), 2)
     assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
     const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; create: (callback: () => void) => unknown }
-    assert.equal(bridge.abiVersion, 4)
+    assert.equal(bridge.abiVersion, 5)
     assert.throws(() => bridge.create(() => { throw Error('No native interaction is permitted') }), /existing Desktop application/)
   } finally {
     rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)

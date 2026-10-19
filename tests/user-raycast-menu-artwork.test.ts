@@ -4,6 +4,8 @@ import { test } from 'node:test'
 import { createUserRaycastMenuArtwork } from '../src/user-raycast-menu-artwork.ts'
 import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 import { isUserRaycastMenuTree } from '../src/user-raycast-menu.ts'
+import { userRaycastMenuRaster } from '../src/user-raycast-menu-raster.ts'
+import { menuGIF } from './fixtures/user-raycast-menu-rasters.ts'
 
 type Chunk = Readonly<{ type: string; data: Buffer }>
 const chunk = (type: string, data: Buffer): Buffer => {
@@ -34,8 +36,10 @@ function rasterPNG(width: number, height: number, options: { colorType?: 2 | 6; 
   ])
   return `data:image/png;base64,${bytes.toString('base64')}`
 }
-const decodedChunks = (base64: string): string[] => {
-  const bytes = Buffer.from(base64, 'base64'), result: string[] = []
+const decodedChunks = (dataURI: string): string[] => {
+  const match = /^data:image\/png;base64,([A-Za-z0-9+/]+={0,2})$/u.exec(dataURI)
+  assert.ok(match, 'projected artwork retains its MIME-bearing PNG data URI')
+  const bytes = Buffer.from(match[1]!, 'base64'), result: string[] = []
   for (let offset = 8; offset + 12 <= bytes.length;) {
     const size = bytes.readUInt32BE(offset)
     result.push(bytes.toString('ascii', offset + 4, offset + 8))
@@ -44,8 +48,8 @@ const decodedChunks = (base64: string): string[] => {
   return result
 }
 
-test('menu artwork returns bare static PNGs and canonical tint, mask, and template metadata', () => {
-  const projector = createUserRaycastMenuArtwork(), encoded = fileIconPNG.slice('data:image/png;base64,'.length)
+test('menu artwork returns MIME-bearing static PNGs and canonical tint, mask, and template metadata', () => {
+  const projector = createUserRaycastMenuArtwork()
   const dark = rasterPNG(1, 1), fallbackLight = rasterPNG(2, 1), fallbackDark = rasterPNG(1, 2)
   const output = projector({
     iconLight: fileIconPNG, iconDark: dark, iconFallbackLight: fallbackLight, iconFallbackDark: fallbackDark,
@@ -54,11 +58,12 @@ test('menu artwork returns bare static PNGs and canonical tint, mask, and templa
     iconTintAdjustContrast: false, iconMask: 'circle',
   })
   assert.ok(output)
-  assert.equal(output.light, encoded); assert.equal(output.dark, dark.slice('data:image/png;base64,'.length))
-  assert.equal(output.fallbackLight, fallbackLight.slice('data:image/png;base64,'.length))
-  assert.equal(output.fallbackDark, fallbackDark.slice('data:image/png;base64,'.length))
+  assert.equal(output.light, fileIconPNG); assert.equal(output.dark, dark)
+  assert.equal(output.fallbackLight, fallbackLight)
+  assert.equal(output.fallbackDark, fallbackDark)
   assert.equal(output.templateLight, true); assert.equal(output.templateDark, true)
   assert.equal(output.fallbackTemplateLight, true); assert.equal(output.fallbackTemplateDark, true)
+  assert.deepEqual([output.orientationLight, output.orientationDark, output.fallbackOrientationLight, output.fallbackOrientationDark], [1, 1, 1, 1])
   assert.equal(output.tintLight, '#ff000088'); assert.equal(output.tintDark, '#11223344'); assert.equal(output.mask, 'circle')
   assert.ok(Object.isFrozen(output))
   assert.equal(projector({ title: 'No artwork' }), null)
@@ -95,7 +100,7 @@ test('bad PNG resources fail independently while valid siblings keep their artwo
     const output = createUserRaycastMenuArtwork()({ iconLight: value, iconDark: good })
     assert.ok(output, `${label} still returns a finite menu artwork descriptor`)
     assert.equal(output.light, '', `${label} is omitted independently`)
-    assert.equal(output.dark, good.slice('data:image/png;base64,'.length), 'A valid counterpart remains available')
+    assert.equal(output.dark, good, 'A valid counterpart remains available as a MIME-bearing data URI')
     assert.equal(output.templateLight, false)
   }
 })
@@ -138,4 +143,21 @@ test('one projector counts duplicate appearances against both bounded image budg
   }
   assert.ok(admitted > 0 && omitted > 0)
   assert.ok(returnedBytes <= 256 * 1024)
+})
+
+test('animated raster work counts every logical canvas before choosing optional menu artwork', () => {
+  const value = userRaycastMenuRaster(Buffer.from(menuGIF.split(',')[1]!, 'base64'), 'image/gif')!
+  const tableEnd = 13 + 3 * (1 << ((value.bytes[10]! & 7) + 1)), header = Buffer.from(value.bytes.subarray(0, tableEnd))
+  header.writeUInt16LE(256, 6); header.writeUInt16LE(256, 8)
+  const frame = value.bytes.subarray(tableEnd, value.bytes.length - 1)
+  const animated = (frames: number): string => 'data:image/gif;base64,' + Buffer.concat([header, ...Array.from({ length: frames }, () => frame), Buffer.from([0x3b])]).toString('base64')
+  const admitted = createUserRaycastMenuArtwork()({ iconLight: animated(15), iconDark: fileIconPNG, iconFallbackLight: fileIconPNG, iconFallbackDark: fileIconPNG })!
+  assert.match(admitted.light, /^data:image\/gif;base64,/)
+  assert.equal(admitted.dark, fileIconPNG)
+  const exhausted = createUserRaycastMenuArtwork()({ iconLight: animated(16), iconDark: fileIconPNG })!
+  assert.match(exhausted.light, /^data:image\/gif;base64,/)
+  assert.equal(exhausted.dark, '', 'The retained sixteen-frame canvas already consumes the pixel allowance')
+  const omitted = createUserRaycastMenuArtwork()({ iconLight: animated(17), iconDark: fileIconPNG })!
+  assert.equal(omitted.light, '', 'A single image cannot exceed the aggregate decoded work allowance')
+  assert.equal(omitted.dark, fileIconPNG, 'A rejected optional image does not consume the valid counterpart budget')
 })

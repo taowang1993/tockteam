@@ -4,6 +4,7 @@
 #include <string>
 #include <cstring>
 #include <memory>
+#include "user-raycast-menu-raster.h"
 
 static const size_t WireBytes = 2 * 1024 * 1024;
 static BOOL exact(id value, NSArray<NSString *> *keys) {
@@ -55,15 +56,40 @@ static NSData *artworkPNG(NSString *encoded, NSUInteger *pixels) {
   }
   return nil;
 }
+static NSData *artworkRaster(NSString *source, NSUInteger *pixels, NSUInteger *width = nullptr, NSUInteger *height = nullptr, NSUInteger *frames = nullptr, NSString **type = nullptr) {
+  if (!text(source, 87416, NULL)) return nil;
+  for (NSString *mime in @[@"image/png", @"image/jpeg", @"image/gif", @"image/webp"]) {
+    NSString *prefix = [NSString stringWithFormat:@"data:%@;base64,", mime]; if (![source hasPrefix:prefix]) continue;
+    NSString *encoded = [source substringFromIndex:prefix.length];
+    if ([mime isEqualToString:@"image/png"]) {
+      NSData *data = artworkPNG(encoded, pixels); if (!data) return nil;
+      const auto *p = static_cast<const uint8_t *>(data.bytes);
+      if (width) *width = word(p + 16); if (height) *height = word(p + 20); if (frames) *frames = 1; if (type) *type = @"public.png";
+      return data;
+    }
+    NSData *data = [[NSData alloc] initWithBase64EncodedString:encoded options:0];
+    if (!data || ![[data base64EncodedStringWithOptions:0] isEqualToString:encoded]) return nil;
+    auto image = UserRaycastMenuRaster::read({static_cast<const uint8_t *>(data.bytes), data.length}, mime.UTF8String);
+    if (!image) return nil;
+    *pixels = image->width * image->height * image->frames;
+    if (width) *width = image->width; if (height) *height = image->height; if (frames) *frames = image->frames;
+    if (type) *type = [mime isEqualToString:@"image/jpeg"] ? @"public.jpeg" : [mime isEqualToString:@"image/gif"] ? @"com.compuserve.gif" : @"org.webmproject.webp";
+    return [NSData dataWithBytes:image->bytes.data() length:image->bytes.size()];
+  }
+  return nil;
+}
 static BOOL artwork(id value, NSUInteger *bytes, NSUInteger *pixels) {
   if (value == NSNull.null) return YES;
-  if (!exact(value, @[@"light", @"dark", @"fallbackLight", @"fallbackDark", @"templateLight", @"templateDark", @"fallbackTemplateLight", @"fallbackTemplateDark", @"tintLight", @"tintDark", @"mask"])) return NO;
+  if (!exact(value, @[@"light", @"dark", @"fallbackLight", @"fallbackDark", @"templateLight", @"templateDark", @"fallbackTemplateLight", @"fallbackTemplateDark", @"orientationLight", @"orientationDark", @"fallbackOrientationLight", @"fallbackOrientationDark", @"tintLight", @"tintDark", @"mask"])) return NO;
   for (NSString *key in @[@"light", @"dark", @"fallbackLight", @"fallbackDark"]) {
-    if (!text(value[key], 87384, NULL)) return NO;
-    if ([value[key] length]) { NSUInteger area = 0; if (!artworkPNG(value[key], &area)) return NO; *pixels += area; *bytes += [value[key] length]; }
+    if (!text(value[key], 87416, NULL)) return NO;
+    if ([value[key] length]) { NSUInteger area = 0; if (!artworkRaster(value[key], &area)) return NO; *pixels += area; *bytes += [value[key] length]; }
     if (*pixels > 1024 * 1024 || *bytes > 256 * 1024) return NO;
   }
   for (NSString *key in @[@"templateLight", @"templateDark", @"fallbackTemplateLight", @"fallbackTemplateDark"]) if (!boolean(value[key])) return NO;
+  for (NSString *key in @[@"orientationLight", @"orientationDark", @"fallbackOrientationLight", @"fallbackOrientationDark"]) {
+    id number = value[key]; if (![number isKindOfClass:NSNumber.class] || boolean(number) || [number doubleValue] != [number intValue] || [number intValue] < 1 || [number intValue] > 8) return NO;
+  }
   for (NSString *key in @[@"tintLight", @"tintDark"]) if (!text(value[key], 9, NULL) || ([value[key] length] && !match(value[key], @"^#[0-9a-f]{8}$"))) return NO;
   return [@[@"", @"circle", @"roundedRectangle"] containsObject:value[@"mask"]];
 }
@@ -139,18 +165,42 @@ static NSColor *artworkColor(NSString *value) {
   unsigned int rgba = 0; [[NSScanner scannerWithString:[value substringFromIndex:1]] scanHexInt:&rgba];
   return [NSColor colorWithSRGBRed:((rgba >> 24) & 255) / 255.0 green:((rgba >> 16) & 255) / 255.0 blue:((rgba >> 8) & 255) / 255.0 alpha:(rgba & 255) / 255.0];
 }
+static NSImage *orientedImage(NSImage *source, unsigned orientation) {
+  if (orientation == 1) return source;
+  CGFloat w = source.size.width, h = source.size.height;
+  auto transform = UserRaycastMenuRaster::orientationTransform((size_t)w, (size_t)h, orientation); if (!transform) return nil;
+  NSAffineTransformStruct matrix = {transform->a, transform->b, transform->c, transform->d, transform->tx, transform->ty}; NSSize size = NSMakeSize(transform->width, transform->height);
+  NSImage *result = [NSImage imageWithSize:size flipped:NO drawingHandler:^BOOL(NSRect bounds) {
+    [NSGraphicsContext saveGraphicsState];
+    @try {
+      NSAffineTransform *target = [NSAffineTransform transform]; [target translateXBy:bounds.origin.x yBy:bounds.origin.y]; [target scaleXBy:bounds.size.width / size.width yBy:bounds.size.height / size.height]; [target concat];
+      NSAffineTransform *transform = [NSAffineTransform transform]; transform.transformStruct = matrix; [transform concat];
+      [source drawInRect:NSMakeRect(0, 0, w, h) fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1 respectFlipped:NO hints:nil];
+    } @finally { [NSGraphicsContext restoreGraphicsState]; }
+    return YES;
+  }];
+  result.cacheMode = NSImageCacheNever; return result;
+}
 static NSImage *artworkImage(id raw, NSImage *fallback) {
   if (raw == NSNull.null) return nil;
   NSDictionary *value = raw;
   NSMutableDictionary<NSString *, NSImage *> *decoded = [NSMutableDictionary dictionary];
   for (NSString *key in @[@"light", @"dark", @"fallbackLight", @"fallbackDark"]) {
     if (![value[key] length]) continue;
-    NSUInteger area = 0; NSData *bytes = artworkPNG(value[key], &area);
+    NSUInteger area = 0, width = 0, height = 0, frames = 0; NSString *type = nil;
+    NSData *bytes = artworkRaster(value[key], &area, &width, &height, &frames, &type);
+    // The class's direct list excludes user-installed image filter services.
+    if (!bytes || ![NSBitmapImageRep.imageUnfilteredTypes containsObject:type]) continue;
     NSBitmapImageRep *rep = bytes ? [[NSBitmapImageRep alloc] initWithData:bytes] : nil;
     // Decoder failure is optional artwork failure, never loss of menu text or actions.
-    if (!rep || rep.pixelsWide <= 0 || rep.pixelsHigh <= 0 || rep.pixelsWide > 256 || rep.pixelsHigh > 256) continue;
+    if (!rep || rep.pixelsWide != (NSInteger)width || rep.pixelsHigh != (NSInteger)height) continue;
+    NSNumber *frameCount = [rep valueForProperty:NSImageFrameCount];
+    if (frameCount && (![frameCount isKindOfClass:NSNumber.class] || frameCount.doubleValue < 1 || frameCount.doubleValue > frames || frameCount.doubleValue != frameCount.unsignedIntegerValue)) continue;
+    if (frameCount) [rep setProperty:NSImageCurrentFrame withValue:@0];
     NSImage *image = [[NSImage alloc] initWithSize:NSMakeSize(rep.pixelsWide, rep.pixelsHigh)];
-    [image addRepresentation:rep]; decoded[key] = image;
+    [image addRepresentation:rep];
+    NSDictionary *orientations = @{@"light": @"orientationLight", @"dark": @"orientationDark", @"fallbackLight": @"fallbackOrientationLight", @"fallbackDark": @"fallbackOrientationDark"};
+    decoded[key] = orientedImage(image, [value[orientations[key]] unsignedIntValue]);
   }
   if (!decoded.count) return nil;
   NSDictionary<NSString *, NSImage *> *images = decoded.copy;
@@ -405,6 +455,6 @@ static napi_value create(napi_env env, napi_callback_info info) {
 NAPI_MODULE_INIT() {
   napi_value factory, version;
   if (napi_create_function(env, "create", NAPI_AUTO_LENGTH, create, nullptr, &factory) != napi_ok || napi_set_named_property(env, exports, "create", factory) != napi_ok
-    || napi_create_int32(env, 4, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
+    || napi_create_int32(env, 5, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
   return exports;
 }
