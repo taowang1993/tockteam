@@ -6,6 +6,7 @@ import { createUserRaycastInstallations } from './launcher-user-raycast-installa
 import { createUserRaycastPreferencesEditor } from './launcher-user-raycast-preferences.ts'
 import { createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
 import { isUserRaycastFileNames } from './user-raycast-files.ts'
+import { userRaycastDate, userRaycastDateKey } from './user-raycast-date.ts'
 import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.ts'
 import { USER_RAYCAST_GRID_COLOR_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
 import { createUserRaycastGridColor, paintUserRaycastGridColor } from './user-raycast-grid-color-renderer.ts'
@@ -24,7 +25,9 @@ import type { UserRaycastPreferenceRequest } from './user-raycast-preference-con
 import { userRaycastShortcut as actionShortcut, type UserRaycastShortcut as ActionShortcut } from './user-raycast-shortcut.ts'
 const dateControlValue = (raw: unknown, type: unknown): { value: string; number: number } => {
   if (typeof raw !== 'string') return { value: '', number: NaN }
-  const date = new Date(raw), wall = new Date(0)
+  let date: Date
+  try { date = userRaycastDate(raw) } catch { return { value: '', number: NaN } }
+  const wall = new Date(0)
   wall.setUTCFullYear(date.getFullYear(), date.getMonth(), date.getDate())
   wall.setUTCHours(type === 'date' ? 0 : date.getHours(), type === 'date' ? 0 : date.getMinutes(), type === 'date' ? 0 : date.getSeconds(), type === 'date' ? 0 : date.getMilliseconds())
   if (wall.getUTCFullYear() < 1 || !Number.isFinite(wall.getTime())) return { value: '', number: NaN }
@@ -501,11 +504,14 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (field.dateModeError) return 'The date mode changed while the draft was invalid. Re-enter the date to continue.'
     const input = field.input as HTMLInputElement, props = field.node.props
     if (input.validity.badInput) return 'Enter a valid date and time.'
-    if (field.dirty === undefined && typeof props.value === 'string' && !Number.isFinite(dateControlValue(props.value, props.dateType).number)) return 'The native calendar cannot display this year.'
+    if (field.dirty === undefined && typeof props.value === 'string') {
+      try { userRaycastDate(props.value) } catch (error) { return error instanceof Error ? error.message : 'Enter a valid date and time.' }
+      if (!Number.isFinite(dateControlValue(props.value, props.dateType).number)) return 'The native calendar cannot display this year.'
+    }
     try {
       const value = fieldValue(field)
       if (value === null) return
-      const key = (raw: string): number => props.dateType === 'date' ? dateControlValue(raw, props.dateType).number : Date.parse(raw)
+      const key = (raw: string): number => userRaycastDateKey(raw, props.dateType)
       if (typeof value === 'string' && (typeof props.min === 'string' && key(value) < key(props.min) || typeof props.max === 'string' && key(value) > key(props.max))) return 'The date is outside the allowed range.'
     } catch (error) { return error instanceof Error ? error.message : 'Enter a valid date and time.' }
   }
@@ -529,6 +535,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (kind === 'fieldChanged') delete field.dateModeError
       field.dateError = dateError(field); paintFieldError(field)
       if (kind === 'fieldChanged' && field.dateError) return false
+      if (field.dateError && typeof field.node.props.value === 'string') {
+        try { userRaycastDate(field.node.props.value) } catch { return false }
+      }
     }
     const value = kind === 'fieldSearchChanged' ? field.search?.value ?? '' : field.dateError ? field.node.props.value as UserRaycastFieldValue : fieldValue(field)
     queuedFields++
@@ -663,7 +672,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const read = (): string => {
       if (!input.value || input.validity.badInput) throw new Error('Choose a valid date and time.')
       const value = readDateInput(input, type)!
-      const key = (raw: string) => type === 'date' ? dateControlValue(raw, type).number : Date.parse(raw)
+      const key = (raw: string) => userRaycastDateKey(raw, type)
       if (typeof action.props.min === 'string' && key(value) < key(action.props.min) || typeof action.props.max === 'string' && key(value) > key(action.props.max)) throw new Error('The date is outside the allowed range.')
       return value
     }

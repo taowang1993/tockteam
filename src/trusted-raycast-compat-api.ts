@@ -17,6 +17,7 @@ import { snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys } from 
 import type { UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
 import type { UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { createUserRaycastClipboardApi } from './user-raycast-clipboard-api.ts'
+import { isUserRaycastCalendarDay, userRaycastDate, userRaycastDateKey } from './user-raycast-date.ts'
 import { snapshotUserRaycastSelectedText, snapshotUserRaycastFinderItems } from './user-raycast-selection.ts'
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
 import { projectUserRaycastItemIcon } from './user-raycast-item-icon.ts'
@@ -337,8 +338,8 @@ type StoredFormValue = readonly [UserRaycastFieldKind, UserRaycastFieldValue]
 const FormContext = React.createContext<{ values: Map<string, UserRaycastFieldValue>; dates: Map<string, unknown>; stored: Map<string, UserRaycastFieldKind>; load(): Map<string, StoredFormValue>; save?: (value: string) => void } | null>(null)
 const DropdownDefaultContext = React.createContext<((value: string) => void) | null>(null)
 const copyFormValue = (value: UserRaycastFieldValue): UserRaycastFieldValue => Array.isArray(value) ? [...value] : value
-// Picker intent belongs only to our fresh Date objects, never to an inferred clock or persisted bit.
-const formDateMeaning = new WeakMap<Date, { time: number; fullDay: boolean }>()
+// Picker intent belongs only to our fresh Date objects, never to an inferred clock.
+const formDateMeaning = new WeakMap<Date, { time: number; fullDay: boolean; calendarDay?: string }>()
 const isFullDayFormDate = (date?: Date | null): boolean => {
   if (date === null || date === undefined) return false
   const known = formDateMeaning.get(date)
@@ -348,7 +349,10 @@ const isFullDayFormDate = (date?: Date | null): boolean => {
 const encodeFormDate = (value: unknown): string | null => {
   if (value === null) return null
   if (value instanceof Date) {
-    try { return Date.prototype.toISOString.call(value) } catch { /* Invalid dates cannot enter the projection. */ }
+    try {
+      const known = formDateMeaning.get(value)
+      return known?.calendarDay !== undefined && Date.prototype.getTime.call(value) === known.time ? known.calendarDay : Date.prototype.toISOString.call(value)
+    } catch { /* Invalid dates cannot enter the projection. */ }
   }
   throw new Error('Invalid date field value')
 }
@@ -356,14 +360,11 @@ const decodeFormDate = (value: UserRaycastFieldValue, dateType: unknown): Date |
   if (!isUserRaycastFieldValue('date', value)) throw new Error('Invalid date field value')
   if (dateType !== 'date' && dateType !== 'date_time') throw new Error('Invalid date field type')
   if (typeof value !== 'string') return null
-  const date = new Date(value)
-  formDateMeaning.set(date, { time: Date.prototype.getTime.call(date), fullDay: dateType === 'date' })
+  const date = userRaycastDate(value), calendarDay = isUserRaycastCalendarDay(value) ? value : undefined
+  formDateMeaning.set(date, { time: Date.prototype.getTime.call(date), fullDay: dateType === 'date' || calendarDay !== undefined, ...(calendarDay === undefined ? {} : { calendarDay }) })
   return date
 }
-const formDateKey = (value: string, type: unknown): number => {
-  const date = new Date(value)
-  return type === 'date' ? date.getFullYear() * 10000 + date.getMonth() * 100 + date.getDate() : date.getTime()
-}
+const formDateKey = userRaycastDateKey
 const readStoredForm = (raw: string | undefined): Map<string, StoredFormValue> => {
   if (raw === undefined) return new Map()
   try {

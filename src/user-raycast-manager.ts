@@ -20,6 +20,7 @@ import { isUserRaycastWindowCloseRequest, type UserRaycastWindowCloseProvider } 
 import type { UserRaycastHudOptions } from './user-raycast-hud-contract.ts'
 import { USER_RAYCAST_TOAST_LIMIT, USER_RAYCAST_TOAST_BYTES, USER_RAYCAST_TOAST_AFTER_RUN_MS, USER_RAYCAST_TOAST_ACTION_MS, USER_RAYCAST_TOAST_PRESENTATION_MS, type UserRaycastToastProjection, type UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
 import { isUserRaycastAppearance, userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
+import { userRaycastDateKey } from './user-raycast-date.ts'
 import { isUserRaycastFileNames, snapshotUserRaycastFilePaths, snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys, type UserRaycastFilePickerOptions } from './user-raycast-files.ts'
 import { UserRaycastCommandLaunchError, userRaycastCommandLaunchFailure, isUserRaycastCommandLaunch, snapshotUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchType } from './user-raycast-launch.ts'
 import { isUserRaycastClipboardRequest, snapshotUserRaycastClipboard, type UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
@@ -81,7 +82,7 @@ const isDetailText = (value: unknown): value is string => typeof value === 'stri
 const types = new Set(['root', 'raycast-list', 'raycast-list-item', 'raycast-list-accessory', 'raycast-section', 'raycast-detail', 'raycast-detail-markdown-link', 'raycast-detail-markdown-image', 'raycast-detail-metadata', 'raycast-detail-label', 'raycast-detail-separator', 'raycast-detail-tag-list', 'raycast-detail-tag', 'raycast-detail-link', 'raycast-empty', 'raycast-dropdown', 'raycast-dropdown-item', 'raycast-grid', 'raycast-grid-item', 'raycast-grid-accessory', 'raycast-action-panel', 'raycast-action-section', 'raycast-action', 'raycast-menu-bar', 'raycast-menu-section', 'raycast-menu-item', 'raycast-menu-submenu', 'raycast-menu-separator', 'raycast-form', 'raycast-text-field', 'raycast-form-dropdown', 'raycast-form-dropdown-item', 'raycast-form-description', 'raycast-form-separator'])
 const validImage = (props: Record<string, unknown>): boolean => isUserRaycastGridImageProjection(props)
   && ['contentLight', 'contentDark', 'contentFallbackLight', 'contentFallbackDark'].every(key => !Object.hasOwn(props, key) || isUserRaycastRasterSource(props[key]) || isUserRaycastSVGSource(props[key]))
-const dateActionKey = (value: string, type: unknown): number => { const date = new Date(value); if (type === 'date') date.setHours(0, 0, 0, 0); return date.getTime() }
+const dateActionKey = userRaycastDateKey
 const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set<string>(), fields: new Set<string>(), items: new Set<string>() }, depth = 0, parent?: string, expectedChoiceType?: 'raycast-dropdown-item' | 'raycast-form-dropdown-item'): boolean => {
   if (!value || typeof value !== 'object' || Array.isArray(value) || depth > 32 || ++state.nodes > USER_RAYCAST_PROJECTION_NODE_LIMIT) return false
   const node = value as { type?: unknown; props?: unknown; children?: unknown }

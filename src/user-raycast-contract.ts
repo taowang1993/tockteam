@@ -5,6 +5,7 @@ import { isUserRaycastFilePath, snapshotUserRaycastFilePaths } from './user-rayc
 import { isUserRaycastToastProjection } from './user-raycast-toast-contract.ts'
 import { snapshotUserRaycastHudOptions } from './user-raycast-hud-contract.ts'
 import { isUserRaycastWindowCloseRequest, isUserRaycastWindowRequestId } from './user-raycast-window-contract.ts'
+import { isUserRaycastDateValue } from './user-raycast-date.ts'
 export { isUserRaycastFilePath } from './user-raycast-files.ts'
 
 export const USER_RAYCAST_PROJECTION_TEXT_BYTES = 256 * 1024
@@ -43,7 +44,7 @@ export type UserRaycastEvent = Readonly<{ sessionId?: string; revision: number; 
 export const isUserRaycastSelectionId = (value: unknown): value is string | null => value === null || typeof value === 'string' && value.length > 0 && value.length <= 128
 export function isUserRaycastFieldValue(kind: unknown, value: unknown): value is UserRaycastFieldValue {
   if (kind === 'file') return snapshotUserRaycastFilePaths(value) !== undefined
-  if (kind === 'date') return value === null || typeof value === 'string' && value.length <= 27 && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value
+  if (kind === 'date') return isUserRaycastDateValue(value)
   if (kind === 'tagpicker') return Array.isArray(value) && value.length <= 64 && Object.keys(value).length === value.length && !Object.hasOwn(value, 'toJSON')
     && Array.from(value).every(entry => typeof entry === 'string' && entry.length <= 16384) && new Set(value).size === value.length
     && new TextEncoder().encode(JSON.stringify(value)).byteLength <= 16384

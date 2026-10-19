@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -14,10 +14,11 @@ import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 const owner={webContentsId:17},artifact=resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 async function fixture(t:TestContext,command:string){
  const root=mkdtempSync(join(tmpdir(),'tockteam-form-date-')),runtime=join(root,'host'),install=new UserRaycastInstall(join(root,'installed')),source=join(root,'source');mkdirSync(source)
+ t.diagnostic(`Owned fixture root: ${root}`)
  writeFileSync(join(source,'package.json'),JSON.stringify({name:'offline-date-fields',title:'Offline Date Fields',commands:[{name:'edit',mode:'view'}]}));writeFileSync(join(source,'edit.js'),command)
  const messages:UserRaycastMessage[]=[],errors:string[]=[],pids:number[]=[];let copies=0
  const manager=new UserRaycastManager({install,runtime,nodePath:process.execPath,artifact,onMessage:(_owner,message)=>messages.push(message),onError:(_owner,error)=>errors.push(error.message),copyText:async()=>{copies++}})
- t.after(async()=>{try{await manager.close();for(const pid of pids)assert.throws(()=>process.kill(-pid,0),/ESRCH/);t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)}finally{rmSync(root,{recursive:true,force:true})}})
+ t.after(async()=>{try{await manager.close();for(const pid of pids)assert.throws(()=>process.kill(-pid,0),/ESRCH/);t.diagnostic(`Stopped owned process groups: ${pids.join(', ')}`)}finally{rmSync(root,{recursive:true,force:true});assert.equal(existsSync(root),false);t.diagnostic(`Removed fixture root: ${root}`)}})
  await buildUserRaycast(runtime);const chosen=install.prepare(source);install.approve(chosen.digest);install.enable()
  const open=async()=>{await manager.close();messages.length=0;errors.length=0;const pending=manager.start(owner);if(manager.childPid)pids.push(manager.childPid);await pending;assert.deepEqual(errors,[])}
  const latest=()=>messages.filter(m=>m.root).at(-1)!,nodes=(type:string):any[]=>{const result:any[]=[];const walk=(node:any):void=>{if(!node||typeof node==='string')return;if(node.type===type)result.push(node);for(const child of node.children??[])walk(child)};walk(latest().root);return result},field=(id:string)=>{const node=nodes('raycast-text-field').find(n=>n.props.id===id);assert.ok(node,`Missing field ${id}`);return node}
@@ -146,4 +147,27 @@ test('owned date meaning follows the current picker mode and cold values while u
  assert.equal(f.cache().get(formId),before,'Mode classification and mutations of callback Dates must not alter the persisted tuple bytes')
  await f.open();assert.equal(f.field('when').props.dateType,'date_time');assert.equal(f.field('when').props.value,midnight);assert.equal(f.cache().get(formId),before,'Cold reads do not migrate or guess private intent bits')
  assert.equal((await f.act()).succeeded,true);assert.deepEqual(await f.answer(expected(false)),expected(false));assert.equal(f.cache().get(formId),before);assert.deepEqual(f.errors,[])
+})
+
+test('day-only choices in DateTime fields survive controlled echoes, callback mutation, saved values and cold reopen',async t=>{
+ const previous=process.env.TZ;process.env.TZ='America/New_York'
+ try{
+  const f=await fixture(t,shell(`React.createElement(Form.DatePicker,{id:'when',title:'When',value:when,min:new Date(2026,9,20),max:new Date(2026,9,21,23,59),onChange:value=>{setWhen(value);report('change',value)},onFocus:event=>{report('focus',event.target.value);event.target.value?.setFullYear(1999)},onBlur:event=>report('blur',event.target.value)}),React.createElement(Form.DatePicker,{id:'saved',title:'Saved Date',storeValue:true,onChange:value=>{report('saved',value);value?.setFullYear(1999)}})`,
+  `process.env.TZ='America/New_York';const [when,setWhen]=React.useState(null);const describe=value=>({iso:value===null?null:value.toISOString(),fullDay:Form.DatePicker.isFullDay(value),alias:FormDatePicker.isFullDay(value)});const report=(kind,value)=>setAnswer(JSON.stringify({kind,value:describe(value)}))`,
+  `setAnswer(JSON.stringify(Object.fromEntries(Object.entries(values).map(([id,value])=>[id,describe(value)]))));values.saved?.setFullYear(1998)`))
+  const day='2026-10-20',iso='2026-10-20T04:00:00.000Z',described={iso,fullDay:true,alias:true}
+  await f.edit('when',day)
+  assert.deepEqual(await f.answer({kind:'change',value:described}),{kind:'change',value:described})
+  assert.equal(f.field('when').props.value,day,'Controlled Date echoes retain calendar-day intent')
+  for(const[kind,event]of [['focus','fieldFocused'],['blur','fieldBlurred']]as const){await f.edit('when',day,event);assert.deepEqual(await f.answer({kind,value:described}),{kind,value:described});assert.equal(f.field('when').props.value,day)}
+  for(const outside of ['2026-10-19','2026-10-22'])await assert.rejects(async()=>f.edit('when',outside),/outside the allowed range/)
+  await f.edit('saved',day);assert.deepEqual(await f.answer({kind:'saved',value:described}),{kind:'saved',value:described});assert.equal(f.field('saved').props.value,day)
+  const expected={when:described,saved:described}
+  assert.equal((await f.act()).succeeded,true);assert.deepEqual(await f.answer(expected),expected)
+  const formId=f.nodes('raycast-form')[0].props.formId,stored=JSON.stringify([['saved','date',day]])
+  assert.equal(f.cache().get(formId),stored,'Day intent remains within the existing bounded string Cache tuple')
+  await f.open();assert.equal(f.field('saved').props.value,day);assert.equal(f.field('when').props.value,null)
+  const reopened={when:{iso:null,fullDay:false,alias:false},saved:described}
+  assert.equal((await f.act()).succeeded,true);assert.deepEqual(await f.answer(reopened),reopened);assert.equal(f.cache().get(formId),stored);assert.deepEqual(f.errors,[]);assert.equal(f.copies(),0)
+ }finally{if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous}
 })

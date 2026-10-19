@@ -85,3 +85,27 @@ test('date validation belongs to its SubmitForm; reset actions and a separate he
   Array.from(f.document.querySelectorAll<HTMLButtonElement>('button')).find(b=>b.textContent===title)!.click();await flush();assert.equal(f.events.find(e=>e.kind==='action').eventId,eventId)
  }finally{f.close()}}
 })
+
+test('projected day-only values keep their local calendar day and wire meaning until a time is edited',async()=>{
+ const previous=process.env.TZ;process.env.TZ='America/New_York';const f=await setup()
+ try{
+  f.emit(1,dates('2026-11-01',{min:'2026-11-01',max:'2026-11-02'}))
+  const when=f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!
+  assert.equal(when.value,'2026-11-01T00:00');assert.equal(when.min,'2026-11-01T00:00');assert.equal(when.max,'2026-11-02T00:00');assert.equal(when.getAttribute('aria-invalid'),'false')
+  when.focus();await flush();assert.equal(f.events.find(e=>e.kind==='fieldFocused'&&e.eventId==='field-when').value,'2026-11-01')
+  f.emit(2,dates('2026-11-01',{min:'2026-11-01',max:'2026-11-02',info:'Choose a Time'}));assert.equal(f.document.querySelector('input[aria-label="When"]'),when);assert.equal(when.value,'2026-11-01T00:00')
+  when.value='2026-11-01T01:30:25.123';when.dispatchEvent(new f.dom.window.Event('input',{bubbles:true}));await flush()
+  assert.equal(f.events.find(e=>e.kind==='fieldChanged'&&e.eventId==='field-when').value,'2026-11-01T05:30:25.123Z');assert.equal(when.getAttribute('aria-invalid'),'false')
+ }finally{f.close();if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous}
+})
+
+test('a whole skipped local calendar day stays invalid and shows its real error instead of submitting null',async()=>{
+ const previous=process.env.TZ;process.env.TZ='Pacific/Apia';const f=await setup()
+ try{
+  f.emit(1,dates('2011-12-30'))
+  const when=f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!
+  assert.equal(when.value,'');assert.equal(when.getAttribute('aria-invalid'),'true');assert.match(f.document.body.textContent??'',/calendar day does not exist/)
+  when.dispatchEvent(new f.dom.window.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true}));await flush();assert.equal(f.events.filter(e=>e.kind==='action').length,0)
+  when.focus();await flush();assert.equal(f.events.filter(e=>e.kind==='fieldFocused'&&e.eventId==='field-when').length,0)
+ }finally{f.close();if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous}
+})

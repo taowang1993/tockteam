@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { isUserRaycastEvent } from '../src/user-raycast-contract.ts'
@@ -26,26 +26,52 @@ test('PickDate exposes documented day and time modes and returns fresh owned Dat
   const instant = '2026-10-09T12:34:56.789Z'
   await component.props.onAction(instant)
   await component.props.onAction(instant)
+  await component.props.onAction('2026-10-09T00:00:00.000Z')
   await component.props.onAction(null)
   assert.equal(received[0] instanceof Date, true)
   assert.equal(received[0]!.toISOString(), instant)
   assert.notEqual(received[0], received[1])
-  assert.equal(received[2], null)
+  assert.equal(picker.isFullDay(received[2]), false, 'an ISO midnight remains an instant in date_time mode')
+  assert.equal(received[3], null)
   assert.equal(picker.isFullDay(received[0]), false)
   const day = picker({ title: 'Choose a Day', type: picker.Type.Date, onChange: (date: Date) => received.push(date) })
   await day.props.onAction(instant)
-  assert.equal(picker.isFullDay(received[3]), true)
+  assert.equal(picker.isFullDay(received[4]), true)
   assert.equal(picker.isFullDay(null), false)
-  received[3]!.setUTCFullYear(1999)
-  assert.throws(() => picker.isFullDay(received[3]), /unknown or changed dates/)
+  received[4]!.setUTCFullYear(1999)
+  assert.throws(() => picker.isFullDay(received[4]), /unknown or changed dates/)
+})
+
+test('PickDate preserves day-only intent through date-time bounds and Form defaults', async () => {
+  const picker = (Action as any).PickDate, day = '2026-10-09', selected: Date[] = []
+  const action = picker({ title: 'Choose a Day', onChange: (date: Date) => selected.push(date) })
+  await action.props.onAction(day)
+  assert.equal(selected[0] instanceof Date, true)
+  assert.equal(picker.isFullDay(selected[0]), true)
+  assert.equal(Form.DatePicker.isFullDay(selected[0]), true)
+
+  const bounded = picker({ title: 'Bounded Day', min: selected[0], max: selected[0], onChange: () => {} })
+  assert.equal(bounded.props.min, day)
+  assert.equal(bounded.props.max, day)
+  await bounded.props.onAction(day)
+  await assert.rejects(bounded.props.onAction('2026-10-10'), /outside the allowed range/)
+
+  const changes: Date[] = []
+  const field = Form.DatePicker({ id: 'day', title: 'Day', type: 'date_time', defaultValue: selected[0], onChange: (date: Date) => changes.push(date) })
+  assert.equal(field.props.defaultValue, day)
+  ;(field.props.onChange as (value: string) => void)('2026-10-10')
+  assert.equal(changes[0] instanceof Date, true)
+  assert.equal(Form.DatePicker.isFullDay(changes[0]), true)
+  assert.throws(() => Form.DatePicker.isFullDay(new Date(changes[0]!)), /unknown or changed dates/)
 })
 
 async function fixture(t: TestContext, command: string) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-date-action-')), runtime = join(root, 'runtime'), source = join(root, 'command'), install = new UserRaycastInstall(join(root, 'installed'))
+  t.diagnostic(`Owned fixture root: ${root}`)
   mkdirSync(source); writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'date-action-proof', title: 'Offline Date Actions', commands: [{ name: 'show', mode: 'view' }] })); writeFileSync(join(source, 'show.js'), command)
   const owner = { webContentsId: 41 }, messages: UserRaycastMessage[] = [], errors: string[] = [], pids: number[] = [], copies: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message), copyText: (_owner, text) => { copies.push(text) } })
-  t.after(async () => { try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned groups: ${pids.join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
+  t.after(async () => { try { await manager.close(); for (const pid of pids) assert.throws(() => process.kill(-pid, 0), /ESRCH/); t.diagnostic(`Stopped owned groups: ${pids.join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false); t.diagnostic(`Removed fixture root: ${root}`) } })
   await buildUserRaycast(runtime); const chosen = install.prepare(source, 'show'); install.approve(chosen.digest); install.enable(); const pending = manager.start(owner); if (manager.childPid) pids.push(manager.childPid); await pending
   const latest = () => messages.filter(message => message.root).at(-1)!
   const nodes = (type: string): any[] => { const found: any[] = []; const visit = (node: any): void => { if (!node || typeof node === 'string') return; if (node.type === type) found.push(node); for (const child of node.children) visit(child) }; visit(latest().root); return found }
@@ -64,6 +90,25 @@ test('PickDate callbacks receive real Dates and null through an owned asynchrono
   assert.equal((await f.pick('Choose a Date', null)).succeeded, true)
   assert.deepEqual(JSON.parse(f.nodes('raycast-detail')[0].props.markdown), [{ date: true, iso: instant, fullDay: false, formMeaning: false }, { date: false, iso: null, fullDay: false, formMeaning: false }])
   assert.deepEqual(f.errors, []); assert.deepEqual(f.copies, [])
+})
+
+test('PickDate date-time mode accepts a bounded day-only selection and preserves null', async t => {
+  const f = await fixture(t, command("min:new Date(2026,9,9),max:new Date(2026,9,9)"))
+  const day = '2026-10-09'
+  assert.equal(f.nodes('raycast-action')[0].props.pickDateType, 'date_time')
+  assert.equal((await f.pick('Choose a Date', day)).succeeded, true)
+  assert.deepEqual(JSON.parse(f.nodes('raycast-detail')[0].props.markdown), [{
+    date: true, iso: new Date(2026,9,9).toISOString(), fullDay: true, formMeaning: true,
+  }])
+  assert.throws(() => f.manager.send(f.owner, f.event('Choose a Date', '2026-10-08') as any), /outside the allowed range/)
+  assert.throws(() => f.manager.send(f.owner, f.event('Choose a Date', '2026-10-10') as any), /outside the allowed range/)
+  assert.equal((await f.pick('Choose a Date', null)).succeeded, true)
+  assert.deepEqual(JSON.parse(f.nodes('raycast-detail')[0].props.markdown), [
+    { date: true, iso: new Date(2026,9,9).toISOString(), fullDay: true, formMeaning: true },
+    { date: false, iso: null, fullDay: false, formMeaning: false },
+  ])
+  assert.deepEqual(f.errors, [])
+  assert.deepEqual(f.copies, [])
 })
 
 test('PickDate snapshots inclusive bounds and day semantics without lending marker authority to foreign dates', async () => {
@@ -87,7 +132,7 @@ test('PickDate rejects malformed arguments, selectors and noncanonical date mess
   const picker = (Action as any).PickDate, base = { title: 'Choose a Date', onChange: () => {} }
   for (const props of [{ title: '' }, { onChange: null }, { type: 'day' }, { type: 2 }, { min: null }, { min: '2026-10-09' }, { max: new Date(NaN) }, { min: new Date(2), max: new Date(1) }]) assert.throws(() => picker({ ...base, ...props }), /Invalid date (action|field)/)
   const element = picker(base)
-  for (const value of [undefined, 2, {}, [], new Date(), '', '2026-10-09', '2026-10-09T00:00:00Z', '2026-10-09T00:00:00.000+00:00']) await assert.rejects(element.props.onAction(value), /Invalid date action selection/)
+  for (const value of [undefined, 2, {}, [], new Date(), '', '2026-02-30', '2026-10-09T00:00:00Z', '2026-10-09T00:00:00.000+00:00']) await assert.rejects(element.props.onAction(value), /Invalid date action selection/)
   const event = { sessionId: 'owned', revision: 0, eventId: 'date-0', kind: 'datePicked', value: null }
   assert.equal(isUserRaycastEvent(event), true); assert.equal(isUserRaycastEvent({ ...event, value: '2026-10-09T00:00:00.000Z' }), true)
   for (const extra of [{ sessionId: undefined }, { value: undefined }, { value: 2 }, { value: new Date() }, { requestId: 'field-0' }, { application: 'borrowed' }, { revision: -1 }]) assert.equal(isUserRaycastEvent({ ...event, ...extra }), false)
@@ -96,7 +141,7 @@ test('PickDate rejects malformed arguments, selectors and noncanonical date mess
 test('PickDate cannot borrow another owner, stale revision, ordinary action, field or missing-selection authority', async t => {
   const f = await fixture(t, command()), event = f.event('Choose a Date', null), ordinary = f.event('Ordinary Action', null)
   assert.throws(() => f.manager.send({ webContentsId: 42 }, event as any), /owner is stale/)
-  for (const bad of [{ ...event, revision: event.revision + 1 }, { ...event, sessionId: 'another' }, { ...event, value: '2026-10-09' }, { ...event, requestId: 'borrowed' }, { ...ordinary }, { ...event, kind: 'fieldChanged', requestId: 'borrowed' }, { sessionId: event.sessionId, revision: event.revision, eventId: event.eventId, kind: 'action' }]) assert.throws(() => f.manager.send(f.owner, bad as any), /stale|invalid|Malformed/)
+  for (const bad of [{ ...event, revision: event.revision + 1 }, { ...event, sessionId: 'another' }, { ...event, value: '2026-02-30' }, { ...event, requestId: 'borrowed' }, { ...ordinary }, { ...event, kind: 'fieldChanged', requestId: 'borrowed' }, { sessionId: event.sessionId, revision: event.revision, eventId: event.eventId, kind: 'action' }]) assert.throws(() => f.manager.send(f.owner, bad as any), /stale|invalid|Malformed/)
   assert.deepEqual(JSON.parse(f.nodes('raycast-detail')[0].props.markdown), [])
   assert.equal((await f.pick('Choose a Date', '2026-10-09T00:00:00.000Z')).succeeded, true)
   assert.throws(() => f.manager.send(f.owner, event as any), /stale/)
