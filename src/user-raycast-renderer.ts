@@ -689,9 +689,16 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         shell.addEventListener('submit', event => { event.preventDefault(); current!.actions.querySelector<HTMLButtonElement>('button')?.click() })
         shell.addEventListener('keydown', event => {
           if (disposed || preferences.opened || active?.sessionId !== sessionId || forms.get(formId) !== current || shell.parentElement !== rendered) return
+          if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph')) return
+          const target = event.target as HTMLElement | null
+          if (event.key === 'Enter' && event.repeat && target && target === document.activeElement && !target.closest('[hidden], [inert], [aria-hidden="true"]')
+            && (target.tagName !== 'TEXTAREA' || event.metaKey || event.ctrlKey)) { event.preventDefault(); event.stopPropagation(); return }
+          if (event.key === 'Enter' && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+            const checkbox = orderedFormFields(formId, sessionId).find(field => field.node.props.fieldKind === 'checkbox' && field.input === target && field.input === document.activeElement)
+            if (checkbox) { event.preventDefault(); event.stopPropagation(); if (!event.repeat) checkbox.input.click(); return }
+          }
           const tab = event.key === 'Tab', arrow = !event.shiftKey && (event.key === 'ArrowUp' || event.key === 'ArrowDown')
-          if ((tab || arrow) && !event.defaultPrevented && !event.isComposing && event.keyCode !== 229 && !event.metaKey && !event.ctrlKey && !event.altKey) {
-            const target = event.target as HTMLElement | null
+          if ((tab || arrow) && !event.metaKey && !event.ctrlKey && !event.altKey) {
             if (!target || target !== document.activeElement || target.closest('[hidden], [inert], [aria-hidden="true"]')) return
             const ordered = orderedFormFields(formId, sessionId)
             const controls = tab
@@ -706,7 +713,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             event.preventDefault(); event.stopPropagation(); controls[nextIndex]!.focus()
             return
           }
-          if (!event.isComposing && event.key === 'Enter' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); current!.actions.querySelector<HTMLButtonElement>('button')?.click() }
+          if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); if (!event.repeat) current!.actions.querySelector<HTMLButtonElement>('button')?.click() }
         })
       }
       const projected: Node[] = []
@@ -1399,7 +1406,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     } else goBack()
   }
   const shortcutKeydown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || event.isComposing || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || !active) return
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || !active) return
     const target = event.target as HTMLElement | null
     if (preferences.opened || target?.closest('[data-user-raycast-arguments]')) return
     if (!actionPending && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'p' && searchAccessory?.row.isConnected) { event.preventDefault(); event.stopPropagation(); searchAccessory.accessory?.open(); return }

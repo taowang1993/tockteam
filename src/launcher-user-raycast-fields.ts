@@ -227,7 +227,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     search.addEventListener('input', event => { if (!event.isComposing) show() }); search.addEventListener('compositionend', show)
     search.addEventListener('keydown', event => {
       if (event.isComposing || event.keyCode === 229 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-      if (!open && event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); show() }
+      if (!open && event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); if (!event.repeat) show() }
       else if (multiple && event.key === 'Backspace' && !search.value) {
         const value = selectedValues().at(-1), option = Array.from(select.options).find(option => option.value === value)
         if (option) { event.preventDefault(); event.stopPropagation(); change(option) }
