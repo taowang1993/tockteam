@@ -9,6 +9,7 @@ export const USER_RAYCAST_SEARCH_HANDLER = 'user-raycast-command'
 export const USER_RAYCAST_FALLBACK_HANDLER = 'user-raycast-fallback'
 const ADD_FALLBACK = 'user-raycast-add-fallback', REMOVE_FALLBACK = 'user-raycast-remove-fallback'
 const MOVE_UP = 'user-raycast-fallback-up', MOVE_DOWN = 'user-raycast-fallback-down'
+const ENABLE_REFRESH = 'user-raycast-enable-refresh', DISABLE_REFRESH = 'user-raycast-disable-refresh'
 type CommandTarget = LauncherCommandFallback & Readonly<{ digest: string }>
 type AvailableCommand = Extract<UserRaycastInstalledCommand, { launch: unknown }>
 type Options = Readonly<{ readFallbacks: () => unknown; writeFallbacks: (choices: readonly LauncherCommandFallback[]) => void | Promise<void> }>
@@ -49,6 +50,18 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
     if (fallback && (resolved.mode === 'menu-bar' || !readChoices().some(choice => sameChoice(choice, target)))) throw Error('Fallback command changed or is unavailable')
     return Object.freeze({ ...resolved, fallback })
   }
+  const isRefreshAction = (record: LauncherActionRecord): boolean => {
+    if (record.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE || record.isDefaultAction !== false || record.acceptsCommandInput !== undefined
+      || ![ENABLE_REFRESH, DISABLE_REFRESH].includes(record.handlerKey)) return false
+    try { targetFrom(record.argument); return true } catch { return false }
+  }
+  const resolveRefresh = (record: LauncherActionRecord) => {
+    if (!isRefreshAction(record)) throw Error('Invalid background refresh action')
+    const target = targetFrom(record.argument), { install, mode } = resolveTarget(target), enabled = record.handlerKey === ENABLE_REFRESH
+    const setting = install.noViewRefreshSettings(target.digest).find(setting => setting.command === target.command)
+    if (mode !== 'no-view' || !setting || setting.enabled === enabled || enabled && setting.requiresManualRun) throw Error('Background refresh choice changed or is unavailable')
+    return Object.freeze({ install, ...target, enabled })
+  }
   const choiceActions = (choice: LauncherCommandFallback, choices: readonly LauncherCommandFallback[], digest?: string): readonly LauncherInternalAction[] => {
     if (!options) return Object.freeze([])
     const index = choices.findIndex(value => sameChoice(value, choice))
@@ -59,13 +72,19 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
       ...(index < choices.length - 1 ? [action(MOVE_DOWN, 'Move Fallback Down')] : [])])
   }
   const row = (installationId: string, title: string, command: AvailableCommand, choices?: readonly LauncherCommandFallback[], fallback = false): LauncherInternalResultItem => {
-    const actions = command.mode !== 'menu-bar' && choices ? choiceActions({ installationId, command: command.command }, choices, command.launch.digest) : []
+    const actions = [...(command.mode !== 'menu-bar' && choices ? choiceActions({ installationId, command: command.command }, choices, command.launch.digest) : [])]
+    const state = command.backgroundRefresh?.state
+    if (state === 'on' || state === 'off' && command.canEnableBackgroundRefresh) actions.push(Object.freeze({
+      handlerKey: state === 'on' ? DISABLE_REFRESH : ENABLE_REFRESH,
+      description: state === 'on' ? 'Disable Background Refresh' : 'Enable Background Refresh',
+      argument: JSON.stringify({ installationId, digest: command.launch.digest, command: command.command }),
+    }))
     return Object.freeze({
       id: `${fallback ? 'user-raycast-fallback' : 'user-raycast'}:${installationId}:${command.command}`,
       name: command.launch.title, description: command.launch.subtitle || title, details: title,
       sourceExtension: USER_RAYCAST_SEARCH_SOURCE, imageKey: 'ueli-command', commandInput: fallback ? 'fallback' : 'command',
       ...(command.backgroundRefresh === undefined ? {} : { backgroundRefresh: command.backgroundRefresh }),
-      ...(actions.length ? { additionalActions: actions } : {}),
+      ...(actions.length ? { additionalActions: Object.freeze(actions) } : {}),
       defaultAction: Object.freeze({ argument: JSON.stringify({ installationId, digest: command.launch.digest, command: command.command }),
         description: command.mode === 'menu-bar' ? 'Start Menu and Save Inputs' : fallback ? 'Use Search Text' : 'Open Command',
         handlerKey: fallback ? USER_RAYCAST_FALLBACK_HANDLER : USER_RAYCAST_SEARCH_HANDLER, acceptsCommandInput: true }),
@@ -149,5 +168,7 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
       return Object.freeze({ installationId: target.installationId, launch: target.launch, fallback: target.fallback, ...(target.mode === 'menu-bar' ? { savesInputs: true as const } : {}) })
     },
     resolve,
+    isRefreshAction,
+    resolveRefresh,
   })
 }

@@ -27,7 +27,7 @@ const NO_VIEW_REFRESH_ERROR = 'The background refresh failed. Try again later.'
 export type UserRaycastCandidate = Readonly<{ command: string; digest: string; extensionId: string; title: string; mode?: 'no-view' | 'menu-bar'; version?: string; license?: string; source?: string }>
 export type UserRaycastPreparedCommand = Readonly<{ candidate: UserRaycastCandidate; launch: UserRaycastLaunchProps; info: UserRaycastLaunchInfo; interval?: number; ownerOrAuthorName?: string }>
 export type UserRaycastInstalledCommand = Readonly<
-  { command: string; mode: 'view' | 'no-view' | 'menu-bar'; launch: UserRaycastLaunchInfo; backgroundRefresh?: UserRaycastRefreshStatus; unavailableReason?: never }
+  { command: string; mode: 'view' | 'no-view' | 'menu-bar'; launch: UserRaycastLaunchInfo; backgroundRefresh?: UserRaycastRefreshStatus; canEnableBackgroundRefresh?: true; unavailableReason?: never }
   | { command: string; unavailableReason: 'not-built' | 'unsupported-mode' | 'unsupported-menu-icon' | 'unsupported-metadata' | 'metadata-unavailable'; mode?: never; launch?: never; backgroundRefresh?: never }
 >
 export type UserRaycastInstalledInventory = Readonly<{ candidate: UserRaycastCandidate; enabled: boolean; ownerOrAuthorName?: string; commands: readonly UserRaycastInstalledCommand[] }>
@@ -434,10 +434,14 @@ export class UserRaycastInstall {
     if (!snapshot || snapshot.candidate.digest !== decision.digest) return
     const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
     const refresh = new Map<string, UserRaycastRefreshStatus>()
+    const canEnableRefresh = new Set<string>()
     if (decision.enabled) {
       try {
-        for (const setting of this.readNoViewRefreshSettings(snapshot, manifest.commands)) refresh.set(setting.command,
+        for (const setting of this.readNoViewRefreshSettings(snapshot, manifest.commands)) {
+          refresh.set(setting.command,
           Object.freeze({ state: setting.enabled ? 'on' : 'off', ...(setting.lastError === undefined ? {} : { error: setting.lastError }) }))
+          if (!setting.requiresManualRun) canEnableRefresh.add(setting.command)
+        }
       } catch {
         // Mutable refresh metadata must not hide otherwise authenticated commands.
         for (const command of manifest.commands) if (command.mode === 'no-view' && userRaycastRefreshInterval(command.interval, 'no-view') !== undefined) refresh.set(command.name,
@@ -458,7 +462,7 @@ export class UserRaycastInstall {
         return value
       }
       const backgroundRefresh = refresh.get(command.name)
-      try { return Object.freeze({ command: command.name, mode: selected.mode ?? 'view', launch: commandLaunchInfo(selected, command, readSubtitle), ...(backgroundRefresh === undefined ? {} : { backgroundRefresh }) }) }
+      try { return Object.freeze({ command: command.name, mode: selected.mode ?? 'view', launch: commandLaunchInfo(selected, command, readSubtitle), ...(backgroundRefresh === undefined ? {} : { backgroundRefresh }), ...(canEnableRefresh.has(command.name) ? { canEnableBackgroundRefresh: true as const } : {}) }) }
       catch { return Object.freeze({ command: command.name, unavailableReason: privateMetadata ? 'metadata-unavailable' : 'unsupported-metadata' }) }
     })
     const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)

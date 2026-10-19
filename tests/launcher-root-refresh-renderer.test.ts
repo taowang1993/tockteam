@@ -9,8 +9,8 @@ const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-
 const renderer = buildSync({ entryPoints: [new URL('../src/launcher.ts', import.meta.url).pathname], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
 
 const refreshRows = [
-  { id: 'refresh:on', name: 'Refresh On', description: 'Enabled row', details: 'Owner · extension', sourceExtension: 'UserRaycast', defaultAction: { actionId: 'launcher-action:refresh-on', description: 'Run Refresh On' }, backgroundRefresh: { state: 'on' } },
-  { id: 'refresh:off', name: 'Refresh Off', description: 'Disabled row', sourceExtension: 'UserRaycast', defaultAction: { actionId: 'launcher-action:refresh-off', description: 'Run Refresh Off' }, backgroundRefresh: { state: 'off' } },
+  { id: 'refresh:on', name: 'Refresh On', description: 'Enabled row', details: 'Owner · extension', sourceExtension: 'UserRaycast', defaultAction: { actionId: 'launcher-action:refresh-on', description: 'Run Refresh On' }, additionalActions: [{ actionId: 'launcher-action:disable-refresh', description: 'Disable Background Refresh' }], backgroundRefresh: { state: 'on' } },
+  { id: 'refresh:off', name: 'Refresh Off', description: 'Disabled row', sourceExtension: 'UserRaycast', defaultAction: { actionId: 'launcher-action:refresh-off', description: 'Run Refresh Off' }, additionalActions: [{ actionId: 'launcher-action:enable-refresh', description: 'Enable Background Refresh' }], backgroundRefresh: { state: 'off' } },
   { id: 'refresh:error', name: 'Refresh Error', description: 'Error row', sourceExtension: 'UserRaycast', defaultAction: { actionId: 'launcher-action:refresh-error', description: 'Run Refresh Error' }, backgroundRefresh: { state: 'on', error: '<img src=x onerror=alert(1)>' } },
   { id: 'refresh:unavailable', name: 'Refresh Unavailable', description: 'Unavailable row', sourceExtension: 'UserRaycast', defaultAction: { actionId: 'launcher-action:refresh-unavailable', description: 'Run Refresh Unavailable' }, backgroundRefresh: { state: 'unavailable', error: 'Settings could not be read' } },
   { id: 'refresh:ordinary', name: 'Ordinary Row', description: 'No refresh status', sourceExtension: 'Calculator', defaultAction: { actionId: 'launcher-action:refresh-ordinary', description: 'Run Ordinary Row' } },
@@ -20,7 +20,7 @@ async function render(layout: 'compact' | 'detailed') {
   const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
   const document = dom.window.document as Document
   const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort', searchResultLayout: layout })
-  let invocations = 0
+  let invocations = 0, lastAction: string | undefined
   dom.window.tockteamLauncher = {
     onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastView() { return () => {} }, onUserRaycastPreferencesView() { return () => {} },
     getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }),
@@ -32,14 +32,14 @@ async function render(layout: 'compact' | 'detailed') {
       resultSetId: 'launcher-results:1',
       status: { indexedItemCount: refreshRows.length, rescanStatus: 'idle' },
     }),
-    invokeAction: async () => { invocations++; return { ok: true } },
+    invokeAction: async (actionId: string) => { invocations++; lastAction = actionId; return { ok: true } },
   }
   const drain = async () => { for (let i = 0; i < 20; i++) await new Promise(resolve => setImmediate(resolve)) }
   try {
     dom.window.eval(renderer)
     await drain()
     assert.equal(document.documentElement.dataset.launcherReady, 'true')
-    return { dom, document, drain, getInvocations: () => invocations }
+    return { dom, document, drain, getInvocations: () => invocations, getLastAction: () => lastAction }
   } catch (error) {
     dom.window.close()
     throw error
@@ -83,6 +83,17 @@ for (const layout of ['compact', 'detailed'] as const) {
       document.querySelector<HTMLButtonElement>('.launcher-command-footer-action')!.click()
       await drain()
       assert.equal(fixture.getInvocations(), 1, 'the status indicator must not intercept the row action')
+      for (const [id, label, actionId] of [
+        ['refresh:off', 'Enable Background Refresh', 'launcher-action:enable-refresh'],
+        ['refresh:on', 'Disable Background Refresh', 'launcher-action:disable-refresh'],
+      ]) {
+        row(id!).click()
+        document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!.click()
+        const action = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')).find(button => button.textContent?.includes(label!))
+        assert.ok(action, 'the existing action menu exposes ' + label)
+        action.click(); await drain()
+        assert.equal(fixture.getLastAction(), actionId, 'only the opaque chosen action ID reaches the bridge')
+      }
     } finally { dom.window.close() }
   })
 }

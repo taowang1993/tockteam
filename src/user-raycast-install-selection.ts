@@ -221,16 +221,31 @@ export class UserRaycastInstallSelection {
       return this.state(() => !this.options.blocked() && isCurrent())
     })
   }
+  private async applyBackgroundRefresh(request: UserRaycastSelection, command: string, enabled: boolean, isCurrent: () => boolean, selected: boolean): Promise<void> {
+    const target = this.target(request, selected); this.current(isCurrent)
+    const setting = target.install.noViewRefreshSettings(request.digest).find(entry => entry.command === command)
+    if (!setting || enabled && (!target.install.status().enabled || setting.requiresManualRun)) throw new Error('Run this enabled command once before enabling background refresh')
+    this.dismissPreferences()
+    await this.options.close()
+    this.current(isCurrent)
+    this.target(request, selected).install.setNoViewRefresh(command, request.digest, enabled)
+  }
+  /** Host result actions may change this choice without changing the management selection. */
+  setCommandBackgroundRefresh(value: UserRaycastSelection, command: string, enabled: boolean, isCurrent: () => boolean): Promise<void> {
+    const request = snapshotUserRaycastSelection(value)
+    if (typeof enabled !== 'boolean' || !request || !snapshotUserRaycastMutation({ action: enabled ? 'enable-background-refresh' : 'disable-background-refresh', ...request, command })) return Promise.reject(new Error('Invalid background refresh action or selection'))
+    return this.change(() => this.applyBackgroundRefresh(request, command, enabled, isCurrent, false))
+  }
   mutate(action: UserRaycastMutation, value: UserRaycastSelection, isCurrent: () => boolean, command?: string): Promise<UserRaycastStatus> {
     const request = snapshotUserRaycastSelection(value)
     if (!request || !snapshotUserRaycastMutation({ action, ...request, ...(command === undefined ? {} : { command }) })) return Promise.reject(new Error('Invalid installation action or selection'))
     const refresh = action === 'enable-background-refresh' || action === 'disable-background-refresh'
     return this.change(async () => {
-      const target = this.target(request, true); this.current(isCurrent)
       if (refresh) {
-        const setting = target.install.noViewRefreshSettings(request.digest).find(entry => entry.command === command)
-        if (!setting || action === 'enable-background-refresh' && (!target.install.status().enabled || setting.requiresManualRun)) throw new Error('Run this enabled command once before enabling background refresh')
+        await this.applyBackgroundRefresh(request, command!, action === 'enable-background-refresh', isCurrent, true)
+        return this.state(() => !this.options.blocked() && isCurrent())
       }
+      const target = this.target(request, true); this.current(isCurrent)
       if (action === 'reset-confirmations') {
         const inventory = target.install.inventory(), selected = inventory?.commands.find(entry => entry.command === command)
         if (!inventory || inventory.candidate.digest !== request.digest || !selected || selected.mode === undefined
@@ -245,7 +260,6 @@ export class UserRaycastInstallSelection {
       else if (action === 'disable') install.disable()
       else if (action === 'remove') await this.options.catalog.remove(request.id)
       else if (action === 'reset-confirmations') install.resetConfirmationDialogs(command!, request.digest)
-      else if (refresh) install.setNoViewRefresh(command!, request.digest, action === 'enable-background-refresh')
       else await this.options.catalog.recover(request.id, request.digest)
       return this.state(() => !this.options.blocked() && isCurrent())
     })
