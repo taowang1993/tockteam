@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Helper-mode source 695a71da: reviewed owner execute survives publicAPI/Git/private copies/approval/reopen/rollback/snapshot; legacy byte digests unchanged. First-party helper Unicode/exit23/cancel proof; parent200/independent55/compiler0;385pins. Full37 audit and goal false; source-build assets/outputs and native/guardedDesktop/installed/real-command/human/final gates open.",
+  "checkpoint": "Source-build outputs dcd5ba9d: local source-lock SDK CLI with private -o, all commands/assets/generated helper admission, distinct review/approval/enablement; parent225/independent101/compiler0;388pins. Full37 audit/goal false; native/guardedDesktop/installed/real-command/human/final gates remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -1539,7 +1539,7 @@
     },
     {
       "path": "src/user-raycast-source-build.ts",
-      "sha256": "7df9a94337fbb7d973ced36ce707ce2f386c5b7b5b1846bfa199163e710d8f5b"
+      "sha256": "04ab1f3be78d1875504b1a365c9f7d50d173ea1b923de01fb0ddaead863c2d80"
     },
     {
       "path": "tests/user-raycast-helper-modes.test.ts",
@@ -1555,7 +1555,19 @@
     },
     {
       "path": "tests/user-raycast-source-build.test.ts",
-      "sha256": "578a96713e31bc3cc2833b6665dfcdd4011f362b2a5ec1c806793308bdcebbd2"
+      "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+    },
+    {
+      "path": "src/user-raycast-build-output.ts",
+      "sha256": "e890d7b0bf2e40d6ce85104915ec31a65121a3b227bf55d9f94319c88359f082"
+    },
+    {
+      "path": "tests/user-raycast-source-helper-runtime.test.ts",
+      "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+    },
+    {
+      "path": "tests/user-raycast-source-output.test.ts",
+      "sha256": "cf1570cd3b8d82740aaad13de6272bfaa5696554ab7a25758387a56a740865a9"
     }
   ],
   "verification": {
@@ -7064,6 +7076,20 @@
       "native": false,
       "installed": false,
       "humanAcceptance": false
+    },
+    "sourceBuildOutputs": {
+      "sourceCommit": "dcd5ba9df697592ef90adbdfa6faa244e19b25a7",
+      "evidence": ".beads/reports/2026-10-19-raycast-source-outputs.md",
+      "proof": ".beads/reports/2026-10-19-raycast-source-outputs.json",
+      "beads": "tockteam-qwzg.8.31",
+      "finiteSourceScopeComplete": true,
+      "parentPassed": 225,
+      "independentPassed": 101,
+      "compilerExit": 0,
+      "actualSdk": false,
+      "native": false,
+      "installed": false,
+      "humanAcceptance": false
     }
   },
   "requirements": [
@@ -8451,10 +8477,11 @@
         "source": "tests/user-raycast-install.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "helperModes": ".beads/reports/2026-10-19-raycast-helper-modes.md"
+        "helperModes": ".beads/reports/2026-10-19-raycast-helper-modes.md",
+        "sourceBuildOutputs": ".beads/reports/2026-10-19-raycast-source-outputs.md"
       },
       "beads": "tockteam-qwzg.4",
-      "limitations": "Historical selected-command proof; broader commands/recovery/final matrix unproven; protected install sources require current authority",
+      "limitations": "Finite source-build output and first-party helper paths addressed. Actual third-party SDK/native compiler/helper, signing, guarded Desktop, installed, real-command matrix and human/final acceptance remain open; transient build disk is not quota bounded.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -8474,8 +8501,19 @@
         "confirmedGapIds": [
           "source-build-assets"
         ],
-        "freshTestsRun": false
-      }
+        "freshTestsRun": false,
+        "currentGapDisposition": {
+          "source-build-assets": {
+            "sourceCommit": "dcd5ba9df697592ef90adbdfa6faa244e19b25a7",
+            "evidence": ".beads/reports/2026-10-19-raycast-source-outputs.md",
+            "status": "Finite source/assets/generated-helper output gap addressed with fake SDK and actual first-party helper; actual third-party/native/product acceptance remains partial."
+          }
+        }
+      },
+      "completedMembers": [
+        "Source-lock SDK command builds retain all declared command JS and admitted general/generated helper assets through separate built approval/install/snapshot. First-party generated helper runs with Unicode/stdin and execute mode; source/build failure/cancel preserves current/previous/state."
+      ],
+      "sourceBuildBeads": "tockteam-qwzg.8.31"
     },
     {
       "id": "native-helpers",
@@ -8490,10 +8528,11 @@
         "source": "not-verified",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "helperModes": ".beads/reports/2026-10-19-raycast-helper-modes.md"
+        "helperModes": ".beads/reports/2026-10-19-raycast-helper-modes.md",
+        "sourceBuildOutputs": ".beads/reports/2026-10-19-raycast-source-outputs.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Reviewed regular-file execute-mode source gap addressed. General source-build asset/helper outputs remain incomplete; actual third-party/native binary, signing, guarded Desktop, installed, real-command and human acceptance remain open.",
+      "limitations": "Finite source-build output and first-party helper paths addressed. Actual third-party SDK/native compiler/helper, signing, guarded Desktop, installed, real-command matrix and human/final acceptance remain open; transient build disk is not quota bounded.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -8517,12 +8556,19 @@
             "sourceCommit": "695a71dae94ef10b79f8c71cb8fba95a61efac8d",
             "evidence": ".beads/reports/2026-10-19-raycast-helper-modes.md",
             "status": "Finite regular-file mode/identity/install/first-party-helper slice addressed; native-helper/product acceptance remains partial."
+          },
+          "source-build-assets": {
+            "sourceCommit": "dcd5ba9df697592ef90adbdfa6faa244e19b25a7",
+            "evidence": ".beads/reports/2026-10-19-raycast-source-outputs.md",
+            "status": "Finite source/assets/generated-helper output gap addressed with fake SDK and actual first-party helper; actual third-party/native/product acceptance remains partial."
           }
         }
       },
       "completedMembers": [
-        "Mode-bound approved regular helpers through source intake, private source copy, reviewed install transfer/reopen/recovery/snapshot; actual first-party Node helper execution/failure/cancellation. No silent lifecycle execution."
-      ]
+        "Mode-bound approved regular helpers through source intake, private source copy, reviewed install transfer/reopen/recovery/snapshot; actual first-party Node helper execution/failure/cancellation. No silent lifecycle execution.",
+        "Source-lock SDK command builds retain all declared command JS and admitted general/generated helper assets through separate built approval/install/snapshot. First-party generated helper runs with Unicode/stdin and execute mode; source/build failure/cancel preserves current/previous/state."
+      ],
+      "sourceBuildBeads": "tockteam-qwzg.8.31"
     },
     {
       "id": "node-runtime",

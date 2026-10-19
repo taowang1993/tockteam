@@ -1,0 +1,2705 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "dcd5ba9df697592ef90adbdfa6faa244e19b25a7",
+  "sourceCommits": [
+    "07bba34a",
+    "df2c29ba",
+    "dcd5ba9d"
+  ],
+  "baselineSourceCheckpoint": "1fb62958dc9379777f0ab8af2b27aa899ca71b5b",
+  "beads": "tockteam-qwzg.8.31",
+  "finiteSourceScopeComplete": true,
+  "goalComplete": false,
+  "requirementAuditComplete": false,
+  "sourceHashes": {
+    "src/user-raycast-build-output.ts": "e890d7b0bf2e40d6ce85104915ec31a65121a3b227bf55d9f94319c88359f082",
+    "src/user-raycast-source-build.ts": "04ab1f3be78d1875504b1a365c9f7d50d173ea1b923de01fb0ddaead863c2d80",
+    "tests/user-raycast-source-build.test.ts": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34",
+    "tests/user-raycast-source-helper-runtime.test.ts": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817",
+    "tests/user-raycast-source-output.test.ts": "cf1570cd3b8d82740aaad13de6272bfaa5696554ab7a25758387a56a740865a9"
+  },
+  "baseline": {
+    "path": "/tmp/tockteam-raycast-source-outputs-baseline-20261019.json",
+    "sha256": "b16238f02382d8939a19ba43eea5effb2607a6e541fab3cd527b81406f282874",
+    "oldPins": 385,
+    "oldUnchanged": 383,
+    "oldUpdated": [
+      "src/user-raycast-source-build.ts",
+      "tests/user-raycast-source-build.test.ts"
+    ],
+    "newlyPinned": [
+      "src/user-raycast-build-output.ts",
+      "tests/user-raycast-source-helper-runtime.test.ts",
+      "tests/user-raycast-source-output.test.ts"
+    ],
+    "finalPins": 388
+  },
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "sdk": {
+    "version": "2.0.3",
+    "source": "https://registry.npmjs.org/@raycast/api/-/api-2.0.3.tgz",
+    "tarball": "/tmp/raycast-api-2.0.3-inspect/raycast-api-2.0.3.tgz",
+    "tarballSha256": "fcef8294ac2d204bba0ee2793048fd4b1028f42df280813b71f2f56599cbe5d6",
+    "files": [
+      {
+        "path": "/tmp/raycast-api-2.0.3-inspect/files/package/package.json",
+        "sha256": "3020cea0d4c97d78299e3e8eba68c6d217ce75df0448596d088f316a76f4188e"
+      },
+      {
+        "path": "/tmp/raycast-api-2.0.3-inspect/files/package/bin/run.js",
+        "sha256": "df9d7b1690d7621a36640fd3bec373ce495bc209f37af69f0da777f8c3577cb2"
+      },
+      {
+        "path": "/tmp/raycast-api-2.0.3-inspect/files/package/dist/commands/build/index.js",
+        "sha256": "0d470c984bbc1d9f7638a8ecd3305021cb1300f2fcaff99035c16409f43603f9"
+      },
+      {
+        "path": "/tmp/raycast-api-2.0.3-inspect/files/package/dist/utils/esbuild-plugins/swift-files.js",
+        "sha256": "672737226ecd9ab99f93060da969f2a4e07ce2bd7f9958e56da9a1b16810789f"
+      },
+      {
+        "path": "/tmp/raycast-api-2.0.3-inspect/files/package/dist/utils/esbuild-plugins/rust-files.js",
+        "sha256": "db848ad3b76e837e52088e973ab76e44c2890400cdead6305da7fa8bbd4178ff"
+      },
+      {
+        "path": "/tmp/raycast-api-2.0.3-inspect/files/package/types/index.d.ts",
+        "sha256": "1784c5f2adec5676e34d75950ebe25c12c4615df0d91a4ed596903a18bf4a2b3"
+      }
+    ],
+    "inspectedInertly": true,
+    "executed": false,
+    "contract": "ray bin/run.js; build -e dev -o fresh absolute private output; all commands, assets and generated helpers; external maps; tools and ai.modelProvider excluded from supported command build; emitted CommonJS omits package.type",
+    "actualSdkNativeCompilerAndOtherVersionsVerified": false
+  },
+  "runtime": {
+    "node": "24.20.0",
+    "sqlite": "3.53.4",
+    "nodePath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "findings": [
+    {
+      "severity": "P2",
+      "impact": "Only the selected manual bundle and optional menu icon survived source build; other declared commands, general assets and generated helpers were lost.",
+      "paths": [
+        "src/user-raycast-source-build.ts"
+      ],
+      "status": "Fixed; public all-command/assets build, review, snapshot and generated-helper runtime checks pass."
+    },
+    {
+      "severity": "P2",
+      "impact": "The first development SDK build retained ai.modelProvider and could compile an unsupported provider before rejecting its extra output.",
+      "paths": [
+        "src/user-raycast-source-build.ts"
+      ],
+      "status": "Fixed after public RED; only nested ai.modelProvider is stripped, preserving other AI metadata and the approved source."
+    },
+    {
+      "severity": "P2",
+      "impact": "Development menu-icon insertion could consume the file slot reserved for installation metadata, returning an uninstallable candidate.",
+      "paths": [
+        "src/user-raycast-build-output.ts",
+        "src/user-raycast-source-build.ts"
+      ],
+      "status": "Fixed after public RED; compatibility icon uses the same bounded admission."
+    },
+    {
+      "severity": "P2",
+      "impact": "Development manifest normalization restored type:module to CommonJS output and could break loading module-source extensions.",
+      "paths": [
+        "src/user-raycast-source-build.ts"
+      ],
+      "status": "Fixed after public RED; private source keeps module semantics, supported published bundle omits type."
+    }
+  ],
+  "redGreen": [
+    {
+      "requirement": "All declared command bundles, raw assets and generated helpers reach review/snapshot",
+      "red": {
+        "label": "raycast-source-outputs-sdk-contract-red-20261019",
+        "terminalExitCode": 1,
+        "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+        "rootPath": "/tmp/raycast-source-outputs-sdk-contract-red-20261019-root.json",
+        "rootSha256": "67a12ae8e9bee2ad0e2b150a460da863ccb810fc1b0b63f3776558daf34598eb",
+        "manifestPath": "/tmp/raycast-source-outputs-sdk-contract-red-20261019-manifest.json",
+        "manifestSha256": "b6669548400c4521c5c3b7f48d7eba19a6a47254d1c335fa460a8aa1a61ca332",
+        "wrapper": 60899,
+        "rootGroup": 60900,
+        "log": "/tmp/raycast-source-outputs-sdk-contract-red-20261019.log",
+        "files": [
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "logSha256": "2e7730b9bf4a45ec8471dbcb54eb2d22504ef168c0f26327f7511c13f0b24f60",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "filePins": [
+          {
+            "path": "tests/user-raycast-source-output.test.ts",
+            "sha256": "09f8bc9d19347480e69852ac6b19ecc838908eef7ebca3e227a7c6c8492805b4"
+          }
+        ],
+        "stopped": true
+      },
+      "green": {
+        "label": "raycast-source-outputs-sdk-contract-green-20261019",
+        "terminalExitCode": 0,
+        "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+        "rootPath": "/tmp/raycast-source-outputs-sdk-contract-green-20261019-root.json",
+        "rootSha256": "36a944b79365e13c95ef3bb2750c3a3ccb2e95ccd60b9093f2f26377f8350e80",
+        "manifestPath": "/tmp/raycast-source-outputs-sdk-contract-green-20261019-manifest.json",
+        "manifestSha256": "b6669548400c4521c5c3b7f48d7eba19a6a47254d1c335fa460a8aa1a61ca332",
+        "wrapper": 61056,
+        "rootGroup": 61057,
+        "log": "/tmp/raycast-source-outputs-sdk-contract-green-20261019.log",
+        "files": [
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "logSha256": "ba5efd8923030c6672192d1783e68918074701ce9c21f53aa8cd0061de5093b1",
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "filePins": [
+          {
+            "path": "tests/user-raycast-source-output.test.ts",
+            "sha256": "09f8bc9d19347480e69852ac6b19ecc838908eef7ebca3e227a7c6c8492805b4"
+          }
+        ],
+        "stopped": true
+      },
+      "final": "raycast-source-outputs-committed-regression-20261019"
+    },
+    {
+      "requirement": "Unsupported nested AI provider cannot trigger build work",
+      "red": {
+        "label": "raycast-source-outputs-provider-red-20261019",
+        "terminalExitCode": 1,
+        "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+        "rootPath": "/tmp/raycast-source-outputs-provider-red-20261019-root.json",
+        "rootSha256": "0239ea8c770b0cd60da0c2a53ea027d5f18645d749bbe542058aaddfe9617750",
+        "manifestPath": "/tmp/raycast-source-outputs-provider-red-20261019-manifest.json",
+        "manifestSha256": "4b53b4240983ea1825bd09b635fdf350458210334395d443838c57ab8173ad2c",
+        "wrapper": 61365,
+        "rootGroup": 61366,
+        "log": "/tmp/raycast-source-outputs-provider-red-20261019.log",
+        "files": [
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "logSha256": "6b9cee23fc40be0a4f63c1109848579ae10784ec739999e9a1a5b2e07acc0539",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "--test-name-pattern",
+          "unsupported AI provider",
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "filePins": [
+          {
+            "path": "tests/user-raycast-source-output.test.ts",
+            "sha256": "929567eeda710c8535ba7aebb0f4cba7d2374512d8b07f4d81d37be227fb75bf"
+          }
+        ],
+        "stopped": true
+      },
+      "green": {
+        "label": "raycast-source-outputs-provider-corrected-green-20261019",
+        "terminalExitCode": 0,
+        "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+        "rootPath": "/tmp/raycast-source-outputs-provider-corrected-green-20261019-root.json",
+        "rootSha256": "6cdcbb1f22e58c48d65bf21c0858782bd276ebea5dade2e3f5aee1b7ce1a0bf5",
+        "manifestPath": "/tmp/raycast-source-outputs-provider-corrected-green-20261019-manifest.json",
+        "manifestSha256": "62cab9d5e1deaf08376f5bbb1932c621290a84b762a7da453f6f117f95ed9c15",
+        "wrapper": 61468,
+        "rootGroup": 61470,
+        "log": "/tmp/raycast-source-outputs-provider-corrected-green-20261019.log",
+        "files": [
+          "tests/user-raycast-source-output.test.ts",
+          "tests/user-raycast-source-build.test.ts"
+        ],
+        "logSha256": "c0d1a6543f32655c55706b792320f74d98aa84ef8328da8cdd47a84beeef4635",
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-output.test.ts",
+          "tests/user-raycast-source-build.test.ts"
+        ],
+        "filePins": [
+          {
+            "path": "tests/user-raycast-source-output.test.ts",
+            "sha256": "a8720c3e3d7ea3153661a85c031f48e98eacdcb60ad9e74eb5f3020dc6b04324"
+          },
+          {
+            "path": "tests/user-raycast-source-build.test.ts",
+            "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+          }
+        ],
+        "stopped": true
+      },
+      "final": "raycast-source-outputs-committed-regression-20261019"
+    },
+    {
+      "requirement": "Compatibility menu icon stays inside the installable file capacity",
+      "red": {
+        "label": "raycast-source-outputs-menu-capacity-red-20261019",
+        "terminalExitCode": 1,
+        "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+        "rootPath": "/tmp/raycast-source-outputs-menu-capacity-red-20261019-root.json",
+        "rootSha256": "038ed6352cdc6a6997c6d88326adb12bef6ea5cf736764729c6a645d6878e9ff",
+        "manifestPath": "/tmp/raycast-source-outputs-menu-capacity-red-20261019-manifest.json",
+        "manifestSha256": "e2b740bb9e734d83015728b838623aef556870161cdeaaecaebb7573fe768d38",
+        "wrapper": 61492,
+        "rootGroup": 61493,
+        "log": "/tmp/raycast-source-outputs-menu-capacity-red-20261019.log",
+        "files": [
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "logSha256": "83a9de1e4089a339eb37ad7f1e5db0d1828b6ff61ebdbac9dd33972b6456f709",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "--test-name-pattern",
+          "compatibility menu icon",
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "filePins": [
+          {
+            "path": "tests/user-raycast-source-output.test.ts",
+            "sha256": "c7eb71123e3a4768952d6d9eba3845e42c96ad79c452510f173a40821b9eb511"
+          }
+        ],
+        "stopped": true
+      },
+      "green": {
+        "label": "raycast-source-outputs-menu-capacity-green-20261019",
+        "terminalExitCode": 0,
+        "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+        "rootPath": "/tmp/raycast-source-outputs-menu-capacity-green-20261019-root.json",
+        "rootSha256": "3397cffa7d27c67dc2acf72454557127382a6d0d35bcc046736ac89c07065c21",
+        "manifestPath": "/tmp/raycast-source-outputs-menu-capacity-green-20261019-manifest.json",
+        "manifestSha256": "07c6b1f80ad57c3756aea814dea5135ca2fe25fcb98b1297e522dff68b8a3c85",
+        "wrapper": 61505,
+        "rootGroup": 61508,
+        "log": "/tmp/raycast-source-outputs-menu-capacity-green-20261019.log",
+        "files": [
+          "tests/user-raycast-source-output.test.ts",
+          "tests/user-raycast-source-build.test.ts"
+        ],
+        "logSha256": "ee40b9946edd5c52fca01da456468aea690b9434ea977cc75351175fe0ec7d45",
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-output.test.ts",
+          "tests/user-raycast-source-build.test.ts"
+        ],
+        "filePins": [
+          {
+            "path": "tests/user-raycast-source-output.test.ts",
+            "sha256": "c7eb71123e3a4768952d6d9eba3845e42c96ad79c452510f173a40821b9eb511"
+          },
+          {
+            "path": "tests/user-raycast-source-build.test.ts",
+            "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+          }
+        ],
+        "stopped": true
+      },
+      "final": "raycast-source-outputs-committed-regression-20261019"
+    },
+    {
+      "requirement": "CommonJS output cannot regain the source ESM package type",
+      "red": {
+        "label": "raycast-source-outputs-module-type-red-20261019",
+        "terminalExitCode": 1,
+        "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+        "rootPath": "/tmp/raycast-source-outputs-module-type-red-20261019-root.json",
+        "rootSha256": "e41794abd8c6bd4e67c7afa92faf048b4335043fe40d964b67696e2a8dee60b2",
+        "manifestPath": "/tmp/raycast-source-outputs-module-type-red-20261019-manifest.json",
+        "manifestSha256": "d4840991964a99d89f85781104251dae4c1e949219ba40cbe65bb15cfe29fcbd",
+        "wrapper": 61918,
+        "rootGroup": 61919,
+        "log": "/tmp/raycast-source-outputs-module-type-red-20261019.log",
+        "files": [
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "logSha256": "2ebaef4fc83780973f8f6e4c17a3bca0b90334a9224281c276a5a2dfe1840808",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "args": [
+          "--test",
+          "--test-name-pattern=module source manifest",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-output.test.ts"
+        ],
+        "filePins": [
+          {
+            "path": "tests/user-raycast-source-output.test.ts",
+            "sha256": "961de7f33f1c92e94a3411429f7e6b7f9431a1f871baec1050daadad0d2b00ec"
+          }
+        ],
+        "stopped": true
+      },
+      "green": {
+        "label": "raycast-source-outputs-module-type-green-20261019",
+        "terminalExitCode": 0,
+        "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+        "rootPath": "/tmp/raycast-source-outputs-module-type-green-20261019-root.json",
+        "rootSha256": "aae97ae25198a5b418c6d444458b85a435b6036b1e680273c1a0f2462357d0a1",
+        "manifestPath": "/tmp/raycast-source-outputs-module-type-green-20261019-manifest.json",
+        "manifestSha256": "9372b8500f2a1e7e664ecdce94456990fd50248aaf4377f30358f57d960f6e21",
+        "wrapper": 61930,
+        "rootGroup": 61931,
+        "log": "/tmp/raycast-source-outputs-module-type-green-20261019.log",
+        "files": [
+          "tests/user-raycast-source-output.test.ts",
+          "tests/user-raycast-source-build.test.ts",
+          "tests/user-raycast-source-helper-runtime.test.ts"
+        ],
+        "logSha256": "7a097ee95cdddbbba33b5187e6fc49e9c341e6c4f5d5adc66196a903ba085141",
+        "tests": 26,
+        "pass": 26,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-output.test.ts",
+          "tests/user-raycast-source-build.test.ts",
+          "tests/user-raycast-source-helper-runtime.test.ts"
+        ],
+        "filePins": [
+          {
+            "path": "tests/user-raycast-source-output.test.ts",
+            "sha256": "961de7f33f1c92e94a3411429f7e6b7f9431a1f871baec1050daadad0d2b00ec"
+          },
+          {
+            "path": "tests/user-raycast-source-build.test.ts",
+            "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+          },
+          {
+            "path": "tests/user-raycast-source-helper-runtime.test.ts",
+            "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+          }
+        ],
+        "stopped": true
+      },
+      "final": "raycast-source-outputs-committed-regression-20261019"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement": "Reviewed source stays immutable; installed build uses every declared command and raw/generated assets",
+      "tests": [
+        "source build retains every declared command and approved assets through review and snapshot",
+        "a generated executable helper stays inert through source review and runs only in the approved catalog child"
+      ]
+    },
+    {
+      "requirement": "Build output is admitted with bounded bytes/files, regular no-follow reads and exact identity; ignored maps/help/source/dependencies are not published",
+      "tests": [
+        "12 output/failure cases in user-raycast-source-output.test.ts",
+        "source maps and help stay private even when source maps exceed the admitted bundle budget",
+        "the compatibility menu icon cannot exhaust the room reserved for installation metadata"
+      ]
+    },
+    {
+      "requirement": "Source/build/built approval and enablement stay distinct and inert",
+      "tests": [
+        "source build retains every declared command and approved assets through review and snapshot",
+        "a generated executable helper stays inert through source review and runs only in the approved catalog child"
+      ]
+    },
+    {
+      "requirement": "Source drift/invalid command/missing SDK/dependency failures are refused without lifecycle or manual compiler fallback",
+      "tests": [
+        "user-raycast-source-build.test.ts",
+        "3 invalid-command and 3 dependency/SDK cases in user-raycast-source-output.test.ts"
+      ]
+    },
+    {
+      "requirement": "Failure and cancellation retain old current/previous/state; owned SDK/helper group stops before completion",
+      "tests": [
+        "12 output/failure cases in user-raycast-source-output.test.ts",
+        "canceling a build waits for the SDK and its helper process group and publishes no candidate"
+      ]
+    },
+    {
+      "requirement": "A generated owner-executable helper runs from assetsPath in the real selected child, with exact Unicode argv/stdin, effect and preserved private state",
+      "tests": [
+        "user-raycast-source-helper-runtime.test.ts"
+      ],
+      "actualNativeBinary": false
+    }
+  ],
+  "finalParent": {
+    "label": "raycast-source-outputs-committed-regression-20261019",
+    "terminalExitCode": 0,
+    "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+    "rootPath": "/tmp/raycast-source-outputs-committed-regression-20261019-root.json",
+    "rootSha256": "95ef31ff22380760f015a9cbb35c051643344292053dfc3b8afe7dfce020f699",
+    "manifestPath": "/tmp/raycast-source-outputs-committed-regression-20261019-manifest.json",
+    "manifestSha256": "eb47acc1d24887eab937564ca106a317b89a50b544f6161ff950059f65ae86d2",
+    "wrapper": 62145,
+    "rootGroup": 62146,
+    "log": "/tmp/raycast-source-outputs-committed-regression-20261019.log",
+    "files": [
+      "tests/user-raycast-source-output.test.ts",
+      "tests/user-raycast-source-helper-runtime.test.ts",
+      "tests/user-raycast-helper-modes.test.ts",
+      "tests/user-raycast-helper-source-modes.test.ts",
+      "tests/user-raycast-helper-runtime.test.ts",
+      "tests/user-raycast-install.test.ts",
+      "tests/user-raycast-registry.test.ts",
+      "tests/user-raycast-git-fallback.test.ts",
+      "tests/user-raycast-source-build.test.ts",
+      "tests/trusted-raycast-artifact-admission.test.ts",
+      "tests/trusted-raycast-artifact-compatibility.test.ts",
+      "tests/user-raycast-installed-inventory.test.ts",
+      "tests/user-raycast-argument-install.test.ts",
+      "tests/user-raycast-catalog.test.ts",
+      "tests/user-raycast-command-target.test.ts",
+      "tests/user-raycast-install-selection.test.ts",
+      "tests/user-raycast-runtime.test.ts",
+      "tests/user-raycast-environment.test.ts",
+      "tests/user-raycast-installation-ipc.test.ts",
+      "tests/user-raycast-installation-main.test.ts",
+      "tests/user-raycast-installation-contract.test.ts",
+      "tests/user-raycast-build.test.ts",
+      "tests/user-raycast-cross-command.test.ts"
+    ],
+    "logSha256": "6d3c17a8aae7b265d0ed61b66de5dada3e9a645db3019418e8d668a705848b6c",
+    "tests": 225,
+    "pass": 225,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "tests/user-raycast-source-output.test.ts",
+      "tests/user-raycast-source-helper-runtime.test.ts",
+      "tests/user-raycast-helper-modes.test.ts",
+      "tests/user-raycast-helper-source-modes.test.ts",
+      "tests/user-raycast-helper-runtime.test.ts",
+      "tests/user-raycast-install.test.ts",
+      "tests/user-raycast-registry.test.ts",
+      "tests/user-raycast-git-fallback.test.ts",
+      "tests/user-raycast-source-build.test.ts",
+      "tests/trusted-raycast-artifact-admission.test.ts",
+      "tests/trusted-raycast-artifact-compatibility.test.ts",
+      "tests/user-raycast-installed-inventory.test.ts",
+      "tests/user-raycast-argument-install.test.ts",
+      "tests/user-raycast-catalog.test.ts",
+      "tests/user-raycast-command-target.test.ts",
+      "tests/user-raycast-install-selection.test.ts",
+      "tests/user-raycast-runtime.test.ts",
+      "tests/user-raycast-environment.test.ts",
+      "tests/user-raycast-installation-ipc.test.ts",
+      "tests/user-raycast-installation-main.test.ts",
+      "tests/user-raycast-installation-contract.test.ts",
+      "tests/user-raycast-build.test.ts",
+      "tests/user-raycast-cross-command.test.ts"
+    ],
+    "filePins": [
+      {
+        "path": "tests/user-raycast-source-output.test.ts",
+        "sha256": "cf1570cd3b8d82740aaad13de6272bfaa5696554ab7a25758387a56a740865a9"
+      },
+      {
+        "path": "tests/user-raycast-source-helper-runtime.test.ts",
+        "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+      },
+      {
+        "path": "tests/user-raycast-helper-modes.test.ts",
+        "sha256": "05f1a253c91bcc0d78b72031e352976108a6dfa5fc6bfa931e2b6a5191d0ec4b"
+      },
+      {
+        "path": "tests/user-raycast-helper-source-modes.test.ts",
+        "sha256": "d836363132a3e89ba1c6492fd244b68a5fbb70919687138a37cf7dec70a17ab8"
+      },
+      {
+        "path": "tests/user-raycast-helper-runtime.test.ts",
+        "sha256": "38c213c454688619b80a11b4d72acfee1328ff527bd7e97dd5e60d6b03cb1c13"
+      },
+      {
+        "path": "tests/user-raycast-install.test.ts",
+        "sha256": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0"
+      },
+      {
+        "path": "tests/user-raycast-registry.test.ts",
+        "sha256": "c3082e4884df85a5dfebdcc9b79dcbe911c3df1e23b94bf4a52b6687296be34b"
+      },
+      {
+        "path": "tests/user-raycast-git-fallback.test.ts",
+        "sha256": "ac90b449af49b865c59d83138f9607f6c72ff5e3f28dcd30ed93986917a35efc"
+      },
+      {
+        "path": "tests/user-raycast-source-build.test.ts",
+        "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+      },
+      {
+        "path": "tests/trusted-raycast-artifact-admission.test.ts",
+        "sha256": "95afdd31f8c466c910f8f4c8f369eaadb488c7b34a3f1db7f401a71f9d89bdea"
+      },
+      {
+        "path": "tests/trusted-raycast-artifact-compatibility.test.ts",
+        "sha256": "e8ae590d2fdd3ce6a7015a554f69894e4b10c92975f6cfff4ceac78052f5e7b1"
+      },
+      {
+        "path": "tests/user-raycast-installed-inventory.test.ts",
+        "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73"
+      },
+      {
+        "path": "tests/user-raycast-argument-install.test.ts",
+        "sha256": "1c424e874eb4d5c23d7527eaf3dc4b3606434a6d90c4496a094ad3f3d8b64333"
+      },
+      {
+        "path": "tests/user-raycast-catalog.test.ts",
+        "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4"
+      },
+      {
+        "path": "tests/user-raycast-command-target.test.ts",
+        "sha256": "66ef434969d2255d7130b25190b25c581ca82d317f7740b4303dcd23ea3a83ed"
+      },
+      {
+        "path": "tests/user-raycast-install-selection.test.ts",
+        "sha256": "6714021f5a5a402a702d6b1fc556ecbd847285918e9aa7602ba77bc498530b1a"
+      },
+      {
+        "path": "tests/user-raycast-runtime.test.ts",
+        "sha256": "e5e1ffbaf6122a03e9b273c00dd073c62b5c18d53343f152dd31d5dedca1da64"
+      },
+      {
+        "path": "tests/user-raycast-environment.test.ts",
+        "sha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6"
+      },
+      {
+        "path": "tests/user-raycast-installation-ipc.test.ts",
+        "sha256": "daa24c2e1dc8fa4f310a31d997ea6a18f9939f85aea294d413450229a677687c"
+      },
+      {
+        "path": "tests/user-raycast-installation-main.test.ts",
+        "sha256": "7adf272fd8787a93185ef713e7fefcda0260b9e3dd5b3dfd71f1bbd02b5fde42"
+      },
+      {
+        "path": "tests/user-raycast-installation-contract.test.ts",
+        "sha256": "150fa81295ee750ab40552b033710186aaefe93455a6aa4c65fb7b8830b349db"
+      },
+      {
+        "path": "tests/user-raycast-build.test.ts",
+        "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
+      },
+      {
+        "path": "tests/user-raycast-cross-command.test.ts",
+        "sha256": "b67a5c35730e605cbfcfa3756d9902a71959616fcaa136f96ee61d37d312da75"
+      }
+    ],
+    "stopped": true,
+    "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-source-outputs-committed-regression-20261019 --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-source-output.test.ts tests/user-raycast-source-helper-runtime.test.ts tests/user-raycast-helper-modes.test.ts tests/user-raycast-helper-source-modes.test.ts tests/user-raycast-helper-runtime.test.ts tests/user-raycast-install.test.ts tests/user-raycast-registry.test.ts tests/user-raycast-git-fallback.test.ts tests/user-raycast-source-build.test.ts tests/trusted-raycast-artifact-admission.test.ts tests/trusted-raycast-artifact-compatibility.test.ts tests/user-raycast-installed-inventory.test.ts tests/user-raycast-argument-install.test.ts tests/user-raycast-catalog.test.ts tests/user-raycast-command-target.test.ts tests/user-raycast-install-selection.test.ts tests/user-raycast-runtime.test.ts tests/user-raycast-environment.test.ts tests/user-raycast-installation-ipc.test.ts tests/user-raycast-installation-main.test.ts tests/user-raycast-installation-contract.test.ts tests/user-raycast-build.test.ts tests/user-raycast-cross-command.test.ts"
+  },
+  "finalCompiler": {
+    "label": "raycast-source-outputs-retained-final-types-20261019",
+    "terminalExitCode": 0,
+    "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+    "rootPath": "/tmp/raycast-source-outputs-retained-final-types-20261019-root.json",
+    "rootSha256": "8311cc426a7d3d619007726fcc346667bf0c7c03f0d855b69795d00c12db6148",
+    "manifestPath": "/tmp/raycast-source-outputs-retained-final-types-20261019-manifest.json",
+    "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+    "wrapper": 62042,
+    "rootGroup": 62043,
+    "log": "/tmp/raycast-source-outputs-retained-final-types-20261019.log",
+    "files": [],
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests": null,
+    "pass": null,
+    "fail": null,
+    "cancelled": null,
+    "skipped": null,
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--pretty",
+      "false"
+    ],
+    "filePins": [],
+    "stopped": true,
+    "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-source-outputs-retained-final-types-20261019 node_modules/typescript/bin/tsc --noEmit --pretty false"
+  },
+  "independent": {
+    "label": "source-build-independent-final-20261019",
+    "terminalExitCode": 0,
+    "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+    "rootPath": "/tmp/source-build-independent-final-20261019-root.json",
+    "rootSha256": "a1cd90c46d86bbeea765dfdb39ba2841f9dd25b753fc49e955c4caa44a38b7ac",
+    "manifestPath": "/tmp/source-build-independent-final-20261019-manifest.json",
+    "manifestSha256": "ec74e36e87ffa2c3ef8ddaf2cffeec63b2a6bc95acda9a09091e66a32801c561",
+    "wrapper": 62604,
+    "rootGroup": 62605,
+    "log": "/tmp/source-build-independent-final-20261019.log",
+    "files": [
+      "tests/user-raycast-source-output.test.ts",
+      "tests/user-raycast-source-helper-runtime.test.ts",
+      "tests/user-raycast-source-build.test.ts",
+      "tests/user-raycast-install.test.ts",
+      "tests/user-raycast-catalog.test.ts",
+      "tests/user-raycast-helper-modes.test.ts",
+      "tests/trusted-raycast-artifact-admission.test.ts"
+    ],
+    "logSha256": "b63e900cac579e7764a245687cdc06b97af6e1fd82313e051d40892f8f9ad33e",
+    "tests": 101,
+    "pass": 101,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "tests/user-raycast-source-output.test.ts",
+      "tests/user-raycast-source-helper-runtime.test.ts",
+      "tests/user-raycast-source-build.test.ts",
+      "tests/user-raycast-install.test.ts",
+      "tests/user-raycast-catalog.test.ts",
+      "tests/user-raycast-helper-modes.test.ts",
+      "tests/trusted-raycast-artifact-admission.test.ts"
+    ],
+    "filePins": [
+      {
+        "path": "tests/user-raycast-source-output.test.ts",
+        "sha256": "cf1570cd3b8d82740aaad13de6272bfaa5696554ab7a25758387a56a740865a9"
+      },
+      {
+        "path": "tests/user-raycast-source-helper-runtime.test.ts",
+        "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+      },
+      {
+        "path": "tests/user-raycast-source-build.test.ts",
+        "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+      },
+      {
+        "path": "tests/user-raycast-install.test.ts",
+        "sha256": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0"
+      },
+      {
+        "path": "tests/user-raycast-catalog.test.ts",
+        "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4"
+      },
+      {
+        "path": "tests/user-raycast-helper-modes.test.ts",
+        "sha256": "05f1a253c91bcc0d78b72031e352976108a6dfa5fc6bfa931e2b6a5191d0ec4b"
+      },
+      {
+        "path": "tests/trusted-raycast-artifact-admission.test.ts",
+        "sha256": "95afdd31f8c466c910f8f4c8f369eaadb488c7b34a3f1db7f401a71f9d89bdea"
+      }
+    ],
+    "stopped": true,
+    "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs source-build-independent-final-20261019 --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-source-output.test.ts tests/user-raycast-source-helper-runtime.test.ts tests/user-raycast-source-build.test.ts tests/user-raycast-install.test.ts tests/user-raycast-catalog.test.ts tests/user-raycast-helper-modes.test.ts tests/trusted-raycast-artifact-admission.test.ts"
+  },
+  "runs": [
+    {
+      "label": "raycast-source-outputs-cancel-corrected-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-cancel-corrected-20261019-root.json",
+      "rootSha256": "766d12c772095f93fa297cf620ac2a1cb60fb76a6a5e94836a095fc9ba9ffeae",
+      "manifestPath": "/tmp/raycast-source-outputs-cancel-corrected-20261019-manifest.json",
+      "manifestSha256": "a97803f65e9c4a3c6a323266c9f767db85b8247f01606f9db059a74902de6512",
+      "wrapper": 61785,
+      "rootGroup": 61786,
+      "log": "/tmp/raycast-source-outputs-cancel-corrected-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts"
+      ],
+      "logSha256": "4996e6c9794aeaf4cfd154c1a432e76c8c03abbfa79bbf69d0f04a5ab32c704a",
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "32cd2fff297378e8133f4d3174ccdb0653767febf2b7cd2a1778d9dfbfee474c"
+        },
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-cancel-types-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-cancel-types-20261019-root.json",
+      "rootSha256": "445633409ff4243adcf6358df39886481308bafd680377f397e603692f65f99e",
+      "manifestPath": "/tmp/raycast-source-outputs-cancel-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "wrapper": 61862,
+      "rootGroup": 61869,
+      "log": "/tmp/raycast-source-outputs-cancel-types-20261019.log",
+      "files": [],
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-capacity-types-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-capacity-types-20261019-root.json",
+      "rootSha256": "84252a04f13e2f2c0335c0fdf329afbf59c3d7d8ec6abe290588a6a6e1a129ae",
+      "manifestPath": "/tmp/raycast-source-outputs-capacity-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "wrapper": 61506,
+      "rootGroup": 61507,
+      "log": "/tmp/raycast-source-outputs-capacity-types-20261019.log",
+      "files": [],
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-committed-regression-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-committed-regression-20261019-root.json",
+      "rootSha256": "95ef31ff22380760f015a9cbb35c051643344292053dfc3b8afe7dfce020f699",
+      "manifestPath": "/tmp/raycast-source-outputs-committed-regression-20261019-manifest.json",
+      "manifestSha256": "eb47acc1d24887eab937564ca106a317b89a50b544f6161ff950059f65ae86d2",
+      "wrapper": 62145,
+      "rootGroup": 62146,
+      "log": "/tmp/raycast-source-outputs-committed-regression-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-helper-runtime.test.ts",
+        "tests/user-raycast-helper-modes.test.ts",
+        "tests/user-raycast-helper-source-modes.test.ts",
+        "tests/user-raycast-helper-runtime.test.ts",
+        "tests/user-raycast-install.test.ts",
+        "tests/user-raycast-registry.test.ts",
+        "tests/user-raycast-git-fallback.test.ts",
+        "tests/user-raycast-source-build.test.ts",
+        "tests/trusted-raycast-artifact-admission.test.ts",
+        "tests/trusted-raycast-artifact-compatibility.test.ts",
+        "tests/user-raycast-installed-inventory.test.ts",
+        "tests/user-raycast-argument-install.test.ts",
+        "tests/user-raycast-catalog.test.ts",
+        "tests/user-raycast-command-target.test.ts",
+        "tests/user-raycast-install-selection.test.ts",
+        "tests/user-raycast-runtime.test.ts",
+        "tests/user-raycast-environment.test.ts",
+        "tests/user-raycast-installation-ipc.test.ts",
+        "tests/user-raycast-installation-main.test.ts",
+        "tests/user-raycast-installation-contract.test.ts",
+        "tests/user-raycast-build.test.ts",
+        "tests/user-raycast-cross-command.test.ts"
+      ],
+      "logSha256": "6d3c17a8aae7b265d0ed61b66de5dada3e9a645db3019418e8d668a705848b6c",
+      "tests": 225,
+      "pass": 225,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-helper-runtime.test.ts",
+        "tests/user-raycast-helper-modes.test.ts",
+        "tests/user-raycast-helper-source-modes.test.ts",
+        "tests/user-raycast-helper-runtime.test.ts",
+        "tests/user-raycast-install.test.ts",
+        "tests/user-raycast-registry.test.ts",
+        "tests/user-raycast-git-fallback.test.ts",
+        "tests/user-raycast-source-build.test.ts",
+        "tests/trusted-raycast-artifact-admission.test.ts",
+        "tests/trusted-raycast-artifact-compatibility.test.ts",
+        "tests/user-raycast-installed-inventory.test.ts",
+        "tests/user-raycast-argument-install.test.ts",
+        "tests/user-raycast-catalog.test.ts",
+        "tests/user-raycast-command-target.test.ts",
+        "tests/user-raycast-install-selection.test.ts",
+        "tests/user-raycast-runtime.test.ts",
+        "tests/user-raycast-environment.test.ts",
+        "tests/user-raycast-installation-ipc.test.ts",
+        "tests/user-raycast-installation-main.test.ts",
+        "tests/user-raycast-installation-contract.test.ts",
+        "tests/user-raycast-build.test.ts",
+        "tests/user-raycast-cross-command.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "cf1570cd3b8d82740aaad13de6272bfaa5696554ab7a25758387a56a740865a9"
+        },
+        {
+          "path": "tests/user-raycast-source-helper-runtime.test.ts",
+          "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+        },
+        {
+          "path": "tests/user-raycast-helper-modes.test.ts",
+          "sha256": "05f1a253c91bcc0d78b72031e352976108a6dfa5fc6bfa931e2b6a5191d0ec4b"
+        },
+        {
+          "path": "tests/user-raycast-helper-source-modes.test.ts",
+          "sha256": "d836363132a3e89ba1c6492fd244b68a5fbb70919687138a37cf7dec70a17ab8"
+        },
+        {
+          "path": "tests/user-raycast-helper-runtime.test.ts",
+          "sha256": "38c213c454688619b80a11b4d72acfee1328ff527bd7e97dd5e60d6b03cb1c13"
+        },
+        {
+          "path": "tests/user-raycast-install.test.ts",
+          "sha256": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0"
+        },
+        {
+          "path": "tests/user-raycast-registry.test.ts",
+          "sha256": "c3082e4884df85a5dfebdcc9b79dcbe911c3df1e23b94bf4a52b6687296be34b"
+        },
+        {
+          "path": "tests/user-raycast-git-fallback.test.ts",
+          "sha256": "ac90b449af49b865c59d83138f9607f6c72ff5e3f28dcd30ed93986917a35efc"
+        },
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+        },
+        {
+          "path": "tests/trusted-raycast-artifact-admission.test.ts",
+          "sha256": "95afdd31f8c466c910f8f4c8f369eaadb488c7b34a3f1db7f401a71f9d89bdea"
+        },
+        {
+          "path": "tests/trusted-raycast-artifact-compatibility.test.ts",
+          "sha256": "e8ae590d2fdd3ce6a7015a554f69894e4b10c92975f6cfff4ceac78052f5e7b1"
+        },
+        {
+          "path": "tests/user-raycast-installed-inventory.test.ts",
+          "sha256": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73"
+        },
+        {
+          "path": "tests/user-raycast-argument-install.test.ts",
+          "sha256": "1c424e874eb4d5c23d7527eaf3dc4b3606434a6d90c4496a094ad3f3d8b64333"
+        },
+        {
+          "path": "tests/user-raycast-catalog.test.ts",
+          "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4"
+        },
+        {
+          "path": "tests/user-raycast-command-target.test.ts",
+          "sha256": "66ef434969d2255d7130b25190b25c581ca82d317f7740b4303dcd23ea3a83ed"
+        },
+        {
+          "path": "tests/user-raycast-install-selection.test.ts",
+          "sha256": "6714021f5a5a402a702d6b1fc556ecbd847285918e9aa7602ba77bc498530b1a"
+        },
+        {
+          "path": "tests/user-raycast-runtime.test.ts",
+          "sha256": "e5e1ffbaf6122a03e9b273c00dd073c62b5c18d53343f152dd31d5dedca1da64"
+        },
+        {
+          "path": "tests/user-raycast-environment.test.ts",
+          "sha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6"
+        },
+        {
+          "path": "tests/user-raycast-installation-ipc.test.ts",
+          "sha256": "daa24c2e1dc8fa4f310a31d997ea6a18f9939f85aea294d413450229a677687c"
+        },
+        {
+          "path": "tests/user-raycast-installation-main.test.ts",
+          "sha256": "7adf272fd8787a93185ef713e7fefcda0260b9e3dd5b3dfd71f1bbd02b5fde42"
+        },
+        {
+          "path": "tests/user-raycast-installation-contract.test.ts",
+          "sha256": "150fa81295ee750ab40552b033710186aaefe93455a6aa4c65fb7b8830b349db"
+        },
+        {
+          "path": "tests/user-raycast-build.test.ts",
+          "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
+        },
+        {
+          "path": "tests/user-raycast-cross-command.test.ts",
+          "sha256": "b67a5c35730e605cbfcfa3756d9902a71959616fcaa136f96ee61d37d312da75"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-complete-red-20261019",
+      "terminalExitCode": 1,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-complete-red-20261019-root.json",
+      "rootSha256": "1459c1067baf74a66ec791811b25014f350ee01f0dea458333d028ea4bd15ca9",
+      "manifestPath": "/tmp/raycast-source-outputs-complete-red-20261019-manifest.json",
+      "manifestSha256": "96deac1a1d9ec559e747fd943a8911bd2f3174987d5118c9f03be021a7815d10",
+      "wrapper": 60612,
+      "rootGroup": 60613,
+      "log": "/tmp/raycast-source-outputs-complete-red-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "logSha256": "650f5d76f8fa453483f0d10be44c6980c490c4a1a49b595debfce4ac13a8d758",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "8fda403b5ceca177886409e6cffc230389323ba39290a6689d9c3f48e2ceb4f7"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-failure-boundaries-20261019",
+      "terminalExitCode": 1,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-failure-boundaries-20261019-root.json",
+      "rootSha256": "4bcebeda09f5438d438b6b576a113ca7f34ca2f07ccc6125a81ef5b93955cfd7",
+      "manifestPath": "/tmp/raycast-source-outputs-failure-boundaries-20261019-manifest.json",
+      "manifestSha256": "05524676ab5ca0989eeae8f939f1805a9f827572a73575284b356eebd80ace6a",
+      "wrapper": 61728,
+      "rootGroup": 61729,
+      "log": "/tmp/raycast-source-outputs-failure-boundaries-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "logSha256": "583232785a104db6890f2420d80749de67069327f95412ad77bf72b28baffbb9",
+      "tests": 23,
+      "pass": 22,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "23439c2f4b33051ef701e6157601dc8d71f41085d96f6df158d84043f9e76533"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-failure-types-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-failure-types-20261019-root.json",
+      "rootSha256": "f69c8654db4d66ec733ae506e40763c0c04029bf67b9fb8d3180ac689e0efa0d",
+      "manifestPath": "/tmp/raycast-source-outputs-failure-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "wrapper": 61748,
+      "rootGroup": 61751,
+      "log": "/tmp/raycast-source-outputs-failure-types-20261019.log",
+      "files": [],
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-graphs-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-graphs-20261019-root.json",
+      "rootSha256": "40669b094c44aab8315481ec3e3106e26ad0e1b37a5e4bc618283614a25585a7",
+      "manifestPath": "/tmp/raycast-source-outputs-graphs-20261019-manifest.json",
+      "manifestSha256": "1d991b56a31a51adb6a8aaac3dc65fc8ed9d25137ed558f84970d566ee7d8d1d",
+      "wrapper": 62425,
+      "rootGroup": 62426,
+      "log": "/tmp/raycast-source-outputs-graphs-20261019.log",
+      "files": [],
+      "logSha256": "02ca0e54ca61828e67ce005574bdabc90716d5c36a7d0a02ab5fc8c82b49a1fd",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "/tmp/tockteam-raycast-source-outputs-graphs-20261019.mjs",
+        "/tmp/tockteam-raycast-source-outputs-final-graphs-20261019.json"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-initial-types-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-initial-types-20261019-root.json",
+      "rootSha256": "d84da6efd33ac300bb3280cf90fbdca1bcfaa9ad8e56f5fa416e04c10115f29c",
+      "manifestPath": "/tmp/raycast-source-outputs-initial-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "wrapper": 61061,
+      "rootGroup": 61062,
+      "log": "/tmp/raycast-source-outputs-initial-types-20261019.log",
+      "files": [],
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-menu-capacity-green-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-menu-capacity-green-20261019-root.json",
+      "rootSha256": "3397cffa7d27c67dc2acf72454557127382a6d0d35bcc046736ac89c07065c21",
+      "manifestPath": "/tmp/raycast-source-outputs-menu-capacity-green-20261019-manifest.json",
+      "manifestSha256": "07c6b1f80ad57c3756aea814dea5135ca2fe25fcb98b1297e522dff68b8a3c85",
+      "wrapper": 61505,
+      "rootGroup": 61508,
+      "log": "/tmp/raycast-source-outputs-menu-capacity-green-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts"
+      ],
+      "logSha256": "ee40b9946edd5c52fca01da456468aea690b9434ea977cc75351175fe0ec7d45",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "c7eb71123e3a4768952d6d9eba3845e42c96ad79c452510f173a40821b9eb511"
+        },
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-menu-capacity-red-20261019",
+      "terminalExitCode": 1,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-menu-capacity-red-20261019-root.json",
+      "rootSha256": "038ed6352cdc6a6997c6d88326adb12bef6ea5cf736764729c6a645d6878e9ff",
+      "manifestPath": "/tmp/raycast-source-outputs-menu-capacity-red-20261019-manifest.json",
+      "manifestSha256": "e2b740bb9e734d83015728b838623aef556870161cdeaaecaebb7573fe768d38",
+      "wrapper": 61492,
+      "rootGroup": 61493,
+      "log": "/tmp/raycast-source-outputs-menu-capacity-red-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "logSha256": "83a9de1e4089a339eb37ad7f1e5db0d1828b6ff61ebdbac9dd33972b6456f709",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=90000",
+        "--test-name-pattern",
+        "compatibility menu icon",
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "c7eb71123e3a4768952d6d9eba3845e42c96ad79c452510f173a40821b9eb511"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-module-type-green-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-module-type-green-20261019-root.json",
+      "rootSha256": "aae97ae25198a5b418c6d444458b85a435b6036b1e680273c1a0f2462357d0a1",
+      "manifestPath": "/tmp/raycast-source-outputs-module-type-green-20261019-manifest.json",
+      "manifestSha256": "9372b8500f2a1e7e664ecdce94456990fd50248aaf4377f30358f57d960f6e21",
+      "wrapper": 61930,
+      "rootGroup": 61931,
+      "log": "/tmp/raycast-source-outputs-module-type-green-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts",
+        "tests/user-raycast-source-helper-runtime.test.ts"
+      ],
+      "logSha256": "7a097ee95cdddbbba33b5187e6fc49e9c341e6c4f5d5adc66196a903ba085141",
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts",
+        "tests/user-raycast-source-helper-runtime.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "961de7f33f1c92e94a3411429f7e6b7f9431a1f871baec1050daadad0d2b00ec"
+        },
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+        },
+        {
+          "path": "tests/user-raycast-source-helper-runtime.test.ts",
+          "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-module-type-red-20261019",
+      "terminalExitCode": 1,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-module-type-red-20261019-root.json",
+      "rootSha256": "e41794abd8c6bd4e67c7afa92faf048b4335043fe40d964b67696e2a8dee60b2",
+      "manifestPath": "/tmp/raycast-source-outputs-module-type-red-20261019-manifest.json",
+      "manifestSha256": "d4840991964a99d89f85781104251dae4c1e949219ba40cbe65bb15cfe29fcbd",
+      "wrapper": 61918,
+      "rootGroup": 61919,
+      "log": "/tmp/raycast-source-outputs-module-type-red-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "logSha256": "2ebaef4fc83780973f8f6e4c17a3bca0b90334a9224281c276a5a2dfe1840808",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-name-pattern=module source manifest",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "961de7f33f1c92e94a3411429f7e6b7f9431a1f871baec1050daadad0d2b00ec"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-module-type-types-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-module-type-types-20261019-root.json",
+      "rootSha256": "cc35a3e9f6932906ebaea90d95073bb769c013f9cc278369975d713a6b5bff3c",
+      "manifestPath": "/tmp/raycast-source-outputs-module-type-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "wrapper": 61946,
+      "rootGroup": 61947,
+      "log": "/tmp/raycast-source-outputs-module-type-types-20261019.log",
+      "files": [],
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-provider-corrected-green-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-provider-corrected-green-20261019-root.json",
+      "rootSha256": "6cdcbb1f22e58c48d65bf21c0858782bd276ebea5dade2e3f5aee1b7ce1a0bf5",
+      "manifestPath": "/tmp/raycast-source-outputs-provider-corrected-green-20261019-manifest.json",
+      "manifestSha256": "62cab9d5e1deaf08376f5bbb1932c621290a84b762a7da453f6f117f95ed9c15",
+      "wrapper": 61468,
+      "rootGroup": 61470,
+      "log": "/tmp/raycast-source-outputs-provider-corrected-green-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts"
+      ],
+      "logSha256": "c0d1a6543f32655c55706b792320f74d98aa84ef8328da8cdd47a84beeef4635",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "a8720c3e3d7ea3153661a85c031f48e98eacdcb60ad9e74eb5f3020dc6b04324"
+        },
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-provider-corrected-types-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-provider-corrected-types-20261019-root.json",
+      "rootSha256": "4a719aff4d48dd0231f4b3fcdb202ccfc2f5ae6dfd383a7d26e62165fca6102b",
+      "manifestPath": "/tmp/raycast-source-outputs-provider-corrected-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "wrapper": 61467,
+      "rootGroup": 61469,
+      "log": "/tmp/raycast-source-outputs-provider-corrected-types-20261019.log",
+      "files": [],
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-provider-green-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-provider-green-20261019-root.json",
+      "rootSha256": "3b1183e4a51a309aa7c0c59f3ab45cd8f49e59225e003a9939fad326c030ed3d",
+      "manifestPath": "/tmp/raycast-source-outputs-provider-green-20261019-manifest.json",
+      "manifestSha256": "2759e91dbc9743339f7112fe4b22952cf0f3f725dc4c55a970b401cbf61fabae",
+      "wrapper": 61382,
+      "rootGroup": 61385,
+      "log": "/tmp/raycast-source-outputs-provider-green-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts"
+      ],
+      "logSha256": "4f6d4886dcec1b8e1f24fc02c5f9c2f2f203807d4c0d9a82496a581a01726e10",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "929567eeda710c8535ba7aebb0f4cba7d2374512d8b07f4d81d37be227fb75bf"
+        },
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-provider-red-20261019",
+      "terminalExitCode": 1,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-provider-red-20261019-root.json",
+      "rootSha256": "0239ea8c770b0cd60da0c2a53ea027d5f18645d749bbe542058aaddfe9617750",
+      "manifestPath": "/tmp/raycast-source-outputs-provider-red-20261019-manifest.json",
+      "manifestSha256": "4b53b4240983ea1825bd09b635fdf350458210334395d443838c57ab8173ad2c",
+      "wrapper": 61365,
+      "rootGroup": 61366,
+      "log": "/tmp/raycast-source-outputs-provider-red-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "logSha256": "6b9cee23fc40be0a4f63c1109848579ae10784ec739999e9a1a5b2e07acc0539",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=90000",
+        "--test-name-pattern",
+        "unsupported AI provider",
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "929567eeda710c8535ba7aebb0f4cba7d2374512d8b07f4d81d37be227fb75bf"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-provider-types-20261019",
+      "terminalExitCode": 2,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-provider-types-20261019-root.json",
+      "rootSha256": "7c24ea91b0d3ae6598e30a4a4eac68e4b6d1aea7bcaf0fc40e79f96cc94c257b",
+      "manifestPath": "/tmp/raycast-source-outputs-provider-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "wrapper": 61383,
+      "rootGroup": 61384,
+      "log": "/tmp/raycast-source-outputs-provider-types-20261019.log",
+      "files": [],
+      "logSha256": "4068056f4180848c88f7fd425003505c9f93b057bda170367daf792bf8deb5e3",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-retained-final-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-retained-final-20261019-root.json",
+      "rootSha256": "28c761ed4b335fa65429caca421d22674b663fc1d1ec97789e094cf6a278b2be",
+      "manifestPath": "/tmp/raycast-source-outputs-retained-final-20261019-manifest.json",
+      "manifestSha256": "5483249f2e04439e130eaabb875bef421f5f51acc8c935e8fe453386edc15b57",
+      "wrapper": 62027,
+      "rootGroup": 62028,
+      "log": "/tmp/raycast-source-outputs-retained-final-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts",
+        "tests/user-raycast-source-helper-runtime.test.ts"
+      ],
+      "logSha256": "3d9af55db686c9dd905463faa04c1ca0ca3d79eb4953f11d0efeac163fef3d83",
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-build.test.ts",
+        "tests/user-raycast-source-helper-runtime.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "cf1570cd3b8d82740aaad13de6272bfaa5696554ab7a25758387a56a740865a9"
+        },
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+        },
+        {
+          "path": "tests/user-raycast-source-helper-runtime.test.ts",
+          "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-retained-final-types-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-retained-final-types-20261019-root.json",
+      "rootSha256": "8311cc426a7d3d619007726fcc346667bf0c7c03f0d855b69795d00c12db6148",
+      "manifestPath": "/tmp/raycast-source-outputs-retained-final-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "wrapper": 62042,
+      "rootGroup": 62043,
+      "log": "/tmp/raycast-source-outputs-retained-final-types-20261019.log",
+      "files": [],
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "cancelled": null,
+      "skipped": null,
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "filePins": [],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-sdk-contract-green-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-sdk-contract-green-20261019-root.json",
+      "rootSha256": "36a944b79365e13c95ef3bb2750c3a3ccb2e95ccd60b9093f2f26377f8350e80",
+      "manifestPath": "/tmp/raycast-source-outputs-sdk-contract-green-20261019-manifest.json",
+      "manifestSha256": "b6669548400c4521c5c3b7f48d7eba19a6a47254d1c335fa460a8aa1a61ca332",
+      "wrapper": 61056,
+      "rootGroup": 61057,
+      "log": "/tmp/raycast-source-outputs-sdk-contract-green-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "logSha256": "ba5efd8923030c6672192d1783e68918074701ce9c21f53aa8cd0061de5093b1",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "09f8bc9d19347480e69852ac6b19ecc838908eef7ebca3e227a7c6c8492805b4"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "raycast-source-outputs-sdk-contract-red-20261019",
+      "terminalExitCode": 1,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/raycast-source-outputs-sdk-contract-red-20261019-root.json",
+      "rootSha256": "67a12ae8e9bee2ad0e2b150a460da863ccb810fc1b0b63f3776558daf34598eb",
+      "manifestPath": "/tmp/raycast-source-outputs-sdk-contract-red-20261019-manifest.json",
+      "manifestSha256": "b6669548400c4521c5c3b7f48d7eba19a6a47254d1c335fa460a8aa1a61ca332",
+      "wrapper": 60899,
+      "rootGroup": 60900,
+      "log": "/tmp/raycast-source-outputs-sdk-contract-red-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "logSha256": "2e7730b9bf4a45ec8471dbcb54eb2d22504ef168c0f26327f7511c13f0b24f60",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "09f8bc9d19347480e69852ac6b19ecc838908eef7ebca3e227a7c6c8492805b4"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "source-build-independent-final-20261019",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/source-build-independent-final-20261019-root.json",
+      "rootSha256": "a1cd90c46d86bbeea765dfdb39ba2841f9dd25b753fc49e955c4caa44a38b7ac",
+      "manifestPath": "/tmp/source-build-independent-final-20261019-manifest.json",
+      "manifestSha256": "ec74e36e87ffa2c3ef8ddaf2cffeec63b2a6bc95acda9a09091e66a32801c561",
+      "wrapper": 62604,
+      "rootGroup": 62605,
+      "log": "/tmp/source-build-independent-final-20261019.log",
+      "files": [
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-helper-runtime.test.ts",
+        "tests/user-raycast-source-build.test.ts",
+        "tests/user-raycast-install.test.ts",
+        "tests/user-raycast-catalog.test.ts",
+        "tests/user-raycast-helper-modes.test.ts",
+        "tests/trusted-raycast-artifact-admission.test.ts"
+      ],
+      "logSha256": "b63e900cac579e7764a245687cdc06b97af6e1fd82313e051d40892f8f9ad33e",
+      "tests": 101,
+      "pass": 101,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-helper-runtime.test.ts",
+        "tests/user-raycast-source-build.test.ts",
+        "tests/user-raycast-install.test.ts",
+        "tests/user-raycast-catalog.test.ts",
+        "tests/user-raycast-helper-modes.test.ts",
+        "tests/trusted-raycast-artifact-admission.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-output.test.ts",
+          "sha256": "cf1570cd3b8d82740aaad13de6272bfaa5696554ab7a25758387a56a740865a9"
+        },
+        {
+          "path": "tests/user-raycast-source-helper-runtime.test.ts",
+          "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+        },
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+        },
+        {
+          "path": "tests/user-raycast-install.test.ts",
+          "sha256": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0"
+        },
+        {
+          "path": "tests/user-raycast-catalog.test.ts",
+          "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4"
+        },
+        {
+          "path": "tests/user-raycast-helper-modes.test.ts",
+          "sha256": "05f1a253c91bcc0d78b72031e352976108a6dfa5fc6bfa931e2b6a5191d0ec4b"
+        },
+        {
+          "path": "tests/trusted-raycast-artifact-admission.test.ts",
+          "sha256": "95afdd31f8c466c910f8f4c8f369eaadb488c7b34a3f1db7f401a71f9d89bdea"
+        }
+      ],
+      "stopped": true
+    },
+    {
+      "label": "source-helper-runtime-focused",
+      "terminalExitCode": 0,
+      "exitEvidence": "Terminal tool result; root record alone does not encode exit status",
+      "rootPath": "/tmp/source-helper-runtime-focused-root.json",
+      "rootSha256": "7199cdfcb6a73403b8e7a56bebf83481da86df35bcac253f08542a714bb8f44f",
+      "manifestPath": "/tmp/source-helper-runtime-focused-manifest.json",
+      "manifestSha256": "8335e7e7b2d953939bc94163b4260f9462ed7fd3818ebb138e8d3e5cf077142f",
+      "wrapper": 61825,
+      "rootGroup": 61826,
+      "log": "/tmp/source-helper-runtime-focused.log",
+      "files": [
+        "tests/user-raycast-source-helper-runtime.test.ts"
+      ],
+      "logSha256": "9e4d92054ac4d6dd7f9df171c2bc87b786884bd49f5cfd19940ecbc5ada40a37",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "args": [
+        "--test",
+        "--test-timeout=20000",
+        "tests/user-raycast-source-helper-runtime.test.ts"
+      ],
+      "filePins": [
+        {
+          "path": "tests/user-raycast-source-helper-runtime.test.ts",
+          "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+        }
+      ],
+      "stopped": true
+    }
+  ],
+  "review": {
+    "agent": "/root/preference_application_lifecycle_review",
+    "allThreeReferencesApplied": true,
+    "parentAllThreeReferencesApplied": true,
+    "unresolvedConfirmedSourceFindings": 0,
+    "scratchDiskBudget": "Remaining operational limit, not account filesystem confinement; documented and not counted as a confirmed new sandbox violation."
+  },
+  "graph": {
+    "path": "/tmp/tockteam-raycast-source-outputs-final-graphs-20261019.json",
+    "sha256": "809eb872ed6b357973f657cd11566001d3a20036d8781f83c69a6b84aedcd31e",
+    "write": false,
+    "serviceStopped": true,
+    "entries": [
+      {
+        "entry": "src/user-raycast-install.ts",
+        "inputs": 23,
+        "addedInputs": [],
+        "beforeBytes": 107818,
+        "afterBytes": 107818,
+        "deltaBytes": 0,
+        "externals": [
+          "node:crypto",
+          "node:fs",
+          "node:path"
+        ]
+      },
+      {
+        "entry": "src/user-raycast-registry.ts",
+        "inputs": 26,
+        "addedInputs": [],
+        "beforeBytes": 30734,
+        "afterBytes": 30734,
+        "deltaBytes": 0,
+        "externals": [
+          "node:child_process",
+          "node:crypto",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ]
+      },
+      {
+        "entry": "src/user-raycast-source-build.ts",
+        "inputs": 26,
+        "addedInputs": [
+          "src/user-raycast-build-output.ts"
+        ],
+        "beforeBytes": 20453,
+        "afterBytes": 25121,
+        "deltaBytes": 4668,
+        "externals": [
+          "node:child_process",
+          "node:crypto",
+          "node:fs",
+          "node:path"
+        ]
+      },
+      {
+        "entry": "src/user-raycast-manager.ts",
+        "inputs": 40,
+        "addedInputs": [],
+        "beforeBytes": 203137,
+        "afterBytes": 203137,
+        "deltaBytes": 0,
+        "externals": [
+          "fast-xml-parser",
+          "mdast-util-from-markdown",
+          "mdast-util-gfm-table",
+          "micromark-extension-gfm-table",
+          "node:child_process",
+          "node:crypto",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ]
+      },
+      {
+        "entry": "src/user-raycast-child.ts",
+        "inputs": 168,
+        "addedInputs": [],
+        "beforeBytes": 709167,
+        "afterBytes": 709167,
+        "deltaBytes": 0,
+        "externals": [
+          "./api.mjs",
+          "node:async_hooks",
+          "node:crypto",
+          "node:fs",
+          "node:module",
+          "node:path",
+          "node:sqlite",
+          "node:url",
+          "react",
+          "react-reconciler"
+        ]
+      }
+    ]
+  },
+  "cleanup": {
+    "wrappers": [
+      {
+        "label": "raycast-source-outputs-cancel-corrected-20261019",
+        "wrapper": 61785,
+        "rootGroup": 61786,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-cancel-types-20261019",
+        "wrapper": 61862,
+        "rootGroup": 61869,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-capacity-types-20261019",
+        "wrapper": 61506,
+        "rootGroup": 61507,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-committed-regression-20261019",
+        "wrapper": 62145,
+        "rootGroup": 62146,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-complete-red-20261019",
+        "wrapper": 60612,
+        "rootGroup": 60613,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-failure-boundaries-20261019",
+        "wrapper": 61728,
+        "rootGroup": 61729,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-failure-types-20261019",
+        "wrapper": 61748,
+        "rootGroup": 61751,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-graphs-20261019",
+        "wrapper": 62425,
+        "rootGroup": 62426,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-initial-types-20261019",
+        "wrapper": 61061,
+        "rootGroup": 61062,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-menu-capacity-green-20261019",
+        "wrapper": 61505,
+        "rootGroup": 61508,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-menu-capacity-red-20261019",
+        "wrapper": 61492,
+        "rootGroup": 61493,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-module-type-green-20261019",
+        "wrapper": 61930,
+        "rootGroup": 61931,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-module-type-red-20261019",
+        "wrapper": 61918,
+        "rootGroup": 61919,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-module-type-types-20261019",
+        "wrapper": 61946,
+        "rootGroup": 61947,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-provider-corrected-green-20261019",
+        "wrapper": 61468,
+        "rootGroup": 61470,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-provider-corrected-types-20261019",
+        "wrapper": 61467,
+        "rootGroup": 61469,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-provider-green-20261019",
+        "wrapper": 61382,
+        "rootGroup": 61385,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-provider-red-20261019",
+        "wrapper": 61365,
+        "rootGroup": 61366,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-provider-types-20261019",
+        "wrapper": 61383,
+        "rootGroup": 61384,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-retained-final-20261019",
+        "wrapper": 62027,
+        "rootGroup": 62028,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-retained-final-types-20261019",
+        "wrapper": 62042,
+        "rootGroup": 62043,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-sdk-contract-green-20261019",
+        "wrapper": 61056,
+        "rootGroup": 61057,
+        "stopped": true
+      },
+      {
+        "label": "raycast-source-outputs-sdk-contract-red-20261019",
+        "wrapper": 60899,
+        "rootGroup": 60900,
+        "stopped": true
+      },
+      {
+        "label": "source-build-independent-final-20261019",
+        "wrapper": 62604,
+        "rootGroup": 62605,
+        "stopped": true
+      },
+      {
+        "label": "source-helper-runtime-focused",
+        "wrapper": 61825,
+        "rootGroup": 61826,
+        "stopped": true
+      }
+    ],
+    "reportedFixtureGroups": [
+      61390,
+      61393,
+      61394,
+      61395,
+      61474,
+      61477,
+      61478,
+      61479,
+      61512,
+      61515,
+      61516,
+      61517,
+      61731,
+      61732,
+      61733,
+      61734,
+      61735,
+      61736,
+      61737,
+      61738,
+      61739,
+      61740,
+      61741,
+      61742,
+      61743,
+      61744,
+      61745,
+      61746,
+      61752,
+      61753,
+      61754,
+      61755,
+      61756,
+      61757,
+      61758,
+      61759,
+      61760,
+      61761,
+      61762,
+      61763,
+      61764,
+      61765,
+      61766,
+      61767,
+      61768,
+      61769,
+      61770,
+      61771,
+      61789,
+      61790,
+      61791,
+      61792,
+      61793,
+      61794,
+      61795,
+      61796,
+      61797,
+      61798,
+      61799,
+      61801,
+      61802,
+      61803,
+      61804,
+      61805,
+      61806,
+      61807,
+      61808,
+      61809,
+      61810,
+      61811,
+      61812,
+      61813,
+      61814,
+      61815,
+      61816,
+      61817,
+      61818,
+      61819,
+      61820,
+      61823,
+      61824,
+      61829,
+      61830,
+      61831,
+      61832,
+      61833,
+      61834,
+      61836,
+      61838,
+      61841,
+      61842,
+      61843,
+      61922,
+      61926,
+      61935,
+      61936,
+      61938,
+      61939,
+      61940,
+      61941,
+      61942,
+      61943,
+      61944,
+      61948,
+      61949,
+      61951,
+      61952,
+      61953,
+      61954,
+      61955,
+      61956,
+      61957,
+      61958,
+      61959,
+      61970,
+      61971,
+      61972,
+      61973,
+      61974,
+      61975,
+      61976,
+      61977,
+      61978,
+      61979,
+      61980,
+      61981,
+      61982,
+      61983,
+      61984,
+      61985,
+      61988,
+      61989,
+      61990,
+      61991,
+      61992,
+      61993,
+      61994,
+      61995,
+      61996,
+      61997,
+      62032,
+      62033,
+      62035,
+      62036,
+      62037,
+      62038,
+      62039,
+      62040,
+      62041,
+      62045,
+      62047,
+      62048,
+      62049,
+      62050,
+      62051,
+      62052,
+      62053,
+      62054,
+      62055,
+      62056,
+      62057,
+      62058,
+      62059,
+      62060,
+      62061,
+      62064,
+      62065,
+      62066,
+      62067,
+      62068,
+      62081,
+      62082,
+      62086,
+      62087,
+      62088,
+      62089,
+      62090,
+      62091,
+      62094,
+      62095,
+      62096,
+      62097,
+      62098,
+      62099,
+      62100,
+      62101,
+      62184,
+      62208,
+      62216,
+      62217,
+      62221,
+      62224,
+      62225,
+      62228,
+      62230,
+      62233,
+      62234,
+      62238,
+      62240,
+      62241,
+      62244,
+      62246,
+      62279,
+      62286,
+      62299,
+      62300,
+      62353,
+      62355,
+      62359,
+      62360,
+      62363,
+      62364,
+      62371,
+      62372,
+      62375,
+      62376,
+      62379,
+      62380,
+      62385,
+      62387,
+      62391,
+      62394,
+      62395,
+      62396,
+      62397,
+      62398,
+      62400,
+      62403,
+      62406,
+      62407,
+      62408,
+      62412,
+      62415,
+      62417,
+      62418,
+      62423,
+      62435,
+      62457,
+      62459,
+      62462,
+      62463,
+      62464,
+      62467,
+      62470,
+      62471,
+      62473,
+      62475,
+      62477,
+      62479,
+      62482,
+      62483,
+      62484,
+      62485,
+      62487,
+      62490,
+      62491,
+      62492,
+      62493,
+      62496,
+      62498,
+      62499,
+      62502,
+      62504,
+      62510,
+      62511,
+      62512,
+      62514,
+      62516,
+      62517,
+      62518,
+      62520,
+      62521,
+      62523,
+      62524,
+      62526,
+      62527,
+      62528,
+      62530,
+      62532,
+      62533,
+      62534,
+      62536,
+      62537,
+      62539,
+      62540,
+      62542,
+      62543,
+      62544,
+      62546,
+      62547,
+      62549,
+      62550,
+      62552,
+      62553,
+      62554,
+      62556,
+      62561,
+      62562,
+      62563,
+      62565,
+      62566,
+      62567,
+      62569,
+      62571,
+      62572,
+      62573,
+      62575,
+      62576,
+      62578,
+      62579,
+      62581,
+      62583,
+      62584,
+      62586,
+      62588,
+      62590,
+      62593,
+      62595,
+      62597,
+      62599,
+      62601,
+      62603,
+      62614,
+      62616,
+      62617,
+      62618,
+      62619,
+      62622,
+      62623,
+      62625,
+      62627,
+      62628,
+      62629,
+      62630,
+      62633,
+      62634,
+      62635,
+      62636,
+      62637,
+      62638,
+      62640,
+      62643,
+      62644,
+      62645,
+      62647,
+      62648,
+      62649,
+      62651,
+      62652,
+      62653,
+      62655,
+      62656,
+      62657,
+      62659,
+      62660,
+      62661,
+      62663,
+      62664,
+      62665,
+      62666,
+      62667,
+      62669,
+      62670,
+      62671,
+      62673,
+      62674,
+      62675,
+      62677,
+      62678,
+      62679,
+      62681,
+      62682,
+      62683,
+      62684,
+      62685,
+      62688,
+      62689,
+      62690,
+      62691,
+      62692,
+      62693
+    ],
+    "reportedHelperPids": [
+      61837,
+      61844,
+      61950,
+      61998,
+      62046,
+      62102,
+      62222,
+      62231,
+      62239,
+      62419,
+      62589,
+      62632,
+      62694
+    ],
+    "otherReportedPids": [
+      61390,
+      61393,
+      61394,
+      61395,
+      61474,
+      61477,
+      61478,
+      61479,
+      61512,
+      61515,
+      61516,
+      61517,
+      61731,
+      61732,
+      61733,
+      61734,
+      61735,
+      61736,
+      61737,
+      61738,
+      61739,
+      61740,
+      61741,
+      61742,
+      61743,
+      61744,
+      61745,
+      61746,
+      61752,
+      61753,
+      61754,
+      61755,
+      61756,
+      61757,
+      61758,
+      61759,
+      61760,
+      61761,
+      61762,
+      61763,
+      61764,
+      61765,
+      61766,
+      61767,
+      61768,
+      61769,
+      61770,
+      61771,
+      61789,
+      61790,
+      61791,
+      61792,
+      61793,
+      61794,
+      61795,
+      61796,
+      61797,
+      61798,
+      61799,
+      61801,
+      61802,
+      61803,
+      61804,
+      61805,
+      61806,
+      61807,
+      61808,
+      61809,
+      61810,
+      61811,
+      61812,
+      61813,
+      61814,
+      61815,
+      61816,
+      61817,
+      61818,
+      61819,
+      61820,
+      61823,
+      61824,
+      61829,
+      61830,
+      61831,
+      61832,
+      61833,
+      61834,
+      61837,
+      61838,
+      61841,
+      61842,
+      61843,
+      61844,
+      61922,
+      61926,
+      61935,
+      61936,
+      61938,
+      61939,
+      61940,
+      61941,
+      61942,
+      61943,
+      61944,
+      61949,
+      61950,
+      61951,
+      61952,
+      61953,
+      61954,
+      61955,
+      61956,
+      61957,
+      61958,
+      61959,
+      61970,
+      61971,
+      61972,
+      61973,
+      61974,
+      61975,
+      61976,
+      61977,
+      61978,
+      61979,
+      61980,
+      61981,
+      61982,
+      61983,
+      61984,
+      61985,
+      61988,
+      61989,
+      61990,
+      61991,
+      61992,
+      61993,
+      61994,
+      61995,
+      61996,
+      61997,
+      61998,
+      62032,
+      62033,
+      62035,
+      62036,
+      62037,
+      62038,
+      62039,
+      62040,
+      62041,
+      62046,
+      62047,
+      62048,
+      62049,
+      62050,
+      62051,
+      62052,
+      62053,
+      62054,
+      62055,
+      62056,
+      62057,
+      62058,
+      62059,
+      62060,
+      62061,
+      62064,
+      62065,
+      62066,
+      62067,
+      62068,
+      62081,
+      62082,
+      62086,
+      62087,
+      62088,
+      62089,
+      62090,
+      62091,
+      62094,
+      62095,
+      62096,
+      62097,
+      62098,
+      62099,
+      62100,
+      62101,
+      62102,
+      62391,
+      62397,
+      62398,
+      62400,
+      62406,
+      62412,
+      62419,
+      62457,
+      62462,
+      62464,
+      62470,
+      62471,
+      62477,
+      62479,
+      62485,
+      62487,
+      62493,
+      62496,
+      62510,
+      62512,
+      62516,
+      62518,
+      62521,
+      62523,
+      62527,
+      62528,
+      62532,
+      62533,
+      62537,
+      62539,
+      62543,
+      62544,
+      62547,
+      62549,
+      62553,
+      62554,
+      62561,
+      62562,
+      62566,
+      62567,
+      62571,
+      62572,
+      62576,
+      62579,
+      62584,
+      62588,
+      62589,
+      62614,
+      62616,
+      62618,
+      62619,
+      62622,
+      62623,
+      62625,
+      62627,
+      62629,
+      62632,
+      62633,
+      62634,
+      62636,
+      62637,
+      62638,
+      62640,
+      62644,
+      62645,
+      62648,
+      62649,
+      62651,
+      62652,
+      62655,
+      62657,
+      62659,
+      62660,
+      62663,
+      62664,
+      62666,
+      62667,
+      62669,
+      62671,
+      62673,
+      62674,
+      62677,
+      62678,
+      62681,
+      62682,
+      62684,
+      62685,
+      62688,
+      62689,
+      62690,
+      62691,
+      62692,
+      62693,
+      62694
+    ],
+    "allRecordedReturnedESRCH": true,
+    "completeIndependentDescendantLaunchJournal": false,
+    "detail": "Final tests record fake npm/SDK/runtime/helper PIDs and assert full group exit. Initial failed cancellation fixture did not retain its worker journal; fresh process inspection found no matching source-output/SDK process. No claim that these log records independently enumerate all npm/compiler descendants."
+  },
+  "corrections": [
+    "Checkpoint 07bba34a was committed before the compiler result was inspected. The result was exit2 for test-only optional signal:undefined, fixed in df2c29ba; all final compiler checks passed. No history was rewritten.",
+    "The first new cancellation fixture passed wrong node -e argv indexes and failed its readiness assertion (22passed/1failed), not a product RED. The fixture now writes the correct ready file, aborts/joins an active build before cleanup and verifies worker/group exit. Corrected final tests pass.",
+    "Intermediate runs pin selected test files, not every transient production edit; only the final source/checkpoint and current graph have complete source hashes here."
+  ],
+  "limits": [
+    "16MiB-minus-reserved-metadata and 127files bound the admitted/published artifact, not transient SDK/npm/compiler disk use. Ignored regular source maps are not read or copied. Trusted build code retains account filesystem/network/process authority; no disk quota or sandbox is claimed.",
+    "macOS uses SDK dev mode with explicit private output, avoiding Windows Rust cross-compilation while retaining SDK Swift generation. No dist typecheck/minification equivalence is claimed. Source lock selects the installed CLI; official source inspection is version2.0.3 and other actual versions remain unverified.",
+    "No actual third-party SDK/build/native/Mach-O helper/signing, guarded Desktop, installed-release, real-command matrix or human acceptance occurred. Actual source assets may be transformed by the approved build tool and remain subject to separate built-artifact approval.",
+    "No product build/stage/install, GUI screenshot, worktree, push or user-profile mutation. Installed app unchanged; restart Electron after a later verified build/install."
+  ]
+}
