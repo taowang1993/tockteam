@@ -279,6 +279,29 @@ test('late composition events cannot reopen a dismissed picker or submit its dis
   } finally { f.close() }
 })
 
+test('dismissing after compositionend also retires its trailing input', async () => {
+  const f = await setup()
+  try {
+    f.emit(1, formTree('en', [], undefined, [], { searchable: true, filtering: false }))
+    const language = f.picker('Language')
+    language.click()
+    language.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    language.value = 'Fren'; language.dispatchEvent(new f.dom.window.InputEvent('input', { isComposing: true, bubbles: true }))
+    language.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { data: 'Fren', bubbles: true })); await flush()
+    assert.equal(language.getAttribute('aria-expanded'), 'true')
+    f.document.body.dispatchEvent(new f.dom.window.MouseEvent('pointerdown', { bubbles: true })); await flush()
+    const before = f.events.filter(event => event.kind === 'fieldSearchChanged').map(event => event.value)
+    language.dispatchEvent(new f.dom.window.InputEvent('beforeinput', { inputType: 'insertCompositionText', data: 'Fren', bubbles: true, cancelable: true }))
+    language.value = 'Fren'; language.dispatchEvent(new f.dom.window.InputEvent('input', { inputType: 'insertCompositionText', data: 'Fren', bubbles: true }))
+    await flush()
+    assert.equal(language.getAttribute('aria-expanded'), 'false')
+    assert.equal(language.value, 'English')
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldSearchChanged').map(event => event.value), before)
+    language.click(); f.query(language, 'en'); await flush()
+    assert.equal(f.events.filter(event => event.kind === 'fieldSearchChanged').at(-1)?.value, 'en', 'explicit reopening admits new edits after composition retirement')
+  } finally { f.close() }
+})
+
 test('form dropdown and tag picker expose searchable, accessible choice controls', async () => {
   const f = await setup()
   try {
