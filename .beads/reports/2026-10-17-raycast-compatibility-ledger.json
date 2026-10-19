@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "No-view mixed scheduling2da7c8d7 over saved state158e1e75/Host9ca21f5c: actual manual opt-in, one timer/flight, deadlines/full retirement/backoff/foreground priority;66focused/118related passed+8gated skips, independent and tsc0. Settings/launcher controls and full37-group/native/installed/human goal remain incomplete.",
+  "checkpoint": "Refresh Settings Host bridge4737bdaf over mixed scheduler2da7c8d7: safe per-command metadata, private-input exclusion, exact enable/disable actions and failure-safe restoration;35focused/84related/93independent overlapping,tsc0. Rendered Settings, launcher status/actions/Refresh Now and full37-group/native/installed/human goal remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "e5a52439a333fe08f3c32dd6e6ea17c4222a28944d7ee9e69259e7e934620299"
+      "sha256": "17d41d380f54206a3f8d944ab84a3a9fe944219edc6478952d9901ff2d3972f6"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -63,7 +63,7 @@
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "5437ef405093294bb6ed9002c2bd756de7f4e6c48f6716460b8a5a5eedef8237"
+      "sha256": "f027386f7fbc7356e8845b89744bf12605fe1ffe7d192c730833c676d9d11531"
     },
     {
       "path": "src/user-raycast-renderer.ts",
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "3ceef92c1acfce9e6f95e36c87557d8febc541f94876f9f1d9876ae1d29a3dfb"
+      "sha256": "6fa2bf66ebd013c3de4cd4d0767fff506207da2fa4660231445cd953766aeb93"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "ad4319957d6e0d3587fa3d4d21db98a3076295518c31f7c8707beb0c9ba8875c"
+      "sha256": "2bb2ca2aee49e5c927addb65c7f0c5a4c829fa6a9f1ecaa12408cd773381cccf"
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -175,11 +175,11 @@
     },
     {
       "path": "src/launcher-preload-bridge.ts",
-      "sha256": "7e04ea7597d42c8f849f972cc4bcbc9cb48daf833852a17048c6f7cc36f6d619"
+      "sha256": "86e8bc9883c6bb2a489d1ce4cc3181e0b2cac8fb75ecb82fe58d1b355341bdd2"
     },
     {
       "path": "src/user-raycast-install-selection.ts",
-      "sha256": "d5be3e73925342e5f47954565590acc55fb251a49d6ce7ae46c17fdebb3f3f62"
+      "sha256": "5cba344919bd12cf4829e256242b4e6586089f594cff6affaa9ff2a855dd037b"
     },
     {
       "path": "src/launcher-user-raycast-installations.ts",
@@ -187,7 +187,7 @@
     },
     {
       "path": "src/user-raycast-ipc.ts",
-      "sha256": "a0614d5604436c6fc5fa1448da618f18a179ae21719f9363fc49a0555b9b1778"
+      "sha256": "e78e02219c0e3128ed5b270fbbfe6e7e877240e7eb08bfaf67755eef02f3cb92"
     },
     {
       "path": "scripts/user-raycast-argument-proof.mjs",
@@ -1964,6 +1964,22 @@
     {
       "path": "tests/user-raycast-no-view-refresh-discovery.test.ts",
       "sha256": "c78a6beca8ffa2e28a538bd43bdf1a157734c829ba3e1a085c859171d600b3a8"
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+      "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4"
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings.test.ts",
+      "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c"
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-main.test.ts",
+      "sha256": "ac676d80d5562762f24168ae2faf731be865adffd2936bd5d88471609e115d7a"
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-ipc.test.ts",
+      "sha256": "c0301734c1365dae78dd00c5c46e5095d99972f8b24a1189a133527245e6e177"
     }
   ],
   "verification": {
@@ -7831,6 +7847,23 @@
       "types": "exit0",
       "countsOverlap": true,
       "scope": "One mixed menu/no-view Desktop scheduler plus actual manual opt-in/history and lifecycle wiring; Settings/launcher controls and full goal acceptance remain open"
+    },
+    "refreshSettingsBridge": {
+      "sourceCommit": "4737bdafba618d830d0772c234c87b2b4e2bd891",
+      "evidence": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md",
+      "proof": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.json",
+      "focused": "35/35 exit0",
+      "related": "84/84 exit0",
+      "independent": "93/93 exit0",
+      "types": "exit0",
+      "countsOverlap": true,
+      "independentBeforeAfterFrozenHashesMatched": 11,
+      "reviewReferences": [
+        "code-simplification.md",
+        "security-and-hardening.md",
+        "performance-optimization.md"
+      ],
+      "scope": "Host/public-contract Settings projection and enable/disable mutation only; no rendered Settings control, launcher row/action or Refresh Now implementation"
     }
   },
   "requirements": [
@@ -9146,7 +9179,8 @@
         "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
         "noViewState": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md",
         "noViewOwner": ".beads/reports/2026-10-19-raycast-no-view-refresh-owner.md",
-        "noViewScheduler": ".beads/reports/2026-10-19-raycast-no-view-refresh-scheduler.md"
+        "noViewScheduler": ".beads/reports/2026-10-19-raycast-no-view-refresh-scheduler.md",
+        "refreshSettingsBridge": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
@@ -9154,9 +9188,10 @@
         "Explicitly activated generic interval menus share one phased nearest timer and existing Owner lane; exact saved inputs stay separate from background props, openings reuse the child, foreground/explicit work has priority, newer manual runs consume queued ticks, bounded cold last-run/failure state backs off, null retains the schedule, and management/shutdown cancel full owned work. Unreadable installations are isolated. Source/first-party Main/fake-native/mock-clock evidence only.",
         "Inert Host no-view opt-in/history foundation: explicit off before required inputs, manual input snapshots, exact command/digest validation, current/previous recovery and one-shot revision outcomes. Source/install tests only; scheduler/Owner/UI wiring remains open.",
         "Host-only scheduled no-view Owner/Manager admission authenticates exact saved opt-in/inputs, runs without a window on the existing foreground slot, yields during startup or readiness to explicit foreground work, waits full retirement, rejects failed defaults and blocks automatic native providers. Only metadata is forwarded; read-only app queries use the private scheduled owner with live identity checks. First-party child/source proof; scheduler/manual recording/UI remain unwired.",
-        "No-view and generic menu interval commands now share one phased nearest timer and scheduled flight. Actual manual no-view admission records opt-in/inputs and nonce-owned history; headless Main runs retain foreground priority, backoff, sleep coalescing, bounded deadlines and full cancellation/retirement. Optional invalid history cannot veto a manual run and remains unscheduled. Source/real first-party child/fake-native/mock-clock proof; Settings/row/actions remain open."
+        "No-view and generic menu interval commands now share one phased nearest timer and scheduled flight. Actual manual no-view admission records opt-in/inputs and nonce-owned history; headless Main runs retain foreground priority, backoff, sleep coalescing, bounded deadlines and full cancellation/retirement. Optional invalid history cannot veto a manual run and remains unscheduled. Source/real first-party child/fake-native/mock-clock proof; Settings/row/actions remain open.",
+        "Selected-installation Host state now exposes bounded per-command no-view refresh title/interval/on-off/last-run/error and manual-input requirement without private launch data. Existing command-scoped mutation IPC/preload supports enable/disable with exact selection/digest/command, pre-teardown validation, full retirement/post-wait currentness, and healthy schedule restoration after failure. Disabled installations remain manageable; malformed optional state is preserved and reported generically. Source/private first-party bridge evidence only; rendered controls/launcher actions remain open."
       ],
-      "limitations": "Mixed scheduling and actual manual opt-in/history are source-wired through the existing Desktop Owner/Manager. Settings controls, launcher status/error indicators and refresh actions remain unwired. Large active-roster responsiveness, actual native/Electron/installed behavior, real-command acceptance and the full compatibility goal remain unverified.",
+      "limitations": "Mixed scheduling, actual manual opt-in/history and Host Settings projection/enable-disable bridge are source-wired. Rendered Settings controls, launcher status/error indicators, launcher actions and Refresh Now remain unwired. Maximum active-roster responsiveness, actual native/Electron/installed behavior, real-command acceptance and the full compatibility goal remain unverified.",
       "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
@@ -9190,13 +9225,19 @@
               "sourceCommit": "2da7c8d70421106e0115e98462d9ef53bf252596",
               "evidence": ".beads/reports/2026-10-19-raycast-no-view-refresh-scheduler.md",
               "status": "Shared timer and manual recording source-wired; Settings/launcher controls and full gap acceptance remain open."
+            },
+            "settingsBridge": {
+              "sourceCommit": "4737bdafba618d830d0772c234c87b2b4e2bd891",
+              "evidence": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md",
+              "status": "Host settings DTO and enable/disable mutation bridge only; rendered Settings, launcher status/actions and Refresh Now gap remains open."
             }
           }
         }
       },
       "noViewRefreshBeads": "tockteam-qwzg.8.14.11",
       "noViewRefreshOwnerBeads": "tockteam-qwzg.8.14.11.2.1",
-      "noViewRefreshSchedulerBeads": "tockteam-qwzg.8.14.11.2"
+      "noViewRefreshSchedulerBeads": "tockteam-qwzg.8.14.11.2",
+      "refreshSettingsBridgeBeads": "tockteam-qwzg.8.14.11.3"
     },
     {
       "id": "oauth-pkce",

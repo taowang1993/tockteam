@@ -1,0 +1,3572 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "4737bdafba618d830d0772c234c87b2b4e2bd891",
+  "baselineCommit": "4624a439",
+  "beads": "tockteam-qwzg.8.14.11.3",
+  "sources": [
+    {
+      "path": "src/launcher-preload-bridge.ts",
+      "sha256": "86e8bc9883c6bb2a489d1ce4cc3181e0b2cac8fb75ecb82fe58d1b355341bdd2",
+      "bytes": 25545
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "17d41d380f54206a3f8d944ab84a3a9fe944219edc6478952d9901ff2d3972f6",
+      "bytes": 272486
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "sha256": "f027386f7fbc7356e8845b89744bf12605fe1ffe7d192c730833c676d9d11531",
+      "bytes": 41496
+    },
+    {
+      "path": "src/user-raycast-install-selection.ts",
+      "sha256": "5cba344919bd12cf4829e256242b4e6586089f594cff6affaa9ff2a855dd037b",
+      "bytes": 18552
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "6fa2bf66ebd013c3de4cd4d0767fff506207da2fa4660231445cd953766aeb93",
+      "bytes": 53431
+    },
+    {
+      "path": "src/user-raycast-ipc.ts",
+      "sha256": "e78e02219c0e3128ed5b270fbbfe6e7e877240e7eb08bfaf67755eef02f3cb92",
+      "bytes": 15393
+    },
+    {
+      "path": "tests/fixtures/user-raycast-command-owner.ts",
+      "sha256": "2bb2ca2aee49e5c927addb65c7f0c5a4c829fa6a9f1ecaa12408cd773381cccf",
+      "bytes": 21829
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+      "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4",
+      "bytes": 4931
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings.test.ts",
+      "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c",
+      "bytes": 7514
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-main.test.ts",
+      "sha256": "ac676d80d5562762f24168ae2faf731be865adffd2936bd5d88471609e115d7a",
+      "bytes": 8458
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-ipc.test.ts",
+      "sha256": "c0301734c1365dae78dd00c5c46e5095d99972f8b24a1189a133527245e6e177",
+      "bytes": 8058
+    }
+  ],
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "scope": "Host/public-contract Settings projection and enable/disable mutation only; no rendered Settings control, launcher row/action or Refresh Now implementation",
+  "runtime": {
+    "version": "v24.20.0",
+    "sqlite": "3.53.4",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "verification": {
+    "focused": "35/35 exit0",
+    "related": "84/84 exit0",
+    "independent": "93/93 exit0",
+    "types": "exit0",
+    "countsOverlap": true,
+    "independentBeforeAfterFrozenHashesMatched": 11,
+    "reviewReferences": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ]
+  },
+  "receipts": [
+    {
+      "label": "raycast-refresh-settings-contract-red-20261019",
+      "observedExitCode": 1,
+      "purpose": "public-contract-feature-red",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 26243,
+        "rootGroup": 26244,
+        "log": "/tmp/raycast-refresh-settings-contract-red-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings-contract.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+            "sha256": "feb3e0d0243024321f0d226f1319486f646166c1fc52bb684b56b6d8ae4d1030"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings-contract.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-contract-red-20261019.log",
+        "sha256": "b8f4f5308ba2a6a1405c6557f92bba1d10c51625342d28c4c98818aad57248af",
+        "counts": {
+          "tests": 4,
+          "pass": 2,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-red-state-20261019",
+      "observedExitCode": 1,
+      "purpose": "initial-missing-state-and-wait-fixture",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 26319,
+        "rootGroup": 26320,
+        "log": "/tmp/raycast-refresh-settings-red-state-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings.test.ts",
+            "sha256": "7f205f7f08fc6fd033812cca73b98051135ca05d9e6b306c505af6275d17e77c"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-red-state-20261019.log",
+        "sha256": "fa778183fea4471d1934354668b80317d9ccc05282338fda055c2d29bc8df6df",
+        "counts": {
+          "tests": 4,
+          "pass": 0,
+          "fail": 3,
+          "cancelled": 1,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-red-state2-20261019",
+      "observedExitCode": 1,
+      "purpose": "state-and-choice-feature-red",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 26422,
+        "rootGroup": 26423,
+        "log": "/tmp/raycast-refresh-settings-red-state2-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings.test.ts",
+            "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+            "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-red-state2-20261019.log",
+        "sha256": "800b2ce5f00d2cc51f8ca2cd7eafecb2f667a385eef1fe4b0315bca0e06de1db",
+        "counts": {
+          "tests": 8,
+          "pass": 2,
+          "fail": 6,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-green-state-20261019",
+      "observedExitCode": 1,
+      "purpose": "wrong-selection-record-shape",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 26516,
+        "rootGroup": 26517,
+        "log": "/tmp/raycast-refresh-settings-green-state-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings.test.ts",
+            "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+            "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-green-state-20261019.log",
+        "sha256": "034689cfc601455fa57ebb2432b80a8d87cfb9e2e728ec96e7ab477854c8c213",
+        "counts": {
+          "tests": 8,
+          "pass": 6,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-green-state2-20261019",
+      "observedExitCode": 0,
+      "purpose": "state-and-existing-ipc-green",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 26596,
+        "rootGroup": 26597,
+        "log": "/tmp/raycast-refresh-settings-green-state2-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-alert-reset.test.ts",
+          "tests/user-raycast-installation-ipc.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings.test.ts",
+            "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+            "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4"
+          },
+          {
+            "path": "tests/user-raycast-alert-reset.test.ts",
+            "sha256": "c9293898a7a541a4c11258bd52967d1b242ec3cc0b736d6083b9062b541cbbe9"
+          },
+          {
+            "path": "tests/user-raycast-installation-ipc.test.ts",
+            "sha256": "daa24c2e1dc8fa4f310a31d997ea6a18f9939f85aea294d413450229a677687c"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-alert-reset.test.ts",
+          "tests/user-raycast-installation-ipc.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-green-state2-20261019.log",
+        "sha256": "636f78944bf30da0691bb546672b97e4d52ac7737c68ff9d774bd578f4a179d4",
+        "counts": {
+          "tests": 38,
+          "pass": 38,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-green-main-20261019",
+      "observedExitCode": 0,
+      "purpose": "actual-main-choice-green",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 26857,
+        "rootGroup": 26858,
+        "log": "/tmp/raycast-refresh-settings-green-main-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings-main.test.ts",
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-install-selection.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings-main.test.ts",
+            "sha256": "7dc6a7f90731626957cb81c074ed11c70bc886692b3439c05ef0452f2a54636f"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings.test.ts",
+            "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+            "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4"
+          },
+          {
+            "path": "tests/user-raycast-install-selection.test.ts",
+            "sha256": "6714021f5a5a402a702d6b1fc556ecbd847285918e9aa7602ba77bc498530b1a"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings-main.test.ts",
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-install-selection.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-green-main-20261019.log",
+        "sha256": "048398da2684cb6c43751430fceb1f4949107f248445a6b18422f9253e7c5d2c",
+        "counts": {
+          "tests": 24,
+          "pass": 24,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-draft-types-20261019",
+      "observedExitCode": 2,
+      "purpose": "intentional-negative-call-test-arity",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 26866,
+        "rootGroup": 26867,
+        "log": "/tmp/raycast-refresh-settings-draft-types-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "./node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-draft-types-20261019.log",
+        "sha256": "1c3256e29cbb83fdcffa23fa92ee9695047eb3761ccb60d77f16be2a8db357a2",
+        "counts": {}
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-ipc-20261019",
+      "observedExitCode": 0,
+      "purpose": "helper-public-bridge-boundaries",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 26900,
+        "rootGroup": 26901,
+        "log": "/tmp/raycast-refresh-settings-ipc-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings-ipc.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings-ipc.test.ts",
+            "sha256": "5ad615c91e4cc6ff7a41c196b6793b3473f721d8139ea8ffc0cba15eceff2794"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings-ipc.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-ipc-20261019.log",
+        "sha256": "422b3fd304151dc9053d8fc1345aab24cbb988b53f5f54985feea4248852ede1",
+        "counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-red-restore-20261019",
+      "observedExitCode": 1,
+      "purpose": "failed-mutation-restoration-red",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 27109,
+        "rootGroup": 27110,
+        "log": "/tmp/raycast-refresh-settings-red-restore-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings-main.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings-main.test.ts",
+            "sha256": "7a4f56ebb67321bc1d4e606ff26ac92be4852029ce02b2dcc82b71654b74294f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings-main.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-red-restore-20261019.log",
+        "sha256": "164e0be834441b63d43f41344e817a2d1fe257bf744bc7ea8ee74830572d3bf3",
+        "counts": {
+          "tests": 3,
+          "pass": 2,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-green-restore-20261019",
+      "observedExitCode": 0,
+      "purpose": "restoration-and-healthy-peer-green",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 27230,
+        "rootGroup": 27231,
+        "log": "/tmp/raycast-refresh-settings-green-restore-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings-main.test.ts",
+          "tests/user-raycast-refresh-settings-ipc.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-refresh-settings.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings-main.test.ts",
+            "sha256": "ac676d80d5562762f24168ae2faf731be865adffd2936bd5d88471609e115d7a"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-ipc.test.ts",
+            "sha256": "c0301734c1365dae78dd00c5c46e5095d99972f8b24a1189a133527245e6e177"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+            "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings.test.ts",
+            "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings-main.test.ts",
+          "tests/user-raycast-refresh-settings-ipc.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-refresh-settings.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-green-restore-20261019.log",
+        "sha256": "1b2738bcdfb218652b1c7a46bf3071d03a8dd1e86d8400f0f45cdd57d1ecae2d",
+        "counts": {
+          "tests": 16,
+          "pass": 16,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-green-types-20261019",
+      "observedExitCode": 0,
+      "purpose": "development-types",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 27356,
+        "rootGroup": 27357,
+        "log": "/tmp/raycast-refresh-settings-green-types-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "./node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-green-types-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {}
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-related-20261019",
+      "observedExitCode": 0,
+      "purpose": "final-related",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 27433,
+        "rootGroup": 27434,
+        "log": "/tmp/raycast-refresh-settings-related-20261019.log",
+        "files": [
+          "tests/user-raycast-install-selection.test.ts",
+          "tests/user-raycast-installation-ipc.test.ts",
+          "tests/user-raycast-ipc.test.ts",
+          "tests/launcher-preload-bridge.test.ts",
+          "tests/user-raycast-alert-reset.test.ts",
+          "tests/user-raycast-argument-ipc.test.ts",
+          "tests/user-raycast-no-view-refresh-main.test.ts",
+          "tests/user-raycast-no-view-refresh-main-boundaries.test.ts",
+          "tests/user-raycast-menu-refresh-main.test.ts",
+          "tests/user-raycast-command-owner-main.test.ts",
+          "tests/user-raycast-command-metadata-main.test.ts",
+          "tests/user-raycast-preferences-command-owner.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-install-selection.test.ts",
+            "sha256": "6714021f5a5a402a702d6b1fc556ecbd847285918e9aa7602ba77bc498530b1a"
+          },
+          {
+            "path": "tests/user-raycast-installation-ipc.test.ts",
+            "sha256": "daa24c2e1dc8fa4f310a31d997ea6a18f9939f85aea294d413450229a677687c"
+          },
+          {
+            "path": "tests/user-raycast-ipc.test.ts",
+            "sha256": "e14005dda75e7a6d8c5e04b01f532b9198eff422b9c6c9c7a7f817c3236567bd"
+          },
+          {
+            "path": "tests/launcher-preload-bridge.test.ts",
+            "sha256": "106f857d91734042a14a55e31166a78fce4b200c4ab7f41052d78bb79af59b0b"
+          },
+          {
+            "path": "tests/user-raycast-alert-reset.test.ts",
+            "sha256": "c9293898a7a541a4c11258bd52967d1b242ec3cc0b736d6083b9062b541cbbe9"
+          },
+          {
+            "path": "tests/user-raycast-argument-ipc.test.ts",
+            "sha256": "ae5210f09f008f766690a98622bb8e7504394dd8364d52106a03a202e53c1665"
+          },
+          {
+            "path": "tests/user-raycast-no-view-refresh-main.test.ts",
+            "sha256": "edede7f7b6f69662bf6a3a9258ad3691370faae875b12bcab666afcb5cb5add7"
+          },
+          {
+            "path": "tests/user-raycast-no-view-refresh-main-boundaries.test.ts",
+            "sha256": "9a7dbfa4a34fc013466d1f3ec0e44e89c7b7faac768b058befd106128beef698"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-main.test.ts",
+            "sha256": "082d41a70c965528c0668fe76f818f7afd1e0d5528caa3f08771691f63e9a8e1"
+          },
+          {
+            "path": "tests/user-raycast-command-owner-main.test.ts",
+            "sha256": "c4393307582592c585cf3d1982e28b02cbcdf118f130fb608f932c267d253c2d"
+          },
+          {
+            "path": "tests/user-raycast-command-metadata-main.test.ts",
+            "sha256": "71e60b03dfa25d7973ed1f5104dad2fec7ae77781e7bcaa6cce1a68d52fc1547"
+          },
+          {
+            "path": "tests/user-raycast-preferences-command-owner.test.ts",
+            "sha256": "2fceb4408551dea0b2affa29512755d44b1c3dee491756353547d1fc257210e3"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=3",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-install-selection.test.ts",
+          "tests/user-raycast-installation-ipc.test.ts",
+          "tests/user-raycast-ipc.test.ts",
+          "tests/launcher-preload-bridge.test.ts",
+          "tests/user-raycast-alert-reset.test.ts",
+          "tests/user-raycast-argument-ipc.test.ts",
+          "tests/user-raycast-no-view-refresh-main.test.ts",
+          "tests/user-raycast-no-view-refresh-main-boundaries.test.ts",
+          "tests/user-raycast-menu-refresh-main.test.ts",
+          "tests/user-raycast-command-owner-main.test.ts",
+          "tests/user-raycast-command-metadata-main.test.ts",
+          "tests/user-raycast-preferences-command-owner.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-related-20261019.log",
+        "sha256": "7dd7d7bf7943246c5ba9f979ca698caae4ccae07334c4d7991a5e325b615ad4e",
+        "counts": {
+          "tests": 84,
+          "pass": 84,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-final-focused-20261019",
+      "observedExitCode": 0,
+      "purpose": "final-focused",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 27537,
+        "rootGroup": 27538,
+        "log": "/tmp/raycast-refresh-settings-final-focused-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-refresh-settings-ipc.test.ts",
+          "tests/user-raycast-refresh-settings-main.test.ts",
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-no-view-refresh-records.test.ts",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings.test.ts",
+            "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+            "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-ipc.test.ts",
+            "sha256": "c0301734c1365dae78dd00c5c46e5095d99972f8b24a1189a133527245e6e177"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-main.test.ts",
+            "sha256": "ac676d80d5562762f24168ae2faf731be865adffd2936bd5d88471609e115d7a"
+          },
+          {
+            "path": "tests/user-raycast-no-view-refresh-install.test.ts",
+            "sha256": "942ae5a3a1d6170d2f1c01dda643687daafa30cfdd260ac66874bc12e81b4997"
+          },
+          {
+            "path": "tests/user-raycast-no-view-refresh-records.test.ts",
+            "sha256": "cec0dbb2de96ac798ca21fb5c4657c6faa4f7ee0fa4e345082379a508a9cf409"
+          },
+          {
+            "path": "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
+            "sha256": "fa35c1dafe5fc6671ed79a165dd52610ca68dd3b063ebe2c8651763380f36272"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-refresh-settings-ipc.test.ts",
+          "tests/user-raycast-refresh-settings-main.test.ts",
+          "tests/user-raycast-no-view-refresh-install.test.ts",
+          "tests/user-raycast-no-view-refresh-records.test.ts",
+          "tests/user-raycast-no-view-refresh-state-boundaries.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-final-focused-20261019.log",
+        "sha256": "c21448535dc9db6413d0681855345729d879fa0aaf1d1c9afcdb30d3a7af588c",
+        "counts": {
+          "tests": 35,
+          "pass": 35,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-final-types-20261019",
+      "observedExitCode": 0,
+      "purpose": "final-types",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 27549,
+        "rootGroup": 27550,
+        "log": "/tmp/raycast-refresh-settings-final-types-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "./node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-final-types-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {}
+      }
+    },
+    {
+      "label": "raycast-refresh-settings-independent-final-20261019",
+      "observedExitCode": 0,
+      "purpose": "independent",
+      "exitEvidence": "Observed parent/helper/reviewer terminal status; runner root JSON contains no exit code",
+      "root": {
+        "wrapper": 27680,
+        "rootGroup": 27681,
+        "log": "/tmp/raycast-refresh-settings-independent-final-20261019.log",
+        "files": [
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-main.test.ts",
+          "tests/user-raycast-refresh-settings-ipc.test.ts",
+          "tests/user-raycast-install-selection.test.ts",
+          "tests/user-raycast-ipc.test.ts",
+          "tests/launcher-preload-bridge.test.ts",
+          "tests/user-raycast-menu-refresh-scheduler.test.ts",
+          "tests/user-raycast-menu-refresh-state.test.ts",
+          "tests/user-raycast-menu-refresh-owner.test.ts",
+          "tests/user-raycast-menu-refresh-main.test.ts",
+          "tests/user-raycast-menu-refresh-queue.test.ts",
+          "tests/user-raycast-command-owner-main.test.ts",
+          "tests/user-raycast-command-owner-runtime.test.ts",
+          "tests/desktop-preload-command.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-refresh-settings-contract.test.ts",
+            "sha256": "8fcb605610c4f5b0c0db2cb2c05729e7ad59294a9c4a4c9e4c83eafd16c25eb4"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings.test.ts",
+            "sha256": "442d880fbb87a7927e15e6fa320726225f8d45703878652d38d87beff4ce502c"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-main.test.ts",
+            "sha256": "ac676d80d5562762f24168ae2faf731be865adffd2936bd5d88471609e115d7a"
+          },
+          {
+            "path": "tests/user-raycast-refresh-settings-ipc.test.ts",
+            "sha256": "c0301734c1365dae78dd00c5c46e5095d99972f8b24a1189a133527245e6e177"
+          },
+          {
+            "path": "tests/user-raycast-install-selection.test.ts",
+            "sha256": "6714021f5a5a402a702d6b1fc556ecbd847285918e9aa7602ba77bc498530b1a"
+          },
+          {
+            "path": "tests/user-raycast-ipc.test.ts",
+            "sha256": "e14005dda75e7a6d8c5e04b01f532b9198eff422b9c6c9c7a7f817c3236567bd"
+          },
+          {
+            "path": "tests/launcher-preload-bridge.test.ts",
+            "sha256": "106f857d91734042a14a55e31166a78fce4b200c4ab7f41052d78bb79af59b0b"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+            "sha256": "bd221a94e6856c8543f4a654d2a1d26fea943a6fa78ab82c7382f03841947ce3"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-state.test.ts",
+            "sha256": "18794d3ea9107e6d4eabcf0979b892ecdcde97d9453af9207629785aaf942dc7"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-owner.test.ts",
+            "sha256": "e00bdb3e2dc8cff68b1b7eeb5563162f01c9479ace29b63f4e3174292131bd5f"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-main.test.ts",
+            "sha256": "082d41a70c965528c0668fe76f818f7afd1e0d5528caa3f08771691f63e9a8e1"
+          },
+          {
+            "path": "tests/user-raycast-menu-refresh-queue.test.ts",
+            "sha256": "26abad80c26675e908c90f55485d6692e8b540a767251e86cafa95db6d2b0b4d"
+          },
+          {
+            "path": "tests/user-raycast-command-owner-main.test.ts",
+            "sha256": "c4393307582592c585cf3d1982e28b02cbcdf118f130fb608f932c267d253c2d"
+          },
+          {
+            "path": "tests/user-raycast-command-owner-runtime.test.ts",
+            "sha256": "2bfbfd3519a583dc70d879de5f7811dffa7007018252ec06b044f17a103d7ec5"
+          },
+          {
+            "path": "tests/desktop-preload-command.test.ts",
+            "sha256": "b745fa6ccf6eca1351fd11c64809b5d7d62d6dfea192c52de0d6cae6bd262f92"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "--test-reporter=spec",
+          "tests/user-raycast-refresh-settings-contract.test.ts",
+          "tests/user-raycast-refresh-settings.test.ts",
+          "tests/user-raycast-refresh-settings-main.test.ts",
+          "tests/user-raycast-refresh-settings-ipc.test.ts",
+          "tests/user-raycast-install-selection.test.ts",
+          "tests/user-raycast-ipc.test.ts",
+          "tests/launcher-preload-bridge.test.ts",
+          "tests/user-raycast-menu-refresh-scheduler.test.ts",
+          "tests/user-raycast-menu-refresh-state.test.ts",
+          "tests/user-raycast-menu-refresh-owner.test.ts",
+          "tests/user-raycast-menu-refresh-main.test.ts",
+          "tests/user-raycast-menu-refresh-queue.test.ts",
+          "tests/user-raycast-command-owner-main.test.ts",
+          "tests/user-raycast-command-owner-runtime.test.ts",
+          "tests/desktop-preload-command.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-refresh-settings-independent-final-20261019.log",
+        "sha256": "35e2d752f455a875119b4f6b01784fbfd422fd03daf7b3bfaead0b3b22d02d9f",
+        "counts": {
+          "tests": 93,
+          "pass": 93,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    }
+  ],
+  "performance": {
+    "receipt": {
+      "label": "raycast-selection-state-cost-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-selection-state-cost-20261019.mjs",
+      "nodeVersion": "v24.20.0",
+      "terminalExitCode": 0,
+      "terminalSessionId": 7985,
+      "stdout": "/tmp/tockteam-raycast-selection-state-cost-20261019.jsonl",
+      "stderr": "/tmp/tockteam-raycast-selection-state-cost-20261019.stderr",
+      "stderrBytes": 0,
+      "ownedRootAbsentAfterRun": true,
+      "ownedRoot": {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-selection-state-cost-fd46a026-c607-4ffd-b6ab-02d0d982c524.noindex",
+        "dev": 16777234,
+        "ino": 476814012,
+        "realPath": "/private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-selection-state-cost-fd46a026-c607-4ffd-b6ab-02d0d982c524.noindex",
+        "cleanup": {
+          "removed": true,
+          "verifiedIdentity": true,
+          "files": 71,
+          "dirs": 37,
+          "bytes": 71309699,
+          "entries": 107
+        }
+      },
+      "sourceSha256Before": {
+        "src/user-raycast-install-selection.ts": "5cba344919bd12cf4829e256242b4e6586089f594cff6affaa9ff2a855dd037b",
+        "src/user-raycast-install.ts": "6fa2bf66ebd013c3de4cd4d0767fff506207da2fa4660231445cd953766aeb93",
+        "src/user-raycast-catalog.ts": "e61489b8c30e775200095b22ac20b83c71c7b6848089e98be5112e3e73bae4c3",
+        "src/user-raycast-contract.ts": "f027386f7fbc7356e8845b89744bf12605fe1ffe7d192c730833c676d9d11531",
+        "src/user-raycast-preference-contract.ts": "fc51d422b173f5f9796f7104a104c784b76964b43d389f392fa2beeaa195c86c",
+        "src/user-raycast-preferences.ts": "aa6fee410a48b1515ab4e466e179afcbb8ffbeec902f531642776f863373bfd7"
+      },
+      "sourceSha256After": {
+        "src/user-raycast-install-selection.ts": "5cba344919bd12cf4829e256242b4e6586089f594cff6affaa9ff2a855dd037b",
+        "src/user-raycast-install.ts": "6fa2bf66ebd013c3de4cd4d0767fff506207da2fa4660231445cd953766aeb93",
+        "src/user-raycast-catalog.ts": "e61489b8c30e775200095b22ac20b83c71c7b6848089e98be5112e3e73bae4c3",
+        "src/user-raycast-contract.ts": "f027386f7fbc7356e8845b89744bf12605fe1ffe7d192c730833c676d9d11531",
+        "src/user-raycast-preference-contract.ts": "fc51d422b173f5f9796f7104a104c784b76964b43d389f392fa2beeaa195c86c",
+        "src/user-raycast-preferences.ts": "aa6fee410a48b1515ab4e466e179afcbb8ffbeec902f531642776f863373bfd7"
+      },
+      "baselineGitBlobSha": "a602a13e25ab5a85e9fbc8975457751c44d54fff",
+      "baselineCopiedModule": "/tmp/tockteam-raycast-selection-state-baseline-source-20261019.ts",
+      "baselineCopySha256": "c69eff2a1eced8ee6d17e0cab6ecb32399fefa4ed36e36b5ff2bdfdcc9f77e29",
+      "probeSha256": "c5ed36cf3d81c386b64fcb1ae0267ef498ce1c6e101b38829e3210d432e18112",
+      "summary": {
+        "baseline": {
+          "wallMedianMs": 38.28995800000007,
+          "wallRangeMs": [
+            38.103583999999955,
+            45.47554200000002
+          ],
+          "maxEventLoopGapMedianMs": 4.504625000000033,
+          "maxEventLoopGapRangeMs": [
+            4.411207999999988,
+            5.260374999999954
+          ],
+          "dtoCounts": [
+            8
+          ],
+          "refreshDtoCounts": [
+            0
+          ]
+        },
+        "current": {
+          "wallMedianMs": 40.82920899999999,
+          "wallRangeMs": [
+            40.77562499999999,
+            43.69987500000002
+          ],
+          "maxEventLoopGapMedianMs": 4.450958000000014,
+          "maxEventLoopGapRangeMs": [
+            4.413041999999905,
+            4.744749999999954
+          ],
+          "dtoCounts": [
+            8
+          ],
+          "refreshDtoCounts": [
+            1
+          ]
+        }
+      },
+      "sampleOrder": [
+        "baseline",
+        "current",
+        "current",
+        "baseline",
+        "baseline",
+        "current"
+      ],
+      "samples": {
+        "baseline": [
+          {
+            "sample": 1,
+            "wallMs": 45.47554200000002,
+            "initialTimerLatenessMs": 0.22908400000005713,
+            "maxEventLoopGapMs": 5.260374999999954,
+            "installationDtoCount": 8,
+            "enabledInstallationCount": 8,
+            "refreshDtoCount": 0,
+            "statusFieldCount": 8
+          },
+          {
+            "sample": 2,
+            "wallMs": 38.103583999999955,
+            "initialTimerLatenessMs": 0.01820899999984249,
+            "maxEventLoopGapMs": 4.411207999999988,
+            "installationDtoCount": 8,
+            "enabledInstallationCount": 8,
+            "refreshDtoCount": 0,
+            "statusFieldCount": 8
+          },
+          {
+            "sample": 3,
+            "wallMs": 38.28995800000007,
+            "initialTimerLatenessMs": 0.02383400000007896,
+            "maxEventLoopGapMs": 4.504625000000033,
+            "installationDtoCount": 8,
+            "enabledInstallationCount": 8,
+            "refreshDtoCount": 0,
+            "statusFieldCount": 8
+          }
+        ],
+        "current": [
+          {
+            "sample": 1,
+            "wallMs": 43.69987500000002,
+            "initialTimerLatenessMs": 0.09641599999997652,
+            "maxEventLoopGapMs": 4.744749999999954,
+            "installationDtoCount": 8,
+            "enabledInstallationCount": 8,
+            "refreshDtoCount": 1,
+            "statusFieldCount": 9
+          },
+          {
+            "sample": 2,
+            "wallMs": 40.82920899999999,
+            "initialTimerLatenessMs": 0.019709000000034393,
+            "maxEventLoopGapMs": 4.450958000000014,
+            "installationDtoCount": 8,
+            "enabledInstallationCount": 8,
+            "refreshDtoCount": 1,
+            "statusFieldCount": 9
+          },
+          {
+            "sample": 3,
+            "wallMs": 40.77562499999999,
+            "initialTimerLatenessMs": 0.0185830000000351,
+            "maxEventLoopGapMs": 4.413041999999905,
+            "installationDtoCount": 8,
+            "enabledInstallationCount": 8,
+            "refreshDtoCount": 1,
+            "statusFieldCount": 9
+          }
+        ]
+      },
+      "limitations": [
+        "Three samples per implementation, alternating order; one representative selected 4 MiB install among eight enabled installs.",
+        "Measures Settings.state() only with authenticated current catalog and saved no-view data; no command module is imported or executed.",
+        "Small timing difference is descriptive, not a performance guarantee; event-loop gaps and filesystem cache effects vary per run."
+      ]
+    },
+    "files": [
+      {
+        "path": "/tmp/tockteam-raycast-selection-state-cost-20261019.mjs",
+        "sha256": "c5ed36cf3d81c386b64fcb1ae0267ef498ce1c6e101b38829e3210d432e18112"
+      },
+      {
+        "path": "/tmp/tockteam-raycast-selection-state-cost-20261019.jsonl",
+        "sha256": "45bb73086649ef25061c796d6f44ed537917ebf66da1d2bfcc6bc51799056ceb"
+      },
+      {
+        "path": "/tmp/tockteam-raycast-selection-state-cost-20261019.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/tockteam-raycast-selection-state-cost-20261019.receipt.json",
+        "sha256": "085ec63e9a758cb04aa3c21aa6b73ba0c1c5617da8a2445281734dfb42d373c1"
+      },
+      {
+        "path": "/tmp/tockteam-raycast-selection-state-baseline-source-20261019.ts",
+        "sha256": "c69eff2a1eced8ee6d17e0cab6ecb32399fefa4ed36e36b5ff2bdfdcc9f77e29"
+      }
+    ],
+    "baselineOnlyFiveImportsRewritten": true
+  },
+  "cleanup": {
+    "processChecks": [
+      {
+        "label": "raycast-refresh-settings-contract-red-20261019",
+        "kind": "wrapper",
+        "pid": 26243,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-contract-red-20261019",
+        "kind": "root",
+        "pid": 26244,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-contract-red-20261019",
+        "kind": "root-group",
+        "pid": -26244,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-state-20261019",
+        "kind": "wrapper",
+        "pid": 26319,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-state-20261019",
+        "kind": "root",
+        "pid": 26320,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-state-20261019",
+        "kind": "root-group",
+        "pid": -26320,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-state2-20261019",
+        "kind": "wrapper",
+        "pid": 26422,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-state2-20261019",
+        "kind": "root",
+        "pid": 26423,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-state2-20261019",
+        "kind": "root-group",
+        "pid": -26423,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-state-20261019",
+        "kind": "wrapper",
+        "pid": 26516,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-state-20261019",
+        "kind": "root",
+        "pid": 26517,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-state-20261019",
+        "kind": "root-group",
+        "pid": -26517,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-state2-20261019",
+        "kind": "wrapper",
+        "pid": 26596,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-state2-20261019",
+        "kind": "root",
+        "pid": 26597,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-state2-20261019",
+        "kind": "root-group",
+        "pid": -26597,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "kind": "wrapper",
+        "pid": 26857,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "kind": "root",
+        "pid": 26858,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "kind": "root-group",
+        "pid": -26858,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "kind": "child",
+        "pid": 26865,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "kind": "child-group",
+        "pid": -26865,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-draft-types-20261019",
+        "kind": "wrapper",
+        "pid": 26866,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-draft-types-20261019",
+        "kind": "root",
+        "pid": 26867,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-draft-types-20261019",
+        "kind": "root-group",
+        "pid": -26867,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-ipc-20261019",
+        "kind": "wrapper",
+        "pid": 26900,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-ipc-20261019",
+        "kind": "root",
+        "pid": 26901,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-ipc-20261019",
+        "kind": "root-group",
+        "pid": -26901,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "kind": "wrapper",
+        "pid": 27109,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "kind": "root",
+        "pid": 27110,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "kind": "root-group",
+        "pid": -27110,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "kind": "child",
+        "pid": 27150,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "kind": "child-group",
+        "pid": -27150,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "kind": "child",
+        "pid": 27152,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "kind": "child-group",
+        "pid": -27152,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "kind": "wrapper",
+        "pid": 27230,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "kind": "root",
+        "pid": 27231,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "kind": "root-group",
+        "pid": -27231,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "kind": "child",
+        "pid": 27274,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "kind": "child-group",
+        "pid": -27274,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "kind": "child",
+        "pid": 27276,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "kind": "child-group",
+        "pid": -27276,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "kind": "child",
+        "pid": 27278,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "kind": "child-group",
+        "pid": -27278,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-types-20261019",
+        "kind": "wrapper",
+        "pid": 27356,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-types-20261019",
+        "kind": "root",
+        "pid": 27357,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-green-types-20261019",
+        "kind": "root-group",
+        "pid": -27357,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "wrapper",
+        "pid": 27433,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "root",
+        "pid": 27434,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "root-group",
+        "pid": -27434,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27462,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27462,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27467,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27467,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27473,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27473,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27481,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27481,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27490,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27490,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27496,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27496,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27502,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27502,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27506,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27506,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27510,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27510,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27516,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27516,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27466,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27466,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27469,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27469,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27475,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27475,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27482,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27482,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27491,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27491,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27497,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27497,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27477,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27477,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27483,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27483,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27489,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27489,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27493,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27493,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27500,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27500,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27504,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27504,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27508,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27508,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27512,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27512,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27515,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27515,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child",
+        "pid": 27519,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "kind": "child-group",
+        "pid": -27519,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "kind": "wrapper",
+        "pid": 27537,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "kind": "root",
+        "pid": 27538,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "kind": "root-group",
+        "pid": -27538,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "kind": "child",
+        "pid": 27551,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "kind": "child-group",
+        "pid": -27551,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "kind": "child",
+        "pid": 27555,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "kind": "child-group",
+        "pid": -27555,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "kind": "child",
+        "pid": 27557,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "kind": "child-group",
+        "pid": -27557,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-types-20261019",
+        "kind": "wrapper",
+        "pid": 27549,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-types-20261019",
+        "kind": "root",
+        "pid": 27550,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-final-types-20261019",
+        "kind": "root-group",
+        "pid": -27550,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "wrapper",
+        "pid": 27680,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "root",
+        "pid": 27681,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "root-group",
+        "pid": -27681,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27696,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27696,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27701,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27701,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27706,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27706,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27710,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27710,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27721,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27721,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27726,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27726,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27733,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27733,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27742,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27742,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27753,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27753,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27758,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27758,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27766,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27766,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27773,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27773,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27780,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27780,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27794,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27794,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27796,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27796,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27799,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27799,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27801,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27801,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27804,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27804,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27806,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27806,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27810,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27810,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27815,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27815,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27820,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27820,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27823,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27823,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27825,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27825,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27827,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27827,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27830,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27830,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27832,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27832,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27834,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27834,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27836,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27836,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27838,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27838,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27840,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27840,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27842,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27842,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27844,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27844,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27846,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27846,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27848,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27848,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27850,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27850,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27852,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27852,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27854,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27854,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27856,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27856,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27858,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27858,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27860,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27860,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27862,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27862,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27864,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27864,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27866,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27866,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27868,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27868,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27870,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27870,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27872,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27872,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27874,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27874,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27876,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27876,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27880,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27880,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27882,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27882,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27699,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27699,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27704,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27704,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27719,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27719,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27729,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27729,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27737,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27737,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27752,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27752,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27762,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27762,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27771,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27771,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27779,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27779,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27792,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27792,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27700,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27700,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27707,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27707,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27720,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27720,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27727,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27727,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27734,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27734,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27722,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27722,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27730,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27730,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27738,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27738,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27754,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27754,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27763,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27763,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27772,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27772,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27768,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27768,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27778,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27778,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child",
+        "pid": 27790,
+        "result": "ESRCH"
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "kind": "child-group",
+        "pid": -27790,
+        "result": "ESRCH"
+      }
+    ],
+    "journaledFixtures": [
+      {
+        "label": "raycast-refresh-settings-red-state-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-gS3tmx",
+        "dev": 16777234,
+        "ino": 476782586,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-state-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-5cj7Z2",
+        "dev": 16777234,
+        "ino": 476782607,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-state-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-NYhssq",
+        "dev": 16777234,
+        "ino": 476782628,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-state-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-HE70T8",
+        "dev": 16777234,
+        "ino": 476782708,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-state2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-4Jb47N",
+        "dev": 16777234,
+        "ino": 476782845,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-state2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-xVxhE6",
+        "dev": 16777234,
+        "ino": 476782866,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-state2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-hkLBn7",
+        "dev": 16777234,
+        "ino": 476782887,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-state2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-WNkoFD",
+        "dev": 16777234,
+        "ino": 476782910,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-state-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-6F1R7m",
+        "dev": 16777234,
+        "ino": 476783027,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-state-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-8cNdxZ",
+        "dev": 16777234,
+        "ino": 476783052,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-state-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-lWCprJ",
+        "dev": 16777234,
+        "ino": 476783073,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-state-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-wvIcad",
+        "dev": 16777234,
+        "ino": 476783100,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-state2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-a2iPrf",
+        "dev": 16777234,
+        "ino": 476783175,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-state2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-6e529g",
+        "dev": 16777234,
+        "ino": 476783203,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-state2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-0vyQn3",
+        "dev": 16777234,
+        "ino": 476783238,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-state2-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-2pVxQD",
+        "dev": 16777234,
+        "ino": 476783263,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-aaJU37",
+        "dev": 16777234,
+        "ino": 476783679,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-OnuCGj",
+        "dev": 16777234,
+        "ino": 476783837,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-z7tTSO",
+        "dev": 16777234,
+        "ino": 476784974,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-W8PvVU",
+        "dev": 16777234,
+        "ino": 476785022,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-akNes2",
+        "dev": 16777234,
+        "ino": 476785078,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-main-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-ymh4T4",
+        "dev": 16777234,
+        "ino": 476785113,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-6OmWhP",
+        "dev": 16777234,
+        "ino": 476785417,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-RA2MCK",
+        "dev": 16777234,
+        "ino": 476785510,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-red-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-0vxS51",
+        "dev": 16777234,
+        "ino": 476786430,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-yXH8Pn",
+        "dev": 16777234,
+        "ino": 476787537,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-wZvgOH",
+        "dev": 16777234,
+        "ino": 476787671,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-q1xgYC",
+        "dev": 16777234,
+        "ino": 476788591,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-3mcbcw",
+        "dev": 16777234,
+        "ino": 476789508,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-hRjLuk",
+        "dev": 16777234,
+        "ino": 476787485,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-tfET42",
+        "dev": 16777234,
+        "ino": 476787510,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-mB7oXN",
+        "dev": 16777234,
+        "ino": 476787548,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-green-restore-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-332u1b",
+        "dev": 16777234,
+        "ino": 476787583,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-04p39S",
+        "dev": 16777234,
+        "ino": 476790893,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-G9jdD5",
+        "dev": 16777234,
+        "ino": 476795020,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-XK996W",
+        "dev": 16777234,
+        "ino": 476800421,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-0sKl4Y",
+        "dev": 16777234,
+        "ino": 476806043,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-tvCTEX",
+        "dev": 16777234,
+        "ino": 476810386,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-UHl3Ou",
+        "dev": 16777234,
+        "ino": 476792024,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-yExde1",
+        "dev": 16777234,
+        "ino": 476794044,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-7yIV2V",
+        "dev": 16777234,
+        "ino": 476795046,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-4zMDp4",
+        "dev": 16777234,
+        "ino": 476797771,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9tvPUj",
+        "dev": 16777234,
+        "ino": 476800373,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-3Bcbj6",
+        "dev": 16777234,
+        "ino": 476803482,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-GotsKb",
+        "dev": 16777234,
+        "ino": 476795259,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-hdqgQ2",
+        "dev": 16777234,
+        "ino": 476800377,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-kr4CkC",
+        "dev": 16777234,
+        "ino": 476805638,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-GOtUiI",
+        "dev": 16777234,
+        "ino": 476807682,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-2Cb6dM",
+        "dev": 16777234,
+        "ino": 476808876,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-RYuD54",
+        "dev": 16777234,
+        "ino": 476810678,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-related-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-S6j03T",
+        "dev": 16777234,
+        "ino": 476812226,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-FzpdY2",
+        "dev": 16777234,
+        "ino": 476815548,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-ZkZH3O",
+        "dev": 16777234,
+        "ino": 476815724,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vmqIa7",
+        "dev": 16777234,
+        "ino": 476816645,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-8G1yNQ",
+        "dev": 16777234,
+        "ino": 476817578,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-rFmyyK",
+        "dev": 16777234,
+        "ino": 476815073,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-aiXuY0",
+        "dev": 16777234,
+        "ino": 476815119,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-OeZYNN",
+        "dev": 16777234,
+        "ino": 476815186,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-G0mt0b",
+        "dev": 16777234,
+        "ino": 476815273,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-records-SLo8Ji",
+        "dev": 16777234,
+        "ino": 476815065,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-records-s1jqZf",
+        "dev": 16777234,
+        "ino": 476815147,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-records-UgIiMW",
+        "dev": 16777234,
+        "ino": 476815170,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-records-y5Gawk",
+        "dev": 16777234,
+        "ino": 476815209,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-records-Kecxaw",
+        "dev": 16777234,
+        "ino": 476815232,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-records-tzwM75",
+        "dev": 16777234,
+        "ino": 476815254,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-records-qCEiWB",
+        "dev": 16777234,
+        "ino": 476815293,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-records-Wo4FLh",
+        "dev": 16777234,
+        "ino": 476815317,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-HGkMo4",
+        "dev": 16777234,
+        "ino": 476815338,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-A7KUd7",
+        "dev": 16777234,
+        "ino": 476815361,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-eAgbax",
+        "dev": 16777234,
+        "ino": 476815385,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-pR4nws",
+        "dev": 16777234,
+        "ino": 476815409,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-yK9v6r",
+        "dev": 16777234,
+        "ino": 476815455,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-lbl8Lk",
+        "dev": 16777234,
+        "ino": 476815478,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-XqGCAV",
+        "dev": 16777234,
+        "ino": 476815501,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-no-view-refresh-boundary-Qj4M55",
+        "dev": 16777234,
+        "ino": 476815525,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-qUij0f",
+        "dev": 16777234,
+        "ino": 476815559,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-44KEgE",
+        "dev": 16777234,
+        "ino": 476815595,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-yQTtkR",
+        "dev": 16777234,
+        "ino": 476815625,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-eubq0b",
+        "dev": 16777234,
+        "ino": 476815698,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-VHwQyq",
+        "dev": 16777234,
+        "ino": 476818691,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Zug1Dj",
+        "dev": 16777234,
+        "ino": 476823266,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-KKuaEj",
+        "dev": 16777234,
+        "ino": 476826430,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Km36lc",
+        "dev": 16777234,
+        "ino": 476833215,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lFQ6qn",
+        "dev": 16777234,
+        "ino": 476836539,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-r3MVZC",
+        "dev": 16777234,
+        "ino": 476843481,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xewBO1",
+        "dev": 16777234,
+        "ino": 476848194,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-1U7IAm",
+        "dev": 16777234,
+        "ino": 476853105,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-DEBgMd",
+        "dev": 16777234,
+        "ino": 476855175,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-mBJlpA",
+        "dev": 16777234,
+        "ino": 476856964,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-5pGy4G",
+        "dev": 16777234,
+        "ino": 476858731,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-zniJZc",
+        "dev": 16777234,
+        "ino": 476860501,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vrf4de",
+        "dev": 16777234,
+        "ino": 476862290,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-do1Z23",
+        "dev": 16777234,
+        "ino": 476864070,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-1eROvX",
+        "dev": 16777234,
+        "ino": 476865833,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-LOcYvk",
+        "dev": 16777234,
+        "ino": 476867609,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-7YxfxH",
+        "dev": 16777234,
+        "ino": 476876902,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-5QzL6z",
+        "dev": 16777234,
+        "ino": 476883687,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-5A9YR2",
+        "dev": 16777234,
+        "ino": 476885457,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-K7jQL8",
+        "dev": 16777234,
+        "ino": 476818812,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xnouV1",
+        "dev": 16777234,
+        "ino": 476826303,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Qas7vi",
+        "dev": 16777234,
+        "ino": 476834227,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-JqV0dG",
+        "dev": 16777234,
+        "ino": 476840948,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-towT0p",
+        "dev": 16777234,
+        "ino": 476847879,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-WyGQkE",
+        "dev": 16777234,
+        "ino": 476819427,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-rcGtoI",
+        "dev": 16777234,
+        "ino": 476823466,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-6eLNmz",
+        "dev": 16777234,
+        "ino": 476826331,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-hp1xdi",
+        "dev": 16777234,
+        "ino": 476829985,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-LWVORc",
+        "dev": 16777234,
+        "ino": 476833441,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-vrgllv",
+        "dev": 16777234,
+        "ino": 476826326,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Tdm3ms",
+        "dev": 16777234,
+        "ino": 476834584,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Di7Wt1",
+        "dev": 16777234,
+        "ino": 476837893,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-gcw9ek",
+        "dev": 16777234,
+        "ino": 476841530,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-lQUqCf",
+        "dev": 16777234,
+        "ino": 476841683,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-EdeS7U",
+        "dev": 16777234,
+        "ino": 476843527,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-EbyogZ",
+        "dev": 16777234,
+        "ino": 476847746,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-qim3UV",
+        "dev": 16777234,
+        "ino": 476850659,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-QhXrsq",
+        "dev": 16777234,
+        "ino": 476850340,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-xsouqO",
+        "dev": 16777234,
+        "ino": 476850627,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-C02OXq",
+        "dev": 16777234,
+        "ino": 476850681,
+        "absent": true
+      },
+      {
+        "label": "raycast-refresh-settings-independent-final-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-refresh-settings-ZzSOi4",
+        "dev": 16777234,
+        "ino": 476850707,
+        "absent": true
+      }
+    ],
+    "completeDescendantJournal": false,
+    "priorCheckpointPidsNotRechecked": true
+  },
+  "confirmedFindings": [
+    {
+      "severity": "P2",
+      "path": "src/main.ts",
+      "reportedBy": "parent and independent reviewer",
+      "impact": "A failed refresh settings change after shared runtime teardown could leave unchanged healthy background schedules stopped",
+      "status": "Fixed; guarded finally reconciliation, actual owner-loss RED/GREEN and corrupt-write/healthy-peer full-retirement case"
+    },
+    {
+      "severity": "P2",
+      "path": "src/user-raycast-install-selection.ts",
+      "reportedBy": "parent development integration check",
+      "impact": "An early implementation passed the full mutation object to the exact two-field selection parser, rejecting valid mutations",
+      "status": "Fixed before checkpoint; retain a separately validated two-field selection, public choice/reset/legacy IPC regressions pass"
+    }
+  ],
+  "independentReview": {
+    "independentlyRaisedFindings": 1,
+    "fixed": true,
+    "additionalUnresolvedFindings": 0,
+    "label": "raycast-refresh-settings-independent-final-20261019",
+    "beforeAfterHashesMatched": true
+  },
+  "setupCorrections": [
+    "Initial absent-mutation wait fixture awaited a gate that could never be entered; corrected to race the mutation rejection before behavioral RED rerun",
+    "Helper invalid boolean fixture initially treated requiresManualRun:false as invalid; corrected to the malformed string before production validation",
+    "Intentional four-argument negative preload test needed a runtime-call cast for TypeScript; no product type error"
+  ],
+  "unverifiedConcerns": [
+    "Additional fresh selected-bundle read is characterized on eight4MiB fixtures only; maximum roster/real Desktop responsiveness remains unproved"
+  ],
+  "gates": {
+    "complete": false,
+    "requirementAuditComplete": false,
+    "requirements": 37,
+    "hostSettingsProjection": true,
+    "commandToggleBridge": true,
+    "renderedSettingsControls": false,
+    "launcherStatusActions": false,
+    "refreshNow": false,
+    "gui": false,
+    "nativeEffects": false,
+    "productBuildStageInstall": false,
+    "thirdPartyExecution": false,
+    "push": false
+  }
+}
