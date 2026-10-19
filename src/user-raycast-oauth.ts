@@ -71,15 +71,17 @@ export async function authorizeUserRaycastPkceRequest(request: UserRaycastPkceRe
   const owned = requests.get(request)
   if (!owned || owned.used) throw new Error('OAuth authorization request is no longer current')
   const current = authorizeOptions(options)
+  let url = current.url
   if (current.url !== undefined) {
     try {
       const custom = new URL(current.url), original = new URL(authorizationUrl(owned.data))
       if (custom.origin !== original.origin || custom.pathname !== original.pathname || custom.username || custom.password || custom.href.includes('#')) return invalidRequest()
       for (const key of reserved) if (custom.searchParams.getAll(key).length !== 1 || custom.searchParams.get(key) !== original.searchParams.get(key)) return invalidRequest()
+      url = custom.href
     } catch { return invalidRequest() }
   }
   owned.used = true
-  return listenForCode(owned.data, current)
+  return listenForCode(owned.data, { ...current, url })
 }
 
 type PkceOptions = Readonly<{

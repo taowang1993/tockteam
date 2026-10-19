@@ -41,6 +41,7 @@ test('the public authorization request exposes its complete PKCE values before s
   const url = new URL(request.toURL())
   assert.equal(isUserRaycastAuthUrl(url.href), true)
   assert.equal(isUserRaycastAuthUrl(url.href+'#'), false)
+  assert.equal(isUserRaycastAuthUrl(' '+url.href+' '), false)
   assert.equal(url.origin, 'https://linear.app'); assert.equal(url.pathname, '/oauth/authorize')
   for (const [key, value] of Object.entries({ client_id: request.clientId, code_challenge: request.codeChallenge, state: request.state, redirect_uri: request.redirectURI, response_type: 'code', code_challenge_method: 'S256', scope: 'read', actor: 'user' })) assert.deepEqual(url.searchParams.getAll(key), [value])
   const next = await client.authorizationRequest({ endpoint: 'https://linear.app/oauth/authorize', clientId: 'public-test-client', scope: 'read', extraParameters: { actor: 'user' } })

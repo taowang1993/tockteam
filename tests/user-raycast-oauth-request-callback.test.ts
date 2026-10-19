@@ -115,12 +115,13 @@ test('allows safe URL customization while preserving the exact issued OAuth fiel
   const request = makeRequest(port)
   let offered = ''
   const resultPromise = authorizeUserRaycastPkceRequest(request, {
-    url: `${request.toURL()}&ui_locales=en`,
+    url: ` ${request.toURL()}&ui_locales=en `,
     onAuthorizeUrl: async url => { offered = url; await completeFromUrl(url) },
     timeoutMs: 1000,
   })
   const result = await resultPromise
   const offeredUrl = new URL(offered)
+  assert.equal(offered, `${request.toURL()}&ui_locales=en`)
   assert.equal(offeredUrl.searchParams.get('ui_locales'), 'en')
   assert.equal(offeredUrl.searchParams.get('state'), request.state)
   assert.equal(offeredUrl.searchParams.get('client_id'), request.clientId)

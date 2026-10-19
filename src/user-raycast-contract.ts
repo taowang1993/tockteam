@@ -343,7 +343,7 @@ export function isUserRaycastWebUrl(value: unknown): value is string {
   catch { return false }
 }
 export function isUserRaycastAuthUrl(value: unknown): value is string {
-  if (typeof value !== 'string' || value.length > 4096) return false
+  if (typeof value !== 'string' || value.length > 4096 || value.trim() !== value) return false
   try {
     const url = new URL(value)
     const params = url.searchParams
