@@ -48,6 +48,9 @@ test('getSelectedFinderItems rejects malformed records without invoking accessor
 })
 
 test('Finder result collections enforce count, per-path and encoded request bounds', async () => {
+  const maximum = Array.from({ length: 256 }, (_, index) => ({ path: `/tmp/item-${index}` }))
+  configure(async () => maximum)
+  assert.deepEqual(await getSelectedFinderItems(), maximum)
   configure(async () => Array.from({ length: 257 }, (_, index) => ({ path: `/tmp/item-${index}` })))
   await assert.rejects(getSelectedFinderItems(), /Finder|selection|large|bound|invalid/i)
   configure(async () => [{ path: `/${'x'.repeat(4096)}` }])

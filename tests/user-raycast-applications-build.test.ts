@@ -39,7 +39,7 @@ async function runHelper(binary: string, request: string, onProcess: (pid: numbe
   }
 }
 
-test('the universal applications helper build owns compiler cleanup and rejects malformed selected-text input', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
+test('the universal applications helper build owns compiler cleanup and rejects malformed selection input', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-applications-build.noindex-'))
   const compilerPids: number[] = [], helperPids: number[] = []
   try {
@@ -67,7 +67,7 @@ test('the universal applications helper build owns compiler cleanup and rejects 
       assert.throws(() => process.kill(-pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
     }
 
-    for (const request of ['not-json', JSON.stringify({ kind: 'selected-text', target: { pid: 0 } })]) {
+    for (const request of ['not-json', JSON.stringify({ kind: 'selected-text', target: { pid: 0 } }), JSON.stringify({ kind: 'selected-finder-items', target: { pid: 0 } })]) {
       const result = await runHelper(join(root, 'applications-helper'), request, pid => helperPids.push(pid))
       assert.equal(result.code, 2)
       assert.match(result.stderr, /Application lookup failed/)

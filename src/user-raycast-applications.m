@@ -1,6 +1,7 @@
 #import <AppKit/AppKit.h>
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
+#import "user-raycast-finder-selection.h"
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -181,6 +182,27 @@ static id selectedText(NSDictionary *target) {
     return result;
   } @finally { if (value) CFRelease(value); if (focused) CFRelease(focused); if (application) CFRelease(application); }
 }
+static id selectedFinderItems(NSDictionary *target) {
+  if (![target[@"bundleId"] isEqualToString:@"com.apple.finder"] || ![target[@"path"] isEqualToString:@"/System/Library/CoreServices/Finder.app"]) return @{@"unavailable": @"target"};
+  return TockTeamReadFinderSelection([target[@"pid"] intValue], ^BOOL { return currentSelectionTarget(target); }, ^NSAppleEventDescriptor *(pid_t pid) {
+    ProcessSerialNumber serial = {};
+    // A process-serial address remains tied to this launch even if its numeric PID is later reused.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    OSStatus status = GetProcessForPID(pid, &serial);
+#pragma clang diagnostic pop
+    if (status != noErr || (!serial.highLongOfPSN && !serial.lowLongOfPSN)) return nil;
+    return [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber bytes:&serial length:sizeof serial];
+  }, ^OSStatus(const AEAddressDesc *address) {
+    return AEDeterminePermissionToAutomateTarget(address, kAECoreSuite, kAEGetData, false);
+  }, ^OSStatus(NSAppleEventDescriptor *event, AESendMode mode, SInt32 ticks, NSAppleEventDescriptor **output) {
+    AppleEvent reply = { typeNull, NULL };
+    OSStatus status = AESendMessage(event.aeDesc, &reply, mode, ticks);
+    if (status == noErr) *output = [[NSAppleEventDescriptor alloc] initWithAEDescNoCopy:&reply];
+    else AEDisposeDesc(&reply);
+    return status;
+  }, ^NSTimeInterval { return NSProcessInfo.processInfo.systemUptime; });
+}
 static id lookup(NSDictionary *request) {
   NSString *kind = request[@"kind"];
   if ([kind isEqualToString:@"selection-target"]) {
@@ -195,6 +217,10 @@ static id lookup(NSDictionary *request) {
   if ([kind isEqualToString:@"selected-text"]) {
     if (!keys(request, @[@"kind", @"target"]) || !validSelectionTarget(request[@"target"])) fail(2);
     return selectedText(request[@"target"]);
+  }
+  if ([kind isEqualToString:@"selected-finder-items"]) {
+    if (!keys(request, @[@"kind", @"target"]) || !validSelectionTarget(request[@"target"])) fail(2);
+    return selectedFinderItems(request[@"target"]);
   }
   if ([kind isEqualToString:@"info"]) {
     if (!keys(request, @[@"kind", @"path"]) || !filePath(request[@"path"]) || ![request[@"path"] hasSuffix:@".app"]) fail(2);

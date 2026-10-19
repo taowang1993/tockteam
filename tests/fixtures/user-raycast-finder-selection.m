@@ -1,0 +1,146 @@
+#import <Foundation/Foundation.h>
+#import "../../src/user-raycast-finder-selection.h"
+
+#define CHECK(...) do { if (!(__VA_ARGS__)) { fprintf(stderr, "Finder fixture check failed at line %d\n", __LINE__); exit(1); } } while (0)
+
+static NSAppleEventDescriptor *Item(NSInteger index) {
+  NSAppleEventDescriptor *record = NSAppleEventDescriptor.recordDescriptor;
+  [record setDescriptor:[NSAppleEventDescriptor descriptorWithTypeCode:'cobj'] forKeyword:keyAEDesiredClass];
+  [record setDescriptor:NSAppleEventDescriptor.nullDescriptor forKeyword:keyAEContainer];
+  [record setDescriptor:[NSAppleEventDescriptor descriptorWithEnumCode:formName] forKeyword:keyAEKeyForm];
+  [record setDescriptor:[NSAppleEventDescriptor descriptorWithString:[NSString stringWithFormat:@"Item %ld", (long)index]] forKeyword:keyAEKeyData];
+  return [record coerceToDescriptorType:typeObjectSpecifier];
+}
+static NSAppleEventDescriptor *Answer(NSAppleEventDescriptor *value) {
+  NSAppleEventDescriptor *reply = [NSAppleEventDescriptor appleEventWithEventClass:kCoreEventClass eventID:kAEAnswer
+    targetDescriptor:nil returnID:kAutoGenerateReturnID transactionID:kAnyTransactionID];
+  if (value) [reply setParamDescriptor:value forKeyword:keyDirectObject];
+  return reply;
+}
+static void Property(NSAppleEventDescriptor *value, OSType code) {
+  CHECK(value.descriptorType == typeObjectSpecifier && value.numberOfItems == 4);
+  CHECK([value descriptorForKeyword:keyAEDesiredClass].typeCodeValue == cProperty);
+  CHECK([value descriptorForKeyword:keyAEKeyForm].enumCodeValue == formPropertyID);
+  CHECK([value descriptorForKeyword:keyAEKeyData].typeCodeValue == code);
+}
+
+static NSDictionary *Read(NSArray<NSString *> *urls, NSDictionary *options) {
+  __block NSInteger addresses = 0, permissions = 0, sends = 0, checks = 0;
+  __block BOOL live = ![options[@"notCurrent"] boolValue];
+  __block NSTimeInterval time = 0;
+  NSMutableArray<NSAppleEventDescriptor *> *items = NSMutableArray.array;
+  ProcessSerialNumber serial = { 123, 456 };
+  NSAppleEventDescriptor *fixedAddress = [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber bytes:&serial length:sizeof serial];
+  id result = TockTeamReadFinderSelection(options[@"pid"] ? [options[@"pid"] intValue] : 101, ^BOOL {
+    checks++;
+    if (options[@"invalidOnCheck"] && checks >= [options[@"invalidOnCheck"] integerValue]) live = NO;
+    return live;
+  }, ^NSAppleEventDescriptor *(pid_t pid) {
+    addresses++; CHECK(pid == 101);
+    if ([options[@"noAddress"] boolValue]) return nil;
+    if ([options[@"wrongAddress"] boolValue]) return [NSAppleEventDescriptor descriptorWithProcessIdentifier:101];
+    if ([options[@"shortAddress"] boolValue]) return [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber bytes:&serial length:1];
+    return fixedAddress;
+  }, ^OSStatus(const AEAddressDesc *address) {
+    permissions++; CHECK(address && address->descriptorType == typeProcessSerialNumber);
+    if ([options[@"invalidatePermission"] boolValue]) live = NO;
+    if (options[@"permissionTime"]) time += [options[@"permissionTime"] doubleValue];
+    if ([options[@"secondPermissionRefusal"] boolValue] && permissions > 1) return errAEEventWouldRequireUserConsent;
+    return options[@"permission"] ? [options[@"permission"] intValue] : noErr;
+  }, ^OSStatus(NSAppleEventDescriptor *event, AESendMode mode, SInt32 ticks, NSAppleEventDescriptor **output) {
+    NSInteger index = sends++;
+    CHECK(event.eventClass == kAECoreSuite && event.eventID == kAEGetData);
+    NSAppleEventDescriptor *target = [event attributeDescriptorForKeyword:keyAddressAttr];
+    CHECK(target.descriptorType == typeProcessSerialNumber && [target.data isEqual:fixedAddress.data]);
+    CHECK((mode & 3) == kAEWaitReply && (mode & (kAENeverInteract | kAECanInteract)) == kAENeverInteract);
+    CHECK((mode & kAEDoNotPromptForUserConsent) && (mode & kAEDontRecord) && (mode & kAEDontReconnect));
+    CHECK(!(mode & kAECanSwitchLayer) && ticks >= 1 && ticks <= 120);
+    if ([options[@"invalidateSend"] boolValue]) live = NO;
+    if (options[@"sendTime"]) time += [options[@"sendTime"] doubleValue];
+    if (options[@"status"]) return [options[@"status"] intValue];
+    if ([options[@"noReply"] boolValue]) return noErr;
+    if ([options[@"wrongReply"] boolValue]) { *output = [NSAppleEventDescriptor descriptorWithString:@"Not an event"]; return noErr; }
+    NSAppleEventDescriptor *object = [event paramDescriptorForKeyword:keyDirectObject];
+    NSAppleEventDescriptor *requested = [event paramDescriptorForKeyword:keyAERequestedType];
+    NSAppleEventDescriptor *value;
+    if (index == 0) {
+      Property(object, 'sele'); CHECK([object descriptorForKeyword:keyAEContainer].descriptorType == typeNull);
+      CHECK(requested.typeCodeValue == typeAEList);
+      value = NSAppleEventDescriptor.listDescriptor;
+      NSInteger count = options[@"count"] ? [options[@"count"] integerValue] : urls.count;
+      for (NSInteger item = 0; item < count; item++) {
+        NSAppleEventDescriptor *reference = [options[@"badItem"] boolValue] ? [NSAppleEventDescriptor descriptorWithString:@"Not an item reference"] : Item(item);
+        [items addObject:reference]; [value insertDescriptor:reference atIndex:0];
+      }
+      if ([options[@"notList"] boolValue]) value = [NSAppleEventDescriptor descriptorWithString:@"Not a list"];
+      if ([options[@"malformedList"] boolValue]) {
+        unsigned char invalid = 255;
+        value = [NSAppleEventDescriptor descriptorWithDescriptorType:typeAEList bytes:&invalid length:1];
+      }
+    } else {
+      Property(object, 'pURL'); CHECK(requested.typeCodeValue == typeUTF8Text);
+      NSAppleEventDescriptor *container = [object descriptorForKeyword:keyAEContainer];
+      CHECK(container.descriptorType == typeObjectSpecifier && [container.data isEqual:items[index - 1].data]);
+      CHECK(index <= (NSInteger)urls.count);
+      value = [NSAppleEventDescriptor descriptorWithString:urls[index - 1]];
+      if ([options[@"badUrlType"] boolValue]) value = [NSAppleEventDescriptor descriptorWithInt32:42];
+      if ([options[@"secondUrlFailure"] boolValue] && index == 2) return errAEEventNotPermitted;
+    }
+    NSAppleEventDescriptor *reply = Answer([options[@"missingResult"] boolValue] ? nil : value);
+    if (options[@"replyError"]) [reply setParamDescriptor:[NSAppleEventDescriptor descriptorWithInt32:[options[@"replyError"] intValue]] forKeyword:keyErrorNumber];
+    if ([options[@"badErrorType"] boolValue]) [reply setParamDescriptor:[NSAppleEventDescriptor descriptorWithString:@"Invalid error"] forKeyword:keyErrorNumber];
+    if ([options[@"hugeReply"] boolValue]) [reply setParamDescriptor:[NSAppleEventDescriptor descriptorWithDescriptorType:typeData data:[NSMutableData dataWithLength:1048577]] forKeyword:'huge'];
+    *output = reply;
+    return noErr;
+  }, ^NSTimeInterval { return time; });
+  return @{@"result": result, @"addresses": @(addresses), @"permissions": @(permissions), @"sends": @(sends)};
+}
+static void Failure(NSDictionary *run, NSString *reason) {
+  CHECK([run[@"result"] isKindOfClass:NSDictionary.class]);
+  CHECK([run[@"result"] isEqual:@{@"unavailable": reason}]);
+}
+
+int main(void) {
+  @autoreleasepool {
+    NSUInteger cases = 0;
+    NSArray *valid = @[[NSURL fileURLWithPath:@"/fixture/Selected 李 #%.txt"].absoluteString, @"file:///fixture/Folder/"];
+    NSDictionary *normal = Read(valid, @{});
+    CHECK([normal[@"result"] isEqual:@[@{@"path": @"/fixture/Selected 李 #%.txt"}, @{@"path": @"/fixture/Folder"}]]);
+    CHECK([normal[@"sends"] integerValue] == 3 && [normal[@"permissions"] integerValue] == 3); cases++;
+    NSDictionary *empty = Read(@[], @{}); CHECK([empty[@"result"] isEqual:@[]] && [empty[@"sends"] integerValue] == 1); cases++;
+    NSMutableArray *maximum = NSMutableArray.array;
+    for (NSUInteger index = 0; index < 256; index++) [maximum addObject:[NSString stringWithFormat:@"file:///fixture/%lu", (unsigned long)index]];
+    NSDictionary *maxResult = Read(maximum, @{}); CHECK([maxResult[@"result"] count] == 256 && [maxResult[@"sends"] integerValue] == 257); cases++;
+    for (NSDictionary *option in @[@{@"pid": @0}, @{@"notCurrent": @YES}, @{@"noAddress": @YES}, @{@"wrongAddress": @YES}, @{@"shortAddress": @YES}, @{@"invalidOnCheck": @2}]) {
+      NSDictionary *run = Read(valid, option); Failure(run, @"target"); CHECK([run[@"permissions"] integerValue] == 0 && [run[@"sends"] integerValue] == 0); cases++;
+    }
+    for (NSNumber *status in @[@(errAEEventNotPermitted), @(errAEEventWouldRequireUserConsent)]) {
+      NSDictionary *run = Read(valid, @{@"permission": status}); Failure(run, @"permission"); CHECK([run[@"sends"] integerValue] == 0); cases++;
+      Failure(Read(valid, @{@"status": status}), @"permission"); cases++;
+    }
+    Failure(Read(valid, @{@"permission": @(procNotFound)}), @"unavailable"); cases++;
+    Failure(Read(valid, @{@"status": @(errAETimeout)}), @"unavailable"); cases++;
+    Failure(Read(valid, @{@"replyError": @(errAEEventNotPermitted)}), @"permission"); cases++;
+    for (NSString *option in @[@"noReply", @"wrongReply", @"missingResult", @"badErrorType", @"hugeReply", @"notList", @"malformedList", @"badItem", @"badUrlType"]) {
+      Failure(Read(valid, @{option: @YES}), @"unavailable"); cases++;
+    }
+    NSDictionary *many = Read(@[], @{@"count": @257}); Failure(many, @"unavailable"); CHECK([many[@"sends"] integerValue] == 1); cases++;
+    Failure(Read(@[@"file:///fixture/Same", @"file:///fixture/Same"], @{}), @"unavailable"); cases++;
+    for (NSString *url in @[@"http://example.test/item", @"file://remote.example/fixture/item", @"file://user@localhost/fixture/item", @"file:///fixture/item?query", @"file:///fixture/item#fragment", @"file:///fixture/../item", @"file:///fixture/%2e/item", @"file:///fixture//item", @"file:///fixture/%00item", @"file:///fixture/%ZZitem", @"file:///fixture/item ", @"relative/item"]) {
+      Failure(Read(@[url], @{}), @"unavailable"); cases++;
+    }
+    NSString *longPath = [@"/fixture/" stringByAppendingString:[@"x" stringByPaddingToLength:4096 withString:@"x" startingAtIndex:0]];
+    Failure(Read(@[[NSURL fileURLWithPath:longPath].absoluteString], @{}), @"unavailable"); cases++;
+    NSMutableArray *large = NSMutableArray.array;
+    for (NSUInteger index = 0; index < 64; index++) [large addObject:[NSURL fileURLWithPath:[NSString stringWithFormat:@"/fixture/%lu-%@", (unsigned long)index, [@"x" stringByPaddingToLength:1100 withString:@"x" startingAtIndex:0]]].absoluteString];
+    Failure(Read(large, @{}), @"unavailable"); cases++;
+    NSDictionary *deadline = Read(valid, @{@"sendTime": @2}); Failure(deadline, @"unavailable"); CHECK([deadline[@"sends"] integerValue] == 2); cases++;
+    NSDictionary *slowPermission = Read(valid, @{@"permissionTime": @4}); Failure(slowPermission, @"unavailable"); CHECK([slowPermission[@"sends"] integerValue] == 0); cases++;
+    for (NSString *option in @[@"invalidatePermission", @"invalidateSend"]) { Failure(Read(valid, @{option: @YES}), @"target"); cases++; }
+    NSDictionary *changedPermission = Read(valid, @{@"secondPermissionRefusal": @YES}); Failure(changedPermission, @"permission"); CHECK([changedPermission[@"sends"] integerValue] == 1); cases++;
+    Failure(Read(valid, @{@"secondUrlFailure": @YES}), @"permission"); cases++;
+    NSData *json = [NSJSONSerialization dataWithJSONObject:@{@"passed": @YES, @"cases": @(cases), @"nativeEffects": @0} options:0 error:NULL];
+    CHECK(json != nil && fwrite(json.bytes, 1, json.length, stdout) == json.length); fputc('\n', stdout);
+  }
+  return 0;
+}

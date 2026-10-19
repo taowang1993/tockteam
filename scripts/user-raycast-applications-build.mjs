@@ -27,7 +27,7 @@ export async function buildUserRaycastApplications(output, options = {}) {
   let child, timer
   try {
     child = spawn(compiler, ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,
-      '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'ApplicationServices',
+      '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'ApplicationServices', '-framework', 'CoreServices',
       fileURLToPath(new URL('../src/user-raycast-applications.m', import.meta.url)), '-o', binary], {
       shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'],
       env: { ...process.env, TMPDIR: temporary, CLANG_MODULE_CACHE_PATH: join(temporary, 'modules') },
