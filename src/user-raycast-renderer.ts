@@ -3,6 +3,7 @@ import { createUserRaycastActionPanel } from './user-raycast-action-panel.ts'
 import { createUserRaycastToasts } from './user-raycast-toast-renderer.ts'
 import { createUserRaycastArguments } from './launcher-user-raycast-arguments.ts'
 import { createUserRaycastInstallations } from './launcher-user-raycast-installations.ts'
+import { createUserRaycastRefreshSettings } from './launcher-user-raycast-refresh-settings.ts'
 import { createUserRaycastPreferencesEditor } from './launcher-user-raycast-preferences.ts'
 import { createUserRaycastAllDayControl, createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
 import { isUserRaycastFileNames } from './user-raycast-files.ts'
@@ -187,9 +188,39 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       } finally { selecting = false }
     })
   })
+  const refreshSettings = createUserRaycastRefreshSettings(document, (selection, command, enabled) => {
+    if (disposed || busy || preferencesBusy || preferences.opened) return
+    void execute(async () => {
+      const operation = operationRevision
+      try {
+        const next = await bridge.userRaycastMutate(enabled ? 'enable-background-refresh' : 'disable-background-refresh', selection, command)
+        if (!disposed && operation === operationRevision) applyInstallation(next)
+      } catch (error) {
+        if (!disposed && operation === operationRevision) {
+          try { const next = await bridge.userRaycastState(); if (!disposed && operation === operationRevision) applyInstallation(next) }
+          catch { if (!disposed && operation === operationRevision) markRefreshSettingsUnavailable() }
+        }
+        throw error
+      }
+    })
+  }, () => {
+    if (disposed || busy || preferencesBusy || preferences.opened) return
+    void execute(async () => {
+      const operation = operationRevision
+      let next: UserRaycastStatus
+      try { next = await bridge.userRaycastState() }
+      catch (error) { if (!disposed && operation === operationRevision) markRefreshSettingsUnavailable(); throw error }
+      if (disposed || operation !== operationRevision) return
+      if (next.selectedId !== state.selectedId || next.digest !== state.digest || next.enabled !== state.enabled || next.installed !== state.installed) applyInstallation(next)
+      else {
+        if (next.candidate?.digest !== state.candidate?.digest || next.sourceCandidate?.digest !== state.sourceCandidate?.digest) reviewed = reviewedSource = removing = false
+        state = next
+      }
+    })
+  })
   if (options.presentation === 'feedback') element.append(feedback)
   else if (options.presentation === 'command') element.append(close, title, commandSubtitle, preferences.element, feedback, rendered)
-  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, preferences.element, feedback, rendered)
+  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, refreshSettings.element, preferences.element, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false, selecting = false, acceptViews = true
   let operationRevision = 0
@@ -278,11 +309,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const execute = async (action: () => Promise<unknown> | void): Promise<void> => {
     const argumentFocus = argumentInputs.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const installationFocus = installations.element.contains(document.activeElement)
+    const refreshFocus = refreshSettings.element.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
     const feedbackAtStart = feedbackRevision, operation = ++operationRevision
     busy = true; paint()
     try { await action(); if (!disposed && operation === operationRevision && feedbackRevision === feedbackAtStart && (!state.enabled || runtimeMode() !== 'menu-bar') && !(runtimeMode() === 'no-view' && active) && !rendered.querySelector('[data-grid-color-error], [data-grid-image-error], [data-item-icon-error], [data-action-icon-error]')) setFeedback('') }
     catch (error) { if (!disposed && operation === operationRevision) setFeedback(error instanceof Error ? error.message.slice(0, 512) : 'Extension operation failed', 'alert') }
-    finally { if (!disposed && operation === operationRevision) { busy = false; paint(); if (document.activeElement === document.body) { if (argumentFocus?.isConnected) argumentFocus.focus(); else if (installationFocus) installations.focus() } } }
+    finally { if (!disposed && operation === operationRevision) { busy = false; paint(); if (document.activeElement === document.body) { if (argumentFocus?.isConnected) argumentFocus.focus(); else if (refreshFocus?.isConnected && refreshSettings.element.contains(refreshFocus)) refreshFocus.focus(); else if (refreshFocus) refreshSettings.focus(); else if (installationFocus) installations.focus() } } }
   }
   const paintSubtitle = (): void => {
     const launch = running?.launch ?? state.launch
@@ -299,6 +331,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     toasts.setBlocked(!active || preferences.opened)
     paintSubtitle()
     if (options.presentation) return
+    refreshSettings.update(state, busy || preferencesBusy || preferences.opened)
+    if (preferences.opened) refreshSettings.element.hidden = true
     argumentInputs.update(state.launch, busy || preferencesBusy || !state.installed || !state.enabled, state.launchError)
     if (preferences.opened) argumentInputs.element.hidden = true
     argumentInputs.element.style.display = argumentInputs.element.hidden ? 'none' : ''
@@ -1070,8 +1104,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     forms.clear(); formMode = false; actionPending = false; queuedFields = 0; fieldQueue = Promise.resolve(); navigationKey = navigationDepth = searchRequest = 0; navigationEventId = selectionEventId = undefined; reportedSelection = selectionSeed = collectionFailure = undefined; selectedItem = null; screenPositions.length = 0; searchText = ''; collectionPage = 0; rendered.replaceChildren()
     close.textContent = 'Back to Search'; close.disabled = false; delete close.dataset.userRaycastAction
   }
+  const markRefreshSettingsUnavailable = (): void => {
+    const { backgroundRefresh: _unconfirmed, ...known } = state
+    state = { ...known, backgroundRefreshError: 'Background refresh details could not be confirmed. Reload details to try again.' }
+  }
   const applyInstallation = (next: UserRaycastStatus): void => {
     preferences.close()
+    reviewed = reviewedSource = removing = false
     state = next; running = active = undefined; acceptViews = false
     retireView(); argumentInputs.clearPasswords()
   }
@@ -1599,5 +1638,5 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   element.addEventListener('keydown', keydown)
   paint()
   if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, focus: () => close.focus(), dispose: () => { disposed = true; refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }
