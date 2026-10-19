@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Package/source identity checkpoint b227f7cc over f298d436: canonical independent repository folder and package name, cold derived metadata and build lock checks; broader106 before extra guard assertions, final8 and independent8 overlap, noEmit0. Ledger572 matching pins/37groups; full member audit/native/installed/real-command/human acceptance remains incomplete.",
+  "checkpoint": "Source09f0a56c: scoped vendor paths fixed (parent106/independent7/noEmit0). All37 groups source/evidence-indexed, full member audit stillfalse; three confirmed remaining source gaps (Main generic OAuth, larger source trees, native-menu SVG). Pinned1085files/10trees/13commandblobs verified;11/13 inert intake only, all runtime/native/installed/human gates incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -1527,15 +1527,15 @@
     },
     {
       "path": "src/user-raycast-file-modes.ts",
-      "sha256": "7e8dde5e6f5c2567b13cc7e63f2aad16378dbd366a67a4d80d1ab67151c04022"
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af"
     },
     {
       "path": "src/user-raycast-git-source.ts",
-      "sha256": "1e7cba764c8723fafc06b166d0a0b27298dc02eb506bee2f538970967654d827"
+      "sha256": "5c3fa3a309749d28d5201f1048677bfb7a9368580e657495d9a86772a19d0e64"
     },
     {
       "path": "src/user-raycast-registry.ts",
-      "sha256": "49067a3a837897c3235400c95b27bc4ff0c88abbacc8f18c01d1f62a6a513da7"
+      "sha256": "e2e89b6460dbd6283087193b9b7178ef55ebdaae86c969d05a12344e32dab396"
     },
     {
       "path": "src/user-raycast-source-build.ts",
@@ -1555,7 +1555,7 @@
     },
     {
       "path": "tests/user-raycast-source-build.test.ts",
-      "sha256": "04b402421fdb88a5ac163f75111efa15f13191daf2eab3af02fda1512bfc9e34"
+      "sha256": "c863ecb52ad99bac03592366c6e9820c5fe06c86b4b44e408b01850148e9278b"
     },
     {
       "path": "src/user-raycast-build-output.ts",
@@ -2304,6 +2304,14 @@
     {
       "path": "tests/user-raycast-source-identity.test.ts",
       "sha256": "787db6a45a6179c0e01c246f86214dd3170bd0c553066a22d00045173c1def3e"
+    },
+    {
+      "path": "tests/user-raycast-git-fallback.test.ts",
+      "sha256": "ee039dacdd867746759a8dc32e279841198fcf69dbade23f1d2a12d8075d315a"
+    },
+    {
+      "path": "tests/user-raycast-registry.test.ts",
+      "sha256": "6aa696d7ac2d99c4a030960aad50d24d1e9056e0acc8b2481b3048de13eff0ec"
     }
   ],
   "verification": {
@@ -8822,6 +8830,52 @@
       "openConfirmedFindings": 0,
       "rejectedTerminatorFinding": true,
       "fullAcceptance": false
+    },
+    "scopedVendorPaths": {
+      "sourceCommit": "09f0a56c992d7d8d38666d6f3a0508380c6e35b4",
+      "beads": "tockteam-qwzg.8.13.13",
+      "report": ".beads/reports/2026-10-20-raycast-source-vendor-paths.md",
+      "proof": ".beads/reports/2026-10-20-raycast-source-vendor-paths.json",
+      "parentPassed": 106,
+      "independentPassed": 7,
+      "helperPassed": 5,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "confirmedFindings": 1,
+      "fixed": 1,
+      "openConfirmedFindings": 0,
+      "thirdPartyExecution": false,
+      "fullAcceptance": false
+    },
+    "pinnedInputReview": {
+      "sourceCommit": "09f0a56c992d7d8d38666d6f3a0508380c6e35b4",
+      "beads": "tockteam-qwzg.7.5",
+      "report": ".beads/reports/2026-10-20-raycast-pinned-input-review.md",
+      "proof": ".beads/reports/2026-10-20-raycast-pinned-input-review.json",
+      "sourceFolders": 10,
+      "commands": 13,
+      "verifiedFiles": 1085,
+      "reconstructedTrees": 10,
+      "inertAccepted": 11,
+      "inertRejected": 2,
+      "boot": "not-run",
+      "render": "not-run",
+      "action": "not-run",
+      "effect": "not-run",
+      "thirdPartyExecution": false,
+      "fullAcceptance": false
+    },
+    "currentSourceReconciliation": {
+      "sourceCommit": "09f0a56c992d7d8d38666d6f3a0508380c6e35b4",
+      "beads": "tockteam-qwzg.8.4.4",
+      "report": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
+      "proof": ".beads/reports/2026-10-20-raycast-source-reconciliation.json",
+      "groups": 37,
+      "symbolAnchors": 38,
+      "confirmedRemainingSourceGaps": 3,
+      "allMembersAudited": false,
+      "freshTests": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -8843,7 +8897,8 @@
         "listItemImages": ".beads/reports/2026-10-19-raycast-list-images.md",
         "listItemAccessories": ".beads/reports/2026-10-19-raycast-list-accessories.md",
         "emptyViewImages": ".beads/reports/2026-10-19-raycast-empty-images.md",
-        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md"
+        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.7",
       "limitations": "List accessories, leading images and EmptyView artwork/text/actions have bounded source/JSDOM/offline first-party-child evidence. EmptyView actions appear only for zero filtered rows while not loading, using the existing owned action lane. Actual paint, native keyboard/accessibility, full ImageLike/icon fidelity and installed composition remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme.",
@@ -8882,7 +8937,8 @@
         "installed": "not-verified",
         "collectionDropdownImages": ".beads/reports/2026-10-19-raycast-dropdown-images.md",
         "generalRemoteImages": ".beads/reports/2026-10-19-raycast-remote-images.md",
-        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md"
+        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.7.11",
       "canonicalFollowup": "tockteam-qwzg.8.7.12 closed: own browser field module moved into existing launcher source registration without touching protected CSS; Lucide/utility/bounds/focus/selected marks and all8 palettes verified",
@@ -8919,7 +8975,8 @@
         "listItemAccessories": ".beads/reports/2026-10-19-raycast-list-accessories.md",
         "gridItemAccessory": ".beads/reports/2026-10-19-raycast-grid-accessory.md",
         "generalRemoteImages": ".beads/reports/2026-10-19-raycast-remote-images.md",
-        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md"
+        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.7",
       "limitations": "Bounded List text/date/tag/icon/color-wrapper/tooltip/null forms and Grid optional icon/tooltip accessories have source, JSDOM and actual offline first-party-child evidence. Full Color formats/Brown, remote/Finder ImageLike, exact date/locale/pixels and guarded native/installed/human acceptance remain incomplete. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme.",
@@ -8962,7 +9019,8 @@
         "generalRemoteImages": ".beads/reports/2026-10-19-raycast-remote-images.md",
         "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
         "nativeMenuPNGArtwork": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
-        "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md"
+        "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.7",
       "limitations": "Current bounded approved asset/data/built-in/emoji sources, independent per-theme template/fallback, live closed-nine SVG palettes, custom Grid image tint and live Grid swatch contrast have source/DOM/actual first-party-child evidence. Admitted literal families retain native notation for opt-out; shared automatic contrast uses independent clipped sRGB conversions. Full Color formats/ImageLike, pixel parity and actual painting/theme/native/installed matrix remain open. Grid.Item optional icon/tooltip accessory and its conditional footer now have bounded source/DOM/offline first-party-child evidence. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints.",
@@ -9001,7 +9059,8 @@
         "markdownTables": ".beads/reports/2026-10-19-raycast-markdown-tables.md",
         "markdownImages": ".beads/reports/2026-10-19-raycast-markdown-images.md",
         "generalRemoteImages": ".beads/reports/2026-10-19-raycast-remote-images.md",
-        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md"
+        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Bounded CommonMark, GFM tables, owned links and asset/data/trusted-child HTTP(S) Markdown images have source/JSDOM/offline first-party-child and fake-adapter evidence. Positive finite pixel hints and natural/max-width styles are checked; actual decode/painting/layout/scrolling/native network/opening/keyboard/AT/guarded/signed/installed/human and full Detail remain open. All projected List item images may preload; selection alone does not cancel resources still in the command projection. Raw HTML stays literal and rejected resources have readable unavailable notices. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme.",
@@ -9037,7 +9096,8 @@
         "installed": "not-verified",
         "detailMetadataImages": ".beads/reports/2026-10-19-raycast-detail-images.md",
         "generalRemoteImages": ".beads/reports/2026-10-19-raycast-remote-images.md",
-        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md"
+        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Bounded Label icons and enum text-color wrappers, optional text/icon Tag items, raw/dynamic tag colors and owned callbacks now have source/DOM/offline first-party-child evidence. Full remote/Finder ImageLike, Brown/native color fidelity, exact pixels/native keyboard/accessibility and guarded/signed/installed/human acceptance remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme.",
@@ -9074,7 +9134,8 @@
         "installed": "not-verified",
         "formKeyboardNavigation": ".beads/reports/2026-10-19-raycast-form-navigation.md",
         "formEntryFocus": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
-        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md"
+        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.3",
       "limitations": "Current pure DOM source tests; final Desktop/installed and complete keyboard flow remain",
@@ -9119,7 +9180,8 @@
         "formEntryFocus": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
         "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md",
         "generalRemoteImages": ".beads/reports/2026-10-19-raycast-remote-images.md",
-        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md"
+        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.3.5",
       "limitations": "Rich single/multi choice controls, shared icons, ranking/sections, keyboard/IME/focus/buttons/pending values/submission/validation and saturated-search reset have bounded source/JSDOM/offline first-party-child proof. Closed single selection is currently an input placeholder, so exact exposed selected-value and native/AT announcement remain concerns. Native separate-panel material, pixels, keyboard/accessibility, guarded screenshots, signed/installed and human acceptance remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme.",
@@ -9161,7 +9223,8 @@
         "currentCalendarDayData": ".beads/reports/2026-10-19-raycast-calendar-day-data.md",
         "currentAllDayControls": ".beads/reports/2026-10-19-raycast-all-day-controls.md",
         "currentDateExpressions": ".beads/reports/2026-10-19-raycast-date-expressions.md",
-        "currentFeatureCalendar": ".beads/reports/2026-10-20-raycast-feature-calendar.md"
+        "currentFeatureCalendar": ".beads/reports/2026-10-20-raycast-feature-calendar.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.3.6",
       "limitations": "Form and PickDate now share the feature-drawn six-week calendar, bounded English expressions/presets and All Day/time controls through existing owned callbacks. Source tests cover calendar navigation and lifecycle; current guarded browser/paint/AT/native/installed/human acceptance remains open, and expression grammar is finite.",
@@ -9224,7 +9287,8 @@
         "ownedPreview": ".beads/reports/2026-10-17-raycast-file-picker/proof.json",
         "nativeDialog": "not-verified",
         "installed": "not-verified",
-        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md"
+        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.3.10",
       "nativeVerificationBeads": "tockteam-qwzg.8.3.11",
@@ -9266,7 +9330,8 @@
         "installed": "not-verified",
         "formKeyboardNavigation": ".beads/reports/2026-10-19-raycast-form-navigation.md",
         "formEntryFocus": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
-        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md"
+        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.3.7",
       "limitations": "Traversal, default entry focus and custom Return/repeat/input-ownership behavior have source/DOM proof. Actual native checkbox Space/file-button keys, horizontal dropdown/tag-chip keys, searchable actions, exact field-only footer, window-resume focus and long-form/native/installed/accessibility/human acceptance remain open.",
@@ -9313,7 +9378,8 @@
       "verification": {
         "source": "tests/user-raycast-form-persistence.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.3.5",
       "limitations": "Stable mounted-order storage, canonical dates and private file arrays have source checks; dynamic navigation identity, richer calendar behavior and final full Desktop/installed persistence remain unproven",
@@ -9349,7 +9415,8 @@
         "paste": ".beads/reports/2026-10-19-raycast-paste.md",
         "workbenchPaste": ".beads/reports/2026-10-19-raycast-workbench-paste.md",
         "generalRemoteImages": ".beads/reports/2026-10-19-raycast-remote-images.md",
-        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md"
+        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.9",
       "limitations": "Finite variants include external app Paste source and first-party fixtures. Hard preparation cancellation, full native outcome/focus/input/clipboard and guarded/installed/human matrix remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme.",
@@ -9388,7 +9455,8 @@
       "verification": {
         "source": "tests/user-raycast-open-with-{api,runtime,proof}.test.ts",
         "ownedPreview": ".beads/reports/2026-10-17-raycast-open-with/proof.json",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.9.28",
       "limitations": "First-party providers/opening receipts; no real application opening or installed acceptance",
@@ -9424,7 +9492,8 @@
         "ownedPreview": "historical-only",
         "installed": "not-verified",
         "actionImages": ".beads/reports/2026-10-19-raycast-action-images.md",
-        "searchPanel": ".beads/reports/2026-10-19-raycast-action-panel.md"
+        "searchPanel": ".beads/reports/2026-10-19-raycast-action-panel.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.9",
       "limitations": "Searchable panel source/DOM and real first-party Main-owner child flow now cover current action scopes, title filtering/sections, keyboard/IME/focus, picker/feedback retirement and exact action ownership. Actual painting/geometry/contrast/assistive technology/exact motion/maximum-roster, full remote/Finder ImageLike and native/signed/installed/human acceptance remain open.",
@@ -9471,7 +9540,8 @@
       "verification": {
         "source": "tests/user-raycast-{common-shortcuts,action-shortcuts,shortcut-proof}.test.ts",
         "ownedPreview": ".beads/reports/2026-10-17-raycast-common-shortcuts/proof.json",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.9.29",
       "limitations": "17 synthesized macOS key cases and three safe app-scoped keyboard samples, not OS-level input; Windows verified as data only. SDK 2.0.3 pins names, unversioned official docs supply tuples; no executable SDK runtime-value claim. Full action panel remains separate",
@@ -9506,7 +9576,8 @@
         "source": "tests/user-raycast-navigation-renderer.test.ts; tests/user-raycast-window-{api,channel,contract,desktop,child,owner,main,launcher,proof,custody}.test.ts and shared close receipt/controller/HUD regressions",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "commandWindowClosing": ".beads/reports/2026-10-19-raycast-window-close.md"
+        "commandWindowClosing": ".beads/reports/2026-10-19-raycast-window-close.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Mounted views/back are measured. closeMainWindow now has finite exact-source ownership, acknowledged root/clear/suspended state, verified captured-window hide and caller continuation through source/JSDOM/real first-party child/actual extracted Main/IPC/preload with fake native interfaces. Default uses the existing TockLauncher root policy, not Raycast timed preference settings. Actual guarded paint/keyboard/accessibility, native hide/cancellation, full Desktop/installed and human acceptance remain unverified; navigation remains partial.",
@@ -9540,7 +9611,8 @@
       "verification": {
         "source": "tests/user-raycast-storage.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.2",
       "limitations": "Source implementation/historical checkpoints exist; fresh full persistence and installed gate still required",
@@ -9573,7 +9645,8 @@
       "verification": {
         "source": "tests/user-raycast-{cache,durable-cache,cache-admission,cache-publication}.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.2.8",
       "limitations": "Large cache safety checkpoints are not full SDK/rollout acceptance; reconcile every remaining cache leaf",
@@ -9609,7 +9682,8 @@
         "source": "Declared preferences, persistent redacted editor, finite chooser policy, Application projection and selected user-extension openExtensionPreferences Promise/Host-owned exact-caller dialog route. Latest root158/158, independent151/151, real connected first-party child proof1/1, compilers0 and broader2240passed/27skipped/0failed; counts overlap. Reports: .beads/reports/2026-10-19-raycast-declared-preferences.md, .beads/reports/2026-10-19-raycast-preferences-editor.md, .beads/reports/2026-10-19-raycast-preference-pickers.md, .beads/reports/2026-10-19-raycast-preferences-open.md",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
+        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.2",
       "limitations": "Defaults, bounded Host overrides/cold reopen, revision/file checks, required/invalid import gates, selected-owner IPC/editor, file/folder/application chooser drafts and cancellation custody, saved/default Application projection, and selected SDK openExtensionPreferences Promise/exact-caller route are verified through source/private first-party/fake-native/DOM checks. Actual native selection/dismissal/path races, guarded modal paint/focus/keyboard/accessibility/screenshots, Desktop/installed/human and full preferences acceptance remain open. openCommandPreferences is a separate API and is not claimed by this opener slice; the legacy bundled local opener is unchanged. Application paths use a chooser and read-only field with reset. Selected custom savePreferenceValues remains rejected; it is not a pinned SDK setter.",
@@ -9654,7 +9728,8 @@
         "confirmationTransforms": ".beads/reports/2026-10-18-raycast-alert-transforms.md",
         "builtinAndEmojiImages": ".beads/reports/2026-10-18-raycast-builtin-images.md",
         "inlineSvgPalette": ".beads/reports/2026-10-18-raycast-svg-palette.md",
-        "confirmationImageSources": ".beads/reports/2026-10-19-raycast-alert-image-sources.md"
+        "confirmationImageSources": ".beads/reports/2026-10-19-raycast-alert-image-sources.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.2",
       "limitations": "Confirmation child/Host/Main/preload/shared-window, remembered choices/reset and bounded approved asset/data/built-in/emoji fallback/mask/tint plus captured closed-nine inline SVG palettes have offline source/DOM/fake-native/first-party-child proof. Full Color.Brown/file-icon/remote and cross-surface ImageLike behavior plus guarded native/signed/installed/human acceptance remain incomplete; exact enum identifiers and independent glyph artwork are not pixel-parity proof. Confirmation HTTP/Finder ImageLike sources now have shared-collection, actual first-party command/owned-loopback and fake-native/Desktop evidence in 2026-10-19-raycast-alert-image-sources.md. Earlier confirmation image-gap statements describe their historical checkpoints. General native-menu remote/Finder artwork and actual Finder/GUI/browser paint/installed/human acceptance remain open.",
@@ -9715,7 +9790,8 @@
         "ownedRuntime": ".beads/reports/2026-10-17-raycast-appearance.md",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "textSize": ".beads/reports/2026-10-19-raycast-text-size.md"
+        "textSize": ".beads/reports/2026-10-19-raycast-text-size.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.2",
       "completedMembers": [
@@ -9773,7 +9849,8 @@
         "paste": ".beads/reports/2026-10-19-raycast-paste.md",
         "workbenchPaste": ".beads/reports/2026-10-19-raycast-workbench-paste.md",
         "workbenchSelectedText": ".beads/reports/2026-10-19-raycast-workbench-selection.md",
-        "clipboardIsolation": ".beads/reports/2026-10-19-raycast-clipboard-isolation.md"
+        "clipboardIsolation": ".beads/reports/2026-10-19-raycast-clipboard-isolation.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
@@ -9826,7 +9903,8 @@
         "source": "tests/user-raycast-{application-lookup-*,native-applications*}.test.ts",
         "ownedPreview": ".beads/reports/2026-10-17-raycast-native-application-reads.md",
         "installed": "not-verified",
-        "helperCleanup": ".beads/reports/2026-10-19-raycast-selected-text.md"
+        "helperCleanup": ".beads/reports/2026-10-19-raycast-selected-text.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.9.27",
       "limitations": "Finite native helper and first-party child proofs; full actual Main/installed binding and x86_64 execution not proven; shared application/selection helper process custody now has controlled failed-stop retention/retry source tests, not demonstrated native stop failure",
@@ -9861,7 +9939,8 @@
       "verification": {
         "source": "tests/user-raycast-{application-open,open,finder,trash}.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.9",
       "limitations": "Finite controlled adapters and previews exist; real OS effects/final product route remain unverified",
@@ -9905,7 +9984,8 @@
         "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
         "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
         "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
-        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
+        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.10",
       "managementEntryBeads": "tockteam-qwzg.8.11 closed at finite verified scope",
@@ -9970,7 +10050,8 @@
         "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
         "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
         "menuRosterBaseline": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
-        "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md"
+        "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "metadataBeads": "tockteam-qwzg.8.12",
@@ -10038,7 +10119,8 @@
         "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
         "nativeMenuPNGArtwork": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
         "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
-        "menuLiveRows": ".beads/reports/2026-10-20-raycast-menu-live-rows.md"
+        "menuLiveRows": ".beads/reports/2026-10-20-raycast-menu-live-rows.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
@@ -10103,7 +10185,8 @@
         "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
         "nativeMenuPNGArtwork": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
         "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
-        "menuLiveRows": ".beads/reports/2026-10-20-raycast-menu-live-rows.md"
+        "menuLiveRows": ".beads/reports/2026-10-20-raycast-menu-live-rows.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. Full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified.",
@@ -10170,7 +10253,8 @@
         "refreshSettingsUi": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.md",
         "rootRefreshStatus": ".beads/reports/2026-10-19-raycast-root-refresh-status.md",
         "rootRefreshActions": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md",
-        "refreshNow": ".beads/reports/2026-10-19-raycast-refresh-now.md"
+        "refreshNow": ".beads/reports/2026-10-19-raycast-refresh-now.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
@@ -10276,7 +10360,8 @@
         "currentHostCredentials": ".beads/reports/2026-10-20-raycast-oauth-credentials.md",
         "currentSdkPersistence": ".beads/reports/2026-10-20-raycast-oauth-persistence.md",
         "currentRegistrationRequests": ".beads/reports/2026-10-20-raycast-oauth-registrations.md",
-        "currentRegisteredAuthorization": ".beads/reports/2026-10-20-raycast-oauth-authorization.md"
+        "currentRegisteredAuthorization": ".beads/reports/2026-10-20-raycast-oauth-authorization.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.6.6",
       "limitations": "Token/request foundations, encrypted Host SDK persistence, and generic registered Web loopback authorization now have source/real first-party-child/fake-provider evidence. Main still supplies no production generic provider registrations or URL presenter. Provider-approved production registration/presentation, App/AppURI/custom-scheme routes, automatic logout preferences and the historical actual Linear cleanup warning remain incomplete. Actual provider approval/account/Keychain/native/guarded Desktop/installed/human and full37-group acceptance remain unverified.",
@@ -10344,7 +10429,8 @@
         "confirmationImageSources": ".beads/reports/2026-10-19-raycast-alert-image-sources.md",
         "nativeMenuPNGArtwork": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
         "nativeMenuRasterArtwork": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
-        "currentDeprecatedDynamicBrown": ".beads/reports/2026-10-20-raycast-dynamic-brown.md"
+        "currentDeprecatedDynamicBrown": ".beads/reports/2026-10-20-raycast-dynamic-brown.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter items, Form choices and List/Grid EmptyView images now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline. EmptyView actions reuse the existing owned lane; actual paint, full remote/Finder and markdown images, native/AT/installed and human acceptance remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Private Finder-icon reader source foundation now compiles through the existing helper and has fake-native ownership/strict PNG proof; its ImageLike/resource-pool connection and actual NSWorkspace/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Confirmation HTTP/Finder ImageLike sources now have shared-collection, actual first-party command/owned-loopback and fake-native/Desktop evidence in 2026-10-19-raycast-alert-image-sources.md. Earlier confirmation image-gap statements describe their historical checkpoints. General native-menu remote/Finder artwork and actual Finder/GUI/browser paint/installed/human acceptance remain open. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Deprecated Color.Brown namespace source is now implemented in 2026-10-20-raycast-dynamic-brown.md; the earlier Brown-source gap is historical. Exact native Brown/color fidelity and rendered/installed acceptance remain open.",
@@ -10388,10 +10474,12 @@
         "installed": "not-verified",
         "helperModes": ".beads/reports/2026-10-19-raycast-helper-modes.md",
         "sourceBuildOutputs": ".beads/reports/2026-10-19-raycast-source-outputs.md",
-        "sourcePackageIdentity": ".beads/reports/2026-10-20-raycast-source-identity.md"
+        "sourcePackageIdentity": ".beads/reports/2026-10-20-raycast-source-identity.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
+        "scopedVendorSourcePaths": ".beads/reports/2026-10-20-raycast-source-vendor-paths.md"
       },
       "beads": "tockteam-qwzg.4",
-      "limitations": "Finite source-build output and first-party helper paths addressed. Actual third-party SDK/native compiler/helper, signing, guarded Desktop, installed, real-command matrix and human/final acceptance remain open; transient build disk is not quota bounded. Source folder and package name are now independent in 2026-10-20-raycast-source-identity.md, with canonical retained provenance and unchanged old/bundled identities. Pinned VS Code metadata admission passes without execution; Google Translate still encounters the separately tracked scoped-vendor-path restriction, and large source rosters retain their current bounds. Actual third-party build/runtime/installed acceptance remains open.",
+      "limitations": "Finite source-build output and first-party helper paths addressed. Actual third-party SDK/native compiler/helper, signing, guarded Desktop, installed, real-command matrix and human/final acceptance remain open; transient build disk is not quota bounded. Source folder and package name are now independent in 2026-10-20-raycast-source-identity.md, with canonical retained provenance and unchanged old/bundled identities. Pinned VS Code metadata admission passes without execution; Google Translate still encounters the separately tracked scoped-vendor-path restriction, and large source rosters retain their current bounds. Actual third-party build/runtime/installed acceptance remains open. Scoped vendor @ paths are now source-verified in 2026-10-20-raycast-source-vendor-paths.md; older @-gap wording is historical. Current pinned inert intake accepts11/13; larger Spotify/Linear source trees still require .8.13.14. No runtime or installed acceptance follows.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -10442,7 +10530,8 @@
         "sourceBuildOutputs": ".beads/reports/2026-10-19-raycast-source-outputs.md",
         "clipboardIsolation": ".beads/reports/2026-10-19-raycast-clipboard-isolation.md",
         "finderIconReader": ".beads/reports/2026-10-19-raycast-file-icon-reader.md",
-        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md"
+        "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Finite source-build output and first-party helper paths addressed. Actual third-party SDK/native compiler/helper, signing, guarded Desktop, installed, real-command matrix and human/final acceptance remain open; transient build disk is not quota bounded. Private Finder-icon reader source foundation now compiles through the existing helper and has fake-native ownership/strict PNG proof; its ImageLike/resource-pool connection and actual NSWorkspace/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme.",
@@ -10497,7 +10586,8 @@
         "ownedPreview": "not-verified",
         "installed": "not-verified",
         "ownedRuntime": ".beads/reports/2026-10-19-raycast-node-runtime.md",
-        "ownedNetworkRuntime": ".beads/reports/2026-10-19-raycast-node-network.md"
+        "ownedNetworkRuntime": ".beads/reports/2026-10-19-raycast-node-network.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Real Node remains intact. Earlier11-byte file/HTTP/TCP/WASM/descendant characterization is supplemented by finite TLS/HTTPS/WebSocket/UDP source fixtures. WSS/custom global-WebSocket trust, broad TLS/mDNS/DNS/LAN/descriptors/large/long-running/escaped-child behavior, pinned real-command matrix and final native/installed/human acceptance remain unverified. Initial32KiB UDP fixture received host EMSGSIZE; final8KiB proof is not a broader packet-size guarantee.",
@@ -10537,7 +10627,8 @@
         "source": "tests/user-raycast-unsupported-services.test.ts",
         "ownedRuntime": "tests/user-raycast-appearance-runtime.test.ts; see appearance report for actual exit 0",
         "ownedPreview": "not-applicable-to-namespace-only-slice",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.4.3",
       "completedMembers": [
@@ -10583,7 +10674,9 @@
         "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
         "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
         "menuRosterBaseline": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
-        "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md"
+        "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
+        "pinnedReviewInputs": ".beads/reports/2026-10-20-raycast-pinned-input-review.md"
       },
       "beads": "tockteam-qwzg.7",
       "limitations": "Current typecheck passes after the separately recorded repair. Final full-root/build/stage, guarded full Desktop/installed, real-command matrix and human acceptance remain unverified.",

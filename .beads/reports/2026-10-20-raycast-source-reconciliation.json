@@ -1,0 +1,3235 @@
+{
+  "schemaVersion": 1,
+  "beads": "tockteam-qwzg.8.4.4",
+  "sourceCommit": "09f0a56c992d7d8d38666d6f3a0508380c6e35b4",
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "indexOrigin": {
+    "path": "/tmp/tockteam-raycast-37-source-evidence-index-20261020-4640380d-r4.json",
+    "sha256": "8ba1a89d02bf893be3b54a8b770c67bfa57e504446de79133b37639d0918ad88",
+    "helperHead": "4640380d",
+    "acceptedAfterCorrections": true
+  },
+  "groups": [
+    {
+      "id": "collections-core",
+      "family": "Collections",
+      "sourceAnchors": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 177,
+          "symbol": "List API",
+          "exists": true,
+          "sourceText": "export const List = Object.assign(list, {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-list-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-list-accessories.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-empty-images.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "collection-dropdown",
+      "family": "Collections",
+      "sourceAnchors": [
+        {
+          "path": "src/launcher-user-raycast-fields.ts",
+          "line": 77,
+          "symbol": "shared dropdown/search field interaction",
+          "exists": true,
+          "sourceText": "export function createUserRaycastSearchAccessory(document: Document, field: UserRaycastField, choose: () => boolean, iconFailed: () => void, presentation: 'filter' | 'form' = 'filter'): UserRaycastSearchAccessory {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-search-dropdown-api.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-remote-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-collection-filter-canonical/proof.json",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-search-dropdown/proof.json",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-dropdown-images.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "collection-accessories",
+      "family": "Collections",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-list-accessories.ts",
+          "line": 83,
+          "symbol": "List accessories projection",
+          "exists": true,
+          "sourceText": "export function projectUserRaycastListAccessories(value: unknown): readonly AccessoryProjection[] {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-list-accessories.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-grid-content.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-remote-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-list-accessories.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-grid-accessory.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "grid-artwork",
+      "family": "Images",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-grid-content.ts",
+          "line": 177,
+          "symbol": "Grid image projection",
+          "exists": true,
+          "sourceText": "export function projectUserRaycastGridImage(content: unknown): Record<string, string | boolean> {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-grid-content.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-grid-images.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-remote-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-builtin-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-svg-palette.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-grid-tint.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-swatch-contrast.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-grid-accessory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Actual browser/native decode and paint, pixel/theme fidelity, accessibility and installed/human acceptance remain unverified. Native-menu SVG is a separate menu concern."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "detail-markdown",
+      "family": "Detail",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-detail-content.ts",
+          "line": 18,
+          "symbol": "Detail markdown parser",
+          "exists": true,
+          "sourceText": "export function parseUserRaycastDetailContent(markdown: string) {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-detail-markdown.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-detail-link.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-markdown-tables.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-remote-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-markdown-links.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-markdown-tables.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-markdown-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Actual browser image paint/layout/scroll, native link behavior/accessibility and installed composition remain unverified. Finder-backed Markdown syntax is intentionally absent."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "detail-metadata",
+      "family": "Detail",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-detail-metadata.ts",
+          "line": 33,
+          "symbol": "Detail label projection",
+          "exists": true,
+          "sourceText": "export function projectUserRaycastDetailLabel(props: Record<string, unknown>): Projection {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-detail-api.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-detail-renderer.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-remote-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-detail-images.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "forms-basic",
+      "family": "Forms",
+      "sourceAnchors": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 541,
+          "symbol": "Form API",
+          "exists": true,
+          "sourceText": "export const Form = Object.assign(form, {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-form-persistence.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-navigation.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-activation.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "forms-choices",
+      "family": "Forms",
+      "sourceAnchors": [
+        {
+          "path": "src/launcher-user-raycast-fields.ts",
+          "line": 77,
+          "symbol": "searchable choice controls",
+          "exists": true,
+          "sourceText": "export function createUserRaycastSearchAccessory(document: Document, field: UserRaycastField, choose: () => boolean, iconFailed: () => void, presentation: 'filter' | 'form' = 'filter'): UserRaycastSearchAccessory {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-form-persistence.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-remote-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-navigation.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-activation.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "forms-date",
+      "family": "Forms",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-date-expression.ts",
+          "line": 216,
+          "symbol": "date expression parser",
+          "exists": true,
+          "sourceText": "export function parseUserRaycastDateExpression(text: string, context: UserRaycastDateExpressionContext): string | null | undefined {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-form-date.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-form-date.test.ts",
+          "line": 106,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-form-date.test.ts",
+          "line": 129,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-feature-calendar.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-calendar-day-data.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-all-day-controls.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-date-expressions.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Native calendar paint, locale/time-zone/accessibility and installed behavior remain unverified; expressions, suggestions, presets and calendar have source evidence."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "forms-files",
+      "family": "Forms",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-file-picker.ts",
+          "line": 7,
+          "symbol": "owned file selection request",
+          "exists": true,
+          "sourceText": "export async function requestUserRaycastFileSelection(options: unknown, deps: Readonly<{"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-form-files.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-file-picker/proof.json",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-activation.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "forms-presentation",
+      "family": "Forms",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-renderer.ts",
+          "line": 518,
+          "symbol": "form focus order",
+          "exists": true,
+          "sourceText": "const orderedFormFields = (formId: string, sessionId: string): Field[] => {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-form-presentation.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-navigation.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-activation.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "forms-remembered",
+      "family": "Forms",
+      "sourceAnchors": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 412,
+          "symbol": "form identity/storage scope",
+          "exists": true,
+          "sourceText": "const formId = React.useId()"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-form-persistence.test.ts",
+          "line": 39,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-form-date.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "actions-variants",
+      "family": "Actions",
+      "sourceAnchors": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 618,
+          "symbol": "Action API variants",
+          "exists": true,
+          "sourceText": "export const Action = Object.assign(action, {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-action-aliases.test.ts",
+          "line": 200,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-pick-date-renderer.test.ts",
+          "line": 20,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "line": 103,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-paste.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-workbench-paste.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-action-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-remote-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Real paste permission, target/focus behavior, accepted native receipt/input and installed execution remain unverified; fake-provider tests cover current paste/action paths."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "actions-open-with",
+      "family": "Actions",
+      "sourceAnchors": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 633,
+          "symbol": "OpenWith action",
+          "exists": true,
+          "sourceText": "OpenWith: (props: Record<string, unknown>) => actionElement({ title: props.title ?? 'Open With', icon: props.icon ?? Icon.Upload, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-open-with-api.test.ts",
+          "line": 20,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-open-with-runtime.test.ts",
+          "line": 56,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-open-with-proof.test.ts",
+          "line": 9,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-open-with/proof.json",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "actions-panel",
+      "family": "Actions",
+      "sourceAnchors": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 677,
+          "symbol": "ActionPanel API",
+          "exists": true,
+          "sourceText": "export const ActionPanel = Object.assign(component('raycast-action-panel'), {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-action-submenu.test.ts",
+          "line": 33,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "line": 97,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-action-images-child.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-action-panel.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-action-images.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "common-shortcuts",
+      "family": "Actions",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-common-shortcuts.ts",
+          "line": 12,
+          "symbol": "Common shortcut data",
+          "exists": true,
+          "sourceText": "export const userRaycastCommonShortcuts = Object.freeze({"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-common-shortcuts.test.ts",
+          "line": 26,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-common-shortcuts.test.ts",
+          "line": 81,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "line": 103,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-common-shortcuts/proof.json",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "navigation",
+      "family": "Navigation",
+      "sourceAnchors": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 364,
+          "symbol": "navigation API",
+          "exists": true,
+          "sourceText": "export function useNavigation(): { push: (view: unknown, onPop?: () => void) => void; pop: () => void } {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-navigation.test.ts",
+          "line": 46,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-navigation.test.ts",
+          "line": 155,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-window-proof.test.ts",
+          "line": 40,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-window-close.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "storage",
+      "family": "Persistence",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-storage.ts",
+          "line": 10,
+          "symbol": "LocalStorage persistence",
+          "exists": true,
+          "sourceText": "export function createUserRaycastStorage(path: string) {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-storage.test.ts",
+          "line": 105,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-storage.test.ts",
+          "line": 155,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-storage.test.ts",
+          "line": 381,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "cache",
+      "family": "Persistence",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-cache.ts",
+          "line": 111,
+          "symbol": "Cache storage implementation",
+          "exists": true,
+          "sourceText": "export function createUserRaycastCache(locators: UserRaycastCacheLocators, legacyCache: (namespace?: string) => { get(key: string): string | undefined; readonly isEmpty: boolean; hasUnmasked(masked: ReadonlySet<string>): boolean }) {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-cache.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-cache-admission.test.ts",
+          "line": 13,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-cache-publication.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "preferences",
+      "family": "Persistence",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-preferences.ts",
+          "line": 25,
+          "symbol": "manifest preference definitions",
+          "exists": true,
+          "sourceText": "export function userRaycastPreferenceDefinitions(manifest: unknown, command: string): readonly UserRaycastPreferenceDefinition[] {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-preferences.test.ts",
+          "line": 15,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-preferences-child.test.ts",
+          "line": 94,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-preferences-install.test.ts",
+          "line": 47,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-preferences-renderer.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-declared-preferences.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-preferences-editor.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-preference-pickers.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-preferences-open.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "feedback",
+      "family": "Feedback",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-toast.ts",
+          "line": 43,
+          "symbol": "Toast API",
+          "exists": true,
+          "sourceText": "export function createUserRaycastToastApi(provider: () => Provider) {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-toast-api.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-hud-api.test.ts",
+          "line": 14,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-alert-api.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-toast-presentation-runtime.test.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-hud-launcher.test.ts",
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-hud-desktop.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-alert-api.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-alert-dialogs.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-alert-artwork.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-alert-transforms.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-builtin-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-svg-palette.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-alert-image-sources.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Native presentation/pixels, accessibility and installed/human acceptance remain unverified; Brown is source-projected without asserting native pixel parity."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "environment",
+      "family": "Environment",
+      "sourceAnchors": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "line": 563,
+          "symbol": "immutable environment API",
+          "exists": true,
+          "sourceText": "export const environment = Object.freeze({"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-environment.test.ts",
+          "line": 37,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-environment.test.ts",
+          "line": 119,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-appearance-runtime.test.ts",
+          "line": 54,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "line": 17,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-launch.test.ts",
+          "line": 105,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-text-size.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-appearance.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "clipboard-selection",
+      "family": "Native Effects",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-clipboard-api.ts",
+          "line": 12,
+          "symbol": "Clipboard read/write/clear API",
+          "exists": true,
+          "sourceText": "export function createUserRaycastClipboardApi(get: () => Provider) {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-clipboard-api.test.ts",
+          "line": 19,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-clipboard-native.test.ts",
+          "line": 15,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-clipboard-child.test.ts",
+          "line": 17,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-runtime.test.ts",
+          "line": 155,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-paste.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-selected-text.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-finder-selection.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-clipboard-pdf.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-workbench-paste.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-workbench-selection.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-clipboard-isolation.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Native clipboard, AX/Finder permission/TCC, live focus/frontmost races, accepted real paste receipt and installed native behavior remain unverified."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "application-reads",
+      "family": "Native Effects",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-applications.ts",
+          "line": 25,
+          "symbol": "native application reader",
+          "exists": true,
+          "sourceText": "export function createUserRaycastApplicationReader(options: Options): Readonly<{"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-native-applications.test.ts",
+          "line": 12,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-native-applications.test.ts",
+          "line": 61,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-native-applications-runtime.test.ts",
+          "line": 18,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-native-applications-main.test.ts",
+          "line": 39,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-native-application-reads.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-selected-text.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "application-file-effects",
+      "family": "Native Effects",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-application-open.ts",
+          "line": 5,
+          "symbol": "application opening effect",
+          "exists": true,
+          "sourceText": "export async function requestUserRaycastApplicationOpen(target: string, application: UserRaycastApplication, options: Readonly<{"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-application-open.test.ts",
+          "line": 46,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-application-open.test.ts",
+          "line": 81,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-application-open.test.ts",
+          "line": 206,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-native-context.test.ts",
+          "line": 45,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "arguments-context",
+      "family": "Command Dispatch",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-launch.ts",
+          "line": 139,
+          "symbol": "launch argument/context normalization",
+          "exists": true,
+          "sourceText": "export function prepareUserRaycastLaunch(command: unknown, input: unknown = {}): UserRaycastLaunchProps {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-argument-renderer.test.ts",
+          "line": 17,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-argument-renderer.test.ts",
+          "line": 67,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-argument-main.test.ts",
+          "line": 43,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-deep-link-child.test.ts",
+          "line": 86,
+          "exists": true
+        },
+        {
+          "path": "tests/launcher-command-inputs.test.ts",
+          "line": 203,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-launch-inputs.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-command-arguments/proof.json",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-root-search.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-command-links.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-draft-scope.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "command-launch-metadata",
+      "family": "Command Dispatch",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-launch.ts",
+          "line": 110,
+          "symbol": "command launch request contract",
+          "exists": true,
+          "sourceText": "export function snapshotUserRaycastCommandLaunch(value: unknown, serializeNodeValues = false): UserRaycastCommandLaunch {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-command-target-runtime.test.ts",
+          "line": 38,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-command-target-runtime.test.ts",
+          "line": 47,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-deep-link-child.test.ts",
+          "line": 86,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-deep-link-child.test.ts",
+          "line": 101,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-command-metadata/proof.json",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-root-search.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-command-links.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "menu-api",
+      "family": "Menus",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-menu.ts",
+          "line": 31,
+          "symbol": "menu tree contract",
+          "exists": true,
+          "sourceText": "export function isUserRaycastMenuTree(value: unknown): boolean {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-menu-api.test.ts",
+          "line": 1,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-desktop-menu.test.ts",
+          "line": 1,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-desktop-menu-main.test.ts",
+          "line": 1,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-menu-build.test.ts",
+          "line": 1,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-menu-live-rows.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-alert-artwork.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Native SVG decoding is the remaining format gap; AppKit decode/draw, pixels, tracking/accessibility, signed/installed loading and human acceptance remain unverified. Raster pipeline includes PNG/JPEG/GIF/WebP."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "menu-lifecycle",
+      "family": "Menus",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-menu-lifetime.ts",
+          "line": 5,
+          "symbol": "menu lifecycle owner",
+          "exists": true,
+          "sourceText": "export class UserRaycastMenuLifetime {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-menu-idle-main.test.ts",
+          "line": 1,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-menu-open-queue-main.test.ts",
+          "line": 1,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-menu-prepared-main.test.ts",
+          "line": 1,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-menu-refresh-main.test.ts",
+          "line": 20,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-menu-live-rows.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-root-search.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "background-refresh",
+      "family": "Scheduling",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-menu-refresh-scheduler.ts",
+          "line": 25,
+          "symbol": "shared refresh scheduler",
+          "exists": true,
+          "sourceText": "export class UserRaycastMenuRefreshScheduler {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+          "line": 28,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+          "line": 90,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-menu-refresh-main.test.ts",
+          "line": 20,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-menu-refresh-main.test.ts",
+          "line": 68,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-no-view-refresh-scheduler.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-refresh-now.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-no-view-refresh-owner.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-root-refresh-status.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Actual native timer/menu lifecycle, capacity behavior, installed behavior and human acceptance remain unverified."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "oauth-pkce",
+      "family": "OAuth",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-oauth.ts",
+          "line": 119,
+          "symbol": "generic public PKCE authorization",
+          "exists": true,
+          "sourceText": "export async function authorizeUserRaycastPkceRequest(request: UserRaycastPkceRequest, options: AuthorizeOptions): Promise<Readonly<{ code: string; codeVerifier: string; redirectURI: string }>> {"
+        },
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 196,
+          "symbol": "Manager presenter injection seam",
+          "exists": true,
+          "sourceText": "private readonly options: Readonly<{ presentOAuth?: OAuthPresentationProvider; oauthRegistration?: (origin: UserRaycastCommandLaunchOrigin, query: import('./user-raycast-oauth-credential-contract.ts').UserRaycastOAuthRegistrationQuery, current: () => boolean) => unknown; oauthCredentials?: (origin: UserRaycastCommandLaunchOrigin, providerId: string, current: () => boolean) => UserRaycastOAuthCredentialStore; presentAlert?: UserRaycastAlertPresenter; presentHud?: UserRaycastHudPresenter; feedbackClock?: UserRaycastFeedbackClock; backgroundRefresh?: boolean; onSession?: (owner: UserRaycastOwner, sessionId: string) => void; onMenuIdle?: (owner: UserRaycastOwner, sessionId: string) => void; launchCommand?: UserRaycastCommandLaunchProvider; openPreferences?: UserRaycastPreferenceOpenProvider; closeMainWindow?: UserRaycastWindowCloseProvider; install: UserRaycastInstall; runtime: string; nodePath: string; artifact: string; onMessage: (owner: UserRaycastOwner, message: UserRaycastMessage) => void; onError?: (owner: UserRaycastOwner, error: Error) => void; appearanceForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => 'light' | 'dark' | undefined; clipboardRead?: ClipboardReadProvider; pasteClipboardForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar', launchType: UserRaycastLaunchType) => PasteClipboardProvider | undefined; selectionReadForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar', launchType: UserRaycastLaunchType) => SelectionReadProvider | undefined; preferenceApplication?: PreferenceApplicationProvider; applicationLookup?: ApplicationLookupProvider; applicationLookupForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => ApplicationLookupProvider | undefined; writeClipboard?: (owner: UserRaycastOwner, request: UserRaycastClipboardWrite, isCurrent: () => boolean) => void | Promise<void>; copyText?: (owner: UserRaycastOwner, text: string) => void | Promise<void>; openWebURL?: (owner: UserRaycastOwner, url: string) => void | Promise<void>; showInFinder?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openFile?: (owner: UserRaycastOwner, path: string, isCurrent: () => boolean) => void | Promise<void>; openApplication?: (owner: UserRaycastOwner, target: string, application: UserRaycastApplication, isCurrent: () => boolean) => void | Promise<void>; trashPaths?: (owner: UserRaycastOwner, paths: readonly string[], isCurrent: () => boolean) => void | Promise<void>; chooseFiles?: FilePickerProvider; linearClientId?: string }>"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-oauth.test.ts",
+          "line": 7,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-oauth.test.ts",
+          "line": 37,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-oauth.test.ts",
+          "line": 83,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-oauth-cleanup.test.ts",
+          "line": 63,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-oauth-authorization.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-oauth-registrations.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-oauth-persistence.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-oauth-token-sets.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-oauth-requests.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-oauth-credentials.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Main production provider registration and URL presenter are not wired; provider approval, real account/Keychain effects and native/installed/human acceptance remain open. Generic registered-loopback authorization is implemented."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "images-enums",
+      "family": "Images",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-image-constants.ts",
+          "line": 10,
+          "symbol": "pinned icon/color enum data",
+          "exists": true,
+          "sourceText": "export const UserRaycastIcon = Object.freeze({"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-image-constants.test.ts",
+          "line": 1,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-grid-images.test.ts",
+          "line": 1,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-builtin-images.test.ts",
+          "line": 1,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-markdown-images-child.test.ts",
+          "line": 1,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-remote-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-20-raycast-dynamic-brown.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-alert-artwork.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-alert-transforms.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-builtin-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-18-raycast-svg-palette.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-grid-tint.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-swatch-contrast.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-list-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-image-resource-fallback.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-list-accessories.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-raw-color-examples.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-action-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-grid-accessory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-detail-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-dropdown-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-empty-images.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-reader.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-alert-image-sources.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Native SVG decoding, actual paint/pixel/color fidelity, accessibility and installed/human acceptance remain unverified; Color.Brown source projection is implemented."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "install-recovery",
+      "family": "Installation",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-install.ts",
+          "line": 152,
+          "symbol": "install/recovery owner",
+          "exists": true,
+          "sourceText": "export class UserRaycastInstall {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-install.test.ts",
+          "line": 20,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-install.test.ts",
+          "line": 106,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-catalog.test.ts",
+          "line": 31,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-catalog.test.ts",
+          "line": 78,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "line": 10,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-helper-modes.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-source-outputs.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Actual third-party SDK/compiler execution, native consent, signed/installed update/rollback, and real command behavior remain unverified."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "native-helpers",
+      "family": "Installation",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-file-modes.ts",
+          "line": 18,
+          "symbol": "executable mode preservation",
+          "exists": true,
+          "sourceText": "export function userRaycastFileMode(files: Map<string, Buffer>, path: string): 0o600 | 0o700 {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-source-build.test.ts",
+          "line": 10,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-install.test.ts",
+          "line": 50,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-install.test.ts",
+          "line": 172,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-helper-modes.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-source-outputs.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-clipboard-isolation.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-reader.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Native/Mach-O helper toolchains/signing and installed helper execution remain unverified; source reports prove Node/shebang helper paths only."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "node-runtime",
+      "family": "Runtime",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-manager.ts",
+          "line": 191,
+          "symbol": "owned Node command process owner",
+          "exists": true,
+          "sourceText": "export class UserRaycastManager {"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-runtime.test.ts",
+          "line": 19,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-runtime.test.ts",
+          "line": 99,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-native-context.test.ts",
+          "line": 45,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-command-target-runtime.test.ts",
+          "line": 38,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-node-runtime.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-node-network.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "Wider network/native behavior, pinned real-command matrix, signed/installed execution and human acceptance remain unverified; first-party proofs cover actual Node filesystem/HTTP streams, stdin/stdout/PID, WebSocket/UDP, TLS/WASM and cancellation."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "unsupported-services",
+      "family": "Exclusions",
+      "sourceAnchors": [
+        {
+          "path": "src/user-raycast-unavailable-services.ts",
+          "line": 156,
+          "symbol": "unavailable AI namespace",
+          "exists": true,
+          "sourceText": "export const AI = Object.freeze({ Model: models, ask: unavailable('AI.ask') })"
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/user-raycast-unsupported-services.test.ts",
+          "line": 26,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-appearance-runtime.test.ts",
+          "line": 1,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": []
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    },
+    {
+      "id": "final-product-gates",
+      "family": "Release",
+      "sourceAnchors": [
+        {
+          "path": "tests/fixtures/raycast-compatibility-matrix.json",
+          "line": 4,
+          "symbol": "finite command inventory fixture",
+          "exists": true,
+          "sourceText": "\"commands\": ["
+        }
+      ],
+      "testPaths": [
+        {
+          "path": "tests/raycast-compatibility-matrix.test.ts",
+          "line": 10,
+          "exists": true
+        },
+        {
+          "path": "tests/raycast-compatibility-matrix.test.ts",
+          "line": 27,
+          "exists": true
+        },
+        {
+          "path": "tests/user-raycast-runtime.test.ts",
+          "line": 92,
+          "exists": true
+        }
+      ],
+      "savedReports": [
+        {
+          "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
+          "exists": true
+        },
+        {
+          "path": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
+          "exists": true
+        }
+      ],
+      "unverifiedGates": {
+        "nativeOrPlatform": "not verified",
+        "installed": "not verified",
+        "humanAcceptance": "pending",
+        "additional": [
+          "The final pinned-command boot/render/action/effect matrix, coordinated build/stage, permitted guarded Desktop and installed smoke, notices/licensing reconciliation, and human acceptance are pending."
+        ]
+      },
+      "interpretation": "source/evidence index only; not member-complete and not full acceptance"
+    }
+  ],
+  "evidencePins": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "28e9d960ddd9ba0b984f8faf5665027e9bd2ccc28825545f789a453ee296ed0b"
+    },
+    {
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "sha256": "8b70857d21a22a1fee5a478dc011379c5cb293cc742c1f9db0a7cd19b9aaf79e"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+      "sha256": "ded6752cb1d3128f4ff502f586a9fbf660239473bdafb2c890ecaac3d7d6ba30"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
+      "sha256": "358aa0e5145011a5fdf35906927c417f5f45a5492c6553eb640b3dc483bc6efe"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-list-images.md",
+      "sha256": "c8b34a8bc3079880079ba52bbcb13a0a6ebabb40cd0e9862612553c0493505b0"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-list-accessories.md",
+      "sha256": "3f9fef6b259d0ecb57d0da2036ad2fec872fb7cd5eb0b9ab4d1c8bfeea7c5252"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-empty-images.md",
+      "sha256": "13daf313f75214ed2f45716d85e4c75ebeaf183bbdc442ff10b48c461c7d4e31"
+    },
+    {
+      "path": "src/launcher-user-raycast-fields.ts",
+      "sha256": "64e50c7d0bc6c0bd9a46081786655758024481d3269912d46c32f629acc67b7c"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-api.test.ts",
+      "sha256": "ec4aee15d111872bc45b2645661c907e3759e0b13df06df4b271479e62c7c856"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-remote-images.md",
+      "sha256": "1c7db4e83e76455e71ef12a38650b6617e51e33370aa3a54dd602821357cdc14"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-collection-filter-canonical/proof.json",
+      "sha256": "3aeca8cea76743354ac120373c3f742e9874db95dd2a060fb160359167887ec9"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-search-dropdown/proof.json",
+      "sha256": "41f5381f887d373c4c8bea689fb229251182eaaa57ae1c2dacfad1d1391f58df"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-dropdown-images.md",
+      "sha256": "e7c368c2f70ed65319d7d304e34a4e5fa578375e86fd708e93a836e77da8ec44"
+    },
+    {
+      "path": "src/user-raycast-list-accessories.ts",
+      "sha256": "d9e11699b84db60a002fca4fcbeb185a72f200687d67ec98898384f10246612c"
+    },
+    {
+      "path": "tests/user-raycast-list-accessories.test.ts",
+      "sha256": "4febb611232cbdf7f0a9f63e14a029c61afb016aad9c2344f5c58a540a1d2868"
+    },
+    {
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "sha256": "7b7039b7666421a3dbe8a1ea45b8b234a26ccf98870ccebfb47e39c586617cc4"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-grid-accessory.md",
+      "sha256": "40e926d0d01a190770f2d77e4e4f0a000f1e52583166a5a965c0e4ad0c22e505"
+    },
+    {
+      "path": "src/user-raycast-grid-content.ts",
+      "sha256": "74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7"
+    },
+    {
+      "path": "tests/user-raycast-grid-images.test.ts",
+      "sha256": "01b450d0786ab76622c7db5bff66dd30aa98c526d3cd4efb5aada052dcb853e9"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+      "sha256": "4713b86545995f87b3e699caafe74824227a82b9f943e89c956fd10d6b115f3b"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-raycast-builtin-images.md",
+      "sha256": "505b5762a5cb28f2fd0525c6cfcf9158325562e6677fed06945dbecee5413cf8"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-raycast-svg-palette.md",
+      "sha256": "a5dae450661f308f53e294d40f6bf238789e1b73703bbe61eaa2d8590193b2fa"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-grid-tint.md",
+      "sha256": "2392599d275b35afcc3198214f74e404cd322517f32ca7ebb4a60cfa75ece097"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-swatch-contrast.md",
+      "sha256": "bbff8612246b3789a93044fd072b2d12e33984cf3d5d918834a1cffbc4bd92ce"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-menu-png-artwork.md",
+      "sha256": "b6e06d91dd33e42d4631b95d35b64159e60fcfd7805f9a6ced07c414a0cce186"
+    },
+    {
+      "path": "src/user-raycast-detail-content.ts",
+      "sha256": "e6fe983284cecc8d8a0acd53ca2e8ede8b08e9a49a9e778992c190b528408ad0"
+    },
+    {
+      "path": "tests/user-raycast-detail-markdown.test.ts",
+      "sha256": "32938ed60b0ad9b27a1d28f0fc4e825bb177136531d3071b1a38781f8f8f9955"
+    },
+    {
+      "path": "tests/user-raycast-detail-link.test.ts",
+      "sha256": "4bde830a7494e5e7a14d948f070fa882a82fbdd71c3d94b2de1dc491bc46a65f"
+    },
+    {
+      "path": "tests/user-raycast-markdown-tables.test.ts",
+      "sha256": "ba359fd9ff148e359cd9fd4b662c465dde55ab73f1111cb47a9355c10d7bc6e6"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-markdown-links.md",
+      "sha256": "67295f9332b876d2b65900eab0c3223c73733d209db50f8d75d3167196fc6557"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-markdown-tables.md",
+      "sha256": "09253f419f2abde26b0468a128311e4172dcf91b93e673ef8c82aecf80a77396"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-markdown-images.md",
+      "sha256": "358b557e44f20c8791f01204d2c5437f669b9fe210435d24200fc86ccaa6363f"
+    },
+    {
+      "path": "src/user-raycast-detail-metadata.ts",
+      "sha256": "334a3b30fa52859a6b556fef8d90dcf2592eb1710967c65cf6386e443e98e874"
+    },
+    {
+      "path": "tests/user-raycast-detail-api.test.ts",
+      "sha256": "a78f2c96392cb647f855843bd8e07acdf4002c15461a5038b32f12dbbc73877d"
+    },
+    {
+      "path": "tests/user-raycast-detail-renderer.test.ts",
+      "sha256": "912d8218daf711da7cb4cb37c5455690506349cb7a1cad76a38ff6ebb697d11c"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-detail-images.md",
+      "sha256": "f9851593c4c87f8147e522162b297099423aaff6dca155ba31ae4ee0d80b33b8"
+    },
+    {
+      "path": "tests/user-raycast-form-renderer.test.ts",
+      "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17"
+    },
+    {
+      "path": "tests/user-raycast-form-persistence.test.ts",
+      "sha256": "c40fc7f9d88f3d54f7df45c933891d60f505f5654c782a31e5a50fe58deb79ef"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-form-navigation.md",
+      "sha256": "3a5ccd5549e1e74f0d1cb263ed89401dafe362efaec3611b3136cf357e070dbd"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
+      "sha256": "a2f5e9a88debf574d1ab0120c04e59d98da6be04ea788b88196f0f59ceeb4fab"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-form-activation.md",
+      "sha256": "324feacb493fd6da7979459e064b2289a05ae39044aa1fcc66fe2f12dc8a1c03"
+    },
+    {
+      "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "sha256": "bd69bc98af96b23e49322e3e92d178df596c8fa80442d552aa9582418dc6b372"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md",
+      "sha256": "ea789a82f14498bc886828be050c17f84445f57780b600745c349f4ed39b7e9e"
+    },
+    {
+      "path": "src/user-raycast-date-expression.ts",
+      "sha256": "e7d8daee54d1740525c9efee5035022c4a097eb45da6797a9c7b3bb8fc51ee2b"
+    },
+    {
+      "path": "tests/user-raycast-form-date.test.ts",
+      "sha256": "04202359f1f8930ad994f844c418b074fc3963a7f77d506c7b3ff1991136e5b1"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-feature-calendar.md",
+      "sha256": "7b6e458cc037bdfd9c5f55e677d38cb71922b6c76e404ec9f6161a56d40f08d1"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-calendar-day-data.md",
+      "sha256": "71e5d143543b495f6de608b7ed3b2858a68913125709678f8e2f27764c637e3d"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-all-day-controls.md",
+      "sha256": "0e6f18de668086ad5b003bd60dfcdb47b80938f5f2b6b3549547de084446cd0c"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-date-expressions.md",
+      "sha256": "60e1161cfeb7ec6c499f7020ca968ef1199200c6d61abadbc14195fc2c587aed"
+    },
+    {
+      "path": "src/user-raycast-file-picker.ts",
+      "sha256": "97349264202535ed30292860ccce646a62a0ef993e6a28f619a596be87fa5564"
+    },
+    {
+      "path": "tests/user-raycast-form-files.test.ts",
+      "sha256": "7b2ff57e5546aa3508717807c110f2a99dc1f610b5a807088f09ee777f326618"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-file-picker/proof.json",
+      "sha256": "6285ebee5657a36a633f47ebab97e0ba0a3b8b6dc16eb0d4d94ef4e77dabc584"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "sha256": "2fbb3d975ef0aa014cfee7cb03580c71f89241f1f86048cd6d47655fa9dbb70b"
+    },
+    {
+      "path": "tests/user-raycast-form-presentation.test.ts",
+      "sha256": "842409dff375a8c91a08d654145f3125bd365cc2dc8d32027973dbac8a3a0a12"
+    },
+    {
+      "path": "tests/user-raycast-action-aliases.test.ts",
+      "sha256": "199432ab6d47aad840d08629d27b7c24e60682cafe2d47da4fc9fc0d4be1d2e9"
+    },
+    {
+      "path": "tests/user-raycast-pick-date-renderer.test.ts",
+      "sha256": "8934b4319628cccc8cdf6465f562231ee102028c65f09359a909065ac696b2bc"
+    },
+    {
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-paste.md",
+      "sha256": "a74aa02cd2f5ef0ed8df381c4e121f7f743f0a5a0d0e6d4c0bcfddde4afaad8d"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-workbench-paste.md",
+      "sha256": "2b10e89f61e5ad79600dc522071ece5c81f3966b06c48539b512df4031b16e03"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-action-images.md",
+      "sha256": "558ba4345bfde6da8f43132099d396813ade6d9ae2a98c6e5c3a2fe3aaff3d5f"
+    },
+    {
+      "path": "tests/user-raycast-open-with-api.test.ts",
+      "sha256": "70cb033236cb97fbfc991d622be5fd7405d4ad8ff4b8be229ed159c298fa21c3"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "sha256": "7bcb87e6e51f94906fbd86595130d8a68dafdcef4fcd1bd2b903975cc54c17e0"
+    },
+    {
+      "path": "tests/user-raycast-open-with-proof.test.ts",
+      "sha256": "9ec67851d45c9a0ffee11b2cc1bace832538d870e95d69f7c8390337e7811b87"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-open-with/proof.json",
+      "sha256": "9211abf607c32aee44c5cbae56f92ab051969908f30f49b3c0ffea5bc8c49449"
+    },
+    {
+      "path": "tests/user-raycast-action-submenu.test.ts",
+      "sha256": "d2ccec14303986f62de5a231451c93cca616b1bfce3393dac668d9fcfb8ab76f"
+    },
+    {
+      "path": "tests/user-raycast-action-images-child.test.ts",
+      "sha256": "1f1d23ff0598f8ca992a9b831330546ff2db50cb4ba08c00fed4e569e1f7607f"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-action-panel.md",
+      "sha256": "73d8e2701a9752647a17502b7965c71843dae31e9ace26af36667f07e6b8d785"
+    },
+    {
+      "path": "src/user-raycast-common-shortcuts.ts",
+      "sha256": "217608646b95c54c7797b276f1b42321142638befac2d4101f2e600da1739835"
+    },
+    {
+      "path": "tests/user-raycast-common-shortcuts.test.ts",
+      "sha256": "5dfab8840a45f031ed15224cdb1a98e2964ffbca592ee80343c7edeefd888553"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-common-shortcuts/proof.json",
+      "sha256": "7746c2ebf8c1d96395c2b25e1865c900af1209f32a16be56a8d9d738ad5c2dc3"
+    },
+    {
+      "path": "tests/user-raycast-navigation.test.ts",
+      "sha256": "bb16583037585e2de2c2429e18a895aade4259b9a1bb7fcd5713c06e7de79092"
+    },
+    {
+      "path": "tests/user-raycast-window-proof.test.ts",
+      "sha256": "183f6c16299056d72a74d0d85607a751a09239f0f92f0ead8dad6593b14c2e0d"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-window-close.md",
+      "sha256": "35d9f27a7218fe4e2107bef5c8d77a23436e241760e29c492cc507b5d0af072f"
+    },
+    {
+      "path": "src/user-raycast-storage.ts",
+      "sha256": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2"
+    },
+    {
+      "path": "tests/user-raycast-storage.test.ts",
+      "sha256": "9ae1e72efb1408b025815990bbff2ba47c13d375ec1fa5b907fa8601b6679dab"
+    },
+    {
+      "path": "src/user-raycast-cache.ts",
+      "sha256": "1bab478d62b786493d518a4bef09c1f3433dbbb9f9ef477e6f58c959e0af5f1f"
+    },
+    {
+      "path": "tests/user-raycast-cache.test.ts",
+      "sha256": "7b8ee3024bd956427246653e2349b2c83ce03aea074498bd3cb241aeb4aea1c3"
+    },
+    {
+      "path": "tests/user-raycast-cache-admission.test.ts",
+      "sha256": "4868dc161a75ddba6d34ce889c12ef99af875130c6ec5fa7eaac297ec8882009"
+    },
+    {
+      "path": "tests/user-raycast-cache-publication.test.ts",
+      "sha256": "1c952a900c3017fe9183e62d4747615307b4b804f7f2be0264f1197b26803669"
+    },
+    {
+      "path": "src/user-raycast-preferences.ts",
+      "sha256": "aa6fee410a48b1515ab4e466e179afcbb8ffbeec902f531642776f863373bfd7"
+    },
+    {
+      "path": "tests/user-raycast-preferences.test.ts",
+      "sha256": "eafd94234ba96f9d64f71076c1244b268ae076205eca19d8bc5c882dbbcd261e"
+    },
+    {
+      "path": "tests/user-raycast-preferences-child.test.ts",
+      "sha256": "6775e6bc049d5d6b7846c2ccf166b1a66188833e7e5d049a31156b34c62689a3"
+    },
+    {
+      "path": "tests/user-raycast-preferences-install.test.ts",
+      "sha256": "39b3e438fafb713442758bd2a62ceb9800de4d35736d0799bac09f2d57902859"
+    },
+    {
+      "path": "tests/user-raycast-preferences-renderer.test.ts",
+      "sha256": "e11e6c2fae8ce5003f16986e36a1d9ea644e0c9a113ecaabecec3d5fef917cbd"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-declared-preferences.md",
+      "sha256": "6ba26567bac3baaa25815a7e3d0f3a78dc27cc19f8b7c53965ffcd4c1502b8c9"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-preferences-editor.md",
+      "sha256": "847458133cb48985b40ae64482f863cbe32104ed77e982dc6f26fed517b6ad24"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-preference-pickers.md",
+      "sha256": "80cf9b289c4ef4884bf0d4e44022c54b073cac2bd515140be98e4352c2b6d01e"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-preferences-open.md",
+      "sha256": "c7de5f2c3b7e6ba71d2c05695474437e9c5c4bb1fe93468a997b72b0d1443bff"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+      "sha256": "3f4bb6eb14a8aa55a1a4e3b34e057fcf97f7f184f3386e4615d9ae23c69fa6cd"
+    },
+    {
+      "path": "src/user-raycast-toast.ts",
+      "sha256": "ee4235871095fa2823029d49a8ce0a3d8504b1389baf537c719331f44cb32003"
+    },
+    {
+      "path": "tests/user-raycast-toast-api.test.ts",
+      "sha256": "9f38cf256e0c8daffa5c9eeeb4956e6a3b27be2fa5d4da96075e43f9d8050050"
+    },
+    {
+      "path": "tests/user-raycast-hud-api.test.ts",
+      "sha256": "327d389a6072444591520d5499669414159803671a814f23c8cdc4e42e3deb69"
+    },
+    {
+      "path": "tests/user-raycast-alert-api.test.ts",
+      "sha256": "3bbff39571ebf7f734fb1f3df911e8665d33670ed88d93ad6e947a64d38c7779"
+    },
+    {
+      "path": "tests/user-raycast-toast-presentation-runtime.test.ts",
+      "sha256": "6bb35ddcfc84994f79ec6f2aa2044b522a19724f18d46cf0b6b3cd1f14eb1740"
+    },
+    {
+      "path": "tests/user-raycast-hud-launcher.test.ts",
+      "sha256": "3fbd614e8605e390d78f9e8da8f540463ec554615952237b525abafc6c4f9ca5"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-raycast-hud-desktop.md",
+      "sha256": "226abb81ba039f021aff19dac445571567bdc5a13b9ce2c23d6a3ba7432fd713"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-raycast-alert-api.md",
+      "sha256": "fa943f76029d8c1af1a4d2e5d460bca32ccb9c44741d0d801534c779a34ea631"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-raycast-alert-dialogs.md",
+      "sha256": "8fd2ed9e551edd52f30825d651293bd8d3c1d6872d115a3da8f97ae21ff2acec"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-raycast-alert-artwork.md",
+      "sha256": "70468534f44b6dd9b6794e16f1f0d9b221edf54b6c99831f50e51994e2db76ed"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-raycast-alert-transforms.md",
+      "sha256": "0e5fcd746b620175355682fcf08c6aba06e837baf43664b577909c9660e905e4"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-alert-image-sources.md",
+      "sha256": "9c81b3d026067e3f30455f53f54db838e0f014d3dbc201b1814b428fda4e8785"
+    },
+    {
+      "path": "tests/user-raycast-environment.test.ts",
+      "sha256": "bd735792dbc5e6879de98563f831697a080c51c0c47b8c445d12c54dcf4acbe6"
+    },
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "sha256": "bb82a104e4a9fc8328dbe6cfa306c9469d73fc4137c98d5be4b199bdcba08f57"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "sha256": "9222e4c9fef819115eced4113ac1b1a4159c0b78abb1a13e02780a3c9b152809"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-text-size.md",
+      "sha256": "e5d60e47868a31f3e11d76cfae00e966d3e3b1ddd823ba384c0458ee56cabe9b"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-appearance.md",
+      "sha256": "ee1ff77ee32ebef00b6d24cc3c4be3165bc04368317a6997ba084f8619e0fa30"
+    },
+    {
+      "path": "src/user-raycast-clipboard-api.ts",
+      "sha256": "6665aa3cdbf5aee1a52c06df10e224bcc57911fc241536ab21e1bacd344ecf12"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-api.test.ts",
+      "sha256": "f44500aff6b6240593aa85b1fb62e2198cf4916ce27573978c04048b78f5e78b"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-native.test.ts",
+      "sha256": "0bb298e57278c991ebb3b2953d525f32d90fe42a3fd937dfe90c68e14adfc191"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-child.test.ts",
+      "sha256": "8aba99e5a8b64eff768042bfb634f45f4904adf43771b01d03cae1e0718227c9"
+    },
+    {
+      "path": "tests/user-raycast-runtime.test.ts",
+      "sha256": "309747a2f391aa0b091f15cc553ba5b540cfe5e6ebda7dd0987d1332ba2f3422"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-selected-text.md",
+      "sha256": "f84d32c849ef11103f6423c515cfab90708e0b6a0460aaefeb57d7a1f48c7988"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-finder-selection.md",
+      "sha256": "9b9b120e49963645a78c0d599669f4f7c9cc630a2c9d097afd44ccb8a0c3ea58"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-clipboard-pdf.md",
+      "sha256": "4a1a30afd892817b466ab44a84cb3041f383d384735979a27fdd460418d95fc6"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-workbench-selection.md",
+      "sha256": "9079826712aac70b78cf43a29fa2d02c4492408ba743b01fb9c476122020ce8a"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-clipboard-isolation.md",
+      "sha256": "ef40dbcd6d9ff68ef3f4e366717fae0815ee8aa587927d40382f9c6aaaa8d906"
+    },
+    {
+      "path": "src/user-raycast-applications.ts",
+      "sha256": "4981d0ec42059c496513c862aaa039fc6f49d1eb2c9672b988a467ee871aaa13"
+    },
+    {
+      "path": "tests/user-raycast-native-applications.test.ts",
+      "sha256": "2f6c2339250c070d536a68329fd724d527877e37e64fe61bb283cbdc73d5aeea"
+    },
+    {
+      "path": "tests/user-raycast-native-applications-runtime.test.ts",
+      "sha256": "921d7d71e9eee68e1a0cb0c0ec1358931785786aa1a7db80ccd0f31bc34cc3ae"
+    },
+    {
+      "path": "tests/user-raycast-native-applications-main.test.ts",
+      "sha256": "7965dc15116e7eefb495676c48379115368ce2e6bdf3c36c44eb99a229a9d4a4"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-native-application-reads.md",
+      "sha256": "756deeba4bb0ecb01707af01bed24fd66fb59a45c7f47fb4dfa89df5de4c844a"
+    },
+    {
+      "path": "src/user-raycast-application-open.ts",
+      "sha256": "5e712ff9102e10b0558fe7840deb0f933bbe2515f9512bb32734bab5300429ea"
+    },
+    {
+      "path": "tests/user-raycast-application-open.test.ts",
+      "sha256": "ab17ddb0aa809ebb680faa94d9e9bfca2f6b4aa31542d04a13248391a9608a63"
+    },
+    {
+      "path": "tests/user-raycast-native-context.test.ts",
+      "sha256": "80645a446120ea5e18f48aa51771bdb186d9ac0e95d86084b05706ce8cc144f8"
+    },
+    {
+      "path": "src/user-raycast-launch.ts",
+      "sha256": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e"
+    },
+    {
+      "path": "tests/user-raycast-argument-renderer.test.ts",
+      "sha256": "85a5cd1aaad8fdb308e6ba292180f217b9051a9d50866a6c2ccc1ab4685201f9"
+    },
+    {
+      "path": "tests/user-raycast-argument-main.test.ts",
+      "sha256": "297bf5ef9308a5cab57260cf502746b01eb12f9d19045d41fa16cb2e77b04141"
+    },
+    {
+      "path": "tests/user-raycast-deep-link-child.test.ts",
+      "sha256": "e376dd8143c8959cb127c816546f046214716804172bd4b6191ff208c1314f7c"
+    },
+    {
+      "path": "tests/launcher-command-inputs.test.ts",
+      "sha256": "cf543115bd2fded1ae2e67cce2e42bf598d8b806b7432b5b2506a0d6a80d5f3c"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-launch-inputs.md",
+      "sha256": "d5afed5499273d25d1b056c96764ac7369d3146bcb98df89cdcf5fb31670e118"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-command-arguments/proof.json",
+      "sha256": "ef12266792ad940ae487e00b918b872dcab7841199c0197abe0c907019bfac35"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-root-search.md",
+      "sha256": "b42f14806e088fe761f1e3d768f874b8b6b56fe2593911c39fd1caa26fb1afa2"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
+      "sha256": "41cdb34c1ef228262764f2f043ab35cababfac5bd394b58fb25196f3f582b575"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-command-links.md",
+      "sha256": "837b452c52abe6241f7889a9ed01eb895e5b66fd81dfca95b806c74eef9ab3ac"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-draft-scope.md",
+      "sha256": "27b4a9a54badd80a171709b1968150691af81fd3a7c868bdd19483ec8f07b5ad"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
+      "sha256": "0ac35eb1e62711be6eb3446a1519a4bbe1aab2e8c809b36563a4872bb5eaaaa2"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
+      "sha256": "82b15f2bab35403c07bbd93a9b126d34003ef4def3a9151763328737fa0f232e"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
+      "sha256": "940822bb569a607b0c8d0cc12c76f60510639c33a775621ea2bd8ab1c6e03204"
+    },
+    {
+      "path": "tests/user-raycast-command-target-runtime.test.ts",
+      "sha256": "0e37656e8b316297a1913a90be97078964f3dc0e42079b9e870e38343afe8d54"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-command-metadata/proof.json",
+      "sha256": "2629315aa26be568de83d468a0892f4bde432bc1e103b7261865af67d6bbbc7a"
+    },
+    {
+      "path": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
+      "sha256": "74d3d26805fa6b4f803c7660e56b849746ada8100a378cdf56d2544351befa30"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
+      "sha256": "eb6f841607606ec2e9925c75fa3c2550c9a5016fdadba6d2b65d1fe2efa14d93"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-menu-state-absence.md",
+      "sha256": "c776e35f21906d1229714d99602f1349b33ba78080ca7c035601bab09b58158d"
+    },
+    {
+      "path": "src/user-raycast-menu.ts",
+      "sha256": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b"
+    },
+    {
+      "path": "tests/user-raycast-menu-api.test.ts",
+      "sha256": "816f7c32560a8accb4b48e8fb0191960d8518042aa2544c35f94ccaa7dc2f2a0"
+    },
+    {
+      "path": "tests/user-raycast-desktop-menu.test.ts",
+      "sha256": "6c482da1abef2966c68b1ba5b4ef7687b6f77aeba4a3bed74ac94a335e25ee03"
+    },
+    {
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "sha256": "0c24e4fe551bd1f61cec66dd7bc1297157729a961c9dc9a22d93b1516e373ed4"
+    },
+    {
+      "path": "tests/user-raycast-menu-build.test.ts",
+      "sha256": "1bc6a6f7c52cf08e27e63a00a3d62735f816d298eecacd16026cd0ddf12d9bc6"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-menu-live-rows.md",
+      "sha256": "3f85d50399a102c3b3afed3bee85cfa5cc946ed25e0fad5f69e8011222c162dc"
+    },
+    {
+      "path": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
+      "sha256": "03362225b24217b7a160d63d79b05be3bce2e62f1f7533664134c288d75b0e12"
+    },
+    {
+      "path": "src/user-raycast-menu-lifetime.ts",
+      "sha256": "6a8411938cc8a60d214eccde529623050b4ded3cbe3ae90f6953dc6ee09f720b"
+    },
+    {
+      "path": "tests/user-raycast-menu-idle-main.test.ts",
+      "sha256": "5ca98fa9a694d6cde234f780e1bb51890138e1164db14565f03a2906080a7a0d"
+    },
+    {
+      "path": "tests/user-raycast-menu-open-queue-main.test.ts",
+      "sha256": "2a2d38c1d614667c7d5c60dd5d76793203007fb2e6c6ad8dab335d539c1b1673"
+    },
+    {
+      "path": "tests/user-raycast-menu-prepared-main.test.ts",
+      "sha256": "28070d56698667eb660f25933c116e31fc092741cf49da9cc5e9be7baa3301d6"
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-main.test.ts",
+      "sha256": "082d41a70c965528c0668fe76f818f7afd1e0d5528caa3f08771691f63e9a8e1"
+    },
+    {
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "sha256": "ee517dcd4df4362ee60c6e78b7cf9bab363a68846c947a52c07527e87dfbbfff"
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+      "sha256": "bd221a94e6856c8543f4a654d2a1d26fea943a6fa78ab82c7382f03841947ce3"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-no-view-refresh-scheduler.md",
+      "sha256": "fa484b763b2afe232dcf654bdd28aa7bbc83e936138e11ca9e7c24a67f9a5d21"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.md",
+      "sha256": "ef8cecca1d0e8f2dd7a06d9499e7b070f5ecb6f6f0254912362a2f0ed645d4e1"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-refresh-now.md",
+      "sha256": "318fe38140605ebdda1b50e5df9cf9600b5805d1e34ceaccaeb3532b5b946c09"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md",
+      "sha256": "40511ee20a69316bc02558a5a104456f90267b759abd6bc67974e44b65effd6a"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-no-view-refresh-owner.md",
+      "sha256": "01bdd997fcf5edc35b97ee94232c22d11195789a02cf7551bb7baaafad11f965"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md",
+      "sha256": "4e9d6be0500d15dd29fb1376ba4230034b5748e8c0c84e6b7e531c72c946ff8c"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-root-refresh-status.md",
+      "sha256": "cd5b71a77188495d2e6131e2399567d7cf13720e518a27c1023385000120dd68"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md",
+      "sha256": "41c7ec247cba39b29bccca152a382969b2a391eb988a5940566b3c7c46cb972a"
+    },
+    {
+      "path": "src/user-raycast-oauth.ts",
+      "sha256": "e7b0cc727a2269cbe7d774f4fa075554831575adddf030faefeef26d322080b7"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "sha256": "0c53abf248bedaa6b281b1b31c8cc70b73c8e63d742eb46ad7a97c550f9b3e5c"
+    },
+    {
+      "path": "tests/user-raycast-oauth.test.ts",
+      "sha256": "c2e2b47be5232346ed4d1807662bc6a5b9228f8853648755016472efdd9d3f12"
+    },
+    {
+      "path": "tests/user-raycast-oauth-cleanup.test.ts",
+      "sha256": "390472bc14428a6720991b2256fc3b5dc848a64138e07e1deb6c9ba66925f690"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-authorization.md",
+      "sha256": "af01ed4fa9f691c044e557372f774bebd30aa8208f9fe94b1904d04d0ca060d7"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-registrations.md",
+      "sha256": "b50278f9f215e8d3ce871584fa4f7ce2c6d6a55267cef23de8ead85a1189ba83"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-persistence.md",
+      "sha256": "f8a53aac483c49abdf3423bfd92e6322d17cb197f85052a6782df5e80febff8d"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-token-sets.md",
+      "sha256": "688982957bb3193b1a5a0ad9e39b130f84feb3301d7e1004098875d0d5bc22bc"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-requests.md",
+      "sha256": "b5b33da84e5895fbb6fc9266c74ba47c5e3ac74d49a8375e3c54b2178ec6afbe"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-oauth-credentials.md",
+      "sha256": "0dac28579398a734e2aeda2ea9740837a691255a626dcc54bc64d4fe3498e31b"
+    },
+    {
+      "path": "src/user-raycast-image-constants.ts",
+      "sha256": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0"
+    },
+    {
+      "path": "tests/user-raycast-image-constants.test.ts",
+      "sha256": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+    },
+    {
+      "path": "tests/user-raycast-builtin-images.test.ts",
+      "sha256": "4ce36f3659f8380cbf004030adbe14b2d4ff7cd253ec66ad92ad4d61ff7b8263"
+    },
+    {
+      "path": "tests/user-raycast-markdown-images-child.test.ts",
+      "sha256": "817c238e061dae3f294d90e54ed9b874a7530285fa8c4e4e5ee350fb400412e5"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-dynamic-brown.md",
+      "sha256": "cc8bd4a4f88d42a1e7078b187f7e6710f77df6d4031123d09a90ef646bdeab79"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-image-resource-fallback.md",
+      "sha256": "13239337c21658b6be0f18c0236e529ea43b103bc37cc8f61b4526d7a811b614"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-raw-color-examples.md",
+      "sha256": "3496cb2b0719a85f0e3bd12fe1c932d4080cb2570c5ebe5d1a30be0046a01a6e"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-file-icon-reader.md",
+      "sha256": "f6ecb5595bac536962fe8c4b6946d962fe2df391209578dd0928cee9edf6a96d"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "fda542a868c55f19ba08d91bfbeb4a55ee4128e3bbf670c275eb3c4c718a57fe"
+    },
+    {
+      "path": "tests/user-raycast-install.test.ts",
+      "sha256": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0"
+    },
+    {
+      "path": "tests/user-raycast-catalog.test.ts",
+      "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4"
+    },
+    {
+      "path": "tests/user-raycast-source-build.test.ts",
+      "sha256": "c863ecb52ad99bac03592366c6e9820c5fe06c86b4b44e408b01850148e9278b"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-helper-modes.md",
+      "sha256": "d297ce49ddf5f01bedab8e61d3cb4a0f61ab5903b2135013894dee0416f1124b"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-source-outputs.md",
+      "sha256": "f9400e19991d93d696e743437a866a9485692546cb2fe8cff8904bfe68e497a8"
+    },
+    {
+      "path": "src/user-raycast-file-modes.ts",
+      "sha256": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-node-runtime.md",
+      "sha256": "b2fb076e740e41ac5f763a3610ccf5b558a13a6050c4b7699ffaf1c14ac20d81"
+    },
+    {
+      "path": ".beads/reports/2026-10-19-raycast-node-network.md",
+      "sha256": "6cf22f02e991149aa90f4fd30578d9271db6ed05259c2bd88810318ec7423166"
+    },
+    {
+      "path": "src/user-raycast-unavailable-services.ts",
+      "sha256": "24749b482b3e1e2b50963dc4fb0fe782d35804171d4a33ca9e5043b635dd26fd"
+    },
+    {
+      "path": "tests/user-raycast-unsupported-services.test.ts",
+      "sha256": "8a5ffd7e289ab7c3c70633f88cce8447f7b4325a41f9b191d03fd48ecee1af67"
+    },
+    {
+      "path": "tests/fixtures/raycast-compatibility-matrix.json",
+      "sha256": "8f729418b9ff19bcacbb69e08a3396ac5f391311b4d6c4b787c459cd9768f804"
+    },
+    {
+      "path": "tests/raycast-compatibility-matrix.test.ts",
+      "sha256": "e5dd0a592901e35eae2a8a26c319b88b1add758a74364b453d614cb4ddbef6a7"
+    }
+  ],
+  "counts": {
+    "groups": 37,
+    "anchors": 38,
+    "sourceFiles": 28,
+    "testReferences": 120,
+    "testFiles": 77,
+    "priorReportReferences": 209,
+    "priorReportFiles": 92,
+    "ledgerSourcePins": 574
+  },
+  "confirmedRemainingSourceGaps": 3,
+  "gaps": [
+    {
+      "severity": "P2",
+      "id": "production-oauth",
+      "groups": [
+        "oauth-pkce"
+      ],
+      "paths": [
+        "src/main.ts",
+        "src/user-raycast-oauth-authorization-session.ts"
+      ],
+      "impact": "Generic registered-loopback OAuth has source/fake-provider proof, but Main supplies no production generic registration/presenter. Independent provider approval/configuration, other callback paths and real cleanup remain prerequisites.",
+      "status": "open; parent .8.37"
+    },
+    {
+      "severity": "P2",
+      "id": "larger-source-trees",
+      "groups": [
+        "install-recovery",
+        "native-helpers",
+        "final-product-gates"
+      ],
+      "paths": [
+        "src/user-raycast-registry.ts",
+        "src/user-raycast-git-source.ts",
+        "src/user-raycast-install.ts",
+        "src/user-raycast-contract.ts"
+      ],
+      "impact": "The shared128-file source limit rejects pinned Spotify188/Linear485 before build, although their source byte totals fit16MiB.",
+      "status": "open; .8.13.14, no cap change begun"
+    },
+    {
+      "severity": "P2",
+      "id": "native-menu-svg",
+      "groups": [
+        "menu-api",
+        "images-enums"
+      ],
+      "paths": [
+        "src/user-raycast-menu-artwork.ts",
+        "src/user-raycast-menu-native.mm"
+      ],
+      "impact": "Native-menu artwork carries PNG/JPEG/GIF/WebP but no SVG path; optional SVG artwork is omitted/falls back. Browser/Grid passive SVG source already exists.",
+      "status": "open; image/menu parents"
+    }
+  ],
+  "correctedHistoricalGaps": [
+    "Clipboard.clear/selection/paste/own-workbench source routes exist",
+    "Executable source/helper modes and complete source build outputs exist",
+    "General remote/Finder browser/alert/menu raster image paths exist",
+    "Date expressions/calendar, form traversal/activation, action search and no-view settings/status/actions exist",
+    "Generic registered-loopback authorization exists; Main production wiring remains separate",
+    "Actual first-party Node streams/stdin/PID/WASM/TLS/WebSocket/UDP proofs already exist",
+    "Color.Brown is source-projected through existing color policy",
+    "Package/source identity and scoped-vendor restrictions now fixed"
+  ],
+  "pendingDecisions": [
+    {
+      "topic": "SDK-launched menu persistence after restart",
+      "questionAlreadyPending": true,
+      "answerReceived": false,
+      "dependentImplementation": "not changed"
+    }
+  ],
+  "proofOnlyGates": [
+    "Current guarded Desktop/native decode/drawing/keyboard/accessibility/focus/clipboard/application effects",
+    "Actual approved provider/account/credential/uninstall/revocation proof and historical Linear cleanup warning",
+    "Pinned real-command boot/render/action/effect matrix and notices/licensing",
+    "Coordinated full-root/build/stage, one permitted installed smoke and human acceptance"
+  ],
+  "scope": {
+    "sourceEvidenceIndex": true,
+    "allMembersAudited": false,
+    "freshProductTestsForThisDoc": false,
+    "fullAcceptance": false,
+    "requirementAuditComplete": false
+  },
+  "effects": {
+    "native": false,
+    "gui": false,
+    "account": false,
+    "keychain": false,
+    "thirdPartyExecution": false,
+    "productBuildStage": false,
+    "installed": false,
+    "push": false
+  }
+}
