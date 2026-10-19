@@ -221,13 +221,13 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     search.focus(); optionControls.get(highlighted)?.scrollIntoView?.({ block: 'nearest' })
   }
   trigger.addEventListener('click', () => open ? close(true) : show())
-  trigger.addEventListener('keydown', event => { if (!event.isComposing && ['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); event.stopPropagation(); show() } })
+  trigger.addEventListener('keydown', event => { if (!event.isComposing && !(form && event.keyCode === 229) && ['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); event.stopPropagation(); show() } })
   if (form) {
     search.addEventListener('click', show)
     search.addEventListener('input', event => { if (!event.isComposing) show() }); search.addEventListener('compositionend', show)
     search.addEventListener('keydown', event => {
-      if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-      if (!open && ['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) { event.preventDefault(); event.stopPropagation(); show() }
+      if (event.isComposing || event.keyCode === 229 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      if (!open && event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); show() }
       else if (multiple && event.key === 'Backspace' && !search.value) {
         const value = selectedValues().at(-1), option = Array.from(select.options).find(option => option.value === value)
         if (option) { event.preventDefault(); event.stopPropagation(); change(option) }
@@ -235,7 +235,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     })
   }
   row.addEventListener('keydown', event => {
-    if (!open || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    if (!open || event.isComposing || form && event.keyCode === 229 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey && !(form && event.key === 'Tab')) return
     if (event.target !== search && event.key !== 'Escape' && event.key !== 'Tab') return
     if (event.key === 'Escape') {
       event.preventDefault(); event.stopPropagation()

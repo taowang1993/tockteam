@@ -667,6 +667,30 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         shell.append(group, actions); current = { element: shell, group, actions }; forms.set(formId, current)
         shell.addEventListener('submit', event => { event.preventDefault(); current!.actions.querySelector<HTMLButtonElement>('button')?.click() })
         shell.addEventListener('keydown', event => {
+          if (disposed || preferences.opened || active?.sessionId !== sessionId || forms.get(formId) !== current || shell.parentElement !== rendered) return
+          const tab = event.key === 'Tab', arrow = !event.shiftKey && (event.key === 'ArrowUp' || event.key === 'ArrowDown')
+          if ((tab || arrow) && !event.defaultPrevented && !event.isComposing && event.keyCode !== 229 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+            const target = event.target as HTMLElement | null
+            if (!target || target !== document.activeElement || target.closest('[hidden], [inert], [aria-hidden="true"]')) return
+            const eligible = new Map<HTMLElement, Field>()
+            for (const field of fields.values()) {
+              const control = field.accessory?.control ?? field.input
+              if (field.formId === formId && field.sessionId === sessionId && control.isConnected && !control.disabled
+                && !control.closest('[hidden], [inert], [aria-hidden="true"]')) eligible.set(field.row, field)
+            }
+            const ordered = Array.from(current!.group.children).map(row => eligible.get(row as HTMLElement)).filter((field): field is Field => field !== undefined)
+            const controls = tab
+              ? [...ordered.flatMap(field => Array.from(field.row.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement>('input,textarea,select,button'))),
+                ...(current!.actions.childElementCount > 1 ? Array.from(current!.actions.querySelectorAll<HTMLButtonElement>('button')) : [])]
+                .filter(control => control.isConnected && !control.disabled && control.tabIndex >= 0 && !control.closest('[hidden], [inert], [aria-hidden="true"]'))
+              : ordered.map(field => field.accessory?.control ?? field.input)
+            const index = controls.findIndex(control => control === target)
+            if (index < 0 || arrow && ordered[index]!.node.props.fieldKind === 'textarea') return
+            const direction = event.shiftKey || event.key === 'ArrowUp' ? -1 : 1
+            const nextIndex = tab ? (index + direction + controls.length) % controls.length : Math.max(0, Math.min(controls.length - 1, index + direction))
+            event.preventDefault(); event.stopPropagation(); controls[nextIndex]!.focus()
+            return
+          }
           if (!event.isComposing && event.key === 'Enter' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); current!.actions.querySelector<HTMLButtonElement>('button')?.click() }
         })
       }
