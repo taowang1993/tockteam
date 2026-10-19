@@ -13,28 +13,42 @@ struct Placement {
   Box box{};
   Matrix matrix{1,0,0,1,0,0};
 };
-inline std::optional<Placement> layout(NSDictionary *node, double viewportWidth, double viewportHeight, double em, double ex,
-                                      const std::shared_ptr<const UserRaycastMenuRaster::Image>& raster) {
+inline std::optional<Box> positioningBox(NSDictionary *node, double viewportWidth, double viewportHeight, double em, double ex,
+                                         std::optional<std::array<double,2>> natural={}) {
   using namespace UserRaycastMenuSVGGeometry;
   using UserRaycastMenuSVGPrimitives::detail::axisLength;
   if (![node[@"kind"] isEqual:@"image"] || !UserRaycastMenuSVGPrimitives::detail::finiteViewport(viewportWidth,viewportHeight)
     || !bounded(em) || !bounded(ex) || em<0 || ex<0) return {};
-  if (!node[@"image"]) return Placement{};
-  if (!raster || !UserRaycastMenuSVG::integer(node[@"image"][@"orientation"],1,8)
-    || !raster->frames || raster->width*raster->height*raster->frames>1024*1024) return {};
-  unsigned orientation=[node[@"image"][@"orientation"] unsignedIntValue];
-  auto oriented=UserRaycastMenuRaster::orientationTransform(raster->width,raster->height,orientation,4096);
-  if (!oriented) return {};
-  double x=0,y=0,w=double(oriented->width),h=double(oriented->height);
+  if (natural && (!bounded((*natural)[0]) || !bounded((*natural)[1]) || (*natural)[0]<=0 || (*natural)[1]<=0)) return {};
+  double x=0,y=0,w=natural ? (*natural)[0] : 0,h=natural ? (*natural)[1] : 0;
   bool hasWidth=false,hasHeight=false,unused=false;
   if (!axisLength(node,@"x",viewportWidth,em,ex,0,x,unused)
     || !axisLength(node,@"y",viewportHeight,em,ex,0,y,unused)
     || !axisLength(node,@"width",viewportWidth,em,ex,w,w,hasWidth,true)
     || !axisLength(node,@"height",viewportHeight,em,ex,h,h,hasHeight,true)) return {};
-  // SVG2 auto sizing uses intrinsic dimensions/ratio before aspect fitting.
-  if (hasWidth && !hasHeight) h=w*double(oriented->height)/double(oriented->width);
-  else if (hasHeight && !hasWidth) w=h*double(oriented->width)/double(oriented->height);
+  // Without a referenced image, automatic sizing has no established basis.
+  if (!natural && (!hasWidth || !hasHeight)) return {};
+  if (natural && hasWidth && !hasHeight) h=w*(*natural)[1]/(*natural)[0];
+  else if (natural && hasHeight && !hasWidth) w=h*(*natural)[0]/(*natural)[1];
   if (!bounded(w) || !bounded(h) || !bounded(x+w) || !bounded(y+h)) return {};
+  return Box{x,y,w,h};
+}
+inline std::optional<UserRaycastMenuRaster::Transform> orientation(NSDictionary *node,
+    const std::shared_ptr<const UserRaycastMenuRaster::Image>& raster) {
+  if (!raster || !UserRaycastMenuSVG::integer(node[@"image"][@"orientation"],1,8)
+    || !raster->frames || raster->width*raster->height*raster->frames>1024*1024) return {};
+  return UserRaycastMenuRaster::orientationTransform(raster->width,raster->height,[node[@"image"][@"orientation"] unsignedIntValue],4096);
+}
+inline std::optional<Placement> layout(NSDictionary *node, double viewportWidth, double viewportHeight, double em, double ex,
+                                      const std::shared_ptr<const UserRaycastMenuRaster::Image>& raster) {
+  using namespace UserRaycastMenuSVGGeometry;
+  if (![node[@"kind"] isEqual:@"image"] || !UserRaycastMenuSVGPrimitives::detail::finiteViewport(viewportWidth,viewportHeight)
+    || !bounded(em) || !bounded(ex) || em<0 || ex<0) return {};
+  if (!node[@"image"]) return Placement{};
+  auto oriented=orientation(node,raster); if (!oriented) return {};
+  auto box=positioningBox(node,viewportWidth,viewportHeight,em,ex,std::array<double,2>{double(oriented->width),double(oriented->height)});
+  if (!box) return {};
+  const auto [x,y,w,h]=*box;
   if (!w || !h) return Placement{};
   NSArray *aspect=node[@"aspect"];
   double sx=w/double(oriented->width),sy=h/double(oriented->height),dx=0,dy=0;
@@ -55,7 +69,7 @@ inline std::optional<Placement> layout(NSDictionary *node, double viewportWidth,
       || !bounded((*matrix)[1]*px+(*matrix)[3]*py+(*matrix)[5])) return {};
   }
   Placement result; result.empty=false; result.raster=raster;
-  result.orientation=orientation; result.box=Box{x,y,w,h}; result.matrix=*matrix; return result;
+  result.orientation=[node[@"image"][@"orientation"] unsignedIntValue]; result.box=*box; result.matrix=*matrix; return result;
 }
 struct Resources {
   NSArray *nodes;
@@ -63,8 +77,8 @@ struct Resources {
   std::array<std::shared_ptr<const UserRaycastMenuRaster::Image>,512> rasters{};
   size_t reads=0;
   explicit Resources(const UserRaycastMenuSVG::Model& model): nodes(model.value[@"nodes"]) {}
-  std::optional<Placement> resolve(NSUInteger index, double width, double height, double em, double ex) {
-    if (index>=nodes.count) return {};
+  bool load(NSUInteger index) {
+    if (index>=nodes.count) return false;
     NSDictionary *node=nodes[index];
     if (node[@"image"] && !seen[index]) {
       // Each original source node is admitted once after the strict model
@@ -73,7 +87,17 @@ struct Resources {
       auto raster=UserRaycastMenuSVG::raster(node[@"image"][@"encoded"]);
       if (raster) rasters[index]=std::make_shared<const UserRaycastMenuRaster::Image>(std::move(*raster));
     }
-    return layout(node,width,height,em,ex,rasters[index]);
+    return !node[@"image"] || bool(rasters[index]);
+  }
+  std::optional<Placement> resolve(NSUInteger index, double width, double height, double em, double ex) {
+    return load(index) ? layout(nodes[index],width,height,em,ex,rasters[index]) : std::nullopt;
+  }
+  std::optional<Box> geometry(NSUInteger index, double width, double height, double em, double ex) {
+    if (!load(index)) return {};
+    NSDictionary *node=nodes[index];
+    if (!node[@"image"]) return positioningBox(node,width,height,em,ex);
+    auto oriented=orientation(node,rasters[index]); if (!oriented) return {};
+    return positioningBox(node,width,height,em,ex,std::array<double,2>{double(oriented->width),double(oriented->height)});
   }
 };
 }

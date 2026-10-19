@@ -32,7 +32,8 @@ inline bool boundary(const Clip& clip) {
 }
 
 inline std::optional<Frame> resolve(NSArray *nodes, NSUInteger index, Matrix matrix, double width, double height, double em,
-                                    bool instanced=false, InstanceSize overrideSize={}) {
+                                    bool instanced=false, InstanceSize overrideSize={},
+                                    UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint) {
   using namespace UserRaycastMenuSVGGeometry;
   NSDictionary *node = nodes[index]; NSString *kind = node[@"kind"];
   Matrix local{1,0,0,1,0,0};
@@ -74,17 +75,19 @@ inline std::optional<Frame> resolve(NSArray *nodes, NSUInteger index, Matrix mat
     auto transformed=multiply(matrix,local); if (!transformed) return std::nullopt; matrix=*transformed;
   }
   // A singular transform paints no area and must never reach CGContext's CTM.
-  if (matrix[0]*matrix[3]-matrix[1]*matrix[2]==0) return Frame{matrix,clip,width,height,viewportNode,false,true,-1,{}};
+  if (purpose==UserRaycastMenuSVGPrimitives::Purpose::Paint && matrix[0]*matrix[3]-matrix[1]*matrix[2]==0)
+    return Frame{matrix,clip,width,height,viewportNode,false,true,-1,{}};
   bool instance=[kind isEqual:@"use"];
   NSInteger target=instance ? [node[@"link"] integerValue] : -1;
   InstanceSize instanceSize;
   if (instance) {
-    if (target<0) return Frame{matrix,clip,width,height,viewportNode,true,true,target,{}};
+    if (target<0 && purpose==UserRaycastMenuSVGPrimitives::Purpose::Paint)
+      return Frame{matrix,clip,width,height,viewportNode,true,true,target,{}};
     double x=0,y=0; bool unused=false;
     if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"x",width,em,0,0,x,unused)
       || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"y",height,em,0,0,y,unused)) return std::nullopt;
     auto positioned=multiply(matrix,Matrix{1,0,0,1,x,y}); if (!positioned) return std::nullopt; matrix=*positioned;
-    if (UserRaycastMenuSVG::one(nodes[NSUInteger(target)][@"kind"],@[@"svg",@"symbol"])) {
+    if (target>=0 && UserRaycastMenuSVG::one(nodes[NSUInteger(target)][@"kind"],@[@"svg",@"symbol"])) {
       double w=0,h=0; bool hasWidth=false,hasHeight=false;
       if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"width",width,em,0,0,w,hasWidth,true)
         || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"height",height,em,0,0,h,hasHeight,true)) return std::nullopt;
