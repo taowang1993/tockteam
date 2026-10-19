@@ -7,12 +7,15 @@ import { after, test, type TestContext } from 'node:test'
 import { stop } from 'esbuild'
 // @ts-expect-error First-party private build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
+import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
+type ManagerOptions = ConstructorParameters<typeof UserRaycastManager>[0]
+type FixtureOptions = Pick<ManagerOptions, 'applicationLookup'>
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
 const waitFor = async (check: () => boolean, label: string, timeout = 10000): Promise<void> => {
   const deadline = performance.now() + timeout
@@ -21,7 +24,7 @@ const waitFor = async (check: () => boolean, label: string, timeout = 10000): Pr
 }
 after(() => stop())
 
-async function fixture(t: TestContext, makeSource: (base: string, otherBase: string) => string) {
+async function fixture(t: TestContext, makeSource: (base: string, otherBase: string) => string, options: FixtureOptions = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-remote-images-child-'))
   const rootStat = statSync(root)
   const folder = join(root, 'source'), runtime = join(root, 'runtime')
@@ -94,7 +97,7 @@ async function fixture(t: TestContext, makeSource: (base: string, otherBase: str
   const source = makeSource(base, otherBase)
   writeFileSync(join(folder, 'show.js'), source)
   manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
-    onMessage: (_owner, message) => { const pid = manager?.childPid; if (pid) groups.add(pid); messages.push(message) }, onError: (_owner, error) => { const pid = manager?.childPid; if (pid) groups.add(pid); errors.push(error.message) } })
+    ...options, onMessage: (_owner, message) => { const pid = manager?.childPid; if (pid) groups.add(pid); messages.push(message) }, onError: (_owner, error) => { const pid = manager?.childPid; if (pid) groups.add(pid); errors.push(error.message) } })
   const chosen = install.prepare(folder, 'show'); install.approve(chosen.digest); install.enable()
   let startError: unknown
   try { await manager.start(owner) } catch (error) { startError = error }
@@ -103,6 +106,124 @@ async function fixture(t: TestContext, makeSource: (base: string, otherBase: str
   await waitFor(() => Boolean(latest() || messages.some(message => message.type === 'error') || errors.length), 'Selected first-party child did not publish its initial tree or an owned validation error')
   return { errors, heldAborts: () => heldAborts, latest, manager, messages, otherRequests, requests, startError, url: (path: string) => `${base}${path}`, otherURL: (path: string) => `${otherBase}${path}` }
 }
+
+test('Grid and List FileIcon sources resolve through the injected Desktop reader', { timeout: 20000 }, async t => {
+  const path = '/fixture/Example.app', calls: unknown[] = []
+  const f = await fixture(t, () => `const React=require('react');const{Grid,List,Detail,Form,ActionPanel,Action}=require('@raycast/api');const icon={fileIcon:${JSON.stringify(path)}};exports.default=()=>React.createElement(React.Fragment,null,
+    React.createElement(Grid,null,React.createElement(Grid.Item,{id:'file-icon-grid',title:'File Icon',content:icon,accessory:{icon,tooltip:'Finder Accessory'}}),React.createElement(Grid.EmptyView,{title:'Empty',icon})),
+    React.createElement(List,{searchBarAccessory:React.createElement(List.Dropdown,{tooltip:'Types'},React.createElement(List.Dropdown.Item,{value:'one',title:'One',icon}))},React.createElement(List.Item,{id:'file-icon-list',title:'File Icon',icon,accessories:[{icon,text:'Finder'}],actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Open Finder Item',icon,onAction:()=>{}}))})),
+    React.createElement(Form,null,React.createElement(Form.Dropdown,{id:'choice',title:'Choice',value:'one',onChange:()=>{}},React.createElement(Form.Dropdown.Item,{value:'one',title:'One',icon}))),
+    React.createElement(Detail,{markdown:'Readable Detail',metadata:React.createElement(Detail.Metadata,null,React.createElement(Detail.Metadata.Label,{title:'Finder Label',icon}),React.createElement(Detail.Metadata.TagList,{title:'Finder Tags'},React.createElement(Detail.Metadata.TagList.Item,{text:'Finder Tag',icon})))}))`, {
+    applicationLookup: async (owner, request, isCurrent, signal) => {
+      assert.deepEqual(owner, { webContentsId: 83 })
+      assert.equal(isCurrent(), true); assert.equal(signal.aborted, false)
+      calls.push(request)
+      const input = request as unknown as { kind: string; path?: string }
+      assert.equal(input.kind, 'file-icon'); assert.equal(input.path, path)
+      return fileIconPNG
+    },
+  })
+  await waitFor(() => calls.length === 1, `Grid and List FileIcon reads should reach one shared Desktop provider; child errors: ${f.errors.join('; ')}`)
+  await waitFor(() => {
+    const all = nodes(f.latest().root as Node)
+    return all.some(node => node.type === 'raycast-grid-item' && node.props.contentDark === fileIconPNG)
+      && all.some(node => node.type === 'raycast-list-item' && node.props.iconDark === fileIconPNG)
+  }, 'Validated FileIcon data did not reach both inert image projections')
+  const tree = f.latest().root as Node, all = nodes(tree)
+  assert.equal(calls.length, 1)
+  assert.ok(all.some(node => node.type === 'raycast-grid-item' && node.props.contentDark === fileIconPNG))
+  assert.ok(all.some(node => node.type === 'raycast-list-item' && node.props.iconDark === fileIconPNG))
+  for (const type of ['raycast-grid-accessory', 'raycast-list-accessory', 'raycast-action', 'raycast-dropdown-item', 'raycast-form-dropdown-item', 'raycast-detail-label', 'raycast-detail-tag', 'raycast-empty']) {
+    assert.ok(all.some(node => node.type === type && node.props.iconDark === fileIconPNG), `Shared Finder data reaches ${type}`)
+  }
+  assert.ok(!JSON.stringify(tree).includes(path), 'Private file paths never reach the child projection')
+})
+
+test('replacing a FileIcon source cancels its old lookup and publishes only the current icon', { timeout: 20000 }, async t => {
+  const oldPath = '/fixture/Old.app', newPath = '/fixture/New.app', requests: string[] = []
+  let oldAborts = 0
+  const f = await fixture(t, () => `const React=require('react');const{List,ActionPanel,Action}=require('@raycast/api');exports.default=()=>{const[path,setPath]=React.useState(${JSON.stringify(oldPath)});return React.createElement(List,null,React.createElement(List.Item,{id:'changing-icon',title:'Current File',icon:{fileIcon:path},actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Replace Icon',onAction:()=>setPath(${JSON.stringify(newPath)})}))}))}`, {
+    applicationLookup: async (_owner, request, isCurrent, signal) => {
+      const input = request as unknown as { kind: string; path?: string }
+      assert.equal(input.kind, 'file-icon'); assert.equal(isCurrent(), true); assert.equal(signal.aborted, false)
+      requests.push(input.path ?? '')
+      if (input.path === oldPath) return await new Promise<string>(resolve => signal.addEventListener('abort', () => { oldAborts++; resolve(fileIconPNG) }, { once: true }))
+      assert.equal(input.path, newPath)
+      return fileIconPNG
+    },
+  })
+  await waitFor(() => requests.includes(oldPath), 'Initial FileIcon lookup did not start')
+  const old = f.latest(), action = nodes(old.root as Node).find(node => node.type === 'raycast-action' && node.props.title === 'Replace Icon')!
+  await f.manager.send({ webContentsId: 83 }, { kind: 'action', revision: old.revision, eventId: String(action.props.actionEventId), sessionId: old.sessionId })
+  await waitFor(() => f.messages.some(message => message.type === 'outcome' && message.eventId === action.props.actionEventId && message.revision === old.revision), 'FileIcon replacement action was not acknowledged')
+  await waitFor(() => oldAborts === 1 && requests.includes(newPath), 'Replacing the FileIcon did not cancel the old lookup and request the new path')
+  await waitFor(() => {
+    const item = nodes(f.latest().root as Node).find(node => node.type === 'raycast-list-item')
+    return item?.props.iconDark === fileIconPNG
+  }, 'Current FileIcon did not resolve after replacing the old lookup')
+  const current = f.latest(), item = nodes(current.root as Node).find(node => node.type === 'raycast-list-item')!
+  assert.deepEqual(requests, [oldPath, newPath])
+  assert.equal(item.props.iconDark, fileIconPNG)
+  assert.ok(!JSON.stringify(current.root).includes(oldPath) && !JSON.stringify(current.root).includes(newPath), 'Private FileIcon paths never reach the child projection')
+})
+
+test('closing the selected owner aborts an in-flight FileIcon lookup', { timeout: 20000 }, async t => {
+  const path = '/fixture/Closing.app'
+  let started = false, aborted = 0
+  const f = await fixture(t, () => `const React=require('react');const{List}=require('@raycast/api');exports.default=()=>React.createElement(List,null,React.createElement(List.Item,{id:'closing-icon',title:'Closing',icon:{fileIcon:${JSON.stringify(path)}}}))`, {
+    applicationLookup: async (_owner, request, isCurrent, signal) => {
+      const input = request as unknown as { kind: string; path?: string }
+      assert.equal(input.kind, 'file-icon'); assert.equal(input.path, path); assert.equal(isCurrent(), true); assert.equal(signal.aborted, false)
+      started = true
+      return await new Promise<string>(resolve => signal.addEventListener('abort', () => { aborted++; resolve(fileIconPNG) }, { once: true }))
+    },
+  })
+  await waitFor(() => started, 'Initial FileIcon lookup did not start')
+  await f.manager.close()
+  assert.equal(aborted, 1, 'Closing the selected owner aborts its outstanding native lookup')
+  assert.equal(f.latest().root !== undefined, true, 'Late provider settlement cannot erase the last accepted tree')
+  assert.ok(!JSON.stringify(f.latest().root).includes(path), 'Private FileIcon path never reaches the child projection')
+})
+
+test('an invalid FileIcon reply falls back locally while preserving ordinary content and actions', { timeout: 20000 }, async t => {
+  const path = '/fixture/Invalid.app'
+  const f = await fixture(t, () => `const React=require('react');const{Grid,ActionPanel,Action}=require('@raycast/api');exports.default=()=>React.createElement(Grid,null,React.createElement(Grid.Item,{id:'fallback-icon',title:'Readable Title',content:{source:{fileIcon:${JSON.stringify(path)}},fallback:'pixel.png'},actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Still Available',onAction:()=>{}}))}))`, {
+    applicationLookup: async (_owner, request) => {
+      const input = request as unknown as { kind: string; path?: string }
+      assert.equal(input.kind, 'file-icon'); assert.equal(input.path, path)
+      return 'data:image/png;base64,AAAA'
+    },
+  })
+  await waitFor(() => {
+    const all = nodes(f.latest().root as Node), item = all.find(node => node.type === 'raycast-grid-item')
+    return item?.props.contentStateDark === 'unavailable' && typeof item.props.contentFallbackDark === 'string'
+  }, 'Invalid FileIcon data did not become unavailable with its local fallback')
+  const all = nodes(f.latest().root as Node), item = all.find(node => node.type === 'raycast-grid-item')!
+  assert.equal(item.props.title, 'Readable Title')
+  assert.equal(item.props.contentStateDark, 'unavailable')
+  assert.equal(item.props.contentFallbackDark, `data:image/png;base64,${png.toString('base64')}`)
+  assert.ok(all.some(node => node.type === 'raycast-action' && node.props.title === 'Still Available'))
+  assert.ok(!JSON.stringify(f.latest().root).includes(path), 'Private FileIcon path never reaches the child projection')
+})
+
+test('a FileIcon packet omitted by the presentation budget starts no Desktop read', { timeout: 20000 }, async t => {
+  const path = '/fixture/Omitted.app'
+  let calls = 0
+  const f = await fixture(t, base => {
+    const rows = Array.from({ length: 16 }, (_, index) => `React.createElement(Grid.Item,{id:'file-limit-${index}',title:${JSON.stringify('T'.repeat(16340))}${index === 0 ? `,content:{value:{fileIcon:${JSON.stringify(path)}},tooltip:${JSON.stringify('t'.repeat(512))}}` : ''}})`).join(',')
+    return `const React=require('react');const{Grid,ActionPanel,Action}=require('@raycast/api');exports.default=()=>React.createElement(Grid,{actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Keep Finder Action',onAction:async()=>{await fetch(${JSON.stringify(`${base}/barrier`)})}}))},${rows})`
+  }, { applicationLookup: async () => { calls++; return fileIconPNG } })
+  const frame = f.latest(), all = nodes(frame.root as Node), rows = all.filter(node => node.type === 'raycast-grid-item')
+  assert.equal(rows.length, 16); assert.equal(rows[0]!.props.title, 'T'.repeat(16340))
+  assert.equal(rows[0]!.props.contentDark, undefined); assert.equal(rows[0]!.props.contentStateDark, undefined)
+  const action = all.find(node => node.type === 'raycast-action' && node.props.title === 'Keep Finder Action')!
+  assert.ok(action)
+  await f.manager.send({ webContentsId: 83 }, { kind: 'action', revision: frame.revision, eventId: String(action.props.actionEventId), sessionId: frame.sessionId })
+  await waitFor(() => f.messages.some(message => message.type === 'outcome' && message.eventId === action.props.actionEventId), 'The retained action did not finish its owned round trip')
+  assert.equal(calls, 0, 'Omitted Finder artwork never reaches the Desktop reader')
+  assert.deepEqual(f.requests, ['/barrier'])
+  assert.ok(!JSON.stringify(frame.root).includes(path))
+})
 
 test('a normal Grid ImageLike URL resolves through the selected first-party child', { timeout: 20000 }, async t => {
   const f = await fixture(t, base => `const React=require('react');const{Grid,Image}=require('@raycast/api');exports.default=()=>React.createElement(Grid,null,React.createElement(Grid.Item,{id:'remote',title:'Remote Image',content:{source:{light:${JSON.stringify(`${base}/pixel.png`)},dark:${JSON.stringify(`${base}/pixel.png`)}},mask:Image.Mask.Circle}}))`)

@@ -1,5 +1,6 @@
 // Inert artwork shared by the approved-child adapter, Host validator and browser view.
 // File/network resolution belongs only to the approved child, never to the renderer.
+import { isUserRaycastFileIconPath } from './user-raycast-file-icon-contract.ts'
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value)
 const textBytes = (value: string) => new TextEncoder().encode(value).byteLength
 const builtins: Readonly<Record<string, string>> = Object.freeze({
@@ -61,6 +62,11 @@ export const USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS = Object.freeze({
 export const USER_RAYCAST_GRID_IMAGE_STATE_FIELDS = Object.freeze({
   contentLight: 'contentStateLight', contentDark: 'contentStateDark',
   contentFallbackLight: 'contentFallbackStateLight', contentFallbackDark: 'contentFallbackStateDark',
+} as const)
+// Public normalization input for the private child only; never a rendered image field.
+export const USER_RAYCAST_GRID_FILE_ICON_FIELDS = Object.freeze({
+  contentLight: 'contentFileIconLight', contentDark: 'contentFileIconDark',
+  contentFallbackLight: 'contentFallbackFileIconLight', contentFallbackDark: 'contentFallbackFileIconDark',
 } as const)
 export const USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS = Object.freeze([
   Object.freeze(['contentLight', 'contentFallbackLight'] as const), Object.freeze(['contentDark', 'contentFallbackDark'] as const),
@@ -143,30 +149,46 @@ export function decodeUserRaycastSVG(source: unknown): string | undefined {
   } catch { return }
 }
 const imageData = (value: unknown): boolean => isUserRaycastRasterSource(value) || decodeUserRaycastSVG(value) !== undefined
-const imageSource = (value: unknown): string => {
+type ImageSource = string | Readonly<{ fileIcon: string }>
+const imageRecord = (value: unknown): Record<string, unknown> => {
+  if (!record(value) || ![Object.prototype, null].includes(Object.getPrototypeOf(value))) return imageError()
+  const entries = Object.getOwnPropertyDescriptors(value)
+  if (Reflect.ownKeys(entries).some(key => typeof key !== 'string' || !entries[key]!.enumerable || !Object.hasOwn(entries[key]!, 'value'))) return imageError()
+  return Object.fromEntries(Object.entries(entries).map(([key, property]) => [key, property.value]))
+}
+const imageSource = (value: unknown): ImageSource => {
+  if (record(value)) {
+    const source = imageRecord(value)
+    if (Object.keys(source).length !== 1 || !isUserRaycastFileIconPath(source.fileIcon)) return imageError()
+    return { fileIcon: source.fileIcon }
+  }
   if (typeof value !== 'string' || !value || value.includes('\0')) return imageError()
   if (value.startsWith('data:') ? !imageData(value) : textBytes(value) > 4096) return imageError()
   return value
 }
-const imageVariants = (value: unknown): { light: string; dark: string } => {
-  if (!record(value)) { const source = imageSource(value); return { light: source, dark: source } }
-  if (Object.keys(value).some(key => key !== 'light' && key !== 'dark')) return imageError()
-  const light = imageSource(value.light ?? value.dark), dark = imageSource(value.dark ?? value.light)
+const imageVariants = (value: unknown): { light: ImageSource; dark: ImageSource } => {
+  if (!record(value) || Object.hasOwn(value, 'fileIcon')) { const source = imageSource(value); return { light: source, dark: source } }
+  const variants = imageRecord(value)
+  if (Object.keys(variants).some(key => key !== 'light' && key !== 'dark')) return imageError()
+  const light = imageSource(variants.light ?? variants.dark), dark = imageSource(variants.dark ?? variants.light)
   return { light, dark }
 }
 /** Public ImageLike normalization; only child-resolved raster data is admitted by the Host. */
 export function projectUserRaycastGridImage(content: unknown): Record<string, string | boolean> {
   if (content === null || content === undefined) return {}
-  const wrapped = record(content) && Object.hasOwn(content, 'value')
-  if (wrapped && (Object.keys(content).some(key => key !== 'value' && key !== 'tooltip') || typeof content.tooltip !== 'string' || textBytes(content.tooltip) > 512)) return imageError()
-  const value = wrapped ? content.value : content
+  const input = record(content) ? imageRecord(content) : content
+  const wrapped = record(input) && Object.hasOwn(input, 'value')
+  if (wrapped && (Object.keys(input).some(key => key !== 'value' && key !== 'tooltip') || typeof input.tooltip !== 'string' || textBytes(input.tooltip) > 512)) return imageError()
+  const value = wrapped ? input.value : input
   if (record(value) && Object.hasOwn(value, 'color')) return {}
-  const image = record(value) ? value : { source: value }
-  if (Object.keys(image).some(key => !['source', 'mask', 'fallback', 'tintColor'].includes(key))
+  const image = record(value) ? imageRecord(value) : { source: value }
+  const fileIcon = Object.hasOwn(image, 'fileIcon')
+  if (Object.keys(image).some(key => !['source', 'fileIcon', 'mask', 'fallback', 'tintColor'].includes(key)) || fileIcon && Object.hasOwn(image, 'source')
     || image.mask != null && !['circle', 'roundedRectangle'].includes(String(image.mask))) return imageError()
-  const source = imageVariants(image.source), fallback = image.fallback == null ? undefined : imageVariants(image.fallback)
-  return { contentLight: source.light, contentDark: source.dark, ...(image.mask == null ? {} : { contentMask: String(image.mask) }),
-    ...(fallback ? { contentFallbackLight: fallback.light, contentFallbackDark: fallback.dark } : {}), ...projectUserRaycastImageTint(image.tintColor), ...(wrapped ? { contentTooltip: content.tooltip as string } : {}) }
+  const source = imageVariants(fileIcon ? { fileIcon: image.fileIcon } : image.source), fallback = image.fallback == null ? undefined : imageVariants(image.fallback)
+  const field = (key: keyof typeof USER_RAYCAST_GRID_FILE_ICON_FIELDS, source: ImageSource): Record<string, string> => typeof source === 'string' ? { [key]: source } : { [USER_RAYCAST_GRID_FILE_ICON_FIELDS[key]]: source.fileIcon }
+  return { ...field('contentLight', source.light), ...field('contentDark', source.dark), ...(image.mask == null ? {} : { contentMask: String(image.mask) }),
+    ...(fallback ? { ...field('contentFallbackLight', fallback.light), ...field('contentFallbackDark', fallback.dark) } : {}), ...projectUserRaycastImageTint(image.tintColor), ...(wrapped ? { contentTooltip: input.tooltip as string } : {}) }
 }
 export function isUserRaycastGridImageProjection(props: Record<string, unknown>): boolean {
   const resource = (source: keyof typeof USER_RAYCAST_GRID_IMAGE_STATE_FIELDS, required: boolean): boolean => {
@@ -174,6 +196,7 @@ export function isUserRaycastGridImageProjection(props: Record<string, unknown>)
     return hasSource && !hasState ? imageData(props[source]) : !hasSource && hasState ? props[state] === 'loading' || props[state] === 'unavailable' : !required && !hasSource && !hasState
   }
   return resource('contentLight', true) && resource('contentDark', true)
+    && !Object.values(USER_RAYCAST_GRID_FILE_ICON_FIELDS).some(key => Object.hasOwn(props, key))
     && !USER_RAYCAST_GRID_COLOR_FIELDS.some(key => Object.hasOwn(props, key))
     && (!Object.hasOwn(props, 'contentMask') || props.contentMask === 'circle' || props.contentMask === 'roundedRectangle')
     && resource('contentFallbackLight', false) && resource('contentFallbackDark', false)

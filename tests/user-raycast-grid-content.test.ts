@@ -438,7 +438,7 @@ test('public image forms and masks normalize without changing bundled projection
   for (const content of [
     'data:image/svg+xml,<svg onload="alert(1)"/>', 'data:image/png;base64,AA==', { source: rasterPNG, mask: 'unknown' },
     { source: rasterPNG, tintColor: 'url(https://example.invalid/)' }, { source: rasterPNG, script: 'ignored' }, { source: { light: rasterPNG, extra: true } },
-    { value: rasterPNG, tooltip: '界'.repeat(171) }, { value: rasterPNG, tooltip: false }, { fileIcon: '/outside/file' },
+    { value: rasterPNG, tooltip: '界'.repeat(171) }, { value: rasterPNG, tooltip: false }, { fileIcon: 'outside/file' },
   ]) assert.throws(() => tile('Invalid', content), /Grid image/)
   assert.equal(isUserRaycastRasterSource(rasterGIF), true)
   assert.equal(isUserRaycastRasterSource(rasterGIF.replace('image/gif', 'image/png')), false)

@@ -75,7 +75,7 @@ function labelValue(kind: 'text' | 'date' | 'tag', value: unknown): { value?: st
 function itemIconFields(icon: unknown): Record<string, string | boolean> {
   if (icon === null || icon === undefined) return {}
   const projected = projectUserRaycastItemIcon(icon)
-  if (!Object.keys(projected).some(key => key === 'iconLight' || key === 'iconDark')) return {}
+  if (!hasUserRaycastItemIcon(projected)) return {}
   return projected
 }
 

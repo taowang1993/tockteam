@@ -1,7 +1,7 @@
 type ReadOwner = Readonly<{ extensionId: string; sessionId: string; revision: () => number }>
 type ArtworkMode = 'light' | 'dark'
 type ReadCodec<Request> = Readonly<{ channel: 'application' | 'clipboard' | 'selection' | 'metadata' | 'launch' | 'hud' | 'alert' | 'preferences' | 'window'; label: string; timeoutMs?: number; isRequest: (value: unknown) => value is Request; snapshot: (request: Request, value: unknown) => unknown; resolveArtwork?: (request: Request, signal: AbortSignal, mode: ArtworkMode) => Promise<unknown> }>
-type PendingRead<Request> = { revision: number; request: Request; resolve: (value: unknown) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; artwork?: { controller: AbortController; mode: ArtworkMode } }
+type PendingRead<Request> = { revision: number; request: Request; resolve: (value: unknown) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; removeAbort?: () => void; artwork?: { controller: AbortController; mode: ArtworkMode } }
 
 /** Bounded private transport; codecs and Host owners admit each data operation, never a native-action slot. */
 export function createUserRaycastReadChannel<Request extends object>(owner: ReadOwner, send: (frame: object) => void, codec: ReadCodec<Request>) {
@@ -15,12 +15,13 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
   const pending = new Map<string, PendingRead<Request>>()
   const close = (): void => {
     closed = true
-    for (const waiting of pending.values()) { clearTimeout(waiting.timer); waiting.artwork?.controller.abort(); waiting.reject(new Error(`${label} is closed`)) }
+    for (const waiting of pending.values()) { clearTimeout(waiting.timer); waiting.removeAbort?.(); waiting.artwork?.controller.abort(); waiting.reject(new Error(`${label} is closed`)) }
     pending.clear()
   }
   return {
-    lookup: (request: Request): Promise<unknown> => new Promise((resolve, reject) => {
+    lookup: (request: Request, signal?: AbortSignal): Promise<unknown> => new Promise((resolve, reject) => {
       if (closed) throw new Error(`${label} is closed`)
+      if (signal?.aborted) throw new Error(`${label} is no longer current`)
       if (!isRequest(request)) throw new Error(`Invalid ${label.toLowerCase()} request`)
       const captured = Object.freeze({ ...request }) as Request
       if (closed) throw new Error(`${label} is closed`)
@@ -29,13 +30,27 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
       if (!Number.isSafeInteger(current) || current < -1 || !Number.isSafeInteger(sequence + 1)) throw new Error(`Invalid ${label.toLowerCase()} revision or sequence`)
       const requestId = `${channel}-${++sequence}`, revision = Math.max(0, current)
       const timer = setTimeout(() => {
-        pending.get(requestId)?.artwork?.controller.abort(); pending.delete(requestId); reject(new Error(`${label} timed out`))
+        const waiting = pending.get(requestId)
+        waiting?.removeAbort?.(); waiting?.artwork?.controller.abort(); pending.delete(requestId); reject(new Error(`${label} timed out`))
         try { send({ type: `${channel}-cancel`, extensionId, sessionId, revision, requestId }) }
         catch { close() }
       }, timeoutMs)
-      pending.set(requestId, { revision, request: captured, resolve, reject, timer })
+      const waiting: PendingRead<Request> = { revision, request: captured, resolve, reject, timer }
+      pending.set(requestId, waiting)
       try { send({ type: requestType, extensionId, sessionId, revision, requestId, request: captured }) }
       catch { close() }
+      if (signal && pending.get(requestId) === waiting) {
+        const abort = (): void => {
+          if (pending.get(requestId) !== waiting) return
+          clearTimeout(timer); waiting.removeAbort?.(); waiting.artwork?.controller.abort(); pending.delete(requestId)
+          reject(new Error(`${label} is no longer current`))
+          try { send({ type: `${channel}-cancel`, extensionId, sessionId, revision, requestId }) }
+          catch { close() }
+        }
+        waiting.removeAbort = () => signal.removeEventListener('abort', abort)
+        signal.addEventListener('abort', abort, { once: true })
+        if (signal.aborted) abort()
+      }
     }),
     receive: (value: unknown): boolean => {
       if (!value || typeof value !== 'object') return false
@@ -84,7 +99,7 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
         return true
       }
       waiting.artwork?.controller.abort()
-      clearTimeout(waiting.timer); pending.delete(frame.requestId)
+      clearTimeout(waiting.timer); waiting.removeAbort?.(); pending.delete(frame.requestId)
       if (!frame.succeeded) waiting.reject(new Error(frame.message as string))
       else {
         try {

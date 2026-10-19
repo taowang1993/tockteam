@@ -5,14 +5,15 @@ import { isUserRaycastWebUrl, USER_RAYCAST_PROJECTION_TEXT_BYTES } from './user-
 import { USER_RAYCAST_IMAGE_BYTES, userRaycastRasterMime } from './user-raycast-grid-content.ts'
 import { canonicalUserRaycastSVG } from './user-raycast-svg.ts'
 import type { UserRaycastMarkdownImage } from './user-raycast-detail-content.ts'
-import type { UserRaycastMarkdownImageTarget } from './user-raycast-markdown-image.ts'
+import type { UserRaycastImageTarget } from './user-raycast-image-resource-target.ts'
+import { snapshotUserRaycastFileIcon } from './user-raycast-file-icon.ts'
 
 // Capture the process adapter before importing the selected command. This is trusted
 // extension-process networking, not a browser capability or an OS sandbox.
 const processFetch = globalThis.fetch.bind(globalThis)
 const unavailable: UserRaycastMarkdownImage = Object.freeze({ status: 'unavailable' })
 class ImageWorkBudgetError extends Error {}
-type Resource = { target: UserRaycastMarkdownImageTarget; value: UserRaycastMarkdownImage; controller?: AbortController; queued: boolean; pendingLocal: boolean; bytes: number; workBytes: number; deadline: number; blocked?: 'retained' | 'work' }
+type Resource = { target: UserRaycastImageTarget; value: UserRaycastMarkdownImage; controller?: AbortController; queued: boolean; pendingLocal: boolean; bytes: number; workBytes: number; deadline: number; blocked?: 'retained' | 'work' }
 
 function abortable<T>(work: Promise<T>, signal: AbortSignal, late?: (value: T) => void): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -65,12 +66,13 @@ async function download(source: string, signal: AbortSignal, fetch: typeof globa
 }
 
 /** One bounded collection for the currently projected command tree. */
-export function createUserRaycastMarkdownImageResources(assets: string, changed: () => void, options: { fetch?: typeof globalThis.fetch; timeoutMs?: number } = {}) {
+export function createUserRaycastMarkdownImageResources(assets: string, changed: () => void, options: { fetch?: typeof globalThis.fetch; fileIcon?: (path: string, signal: AbortSignal) => Promise<unknown>; timeoutMs?: number } = {}) {
   const resources = new Map<string, Resource>()
   let closed = false, running = 0, retainedBytes = 0
   let active = new Set<string>()
   const workBudget = { remaining: USER_RAYCAST_PROJECTION_TEXT_BYTES }
-  const key = (target: UserRaycastMarkdownImageTarget): string => `${target.kind}:${target.source}`
+  const key = (target: UserRaycastImageTarget): string => `${target.kind}:${target.source}`
+  const asynchronous = (target: UserRaycastImageTarget): boolean => target.kind === 'remote' || target.kind === 'file-icon'
   const store = (resource: Resource, source: string): void => {
     const bytes = Buffer.byteLength(source)
     if (retainedBytes + bytes > USER_RAYCAST_PROJECTION_TEXT_BYTES) { resource.value = unavailable; resource.blocked = 'retained'; return }
@@ -94,7 +96,7 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
     finally { resource.workBytes += before - workBudget.remaining }
   }
   const remove = (id: string, resource: Resource): void => { resources.delete(id); retainedBytes -= resource.bytes; resource.controller?.abort(Error('Markdown image owner retired')) }
-  const prepare = (targets: readonly UserRaycastMarkdownImageTarget[]): void => {
+  const prepare = (targets: readonly UserRaycastImageTarget[]): void => {
     const next = new Set(targets.map(key)), changed = next.size !== active.size || [...next].some(id => !active.has(id))
     const previousBytes = retainedBytes
     for (const [id, resource] of resources) if (!next.has(id)) remove(id, resource)
@@ -102,7 +104,7 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
     if (changed) for (const resource of resources.values()) {
       if (!resource.blocked || resource.blocked === 'retained' && retainedBytes >= previousBytes) continue
       delete resource.blocked
-      if (resource.target.kind === 'remote') { resource.queued = true; resource.value = { status: 'loading' }; resource.deadline = Date.now() + (options.timeoutMs ?? 15000) }
+      if (asynchronous(resource.target)) { resource.queued = true; resource.value = { status: 'loading' }; resource.deadline = Date.now() + (options.timeoutMs ?? 15000) }
       else resource.pendingLocal = true
     }
     active = next
@@ -123,7 +125,21 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
       workBudget.remaining -= meter.limit; resource.workBytes += meter.limit
       const controller = resource.controller = new AbortController()
       const timer = setTimeout(() => controller.abort(Error('Markdown image loading timed out')), timeout)
-      void download(resource.target.source, controller.signal, options.fetch ?? processFetch, meter).then(source => {
+      const load = async (): Promise<string> => {
+        if (resource.target.kind !== 'file-icon') return download(resource.target.source, controller.signal, options.fetch ?? processFetch, meter)
+        if (!options.fileIcon) throw Error('File icon reader is unavailable')
+        const value = await abortable(Promise.resolve().then(() => {
+          controller.signal.throwIfAborted()
+          return options.fileIcon!(resource.target.source, controller.signal)
+        }), controller.signal)
+        controller.signal.throwIfAborted()
+        const source = snapshotUserRaycastFileIcon({ source: value })
+        if (source === undefined) throw Error('File icon returned invalid artwork')
+        const bytes = Buffer.byteLength(source); meter.spent = Math.min(bytes, meter.limit)
+        if (bytes > meter.limit) throw new ImageWorkBudgetError('Image work budget exceeded')
+        return source
+      }
+      void load().then(source => {
         if (!closed && !controller.signal.aborted && resources.get(id) === resource) store(resource, source)
       }, error => { if (!closed && resources.get(id) === resource) { resource.value = unavailable; if (error instanceof ImageWorkBudgetError) resource.blocked = 'work' } }).finally(() => {
         clearTimeout(timer); running--; delete resource.controller
@@ -135,18 +151,18 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
     if (skipped) changed()
   }
   return {
-    read(target: UserRaycastMarkdownImageTarget): UserRaycastMarkdownImage {
+    read(target: UserRaycastImageTarget): UserRaycastMarkdownImage {
       if (closed) return unavailable
       const id = key(target)
       let resource = resources.get(id)
       if (!resource) {
-        resource = { target, value: target.kind === 'remote' ? { status: 'loading' } : unavailable, queued: target.kind === 'remote', pendingLocal: target.kind !== 'remote', bytes: 0, workBytes: 0, deadline: Date.now() + (options.timeoutMs ?? 15000) }
+        resource = { target, value: asynchronous(target) ? { status: 'loading' } : unavailable, queued: asynchronous(target), pendingLocal: !asynchronous(target), bytes: 0, workBytes: 0, deadline: Date.now() + (options.timeoutMs ?? 15000) }
         resources.set(id, resource)
       }
       return resource.value
     },
     prepare,
-    commit(targets: readonly UserRaycastMarkdownImageTarget[]): void { prepare(targets); pump() },
+    commit(targets: readonly UserRaycastImageTarget[]): void { prepare(targets); pump() },
     clear(): void { for (const [id, resource] of resources) remove(id, resource); active.clear() },
     close(): void { closed = true; for (const [id, resource] of resources) remove(id, resource) },
   }

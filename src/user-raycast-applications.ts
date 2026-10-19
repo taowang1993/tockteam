@@ -46,20 +46,21 @@ export function createUserRaycastApplicationReader(options: Options): Readonly<{
     active.add(work)
     return work
   }
+  const fileIcon = async (path: string, isCurrent: () => boolean, ownerSignal: AbortSignal): Promise<string> => {
+    const signal = AbortSignal.any([ownerSignal, lifetime.signal])
+    check(isCurrent, signal)
+    if (!isUserRaycastFileIconPath(path)) throw Error('Invalid file icon path')
+    let value: unknown
+    try { value = await run({ kind: 'file-icon', path }, signal, () => check(isCurrent, signal)) }
+    catch { check(isCurrent, signal); throw Error('File icon could not be read') }
+    check(isCurrent, signal)
+    const source = snapshotUserRaycastFileIcon(value)
+    if (source === undefined) throw Error('File icon returned invalid artwork')
+    return source
+  }
   return {
     clear,
-    fileIcon: async (path, isCurrent, ownerSignal) => {
-      const signal = AbortSignal.any([ownerSignal, lifetime.signal])
-      check(isCurrent, signal)
-      if (!isUserRaycastFileIconPath(path)) throw Error('Invalid file icon path')
-      let value: unknown
-      try { value = await run({ kind: 'file-icon', path }, signal, () => check(isCurrent, signal)) }
-      catch { check(isCurrent, signal); throw Error('File icon could not be read') }
-      check(isCurrent, signal)
-      const source = snapshotUserRaycastFileIcon(value)
-      if (source === undefined) throw Error('File icon returned invalid artwork')
-      return source
-    },
+    fileIcon,
     application: async (path, isCurrent, ownerSignal) => {
       const signal = AbortSignal.any([ownerSignal, lifetime.signal])
       check(isCurrent, signal)
@@ -95,6 +96,7 @@ export function createUserRaycastApplicationReader(options: Options): Readonly<{
         const signal = AbortSignal.any([ownerSignal, lifetime.signal])
         check(isCurrent, signal)
         if (!isUserRaycastApplicationLookup(request)) throw new Error('Invalid application lookup request')
+        if (request.kind === 'file-icon') return fileIcon(request.path, isCurrent, signal)
         if (request.kind === 'frontmost' && prior) return snapshotUserRaycastApplicationInfo(prior)
         const input: NativeApplicationRequest = 'path' in request ? { ...request }
           : request.kind === 'all' ? { kind: 'all', roots: snapshotRoots(options.roots()) } : { kind: 'frontmost', excludeProcessId: ownProcessId }

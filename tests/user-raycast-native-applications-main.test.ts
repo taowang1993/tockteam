@@ -5,6 +5,8 @@ import ts from 'typescript'
 import { test } from 'node:test'
 import type { UserRaycastApplicationLookup } from '../src/user-raycast-contract.ts'
 import { readUserRaycastClipboard, type UserRaycastClipboardRequest } from '../src/user-raycast-clipboard.ts'
+import { createUserRaycastApplicationReader } from '../src/user-raycast-applications.ts'
+import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 
 function mainFactory(name = 'applicationLookupForSession'): string {
   const source = ts.createSourceFile('main.ts', readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8'), ts.ScriptTarget.ES2024, true)
@@ -22,6 +24,54 @@ function mainFactory(name = 'applicationLookupForSession'): string {
   assert.equal(factories.length, 1, `Desktop must bind one finite ${name} reader`)
   return ts.transpileModule(`(command => (${factories[0]}))`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText
 }
+
+test('Main Finder icon reads use the existing live-owner application binding', async () => {
+  let destroyed = false, contentsDestroyed = false, windowId = 31, current = true, calls = 0
+  let release: (() => void) | undefined, entered: (() => void) | undefined
+  const reader = createUserRaycastApplicationReader({ helperPath: '/fixture/application-helper', roots: () => [], platform: 'darwin', query: async request => {
+    calls++; assert.deepEqual(request, { kind: 'file-icon', path: '/fixture/Private App.app' })
+    if (entered) { const started = entered; entered = undefined; await new Promise<void>(resolve => { release = resolve; started() }) }
+    return { source: fileIconPNG }
+  } })
+  const context = {
+    quitting: false, trustedRaycastDenyEffectsProofEnabled: false, userRaycastApplications: reader,
+    BrowserWindow: { getAllWindows: () => [{ isDestroyed: () => destroyed, webContents: { id: windowId, isDestroyed: () => contentsDestroyed } }] },
+  }
+  type Owner = { webContentsId: number }
+  type Provider = (owner: Owner, request: UserRaycastApplicationLookup, current: () => boolean, signal: AbortSignal) => Promise<unknown>
+  const bind = runInNewContext(mainFactory(), context)
+  const factory = bind(Object.freeze({ mode: 'view' })) as (owner: Owner, mode: 'view' | 'menu-bar') => Provider
+  const owner = { webContentsId: 31 }, read = factory(owner, 'view'), request = { kind: 'file-icon' as const, path: '/fixture/Private App.app' }
+  const invoke = (actualOwner = owner, signal = new AbortController().signal) => read(actualOwner, request, () => current, signal)
+  try {
+    context.trustedRaycastDenyEffectsProofEnabled = true; await assert.rejects(invoke(), /current/u); context.trustedRaycastDenyEffectsProofEnabled = false
+    context.quitting = true; await assert.rejects(invoke(), /current/u); context.quitting = false
+    destroyed = true; await assert.rejects(invoke(), /current/u); destroyed = false
+    contentsDestroyed = true; await assert.rejects(invoke(), /current/u); contentsDestroyed = false
+    windowId = 99; await assert.rejects(invoke(), /current/u); windowId = 31
+    current = false; await assert.rejects(invoke(), /current/u); current = true
+    await assert.rejects(invoke({ webContentsId: 99 }), /current/u)
+    const aborted = new AbortController(); aborted.abort(); await assert.rejects(invoke(owner, aborted.signal), /current/u)
+    assert.equal(calls, 0, 'Denied owners never reach the native helper adapter')
+    assert.equal(await invoke(), fileIconPNG); assert.equal(calls, 1)
+    destroyed = true
+    const menuFactory = bind(Object.freeze({ mode: 'menu-bar' })) as typeof factory
+    assert.equal(await menuFactory(owner, 'menu-bar')(owner, request, () => true, new AbortController().signal), fileIconPNG)
+    await assert.rejects(invoke(), /current/u); assert.equal(calls, 2)
+    destroyed = false
+    for (const retire of ['window', 'quit'] as const) {
+      const started = new Promise<void>(resolve => { entered = resolve })
+      const pending = invoke()
+      await started
+      if (retire === 'window') contentsDestroyed = true
+      else context.quitting = true
+      release!(); release = undefined
+      await assert.rejects(pending, /current/u)
+      contentsDestroyed = false; context.quitting = false
+    }
+    assert.equal(calls, 4)
+  } finally { release?.(); await reader.close() }
+})
 
 test('Main binds private clipboard reads to a live owner, the fixed Electron APIs and proof-mode denial', () => {
   let destroyed = false, contentsDestroyed = false, current = true, calls = 0
@@ -58,7 +108,7 @@ test('Main binds app reads to the original live window/session and proof-mode de
   let destroyed = false, contentsDestroyed = false, windowId = 31, current = true
   const modes: string[] = [], calls: UserRaycastApplicationLookup[] = []
   const context = {
-    trustedRaycastDenyEffectsProofEnabled: false,
+    quitting: false, trustedRaycastDenyEffectsProofEnabled: false,
     userRaycastApplications: { forSession: (mode: string) => {
       modes.push(mode)
       return async (request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => {

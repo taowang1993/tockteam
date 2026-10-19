@@ -2,6 +2,7 @@
 import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
 import { execFileSync, spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
+import { snapshotUserRaycastFileIcon } from './user-raycast-file-icon.ts'
 import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { isAbsolute, join, resolve as resolvePath } from 'node:path'
@@ -427,7 +428,7 @@ export class UserRaycastManager {
                 if (!live()) return
                 if (!isCurrent()) throw new Error(`${label} is no longer current`)
                 const result = message.type === 'command-launch' || message.type === 'preferences-open' || message.type === 'window-close' ? value === undefined ? null : undefined : message.type === 'clipboard-read' ? snapshotUserRaycastClipboard(request as UserRaycastClipboardRequest, value)
-                  : message.type === 'selection-read' ? snapshotUserRaycastSelectionResult(request as UserRaycastSelectionRequest, value) : (request as UserRaycastApplicationLookup).kind === 'all' || (request as UserRaycastApplicationLookup).kind === 'suitable' ? snapshotUserRaycastApplications(value) : value == null ? null : snapshotUserRaycastApplicationInfo(value)
+                  : message.type === 'selection-read' ? snapshotUserRaycastSelectionResult(request as UserRaycastSelectionRequest, value) : (request as UserRaycastApplicationLookup).kind === 'file-icon' ? snapshotUserRaycastFileIcon({ source: value }) : (request as UserRaycastApplicationLookup).kind === 'all' || (request as UserRaycastApplicationLookup).kind === 'suitable' ? snapshotUserRaycastApplications(value) : value == null ? null : snapshotUserRaycastApplicationInfo(value)
                 if (result === undefined) throw new Error(`${label} returned invalid or oversized results`)
                 complete(true, result)
               }).catch(error => complete(false, undefined, message.type === 'window-close' ? 'Window closing is unavailable or no longer current' : message.type === 'command-launch' ? userRaycastCommandLaunchFailure(error) : error instanceof Error ? error.message.slice(0, 512) : `${label} failed`))

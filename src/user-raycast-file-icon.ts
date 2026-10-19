@@ -1,9 +1,8 @@
-import { isUserRaycastFilePath } from './user-raycast-files.ts'
 import { userRaycastRasterMime } from './user-raycast-grid-content.ts'
 import { crc32 } from 'node:zlib'
+import { USER_RAYCAST_FILE_ICON_PIXELS, USER_RAYCAST_FILE_ICON_BYTES } from './user-raycast-file-icon-contract.ts'
 
-export const USER_RAYCAST_FILE_ICON_PIXELS = 64
-export const USER_RAYCAST_FILE_ICON_BYTES = 32768
+export { USER_RAYCAST_FILE_ICON_PIXELS, USER_RAYCAST_FILE_ICON_BYTES, isUserRaycastFileIconPath } from './user-raycast-file-icon-contract.ts'
 const PNG_DEPTHS: Readonly<Record<number, readonly number[]>> = { 0: [1, 2, 4, 8, 16], 2: [8, 16], 3: [1, 2, 4, 8], 4: [8, 16], 6: [8, 16] }
 
 // Check the whole bounded container. Pixel decompression remains the image decoder's job.
@@ -31,11 +30,6 @@ function hasFileIconPNGChunks(bytes: Buffer): boolean {
     offset = end
   }
   return false
-}
-
-/** Private native input; retain the exact admitted spelling without resolving user paths. */
-export function isUserRaycastFileIconPath(value: unknown): value is string {
-  return isUserRaycastFilePath(value) && (value === '/' || value.slice(1).split('/').every(part => part !== '' && part !== '.' && part !== '..'))
 }
 
 /** Admit only the fixed helper's bounded bitmap, never a path or another resource source. */
