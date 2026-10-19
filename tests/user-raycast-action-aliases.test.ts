@@ -34,7 +34,7 @@ const inputNames = [
   'src/user-raycast-hud-contract.ts',
   'src/user-raycast-image-constants.ts',
   'src/user-raycast-item-icon.ts',
-  'src/user-raycast-launch.ts', 'src/user-raycast-list-accessories.ts', 'src/user-raycast-oauth.ts', 'src/user-raycast-read.ts', 'src/user-raycast-shortcut.ts',
+  'src/user-raycast-launch.ts', 'src/user-raycast-list-accessories.ts', 'src/user-raycast-oauth.ts', 'src/user-raycast-read.ts', 'src/user-raycast-selection.ts', 'src/user-raycast-shortcut.ts',
   'src/user-raycast-toast-contract.ts', 'src/user-raycast-toast.ts', 'src/user-raycast-unavailable-services.ts',
   'src/user-raycast-window-contract.ts',
 ].sort()
