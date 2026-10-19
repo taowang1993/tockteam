@@ -49,6 +49,12 @@ test('canonical ISO instants keep the exact instant during a repeated fall-back 
   assert.equal(parseUserRaycastDateExpression(repeatedHour, current), repeatedHour)
 }))
 
+test('a time-only phrase uses the still-future occurrence in a repeated hour before moving to tomorrow', () => inZone('America/New_York', () => {
+  assert.equal(parseUserRaycastDateExpression('1:30', context('2026-11-01T05:45:00.000Z')), '2026-11-01T06:30:00.000Z')
+  assert.equal(parseUserRaycastDateExpression('1:30', context('2026-11-01T06:45:00.000Z')), '2026-11-02T06:30:00.000Z')
+  assert.equal(parseUserRaycastDateExpression('today at1:30', context('2026-11-01T05:45:00.000Z')), '2026-11-01T05:30:00.000Z', 'an explicit calendar date keeps the normal earlier-fold interpretation')
+}))
+
 test('numeric dates use the injected order and month or year increments clamp to month end', () => inZone('UTC', () => {
   assert.equal(parseUserRaycastDateExpression('03/04/2026', context('2026-01-01T12:00:00.000Z', 'mdy')), '2026-03-04')
   assert.equal(parseUserRaycastDateExpression('03/04/2026', context('2026-01-01T12:00:00.000Z', 'dmy')), '2026-04-03')

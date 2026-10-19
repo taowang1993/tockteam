@@ -84,6 +84,7 @@ test('unrecognized, partial, impossible and oversized phrases never become guess
     '', ' ', 'tomo', 'next', '25', '2026', 'maybe tomorrow', 'tomorrow eventually', 'tomorrow at',
     'tomorrow at24:00', 'tomorrow at0am', 'tomorrow at13pm', 'tomorrow at12:60', 'tomorrow at12:30:60',
     'tomorrow at12:30:30.1234', '2026-02-29', '2026-04-31', '0000-01-01', '010000-01-01',
+    '0000-01-01T00:00:00.000Z', '-000001-01-01T00:00:00.000Z',
     '31apr', '30feb', '12/13/2026', '12/12/26', 'Dec25 26', 'tomorrow at8am at9am',
     '2st dec', '11st dec', '12nd dec', '13rd dec', 'dec 21th', 'no\0date',
     'in', 'in-1day', 'in1.1day', 'in1e3days', 'in99999999999999999999999years',

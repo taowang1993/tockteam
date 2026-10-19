@@ -4,7 +4,7 @@ export type UserRaycastDateParts = { year: number; month: number; day: number; h
 /** Calendar conversion is supplied by the caller; parsing owns no clock or time zone. */
 export type UserRaycastDateCalendar = {
   parts(instant: number): UserRaycastDateParts | undefined
-  instant(parts: UserRaycastDateParts, fullDay: boolean): number | undefined
+  instant(parts: UserRaycastDateParts, fullDay: boolean, after?: number): number | undefined
   dateOrder: 'mdy' | 'dmy' | 'ymd'
 }
 export type UserRaycastDateExpressionContext = { now: number; calendar: UserRaycastDateCalendar; type: 'date' | 'date_time'; min?: string; max?: string }
@@ -22,12 +22,31 @@ export function createUserRaycastLocalDateCalendar(dateOrder?: UserRaycastDateCa
       const date = new Date(instant)
       return Number.isFinite(date.getTime()) ? { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(), hour: date.getHours(), minute: date.getMinutes(), second: date.getSeconds(), millisecond: date.getMilliseconds() } : undefined
     },
-    instant(parts, fullDay) {
+    instant(parts, fullDay, after) {
       if (fullDay) { try { return userRaycastDate(dayText(parts)).getTime() } catch { return } }
       const date = new Date(0)
       date.setFullYear(parts.year, parts.month - 1, parts.day); date.setHours(parts.hour, parts.minute, parts.second, parts.millisecond)
-      const actual = this.parts(date.getTime())
-      return actual && Object.keys(parts).every(key => parts[key as keyof UserRaycastDateParts] === actual[key as keyof UserRaycastDateParts]) ? date.getTime() : undefined
+      const matches = (instant: number): boolean => {
+        const actual = this.parts(instant)
+        return actual !== undefined && Object.keys(parts).every(key => parts[key as keyof UserRaycastDateParts] === actual[key as keyof UserRaycastDateParts])
+      }
+      const instant = date.getTime()
+      if (!matches(instant)) return
+      if (after === undefined || instant > after) return instant
+      // Date picks the earlier side of a fold. For a time-only phrase, inspect nearby
+      // transition offsets for a later matching wall time before advancing the day.
+      const wall = (value: UserRaycastDateParts): number => {
+        const date = civilDate(value); date.setUTCHours(value.hour, value.minute, value.second, value.millisecond); return date.getTime()
+      }
+      const wanted = wall(parts)
+      let next: number | undefined
+      for (let hours = -48; hours <= 48; hours += 6) {
+        const probe = instant + hours * 3600000, local = this.parts(probe)
+        if (!local) continue
+        const candidate = wanted - (wall(local) - probe)
+        if (candidate > after && (next === undefined || candidate < next) && matches(candidate)) next = candidate
+      }
+      return next
     },
   }
 }
@@ -154,8 +173,8 @@ function parse(text: string, context: UserRaycastDateExpressionContext, now: Use
   const time = /[:]|(?:am|pm)$/.test(text) || text === 'noon' || text === 'midnight' ? parseTime(text) : undefined
   if (time) {
     for (let offset = 0; offset <= 2; offset++) {
-      const parts = shiftDay(now, offset), instant = parts && context.calendar.instant({ ...parts, ...time }, false)
-      if (instant !== undefined && instant > context.now) return valueFor({ ...parts!, ...time }, false, context)
+      const parts = shiftDay(now, offset), instant = parts && context.calendar.instant({ ...parts, ...time }, false, context.now)
+      if (instant !== undefined && instant > context.now) return context.type === 'date' ? valueFor({ ...parts!, ...time }, true, context) : new Date(instant).toISOString()
     }
     return
   }
@@ -203,6 +222,14 @@ export function parseUserRaycastDateExpression(text: string, context: UserRaycas
   const normalized = trimmed.toLowerCase().replace(/\s+/g, ' ')
   const value = parse(isUserRaycastDateValue(trimmed) ? trimmed : normalized, context, now)
   if (value === undefined || value === null) return value
+  // Suggestions must survive the current calendar editor's wall-clock representation.
+  // The existing SDK wire may still contain other exact instants; never turn those into a clear.
+  if (!isUserRaycastCalendarDay(value)) {
+    const parts = context.calendar.parts(Date.parse(value))
+    if (!parts || !isUserRaycastCalendarDay(dayText(parts))) return
+    const wall = civilDate(parts); wall.setUTCHours(parts.hour, parts.minute, parts.second, parts.millisecond)
+    if (!Number.isFinite(wall.getTime())) return
+  }
   const key = (raw: string): number | undefined => {
     if (!isUserRaycastDateValue(raw)) return
     let parts: UserRaycastDateParts | undefined, instant: number | undefined
