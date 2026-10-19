@@ -10,6 +10,7 @@
 #include <limits.h>
 #include <libproc.h>
 #include <sys/proc_info.h>
+#include <string.h>
 
 static const NSUInteger ByteLimit = 65536;
 // App plists may contain large document-type tables; wire messages remain limited to 64 KiB.
@@ -38,6 +39,27 @@ static BOOL filePath(id value) {
 }
 static BOOL keys(NSDictionary *value, NSArray<NSString *> *expected) {
   return [[NSSet setWithArray:value.allKeys] isEqualToSet:[NSSet setWithArray:expected]];
+}
+// Finder artwork is metadata from NSWorkspace, not the contents of the named file.
+static NSDictionary *fileIcon(NSString *path) {
+  NSImage *icon = [NSWorkspace.sharedWorkspace iconForFile:path];
+  if (!icon || !icon.valid) fail(4);
+  const NSInteger pixels = 64;
+  NSBitmapImageRep *bitmap = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL pixelsWide:pixels pixelsHigh:pixels
+    bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:pixels * 4 bitsPerPixel:32];
+  if (!bitmap || !bitmap.bitmapData) fail(4);
+  memset(bitmap.bitmapData, 0, (size_t)(bitmap.bytesPerRow * bitmap.pixelsHigh));
+  bitmap.size = NSMakeSize(pixels, pixels);
+  NSGraphicsContext *context = [NSGraphicsContext graphicsContextWithBitmapImageRep:bitmap];
+  if (!context) fail(4);
+  [NSGraphicsContext saveGraphicsState];
+  @try {
+    NSGraphicsContext.currentContext = context;
+    [icon drawInRect:NSMakeRect(0, 0, pixels, pixels) fromRect:NSZeroRect operation:NSCompositingOperationCopy fraction:1.0 respectFlipped:NO hints:nil];
+  } @finally { [NSGraphicsContext restoreGraphicsState]; }
+  NSData *png = [bitmap representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
+  if (!png || !png.length || png.length > 32768) fail(3);
+  return @{ @"source": [@"data:image/png;base64," stringByAppendingString:[png base64EncodedStringWithOptions:0]] };
 }
 static NSData *boundedPlist(NSString *path) {
   int fd = open(path.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
@@ -174,6 +196,10 @@ static id selectedFinderItems(NSDictionary *target) {
 }
 static id lookup(NSDictionary *request) {
   NSString *kind = request[@"kind"];
+  if ([kind isEqualToString:@"file-icon"]) {
+    if (!keys(request, @[@"kind", @"path"]) || !filePath(request[@"path"])) fail(2);
+    return fileIcon(request[@"path"]);
+  }
   if ([kind isEqualToString:@"selection-target"]) {
     if (!keys(request, @[@"kind", @"excludeProcessId"]) || !TockTeamProcessID(request[@"excludeProcessId"])) fail(2);
     NSRunningApplication *app = NSWorkspace.sharedWorkspace.frontmostApplication;

@@ -67,7 +67,9 @@ test('the universal applications helper build owns compiler cleanup and rejects 
       assert.throws(() => process.kill(-pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
     }
 
-    for (const request of ['not-json', JSON.stringify({ kind: 'selected-text', target: { pid: 0 } }), JSON.stringify({ kind: 'selected-finder-items', target: { pid: 0 } })]) {
+    for (const request of ['not-json', JSON.stringify({ kind: 'selected-text', target: { pid: 0 } }), JSON.stringify({ kind: 'selected-finder-items', target: { pid: 0 } }),
+      JSON.stringify({ kind: 'file-icon', path: 'relative.app' }), JSON.stringify({ kind: 'file-icon', path: '/fixture/../Other.app' }),
+      JSON.stringify({ kind: 'file-icon', path: '/must-not-read/Fixture.app', extra: true })]) {
       const result = await runHelper(join(root, 'applications-helper'), request, pid => helperPids.push(pid))
       assert.equal(result.code, 2)
       assert.match(result.stderr, /Application lookup failed/)
