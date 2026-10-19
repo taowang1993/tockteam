@@ -140,7 +140,8 @@ test('suspension revokes old actions, admits the exact reopen immediately to the
   view.menus.accept(owner, { type: 'ready', extensionId: 'menu-fixture', sessionId: 'session-B', revision: 1, root: liveTree('Live B', 'action-2') }, target)
   view.menus.close('session-A')
   assert.equal(native.closes, 0)
-  assert.equal(native.snapshots.at(-1)!.title, 'Live A', 'The open native menu keeps its prepared appearance while the fresh session takes ownership')
+  assert.equal(native.snapshots.at(-1)!.title, 'Live B', 'The Host publishes fresh data while open; only the native status button waits for closure')
+  assert.notEqual(native.snapshots.at(-1)!.generation, prepared.generation)
   view.menus.close()
 })
 

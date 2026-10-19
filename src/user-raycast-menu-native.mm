@@ -5,6 +5,7 @@
 #include <cstring>
 #include <memory>
 #include "user-raycast-menu-raster.h"
+#include "user-raycast-menu-reconcile.h"
 
 static const size_t WireBytes = 2 * 1024 * 1024;
 static BOOL exact(id value, NSArray<NSString *> *keys) {
@@ -255,7 +256,6 @@ static void deliver(napi_env env, napi_value callback, void *, void *data) {
 @property(nonatomic, strong) NSStatusItem *status;
 @property(nonatomic, strong) NSDictionary *snapshot;
 @property(nonatomic, strong) NSDictionary *deferred;
-@property(nonatomic, strong) NSMenu *deferredMenu;
 @property(nonatomic, strong) NSImage *image;
 @property(nonatomic, copy) NSString *imageBytes;
 @property(nonatomic) napi_threadsafe_function dispatch;
@@ -276,6 +276,45 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
   napi_call_function(env, receiver, callback, 1, &open, nullptr);
 }
 
+static void revokeMenuItem(NSMenuItem *item) {
+  item.enabled = NO; item.target = nil; item.action = NULL; item.representedObject = nil;
+  for (NSMenuItem *child in item.submenu.itemArray) revokeMenuItem(child);
+}
+static void reconcileMenu(NSMenu *menu, NSMenu *prepared);
+struct NativeMenuReconciliation {
+  __strong NSMenu *menu;
+  __strong NSArray<NSMenuItem *> *previous;
+  __strong NSArray<NSMenuItem *> *next;
+  size_t previousCount() const { return previous.count; }
+  size_t nextCount() const { return next.count; }
+  bool same(size_t prior, size_t index) const {
+    NSString *key = previous[prior].representedObject[@"rowIdentity"];
+    return key && [key isEqual:next[index].representedObject[@"rowIdentity"]];
+  }
+  void put(size_t index, size_t match) {
+    NSMenuItem *desired = next[index], *item = match < previous.count ? previous[match] : desired;
+    if (item != desired) {
+      item.title = desired.title; item.attributedTitle = desired.attributedTitle; item.toolTip = desired.toolTip; item.image = desired.image;
+      item.keyEquivalent = desired.keyEquivalent; item.keyEquivalentModifierMask = desired.keyEquivalentModifierMask; item.alternate = desired.alternate;
+      item.target = desired.target; item.action = desired.action; item.representedObject = desired.representedObject; item.enabled = desired.enabled;
+      if (item.submenu && desired.submenu) reconcileMenu(item.submenu, desired.submenu);
+      else { for (NSMenuItem *child in item.submenu.itemArray) revokeMenuItem(child); item.submenu = desired.submenu; }
+    }
+    if (index < (size_t)menu.numberOfItems && [menu itemAtIndex:index] == item) return;
+    if (item.menu) [item.menu removeItem:item];
+    [menu insertItem:item atIndex:index];
+  }
+  void finish() {
+    while ((size_t)menu.numberOfItems > next.count) {
+      NSMenuItem *item = menu.itemArray.lastObject; revokeMenuItem(item); [menu removeItem:item];
+    }
+  }
+};
+static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
+  NativeMenuReconciliation port{menu, menu.itemArray.copy, prepared.itemArray.copy};
+  UserRaycastMenuReconcile::reconcile(port);
+}
+
 @implementation TockTeamExtensionMenu
 - (void)publishTracking {
   if (self.closed || !self.trackingDispatch || self.trackingQueued) return;
@@ -290,7 +329,7 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
 - (void)invoke:(NSMenuItem *)item {
   if (self.closed || !self.dispatch || [self.snapshot[@"busy"] boolValue]) return;
   NSDictionary *identity = item.representedObject;
-  if (![identity isKindOfClass:NSDictionary.class]) return;
+  if (![identity isKindOfClass:NSDictionary.class] || ![identity[@"generation"] isEqual:self.snapshot[@"generation"]] || ![identity[@"eventId"] length]) return;
   NSEvent *event = NSApp.currentEvent;
   BOOL right = event && (event.type == NSEventTypeRightMouseDown || event.type == NSEventTypeRightMouseUp || (event.type == NSEventTypeOtherMouseUp && event.buttonNumber == 1));
   auto click = std::make_unique<Click>(Click{[identity[@"generation"] UTF8String], [identity[@"eventId"] UTF8String], right ? "right-click" : "left-click"});
@@ -298,14 +337,19 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
 }
 - (NSMenu *)menu:(NSArray *)rows snapshot:(NSDictionary *)snapshot {
   NSMenu *menu = [[NSMenu alloc] initWithTitle:@""]; menu.autoenablesItems = NO; menu.delegate = self;
-  for (NSDictionary *row in rows) {
+  for (NSUInteger index = 0; index < rows.count; index++) {
+    NSDictionary *row = rows[index];
     NSString *kind = row[@"kind"];
-    if ([kind isEqualToString:@"separator"]) { [menu addItem:NSMenuItem.separatorItem]; continue; }
+    NSString *rowIdentity = [row[@"eventId"] length] ? [@"action:" stringByAppendingString:row[@"eventId"]] : [NSString stringWithFormat:@"%@:%lu", kind, (unsigned long)index];
+    if ([kind isEqualToString:@"separator"]) { NSMenuItem *item = NSMenuItem.separatorItem; item.representedObject = @{@"rowIdentity": rowIdentity}; [menu addItem:item]; continue; }
     NSString *title = row[@"title"], *subtitle = row[@"subtitle"];
     NSString *combined = subtitle.length ? [NSString stringWithFormat:@"%@  %@", title, subtitle] : title;
     NSMenuItem *item = [[NSMenuItem alloc] initWithTitle:combined action:nil keyEquivalent:equivalent(row[@"key"])];
+    item.representedObject = @{@"rowIdentity": rowIdentity};
     NSImage *fallback = symbol(row[@"symbol"]);
     item.toolTip = row[@"tooltip"]; item.image = artworkImage(row[@"artwork"], fallback) ?: fallback;
+    // Keep the image column reserved while optional artwork loads or is unavailable.
+    if (!item.image && row[@"artwork"] != NSNull.null) item.image = [[NSImage alloc] initWithSize:NSMakeSize(16, 16)];
     if (subtitle.length) {
       NSMutableAttributedString *label = [[NSMutableAttributedString alloc] initWithString:combined attributes:@{NSFontAttributeName: [NSFont menuFontOfSize:0]}];
       [label addAttribute:NSForegroundColorAttributeName value:NSColor.secondaryLabelColor range:NSMakeRange(title.length + 2, subtitle.length)]; item.attributedTitle = label;
@@ -315,11 +359,11 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
     if ([kind isEqualToString:@"submenu"]) { item.submenu = [self menu:row[@"children"] snapshot:snapshot]; item.enabled = [row[@"children"] count] > 0 && ![snapshot[@"busy"] boolValue]; }
     else {
       item.enabled = [kind isEqualToString:@"item"] && [row[@"eventId"] length] > 0 && ![snapshot[@"busy"] boolValue];
-      if (item.enabled) { item.target = self; item.action = @selector(invoke:); item.representedObject = @{@"generation": snapshot[@"generation"], @"eventId": row[@"eventId"]}; }
+      if ([kind isEqualToString:@"item"] && [row[@"eventId"] length]) { item.target = self; item.action = @selector(invoke:); item.representedObject = @{@"rowIdentity": rowIdentity, @"generation": snapshot[@"generation"], @"eventId": row[@"eventId"]}; }
     }
     [menu addItem:item];
   }
-  if (!rows.count) { NSMenuItem *empty = [[NSMenuItem alloc] initWithTitle:[snapshot[@"loading"] boolValue] ? @"Loading…" : @"No Actions" action:nil keyEquivalent:@""]; empty.enabled = NO; [menu addItem:empty]; }
+  if (!rows.count) { NSMenuItem *empty = [[NSMenuItem alloc] initWithTitle:[snapshot[@"loading"] boolValue] ? @"Loading…" : @"No Actions" action:nil keyEquivalent:@""]; empty.enabled = NO; empty.representedObject = @{@"rowIdentity": @"empty"}; [menu addItem:empty]; }
   return menu;
 }
 - (void)button:(NSDictionary *)snapshot {
@@ -333,29 +377,6 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
   CGFloat width = [title sizeWithAttributes:@{NSFontAttributeName: [NSFont menuBarFontOfSize:0]}].width + 32;
   self.status.length = MIN(240, MAX(24, width));
 }
-- (void)disable:(NSMenu *)menu {
-  for (NSMenuItem *item in menu.itemArray) { item.enabled = NO; if (item.submenu) [self disable:item.submenu]; }
-}
-- (void)availability:(NSMenu *)menu rows:(NSArray *)rows snapshot:(NSDictionary *)snapshot {
-  if (!rows.count) { [self disable:menu]; return; }
-  if ((NSUInteger)menu.numberOfItems != rows.count) {
-    [self disable:menu];
-    @throw [NSException exceptionWithName:@"ChangedMenu" reason:@"Tracked menu shape changed" userInfo:nil];
-  }
-  for (NSUInteger index = 0; index < rows.count; index++) {
-    NSDictionary *row = rows[index]; NSMenuItem *item = [menu itemAtIndex:index];
-    NSString *kind = row[@"kind"];
-    if ([kind isEqualToString:@"submenu"]) {
-      if (!item.submenu) @throw [NSException exceptionWithName:@"ChangedMenu" reason:@"Tracked submenu changed" userInfo:nil];
-      [self availability:item.submenu rows:row[@"children"] snapshot:snapshot];
-      item.enabled = [row[@"children"] count] > 0 && ![snapshot[@"busy"] boolValue];
-    } else if ([kind isEqualToString:@"item"] && [row[@"eventId"] length]) {
-      item.target = self; item.action = @selector(invoke:);
-      item.representedObject = @{@"generation": snapshot[@"generation"], @"eventId": row[@"eventId"]};
-      item.enabled = ![snapshot[@"busy"] boolValue];
-    } else item.enabled = NO;
-  }
-}
 - (void)update:(NSDictionary *)snapshot {
   if (self.closed) @throw [NSException exceptionWithName:@"ClosedMenu" reason:@"Native menu is closed" userInfo:nil];
   NSImage *image = [self.imageBytes isEqualToString:snapshot[@"image"]] ? self.image : png(snapshot[@"image"]);
@@ -365,23 +386,11 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
   self.image = image; self.imageBytes = snapshot[@"image"];
   if (!self.status) self.status = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
   if (!self.status || !self.status.button) @throw [NSException exceptionWithName:@"UnavailableMenu" reason:@"Native menu is unavailable" userInfo:nil];
-  if (self.tracking) {
-    // Capacity can change without replacing text, shape or callback identity.
-    if ([self.snapshot[@"generation"] isEqual:snapshot[@"generation"]] && [self.snapshot[@"rows"] isEqual:snapshot[@"rows"]]) {
-      self.snapshot = snapshot; [self availability:self.status.menu rows:snapshot[@"rows"] snapshot:snapshot];
-      self.deferred = snapshot; self.deferredMenu = self.status.menu; return;
-    }
-    // A restored menu only has an inert loading row. Keep its tracked NSMenu identity while
-    // replacing that placeholder with the first fresh rows; there are no old callbacks to retarget.
-    if ([self.snapshot[@"placeholder"] boolValue]) {
-      [self.status.menu removeAllItems];
-      for (NSMenuItem *item in prepared.itemArray.copy) { [prepared removeItem:item]; [self.status.menu addItem:item]; }
-      self.snapshot = snapshot; self.deferred = snapshot; self.deferredMenu = self.status.menu; return;
-    }
-    // Do not move an open anchor or retarget a row beneath the pointer. Reopen for changed content.
-    self.deferred = snapshot; self.deferredMenu = prepared; [self disable:self.status.menu]; return;
-  }
-  self.snapshot = snapshot; self.status.menu = prepared; [self button:snapshot];
+  if (self.status.menu) reconcileMenu(self.status.menu, prepared); else self.status.menu = prepared;
+  self.snapshot = snapshot;
+  // Rows are current immediately. Only the status button waits, keeping its anchor fixed.
+  if (self.tracking) self.deferred = snapshot;
+  else { self.deferred = nil; [self button:snapshot]; }
 }
 - (void)menuWillOpen:(NSMenu *)menu { if (menu == self.status.menu) { self.tracking = YES; [self publishTracking]; } }
 - (void)menuDidClose:(NSMenu *)menu {
@@ -389,15 +398,14 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
   self.tracking = NO;
   [self publishTracking];
   if (!self.closed && self.deferred) {
-    NSDictionary *next = self.deferred; NSMenu *prepared = self.deferredMenu; self.deferred = nil; self.deferredMenu = nil;
-    self.snapshot = next; self.status.menu = prepared; [self button:next];
+    NSDictionary *next = self.deferred; self.deferred = nil; [self button:next];
   }
 }
 - (void)close {
   self.closed = YES;
   @try { [self.status.menu cancelTrackingWithoutAnimation]; if (self.status) [NSStatusBar.systemStatusBar removeStatusItem:self.status]; self.status = nil; }
   @finally {
-    self.snapshot = nil; self.deferred = nil; self.deferredMenu = nil;
+    self.snapshot = nil; self.deferred = nil;
     if (self.dispatch) { napi_release_threadsafe_function(self.dispatch, napi_tsfn_abort); self.dispatch = nullptr; }
     if (self.trackingDispatch) { napi_release_threadsafe_function(self.trackingDispatch, napi_tsfn_abort); self.trackingDispatch = nullptr; }
   }
@@ -455,6 +463,6 @@ static napi_value create(napi_env env, napi_callback_info info) {
 NAPI_MODULE_INIT() {
   napi_value factory, version;
   if (napi_create_function(env, "create", NAPI_AUTO_LENGTH, create, nullptr, &factory) != napi_ok || napi_set_named_property(env, exports, "create", factory) != napi_ok
-    || napi_create_int32(env, 5, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
+    || napi_create_int32(env, 6, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
   return exports;
 }

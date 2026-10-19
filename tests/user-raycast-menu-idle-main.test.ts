@@ -22,7 +22,8 @@ test('a settled closed menu releases its whole child group and reopens a fresh s
   assert.throws(() => f.owner.send({ webContentsId: 61 }, { sessionId: first.sessionId, revision: first.revision, eventId: original.rows[0]!.eventId, kind: 'menuAction', clickType: 'left-click' }), /stale/)
   f.menuTracking(true)
   const second = await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== first.sessionId), nextPid = f.managers[1]!.childPid!, fresh = f.menuSnapshots.at(-1)!
-  assert.notEqual(second.sessionId, first.sessionId); assert.notEqual(nextPid, pid); assert.equal(fresh.title, original.title); assert.equal(fresh.placeholder, false)
+  assert.notEqual(second.sessionId, first.sessionId); assert.notEqual(nextPid, pid); assert.equal(fresh.title, 'Process '+nextPid); assert.equal(fresh.placeholder, false)
+  assert.notEqual(fresh.generation, idle.generation, 'Fresh rows and callbacks publish while open; the native adapter owns deferring the button anchor')
   f.menuClick(fresh.generation, fresh.rows[0]!.eventId, 'right-click')
   await f.waitRuntime(message => message.type === 'metadata' && message.subtitle === nextPid+':userInitiated:right-click')
   await f.waitRuntime(message => message.type === 'outcome' && message.sessionId === second.sessionId)

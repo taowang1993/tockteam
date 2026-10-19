@@ -31,6 +31,56 @@ function fixture() {
   return { controller, owner, natives, sends, errors, openings, accept, suspend }
 }
 
+test('fresh settled rows replace prepared appearance immediately while the menu stays open', () => {
+  const f = fixture(), gate = Promise.withResolvers<void>()
+  f.accept(f.owner, 'session-old', 0, menu([item('Run', 'action-0', { subtitle: 'Before', tooltip: 'Before Help' })]))
+  f.suspend('session-old', gate.promise)
+  const native = f.natives[0]!, prepared = native.snapshots.at(-1)!
+  native.tracking(true); f.openings[0]!.commit()
+  f.accept({ webContentsId: 59 }, 'session-new', 0, menu([item('Run', 'action-1', { subtitle: 'After', tooltip: 'After Help' }), item('Added', 'action-2')], 'New Button'))
+  const fresh = native.snapshots.at(-1)!
+  assert.notEqual(fresh.generation, prepared.generation)
+  assert.deepEqual(fresh.rows.map((row: Snapshot) => [row.title, row.subtitle, row.tooltip, row.eventId]), [['Run', 'After', 'After Help', 'action-1'], ['Added', '', '', 'action-2']])
+  native.click(fresh.generation, 'action-1', 'right-click')
+  assert.deepEqual(f.sends.map(value => value.event), [{ sessionId: 'session-new', revision: 0, eventId: 'action-1', kind: 'menuAction', clickType: 'right-click' }])
+  assert.deepEqual(f.errors, [])
+  gate.resolve(); f.controller.close()
+})
+
+test('a loading render keeps settled rows and queues their semantic clicks for the next settled callbacks', () => {
+  const f = fixture()
+  f.accept(f.owner, 'session-live', 0, menu([item('Run', 'action-0', { subtitle: 'Settled' })]))
+  const native = f.natives[0]!, original = native.snapshots.at(-1)!
+  native.tracking(true)
+  const loading = menu([]); (loading.children[0] as Snapshot).props.isLoading = true
+  f.accept(f.owner, 'session-live', 1, loading)
+  const held = native.snapshots.at(-1)!
+  assert.equal(held.rows[0]?.title, 'Run')
+  assert.equal(held.rows[0]?.subtitle, 'Settled')
+  assert.notEqual(held.generation, original.generation)
+  native.click(original.generation, 'action-0', 'left-click')
+  native.click(held.generation, held.rows[0].eventId, 'right-click')
+  assert.equal(f.sends.length, 0, 'Loading never executes the old or incomplete callback')
+  f.accept(f.owner, 'session-live', 2, menu([item('Run', 'action-2', { subtitle: 'Finished' }), item('New Row', 'action-3')]))
+  assert.deepEqual(native.snapshots.at(-1)!.rows.map((row: Snapshot) => row.title), ['Run', 'New Row'])
+  assert.deepEqual(f.sends.map(value => value.event), [{ sessionId: 'session-live', revision: 2, eventId: 'action-2', kind: 'menuAction', clickType: 'right-click' }])
+  assert.deepEqual(f.errors, [])
+  f.controller.close()
+})
+
+test('retained loading rows can invoke a matching callback already declared by the current render', () => {
+  const f = fixture()
+  f.accept(f.owner, 'session-live', 0, menu([item('Stop Loading', 'action-0', { subtitle: 'Settled' })]))
+  const native = f.natives[0]!
+  const loading = menu([item('Stop Loading', 'action-1', { subtitle: 'Working' })]); (loading.children[0] as Snapshot).props.isLoading = true
+  f.accept(f.owner, 'session-live', 1, loading)
+  const held = native.snapshots.at(-1)!
+  assert.equal(held.rows[0].subtitle, 'Settled')
+  native.click(held.generation, held.rows[0].eventId, 'left-click')
+  assert.deepEqual(f.sends.map(value => value.event), [{ sessionId: 'session-live', revision: 1, eventId: 'action-1', kind: 'menuAction', clickType: 'left-click' }])
+  f.controller.close()
+})
+
 test('suspension preserves row appearance under a fresh generation and remaps a committed prepared click', async () => {
   const f = fixture(), gate = Promise.withResolvers<void>(), live = menu([section('Places', item('Open 李', 'action-0', { subtitle: 'Saved subtitle', tooltip: 'Saved tip', shortcut: shortcut('o') }))])
   f.accept(f.owner, 'session-old', 2, live)

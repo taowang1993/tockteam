@@ -20,6 +20,15 @@ export type UserRaycastMacMenuSnapshot = { generation: string; title: string; to
 type Node = { type: string; props: Record<string, unknown>; children: Node[] }
 type Current = { owner: UserRaycastOwner; sessionId: string; extensionId: string; revision: number; keys: ReadonlyMap<string, string>; model?: UserRaycastMacMenuSnapshot }
 type Prepared = { model: UserRaycastMacMenuSnapshot; keys: ReadonlyMap<string, string>; waiting: Array<{ key: string; clickType: 'left-click' | 'right-click' }>; failed: boolean }
+function prepare(model: UserRaycastMacMenuSnapshot, keys: ReadonlyMap<string, string>): Prepared {
+  const cachedKeys = new Map<string, string>(); let count = 0
+  const retain = (rows: UserRaycastMacMenuRow[]): UserRaycastMacMenuRow[] => rows.map(row => {
+    const eventId = row.eventId ? `action-${count++}` : '', key = keys.get(row.eventId)
+    if (eventId && key) cachedKeys.set(eventId, key)
+    return { ...row, eventId, children: retain(row.children) }
+  })
+  return { model: { ...model, generation: randomUUID(), loading: false, busy: false, placeholder: false, rows: retain(model.rows) }, keys: cachedKeys, waiting: [], failed: false }
+}
 const symbol = (value: unknown): string => {
   if (value == null || value === '') return ''
   const result = userRaycastMenuSymbol(value)
@@ -64,16 +73,16 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
   const report = (error: unknown) => { try { options.onError(error instanceof Error ? error : new Error('Menu action failed')) } catch { /* Native callbacks must not throw into AppKit. */ } }
   const fail = (error: unknown) => { try { close() } catch { /* Cleanup custody stays retryable. */ }; report(error) }
   const publish = () => {
-    const model = prepared && (trackingOpen || current?.model?.loading) ? prepared.model : current?.model ?? cold?.model
+    const model = prepared && current?.model?.loading ? prepared.model : current?.model ?? cold?.model
     if (!native || !model) return
     const rows = reopenHint ? [{ kind: 'item', title: 'Reopen the Menu', subtitle: '', tooltip: 'Menu content changed. Reopen the menu and try again.', symbol: '', artwork: null, alternate: false, key: '', modifiers: 0, eventId: '', children: [] }] : model.rows
     const wire = JSON.stringify({ ...model, rows, busy: pending.length + (prepared?.waiting.length ?? 0) >= USER_RAYCAST_MENU_ACTION_LIMIT })
-    // Re-publishing identical prepared rows would disable an already tracked native menu.
+    // Capacity updates need publication; identical content does not need another native pass.
     if (wire !== published) { native.update(wire); published = wire }
   }
   const changed = () => {
     if (prepared) { prepared.waiting.length = 0; prepared.failed = true }
-    // AppKit defers changed rows during tracking. Only a later opening can show this hint.
+    // Keep the retry affordance until an opening has shown it; no old handler is revived.
     reopenHint = true; hintShown = false; publish()
     report(new Error('Menu content changed. Reopen the menu and try again.'))
   }
@@ -88,10 +97,13 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
   }
   const flushPrepared = () => {
     const captured = current, cached = prepared
-    if (!captured?.model || captured.model.loading || !cached?.waiting.length || cached.failed) return
+    if (!captured?.model || !cached?.waiting.length || cached.failed) return
     const fresh = new Map([...captured.keys].map(([eventId, key]) => [key, eventId]))
-    if (cached.waiting.some(action => !fresh.has(action.key))) { changed(); return }
-    const waiting = cached.waiting.splice(0)
+    if (!captured.model.loading && cached.waiting.some(action => !fresh.has(action.key))) { changed(); return }
+    // A loading render may already declare the exact action (including Stop/Cancel).
+    // Keep unmatched work ordered until a later render supplies or rejects its semantics.
+    const missing = cached.waiting.findIndex(action => !fresh.has(action.key))
+    const waiting = cached.waiting.splice(0, missing < 0 ? cached.waiting.length : missing)
     for (const action of waiting) {
       if (current !== captured || cleanupPending) break
       dispatch(captured, fresh.get(action.key)!, action.clickType)
@@ -167,15 +179,8 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     const previous = current.model, keys = current.keys
     current = undefined
     if (previous && native) {
-      const cachedKeys = new Map<string, string>(); let count = 0
-      const retain = (rows: UserRaycastMacMenuRow[]): UserRaycastMacMenuRow[] => rows.map(row => {
-        const eventId = row.eventId ? `action-${count++}` : '', key = keys.get(row.eventId)
-        if (eventId && key) cachedKeys.set(eventId, key)
-        return { ...row, eventId, children: retain(row.children) }
-      })
-      const model = { ...previous, generation: randomUUID(), loading: false, busy: false, placeholder: false, rows: retain(previous.rows) }
-      prepared = { model, keys: cachedKeys, waiting: [], failed: false }
-      cold = { model, starting: false, open }
+      prepared = prepare(previous, keys)
+      cold = { model: prepared.model, starting: false, open }
       publish()
     }
   }, restore: (button: UserRaycastMenuButton): void => {
@@ -203,6 +208,7 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     let image = current?.model?.image ?? cold?.model.image ?? ''
     if (!image && (message.root as Node).children.length) { const icon = options.icon(); if (!validMenuIcon(icon)) throw new Error('Approved menu icon is invalid'); image = icon.toString('base64') }
     const model = project(message.root as Node, image)
+    if (model?.loading && current?.model && !current.model.loading && !reopenHint) prepared = prepare(current.model, current.keys)
     const wasCold = cold !== undefined
     if (!model) cold?.opening?.controller.abort()
     if (cold?.opening && !cold.opening.committed) cold.opening.controller.abort()
