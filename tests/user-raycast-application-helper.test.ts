@@ -147,6 +147,24 @@ test('eight helper queries may be pending; the ninth is refused and close is con
   assert.equal(fake.children.length, 8)
 })
 
+test('a delayed query never signals a process group that close already confirmed retired', async t => {
+  const fake = fakeProcesses(t), owner = fake.helper()
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const pending = owner.query({ kind: 'frontmost' }, currentSignal())
+  void pending.catch(() => {})
+  await flush()
+  const child = fake.children[0]!
+  // A leader's exitCode may be set before its stdio has drained and close is emitted.
+  child.exitCode = 0
+  const closing = owner.close()
+  await flush()
+  fake.assertRetired(child)
+  t.mock.timers.tick(5000)
+  await assert.rejects(pending, /timed out|no longer current/)
+  await closing
+  fake.assertRetired(child)
+})
+
 test('application metadata, selected target and selected text share one helper owner', async t => {
   const app = { name: 'Fixture Editor', path: '/fixture/Editor.app', bundleId: 'com.example.editor' }
   const target = { pid: 101, startedAt: 1700000000123456, bundleId: 'com.example.editor', path: '/fixture/Editor.app' }

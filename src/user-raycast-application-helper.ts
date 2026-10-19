@@ -14,6 +14,7 @@ export function createUserRaycastApplicationHelper(helperPath: string): Readonly
   const children = new Set<Owned>(), active = new Set<Promise<unknown>>(), lifetime = new AbortController()
   let closed = false, cleanupPending = false, closing: Promise<void> | undefined
   const retire = (entry: Owned): Promise<void> => {
+    if (!children.has(entry)) return Promise.resolve()
     if (entry.stopping) return entry.stopping
     const stopping = Promise.resolve().then(() => stopOwnedChild(entry.child, 250, true)).then(() => { children.delete(entry) }, () => {
       cleanupPending = true; throw Error('Mac read helper cleanup is still pending')
