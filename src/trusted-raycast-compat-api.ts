@@ -17,6 +17,7 @@ import { snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys } from 
 import type { UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
 import type { UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { createUserRaycastClipboardApi } from './user-raycast-clipboard-api.ts'
+import { snapshotUserRaycastSelectedText } from './user-raycast-selection.ts'
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
 import { projectUserRaycastItemIcon } from './user-raycast-item-icon.ts'
 import { projectUserRaycastEmptyView } from './user-raycast-empty-view.ts'
@@ -817,8 +818,14 @@ export async function savePreferenceValues(next: Readonly<Record<string, boolean
   preferences = { ...next }
 }
 export async function getSelectedText(): Promise<string> {
-  // The source handles optional auto-input failures and keeps manual input available.
-  return compatibility.selection()
+  const owner = compatibilityOwner, selection = compatibility.selection
+  const current = (): void => { if (owner !== compatibilityOwner) throw Error('Selected text is no longer current') }
+  let value: unknown
+  try { value = await selection() } catch (error) { current(); throw error }
+  current()
+  const result = snapshotUserRaycastSelectedText(value)
+  if (result === undefined) throw Error('Selected text is empty, invalid or oversized')
+  return result
 }
 export async function launchCommand(options: UserRaycastCommandLaunchOptions): Promise<void> {
   const provider = commandLauncher, owner = compatibilityOwner, request = snapshotUserRaycastCommandLaunch(options, true)

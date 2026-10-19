@@ -3,6 +3,7 @@ import { execFile } from 'node:child_process'
 // @ts-expect-error Shared first-party cleanup operates on the exact owned child object.
 import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
 import { isUserRaycastApplication, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, MAX_USER_RAYCAST_APPLICATION_BYTES, type UserRaycastApplicationInfo, type UserRaycastApplicationLookup } from './user-raycast-contract.ts'
+import type { UserRaycastNativeSelectionRequest } from './user-raycast-selected-text.ts'
 
 export type NativeApplicationRequest = Readonly<{ kind: 'all'; roots: readonly string[] }>
   | Readonly<{ kind: 'suitable' | 'default' | 'info'; path: string }>
@@ -22,7 +23,7 @@ function snapshotRoots(value: unknown): readonly string[] {
   return Object.freeze(roots)
 }
 
-async function queryHelper(helperPath: string, request: NativeApplicationRequest, signal: AbortSignal): Promise<unknown> {
+export async function queryUserRaycastApplicationHelper(helperPath: string, request: NativeApplicationRequest | UserRaycastNativeSelectionRequest, signal: AbortSignal): Promise<unknown> {
   if (signal.aborted) throw new Error('Application lookup is no longer current')
   const input = JSON.stringify(request)
   if (Buffer.byteLength(input) > MAX_USER_RAYCAST_APPLICATION_BYTES) throw new Error('Application lookup request exceeded its bound')
@@ -48,7 +49,7 @@ export function createUserRaycastApplicationReader(options: Options): Readonly<{
   if (!isAbsolute(options.helperPath) || options.helperPath.includes('\0')) throw new Error('Invalid application helper path')
   const platform = options.platform ?? process.platform, ownProcessId = options.ownProcessId ?? process.pid
   if (!Number.isSafeInteger(ownProcessId) || ownProcessId <= 0 || ownProcessId > 0x7fffffff) throw new Error('Invalid application owner process')
-  const query = options.query ?? ((request: NativeApplicationRequest, signal: AbortSignal) => queryHelper(options.helperPath, request, signal))
+  const query = options.query ?? ((request: NativeApplicationRequest, signal: AbortSignal) => queryUserRaycastApplicationHelper(options.helperPath, request, signal))
   const lifetime = new AbortController(), active = new Set<Promise<unknown>>()
   let closed = false, epoch = 0, captured: UserRaycastApplicationInfo | undefined, capturing: AbortController | undefined
   const clear = (): void => { epoch++; captured = undefined; capturing?.abort(); capturing = undefined }

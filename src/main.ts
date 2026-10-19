@@ -37,6 +37,7 @@ import { requestUserRaycastFileOpen } from './user-raycast-open.ts'
 import { requestUserRaycastTrash } from './user-raycast-trash.ts'
 import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'
 import { createUserRaycastApplicationReader } from './user-raycast-applications.ts'
+import { createUserRaycastSelectedTextReader } from './user-raycast-selected-text.ts'
 import { readUserRaycastClipboard } from './user-raycast-clipboard.ts'
 import { requestUserRaycastFileSelection, requestUserRaycastPreferenceSelection } from './user-raycast-file-picker.ts'
 import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
@@ -2543,6 +2544,7 @@ function initializeLauncher(): void {
     roots: () => repository.getSetting('extension[ApplicationSearch].macOsFolders',
       LAUNCHER_DISCOVERY_DEFAULTS(platform, app.getPath('home'), app.getPath('appData')).ApplicationSearch.macOsFolders),
   })
+  const userRaycastSelections = createUserRaycastSelectedTextReader({ helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper') })
   const googleTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'google-translate')
   const kaomojiTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'kaomoji-search')
   const canIUseTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'can-i-use')
@@ -2669,6 +2671,18 @@ function initializeLauncher(): void {
         return (owner, request, isCurrent, signal) => read(request, () => owner.webContentsId === capturedOwner.webContentsId
           && !trustedRaycastDenyEffectsProofEnabled && isCurrent() && (command.mode === 'menu-bar'
             || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal)
+      },
+      selectionReadForSession: (capturedOwner, mode, launchType) => {
+        const read = userRaycastSelections.forSession(mode, launchType)
+        return async (owner, request, readIsCurrent, signal) => {
+          const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !signal.aborted
+            && owner.webContentsId === capturedOwner.webContentsId && readIsCurrent() && (command.mode === 'menu-bar'
+              || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
+          if (!current()) throw Error('Selected text is unavailable for this owner')
+          const value = await read(request, current, signal)
+          if (!current()) throw Error('Selected text is unavailable for this owner')
+          return value
+        }
       },
       clipboardRead: (owner, request, readIsCurrent, signal) => readUserRaycastClipboard(request, {
         signal,
@@ -3041,6 +3055,7 @@ function initializeLauncher(): void {
     }
     trustedRaycastOrigin.clear()
     userRaycastApplications.clear()
+    userRaycastSelections.clear()
     const owner = { role: 'launcher' as const, webContentsId: window.webContents.id }
     trustedRaycastFirstUse?.cancel(owner.webContentsId)
     // Revocation cannot be dropped by the bounded mutation queue; the manager coalesces cleanup.
@@ -3059,9 +3074,10 @@ function initializeLauncher(): void {
   }
   const nextController = new LauncherOverlayController({
     beforeShow: async () => {
-      if (process.platform !== 'darwin' || trustedRaycastDenyEffectsProofEnabled) { trustedRaycastOrigin.clear(); userRaycastApplications.clear(); return }
+      if (process.platform !== 'darwin' || trustedRaycastDenyEffectsProofEnabled) { trustedRaycastOrigin.clear(); userRaycastApplications.clear(); userRaycastSelections.clear(); return }
       await Promise.all([
         userRaycastApplications.capture(),
+        userRaycastSelections.capture(),
         trustedRaycastOrigin.capture(() => selectionFixture || pasteFixture
           ? Promise.resolve({ name: 'TockTeam Fixture Target', capturedAt: Date.now() })
           : captureTrustedRaycastPriorApp(trustedRaycastNativeDeps, mainWindow)),
@@ -3115,10 +3131,11 @@ function initializeLauncher(): void {
     await Promise.all([userRaycastFetchDone, userRaycastBuildDone])
     const raycastCleanup = await Promise.allSettled([
       userRaycastSelection?.closePreferences(),
+      userRaycastApplications.close(),
+      userRaycastSelections.close(),
       (async () => {
         await userRaycastRefresh?.stop()
         await userRaycast?.close()
-        await userRaycastApplications.close()
         destroyUserRaycastMenu()
       })(),
     ])

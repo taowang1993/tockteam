@@ -1,10 +1,13 @@
 #import <AppKit/AppKit.h>
 #import <Foundation/Foundation.h>
+#import <ApplicationServices/ApplicationServices.h>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <errno.h>
 #include <limits.h>
+#include <libproc.h>
+#include <sys/proc_info.h>
 
 static const NSUInteger ByteLimit = 65536;
 // App plists may contain large document-type tables; wire messages remain limited to 64 KiB.
@@ -123,8 +126,76 @@ static NSArray *allApplications(NSArray *roots) {
   }
   return result;
 }
+static BOOL processID(id value) {
+  return [value isKindOfClass:NSNumber.class] && CFGetTypeID((__bridge CFTypeRef)value) != CFBooleanGetTypeID()
+    && [value longLongValue] >= 1 && [value longLongValue] <= INT_MAX && [value doubleValue] == [value longLongValue];
+}
+static NSNumber *processStart(pid_t pid) {
+  struct proc_bsdinfo info = {};
+  if (proc_pidinfo(pid, PROC_PIDTBSDINFO, 0, &info, sizeof info) != sizeof info || info.pbi_pid != (uint32_t)pid
+    || info.pbi_start_tvusec >= 1000000 || info.pbi_start_tvsec > 9007199254740991ULL / 1000000) return nil;
+  uint64_t start = info.pbi_start_tvsec * 1000000 + info.pbi_start_tvusec;
+  return start > 0 && start <= 9007199254740991ULL ? @(start) : nil;
+}
+static NSDictionary *selectionTarget(NSRunningApplication *app) {
+  if (!app || app.processIdentifier <= 0) return nil;
+  NSNumber *startedAt = processStart(app.processIdentifier);
+  NSString *path = app.bundleURL.isFileURL ? app.bundleURL.path : nil, *bundleId = app.bundleIdentifier;
+  if (!startedAt || !filePath(path) || ![path hasSuffix:@".app"] || !text(bundleId, 256) || app.isTerminated
+    || ![startedAt isEqual:processStart(app.processIdentifier)]) return nil;
+  return @{@"pid": @(app.processIdentifier), @"startedAt": startedAt, @"bundleId": bundleId, @"path": path};
+}
+static BOOL validSelectionTarget(id value) {
+  if (![value isKindOfClass:NSDictionary.class] || !keys(value, @[@"pid", @"startedAt", @"bundleId", @"path"])) return NO;
+  id startedAt = value[@"startedAt"];
+  return processID(value[@"pid"]) && [startedAt isKindOfClass:NSNumber.class] && CFGetTypeID((__bridge CFTypeRef)startedAt) != CFBooleanGetTypeID()
+    && [startedAt doubleValue] >= 1 && [startedAt doubleValue] <= 9007199254740991.0 && [startedAt doubleValue] == [startedAt unsignedLongLongValue]
+    && text(value[@"bundleId"], 256) && filePath(value[@"path"]) && [value[@"path"] hasSuffix:@".app"];
+}
+static BOOL currentSelectionTarget(NSDictionary *target) {
+  // AppKit properties may be cached after exit. The kernel incarnation is required on every check.
+  if (![target[@"startedAt"] isEqual:processStart([target[@"pid"] intValue])]) return NO;
+  NSDictionary *current = selectionTarget([NSRunningApplication runningApplicationWithProcessIdentifier:[target[@"pid"] intValue]]);
+  return current && [target isEqualToDictionary:current];
+}
+static id selectedText(NSDictionary *target) {
+  if (!AXIsProcessTrusted()) return @{@"unavailable": @"permission"};
+  if (!currentSelectionTarget(target)) return @{@"unavailable": @"target"};
+  pid_t pid = [target[@"pid"] intValue], focusedPID = 0;
+  AXUIElementRef application = AXUIElementCreateApplication(pid);
+  CFTypeRef focused = NULL, value = NULL;
+  @try {
+    if (!application || AXUIElementSetMessagingTimeout(application, 2) != kAXErrorSuccess
+      || AXUIElementCopyAttributeValue(application, kAXFocusedUIElementAttribute, &focused) != kAXErrorSuccess || !focused
+      || CFGetTypeID(focused) != AXUIElementGetTypeID()) return @{@"unavailable": @"unavailable"};
+    if (AXUIElementGetPid((AXUIElementRef)focused, &focusedPID) != kAXErrorSuccess || focusedPID != pid) return @{@"unavailable": @"target"};
+    if (AXUIElementSetMessagingTimeout((AXUIElementRef)focused, 2) != kAXErrorSuccess) return @{@"unavailable": @"unavailable"};
+    AXError status = AXUIElementCopyAttributeValue((AXUIElementRef)focused, kAXSelectedTextAttribute, &value);
+    if (!currentSelectionTarget(target)) return @{@"unavailable": @"target"};
+    if (status == kAXErrorNoValue || status == kAXErrorAttributeUnsupported) return @{@"unavailable": @"no-selection"};
+    if (status != kAXErrorSuccess || !value || CFGetTypeID(value) != CFStringGetTypeID()) return @{@"unavailable": @"unavailable"};
+    NSString *result = [(__bridge NSString *)value copy];
+    if (!result.length) return @{@"unavailable": @"no-selection"};
+    NSData *bytes = [result dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
+    if (!bytes || bytes.length > ByteLimit) return @{@"unavailable": @"unavailable"};
+    return result;
+  } @finally { if (value) CFRelease(value); if (focused) CFRelease(focused); if (application) CFRelease(application); }
+}
 static id lookup(NSDictionary *request) {
   NSString *kind = request[@"kind"];
+  if ([kind isEqualToString:@"selection-target"]) {
+    if (!keys(request, @[@"kind", @"excludeProcessId"]) || !processID(request[@"excludeProcessId"])) fail(2);
+    NSRunningApplication *app = NSWorkspace.sharedWorkspace.frontmostApplication;
+    if (!app || app.processIdentifier == [request[@"excludeProcessId"] intValue]) return NSNull.null;
+    NSDictionary *target = selectionTarget(app);
+    NSRunningApplication *again = NSWorkspace.sharedWorkspace.frontmostApplication;
+    if (!target || again.processIdentifier != app.processIdentifier || !currentSelectionTarget(target)) return NSNull.null;
+    return target;
+  }
+  if ([kind isEqualToString:@"selected-text"]) {
+    if (!keys(request, @[@"kind", @"target"]) || !validSelectionTarget(request[@"target"])) fail(2);
+    return selectedText(request[@"target"]);
+  }
   if ([kind isEqualToString:@"info"]) {
     if (!keys(request, @[@"kind", @"path"]) || !filePath(request[@"path"]) || ![request[@"path"] hasSuffix:@".app"]) fail(2);
     struct stat before[5], after[5];

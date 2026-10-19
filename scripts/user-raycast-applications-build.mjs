@@ -1,10 +1,8 @@
-import { execFile } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { accessSync, chmodSync, constants, existsSync, mkdirSync, mkdtempSync, renameSync, rmSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { promisify } from 'node:util'
-
-const execFileAsync = promisify(execFile)
+import { stopOwnedChild } from './trusted-raycast-process.mjs'
 
 export function userRaycastMacToolchain() {
   const toolchains = [
@@ -19,20 +17,36 @@ export function userRaycastMacToolchain() {
 }
 
 /** Build one first-party, read-only macOS helper; never compile selected extension code. */
-export async function buildUserRaycastApplications(output) {
-  if (process.platform !== 'darwin') return
+export async function buildUserRaycastApplications(output, options = {}) {
   if (!isAbsolute(output)) throw new Error('Application helper output must be absolute')
+  if (process.platform !== 'darwin') return
   const [compiler, sdk] = userRaycastMacToolchain()
   mkdirSync(output, { recursive: true })
   const temporary = mkdtempSync(join(output, '.applications-build-'))
   const binary = join(temporary, 'applications-helper')
+  let child, timer
   try {
-    await execFileAsync(compiler, ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,
-      '-O2', '-fobjc-arc', '-Wall', '-framework', 'Foundation', '-framework', 'AppKit',
+    child = spawn(compiler, ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,
+      '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'ApplicationServices',
       fileURLToPath(new URL('../src/user-raycast-applications.m', import.meta.url)), '-o', binary], {
-      shell: false, timeout: 60000, maxBuffer: 1024 * 1024,
+      shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'],
       env: { ...process.env, TMPDIR: temporary, CLANG_MODULE_CACHE_PATH: join(temporary, 'modules') },
     })
+    const completed = new Promise((resolve, reject) => {
+      let size = 0, diagnostics = ''
+      const collect = chunk => {
+        size += chunk.length
+        if (size > 1024 * 1024) reject(new Error('Application helper compiler output exceeded its bound'))
+        else diagnostics += chunk
+      }
+      child.stdout.on('data', collect); child.stderr.on('data', collect)
+      child.once('error', reject)
+      child.once('close', code => code === 0 ? resolve() : reject(new Error(`Application helper compiler failed (${code}): ${diagnostics}`)))
+    })
+    try {
+      await Promise.race([Promise.all([completed, Promise.resolve().then(() => options.onProcess?.(child.pid))]),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Application helper compilation timed out')), 60_000) })])
+    } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
     chmodSync(binary, 0o755)
     renameSync(binary, join(output, 'applications-helper'))
   } finally { rmSync(temporary, { recursive: true, force: true }) }

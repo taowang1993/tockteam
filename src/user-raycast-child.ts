@@ -16,6 +16,7 @@ import { createUserRaycastStorage } from './user-raycast-storage.ts'
 import { createUserRaycastCache } from './user-raycast-cache.ts'
 import { createUserRaycastApplicationLookup } from './user-raycast-application-lookup.ts'
 import { createUserRaycastClipboardLookup } from './user-raycast-clipboard.ts'
+import { createUserRaycastSelectionLookup } from './user-raycast-selection.ts'
 import { createUserRaycastReadChannel } from './user-raycast-read.ts'
 import { isUserRaycastPreferenceOpenRequest } from './user-raycast-preference-contract.ts'
 import { isUserRaycastWindowCloseRequest } from './user-raycast-window-contract.ts'
@@ -153,6 +154,7 @@ const toastLifecycle = (input: ToastLifecycle): void | Promise<void> => {
 }
 const applicationReads = createUserRaycastApplicationLookup({ extensionId, sessionId, revision: () => revision }, send)
 const clipboardReads = createUserRaycastClipboardLookup({ extensionId, sessionId, revision: () => revision }, send)
+const selectionReads = createUserRaycastSelectionLookup({ extensionId, sessionId, revision: () => revision }, send)
 const metadataUpdates = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
   channel: 'metadata', label: 'Command metadata', isRequest: (value: unknown): value is UserRaycastCommandMetadata => snapshotUserRaycastCommandMetadata(value) !== undefined,
   snapshot: (_request, value) => value === null ? null : undefined,
@@ -443,7 +445,7 @@ api.configureCompatibility({
     nativePending.set(requestId, { context: currentAction, completion: completion.promise, resolve: resolveRequest, reject: rejectRequest, timer })
     send({ type: 'native', extensionId, sessionId, revision: currentAction.revision, eventId: currentAction.eventId, requestId, kind: request.kind, ...(clipboard ? { clipboard: write } : copy ? { text: request.text } : trash ? { paths: request.paths } : app ? { target: request.target, application: request.application } : filesystem ? { path: request.path } : { url: request.url }) })
   }),
-  selection: async () => { throw new Error('Selected text is unsupported for user extensions') },
+  selection: async () => await selectionReads.lookup({ kind: 'text' }) as string,
   toast: (toast: Omit<Feedback, 'feedbackKind'>) => sendFeedback({ ...toast, feedbackKind: 'toast' }),
   toastLifecycle,
   cache,
@@ -536,7 +538,7 @@ process.stdin.on('data', (chunk: string) => {
       setImmediate(() => send({ type: 'window-result-ack', extensionId, sessionId, revision: event.revision, requestId: event.requestId }))
       continue
     }
-    if (applicationReads.receive(event) || clipboardReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || preferenceOpens.receive(event) || hudPresentations.receive(event) || alertPresentations.receive(event)) continue
+    if (applicationReads.receive(event) || clipboardReads.receive(event) || selectionReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || preferenceOpens.receive(event) || hudPresentations.receive(event) || alertPresentations.receive(event)) continue
     if (event.type === 'feedback-popped') {
       if (Object.keys(event).sort().join(',') !== 'sessionId,type' || event.sessionId !== sessionId || feedbackPopped) throw new Error('Invalid feedback retirement')
       feedbackPopped = true
@@ -663,7 +665,7 @@ process.stdin.on('end', () => {
   markdownImages.close()
   for (const pending of toastPresentations.values()) pending.reject(new Error('Toast owner closed'))
   toastPresentations.clear()
-  applicationReads.close(); clipboardReads.close(); metadataUpdates.close(); commandLaunches.close(); preferenceOpens.close(); windowCloses.close(); hudPresentations.close(); alertPresentations.close(); process.exit(0)
+  applicationReads.close(); clipboardReads.close(); selectionReads.close(); metadataUpdates.close(); commandLaunches.close(); preferenceOpens.close(); windowCloses.close(); hudPresentations.close(); alertPresentations.close(); process.exit(0)
 })
 // Every imported byte is from an approved digest snapshot. No build or source probe runs before approval.
 const imported = await import(pathToFileURL(join(process.cwd(), 'source', `${command}.js`)).href)
