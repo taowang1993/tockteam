@@ -145,6 +145,7 @@ test('the isolated alert preload bundle contains only its renderer, image valida
     assert.deepEqual(inputPaths, [
       join(repo, 'src/user-raycast-alert-art-renderer.ts'), join(repo, 'src/user-raycast-alert-choice.ts'),
       join(repo, 'src/user-raycast-alert-preload.ts'), join(repo, 'src/user-raycast-alert-renderer.ts'),
+      join(repo, 'src/user-raycast-file-icon-contract.ts'), join(repo, 'src/user-raycast-files.ts'),
       join(repo, 'src/user-raycast-grid-content.ts'), join(repo, 'src/user-raycast-svg-content.ts'),
     ].sort())
     assert.equal(result.outputFiles.length, 1)

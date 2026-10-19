@@ -1,11 +1,14 @@
 import { decodeUserRaycastSVG, isUserRaycastRasterSource, USER_RAYCAST_IMAGE_BYTES } from './user-raycast-grid-content.ts'
+import { isUserRaycastFileIconPath } from './user-raycast-file-icon-contract.ts'
 
 export const AlertActionStyle = Object.freeze({ Default: 'default', Cancel: 'cancel', Destructive: 'destructive' } as const)
 export const Alert = Object.freeze({ ActionStyle: AlertActionStyle })
 export type UserRaycastAlertStyle = typeof AlertActionStyle[keyof typeof AlertActionStyle]
-type ImageSource = string | Readonly<{ light: string; dark: string }>
+type ImageLeaf = string | Readonly<{ fileIcon: string }>
+type ImageSource = ImageLeaf | Readonly<{ light?: ImageLeaf; dark?: ImageLeaf }>
 type ImageTint = string | Readonly<{ light: string; dark: string; adjustContrast?: boolean | null | undefined }>
-export type UserRaycastAlertIcon = string | Readonly<{ fileIcon: string }> | Readonly<{ source: ImageSource; fallback?: ImageSource | null; mask?: 'circle' | 'roundedRectangle' | null; tintColor?: ImageTint | null }>
+type ImageStyle = Readonly<{ fallback?: ImageSource | null; mask?: 'circle' | 'roundedRectangle' | null; tintColor?: ImageTint | null }>
+export type UserRaycastAlertIcon = string | Readonly<{ fileIcon: string } & ImageStyle> | Readonly<{ source: ImageSource } & ImageStyle>
 export type AlertActionOptions = Readonly<{ title: string; style?: UserRaycastAlertStyle; onAction?: () => void }>
 export type AlertOptions = Readonly<{ title: string; icon?: UserRaycastAlertIcon; message?: string; primaryAction?: AlertActionOptions; dismissAction?: AlertActionOptions; rememberUserChoice?: boolean }>
 export namespace Alert {
@@ -32,10 +35,16 @@ const imageText = (value: unknown): string => {
     || value.startsWith('data:') && !isUserRaycastRasterSource(value) && decodeUserRaycastSVG(value) === undefined) throw Error('Invalid alert icon')
   return value
 }
-const imageSource = (value: unknown): ImageSource => {
+const imageLeaf = (value: unknown): ImageLeaf => {
   if (typeof value === 'string') return imageText(value)
+  const source = data(value, ['fileIcon'])
+  if (!isUserRaycastFileIconPath(source.fileIcon)) throw Error('Invalid alert file icon')
+  return Object.freeze({ fileIcon: source.fileIcon })
+}
+const imageSource = (value: unknown): ImageSource => {
+  if (typeof value === 'string' || value && typeof value === 'object' && Object.hasOwn(value, 'fileIcon')) return imageLeaf(value)
   const source = data(value, ['light', 'dark'])
-  return Object.freeze({ light: imageText(source.light), dark: imageText(source.dark) })
+  return Object.freeze({ light: imageLeaf(source.light ?? source.dark), dark: imageLeaf(source.dark ?? source.light) })
 }
 const imageTint = (value: unknown): ImageTint => {
   if (typeof value === 'string') { if (!text(value, 256) || !value.length) throw Error('Invalid alert tint'); return value }
@@ -47,12 +56,10 @@ const imageTint = (value: unknown): ImageTint => {
 const image = (value: unknown): UserRaycastAlertIcon => {
   if (typeof value === 'string') return imageText(value)
   const icon = data(value, ['source', 'fallback', 'mask', 'tintColor', 'fileIcon'])
-  if (Object.hasOwn(icon, 'fileIcon')) {
-    if (Object.keys(icon).length !== 1 || !text(icon.fileIcon, 4096) || !icon.fileIcon.length) throw Error('Invalid alert file icon')
-    return Object.freeze({ fileIcon: icon.fileIcon })
-  }
+  const fileIcon = Object.hasOwn(icon, 'fileIcon')
+  if (fileIcon && (Object.hasOwn(icon, 'source') || !isUserRaycastFileIconPath(icon.fileIcon))) throw Error('Invalid alert file icon')
   if (icon.mask !== undefined && icon.mask !== null && icon.mask !== 'circle' && icon.mask !== 'roundedRectangle') throw Error('Invalid alert mask')
-  return Object.freeze({ source: imageSource(icon.source), ...(icon.fallback === undefined ? {} : { fallback: icon.fallback === null ? null : imageSource(icon.fallback) }),
+  return Object.freeze({ ...(fileIcon ? { fileIcon: icon.fileIcon as string } : { source: imageSource(icon.source) }), ...(icon.fallback === undefined ? {} : { fallback: icon.fallback === null ? null : imageSource(icon.fallback) }),
     ...(icon.mask === undefined ? {} : { mask: icon.mask as 'circle' | 'roundedRectangle' | null }), ...(icon.tintColor === undefined ? {} : { tintColor: icon.tintColor === null ? null : imageTint(icon.tintColor) }) })
 }
 const action = (value: unknown, title: string, style: UserRaycastAlertStyle): { display: UserRaycastAlertRequest['primaryAction']; callback?: () => unknown } => {

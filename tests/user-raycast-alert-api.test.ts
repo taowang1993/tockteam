@@ -40,7 +40,7 @@ test('alert icons capture the documented ImageLike data without borrowing mutabl
   assert.deepEqual(seen[1].icon, { fileIcon: '/tmp/owned-example.txt' }); assert.equal(seen[2].icon, 'Trash')
   let reads = 0
   const getter = Object.defineProperty({}, 'source', { enumerable: true, get() { reads++; return 'no.png' } })
-  for (const value of [getter, { source: { light: 'only.png' } }, { source: 'valid.png', tintColor: { light: '#fff', dark: '#000', adjustContrast: 'true' } }, { fileIcon: '/tmp/file', path: '/tmp/other' }, { source: 'valid.png', mask: 'square' }, { source: 'valid.png', onLoad: () => {} }]) await assert.rejects(alerts.confirmAlert!({ title: 'Invalid Icon', icon: value }), /Invalid alert/i)
+  for (const value of [getter, { source: {} }, { source: 'valid.png', tintColor: { light: '#fff', dark: '#000', adjustContrast: 'true' } }, { fileIcon: '/tmp/file', path: '/tmp/other' }, { source: 'valid.png', mask: 'square' }, { source: 'valid.png', onLoad: () => {} }]) await assert.rejects(alerts.confirmAlert!({ title: 'Invalid Icon', icon: value }), /Invalid alert/i)
   assert.equal(reads, 0); assert.equal(seen.length, 4)
 })
 

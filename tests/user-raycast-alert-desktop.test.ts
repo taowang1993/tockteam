@@ -168,6 +168,27 @@ test('valid resolved artwork is embedded as data and the loaded document can ans
   } finally { await handle?.close() }
 })
 
+test('unavailable resolved artwork loads the ordinary question and still requires its owned answer', async () => {
+  const f = fixture()
+  const handle = await f.alert.present({ webContentsId: 92 }, { ...request, icon: 'https://images.example.test/missing.png', resolveArtwork: async () => null }, () => true, new AbortController().signal)
+  try {
+    const window = f.windows[0]!
+    await tick()
+    assert.equal(window.loadCalls.length, 1)
+    const html = decodeURIComponent(window.loadCalls[0]!.slice(window.loadCalls[0]!.indexOf(',') + 1))
+    assert.match(html, /Confirm This Action\?/u); assert.match(html, />Continue<\/button>/u)
+    assert.doesNotMatch(html, /alert-art-frame|images\.example\.test/u)
+    let answered = false
+    void handle.result.then(() => { answered = true })
+    await loaded(window)
+    assert.equal(window.visible, true); assert.equal(answered, false)
+    answer(window, { confirmed: false, remember: false })
+    assert.deepEqual(await handle.result, { confirmed: false, remember: false })
+    await handle.closed
+    assert.equal(f.released, 1)
+  } finally { await handle.close() }
+})
+
 test('cancellation and captured-owner invalidation interrupt artwork waits and suppress late loading', async t => {
   for (const reason of ['cancel', 'owner'] as const) await t.test(reason, async () => {
     const f = fixture(), artwork = deferred<unknown>(), controller = new AbortController()

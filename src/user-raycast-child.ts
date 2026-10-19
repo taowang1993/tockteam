@@ -204,7 +204,7 @@ const alertPresentations = createUserRaycastReadChannel({ extensionId, sessionId
   snapshot: (_request, value) => typeof value === 'boolean' ? value : undefined,
   resolveArtwork: async (request, signal, mode) => {
     if (request.icon === undefined) throw Error('Confirmation artwork is unavailable')
-    return resolveUserRaycastAlertArtwork(request.icon, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, signal, mode)
+    return resolveUserRaycastAlertArtwork(request.icon, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, signal, mode, imageResources)
   },
 })
 const countProjectionText = (value: string): void => {

@@ -125,7 +125,7 @@ test('ImageLike variants, nullable members, tint adjustment, and nested records 
     { source: 'icon.png', mask: 'roundedRectangle' })
 
   invalid({ title: 'Bad image', icon: { fileIcon: '/tmp/a', source: 'also.png' } })
-  invalid({ title: 'Bad image', icon: { source: { light: 'only-light.png' } } })
+  invalid({ title: 'Bad image', icon: { source: {} } })
   invalid({ title: 'Bad image', icon: { source: 'icon.png', mask: 'square' } })
   invalid({ title: 'Bad image', icon: { source: 'icon.png', tintColor: { light: 'red', dark: 'blue', adjustContrast: 'yes' } } })
   invalid({ title: 'Bad image', icon: { fileIcon: '' } })

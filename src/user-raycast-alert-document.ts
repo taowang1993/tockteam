@@ -23,8 +23,9 @@ function style(theme: LauncherThemeProjection): string {
 }
 
 function artwork(value: UserRaycastAlertArtwork | undefined, theme: LauncherThemeProjection): { node: string; css: string } {
-  if (value === undefined) return { node: '', css: '' }
+  if (value == null) return { node: '', css: '' }
   const icon = snapshotUserRaycastAlertArtwork(value)
+  if (icon === null) return { node: '', css: '' }
   let palette: UserRaycastSVGPalette | undefined
   // Only canonical base64 URLs enter CSS, including validated passive SVG.
   const source = (input: string | Readonly<{ light: string; dark: string }>): string => {

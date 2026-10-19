@@ -14,6 +14,7 @@ const processFetch = globalThis.fetch.bind(globalThis)
 const unavailable: UserRaycastMarkdownImage = Object.freeze({ status: 'unavailable' })
 class ImageWorkBudgetError extends Error {}
 type Resource = { target: UserRaycastImageTarget; value: UserRaycastMarkdownImage; controller?: AbortController; queued: boolean; pendingLocal: boolean; bytes: number; workBytes: number; deadline: number; blocked?: 'retained' | 'work' }
+type ImageRead = { targets: readonly UserRaycastImageTarget[]; resolve: (values: readonly UserRaycastMarkdownImage[]) => void; reject: (reason: unknown) => void; removeAbort: () => void; settled?: true }
 
 function abortable<T>(work: Promise<T>, signal: AbortSignal, late?: (value: T) => void): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -68,7 +69,11 @@ async function download(source: string, signal: AbortSignal, fetch: typeof globa
 /** One bounded collection for the currently projected command tree. */
 export function createUserRaycastMarkdownImageResources(assets: string, changed: () => void, options: { fetch?: typeof globalThis.fetch; fileIcon?: (path: string, signal: AbortSignal) => Promise<unknown>; timeoutMs?: number } = {}) {
   const resources = new Map<string, Resource>()
-  let closed = false, running = 0, retainedBytes = 0
+  const reads = new Set<ImageRead>()
+  let closed = false, running = 0, retainedBytes = 0, targetBytes = 0
+  let documentTargets: readonly UserRaycastImageTarget[] = []
+  let committedDocument = new Set<string>()
+  const documentChanged = (): void => { if (documentTargets.length) changed() }
   let active = new Set<string>()
   const workBudget = { remaining: USER_RAYCAST_PROJECTION_TEXT_BYTES }
   const key = (target: UserRaycastImageTarget): string => `${target.kind}:${target.source}`
@@ -95,11 +100,27 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
     } catch (error) { resource.value = unavailable; if (error instanceof Error && error.message === 'Markdown image read budget exceeded') resource.blocked = 'work' }
     finally { resource.workBytes += before - workBudget.remaining }
   }
-  const remove = (id: string, resource: Resource): void => { resources.delete(id); retainedBytes -= resource.bytes; resource.controller?.abort(Error('Markdown image owner retired')) }
-  const prepare = (targets: readonly UserRaycastImageTarget[]): void => {
-    const next = new Set(targets.map(key)), changed = next.size !== active.size || [...next].some(id => !active.has(id))
+  const remove = (id: string, resource: Resource): void => { resources.delete(id); targetBytes -= Buffer.byteLength(id); retainedBytes -= resource.bytes; resource.controller?.abort(Error('Markdown image owner retired')) }
+  const read = (target: UserRaycastImageTarget): UserRaycastMarkdownImage => {
+    if (closed) return unavailable
+    const id = key(target)
+    let resource = resources.get(id)
+    if (!resource) {
+      const bytes = Buffer.byteLength(id)
+      if (resources.size >= 256 || targetBytes + bytes > USER_RAYCAST_PROJECTION_TEXT_BYTES) return unavailable
+      resource = { target, value: asynchronous(target) ? { status: 'loading' } : unavailable, queued: asynchronous(target), pendingLocal: !asynchronous(target), bytes: 0, workBytes: 0, deadline: Date.now() + (options.timeoutMs ?? 15000) }
+      resources.set(id, resource); targetBytes += bytes
+    }
+    return resource.value
+  }
+  const prepare = (): void => {
+    const targets = [...documentTargets, ...[...reads].flatMap(read => read.targets)]
+    const wanted = new Map(targets.map(target => [key(target), target]))
     const previousBytes = retainedBytes
-    for (const [id, resource] of resources) if (!next.has(id)) remove(id, resource)
+    for (const [id, resource] of resources) if (!wanted.has(id)) remove(id, resource)
+    // Retire old targets before admitting replacements into the shared metadata allowance.
+    for (const target of wanted.values()) read(target)
+    const next = new Set(resources.keys()), changed = next.size !== active.size || [...next].some(id => !active.has(id))
     if (changed) workBudget.remaining = USER_RAYCAST_PROJECTION_TEXT_BYTES - [...resources.values()].reduce((sum, resource) => sum + resource.workBytes, 0)
     if (changed) for (const resource of resources.values()) {
       if (!resource.blocked || resource.blocked === 'retained' && retainedBytes >= previousBytes) continue
@@ -113,10 +134,11 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
   }
   const pump = (): void => {
     if (closed) return
+    const admitted = new Set([...committedDocument, ...[...reads].flatMap(read => read.targets.map(key))])
     let skipped = false
     for (const [id, resource] of resources) {
       if (running >= 4) break
-      if (!resource.queued) continue
+      if (!resource.queued || !admitted.has(id)) continue
       const timeout = resource.deadline - Date.now()
       if (workBudget.remaining < USER_RAYCAST_IMAGE_BYTES && running > 0 && timeout > 0) break
       if (workBudget.remaining <= 0 || timeout <= 0) { resource.queued = false; resource.value = unavailable; if (workBudget.remaining <= 0) resource.blocked = 'work'; skipped = true; continue }
@@ -144,26 +166,47 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
       }, error => { if (!closed && resources.get(id) === resource) { resource.value = unavailable; if (error instanceof ImageWorkBudgetError) resource.blocked = 'work' } }).finally(() => {
         clearTimeout(timer); running--; delete resource.controller
         if (resources.get(id) === resource) { const unused = meter.limit - meter.spent; workBudget.remaining += unused; resource.workBytes -= unused }
-        if (!closed && resources.get(id) === resource) changed()
+        if (!closed && resources.get(id) === resource) { documentChanged(); settleReads() }
         pump()
       })
     }
-    if (skipped) changed()
+    if (skipped) { documentChanged(); settleReads() }
+  }
+  function settleReads(): void {
+    for (const read of reads) {
+      if (read.settled) continue
+      const values = read.targets.map(target => resources.get(key(target))?.value ?? unavailable)
+      if (values.some(value => value.status === 'loading')) continue
+      read.settled = true; read.resolve(values)
+    }
+  }
+  const clear = (): void => {
+    for (const read of reads) { read.removeAbort(); read.reject(Error('Image owner retired')) }
+    reads.clear(); documentTargets = []; committedDocument.clear()
+    for (const [id, resource] of resources) remove(id, resource)
+    active.clear(); workBudget.remaining = USER_RAYCAST_PROJECTION_TEXT_BYTES
   }
   return {
-    read(target: UserRaycastImageTarget): UserRaycastMarkdownImage {
-      if (closed) return unavailable
-      const id = key(target)
-      let resource = resources.get(id)
-      if (!resource) {
-        resource = { target, value: asynchronous(target) ? { status: 'loading' } : unavailable, queued: asynchronous(target), pendingLocal: !asynchronous(target), bytes: 0, workBytes: 0, deadline: Date.now() + (options.timeoutMs ?? 15000) }
-        resources.set(id, resource)
+    read,
+    prepare(targets: readonly UserRaycastImageTarget[]): void { documentTargets = [...targets]; prepare() },
+    commit(targets: readonly UserRaycastImageTarget[]): void { documentTargets = [...targets]; committedDocument = new Set(targets.map(key)); prepare(); pump(); settleReads() },
+    resolve(targets: readonly UserRaycastImageTarget[], signal: AbortSignal): Promise<readonly UserRaycastMarkdownImage[]> {
+      if (closed || signal.aborted) return Promise.reject(Error('Image owner is no longer current'))
+      if (reads.size >= 8 || targets.length > 256) return Promise.reject(Error('Image reads are busy'))
+      const result = Promise.withResolvers<readonly UserRaycastMarkdownImage[]>()
+      const release = (): void => {
+        entry.removeAbort()
+        if (!reads.delete(entry) || closed) return
+        prepare(); pump(); settleReads(); documentChanged()
       }
-      return resource.value
+      const abort = (): void => { entry.settled = true; result.reject(Error('Image owner is no longer current')); release() }
+      const entry: ImageRead = { targets: [...targets], resolve: result.resolve, reject: result.reject, removeAbort: () => signal.removeEventListener('abort', abort) }
+      reads.add(entry); signal.addEventListener('abort', abort, { once: true })
+      if (signal.aborted) abort()
+      else { prepare(); pump(); settleReads() }
+      return result.promise.finally(release)
     },
-    prepare,
-    commit(targets: readonly UserRaycastImageTarget[]): void { prepare(targets); pump() },
-    clear(): void { for (const [id, resource] of resources) remove(id, resource); active.clear() },
-    close(): void { closed = true; for (const [id, resource] of resources) remove(id, resource) },
+    clear,
+    close(): void { closed = true; clear() },
   }
 }
