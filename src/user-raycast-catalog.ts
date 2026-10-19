@@ -176,6 +176,14 @@ export class UserRaycastInstallCatalog {
   *iterateEntries(): Generator<UserRaycastCatalogEntry> {
     for (const id of this.entryIds()) yield this.entry(id)
   }
+  /** Only proven state-directory absence is omitted; possible menu state retains full entry authentication. */
+  *iterateMenuEntries(): Generator<UserRaycastCatalogEntry> {
+    for (const id of this.entryIds()) {
+      if (!this.installation(id).mayHaveSavedMenuState()) continue
+      const entry = this.entry(id)
+      if (entry.inventory || entry.recoveryAvailable) yield entry
+    }
+  }
   resolveInstall(request: Readonly<{ extensionName: string; ownerOrAuthorName: string }>): UserRaycastInstall | undefined {
     if (typeof request.extensionName !== 'string' || !ID.test(request.extensionName) || !isUserRaycastCreatorName(request.ownerOrAuthorName)) return
     const declared = Object.freeze({ extensionId: request.extensionName, ownerOrAuthorName: request.ownerOrAuthorName }), matches: UserRaycastInstall[] = []

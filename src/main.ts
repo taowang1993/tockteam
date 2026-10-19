@@ -2719,7 +2719,7 @@ function initializeLauncher(): void {
     }),
     })
     userRaycastRefresh = new UserRaycastMenuRefreshScheduler({
-      commands: () => userRaycastCatalog!.entries().flatMap(item => {
+      commands: () => [...userRaycastCatalog!.iterateMenuEntries()].flatMap(item => {
         if (!item.inventory?.enabled || item.inventory.candidate.extensionId === 'color-picker') return []
         try {
           const install = userRaycastCatalog!.installation(item.id)

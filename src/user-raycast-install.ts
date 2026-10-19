@@ -198,6 +198,17 @@ export class UserRaycastInstall {
     this.statePath(selected.extensionId)
     createUserRaycastAlertChoices(join(this.path('state'), `${selected.extensionId}.json.confirmation-dialogs.v1.json`), selected.extensionId).reset(command, expectedDigest)
   }
+  /** A negative discovery hint only; any present or uncertain state still needs full authentication. */
+  mayHaveSavedMenuState(): boolean {
+    try {
+      const root = canonicalSupportRoot(this.root)
+      try { lstatSync(join(root.path, 'state')); return true }
+      catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') return true }
+      const current = canonicalSupportRoot(this.root)
+      return current.path !== root.path || !sameDirectory(current.identity, root.identity) || current.ancestors.length !== root.ancestors.length
+        || root.ancestors.some((before, index) => before.path !== current.ancestors[index]!.path || !sameDirectory(before, current.ancestors[index]!))
+    } catch { return true }
+  }
   /** Inert cold reads never activate a command, create files, or import its JavaScript. */
   menuRecords(): readonly UserRaycastSavedMenu[] {
     const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()

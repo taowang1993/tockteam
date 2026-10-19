@@ -38,7 +38,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
   return {
     restore: (): void => {
       // Inventory and saved records are inert; neither discovery nor restoration activates code.
-      for (const item of options.catalog.entries()) {
+      for (const item of [...options.catalog.iterateMenuEntries()]) {
         if (!item.inventory?.enabled || item.inventory.candidate.extensionId === 'color-picker') continue
         try {
           const install = options.catalog.installation(item.id)
