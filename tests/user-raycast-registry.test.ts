@@ -19,7 +19,7 @@ test('one selected public source is pinned; offline, drift and cancellation leav
   let revision = revisionOne
   let selectedMode = 'no-view'
   let failure: 'none' | 'offline' | 'drift' | 'path' | 'link' | 'large' | 'config' = 'none'
-  const source = () => new Map([['package.json', Buffer.from(JSON.stringify({ name: 'uuid-generator', title: 'UUID Generator', license: 'MIT', commands: [{ name: 'generate', title: 'Generate UUIDs', mode: selectedMode }] }))], ['package-lock.json', lock], ['src/generate.tsx', Buffer.from(`export default () => { throw Error('not executed ${revision}') }`) ], ...(failure === 'config' ? [['.npmrc', Buffer.from('registry=https://unreviewed.invalid')] as const] : [])])
+  const source = () => new Map([['package.json', Buffer.from(JSON.stringify({ name: 'uuid-generator', title: 'UUID Generator', license: 'MIT', commands: [{ name: 'generate', title: 'Generate UUIDs', mode: selectedMode }] }))], ['package-lock.json', lock], ['src/generate.tsx', Buffer.from(`export default () => { throw Error('not executed ${revision}') }`) ], ['vendor/@scope/utility/index.ts', Buffer.from('export const inertUtility = "vendor-bytes"\n')], ...(failure === 'config' ? [['.npmrc', Buffer.from('registry=https://unreviewed.invalid')] as const] : [])])
   const server = createServer((request, response) => {
     const path = request.url ?? ''
     if (failure === 'offline') { response.writeHead(503).end(); return }
@@ -53,8 +53,9 @@ test('one selected public source is pinned; offline, drift and cancellation leav
   const first = await registry.prepare('uuid-generator', 'generate')
   assert.equal(first.revision, revisionOne)
   assert.equal(first.license, 'MIT')
-  assert.equal(first.files, 3)
+  assert.equal(first.files, 4)
   assert.match(readFileSync(join(registry.sourceDirectory(first.digest), 'src/generate.tsx'), 'utf8'), /not executed a{40}/)
+  assert.equal(readFileSync(join(registry.sourceDirectory(first.digest), 'vendor/@scope/utility/index.ts'), 'utf8'), 'export const inertUtility = "vendor-bytes"\n')
   const receipt = join(root, 'registry', 'stage', 'candidate.json')
   renameSync(receipt, `${receipt}.saved`)
   symlinkSync('candidate.json.saved', receipt)

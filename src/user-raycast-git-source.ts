@@ -60,7 +60,7 @@ export async function fetchUserRaycastGitSource(extensionId: string, options: Re
       const match = /^([0-7]{6}) blob ([a-f0-9]{40})\textensions\/[a-z0-9_-]+\/(.+)$/.exec(line)
       if (!match || !['100644', '100755'].includes(match[1]!)) throw new Error('Public Git source contains an unsupported link or file mode')
       const [, , sha, relative] = match
-      if (!relative || !/^[a-zA-Z0-9_.\/-]+$/.test(relative) || relative.split('/').some(part => !part || part === '.' || part === '..' || part.length > 128) || relative.split('/').length > 8 || files.has(relative) || relative === '.npmrc' || relative === 'npm-shrinkwrap.json') throw new Error('Public Git source path or package configuration is unsupported')
+      if (!relative || !/^[a-zA-Z0-9_.@\/-]+$/.test(relative) || relative.split('/').some(part => !part || part === '.' || part === '..' || part.length > 128) || relative.split('/').length > 8 || files.has(relative) || relative === '.npmrc' || relative === 'npm-shrinkwrap.json') throw new Error('Public Git source path or package configuration is unsupported')
       const bytes = await git(['cat-file', 'blob', sha!], MAX_BYTES - total)
       if (createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex') !== sha) throw new Error('Public Git blob digest mismatch')
       total += bytes.length

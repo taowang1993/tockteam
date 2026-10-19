@@ -18,17 +18,19 @@ function assertProcessGroupStopped(pid: number): void {
 test('approved source build uses the pinned SDK without lifecycle scripts and retains all commands and assets', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-build-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
-  const source = join(root, 'source'); mkdirSync(join(source, 'src'), { recursive: true })
+  const source = join(root, 'source'); mkdirSync(join(source, 'src'), { recursive: true }); mkdirSync(join(source, 'vendor', '@scope', 'utility'), { recursive: true })
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'uuid-generator', title: 'UUID Generator', license: 'MIT', icon: 'icon.png', commands: [{ name: 'generate', mode: 'no-view' }, { name: 'menu-bar', mode: 'menu-bar' }], scripts: { preinstall: 'exit 80' } }))
   writeFileSync(join(source, 'package-lock.json'), JSON.stringify({ name: 'uuid-generator', lockfileVersion: 3, packages: { '': { name: 'uuid-generator' } } }))
   writeFileSync(join(source, 'src/generate.tsx'), 'export default () => "test"')
   writeFileSync(join(source, 'src/menu-bar.tsx'), 'export default () => "menu"')
+  const vendorBytes = Buffer.from('export const inertUtility = "vendor-bytes"\n')
+  writeFileSync(join(source, 'vendor/@scope/utility/index.ts'), vendorBytes)
   mkdirSync(join(source, 'assets'))
   const icon = readFileSync(resolve('assets/icon.png'))
   writeFileSync(join(source, 'assets/icon.png'), icon)
   const helper = join(source, 'assets/helper'), helperBytes = Buffer.from('#!/bin/sh\nprintf helper\n')
   writeFileSync(helper, helperBytes); chmodSync(helper, 0o700)
-  const candidate: UserRaycastSourceCandidate = { command: 'generate', digest: digestFiles(readFiles(source)), extensionId: 'uuid-generator', title: 'UUID Generator', license: 'MIT', revision: 'a'.repeat(40), tree: 'b'.repeat(40), files: 6, bytes: 0, mode: 'no-view', source: `https://github.com/raycast/extensions/tree/${'a'.repeat(40)}/extensions/uuid-generator` }
+  const candidate: UserRaycastSourceCandidate = { command: 'generate', digest: digestFiles(readFiles(source)), extensionId: 'uuid-generator', title: 'UUID Generator', license: 'MIT', revision: 'a'.repeat(40), tree: 'b'.repeat(40), files: 7, bytes: 0, mode: 'no-view', source: `https://github.com/raycast/extensions/tree/${'a'.repeat(40)}/extensions/uuid-generator` }
   const sdkSource = `#!/usr/bin/env node
 const fs = require('node:fs'); const path = require('node:path');
 const args = process.argv.slice(2);
@@ -78,6 +80,7 @@ fs.writeFileSync(path.join(sdk, 'bin/run.js'), ${JSON.stringify(sdkSource)});
     const built = await buildUserRaycastSource({ source, candidate, workspace, nodePath: process.execPath, npmPath: npm })
     assert.equal(lstatSync(join(workspace, 'source/assets/helper')).mode & 0o777, 0o700, 'The approved build copy preserves owner execute permission')
     assert.deepEqual(readFileSync(join(workspace, 'source/assets/helper')), helperBytes)
+    assert.deepEqual(readFileSync(join(workspace, 'source/vendor/@scope/utility/index.ts')), vendorBytes)
     const proof = JSON.parse(readFileSync(join(workspace, 'source', 'npm-proof.json'), 'utf8')) as { args: string[]; pid: number; ppid: number; home: string; token?: string; userconfig: string; globalconfig: string }
     assert.ok(proof.args.includes('--ignore-scripts'))
     assert.ok(proof.args.includes('--no-audit'))

@@ -58,7 +58,7 @@ export function writeUserRaycastFile(path: string, bytes: Buffer | string, mode:
 export function writeUserRaycastFiles(directory: string, files: UserRaycastFiles): void {
   if (!isAbsolute(directory)) throw new Error('Extension copy destination must be absolute')
   for (const path of files.keys()) {
-    if (!/^[a-zA-Z0-9_.\/-]+$/.test(path) || isAbsolute(path) || path.split('/').length > 8 || path.split('/').some(part => !part || part === '.' || part === '..' || part.length > 128)) throw new Error('Invalid extension copy path')
+    if (!/^[a-zA-Z0-9_.@\/-]+$/.test(path) || isAbsolute(path) || path.split('/').length > 8 || path.split('/').some(part => !part || part === '.' || part === '..' || part.length > 128)) throw new Error('Invalid extension copy path')
   }
   const identity = createUserRaycastDirectory(directory)
   const directories = new Set([directory])

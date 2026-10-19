@@ -66,7 +66,7 @@ export class UserRaycastRegistry {
     if (regular.length === 0 || regular.length > 128 || entries.length > 256 || regular.reduce((sum, entry) => sum + (entry.size ?? MAX_SOURCE_BYTES + 1), 0) > MAX_SOURCE_BYTES) throw new Error('Public source exceeds its file or byte bound')
     const files = new UserRaycastFiles()
     for (const entry of entries) {
-      if (!entry || typeof entry.path !== 'string' || !/^[a-zA-Z0-9_.\/-]+$/.test(entry.path) || entry.path.startsWith('/') || entry.path.split('/').some(part => !part || part === '.' || part === '..' || part.length > 128) || entry.path.split('/').length > 8 || !SHA.test(entry.sha)) throw new Error('Public source path is invalid')
+      if (!entry || typeof entry.path !== 'string' || !/^[a-zA-Z0-9_.@\/-]+$/.test(entry.path) || entry.path.startsWith('/') || entry.path.split('/').some(part => !part || part === '.' || part === '..' || part.length > 128) || entry.path.split('/').length > 8 || !SHA.test(entry.sha)) throw new Error('Public source path is invalid')
       if (entry.type === 'tree') continue
       if (entry.type !== 'blob' || !['100644', '100755'].includes(entry.mode ?? '') || !Number.isSafeInteger(entry.size) || entry.size! < 0 || entry.size! > MAX_SOURCE_BYTES || files.has(entry.path)) throw new Error('Public source contains an unsupported file')
       const blob = record(await this.json(`git/blobs/${entry.sha}`, Math.ceil(entry.size! * 1.5) + 4096, signal))
