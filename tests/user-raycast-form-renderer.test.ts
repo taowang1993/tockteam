@@ -314,7 +314,9 @@ test('empty choice fields remain typed and detached selectors cannot send after 
     assert.match(f.document.getElementById(tags.getAttribute('aria-describedby')!)!.textContent ?? '', /No tags are available/)
     tags.focus(); await flush(); assert.deepEqual(f.events.find(event => event.eventId === 'field-tags').value, [])
     f.emit(0, root('Replacement'), 'ready', 'replacement-session')
+    await flush()
     const before = f.events.length
+    assert.ok(f.events.some(event => event.kind === 'fieldFocused' && event.sessionId === 'replacement-session'), 'The replacement session reports its own entry focus')
     dropdown.dispatchEvent(new f.dom.window.Event('change', { bubbles: true })); tags.dispatchEvent(new f.dom.window.Event('change', { bubbles: true })); await flush()
     assert.equal(f.events.length, before)
   } finally { f.close() }
@@ -344,6 +346,7 @@ test('focus requests wait for action completion and failed submission can be tri
   const f = await setup()
   try {
     const submit = f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="action-0"]')!
+    submit.focus()
     submit.click(); await flush()
     f.emit(1, root('First', { focusRequest: 1 }))
     const input = f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!
@@ -384,8 +387,11 @@ test('detached controls from an older command cannot send edits or actions to it
     const oldInput = f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!
     const oldAction = f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="action-0"]')!
     f.emit(0, root('Replacement'), 'ready', 'session-2')
+    await flush()
+    const before = f.events.length
+    assert.ok(f.events.some(event => event.kind === 'fieldFocused' && event.sessionId === 'session-2'), 'The replacement session reports its own entry focus')
     oldInput.value = 'Stale'; oldInput.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); oldAction.click(); await flush()
-    assert.equal(f.events.length, 0)
+    assert.equal(f.events.length, before)
     assert.equal(f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!.value, 'Replacement')
   } finally { f.close() }
 })

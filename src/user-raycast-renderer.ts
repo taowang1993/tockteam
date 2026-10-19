@@ -207,7 +207,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (feedback.textContent === previous.message.slice(0, 512)) setFeedback(fieldFeedback?.message.slice(0, 512) ?? '', fieldFeedback ? 'alert' : 'status')
   }
   const fields = new Map<string, Field>()
-  const forms = new Map<string, { element: HTMLFormElement; group: HTMLElement; actions: HTMLElement }>()
+  const forms = new Map<string, { element: HTMLFormElement; group: HTMLElement; actions: HTMLElement; initialFocusPending: boolean }>()
   const button = (text: string, action: string, run: () => Promise<unknown> | void, disabled = false): HTMLButtonElement => {
     const result = document.createElement('button')
     result.type = 'button'; result.textContent = text; result.dataset.userRaycastAction = action
@@ -439,12 +439,33 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     text.value = next
     if (focused && start !== null && end !== null) text.setSelectionRange(Math.min(start, next.length), Math.min(end, next.length), direction ?? undefined)
   }
+  const orderedFormFields = (formId: string, sessionId: string): Field[] => {
+    const form = forms.get(formId)
+    if (!form || form.element.parentElement !== rendered) return []
+    const eligible = new Map<HTMLElement, Field>()
+    for (const field of fields.values()) {
+      const control = field.accessory?.control ?? field.input
+      if (field.formId === formId && field.sessionId === sessionId && control.isConnected && !control.disabled
+        && !control.closest('[hidden], [inert], [aria-hidden="true"]')) eligible.set(field.row, field)
+    }
+    return Array.from(form.group.children).map(row => eligible.get(row as HTMLElement)).filter((field): field is Field => field !== undefined)
+  }
   const applyFocusRequests = (): void => {
     if (actionPending) return
     for (const field of fields.values()) {
       const requested = Number(field.node.props.focusRequest ?? 0)
       if (requested <= field.focused && (field.node.props.autoFocus !== true || field.autoFocused)) continue
       field.focused = requested; field.autoFocused = true; (field.accessory?.control ?? field.input).focus()
+    }
+    if (disposed || preferences.opened || !active) return
+    const pendingForms = new Map([...forms].filter(([, form]) => form.initialFocusPending).map(([id, form]) => [form.element, { id, form }]))
+    for (const shell of rendered.querySelectorAll<HTMLFormElement>(':scope > form')) {
+      const pending = pendingForms.get(shell)
+      if (!pending) continue
+      const first = orderedFormFields(pending.id, active.sessionId)[0]
+      if (!first) continue
+      pending.form.initialFocusPending = false
+      if (!rendered.contains(document.activeElement)) (first.accessory?.control ?? first.input).focus()
     }
   }
   const readDateInput = (input: HTMLInputElement, type: unknown, projected?: unknown): string | null => {
@@ -664,7 +685,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         shell.className = 'flex min-w-0 flex-col gap-4'; shell.setAttribute('aria-label', 'Extension Form')
         group.className = 'flex min-w-0 flex-col gap-3'; group.dataset.slot = 'field-group'
         actions.className = 'flex flex-wrap gap-2 border-t border-border pt-3'
-        shell.append(group, actions); current = { element: shell, group, actions }; forms.set(formId, current)
+        shell.append(group, actions); current = { element: shell, group, actions, initialFocusPending: true }; forms.set(formId, current)
         shell.addEventListener('submit', event => { event.preventDefault(); current!.actions.querySelector<HTMLButtonElement>('button')?.click() })
         shell.addEventListener('keydown', event => {
           if (disposed || preferences.opened || active?.sessionId !== sessionId || forms.get(formId) !== current || shell.parentElement !== rendered) return
@@ -672,13 +693,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           if ((tab || arrow) && !event.defaultPrevented && !event.isComposing && event.keyCode !== 229 && !event.metaKey && !event.ctrlKey && !event.altKey) {
             const target = event.target as HTMLElement | null
             if (!target || target !== document.activeElement || target.closest('[hidden], [inert], [aria-hidden="true"]')) return
-            const eligible = new Map<HTMLElement, Field>()
-            for (const field of fields.values()) {
-              const control = field.accessory?.control ?? field.input
-              if (field.formId === formId && field.sessionId === sessionId && control.isConnected && !control.disabled
-                && !control.closest('[hidden], [inert], [aria-hidden="true"]')) eligible.set(field.row, field)
-            }
-            const ordered = Array.from(current!.group.children).map(row => eligible.get(row as HTMLElement)).filter((field): field is Field => field !== undefined)
+            const ordered = orderedFormFields(formId, sessionId)
             const controls = tab
               ? [...ordered.flatMap(field => Array.from(field.row.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement>('input,textarea,select,button'))),
                 ...(current!.actions.childElementCount > 1 ? Array.from(current!.actions.querySelectorAll<HTMLButtonElement>('button')) : [])]

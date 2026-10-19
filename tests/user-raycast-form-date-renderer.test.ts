@@ -20,7 +20,7 @@ test('date and local date-time controls keep exact projected instants on focus, 
  try{
   const day=f.document.querySelector<HTMLInputElement>('input[aria-label="Day"]')!,when=f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!
   assert.equal(day.type,'date');assert.equal(when.type,'datetime-local');assert.equal(day.value,'2026-10-02');assert.equal(day.min,'2026-10-01');assert.equal(day.max,'2026-10-31');assert.equal(when.valueAsNumber,Date.parse('2026-10-03T14:30:15.250Z'));assert.equal(when.step,'any')
-  when.focus();await flush();assert.equal(f.events.find(e=>e.kind==='fieldFocused').value,'2026-10-03T14:30:15.250Z')
+  when.focus();await flush();assert.equal(f.events.find(e=>e.kind==='fieldFocused'&&e.eventId==='field-when').value,'2026-10-03T14:30:15.250Z')
   when.value='';when.dispatchEvent(new f.dom.window.Event('input',{bubbles:true}));await flush();assert.equal(f.events.find(e=>e.kind==='fieldChanged').value,null)
  }finally{f.close();if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous}
 })
@@ -41,13 +41,13 @@ test('nonexistent local times and out-of-range dates stay visible and block edit
 test('unchanged date projections retain exact milliseconds and late DST folds in four time zones',async()=>{
  const previous=process.env.TZ
  try{for(const [zone,instant]of [['UTC','2026-10-03T14:30:15.250Z'],['America/New_York','2026-11-01T06:30:15.123Z'],['Australia/Lord_Howe','2026-04-04T15:15:15.123Z'],['Pacific/Auckland','2026-04-04T14:15:15.123Z']]){
-  process.env.TZ=zone;const f=await setup();try{f.emit(1,dates(instant));const when=f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!,date=new Date(instant!),wall=new Date(0);wall.setUTCFullYear(date.getFullYear(),date.getMonth(),date.getDate());wall.setUTCHours(date.getHours(),date.getMinutes(),date.getSeconds(),date.getMilliseconds());assert.equal(when.valueAsNumber,wall.getTime());when.focus();await flush();assert.equal(f.events.find(e=>e.kind==='fieldFocused').value,instant);when.blur();await flush();assert.equal(f.events.find(e=>e.kind==='fieldBlurred').value,instant);assert.equal(f.events.filter(e=>e.kind==='fieldChanged').length,0)}finally{f.close()}
+  process.env.TZ=zone;const f=await setup();try{f.emit(1,dates(instant));const when=f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!,date=new Date(instant!),wall=new Date(0);wall.setUTCFullYear(date.getFullYear(),date.getMonth(),date.getDate());wall.setUTCHours(date.getHours(),date.getMinutes(),date.getSeconds(),date.getMilliseconds());assert.equal(when.valueAsNumber,wall.getTime());when.focus();await flush();assert.equal(f.events.find(e=>e.kind==='fieldFocused'&&e.eventId==='field-when').value,instant);when.blur();await flush();assert.equal(f.events.find(e=>e.kind==='fieldBlurred'&&e.eventId==='field-when').value,instant);assert.equal(f.events.filter(e=>e.kind==='fieldChanged').length,0)}finally{f.close()}
  }}finally{if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous}
 })
 
 test('year 1 and 10000 stay exact, while unsupported calendar years remain visible failures rather than null submissions',async()=>{
  const previous=process.env.TZ;process.env.TZ='UTC';const f=await setup()
- try{let revision=0;for(const instant of ['0001-01-01T00:00:00.123Z','+010000-01-01T00:00:00.456Z']){f.emit(++revision,dates(instant));const when=f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!;assert.equal(when.valueAsNumber,Date.parse(instant));when.focus();await flush();assert.equal(f.events.filter(e=>e.kind==='fieldFocused').at(-1).value,instant);when.blur();await flush()}
+ try{let revision=0;for(const instant of ['0001-01-01T00:00:00.123Z','+010000-01-01T00:00:00.456Z']){f.emit(++revision,dates(instant));const when=f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!;assert.equal(when.valueAsNumber,Date.parse(instant));when.focus();await flush();assert.equal(f.events.filter(e=>e.kind==='fieldFocused'&&e.eventId==='field-when').at(-1).value,instant);when.blur();await flush()}
   f.emit(++revision,dates('0000-01-01T00:00:00.000Z'));const when=f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!;assert.equal(when.value,'');assert.equal(when.getAttribute('aria-invalid'),'true');assert.match(f.document.body.textContent??'',/cannot display this year/);when.dispatchEvent(new f.dom.window.KeyboardEvent('keydown',{key:'Enter',ctrlKey:true,bubbles:true}));await flush();assert.equal(f.events.filter(e=>e.kind==='action').length,0)
  }finally{f.close();if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous}
 })
