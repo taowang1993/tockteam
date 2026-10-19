@@ -1,0 +1,1712 @@
+{
+  "schemaVersion": 1,
+  "beads": "tockteam-qwzg.7.6",
+  "sourceCheckpoint": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
+  "publicationBase": "19fb54b4",
+  "input": {
+    "path": "/tmp/raycast-runtime-notice-inventory-20261020-a.json",
+    "sha256": "8fee63a017fcaab383a21df77482266b54e7296dece373564944589d80467b50",
+    "script": "/tmp/raycast-runtime-notice-inventory-20261020-a.mjs",
+    "scriptSha256": "51d97dd93306861a1b42b4a0beab4bcbac97c927889c8e70260ac32fc1f1f1f1",
+    "scriptPinTiming": "Helper reported this hash was captured before final D after its last edit; parent compared current script bytes afterward. Earlier A/B/C script variants are not assigned this final hash."
+  },
+  "inventory": {
+    "title": "Static and bounded-build runtime notice inventory (not legal clearance)",
+    "generatedAt": "2026-10-19T20:02:26.051Z",
+    "scope": "First-party buildUserRaycast output only; no selected extension build, runtime, or package lifecycle execution.",
+    "build": {
+      "builder": "scripts/user-raycast-build.mjs:buildUserRaycast",
+      "outputRoot": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime",
+      "directoryMode": 493,
+      "childAndApiBundles": [
+        {
+          "name": "child.mjs",
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/child.mjs",
+          "bytes": 770702,
+          "sha256": "1c12fd6533885f0d4d50baeff2f41e6845d5dfa33c13e501b80a5583b35503e6"
+        },
+        {
+          "name": "api.mjs",
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/api.mjs",
+          "bytes": 191704,
+          "sha256": "5c0b23905adb1d96a22fd05019279ad5bf041acc82089befc4073259b645c0bb"
+        }
+      ],
+      "outputFiles": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/api.mjs",
+          "bytes": 191704,
+          "sha256": "5c0b23905adb1d96a22fd05019279ad5bf041acc82089befc4073259b645c0bb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/child.mjs",
+          "bytes": 770702,
+          "sha256": "1c12fd6533885f0d4d50baeff2f41e6845d5dfa33c13e501b80a5583b35503e6"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/_nodable_entities.LICENSE",
+          "bytes": 1381,
+          "sha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/character-entities@2.0.2.LICENSE",
+          "bytes": 1099,
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/color-convert@2.0.1.LICENSE",
+          "bytes": 1087,
+          "sha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/color-name@1.1.4.LICENSE",
+          "bytes": 1085,
+          "sha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/color-string@1.9.1.LICENSE",
+          "bytes": 1082,
+          "sha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/color@4.2.3.LICENSE",
+          "bytes": 1059,
+          "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/decode-named-character-reference@1.3.0.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/devlop@1.1.0.LICENSE",
+          "bytes": 1099,
+          "sha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/fast-xml-builder.LICENSE",
+          "bytes": 1077,
+          "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/fast-xml-parser.LICENSE",
+          "bytes": 1073,
+          "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/inventory.json",
+          "bytes": 13306,
+          "sha256": "3b9783d2c0101caa7817c7ef7fc7115e4b4ba686f8ef96936ac3e0e808b07c74"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/is-arrayish@0.3.4.LICENSE",
+          "bytes": 1077,
+          "sha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/longest-streak@3.1.0.LICENSE",
+          "bytes": 1106,
+          "sha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/lucide.LICENSE",
+          "bytes": 880,
+          "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/markdown-table@3.0.4.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE",
+          "bytes": 1099,
+          "sha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE",
+          "bytes": 1150,
+          "sha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/mdast-util-to-string@4.0.0.LICENSE",
+          "bytes": 1099,
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-factory-destination@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-factory-label@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-factory-space@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-factory-title@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-character@2.1.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-chunked@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-encode@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/micromark@4.0.2.LICENSE",
+          "bytes": 1094,
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/path-expression-matcher.LICENSE",
+          "bytes": 1056,
+          "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/raycast-builtin-image-provenance.json",
+          "bytes": 153847,
+          "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/simple-swizzle@0.2.4.LICENSE",
+          "bytes": 1077,
+          "sha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/strnum.LICENSE",
+          "bytes": 1077,
+          "sha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/unist-util-is@6.0.1.LICENSE",
+          "bytes": 1099,
+          "sha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE",
+          "bytes": 1099,
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE",
+          "bytes": 1099,
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/unist-util-visit@5.1.0.LICENSE",
+          "bytes": 1099,
+          "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/zwitch@2.0.4.LICENSE",
+          "bytes": 1099,
+          "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+        }
+      ]
+    },
+    "sourcePins": [
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs",
+        "bytes": 5872,
+        "sha256": "d6d1537e56f5b33f5f6295285b4ccb50a7722c67c125c3f09761bb452b79f832",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-icon-build.mjs",
+        "bytes": 6173,
+        "sha256": "729b7cca65deade1d2253e8da0056a352b5f79d67022b4f817b11a4267b4f80d",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+        "bytes": 63660,
+        "sha256": "c4304023c3a5042bb4626cd7bf067480a15a7aaab6c17912ae2c6d3bdf554d9b",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+        "bytes": 81510,
+        "sha256": "28e9d960ddd9ba0b984f8faf5665027e9bd2ccc28825545f789a453ee296ed0b",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-builtin-image-data.ts",
+        "bytes": 233867,
+        "sha256": "dd50314a2e1644ab60ed2f06a4b5e34a0a6a35cb7ed7dac7630bbd863b2ff5b1",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-constants.ts",
+        "bytes": 15182,
+        "sha256": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-icon-mapping.mjs",
+        "bytes": 6488,
+        "sha256": "725a8cadc8016cdb15385daef27fa4e0cc3241eb325bb24261c02fde8d3d724b",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-owned-glyphs.mjs",
+        "bytes": 13539,
+        "sha256": "39b524c305eec598d0e4b12e68ec764bedd4d562bbd1b28b4e182e8038e19f6f",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/assets/raycast/builtin-image-provenance.json",
+        "bytes": 153847,
+        "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/package.json",
+        "bytes": 12367,
+        "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/pnpm-lock.yaml",
+        "bytes": 579061,
+        "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/plugins/trusted-raycast/package.json",
+        "bytes": 527,
+        "sha256": "1ac8502b13f0325c002a64f29f5e2ed5d31fcaa1bad7f36ceea59facbe0f6838",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-descriptors.ts",
+        "bytes": 2648,
+        "sha256": "0cfd4354fa0bc95dc97321f3021bd11ba50f3dd304842879e23a0915d8868f0e",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/THIRD_PARTY_NOTICES.md",
+        "bytes": 22386,
+        "sha256": "9b733996af844ca7a7df0bd270f9b379b0dcd8045a38b6d5a3f59f59598c93fe",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/build.mjs",
+        "bytes": 15875,
+        "sha256": "e6c5bff66f3f31842dfeaea0b7d7c79e6731c2783dd3c0b3debaefa972cc8f5c",
+        "unchangedAfterBuild": true
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+        "bytes": 44989,
+        "sha256": "bb3d4036679f68653acfe05964ff62c8cfb512dfcc7eec052cc274cea385ce1c",
+        "unchangedAfterBuild": true
+      }
+    ],
+    "noticeInventory": {
+      "file": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/inventory.json",
+      "bytes": 13306,
+      "sha256": "3b9783d2c0101caa7817c7ef7fc7115e4b4ba686f8ef96936ac3e0e808b07c74",
+      "packageCount": 47,
+      "copiedUpstreamNoticeCount": 46,
+      "supplementalNoticeCount": 1,
+      "entries": [
+        {
+          "name": "fast-xml-parser",
+          "version": "5.7.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "explicit child parser alias/dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser",
+          "noticeFile": "fast-xml-parser.LICENSE",
+          "noticeBytes": 1073,
+          "noticeSha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/LICENSE",
+          "licenseSourceBytes": 1073,
+          "licenseSourceSha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "@nodable/entities",
+          "version": "2.1.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "explicit child parser alias/dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@nodable+entities@2.1.1/node_modules/@nodable/entities",
+          "noticeFile": "_nodable_entities.LICENSE",
+          "noticeBytes": 1381,
+          "noticeSha256": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+          "noticeKind": "supplemental-generated",
+          "licenseSourcePath": null,
+          "licenseSourceBytes": null,
+          "licenseSourceSha256": null,
+          "emittedMatchesSourceBytes": null,
+          "supplementalReason": "Builder allows only @nodable/entities with package metadata declaring MIT; notice labels itself supplemental and states that package has no standalone license text."
+        },
+        {
+          "name": "fast-xml-builder",
+          "version": "1.2.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "explicit child parser alias/dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder",
+          "noticeFile": "fast-xml-builder.LICENSE",
+          "noticeBytes": 1077,
+          "noticeSha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/fast-xml-builder@1.2.0/node_modules/fast-xml-builder/LICENSE",
+          "licenseSourceBytes": 1077,
+          "licenseSourceSha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "path-expression-matcher",
+          "version": "1.5.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "explicit child parser alias/dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher",
+          "noticeFile": "path-expression-matcher.LICENSE",
+          "noticeBytes": 1056,
+          "noticeSha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/path-expression-matcher@1.5.0/node_modules/path-expression-matcher/LICENSE",
+          "licenseSourceBytes": 1056,
+          "licenseSourceSha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "strnum",
+          "version": "2.2.3",
+          "declaredLicense": "MIT",
+          "collectionReason": "explicit child parser alias/dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum",
+          "noticeFile": "strnum.LICENSE",
+          "noticeBytes": 1077,
+          "noticeSha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/strnum@2.2.3/node_modules/strnum/LICENSE",
+          "licenseSourceBytes": 1077,
+          "licenseSourceSha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "lucide",
+          "version": "0.473.0",
+          "declaredLicense": "ISC",
+          "collectionReason": "generated vector notice retained without adding Lucide to runtime bundle",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/lucide@0.473.0/node_modules/lucide/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/lucide@0.473.0/node_modules/lucide",
+          "noticeFile": "lucide.LICENSE",
+          "noticeBytes": 880,
+          "noticeSha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/lucide@0.473.0/node_modules/lucide/LICENSE",
+          "licenseSourceBytes": 880,
+          "licenseSourceSha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "color",
+          "version": "4.2.3",
+          "declaredLicense": "MIT",
+          "collectionReason": "color palette package and installed dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color",
+          "noticeFile": "color@4.2.3.LICENSE",
+          "noticeBytes": 1059,
+          "noticeSha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color@4.2.3/node_modules/color/LICENSE",
+          "licenseSourceBytes": 1059,
+          "licenseSourceSha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "color-convert",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "color palette package and installed dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert",
+          "noticeFile": "color-convert@2.0.1.LICENSE",
+          "noticeBytes": 1087,
+          "noticeSha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/LICENSE",
+          "licenseSourceBytes": 1087,
+          "licenseSourceSha256": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "color-string",
+          "version": "1.9.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "color palette package and installed dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string",
+          "noticeFile": "color-string@1.9.1.LICENSE",
+          "noticeBytes": 1082,
+          "noticeSha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-string@1.9.1/node_modules/color-string/LICENSE",
+          "licenseSourceBytes": 1082,
+          "licenseSourceSha256": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "color-name",
+          "version": "1.1.4",
+          "declaredLicense": "MIT",
+          "collectionReason": "color palette package and installed dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name",
+          "noticeFile": "color-name@1.1.4.LICENSE",
+          "noticeBytes": 1085,
+          "noticeSha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/LICENSE",
+          "licenseSourceBytes": 1085,
+          "licenseSourceSha256": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "simple-swizzle",
+          "version": "0.2.4",
+          "declaredLicense": "MIT",
+          "collectionReason": "color palette package and installed dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle",
+          "noticeFile": "simple-swizzle@0.2.4.LICENSE",
+          "noticeBytes": 1077,
+          "noticeSha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/simple-swizzle@0.2.4/node_modules/simple-swizzle/LICENSE",
+          "licenseSourceBytes": 1077,
+          "licenseSourceSha256": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "is-arrayish",
+          "version": "0.3.4",
+          "declaredLicense": "MIT",
+          "collectionReason": "color palette package and installed dependency closure",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish",
+          "noticeFile": "is-arrayish@0.3.4.LICENSE",
+          "noticeBytes": 1077,
+          "noticeSha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/is-arrayish@0.3.4/node_modules/is-arrayish/LICENSE",
+          "licenseSourceBytes": 1077,
+          "licenseSourceSha256": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "mdast-util-to-string",
+          "version": "4.0.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-to-string@4.0.0/node_modules/mdast-util-to-string/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-to-string@4.0.0/node_modules/mdast-util-to-string",
+          "noticeFile": "mdast-util-to-string@4.0.0.LICENSE",
+          "noticeBytes": 1099,
+          "noticeSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-to-string@4.0.0/node_modules/mdast-util-to-string/LICENSE",
+          "licenseSourceBytes": 1099,
+          "licenseSourceSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "character-entities",
+          "version": "2.0.2",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/character-entities@2.0.2/node_modules/character-entities/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/character-entities@2.0.2/node_modules/character-entities",
+          "noticeFile": "character-entities@2.0.2.LICENSE",
+          "noticeBytes": 1099,
+          "noticeSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/character-entities@2.0.2/node_modules/character-entities/LICENSE",
+          "licenseSourceBytes": 1099,
+          "licenseSourceSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "decode-named-character-reference",
+          "version": "1.3.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/decode-named-character-reference@1.3.0/node_modules/decode-named-character-reference/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/decode-named-character-reference@1.3.0/node_modules/decode-named-character-reference",
+          "noticeFile": "decode-named-character-reference@1.3.0.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/decode-named-character-reference@1.3.0/node_modules/decode-named-character-reference/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-chunked",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-chunked@2.0.1/node_modules/micromark-util-chunked/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-chunked@2.0.1/node_modules/micromark-util-chunked",
+          "noticeFile": "micromark-util-chunked@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-chunked@2.0.1/node_modules/micromark-util-chunked/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-combine-extensions",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-combine-extensions@2.0.1/node_modules/micromark-util-combine-extensions/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-combine-extensions@2.0.1/node_modules/micromark-util-combine-extensions",
+          "noticeFile": "micromark-util-combine-extensions@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-combine-extensions@2.0.1/node_modules/micromark-util-combine-extensions/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-decode-numeric-character-reference",
+          "version": "2.0.2",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-decode-numeric-character-reference@2.0.2/node_modules/micromark-util-decode-numeric-character-reference/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-decode-numeric-character-reference@2.0.2/node_modules/micromark-util-decode-numeric-character-reference",
+          "noticeFile": "micromark-util-decode-numeric-character-reference@2.0.2.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-decode-numeric-character-reference@2.0.2/node_modules/micromark-util-decode-numeric-character-reference/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-encode",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-encode@2.0.1/node_modules/micromark-util-encode/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-encode@2.0.1/node_modules/micromark-util-encode",
+          "noticeFile": "micromark-util-encode@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-encode@2.0.1/node_modules/micromark-util-encode/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-normalize-identifier",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-normalize-identifier@2.0.1/node_modules/micromark-util-normalize-identifier/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-normalize-identifier@2.0.1/node_modules/micromark-util-normalize-identifier",
+          "noticeFile": "micromark-util-normalize-identifier@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-normalize-identifier@2.0.1/node_modules/micromark-util-normalize-identifier/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-character",
+          "version": "2.1.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-character@2.1.1/node_modules/micromark-util-character/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-character@2.1.1/node_modules/micromark-util-character",
+          "noticeFile": "micromark-util-character@2.1.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-character@2.1.1/node_modules/micromark-util-character/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-sanitize-uri",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-sanitize-uri@2.0.1/node_modules/micromark-util-sanitize-uri/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-sanitize-uri@2.0.1/node_modules/micromark-util-sanitize-uri",
+          "noticeFile": "micromark-util-sanitize-uri@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-sanitize-uri@2.0.1/node_modules/micromark-util-sanitize-uri/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark",
+          "version": "4.0.2",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark",
+          "noticeFile": "micromark@4.0.2.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark@4.0.2_supports-color@7.2.0/node_modules/micromark/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-factory-space",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-space@2.0.1/node_modules/micromark-factory-space/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-space@2.0.1/node_modules/micromark-factory-space",
+          "noticeFile": "micromark-factory-space@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-space@2.0.1/node_modules/micromark-factory-space/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-classify-character",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-classify-character@2.0.1/node_modules/micromark-util-classify-character/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-classify-character@2.0.1/node_modules/micromark-util-classify-character",
+          "noticeFile": "micromark-util-classify-character@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-classify-character@2.0.1/node_modules/micromark-util-classify-character/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-resolve-all",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-resolve-all@2.0.1/node_modules/micromark-util-resolve-all/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-resolve-all@2.0.1/node_modules/micromark-util-resolve-all",
+          "noticeFile": "micromark-util-resolve-all@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-resolve-all@2.0.1/node_modules/micromark-util-resolve-all/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-core-commonmark",
+          "version": "2.0.3",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark",
+          "noticeFile": "micromark-core-commonmark@2.0.3.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-subtokenize",
+          "version": "2.1.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-subtokenize@2.1.0/node_modules/micromark-util-subtokenize/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-subtokenize@2.1.0/node_modules/micromark-util-subtokenize",
+          "noticeFile": "micromark-util-subtokenize@2.1.0.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-subtokenize@2.1.0/node_modules/micromark-util-subtokenize/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-factory-destination",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-destination@2.0.1/node_modules/micromark-factory-destination/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-destination@2.0.1/node_modules/micromark-factory-destination",
+          "noticeFile": "micromark-factory-destination@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-destination@2.0.1/node_modules/micromark-factory-destination/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-factory-label",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-label@2.0.1/node_modules/micromark-factory-label/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-label@2.0.1/node_modules/micromark-factory-label",
+          "noticeFile": "micromark-factory-label@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-label@2.0.1/node_modules/micromark-factory-label/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-factory-title",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-title@2.0.1/node_modules/micromark-factory-title/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-title@2.0.1/node_modules/micromark-factory-title",
+          "noticeFile": "micromark-factory-title@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-title@2.0.1/node_modules/micromark-factory-title/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-factory-whitespace",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-whitespace@2.0.1/node_modules/micromark-factory-whitespace/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-whitespace@2.0.1/node_modules/micromark-factory-whitespace",
+          "noticeFile": "micromark-factory-whitespace@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-factory-whitespace@2.0.1/node_modules/micromark-factory-whitespace/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-html-tag-name",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-html-tag-name@2.0.1/node_modules/micromark-util-html-tag-name/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-html-tag-name@2.0.1/node_modules/micromark-util-html-tag-name",
+          "noticeFile": "micromark-util-html-tag-name@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-html-tag-name@2.0.1/node_modules/micromark-util-html-tag-name/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-util-decode-string",
+          "version": "2.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-decode-string@2.0.1/node_modules/micromark-util-decode-string/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-decode-string@2.0.1/node_modules/micromark-util-decode-string",
+          "noticeFile": "micromark-util-decode-string@2.0.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-util-decode-string@2.0.1/node_modules/micromark-util-decode-string/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "unist-util-stringify-position",
+          "version": "4.0.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-stringify-position@4.0.0/node_modules/unist-util-stringify-position/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-stringify-position@4.0.0/node_modules/unist-util-stringify-position",
+          "noticeFile": "unist-util-stringify-position@4.0.0.LICENSE",
+          "noticeBytes": 1099,
+          "noticeSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-stringify-position@4.0.0/node_modules/unist-util-stringify-position/LICENSE",
+          "licenseSourceBytes": 1099,
+          "licenseSourceSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "mdast-util-from-markdown",
+          "version": "2.0.3",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown",
+          "noticeFile": "mdast-util-from-markdown@2.0.3.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-from-markdown@2.0.3_supports-color@7.2.0/node_modules/mdast-util-from-markdown/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "devlop",
+          "version": "1.1.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/devlop@1.1.0/node_modules/devlop/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/devlop@1.1.0/node_modules/devlop",
+          "noticeFile": "devlop@1.1.0.LICENSE",
+          "noticeBytes": 1099,
+          "noticeSha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/devlop@1.1.0/node_modules/devlop/LICENSE",
+          "licenseSourceBytes": 1099,
+          "licenseSourceSha256": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "markdown-table",
+          "version": "3.0.4",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/markdown-table@3.0.4/node_modules/markdown-table/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/markdown-table@3.0.4/node_modules/markdown-table",
+          "noticeFile": "markdown-table@3.0.4.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/markdown-table@3.0.4/node_modules/markdown-table/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "zwitch",
+          "version": "2.0.4",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/zwitch@2.0.4/node_modules/zwitch/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/zwitch@2.0.4/node_modules/zwitch",
+          "noticeFile": "zwitch@2.0.4.LICENSE",
+          "noticeBytes": 1099,
+          "noticeSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/zwitch@2.0.4/node_modules/zwitch/LICENSE",
+          "licenseSourceBytes": 1099,
+          "licenseSourceSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "mdast-util-to-markdown",
+          "version": "2.1.2",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-to-markdown@2.1.2/node_modules/mdast-util-to-markdown/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-to-markdown@2.1.2/node_modules/mdast-util-to-markdown",
+          "noticeFile": "mdast-util-to-markdown@2.1.2.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-to-markdown@2.1.2/node_modules/mdast-util-to-markdown/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "longest-streak",
+          "version": "3.1.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/longest-streak@3.1.0/node_modules/longest-streak/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/longest-streak@3.1.0/node_modules/longest-streak",
+          "noticeFile": "longest-streak@3.1.0.LICENSE",
+          "noticeBytes": 1106,
+          "noticeSha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/longest-streak@3.1.0/node_modules/longest-streak/LICENSE",
+          "licenseSourceBytes": 1106,
+          "licenseSourceSha256": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "unist-util-is",
+          "version": "6.0.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-is@6.0.1/node_modules/unist-util-is/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-is@6.0.1/node_modules/unist-util-is",
+          "noticeFile": "unist-util-is@6.0.1.LICENSE",
+          "noticeBytes": 1099,
+          "noticeSha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-is@6.0.1/node_modules/unist-util-is/LICENSE",
+          "licenseSourceBytes": 1099,
+          "licenseSourceSha256": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "unist-util-visit-parents",
+          "version": "6.0.2",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-visit-parents@6.0.2/node_modules/unist-util-visit-parents/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-visit-parents@6.0.2/node_modules/unist-util-visit-parents",
+          "noticeFile": "unist-util-visit-parents@6.0.2.LICENSE",
+          "noticeBytes": 1099,
+          "noticeSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-visit-parents@6.0.2/node_modules/unist-util-visit-parents/LICENSE",
+          "licenseSourceBytes": 1099,
+          "licenseSourceSha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "unist-util-visit",
+          "version": "5.1.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-visit@5.1.0/node_modules/unist-util-visit/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-visit@5.1.0/node_modules/unist-util-visit",
+          "noticeFile": "unist-util-visit@5.1.0.LICENSE",
+          "noticeBytes": 1099,
+          "noticeSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/unist-util-visit@5.1.0/node_modules/unist-util-visit/LICENSE",
+          "licenseSourceBytes": 1099,
+          "licenseSourceSha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "mdast-util-phrasing",
+          "version": "4.1.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-phrasing@4.1.0/node_modules/mdast-util-phrasing/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-phrasing@4.1.0/node_modules/mdast-util-phrasing",
+          "noticeFile": "mdast-util-phrasing@4.1.0.LICENSE",
+          "noticeBytes": 1150,
+          "noticeSha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-phrasing@4.1.0/node_modules/mdast-util-phrasing/LICENSE",
+          "licenseSourceBytes": 1150,
+          "licenseSourceSha256": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "mdast-util-gfm-table",
+          "version": "2.0.0",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table",
+          "noticeFile": "mdast-util-gfm-table@2.0.0.LICENSE",
+          "noticeBytes": 1099,
+          "noticeSha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/mdast-util-gfm-table@2.0.0_supports-color@7.2.0/node_modules/mdast-util-gfm-table/LICENSE",
+          "licenseSourceBytes": 1099,
+          "licenseSourceSha256": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        },
+        {
+          "name": "micromark-extension-gfm-table",
+          "version": "2.1.1",
+          "declaredLicense": "MIT",
+          "collectionReason": "child bundle package found in esbuild metafile inputs",
+          "packageJson": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table/package.json",
+          "packageRoot": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table",
+          "noticeFile": "micromark-extension-gfm-table@2.1.1.LICENSE",
+          "noticeBytes": 1094,
+          "noticeSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "noticeKind": "copied-upstream-license",
+          "licenseSourcePath": "/Users/taowang/projects/tockteam/node_modules/.pnpm/micromark-extension-gfm-table@2.1.1/node_modules/micromark-extension-gfm-table/LICENSE",
+          "licenseSourceBytes": 1094,
+          "licenseSourceSha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+          "emittedMatchesSourceBytes": true,
+          "supplementalReason": null
+        }
+      ]
+    },
+    "bundledVsExternal": {
+      "builderRules": [
+        "fast-xml-parser and its direct package dependencies are explicit aliases used by the child build.",
+        "The child esbuild result contributes package names found in its bundled metafile inputs.",
+        "Lucide is retained for generated vector notice provenance although it is not added as a runtime bundle dependency.",
+        "The installed dependency closure of color is retained for Host/browser palette runtime notices.",
+        "The child build explicitly externalizes react, react-reconciler and ./api.mjs. The API build uses packages: external. The observed emitted from-clause strings below are not a complete import/require/dynamic-load census, and do not prove final package resolution or notice embedding."
+      ],
+      "sourceRetentionEvidence": [
+        {
+          "path": "scripts/build.mjs",
+          "lines": "113-119",
+          "statement": "The product build calls three selected-extension builders separately, then calls the first-party buildUserRaycast output builder."
+        },
+        {
+          "path": "package.json",
+          "lines": "39-50,166-176,188-198",
+          "statement": "The distribution file allowlist includes trusted Raycast extension archives and dist/user-raycast runtime output."
+        },
+        {
+          "path": "scripts/stage-dsh.mjs",
+          "lines": "1082-1087",
+          "statement": "Staging copies the selected THIRD_PARTY_NOTICES.md into the DSH runtime."
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "lines": "290-339",
+          "statement": "Root notice text describes Google Translate, Kaomoji, and color runtime license material; final product package inclusion is outside this bounded build."
+        },
+        {
+          "path": "scripts/trusted-raycast-can-i-use-artifact.mjs",
+          "lines": "345-365,480-500",
+          "statement": "Can I Use candidate artifact generation includes LICENSE-INVENTORY.json, THIRD_PARTY_NOTICES.md, LICENSE-FILES, source/runtime checksums, and capsule legal files."
+        }
+      ],
+      "rootNoticeStatements": {
+        "trustedRaycastSectionPresent": true,
+        "kaomojiSectionPresent": true,
+        "colorRuntimeSectionPresent": true,
+        "lucideSectionPresent": true,
+        "userRaycastNoticeDestinationMentioned": true,
+        "packageFilesIncludesRuntimeOutput": true
+      },
+      "separateSelectedExtensionPins": [
+        {
+          "extensionId": "google-translate",
+          "sourceRevision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+          "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+          "vendorFile": "google-translate.tar",
+          "sourceEntry": "src/translate.tsx"
+        },
+        {
+          "extensionId": "kaomoji-search",
+          "sourceRevision": "b7845053e3f39dadcf984217be5249fb51ab2ce8",
+          "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+          "vendorFile": "kaomoji-search.tar",
+          "sourceEntry": "src/index.tsx"
+        },
+        {
+          "extensionId": "can-i-use",
+          "sourceRevision": "186d955eda64f9e956b25a3fdf5566b1d38f57f2",
+          "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+          "vendorFile": "can-i-use.tar",
+          "sourceEntry": "src/index.tsx"
+        }
+      ],
+      "selectedExtensionNoticeScope": "Root notice text records Google Translate and Kaomoji archive/runtime license information; the Can I Use artifact generator records its own LICENSE-INVENTORY.json and THIRD_PARTY_NOTICES.md. The three descriptors pin extension IDs, revisions, artifact digests and source entry paths. This bounded build did not invoke those builders, inspect derived extension bundles, or claim final package inclusion.",
+      "trustedRaycastPackage": {
+        "name": "@tockteam/trusted-raycast",
+        "version": "0.1.0",
+        "exports": [
+          ".",
+          "./host",
+          "./contract",
+          "./runtime",
+          "./renderer",
+          "./package.json"
+        ],
+        "files": [
+          "dist/**"
+        ]
+      },
+      "observedFromClauseSpecifiers": {
+        "child.mjs": [
+          "./api.mjs",
+          "node:async_hooks",
+          "node:crypto",
+          "node:fs",
+          "node:module",
+          "node:path",
+          "node:sqlite",
+          "node:url",
+          "node:zlib",
+          "react",
+          "react-reconciler"
+        ],
+        "api.mjs": [
+          "node:crypto",
+          "node:http",
+          "node:path",
+          "node:url",
+          "react"
+        ]
+      },
+      "moduleObservationScope": "Static ES module from clauses only; excludes side-effect imports, require and dynamic imports. No exhaustive module closure claim."
+    },
+    "builtinImages": {
+      "generatedSource": {
+        "path": "/Users/taowang/projects/tockteam/src/user-raycast-builtin-image-data.ts",
+        "bytes": 233867,
+        "sha256": "dd50314a2e1644ab60ed2f06a4b5e34a0a6a35cb7ed7dac7630bbd863b2ff5b1"
+      },
+      "provenanceCopiedFile": {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke/runtime/third-party-notices/raycast-builtin-image-provenance.json",
+        "bytes": 153847,
+        "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+        "exactSourceCopy": true
+      },
+      "provenance": {
+        "schemaVersion": 1,
+        "sdkSha256": "1784c5f2adec5676e34d75950ebe25c12c4615df0d91a4ed596903a18bf4a2b3",
+        "mappingSha256": "725a8cadc8016cdb15385daef27fa4e0cc3241eb325bb24261c02fde8d3d724b",
+        "ownedShapesSha256": "39b524c305eec598d0e4b12e68ec764bedd4d562bbd1b28b4e182e8038e19f6f",
+        "iconDataSha256": "853c750f439d64d45c16bbe632f6789dd4911b0186ce1a491bb4c524926fb786",
+        "lucide": {
+          "version": "0.473.0",
+          "license": "ISC",
+          "licenseSha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+          "libraryEntrySha256": "489905cefbe4be599ec2100a478498d75711d3358235e678bd56f8807585eb05",
+          "sharedAttributesSha256": "02b014c05a82c5bbfc9b12e6af9c37eb89bb356a8c19c4b489ca2a4145cbe15c"
+        },
+        "entryCount": 458,
+        "countsByKind": {
+          "lucide": 315,
+          "owned": 143
+        },
+        "checkedDataEntries": 458,
+        "everyGeneratedLiteralMatchesRecordedDataSha256": true
+      },
+      "generatedSourceEvidence": "scripts/user-raycast-icon-build.mjs documents the generation algorithm, pins Lucide 0.473.0/ISC license hash, checks 458 grouped literals from 477 names, records Lucide module hashes and owned-shape/mapping hashes; static inventory compared generated object literals to the copied provenance hashes without executing Lucide or that generator."
+    },
+    "cleanup": {
+      "temporaryRoot": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke",
+      "outputRootRemoved": true,
+      "absenceChecked": true
+    },
+    "limitations": [
+      "Package metadata license declarations and copied notice bytes are evidence inventory only, not legal review or a redistribution clearance.",
+      "Only the permitted first-party runtime builder was executed; no extension/SDK/dependency lifecycle/build or product staging was run.",
+      "This is not final package/ASAR inspection or release acceptance; selected extension artifact notices are described from source-controlled notice/provenance metadata only.",
+      "External React/react-reconciler resolution and final package retention require separate package-level verification."
+    ]
+  },
+  "independentReview": {
+    "path": "/tmp/raycast-runtime-notice-independent-review-20261020-a.json",
+    "sha256": "3cb7502d5fd9c48fe040d36ee66ac28ef4c41a478d248b6b59a5d37c00fea3ef",
+    "evidence": {
+      "title": "Independent read-only verification of runtime notice inventory",
+      "classification": "Source/evidence review only; not legal clearance, release acceptance, or final-package inspection.",
+      "inputs": {
+        "inventoryJson": {
+          "path": "/tmp/raycast-runtime-notice-inventory-20261020-a.json",
+          "sha256": "8fee63a017fcaab383a21df77482266b54e7296dece373564944589d80467b50"
+        },
+        "inventoryScript": {
+          "path": "/tmp/raycast-runtime-notice-inventory-20261020-a.mjs",
+          "sha256": "51d97dd93306861a1b42b4a0beab4bcbac97c927889c8e70260ac32fc1f1f1f1"
+        }
+      },
+      "verification": {
+        "packages": {
+          "records": 47,
+          "uniqueNameAtVersion": 47,
+          "uniqueNoticeFile": 47,
+          "copiedUpstream": 46,
+          "copiedVerified": {
+            "count": 46,
+            "checks": "Current package.json name/version/license fields match each row; current upstream license file byte count/SHA-256 match recorded source values; emitted/copied bytes equal source bytes.",
+            "mismatches": 0
+          },
+          "supplemental": [
+            {
+              "name": "@nodable/entities",
+              "version": "2.1.1",
+              "declaredLicense": "MIT",
+              "reason": "Builder allows only @nodable/entities with package metadata declaring MIT; notice labels itself supplemental and states that package has no standalone license text.",
+              "metadataChecked": true,
+              "builderGate": "scripts/user-raycast-build.mjs:31-35 only permits missing standalone license text for @nodable/entities when metadata.license is MIT."
+            }
+          ]
+        },
+        "builtinGlyphs": {
+          "staticImageLiterals": 458,
+          "provenanceEntries": 458,
+          "byKind": {
+            "lucide": 315,
+            "owned": 143
+          },
+          "literalHashesChecked": 458,
+          "mismatches": 0,
+          "iconObjectSha256MatchesRecorded": true,
+          "lucide": {
+            "version": "0.473.0",
+            "declaredLicense": "ISC",
+            "currentLicenseSha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+            "matchesInventory": true,
+            "source": "scripts/user-raycast-icon-build.mjs:24-29; current src/user-raycast-builtin-image-data.ts and assets/raycast/builtin-image-provenance.json"
+          }
+        },
+        "sourcePins": {
+          "count": 16,
+          "allRecordedInputsMatchCurrentBytes": true,
+          "entries": [
+            {
+              "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-build.mjs",
+              "sha256": "d6d1537e56f5b33f5f6295285b4ccb50a7722c67c125c3f09761bb452b79f832",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-icon-build.mjs",
+              "sha256": "729b7cca65deade1d2253e8da0056a352b5f79d67022b4f817b11a4267b4f80d",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/src/user-raycast-child.ts",
+              "sha256": "c4304023c3a5042bb4626cd7bf067480a15a7aaab6c17912ae2c6d3bdf554d9b",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-compat-api.ts",
+              "sha256": "28e9d960ddd9ba0b984f8faf5665027e9bd2ccc28825545f789a453ee296ed0b",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/src/user-raycast-builtin-image-data.ts",
+              "sha256": "dd50314a2e1644ab60ed2f06a4b5e34a0a6a35cb7ed7dac7630bbd863b2ff5b1",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/src/user-raycast-image-constants.ts",
+              "sha256": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-icon-mapping.mjs",
+              "sha256": "725a8cadc8016cdb15385daef27fa4e0cc3241eb325bb24261c02fde8d3d724b",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-owned-glyphs.mjs",
+              "sha256": "39b524c305eec598d0e4b12e68ec764bedd4d562bbd1b28b4e182e8038e19f6f",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/assets/raycast/builtin-image-provenance.json",
+              "sha256": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/package.json",
+              "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/pnpm-lock.yaml",
+              "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/plugins/trusted-raycast/package.json",
+              "sha256": "1ac8502b13f0325c002a64f29f5e2ed5d31fcaa1bad7f36ceea59facbe0f6838",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/src/trusted-raycast-descriptors.ts",
+              "sha256": "0cfd4354fa0bc95dc97321f3021bd11ba50f3dd304842879e23a0915d8868f0e",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/THIRD_PARTY_NOTICES.md",
+              "sha256": "9b733996af844ca7a7df0bd270f9b379b0dcd8045a38b6d5a3f59f59598c93fe",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/scripts/build.mjs",
+              "sha256": "e6c5bff66f3f31842dfeaea0b7d7c79e6731c2783dd3c0b3debaefa972cc8f5c",
+              "unchangedInReport": true
+            },
+            {
+              "path": "/Users/taowang/projects/tockteam/scripts/stage-dsh.mjs",
+              "sha256": "bb3d4036679f68653acfe05964ff62c8cfb512dfcc7eec052cc274cea385ce1c",
+              "unchangedInReport": true
+            }
+          ],
+          "canIUseGenerator": {
+            "path": "scripts/trusted-raycast-can-i-use-artifact.mjs",
+            "currentSha256": "356f815de3b746c6038851de33af165fd93893cba3ddf1c02c6d89df85a95ce4",
+            "includedAmongBuildPins": false,
+            "classification": "trace-only current source hash; not pre-run pinned input evidence"
+          }
+        },
+        "retentionTrace": [
+          {
+            "reported": "scripts/build.mjs:113-119",
+            "review": "Accurate: selected-extension builder calls at 113-115 are separate from first-party buildUserRaycast at 116; runtime extension builders follow at 117-119."
+          },
+          {
+            "reported": "package.json:39-50,166-176",
+            "review": "Relevant allowlists exist: npm files includes dist/user-raycast/** at 49; Electron asarUnpack includes it at 174; Electron files includes it at 196."
+          },
+          {
+            "reported": "scripts/stage-dsh.mjs:1082-1087",
+            "review": "Accurate: selected THIRD_PARTY_NOTICES.md is copied into runtime at 1084-1086."
+          },
+          {
+            "reported": "THIRD_PARTY_NOTICES.md:290-339",
+            "review": "Broad range describes selected-extension notice material and the color dependency notice section. It documents intended notice content, not proof of final package inclusion."
+          },
+          {
+            "reported": "scripts/trusted-raycast-can-i-use-artifact.mjs:345-365,480-500",
+            "review": "Relevant candidate artifact lists/creates LICENSE-INVENTORY.json, LICENSE-FILES, THIRD_PARTY_NOTICES.md, checksums and provenance files. Generator is trace-only, not one of the 16 pre-run pins."
+          }
+        ],
+        "buildAndRetention": {
+          "builder": "scripts/user-raycast-build.mjs:71-88",
+          "currentSourcePinMatches": true,
+          "reportedOutputFileCount": 51,
+          "reportedChildApiHashes": [
+            {
+              "name": "child.mjs",
+              "bytes": 770702,
+              "sha256": "1c12fd6533885f0d4d50baeff2f41e6845d5dfa33c13e501b80a5583b35503e6"
+            },
+            {
+              "name": "api.mjs",
+              "bytes": 191704,
+              "sha256": "5c0b23905adb1d96a22fd05019279ad5bf041acc82089befc4073259b645c0bb"
+            }
+          ],
+          "outputRootCurrentlyExists": false,
+          "reportedCleanup": {
+            "temporaryRoot": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-runtime-notices-20261020-a-C57Tke",
+            "outputRootRemoved": true,
+            "absenceChecked": true
+          }
+        }
+      },
+      "corrections": [
+        "The explicit react, react-reconciler, and ./api.mjs externals belong to the child build at scripts/user-raycast-build.mjs:80. The API build uses packages: external at line 81.",
+        "Recorded emitted module specifiers were collected by matching from clauses only; they are observed from strings, not exhaustive import, require, or dynamic-loading coverage."
+      ],
+      "limits": [
+        "The temporary runtime output has been removed; bundle and notice hashes are historical build evidence only, not currently inspectable artifacts.",
+        "Final npm tarball, Electron ASAR, installed package, and release contents were not inspected.",
+        "No conclusion is made about legal sufficiency, license interpretation, or redistribution clearance.",
+        "No app/source bug is demonstrated by this evidence review."
+      ]
+    }
+  },
+  "confirmedFindings": 1,
+  "fixed": 1,
+  "openConfirmedFindings": 0,
+  "confirmedProductSourceBugs": 0,
+  "findings": [
+    {
+      "severity": "P3",
+      "title": "The draft inventory mixed builder rules and overstated its module observation",
+      "path": "/tmp/raycast-runtime-notice-inventory-20261020-a.json",
+      "impact": "The explicit child external list was attributed to the API build, and a from-clause-only scan could read as a full import census.",
+      "status": "Fixed in normalized durable evidence; original temporary input remains unchanged.",
+      "verification": "Parent and independent source read confirm child explicit externals, API packages:external, observed-from-only scope, and the current Electron file-allowlist anchor."
+    }
+  ],
+  "traceOnlyInput": {
+    "path": "scripts/trusted-raycast-can-i-use-artifact.mjs",
+    "currentSha256": "356f815de3b746c6038851de33af165fd93893cba3ddf1c02c6d89df85a95ce4",
+    "includedAmongBuildPins": false,
+    "classification": "trace-only current source hash; not pre-run pinned input evidence"
+  },
+  "phases": {
+    "A": {
+      "label": "runtime-notice-inventory-helper-20261020-a",
+      "exitCode": 1,
+      "manifest": {
+        "files": [],
+        "args": [
+          "/tmp/raycast-runtime-notice-inventory-20261020-a.mjs"
+        ]
+      },
+      "manifestPath": "/tmp/runtime-notice-inventory-helper-20261020-a-manifest.json",
+      "manifestSha256": "e78b23e0d215fd51c7c60b07c751befc182feb519238662b149dd8d005d69252",
+      "root": {
+        "wrapper": 99533,
+        "rootGroup": 99534,
+        "log": "/tmp/runtime-notice-inventory-helper-20261020-a.log",
+        "files": []
+      },
+      "rootPath": "/tmp/runtime-notice-inventory-helper-20261020-a-root.json",
+      "rootSha256": "5af803ccb4b1a6080fcaeda9c2f2504eb2d19df8db9b41d45e06ba6d650e29b1",
+      "log": "/tmp/runtime-notice-inventory-helper-20261020-a.log",
+      "logSha256": "cda27f5d8d3a30514c3a545f5ef05bad6491674185fbc2f592730a55930c6a8f"
+    },
+    "B": {
+      "label": "runtime-notice-inventory-helper-20261020-b",
+      "exitCode": 0,
+      "manifest": {
+        "files": [],
+        "args": [
+          "/tmp/raycast-runtime-notice-inventory-20261020-a.mjs"
+        ]
+      },
+      "manifestPath": "/tmp/runtime-notice-inventory-helper-20261020-b-manifest.json",
+      "manifestSha256": "e78b23e0d215fd51c7c60b07c751befc182feb519238662b149dd8d005d69252",
+      "root": {
+        "wrapper": 99546,
+        "rootGroup": 99547,
+        "log": "/tmp/runtime-notice-inventory-helper-20261020-b.log",
+        "files": []
+      },
+      "rootPath": "/tmp/runtime-notice-inventory-helper-20261020-b-root.json",
+      "rootSha256": "1397c4bce0809c92357a0ed70c5d717f891ffb17f2788d3e7f9872ea3e3c57f3",
+      "log": "/tmp/runtime-notice-inventory-helper-20261020-b.log",
+      "logSha256": "d243c6eb2eb3a48218f24c81a524eb5ea2ad5b85fa6fa80efddd9494319acb9f"
+    },
+    "C": {
+      "label": "runtime-notice-inventory-helper-20261020-c",
+      "exitCode": 0,
+      "manifest": {
+        "files": [],
+        "args": [
+          "/tmp/raycast-runtime-notice-inventory-20261020-a.mjs"
+        ]
+      },
+      "manifestPath": "/tmp/runtime-notice-inventory-helper-20261020-c-manifest.json",
+      "manifestSha256": "e78b23e0d215fd51c7c60b07c751befc182feb519238662b149dd8d005d69252",
+      "root": {
+        "wrapper": 99614,
+        "rootGroup": 99615,
+        "log": "/tmp/runtime-notice-inventory-helper-20261020-c.log",
+        "files": []
+      },
+      "rootPath": "/tmp/runtime-notice-inventory-helper-20261020-c-root.json",
+      "rootSha256": "230128054feedf811c1387ad920099087afba1e8945e4f57c60afc34140bcc54",
+      "log": "/tmp/runtime-notice-inventory-helper-20261020-c.log",
+      "logSha256": "d243c6eb2eb3a48218f24c81a524eb5ea2ad5b85fa6fa80efddd9494319acb9f"
+    },
+    "D": {
+      "label": "runtime-notice-inventory-helper-20261020-d",
+      "exitCode": 0,
+      "manifest": {
+        "files": [],
+        "args": [
+          "/tmp/raycast-runtime-notice-inventory-20261020-a.mjs"
+        ]
+      },
+      "manifestPath": "/tmp/runtime-notice-inventory-helper-20261020-d-manifest.json",
+      "manifestSha256": "e78b23e0d215fd51c7c60b07c751befc182feb519238662b149dd8d005d69252",
+      "root": {
+        "wrapper": 99630,
+        "rootGroup": 99631,
+        "log": "/tmp/runtime-notice-inventory-helper-20261020-d.log",
+        "files": []
+      },
+      "rootPath": "/tmp/runtime-notice-inventory-helper-20261020-d-root.json",
+      "rootSha256": "67f82795692257b5a01076988d26ee75dfce21d8f1d6a338114fbb9b4122516e",
+      "log": "/tmp/runtime-notice-inventory-helper-20261020-d.log",
+      "logSha256": "d243c6eb2eb3a48218f24c81a524eb5ea2ad5b85fa6fa80efddd9494319acb9f"
+    }
+  },
+  "phaseInterpretation": "A built successfully but inventory collection failed on supplemental-package resolution; cleanup ran. B/C/D followed inventory-script metadata/retention/specifier changes, not product changes. Each temporary build output was removed. Final data describe D; successful log summaries alone do not pin earlier full JSON payloads.",
+  "custody": {
+    "method": "One post-completion process-table snapshot, not signal/ESRCH probes",
+    "command": "ps -axo pid=,pgid=,stat=,command= | awk '$1 == 99533 || $1 == 99534 || $2 == 99534 || $1 == 99546 || $1 == 99547 || $2 == 99547 || $1 == 99614 || $1 == 99615 || $2 == 99615 || $1 == 99630 || $1 == 99631 || $2 == 99631 { print }'",
+    "result": "Helper reported empty output for all four owned wrapper/root groups. No later process check was performed by parent or independent reviewer.",
+    "pairs": [
+      {
+        "wrapper": 99533,
+        "rootGroup": 99534
+      },
+      {
+        "wrapper": 99546,
+        "rootGroup": 99547
+      },
+      {
+        "wrapper": 99614,
+        "rootGroup": 99615
+      },
+      {
+        "wrapper": 99630,
+        "rootGroup": 99631
+      }
+    ]
+  },
+  "authority": {
+    "onlyFirstPartyRuntimeBuilder": true,
+    "selectedExtensionOrSDKExecution": false,
+    "dependencyInstallOrLifecycle": false,
+    "rootProductBuildStage": false,
+    "nativeOrGUI": false,
+    "accountOrKeychain": false,
+    "installedAppChanged": false,
+    "push": false
+  },
+  "limits": [
+    "No legal sufficiency, license interpretation or redistribution clearance conclusion.",
+    "No final npm tarball, Electron ASAR, installed artifact, signed package or release inspection.",
+    "External React/reconciler resolution and notices remain a final-package gate; observed from-clause strings do not establish complete imports.",
+    "Selected extension archive digests/revisions are descriptor metadata only in this inventory; archive contents and derived bundles were not re-inspected or executed.",
+    "Can I Use generator evidence is a current trace-only source hash, not one of the sixteen pre-run build inputs.",
+    "The temporary output is gone; its captured hashes are historical build evidence. No persistent artifact is claimed."
+  ],
+  "fullAcceptance": false
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source42b0ddd1:37groups/131exactclauses reconciled against214current source/testpins;579ledgerpins match. Six confirmed audit findings:3open source gaps(Form loss/cross-view storage, Main genericOAuth, native-menuSVG),1fixed picker source/DOM gap,2fixed documentation/evidence defects. Parent picker143/independent39/noEmit0; FormRED2fail. Two policyquestions and fullsource/behavior/native/guarded/real-command/full-root/build/stage/installed/notices/human acceptance remain open.",
+  "checkpoint": "Source42b0ddd1:37groups/131exactclauses reconciled against214current source/testpins;579ledgerpins match. Six confirmed audit findings:3open source gaps(Form loss/cross-view storage, Main genericOAuth, native-menuSVG),1fixed picker source/DOM gap,2fixed documentation/evidence defects. Parent picker143/independent39/noEmit0; FormRED2fail. Two policyquestions and fullsource/behavior/native/guarded/real-command/full-root/build/stage/installed/notices/human acceptance remain open. First-party temporary runtime notice inventory:47packages(46exactcopies/1explicit supplement),458glyphs and16stableinputs; finalpackage/notices/legal clearance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -8996,6 +8996,26 @@
       "memberEvidenceReconciliationComplete": true,
       "fullSourceReviewComplete": false,
       "allBehaviorsVerified": false,
+      "fullAcceptance": false
+    },
+    "runtimeNoticeInventory": {
+      "beads": "tockteam-qwzg.7.6",
+      "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
+      "report": ".beads/reports/2026-10-20-raycast-runtime-notice-inventory.md",
+      "proof": ".beads/reports/2026-10-20-raycast-runtime-notice-inventory.json",
+      "packages": 47,
+      "copiedUpstreamNotices": 46,
+      "supplementalNotices": 1,
+      "glyphs": 458,
+      "lucideGlyphs": 315,
+      "ownedGlyphs": 143,
+      "sourcePins": 16,
+      "metadataFindings": 1,
+      "fixed": 1,
+      "confirmedProductSourceBugs": 0,
+      "firstPartyTemporaryBuildOnly": true,
+      "finalPackageInspected": false,
+      "legalClearance": false,
       "fullAcceptance": false
     }
   },

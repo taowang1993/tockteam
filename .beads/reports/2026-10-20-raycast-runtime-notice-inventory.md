@@ -1,0 +1,15 @@
+# Runtime Notice Inventory
+
+The first-party Raycast runtime builder retained **47 package notices** in a temporary output: **46 copied upstream license files** matched their recorded source bytes, and **1 explicitly supplemental notice** covered the package metadata-declared MIT entry `@nodable/entities@2.1.1`. Parent and independent read-only checks confirmed package names, versions, declared-license metadata, notice filenames and current source/license hashes. This is technical evidence inventory; it does not establish legal sufficiency or distribution clearance.
+
+The copied icon provenance matches **458 static glyph entries**: **315 Lucide / 143 owned**. All recorded glyph data hashes match the generated literals, and current Lucide **0.473.0** license bytes match the recorded ISC license hash. Sixteen recorded source inputs remained unchanged during the final temporary build and still match. No Tinycast source or artwork was imported.
+
+Total confirmed findings: **1**, fixed; **0 confirmed product-source bugs**.
+
+1. **P3 — Draft inventory wording mixed builder rules and an incomplete module census.** Impact: it attributed the child's explicit external list to the API build and could imply exhaustive import coverage. Affected: the temporary inventory report. **Fixed and independently checked:** normalized evidence identifies the child list separately from the API's `packages: external`; emitted module observations cover static `from` clauses only. The npm/Electron allowlist trace includes the current Electron `files` entry. No product code changed.
+
+Only `buildUserRaycast(temp)` ran. The initial collection failed after building because the audit script could not resolve the supplemental package directly; its cleanup ran. Three later runs followed audit-script metadata/trace refinements and completed. Their outputs were removed and absence checked. A single post-completion process-table snapshot found no rows for the four owned wrapper/groups; this is **not an ESRCH probe**, and those identities were not checked again. The adjacent JSON preserves exact labels, logs, input/output hashes, script-pin timing, process custody, the independent receipt and the corrected evidence.
+
+Source traces show the first-party runtime's intended file allowlists, root notice retention and separate selected-extension notice paths. They do not prove final npm/ASAR/installed contents. The Can I Use artifact-generator hash is trace-only, outside the sixteen build pins. Selected extension digests and revisions were read as descriptor metadata; their archives and derived bundles were not executed or newly inspected. External React/reconciler resolution and final notice embedding remain package-level checks.
+
+No selected extension, real SDK, dependency installation/lifecycle, product build/stage, native/GUI/account/Keychain operation, installed update or push occurred. No new behavior test was needed for this report-only publication. Final package verification, notices/legal clearance and full Goal acceptance remain open.
