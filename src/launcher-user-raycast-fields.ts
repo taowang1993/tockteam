@@ -121,7 +121,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   row.append(panel)
   // Chromium permits author display utilities to override hidden; never retain flex while closed.
   const visibility = (visible: boolean): void => { panel.hidden = !visible; panel.classList.toggle('hidden', !visible); panel.classList.toggle('flex', visible) }
-  const clearQuery = (): void => { if (search.value) { search.value = ''; search.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true })) } }
+  const clearQuery = (): void => { if (search.value || field.searchText) { search.value = ''; search.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true })) } }
   const close = (restore: boolean): void => {
     if (form && !disposed && open) clearQuery()
     open = false; visibility(false); trigger.setAttribute('aria-expanded', 'false'); search.setAttribute('aria-expanded', 'false'); search.removeAttribute('aria-activedescendant')
@@ -190,7 +190,10 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
         if (focused && document.activeElement !== focused && current() && !select.disabled) (focused.isConnected ? focused : search).focus()
       } else { tokens.replaceChildren(); decorate(tokens, select.selectedOptions[0]) }
     } else { trigger.querySelector('[data-slot="dropdown-icon"]')?.remove(); decorate(trigger, select.selectedOptions[0]) }
-    search.setAttribute('aria-label', `Search ${tooltip}`); search.placeholder = form && !multiple && !open ? select.selectedOptions[0]?.textContent ?? 'No Options' : String(field.node.props.placeholder ?? 'Search…')
+    // A collapsed input-backed combobox exposes its selected value through value,
+    // while the query stays independent for filtering and extension callbacks.
+    if (form && !multiple && !open) search.value = select.selectedOptions[0]?.textContent ?? ''
+    search.setAttribute('aria-label', `Search ${tooltip}`); search.placeholder = String(field.node.props.placeholder ?? 'Search…')
     const options = visibleOptions(), total = options.length
     highlighted = Math.max(0, Math.min(highlighted, total - 1)); list.replaceChildren(); optionControls.clear()
     const page = Math.floor(highlighted / 64)
@@ -226,9 +229,10 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     search.setAttribute('aria-busy', String(field.node.props.isLoading === true))
     highlight()
   }
-  const show = (): void => {
+  const show = (preserveInput = false): void => {
     if (!current() || trigger.disabled) return
     if (open) { paint(); return }
+    if (form && !multiple && !preserveInput) search.value = field.searchText ?? ''
     open = true; visibility(true); trigger.setAttribute('aria-expanded', 'true')
     search.setAttribute('aria-expanded', 'true')
     const options = visibleOptions(), selected = options.findIndex(option => option.value === select.value)
@@ -241,10 +245,16 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   trigger.addEventListener('click', () => open ? close(true) : show())
   trigger.addEventListener('keydown', event => { if (!event.isComposing && !(form && event.keyCode === 229) && ['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); event.stopPropagation(); show() } })
   if (form) {
-    search.addEventListener('click', show)
-    search.addEventListener('input', event => { if (!event.isComposing) show() }); search.addEventListener('compositionend', show)
+    search.addEventListener('click', () => show())
+    // Open before the field's query handler paints. Native composition starts
+    // with the query, and subsequent patches never replace an open draft/caret.
+    search.addEventListener('compositionstart', () => show())
+    search.addEventListener('beforeinput', event => { if (!multiple && !open && !event.defaultPrevented) show() }, true)
+    search.addEventListener('input', event => { if (!event.isComposing) show(true) }, true)
+    search.addEventListener('compositionend', () => show(true), true)
     search.addEventListener('keydown', event => {
-      if (event.isComposing || event.keyCode === 229 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.metaKey || event.ctrlKey || event.altKey || event.getModifierState('AltGraph')) return
+      if (event.shiftKey) return
       if (!open && event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); if (!event.repeat) show() }
       else if (multiple && event.key === 'Backspace' && !search.value) {
         const value = selectedValues().at(-1), option = Array.from(select.options).find(option => option.value === value)
@@ -274,5 +284,5 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
   const scrolled = (event: Event) => { if (open && !panel.contains(event.target as globalThis.Node | null)) close(false) }
   document.addEventListener('pointerdown', outside); document.addEventListener('scroll', scrolled, true)
   document.defaultView!.addEventListener('resize', scrolled)
-  return { control: form ? search : trigger, update: paint, open: show, dispose: () => { disposed = true; close(false); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', scrolled, true); document.defaultView!.removeEventListener('resize', scrolled) } }
+  return { control: form ? search : trigger, update: paint, open: () => show(), dispose: () => { disposed = true; close(false); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', scrolled, true); document.defaultView!.removeEventListener('resize', scrolled) } }
 }

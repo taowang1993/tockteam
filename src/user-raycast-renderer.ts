@@ -426,7 +426,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const options = new Map(Array.from(select.options).map(option => [option.value, option]))
     const groups = new Map(Array.from(select.querySelectorAll('optgroup')).map(group => [group.dataset.groupKey, group]))
     const declared = new Set<string>()
-    const query = field.search?.value.trim() ?? '', filtering = select.multiple || field.node.props.filtering !== false
+    const query = field.searchText?.trim() ?? '', filtering = select.multiple || field.node.props.filtering !== false
     const ranks = new Map<HTMLElement, number>(), ranked = field.formId !== undefined && Boolean(query) && filtering
     let matches = 0
     const children = (nodes: Array<Node | string>, path = '', sectionTitle = ''): HTMLElement[] => {
@@ -631,7 +631,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         try { userRaycastDate(field.node.props.value) } catch { return false }
       }
     }
-    const value = kind === 'fieldSearchChanged' ? field.search?.value ?? '' : field.dateError ? field.node.props.value as UserRaycastFieldValue : fieldValue(field)
+    const value = kind === 'fieldSearchChanged' ? field.searchText ?? '' : field.dateError ? field.node.props.value as UserRaycastFieldValue : fieldValue(field)
     queuedFields++
     if (queuedFields === maxQueuedFields) setFeedback('Waiting for field edits.', 'status')
     setFieldAvailability()

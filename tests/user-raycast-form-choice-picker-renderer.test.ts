@@ -82,6 +82,171 @@ async function setup(onEvent?: (event: any) => unknown) {
   }
 }
 
+test('closed single-choice fields display the selected title and open with an empty query', async () => {
+  const f = await setup()
+  try {
+    const language = f.picker('Language')
+    assert.equal(language.value, 'English')
+    assert.equal(f.events.some(event => event.kind === 'fieldSearchChanged'), false)
+
+    language.click()
+    assert.equal(language.value, '')
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English', 'French'])
+    assert.equal(f.events.some(event => event.kind === 'fieldSearchChanged'), false)
+  } finally { f.close() }
+})
+
+test('single-choice selection and Escape restore the selected title across closed patches and reopen', async () => {
+  const f = await setup()
+  try {
+    const languages = [option('en', 'English'), option('fr', 'French')]
+    f.emit(1, formTree('en', [], languages, [], { searchable: true, filtering: true }))
+    const language = f.picker('Language')
+    assert.equal(language.value, 'English')
+
+    f.emit(2, formTree('en', [], [option('en', 'English (UK)'), option('fr', 'French')], [], { searchable: true, filtering: true }))
+    await flush()
+    assert.equal(language.value, 'English (UK)', 'a closed patch refreshes the selected label without treating it as a query')
+    language.click()
+    assert.equal(language.value, '')
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English (UK)', 'French'])
+
+    f.query(language, 'fren')
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['French'])
+    f.options('Language')[0]!.click(); await flush()
+    assert.equal(f.events.findLast(event => event.kind === 'fieldChanged')?.value, 'fr')
+    f.emit(3, formTree('fr', [], [option('en', 'English (UK)'), option('fr', 'French')], [], { searchable: true, filtering: true }))
+    await flush()
+    assert.equal(language.getAttribute('aria-expanded'), 'false')
+    assert.equal(language.value, 'French')
+
+    language.click()
+    assert.equal(language.value, '')
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English (UK)', 'French'])
+    f.query(language, 'english')
+    language.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    assert.equal(language.value, '', 'the first Escape clears only the open query')
+    assert.equal(language.getAttribute('aria-expanded'), 'true')
+    language.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    assert.equal(language.getAttribute('aria-expanded'), 'false')
+    assert.equal(language.value, 'French', 'closing restores the selected title instead of exposing the last query')
+    await flush()
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldSearchChanged').map(event => event.value), ['fren', '', 'english', ''], 'only typed queries and their resets reach the search callback')
+  } finally { f.close() }
+})
+
+test('remote search receives only real queries and a close reset while retaining field information and errors', async () => {
+  const f = await setup()
+  try {
+    const props = { searchable: true, filtering: false, info: 'Choose a language.', error: 'Language needs review.' }
+    f.emit(1, formTree('en', [], [option('en', 'English'), option('fr', 'French')], [], props))
+    const language = f.picker('Language')
+    assert.equal(language.value, 'English')
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldSearchChanged'), [], 'the selected title is presentation, not an initial remote query')
+    assert.match(f.document.querySelector('[data-slot="field"]')?.textContent ?? '', /Choose a language\./)
+    assert.equal(language.getAttribute('aria-invalid'), 'true')
+    const describedBy = language.getAttribute('aria-describedby')?.split(/\s+/u) ?? []
+    assert.ok(describedBy.some(id => f.document.getElementById(id)?.textContent?.includes('Language needs review.')))
+
+    language.click()
+    assert.equal(language.value, '')
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English', 'French'], 'filtering:false leaves choice filtering to the callback owner')
+    f.query(language, 'fr'); await flush()
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldSearchChanged').map(event => event.value), ['fr'])
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English', 'French'])
+
+    const outside = f.document.createElement('button'); f.document.body.append(outside); outside.focus()
+    await flush()
+    assert.equal(language.getAttribute('aria-expanded'), 'false')
+    assert.equal(language.value, 'English')
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldSearchChanged').map(event => event.value), ['fr', ''], 'blur sends a real empty reset, never the selected label')
+    assert.equal(language.getAttribute('aria-invalid'), 'true')
+    assert.ok(describedBy.some(id => f.document.getElementById(id)?.textContent?.includes('Language needs review.')))
+  } finally { f.close() }
+})
+
+test('open single-choice IME input and patches preserve the query caret and focus', async () => {
+  const f = await setup()
+  try {
+    f.emit(1, formTree('en', [], [option('en', 'English'), option('fr', 'French')], [], { filtering: true }))
+    const language = f.picker('Language')
+    language.click()
+    language.value = 'Fren'
+    language.setSelectionRange(2, 2)
+    language.dispatchEvent(new f.dom.window.InputEvent('input', { isComposing: true, bubbles: true }))
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English', 'French'], 'composition text is not committed into filtering early')
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldSearchChanged'), [], 'local filtering does not emit a remote callback')
+
+    language.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { data: 'Fren', bubbles: true }))
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['French'])
+    assert.equal(language.value, 'Fren')
+    language.setSelectionRange(2, 2)
+    f.emit(2, formTree('en', [], [option('en', 'English revised'), option('fr', 'French revised')], [], { filtering: true }))
+    await flush()
+    assert.equal(f.picker('Language'), language, 'the open search control stays mounted across a field patch')
+    assert.equal(language.value, 'Fren')
+    assert.equal(language.selectionStart, 2, 'the active query caret remains at its prior position')
+    assert.equal(f.document.activeElement, language)
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['French revised'])
+  } finally { f.close() }
+})
+
+test('closed picker text edits and composition start from the query instead of the selected label', async () => {
+  const f = await setup()
+  try {
+    const language = f.picker('Language')
+    for (const [inputType, altGraph] of [['insertText', true], ['insertFromPaste', false], ['insertFromDrop', false], ['insertReplacementText', false], ['deleteContentBackward', false]] as const) {
+      assert.equal(language.value, 'English')
+      language.focus(); language.setSelectionRange(language.value.length, language.value.length)
+      if (altGraph) {
+        language.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ƒ', ctrlKey: true, altKey: true, modifierAltGraph: true, bubbles: true, cancelable: true }))
+      }
+      language.dispatchEvent(new f.dom.window.InputEvent('beforeinput', { inputType, data: 'fr', bubbles: true, cancelable: true }))
+      assert.equal(language.getAttribute('aria-expanded'), 'true')
+      assert.equal(language.value, '', `${inputType} begins with an empty query before the browser edits it`)
+      // JSDOM does not apply native text edits; emulate the edit after beforeinput.
+      f.query(language, 'fr')
+      assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['French'])
+      f.document.body.dispatchEvent(new f.dom.window.MouseEvent('pointerdown', { bubbles: true }))
+      assert.equal(language.getAttribute('aria-expanded'), 'false')
+    }
+
+    const cancelled = new f.dom.window.InputEvent('beforeinput', { inputType: 'insertText', data: 'x', bubbles: true, cancelable: true })
+    cancelled.preventDefault(); language.dispatchEvent(cancelled)
+    assert.equal(language.getAttribute('aria-expanded'), 'false', 'a cancelled edit does not open or clear the selected value')
+    assert.equal(language.value, 'English')
+
+    language.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    assert.equal(language.value, '', 'composition starts with the query before its first insertion')
+    language.value = 'Fren'; language.setSelectionRange(2, 2)
+    language.dispatchEvent(new f.dom.window.InputEvent('input', { isComposing: true, bubbles: true }))
+    f.emit(1, formTree('en', [], [option('en', 'English revised'), option('fr', 'French')], []))
+    assert.equal(language.value, 'Fren', 'an update during composition preserves the native draft')
+    assert.equal(language.selectionStart, 2)
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English revised', 'French'])
+    language.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { data: 'Fren', bubbles: true }))
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['French'])
+    assert.equal(f.document.activeElement, language)
+  } finally { f.close() }
+})
+
+test('closing during an empty composition draft still resets the last committed query', async () => {
+  const f = await setup()
+  try {
+    f.emit(1, formTree('en', [], undefined, [], { searchable: true, filtering: true }))
+    const language = f.picker('Language')
+    language.click(); f.query(language, 'fr'); await flush()
+    language.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    language.value = ''; language.dispatchEvent(new f.dom.window.InputEvent('input', { isComposing: true, bubbles: true }))
+    f.document.body.dispatchEvent(new f.dom.window.MouseEvent('pointerdown', { bubbles: true })); await flush()
+    assert.equal(language.value, 'English')
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldSearchChanged').map(event => event.value), ['fr', ''], 'closing resets the committed query even when the unfinished composition is empty')
+    language.click()
+    assert.equal(language.value, '')
+    assert.deepEqual(f.options('Language').map(choice => choice.textContent), ['English', 'French'])
+  } finally { f.close() }
+})
+
 test('form dropdown and tag picker expose searchable, accessible choice controls', async () => {
   const f = await setup()
   try {
@@ -340,7 +505,7 @@ test('a pending form action disables choice, search, and chip controls until its
     assert.equal(f.document.querySelector<HTMLButtonElement>('button[aria-label="Remove Red"]')?.disabled, true)
     const outside = f.document.createElement('button')
     f.document.body.append(outside); outside.focus()
-    assert.equal(language.value, '')
+    assert.equal(language.value, 'English', 'blur closes the disabled picker and restores the selected title while its empty-search callback waits for the action')
 
     f.outcome(true)
     finishAction()
@@ -359,9 +524,9 @@ test('unknown selected values retain their last visible label through option rem
   try {
     f.emit(1, formTree('legacy', [], [option('legacy', 'Legacy Choice'), option('current', 'Current Choice')], []))
     const language = f.picker('Language')
-    assert.equal(language.placeholder, 'Legacy Choice')
+    assert.equal(language.value, 'Legacy Choice', 'the retained choice is exposed as the control value')
     f.emit(2, formTree('legacy', [], [option('current', 'Current Choice')], []))
-    assert.equal(language.placeholder, 'Legacy Choice')
+    assert.equal(language.value, 'Legacy Choice', 'removing an option preserves its last selected label')
     assert.equal(language.getAttribute('aria-invalid'), 'false')
   } finally { f.close() }
 })
@@ -427,7 +592,7 @@ test('closing a saturated picker clears its filter and queues the owned empty se
     const outside = f.document.createElement('button')
     f.document.body.append(outside); outside.focus()
     assert.equal(language.getAttribute('aria-expanded'), 'false')
-    assert.equal(language.value, '')
+    assert.equal(language.value, 'English', 'a closed saturated picker exposes its selection while its empty search waits for capacity')
     finish()
     for (let turn = 0; turn < 4; turn++) await flush()
     assert.equal(language.disabled, false)
