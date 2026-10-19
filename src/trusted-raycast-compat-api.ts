@@ -692,7 +692,7 @@ export const Action = Object.assign(action, {
     if (!isUserRaycastWebUrl(props.url)) throw new Error('Only bounded HTTP(S) browser targets are supported')
     return open(props.url as string)
   }, props.onOpen, props.url) }, props),
-  Paste: (props: Record<string, unknown>) => actionElement({ icon: props.icon, title: props.title ?? 'Paste', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => compatibility.native({ kind: 'paste', text: props.content as string }), props.onPaste, props.content) }),
+  Paste: (props: Record<string, unknown>) => actionElement({ icon: props.icon ?? Icon.Clipboard, title: props.title ?? 'Paste in Active App', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => clipboardApi.pasteAction(props.content, props.onPaste) }),
   Push: (props: Record<string, unknown>) => actionElement({ title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), ...(process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'can-i-use' ? { canIUsePush: true } : {}), onAction: async () => { pushView(props.target, props.onPop as (() => unknown) | undefined); if (typeof props.onPush === 'function') await props.onPush() } }, props),
   SubmitForm: (props: Record<string, unknown>) => {
     const collected = React.useContext(FormContext)
@@ -795,7 +795,7 @@ export const allLocalStorageItems = LocalStorage.allItems, getLocalStorageItem =
 export const removeLocalStorageItem = LocalStorage.removeItem, clearLocalStorage = LocalStorage.clear
 const clipboardApi = createUserRaycastClipboardApi(() => ({ owner: compatibilityOwner, native: compatibility.native, read: clipboardRead }))
 export const Clipboard = clipboardApi.Clipboard
-export const copyTextToClipboard = Clipboard.copy, clearClipboard = Clipboard.clear
+export const copyTextToClipboard = Clipboard.copy, clearClipboard = Clipboard.clear, pasteText = Clipboard.paste
 export async function openExtensionPreferences(): Promise<void> {
   if (arguments.length) throw Error('openExtensionPreferences accepts no arguments')
   const provider = preferenceOpener, owner = compatibilityOwner

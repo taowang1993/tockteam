@@ -5,18 +5,19 @@ import { copyUserRaycastClipboardContent, type UserRaycastClipboardWrite } from 
 
 type Content = string | number | { text: string } | { html: string; text?: string } | { file: PathLike }
 type CopyOptions = { concealed?: boolean; transient?: boolean }
-type NativeRequest = Readonly<{ kind: 'copy'; text: string }> | Readonly<{ kind: 'clipboard'; clipboard: UserRaycastClipboardWrite }>
+type NativeRequest = Readonly<{ kind: 'copy'; text: string }> | Readonly<{ kind: 'clipboard' | 'paste'; clipboard: UserRaycastClipboardWrite }>
 type Provider = Readonly<{ owner: symbol; native: (request: NativeRequest) => Promise<void>; read: ((request: UserRaycastClipboardRequest) => unknown) | undefined }>
 
 /** The SDK clipboard family owns snapshots and completion; Desktop alone owns native effects. */
 export function createUserRaycastClipboardApi(get: () => Provider) {
-  async function write(clipboard: UserRaycastClipboardWrite): Promise<void> {
+  async function write(clipboard: UserRaycastClipboardWrite, kind: 'clipboard' | 'paste' = 'clipboard'): Promise<void> {
     const { owner, native } = get()
-    const current = (): void => { if (owner !== get().owner) throw Error('Clipboard write is no longer current') }
+    const label = kind === 'paste' ? 'Paste' : 'Clipboard write'
+    const current = (): void => { if (owner !== get().owner) throw Error(`${label} is no longer current`) }
     try {
-      const result = await native(Object.freeze({ kind: 'clipboard', clipboard }))
+      const result = await native(Object.freeze({ kind, clipboard }))
       current()
-      if (result !== undefined) throw Error('Clipboard write was not accepted')
+      if (result !== undefined) throw Error(`${label} was not accepted`)
     } catch (error) { current(); throw error }
   }
   async function read(request: UserRaycastClipboardRequest, options?: { offset?: number }): Promise<UserRaycastClipboardContent | string | null> {
@@ -41,20 +42,30 @@ export function createUserRaycastClipboardApi(get: () => Provider) {
       if (arguments.length) throw Error('Clipboard.clear accepts no arguments')
       await write(Object.freeze({ kind: 'clear' }))
     },
-    paste: async (_value: Content): Promise<void> => { throw Error('Raycast API Clipboard.paste is not admitted by this capability') },
+    paste: async function (value: Content): Promise<void> {
+      if (arguments.length !== 1) throw Error('Clipboard.paste accepts one argument')
+      await write(copyUserRaycastClipboardContent(value), 'paste')
+    },
     read: async (options?: { offset?: number }): Promise<UserRaycastClipboardContent> => await read({ kind: 'content' }, options) as UserRaycastClipboardContent,
     readText: async (options?: { offset?: number }): Promise<string | undefined> => (await read({ kind: 'text' }, options) as string | null) ?? undefined,
   }
-  const copyAction = (original: unknown, callback: unknown, concealed?: unknown, transient?: unknown): Promise<void> => {
+  const contentAction = (kind: 'clipboard' | 'paste', original: unknown, callback: unknown, concealed?: unknown, transient?: unknown): Promise<void> => {
+    const owner = get().owner
+    const current = (): void => { if (owner !== get().owner) throw Error(`${kind === 'paste' ? 'Paste' : 'Clipboard write'} is no longer current`) }
+    const publish = (effect: () => Promise<void>, copied: unknown) => afterSucceededEffect(() => { current(); return effect() }, (value: unknown) => {
+      current()
+      if (typeof callback === 'function') return callback(value)
+    }, copied)
     const options = concealed === undefined && transient === undefined ? undefined : { concealed, transient }
-    if (typeof original === 'string' && options === undefined) return afterSucceededEffect(() => Clipboard.copy(original), callback, original)
+    if (kind === 'clipboard' && typeof original === 'string' && options === undefined) return publish(() => Clipboard.copy(original), original)
     const request = copyUserRaycastClipboardContent(original, options)
     let copied = original
     if (original && typeof original === 'object' && request.kind === 'copy') {
       const file = Object.getOwnPropertyDescriptor(original, 'file')?.value
       copied = Object.freeze({ ...request.content, ...(file === undefined ? {} : { file: file instanceof URL ? new URL(URL.prototype.toString.call(file)) : Buffer.isBuffer(file) ? Buffer.from(file) : file }) })
     }
-    return afterSucceededEffect(() => write(request), callback, copied)
+    return publish(() => write(request, kind), copied)
   }
-  return { Clipboard, copyAction }
+  return { Clipboard, copyAction: (original: unknown, callback: unknown, concealed?: unknown, transient?: unknown) => contentAction('clipboard', original, callback, concealed, transient),
+    pasteAction: (original: unknown, callback: unknown) => contentAction('paste', original, callback) }
 }

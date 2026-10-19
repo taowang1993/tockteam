@@ -37,6 +37,12 @@ export function snapshotUserRaycastClipboardWrite(value: unknown): UserRaycastCl
   } catch { return }
 }
 
+/** Paste accepts content only; clearing or changing copy privacy flags is not a paste request. */
+export function snapshotUserRaycastClipboardPaste(value: unknown): Extract<UserRaycastClipboardWrite, { kind: 'copy' }> | undefined {
+  const result = snapshotUserRaycastClipboardWrite(value)
+  return result?.kind === 'copy' && !result.concealed ? result : undefined
+}
+
 export function copyUserRaycastClipboardContent(value: unknown, options?: unknown): UserRaycastClipboardWrite {
   const settings = options === undefined ? {} : data(options, ['concealed', 'transient'])
   if (Object.values(settings).some(value => value !== undefined && typeof value !== 'boolean')) throw Error('Invalid Clipboard copy options')

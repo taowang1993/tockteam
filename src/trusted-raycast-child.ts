@@ -1,4 +1,5 @@
 import React from 'react'
+import type { UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 // @ts-expect-error Build-time first-party projection alias.
 import { appendTrustedRaycastChild, insertTrustedRaycastChild, createTranslateCollectionProjection, projectTrustedRaycastRoot } from '@tockteam/trusted-raycast-projection'
 // @ts-expect-error Build-time first-party alias, shared with unchanged source.
@@ -90,9 +91,14 @@ const requestNative = (request: object, resolve: (result?: string) => void, reje
 }
 configureCompatibility({
   openPreferences: () => { showingPreferenceSetup = true; preferencesRoot = React.createElement(PreferencesSetup); useNavigation().push(preferencesRoot) },
-  native: (request: { kind: 'copy' | 'paste'; text?: string } | { kind: 'openGoogleTranslate'; url?: string } | { kind: 'savePreferences'; preferences?: Readonly<Record<string, boolean | string>> }) => new Promise<void>((resolve, reject) => {
+  native: (request: { kind: 'copy' | 'paste'; text?: string; clipboard?: UserRaycastClipboardWrite } | { kind: 'openGoogleTranslate'; url?: string } | { kind: 'savePreferences'; preferences?: Readonly<Record<string, boolean | string>> }) => new Promise<void>((resolve, reject) => {
     if (!activeAction) { reject(new Error('Native effect requires a current source action')); return }
-    requestNative({ revision: activeAction.revision, eventId: activeAction.eventId, ...request }, () => resolve(), reject)
+    if (request.kind === 'paste' && request.clipboard !== undefined) {
+      // The three bundled commands retain their reviewed text-only native wire and authority.
+      const copied = request.clipboard
+      if (copied.kind !== 'copy' || copied.concealed !== false || Object.keys(copied.content).join(',') !== 'text' || typeof copied.content.text !== 'string') { reject(new Error('Bundled Paste supports plain text only')); return }
+      requestNative({ revision: activeAction.revision, eventId: activeAction.eventId, kind: 'paste', text: copied.content.text }, () => resolve(), reject)
+    } else requestNative({ revision: activeAction.revision, eventId: activeAction.eventId, ...request }, () => resolve(), reject)
   }),
   selection: () => new Promise<string>((resolve, reject) => {
     requestNative({ kind: 'selectedText' }, result => { if (typeof result === 'string') resolve(result); else reject(new Error('Selected text was not returned')) }, reject)

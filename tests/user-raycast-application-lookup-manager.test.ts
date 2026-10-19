@@ -9,6 +9,7 @@ import { PassThrough, Writable } from 'node:stream'
 import { test, type TestContext } from 'node:test'
 import type { UserRaycastApplicationLookup } from '../src/user-raycast-contract.ts'
 import type { UserRaycastClipboardRequest } from '../src/user-raycast-clipboard.ts'
+import type { UserRaycastClipboardWrite } from '../src/user-raycast-clipboard-write.ts'
 import type { UserRaycastSelectionRequest } from '../src/user-raycast-selection.ts'
 import type { UserRaycastLaunchType } from '../src/user-raycast-launch.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -17,12 +18,13 @@ import { UserRaycastManager, type UserRaycastMessage, type UserRaycastOwner } fr
 const app = { name: 'Fixture Editor', path: '/fixture/Editor.app', bundleId: 'com.example.editor' }
 type Lookup = (owner: UserRaycastOwner, request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => unknown
 type ClipboardLookup = (owner: UserRaycastOwner, request: UserRaycastClipboardRequest, isCurrent: () => boolean, signal: AbortSignal) => unknown
+type PasteLookup = (owner: UserRaycastOwner, request: UserRaycastClipboardWrite, isCurrent: () => boolean) => void | Promise<void>
 type SelectionLookup = (owner: UserRaycastOwner, request: UserRaycastSelectionRequest, isCurrent: () => boolean, signal: AbortSignal) => unknown
 const flush = async (): Promise<void> => { await new Promise<void>(resolve => setImmediate(resolve)) }
 
 // Only OS process boundaries are replaced. The real Manager and install admission run;
 // no fixture has a PID, and neither these bytes nor an extension module are executed.
-async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead?: ClipboardLookup; clipboardStartup?: boolean; selectionReadForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar', launchType: UserRaycastLaunchType) => SelectionLookup | undefined; selectionStartup?: boolean; startup?: boolean; mode?: 'view' | 'no-view'; starts?: 0 | 1 | 2; factory?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => Lookup | undefined } = {}) {
+async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead?: ClipboardLookup; clipboardStartup?: boolean; pasteClipboardForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar', launchType: UserRaycastLaunchType) => PasteLookup | undefined; launchInput?: { launchType?: UserRaycastLaunchType }; selectionReadForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar', launchType: UserRaycastLaunchType) => SelectionLookup | undefined; selectionStartup?: boolean; startup?: boolean; mode?: 'view' | 'no-view'; starts?: 0 | 1 | 2; factory?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => Lookup | undefined } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-lookup-manager-unit-')), runtime = join(root, 'runtime'), source = join(root, 'source')
   const original = { spawn: childProcess.spawn, execFileSync: childProcess.execFileSync, kill: process.kill }
   const forbidden = () => { throw Error('Real subprocesses and signals are prohibited in this unit test') }
@@ -37,6 +39,7 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead
   let sessionId = '', spawnCalls = 0, archiveCalls = 0
   const extensionId = 'application-manager-fixture', owner = { webContentsId: 31 }
   let manager: UserRaycastManager | undefined
+  const pasteProviders: Array<{ owner: UserRaycastOwner; mode: string; launchType: UserRaycastLaunchType }> = []
   t.after(async () => {
     try { await manager?.close(); assert.equal(spawnCalls, options.starts ?? 1); assert.equal(archiveCalls, spawnCalls) }
     finally {
@@ -75,14 +78,19 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead
     ...(lookup ? { applicationLookup: lookup } : {}),
     ...(options.factory ? { applicationLookupForSession: options.factory } : {}),
     ...(options.clipboardRead ? { clipboardRead: options.clipboardRead } : {}),
+    ...(options.pasteClipboardForSession ? { pasteClipboardForSession: (pasteOwner, mode, launchType) => {
+      pasteProviders.push({ owner: pasteOwner, mode, launchType })
+      return options.pasteClipboardForSession!(pasteOwner, mode, launchType)
+    } } : {}),
     ...(options.selectionReadForSession ? { selectionReadForSession: options.selectionReadForSession } : {}),
   })
-  await manager.start(owner)
+  await manager.start(owner, options.launchInput)
   const send = (frame: object): void => { stdout.write(`${JSON.stringify({ extensionId, sessionId, revision: 0, ...frame })}\n`) }
   const read = (sequence: number, request: UserRaycastApplicationLookup = { kind: 'all' }): void => send({ type: 'application-lookup', requestId: `application-${sequence}`, request })
   const readClipboard = (sequence: number, kind: 'content' | 'text' = 'content'): void => send({ type: 'clipboard-read', requestId: `clipboard-${sequence}`, request: { kind } })
   const readSelection = (sequence: number, request: UserRaycastSelectionRequest = { kind: 'text' }): void => send({ type: 'selection-read', requestId: `selection-${sequence}`, request })
-  return { manager, install, source, owner, replies, messages, errors, copies, read, readClipboard, readSelection, send, stdin, get identity() { return { extensionId, sessionId } } }
+  const acceptAction = (eventId = 'action-0'): void => { manager!.send(owner, { sessionId, revision: 0, eventId, kind: 'action' }) }
+  return { manager, install, source, owner, replies, messages, errors, copies, pasteProviders, acceptAction, read, readClipboard, readSelection, send, stdin, get identity() { return { extensionId, sessionId } } }
 }
 
 test('the Manager returns clipboard data privately without borrowing native-action authority', async t => {
@@ -330,6 +338,131 @@ test('only eight read providers can be pending, independently of the native acti
   assert.deepEqual(f.copies, ['Fake Receipt Only']); assert.equal(f.errors.length, 0)
   f.send({ type: 'native', eventId: 'action-0', requestId: 'native-2', kind: 'copy', text: 'Must Not Copy' }); await flush()
   assert.equal(f.errors.length, 1); assert.match(f.errors[0]!.message, /Unowned native/); assert.deepEqual(f.copies, ['Fake Receipt Only'])
+})
+
+const pasted = Object.freeze({ kind: 'copy', content: Object.freeze({ text: 'Paste 李\n' }), concealed: false })
+
+test('paste captures one owner-bound provider and admits only frozen canonical clipboard data', async t => {
+  const calls: Array<{ owner: UserRaycastOwner; request: UserRaycastClipboardWrite; current: () => boolean }> = []
+  let replacement = false
+  const f = await fixture(t, undefined, { pasteClipboardForSession: (owner, mode, launchType) => {
+    assert.equal(replacement, false)
+    assert.equal(mode, 'view'); assert.equal(launchType, 'userInitiated')
+    return (actualOwner, request, current) => { calls.push({ owner: actualOwner, request, current }) }
+  } })
+  assert.deepEqual(f.pasteProviders, [{ owner: f.owner, mode: 'view', launchType: 'userInitiated' }])
+  f.acceptAction()
+  const actionDeliveryCount = f.replies.length
+  f.send({ type: 'native', eventId: 'action-0', requestId: 'paste-1', kind: 'paste', clipboard: { kind: 'copy', content: { text: 'Paste 李\n' }, concealed: false } })
+  replacement = true
+  await flush()
+  assert.equal(calls.length, 1)
+  assert.deepEqual(calls[0]!.owner, f.owner)
+  assert.deepEqual(calls[0]!.request, pasted)
+  assert.equal(Object.isFrozen(calls[0]!.request), true)
+  assert.equal(Object.isFrozen(calls[0]!.request.content), true)
+  assert.equal(calls[0]!.current(), true)
+  assert.deepEqual(f.replies.slice(actionDeliveryCount), [{ type: 'native-result', revision: 0, eventId: 'action-0', requestId: 'paste-1', succeeded: true }])
+  assert.equal(f.errors.length, 0)
+  const replyCount = f.replies.length
+  f.send({ type: 'native', eventId: 'action-0', requestId: 'copy-after-paste', kind: 'copy', text: 'Second effect' }); await flush()
+  assert.equal(calls.length, 1); assert.deepEqual(f.copies, [])
+  assert.equal(f.replies.length, replyCount)
+  assert.match(f.errors[0]!.message, /Unowned native/)
+})
+
+test('malformed, stale, or unowned paste requests never reach the captured provider', async t => {
+  const payload = (clipboard: unknown, extra: Record<string, unknown> = {}) => ({ type: 'native', eventId: 'action-0', requestId: 'paste-1', kind: 'paste', clipboard, ...extra })
+  const invalid: Array<[string, object]> = [
+    ['clear', payload({ kind: 'clear' })],
+    ['concealed copy', payload({ kind: 'copy', content: { text: 'secret' }, concealed: true })],
+    ['extra process target', payload({ kind: 'copy', content: { text: 'x' }, concealed: false }, { pid: 123 })],
+    ['extra path', payload({ kind: 'copy', content: { text: 'x' }, concealed: false }, { path: '/tmp/file' })],
+    ['extra text', payload({ kind: 'copy', content: { text: 'x' }, concealed: false }, { text: 'x' })],
+    ['missing payload', { type: 'native', eventId: 'action-0', requestId: 'paste-1', kind: 'paste' }],
+    ['unknown kind', payload({ kind: 'move', content: { text: 'x' }, concealed: false })],
+    ['noncanonical file path', payload({ kind: 'copy', content: { file: '/tmp/a/../b' }, concealed: false })],
+    ['oversized content', payload({ kind: 'copy', content: { text: 'x'.repeat(131073) }, concealed: false })],
+    ['stale revision', { ...payload({ kind: 'copy', content: { text: 'x' }, concealed: false }), revision: 1 }],
+    ['stale session', { ...payload({ kind: 'copy', content: { text: 'x' }, concealed: false }), sessionId: 'old-session' }],
+    ['stale event', { ...payload({ kind: 'copy', content: { text: 'x' }, concealed: false }), eventId: 'retired-action' }],
+    ['unknown native operation', { type: 'native', eventId: 'action-0', requestId: 'paste-1', kind: 'paste-again', clipboard: { kind: 'copy', content: { text: 'x' }, concealed: false } }],
+  ]
+  for (const [label, frame] of invalid) await t.test(label, async t => {
+    let calls = 0
+    const f = await fixture(t, undefined, { pasteClipboardForSession: () => () => { calls++ } })
+    f.acceptAction(); f.send(frame); await flush()
+    assert.equal(calls, 0)
+    assert.equal(f.replies.some(reply => reply.type === 'native-result'), false)
+    assert.equal(f.errors.length, 1)
+    assert.match(f.errors[0]!.message, label === 'stale session' ? /identity/ : /Unowned native/)
+  })
+  await t.test('no accepted action', async t => {
+    let calls = 0
+    const f = await fixture(t, undefined, { pasteClipboardForSession: () => () => { calls++ } })
+    f.send(payload({ kind: 'copy', content: { text: 'x' }, concealed: false })); await flush()
+    assert.equal(calls, 0); assert.equal(f.replies.some(reply => reply.type === 'native-result'), false); assert.equal(f.errors.length, 1)
+  })
+})
+
+test('paste provider absence, refusal and failure produce native-result failures', async t => {
+  await t.test('missing provider', async t => {
+    const f = await fixture(t); f.acceptAction()
+    const before = f.replies.length
+    f.send({ type: 'native', eventId: 'action-0', requestId: 'paste-1', kind: 'paste', clipboard: pasted }); await flush()
+    assert.equal(f.replies[before]!.succeeded, false); assert.match(String(f.replies[before]!.message), /Paste is unavailable/)
+  })
+  for (const [label, provider] of [
+    ['false refusal', () => false as unknown as void],
+    ['throwing provider', () => { throw new Error('Fake paste provider failed') }],
+  ] as const) await t.test(label, async t => {
+    const f = await fixture(t, undefined, { pasteClipboardForSession: () => provider })
+    f.acceptAction(); const before = f.replies.length
+    f.send({ type: 'native', eventId: 'action-0', requestId: 'paste-1', kind: 'paste', clipboard: pasted }); await flush()
+    assert.equal(f.replies[before]!.succeeded, false)
+    assert.match(String(f.replies[before]!.message), label === 'false refusal' ? /Paste was not accepted/ : /Fake paste provider failed/)
+    assert.deepEqual(f.errors, [])
+  })
+})
+
+test('paste provider identity is captured once for each session and old completion cannot answer its replacement', async t => {
+  const pending: Array<{ owner: UserRaycastOwner; request: UserRaycastClipboardWrite; current: () => boolean; release: () => void }> = []
+  const f = await fixture(t, undefined, { starts: 2, pasteClipboardForSession: (owner, mode, launchType) => {
+    assert.equal(mode, 'view'); assert.equal(launchType, 'userInitiated')
+    return (actualOwner, request, current) => new Promise<void>(resolve => pending.push({ owner: actualOwner, request, current, release: resolve }))
+  } })
+  const firstSession = f.identity.sessionId
+  f.acceptAction(); f.send({ type: 'native', eventId: 'action-0', requestId: 'paste-1', kind: 'paste', clipboard: pasted }); await flush()
+  assert.equal(pending.length, 1); assert.equal(pending[0]!.current(), true)
+  await f.manager.close(); await f.manager.start(f.owner)
+  assert.notEqual(f.identity.sessionId, firstSession)
+  assert.deepEqual(f.pasteProviders, [
+    { owner: f.owner, mode: 'view', launchType: 'userInitiated' },
+    { owner: f.owner, mode: 'view', launchType: 'userInitiated' },
+  ])
+  f.acceptAction(); f.send({ type: 'native', eventId: 'action-0', requestId: 'paste-1', kind: 'paste', clipboard: pasted }); await flush()
+  assert.equal(pending.length, 2); assert.equal(pending[0]!.current(), false); assert.equal(pending[1]!.current(), true)
+  pending[0]!.release(); await flush(); assert.equal(f.replies.some(reply => reply.type === 'native-result'), false)
+  pending[1]!.release(); await flush()
+  assert.deepEqual(f.replies.filter(reply => reply.type === 'native-result'), [{ type: 'native-result', revision: 0, eventId: 'action-0', requestId: 'paste-1', succeeded: true }])
+  assert.deepEqual(f.errors, [])
+})
+
+test('background no-view run cannot paste while user-initiated no-view run can', async t => {
+  const request = { type: 'native', eventId: 'run', requestId: 'paste-run', kind: 'paste', clipboard: pasted }
+  await t.test('user initiated', async t => {
+    let calls = 0
+    const f = await fixture(t, undefined, { mode: 'no-view', pasteClipboardForSession: () => () => { calls++ } })
+    f.send(request); await flush()
+    assert.equal(calls, 1); assert.equal(f.replies[0]!.succeeded, true)
+  })
+  await t.test('background', async t => {
+    let calls = 0
+    const f = await fixture(t, undefined, { mode: 'no-view', launchInput: { launchType: 'background' }, pasteClipboardForSession: () => () => { calls++ } })
+    f.send(request); await flush()
+    assert.equal(calls, 0); assert.equal(f.replies[0]!.succeeded, false)
+    assert.match(String(f.replies[0]!.message), /user-initiated/)
+  })
 })
 
 test('a pending read keeps its original result revision across a later owned projection', async t => {

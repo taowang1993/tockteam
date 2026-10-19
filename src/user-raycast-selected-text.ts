@@ -6,6 +6,8 @@ import { isUserRaycastSelectionRequest, snapshotUserRaycastSelectionResult, type
 export type UserRaycastSelectionTarget = Readonly<{ pid: number; startedAt: number; bundleId: string; path: string }>
 export type UserRaycastNativeSelectionRequest = Readonly<{ kind: 'selection-target'; excludeProcessId: number }>
   | Readonly<{ kind: 'selected-text' | 'selected-finder-items'; target: UserRaycastSelectionTarget }>
+export type UserRaycastOwnedSelectionTarget = Readonly<{ target: UserRaycastSelectionTarget; signal: AbortSignal; isCurrent: () => boolean }>
+export type UserRaycastSelectionTargetReader = (isCurrent: () => boolean, signal: AbortSignal) => Promise<UserRaycastOwnedSelectionTarget>
 type Read = (request: UserRaycastSelectionRequest, isCurrent: () => boolean, signal: AbortSignal) => Promise<UserRaycastSelectionResult>
 type Options = Readonly<{ helperPath: string; platform?: NodeJS.Platform; ownProcessId?: number; query?: (request: UserRaycastNativeSelectionRequest, signal: AbortSignal) => Promise<unknown> }>
 
@@ -25,7 +27,7 @@ export function snapshotUserRaycastSelectionTarget(value: unknown): UserRaycastS
 }
 
 /** Desktop owns the target and helper. A child can request a selection, never choose a process or native object. */
-export function createUserRaycastSelectedTextReader(options: Options): Readonly<{ capture: () => Promise<void>; clear: () => void; close: () => Promise<void>; forSession: (mode: 'view' | 'no-view' | 'menu-bar', launchType?: 'userInitiated' | 'background') => Read }> {
+export function createUserRaycastSelectedTextReader(options: Options): Readonly<{ capture: () => Promise<void>; clear: () => void; close: () => Promise<void>; targetForSession: (mode: 'view' | 'no-view' | 'menu-bar', launchType?: 'userInitiated' | 'background') => UserRaycastSelectionTargetReader; forSession: (mode: 'view' | 'no-view' | 'menu-bar', launchType?: 'userInitiated' | 'background') => Read }> {
   if (!isUserRaycastFilePath(options.helperPath)) throw Error('Invalid selected text helper path')
   const platform = options.platform ?? process.platform, ownProcessId = options.ownProcessId ?? process.pid
   if (!Number.isSafeInteger(ownProcessId) || ownProcessId < 1 || ownProcessId > 0x7fffffff) throw Error('Invalid selected text owner process')
@@ -55,8 +57,20 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
     const result = snapshotUserRaycastSelectionTarget(value)
     return result?.pid === ownProcessId ? undefined : result
   }
+  const targetForSession = (mode: 'view' | 'no-view' | 'menu-bar', launchType = 'userInitiated'): UserRaycastSelectionTargetReader => {
+    const dynamic = mode === 'menu-bar' || launchType === 'background', prior = captured, originalOpening = opening.signal
+    return async (isCurrent, ownerSignal) => {
+      const signal = AbortSignal.any([ownerSignal, lifetime.signal, ...(dynamic ? [] : [originalOpening])])
+      const current = () => !closed && !signal.aborted && isCurrent()
+      check(current, signal)
+      const selected = dynamic ? await target(signal, current) : prior
+      check(current, signal)
+      if (!selected) throw Error('No application selection target is available')
+      return Object.freeze({ target: selected, signal, isCurrent: current })
+    }
+  }
   return {
-    clear,
+    clear, targetForSession,
     capture: async () => {
       clear()
       if (closed || platform !== 'darwin') return
@@ -70,14 +84,12 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
       if (helper && results[0]?.status === 'rejected') throw results[0].reason
     },
     forSession: (mode, launchType = 'userInitiated') => {
-      const dynamic = mode === 'menu-bar' || launchType === 'background', prior = captured, originalOpening = opening.signal
+      const readTarget = targetForSession(mode, launchType)
       return async (request, isCurrent, ownerSignal) => {
-        const signal = AbortSignal.any([ownerSignal, lifetime.signal, ...(dynamic ? [] : [originalOpening])])
-        check(isCurrent, signal)
+        check(isCurrent, ownerSignal)
         if (!isUserRaycastSelectionRequest(request)) throw Error('Invalid selection request')
-        const selected = dynamic ? await target(signal, isCurrent) : prior
+        const { target: selected, signal } = await readTarget(isCurrent, ownerSignal)
         check(isCurrent, signal)
-        if (!selected) throw Error('No application selection target is available')
         const finder = request.kind === 'finder', label = finder ? 'Finder selection' : 'Selected text'
         if (finder && (selected.bundleId !== 'com.apple.finder' || selected.path !== '/System/Library/CoreServices/Finder.app')) throw Error('Finder must be frontmost before opening this command')
         const value = await run({ kind: finder ? 'selected-finder-items' : 'selected-text', target: selected }, signal, isCurrent)

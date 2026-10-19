@@ -152,7 +152,7 @@ test('an approved no-view command gets private storage, defaults, feedback and o
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
-test('unsupported no-view APIs fail visibly and cancellation stops the owned child', async t => {
+test('an unconfigured no-view Paste fails visibly and cancellation stops the owned child', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-user-raycast-cancel-'))
   const runtime = join(root, 'host')
   const install = new UserRaycastInstall(join(root, 'installed'))
@@ -177,7 +177,9 @@ test('unsupported no-view APIs fail visibly and cancellation stops the owned chi
       if (extensionId === 'unsupported-api') {
         const deadline = Date.now() + 5000
         while (!messages.some(message => message.type === 'outcome') && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
-        assert.match(messages.find(message => message.type === 'outcome')?.message ?? '', /Clipboard\.paste.*not admitted/i)
+        const outcome = messages.find(message => message.type === 'outcome')
+        assert.equal(outcome?.succeeded, false)
+        assert.match(outcome?.message ?? '', /Paste is unavailable/i)
       }
       await manager.closeOwner(owner)
       assert.equal(manager.childPid, undefined)
