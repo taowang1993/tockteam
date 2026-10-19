@@ -15,6 +15,7 @@ const EXPECTED_IDENTITY = Object.freeze({
   executableName: 'tockteam-desktop',
   desktopName: 'tockteam-desktop.desktop',
   protocols: Object.freeze(['tocktutor']),
+  macProtocols: Object.freeze(['tocktutor', 'tockteam']),
   dataDirectory: 'TockTeam-Desktop',
 })
 const EXPECTED_TARGETS = Object.freeze([
@@ -30,6 +31,8 @@ const EXPECTED_LAUNCHER_DEPENDENCIES = Object.freeze({
   fuzzysort: '3.1.0',
   mathjs: '15.2.0',
   'mdast-util-from-markdown': '2.0.3',
+  'mdast-util-gfm-table': '2.0.0',
+  'micromark-extension-gfm-table': '2.1.1',
   uuid: '14.0.0',
 })
 const EXPECTED_LAUNCHER_DEPENDENCY_LIST = Object.freeze(['color@4.2.3', 'fast-xml-parser@5.7.0', 'mathjs@15.2.0', 'uuid@14.0.0', 'fuse.js@7.1.0', 'fuzzysort@3.1.0', 'electron-updater@6.8.3'])
@@ -382,6 +385,19 @@ export function inspectLauncherPackageFeasibility(inputs) {
     addFailure(failures, identity[key] === EXPECTED_IDENTITY[key], `${key} differs from TockTeam identity`)
   }
   addFailure(failures, sameJson(identity.protocols, EXPECTED_IDENTITY.protocols), 'protocol list differs from TockTeam identity')
+  addFailure(failures, sameJson(identity.macProtocols, EXPECTED_IDENTITY.macProtocols), 'Mac protocol list differs from TockTeam identity')
+  // Electron Builder combines general and Mac declarations into CFBundleURLTypes.
+  const [globalProtocols, macProtocols, linuxProtocols, winProtocols] = [build.protocols, build.mac?.protocols, build.linux?.protocols, build.win?.protocols]
+    .map(value => value == null ? [] : Array.isArray(value) ? value : [value])
+  const declarations = [...globalProtocols, ...macProtocols, ...linuxProtocols, ...winProtocols]
+  const validProtocols = declarations.every(protocol => protocol && typeof protocol === 'object' && !Array.isArray(protocol)
+    && typeof protocol.name === 'string' && protocol.name.trim().length > 0
+    && Array.isArray(protocol.schemes) && protocol.schemes.length > 0 && protocol.schemes.every(scheme => typeof scheme === 'string'))
+  const macSchemes = validProtocols ? [...globalProtocols, ...macProtocols].flatMap(protocol => protocol.schemes).sort() : []
+  addFailure(failures, validProtocols && sameJson(macSchemes, [...EXPECTED_IDENTITY.macProtocols].sort()), 'Builder Mac protocols differ from the release contract')
+  const commonProtocolsOnly = validProtocols && [...globalProtocols, ...linuxProtocols, ...winProtocols]
+    .every(protocol => protocol.schemes.every(scheme => EXPECTED_IDENTITY.protocols.includes(scheme)))
+  addFailure(failures, commonProtocolsOnly, 'Mac protocols must not widen shared or other-platform declarations')
   addFailure(failures, packageJson?.name === identity.packageName, 'package name differs from TockTeam identity')
   addFailure(failures, packageJson?.productName === identity.productName, 'product name differs from TockTeam identity')
   addFailure(failures, packageJson?.desktopName === identity.desktopName, 'desktop name differs from TockTeam identity')
@@ -390,7 +406,7 @@ export function inspectLauncherPackageFeasibility(inputs) {
   addFailure(failures, build.linux?.executableName === identity.executableName, 'Builder executable name differs from TockTeam identity')
   addFailure(failures, typeof mainSource === 'string' && mainSource.includes(`const PRODUCT_NAME = '${identity.displayName}'`), 'Electron main display name differs from TockTeam identity')
   addFailure(failures, typeof mainSource === 'string' && mainSource.includes(`const DATA_DIRECTORY = '${identity.dataDirectory}'`), 'Electron main data directory differs from TockTeam identity')
-  for (const protocol of identity.protocols ?? []) {
+  for (const protocol of new Set([...EXPECTED_IDENTITY.protocols, ...EXPECTED_IDENTITY.macProtocols])) {
     addFailure(failures, typeof mainSource === 'string' && mainSource.includes(`setAsDefaultProtocolClient('${protocol}')`), `Electron main protocol registration is missing: ${protocol}`)
   }
 

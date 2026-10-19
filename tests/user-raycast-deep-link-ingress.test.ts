@@ -71,7 +71,7 @@ test('startup captures command URLs with exact argv offsets and installs secure 
   }
 })
 
-test('single-instance data and macOS registration declare only the independent command scheme', () => {
+test('single-instance data and macOS registration preserve both owned schemes without claiming Raycast', () => {
   const url = 'tockteam://extensions/Studio/tools/run', received: unknown[] = []
   const lock = ts.transpileModule(commandLinkBootstrapSection('lock'), { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
   runInNewContext(lock, { app: { requestSingleInstanceLock: (value: unknown) => { received.push(value) } }, process: { argv: ['Electron', url] }, parseSingleInstanceProtocolUrls, userRaycastDeepLinkArguments })
@@ -81,10 +81,11 @@ test('single-instance data and macOS registration declare only the independent c
     const code = ts.transpileModule(commandLinkBootstrapSection('registration'), { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
     runInNewContext(code, { app: { isPackaged: packaged, setAsDefaultProtocolClient: (scheme: string) => { schemes.push(scheme) } }, launcherProofMode: { installedFirstUse: proof }, process: { platform } })
     assert.equal(schemes.includes('tockteam'), platform === 'darwin' && packaged && !proof)
+    assert.equal(schemes.includes('tocktutor'), packaged && !proof)
     assert.equal(schemes.some(scheme => scheme === 'raycast' || scheme === 'com.raycast'), false)
   }
   const metadata = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-  assert.deepEqual(metadata.build.mac.protocols.flatMap((entry: { schemes: string[] }) => entry.schemes), ['tockteam'])
+  assert.deepEqual(metadata.build.mac.protocols.flatMap((entry: { schemes: string[] }) => entry.schemes), ['tocktutor', 'tockteam'])
 })
 
 test('shutdown consumes new owned URLs without queueing, activating, or dispatching them', () => {

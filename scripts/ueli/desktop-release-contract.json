@@ -11,6 +11,10 @@
     "protocols": [
       "tocktutor"
     ],
+    "macProtocols": [
+      "tocktutor",
+      "tockteam"
+    ],
     "dataDirectory": "TockTeam-Desktop"
   },
   "targets": [

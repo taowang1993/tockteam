@@ -21,6 +21,21 @@ function runAudit() {
   })
 }
 
+function protocolDeclarations(value: unknown): Record<string, unknown>[] {
+  if (value === undefined || value === null) return []
+  return (Array.isArray(value) ? value : [value]) as Record<string, unknown>[]
+}
+
+function configuredMacSchemes(inputs: Awaited<ReturnType<typeof loadLauncherPackageFeasibilityInputs>>): unknown[] {
+  const build = inputs.packageJson.build
+  return [...protocolDeclarations(build.protocols), ...protocolDeclarations(build.mac?.protocols)]
+    .flatMap(protocol => Array.isArray(protocol.schemes) ? protocol.schemes : [])
+}
+
+function macProtocolFailures(inputs: Awaited<ReturnType<typeof loadLauncherPackageFeasibilityInputs>>): string[] {
+  return inspectLauncherPackageFeasibility(inputs).failures.filter(message => /mac protocol/iu.test(message))
+}
+
 test('the foundation contract describes packaged TockLauncher assets without claiming public release', () => {
   const result = runAudit()
 
@@ -42,6 +57,7 @@ test('the contract preserves the current TockTeam identity and configured packag
     executableName: 'tockteam-desktop',
     desktopName: 'tockteam-desktop.desktop',
     protocols: ['tocktutor'],
+    macProtocols: ['tocktutor', 'tockteam'],
     dataDirectory: 'TockTeam-Desktop',
   })
   assert.deepEqual(targets, [
@@ -68,6 +84,86 @@ test('the contract preserves the current TockTeam identity and configured packag
     shippedVendorSource: false,
     importedUeliIdentity: false,
   })
+})
+
+test('the Mac URL scheme contract preserves TockTutor and declares TockTeam command links', async () => {
+  const inputs = await loadLauncherPackageFeasibilityInputs({ repoRoot })
+  const expected = ['tocktutor', 'tockteam']
+  assert.deepEqual(inputs.contract.identity.protocols, ['tocktutor'], 'common protocols remain unchanged')
+  assert.deepEqual(inputs.contract.identity.macProtocols, expected)
+  assert.deepEqual(configuredMacSchemes(inputs).slice().sort(), expected.slice().sort())
+  assert.equal(new Set(configuredMacSchemes(inputs)).size, expected.length, 'each Mac scheme appears once')
+})
+
+test('the feasibility audit accepts Builder protocol objects and arrays across global and Mac declarations', async () => {
+  const baseline = await loadLauncherPackageFeasibilityInputs({ repoRoot })
+  const protocol = (scheme: string) => ({ name: `${scheme} URL`, schemes: [scheme] })
+  const layouts = [
+    (inputs: Awaited<ReturnType<typeof loadLauncherPackageFeasibilityInputs>>) => {
+      inputs.packageJson.build.protocols = protocol('tocktutor')
+      inputs.packageJson.build.mac.protocols = [protocol('tockteam')]
+    },
+    (inputs: Awaited<ReturnType<typeof loadLauncherPackageFeasibilityInputs>>) => {
+      inputs.packageJson.build.protocols = [protocol('tocktutor')]
+      inputs.packageJson.build.mac.protocols = protocol('tockteam')
+    },
+    (inputs: Awaited<ReturnType<typeof loadLauncherPackageFeasibilityInputs>>) => {
+      inputs.packageJson.build.protocols = []
+      inputs.packageJson.build.mac.protocols = [protocol('tockteam'), protocol('tocktutor')]
+    },
+  ]
+  for (const configure of layouts) {
+    const inputs = structuredClone(baseline)
+    configure(inputs)
+    assert.deepEqual(macProtocolFailures(inputs), [])
+  }
+})
+
+test('the feasibility audit keeps the TockTeam command scheme out of global platform declarations', async () => {
+  const baseline = await loadLauncherPackageFeasibilityInputs({ repoRoot })
+  const protocol = (scheme: string) => ({ name: `${scheme} URL`, schemes: [scheme] })
+  for (const global of [protocol('tockteam'), [protocol('tockteam')], [protocol('tockteam'), protocol('tocktutor')]]) {
+    const inputs = structuredClone(baseline)
+    inputs.packageJson.build.protocols = global
+    inputs.packageJson.build.mac.protocols = Array.isArray(global) && global.length === 2 ? [] : protocol('tocktutor')
+    assert.ok(macProtocolFailures(inputs).length > 0, 'A correct effective Mac list must not hide a Mac-only scheme leaking into shared platform declarations')
+  }
+  for (const platform of ['linux', 'win']) {
+    const inputs = structuredClone(baseline)
+    inputs.packageJson.build[platform].protocols = protocol('tockteam')
+    assert.ok(macProtocolFailures(inputs).length > 0, `The Mac-only scheme must not be declared for ${platform}`)
+  }
+})
+
+test('the feasibility audit rejects Mac protocol omissions, duplicates, malformed declarations, and contract drift', async () => {
+  const baseline = await loadLauncherPackageFeasibilityInputs({ repoRoot })
+  const protocol = (scheme: string) => ({ name: `${scheme} URL`, schemes: [scheme] })
+  const mutations: Array<[string, (inputs: Awaited<ReturnType<typeof loadLauncherPackageFeasibilityInputs>>) => void]> = [
+    ['missing TockTutor', inputs => { inputs.packageJson.build.protocols = []; inputs.packageJson.build.mac.protocols = protocol('tockteam') }],
+    ['missing TockTeam', inputs => { inputs.packageJson.build.protocols = []; inputs.packageJson.build.mac.protocols = protocol('tocktutor') }],
+    ['unexpected Raycast scheme', inputs => { inputs.packageJson.build.protocols = protocol('raycast') }],
+    ['unexpected com.raycast scheme', inputs => { inputs.packageJson.build.protocols = protocol('com.raycast') }],
+    ['duplicate scheme', inputs => { inputs.packageJson.build.protocols = protocol('tocktutor'); inputs.packageJson.build.mac.protocols = [protocol('tockteam'), protocol('tocktutor')] }],
+    ['malformed global declaration', inputs => { inputs.packageJson.build.protocols = [{ name: 'Missing Schemes' }] }],
+    ['malformed Mac declaration', inputs => { inputs.packageJson.build.mac.protocols = [{ schemes: ['tockteam'] }] }],
+    ['contract drift', inputs => { inputs.contract.identity.macProtocols = ['tockteam'] }],
+    ['malformed contract list', inputs => { inputs.contract.identity.macProtocols = 42 }],
+  ]
+  for (const [label, mutate] of mutations) {
+    const inputs = structuredClone(baseline)
+    mutate(inputs)
+    assert.ok(macProtocolFailures(inputs).length > 0, `${label} should produce a Mac protocol failure; all failures: ${inspectLauncherPackageFeasibility(inputs).failures.join('; ')}`)
+  }
+})
+
+test('the feasibility audit requires Mac-only protocol registration in Electron main', async () => {
+  const inputs = await loadLauncherPackageFeasibilityInputs({ repoRoot })
+  inputs.mainSource = inputs.mainSource.replace("    if (process.platform === 'darwin') app.setAsDefaultProtocolClient('tockteam')\n", '')
+
+  assert.match(
+    inspectLauncherPackageFeasibility(inputs).failures.join('\n'),
+    /Electron main protocol registration is missing: tockteam/u,
+  )
 })
 
 test('the feasibility audit rejects identity and resource drift', async () => {
@@ -99,15 +195,25 @@ test('the feasibility audit rejects admitted Ueli-derived dependencies and launc
 test('the existing Markdown parser dependency is admitted at its exact version and remains part of the whole-package contract', async () => {
   const inputs = await loadLauncherPackageFeasibilityInputs({ repoRoot })
   assert.equal(inputs.packageJson.dependencies['mdast-util-from-markdown'], '2.0.3')
+  assert.equal(inputs.packageJson.dependencies['mdast-util-gfm-table'], '2.0.0')
+  assert.equal(inputs.packageJson.dependencies['micromark-extension-gfm-table'], '2.1.1')
   assert.deepEqual(inspectLauncherPackageFeasibility(inputs).failures, [])
-  for (const change of [
-    (dependencies: Record<string, string>) => { dependencies['mdast-util-from-markdown'] = '2.0.4' },
-    (dependencies: Record<string, string>) => { delete dependencies['mdast-util-from-markdown'] },
-    (dependencies: Record<string, string>) => { dependencies['unreviewed-parser'] = '1.0.0' },
-  ]) {
+  for (const [dependency, change] of [
+    ['mdast-util-from-markdown', (dependencies: Record<string, string>) => { dependencies['mdast-util-from-markdown'] = '2.0.4' }],
+    ['mdast-util-from-markdown', (dependencies: Record<string, string>) => { delete dependencies['mdast-util-from-markdown'] }],
+    ['mdast-util-gfm-table', (dependencies: Record<string, string>) => { dependencies['mdast-util-gfm-table'] = '2.0.1' }],
+    ['mdast-util-gfm-table', (dependencies: Record<string, string>) => { delete dependencies['mdast-util-gfm-table'] }],
+    ['micromark-extension-gfm-table', (dependencies: Record<string, string>) => { dependencies['micromark-extension-gfm-table'] = '2.1.2' }],
+    ['micromark-extension-gfm-table', (dependencies: Record<string, string>) => { delete dependencies['micromark-extension-gfm-table'] }],
+    ['unreviewed-parser', (dependencies: Record<string, string>) => { dependencies['unreviewed-parser'] = '1.0.0' }],
+  ] as Array<[string, (dependencies: Record<string, string>) => void]>) {
     const mutation = structuredClone(inputs)
     change(mutation.packageJson.dependencies)
-    assert.match(inspectLauncherPackageFeasibility(mutation).failures.join('\n'), /launcher dependencies differ from the approved direct search set/u)
+    assert.match(
+      inspectLauncherPackageFeasibility(mutation).failures.join('\n'),
+      /launcher dependencies differ from the approved direct search set/u,
+      `${dependency} mutation should be rejected`,
+    )
   }
 })
 

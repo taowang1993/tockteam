@@ -232,6 +232,11 @@
     "mac": {
       "protocols": [
         {
+          "name": "TockTutor Link",
+          "schemes": ["tocktutor"],
+          "role": "Viewer"
+        },
+        {
           "name": "TockTeam Command Link",
           "schemes": ["tockteam"],
           "role": "Viewer"
