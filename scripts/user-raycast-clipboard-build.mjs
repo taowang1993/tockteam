@@ -19,7 +19,7 @@ export async function buildUserRaycastMacClipboard(output, options = {}) {
   try {
     child = spawn(compiler + '++', ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,
       '-std=c++17', '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-bundle', '-undefined', 'dynamic_lookup', '-I', headers,
-      '-framework', 'Foundation', '-framework', 'AppKit', fileURLToPath(new URL('../src/user-raycast-clipboard-native.mm', import.meta.url)), '-o', binary], {
+      '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'ImageIO', fileURLToPath(new URL('../src/user-raycast-clipboard-native.mm', import.meta.url)), '-o', binary], {
       shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'],
       env: { ...process.env, TMPDIR: temporary, CLANG_MODULE_CACHE_PATH: join(temporary, 'modules') },
     })

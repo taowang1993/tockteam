@@ -1,33 +1,10 @@
 #define NAPI_VERSION 8
 #include <node_api.h>
-#import <AppKit/AppKit.h>
+#include "user-raycast-clipboard-content.h"
 #include <string>
 
-static const size_t WireBytes = 131072;
+using UserRaycastClipboard::WireBytes;
 static napi_value failure(napi_env env, const char *message) { napi_throw_error(env, nullptr, message); return nullptr; }
-static BOOL exact(id value, NSArray<NSString *> *keys) {
-  return [value isKindOfClass:NSDictionary.class] && [[NSSet setWithArray:[value allKeys]] isEqualToSet:[NSSet setWithArray:keys]];
-}
-static BOOL text(id value, NSUInteger limit) {
-  if (![value isKindOfClass:NSString.class]) return NO;
-  NSData *bytes = [value dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
-  return bytes && bytes.length <= limit;
-}
-static NSDictionary *decode(NSString *wire) {
-  NSData *bytes = [wire dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
-  if (!bytes || bytes.length > WireBytes) return nil;
-  id value = [NSJSONSerialization JSONObjectWithData:bytes options:0 error:NULL];
-  if (exact(value, @[@"kind"]) && [value[@"kind"] isEqual:@"clear"]) return value;
-  if (!exact(value, @[@"kind", @"content", @"concealed"]) || ![value[@"kind"] isEqual:@"copy"]
-    || ![value[@"concealed"] isKindOfClass:NSNumber.class] || CFGetTypeID((__bridge CFTypeRef)value[@"concealed"]) != CFBooleanGetTypeID()) return nil;
-  id content = value[@"content"];
-  if (![content isKindOfClass:NSDictionary.class] || ![content count] || [content count] > 2) return nil;
-  for (NSString *key in content) if (![@[@"text", @"html", @"file"] containsObject:key] || !text(content[key], WireBytes)) return nil;
-  NSString *file = content[@"file"];
-  if (file && ([content count] != 1 || ![file hasPrefix:@"/"] || !text(file, 4096)
-    || [file rangeOfString:[NSString stringWithFormat:@"%C", (unichar)0]].location != NSNotFound)) return nil;
-  return value;
-}
 static napi_value write(napi_env env, napi_callback_info info) {
   @autoreleasepool { @try {
     // Requiring the module never creates an application or accesses any pasteboard.
@@ -39,22 +16,13 @@ static napi_value write(napi_env env, napi_callback_info info) {
     std::string bytes(size + 1, '\0');
     if (napi_get_value_string_utf8(env, args[0], bytes.data(), bytes.size(), &size) != napi_ok) return failure(env, "Invalid Clipboard write request");
     NSString *wire = [[NSString alloc] initWithBytes:bytes.data() length:size encoding:NSUTF8StringEncoding];
-    NSDictionary *request = decode(wire);
-    if (!request) return failure(env, "Invalid Clipboard write request");
+    BOOL clear = NO;
+    NSDictionary<NSString *, NSData *> *values = UserRaycastClipboard::prepare(wire, &clear);
+    if (!values) return failure(env, "Invalid Clipboard write request");
     NSPasteboardItem *item = nil;
-    if ([request[@"kind"] isEqual:@"copy"]) {
+    if (!clear) {
       item = [NSPasteboardItem new];
-      NSDictionary *content = request[@"content"];
-      if (content[@"text"] && ![item setString:content[@"text"] forType:NSPasteboardTypeString]) return failure(env, "Clipboard content was not accepted");
-      // HTML stays inert bytes. Do not parse it or load any referenced resources.
-      if (content[@"html"] && ![item setString:content[@"html"] forType:NSPasteboardTypeHTML]) return failure(env, "Clipboard content was not accepted");
-      if (content[@"file"]) {
-        NSURL *url = [NSURL fileURLWithPath:content[@"file"]];
-        if (!url || ![item setString:url.absoluteString forType:NSPasteboardTypeFileURL]
-          || ![item setString:[content[@"file"] lastPathComponent] forType:NSPasteboardTypeString]) return failure(env, "Clipboard file was not accepted");
-      }
-      if ([request[@"concealed"] boolValue]
-        && ![item setData:[NSData data] forType:@"org.nspasteboard.ConcealedType"]) return failure(env, "Clipboard privacy marker was not accepted");
+      for (NSString *type in values) if (![item setData:values[type] forType:type]) return failure(env, "Clipboard content was not accepted");
     }
     // Prepare every representation and marker before replacing the general pasteboard.
     NSPasteboard *pasteboard = NSPasteboard.generalPasteboard;
