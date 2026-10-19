@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Clipboard structured writes 780931a9: clear/number/HTML/file/concealed source, current owned actions, full-path/bounded optional ImageIO TIFF, compiler cleanup; parent193/1skip, post-review native14, independent71, tsc0,399pins. Clipboard .8.32 stays in_progress for nonblocking preparation and native/full-image/installed/human acceptance; full37 audit/goal false.",
+  "checkpoint": "Clipboard async preparation 08862b1f: native ABI2 off-Main pure prepare/typed single-use receipts, fresh original Main guard, discard/capacity/GC and real-child replacement races; parent207/1skip, independent56, native17, tsc0,401pins. Clipboard .8.32 stays in_progress for hard-I/O/full-image/native/installed/human acceptance; full37 audit/goal false.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "12c2a369787c6a251025aaefcf9eeca05bd1afa7da970d29543f4433c3a2d658"
+      "sha256": "3f3db7682666a39727d7eb58cf4a950d0fbbc0ccc04534b1e346622826667f37"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "6a1d3f19f89bafeff33a07e553e16007ef2117addecf446c9c7eb79e136c6c43"
+      "sha256": "73d8981247fbb1c8244fd2efd32a70d70d8951fccdc672563a2a720418244ff1"
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -1583,23 +1583,23 @@
     },
     {
       "path": "src/user-raycast-clipboard-native.mm",
-      "sha256": "1efb94e511cfe97f770773de7fb554f2ca370ce58dcf6d6509ef32fb597a03fb"
+      "sha256": "ecb1775ffa9cc385706bda626ee4dba4b2ee57d8343fcd6bf4aeea4acf0d9d42"
     },
     {
       "path": "src/user-raycast-clipboard-write.ts",
-      "sha256": "89ea51c13fef026306760434976e3dd5d8cc157379a15c79394b353dc757fdeb"
+      "sha256": "c88cd0677891111bd798692969a770e6eb354fc3c3cd0a1ec7ce10421ddfc084"
     },
     {
       "path": "src/user-raycast-mac-clipboard.ts",
-      "sha256": "246af73f8b05c626dec475fd126c3956a88ae62cc2d49f0c0f837907bbc20d62"
+      "sha256": "35e803fd947eb8a4b83e90f40056d3f64d6209313f44192215495713c056db3b"
     },
     {
       "path": "tests/fixtures/user-raycast-clipboard-content.mm",
-      "sha256": "b510706ea09e03b0e39079a3aa1df5fe8e1138d2acb59fd86ad95bdbc7b764d9"
+      "sha256": "8839dfd445f335109323ea8e8e9cf588cb2176a0e33edfd1258887af545374e8"
     },
     {
       "path": "tests/user-raycast-clipboard-content.test.ts",
-      "sha256": "85fd0ecce3be66976ae69c0addb24cb6fe091e4f59d0ca5efe939a5a03a5a094"
+      "sha256": "88035749567f863aaf9c0c8c12bcc07cebef81b4e9ddab7055e1de9a42816459"
     },
     {
       "path": "tests/user-raycast-clipboard-write-api.test.ts",
@@ -1607,11 +1607,19 @@
     },
     {
       "path": "tests/user-raycast-clipboard-write-native.test.ts",
-      "sha256": "18280dc7a851e0c2e423ce1fbd6327052f1a0b3c1f599597a5a6e417e8f90827"
+      "sha256": "71d0ac04001a4907812cd334220617b3aafb52e78ac9c28435027375ac3854f6"
     },
     {
       "path": "tests/user-raycast-clipboard-write-runtime.test.ts",
-      "sha256": "a94d6b50dadcef1980cae804871751269b25a3c6d7e043175754b77f3a123281"
+      "sha256": "fc7a234129d772619dab047990295c155ce41c9a693eb4b639122d03f21aa5da"
+    },
+    {
+      "path": "src/user-raycast-clipboard-preparation.h",
+      "sha256": "06b1a0ebd50a4e9d5d7f5b9b2c2c2736390a71c3c830a37264ba74f9635ad66f"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-prepared.test.ts",
+      "sha256": "1575622948fbfba9d6d0efe5c524bb21481061ed29c39d0b76d9c475d3fdafbe"
     }
   ],
   "verification": {
@@ -7152,6 +7160,32 @@
       "installed": false,
       "humanAcceptance": false,
       "mainThreadPreparationLatencyVerified": false,
+      "goalComplete": false,
+      "historicalCheckpoint": true,
+      "currentIntegration": "clipboardAsyncPreparation"
+    },
+    "clipboardAsyncPreparation": {
+      "sourceCommit": "08862b1f868163e03b63e032abd8e2fa87f9c741",
+      "evidence": ".beads/reports/2026-10-19-raycast-clipboard-async.md",
+      "proof": ".beads/reports/2026-10-19-raycast-clipboard-async.json",
+      "beads": "tockteam-qwzg.8.32",
+      "beadsStatus": "in_progress",
+      "finiteSourceScopeComplete": false,
+      "offMainPreparationSourceVerified": true,
+      "parentPassed": 207,
+      "parentSkipped": 1,
+      "independentPassed": 56,
+      "nativeResourcePassed": 17,
+      "realChildMainRacePassed": 7,
+      "countsAreAdditive": false,
+      "compilerExit": 0,
+      "nativeAbi": 2,
+      "nativeCapacity": 2,
+      "purePreparationNoApplicationOrPasteboard": true,
+      "hardIoCancellationVerified": false,
+      "native": false,
+      "installed": false,
+      "humanAcceptance": false,
       "goalComplete": false
     }
   },
@@ -8031,8 +8065,8 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-clipboard-{api,child,native}.test.ts; shared read/Main/Manager tests; tests/user-raycast-clipboard-write-{api,native,runtime}.test.ts; tests/user-raycast-clipboard-content.test.ts",
-        "ownedRuntime": ".beads/reports/2026-10-19-raycast-clipboard-writes.md (source/first-party child/selected Main fake native plus pure native preparation); earlier reads report retained",
+        "source": "tests/user-raycast-clipboard-{api,child,native}.test.ts; shared read/Main/Manager tests; tests/user-raycast-clipboard-write-{api,native,runtime}.test.ts; tests/user-raycast-clipboard-content.test.ts; tests/user-raycast-clipboard-prepared.test.ts; native worker/opaque receipt + real-child replacement race extensions",
+        "ownedRuntime": ".beads/reports/2026-10-19-raycast-clipboard-async.md (off-Main pure native/receipt + first-party child/selected Main fake publication); prior reads/structured reports retained",
         "ownedPreview": "not-verified",
         "installed": "not-verified"
       },
@@ -8042,9 +8076,10 @@
         "64 KiB cumulative encoded snapshots, honest empty/missing/refusal/malformed results and no native-action borrowing",
         "Actual first-party child 7 clipboard plus 7 retained application cases, full owned cleanup; no user clipboard access",
         "Source-only clear/number/text/HTML/PathLike/concealed/transient copy and aliases, immutable128KiB wire, existing current action/native one-slot and callback acknowledgement; .8.32 remains in progress",
-        "Private universal bridge compile/plain-Node refusal and pure full-path/PNG pixels/JPEG content-recognized optional TIFF preparation without NSApplication/pasteboard; parent193/1skip, post-review14, independent71"
+        "Private universal bridge compile/plain-Node refusal and pure full-path/PNG pixels/JPEG content-recognized optional TIFF preparation without NSApplication/pasteboard; parent193/1skip, post-review14, independent71",
+        "Off-Main native ABI2 pure preparation, env/module-tagged single-use receipt, fresh original Main action guard, idempotent discard/GC, two reservations held through work/publication; private worker-gate and real-child window/owner replacement checks; .8.32 still in_progress"
       ],
-      "limitations": "Clipboard .8.32 in_progress: source clear/structured/concealed/file writes implemented, optional image preparation still synchronous in Main with no hard I/O/CPU deadline; full NSImage/vector/animation and real/native/Electron/installed/human acceptance unverified. File fallback under bounded ImageIO caps; no clear/write rollback guarantee or universal history-manager privacy promise. History1-5, paste, selected text/Finder and full target/OS-input lifecycle remain open.",
+      "limitations": "Clipboard .8.32 in_progress: off-Main preparation verified, but running filesystem reads retain worker/reservation until OS returns; no hard I/O or shutdown guarantee. Two shared-pool jobs/two32MiB output reserves are not a whole-process/decoder memory quota. Full NSImage/vector/animation and actual/native/Electron/signed/installed/human acceptance unverified. Bounded ImageIO with file URL/full-path fallback, no clear/write rollback or universal privacy promise. History1-5, paste, selected text/Finder and full target/OS-input lifecycle remain open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
