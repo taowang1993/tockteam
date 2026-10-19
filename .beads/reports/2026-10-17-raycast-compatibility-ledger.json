@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Independent installed-command links source through f5335d8c and test-only shutdown-context correction82dbda7a, baseline afbc8d36. Strict own scheme parser/current identity resolution, bounded Main ingress, exact owner/digest admission, foreground/background routing and explicit menu-save consent have root174/174, independent116/116, repaired shutdown-context35/35 root+independent and compiler0 evidence. Saved-source329-file broader run2592passed/27skipped/2619total, zero failed/cancelled.365matching source pins,248matching first-party graph inputs and37unique groups. Actual guarded Desktop/native/URL registration/installed/real-command/human gates, maximum responsiveness remain open; draftValues scope is reconciled against the approved baseline without implementing unfinished-form restoration; Goal and requirement-audit completion stay false.",
+  "checkpoint": "Static Mac link packaging and release checks through c5a60d3a: both owned Mac schemes declared, common/non-Mac scope preserved, exact existing reviewed Markdown packages admitted. Three fixed findings; root and independent34/34 each, direct compiler and pure audit exit0.365current source pins and248unchanged historical graph-input hashes match;37unique groups. Prior link174/116 and329-file2592passed/27skipped evidence retains its saved-source scope. Draft scope reconciled at439d30f9; unfinished-form restoration remains unsupported/outside pinned baseline. Actual native/OS/Desktop/installed/real-command/human, maximum responsiveness and full37 Goal/audit gates remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -679,15 +679,15 @@
     },
     {
       "path": "package.json",
-      "sha256": "2cd2b95f4a2e1f22377660d10d322a2c15783df585e6d758cf1f59d9389aed72"
+      "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500"
     },
     {
       "path": "scripts/ueli/check-package-feasibility.mjs",
-      "sha256": "1a35a1b4b97c128d6c99a72850ce6639a6d763107cc40a24514dcc96146006e2"
+      "sha256": "f17b907e52f75ef58952c5ec017666f14f3feb0372fd8f56b0196de5b0c2a7cd"
     },
     {
       "path": "scripts/ueli/desktop-release-contract.json",
-      "sha256": "9c7b5aa1995c3b0cc9abcc3ee3a9c53d71d4b86f6193ae21b362b33122ece2c9"
+      "sha256": "bea9f7505d1382ee2ea672199067ec518f388ed11107c9794624f8a1eef634ce"
     },
     {
       "path": "src/trusted-raycast-renderer.ts",
@@ -715,7 +715,7 @@
     },
     {
       "path": "tests/ueli-package-feasibility.test.ts",
-      "sha256": "0c723442a64d25edefae5ba10bee3b357d69e796f92d6a26fa88075ee948f015"
+      "sha256": "6d12ccf4d82e7325d1d621f062ad4a615e4dd9f542d691a6737f9b549039dbae"
     },
     {
       "path": "tests/user-raycast-alert-artwork-channel.test.ts",
@@ -1459,7 +1459,7 @@
     },
     {
       "path": "tests/user-raycast-deep-link-ingress.test.ts",
-      "sha256": "5a2d9dcd0916925f2bf913e571f1975adaf89fe3b71c1cea233ce4df5c4bae17"
+      "sha256": "e8a1c60ed0e09eea893f85aca3f585e31bd92616ccd17c1638182d38cd9e0ab8"
     },
     {
       "path": "tests/user-raycast-deep-link-main.test.ts",
@@ -6447,6 +6447,69 @@
       "productBehaviorChanged": false,
       "acrossLaunchUnfinishedFormDrafts": "unsupported; not documented in the approved pinned Tinycast baseline",
       "goalComplete": false
+    },
+    "staticCommandLinkPackaging": {
+      "sourceCommit": "c5a60d3a732dd201820815fa996e03cb2bd6d08c",
+      "report": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
+      "beads": [
+        "tockteam-qwzg.8.13.10.1",
+        "tockteam-qwzg.8.28"
+      ],
+      "reviewedSourceHashes": {
+        "package.json": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500",
+        "scripts/ueli/check-package-feasibility.mjs": "f17b907e52f75ef58952c5ec017666f14f3feb0372fd8f56b0196de5b0c2a7cd",
+        "scripts/ueli/desktop-release-contract.json": "bea9f7505d1382ee2ea672199067ec518f388ed11107c9794624f8a1eef634ce",
+        "tests/ueli-package-feasibility.test.ts": "6d12ccf4d82e7325d1d621f062ad4a615e4dd9f542d691a6737f9b549039dbae",
+        "tests/user-raycast-deep-link-ingress.test.ts": "e8a1c60ed0e09eea893f85aca3f585e31bd92616ccd17c1638182d38cd9e0ab8"
+      },
+      "finalRoot": {
+        "name": "command-link-package-platform-leak-green",
+        "files": 3,
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "exitCode": 0
+      },
+      "finalIndependent": {
+        "name": "command-link-package-independent-final20261019",
+        "files": 3,
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "exitCode": 0,
+        "allThreeReviewReferences": true
+      },
+      "directCompiler": {
+        "name": "command-link-package-final-types",
+        "exitCode": 0
+      },
+      "pureAudit": {
+        "command": ".stage/node-runtime/bin/node scripts/ueli/check-package-feasibility.mjs",
+        "exitCode": 0
+      },
+      "confirmedFindings": 3,
+      "severities": {
+        "P2": 3
+      },
+      "unresolvedConfirmedFindings": 0,
+      "graphInputHashesStillMatch": 248,
+      "graphsRebuilt": false,
+      "graphInputsChanged": false,
+      "actualMacPlist": false,
+      "actualOsRegistration": false,
+      "actualGuardedDesktop": false,
+      "actualNativeEffects": false,
+      "rootProductBuildStageInstall": false,
+      "installed": false,
+      "screenshotsProduced": false,
+      "humanAcceptance": false,
+      "pushed": false,
+      "audit": "/tmp/command-link-package-source-audit.json",
+      "scope": "Static source/configuration/release-audit checks only; no native/installed/full-handoff acceptance."
     }
   },
   "requirements": [
@@ -6971,7 +7034,8 @@
         "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md",
         "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
         "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md",
-        "formDraftScope": ".beads/reports/2026-10-19-raycast-draft-scope.md"
+        "formDraftScope": ".beads/reports/2026-10-19-raycast-draft-scope.md",
+        "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md"
       },
       "beads": "tockteam-qwzg.8.10",
       "managementEntryBeads": "tockteam-qwzg.8.11 closed at finite verified scope",
@@ -7009,7 +7073,8 @@
         "installed": "not-verified",
         "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md",
         "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
-        "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md"
+        "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md",
+        "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md"
       },
       "beads": "tockteam-qwzg.8",
       "metadataBeads": "tockteam-qwzg.8.12",
@@ -7283,7 +7348,8 @@
       "verification": {
         "source": "not-verified",
         "ownedPreview": "not-verified",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md"
       },
       "beads": "tockteam-qwzg.7",
       "limitations": "Current typecheck passes after the separately recorded repair. Final full-root/build/stage, guarded full Desktop/installed, real-command matrix and human acceptance remain unverified."
