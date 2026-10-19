@@ -99,7 +99,14 @@ inline bool addCubic(Accumulator& bounds, const std::array<double, 2>& from,
   return true;
 }
 
-inline bool pathBounds(NSArray *path, Accumulator& bounds) {
+inline bool mapPoint(const UserRaycastMenuSVGGeometry::Matrix& matrix, double& x, double& y) {
+  const double nextX=matrix[0]*x+matrix[2]*y+matrix[4], nextY=matrix[1]*x+matrix[3]*y+matrix[5];
+  if (!bounded(nextX) || !bounded(nextY)) return false;
+  x=nextX; y=nextY; return true;
+}
+
+inline bool pathBounds(NSArray *path, Accumulator& bounds,
+                        const UserRaycastMenuSVGGeometry::Matrix& matrix={1,0,0,1,0,0}) {
   if (![path isKindOfClass:NSArray.class]) return false;
   std::array<double, 2> current{}, start{};
   bool hasCurrent = false, firstCommand = true;
@@ -113,6 +120,7 @@ inline bool pathBounds(NSArray *path, Accumulator& bounds) {
     if (kind == 0 || kind == 1) {
       double values[3]{};
       if (!pointArray(rawCommand, 3, values)) return false;
+      if (!mapPoint(matrix,values[1],values[2])) return false;
       std::array<double, 2> next{values[1], values[2]};
       if (kind == 0) { current = start = next; hasCurrent = true; continue; }
       if (!hasCurrent || !bounds.add(current[0], current[1]) || !bounds.add(next[0], next[1])) return false;
@@ -122,6 +130,7 @@ inline bool pathBounds(NSArray *path, Accumulator& bounds) {
     if (kind == 2) {
       double values[7]{};
       if (!pointArray(rawCommand, 7, values) || !hasCurrent) return false;
+      for (size_t i=1;i<7;i+=2) if (!mapPoint(matrix,values[i],values[i+1])) return false;
       const std::array<double, 2> c1{values[1], values[2]}, c2{values[3], values[4]}, next{values[5], values[6]};
       if (!addCubic(bounds, current, c1, c2, next)) return false;
       current = next;
@@ -165,5 +174,36 @@ inline std::optional<Bounds> resolve(const UserRaycastMenuSVGPrimitives::Primiti
       return bounds.finish();
   }
   return std::nullopt;
+}
+inline std::optional<Bounds> resolve(const UserRaycastMenuSVGPrimitives::Primitive& primitive,
+                                     const UserRaycastMenuSVGGeometry::Matrix& matrix) {
+  using UserRaycastMenuSVGPrimitives::Kind;
+  for (double value:matrix) if (!detail::bounded(value)) return {};
+  detail::Accumulator bounds;
+  if (primitive.kind==Kind::Empty) return Bounds{};
+  if (primitive.kind==Kind::Path) return detail::pathBounds(primitive.path,bounds,matrix) ? bounds.finish() : std::nullopt;
+  const auto& v=primitive.values;
+  for (double value:v) if (!detail::bounded(value)) return {};
+  if (primitive.kind==Kind::Line) {
+    double x=v[0],y=v[1],endX=v[2],endY=v[3];
+    if (!detail::mapPoint(matrix,x,y) || !detail::mapPoint(matrix,endX,endY)
+      || !bounds.add(x,y) || !bounds.add(endX,endY)) return {};
+    return bounds.finish();
+  }
+  double x=v[0],y=v[1],rx=v[2],ry=v[3],coreX=0,coreY=0;
+  if (primitive.kind==Kind::Rectangle) {
+    if (v[2]<0 || v[3]<0 || v[4]<0 || v[5]<0 || v[4]>v[2]/2 || v[5]>v[3]/2) return {};
+    x+=v[2]/2; y+=v[3]/2;
+    rx=v[4] && v[5] ? v[4] : 0; ry=rx ? v[5] : 0;
+    coreX=v[2]/2-rx; coreY=v[3]/2-ry;
+  } else if (primitive.kind!=Kind::Ellipse || rx<0 || ry<0) return {};
+  if (!detail::mapPoint(matrix,x,y)) return {};
+  // A rounded rectangle is its inner rectangle plus an elliptical disk.
+  // Support extents add under an affine map; an ellipse's exact axis radius
+  // is hypot of the corresponding transformed radius components.
+  const double reachX=std::abs(matrix[0])*coreX+std::abs(matrix[2])*coreY+std::hypot(matrix[0]*rx,matrix[2]*ry);
+  const double reachY=std::abs(matrix[1])*coreX+std::abs(matrix[3])*coreY+std::hypot(matrix[1]*rx,matrix[3]*ry);
+  if (!bounds.add(x-reachX,y-reachY) || !bounds.add(x+reachX,y+reachY)) return {};
+  return bounds.finish();
 }
 }

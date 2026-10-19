@@ -27,7 +27,9 @@ int main() {
     for (NSDictionary *node in model->value[@"nodes"]) {
       auto primitive = UserRaycastMenuSVGPrimitives::resolve(node, 16, 16, 16, 8);
       if (!primitive) { [results addObject:NSNull.null]; continue; }
-      auto bounds = UserRaycastMenuSVGBounds::resolve(*primitive);
+      UserRaycastMenuSVGGeometry::Matrix matrix{1,0,0,1,0,0};
+      if (node[@"transform"]) for (NSUInteger i=0;i<6;++i) matrix[i]=[node[@"transform"][i] doubleValue];
+      auto bounds = node[@"transform"] ? UserRaycastMenuSVGBounds::resolve(*primitive,matrix) : UserRaycastMenuSVGBounds::resolve(*primitive);
       if (!bounds) { [results addObject:NSNull.null]; continue; }
       const auto& box = bounds->box;
       [results addObject:@{ @"empty": @(bounds->empty), @"box": @[@(box.x), @(box.y), @(box.width), @(box.height)] }];
@@ -43,6 +45,21 @@ int main() {
 type ExpectedBounds = Readonly<{ empty: boolean; box: readonly number[] }> | null
 type Vector = Readonly<{ name: string; svg: string; expected: ExpectedBounds }>
 const vectors: readonly Vector[] = [
+  { name: 'sheared ellipse bounds follow the curve rather than its box corners', svg: '<svg><ellipse rx="3" ry="4" transform="matrix(1 0 1 1 0 0)"/></svg>', expected: { empty: false, box: [-5, -4, 10, 8] } },
+  { name: 'transformed cubic solves extrema in the resulting axes', svg: '<svg><path d="M0 0C0 100 100 100 100 0" transform="matrix(1 0 1 1 0 0)"/></svg>', expected: { empty: false, box: [0, 0, 100 * Math.sqrt(2), 75] } },
+  { name: 'axis swap preserves the tight cubic maximum', svg: '<svg><path d="M0 0C0 100 100 100 100 0" transform="matrix(0 1 1 0 5 -3)"/></svg>', expected: { empty: false, box: [5, -3, 75, 100] } },
+  { name: 'reflected and scaled cubic normalizes both axes', svg: '<svg><path d="M0 0C0 100 100 100 100 0" transform="matrix(-2 0 0 -3 10 20)"/></svg>', expected: { empty: false, box: [-190, -205, 200, 225] } },
+  { name: 'sheared rounded rectangle excludes its missing corners', svg: '<svg><rect x="3" y="5" width="8" height="4" rx="2" ry="1" transform="matrix(1 0 1 1 0 0)"/></svg>', expected: { empty: false, box: [11 - Math.sqrt(5), 5, 6 + 2 * Math.sqrt(5), 4] } },
+  { name: 'maximum rounded radii reduce to the transformed ellipse', svg: '<svg><rect width="6" height="8" rx="3" ry="4" transform="matrix(1 0 1 1 0 0)"/></svg>', expected: { empty: false, box: [2, 0, 10, 8] } },
+  { name: 'one zero rounded radius retains square corners', svg: '<svg><rect width="6" height="8" rx="0" ry="2" transform="matrix(1 0 1 1 0 0)"/></svg>', expected: { empty: false, box: [0, 0, 14, 8] } },
+  { name: 'rotated rounded rectangle preserves its side extrema', svg: '<svg><rect x="3" y="5" width="8" height="4" rx="2" ry="1" transform="matrix(0 1 -1 0 3 4)"/></svg>', expected: { empty: false, box: [-6, 7, 4, 8] } },
+  { name: 'line transforms actual endpoints', svg: '<svg><line x1="8" y1="9" x2="2" y2="-1" transform="matrix(1 -1 2 1 3 4)"/></svg>', expected: { empty: false, box: [3, 1, 26, 4] } },
+  { name: 'singular curve transform retains zero-height geometry', svg: '<svg><path d="M0 0C0 100 100 100 100 0" transform="matrix(1 0 1 0 0 4)"/></svg>', expected: { empty: false, box: [0, 4, 100 * Math.sqrt(2), 0] } },
+  { name: 'collapsed line retains its transformed point', svg: '<svg><line x1="1" y1="2" x2="3" y2="4" transform="matrix(0 0 0 0 5 6)"/></svg>', expected: { empty: false, box: [5, 6, 0, 0] } },
+  { name: 'empty geometry remains empty after a transform', svg: '<svg><circle r="0" transform="matrix(2 0 0 3 4 5)"/></svg>', expected: { empty: true, box: [0, 0, 0, 0] } },
+  { name: 'transformed close and following curve share the transformed start', svg: '<svg><path d="M0 0L100 100ZC0 200 0 200 0 0" transform="matrix(0 1 1 0 5 6)"/></svg>', expected: { empty: false, box: [5, 6, 150, 100] } },
+  { name: 'transformed coordinates above the limit are refused', svg: '<svg><rect width="2" height="2" transform="matrix(1000000000 0 0 1000000000 0 0)"/></svg>', expected: null },
+  { name: 'transformed span above the limit is refused', svg: '<svg><rect width="1.5" height="1" transform="matrix(1000000000 0 0 1 -750000000 0)"/></svg>', expected: null },
   { name: 'cubic curve maximum is below control-point hull', svg: '<svg><path d="M0 0 C0 100 100 100 100 0"/></svg>', expected: { empty: false, box: [0, 0, 100, 75] } },
   { name: 'linear derivative has an interior root', svg: '<svg><path d="M0 0 C1 0 0 0 -3 0"/></svg>', expected: { empty: false, box: [-3, 0, 3.375, 0] } },
   { name: 'quadratic derivative includes both interior extrema', svg: '<svg><path d="M0 0 C2 0 -2 0 0 0"/></svg>', expected: { empty: false, box: [-1 / Math.sqrt(3), 0, 2 / Math.sqrt(3), 0] } },
