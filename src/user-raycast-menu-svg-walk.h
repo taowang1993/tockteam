@@ -8,6 +8,7 @@
 #include "user-raycast-menu-svg-work.h"
 #include "user-raycast-menu-svg-image.h"
 #include "user-raycast-menu-svg-layout.h"
+#include "user-raycast-menu-svg-clip.h"
 
 // Walk the already validated model directly. The sink is either the native
 // drawing context or a data-only test observer; no second scene is serialized.
@@ -66,6 +67,9 @@ inline bool paintBounds(const UserRaycastMenuSVGGradient::Paint& paint, const Ma
   return mappedPoint(*mapped,v[0]-v[4],v[1]-v[4]) && mappedPoint(*mapped,v[0]+v[4],v[1]-v[4])
     && mappedPoint(*mapped,v[0]-v[4],v[1]+v[4]) && mappedPoint(*mapped,v[0]+v[4],v[1]+v[4]);
 }
+inline bool silhouetteBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive, const Matrix& matrix) {
+  return shapeBounds(primitive,matrix,false,UserRaycastMenuSVGPaint::Stroke{});
+}
 struct Budget {
   size_t nodes=0, commands=0, offscreen=0, pixels=1024;
   bool shape(size_t count) { if (count>32768-commands) return false; commands+=count; return true; }
@@ -104,9 +108,10 @@ template<class Sink> struct Walker {
     UserRaycastMenuSVGGradient::Scope clone{index,style,tree};
     if (instanced) tree=&clone;
     auto refs=UserRaycastMenuSVGGradient::references(node[@"style"] ?: @{},inheritedRefs,tree);
+    clone.refs=refs;
     double em = [style[@"font-size"][0] doubleValue], opacity = [style[@"opacity"] doubleValue];
     if (opacity==0) return true;
-    if (![style[@"clip-path"] isEqual:@"none"] || ![style[@"mask"] isEqual:@"none"]) return false;
+    if (![style[@"mask"] isEqual:@"none"]) return false;
     auto layout=UserRaycastMenuSVGLayout::resolve(nodes,index,matrix,width,height,em,instanced,overrideSize);
     if (!layout) return false;
     matrix=layout->matrix; auto clip=layout->clip; width=layout->width; height=layout->height;
@@ -147,6 +152,17 @@ template<class Sink> struct Walker {
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;
     Scope<Sink> scope{sink,opacity<1};
+    if (![style[@"clip-path"] isEqual:@"none"]) {
+      UserRaycastMenuSVGClip::Traversal<Budget> clips{resources,images,budget,silhouetteBounds,{}};
+      auto reference=clips.admit(style[@"clip-path"]); if (!reference) return false;
+      std::optional<UserRaycastMenuSVGBounds::Bounds> measured=UserRaycastMenuSVGBounds::Bounds{};
+      if (reference->object && container) {
+        UserRaycastMenuSVGContainer::Collector<Budget> collector{nodes,budget,resources,images,{}};
+        measured=collector.content(index,style,*layout,depth);
+      } else if (reference->object && image) measured=UserRaycastMenuSVGBounds::Bounds{false,picture->box};
+      else if (reference->object) measured=UserRaycastMenuSVGBounds::resolve(*primitive);
+      if (!measured || !clips.apply(*reference,measured->box,matrix,width,height,refs.clip,sink,depth)) return false;
+    }
     if (instance) return visit(NSUInteger(target),style,matrix,width,height,depth+1,true,instanceSize,tree,refs);
     if (container) {
       for (NSNumber *child in node[@"children"]) if (!visit(child.unsignedIntegerValue,style,matrix,width,height,depth+1,false,{},tree,refs)) return false;

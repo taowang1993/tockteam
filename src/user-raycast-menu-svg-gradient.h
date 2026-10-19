@@ -17,14 +17,16 @@ struct Paint {
 };
 // Ephemeral use-shadow scopes; the serialized model and source indices stay
 // immutable. Inherited references retain the scope of their declaration.
+struct Scope;
+struct References { Scope *fill=nullptr, *stroke=nullptr, *clip=nullptr, *mask=nullptr; };
 struct Scope {
   NSUInteger root;
   NSDictionary *style;
   Scope *parent;
   NSMutableDictionary *computed=nil;
   NSMutableDictionary *geometryComputed=nil;
+  References refs{};
 };
-struct References { Scope *fill=nullptr, *stroke=nullptr, *clip=nullptr, *mask=nullptr; };
 inline References references(NSDictionary *specified, References inherited, Scope *scope) {
   for (NSString *key in @[@"fill",@"stroke"]) {
     id value=specified[key];
@@ -58,6 +60,17 @@ struct Resources {
   Scope *scopeAt(NSUInteger index, Scope *scope) {
     while (scope && !(scope->root<=index && index<ends[scope->root])) scope=scope->parent;
     return scope;
+  }
+  std::optional<References> referencesAt(NSUInteger index, Scope *scope=nullptr, size_t depth=0, size_t workLimit=8192) {
+    if (index>=nodes.count || depth>32 || work>=workLimit || !charge(1)) return {};
+    scope=scopeAt(index,scope);
+    if (scope && index==scope->root) return scope->refs;
+    References parent;
+    if (parents[index]>=0) {
+      auto inherited=referencesAt(NSUInteger(parents[index]),scope,depth+1,workLimit);
+      if (!inherited) return {}; parent=*inherited;
+    }
+    return references(nodes[index][@"style"] ?: @{},parent,scope);
   }
   NSDictionary *styleAt(NSUInteger index, Scope *scope=nullptr, size_t depth=0,
                         UserRaycastMenuSVGPrimitives::Purpose purpose=UserRaycastMenuSVGPrimitives::Purpose::Paint) {

@@ -1,5 +1,6 @@
 #pragma once
 #include "user-raycast-menu-svg-gradient.h"
+#include "user-raycast-menu-svg-container.h"
 
 namespace UserRaycastMenuSVGClip {
 using UserRaycastMenuSVGGeometry::Matrix;
@@ -13,6 +14,7 @@ struct Region {
   NSDictionary *style=nil;
   UserRaycastMenuSVGGradient::Scope *scope=nullptr;
 };
+struct Reference { id value; bool object; };
 inline std::optional<Region> resolve(UserRaycastMenuSVGGradient::Resources& resources, id value, const Box& box, double width, double height,
                                      UserRaycastMenuSVGGradient::Scope *scope=nullptr) {
   using namespace UserRaycastMenuSVGGeometry;
@@ -41,4 +43,120 @@ inline std::optional<Region> resolve(UserRaycastMenuSVGGradient::Resources& reso
   result.width=width; result.height=height; result.style=style; result.scope=scope;
   return result;
 }
+inline bool shapeKind(NSString *kind) {
+  return UserRaycastMenuSVG::one(kind,@[@"path",@"rect",@"circle",@"ellipse",@"line",@"polyline",@"polygon",@"text"]);
+}
+template<class Sink> struct Saved {
+  Sink& sink;
+  ~Saved() { sink.pop(false); }
+};
+// Walk the admitted source tree directly. A sink intersects a newly drawn
+// monochrome silhouette with its current coverage; sibling white fills union.
+// This same walk runs against a Foundation-only observer in the data fixtures.
+template<class Budget> struct Traversal {
+  UserRaycastMenuSVGGradient::Resources& resources;
+  UserRaycastMenuSVGImage::Resources& images;
+  Budget& budget;
+  bool (*validate)(const UserRaycastMenuSVGPrimitives::Primitive&,const Matrix&);
+  std::array<bool,512> active{};
+  bool charge() {
+    if (resources.work>8192 || budget.nodes>=8192-resources.work) return false;
+    ++budget.nodes; return true;
+  }
+  std::optional<bool> valid(NSUInteger index) {
+    for (NSNumber *child in resources.nodes[index][@"children"]) {
+      if (!charge()) return {};
+      NSDictionary *node=resources.nodes[child.unsignedIntegerValue]; NSString *kind=node[@"kind"];
+      if (UserRaycastMenuSVG::one(kind,@[@"title",@"desc"]) || shapeKind(kind)) continue;
+      if (![kind isEqual:@"use"]) return false;
+      NSInteger target=[node[@"link"] integerValue];
+      if (target>=0 && !shapeKind(resources.nodes[NSUInteger(target)][@"kind"])) return false;
+    }
+    return true;
+  }
+  std::optional<Reference> admit(id value) {
+    if ([value isEqual:@"none"]) return Reference{@"none",false};
+    if (!UserRaycastMenuSVG::fields(value,@[@"ref"])
+      || !UserRaycastMenuSVG::integer(value[@"ref"],-1,double(resources.nodes.count)-1)) return {};
+    NSInteger index=[value[@"ref"] integerValue];
+    if (index<0) return Reference{@"none",false};
+    NSDictionary *node=resources.nodes[NSUInteger(index)];
+    if (![node[@"kind"] isEqual:@"clipPath"]) return {};
+    auto admitted=valid(NSUInteger(index)); if (!admitted) return {};
+    // Validate the whole resource before its style, bounds or transform can
+    // hide content. Invalid clip content is ignored even for a singular CTM.
+    if (!*admitted) return Reference{@"none",false};
+    return Reference{value,bool([node[@"units"] isEqual:@"objectBoundingBox"])};
+  }
+  template<class Sink> bool apply(const Reference& reference, const Box& box, const Matrix& matrix, double width, double height,
+                                  UserRaycastMenuSVGGradient::Scope *scope, Sink& sink, size_t depth) {
+    id value=reference.value;
+    if ([value isEqual:@"none"]) return true;
+    if (depth>64 || resources.work>8192 || budget.nodes>=8192-resources.work) return false;
+    auto region=resolve(resources,value,box,width,height,scope);
+    if (!region || resources.work>8192 || budget.nodes>8192-resources.work) return false;
+    if (region->kind==Kind::None) return true;
+    if (region->kind==Kind::Empty) return sink.empty();
+    if (active[region->index] || !charge() || !budget.layer()) return false;
+    active[region->index]=true;
+    UserRaycastMenuSVGContainer::Active visiting{active,region->index};
+    auto mapped=UserRaycastMenuSVGGeometry::multiply(matrix,region->matrix); if (!mapped) return false;
+    auto refs=resources.referencesAt(region->index,region->scope,0,8192-budget.nodes);
+    if (!refs || budget.nodes>8192-resources.work) return false;
+    return sink.intersect([&](auto& coverage) {
+      if (![region->style[@"clip-path"] isEqual:@"none"]) {
+        auto nested=admit(region->style[@"clip-path"]); if (!nested) return false;
+        UserRaycastMenuSVGContainer::Collector<Budget> collector{resources.nodes,budget,resources,images,{}};
+        UserRaycastMenuSVGBounds::detail::Accumulator unionBox;
+        if (nested->object) for (NSNumber *child in resources.nodes[region->index][@"children"])
+          if (!collector.visit(child.unsignedIntegerValue,region->style,Matrix{1,0,0,1,0,0},width,height,depth+1,unionBox,true)) return false;
+        auto measured=unionBox.finish(); if (!measured) return false;
+        if (!apply(*nested,measured->box,*mapped,width,height,refs->clip,coverage,depth+1)) return false;
+      }
+      for (NSNumber *child in resources.nodes[region->index][@"children"])
+        if (!visit(child.unsignedIntegerValue,region->style,*mapped,width,height,region->scope,*refs,coverage,depth+1)) return false;
+      return true;
+    });
+  }
+  template<class Sink> bool visit(NSUInteger index, NSDictionary *parent, const Matrix& matrix, double width, double height,
+                                  UserRaycastMenuSVGGradient::Scope *tree, UserRaycastMenuSVGGradient::References inherited,
+                                  Sink& sink, size_t depth, bool instanced=false) {
+    NSDictionary *node=resources.nodes[index]; NSString *kind=node[@"kind"];
+    if (UserRaycastMenuSVG::one(kind,@[@"title",@"desc"])) return true;
+    if (depth>64 || active[index] || !charge()) return false;
+    active[index]=true; UserRaycastMenuSVGContainer::Active visiting{active,index};
+    NSDictionary *cascaded=UserRaycastMenuSVGStyle::geometryContext(UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent));
+    if (UserRaycastMenuSVGStyle::needsFontQuery(node,cascaded)) return false;
+    auto computed=UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
+    if (!computed) return false;
+    NSDictionary *style=*computed;
+    UserRaycastMenuSVGGradient::Scope clone{index,style,tree}; if (instanced) tree=&clone;
+    auto refs=UserRaycastMenuSVGGradient::references(node[@"style"] ?: @{},inherited,tree); clone.refs=refs;
+    double em=[style[@"font-size"][0] doubleValue];
+    auto frame=UserRaycastMenuSVGLayout::resolve(resources.nodes,index,matrix,width,height,em,instanced);
+    if (!frame) return false;
+    if (frame->empty) return true;
+    std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive;
+    if (!frame->instance) {
+      primitive=UserRaycastMenuSVGPrimitives::resolve(node,width,height,em,0); if (!primitive) return false;
+      using UserRaycastMenuSVGPrimitives::Kind;
+      if (primitive->kind==Kind::Empty) return true;
+      size_t commands=primitive->kind==Kind::Path ? primitive->path.count : primitive->kind==Kind::Rectangle ? 10 : primitive->kind==Kind::Ellipse ? 6 : 2;
+      if (!budget.shape(commands) || !validate(*primitive,frame->matrix)) return false;
+    }
+    if (!sink.push({},1)) return false;
+    Saved<Sink> saved{sink};
+    if (![style[@"clip-path"] isEqual:@"none"]) {
+      auto nested=admit(style[@"clip-path"]); if (!nested) return false;
+      std::optional<UserRaycastMenuSVGBounds::Bounds> measured=UserRaycastMenuSVGBounds::Bounds{};
+      if (nested->object && frame->instance) {
+        UserRaycastMenuSVGContainer::Collector<Budget> collector{resources.nodes,budget,resources,images,{}};
+        measured=collector.content(index,style,*frame,depth);
+      } else if (nested->object) measured=UserRaycastMenuSVGBounds::resolve(*primitive);
+      if (!measured || !apply(*nested,measured->box,frame->matrix,width,height,refs.clip,sink,depth+1)) return false;
+    }
+    if (frame->instance) return visit(NSUInteger(frame->target),style,frame->matrix,width,height,tree,refs,sink,depth+1,true);
+    return sink.silhouette(*primitive,frame->matrix,[style[@"clip-rule"] isEqual:@"evenodd"]);
+  }
+};
 }

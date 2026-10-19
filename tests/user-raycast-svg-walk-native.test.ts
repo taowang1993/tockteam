@@ -57,13 +57,41 @@ NSDictionary *paintObject(const Paint& paint) {
   }
   return @{@"kind":paint.kind==Kind::Linear ? @"Linear" : @"Radial",@"matrix":matrixArray(paint.matrix),@"geometry":geometry,@"stops":stops};
 }
+struct ClipControls {
+  NSInteger failIntersect=-1,failPush=-1,failShape=-1;
+  NSUInteger intersects=0,pushes=0,shapes=0;
+};
+struct ClipObserver {
+  NSMutableArray *events;
+  size_t level=0;
+  ClipControls *control;
+  bool push(const std::optional<Clip>&, double) {
+    if (NSInteger(control->pushes++)==control->failPush) return false;
+    [events addObject:@{@"op":@"save",@"level":@(level)}]; return true;
+  }
+  void pop(bool) { [events addObject:@{@"op":@"restore",@"level":@(level)}]; }
+  bool empty() { [events addObject:@{@"op":@"empty",@"level":@(level)}]; return true; }
+  bool silhouette(const Primitive& primitive, const Matrix& matrix, bool evenodd) {
+    [events addObject:@{@"op":@"shape",@"level":@(level),@"kind":kindName(primitive.kind),
+      @"values":valuesArray(primitive.values),@"matrix":matrixArray(matrix),@"evenodd":@(evenodd)}];
+    return NSInteger(control->shapes++)!=control->failShape;
+  }
+  template<class Draw> bool intersect(Draw draw) {
+    if (NSInteger(control->intersects++)==control->failIntersect) return false;
+    [events addObject:@{@"op":@"begin",@"level":@(level)}];
+    ClipObserver child{events,level+1,control}; bool ok=draw(child);
+    [events addObject:@{@"op":@"end",@"level":@(level)}]; return ok;
+  }
+};
 struct Observer {
   NSInteger failPush = -1; bool failPaint = false, failImage = false; NSUInteger attempts = 0;
   NSMutableArray *pushes = [NSMutableArray array];
   NSMutableArray *pops = [NSMutableArray array];
   NSMutableArray *paints = [NSMutableArray array];
   NSMutableArray *images = [NSMutableArray array];
+  NSMutableArray *clips = [NSMutableArray array];
   NSMutableSet *sources = [NSMutableSet set];
+  ClipControls control;
   bool push(const std::optional<Clip>& clip, double opacity) {
     if (NSInteger(attempts++)==failPush) return false;
     id box = NSNull.null, matrix = NSNull.null;
@@ -75,6 +103,13 @@ struct Observer {
     return true;
   }
   void pop(bool layer) { [pops addObject:@(layer)]; }
+  bool empty() { [clips addObject:@{@"op":@"empty",@"level":@0}]; return true; }
+  template<class Draw> bool intersect(Draw draw) {
+    if (NSInteger(control.intersects++)==control.failIntersect) return false;
+    [clips addObject:@{@"op":@"begin",@"level":@0}];
+    ClipObserver child{clips,1,&control}; bool ok=draw(child);
+    [clips addObject:@{@"op":@"end",@"level":@0}]; return ok;
+  }
   bool image(const UserRaycastMenuSVGImage::Placement& placement, const Matrix& matrix, NSString *) {
     const auto& b=placement.box; const auto& r=*placement.raster;
     [sources addObject:[NSValue valueWithPointer:placement.raster.get()]];
@@ -107,11 +142,32 @@ int main() {
     if (row[@"failPush"]) observer.failPush=[row[@"failPush"] integerValue];
     observer.failPaint=[row[@"failPaint"] boolValue];
     observer.failImage=[row[@"failImage"] boolValue];
-    bool walked = walk(*model, observer);
+    for (NSString *key in @[@"failClip",@"failMaskPush",@"failMaskShape"]) if (row[key]) {
+      NSInteger failure=[row[key] integerValue];
+      if ([key isEqual:@"failClip"]) observer.control.failIntersect=failure;
+      else if ([key isEqual:@"failMaskPush"]) observer.control.failPush=failure;
+      else observer.control.failShape=failure;
+    }
+    bool walked; id budgetData=NSNull.null;
+    if (row[@"budget"]) {
+      NSDictionary *seed=row[@"budget"];
+      UserRaycastMenuSVGGradient::Resources resources(*model);
+      UserRaycastMenuSVGImage::Resources images(*model);
+      if (seed[@"resourceWork"]) resources.work=[seed[@"resourceWork"] unsignedIntegerValue];
+      if (seed[@"styles"]) resources.styles=[seed[@"styles"] unsignedIntegerValue];
+      Walker<Observer> walker{model->value[@"nodes"],observer,resources,images,{}};
+      if (seed[@"nodes"]) walker.budget.nodes=[seed[@"nodes"] unsignedIntegerValue];
+      if (seed[@"commands"]) walker.budget.commands=[seed[@"commands"] unsignedIntegerValue];
+      if (seed[@"offscreen"]) walker.budget.offscreen=[seed[@"offscreen"] unsignedIntegerValue];
+      if (seed[@"pixels"]) walker.budget.pixels=[seed[@"pixels"] unsignedIntegerValue];
+      walked=walker.visit(0,UserRaycastMenuSVGStyle::initial(),Matrix{1,0,0,-1,0,32},32,32,[seed[@"depth"] unsignedIntegerValue]);
+      budgetData=@{@"nodes":@(walker.budget.nodes),@"commands":@(walker.budget.commands),@"offscreen":@(walker.budget.offscreen),
+        @"pixels":@(walker.budget.pixels),@"resourceWork":@(resources.work)};
+    } else walked=walk(*model,observer);
     NSDictionary *result = @{
       @"read": @YES, @"walked": @(walked), @"pushes": observer.pushes,
-      @"pops": observer.pops, @"paints": observer.paints, @"images": observer.images, @"sourceCount":@(observer.sources.count),
-      @"balanced": @(observer.pushes.count == observer.pops.count)
+      @"pops": observer.pops, @"paints": observer.paints, @"images": observer.images, @"clips":observer.clips, @"sourceCount":@(observer.sources.count),
+      @"balanced": @(observer.pushes.count == observer.pops.count),@"budget":budgetData
     };
     NSData *output = [NSJSONSerialization dataWithJSONObject:result options:0 error:nil];
     if (!output) { std::cout << "null\n"; continue; }
@@ -122,8 +178,10 @@ int main() {
 
 type Color = { none?: boolean; rgba?: number[]; kind?: string; matrix?: number[]; geometry?: number[]; stops?: { offset: number; rgba: number[] }[] }
 type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean }
-type Observation = { read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[] }
-type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean; failImage?: boolean }
+type ClipEvent = { op: string; level: number; kind?: string; values?: number[]; matrix?: number[]; evenodd?: boolean }
+type Seed = { nodes?: number; commands?: number; offscreen?: number; pixels?: number; resourceWork?: number; styles?: number; depth?: number }
+type Observation = { read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; clips: ClipEvent[]; budget: Seed | null; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[] }
+type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean; failImage?: boolean; failClip?: number; failMaskPush?: number; failMaskShape?: number; budget?: Seed }
 function dataClose(actual: unknown, expected: unknown): void {
   if (typeof expected === 'number') { assert.ok(typeof actual === 'number' && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`); return }
   if (Array.isArray(expected)) { assert.ok(Array.isArray(actual)); assert.equal(actual.length, expected.length); expected.forEach((value, index) => dataClose(actual[index], value)); return }
@@ -271,9 +329,155 @@ add('image sink refusal restores all entered opacity scopes', `<svg><g opacity="
   assert.equal(actual.images.length, 1); dataClose(actual.pops, [false, true, false])
 }, { paintCount: 0, walked: false, failPaint: true })
 add('transformed image extent is checked before its sink call', `<svg><image width="2" height="2" transform="scale(1000000000)" href="${menuJPEG}"/></svg>`, actual => assert.equal(actual.images.length, 0), { paintCount: 0, walked: false })
+add('clip reference draws its definition silhouette before the affected shape', '<svg viewBox="0 0 32 32"><defs><clipPath id="c"><rect x="1" y="2" width="3" height="4"/></clipPath></defs><rect width="10" height="10" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [1, 2, 3, 4, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('same-level clip silhouettes union as siblings', '<svg viewBox="0 0 32 32"><defs><clipPath id="c"><rect x="1" y="2" width="3" height="4"/><circle cx="10" cy="11" r="2"/></clipPath></defs><rect width="20" height="20" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [1, 2, 3, 4, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Ellipse', values: [10, 11, 2, 2, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('resource clip intersects its whole union before its child silhouettes', '<svg viewBox="0 0 32 32"><defs><clipPath id="inner"><circle cx="5" cy="5" r="2"/></clipPath><clipPath id="outer" clip-path="url(#inner)"><rect x="1" y="2" width="3" height="4"/><rect x="8" y="9" width="2" height="2"/></clipPath></defs><rect width="20" height="20" clip-path="url(#outer)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'begin', level: 1 }, { op: 'save', level: 2 },
+    { op: 'shape', level: 2, kind: 'Ellipse', values: [5, 5, 2, 2, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 2 }, { op: 'end', level: 1 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [1, 2, 3, 4, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [8, 9, 2, 2, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('child clip is scoped before its sibling silhouette', '<svg viewBox="0 0 32 32"><defs><clipPath id="inner"><circle cx="2" cy="2" r="1"/></clipPath><clipPath id="outer"><rect width="4" height="4" clip-path="url(#inner)"/><rect x="8" width="3" height="3"/></clipPath></defs><rect width="20" height="20" clip-path="url(#outer)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 }, { op: 'begin', level: 1 },
+    { op: 'save', level: 2 }, { op: 'shape', level: 2, kind: 'Ellipse', values: [2, 2, 1, 1, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 2 }, { op: 'end', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [0, 0, 4, 4, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [8, 0, 3, 3, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('object bounding box mapping composes with clip transform once', '<svg viewBox="0 0 32 32"><defs><clipPath id="c" clipPathUnits="objectBoundingBox" transform="translate(.1 .2)"><rect width="1" height="1"/></clipPath></defs><rect x="2" y="3" width="4" height="5" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [0, 0, 1, 1, 0, 0], matrix: [4, 0, 0, -5, 2.4, 28], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('group object bounds include transformed descendants', '<svg viewBox="0 0 32 32"><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><g clip-path="url(#c)"><rect x="0" y="0" width="2" height="3" transform="translate(3 4)"/><rect x="10" y="2" width="1" height="2"/></g></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [0, 0, 1, 1, 0, 0], matrix: [8, 0, 0, -5, 3, 30], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 2 })
+add('use x and y are applied once when measuring an object box', '<svg viewBox="0 0 32 32"><defs><rect id="r" width="4" height="2"/><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><use href="#r" x="2" y="3" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [0, 0, 1, 1, 0, 0], matrix: [4, 0, 0, -2, 2, 29], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('clip percentages use the nearest nested SVG viewport', '<svg viewBox="0 0 32 32"><defs><clipPath id="c"><rect x="50%" y="25%" width="25%" height="25%"/></clipPath></defs><svg x="8" y="4" width="16" height="8" viewBox="0 0 8 8" clip-path="url(#c)"><rect width="8" height="8"/></svg></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [4, 2, 2, 2, 0, 0], matrix: [1, 0, 0, -1, 12, 28], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('clip definition clip-rule controls silhouettes independently of the referrer', '<svg viewBox="0 0 32 32"><defs><clipPath id="c" clip-rule="evenodd"><rect width="4" height="4"/></clipPath></defs><rect width="8" height="8" fill-rule="evenodd" clip-rule="nonzero" clip-path="url(#c)"/></svg>', actual => {
+  assert.equal(actual.clips.find(event => event.op === 'shape')!.evenodd, true)
+}, { paintCount: 1 })
+add('clip geometry ignores paint, opacity, and stroke font metrics', '<svg viewBox="0 0 32 32"><defs><clipPath id="c" fill="none" stroke="none" opacity="0" stroke-width="1ex"><rect x="2" y="3" width="4" height="5" fill="none" stroke="none" opacity="0" stroke-width="1ex"/></clipPath></defs><rect width="8" height="8" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [2, 3, 4, 5, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('missing clip reference has no effect', '<svg><rect width="4" height="4" clip-path="url(#absent)"/></svg>', actual => assert.equal(actual.clips.length, 0), { paintCount: 1 })
+add('empty clip resource intersects empty coverage', '<svg><defs><clipPath id="c"/></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('singular clip transform emits empty coverage', '<svg><defs><clipPath id="c" transform="scale(0)"><rect width="4" height="4"/></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'empty', level: 0 }])
+}, { paintCount: 1 })
+// Text is valid clip content. A singular transform makes any glyph geometry
+// empty without requesting the deferred font renderer, like ordinary artwork.
+add('singular clip transform makes valid text content empty without font rendering', '<svg><defs><clipPath id="c" transform="scale(0)"><text>empty</text></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'empty', level: 0 }])
+}, { paintCount: 1 })
+add('singular text child contributes no clip silhouette without font rendering', '<svg><defs><clipPath id="c"><text transform="scale(0)">empty</text></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('singular ordinary text follows the same empty-geometry policy', '<svg><text transform="scale(0)">empty</text></svg>', actual => assert.equal(actual.clips.length, 0), { paintCount: 0 })
+add('clip direct use targets a basic shape and keeps definition clip-rule', '<svg viewBox="0 0 32 32"><defs><rect id="r" width="2" height="2"/><clipPath id="c" clip-rule="evenodd"><use href="#r" x="3" y="4"/></clipPath></defs><rect width="8" height="8" clip-rule="nonzero" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [0, 0, 2, 2, 0, 0], matrix: [1, 0, 0, -1, 3, 28], evenodd: true },
+    { op: 'restore', level: 1 }, { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('missing use inside a clip contributes no silhouette', '<svg><defs><clipPath id="c"><use href="#absent"/></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('indirect use through a group invalidates the clip without partial shapes', '<svg><defs><g id="g"><rect width="2" height="2"/></g><clipPath id="c"><rect x="8" width="2" height="2"/><use href="#g"/></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => assert.equal(actual.clips.length, 0), { paintCount: 1 })
+add('indirect use through another use invalidates the clip without partial shapes', '<svg><defs><rect id="r" width="2" height="2"/><use id="u" href="#r"/><clipPath id="c"><rect x="8" width="2" height="2"/><use href="#u"/></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => assert.equal(actual.clips.length, 0), { paintCount: 1 })
+for (const [name, invalidChild] of [
+  ['group', '<g><rect width="1" height="1"/></g>'],
+  ['SVG viewport', '<svg width="1" height="1"><rect width="1" height="1"/></svg>'],
+  ['image', `<image width="1" height="1" href="${menuJPEG}"/>`],
+] as const) add(`clip ${name} child invalidates the resource before silhouettes`, `<svg><defs><clipPath id="c"><rect width="2" height="2"/>${invalidChild}</clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>`, actual => assert.equal(actual.clips.length, 0), { paintCount: 1 })
+add('zero-height object bounding box ignores its clip effect', '<svg><defs><clipPath id="c" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath></defs><line x2="10" clip-path="url(#c)"/></svg>', actual => assert.equal(actual.clips.length, 0), { paintCount: 1 })
+add('unsupported text in a clip fails the optional image', '<svg><defs><clipPath id="c"><text>clip</text></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'end', level: 0 }])
+}, { walked: false, paintCount: 0 })
+add('ex geometry in a clip fails the optional image', '<svg><defs><clipPath id="c"><rect width="1ex" height="2"/></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'end', level: 0 }])
+}, { walked: false, paintCount: 0 })
+add('clip references in a copied group keep their source scope', '<svg viewBox="0 0 32 32"><defs><g id="icon"><defs><clipPath id="local"><circle cx="2" cy="3" r="1"/></clipPath></defs><rect width="8" height="8" clip-path="url(#local)"/></g></defs><use href="#icon" x="5" y="6"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Ellipse', values: [2, 3, 1, 1, 0, 0], matrix: [1, 0, 0, -1, 5, 26], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('invalid scaled-zero clip containing use of a group is ignored, not empty', '<svg><defs><g id="g"><rect width="2" height="2"/></g><clipPath id="c" transform="scale(0)"><use href="#g"/></clipPath></defs><rect width="4" height="4" clip-path="url(#c)"/></svg>', actual => assert.equal(actual.clips.length, 0), { paintCount: 1 })
+add('user-space group clip does not measure an opacity-hidden text child', '<svg><defs><clipPath id="c"><circle cx="2" cy="3" r="1"/></clipPath></defs><g clip-path="url(#c)"><text opacity="0">hidden</text><rect width="4" height="4"/></g></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Ellipse', values: [2, 3, 1, 1, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('nested object box excludes a render-disabled zero-width clip child', '<svg viewBox="0 0 32 32"><defs><clipPath id="inner" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath><clipPath id="outer" clip-path="url(#inner)"><rect x="2" y="3" width="4" height="5"/><rect x="100" y="100" width="0" height="20"/></clipPath></defs><rect width="20" height="20" clip-path="url(#outer)"/></svg>', actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'begin', level: 1 }, { op: 'save', level: 2 },
+    { op: 'shape', level: 2, kind: 'Rectangle', values: [0, 0, 1, 1, 0, 0], matrix: [4, 0, 0, -5, 2, 29], evenodd: false },
+    { op: 'restore', level: 2 }, { op: 'end', level: 1 }, { op: 'save', level: 1 },
+    { op: 'shape', level: 1, kind: 'Rectangle', values: [2, 3, 4, 5, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false },
+    { op: 'restore', level: 1 }, { op: 'end', level: 0 }])
+}, { paintCount: 1 })
+add('internal clip definitions use their copied font and rule context', '<svg viewBox="0 0 32 32" font-size="4"><defs><g id="icon" font-size="2em"><defs><clipPath id="local"><rect width="1em" height="1em"/></clipPath></defs><rect width="20" height="20" clip-path="url(#local)"/></g></defs><use href="#icon" font-size="5" clip-rule="evenodd" x="3" y="4"/></svg>', actual => {
+  dataClose(actual.clips.filter(event => event.op === 'shape'), [{ op: 'shape', level: 1, kind: 'Rectangle', values: [0, 0, 10, 10, 0, 0], matrix: [1, 0, 0, -1, 3, 28], evenodd: true }])
+}, { paintCount: 1 })
+add('inherited caller clip references retain their original definition context across a copy', '<svg viewBox="0 0 32 32" font-size="4"><defs><g id="icon" font-size="2em" clip-path="inherit"><defs><clipPath id="local"><rect width="1em" height="1em"/></clipPath></defs><rect width="20" height="20"/></g></defs><g font-size="5" clip-rule="evenodd" clip-path="url(#local)"><use href="#icon" clip-path="inherit"/></g></svg>', actual => {
+  const shapes = actual.clips.filter(event => event.op === 'shape')
+  assert.equal(shapes.length, 3)
+  for (const shape of shapes) dataClose(shape, { op: 'shape', level: 1, kind: 'Rectangle', values: [0, 0, 8, 8, 0, 0], matrix: [1, 0, 0, -1, 0, 32], evenodd: false })
+}, { paintCount: 1 })
+const clipRectangle = '<svg><defs><clipPath id="c"><rect width="4" height="4"/></clipPath></defs><rect width="8" height="8" clip-path="url(#c)"/></svg>'
+add('clip surface refusal restores the main drawing scope', clipRectangle, actual => assert.equal(actual.clips.length, 0), { walked: false, paintCount: 0, failClip: 0 })
+add('clip scope refusal releases its surface without a restore for an unentered scope', clipRectangle, actual => {
+  dataClose(actual.clips, [{ op: 'begin', level: 0 }, { op: 'end', level: 0 }])
+}, { walked: false, paintCount: 0, failMaskPush: 0 })
+add('clip silhouette refusal restores its entered scope and releases its surface', clipRectangle, actual => {
+  dataClose(actual.clips.map(event => event.op), ['begin', 'save', 'shape', 'restore', 'end'])
+}, { walked: false, paintCount: 0, failMaskShape: 0 })
+add('nested clip surface refusal restores the outer child scope', '<svg><defs><clipPath id="inner"><rect width="2" height="2"/></clipPath><clipPath id="outer"><rect width="4" height="4" clip-path="url(#inner)"/></clipPath></defs><rect width="8" height="8" clip-path="url(#outer)"/></svg>', actual => {
+  dataClose(actual.clips.map(event => event.op), ['begin', 'save', 'restore', 'end'])
+}, { walked: false, paintCount: 0, failClip: 1 })
+add('clip control points are bounded before native path creation', '<svg><defs><clipPath id="c"><path d="M0 0 C2 0 0 2 0 0" transform="scale(1000000000)"/></clipPath></defs><rect width="8" height="8" clip-path="url(#c)"/></svg>', actual => {
+  dataClose(actual.clips.map(event => event.op), ['begin', 'end'])
+}, { walked: false, paintCount: 0 })
+for (const [name, budget] of [
+  ['commands', { commands: 32758 }], ['combined nodes', { nodes: 8189 }], ['clip reference ancestry', { nodes: 8186 }],
+  ['resource work', { resourceWork: 8190 }], ['offscreen surfaces', { offscreen: 128 }],
+  ['offscreen pixels', { pixels: 1024 * 1024 }], ['computed styles', { styles: 8192 }], ['depth', { depth: 63 }],
+] as const) add(`clip drawing shares the cumulative ${name} limit`, clipRectangle, actual => {
+  assert.ok(actual.budget)
+  assert.ok(actual.budget.nodes! + actual.budget.resourceWork! <= 8192)
+  assert.ok(actual.budget.commands! <= 32768)
+  assert.ok(actual.budget.offscreen! <= 128)
+  assert.ok(actual.budget.pixels! <= 1024 * 1024)
+}, { walked: false, paintCount: 0, budget })
 for (const [name, content] of [
   ['visible text', '<text>pending</text>'],
-  ['clip reference', '<defs><clipPath id="c"><rect width="1" height="1"/></clipPath></defs><rect width="1" height="1" clip-path="url(#c)"/>'],
   ['mask reference', '<defs><mask id="m"><rect width="1" height="1"/></mask></defs><rect width="1" height="1" mask="url(#m)"/>'],
   ['font metric query', '<rect width="1ex" height="2"/>'], ['special join', '<rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/>'],
   ['non-scaling stroke', '<rect width="1" height="1" stroke="red" vector-effect="non-scaling-stroke"/>'],
@@ -312,7 +516,7 @@ async function runOwned(child: ChildProcess, input: string, timeoutMs: number, o
 
 test('native SVG walker maps validated artwork and restores scopes on omission', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
   const input = vectors.map(vector => {
-    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint, failImage: vector.failImage }) }
+    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint, failImage: vector.failImage, failClip: vector.failClip, failMaskPush: vector.failMaskPush, failMaskShape: vector.failMaskShape, budget: vector.budget }) }
     catch (error) { throw new Error(`Host-model setup failed for ${vector.name}`, { cause: error }) }
   }).join('\n') + '\n'
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-walk-'))
@@ -335,14 +539,18 @@ test('native SVG walker maps validated artwork and restores scopes on omission',
     assert.equal(result.stderr, '')
     const observations = result.stdout.trimEnd().split('\n').map(line => JSON.parse(line))
     assert.equal(observations.length, vectors.length)
-    vectors.forEach((vector, index) => {
+    const failures: unknown[] = []
+    vectors.forEach((vector, index) => { try {
       const actual = observations[index] as Observation
       assert.equal(actual.read, true, `${vector.name}: Foundation validates the Host-closed model`)
       assert.equal(actual.walked, vector.walked ?? true, `${vector.name}: walk outcome`)
       assert.equal(actual.balanced, true, `${vector.name}: all entered scopes are restored`)
+      assert.equal(actual.clips.filter(event => event.op === 'save').length, actual.clips.filter(event => event.op === 'restore').length, `${vector.name}: clip scopes are restored`)
+      assert.equal(actual.clips.filter(event => event.op === 'begin').length, actual.clips.filter(event => event.op === 'end').length, `${vector.name}: clip surfaces are released`)
       if (vector.paintCount !== undefined) assert.equal(actual.paints.length, vector.paintCount, vector.name)
       vector.check?.(actual)
-    })
+    } catch (error) { failures.push(new Error(vector.name, { cause: error })) } })
+    if (failures.length) throw new AggregateError(failures, `${failures.length} SVG walk vector failures`)
     t.diagnostic(`${vectors.length} Host-model vectors through Foundation and a data-only Sink; no CoreGraphics, AppKit, font, image, or drawing APIs`)
   } finally {
     const after = lstatSync(root)

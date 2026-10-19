@@ -43,6 +43,37 @@ inline CGMutablePathRef path(const UserRaycastMenuSVGPrimitives::Primitive& prim
   }
   return result;
 }
+template<class Draw> bool intersectCoverage(CGContextRef context, Draw draw);
+struct MaskSink {
+  CGContextRef context;
+  bool push(const std::optional<UserRaycastMenuSVGWalk::Clip>&, double) { CGContextSaveGState(context); return true; }
+  void pop(bool) { CGContextRestoreGState(context); }
+  bool empty() { CGContextClipToRect(context,CGRectZero); return true; }
+  template<class Draw> bool intersect(Draw draw) { return intersectCoverage(context,draw); }
+  bool silhouette(const UserRaycastMenuSVGPrimitives::Primitive& primitive,
+                  const UserRaycastMenuSVGGeometry::Matrix& matrix, bool evenodd) {
+    Owned<CGMutablePathRef> shape(path(primitive)); if (!shape.value) return false;
+    CGContextSaveGState(context);
+    CGContextConcatCTM(context,transform(matrix));
+    CGContextSetGrayFillColor(context,1,1);
+    CGContextBeginPath(context); CGContextAddPath(context,shape.value);
+    CGContextDrawPath(context,evenodd ? kCGPathEOFill : kCGPathFill);
+    CGContextRestoreGState(context); return true;
+  }
+};
+template<class Draw> bool intersectCoverage(CGContextRef context, Draw draw) {
+  // ClipToMask requires a monochrome image without alpha. For an ordinary
+  // grayscale image black hides and white preserves coverage (CGImageMask
+  // instead uses inverse samples). Every context uses the same32px device
+  // basis; the silhouette walk has already mapped all SVG coordinates there.
+  Owned<CGColorSpaceRef> gray(CGColorSpaceCreateDeviceGray()); if (!gray.value) return false;
+  Owned<CGContextRef> mask(CGBitmapContextCreate(nullptr,32,32,8,32,gray.value,kCGImageAlphaNone));
+  if (!mask.value) return false;
+  CGContextSetGrayFillColor(mask.value,0,1); CGContextFillRect(mask.value,CGRectMake(0,0,32,32));
+  MaskSink sink{mask.value}; if (!draw(sink)) return false;
+  Owned<CGImageRef> coverage(CGBitmapContextCreateImage(mask.value)); if (!coverage.value) return false;
+  CGContextClipToMask(context,CGRectMake(0,0,32,32),coverage.value); return true;
+}
 struct Sink {
   CGContextRef context;
   CGColorSpaceRef space;
@@ -52,6 +83,8 @@ struct Sink {
     explicit State(CGContextRef value): context(value) { CGContextSaveGState(context); }
     ~State() { CGContextRestoreGState(context); }
   };
+  bool empty() { CGContextClipToRect(context,CGRectZero); return true; }
+  template<class Draw> bool intersect(Draw draw) { return intersectCoverage(context,draw); }
   bool push(const std::optional<UserRaycastMenuSVGWalk::Clip>& clip, double opacity) {
     CGContextSaveGState(context);
     if (clip) {
