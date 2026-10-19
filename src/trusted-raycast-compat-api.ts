@@ -28,10 +28,10 @@ import { projectUserRaycastGridAccessory } from './user-raycast-grid-accessory.t
 import { projectUserRaycastDetailLabel, projectUserRaycastDetailTag } from './user-raycast-detail-metadata.ts'
 import { UserRaycastIcon as Icon, UserRaycastColor as Color } from './user-raycast-image-constants.ts'
 export { Icon, Color }
-import { authorizeUserRaycastPkce } from './user-raycast-oauth.ts'
+import { createUserRaycastPkceRequest, authorizeUserRaycastPkceRequest } from './user-raycast-oauth.ts'
 import { snapshotUserRaycastOAuthTokens, userRaycastOAuthTokenSet, type UserRaycastOAuthTokenValues, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
 import type { UserRaycastLocalStorageValue } from './user-raycast-storage.ts'
-import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldKind, type UserRaycastFieldValue, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldKind, type UserRaycastFieldValue, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 
 const element = (type: string, props: Record<string, unknown> | null, children: React.ReactNode[] = []) => React.createElement(type, props, ...children)
 const component = (type: string) => (props: Record<string, unknown>) => element(type, props, React.Children.toArray(props.children as React.ReactNode))
@@ -530,7 +530,7 @@ export const FormDatePicker = Form.DatePicker, FormSeparator = Form.Separator
 export const FormDropdown = Form.Dropdown, FormDropdownItem = dropdownItem, FormDropdownSection = section
 export const FormTagPicker = Form.TagPicker, FormTagPickerItem = dropdownItem
 
-type LinearAuthRequest = { endpoint: string; clientId: string; codeVerifier: string; redirectURI: string }
+type LinearAuthRequest = import('./user-raycast-oauth.ts').UserRaycastPkceRequest
 const linearPkceClients = new Set<LinearPkceClient>()
 // Count settled first-party requests across this child's lifetime, never repeated cleanup callers.
 const oauthCleanupCounts = { attempted: 0, confirmed: 0, failed: 0 }
@@ -552,24 +552,42 @@ class LinearPkceClient {
   private tokens: { values: UserRaycastOAuthTokenValues; updatedAt: number } | null = null
   private pending: AbortController | undefined
   private cleanup: Promise<void> | undefined
+  private requests = new WeakSet<LinearAuthRequest>()
+  private latestRequest: LinearAuthRequest | undefined
   constructor(options: { providerId?: string; redirectMethod?: string }) {
     if (process.env.TOCKTEAM_USER_RAYCAST_ID !== 'linear' || options.providerId !== 'linear' || options.redirectMethod !== 'web') unsupported('OAuth.PKCEClient')
     linearPkceClients.add(this)
   }
   async authorizationRequest(options: { endpoint: string; clientId: string; scope: string; extraParameters?: { actor?: string } }): Promise<LinearAuthRequest> {
-    if (options.endpoint !== 'https://linear.app/oauth/authorize' || options.scope !== 'read' || options.extraParameters?.actor !== 'user') throw new Error('Only direct read-only Linear OAuth is supported')
-    return { endpoint: options.endpoint, clientId: options.clientId, codeVerifier: '', redirectURI: '' }
+    if (this.pending) throw new Error('Linear sign-in is already pending')
+    let request: LinearAuthRequest
+    try {
+      const fields = Object.getOwnPropertyDescriptors(options)
+      if (Reflect.ownKeys(fields).some(key => !['endpoint', 'clientId', 'scope', 'extraParameters'].includes(String(key)))) throw new Error()
+      request = createUserRaycastPkceRequest(Object.defineProperties({ redirectURI: 'http://127.0.0.1:38437/linear/callback' }, fields) as Parameters<typeof createUserRaycastPkceRequest>[0])
+      if (!isUserRaycastAuthUrl(request.toURL())) throw new Error()
+    } catch { throw new Error('Only direct read-only Linear OAuth is supported') }
+    this.requests.add(request); this.latestRequest = request
+    return request
   }
-  async authorize(request: LinearAuthRequest): Promise<{ authorizationCode: string }> {
+  async authorize(options: LinearAuthRequest | { url: string }): Promise<{ authorizationCode: string }> {
     const onAuthorizeUrl = compatibility.authUrl
     if (!onAuthorizeUrl) throw new Error('Raycast API OAuth.PKCEClient.authorize is unavailable')
     if (this.pending) throw new Error('Linear sign-in is already pending')
+    const direct = this.requests.has(options as LinearAuthRequest)
+    const request = direct ? options as LinearAuthRequest : this.latestRequest
+    let custom: unknown
+    if (!direct) {
+      try {
+        const fields = Object.getOwnPropertyDescriptors(options)
+        if (Reflect.ownKeys(fields).length !== 1 || !Object.hasOwn(fields, 'url') || !Object.hasOwn(fields.url!, 'value') || !fields.url!.enumerable) throw new Error()
+        custom = fields.url!.value
+      } catch { throw new Error('Invalid Linear OAuth authorization request') }
+    }
+    if (!request || !direct && (typeof custom !== 'string' || !isUserRaycastAuthUrl(custom))) throw new Error('Invalid Linear OAuth authorization request')
     this.pending = new AbortController()
     try {
-      // The pinned Linear utility reads these fields only after authorize() resolves.
-      const result = await authorizeUserRaycastPkce({ clientId: request.clientId, endpoint: request.endpoint, signal: this.pending.signal, onAuthorizeUrl })
-      request.codeVerifier = result.codeVerifier
-      request.redirectURI = result.redirectURI
+      const result = await authorizeUserRaycastPkceRequest(request, { signal: this.pending.signal, onAuthorizeUrl, ...(typeof custom === 'string' ? { url: custom } : {}) })
       return { authorizationCode: result.code }
     } finally { this.pending = undefined }
   }

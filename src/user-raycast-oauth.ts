@@ -1,6 +1,87 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { createServer } from 'node:http'
 
+export type UserRaycastPkceRequest = Readonly<{
+  clientId: string; codeChallenge: string; codeVerifier: string; state: string; redirectURI: string
+  toURL(): string
+}>
+type RequestOptions = Readonly<{ endpoint: string; clientId: string; scope: string; extraParameters?: Readonly<Record<string, string>> | undefined; redirectURI: string }>
+type RequestData = Readonly<{ endpoint: string; clientId: string; scope: string; extraParameters: Readonly<Record<string, string>>; redirectURI: string; codeVerifier: string; codeChallenge: string; state: string }>
+const requests = new WeakMap<UserRaycastPkceRequest, { data: RequestData; used: boolean }>()
+const reserved = new Set(['client_id', 'response_type', 'redirect_uri', 'state', 'code_challenge', 'code_challenge_method', 'scope'])
+const text = (value: unknown, bytes: number, empty = false): value is string => typeof value === 'string' && (empty || value.length > 0) && value.isWellFormed() && !/[\u0000-\u001f\u007f]/u.test(value) && Buffer.byteLength(value) <= bytes
+const invalidRequest = (): never => { throw new Error('Invalid OAuth authorization request') }
+function properties(raw: unknown, maximum: number): Record<string, PropertyDescriptor> {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return invalidRequest()
+  const values = Object.getOwnPropertyDescriptors(raw)
+  if (Reflect.ownKeys(values).length > maximum || Reflect.ownKeys(values).some(key => typeof key !== 'string')
+    || Object.values(values).some(value => !Object.hasOwn(value, 'value') || !value.enumerable)) return invalidRequest()
+  return values
+}
+function requestData(raw: RequestOptions, allowDynamicPort = false): RequestData {
+  try {
+    const fields = properties(raw, 5)
+    if (Object.keys(fields).some(key => !['endpoint', 'clientId', 'scope', 'extraParameters', 'redirectURI'].includes(key))) return invalidRequest()
+    const endpointText: unknown = fields.endpoint?.value, clientId: unknown = fields.clientId?.value, scope: unknown = fields.scope?.value, redirectText: unknown = fields.redirectURI?.value
+    if (!text(endpointText, 2048) || !text(clientId, 1024) || !text(scope, 2048, true) || !text(redirectText, 512)) return invalidRequest()
+    const endpoint = new URL(endpointText), redirect = new URL(redirectText), port = Number(redirect.port)
+    if (endpoint.protocol !== 'https:' && !(endpoint.protocol === 'http:' && endpoint.hostname === '127.0.0.1') || endpoint.username || endpoint.password || endpoint.href.includes('#')
+      || redirect.protocol !== 'http:' || redirect.hostname !== '127.0.0.1' || redirect.username || redirect.password || /[?#]/u.test(redirect.href) || redirect.href !== redirectText
+      || !Number.isSafeInteger(port) || port < (allowDynamicPort ? 0 : 1) || port > 65535 || !redirect.port || !/^\/[A-Za-z0-9/_-]{1,255}$/u.test(redirect.pathname)) return invalidRequest()
+    const extraParameters: Record<string, string> = Object.create(null)
+    if (fields.extraParameters?.value !== undefined) {
+      const extra = properties(fields.extraParameters.value, 32)
+      for (const [key, field] of Object.entries(extra)) {
+        if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/u.test(key) || reserved.has(key) || !text(field.value, 2048, true)) return invalidRequest()
+        extraParameters[key] = field.value
+      }
+    }
+    const codeVerifier = randomBytes(32).toString('base64url')
+    const data = Object.freeze({ endpoint: endpoint.href, clientId, scope, extraParameters: Object.freeze(extraParameters), redirectURI: redirect.href, codeVerifier, codeChallenge: createHash('sha256').update(codeVerifier).digest('base64url'), state: randomBytes(32).toString('base64url') })
+    authorizationUrl(data)
+    return data
+  } catch { return invalidRequest() }
+}
+function authorizationUrl(data: RequestData, redirectURI = data.redirectURI): string {
+  const endpoint = new URL(data.endpoint)
+  for (const [key, value] of Object.entries({ ...data.extraParameters, client_id: data.clientId, scope: data.scope, redirect_uri: redirectURI, response_type: 'code', state: data.state, code_challenge: data.codeChallenge, code_challenge_method: 'S256' })) endpoint.searchParams.set(key, value)
+  if (endpoint.href.length > 4096) return invalidRequest()
+  return endpoint.href
+}
+/** A registered callback and independent PKCE values, without opening a listener or browser. */
+export function createUserRaycastPkceRequest(options: RequestOptions): UserRaycastPkceRequest {
+  const data = requestData(options), url = authorizationUrl(data)
+  const request = Object.freeze({ clientId: data.clientId, codeChallenge: data.codeChallenge, codeVerifier: data.codeVerifier, state: data.state, redirectURI: data.redirectURI, toURL: () => url })
+  requests.set(request, { data, used: false })
+  return request
+}
+type AuthorizeOptions = Readonly<{ onAuthorizeUrl: (address: string) => void | Promise<void>; signal?: AbortSignal | undefined; timeoutMs?: number | undefined; url?: string | undefined }>
+function authorizeOptions(raw: AuthorizeOptions): AuthorizeOptions {
+  try {
+    const fields = properties(raw, 4)
+    if (Object.keys(fields).some(key => !['onAuthorizeUrl', 'signal', 'timeoutMs', 'url'].includes(key)) || typeof fields.onAuthorizeUrl?.value !== 'function'
+      || fields.signal?.value !== undefined && !(fields.signal.value instanceof AbortSignal)
+      || fields.timeoutMs?.value !== undefined && (!Number.isSafeInteger(fields.timeoutMs.value) || fields.timeoutMs.value < 1 || fields.timeoutMs.value > 300_000)
+      || fields.url?.value !== undefined && !text(fields.url.value, 4096)) return invalidRequest()
+    return Object.freeze({ onAuthorizeUrl: fields.onAuthorizeUrl.value, signal: fields.signal?.value, timeoutMs: fields.timeoutMs?.value, url: fields.url?.value })
+  } catch { return invalidRequest() }
+}
+/** Only a request issued here can bind its exact independent callback, once. */
+export async function authorizeUserRaycastPkceRequest(request: UserRaycastPkceRequest, options: AuthorizeOptions): Promise<Readonly<{ code: string; codeVerifier: string; redirectURI: string }>> {
+  const owned = requests.get(request)
+  if (!owned || owned.used) throw new Error('OAuth authorization request is no longer current')
+  const current = authorizeOptions(options)
+  if (current.url !== undefined) {
+    try {
+      const custom = new URL(current.url), original = new URL(authorizationUrl(owned.data))
+      if (custom.origin !== original.origin || custom.pathname !== original.pathname || custom.username || custom.password || custom.href.includes('#')) return invalidRequest()
+      for (const key of reserved) if (custom.searchParams.getAll(key).length !== 1 || custom.searchParams.get(key) !== original.searchParams.get(key)) return invalidRequest()
+    } catch { return invalidRequest() }
+  }
+  owned.used = true
+  return listenForCode(owned.data, current)
+}
+
 type PkceOptions = Readonly<{
   clientId: string
   endpoint: string
@@ -13,55 +94,57 @@ type PkceOptions = Readonly<{
 /** Listen before offering the URL; neither the authorization code nor verifier reaches the renderer. */
 export async function authorizeUserRaycastPkce(options: PkceOptions): Promise<Readonly<{ code: string; codeVerifier: string; redirectURI: string }>> {
   if (!/^[A-Za-z0-9_-]{1,128}$/.test(options.clientId)) throw new Error('Invalid OAuth client ID')
-  const endpoint = new URL(options.endpoint)
-  if (endpoint.protocol !== 'https:' && !(endpoint.protocol === 'http:' && endpoint.hostname === '127.0.0.1') || endpoint.username || endpoint.password || endpoint.hash) throw new Error('Invalid OAuth authorization endpoint')
   const port = options.port ?? 38437
   if (!Number.isSafeInteger(port) || port < 0 || port > 65535) throw new Error('Invalid OAuth callback port')
+  return listenForCode(requestData({ endpoint: options.endpoint, clientId: options.clientId, scope: 'read', extraParameters: { actor: 'user' }, redirectURI: `http://127.0.0.1:${port}/linear/callback` }, true), { onAuthorizeUrl: options.onAuthorizeUrl, signal: options.signal, timeoutMs: options.timeoutMs })
+}
+async function listenForCode(data: RequestData, options: AuthorizeOptions): Promise<Readonly<{ code: string; codeVerifier: string; redirectURI: string }>> {
+  const timeoutMs = options.timeoutMs ?? 120_000
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 300_000 || typeof options.onAuthorizeUrl !== 'function') throw new Error('Invalid OAuth sign-in options')
   if (options.signal?.aborted) throw new Error('OAuth sign-in was canceled')
-  const codeVerifier = randomBytes(32).toString('base64url')
-  const state = randomBytes(32).toString('base64url')
+  const callbackURI = new URL(data.redirectURI)
   let resolveCode!: (code: string) => void
   let rejectCode!: (error: Error) => void
   const received = new Promise<string>((resolve, reject) => { resolveCode = resolve; rejectCode = reject })
-  const server = createServer((request, response) => {
+  void received.catch(() => {}) // Binding/cancellation may settle before the listener is ready.
+  let admitted = false
+  const server = createServer({ maxHeaderSize: 8192, requestTimeout: 5000, headersTimeout: 5000 }, (request, response) => {
+    response.setHeader('cache-control', 'no-store'); response.setHeader('content-type', 'text/plain; charset=utf-8'); response.setHeader('referrer-policy', 'no-referrer')
     if (request.method !== 'GET' || !request.url || request.url.length > 4096 || request.headers.host !== `127.0.0.1:${String((server.address() as { port: number }).port)}`) { response.writeHead(404).end(); return }
     let callback: URL
     try { callback = new URL(request.url, 'http://127.0.0.1') }
     catch { response.writeHead(400).end('Invalid sign-in response'); return }
-    if (callback.pathname !== '/linear/callback' || callback.searchParams.getAll('state').length !== 1) { response.writeHead(404).end(); return }
+    if (request.url.split('?', 1)[0] !== callbackURI.pathname || request.url.includes('#') || callback.searchParams.getAll('state').length !== 1) { response.writeHead(404).end(); return }
     const supplied = Buffer.from(callback.searchParams.get('state')!)
-    const expected = Buffer.from(state)
+    const expected = Buffer.from(data.state)
     if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) { response.writeHead(400).end('Invalid sign-in state'); return }
     const code = callback.searchParams.getAll('code')
     const error = callback.searchParams.getAll('error')
-    if (error.length === 1 && error[0]) { response.writeHead(200).end('Sign-in was canceled. You can return to TockTeam.', () => rejectCode(new Error('OAuth sign-in was canceled'))); return }
-    if (code.length !== 1 || !code[0] || code[0].length > 2048 || error.length) { response.writeHead(400).end('Invalid sign-in response'); return }
+    if (admitted) { response.writeHead(409).end(); return }
+    if (error.length === 1 && text(error[0], 256) && code.length === 0) { admitted = true; response.writeHead(200).end('Sign-in was canceled. You can return to TockTeam.', () => rejectCode(new Error('OAuth sign-in was canceled'))); return }
+    if (code.length !== 1 || !text(code[0], 2048) || error.length) { response.writeHead(400).end('Invalid sign-in response'); return }
+    admitted = true
     response.writeHead(200).end('Sign-in complete. You can return to TockTeam.', () => resolveCode(code[0]!))
   })
-  await new Promise<void>((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', () => { server.off('error', reject); resolve() }) })
-  const redirectURI = `http://127.0.0.1:${String((server.address() as { port: number }).port)}/linear/callback`
-  endpoint.searchParams.set('response_type', 'code')
-  endpoint.searchParams.set('client_id', options.clientId)
-  endpoint.searchParams.set('scope', 'read')
-  endpoint.searchParams.set('actor', 'user')
-  endpoint.searchParams.set('redirect_uri', redirectURI)
-  endpoint.searchParams.set('state', state)
-  endpoint.searchParams.set('code_challenge', createHash('sha256').update(codeVerifier).digest('base64url'))
-  endpoint.searchParams.set('code_challenge_method', 'S256')
+  server.on('error', () => rejectCode(new Error('OAuth callback listener failed')))
   const cancel = () => rejectCode(new Error('OAuth sign-in was canceled'))
   options.signal?.addEventListener('abort', cancel, { once: true })
-  const timeout = setTimeout(() => rejectCode(new Error('OAuth sign-in timed out')), options.timeoutMs ?? 120_000)
+  let timeout: ReturnType<typeof setTimeout> | undefined
   try {
+    await new Promise<void>((resolve, reject) => { server.once('error', reject); server.listen(Number(callbackURI.port), '127.0.0.1', () => { server.off('error', reject); resolve() }) })
+    callbackURI.port = String((server.address() as { port: number }).port)
+    const redirectURI = callbackURI.href, url = options.url ?? authorizationUrl(data, redirectURI)
+    timeout = setTimeout(() => rejectCode(new Error('OAuth sign-in timed out')), timeoutMs)
     await Promise.race([Promise.resolve().then(() => {
       if (options.signal?.aborted) throw new Error('OAuth sign-in was canceled')
-      return options.onAuthorizeUrl(endpoint.href)
+      return options.onAuthorizeUrl(url)
     }), received.then(() => undefined)])
     const code = await received
-    return { code, codeVerifier, redirectURI }
+    return { code, codeVerifier: data.codeVerifier, redirectURI }
   } finally {
     clearTimeout(timeout)
     options.signal?.removeEventListener('abort', cancel)
     server.closeAllConnections()
-    await new Promise<void>(resolve => server.close(() => resolve()))
+    if (server.listening) await new Promise<void>(resolve => server.close(() => resolve()))
   }
 }

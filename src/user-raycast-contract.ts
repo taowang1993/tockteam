@@ -347,7 +347,7 @@ export function isUserRaycastAuthUrl(value: unknown): value is string {
   try {
     const url = new URL(value)
     const params = url.searchParams
-    return url.protocol === 'https:' && url.host === 'linear.app' && url.pathname === '/oauth/authorize' && !url.hash && !url.username && !url.password
+    return url.protocol === 'https:' && url.host === 'linear.app' && url.pathname === '/oauth/authorize' && !value.includes('#') && !url.username && !url.password
       && [...params.keys()].sort().join(',') === 'actor,client_id,code_challenge,code_challenge_method,redirect_uri,response_type,scope,state'
       && params.get('redirect_uri') === 'http://127.0.0.1:38437/linear/callback' && params.get('response_type') === 'code'
       && params.get('scope') === 'read' && params.get('actor') === 'user' && params.get('code_challenge_method') === 'S256'

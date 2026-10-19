@@ -23,7 +23,16 @@ test('an approved local fixture signs in by PKCE without exposing a token to the
       const [title, setTitle] = React.useState('Sign In');
       React.useEffect(() => {
         client.authorizationRequest({ endpoint: 'https://linear.app/oauth/authorize', clientId: 'public-test-client', scope: 'read', extraParameters: { actor: 'user' } })
-          .then(request => client.authorize(request)).then(async ({ authorizationCode }) => {
+          .then(async request => {
+            const address = new URL(request.toURL()), verifier = request.codeVerifier;
+            if (!/^[A-Za-z0-9_-]{43}$/.test(verifier) || address.searchParams.get('state') !== request.state
+              || address.searchParams.get('redirect_uri') !== request.redirectURI || address.searchParams.get('client_id') !== request.clientId
+              || require('node:crypto').createHash('sha256').update(verifier).digest('base64url') !== request.codeChallenge
+              || address.searchParams.get('code_challenge') !== request.codeChallenge) throw Error('Invalid Original Request');
+            const result = await client.authorize({ url: request.toURL() });
+            if (request.codeVerifier !== verifier || address.searchParams.get('state') !== request.state || address.searchParams.get('redirect_uri') !== request.redirectURI) throw Error('Request Changed');
+            return result;
+          }).then(async ({ authorizationCode }) => {
             await client.setTokens({ access_token: 'fixture-token', scope: 'read' });
             setTitle(authorizationCode === 'fixture-code' && (await client.getTokens()).accessToken === 'fixture-token' ? 'Signed In' : 'Invalid Sign-In');
           }).catch(error => setTitle('Sign-In Error: ' + error.message));
