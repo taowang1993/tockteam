@@ -280,4 +280,12 @@ inline std::optional<Model> read(NSData *source) {
   if (!work(nodes, value[@"work"])) return {};
   return Model{value};
 }
+inline NSString *const ArtworkPrefix = @"data:application/vnd.tockteam.svg+json;base64,";
+inline std::optional<Model> readArtwork(NSString *source) {
+  if (![source isKindOfClass:NSString.class] || source.length > ArtworkPrefix.length + 87384 || ![source hasPrefix:ArtworkPrefix]) return {};
+  NSString *encoded = [source substringFromIndex:ArtworkPrefix.length];
+  NSData *data = [[NSData alloc] initWithBase64EncodedString:encoded options:0];
+  if (!data || data.length > 65536 || ![[data base64EncodedStringWithOptions:0] isEqualToString:encoded]) return {};
+  return read(data);
+}
 }

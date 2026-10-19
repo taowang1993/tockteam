@@ -19,9 +19,9 @@ const nativeSource = String.raw`#include "user-raycast-menu-svg.h"
 int main() {
   std::string line;
   while (std::getline(std::cin, line)) { @autoreleasepool {
-    if (line.size() > 65536) { std::cout << "null\n"; continue; }
+    if (line.size() > 87500) { std::cout << "null\n"; continue; }
     NSData *data = [NSData dataWithBytes:line.data() length:line.size()];
-    auto model = UserRaycastMenuSVG::read(data);
+    auto model = line.rfind("data:", 0) == 0 ? UserRaycastMenuSVG::readArtwork([[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]) : UserRaycastMenuSVG::read(data);
     if (!model) { std::cout << "null\n"; continue; }
     NSData *result = [NSJSONSerialization dataWithJSONObject:model->value[@"work"] options:0 error:nil];
     if (!result) { std::cout << "null\n"; continue; }
@@ -125,6 +125,17 @@ function vectors(): Vector[] {
   expanded.nodes.push({ kind: 'use', children: [], link: target })
   result.push({ name: 'bounded-exponential-references', input: JSON.stringify(expanded), expected: null })
   result.push({ name: 'invalid-json', input: '{', expected: null }, { name: 'huge-json', input: ' '.repeat(65537), expected: null })
+  const prefix = 'data:application/vnd.tockteam.svg+json;base64,', encoded = Buffer.from(JSON.stringify(base)).toString('base64')
+  result.push({ name: 'private-artwork-model', input: prefix + encoded, expected: base.work })
+  const sizable = model('<svg><text>' + 'A'.repeat(50000) + '</text></svg>')
+  result.push({ name: 'private-artwork-long-encoded-data', input: prefix + Buffer.from(JSON.stringify(sizable)).toString('base64'), expected: sizable.work })
+  for (const [name, input] of [
+    ['wrong-private-mime', 'data:image/svg+xml;base64,' + encoded],
+    ['private-noncanonical-base64', prefix + encoded + '='],
+    ['private-base64-whitespace', prefix + encoded.slice(0, 4) + ' ' + encoded.slice(4)],
+    ['private-raw-svg', prefix + Buffer.from('<svg/>').toString('base64')],
+    ['private-huge-data', prefix + Buffer.alloc(65537, 32).toString('base64')],
+  ]) result.push({ name: name!, input: input!, expected: null })
   return result
 }
 async function run(child: ChildProcess, input: string, timeoutMs: number, onProcess: (pid: number) => void): Promise<Completed> {

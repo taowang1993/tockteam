@@ -6,6 +6,8 @@ import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 import { isUserRaycastMenuTree } from '../src/user-raycast-menu.ts'
 import { userRaycastMenuRaster } from '../src/user-raycast-menu-raster.ts'
 import { menuGIF } from './fixtures/user-raycast-menu-rasters.ts'
+import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
+import { userRaycastImageThemePalette } from '../src/user-raycast-image-tint.ts'
 
 type Chunk = Readonly<{ type: string; data: Buffer }>
 const chunk = (type: string, data: Buffer): Buffer => {
@@ -91,7 +93,7 @@ test('bad PNG resources fail independently while valid siblings keep their artwo
   const tooLarge = rasterPNG(257, 1)
   const truncated = good.slice(0, -12)
   const cases = [
-    { value: 'data:image/svg+xml;base64,PHN2Zy8+', label: 'SVG' },
+    { value: 'data:image/svg+xml;base64,' + Buffer.from('<svg><script/></svg>').toString('base64'), label: 'active SVG' },
     { value: `data:image/png;base64,${crcBad.toString('base64')}`, label: 'CRC mismatch' },
     { value: tooLarge, label: 'oversized dimensions' },
     { value: truncated, label: 'truncated chunks' },
@@ -160,4 +162,55 @@ test('animated raster work counts every logical canvas before choosing optional 
   const omitted = createUserRaycastMenuArtwork()({ iconLight: animated(17), iconDark: fileIconPNG })!
   assert.equal(omitted.light, '', 'A single image cannot exceed the aggregate decoded work allowance')
   assert.equal(omitted.dark, fileIconPNG, 'A rejected optional image does not consume the valid counterpart budget')
+})
+
+const svg = (xml: string): string => `data:image/svg+xml;base64,${Buffer.from(xml).toString('base64')}`
+const drawingPrefix = 'data:application/vnd.tockteam.svg+json;base64,'
+test('menu SVG artwork preserves all four themed drawing models and outer image policy', () => {
+  const source = svg('<svg viewBox="0 0 24 24"><path fill="raycast-primary-text" d="M0 0h24v24z"/></svg>')
+  const props = { iconLight: source, iconDark: source, iconFallbackLight: source, iconFallbackDark: source,
+    iconRenderingLight: 'template', iconFallbackRenderingDark: 'template', iconTintLight: '#f008', iconTintDark: '#1234', iconTintAdjustContrast: false, iconMask: 'roundedRectangle' }
+  assert.equal(isUserRaycastMenuTree({ type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props, children: [] }] }), true)
+  const output = createUserRaycastMenuArtwork()(props)!
+  for (const key of ['light', 'dark', 'fallbackLight', 'fallbackDark'] as const) {
+    assert.ok(output[key].startsWith(drawingPrefix), `${key} carries closed drawing data`)
+    const bytes = Buffer.from(output[key].slice(drawingPrefix.length), 'base64')
+    assert.ok(bytes.length <= 65536)
+    const mode = key === 'light' || key === 'fallbackLight' ? 'light' : 'dark'
+    assert.deepEqual(JSON.parse(bytes.toString()), userRaycastSVGModel(source, userRaycastImageThemePalette({ mode, skinId: null, revision: 1 })))
+    assert.ok(!bytes.includes(Buffer.from('<svg')))
+  }
+  assert.notEqual(output.light, output.dark)
+  assert.equal(output.light, output.fallbackLight); assert.equal(output.dark, output.fallbackDark)
+  assert.deepEqual([output.templateLight, output.templateDark, output.fallbackTemplateLight, output.fallbackTemplateDark], [true, false, false, true])
+  assert.deepEqual([output.orientationLight, output.orientationDark, output.fallbackOrientationLight, output.fallbackOrientationDark], [1, 1, 1, 1])
+  assert.equal(output.tintLight, '#ff000088'); assert.equal(output.tintDark, '#11223344'); assert.equal(output.mask, 'roundedRectangle')
+  assert.equal(isUserRaycastMenuTree({ type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { iconLight: output.light }, children: [] }] }), false, 'Private drawing data is never admitted as an extension resource')
+})
+
+test('SVG failures and expanded work budgets preserve independently admitted siblings', () => {
+  const expanded = svg(`<svg><defs><g id="part"><image href="${fileIconPNG}" width="1" height="1"/></g></defs>${'<use href="#part"/>'.repeat(32)}</svg>`)
+  const cost = userRaycastSVGModel(expanded).work.pixels, project = createUserRaycastMenuArtwork()
+  const count = Math.floor((1024 * 1024) / cost)
+  for (let index = 0; index < count; index++) assert.ok(project({ iconLight: expanded })!.light.startsWith(drawingPrefix))
+  const limited = project({ iconLight: expanded, iconDark: fileIconPNG })!
+  assert.equal(limited.light, '', 'Per-instance embedded-image work consumes the projection allowance')
+  assert.equal(limited.dark, fileIconPNG, 'Rejected SVG does not charge the remaining pixel or byte allowance')
+  const derivedLarge = svg('<svg>' + `<path d="M0 0${'l.001 .002'.repeat(390)}"/>`.repeat(16) + '</svg>')
+  for (const invalid of [svg('<svg><script/></svg>'), svg('<svg><use id="loop" href="#loop"/></svg>'), derivedLarge,
+    drawingPrefix + Buffer.from('{}').toString('base64'), 'data:image/svg+xml;base64,not-canonical', svg('<svg><path d="bad"/></svg>')]) {
+    const result = createUserRaycastMenuArtwork()({ iconLight: invalid, iconDark: fileIconPNG, iconRenderingLight: 'template' })!
+    assert.equal(result.light, ''); assert.equal(result.templateLight, false); assert.equal(result.dark, fileIconPNG)
+  }
+  assert.ok(createUserRaycastMenuArtwork()({ iconLight: svg('<svg/>') })!.light.startsWith(drawingPrefix), 'A passive empty SVG remains valid empty artwork')
+})
+
+test('SVG derived bytes share the existing cumulative artwork allowance with raster data', () => {
+  const source = svg('<svg><text>' + 'A'.repeat(40000) + '</text></svg>'), project = createUserRaycastMenuArtwork()
+  let encodedBytes = 0, admitted = 0, rejected = 0
+  for (let index = 0; index < 8; index++) {
+    const result = project({ iconLight: source, iconDark: fileIconPNG })!
+    for (const value of [result.light, result.dark]) { encodedBytes += value.length; if (value) admitted++; else rejected++ }
+  }
+  assert.ok(admitted > 0 && rejected > 0); assert.ok(encodedBytes <= 256 * 1024)
 })
