@@ -12,10 +12,10 @@ import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_SOURCE } from '../src/user-raycast-launcher-search.ts'
 
-test('ordinary production search offers enabled installed commands without importing code or selecting them', async t => {
+for (const mode of ['view', 'no-view'] as const) test(`ordinary production search offers enabled installed ${mode} commands without importing code or selecting them`, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-root-search-')), source = join(root, 'source'), marker = join(root, 'executed'), legacyRoot = join(root, 'installed')
   t.after(() => rmSync(root, { recursive: true, force: true })); mkdirSync(source)
-  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'root-search-fixture', title: 'Offline Fixture', commands: [{ name: 'show', mode: 'view', title: 'Inspect Offline Fixture', subtitle: 'Approved Search' }] }))
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'root-search-fixture', title: 'Offline Fixture', commands: [{ name: 'show', mode, title: 'Inspect Offline Fixture', subtitle: 'Approved Search', ...(mode === 'no-view' ? { interval: '1m' } : {}) }] }))
   writeFileSync(join(source, 'show.js'), `require('node:fs').writeFileSync(${JSON.stringify(marker)}, 'Never import search rows')`)
   const install = new UserRaycastInstall(legacyRoot), candidate = install.prepare(source); install.approve(candidate.digest); install.enable()
   const userRaycastCatalog = new UserRaycastInstallCatalog({ root: join(root, 'catalog'), legacyRoot })
@@ -31,6 +31,8 @@ test('ordinary production search offers enabled installed commands without impor
   const result = await core.search('Inspect Offline', { fuzziness: 0.5, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
   assert.deepEqual(result.after.map(item => item.name), ['Inspect Offline Fixture'])
   assert.equal(result.after[0]!.description, 'Approved Search')
+  if (mode === 'no-view') assert.deepEqual(result.after[0]!.backgroundRefresh, { state: 'off' })
+  else assert.equal(Object.hasOwn(result.after[0]!, 'backgroundRefresh'), false)
   assert.ok(!JSON.stringify(result).includes(root)); assert.ok(!JSON.stringify(persisted).includes('Inspect Offline Fixture'))
   assert.equal(userRaycastCatalog.selected().id, 'legacy'); assert.equal(existsSync(marker), false)
 })

@@ -1,5 +1,5 @@
 import { isLauncherImageUrl } from './launcher-image-url.ts'
-import { snapshotUserRaycastRootInput, type UserRaycastRootInput } from './user-raycast-contract.ts'
+import { snapshotUserRaycastRefreshStatus, snapshotUserRaycastRootInput, type UserRaycastRootInput } from './user-raycast-contract.ts'
 import type {
   LauncherPublicResultItem,
   LauncherPublicAction,
@@ -358,11 +358,14 @@ function parsePublicAction(value: unknown): asserts value is LauncherPublicActio
 }
 
 function parsePublicItem(value: unknown): asserts value is LauncherPublicResultItem {
+  const refreshDescriptor = isRecord(value) && Object.hasOwn(value, 'backgroundRefresh')
+    ? Object.getOwnPropertyDescriptor(value, 'backgroundRefresh')
+    : undefined
   if (!isRecord(value)
     || !hasAllowedKeys(
       value,
       ['defaultAction', 'description', 'id', 'name', 'sourceExtension'],
-      ['additionalActions', 'details', 'imageKey', 'imageUrl', 'commandInput'],
+      ['additionalActions', 'details', 'imageKey', 'imageUrl', 'commandInput', 'backgroundRefresh'],
     )
     || !isBoundedText(value.id, 512)
     || !isBoundedText(value.name, 512)
@@ -372,7 +375,8 @@ function parsePublicItem(value: unknown): asserts value is LauncherPublicResultI
     || (value.imageKey !== undefined
       && (!isBoundedText(value.imageKey, 64) || !/^[a-z][a-z0-9-]*$/u.test(value.imageKey)))
     || (value.imageUrl !== undefined && !isLauncherImageUrl(value.imageUrl))
-    || (value.details !== undefined && (typeof value.details !== 'string' || value.details.length > 8_192))) {
+    || (value.details !== undefined && (typeof value.details !== 'string' || value.details.length > 8_192))
+    || Object.hasOwn(value, 'backgroundRefresh') && (!refreshDescriptor || !Object.hasOwn(refreshDescriptor, 'value') || snapshotUserRaycastRefreshStatus(refreshDescriptor.value) === undefined)) {
     throw new Error('Invalid launcher search result item')
   }
   parsePublicAction(value.defaultAction)

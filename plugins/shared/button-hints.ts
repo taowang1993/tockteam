@@ -27,6 +27,17 @@ export function installButtonHintPolicy(document: Document): () => void {
   }
   const suppress = (button: Element): void => {
     for (const element of [button, ...Array.from(button.querySelectorAll('[title]'))]) {
+      const keepErrorTooltip = element !== button
+        && !element.matches(BUTTONS)
+        && element.getAttribute('role') === 'img'
+        && element.hasAttribute('data-tockteam-error-tooltip')
+      if (keepErrorTooltip) {
+        const title = element.getAttribute('title')
+        const metadata = element.getAttribute(TITLE_METADATA)
+        const ownedTitle = owned.get(element)?.get('title')
+        if (title === '' && metadata && ownedTitle?.after === '') set(element, 'title', metadata)
+        continue
+      }
       const title = element.getAttribute('title')
       if (title) {
         set(element, TITLE_METADATA, title)
@@ -69,7 +80,7 @@ export function installButtonHintPolicy(document: Document): () => void {
   }) : undefined
   scan(document)
   observer?.observe(document.documentElement, {
-    attributeFilter: ['title', 'role', 'type'], attributes: true, childList: true, subtree: true,
+    attributeFilter: ['title', 'role', 'type', 'data-tockteam-error-tooltip'], attributes: true, childList: true, subtree: true,
   })
   return () => {
     observer?.disconnect()

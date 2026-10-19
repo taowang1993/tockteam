@@ -6,7 +6,7 @@ import { UserRaycastFiles, userRaycastFileMode, writeUserRaycastFiles } from './
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
 import { createUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
-import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo, type UserRaycastRefreshSetting } from './user-raycast-contract.ts'
+import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo, type UserRaycastRefreshSetting, type UserRaycastRefreshStatus } from './user-raycast-contract.ts'
 import { createUserRaycastStorage } from './user-raycast-storage.ts'
 import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
 import { prepareUserRaycastLaunch, UserRaycastCommandLaunchError, type UserRaycastLaunchInput, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
@@ -23,11 +23,12 @@ const MAX_FILES = 128
 // Enough entries for every admitted file to have a distinct path at the depth limit.
 const MAX_ENTRIES = MAX_FILES * 9
 const MAX_BYTES = 16 * 1024 * 1024
+const NO_VIEW_REFRESH_ERROR = 'The background refresh failed. Try again later.'
 export type UserRaycastCandidate = Readonly<{ command: string; digest: string; extensionId: string; title: string; mode?: 'no-view' | 'menu-bar'; version?: string; license?: string; source?: string }>
 export type UserRaycastPreparedCommand = Readonly<{ candidate: UserRaycastCandidate; launch: UserRaycastLaunchProps; info: UserRaycastLaunchInfo; interval?: number; ownerOrAuthorName?: string }>
 export type UserRaycastInstalledCommand = Readonly<
-  { command: string; mode: 'view' | 'no-view' | 'menu-bar'; launch: UserRaycastLaunchInfo; unavailableReason?: never }
-  | { command: string; unavailableReason: 'not-built' | 'unsupported-mode' | 'unsupported-menu-icon' | 'unsupported-metadata' | 'metadata-unavailable'; mode?: never; launch?: never }
+  { command: string; mode: 'view' | 'no-view' | 'menu-bar'; launch: UserRaycastLaunchInfo; backgroundRefresh?: UserRaycastRefreshStatus; unavailableReason?: never }
+  | { command: string; unavailableReason: 'not-built' | 'unsupported-mode' | 'unsupported-menu-icon' | 'unsupported-metadata' | 'metadata-unavailable'; mode?: never; launch?: never; backgroundRefresh?: never }
 >
 export type UserRaycastInstalledInventory = Readonly<{ candidate: UserRaycastCandidate; enabled: boolean; ownerOrAuthorName?: string; commands: readonly UserRaycastInstalledCommand[] }>
 export type UserRaycastInstallIdentity = Readonly<{ candidate: UserRaycastCandidate; ownerOrAuthorName?: string }>
@@ -231,7 +232,11 @@ export class UserRaycastInstall {
     const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
     if (!snapshot || snapshot.candidate.digest !== expectedDigest || decision.digest !== expectedDigest) throw new Error('Refresh installation changed or is not approved')
     const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
-    const definitions = manifest.commands.filter(command => command.mode === 'no-view' && snapshot.files.has(command.name + '.js') && userRaycastRefreshInterval(command.interval, 'no-view') !== undefined)
+    return this.readNoViewRefreshSettings(snapshot, manifest.commands)
+  }
+  private readNoViewRefreshSettings(snapshot: InstallSnapshot, commands: readonly ManifestCommand[]): readonly UserRaycastRefreshSetting[] {
+    const expectedDigest = snapshot.candidate.digest
+    const definitions = commands.filter(command => command.mode === 'no-view' && snapshot.files.has(command.name + '.js') && userRaycastRefreshInterval(command.interval, 'no-view') !== undefined)
     if (!definitions.length) return Object.freeze([])
     const records = this.noViewRefreshState(snapshot.candidate.extensionId)?.read() ?? []
     return Object.freeze(definitions.flatMap((definition): UserRaycastRefreshSetting[] => {
@@ -241,7 +246,7 @@ export class UserRaycastInstall {
       if (record?.launch && JSON.stringify(prepareUserRaycastLaunch(definition, record.launch)) !== JSON.stringify(record.launch) || record?.enabled && !record.launch) throw new Error('Saved refresh inputs changed')
       return [Object.freeze({ command: definition.name, title, interval: userRaycastRefreshInterval(definition.interval, 'no-view')!, configured: record !== undefined, enabled: record?.enabled ?? false,
         requiresManualRun: !record?.launch && arguments_.some(argument => argument.required),
-        ...(record?.lastRun === undefined ? {} : { lastRun: record.lastRun }), ...(record?.lastError === undefined ? {} : { lastError: record.lastError }) })]
+        ...(record?.lastRun === undefined ? {} : { lastRun: record.lastRun }), ...(record?.lastError === undefined ? {} : { lastError: NO_VIEW_REFRESH_ERROR }) })]
     }))
   }
   private changeNoViewRefresh(command: string, expectedDigest: string, enabledRequired: boolean, change: (entry: UserRaycastNoViewRefresh | undefined) => UserRaycastNoViewRefresh | undefined): UserRaycastNoViewRefresh | undefined {
@@ -302,7 +307,7 @@ export class UserRaycastInstall {
       const { lastError: _lastError, ...retained } = previous
       accepted = true
       return Object.freeze({ ...retained, revision: randomUUID(), failures: failed ? Math.min(16, previous.failures + 1) : 0,
-        ...(failed ? { lastError: 'The background refresh failed. Try again later.' } : {}) })
+        ...(failed ? { lastError: NO_VIEW_REFRESH_ERROR } : {}) })
     })
     return accepted
   }
@@ -428,6 +433,17 @@ export class UserRaycastInstall {
     const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
     if (!snapshot || snapshot.candidate.digest !== decision.digest) return
     const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
+    const refresh = new Map<string, UserRaycastRefreshStatus>()
+    if (decision.enabled) {
+      try {
+        for (const setting of this.readNoViewRefreshSettings(snapshot, manifest.commands)) refresh.set(setting.command,
+          Object.freeze({ state: setting.enabled ? 'on' : 'off', ...(setting.lastError === undefined ? {} : { error: setting.lastError }) }))
+      } catch {
+        // Mutable refresh metadata must not hide otherwise authenticated commands.
+        for (const command of manifest.commands) if (command.mode === 'no-view' && userRaycastRefreshInterval(command.interval, 'no-view') !== undefined) refresh.set(command.name,
+          Object.freeze({ state: 'unavailable', error: 'Background refresh details could not be read. Review this installation.' }))
+      }
+    }
     const commands = manifest.commands.map((command): UserRaycastInstalledCommand => {
       if (!['view', 'no-view', 'menu-bar'].includes(command.mode as string)) return Object.freeze({ command: command.name, unavailableReason: 'unsupported-mode' })
       if (!snapshot.files.has(`${command.name}.js`)) return Object.freeze({ command: command.name, unavailableReason: 'not-built' })
@@ -441,7 +457,8 @@ export class UserRaycastInstall {
         privateMetadata = value !== undefined
         return value
       }
-      try { return Object.freeze({ command: command.name, mode: selected.mode ?? 'view', launch: commandLaunchInfo(selected, command, readSubtitle) }) }
+      const backgroundRefresh = refresh.get(command.name)
+      try { return Object.freeze({ command: command.name, mode: selected.mode ?? 'view', launch: commandLaunchInfo(selected, command, readSubtitle), ...(backgroundRefresh === undefined ? {} : { backgroundRefresh }) }) }
       catch { return Object.freeze({ command: command.name, unavailableReason: privateMetadata ? 'metadata-unavailable' : 'unsupported-metadata' }) }
     })
     const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)

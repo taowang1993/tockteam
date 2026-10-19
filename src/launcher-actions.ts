@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { isLauncherImageUrl } from './launcher-image-url.ts'
-import { snapshotUserRaycastRootInput, type UserRaycastRootInput } from './user-raycast-contract.ts'
+import { snapshotUserRaycastRefreshStatus, snapshotUserRaycastRootInput, type UserRaycastRefreshStatus, type UserRaycastRootInput } from './user-raycast-contract.ts'
 
 export type LauncherRendererRole = 'launcher'
 
@@ -21,6 +21,7 @@ export type LauncherInternalAction = Readonly<{
 
 export type LauncherInternalResultItem = Readonly<{
   commandInput?: 'command' | 'fallback'
+  backgroundRefresh?: UserRaycastRefreshStatus
   additionalActions?: readonly LauncherInternalAction[]
   defaultAction: LauncherInternalAction
   description: string
@@ -43,6 +44,7 @@ export type LauncherPublicAction = Readonly<{
 
 export type LauncherPublicResultItem = Readonly<{
   commandInput?: 'command' | 'fallback'
+  backgroundRefresh?: UserRaycastRefreshStatus
   additionalActions?: readonly LauncherPublicAction[]
   defaultAction: LauncherPublicAction
   description: string
@@ -314,6 +316,14 @@ export class LauncherActionStore {
     resultSetId: string,
     stagedActions: Map<string, LauncherActionRecord>,
   ): LauncherPublicResultItem {
+    const hasBackgroundRefresh = Object.hasOwn(item, 'backgroundRefresh')
+    const backgroundRefreshDescriptor = hasBackgroundRefresh ? Object.getOwnPropertyDescriptor(item, 'backgroundRefresh') : undefined
+    const backgroundRefresh = backgroundRefreshDescriptor && Object.hasOwn(backgroundRefreshDescriptor, 'value')
+      ? snapshotUserRaycastRefreshStatus(backgroundRefreshDescriptor.value)
+      : undefined
+    if (hasBackgroundRefresh && backgroundRefresh === undefined) {
+      throw new Error('Invalid launcher background refresh status')
+    }
     assertBoundedText(item.id, 'result ID', 512)
     assertBoundedText(item.name, 'result name', 512)
     assertBoundedText(item.description, 'result description', 2_048)
@@ -345,6 +355,7 @@ export class LauncherActionStore {
     ))
     return Object.freeze({
       ...(additionalActions === undefined ? null : { additionalActions: Object.freeze(additionalActions) }),
+      ...(backgroundRefresh === undefined ? null : { backgroundRefresh }),
       defaultAction,
       ...(item.commandInput === undefined ? {} : { commandInput: item.commandInput }),
       description: item.description,

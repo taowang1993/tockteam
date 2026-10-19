@@ -9,6 +9,7 @@ import { createTrustedRaycastFirstUseView, createTrustedRaycastTrustView } from 
 import { trustedRaycastCommands, trustedRaycastSetupId, trustedRaycastAssetUrl, TRUSTED_RAYCAST_TRUST_RESULT_ID } from './trusted-raycast-catalog.ts'
 import {
   ArrowRight,
+  CircleAlert,
   History as HistoryIcon,
   Notebook,
   Search,
@@ -909,6 +910,35 @@ async function bootstrap(): Promise<void> {
     return marker
   }
 
+  const createBackgroundRefreshIndicator = (item: LauncherPublicResultItem): HTMLSpanElement | undefined => {
+    const status = item.backgroundRefresh
+    if (status === undefined) return
+    const indicator = document.createElement('span')
+    indicator.className = 'inline-flex shrink-0 items-center text-muted-foreground'
+    indicator.dataset.userRaycastRefreshState = status.state
+    indicator.setAttribute('role', 'img')
+    const label = `Background Refresh ${status.state === 'on' ? 'On' : status.state === 'off' ? 'Off' : 'Unavailable'}`
+    const accessibleLabel = status.error === undefined ? label : `${label}: ${status.error}`
+    indicator.setAttribute('aria-label', accessibleLabel)
+    indicator.setAttribute('title', accessibleLabel)
+    if (status.state === 'unavailable' || status.error !== undefined) {
+      indicator.setAttribute('data-tockteam-error-tooltip', '')
+      const warning = icon(CircleAlert)
+      warning.setAttribute('width', '12')
+      warning.setAttribute('height', '12')
+      warning.classList.remove('size-[18px]')
+      warning.classList.add('size-3', 'text-warning')
+      indicator.append(warning)
+    } else {
+      const dot = document.createElement('span')
+      dot.className = 'size-1.5 rounded-full bg-[var(--dsw-alias-state-success-primary,CanvasText)]'
+      dot.setAttribute('aria-hidden', 'true')
+      if (status.state === 'off') dot.classList.add('opacity-50')
+      indicator.append(dot)
+    }
+    return indicator
+  }
+
   function renderDetails(): void {
     details.replaceChildren()
     footerSelection.replaceChildren()
@@ -1113,13 +1143,18 @@ async function bootstrap(): Promise<void> {
       } else {
         const copy = document.createElement('span')
         copy.className = compact ? 'flex min-w-0 flex-1 items-baseline gap-2' : 'min-w-0 flex-1'
+        const nameLine = document.createElement('span')
+        nameLine.className = compact ? 'contents' : 'flex min-w-0 items-center gap-1'
         const nameElement = document.createElement('strong')
         nameElement.className = compact ? 'min-w-0 max-w-[42%] shrink-0 truncate text-[13px] font-medium tracking-[0.004em]' : 'block truncate text-sm font-medium'
         nameElement.textContent = displayName
         const description = document.createElement('span')
         description.className = compact ? 'min-w-0 flex-1 truncate text-xs font-medium text-[var(--dsw-alias-label-secondary,CanvasText)]' : 'block truncate text-xs text-[var(--dsw-alias-label-secondary,CanvasText)]'
         description.textContent = item.description
-        copy.append(nameElement, description)
+        nameLine.append(nameElement)
+        const refreshIndicator = createBackgroundRefreshIndicator(item)
+        if (refreshIndicator) nameLine.append(refreshIndicator)
+        copy.append(nameLine, description)
         if (!compact && item.details !== undefined) {
           const itemDetails = document.createElement('span')
           itemDetails.className = 'block truncate text-xs text-[var(--dsw-alias-label-secondary,CanvasText)]'

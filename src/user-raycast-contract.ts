@@ -25,6 +25,7 @@ export type UserRaycastOpenRequest = Readonly<{ digest: string; arguments: Reado
 export type UserRaycastRootInput = Readonly<{ arguments: Readonly<Record<string, string>>; fallbackText?: string }>
 export type UserRaycastRootCommandInfo = Readonly<{ installationId: string; launch: UserRaycastLaunchInfo; fallback: boolean; savesInputs?: true }>
 export type UserRaycastSelection = Readonly<{ id: string; digest: string }>
+export type UserRaycastRefreshStatus = Readonly<{ state: 'on' | 'off' | 'unavailable'; error?: string }>
 export type UserRaycastInstallation = Readonly<UserRaycastSelection & { installed: boolean; enabled: boolean; hasPrevious: boolean; extension?: UserRaycastCandidate; ownerOrAuthorName?: string }>
 export type UserRaycastRefreshSetting = Readonly<{ command: string; title: string; interval: number; configured: boolean; enabled: boolean; requiresManualRun: boolean; lastRun?: number; lastError?: string }>
 export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar'; selectedId?: string; installations?: readonly UserRaycastInstallation[]; backgroundRefresh?: readonly UserRaycastRefreshSetting[]; backgroundRefreshError?: string }>
@@ -129,6 +130,18 @@ function snapshotArgumentValues(value: unknown): Readonly<Record<string, string>
     entries.push([key, property.value])
   }
   return Object.freeze(Object.fromEntries(entries))
+}
+
+/** A small, data-only refresh indicator safe to project on ordinary launcher results. */
+export function snapshotUserRaycastRefreshStatus(value: unknown): UserRaycastRefreshStatus | undefined {
+  try {
+    if (!argumentRecord(value) || !exact(value, ['state', ...(Object.hasOwn(value, 'error') ? ['error'] : [])])
+      || !['on', 'off', 'unavailable'].includes(value.state as string)) return
+    const hasError = Object.hasOwn(value, 'error'), error = hasError ? value.error : undefined
+    if (hasError && (typeof error !== 'string' || !argumentText(error, 512) || error.length === 0)) return
+    if (value.state === 'unavailable' && !hasError) return
+    return Object.freeze({ state: value.state as UserRaycastRefreshStatus['state'], ...(hasError ? { error: error as string } : {}) })
+  } catch { return }
 }
 
 /** Browser-safe, canonical root input data; it never carries a provider or native value. */

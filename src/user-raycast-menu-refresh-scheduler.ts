@@ -27,6 +27,7 @@ export class UserRaycastMenuRefreshScheduler {
     run: (install: UserRaycastInstall, saved: UserRaycastSavedMenu, signal: AbortSignal, started: () => void) => Promise<void>
     runNoView?: (install: UserRaycastInstall, saved: UserRaycastNoViewRefresh, signal: AbortSignal, started: () => void) => Promise<void>
     onError?: (error: unknown) => void
+    onNoViewChange?: () => void
     now?: () => number
     setTimer?: (callback: () => void, delay: number) => unknown
     clearTimer?: (timer: unknown) => void
@@ -42,6 +43,7 @@ export class UserRaycastMenuRefreshScheduler {
     return now
   }
   private report(error: unknown): void { try { this.options.onError?.(error) } catch { /* A diagnostic cannot restart work or escape a timer callback. */ } }
+  private notifyNoViewChange(): void { try { this.options.onNoViewChange?.() } catch (error) { this.report(error) } }
   private clear(): void {
     if (!this.timer) return
     if (this.options.clearTimer) this.options.clearTimer(this.timer.token); else clearTimeout(this.timer.token as ReturnType<typeof setTimeout>)
@@ -144,12 +146,13 @@ export class UserRaycastMenuRefreshScheduler {
   recordNoViewRun(target: UserRaycastCommandRun): ((error?: unknown) => void) {
     const saved = target.install.recordNoViewManualRun(target.command, target.digest, target.launch, this.now())
     this.reconcile()
+    this.notifyNoViewChange()
     let finished = false
     return error => {
       if (finished) return
       finished = true
       try { if (!cancelled(error)) target.install.finishNoViewRefresh(saved.command, saved.digest, saved.revision, error !== undefined) }
-      finally { this.reconcile() }
+      finally { this.reconcile(); this.notifyNoViewChange() }
     }
   }
   private wake(expected: number): void {
@@ -199,6 +202,7 @@ export class UserRaycastMenuRefreshScheduler {
       const current = this.entries.get(entry.key)
       if (current && current.due <= this.now()) current.due = this.now() + userRaycastRefreshDelay(current.interval, history(current).failures) + current.phase
       this.arm()
+      if (entry.kind === 'no-view') this.notifyNoViewChange()
     })
     this.arm()
   }

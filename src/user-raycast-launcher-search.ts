@@ -64,6 +64,7 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
       id: `${fallback ? 'user-raycast-fallback' : 'user-raycast'}:${installationId}:${command.command}`,
       name: command.launch.title, description: command.launch.subtitle || title, details: title,
       sourceExtension: USER_RAYCAST_SEARCH_SOURCE, imageKey: 'ueli-command', commandInput: fallback ? 'fallback' : 'command',
+      ...(command.backgroundRefresh === undefined ? {} : { backgroundRefresh: command.backgroundRefresh }),
       ...(actions.length ? { additionalActions: actions } : {}),
       defaultAction: Object.freeze({ argument: JSON.stringify({ installationId, digest: command.launch.digest, command: command.command }),
         description: command.mode === 'menu-bar' ? 'Start Menu and Save Inputs' : fallback ? 'Use Search Text' : 'Open Command',
@@ -82,9 +83,11 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
         current()
         const items: LauncherInternalResultItem[] = []
         for (const entry of catalog()?.iterateEntries() ?? []) {
-          if (entry.inventory?.enabled) for (const command of entry.inventory.commands) {
-            if (!command.launch) { scanError ??= 'Some extension commands are unavailable. Review Extensions.'; continue }
-            items.push(row(entry.id, entry.inventory.candidate.title, command, choices))
+          if (entry.inventory?.enabled) {
+            for (const command of entry.inventory.commands) {
+              if (!command.launch) { scanError ??= 'Some extension commands are unavailable. Review Extensions.'; continue }
+              items.push(row(entry.id, entry.inventory.candidate.title, command, choices))
+            }
           }
           await setImmediate(); current()
         }

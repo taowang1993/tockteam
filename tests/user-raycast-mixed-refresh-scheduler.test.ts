@@ -7,12 +7,12 @@ import type { UserRaycastNoViewRefresh } from '../src/user-raycast-no-view-refre
 import type { UserRaycastSavedMenu } from '../src/user-raycast-menu-state.ts'
 import { UserRaycastCommandLaunchError } from '../src/user-raycast-launch.ts'
 
-function fixture(options: { menu?: boolean; opted?: boolean } = {}) {
+function fixture(options: { menu?: boolean; opted?: boolean; failNotification?: boolean } = {}) {
   let now = 100_000, enabled = true, blocked = false, peak = 0
   let saved: UserRaycastNoViewRefresh = { command: 'daily', digest: 'a'.repeat(64), enabled: options.opted !== false, revision: randomUUID(), failures: 0,
     launch: { launchType: 'userInitiated', arguments: {}, launchContext: { source: 'Captured' } } }
   let menu: UserRaycastSavedMenu = { command: 'menu', digest: saved.digest, launch: { launchType: 'userInitiated', arguments: {} } }
-  const timers = new Map<unknown, { at: number; run: () => void }>(), errors: unknown[] = []
+  const timers = new Map<unknown, { at: number; run: () => void }>(), errors: unknown[] = [], changes: UserRaycastNoViewRefresh[] = []
   const calls: Array<{ kind: 'menu' | 'no-view'; signal: AbortSignal; started: () => void; outcome: ReturnType<typeof Promise.withResolvers<void>> }> = []
   const install = {
     sameInstallation: (other: unknown) => other === install,
@@ -36,14 +36,38 @@ function fixture(options: { menu?: boolean; opted?: boolean } = {}) {
   const scheduler = new UserRaycastMenuRefreshScheduler({ commands: () => [...(options.menu ? [{ id: 'fixture', install, saved: menu }] : []), { id: 'fixture', install, saved, kind: 'no-view' }],
     run: (_install, _saved, signal, started) => run('menu', signal, started), runNoView: (_install, _saved, signal, started) => run('no-view', signal, started),
     blocked: () => blocked, now: () => now, setTimer: (run, ms) => { const key = {}; timers.set(key, { at: now + ms, run }); peak = Math.max(peak, timers.size); return key }, clearTimer: key => { timers.delete(key) }, onError: error => errors.push(error),
+    onNoViewChange: () => { changes.push(saved); if (options.failNotification) throw Error('The status observer is unavailable') },
   })
   const flush = () => new Promise<void>(resolve => setImmediate(resolve))
   const tick = async (ms: number) => { now += ms; for (const [key, timer] of [...timers]) if (timer.at <= now) { timers.delete(key); timer.run() }; await flush() }
   const settle = async (index = calls.length - 1, error?: Error) => { if (index >= 0) { if (error) calls[index]!.outcome.reject(error); else calls[index]!.outcome.resolve() }; await flush() }
-  return { scheduler, timers, calls, errors, tick, settle, saved: () => saved, menu: () => menu, peak: () => peak, now: () => now, install,
+  return { scheduler, timers, calls, errors, changes, tick, settle, saved: () => saved, menu: () => menu, peak: () => peak, now: () => now, install,
     block: (value: boolean) => { blocked = value }, disable: () => { enabled = false }, choose: (value: boolean) => { saved = { ...saved, enabled: value, revision: randomUUID() } },
   }
 }
+
+test('refresh status observations follow persisted success and failure without firing for discovery', async () => {
+  const f = fixture(); f.scheduler.sync(); assert.equal(f.changes.length, 0)
+  try {
+    await f.tick(61_000); f.calls[0]!.started(); assert.equal(f.changes.length, 0)
+    await f.settle(0, Error('Private Failure'))
+    assert.equal(f.changes.length, 1); assert.equal(f.changes[0]!.failures, 1); assert.match(f.changes[0]!.lastError!, /background refresh failed/)
+    await f.tick(121_000); f.calls[1]!.started(); await f.settle(1)
+    assert.equal(f.changes.length, 2); assert.equal(f.changes[1]!.failures, 0); assert.equal(f.changes[1]!.lastError, undefined)
+    assert.equal(f.peak(), 1)
+  } finally { await f.settle(); await f.scheduler.stop() }
+})
+
+test('manual opt-in and its one-shot outcome publish status even if the observer fails', async () => {
+  const f = fixture({ failNotification: true }); f.scheduler.sync()
+  try {
+    const finish = f.scheduler.recordNoViewRun({ install: f.install, command: 'daily', digest: f.saved().digest, launch: f.saved().launch! })
+    assert.equal(f.changes.length, 1); assert.equal(f.changes[0]!.lastRun, f.now())
+    finish(Error('Private Failure')); finish()
+    assert.equal(f.changes.length, 2); assert.equal(f.changes[1]!.failures, 1); assert.equal(f.timers.size, 1)
+    assert.equal(f.calls.length, 0); assert.equal(f.errors.length, 2)
+  } finally { await f.scheduler.stop() }
+})
 
 test('the existing timer admits an opted-in no-view command only at its deadline and records actual admission', async () => {
   const absent = fixture({ opted: false }); absent.scheduler.sync(); assert.equal(absent.timers.size, 0); await absent.scheduler.stop()
