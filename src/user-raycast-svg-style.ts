@@ -88,19 +88,24 @@ export function userRaycastSVGStyle(attrs: Readonly<Record<string, string>>): Us
   const declarations = userRaycastSVGDeclarations(attrs.style ?? '')
   if (!declarations) throw Error('SVG presentation input exceeds normalization limits or has invalid declaration syntax')
   const result: { [K in keyof StyleValues]?: StyleValues[K] | UserRaycastSVGGlobal } = {}
+  const attributes: typeof result = {}
   const priority: Partial<Record<keyof StyleValues, boolean>> = {}
-  const assign = <K extends keyof StyleValues>(key: K, source: string, important: boolean): void => {
+  const assign = <K extends keyof StyleValues>(key: K, source: string, important: boolean, inline = false): void => {
     if (priority[key] && !important) return
     const value = trim(source), parsed = global(value) ?? parsers[key](value)
     if (parsed === undefined) return
-    result[key] = parsed; priority[key] = important
+    // Inline declarations are their own cascade step. Layer rollback removes
+    // that whole step, revealing the presentation hint in the author origin.
+    result[key] = inline && parsed === 'revert-layer' ? attributes[key] ?? 'revert' : parsed
+    priority[key] = important
   }
   for (const [name, value] of entries) if (Object.hasOwn(parsers, name)) assign(name as keyof StyleValues, value, false)
+  Object.assign(attributes, result)
   for (const declaration of declarations) {
     const colon = declaration.indexOf(':'), name = trim(declaration.slice(0, colon)).toLowerCase()
     if (colon < 1 || !Object.hasOwn(parsers, name)) continue
     const value = declaration.slice(colon + 1), important = /[\t\n\r ]*![\t\n\r ]*important[\t\n\r ]*$/i.exec(value)
-    assign(name as keyof StyleValues, important ? value.slice(0, important.index) : value, important !== null)
+    assign(name as keyof StyleValues, important ? value.slice(0, important.index) : value, important !== null, true)
   }
   return Object.freeze(result)
 }

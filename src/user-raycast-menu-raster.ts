@@ -1,5 +1,6 @@
 type Raster = Readonly<{ bytes: Buffer; width: number; height: number; frames: number; orientation: number }>
-const side = (value: number): boolean => value > 0 && value <= 256
+type MaxDimension = 256 | 4096
+const side = (value: number, maxDimension: MaxDimension): boolean => value > 0 && value <= maxDimension
 const block = (bytes: Buffer, start: number): number | undefined => {
   for (let offset = start; offset < bytes.length;) {
     const size = bytes[offset++]!
@@ -32,7 +33,7 @@ function orientation(bytes: Buffer): number {
   return result
 }
 
-function jpeg(bytes: Buffer): Raster | undefined {
+function jpeg(bytes: Buffer, maxDimension: MaxDimension): Raster | undefined {
   if (bytes.length < 4 || bytes.readUInt16BE(0) !== 0xffd8) return
   const chunks = [bytes.subarray(0, 2)]
   let width = 0, height = 0, angle = 1, scan = false, sawScan = false
@@ -66,7 +67,7 @@ function jpeg(bytes: Buffer): Raster | undefined {
     if (sof) {
       if (width || data.length < 6 || data[0]! < 1 || data[0]! > 16 || data[5]! < 1 || data[5]! > 4 || size !== 8 + data[5]! * 3) return
       height = data.readUInt16BE(1); width = data.readUInt16BE(3)
-      if (!side(width) || !side(height)) return
+      if (!side(width, maxDimension) || !side(height, maxDimension)) return
     }
     if (code === 0xda) {
       if (!width || data.length < 4 || !data[0] || data[0] > 4 || size !== 6 + data[0] * 2) return
@@ -80,10 +81,10 @@ function jpeg(bytes: Buffer): Raster | undefined {
   }
 }
 
-function gif(bytes: Buffer): Raster | undefined {
+function gif(bytes: Buffer, maxDimension: MaxDimension): Raster | undefined {
   if (bytes.length < 14 || !['GIF87a', 'GIF89a'].includes(bytes.toString('latin1', 0, 6))) return
   const width = bytes.readUInt16LE(6), height = bytes.readUInt16LE(8)
-  if (!side(width) || !side(height)) return
+  if (!side(width, maxDimension) || !side(height, maxDimension)) return
   const colors = bytes[10]! & 128 ? 1 << ((bytes[10]! & 7) + 1) : 0
   let offset = 13 + colors * 3, frames = 0, transparency: number | undefined
   if (offset > bytes.length || colors && bytes[11]! >= colors) return
@@ -136,7 +137,7 @@ function riffChunks(bytes: Buffer): Chunk[] | undefined {
 const riffChunk = ({ kind, data }: Chunk): Buffer => {
   const bytes = Buffer.alloc(8 + data.length + (data.length & 1)); bytes.write(kind, 0, 'ascii'); bytes.writeUInt32LE(data.length, 4); data.copy(bytes, 8); return bytes
 }
-function webpFrame(chunks: readonly Chunk[]): { width: number; height: number } | undefined {
+function webpFrame(chunks: readonly Chunk[], maxDimension: MaxDimension): { width: number; height: number } | undefined {
   let alpha = false, image: { width: number; height: number } | undefined
   for (const { kind, data } of chunks) {
     if (kind === 'ALPH') { if (alpha || image || data.length < 1 || data[0]! & 0xc0 || (data[0]! & 3) > 1 || (data[0]! >> 4 & 3) > 1) return; alpha = true; continue }
@@ -149,9 +150,9 @@ function webpFrame(chunks: readonly Chunk[]): { width: number; height: number } 
       const value = data.readUInt32LE(1); image = { width: (value & 0x3fff) + 1, height: (value >>> 14 & 0x3fff) + 1 }
     }
   }
-  return image && side(image.width) && side(image.height) ? image : undefined
+  return image && side(image.width, maxDimension) && side(image.height, maxDimension) ? image : undefined
 }
-function webp(bytes: Buffer): Raster | undefined {
+function webp(bytes: Buffer, maxDimension: MaxDimension): Raster | undefined {
   if (bytes.length < 20 || bytes.toString('latin1', 0, 4) !== 'RIFF' || bytes.readUInt32LE(4) !== bytes.length - 8 || bytes.toString('latin1', 8, 12) !== 'WEBP') return
   const chunks = riffChunks(bytes.subarray(12)); if (!chunks?.length) return
   let width = 0, height = 0, frames = 0, angle = 1, animation = false, control = false
@@ -161,14 +162,14 @@ function webp(bytes: Buffer): Raster | undefined {
     if (kind === 'VP8X') {
       if (index || data.length !== 10 || data[0]! & 0xc1 || data[1] || data[2] || data[3]) return
       width = data.readUIntLE(4, 3) + 1; height = data.readUIntLE(7, 3) + 1; animation = Boolean(data[0]! & 2)
-      if (!side(width) || !side(height)) return
+      if (!side(width, maxDimension) || !side(height, maxDimension)) return
       const header = Buffer.from(data); header[0] = header[0]! & ~0x2c; output.push({ kind, data: header }); continue
     }
     if (kind === 'ANIM') { if (!animation || control || frames || data.length !== 6) return; control = true; output.push(entry); continue }
     if (kind === 'ANMF') {
       if (!animation || !control || data.length < 24 || ++frames > 128 || data[15]! & 0xfc) return
       const x = data.readUIntLE(0, 3) * 2, y = data.readUIntLE(3, 3) * 2, w = data.readUIntLE(6, 3) + 1, h = data.readUIntLE(9, 3) + 1
-      const nested = riffChunks(data.subarray(16))?.filter(value => ['ALPH', 'VP8 ', 'VP8L'].includes(value.kind)), image = nested && webpFrame(nested)
+      const nested = riffChunks(data.subarray(16))?.filter(value => ['ALPH', 'VP8 ', 'VP8L'].includes(value.kind)), image = nested && webpFrame(nested, maxDimension)
       if (!image || image.width !== w || image.height !== h || x + w > width || y + h > height) return
       output.push({ kind, data: Buffer.concat([data.subarray(0, 16), ...nested!.map(riffChunk)]) }); continue
     }
@@ -177,7 +178,7 @@ function webp(bytes: Buffer): Raster | undefined {
     // Profiles, metadata and unknown chunks cannot add decode or resource authority.
   }
   if (!animation) {
-    const image = webpFrame(still); if (!image || width && (image.width !== width || image.height !== height)) return
+    const image = webpFrame(still, maxDimension); if (!image || width && (image.width !== width || image.height !== height)) return
     width = image.width; height = image.height; frames = 1
   } else if (!frames || still.length) return
   const body = Buffer.concat([Buffer.from('WEBP'), ...output.map(riffChunk)]), header = Buffer.alloc(8); header.write('RIFF'); header.writeUInt32LE(body.length, 4)
@@ -185,7 +186,8 @@ function webp(bytes: Buffer): Raster | undefined {
 }
 
 /** Complete bounded container walks; compressed pixels are checked by the direct AppKit decoder. */
-export function userRaycastMenuRaster(bytes: Buffer, mime: string): Raster | undefined {
+export function userRaycastMenuRaster(bytes: Buffer, mime: string, maxDimension: MaxDimension = 256): Raster | undefined {
+  if (maxDimension !== 256 && maxDimension !== 4096) return
   if (bytes.length > 65536) return
-  return mime === 'image/jpeg' ? jpeg(bytes) : mime === 'image/gif' ? gif(bytes) : mime === 'image/webp' ? webp(bytes) : undefined
+  return mime === 'image/jpeg' ? jpeg(bytes, maxDimension) : mime === 'image/gif' ? gif(bytes, maxDimension) : mime === 'image/webp' ? webp(bytes, maxDimension) : undefined
 }

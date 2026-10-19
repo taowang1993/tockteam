@@ -98,3 +98,13 @@ test('invalid SVG declarations preserve earlier valid data and CSS-wide tokens r
   })
   for (const [name, value] of Object.entries({ 'stroke-miterlimit': '.5', 'stroke-dasharray': '1 -2', 'stroke-width': 'Infinity', 'clip-path': 'url(#x) red', 'stop-color': 'none', 'letter-spacing': '2%', 'fill-rule': 'bad', 'stroke-linecap': 'bad' })) assert.deepEqual(userRaycastSVGStyle({ [name]: value }), {}, name)
 })
+
+test('inline layer rollback reveals presentation attributes and removes the whole inline property cascade', () => {
+  for (const priority of ['', '!important']) {
+    assert.deepEqual(userRaycastSVGStyle({ fill: 'blue', opacity: '.5', style: `fill:red;fill:revert-layer${priority};opacity:revert-layer${priority}` }), { fill: '#0000ffff', opacity: .5 })
+    assert.deepEqual(userRaycastSVGStyle({ style: `fill:red;fill:revert-layer${priority}` }), { fill: 'revert' })
+  }
+  assert.deepEqual(userRaycastSVGStyle({ fill: 'blue', style: 'fill:revert-layer!important;fill:red' }), { fill: '#0000ffff' })
+  assert.deepEqual(userRaycastSVGStyle({ fill: 'blue', style: 'fill:revert-layer;fill:red' }), { fill: '#ff0000ff' })
+  assert.deepEqual(userRaycastSVGStyle({ fill: 'blue', style: 'fill:revert' }), { fill: 'revert' })
+})

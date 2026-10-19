@@ -26,7 +26,7 @@ export function isUserRaycastSVGAttribute(tag: string, name: string, value: unkn
     return !!size && Number(size[1]) > 0 && Number(size[1]) <= 4096
   }
   if (name === 'viewBox') {
-    const numbers = value.trim().split(/[ ,]+/).map(Number)
+    const numbers = value.trim().split(/[\t\n\r ,]+/).map(Number)
     return numbers.length === 4 && numbers.every(Number.isFinite) && numbers[2]! > 0 && numbers[3]! > 0
       && numbers[2]! <= 4096 && numbers[3]! <= 4096 && numbers[2]! * numbers[3]! <= 8 * 1024 * 1024
   }
@@ -36,7 +36,7 @@ export const isUserRaycastSVGText = (text: string): boolean => !/[\u0000-\u0008\
 export function isUserRaycastSVGGeometry(attrs: Record<string, unknown>): boolean {
   const size = (value: unknown): number | undefined => typeof value === 'string' && !value.endsWith('%') ? Number.parseFloat(value) : undefined
   let width = size(attrs.width), height = size(attrs.height)
-  const viewBox = typeof attrs.viewBox === 'string' ? attrs.viewBox.trim().split(/[ ,]+/).map(Number) : undefined
+  const viewBox = typeof attrs.viewBox === 'string' ? attrs.viewBox.trim().split(/[\t\n\r ,]+/).map(Number) : undefined
   if (viewBox && width !== undefined && height === undefined) height = width * viewBox[3]! / viewBox[2]!
   if (viewBox && height !== undefined && width === undefined) width = height * viewBox[2]! / viewBox[3]!
   return (width === undefined || width > 0 && width <= 4096) && (height === undefined || height > 0 && height <= 4096)

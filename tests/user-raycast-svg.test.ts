@@ -71,6 +71,22 @@ test('SVG declared and inferred intrinsic dimensions retain the raster pixel and
   } finally { dom.window.close() }
 })
 
+test('SVG view-box XML whitespace remains valid in Host and browser admission with intrinsic bounds intact', () => {
+  const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
+  try {
+    for (const space of ['\t', '\n', '\r', '&#x9;', '&#xA;', '&#xD;']) {
+      const source = data(`<svg width="24" viewBox="0${space}0${space}24${space}12"/>`)
+      assert.equal(isUserRaycastSVGSource(source), true)
+      assert.equal(isUserRaycastBrowserImageSource(document, source), true)
+      assert.equal(isUserRaycastSVGSource(canonicalUserRaycastSVG(source)), true)
+      const oversized = data(`<svg width="4096" viewBox="0${space}0${space}1${space}1"/>`)
+      assert.equal(isUserRaycastSVGSource(oversized), false)
+      assert.equal(isUserRaycastBrowserImageSource(document, oversized), false)
+    }
+    assert.equal(document.body.childNodes.length, 0)
+  } finally { dom.window.close() }
+})
+
 test('child/Host and browser independently reject executable, external, entity, malformed and oversized vector packets', () => {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   try {
