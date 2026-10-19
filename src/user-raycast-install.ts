@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, opendirSync, renameSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
+import { closeSync, existsSync, fchmodSync, fsyncSync, lstatSync, mkdirSync, openSync, opendirSync, renameSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile, readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
-import { UserRaycastFiles, userRaycastFileMode } from './user-raycast-file-modes.ts'
+import { UserRaycastFiles, userRaycastFileMode, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
 import { createUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
@@ -137,7 +137,7 @@ function save(path: string, value: unknown): void {
   const temporary = `${path}.${randomUUID()}.tmp`
   try {
     const fd = openSync(temporary, 'wx', 0o600)
-    try { writeFileSync(fd, JSON.stringify(value)); fsyncSync(fd) } finally { closeSync(fd) }
+    try { fchmodSync(fd, 0o600); writeFileSync(fd, JSON.stringify(value)); fsyncSync(fd) } finally { closeSync(fd) }
     renameSync(temporary, path)
   } finally { rmSync(temporary, { force: true }) }
 }
@@ -429,13 +429,8 @@ export class UserRaycastInstall {
     if (files.size >= MAX_FILES || [...files.values()].reduce((total, bytes) => total + bytes.length, 0) > MAX_BYTES - 4096) throw new Error('Extension bundle leaves no room for selection metadata')
     const selected = candidate(files, command)
     const temporary = this.path(`stage.${randomUUID()}`)
-    mkdirSync(temporary, { mode: 0o700 })
+    writeUserRaycastFiles(temporary, files)
     try {
-      for (const [relative, bytes] of files) {
-        const destination = join(temporary, relative)
-        mkdirSync(join(temporary, relative, '..'), { recursive: true, mode: 0o700 })
-        writeFileSync(destination, bytes, { flag: 'wx', mode: userRaycastFileMode(files, relative) })
-      }
       save(join(temporary, 'selection.json'), selected)
       if (this.inspectDirectory(temporary)?.digest !== selected.digest) throw new Error('Extension candidate changed during staging')
       rmSync(this.path('stage'), { recursive: true, force: true })
@@ -529,15 +524,8 @@ export class UserRaycastInstall {
     if (actual.digest !== status.digest || JSON.stringify(actual) !== JSON.stringify(selected)) throw new Error('Approved extension changed before launch')
     // Resolve another command only after authenticating the saved selection and the entire approved bundle.
     const target = selectedCommand === undefined ? actual : candidate(files, selectedCommand)
-    mkdirSync(directory, { mode: 0o700 })
-    try {
-      for (const [relative, bytes] of files) {
-        const destination = join(directory, relative)
-        mkdirSync(join(directory, relative, '..'), { recursive: true, mode: 0o700 })
-        writeFileSync(destination, bytes, { flag: 'wx', mode: userRaycastFileMode(files, relative) })
-      }
-      return target
-    } catch (error) { rmSync(directory, { recursive: true, force: true }); throw error }
+    writeUserRaycastFiles(directory, files)
+    return target
   }
   recoverPrevious(): void {
     const previous = this.inspect('previous')

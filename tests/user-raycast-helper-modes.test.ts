@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -152,8 +152,11 @@ test('review, approval and snapshot preserve executable and ordinary file modes'
     assert.equal(receiver.status().enabled, false, 'Approval remains separate from enablement')
     assert.equal(receiver.runtimeDir(), undefined)
     receiver.enable()
+    const reopened = new UserRaycastInstall(join(root, 'receiver'))
+    assert.equal(reopened.status().digest, selected.digest, 'A cold installer reads the same mode-bound approval')
+    assert.equal(reopened.status().enabled, true, 'Enablement survives reopening independently of source metadata')
     const snapshot = join(root, 'snapshot')
-    const launched = receiver.snapshotTo(snapshot)
+    const launched = reopened.snapshotTo(snapshot)
     assert.equal(launched.digest, selected.digest)
     assert.equal(digestFiles(readFiles(snapshot)), selected.digest, 'Snapshot bytes and executable mode retain the reviewed identity')
     assertModes(snapshot)
@@ -254,6 +257,165 @@ test('source setuid, setgid and sticky modes cannot replace a reviewed candidate
       chmodSync(helper, 0o700)
     }
   } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('private helper snapshots retain canonical permissions under restrictive process defaults', () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-helper-mode-umask-'))
+  const source = join(root, 'source'), snapshot = join(root, 'snapshot')
+  const previousMask = process.umask()
+  try {
+    mkdirSync(join(source, 'assets'), { recursive: true, mode: 0o700 })
+    writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'helper-umask', title: 'Helper Umask', commands: [{ name: 'run', title: 'Run', mode: 'no-view' }] }))
+    writeFileSync(join(source, 'run.js'), 'exports.default = () => {}\n')
+    writeFileSync(join(source, 'assets/helper'), 'inert helper\n', { mode: 0o700 })
+    chmodSync(join(source, 'assets/helper'), 0o700)
+    const install = new UserRaycastInstall(join(root, 'install'))
+    const reviewed = install.prepare(source)
+    install.approve(reviewed.digest); install.enable()
+    process.umask(0o177)
+    assert.equal(install.snapshotTo(snapshot).digest, reviewed.digest)
+    assert.equal(statSync(snapshot).mode & 0o777, 0o700, 'Private snapshot directories remain readable and traversable')
+    assert.equal(statSync(join(snapshot, 'assets')).mode & 0o777, 0o700)
+    assert.equal(statSync(join(snapshot, 'assets/helper')).mode & 0o777, 0o700)
+    assert.equal(statSync(join(snapshot, 'run.js')).mode & 0o777, 0o600)
+    assert.equal(digestFiles(readFiles(snapshot)), reviewed.digest)
+    process.umask(0o400)
+    const refused = join(root, 'unreadable-snapshot')
+    assert.throws(() => install.snapshotTo(refused), { code: 'EACCES' }, 'Unreadable new directories are refused before copying')
+    assert.equal(existsSync(refused), false)
+    assert.equal(install.status().digest, reviewed.digest)
+  } finally {
+    process.umask(previousMask)
+    for (const path of [snapshot, join(snapshot, 'assets')]) if (existsSync(path)) chmodSync(path, 0o700)
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('a destination created during snapshot copying is preserved unchanged', () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-helper-mode-destination-'))
+  const source = join(root, 'source'), destination = join(root, 'snapshot'), marker = join(destination, 'external.txt')
+  const makeDirectory = fs.mkdirSync
+  try {
+    mkdirSync(source, { mode: 0o700 })
+    writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'helper-destination', title: 'Helper Destination', commands: [{ name: 'run', title: 'Run', mode: 'no-view' }] }))
+    writeFileSync(join(source, 'run.js'), 'exports.default = () => {}\n')
+    const install = new UserRaycastInstall(join(root, 'install'))
+    const reviewed = install.prepare(source)
+    install.approve(reviewed.digest); install.enable()
+    fs.mkdirSync = ((...args: Parameters<typeof fs.mkdirSync>) => {
+      if (args[0] === destination) {
+        makeDirectory(destination, { mode: 0o755 })
+        chmodSync(destination, 0o755)
+        writeFileSync(marker, 'untouched destination\n')
+      }
+      return makeDirectory(...args)
+    }) as typeof fs.mkdirSync
+    syncBuiltinESMExports()
+    assert.throws(() => install.snapshotTo(destination), { code: 'EEXIST' })
+    assert.equal(readFileSync(marker, 'utf8'), 'untouched destination\n')
+    assert.equal(statSync(destination).mode & 0o777, 0o755, 'A failed exclusive create never changes an existing directory')
+  } finally {
+    fs.mkdirSync = makeDirectory; syncBuiltinESMExports()
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('failed helper permission copying preserves the review and closes the new file', () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-helper-mode-copy-failure-'))
+  const source = join(root, 'source'), installed = join(root, 'install')
+  const chmodFile = fs.fchmodSync
+  let descriptor: number | undefined
+  try {
+    mkdirSync(join(source, 'assets'), { recursive: true, mode: 0o700 })
+    writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'helper-copy-failure', title: 'Helper Copy Failure', commands: [{ name: 'run', title: 'Run', mode: 'no-view' }] }))
+    writeFileSync(join(source, 'run.js'), 'exports.default = () => {}\n')
+    writeFileSync(join(source, 'assets/helper'), 'inert helper\n', { mode: 0o700 })
+    chmodSync(join(source, 'assets/helper'), 0o700)
+    const install = new UserRaycastInstall(installed)
+    const selected = install.prepare(source)
+    writeFileSync(join(source, 'run.js'), 'exports.default = () => 2\n')
+    fs.fchmodSync = (fd, mode) => {
+      if (mode === 0o700 && fs.fstatSync(fd).isFile()) { descriptor = fd; throw new Error('Fixture copy permission failure') }
+      return chmodFile(fd, mode)
+    }
+    syncBuiltinESMExports()
+    assert.throws(() => install.prepare(source), /Fixture copy permission failure/)
+    assert.equal(install.status().candidate?.digest, selected.digest, 'An incomplete copy cannot replace the reviewed stage')
+    assert.deepEqual(readdirSync(installed), ['stage'], 'The incomplete owned tree is removed')
+    assert.ok(descriptor !== undefined)
+    const opened = descriptor
+    assert.throws(() => fs.fstatSync(opened), { code: 'EBADF' })
+  } finally {
+    fs.fchmodSync = chmodFile; syncBuiltinESMExports()
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('a replacement snapshot directory survives a later copy failure', () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-helper-mode-replacement-'))
+  const source = join(root, 'source'), destination = join(root, 'snapshot'), moved = join(root, 'owned-snapshot')
+  const marker = join(destination, 'external.txt'), open = fs.openSync
+  let replaced = false
+  try {
+    mkdirSync(source, { mode: 0o700 })
+    writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'helper-replacement', title: 'Helper Replacement', commands: [{ name: 'run', title: 'Run', mode: 'no-view' }] }))
+    writeFileSync(join(source, 'run.js'), 'exports.default = () => {}\n')
+    const install = new UserRaycastInstall(join(root, 'install'))
+    const selected = install.prepare(source)
+    install.approve(selected.digest); install.enable()
+    fs.openSync = ((...args: Parameters<typeof fs.openSync>) => {
+      if (!replaced && typeof args[0] === 'string' && args[0].startsWith(destination + '/')) {
+        replaced = true
+        renameSync(destination, moved)
+        mkdirSync(destination, { mode: 0o755 }); chmodSync(destination, 0o755)
+        writeFileSync(marker, 'replacement stays intact\n')
+        throw new Error('Fixture replaced copy destination')
+      }
+      return open(...args)
+    }) as typeof fs.openSync
+    syncBuiltinESMExports()
+    assert.throws(() => install.snapshotTo(destination), /Fixture replaced copy destination/)
+    assert.equal(replaced, true)
+    assert.equal(readFileSync(marker, 'utf8'), 'replacement stays intact\n')
+    assert.equal(statSync(destination).mode & 0o777, 0o755)
+    assert.equal(existsSync(moved), true, 'Unprovable moved custody is retained rather than recursively removed')
+    assert.equal(install.status().digest, selected.digest)
+  } finally {
+    fs.openSync = open; syncBuiltinESMExports()
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('directory normalization never follows a replacement link outside the snapshot', () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-helper-mode-directory-link-'))
+  const source = join(root, 'source'), destination = join(root, 'snapshot'), moved = join(root, 'owned-snapshot'), external = join(root, 'external')
+  const makeDirectory = fs.mkdirSync
+  let replaced = false
+  try {
+    mkdirSync(source, { mode: 0o700 }); mkdirSync(external, { mode: 0o755 }); chmodSync(external, 0o755)
+    writeFileSync(join(external, 'external.txt'), 'untouched target\n')
+    writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'helper-directory-link', title: 'Helper Directory Link', commands: [{ name: 'run', title: 'Run', mode: 'no-view' }] }))
+    writeFileSync(join(source, 'run.js'), 'exports.default = () => {}\n')
+    const install = new UserRaycastInstall(join(root, 'install'))
+    const selected = install.prepare(source)
+    install.approve(selected.digest); install.enable()
+    fs.mkdirSync = ((...args: Parameters<typeof fs.mkdirSync>) => {
+      const result = makeDirectory(...args)
+      if (args[0] === destination) { replaced = true; renameSync(destination, moved); symlinkSync(external, destination, 'dir') }
+      return result
+    }) as typeof fs.mkdirSync
+    syncBuiltinESMExports()
+    let rejected = false
+    try { install.snapshotTo(destination) } catch { rejected = true }
+    assert.equal(replaced, true)
+    assert.equal(statSync(external).mode & 0o777, 0o755, 'Normalization cannot chmod the replacement link target')
+    assert.deepEqual(readdirSync(external), ['external.txt'], 'No copied command is written through the replacement link')
+    assert.equal(readFileSync(join(external, 'external.txt'), 'utf8'), 'untouched target\n')
+    assert.equal(rejected, true, 'Changed directory ownership refuses the copy')
+  } finally {
+    fs.mkdirSync = makeDirectory; syncBuiltinESMExports()
     rmSync(root, { recursive: true, force: true })
   }
 })

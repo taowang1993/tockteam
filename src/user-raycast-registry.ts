@@ -1,10 +1,10 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { existsSync, lstatSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, renameSync, rmSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { digestFiles, readFiles } from './user-raycast-install.ts'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { fetchUserRaycastGitSource } from './user-raycast-git-source.ts'
-import { UserRaycastFiles, userRaycastFileMode } from './user-raycast-file-modes.ts'
+import { createUserRaycastDirectory, UserRaycastFiles, writeUserRaycastFile, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
 
 const SHA = /^[a-f0-9]{40}$/
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
@@ -98,10 +98,10 @@ export class UserRaycastRegistry {
     if (manifest.name !== extensionId || manifest.license !== 'MIT' || typeof manifest.title !== 'string' || !manifest.title || manifest.title.length > 128 || !selectedCommand || !['view', 'no-view', 'menu-bar'].includes(selectedCommand.mode as string) || !['.tsx', '.ts', '.jsx', '.js'].some(ext => files.has(`src/${command}${ext}`)) || lock.name !== extensionId || !Number.isSafeInteger(lock.lockfileVersion) || (lock.lockfileVersion as number) < 2) throw new Error('Public source manifest, license or selected command is unsupported')
     const candidate: UserRaycastSourceCandidate = Object.freeze({ command, digest: digestFiles(files), extensionId, title: manifest.title, license: 'MIT', revision, tree: selected, files: files.size, bytes: [...files.values()].reduce((sum, bytes) => sum + bytes.length, 0), mode: selectedCommand.mode as 'view' | 'no-view' | 'menu-bar', source: `https://github.com/raycast/extensions/tree/${revision}/extensions/${extensionId}`, ...(typeof manifest.version === 'string' && manifest.version.length <= 64 ? { version: manifest.version } : {}) })
     const temporary = this.path(`stage.${randomUUID()}`)
-    mkdirSync(join(temporary, 'source'), { recursive: true, mode: 0o700 })
+    createUserRaycastDirectory(temporary)
     try {
-      for (const [relative, bytes] of files) { const target = join(temporary, 'source', relative); mkdirSync(join(target, '..'), { recursive: true, mode: 0o700 }); writeFileSync(target, bytes, { flag: 'wx', mode: userRaycastFileMode(files, relative) }) }
-      writeFileSync(join(temporary, 'candidate.json'), JSON.stringify(candidate), { flag: 'wx', mode: 0o600 })
+      writeUserRaycastFiles(join(temporary, 'source'), files)
+      writeUserRaycastFile(join(temporary, 'candidate.json'), JSON.stringify(candidate))
       const old = this.path(`old.${randomUUID()}`)
       if (existsSync(this.path('stage'))) renameSync(this.path('stage'), old)
       try { renameSync(temporary, this.path('stage')) } catch (error) { if (existsSync(old)) renameSync(old, this.path('stage')); throw error }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -79,6 +79,23 @@ test('public helper source preserves reviewed executable mode and rejects unsupp
     assert.equal(registry.inspect()?.digest, ordinary.digest)
     assert.equal(readFileSync(ordinaryPath).compare(helper), 0)
     assert.equal(lstatSync(ordinaryPath).mode & 0o777, 0o600)
+  }
+  helperMode = '100755'
+  const previousMask = process.umask(0o400)
+  try {
+    await assert.rejects(registry.prepare('helper-mode-fixture', 'show'), { code: 'EACCES' }, 'An unreadable new directory fails before replacing the last review')
+    assert.equal(registry.inspect()?.digest, ordinary.digest, 'Restrictive defaults preserve the last readable review')
+    const directory = registry.sourceDirectory(ordinary.digest)
+    assert.equal(lstatSync(directory).mode & 0o777, 0o700)
+    assert.equal(lstatSync(join(directory, 'assets')).mode & 0o777, 0o700)
+    assert.equal(lstatSync(join(directory, 'assets/helper')).mode & 0o777, 0o600)
+    assert.equal(lstatSync(join(directory, 'package.json')).mode & 0o777, 0o600)
+  } finally {
+    process.umask(previousMask)
+    for (const path of ['stage', 'stage/source', 'stage/source/assets', 'stage/source/src']) {
+      const directory = join(root, 'registry', path)
+      if (existsSync(directory)) chmodSync(directory, 0o700)
+    }
   }
 })
 
