@@ -1,0 +1,2126 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "Searchable Current Extension Actions",
+  "baseline": "614e0c40",
+  "sourceCommit": "0ab6a4c0ad8f35a6a93a248a04dc7f7bb36ed43f",
+  "implementationCommit": "348905d75fbfef849f941318739438c75c949483",
+  "sourceCommits": [
+    "348905d75fbfef849f941318739438c75c949483",
+    "0ab6a4c0ad8f35a6a93a248a04dc7f7bb36ed43f"
+  ],
+  "beads": "tockteam-qwzg.8.9.31",
+  "beadsStatus": "in_progress",
+  "goalComplete": false,
+  "requirementAuditComplete": false,
+  "scope": {
+    "rendererOnly": true,
+    "existingAuthenticatedActionPath": true,
+    "existingFuzzyLibrary": true,
+    "newDependency": false,
+    "newRuntime": false,
+    "firstPartySelectedChildAndMainOwner": true,
+    "controlledDomOnly": true,
+    "actualBrowserOrElectron": false,
+    "nativeEffects": false,
+    "thirdPartyExtensionExecuted": false,
+    "productBuildStageInstall": false,
+    "pushed": false
+  },
+  "sourcePins": [
+    {
+      "path": "scripts/build.mjs",
+      "sha256": "c3d80a86a3638de31cc2a1cb2e3eb7ca5ecc129d663cd42d8384f65d94c0fbe0"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "sha256": "035952b7d09720ed7f48e2706df2a57841f9b22ac8d8089aa04a0c5c4cbc33e6"
+    },
+    {
+      "path": "src/user-raycast-action-panel.ts",
+      "sha256": "74c8d7807e15c98803bc2f85b67633bfc1dc36c36aec3a8cc3d0cc32b908b431"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-action-panel.ts",
+      "sha256": "59b145366527018330234ad4bb091ac47713f66e3e82caab16979bedadb667a7"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-renderer.test.ts",
+      "sha256": "3f978fbeac8c844e4f8d06d6cb2ff9feedca2b1bd3338a21d68af50a93878db0"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+      "sha256": "2f2dbace879889acf02cba936cc5b062a309acd4ddabcd108c56b10de69315d3"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-build.test.ts",
+      "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-runtime.test.ts",
+      "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+    },
+    {
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+    },
+    {
+      "path": "tests/user-raycast-action-images.test.ts",
+      "sha256": "31a6d5102ab620c58a0d1a99d4898aa62ce83ff1997aa84f4bd6674dddab0f9a"
+    }
+  ],
+  "previousPins": {
+    "total": 454,
+    "unchanged": 450,
+    "updated": 4,
+    "added": 6,
+    "current": 460
+  },
+  "runtime": {
+    "node": "24.20.0",
+    "sqlite": "3.53.4",
+    "binarySha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "receipts": [
+    {
+      "label": "raycast-action-panel-red-20261019",
+      "rootPath": "/tmp/raycast-action-panel-red-20261019-root.json",
+      "rootSha256": "c5456f8e072f4cffe93ed41bdbf9b2a23ec84e06ba72c54d4d9c6d9d6d4c1c05",
+      "manifestPath": "/tmp/raycast-action-panel-red-20261019-manifest.json",
+      "manifestSha256": "1b8e0456449611b4874996e7e75985cda6bb1882384113defe568e8619d214b7",
+      "logPath": "/tmp/raycast-action-panel-red-20261019.log",
+      "logSha256": "a2fb73a9bff9c53bf618deaf70b6acc08a5fa0e4f10273de43b4ef098cd23acf",
+      "root": {
+        "wrapper": 2231,
+        "rootGroup": 2232,
+        "log": "/tmp/raycast-action-panel-red-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "2e74dbcf7713c3f83c27f984bc3466f9c06ffc635a667804043dfa62e7eb34c6"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-green1-20261019",
+      "rootPath": "/tmp/raycast-action-panel-green1-20261019-root.json",
+      "rootSha256": "72207970e1bcfc52269babea7ba1fb709dad0300b495636a9f6eda23ee63ae12",
+      "manifestPath": "/tmp/raycast-action-panel-green1-20261019-manifest.json",
+      "manifestSha256": "1b8e0456449611b4874996e7e75985cda6bb1882384113defe568e8619d214b7",
+      "logPath": "/tmp/raycast-action-panel-green1-20261019.log",
+      "logSha256": "e84be47f3939594b1f27a20c6f6aac18e4b7515aa9ceecf98c8df7b1b3b710e1",
+      "root": {
+        "wrapper": 2773,
+        "rootGroup": 2774,
+        "log": "/tmp/raycast-action-panel-green1-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "2e74dbcf7713c3f83c27f984bc3466f9c06ffc635a667804043dfa62e7eb34c6"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-types1-20261019",
+      "rootPath": "/tmp/raycast-action-panel-types1-20261019-root.json",
+      "rootSha256": "43c076d0d1d549800ec500d374feb0674df516d8912b2e703e7f01c22d4ca41f",
+      "manifestPath": "/tmp/raycast-action-panel-types1-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logPath": "/tmp/raycast-action-panel-types1-20261019.log",
+      "logSha256": "64a488b187c490e71fff48790534464fa36c8edab4975b8530ee76c86244850d",
+      "root": {
+        "wrapper": 2802,
+        "rootGroup": 2815,
+        "log": "/tmp/raycast-action-panel-types1-20261019.log",
+        "files": []
+      },
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "files": [],
+      "counts": {},
+      "exitCode": 2,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-types2-20261019",
+      "rootPath": "/tmp/raycast-action-panel-types2-20261019-root.json",
+      "rootSha256": "bc1ae41c44b09246d6ded469b2a9e4f364dad3f4c10abb4821edb7b8a6072758",
+      "manifestPath": "/tmp/raycast-action-panel-types2-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logPath": "/tmp/raycast-action-panel-types2-20261019.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root": {
+        "wrapper": 3053,
+        "rootGroup": 3054,
+        "log": "/tmp/raycast-action-panel-types2-20261019.log",
+        "files": []
+      },
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "files": [],
+      "counts": {},
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-types3-20261019",
+      "rootPath": "/tmp/raycast-action-panel-types3-20261019-root.json",
+      "rootSha256": "2f2ee922930520dacec4e5ec645d2186c0e839949fb8e9efeca0bc02feb11b0f",
+      "manifestPath": "/tmp/raycast-action-panel-types3-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logPath": "/tmp/raycast-action-panel-types3-20261019.log",
+      "logSha256": "6852e54af2957f1b698c60e9c4daaf48fdd474ae3a6c603a7ec4d0d1da3bc919",
+      "root": {
+        "wrapper": 4069,
+        "rootGroup": 4070,
+        "log": "/tmp/raycast-action-panel-types3-20261019.log",
+        "files": []
+      },
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "files": [],
+      "counts": {},
+      "exitCode": 2,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-types4-20261019",
+      "rootPath": "/tmp/raycast-action-panel-types4-20261019-root.json",
+      "rootSha256": "5e228f952484f9006af73d867bbea7244302475bf0729d66ba437c7987ffd8fe",
+      "manifestPath": "/tmp/raycast-action-panel-types4-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logPath": "/tmp/raycast-action-panel-types4-20261019.log",
+      "logSha256": "82e25865239ad12472a5fad57d40c293069006704f7028ff3732ad958845c30a",
+      "root": {
+        "wrapper": 4220,
+        "rootGroup": 4221,
+        "log": "/tmp/raycast-action-panel-types4-20261019.log",
+        "files": []
+      },
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "files": [],
+      "counts": {},
+      "exitCode": 2,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-types-final-20261019",
+      "rootPath": "/tmp/raycast-action-panel-types-final-20261019-root.json",
+      "rootSha256": "3263c1476611ee70136e9f52d2a9637fef464764662d8fbf1465098520fa8905",
+      "manifestPath": "/tmp/raycast-action-panel-types-final-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logPath": "/tmp/raycast-action-panel-types-final-20261019.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root": {
+        "wrapper": 4608,
+        "rootGroup": 4609,
+        "log": "/tmp/raycast-action-panel-types-final-20261019.log",
+        "files": []
+      },
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "files": [],
+      "counts": {},
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-related1-20261019",
+      "rootPath": "/tmp/raycast-action-panel-related1-20261019-root.json",
+      "rootSha256": "77ad6b78c4703a0ad09f8ad14ff0da3b63baab85439b0a74cecb30ccf8cf41f0",
+      "manifestPath": "/tmp/raycast-action-panel-related1-20261019-manifest.json",
+      "manifestSha256": "d31fb7ef998d980aaa6eb40197c03424d5d7ec19924b0b36e6c919ae4aaf7315",
+      "logPath": "/tmp/raycast-action-panel-related1-20261019.log",
+      "logSha256": "a7e71f303f57a68f9127a449e694c7f564e0a287a5314c689a40dd229dcaf1a5",
+      "root": {
+        "wrapper": 3045,
+        "rootGroup": 3046,
+        "log": "/tmp/raycast-action-panel-related1-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-shortcuts.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts",
+          "tests/user-raycast-detail-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-action-images.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-detail-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "2e74dbcf7713c3f83c27f984bc3466f9c06ffc635a667804043dfa62e7eb34c6"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "64b2b2eb4bb1ba7e89af99ad95c3df97b612b1291c31a1aae28a724229cd2ad1"
+        },
+        {
+          "path": "tests/user-raycast-action-images.test.ts",
+          "sha256": "487b74f15a96e489d5eae0fe9d03d9b5f25e008777c103e90ffc982931d2a4fe"
+        },
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "sha256": "76f11aef72da1c4b3facd7cee5fc720b051b9ce65ed939405a8ed747bb9c386e"
+        },
+        {
+          "path": "tests/user-raycast-detail-renderer.test.ts",
+          "sha256": "6d58a33ee87c9049b60984eb06212e9debea7c0a5cd537c3901a1c412d35e6d6"
+        }
+      ],
+      "counts": {
+        "tests": 95,
+        "pass": 86,
+        "fail": 9,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-related2-20261019",
+      "rootPath": "/tmp/raycast-action-panel-related2-20261019-root.json",
+      "rootSha256": "2920a99f4579a70fbfafae446f91e9befe8472eaf05d9937f6bb4b30a31cbef8",
+      "manifestPath": "/tmp/raycast-action-panel-related2-20261019-manifest.json",
+      "manifestSha256": "855203be90e117f08cb3deeb7c5d45a82825fd2de914e605c1de1e761ae83618",
+      "logPath": "/tmp/raycast-action-panel-related2-20261019.log",
+      "logSha256": "df2742fe1b43214f1aeb48c5550fc42965ffe27067b9ef9295c0b2d861f7aebe",
+      "root": {
+        "wrapper": 4057,
+        "rootGroup": 4058,
+        "log": "/tmp/raycast-action-panel-related2-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-build.test.ts",
+          "tests/user-raycast-action-shortcuts.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts",
+          "tests/user-raycast-detail-renderer.test.ts",
+          "tests/user-raycast-pick-date-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-action-images.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-detail-renderer.test.ts",
+        "tests/user-raycast-pick-date-renderer.test.ts",
+        "tests/user-raycast-navigation-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "a464181c87349c3b9aaf8957f08bcb794d73737ed34ff8fe8624adebc8d39fe3"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+        },
+        {
+          "path": "tests/user-raycast-action-images.test.ts",
+          "sha256": "31a6d5102ab620c58a0d1a99d4898aa62ce83ff1997aa84f4bd6674dddab0f9a"
+        },
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "sha256": "76f11aef72da1c4b3facd7cee5fc720b051b9ce65ed939405a8ed747bb9c386e"
+        },
+        {
+          "path": "tests/user-raycast-detail-renderer.test.ts",
+          "sha256": "6d58a33ee87c9049b60984eb06212e9debea7c0a5cd537c3901a1c412d35e6d6"
+        },
+        {
+          "path": "tests/user-raycast-pick-date-renderer.test.ts",
+          "sha256": "7ad6751c0f635865cdb91dbd39a183ba63f76bf6dabc9316abf9a10a5fd43142"
+        },
+        {
+          "path": "tests/user-raycast-navigation-renderer.test.ts",
+          "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+        }
+      ],
+      "counts": {
+        "tests": 121,
+        "pass": 121,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-scope-red-20261019",
+      "rootPath": "/tmp/raycast-action-panel-scope-red-20261019-root.json",
+      "rootSha256": "54b0d301184d8cb8d5ee2a2ff09688b9c1b4242ed9217f2d946db40758542804",
+      "manifestPath": "/tmp/raycast-action-panel-scope-red-20261019-manifest.json",
+      "manifestSha256": "bd375089db4d396092122023448ec4f52e4aa850513a3bae6e27f1cfbff6bbe4",
+      "logPath": "/tmp/raycast-action-panel-scope-red-20261019.log",
+      "logSha256": "5d2efbcf553cf5be872d690747e4e1605f036281a11f1be0cb0925a124fb2d55",
+      "root": {
+        "wrapper": 3500,
+        "rootGroup": 3501,
+        "log": "/tmp/raycast-action-panel-scope-red-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "a464181c87349c3b9aaf8957f08bcb794d73737ed34ff8fe8624adebc8d39fe3"
+        }
+      ],
+      "counts": {
+        "tests": 5,
+        "pass": 3,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-scope-green-20261019",
+      "rootPath": "/tmp/raycast-action-panel-scope-green-20261019-root.json",
+      "rootSha256": "3d78adb0e11f2769674fcb984cc98d558b89d29c0657215a4b8a8859948acbcb",
+      "manifestPath": "/tmp/raycast-action-panel-scope-green-20261019-manifest.json",
+      "manifestSha256": "682ff06e0d48e5f806b60aaba0207812d14f175bea985d8756afd2ee094da11b",
+      "logPath": "/tmp/raycast-action-panel-scope-green-20261019.log",
+      "logSha256": "59fa1f7398a05b19b87cdfd06d6fa3ec5ee392f8d24db11fff33446a279ff5c8",
+      "root": {
+        "wrapper": 3718,
+        "rootGroup": 3719,
+        "log": "/tmp/raycast-action-panel-scope-green-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "a464181c87349c3b9aaf8957f08bcb794d73737ed34ff8fe8624adebc8d39fe3"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        }
+      ],
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-css-red-20261019",
+      "rootPath": "/tmp/raycast-action-panel-css-red-20261019-root.json",
+      "rootSha256": "af5d35d686a79741730502b9e0b135d769b2d006fc988b6232e9e4e695b9ae73",
+      "manifestPath": "/tmp/raycast-action-panel-css-red-20261019-manifest.json",
+      "manifestSha256": "0c088fa6ca8af4e3b0dbdcd10e73ab3d19adbc7ef3c884d4a8608d8dea439678",
+      "logPath": "/tmp/raycast-action-panel-css-red-20261019.log",
+      "logSha256": "43a0a4f9c319706fe9f9a677b8939c03f8b2a65e39f4ccb071fd764f1cfbe762",
+      "root": {
+        "wrapper": 3969,
+        "rootGroup": 3970,
+        "log": "/tmp/raycast-action-panel-css-red-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-build.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-build.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "035685bdb724efbe6c3f4728335975686ea6dc37fa25bf47b142b98753310724"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-css-green-20261019",
+      "rootPath": "/tmp/raycast-action-panel-css-green-20261019-root.json",
+      "rootSha256": "e660011b438b4e0b99d72a2838285e00b5f94f999e9f4bda57f34b225c6d62f2",
+      "manifestPath": "/tmp/raycast-action-panel-css-green-20261019-manifest.json",
+      "manifestSha256": "0c088fa6ca8af4e3b0dbdcd10e73ab3d19adbc7ef3c884d4a8608d8dea439678",
+      "logPath": "/tmp/raycast-action-panel-css-green-20261019.log",
+      "logSha256": "c9dd4c23d245f9a7a1713bc0e22af6ee7e7cc15191caad889e690623f35bbca8",
+      "root": {
+        "wrapper": 3980,
+        "rootGroup": 3981,
+        "log": "/tmp/raycast-action-panel-css-green-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-build.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-build.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "035685bdb724efbe6c3f4728335975686ea6dc37fa25bf47b142b98753310724"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-visibility-red-20261019",
+      "rootPath": "/tmp/raycast-action-panel-visibility-red-20261019-root.json",
+      "rootSha256": "e69f5faaf1f4bc0d6ef4216de2703615bdeb34421156a618ec48cbb063be7a1d",
+      "manifestPath": "/tmp/raycast-action-panel-visibility-red-20261019-manifest.json",
+      "manifestSha256": "4d37e5450aa2a6083d8d6e4887d67f6d8f98fcdd29b3290ce4c790dae80ce739",
+      "logPath": "/tmp/raycast-action-panel-visibility-red-20261019.log",
+      "logSha256": "bdc061c2db3c941079304874d85149b96bb9109abb04cf8e557623a8a2199ec5",
+      "root": {
+        "wrapper": 4012,
+        "rootGroup": 4013,
+        "log": "/tmp/raycast-action-panel-visibility-red-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-build.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-build.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+        }
+      ],
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-retirement-red-20261019",
+      "rootPath": "/tmp/raycast-action-panel-retirement-red-20261019-root.json",
+      "rootSha256": "f281ae07e9bd75e04df7b93a817fd2e427e9e3ce224b129d3b36d7f042b8c9c3",
+      "manifestPath": "/tmp/raycast-action-panel-retirement-red-20261019-manifest.json",
+      "manifestSha256": "6c2dda94d5609ec28a89c1fb970f4884f95abd9be9844862a0753fb3fdbcaabd",
+      "logPath": "/tmp/raycast-action-panel-retirement-red-20261019.log",
+      "logSha256": "bbd3f8cd90493f8993837989b8745eee917cf23b39c3ec96798cb5be9dbc6e11",
+      "root": {
+        "wrapper": 4191,
+        "rootGroup": 4192,
+        "log": "/tmp/raycast-action-panel-retirement-red-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "1b7143d033368fa6551f1abc25ba4892ce354ac015b4bf0c99278181937e8115"
+        }
+      ],
+      "counts": {
+        "tests": 7,
+        "pass": 5,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-retirement-green-20261019",
+      "rootPath": "/tmp/raycast-action-panel-retirement-green-20261019-root.json",
+      "rootSha256": "50303f4a4021dd7c25975bed36fcc0bd6c551061f1f18720feb9a6a3e93326d9",
+      "manifestPath": "/tmp/raycast-action-panel-retirement-green-20261019-manifest.json",
+      "manifestSha256": "8b5b00b1425f0fb8098efe323bb40fa4e9b2a34e5153ff6623cdf72e12d4f5c4",
+      "logPath": "/tmp/raycast-action-panel-retirement-green-20261019.log",
+      "logSha256": "09dc5d83311f1721790c788f3b9c77d06100bb1422ce93ae5c715350642bc5bd",
+      "root": {
+        "wrapper": 4206,
+        "rootGroup": 4207,
+        "log": "/tmp/raycast-action-panel-retirement-green-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "1b7143d033368fa6551f1abc25ba4892ce354ac015b4bf0c99278181937e8115"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        }
+      ],
+      "counts": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-focused3-20261019",
+      "rootPath": "/tmp/raycast-action-panel-focused3-20261019-root.json",
+      "rootSha256": "0d70b72935b48fc5ea8dc9e13067e53d0bdc6be0ad8bae4f9528eab88268555d",
+      "manifestPath": "/tmp/raycast-action-panel-focused3-20261019-manifest.json",
+      "manifestSha256": "cfac878796cb45dd7a5af4120b12ff5f14384b6dc1b0a153dcb88cf322f08fa7",
+      "logPath": "/tmp/raycast-action-panel-focused3-20261019.log",
+      "logSha256": "1d40323e59151b5a5972b7153544c4921646467db8ecebb376831eb8a1035956",
+      "root": {
+        "wrapper": 4379,
+        "rootGroup": 4380,
+        "log": "/tmp/raycast-action-panel-focused3-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-build.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "31aa559f2bff20dc50e45d26b3cefdd05adc283976c3f5a7b1dbcfd0425440fc"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+        }
+      ],
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-focused-final-20261019",
+      "rootPath": "/tmp/raycast-action-panel-focused-final-20261019-root.json",
+      "rootSha256": "cece199595f754a130b6209855ce1aa8f598e0a89d5fd61a7d221337358210b2",
+      "manifestPath": "/tmp/raycast-action-panel-focused-final-20261019-manifest.json",
+      "manifestSha256": "7a8bf299666434951078a2e13f20c78334449eee42649244c2e608e56868e2b2",
+      "logPath": "/tmp/raycast-action-panel-focused-final-20261019.log",
+      "logSha256": "85b5c780ef94944c2cfe3eb70d4d9fdcef77ade67d6c8eb2eefdac9a382b920c",
+      "root": {
+        "wrapper": 4597,
+        "rootGroup": 4598,
+        "log": "/tmp/raycast-action-panel-focused-final-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-build.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts",
+          "tests/user-raycast-action-shortcuts.test.ts",
+          "tests/user-raycast-action-images.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-panel-runtime.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-action-images.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "31aa559f2bff20dc50e45d26b3cefdd05adc283976c3f5a7b1dbcfd0425440fc"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+        },
+        {
+          "path": "tests/user-raycast-action-images.test.ts",
+          "sha256": "31a6d5102ab620c58a0d1a99d4898aa62ce83ff1997aa84f4bd6674dddab0f9a"
+        }
+      ],
+      "counts": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-picker-red-20261019",
+      "rootPath": "/tmp/raycast-action-panel-picker-red-20261019-root.json",
+      "rootSha256": "69fbe8720180c31ad3e9d8a8fd5ddd3b0472598692ad6e7ee306b3b79fd2af4c",
+      "manifestPath": "/tmp/raycast-action-panel-picker-red-20261019-manifest.json",
+      "manifestSha256": "ffa4f3b4156ccc58b2b03d2f4ef4b0aad8a83139d47de36c5468784f269f14ec",
+      "logPath": "/tmp/raycast-action-panel-picker-red-20261019.log",
+      "logSha256": "d1858b81f66770472c8e4407ae6cfb16ec7bcd3df0621296051d61452b2279bf",
+      "root": {
+        "wrapper": 4623,
+        "rootGroup": 4624,
+        "log": "/tmp/raycast-action-panel-picker-red-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "f01267e6cc83d541c92861e3d302892edfa908e02ed99bfc2f3d9032e81b2aba"
+        }
+      ],
+      "counts": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-picker-semantics-red-20261019",
+      "rootPath": "/tmp/raycast-action-panel-picker-semantics-red-20261019-root.json",
+      "rootSha256": "eaa9516f2e65681740be46206a3caea537ece1884a57add4b85c8e0cf768b674",
+      "manifestPath": "/tmp/raycast-action-panel-picker-semantics-red-20261019-manifest.json",
+      "manifestSha256": "303c41119b7ef4b608eb6025c0801cc3a5046e5632808fd3a6f8ce7ac087ee55",
+      "logPath": "/tmp/raycast-action-panel-picker-semantics-red-20261019.log",
+      "logSha256": "085b8fb2f149d7bd798634cce308da37999fd04d8066521148779a79ae76aa5f",
+      "root": {
+        "wrapper": 4640,
+        "rootGroup": 4641,
+        "log": "/tmp/raycast-action-panel-picker-semantics-red-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "f5ca7783f5c2f74b39b79d3b7b64f70fe16f8da839d883ca1584bc42912aa0e1"
+        }
+      ],
+      "counts": {
+        "tests": 10,
+        "pass": 8,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-picker-semantics-green-20261019",
+      "rootPath": "/tmp/raycast-action-panel-picker-semantics-green-20261019-root.json",
+      "rootSha256": "c6da04a478fc22d79a5c594852c224037af5db42cd8cf988f8fe277cd764b56e",
+      "manifestPath": "/tmp/raycast-action-panel-picker-semantics-green-20261019-manifest.json",
+      "manifestSha256": "695b73a21a4e45c84ebf768fb875f3fe573b260e684d86f289aa1125c8d57278",
+      "logPath": "/tmp/raycast-action-panel-picker-semantics-green-20261019.log",
+      "logSha256": "b763ea0a18bd1ffd588129acbfb0a235f87d3206a2f50749a50c2b737cde32bf",
+      "root": {
+        "wrapper": 4649,
+        "rootGroup": 4650,
+        "log": "/tmp/raycast-action-panel-picker-semantics-green-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "f5ca7783f5c2f74b39b79d3b7b64f70fe16f8da839d883ca1584bc42912aa0e1"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        }
+      ],
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-feedback-red-20261019",
+      "rootPath": "/tmp/raycast-action-panel-feedback-red-20261019-root.json",
+      "rootSha256": "9d28a8b380d78037a9a8679e5ad1ad63a1fb8728561753f195eeb1fe152d0d3d",
+      "manifestPath": "/tmp/raycast-action-panel-feedback-red-20261019-manifest.json",
+      "manifestSha256": "a166e3a8b821b1231110770e6e09c5b0ffef7be6dba66b86fe0cd4d79529c62a",
+      "logPath": "/tmp/raycast-action-panel-feedback-red-20261019.log",
+      "logSha256": "52b837e87e16274f7df8a1521ea24181e7b20e68da9d7217b8bc99c141144e3e",
+      "root": {
+        "wrapper": 4678,
+        "rootGroup": 4679,
+        "log": "/tmp/raycast-action-panel-feedback-red-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "3f978fbeac8c844e4f8d06d6cb2ff9feedca2b1bd3338a21d68af50a93878db0"
+        }
+      ],
+      "counts": {
+        "tests": 11,
+        "pass": 10,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-feedback-green-20261019",
+      "rootPath": "/tmp/raycast-action-panel-feedback-green-20261019-root.json",
+      "rootSha256": "d2a7a5c354976a65184dd0158ea3dc624fc0e14a9800cb98588982a7cf58e687",
+      "manifestPath": "/tmp/raycast-action-panel-feedback-green-20261019-manifest.json",
+      "manifestSha256": "e723a0358c444bc8aea02b00223d4ea4f3eb7348a2bc886a9351b053d0424bf3",
+      "logPath": "/tmp/raycast-action-panel-feedback-green-20261019.log",
+      "logSha256": "fd9d241ffea2f6e47b444902db7780b41a02c2c37dac73d1fa19d654bb32007a",
+      "root": {
+        "wrapper": 4684,
+        "rootGroup": 4685,
+        "log": "/tmp/raycast-action-panel-feedback-green-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "3f978fbeac8c844e4f8d06d6cb2ff9feedca2b1bd3338a21d68af50a93878db0"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        }
+      ],
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-final2-focused-20261019",
+      "rootPath": "/tmp/raycast-action-panel-final2-focused-20261019-root.json",
+      "rootSha256": "4fcec435e1b565c3de6a6ebb0e3e4b5b88624669ab5e673d4acd43bf761a90f8",
+      "manifestPath": "/tmp/raycast-action-panel-final2-focused-20261019-manifest.json",
+      "manifestSha256": "635ad66f9287515c2006280b62550cff43a7af47846b599ee8eb738f0fafe790",
+      "logPath": "/tmp/raycast-action-panel-final2-focused-20261019.log",
+      "logSha256": "149fcd6f2720861728a243352e4c479d096c4747219eba80800f1f4ecbed2888",
+      "root": {
+        "wrapper": 4707,
+        "rootGroup": 4708,
+        "log": "/tmp/raycast-action-panel-final2-focused-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-build.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts",
+          "tests/user-raycast-action-shortcuts.test.ts",
+          "tests/user-raycast-action-images.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-panel-runtime.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-action-images.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "3f978fbeac8c844e4f8d06d6cb2ff9feedca2b1bd3338a21d68af50a93878db0"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+        },
+        {
+          "path": "tests/user-raycast-action-images.test.ts",
+          "sha256": "31a6d5102ab620c58a0d1a99d4898aa62ce83ff1997aa84f4bd6674dddab0f9a"
+        }
+      ],
+      "counts": {
+        "tests": 40,
+        "pass": 40,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-final2-related-20261019",
+      "rootPath": "/tmp/raycast-action-panel-final2-related-20261019-root.json",
+      "rootSha256": "3f28bb2e29f92e71aabdb83e9c218c983cde070df6dec0b27dbc10ecdb653f43",
+      "manifestPath": "/tmp/raycast-action-panel-final2-related-20261019-manifest.json",
+      "manifestSha256": "c41827a533b4ee968fd7363af7d9c9e241b0727249e3a3e429b1f2372bebb163",
+      "logPath": "/tmp/raycast-action-panel-final2-related-20261019.log",
+      "logSha256": "79c8a32a476d48a09aa69561461cd442774f9da18c93d1a89833d46649e9c8a1",
+      "root": {
+        "wrapper": 4718,
+        "rootGroup": 4720,
+        "log": "/tmp/raycast-action-panel-final2-related-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-build.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts",
+          "tests/user-raycast-action-shortcuts.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts",
+          "tests/user-raycast-detail-renderer.test.ts",
+          "tests/user-raycast-pick-date-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "tests/user-raycast-toast-renderer.test.ts",
+          "tests/user-raycast-toast-retirement-renderer.test.ts",
+          "tests/user-raycast-empty-images-renderer.test.ts",
+          "tests/user-raycast-command-owner-renderer.test.ts",
+          "tests/user-raycast-preferences-renderer.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-panel-runtime.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-action-images.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-detail-renderer.test.ts",
+        "tests/user-raycast-pick-date-renderer.test.ts",
+        "tests/user-raycast-navigation-renderer.test.ts",
+        "tests/user-raycast-form-date-renderer.test.ts",
+        "tests/user-raycast-form-files-renderer.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-search-dropdown-renderer.test.ts",
+        "tests/user-raycast-toast-renderer.test.ts",
+        "tests/user-raycast-toast-retirement-renderer.test.ts",
+        "tests/user-raycast-empty-images-renderer.test.ts",
+        "tests/user-raycast-command-owner-renderer.test.ts",
+        "tests/user-raycast-preferences-renderer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "3f978fbeac8c844e4f8d06d6cb2ff9feedca2b1bd3338a21d68af50a93878db0"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+        },
+        {
+          "path": "tests/user-raycast-action-images.test.ts",
+          "sha256": "31a6d5102ab620c58a0d1a99d4898aa62ce83ff1997aa84f4bd6674dddab0f9a"
+        },
+        {
+          "path": "tests/user-raycast-form-renderer.test.ts",
+          "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17"
+        },
+        {
+          "path": "tests/user-raycast-collection-renderer.test.ts",
+          "sha256": "76f11aef72da1c4b3facd7cee5fc720b051b9ce65ed939405a8ed747bb9c386e"
+        },
+        {
+          "path": "tests/user-raycast-detail-renderer.test.ts",
+          "sha256": "6d58a33ee87c9049b60984eb06212e9debea7c0a5cd537c3901a1c412d35e6d6"
+        },
+        {
+          "path": "tests/user-raycast-pick-date-renderer.test.ts",
+          "sha256": "7ad6751c0f635865cdb91dbd39a183ba63f76bf6dabc9316abf9a10a5fd43142"
+        },
+        {
+          "path": "tests/user-raycast-navigation-renderer.test.ts",
+          "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+        },
+        {
+          "path": "tests/user-raycast-form-date-renderer.test.ts",
+          "sha256": "4f8f479cb1f208bbd0a03a2dfb2c5087c811cdd40bee4957d68025561c4ca99c"
+        },
+        {
+          "path": "tests/user-raycast-form-files-renderer.test.ts",
+          "sha256": "c02136c339d4daa7098a22ee99fa0a7b22966eb8e74023af2a279d7b5f7bbe31"
+        },
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "bd69bc98af96b23e49322e3e92d178df596c8fa80442d552aa9582418dc6b372"
+        },
+        {
+          "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+        },
+        {
+          "path": "tests/user-raycast-toast-renderer.test.ts",
+          "sha256": "6d644e9b56c04f76f340952edfc9e2166af785d2b760c0d2b492cad8e54ae122"
+        },
+        {
+          "path": "tests/user-raycast-toast-retirement-renderer.test.ts",
+          "sha256": "225edf8fea6cab5838c162fad2796193a16076bee45d5690b81e1bba8c105ae8"
+        },
+        {
+          "path": "tests/user-raycast-empty-images-renderer.test.ts",
+          "sha256": "293de460cef17d09ffa4f57324b83c95c655e77a37ac2182ecff4f1d2ec2377d"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-renderer.test.ts",
+          "sha256": "79718118b035bd860f69551dfb6eecb2c0cc7ce308292a5de1fb0a6e626d3502"
+        },
+        {
+          "path": "tests/user-raycast-preferences-renderer.test.ts",
+          "sha256": "e11e6c2fae8ce5003f16986e36a1d9ea644e0c9a113ecaabecec3d5fef917cbd"
+        }
+      ],
+      "counts": {
+        "tests": 233,
+        "pass": 233,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-final2-types-20261019",
+      "rootPath": "/tmp/raycast-action-panel-final2-types-20261019-root.json",
+      "rootSha256": "4c794eb44f6c8818ee9339b6fc53a155ba57564ad39d78bc53e1550a31ab8738",
+      "manifestPath": "/tmp/raycast-action-panel-final2-types-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logPath": "/tmp/raycast-action-panel-final2-types-20261019.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root": {
+        "wrapper": 4736,
+        "rootGroup": 4737,
+        "log": "/tmp/raycast-action-panel-final2-types-20261019.log",
+        "files": []
+      },
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "files": [],
+      "counts": {},
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-graph-20261019",
+      "rootPath": "/tmp/raycast-action-panel-graph-20261019-root.json",
+      "rootSha256": "2626b0f2bf1b174d609d70e840211d5e6291735335f857fc115f12ee51d7e5b8",
+      "manifestPath": "/tmp/raycast-action-panel-graph-20261019-manifest.json",
+      "manifestSha256": "8a6efd666ea6804d3372bb80299570cfd2bc7ef8dd8d19d7a825d66f488b93ae",
+      "logPath": "/tmp/raycast-action-panel-graph-20261019.log",
+      "logSha256": "4fc5ffe92fc171c8592be83129a84fccd3cb401b0d42eaf2e2e6dab469d9e651",
+      "root": {
+        "wrapper": 4763,
+        "rootGroup": 4764,
+        "log": "/tmp/raycast-action-panel-graph-20261019.log",
+        "files": []
+      },
+      "args": [
+        "/tmp/tockteam-raycast-action-panel-graph-20261019.mjs"
+      ],
+      "files": [],
+      "counts": {},
+      "exitCode": 1,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-graph2-20261019",
+      "rootPath": "/tmp/raycast-action-panel-graph2-20261019-root.json",
+      "rootSha256": "a9b8c5203482f7b6e051b2cba1afbf9874315739682db0aa8779e4cb323e2446",
+      "manifestPath": "/tmp/raycast-action-panel-graph2-20261019-manifest.json",
+      "manifestSha256": "8a6efd666ea6804d3372bb80299570cfd2bc7ef8dd8d19d7a825d66f488b93ae",
+      "logPath": "/tmp/raycast-action-panel-graph2-20261019.log",
+      "logSha256": "a4bebc8fb202e17f711723293270a97579c2d8d24f1c42a3d16bfc7e71726933",
+      "root": {
+        "wrapper": 4811,
+        "rootGroup": 4812,
+        "log": "/tmp/raycast-action-panel-graph2-20261019.log",
+        "files": []
+      },
+      "args": [
+        "/tmp/tockteam-raycast-action-panel-graph-20261019.mjs"
+      ],
+      "files": [],
+      "counts": {},
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-independent-20261019",
+      "rootPath": "/tmp/raycast-action-panel-independent-20261019-root.json",
+      "rootSha256": "d9df55e4052a2ff84a872dee77bb20fab07d2d78d3859b5bbc7bd1dba255dca3",
+      "manifestPath": "/tmp/raycast-action-panel-independent-20261019-manifest.json",
+      "manifestSha256": "e74e3d3f9eb88d3bb0d280dfc108e0166a8651c7b10e082fa00bfbfe5918146e",
+      "logPath": "/tmp/raycast-action-panel-independent-20261019.log",
+      "logSha256": "c730f4855cb3c8c462b8e3eb0f9edf262ae154f5b272b586d3aaa449227329b4",
+      "root": {
+        "wrapper": 4554,
+        "rootGroup": 4555,
+        "log": "/tmp/raycast-action-panel-independent-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-build.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts",
+          "tests/user-raycast-action-shortcuts.test.ts",
+          "tests/user-raycast-action-images.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-panel-runtime.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-action-images.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "31aa559f2bff20dc50e45d26b3cefdd05adc283976c3f5a7b1dbcfd0425440fc"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "0d3870c6f79156dc3f384814daab8a022782b5419bb5b10f43a8b9fd51f29534"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+        },
+        {
+          "path": "tests/user-raycast-action-images.test.ts",
+          "sha256": "31a6d5102ab620c58a0d1a99d4898aa62ce83ff1997aa84f4bd6674dddab0f9a"
+        }
+      ],
+      "counts": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "independent reviewer",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-independent-final-20261019",
+      "rootPath": "/tmp/raycast-action-panel-independent-final-20261019-root.json",
+      "rootSha256": "28cc83de2780884965571002ad03acc6f358349f52b43e6aa8b843fdc15e15fc",
+      "manifestPath": "/tmp/raycast-action-panel-independent-final-20261019-manifest.json",
+      "manifestSha256": "ccb4555ea249f7b91d457cd9eaa021eab088507cf89b095c992300035e94179a",
+      "logPath": "/tmp/raycast-action-panel-independent-final-20261019.log",
+      "logSha256": "c4584200aab8d95ba96638fe67fbd8a2438b52ca0db7e63c7260ef6d1bb48b67",
+      "root": {
+        "wrapper": 4940,
+        "rootGroup": 4941,
+        "log": "/tmp/raycast-action-panel-independent-final-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-renderer.test.ts",
+          "tests/user-raycast-action-panel-boundaries.test.ts",
+          "tests/user-raycast-action-panel-build.test.ts",
+          "tests/user-raycast-action-panel-runtime.test.ts",
+          "tests/user-raycast-action-shortcuts.test.ts",
+          "tests/user-raycast-action-images.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-panel-runtime.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-action-images.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-renderer.test.ts",
+          "sha256": "3f978fbeac8c844e4f8d06d6cb2ff9feedca2b1bd3338a21d68af50a93878db0"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-build.test.ts",
+          "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+        },
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+        },
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+        },
+        {
+          "path": "tests/user-raycast-action-images.test.ts",
+          "sha256": "31a6d5102ab620c58a0d1a99d4898aa62ce83ff1997aa84f4bd6674dddab0f9a"
+        }
+      ],
+      "counts": {
+        "tests": 40,
+        "pass": 40,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "independent reviewer",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "tockteam-raycast-action-panel-boundaries-matrix-v1",
+      "rootPath": "/tmp/tockteam-raycast-action-panel-boundaries-matrix-v1-root.json",
+      "rootSha256": "aa31f391a15ed92aecfcb0af0fd51d116f1331b973b87e8c11a2bc01c5d930ba",
+      "manifestPath": "/tmp/tockteam-raycast-action-panel-boundaries-matrix-v1-manifest.json",
+      "manifestSha256": "3e0fecac2251f1490bc07c3951297288e43d1a6ecd4427c80f932453c3b01600",
+      "logPath": "/tmp/tockteam-raycast-action-panel-boundaries-matrix-v1.log",
+      "logSha256": "0d16c3086c7c2c8ae44423195357d2c119e6790647ff335ac50b0f28db656fc2",
+      "root": {
+        "wrapper": 2855,
+        "rootGroup": 2856,
+        "log": "/tmp/tockteam-raycast-action-panel-boundaries-matrix-v1.log",
+        "files": [
+          "tests/user-raycast-action-panel-boundaries.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-boundaries.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "3c118bf736c2d7f56e76bef5a2d4fc705bb770203c5321fd3b544c26040fa8a6"
+        }
+      ],
+      "counts": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "boundary agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "tockteam-raycast-action-panel-boundaries-matrix-v2",
+      "rootPath": "/tmp/tockteam-raycast-action-panel-boundaries-matrix-v2-root.json",
+      "rootSha256": "af414ecdf042443f621e522cb8eb514fd8e3f56724c9a83d199f9dda4ddb101e",
+      "manifestPath": "/tmp/tockteam-raycast-action-panel-boundaries-matrix-v2-manifest.json",
+      "manifestSha256": "ffa90b0f2684a91a87149c0c1d69ce794a72475b4d6710b314a217bba730a222",
+      "logPath": "/tmp/tockteam-raycast-action-panel-boundaries-matrix-v2.log",
+      "logSha256": "ec00a025757eab89d91d625c5dca325eca054560c420c35001fee6a440d5563c",
+      "root": {
+        "wrapper": 3252,
+        "rootGroup": 3253,
+        "log": "/tmp/tockteam-raycast-action-panel-boundaries-matrix-v2.log",
+        "files": [
+          "tests/user-raycast-action-panel-boundaries.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-boundaries.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "31e43bdc8a42227d752a736bfb4f3a4b94074b82b5b6220de1e9c4cdf7d3a510"
+        }
+      ],
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "boundary agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-runtime-20261019",
+      "rootPath": "/tmp/raycast-action-panel-runtime-20261019-root.json",
+      "rootSha256": "cd262039b3f554c84e1f65dff2a289c413602624ba1f6d8292c777132b81412c",
+      "manifestPath": "/tmp/raycast-action-panel-runtime-20261019-manifest.json",
+      "manifestSha256": "b01b4a64ac79bab4ca28237afb4bbfbb99a56b7c99428fe6ab1e11a7953fff79",
+      "logPath": "/tmp/raycast-action-panel-runtime-20261019.log",
+      "logSha256": "83acd9f7fcc43ca743f98792d6484f0760ab73b779adcfad03c8e6f7ee8c0919",
+      "root": {
+        "wrapper": 4102,
+        "rootGroup": 4103,
+        "log": "/tmp/raycast-action-panel-runtime-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-runtime.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-runtime.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "a44528a6784df1c0ff92baeaaab9a01d13c46fbf5ea2ce7f47368c0a92b8283a"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "runtime agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-runtime-20261019-02",
+      "rootPath": "/tmp/raycast-action-panel-runtime-20261019-02-root.json",
+      "rootSha256": "6c235229a2de1e076387b3eb79d872e2cd9b42e0dde05827481751068679c297",
+      "manifestPath": "/tmp/raycast-action-panel-runtime-20261019-02-manifest.json",
+      "manifestSha256": "ccdd5ba52e360f898004c07e6ca8d310d5b705d8c02d49026a119114f3cecb61",
+      "logPath": "/tmp/raycast-action-panel-runtime-20261019-02.log",
+      "logSha256": "4d3286e9a57c602a6df54e760fc9fadb0b42e9fa85927f6e124ec047ca3bd1c1",
+      "root": {
+        "wrapper": 4176,
+        "rootGroup": 4177,
+        "log": "/tmp/raycast-action-panel-runtime-20261019-02.log",
+        "files": [
+          "tests/user-raycast-action-panel-runtime.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-runtime.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "5785eb81763c01eab9736cfbe869281cedc994f714a7b0b27578c870562b6abc"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "runtime agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-runtime-20261019-03",
+      "rootPath": "/tmp/raycast-action-panel-runtime-20261019-03-root.json",
+      "rootSha256": "c1fc2d22b346655913c5d5bf90d93b6d979f166e0f034ee9ef6cd9ffece2229e",
+      "manifestPath": "/tmp/raycast-action-panel-runtime-20261019-03-manifest.json",
+      "manifestSha256": "81ddc8704e877def510a0a7ddc040d899f7d7cf6d132f700afe61f9d7556f6ff",
+      "logPath": "/tmp/raycast-action-panel-runtime-20261019-03.log",
+      "logSha256": "26e009d30e715b3fe884d1c7605ee35eae9fcbd2fc808c59b658cdf9ba7b0385",
+      "root": {
+        "wrapper": 4199,
+        "rootGroup": 4200,
+        "log": "/tmp/raycast-action-panel-runtime-20261019-03.log",
+        "files": [
+          "tests/user-raycast-action-panel-runtime.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-runtime.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "f4eb156cc216dfc31fb52ef11bc351dade87f42ca8278f3b9c9fd6d86618f356"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "runtime agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-runtime-20261019-04",
+      "rootPath": "/tmp/raycast-action-panel-runtime-20261019-04-root.json",
+      "rootSha256": "85f7c9042b3d8836c6856bd842c631b28c137d0dc4d4f243069f4dcda45eeffd",
+      "manifestPath": "/tmp/raycast-action-panel-runtime-20261019-04-manifest.json",
+      "manifestSha256": "74d849de75a398611d0872954b4b2deee9afb4e2059211d2cb5433fd885058bd",
+      "logPath": "/tmp/raycast-action-panel-runtime-20261019-04.log",
+      "logSha256": "397dba95c636dc05739d78ede714557483c86ed9c76200856a36988ac2b3d3da",
+      "root": {
+        "wrapper": 4235,
+        "rootGroup": 4236,
+        "log": "/tmp/raycast-action-panel-runtime-20261019-04.log",
+        "files": [
+          "tests/user-raycast-action-panel-runtime.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-runtime.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "fcc43a0a60e4d7c9a73c9bb1e044d805168a34397d97fc371eb02d2f9a08ca58"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "runtime agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-runtime-20261019-05",
+      "rootPath": "/tmp/raycast-action-panel-runtime-20261019-05-root.json",
+      "rootSha256": "6c1db9e0109112e43a37af89de85f64fc02bcc44977ae65a4b0d2cb74e4a4ebf",
+      "manifestPath": "/tmp/raycast-action-panel-runtime-20261019-05-manifest.json",
+      "manifestSha256": "c4666b06aa074a3b65c89084a133cbe46d7403870ab8d71e12004dfccefc563f",
+      "logPath": "/tmp/raycast-action-panel-runtime-20261019-05.log",
+      "logSha256": "d1b169c6cdee9f5a1d53aa48a62021246ddc3c3d70137c180775dec0558a2883",
+      "root": {
+        "wrapper": 4299,
+        "rootGroup": 4300,
+        "log": "/tmp/raycast-action-panel-runtime-20261019-05.log",
+        "files": [
+          "tests/user-raycast-action-panel-runtime.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-runtime.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "c5c79b74ddaa9055d6972760bd2c994d2e45df15a41c9e388a72130c56574274"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "runtime agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-runtime-20261019-06",
+      "rootPath": "/tmp/raycast-action-panel-runtime-20261019-06-root.json",
+      "rootSha256": "503d717cc182ba5ab52e6e4411430c23f5262e991201751756b9b6c70b93942d",
+      "manifestPath": "/tmp/raycast-action-panel-runtime-20261019-06-manifest.json",
+      "manifestSha256": "a0ad60a15754bdd09d3554ac5421290f85406919db42c3107ca4242d43e126e1",
+      "logPath": "/tmp/raycast-action-panel-runtime-20261019-06.log",
+      "logSha256": "fa924c47c724eb58b8ff65299b295eedd7e15a7b255a558a95e907f6394eaafc",
+      "root": {
+        "wrapper": 4330,
+        "rootGroup": 4331,
+        "log": "/tmp/raycast-action-panel-runtime-20261019-06.log",
+        "files": [
+          "tests/user-raycast-action-panel-runtime.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-runtime.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "9118cee239f191095a03d17e3e2bfe6c9d1e90cab47c71dc8fd53c8a5eacb7ad"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "runtime agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-runtime-20261019-07",
+      "rootPath": "/tmp/raycast-action-panel-runtime-20261019-07-root.json",
+      "rootSha256": "17a701985fbf7ee4c93283ee1ebd2cd95431b9f032f09ec5f5a78f7c43707c7c",
+      "manifestPath": "/tmp/raycast-action-panel-runtime-20261019-07-manifest.json",
+      "manifestSha256": "d496cadfc9f93bed8a5de6b53c1d0a34ea736f9232f71a1183cbd182835e3c14",
+      "logPath": "/tmp/raycast-action-panel-runtime-20261019-07.log",
+      "logSha256": "f2d12fd4ea4ed79e7642e9700959c086a14cddb6f53ad0d09d68134440963a9b",
+      "root": {
+        "wrapper": 4432,
+        "rootGroup": 4433,
+        "log": "/tmp/raycast-action-panel-runtime-20261019-07.log",
+        "files": [
+          "tests/user-raycast-action-panel-runtime.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-action-panel-runtime.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-runtime.test.ts",
+          "sha256": "0d3870c6f79156dc3f384814daab8a022782b5419bb5b10f43a8b9fd51f29534"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "runtime agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-reserved-cmdk-shortcut-test-maintenance-20261019",
+      "rootPath": "/tmp/raycast-reserved-cmdk-shortcut-test-maintenance-20261019-root.json",
+      "rootSha256": "a02ef415e4b8d17b49ee96dc383bf2dd00e8bc9027394e20e6463d7e3060e695",
+      "manifestPath": "/tmp/raycast-reserved-cmdk-shortcut-test-maintenance-20261019-manifest.json",
+      "manifestSha256": "56bbe4545aebb37d53f36fde95f875259a9dc19b6d15a140e2e481650ad7ef63",
+      "logPath": "/tmp/raycast-reserved-cmdk-shortcut-test-maintenance-20261019.log",
+      "logSha256": "d401a4371c45ea8cbbef890e34837ae423fbedb7d76e66fa1b031a88fae08738",
+      "root": {
+        "wrapper": 3712,
+        "rootGroup": 3713,
+        "log": "/tmp/raycast-reserved-cmdk-shortcut-test-maintenance-20261019.log",
+        "files": [
+          "tests/user-raycast-action-shortcuts.test.ts",
+          "tests/user-raycast-action-images.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-action-images.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-shortcuts.test.ts",
+          "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
+        },
+        {
+          "path": "tests/user-raycast-action-images.test.ts",
+          "sha256": "31a6d5102ab620c58a0d1a99d4898aa62ce83ff1997aa84f4bd6674dddab0f9a"
+        }
+      ],
+      "counts": {
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "shortcut agent",
+      "rootReceiptHasExitCode": false
+    },
+    {
+      "label": "raycast-action-panel-whitespace-boundaries-20261019",
+      "rootPath": "/tmp/raycast-action-panel-whitespace-boundaries-20261019-root.json",
+      "rootSha256": "daf227a68f2e2060f12c0bf8660c00d7678aa55ed04896da5deb42c8e5e96d82",
+      "manifestPath": "/tmp/raycast-action-panel-whitespace-boundaries-20261019-manifest.json",
+      "manifestSha256": "35b2a2521851a37bba84d937f64e36214a710af76533bac6995245fce8efeeac",
+      "logPath": "/tmp/raycast-action-panel-whitespace-boundaries-20261019.log",
+      "logSha256": "a1bef0323eb94b1596202aa0857d86386d421f24006e6f044a0cd9851481f67a",
+      "root": {
+        "wrapper": 5081,
+        "rootGroup": 5082,
+        "log": "/tmp/raycast-action-panel-whitespace-boundaries-20261019.log",
+        "files": [
+          "tests/user-raycast-action-panel-boundaries.test.ts"
+        ]
+      },
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-action-panel-boundaries.test.ts"
+      ],
+      "files": [
+        {
+          "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+          "sha256": "2f2dbace879889acf02cba936cc5b062a309acd4ddabcd108c56b10de69315d3"
+        }
+      ],
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "parent terminal",
+      "rootReceiptHasExitCode": false
+    }
+  ],
+  "verification": {
+    "parentFocused": 40,
+    "parentRelated": 233,
+    "independentFinal": 40,
+    "compilerExit": 0,
+    "postWhitespaceBoundary": 5,
+    "countsOverlap": true,
+    "independentBeforeWhitespaceOnlyEofTrim": true,
+    "allThreeReviewReferencesApplied": true,
+    "confirmedReviewFindingsFixed": 3,
+    "remainingConfirmedFindings": 0,
+    "ariaGroupingRecommendationAlsoImplemented": true,
+    "graph": {
+      "write": false,
+      "platform": "browser",
+      "baseline": "614e0c40",
+      "previousInputs": 1724,
+      "currentInputs": 1725,
+      "added": [
+        "src/user-raycast-action-panel.ts"
+      ],
+      "removed": [],
+      "externals": [],
+      "previousBytes": 542911,
+      "currentBytes": 559578,
+      "node": "24.20.0",
+      "sqlite": "3.53.4"
+    },
+    "graphPath": "/tmp/raycast-action-panel-graph-20261019.json",
+    "graphSha256": "eebc4c09983b51f6cd840250ac217f51ed7594a256cf3e779ed29d51c7b728e1"
+  },
+  "behavior": [
+    "Platform Cmd+K/Ctrl+K and footer Actions open the current contextual action panel; the host gesture is reserved, and generic old shortcut tests moved toCmd+J while preserving their original guards.",
+    "Local title-only fuzzy filtering, section identity including untitled/loose/nested groups, No Results, arrow/Enter and Escape clear-then-close use no extension query calls.",
+    "All admitted actions in the current Form, standalone Detail, selected List/Grid row, visible selected Detail, empty result or collection-global scope are reachable without the old direct16/4 display limit; direct controls remain. Hidden/unselected Detail actions are excluded.",
+    "Session/revision/screen/selection/generation and connected/visible guards authenticate each result before the existing field-drain and action admission. Pending work prevents duplicate invocation; retired/disposed scopes lose their rows.",
+    "Native editing, CocoaCtrlK, composition, AltGraph, repeat safety, owned focus restoration, outside focus/pointer dismissal and existing navigation remain covered.",
+    "Action icons/tints, destructive styles and shortcuts reuse existing presentation; palette changes repaint panel images and detached images cannot publish errors. Picker repaint/retirement removes old date controls; only still-owned icon feedback clears.",
+    "A real selected first-party React command emits22 public ActionPanel/Section/Submenu actions. JSDOM CmdK/search selects a submenu action beyond16; actual Main owner/Manager returns one successful action/state update and rejects old-revision replay. Native providers are denied and unused."
+  ],
+  "cleanup": {
+    "auditedAt": "2026-10-19T09:02:29.219Z",
+    "identities": [
+      2231,
+      2232,
+      2773,
+      2774,
+      2802,
+      2815,
+      2855,
+      2856,
+      3045,
+      3046,
+      3051,
+      3053,
+      3054,
+      3252,
+      3253,
+      3500,
+      3501,
+      3712,
+      3713,
+      3718,
+      3719,
+      3969,
+      3970,
+      3980,
+      3981,
+      4012,
+      4013,
+      4057,
+      4058,
+      4065,
+      4069,
+      4070,
+      4102,
+      4103,
+      4153,
+      4176,
+      4177,
+      4181,
+      4191,
+      4192,
+      4199,
+      4200,
+      4204,
+      4206,
+      4207,
+      4220,
+      4221,
+      4235,
+      4236,
+      4240,
+      4299,
+      4300,
+      4309,
+      4330,
+      4331,
+      4335,
+      4379,
+      4380,
+      4432,
+      4433,
+      4437,
+      4554,
+      4555,
+      4564,
+      4597,
+      4598,
+      4607,
+      4608,
+      4609,
+      4623,
+      4624,
+      4640,
+      4641,
+      4649,
+      4650,
+      4678,
+      4679,
+      4684,
+      4685,
+      4707,
+      4708,
+      4717,
+      4718,
+      4720,
+      4734,
+      4736,
+      4737,
+      4739,
+      4763,
+      4764,
+      4811,
+      4812,
+      4940,
+      4941,
+      4952,
+      5081,
+      5082
+    ],
+    "positiveAndNegativeZeroSignalChecks": 194,
+    "allRecordedIdentitiesEsrch": true,
+    "knownFixtures": [
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-jlrRpO",
+        "dev": 16777234,
+        "ino": 474840302,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-91R5dX",
+        "dev": 16777234,
+        "ino": 474841607,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-4n0Qbv",
+        "dev": 16777234,
+        "ino": 474842525,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-oqzSrw",
+        "dev": 16777234,
+        "ino": 474843649,
+        "absent": true
+      }
+    ],
+    "historicalDraftFixtureIdentitiesAvailable": false,
+    "completeDescendantLaunchJournalAvailable": false
+  },
+  "historicalFailures": {
+    "runtimeDrafts": [
+      "01–03 used CommonJS exports.default inside an ESM fixture; startup failed, no product defect.",
+      "04 read f.ready Promise before await.",
+      "05 expected parent title instead of the fixture submenu title More Tools.",
+      "06 mutated module variables instead of React state and therefore had no render patch.",
+      "07 corrected first-party fixture passed."
+    ],
+    "boundaryDraft": "Initial tests incorrectly equated a closed native-hidden panel with absent DOM and used a foreign patch instead of ready to replace session; assertions now use actual visibility and valid numeric navigation/session ownership. Focus safety also hardened before final verification.",
+    "types": "Early exact-optional formId, async empty-array type narrowing and runtime fixture mid-write Promise diagnostics were corrected; final noEmit exits0.",
+    "graph": "First graph check treated the synthetic stdin entry src/src/user-raycast-renderer.ts as a removed dependency; entry normalization corrected, second graph succeeds.",
+    "visibility": "The receipt labeled visibility-red already passed: no CSS hidden-display bug was demonstrated or claimed.",
+    "whitespace": "The staged check found one blank EOF line after implementation commit; only that line was trimmed in the next commit and the5 boundary tests passed fresh afterward."
+  },
+  "limitations": [
+    "No supported extended_display/extendedDisplay launch tool was exposed in current tool inventory. No browser/Electron launch was attempted, and no current display inventory conclusion or historical screenshot recapture is claimed.",
+    "No screenshot, physical keyboard/assistive technology, actual decode/painting/geometry/contrast, exact Tinycast motion/pixel layout, signed/installed/human acceptance or maximum-roster performance proof. The source workflow remains in progress.",
+    "Full remote/Finder ImageLike and the other37-group implementation/native/runtime/real-command/licensing/release gates remain open. No scope exception is invented.",
+    "Seven runtime draft runs lacked private-root dev/ino journals; their existing helper executes removal in finally and logs group stops, but no per-root identity/post-removal evidence for those historical drafts is claimed. Final known roots are individually recorded and absent.",
+    "Final40/233/independent40/typecheck preceded a whitespace-only test EOF trim; parent subsequently reran that boundary file5/5. Counts overlap and are not additive.",
+    "Bundle graph is one write:false renderer build, not a product build/stage/install or installed-module proof."
+  ],
+  "report": ".beads/reports/2026-10-19-raycast-action-panel.md",
+  "ledgerBeforeSha256": "5d59ca0246db38f1c050e52e6afee23b72c2f4ef2caf4df46f38352d2a4db11f"
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Node network source b22b4b9a: finite first-party TLS/HTTPS/WebSocket/UDP and owner retirement characterization, 6focused/43related/6independent overlapping tests and tsc0. No production changes. Full37-group/source/native/installed/real-command/human acceptance remains incomplete.",
+  "checkpoint": "Action panel source348905d7 plus whitespace-only0ab6a4c0: contextual CmdK/local fuzzy search/sections/all current actions and owned picker/feedback retirement;40focused/233related/40independent overlapping,tsc0,post-trim5. Guarded visual/native/installed/37-group goal remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "65c38f50592967d722e38979022d7d14c4186bfbfa4de0f7182edfd764080dd8"
+      "sha256": "035952b7d09720ed7f48e2706df2a57841f9b22ac8d8089aa04a0c5c4cbc33e6"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
@@ -103,7 +103,7 @@
     },
     {
       "path": "scripts/build.mjs",
-      "sha256": "91038eab6312f06b2a8c4d5af7008261d641951688e52ec4199ceeb8e59fe378"
+      "sha256": "c3d80a86a3638de31cc2a1cb2e3eb7ca5ecc129d663cd42d8384f65d94c0fbe0"
     },
     {
       "path": "src/user-raycast-command-owner.ts",
@@ -931,7 +931,7 @@
     },
     {
       "path": "tests/user-raycast-action-images.test.ts",
-      "sha256": "487b74f15a96e489d5eae0fe9d03d9b5f25e008777c103e90ffc982931d2a4fe"
+      "sha256": "31a6d5102ab620c58a0d1a99d4898aa62ce83ff1997aa84f4bd6674dddab0f9a"
     },
     {
       "path": "src/user-raycast-grid-accessory.ts",
@@ -1507,7 +1507,7 @@
     },
     {
       "path": "tests/user-raycast-action-shortcuts.test.ts",
-      "sha256": "64b2b2eb4bb1ba7e89af99ad95c3df97b612b1291c31a1aae28a724229cd2ad1"
+      "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76"
     },
     {
       "path": "tests/user-raycast-form-date-renderer.test.ts",
@@ -1832,6 +1832,30 @@
     {
       "path": "tests/user-raycast-node-network-retirement.test.ts",
       "sha256": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2"
+    },
+    {
+      "path": "src/user-raycast-action-panel.ts",
+      "sha256": "74c8d7807e15c98803bc2f85b67633bfc1dc36c36aec3a8cc3d0cc32b908b431"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-action-panel.ts",
+      "sha256": "59b145366527018330234ad4bb091ac47713f66e3e82caab16979bedadb667a7"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-renderer.test.ts",
+      "sha256": "3f978fbeac8c844e4f8d06d6cb2ff9feedca2b1bd3338a21d68af50a93878db0"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+      "sha256": "2f2dbace879889acf02cba936cc5b062a309acd4ddabcd108c56b10de69315d3"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-build.test.ts",
+      "sha256": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-runtime.test.ts",
+      "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
     }
   ],
   "verification": {
@@ -7579,6 +7603,25 @@
       "installed": false,
       "humanAcceptance": false,
       "goalComplete": false
+    },
+    "actionPanelSearch": {
+      "sourceCommit": "0ab6a4c0ad8f35a6a93a248a04dc7f7bb36ed43f",
+      "implementationCommit": "348905d75fbfef849f941318739438c75c949483",
+      "report": ".beads/reports/2026-10-19-raycast-action-panel.md",
+      "proof": ".beads/reports/2026-10-19-raycast-action-panel.json",
+      "beads": "tockteam-qwzg.8.9.31",
+      "beadsStatus": "in_progress",
+      "parentFocused": 40,
+      "parentRelated": 233,
+      "independent": 40,
+      "postWhitespaceBoundary": 5,
+      "compilerExit": 0,
+      "sourcePins": 460,
+      "actualBrowser": false,
+      "actualDesktop": false,
+      "installed": false,
+      "humanAcceptance": false,
+      "goalComplete": false
     }
   },
   "requirements": [
@@ -8134,10 +8177,11 @@
         "source": "tests/user-raycast-{action-submenu,action-shortcuts,detail-renderer}.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "actionImages": ".beads/reports/2026-10-19-raycast-action-images.md"
+        "actionImages": ".beads/reports/2026-10-19-raycast-action-images.md",
+        "searchPanel": ".beads/reports/2026-10-19-raycast-action-panel.md"
       },
       "beads": "tockteam-qwzg.8.9",
-      "limitations": "Supplied Action icons and four existing defaults now have bounded source/DOM/first-party-child evidence with theme/fallback/action ownership. Full searchable action-panel experience, remote/Finder ImageLike and native/installed/human acceptance remain open.",
+      "limitations": "Searchable panel source/DOM and real first-party Main-owner child flow now cover current action scopes, title filtering/sections, keyboard/IME/focus, picker/feedback retirement and exact action ownership. Actual painting/geometry/contrast/assistive technology/exact motion/maximum-roster, full remote/Finder ImageLike and native/signed/installed/human acceptance remain open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -8155,8 +8199,18 @@
           "full-images",
           "action-panel"
         ],
-        "freshTestsRun": false
-      }
+        "freshTestsRun": false,
+        "currentGapDisposition": {
+          "action-panel": {
+            "sourceCommit": "348905d75fbfef849f941318739438c75c949483",
+            "evidence": ".beads/reports/2026-10-19-raycast-action-panel.md",
+            "status": "Documented searchable panel source gap addressed; actual guarded visual/keyboard/AT/motion, full ImageLike and installed/human verification remain incomplete."
+          }
+        }
+      },
+      "completedMembers": [
+        "Contextual CmdK/footer panel with local title fuzzy search, sections, No Results, full admitted current action reachability and existing authenticated callbacks; source/DOM/actual first-party Main-owner child plus CSS/noEmit evidence. Guarded visual/native/installed/human acceptance remains open."
+      ]
     },
     {
       "id": "common-shortcuts",
