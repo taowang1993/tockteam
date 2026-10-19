@@ -1683,7 +1683,7 @@ test('loads, edits, reads, toggles, and snapshot-saves one exact note', async ()
   assert.match(html, /aria-label="TockTutor Workbench"/u)
   assert.match(html, /<section[^>]+aria-label="TockTutor Title Bar"/u)
   assert.match(html, /<button[^>]+aria-label="Search Notes"/u)
-  assert.match(html, /<button[^>]+aria-label="New Note"/u)
+  assert.match(html, /<button[^>]+aria-label="Add to Files"/u)
   assert.doesNotMatch(html, /TockLauncher/u)
   const inactiveMarkup = renderToStaticMarkup(createElement(TockTutorRouteView, {
     active: false,
@@ -1760,7 +1760,7 @@ test('reuses the active note tab and preserves dirty drafts across pane focus', 
   const remote = new FakeRemote()
   const controller = new WorkbenchRouteController(remote, () => {})
   await controller.syncLocation('/tocktutor')
-  assert.deepEqual(controller.getSnapshot().panes, [{ activePath: null, id: 'pane-1', tabs: [] }])
+  assert.deepEqual(controller.getSnapshot().panes, [{ activePath: null, activeTabId: null, id: 'pane-1', tabs: [] }])
 
   await controller.select('Folder/Note.md')
   await controller.select('Second.md')

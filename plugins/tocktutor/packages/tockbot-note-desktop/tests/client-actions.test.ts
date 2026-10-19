@@ -38,14 +38,7 @@ const vault = Object.freeze({ generation: 7, id: `vault:${'a'.repeat(64)}` })
 test('opens a folder as a vault through the caller-bound Desktop picker', async () => {
   const calls: unknown[] = []
   const result = await openFolderAsVault({
-    beginRename() {},
-    close() {},
-    closeMenu() {},
-    placement: 'actions',
-    renderMenuItem() { return null },
     async saveCurrent() { calls.push('save'); return true },
-    vault,
-    vaultName: 'Research Vault',
   }, {
     async authorize(operation) { calls.push(operation); return { authorization: 'folder-authorization' } },
   } as DesktopCallerBridge, {
