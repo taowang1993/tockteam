@@ -49,9 +49,10 @@ static NSData *fileImageTIFF(NSString *path) {
   id rawWidth = properties[(__bridge NSString *)kCGImagePropertyPixelWidth], rawHeight = properties[(__bridge NSString *)kCGImagePropertyPixelHeight];
   double width = [rawWidth isKindOfClass:NSNumber.class] ? [rawWidth doubleValue] : 0;
   double height = [rawHeight isKindOfClass:NSNumber.class] ? [rawHeight doubleValue] : 0;
+  size_t frames = CGImageSourceGetCount(source);
   BOOL bounded = std::isfinite(width) && std::isfinite(height) && width >= 1 && height >= 1 && width <= ImageSide && height <= ImageSide
     && std::floor(width) == width && std::floor(height) == height && width * height <= ImagePixels
-    && CGImageSourceGetCount(source) <= 128 && CGImageSourceGetStatusAtIndex(source, 0) == kCGImageStatusComplete;
+    && frames >= 1 && frames <= 128 && CGImageSourceGetStatusAtIndex(source, 0) == kCGImageStatusComplete;
   CGImageRef image = bounded ? CGImageSourceCreateImageAtIndex(source, 0, (__bridge CFDictionaryRef)options) : nullptr;
   CFRelease(source);
   if (!image) return nil;
