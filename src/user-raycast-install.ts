@@ -239,7 +239,7 @@ export class UserRaycastInstall {
       if (!arguments_ || typeof title !== 'string' || !title.length || !title.isWellFormed() || Buffer.byteLength(title) > 512) return []
       const record = records.find(entry => entry.command === definition.name && entry.digest === expectedDigest)
       if (record?.launch && JSON.stringify(prepareUserRaycastLaunch(definition, record.launch)) !== JSON.stringify(record.launch) || record?.enabled && !record.launch) throw new Error('Saved refresh inputs changed')
-      return [Object.freeze({ command: definition.name, title, interval: userRaycastRefreshInterval(definition.interval, 'no-view')!, enabled: record?.enabled ?? false,
+      return [Object.freeze({ command: definition.name, title, interval: userRaycastRefreshInterval(definition.interval, 'no-view')!, configured: record !== undefined, enabled: record?.enabled ?? false,
         requiresManualRun: !record?.launch && arguments_.some(argument => argument.required),
         ...(record?.lastRun === undefined ? {} : { lastRun: record.lastRun }), ...(record?.lastError === undefined ? {} : { lastError: record.lastError }) })]
     }))

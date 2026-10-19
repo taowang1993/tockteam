@@ -29,8 +29,8 @@ function fixture(t: TestContext, close: () => Promise<void> = async () => {}) {
 test('selected refresh settings stay inert and expose only built interval no-view choices without private inputs', async t => {
   const f = fixture(t), state = await f.selection.state()
   assert.deepEqual(state.backgroundRefresh, [
-    { command: 'daily', title: 'Daily Refresh', interval: 60_000, enabled: false, requiresManualRun: false },
-    { command: 'required', title: 'Needs Input', interval: 90_000, enabled: false, requiresManualRun: true },
+    { command: 'daily', title: 'Daily Refresh', interval: 60_000, configured: false, enabled: false, requiresManualRun: false },
+    { command: 'required', title: 'Needs Input', interval: 90_000, configured: false, enabled: false, requiresManualRun: true },
   ])
   assert.equal(isUserRaycastStatus(state), true); assert.equal(existsSync(join(f.installRoot, 'state')), false)
   const record = f.install.recordNoViewManualRun('required', f.candidate.digest, { arguments: { secret: 'Private Password 文' }, launchContext: { private: 'Secret Context' }, fallbackText: 'Private Fallback' }, 100_000)
@@ -38,6 +38,7 @@ test('selected refresh settings stay inert and expose only built interval no-vie
   f.install.disable()
   const disabled = await f.selection.state(), required = disabled.backgroundRefresh!.find(item => item.command === 'required')!
   assert.equal(disabled.enabled, false); assert.equal(required.enabled, true); assert.equal(required.requiresManualRun, false)
+  assert.equal(required.configured, true)
   assert.equal(required.lastRun, 100_000); assert.equal(required.lastError, 'The background refresh failed. Try again later.')
   for (const privateValue of ['Private Password', 'Secret Context', 'Private Fallback', record.revision, f.root]) assert.equal(JSON.stringify(disabled).includes(privateValue), false)
   assert.equal(Object.isFrozen(disabled.backgroundRefresh), true); assert.equal(Object.isFrozen(required), true); assert.equal(isUserRaycastStatus(disabled), true)
@@ -52,13 +53,17 @@ test('selected command refresh choices use current identity, preserve explicit o
   }
   const on = await f.selection.mutate('enable-background-refresh', f.request, () => true, 'daily')
   assert.equal(closes, 1); assert.equal(on.backgroundRefresh!.find(item => item.command === 'daily')!.enabled, true)
+  assert.equal(on.backgroundRefresh!.find(item => item.command === 'daily')!.configured, true)
   const off = await f.selection.mutate('disable-background-refresh', f.request, () => true, 'daily')
   assert.equal(closes, 2); assert.equal(off.backgroundRefresh!.find(item => item.command === 'daily')!.enabled, false)
+  assert.equal(off.backgroundRefresh!.find(item => item.command === 'daily')!.configured, true)
   f.install.recordNoViewManualRun('daily', f.candidate.digest, {}, 200_000)
-  assert.equal((await f.selection.state()).backgroundRefresh!.find(item => item.command === 'daily')!.enabled, false)
+  const manuallyRun = (await f.selection.state()).backgroundRefresh!.find(item => item.command === 'daily')!
+  assert.equal(manuallyRun.enabled, false); assert.equal(manuallyRun.configured, true)
   f.install.disable()
   await f.selection.mutate('disable-background-refresh', f.request, () => true, 'required')
   assert.equal(closes, 3); assert.equal(f.install.noViewRefresh('required', f.candidate.digest).record!.enabled, false)
+  assert.equal((await f.selection.state()).backgroundRefresh!.find(item => item.command === 'required')!.configured, true)
   await assert.rejects(f.selection.mutate('enable-background-refresh', f.request, () => true, 'daily'))
   assert.equal(closes, 3, 'A globally disabled installation cannot be enabled by a per-command choice')
 })

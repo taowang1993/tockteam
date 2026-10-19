@@ -9,7 +9,7 @@ const extension = { extensionId: 'refresh-ipc-fixture', command: 'daily', title:
 const enabled = { id, digest, installed: true, enabled: true, hasPrevious: false, extension }
 const status = (overrides: Record<string, unknown> = {}) => ({
   digest, enabled: true, hasPrevious: false, installed: true, selectedId: id, installations: [enabled],
-  backgroundRefresh: [{ command: 'daily', title: 'Daily Summary', interval: 60_000, enabled: false, requiresManualRun: true }],
+  backgroundRefresh: [{ command: 'daily', title: 'Daily Summary', interval: 60_000, configured: false, enabled: false, requiresManualRun: true }],
   ...overrides,
 }) as UserRaycastStatus
 
@@ -84,17 +84,24 @@ test('refresh mutations reject implicit targets, malformed authority, extras, st
 test('public status returns only validated refresh settings and rejects malformed Host projection', async t => {
   const f = fixture(t)
   const projected = await f.bridge.userRaycastState()
-  assert.deepEqual(projected.backgroundRefresh, [{ command: 'daily', title: 'Daily Summary', interval: 60_000, enabled: false, requiresManualRun: true }])
+  assert.deepEqual(projected.backgroundRefresh, [{ command: 'daily', title: 'Daily Summary', interval: 60_000, configured: false, enabled: false, requiresManualRun: true }])
+  f.setState(status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: true, enabled: false, requiresManualRun: true }] }))
+  assert.deepEqual((await f.bridge.userRaycastState()).backgroundRefresh, [{ command: 'daily', title: 'Daily', interval: 60_000, configured: true, enabled: false, requiresManualRun: true }])
   for (const malformed of [
+    status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, enabled: false, requiresManualRun: true }] }),
+    status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: 1, enabled: false, requiresManualRun: true }] }),
+    status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: false, enabled: true, requiresManualRun: false }] }),
+    status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: false, enabled: false, requiresManualRun: true, lastRun: 0 }] }),
+    status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: false, enabled: false, requiresManualRun: true, lastError: 'Saved private error?' }] }),
     status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, enabled: true, requiresManualRun: true }] }),
-    status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, enabled: false, requiresManualRun: true, launch: { arguments: { password: 'private' } } }] }),
+    status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 60_000, configured: false, enabled: false, requiresManualRun: true, launch: { arguments: { password: 'private' } } }] }),
     status({ backgroundRefreshError: 'Refresh error', backgroundRefresh: [] }),
     status({ backgroundRefreshError: 'e'.repeat(513) }),
   ]) {
     f.setState(malformed)
     await assert.rejects(f.bridge.userRaycastState(), /invalid extension state/i)
   }
-  const malformedPreload = createLauncherPreloadBridge({ invoke: async () => status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 1, enabled: false, requiresManualRun: true }] }) })
+  const malformedPreload = createLauncherPreloadBridge({ invoke: async () => status({ backgroundRefresh: [{ command: 'daily', title: 'Daily', interval: 1, configured: false, enabled: false, requiresManualRun: true }] }) })
   await assert.rejects(malformedPreload.userRaycastState(), /invalid extension state/i)
 })
 

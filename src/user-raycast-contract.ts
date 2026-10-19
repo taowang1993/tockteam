@@ -26,7 +26,7 @@ export type UserRaycastRootInput = Readonly<{ arguments: Readonly<Record<string,
 export type UserRaycastRootCommandInfo = Readonly<{ installationId: string; launch: UserRaycastLaunchInfo; fallback: boolean; savesInputs?: true }>
 export type UserRaycastSelection = Readonly<{ id: string; digest: string }>
 export type UserRaycastInstallation = Readonly<UserRaycastSelection & { installed: boolean; enabled: boolean; hasPrevious: boolean; extension?: UserRaycastCandidate; ownerOrAuthorName?: string }>
-export type UserRaycastRefreshSetting = Readonly<{ command: string; title: string; interval: number; enabled: boolean; requiresManualRun: boolean; lastRun?: number; lastError?: string }>
+export type UserRaycastRefreshSetting = Readonly<{ command: string; title: string; interval: number; configured: boolean; enabled: boolean; requiresManualRun: boolean; lastRun?: number; lastError?: string }>
 export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar'; selectedId?: string; installations?: readonly UserRaycastInstallation[]; backgroundRefresh?: readonly UserRaycastRefreshSetting[]; backgroundRefreshError?: string }>
 export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover' | 'reset-confirmations' | 'enable-background-refresh' | 'disable-background-refresh'
 export type UserRaycastFieldKind = 'text' | 'password' | 'textarea' | 'checkbox' | 'dropdown' | 'tagpicker' | 'date' | 'file'
@@ -212,10 +212,11 @@ function isUserRaycastInstallation(value: unknown): value is UserRaycastInstalla
     : value.enabled === false && value.hasPrevious === true && !Object.hasOwn(value, 'extension') && !Object.hasOwn(value, 'ownerOrAuthorName')
 }
 function isUserRaycastRefreshSetting(value: unknown): value is UserRaycastRefreshSetting {
-  return argumentRecord(value) && exact(value, ['command', 'title', 'interval', 'enabled', 'requiresManualRun', ...(['lastRun', 'lastError'] as const).filter(key => Object.hasOwn(value, key))])
+  return argumentRecord(value) && exact(value, ['command', 'title', 'interval', 'configured', 'enabled', 'requiresManualRun', ...(['lastRun', 'lastError'] as const).filter(key => Object.hasOwn(value, key))])
     && commandIdentity(value.command) && argumentText(value.title, 512) && value.title.length > 0
     && typeof value.interval === 'number' && Number.isSafeInteger(value.interval) && value.interval >= 60_000 && value.interval <= 365 * 86_400_000
-    && typeof value.enabled === 'boolean' && typeof value.requiresManualRun === 'boolean' && !(value.enabled && value.requiresManualRun)
+    && typeof value.configured === 'boolean' && typeof value.enabled === 'boolean' && typeof value.requiresManualRun === 'boolean' && !(value.enabled && value.requiresManualRun)
+    && (value.configured || value.enabled === false && !Object.hasOwn(value, 'lastRun') && !Object.hasOwn(value, 'lastError'))
     && (!Object.hasOwn(value, 'lastRun') || typeof value.lastRun === 'number' && Number.isSafeInteger(value.lastRun) && value.lastRun >= 0 && value.lastRun <= 8_640_000_000_000_000)
     && (!Object.hasOwn(value, 'lastError') || argumentText(value.lastError, 512) && value.lastError.length > 0)
 }

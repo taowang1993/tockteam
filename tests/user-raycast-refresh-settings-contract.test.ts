@@ -7,10 +7,11 @@ const status = (extra: Record<string, unknown> = {}) => ({ digest, enabled: true
   { id, digest, installed: true, enabled: true, hasPrevious: false,
     extension: { extensionId: 'refresh-settings-fixture', command: 'daily', title: 'Refresh Settings Fixture', digest, mode: 'no-view' } },
 ], ...extra })
-const row = (extra: Record<string, unknown> = {}) => ({ command: 'daily', title: 'Daily Summary', interval: 60_000, enabled: false, requiresManualRun: true, ...extra })
+const row = (extra: Record<string, unknown> = {}) => ({ command: 'daily', title: 'Daily Summary', interval: 60_000, configured: false, enabled: false, requiresManualRun: true, ...extra })
 
 test('public status admits bounded inert no-view refresh settings for the selected installation', () => {
-  assert.equal(isUserRaycastStatus(status({ backgroundRefresh: [row(), row({ command: 'weekly', interval: 365 * 86_400_000, enabled: true, requiresManualRun: false, lastRun: 0, lastError: 'Previous refresh failed.' })] })), true)
+  assert.equal(isUserRaycastStatus(status({ backgroundRefresh: [row(), row({ command: 'weekly', interval: 365 * 86_400_000, configured: true, enabled: true, requiresManualRun: false, lastRun: 0, lastError: 'Previous refresh failed.' })] })), true)
+  assert.equal(isUserRaycastStatus(status({ backgroundRefresh: [row({ configured: true })] })), true, 'an explicitly saved Off setting remains configured')
   assert.equal(isUserRaycastStatus(status({ backgroundRefresh: [] })), true)
   assert.equal(isUserRaycastStatus(status({ backgroundRefreshError: 'Refresh settings are unavailable.' })), true)
   assert.equal(isUserRaycastStatus(status()), true, 'refresh settings remain an optional projection')
@@ -18,6 +19,8 @@ test('public status admits bounded inert no-view refresh settings for the select
 
 test('public status rejects malformed, duplicate, out-of-range, and private refresh fields', () => {
   const invalidRows = [
+    (({ configured: _configured, ...value }) => value)(row()), row({ configured: 1 }),
+    row({ enabled: true }), row({ lastRun: 0 }), row({ lastError: 'Previous refresh failed.' }),
     row({ extra: true }), row({ path: '/private/profile' }), row({ launch: { arguments: { secret: 'private' } } }),
     row({ command: '' }), row({ command: 'x'.repeat(65) }), row({ title: '' }), row({ title: '李'.repeat(171) }),
     row({ interval: 59_999 }), row({ interval: 365 * 86_400_000 + 1 }), row({ interval: 60_000.5 }),
