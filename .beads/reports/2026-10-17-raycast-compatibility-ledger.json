@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Near-capacity byte-roster baseline a59428fa over unchanged production9892d94a:65current/previous installations,128KiB manifests,126built commands each and8190rows measured3samples. Settings state blocks synchronously1933.8-1975.9ms; confirmed P2 remains unfixed under.8.13.8.1/.1.1. Search/fallback/link measured separately; no responsiveness guarantee or source optimization. Final3.287GB fixture removed and five recorded runs stopped/fixtures absent.366current source pins; prior static packaging34/34 root+independent/compiler0 and historical248graph hashes retain scope. Full37 audit/Goal, remaining metadata/depth/cold/native/Desktop/installed/real-command/human gates stay open.",
+  "checkpoint": "Async Settings reads at b5135f23: per-install authenticated yields, captured IPC inputs and owner/document fences; three source findings fixed (2 P2, 1 P3). Same-tool 65-installation near-capacity roster gap 1975.9ms→64.2ms; wall median 1947.9ms→2410.2ms, no total-speedup claim. Final focused 91/91, independent 66/66, compiler0; broader 329 files 2622 passed/27 skipped/0 failed with matching test hashes. Ten final write:false graphs, 248 matching inputs; 367 current pins. Exact fixtures/recorded groups stopped. Full37 audit/Goal, other sync roster flows, maximum functional/private metadata/depth/cold/native/Desktop/installed/real-command/human gates stay open.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "d8d2a44f6cdc712708b75c95fc1c0ab650103db9757270ff2162a81829c3be3d"
+      "sha256": "83c07f480f44eb4d6dfcb762cd9a7e6441f53fce24d9875b9d43c42e6cbe6be8"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "10d670a90032705567a6d1f7d33d45dbe26d4300193b3c36216798d986869622"
+      "sha256": "885d1c4d22a25b09d016155690b811b38845b1b6c10191eb4221d12bbbfbf0f3"
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -179,7 +179,7 @@
     },
     {
       "path": "src/user-raycast-install-selection.ts",
-      "sha256": "1f19c1748d8f82ce98d09ae8bc1b2d3b7663c1ec52105cafd9fe2a577654cfdc"
+      "sha256": "c83f654dae15cc7b04307de91d4617751cc80d0f45aa4c0427aa3e347fe19ad6"
     },
     {
       "path": "src/launcher-user-raycast-installations.ts",
@@ -187,7 +187,7 @@
     },
     {
       "path": "src/user-raycast-ipc.ts",
-      "sha256": "2ada3a4ca8347e7144eaffd29a9d7146555697e5d4aa10bed6626351a4d15a73"
+      "sha256": "a0614d5604436c6fc5fa1448da618f18a179ae21719f9363fc49a0555b9b1778"
     },
     {
       "path": "scripts/user-raycast-argument-proof.mjs",
@@ -199,7 +199,7 @@
     },
     {
       "path": "tests/user-raycast-installation-main.test.ts",
-      "sha256": "a6e92bdde7ece39f554809a28a5459e3ff36d428c15ce5fbfb48dbda80db704e"
+      "sha256": "7adf272fd8787a93185ef713e7fefcda0260b9e3dd5b3dfd71f1bbd02b5fde42"
     },
     {
       "path": "tests/user-raycast-installation-renderer.test.ts",
@@ -211,15 +211,15 @@
     },
     {
       "path": "tests/user-raycast-installation-ipc.test.ts",
-      "sha256": "fbcd114ef4cf2a6768eb06e1dd0e6ccd110a2b1d4a6c49cddfa32de2aa13e697"
+      "sha256": "daa24c2e1dc8fa4f310a31d997ea6a18f9939f85aea294d413450229a677687c"
     },
     {
       "path": "tests/user-raycast-argument-main.test.ts",
-      "sha256": "8b74396fa3b295810cab3d003223f44062ba47eb6c9060e78cc39d8f8e5027b2"
+      "sha256": "297bf5ef9308a5cab57260cf502746b01eb12f9d19045d41fa16cb2e77b04141"
     },
     {
       "path": "tests/user-raycast-command-metadata-main.test.ts",
-      "sha256": "fdfbd7d7258e9620dedf6683d499fa0a0629dd089a63b44df3c0751077d7b1f2"
+      "sha256": "71e60b03dfa25d7973ed1f5104dad2fec7ae77781e7bcaa6cce1a68d52fc1547"
     },
     {
       "path": "tests/user-raycast-menu-api.test.ts",
@@ -663,7 +663,7 @@
     },
     {
       "path": "tests/user-raycast-alert-reset.test.ts",
-      "sha256": "3e3f223e42b8c6631dc93cad22106a491ceeead8f20ec8e1bc32a1ad77a25db5"
+      "sha256": "c9293898a7a541a4c11258bd52967d1b242ec3cc0b736d6083b9062b541cbbe9"
     },
     {
       "path": "tests/user-raycast-alert-runtime.test.ts",
@@ -1155,7 +1155,7 @@
     },
     {
       "path": "tests/user-raycast-preference-settings.test.ts",
-      "sha256": "cb43f5fcdd510457117df94ffa7de4f4ed4f0a4fbd44cc73a48a9964913119b6"
+      "sha256": "5e10e2af584b73c96a2c34e2e26ba717248e0844bfeee9f8b0ad83edb9ef593c"
     },
     {
       "path": "tests/user-raycast-preferences-renderer.test.ts",
@@ -1191,7 +1191,7 @@
     },
     {
       "path": "tests/user-raycast-preference-picker-contract.test.ts",
-      "sha256": "4e78ed7650ddb719e9acef549e4464d80c1df4133b6b2d410439a014b090571f"
+      "sha256": "4b1d6c37936e3468ff4c9f10fe7fc45965aff15ad55ba6d070731ce512738ee5"
     },
     {
       "path": "tests/user-raycast-preference-picker-main.test.ts",
@@ -1215,7 +1215,7 @@
     },
     {
       "path": "tests/user-raycast-preferences-editor-ipc.test.ts",
-      "sha256": "a00d4dce1d079f8363a13ac09dfc0c20c25f874b0fd247ee7020c2e0b71b0d46"
+      "sha256": "8398e723aa86283584c7aa0be7c8a0b10959852c5a336c97ebac88974298a97c"
     },
     {
       "path": "tests/user-raycast-preferences-editor-owner.test.ts",
@@ -1480,6 +1480,10 @@
     {
       "path": "scripts/user-raycast-roster-benchmark.mjs",
       "sha256": "1d7b8babfd460abb1b85e7f4d973f1e789a71966230604157420afe6572d8f4a"
+    },
+    {
+      "path": "tests/user-raycast-install-selection.test.ts",
+      "sha256": "6714021f5a5a402a702d6b1fc556ecbd847285918e9aa7602ba77bc498530b1a"
     }
   ],
   "verification": {
@@ -6581,6 +6585,75 @@
       "actualDesktop": false,
       "installed": false,
       "humanAcceptance": false,
+      "goalComplete": false,
+      "historical": true,
+      "followUp": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md"
+    },
+    "nearCapacitySettingsRead": {
+      "report": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
+      "proof": ".beads/reports/2026-10-19-raycast-settings-responsiveness.json",
+      "sourceCheckpoint": "b5135f2312ab4c9a3aa0535092edd8d73ba25129",
+      "beads": "tockteam-qwzg.8.13.8.1.1",
+      "confirmedFixedFindings": 3,
+      "unresolvedConfirmedFindings": 0,
+      "afterMetrics": {
+        "rootLoadIndexedItems": {
+          "samples": 3,
+          "medianWallMs": 1494.176374999999,
+          "largestEventLoopGapMs": 31.734667000000627
+        },
+        "chosenFallbackSearch": {
+          "samples": 3,
+          "medianWallMs": 744.1161250000005,
+          "largestEventLoopGapMs": 29.341334000000643
+        },
+        "readOnlyOwnLinkResolution": {
+          "samples": 3,
+          "medianWallMs": 1077.5693749999991,
+          "largestEventLoopGapMs": 70.40491699999984
+        },
+        "managementSelectionState": {
+          "samples": 3,
+          "medianWallMs": 2410.179333,
+          "largestEventLoopGapMs": 64.18729199999507
+        }
+      },
+      "finalFocused": {
+        "tests": 91,
+        "pass": 91,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "independent": {
+        "tests": 66,
+        "pass": 66,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "compilerExit": 0,
+      "broader": {
+        "name": "raycast-state-async-verified",
+        "checkpoint": "b5135f2312ab4c9a3aa0535092edd8d73ba25129",
+        "tests": 2649,
+        "pass": 2622,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 27,
+        "fileCount": 329,
+        "subsequentTestChanges": [],
+        "scope": "Frozen final source and test revision; all selected test hashes still match."
+      },
+      "currentGraphInputHashes": 248,
+      "recordedRunnersStopped": 43,
+      "benchmarkFixtureAbsent": true,
+      "broaderExactFixtureRootsRemoved": 14,
+      "completeChildLaunchJournalAvailable": false,
+      "otherSynchronousRosterFlowsFixed": false,
+      "actualDesktop": false,
+      "installed": false,
+      "humanAcceptance": false,
       "goalComplete": false
     }
   },
@@ -7108,7 +7181,8 @@
         "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md",
         "formDraftScope": ".beads/reports/2026-10-19-raycast-draft-scope.md",
         "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
-        "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md"
+        "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
+        "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md"
       },
       "beads": "tockteam-qwzg.8.10",
       "managementEntryBeads": "tockteam-qwzg.8.11 closed at finite verified scope",
@@ -7148,7 +7222,8 @@
         "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
         "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md",
         "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
-        "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md"
+        "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
+        "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md"
       },
       "beads": "tockteam-qwzg.8",
       "metadataBeads": "tockteam-qwzg.8.12",
@@ -7424,7 +7499,8 @@
         "ownedPreview": "not-verified",
         "installed": "not-verified",
         "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
-        "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md"
+        "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
+        "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md"
       },
       "beads": "tockteam-qwzg.7",
       "limitations": "Current typecheck passes after the separately recorded repair. Final full-root/build/stage, guarded full Desktop/installed, real-command matrix and human acceptance remain unverified."
