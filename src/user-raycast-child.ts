@@ -416,7 +416,8 @@ const launchProps = prepareUserRaycastLaunch(manifest.commands.find(item => item
 let pendingFallbackSearch = mode === 'view' && launchProps.fallbackText ? launchProps.fallbackText : undefined
 if (pendingFallbackSearch !== undefined) api.advanceQuery(pendingFallbackSearch)
 api.configureCompatibility({
-  environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, supportPath: process.env.TOCKTEAM_USER_RAYCAST_SUPPORT, ownerOrAuthorName: process.env.TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME },
+  // The launcher has fixed normal typography, represented by the SDK's medium level.
+  environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, textSize: 'medium', appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, supportPath: process.env.TOCKTEAM_USER_RAYCAST_SUPPORT, ownerOrAuthorName: process.env.TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME },
   authUrl: (url: string) => send({ type: 'auth-url', extensionId, sessionId, revision: Math.max(0, revision), url }),
   applicationLookup: applicationReads.lookup,
   clipboardRead: clipboardReads.lookup,

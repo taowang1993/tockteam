@@ -39,13 +39,15 @@ for (const mode of ['view', 'no-view', 'menu-bar'] as const) test(`selected ${mo
         const React = require('react'), { List, MenuBarExtra, Cache, environment, showHUD } = require('@raycast/api'); global.fetch = () => { throw Error('Network prohibited'); };
         const read = () => ({ extensionName: environment.extensionName, entryPointName: environment.entryPointName, entryPointType: environment.entryPointType,
           entryPointMode: environment.entryPointMode, commandName: environment.commandName, commandMode: environment.commandMode, isDevelopment: environment.isDevelopment });
-        const imported = read();
+        const readTextSize = () => { try { return environment.textSize; } catch (error) { if (!/environment.textSize is not admitted/.test(String(error))) throw error; return 'unavailable'; } };
+        const imported = read(), importedTextSize = readTextSize();
         process.env.TOCKTEAM_USER_RAYCAST_ID = 'changed'; process.env.TOCKTEAM_USER_RAYCAST_COMMAND = 'changed'; process.env.TOCKTEAM_USER_RAYCAST_MODE = 'no-view';
         exports.default = function Command() {
           if (JSON.stringify(imported) !== JSON.stringify(${JSON.stringify(expected)}) || JSON.stringify(read()) !== JSON.stringify(imported)) throw Error('Incorrect command environment: ' + JSON.stringify(imported));
+          if (readTextSize() !== importedTextSize || Reflect.set(environment, 'textSize', 'large') !== false) throw Error('Command text size must be an immutable import snapshot');
           if (!Object.isFrozen(environment) || Reflect.set(environment, 'entryPointName', 'wrong') !== false) throw Error('Command environment must be immutable');
           const cache = new Cache({ namespace: environment.entryPointName }), count = Number(cache.get('runs') ?? '0') + 1; cache.set('runs', String(count));
-          const title = JSON.stringify({ ...imported, count });
+          const title = JSON.stringify({ ...imported, textSize: importedTextSize, count });
           if (${JSON.stringify(mode)} === 'no-view') return showHUD(title);
           const Container = ${JSON.stringify(mode)} === 'menu-bar' ? MenuBarExtra : List;
           return React.createElement(Container, null, React.createElement(Container.Item, { title }));
@@ -57,7 +59,7 @@ for (const mode of ['view', 'no-view', 'menu-bar'] as const) test(`selected ${mo
       messages.length = 0; errors.length = 0
       const opening = manager.start(owner); if (manager.childPid) groups.add(manager.childPid)
       await opening
-      const expected = JSON.stringify({ extensionName: extensionId, entryPointName: command, entryPointType: 'command', entryPointMode: mode, commandName: command, commandMode: mode, isDevelopment: false, count })
+      const expected = JSON.stringify({ extensionName: extensionId, entryPointName: command, entryPointType: 'command', entryPointMode: mode, commandName: command, commandMode: mode, isDevelopment: false, textSize: 'medium', count })
       if (mode === 'no-view') {
         const deadline = Date.now() + 3000
         while (!messages.some(message => message.type === 'outcome') && !errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))

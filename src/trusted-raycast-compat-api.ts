@@ -202,7 +202,7 @@ export const Grid = Object.assign(searchableCollection('raycast-grid'), {
 export const Image = Object.freeze({ Mask: Object.freeze({ Circle: 'circle', RoundedRectangle: 'roundedRectangle' } as const) })
 export const ImageMask = Image.Mask
 export const LaunchType = Object.freeze({ UserInitiated: 'userInitiated', Background: 'background' } as const)
-type CommandEnvironment = Readonly<{ extensionName: string; entryPointName: string; entryPointMode: 'no-view' | 'view' | 'menu-bar'; launchType?: typeof LaunchType[keyof typeof LaunchType]; launchContext?: UserRaycastLaunchContext | undefined; appearance?: 'light' | 'dark' | undefined; assetsPath?: string; supportPath?: string; ownerOrAuthorName?: string | undefined }>
+type CommandEnvironment = Readonly<{ extensionName: string; entryPointName: string; entryPointMode: 'no-view' | 'view' | 'menu-bar'; launchType?: typeof LaunchType[keyof typeof LaunchType]; launchContext?: UserRaycastLaunchContext | undefined; appearance?: 'light' | 'dark' | undefined; textSize?: 'medium' | 'large' | undefined; assetsPath?: string; supportPath?: string; ownerOrAuthorName?: string | undefined }>
 type NativeEffectRequest = { kind: 'copy' | 'openGoogleTranslate' | 'openWeb' | 'openFile' | 'openApplication' | 'showInFinder' | 'trash' | 'paste' | 'savePreferences'; preferences?: Readonly<Record<string, boolean | string>>; text?: string; url?: string; path?: string; paths?: readonly string[]; target?: string; application?: UserRaycastApplication }
 type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear: () => Promise<void> } & (
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
@@ -258,12 +258,15 @@ export function configureCompatibility(value: Compatibility): void {
   const appearance = value.environment == null ? undefined : Object.getOwnPropertyDescriptor(value.environment, 'appearance')
   if (appearance && (!Object.hasOwn(appearance, 'value') || appearance.value !== undefined && !isUserRaycastAppearance(appearance.value))
     || value.environment != null && !appearance && 'appearance' in value.environment) throw new Error('Invalid command environment')
+  const textSize = value.environment == null ? undefined : Object.getOwnPropertyDescriptor(value.environment, 'textSize')
+  if (textSize && (!Object.hasOwn(textSize, 'value') || textSize.value !== undefined && textSize.value !== 'medium' && textSize.value !== 'large')
+    || value.environment != null && !textSize && 'textSize' in value.environment) throw new Error('Invalid command environment')
   const context = value.environment == null ? undefined : Object.getOwnPropertyDescriptor(value.environment, 'launchContext')
   if (context && !Object.hasOwn(context, 'value') || value.environment != null && !context && 'launchContext' in value.environment) throw new Error('Invalid command environment')
   let launchContext: UserRaycastLaunchContext | undefined
   try { if (context?.value !== undefined) launchContext = snapshotUserRaycastLaunchContext(context.value) }
   catch { throw new Error('Invalid command environment') }
-  const next = value.environment === undefined ? undefined : { ...value.environment, ownerOrAuthorName: creator?.value, appearance: appearance?.value, launchContext }
+  const next = value.environment === undefined ? undefined : { ...value.environment, ownerOrAuthorName: creator?.value, appearance: appearance?.value, textSize: textSize?.value, launchContext }
   if (next && (typeof next.extensionName !== 'string' || !next.extensionName || next.extensionName.length > 128
     || typeof next.entryPointName !== 'string' || !next.entryPointName || next.entryPointName.length > 128
     || !['view', 'no-view', 'menu-bar'].includes(next.entryPointMode)
@@ -606,6 +609,7 @@ export const environment = Object.freeze({
   get supportPath(): string { return commandEnvironment?.supportPath ?? unsupported('environment.supportPath') },
   get ownerOrAuthorName(): string { return commandEnvironment?.ownerOrAuthorName ?? unsupported('environment.ownerOrAuthorName') },
   get appearance(): 'light' | 'dark' { return commandEnvironment?.appearance ?? unsupported('environment.appearance') },
+  get textSize(): 'medium' | 'large' { return commandEnvironment?.textSize ?? unsupported('environment.textSize') },
   get theme(): 'light' | 'dark' { return environment.appearance },
   get commandName(): string { return environment.entryPointName },
   get commandMode(): CommandEnvironment['entryPointMode'] { return environment.entryPointMode },
