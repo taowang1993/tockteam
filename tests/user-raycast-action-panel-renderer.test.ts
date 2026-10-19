@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { test } from 'node:test'
 import { action, actionPanelFixture, detail, flush, panel, section } from './fixtures/user-raycast-action-panel.ts'
 
@@ -100,7 +101,7 @@ test('panel results keep action artwork, destructive styling and shortcut hints 
   assert.equal(row.querySelector<HTMLImageElement>('img')!.src, light)
   assert.equal(f.document.activeElement, focused)
   f.search('no-match'); icon.dispatchEvent(new f.dom.window.Event('error')); await flush()
-  assert.equal(f.document.querySelector('[role="alert"]'), null, 'a retired result image cannot publish late failure feedback')
+  assert.equal(userRaycastUnhiddenAlert(f.document), null, 'a retired result image cannot publish late failure feedback')
 })
 
 test('changing action search retires its open date picker and its old Apply control', async t => {
@@ -132,14 +133,14 @@ test('filtering or dismissing a failed panel icon clears only feedback still own
   const f = await actionPanelFixture(t, detail(...Array.from({ length: 16 }, (_, index) => action('ordinary-'+index)), action('artwork', 'Late Artwork', { iconLight: png, iconDark: png })))
   f.open(); f.search('Late Artwork')
   f.rows()[0]!.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
-  assert.match(f.document.querySelector('[role="alert"]')!.textContent!, /action icon/i)
+  assert.match(userRaycastUnhiddenAlert(f.document)!.textContent!, /action icon/i)
   f.search('not-matching')
-  assert.equal(f.document.querySelector('[role="alert"]'), null)
+  assert.equal(userRaycastUnhiddenAlert(f.document), null)
   f.search('Late Artwork'); f.rows()[0]!.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
   f.key('Escape'); f.key('Escape')
-  assert.equal(f.document.querySelector('[role="alert"]'), null)
+  assert.equal(userRaycastUnhiddenAlert(f.document), null)
   f.open(); f.search('Late Artwork'); f.rows()[0]!.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
   f.outcome('unrelated', false)
   f.search('not-matching')
-  assert.equal(f.document.querySelector('[role="alert"]')?.textContent, 'Fixture refusal')
+  assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Fixture refusal')
 })
