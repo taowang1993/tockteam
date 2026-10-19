@@ -2677,12 +2677,22 @@ function initializeLauncher(): void {
             || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal)
       },
       selectionReadForSession: (capturedOwner, mode, launchType) => {
+        const prior = mode !== 'menu-bar' && launchType !== 'background' ? trustedRaycastOrigin.current : undefined
+        const ownTarget = prior?.insertText === undefined ? undefined : prior
         const read = userRaycastSelections.forSession(mode, launchType)
         return async (owner, request, readIsCurrent, signal) => {
           const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && !signal.aborted
-            && owner.webContentsId === capturedOwner.webContentsId && readIsCurrent() && (command.mode === 'menu-bar'
+            && owner.webContentsId === capturedOwner.webContentsId && readIsCurrent()
+            && (request.kind !== 'text' || ownTarget === undefined || trustedRaycastOrigin.current === ownTarget && ownTarget.isCurrent?.() === true)
+            && (command.mode === 'menu-bar'
               || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
           if (!current()) throw Error('Selection is unavailable for this owner')
+          if (request.kind === 'text' && ownTarget) {
+            if (!ownTarget.readSelectedText) throw Error('Selected text is unavailable in the captured window')
+            const value = await ownTarget.readSelectedText(current, signal)
+            if (!current()) throw Error('Selection is unavailable for this owner')
+            return value
+          }
           const value = await read(request, current, signal)
           if (!current()) throw Error('Selection is unavailable for this owner')
           return value

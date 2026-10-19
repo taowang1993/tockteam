@@ -1,5 +1,6 @@
 import { Buffer } from 'node:buffer'
 import type { BrowserWindow, WebContents } from 'electron'
+import { readUserRaycastWorkbenchSelectedText } from './user-raycast-workbench-selection.ts'
 
 const byteLength = (value: string): number => Buffer.byteLength(value)
 
@@ -7,9 +8,11 @@ export type TrustedRaycastPriorApp = Readonly<{
   name: string; capturedAt: number
   insertText?: (text: string) => Promise<void>
   pasteClipboard?: (write: () => boolean, isCurrent: () => boolean) => void
+  readSelectedText?: (isCurrent: () => boolean, signal: AbortSignal) => Promise<string>
+  isCurrent?: () => boolean
 }>
 type PasteWorkbench = Pick<BrowserWindow, 'isDestroyed' | 'isFocused' | 'show'> & {
-  webContents: Pick<WebContents, 'isDestroyed' | 'getURL' | 'insertText'> & Partial<Pick<WebContents, 'paste'>> & {
+  webContents: Pick<WebContents, 'isDestroyed' | 'getURL' | 'insertText'> & Partial<Pick<WebContents, 'paste' | 'executeJavaScriptInIsolatedWorld'>> & {
     on(event: 'did-start-navigation', listener: (_event: unknown, url: string, inPlace: boolean, isMainFrame: boolean) => void): unknown
     on(event: 'render-process-gone', listener: () => void): unknown
   }
@@ -69,11 +72,11 @@ export async function captureTrustedRaycastPriorApp(deps: TrustedRaycastNativeDe
     const url = contents.getURL()
     const lifetime = pasteDocument(contents)
     const document = lifetime.current
-    const assertTarget = (): void => {
-      if (workbench.isDestroyed() || contents.isDestroyed() || lifetime.current !== document || contents.getURL() !== url) throw new Error('The captured paste target is unavailable')
-    }
+    const isCurrent = (): boolean => !workbench.isDestroyed() && !contents.isDestroyed() && lifetime.current === document && contents.getURL() === url
+    const assertTarget = (): void => { if (!isCurrent()) throw new Error('The captured paste target is unavailable') }
     return Object.freeze({
       name: deps.ownAppNames[0] ?? 'TockTeam Desktop', capturedAt: Date.now(),
+      isCurrent,
       insertText: async (text: string) => {
         assertTarget()
         await contents.insertText(text)
@@ -96,6 +99,10 @@ export async function captureTrustedRaycastPriorApp(deps: TrustedRaycastNativeDe
         workbench.show()
         assertTarget()
       },
+      readSelectedText: (isCurrent: () => boolean, signal: AbortSignal) => readUserRaycastWorkbenchSelectedText(contents, () => {
+        assertTarget()
+        return isCurrent()
+      }, signal),
     })
   }
   try {
