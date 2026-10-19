@@ -1,0 +1,157 @@
+import { parseUserRaycastDateExpression, userRaycastDateSuggestions, type UserRaycastDateExpressionContext, type UserRaycastDateSuggestion } from './user-raycast-date-expression.ts'
+import { isUserRaycastCalendarDay, userRaycastDate } from './user-raycast-date.ts'
+
+export type UserRaycastDateControlOptions = {
+  label(): string
+  context(): UserRaycastDateExpressionContext
+  value(): string | null
+  current(): boolean
+  disabled(): boolean
+  choose(value: string | null): boolean
+  changed(): void
+}
+export type UserRaycastDateControl = { control: HTMLInputElement; update(): void; open(): void; reset(): void; commit(): boolean; error(): string | undefined; dispose(): void }
+
+let controlSequence = 0
+/** A result-only popup: the primary text field retains typing and accessibility focus. */
+export function createUserRaycastDateControl(document: Document, input: HTMLInputElement, options: UserRaycastDateControlOptions): UserRaycastDateControl {
+  const root = document.createElement('div'), line = document.createElement('div'), control = document.createElement('input'), calendar = document.createElement('button')
+  const editor = document.createElement('div'), panel = document.createElement('div'), list = document.createElement('div'), status = document.createElement('p')
+  const id = input.id || 'user-date-' + ++controlSequence
+  root.className = 'flex min-w-0 flex-col gap-2'; root.dataset.slot = 'date-control'
+  line.className = 'flex min-w-0 items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-foreground focus-within:outline-2 focus-within:outline-foreground'
+  control.type = 'text'; control.maxLength = 16384; control.id = id + '-expression'; control.autocomplete = 'off'; control.spellcheck = false
+  control.className = 'min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-[family-name:inherit] text-sm text-foreground outline-none disabled:opacity-50'
+  control.setAttribute('role', 'combobox'); control.setAttribute('aria-autocomplete', 'list'); control.setAttribute('aria-haspopup', 'listbox'); control.setAttribute('aria-expanded', 'false')
+  calendar.type = 'button'; calendar.textContent = 'Calendar'; calendar.setAttribute('aria-expanded', 'false')
+  calendar.className = 'shrink-0 rounded border-0 bg-transparent px-1 text-xs text-muted-foreground focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
+  editor.hidden = true; editor.className = 'min-w-0'; editor.id = id + '-calendar'; calendar.setAttribute('aria-controls', editor.id)
+  panel.hidden = true; panel.className = 'fixed z-50 hidden box-border min-w-0 flex-col gap-1 overflow-auto rounded-md border border-border bg-background p-2 text-foreground shadow-md'
+  panel.dataset.slot = 'date-suggestions'; list.id = id + '-suggestions'; list.setAttribute('role', 'listbox'); control.setAttribute('aria-controls', list.id)
+  status.className = 'm-0 px-2 py-1 text-sm text-muted-foreground'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite')
+  panel.append(status, list); line.append(control, calendar); input.before(root); root.append(line, editor, panel); editor.append(input)
+  let disposed = false, opened = false, composing = false, highlighted = 0, generation = 0, snapshotNow: number | undefined, lastType: string | undefined
+  let choices: UserRaycastDateSuggestion[] = [], buttons: HTMLButtonElement[] = []
+  const current = () => !disposed && root.isConnected && !root.closest('[hidden], [inert], [aria-hidden="true"]') && options.current()
+  const enabled = () => current() && !composing && !options.disabled()
+  const context = () => { const context = options.context(); return { ...context, now: snapshotNow ?? context.now } }
+  const read = (): string | null | undefined => { try { return options.value() } catch { return } }
+  const display = (value: string | null | undefined): string => {
+    if (value == null) return 'No Date'
+    try {
+      const fullDay = context().type === 'date' || isUserRaycastCalendarDay(value)
+      return new Intl.DateTimeFormat(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', ...fullDay ? {} : { hour: 'numeric', minute: '2-digit' } }).format(userRaycastDate(value))
+    } catch { return value }
+  }
+  const visibility = () => { panel.hidden = !opened; panel.classList.toggle('hidden', !opened); panel.classList.toggle('flex', opened); control.setAttribute('aria-expanded', String(opened)) }
+  const close = (restore: boolean): void => {
+    opened = false; generation++; visibility(); control.removeAttribute('aria-activedescendant')
+    if (!control.value.trim()) snapshotNow = undefined
+    if (restore && enabled()) control.focus()
+  }
+  const reset = (): void => { if (disposed) return; composing = false; control.value = ''; snapshotNow = undefined; close(false); editor.hidden = true; calendar.setAttribute('aria-expanded', 'false'); options.changed() }
+  const error = (): string | undefined => {
+    if (composing || !control.value.trim()) return
+    const state = context()
+    if (parseUserRaycastDateExpression(control.value, state) !== undefined) return
+    const { min: _min, max: _max, ...unbounded } = state
+    return parseUserRaycastDateExpression(control.value, unbounded) !== undefined ? 'The date is outside the allowed range.' : 'Enter a date such as tomorrow at 10am, or choose a suggestion.'
+  }
+  const select = (choice: UserRaycastDateSuggestion, restore = true): boolean => {
+    if (!enabled()) return false
+    // The explicit result replaces even a partial query. Restore the draft if admission refuses it.
+    const draft = control.value
+    control.value = ''
+    let accepted = false
+    try { accepted = options.choose(choice.value) }
+    finally { if (!accepted && !disposed) { control.value = draft; options.changed(); if (opened) paint() } }
+    if (!accepted) return false
+    if (!disposed) { reset(); update(); if (restore && enabled()) control.focus() }
+    return true
+  }
+  const commit = (): boolean => {
+    if (composing) return false
+    if (!control.value.trim()) return true
+    if (!enabled()) return false
+    const value = parseUserRaycastDateExpression(control.value, context())
+    if (value === undefined) { options.changed(); return false }
+    return select({ id: 'expression', title: display(value), value }, false)
+  }
+  const highlight = (): void => {
+    for (const [index, button] of buttons.entries()) {
+      button.classList.toggle('bg-accent', index === highlighted); button.classList.toggle('text-accent-foreground', index === highlighted)
+      button.classList.toggle('bg-transparent', index !== highlighted); button.classList.toggle('text-foreground', index !== highlighted)
+    }
+    if (opened && buttons[highlighted]) control.setAttribute('aria-activedescendant', buttons[highlighted]!.id)
+    else control.removeAttribute('aria-activedescendant')
+  }
+  const paint = (): void => {
+    const captured = ++generation, query = control.value.trim(), state = context(), presets = userRaycastDateSuggestions(state)
+    choices = query ? presets.filter(choice => choice.title.toLowerCase().includes(query.toLowerCase())) : presets
+    const parsed = query ? parseUserRaycastDateExpression(control.value, state) : undefined
+    if (parsed !== undefined && !choices.some(choice => choice.value === parsed)) choices.unshift({ id: 'expression', title: display(parsed), value: parsed })
+    highlighted = Math.max(0, Math.min(highlighted, choices.length - 1))
+    buttons = []; list.replaceChildren()
+    for (const [index, choice] of choices.entries()) {
+      const button = document.createElement('button'), title = document.createElement('span'), preview = document.createElement('span')
+      button.type = 'button'; button.tabIndex = -1; button.id = list.id + '-' + captured + '-' + index; button.dataset.dateSuggestion = choice.id
+      button.setAttribute('role', 'option'); button.setAttribute('aria-selected', String(read() === choice.value)); button.disabled = !enabled()
+      button.className = 'box-border inline-flex w-full min-w-0 items-center justify-between gap-3 appearance-none rounded-md border-0 px-2 py-1.5 text-left font-[family-name:inherit] text-sm focus-visible:outline-2 focus-visible:outline-foreground'
+      title.className = 'min-w-0 break-words'; title.textContent = choice.title
+      preview.className = 'min-w-0 break-words text-right text-xs text-muted-foreground'; preview.textContent = choice.id === 'expression' || choice.value === null ? '' : display(choice.value)
+      button.append(title, preview)
+      for (const type of ['pointerdown', 'mousedown']) button.addEventListener(type, event => event.preventDefault())
+      button.addEventListener('pointermove', () => { if (generation === captured && current() && opened) { highlighted = index; highlight() } })
+      button.addEventListener('click', () => { if (generation === captured && opened && button.isConnected && !button.disabled) select(choice) })
+      list.append(button); buttons.push(button)
+    }
+    status.textContent = choices.length ? '' : 'No Matching Dates'; status.hidden = Boolean(choices.length); highlight()
+  }
+  const open = (): void => {
+    if (!enabled()) return
+    if (!opened) { snapshotNow ??= options.context().now; highlighted = 0 }
+    opened = true; editor.hidden = true; calendar.setAttribute('aria-expanded', 'false'); visibility(); paint()
+    const bounds = line.getBoundingClientRect(), viewport = document.defaultView!, width = Math.min(400, Math.max(0, viewport.innerWidth - 16)), height = Math.min(320, Math.max(0, viewport.innerHeight - 16))
+    panel.style.width = width + 'px'; panel.style.maxHeight = height + 'px'
+    const measured = Math.min(panel.scrollHeight || height, height)
+    panel.style.left = Math.max(8, Math.min(bounds.left, viewport.innerWidth - width - 8)) + 'px'
+    panel.style.top = (bounds.bottom + measured + 8 <= viewport.innerHeight ? bounds.bottom + 4 : Math.max(8, bounds.top - measured - 4)) + 'px'
+  }
+  const update = (): void => {
+    if (disposed) return
+    const type = options.context().type
+    if (lastType !== undefined && lastType !== type) reset()
+    lastType = type; control.disabled = calendar.disabled = options.disabled()
+    control.setAttribute('aria-label', options.label() + ' Date Expression'); list.setAttribute('aria-label', options.label() + ' Date Suggestions'); calendar.setAttribute('aria-label', 'Show Calendar for ' + options.label())
+    control.placeholder = opened ? 'Enter date expression such as: tomorrow at 10' : display(read())
+    if (!enabled()) close(false)
+    else if (opened) paint()
+  }
+  control.addEventListener('click', open)
+  const edited = (): void => { if (!enabled()) return; snapshotNow = options.context().now; highlighted = 0; options.changed(); open() }
+  control.addEventListener('compositionstart', () => { if (enabled()) { composing = true; close(false) } })
+  control.addEventListener('input', event => { if (event.isComposing) { composing = true; close(false) } else edited() })
+  control.addEventListener('compositionend', () => { composing = false; edited() })
+  control.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph') || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey && event.key !== 'Tab' || document.activeElement !== control || !enabled()) return
+    if (event.key === 'Enter') {
+      event.preventDefault(); event.stopPropagation()
+      if (!event.repeat) { if (!opened) open(); else if (choices[highlighted]) select(choices[highlighted]!) }
+    } else if (event.key === 'Escape') {
+      if (opened || control.value) { event.preventDefault(); event.stopPropagation(); reset(); update() }
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault(); event.stopPropagation()
+      if (!opened) open()
+      else { highlighted = choices.length ? (highlighted + (event.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length : 0; highlight(); buttons[highlighted]?.scrollIntoView?.({ block: 'nearest' }) }
+    } else if (event.key === 'Tab') { commit(); close(false) }
+  })
+  calendar.addEventListener('click', () => { if (!enabled()) return; reset(); editor.hidden = false; calendar.setAttribute('aria-expanded', 'true'); input.focus() })
+  input.addEventListener('input', () => { if (enabled()) { control.value = ''; snapshotNow = undefined; update(); options.changed() } })
+  const within = (element: HTMLElement, target: EventTarget | null): boolean => target instanceof document.defaultView!.Node && element.contains(target)
+  const outside = (event: Event): void => { if (!within(root, event.target)) { if (control.value) commit(); close(false) } }
+  const focusout = (event: FocusEvent): void => { if (!within(root, event.relatedTarget)) { if (control.value) commit(); close(false) } }
+  const scrolled = (event: Event): void => { if (!within(panel, event.target)) close(false) }
+  document.addEventListener('pointerdown', outside); root.addEventListener('focusout', focusout); document.addEventListener('scroll', scrolled, true); document.defaultView!.addEventListener('resize', scrolled)
+  update()
+  return { control, update, open, reset, commit, error, dispose: () => { disposed = true; close(false); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', scrolled, true); document.defaultView!.removeEventListener('resize', scrolled); root.removeEventListener('focusout', focusout) } }
+}
