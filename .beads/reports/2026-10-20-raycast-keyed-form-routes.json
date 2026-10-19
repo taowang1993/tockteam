@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "beads": "tockteam-qwzg.8.3.5.4.1",
+  "sourceCommit": "887351aa3ccc832619f8c7a161c7d53edf5eb6b6",
+  "sourcePins": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "1407ddd529aeb7baaf525c5a383a47fabe81c254e444c9d8e02424e5fa919ab3"
+    },
+    {
+      "path": "tests/user-raycast-form-persistence.test.ts",
+      "sha256": "c2924ce7763f790a58916521726708a75a8d08572546943794de087d2780f96c"
+    }
+  ],
+  "confirmedFindings": 4,
+  "fixed": 4,
+  "openConfirmedIntroducedFindings": 0,
+  "findings": [
+    {
+      "severity": "P2",
+      "title": "Reopening the same keyed editor lost its saved choice",
+      "origin": "Original implementation",
+      "impact": "An accepted selection was saved but a new React useId could not restore it after pop and reentry.",
+      "path": "src/trusted-raycast-compat-api.ts",
+      "status": "Fixed for fully keyed pushed ancestry and stable mounted-Form order; original public RED then final GREEN."
+    },
+    {
+      "severity": "P2",
+      "title": "A different keyed editor inherited another screen’s choice",
+      "origin": "Original implementation",
+      "impact": "A cold child could reuse the same legacy React useId for a different keyed editor.",
+      "path": "src/trusted-raycast-compat-api.ts",
+      "status": "Fixed in the keyed route scope; direct-key and keyed-parent isolation pass. Unidentified-screen policy remains open."
+    },
+    {
+      "severity": "P2",
+      "title": "An intermediate scope helper was exposed on the extension API",
+      "origin": "Uncommitted intermediate revision",
+      "impact": "The helper let a command choose another route’s persistence identity within its own command cache.",
+      "path": "src/trusted-raycast-compat-api.ts",
+      "status": "Fixed by keeping the wrapper entirely internal. Source exports independently reviewed; separate runtime export introspection and a pre-fix RED were not run."
+    },
+    {
+      "severity": "P3",
+      "title": "Repeated remounts grew the screen’s identity map without a limit",
+      "origin": "Uncommitted intermediate revision",
+      "impact": "A long-lived screen retained every distinct mounted Form useId until navigation retired it.",
+      "path": "src/trusted-raycast-compat-api.ts",
+      "status": "Public RED then GREEN: 8,192 identities are allowed per screen lifetime and the next allocation fails explicitly before cache initialization."
+    }
+  ],
+  "behavior": {
+    "eligible": "A pushed React element and every pushed ancestor have explicit keys of at most 4,096 UTF-8 bytes; an empty explicit key is valid.",
+    "identity": "SHA-256 of a domain-separated canonical parent/key tuple captured when pushing; raw keys, labels, component names and props are not persisted as identities.",
+    "forms": "Private screen scope assigns each mounted useId a stable ordinal, retaining assignments on rerender and never reusing retired ordinals during that screen lifetime.",
+    "bounds": {
+      "navigationDepth": 32,
+      "keyUtf8Bytes": 4096,
+      "lifetimeFormSlotsPerScreen": 8192,
+      "storedRecordsPerForm": 64,
+      "storedSnapshotBytes": 4096
+    },
+    "compatibility": "Root/unidentified Forms keep the legacy useId cache path and existing data. Keyed routes neither adopt, migrate, delete nor rewrite ambiguous legacy entries. Occurrence keys, callbacks, raw top-view callback argument and the child renderer remain unchanged."
+  },
+  "verification": {
+    "red": {
+      "label": "form-keyed-route-parent-red-20261020-a",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs form-keyed-route-parent-red-20261020-a --test --test-concurrency=1 --test-timeout=30000 --test-name-pattern=keyed pushed Form tests/user-raycast-form-persistence.test.ts",
+      "log": {
+        "path": "/tmp/form-keyed-route-parent-red-20261020-a.log",
+        "sha256": "82b4e9dad727948402a43998a67a6bb22818b5b662bef62bb7326de6ce8e1cb2"
+      },
+      "manifest": {
+        "path": "/tmp/form-keyed-route-parent-red-20261020-a-manifest.json",
+        "sha256": "66267da450740875aab2b30cf6c80d2d7fffec99ee6355a3aa85e49af76c7e22"
+      },
+      "processMetadata": {
+        "path": "/tmp/form-keyed-route-parent-red-20261020-a-root.json",
+        "sha256": "3fb15bf5c1128d49424362d0bcdf0b8eda5dfce8f48f237841f5166e729546ce"
+      },
+      "tests": 2,
+      "passed": 0,
+      "failed": 2,
+      "exitCode": 1,
+      "expected": "Both tests verified an accepted saved fr tuple before failing restoration/isolation assertions on clean 2a62a57e."
+    },
+    "slotRed": {
+      "receipt": {
+        "path": "/tmp/form-keyed-route-slot-red-custody-20261020-a.json",
+        "sha256": "67ece57e9d31e90c39ce4b804d41eff9b98a8ecfa4eaf064a1e680d385473beb"
+      },
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "exitCode": 1,
+      "qualification": "128 total batches of 64 Forms committed. The next batch produced no error. The post-RED edit only tightened the expected regex to the final wording; RED and final test hashes differ and are retained in the receipt."
+    },
+    "parent": {
+      "label": "form-keyed-route-parent-green-20261020-d",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs form-keyed-route-parent-green-20261020-d --test --test-concurrency=1 --test-timeout=30000 tests/user-raycast-form-persistence.test.ts tests/user-raycast-navigation.test.ts tests/user-raycast-navigation-callbacks.test.ts tests/user-raycast-form-values.test.ts tests/user-raycast-form-editing.test.ts tests/user-raycast-form-ipc.test.ts tests/trusted-raycast-can-i-use-preference-form.test.ts",
+      "log": {
+        "path": "/tmp/form-keyed-route-parent-green-20261020-d.log",
+        "sha256": "4265d6be0d3b8f1fee5ab5a9f94138dd9e528cd7cabb6e705d65a9b07ccf94b1"
+      },
+      "manifest": {
+        "path": "/tmp/form-keyed-route-parent-green-20261020-d-manifest.json",
+        "sha256": "7cbfc643a66e73e8852e22e4381f70490e0c8db5a4f46937b440a76659dc3a31"
+      },
+      "processMetadata": {
+        "path": "/tmp/form-keyed-route-parent-green-20261020-d-root.json",
+        "sha256": "f139b993aceb13cba6f3409853b08fbd9c6e5ae77d086b2f8da759e99f730986"
+      },
+      "tests": 91,
+      "passed": 91,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "independent": {
+      "receipt": {
+        "path": "/tmp/form-keyed-route-independent-review-20261020-a.json",
+        "sha256": "c7cb04a0b18b13a75b844a6585f6e389884441df161198b13f7cea1486d36caf"
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs form-keyed-route-independent-green-20261020-a --test --test-concurrency=2 --test-timeout=90000 tests/user-raycast-form-persistence.test.ts tests/user-raycast-navigation-callbacks.test.ts",
+      "exitCode": 0,
+      "tests": 29,
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "path": "/tmp/form-keyed-route-independent-green-20261020-a.log",
+        "sha256": "ad712ac22ca61c5e82d4e67dfe38ba0dee97645a16f6abe834c020a351685978"
+      },
+      "manifest": {
+        "path": "/tmp/form-keyed-route-independent-green-20261020-a-manifest.json",
+        "sha256": "b60c436a22c8b49cdc0d390d853ce9f723147e8ec800fc401a0d9dc4bbea3868"
+      },
+      "processMetadata": {
+        "path": "/tmp/form-keyed-route-independent-green-20261020-a-root.json",
+        "sha256": "bc6aa5209e29a901f1dcac201db5eebaf0367b39ca0b2f1b433da5d0d53802c0"
+      },
+      "inputPinsCapturedBeforeExecution": [
+        {
+          "path": "src/trusted-raycast-compat-api.ts",
+          "sha256": "1407ddd529aeb7baaf525c5a383a47fabe81c254e444c9d8e02424e5fa919ab3",
+          "changed": true
+        },
+        {
+          "path": "src/user-raycast-child.ts",
+          "sha256": "c4304023c3a5042bb4626cd7bf067480a15a7aaab6c17912ae2c6d3bdf554d9b",
+          "changed": false
+        },
+        {
+          "path": "tests/user-raycast-form-persistence.test.ts",
+          "sha256": "c2924ce7763f790a58916521726708a75a8d08572546943794de087d2780f96c",
+          "changed": true
+        },
+        {
+          "path": "tests/user-raycast-navigation-callbacks.test.ts",
+          "sha256": "2e854d1d4ee65d866b4e181ad816fdc46b7c3036a7d17b57bb0f03214465d205",
+          "changed": false
+        }
+      ],
+      "allThreeReviewReferencesApplied": true
+    },
+    "countsOverlap": true,
+    "typecheck": {
+      "label": "form-keyed-route-parent-types-20261020-d",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs form-keyed-route-parent-types-20261020-d node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "log": {
+        "path": "/tmp/form-keyed-route-parent-types-20261020-d.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "manifest": {
+        "path": "/tmp/form-keyed-route-parent-types-20261020-d-manifest.json",
+        "sha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d"
+      },
+      "processMetadata": {
+        "path": "/tmp/form-keyed-route-parent-types-20261020-d-root.json",
+        "sha256": "f2fd17a427e3edada61c7830e20108b03c11909ce0f00d969a1b45081fb01de2"
+      },
+      "exitCode": 0
+    },
+    "reactDoctor": {
+      "label": "form-keyed-route-react-doctor-20261020-d",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs form-keyed-route-react-doctor-20261020-d /Users/taowang/Library/pnpm/global/v11/dee312ef3cea605e84c126c42e9d2f43b934e32e06c6746b080ca8664d159999/node_modules/react-doctor/bin/react-doctor.js src/trusted-raycast-compat-api.ts src/user-raycast-child.ts --no-telemetry --no-score --no-supply-chain --no-cache --no-parallel --no-dead-code --project . --verbose --max-duration 30 --json --output-dir /tmp/form-keyed-route-react-doctor-output-20261020-d",
+      "log": {
+        "path": "/tmp/form-keyed-route-react-doctor-20261020-d.log",
+        "sha256": "acae649697df383493500ea4fb3b257b3b3e1fa2aa1fa8af03974edf2ef51f21"
+      },
+      "manifest": {
+        "path": "/tmp/form-keyed-route-react-doctor-20261020-d-manifest.json",
+        "sha256": "e9df8b34813e9434ab1a96ef41e5e1987cb80ea2d6894ed78c025671b47ae598"
+      },
+      "processMetadata": {
+        "path": "/tmp/form-keyed-route-react-doctor-20261020-d-root.json",
+        "sha256": "fe3a9d02f951bd8c6955296af8520f6ededf00abf76a634d8c3d66900cfb2d72"
+      },
+      "version": "0.9.18",
+      "exitCode": 1,
+      "summary": {
+        "errorCount": 3,
+        "warningCount": 6,
+        "affectedFileCount": 2,
+        "totalDiagnosticCount": 9,
+        "score": null,
+        "scoreLabel": null
+      },
+      "diagnostics": [
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "line": 139,
+          "rule": "no-ref-current-in-render",
+          "severity": "error"
+        },
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "line": 497,
+          "rule": "exhaustive-deps",
+          "severity": "warning"
+        },
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "line": 517,
+          "rule": "rules-of-hooks",
+          "severity": "error"
+        },
+        {
+          "file": "src/trusted-raycast-compat-api.ts",
+          "line": 518,
+          "rule": "rules-of-hooks",
+          "severity": "error"
+        },
+        {
+          "file": "src/user-raycast-child.ts",
+          "line": 255,
+          "rule": "js-set-map-lookups",
+          "severity": "warning"
+        },
+        {
+          "file": "src/user-raycast-child.ts",
+          "line": 282,
+          "rule": "js-set-map-lookups",
+          "severity": "warning"
+        },
+        {
+          "file": "src/user-raycast-child.ts",
+          "line": 283,
+          "rule": "js-set-map-lookups",
+          "severity": "warning"
+        },
+        {
+          "file": "src/user-raycast-child.ts",
+          "line": 284,
+          "rule": "js-set-map-lookups",
+          "severity": "warning"
+        },
+        {
+          "file": "src/user-raycast-child.ts",
+          "line": 698,
+          "rule": "js-set-map-lookups",
+          "severity": "warning"
+        }
+      ],
+      "triage": "Nine candidates are in unchanged code: existing collection ref handling; a field-kind factory constant; lower-case legacy Form.Dropdown component hook classification; bounded child array lookups. No suppressions or broad cleanup. This is not a clean lint result or a measured numeric score regression. Installed scanner used with online score, telemetry, supply-chain scan and caches disabled; no global update/install."
+    },
+    "intermediateRuns": [
+      {
+        "label": "form-keyed-route-parent-green-20261020-a",
+        "passed": 56,
+        "failed": 1,
+        "reason": "A new fixture waited for zero Forms after returning to a root that itself contains a Form. The wait was corrected to observe the root field."
+      },
+      {
+        "label": "form-keyed-route-parent-green-20261020-b",
+        "passed": 89,
+        "failed": 1,
+        "reason": "A fixture passed key:null, which React turns into an explicit string key. Missing-key cases now omit the property."
+      },
+      {
+        "label": "form-keyed-route-parent-green-20261020-c",
+        "passed": 90,
+        "failed": 0,
+        "qualification": "Pre-slot-cap checkpoint; not the final source proof."
+      }
+    ],
+    "processAudits": [
+      {
+        "path": "/tmp/form-keyed-route-parent-process-audit-20261020-a.json",
+        "sha256": "a55a945c98e966baa243e309ba7c4cb5655179038f97621bad4fd6f5b5f3510c"
+      },
+      {
+        "path": "/tmp/form-keyed-route-parent-process-audit-20261020-b.json",
+        "sha256": "ce3592d69ab447164c75ff4c3a5aaf445d9609b4c9fa1d71c99c7367ff3923fc"
+      },
+      {
+        "path": "/tmp/form-keyed-route-parent-process-audit-20261020-c.json",
+        "sha256": "d49e3bb2996f405e427fb590fbe8aba4b264f69a1e60bbcce66d5d6e8fe397c2"
+      },
+      {
+        "path": "/tmp/form-keyed-route-parent-process-audit-20261020-d.json",
+        "sha256": "7b09365173c17e88211c162207d0eaa8e50e6c5076adf205208ddca50c5012ff"
+      }
+    ],
+    "initialDoctorProcessAudit": {
+      "path": "/tmp/form-keyed-route-react-doctor-process-audit-20261020-a.json",
+      "sha256": "169ad8ae139decf98c4e7a611148d8b73f3b1269513298429cec57074f6e3cf7"
+    },
+    "custody": "Every completed parent wrapper/root/group was checked once after termination and returned ESRCH. Test fixtures checked their own child groups. Slot RED helper recorded one empty post-terminal ps snapshot, not ESRCH. Independent reviewer performed its own one-time ESRCH checks; parent did not repeat helper or fixture probes."
+  },
+  "limits": [
+    "Stable mounted-Form order is required. Conditional remount/reordering, speculative or aborted dynamic Form trees are not established as stable identities; abandoned attempts can consume bounded slots.",
+    "The pending policy for unidentified pushed screens is unchanged. Their legacy loss/cross-borrowing risk is not resolved by this keyed-only slice; the broader Form requirement stays partial.",
+    "Generic Main OAuth provider registration/presentation and native-menu SVG support remain open source work.",
+    "The menu lifetime question, real selected-command matrix, guarded browser/native proof, full root tests, final product build/stage/package/notices, installed smoke and human acceptance remain open.",
+    "No screenshot was captured: the required extended-display verification route remains unavailable. No foreground control, native effects, account, Keychain, selected third-party extension execution, installed/profile mutation or push occurred.",
+    "The installed app is unchanged. Restart Electron after a later permitted updated build/install; restarting the old app does not load source changes."
+  ],
+  "fullAcceptance": false,
+  "fullGoalComplete": false
+}

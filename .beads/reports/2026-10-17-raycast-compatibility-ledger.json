@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source42b0ddd1:37groups/131exactclauses reconciled against214current source/testpins;579ledgerpins match. Six confirmed audit findings:3open source gaps(Form loss/cross-view storage, Main genericOAuth, native-menuSVG),1fixed picker source/DOM gap,2fixed documentation/evidence defects. Parent picker143/independent39/noEmit0; FormRED2fail. Two policyquestions and fullsource/behavior/native/guarded/real-command/full-root/build/stage/installed/notices/human acceptance remain open. First-party temporary runtime notice inventory:47packages(46exactcopies/1explicit supplement),458glyphs and16stableinputs; finalpackage/notices/legal clearance remains open.",
+  "checkpoint": "Source 887351aa: explicitly keyed pushed Forms restore and isolate accepted choices using private hashed ancestry and bounded Form slots in stable mount order. Parent 91/91, independent 29/29, noEmit exit 0; four slice findings fixed. The prior audit of 37 groups and 131 clauses remains historical at 42b0ddd1. Two unresolved confirmed source findings (Main generic OAuth and native-menu SVG), partial unidentified/dynamic Forms, two policy questions and all final product/native/installed/human gates remain open. Full implementation is not complete.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "28e9d960ddd9ba0b984f8faf5665027e9bd2ccc28825545f789a453ee296ed0b"
+      "sha256": "1407ddd529aeb7baaf525c5a383a47fabe81c254e444c9d8e02424e5fa919ab3"
     },
     {
       "path": "src/user-raycast-child.ts",
@@ -2331,7 +2331,15 @@
     },
     {
       "path": "tests/user-raycast-form-persistence.test.ts",
-      "sha256": "a661ace6d70286f4279dc1c2abc8cb50590675b511a2fe2a91db2df475e732c9"
+      "sha256": "c2924ce7763f790a58916521726708a75a8d08572546943794de087d2780f96c"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-keyed-form-routes.json",
+      "sha256": "332ddeb86fe30764027a3d419fc0269b10a52d8f4c8330ed907553ace579cdde"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-keyed-form-routes.md",
+      "sha256": "9566a6a3b0d2c7413bf3a40849064c7e1442921b242fd451168a43f17e5ddf57"
     }
   ],
   "verification": {
@@ -8937,13 +8945,12 @@
       "fullAcceptance": false
     },
     "currentSourceGapDisposition": {
-      "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
+      "sourceCommit": "887351aa3ccc832619f8c7a161c7d53edf5eb6b6",
       "priorCensus": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
       "sourceCapacityResolved": ".beads/reports/2026-10-20-raycast-source-capacity.md",
       "pickerValueResolved": ".beads/reports/2026-10-20-raycast-picker-selected-value.md",
-      "confirmedRemainingSourceGaps": 3,
+      "confirmedRemainingSourceGaps": 2,
       "knownGaps": [
-        "Pushed Form stored-value loss and cross-view borrowing",
         "Main generic OAuth registration/presenter",
         "Native-menu SVG"
       ],
@@ -8954,7 +8961,18 @@
       ],
       "fullAcceptance": false,
       "memberEvidenceAccountedFor": true,
-      "memberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md"
+      "memberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
+      "priorDisposition": {
+        "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
+        "confirmedRemainingSourceGaps": 3,
+        "knownGaps": [
+          "Pushed Form stored-value loss and cross-view borrowing",
+          "Main generic OAuth registration/presenter",
+          "Native-menu SVG"
+        ]
+      },
+      "keyedFormsResolved": ".beads/reports/2026-10-20-raycast-keyed-form-routes.md",
+      "partialFormCapability": "Keyed fixed; unidentified-screen policy and dynamic Form ordering/remount identity remain unresolved. The full Form requirement remains partial."
     },
     "pickerSelectedValue": {
       "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
@@ -8996,7 +9014,12 @@
       "memberEvidenceReconciliationComplete": true,
       "fullSourceReviewComplete": false,
       "allBehaviorsVerified": false,
-      "fullAcceptance": false
+      "fullAcceptance": false,
+      "historicalCheckpoint": true,
+      "supersededSourcePaths": [
+        "src/trusted-raycast-compat-api.ts",
+        "tests/user-raycast-form-persistence.test.ts"
+      ]
     },
     "runtimeNoticeInventory": {
       "beads": "tockteam-qwzg.7.6",
@@ -9016,6 +9039,22 @@
       "firstPartyTemporaryBuildOnly": true,
       "finalPackageInspected": false,
       "legalClearance": false,
+      "fullAcceptance": false
+    },
+    "keyedFormRoutes": {
+      "sourceCommit": "887351aa3ccc832619f8c7a161c7d53edf5eb6b6",
+      "beads": "tockteam-qwzg.8.3.5.4.1",
+      "report": ".beads/reports/2026-10-20-raycast-keyed-form-routes.md",
+      "proof": ".beads/reports/2026-10-20-raycast-keyed-form-routes.json",
+      "parentPassed": 91,
+      "independentPassed": 29,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "confirmedFindings": 4,
+      "fixed": 4,
+      "openConfirmedIntroducedFindings": 0,
+      "unidentifiedScreenPolicyResolved": false,
+      "dynamicFormOrderVerified": false,
       "fullAcceptance": false
     }
   },
@@ -9534,12 +9573,17 @@
         "installed": "not-verified",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
         "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
-        "currentConfirmedSourceGaps": [
-          "remembered-pushed-forms"
+        "currentConfirmedSourceGaps": [],
+        "keyedFormRoutes": ".beads/reports/2026-10-20-raycast-keyed-form-routes.md",
+        "resolvedKeyedSourceGaps": [
+          "remembered-pushed-forms:explicit-keyed-ancestry"
+        ],
+        "pendingPolicies": [
+          "Unidentified pushed Form screen persistence"
         ]
       },
       "beads": "tockteam-qwzg.8.3.5",
-      "limitations": "Root stable-mounted-order persistence remains supported by its existing bounded proofs. New public tests at d76f3278 reproduce two unfixed failures: accepted choices are lost when the same explicitly keyed pushed editor is reopened, and a different keyed editor can borrow those choices across a cold child restart. Stable dynamic identity design and the unidentified-screen policy remain unresolved. No ambiguous stored-value migration or route guessing is included. Full native/installed/human persistence acceptance remains open.",
+      "limitations": "Stable mounted-Form order is required. Conditional remount/reordering, speculative or aborted dynamic Form trees are not established as stable identities; abandoned attempts can consume bounded slots. The pending policy for unidentified pushed screens is unchanged. Their legacy loss/cross-borrowing risk is not resolved by this keyed-only slice; the broader Form requirement stays partial. Keyed routes passed public hot/cold/nested/multiple-Form/legacy-preservation/bounded-slot checks. Native, installed and human persistence acceptance remain open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
