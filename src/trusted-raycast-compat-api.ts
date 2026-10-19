@@ -26,7 +26,13 @@ import { projectUserRaycastEmptyView } from './user-raycast-empty-view.ts'
 import { projectUserRaycastListAccessories } from './user-raycast-list-accessories.ts'
 import { projectUserRaycastGridAccessory } from './user-raycast-grid-accessory.ts'
 import { projectUserRaycastDetailLabel, projectUserRaycastDetailTag } from './user-raycast-detail-metadata.ts'
-import { UserRaycastIcon as Icon, UserRaycastColor as Color } from './user-raycast-image-constants.ts'
+import { UserRaycastIcon as Icon, UserRaycastColor } from './user-raycast-image-constants.ts'
+const Color = Object.freeze({
+  ...UserRaycastColor,
+  // The deprecated Dynamic member uses TockTeam's existing CSS tint/contrast policy.
+  // The nine literal enum values keep their separately pinned declaration metadata.
+  Brown: Object.freeze({ light: 'brown', dark: 'brown' }),
+})
 export { Icon, Color }
 import { createUserRaycastOAuthClients } from './user-raycast-oauth-client.ts'
 import type { UserRaycastOAuthCredentialProvider, UserRaycastOAuthRegistrationProvider, UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
