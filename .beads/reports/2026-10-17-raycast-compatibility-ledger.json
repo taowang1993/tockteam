@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Text-size source c8b3b50b after Form activation683a7ff1: immutable validated medium/large API snapshot, selected-child fixed normal logical medium before import. Public3RED/GREEN, parent84pass9skip93total/compiler0, independent47;377pins. Full37 audit and goal false; native/guardedDesktop/installed/real-command/human/final gates open.",
+  "checkpoint": "Helper-mode source 695a71da: reviewed owner execute survives publicAPI/Git/private copies/approval/reopen/rollback/snapshot; legacy byte digests unchanged. First-party helper Unicode/exit23/cancel proof; parent200/independent55/compiler0;385pins. Full37 audit and goal false; source-build assets/outputs and native/guardedDesktop/installed/real-command/human/final gates open.",
   "goal": {
     "active": true,
     "id": null,
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "584a6f9a4051512ada61c0c1a708536c68dbcf6c2a691c204a972c48f67bb51e"
+      "sha256": "b99a5dd4558c31fbdad359b5437cfe4100a5e30cb2c6f480f0c96661a76f5dd5"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -1487,7 +1487,7 @@
     },
     {
       "path": "src/trusted-raycast-artifact-admission.ts",
-      "sha256": "6f044a007af244f6866186f3c3628559c8fe63673654a9179f7a490faf20682d"
+      "sha256": "7138044ad8a726ded76601351169caac1ab246c7986ea012ac586dce95b504b5"
     },
     {
       "path": "src/user-raycast-owned-directory.ts",
@@ -1524,6 +1524,38 @@
     {
       "path": "tests/user-raycast-text-size.test.ts",
       "sha256": "aa6486218174c32e81d899c93463b2bf9f53c1c0799ab9c172f40dec073fee2a"
+    },
+    {
+      "path": "src/user-raycast-file-modes.ts",
+      "sha256": "7e8dde5e6f5c2567b13cc7e63f2aad16378dbd366a67a4d80d1ab67151c04022"
+    },
+    {
+      "path": "src/user-raycast-git-source.ts",
+      "sha256": "1e7cba764c8723fafc06b166d0a0b27298dc02eb506bee2f538970967654d827"
+    },
+    {
+      "path": "src/user-raycast-registry.ts",
+      "sha256": "32544c9daf518e736eff7c6ec12b3453b1e8effa48b78dbe8816422b336b324d"
+    },
+    {
+      "path": "src/user-raycast-source-build.ts",
+      "sha256": "7df9a94337fbb7d973ced36ce707ce2f386c5b7b5b1846bfa199163e710d8f5b"
+    },
+    {
+      "path": "tests/user-raycast-helper-modes.test.ts",
+      "sha256": "05f1a253c91bcc0d78b72031e352976108a6dfa5fc6bfa931e2b6a5191d0ec4b"
+    },
+    {
+      "path": "tests/user-raycast-helper-runtime.test.ts",
+      "sha256": "38c213c454688619b80a11b4d72acfee1328ff527bd7e97dd5e60d6b03cb1c13"
+    },
+    {
+      "path": "tests/user-raycast-helper-source-modes.test.ts",
+      "sha256": "d836363132a3e89ba1c6492fd244b68a5fbb70919687138a37cf7dec70a17ab8"
+    },
+    {
+      "path": "tests/user-raycast-source-build.test.ts",
+      "sha256": "578a96713e31bc3cc2833b6665dfcdd4011f362b2a5ec1c806793308bdcebbd2"
     }
   ],
   "verification": {
@@ -7019,6 +7051,19 @@
       "native": false,
       "installed": false,
       "humanAcceptance": false
+    },
+    "helperModes": {
+      "sourceCommit": "695a71dae94ef10b79f8c71cb8fba95a61efac8d",
+      "evidence": ".beads/reports/2026-10-19-raycast-helper-modes.md",
+      "proof": ".beads/reports/2026-10-19-raycast-helper-modes.json",
+      "beads": "tockteam-qwzg.8.30",
+      "finiteSourceScopeComplete": true,
+      "parentPassed": 200,
+      "independentPassed": 55,
+      "compilerExit": 0,
+      "native": false,
+      "installed": false,
+      "humanAcceptance": false
     }
   },
   "requirements": [
@@ -8405,7 +8450,8 @@
       "verification": {
         "source": "tests/user-raycast-install.test.ts",
         "ownedPreview": "historical-only",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "helperModes": ".beads/reports/2026-10-19-raycast-helper-modes.md"
       },
       "beads": "tockteam-qwzg.4",
       "limitations": "Historical selected-command proof; broader commands/recovery/final matrix unproven; protected install sources require current authority",
@@ -8443,10 +8489,11 @@
       "verification": {
         "source": "not-verified",
         "ownedPreview": "not-verified",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "helperModes": ".beads/reports/2026-10-19-raycast-helper-modes.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Assets/support checkpoint exists; general helper mode/admission and full recovery remain",
+      "limitations": "Reviewed regular-file execute-mode source gap addressed. General source-build asset/helper outputs remain incomplete; actual third-party/native binary, signing, guarded Desktop, installed, real-command and human acceptance remain open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -8464,8 +8511,18 @@
         "confirmedGapIds": [
           "helpers-mode"
         ],
-        "freshTestsRun": false
-      }
+        "freshTestsRun": false,
+        "currentGapDisposition": {
+          "helpers-mode": {
+            "sourceCommit": "695a71dae94ef10b79f8c71cb8fba95a61efac8d",
+            "evidence": ".beads/reports/2026-10-19-raycast-helper-modes.md",
+            "status": "Finite regular-file mode/identity/install/first-party-helper slice addressed; native-helper/product acceptance remains partial."
+          }
+        }
+      },
+      "completedMembers": [
+        "Mode-bound approved regular helpers through source intake, private source copy, reviewed install transfer/reopen/recovery/snapshot; actual first-party Node helper execution/failure/cancellation. No silent lifecycle execution."
+      ]
     },
     {
       "id": "node-runtime",
