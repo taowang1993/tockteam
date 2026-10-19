@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "beads": "tockteam-qwzg.8.39",
+  "sourceCommit": "5ef46e64623debea74608d5343dd0a8b12662f82",
+  "sourcePins": [
+    {
+      "path": "tests/user-raycast-node-websocket.test.ts",
+      "sha256": "64cb72552532815b973330b354fdad157857449c22caa6bae04b72dfafb46925"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-node-network.ts",
+      "sha256": "32fd3d1b30c494861785895fb2eefdc029762c12e12cca1dc073c64be759f200"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "sha256": "0c53abf248bedaa6b281b1b31c8cc70b73c8e63d742eb46ad7a97c550f9b3e5c"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "sha256": "c4304023c3a5042bb4626cd7bf067480a15a7aaab6c17912ae2c6d3bdf554d9b"
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "1407ddd529aeb7baaf525c5a383a47fabe81c254e444c9d8e02424e5fa919ab3"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "sha256": "d6d1537e56f5b33f5f6295285b4ccb50a7722c67c125c3f09761bb452b79f832"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "sha256": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056"
+    }
+  ],
+  "productionSourceChanged": false,
+  "newDependency": false,
+  "productionBehavioralRed": false,
+  "redQualification": "Characterization of existing real Node behavior; all new cases passed without a runtime implementation change.",
+  "confirmedFindings": 1,
+  "fixed": 1,
+  "remainingConfirmedFindings": 0,
+  "confirmedProductionBugs": 0,
+  "findings": [
+    {
+      "severity": "P3",
+      "title": "Draft custody receipt transcribed the wrong temporary-root paths",
+      "impact": "The five path observations in receipt A did not identify the actual launched fixtures, so they could not prove their absence.",
+      "path": "/tmp/raycast-node-wss-helper-custody-20261020-a.json",
+      "status": "Fixed in receipt B: exact paths were extracted programmatically from the successful log and freshly checked absent. Parent compared all five paths and artifact hashes. Receipt A is retained only as rejected historical metadata; its root observations are not used."
+    }
+  ],
+  "measured": {
+    "refusal": {
+      "opened": false,
+      "errorSeen": true,
+      "closeCode": 1006,
+      "clean": false,
+      "refusalBeforeUpgrade": true,
+      "liveListenerReached": true
+    },
+    "trustedEcho": {
+      "bytes": 32768,
+      "sha256": "a850e88e10926ff85b80440d83243a43de7b6b56e073713d93764c6a95c70c18",
+      "maskedFrames": 2,
+      "responseFragments": 2,
+      "closeCode": 1000,
+      "closeReason": "fixture-finished",
+      "clean": true
+    },
+    "trust": "The first-party command appends only the public fixture CA to its existing default CA list in its own Node thread. A separate fresh selected-command child still refuses the same live TLS listener. The fixture private key is not copied to command assets.",
+    "retirement": "Manager closes the selected view child before the server observes one incoming end and close; timeout count must remain zero. Server fixture cleanup occurs later."
+  },
+  "verification": {
+    "helper": {
+      "label": "raycast-node-wss-helper-20261020-a",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-node-wss-helper-20261020-a --test --test-concurrency=1 --test-timeout=45000 tests/user-raycast-node-websocket.test.ts",
+      "log": {
+        "path": "/tmp/raycast-node-wss-helper-20261020-a.log",
+        "sha256": "c8c91be9e3851fc1895e35e23c0680853cd741180fa9d5146948ccc9e6f20f5a"
+      },
+      "manifest": {
+        "path": "/tmp/raycast-node-wss-helper-20261020-a-manifest.json",
+        "sha256": "0849bd32d10746029db4410f9057338f2c14f4b65a8d3fca769de88a0ba65d3e"
+      },
+      "processMetadata": {
+        "path": "/tmp/raycast-node-wss-helper-20261020-a-root.json",
+        "sha256": "51423750b8e53c45ec6078dcf4830f9d8488e049268492308a25aa9a0b6b67d9"
+      },
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "custody": {
+        "path": "/tmp/raycast-node-wss-helper-custody-20261020-b.json",
+        "sha256": "fac69a6cfce2bd426fe27433404b29fb23200c1c08fe0bc9033f03f955671c28"
+      }
+    },
+    "parent": {
+      "label": "raycast-node-wss-parent-20261020-a",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-node-wss-parent-20261020-a --test --test-concurrency=2 --test-timeout=40000 tests/user-raycast-node-tls.test.ts tests/user-raycast-node-websocket.test.ts tests/user-raycast-node-dgram.test.ts tests/user-raycast-node-network-retirement.test.ts",
+      "log": {
+        "path": "/tmp/raycast-node-wss-parent-20261020-a.log",
+        "sha256": "2a42862bb4222d9fd2ec29d7a9eefd1a9c9c8902e4e1ab75cd03ee00a34e68a3"
+      },
+      "manifest": {
+        "path": "/tmp/raycast-node-wss-parent-20261020-a-manifest.json",
+        "sha256": "345e10d75ef7d94a8ec74555c81decf6af7fae3662000b6d33cc29c5c245e1a0"
+      },
+      "processMetadata": {
+        "path": "/tmp/raycast-node-wss-parent-20261020-a-root.json",
+        "sha256": "d4acb65d34bb443799bd3a614ea63eb1fcd08586680196565d34a26712e669cc"
+      },
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "independent": {
+      "receipt": {
+        "path": "/tmp/raycast-node-wss-independent-review-20261020-a.json",
+        "sha256": "7901b5d4d19e444b0c78441dc8427ba4b0a0aacb3323e4efd1a39fdeae9d019e"
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-node-wss-independent-20261020-a --test --test-concurrency=2 --test-timeout=90000 tests/user-raycast-node-websocket.test.ts",
+      "exitCode": 0,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/raycast-node-wss-independent-20261020-a.log",
+      "logSha256": "917d493b648a4f5ce407dd5affecac01dcf1d385a1cf56776fcae8bc4072a073",
+      "manifest": "/tmp/raycast-node-wss-independent-20261020-a-manifest.json",
+      "manifestSha256": "366d3a6c29229c2f493e8b832c28dad2b04964f49dcbf501ee5b0ec36e8de335",
+      "rootReceipt": "/tmp/raycast-node-wss-independent-20261020-a-root.json",
+      "rootReceiptSha256": "4bc6c9da534e1948de491fa74df6a1b135b7543f5f34e58275a53ced08208935",
+      "wrapperPid": 4404,
+      "rootGroupPid": 4405,
+      "custodyProbe": {
+        "wrapper": "ESRCH",
+        "root": "ESRCH",
+        "negativeGroup": "ESRCH",
+        "probedOnceAfterTerminal": true
+      },
+      "preRunInputPins": {
+        "tests/user-raycast-node-websocket.test.ts": "64cb72552532815b973330b354fdad157857449c22caa6bae04b72dfafb46925",
+        "tests/fixtures/user-raycast-node-network.ts": "32fd3d1b30c494861785895fb2eefdc029762c12e12cca1dc073c64be759f200",
+        "src/user-raycast-install.ts": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72",
+        "src/user-raycast-manager.ts": "0c53abf248bedaa6b281b1b31c8cc70b73c8e63d742eb46ad7a97c550f9b3e5c",
+        "scripts/user-raycast-build.mjs": "d6d1537e56f5b33f5f6295285b4ccb50a7722c67c125c3f09761bb452b79f832",
+        "scripts/trusted-raycast-process.mjs": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056",
+        "plugins/trusted-raycast/vendor/google-translate.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "/tmp/tockteam-raycast-swatch-run.mjs": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd",
+        ".stage/node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      "confirmedSourceFindings": 0,
+      "allThreeReviewReferencesApplied": true
+    },
+    "countsOverlap": true,
+    "typecheck": {
+      "label": "raycast-node-wss-types-20261020-a",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-node-wss-types-20261020-a node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "log": {
+        "path": "/tmp/raycast-node-wss-types-20261020-a.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "manifest": {
+        "path": "/tmp/raycast-node-wss-types-20261020-a-manifest.json",
+        "sha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d"
+      },
+      "processMetadata": {
+        "path": "/tmp/raycast-node-wss-types-20261020-a-root.json",
+        "sha256": "231d9d0ca6d1a8b7cd0cf6556744f1338d1a107fbf5d94ba6ed911cc683be542"
+      },
+      "exitCode": 0
+    },
+    "runtime": {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    "nodeVersion": "v24.20.0",
+    "parentCustody": {
+      "path": "/tmp/raycast-node-wss-parent-custody-20261020-a.json",
+      "sha256": "bda05165261d71b45c7837f08189328da1c44a7dace9197177b3adbfad12272f"
+    },
+    "fixtureRoots": [
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-echo-Ziw5cH",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-port-release-dHeKCO",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-retirement-4mPhih",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-tls-UkAzU7",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-Tmw6Qi",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-retirement-VhGaSB",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-tls-TJnUi7",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-trust-isolation-dvPpu1",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-tls-retirement-xX3DBb",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-BuYIB5",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-retirement-f4U17e",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-tls-AnyKUa",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-trust-isolation-B76Oee",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-tls-retirement-Chit55",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-aRWUeV",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-retirement-3rjEw2",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-tls-7UTf2Q",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-trust-isolation-o597Mz",
+        "exists": false
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-tls-retirement-D0ILt8",
+        "exists": false
+      }
+    ],
+    "custodyQualification": "Parent wrapper/root/group pairs were probed once after completion and returned ESRCH. Independent reviewer performed its own one-time ESRCH checks. Helper recorded one empty post-terminal ps snapshot, not ESRCH; B adds fresh exact-directory absence checks without repeating any PID probes. Fixture command/certificate groups were checked by their own teardown; parent did not re-probe them.",
+    "rejectedMetadata": {
+      "path": "/tmp/raycast-node-wss-helper-custody-20261020-a.json",
+      "sha256": "7a2b4a9c5c4d421fe1724ce82c408a090c74092d39820d83b049c7dfdf91b8d4"
+    }
+  },
+  "references": [
+    {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v24.20.0/doc/api/tls.md",
+      "contract": "setDefaultCACertificates modifies defaults only in the current Node thread; previously cached sessions are unaffected."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v24.20.0/doc/api/globals.md",
+      "contract": "The built-in global WebSocket is browser-compatible; the fixture uses it without a transport shim."
+    }
+  ],
+  "limits": [
+    "Only numeric loopback peers, one-day fixture certificates and first-party command code were used. No system trust store, Keychain, insecure TLS bypass, external provider or selected third-party command execution was used.",
+    "Fresh-child isolation does not prove default-CA revocation of cached sessions. Host trust configuration, broader TLS versions/ciphers, mDNS/multicast/DNS/LAN, descriptor exhaustion, escaped descendants, large/long-running behavior and full Node acceptance remain unverified.",
+    "Client/fixture deadlines are failure guards, not a hard kernel-I/O, total process-memory or caller-cancellation guarantee. Timeout and failed-cleanup branches were not fault-induced.",
+    "No UI/product/runtime/dependency/profile/installed change, GUI/native effect, full-root/build/stage/package/installed smoke or push occurred. Screenshot verification does not apply to this test-only change.",
+    "The two policy questions, generic Main OAuth source setup, native-menu SVG, the real command matrix and final native/installed/human acceptance remain open. Full 37-group scope is unchanged."
+  ],
+  "fullAcceptance": false,
+  "fullGoalComplete": false
+}

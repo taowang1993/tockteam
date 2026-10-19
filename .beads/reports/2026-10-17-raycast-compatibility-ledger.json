@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 887351aa: explicitly keyed pushed Forms restore and isolate accepted choices using private hashed ancestry and bounded Form slots in stable mount order. Parent 91/91, independent 29/29, noEmit exit 0; four slice findings fixed. The prior audit of 37 groups and 131 clauses remains historical at 42b0ddd1. Two unresolved confirmed source findings (Main generic OAuth and native-menu SVG), partial unidentified/dynamic Forms, two policy questions and all final product/native/installed/human gates remain open. Full implementation is not complete.",
+  "checkpoint": "Test 5ef46e64: first-party WSS trust/refusal, exact 32 KiB binary fragments and timeout-free owner retirement verified; helper 4/4, parent network 8/8, independent 4/4 and noEmit exit 0. Existing runtime and dependencies unchanged. One draft custody metadata defect fixed. Keyed Form source 887351aa remains verified at its bounded scope. Two confirmed source gaps (Main generic OAuth/native-menu SVG), partial unidentified/dynamic Forms, two policy questions and all final product/native/installed/human gates remain open. Full implementation is not complete.",
   "goal": {
     "active": true,
     "id": null,
@@ -1823,7 +1823,7 @@
     },
     {
       "path": "tests/user-raycast-node-websocket.test.ts",
-      "sha256": "149071b1b4722b708db426fefbe93923c4c900d1fc676d97a7c66138e115084d"
+      "sha256": "64cb72552532815b973330b354fdad157857449c22caa6bae04b72dfafb46925"
     },
     {
       "path": "tests/user-raycast-node-dgram.test.ts",
@@ -2340,6 +2340,14 @@
     {
       "path": ".beads/reports/2026-10-20-raycast-keyed-form-routes.md",
       "sha256": "9566a6a3b0d2c7413bf3a40849064c7e1442921b242fd451168a43f17e5ddf57"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-node-wss.json",
+      "sha256": "d8237321fabeff1a5b2e3dcceeb23864d749cfecfe4a33d10fc7aa52f4fcd511"
+    },
+    {
+      "path": ".beads/reports/2026-10-20-raycast-node-wss.md",
+      "sha256": "b9450a341e654482cdf51924a6da2578e7135a64b45e9183836b993a056e9ad4"
     }
   ],
   "verification": {
@@ -8086,7 +8094,9 @@
       "actualDesktop": false,
       "installed": false,
       "humanAcceptance": false,
-      "goalComplete": false
+      "goalComplete": false,
+      "historicalCheckpoint": true,
+      "expandedBy": ".beads/reports/2026-10-20-raycast-node-wss.md"
     },
     "actionPanelSearch": {
       "sourceCommit": "0ab6a4c0ad8f35a6a93a248a04dc7f7bb36ed43f",
@@ -9018,7 +9028,8 @@
       "historicalCheckpoint": true,
       "supersededSourcePaths": [
         "src/trusted-raycast-compat-api.ts",
-        "tests/user-raycast-form-persistence.test.ts"
+        "tests/user-raycast-form-persistence.test.ts",
+        "tests/user-raycast-node-websocket.test.ts"
       ]
     },
     "runtimeNoticeInventory": {
@@ -9055,6 +9066,22 @@
       "openConfirmedIntroducedFindings": 0,
       "unidentifiedScreenPolicyResolved": false,
       "dynamicFormOrderVerified": false,
+      "fullAcceptance": false
+    },
+    "nodeSecureWebsocket": {
+      "sourceCommit": "5ef46e64623debea74608d5343dd0a8b12662f82",
+      "beads": "tockteam-qwzg.8.39",
+      "report": ".beads/reports/2026-10-20-raycast-node-wss.md",
+      "proof": ".beads/reports/2026-10-20-raycast-node-wss.json",
+      "helperPassed": 4,
+      "parentPassed": 8,
+      "independentPassed": 4,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "confirmedMetadataFindings": 1,
+      "fixed": 1,
+      "confirmedProductionBugs": 0,
+      "productionChanges": false,
       "fullAcceptance": false
     }
   },
@@ -10812,10 +10839,11 @@
         "ownedRuntime": ".beads/reports/2026-10-19-raycast-node-runtime.md",
         "ownedNetworkRuntime": ".beads/reports/2026-10-19-raycast-node-network.md",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
-        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md"
+        "currentMemberEvidenceAudit": ".beads/reports/2026-10-20-raycast-member-evidence-audit.md",
+        "ownedSecureWebsocket": ".beads/reports/2026-10-20-raycast-node-wss.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Real Node remains intact. Earlier11-byte file/HTTP/TCP/WASM/descendant characterization is supplemented by finite TLS/HTTPS/WebSocket/UDP source fixtures. WSS/custom global-WebSocket trust, broad TLS/mDNS/DNS/LAN/descriptors/large/long-running/escaped-child behavior, pinned real-command matrix and final native/installed/human acceptance remain unverified. Initial32KiB UDP fixture received host EMSGSIZE; final8KiB proof is not a broader packet-size guarantee.",
+      "limitations": "Real Node remains intact. Finite first-party file/HTTP/TCP/WASM/descendant, TLS/HTTPS, plain and secure global WebSocket, and loopback UDP checks exist. WSS now covers default fixture-certificate refusal, child-thread CA addition, fresh-child trust isolation, exact 32 KiB fragmented binary echo and timeout-free owner retirement. Host/system trust, cached-session revocation, broader TLS/mDNS/multicast/DNS/LAN/descriptors/large/long-running/escaped-child behavior, the pinned real-command matrix and final native/installed/human acceptance remain unverified. The prior 8 KiB UDP result does not imply a broader packet-size guarantee.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -10836,7 +10864,8 @@
       },
       "completedMembers": [
         "First-party actual selected child has finite file/HTTP/TCP/WASM computation and incremental-stdin descendant normal-cleanup characterization; no broader Node/real-command/installed claim.",
-        "Actual selected first-party child: explicit TLS trust/hostname refusal, exact2MiB HTTPS plus backpressure/abort, masked32KiB binary WebSocket fragment/close/refusal,8KiB loopback UDP and exact port release; owner-close TLS/HTTPS/WebSocket peers verified. Test-only characterization, no broad runtime/native/installed acceptance."
+        "Actual selected first-party child: explicit TLS trust/hostname refusal, exact2MiB HTTPS plus backpressure/abort, masked32KiB binary WebSocket fragment/close/refusal,8KiB loopback UDP and exact port release; owner-close TLS/HTTPS/WebSocket peers verified. Test-only characterization, no broad runtime/native/installed acceptance.",
+        "Actual selected first-party child: finite WSS default refusal, explicit child-thread fixture CA trust, exact masked/fragmented 32 KiB echo and clean close; fresh-child isolation and timeout-free selected-view retirement. No production runtime change or broader acceptance claim."
       ]
     },
     {
