@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Preferences preparation at 91ccbc95: per-entry authenticated yields, immediate editor reservation and owner/abort/dismiss/replacement fences. Same-tool65 near-capacity gap 1555.2ms→100.5ms; wall median 1551.5ms→1538.4ms, scheduling-only claim. Parent135/135, independent135/135, compiler0;10 write:false graphs248matching inputs,367current pins. One fixed P2; no unresolved finding in finite slice. Main menu-refresh/functional-private-metadata/depth/cold/actualDesktop/installed/full37 audit and Goal remain open.",
+  "checkpoint": "Menu roster baseline at739d98d1: actual Desktoprestore gap1918.0ms and extractedMain realScheduler.sync gap1914.1ms for65nearcapacity current/previous view-only installs with0activatedmenus/0native/runtime calls. Two confirmedP2 UNFIXED; followup.8.13.8.1.4 open. Benchmark-only change, smoke/max0 and exact2root/process cleanup,369currentpins/37uniquegroups. Prior preferencesfix91ccbc95 remains saved and finite; fullGoal/requirements/native/Desktop/installed/active64 gates stayopen.",
   "goal": {
     "active": true,
     "id": null,
@@ -1479,11 +1479,19 @@
     },
     {
       "path": "scripts/user-raycast-roster-benchmark.mjs",
-      "sha256": "9da540b28c2516231e584fa956946d1f248186ff3161486fe526b2fd74f806fb"
+      "sha256": "a5054973584a4e39a3d5641fbd3e5f422f3620371ca5e187b536ae149e114949"
     },
     {
       "path": "tests/user-raycast-install-selection.test.ts",
       "sha256": "6714021f5a5a402a702d6b1fc556ecbd847285918e9aa7602ba77bc498530b1a"
+    },
+    {
+      "path": "src/trusted-raycast-artifact-admission.ts",
+      "sha256": "6f044a007af244f6866186f3c3628559c8fe63673654a9179f7a490faf20682d"
+    },
+    {
+      "path": "src/user-raycast-owned-directory.ts",
+      "sha256": "69aa4357531040bb63426f314e56ec45e74321cab8acf4b8dd6d1f4241f2dea7"
     }
   ],
   "verification": {
@@ -6738,6 +6746,61 @@
       "actualDesktop": false,
       "installed": false,
       "humanAcceptance": false,
+      "goalComplete": false,
+      "historical": true,
+      "laterBenchmarkFollowup": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md"
+    },
+    "nearCapacityMenuRosterBaseline": {
+      "report": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md",
+      "proof": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.json",
+      "sourceCheckpoint": "739d98d146e821b2d6c09a86819727c5b5d20af8",
+      "beads": "tockteam-qwzg.8.13.8.1.3",
+      "fixIssue": "tockteam-qwzg.8.13.8.1.4",
+      "confirmedUnfixedFindings": 2,
+      "metrics": {
+        "rootLoadIndexedItems": {
+          "samples": 3,
+          "medianWallMs": 1324.1827090000006,
+          "largestEventLoopGapMs": 26.15270899999814
+        },
+        "chosenFallbackSearch": {
+          "samples": 3,
+          "medianWallMs": 627.4709590000057,
+          "largestEventLoopGapMs": 22.50379200000316
+        },
+        "readOnlyOwnLinkResolution": {
+          "samples": 3,
+          "medianWallMs": 695.4412080000002,
+          "largestEventLoopGapMs": 45.71058400000038
+        },
+        "managementSelectionState": {
+          "samples": 3,
+          "medianWallMs": 2044.9852089999986,
+          "largestEventLoopGapMs": 36.63041700000031
+        },
+        "preferencePreparationToPublish": {
+          "samples": 3,
+          "medianWallMs": 1458.4797500000022,
+          "largestEventLoopGapMs": 96.69058299999597
+        },
+        "inertDesktopMenuRestore": {
+          "samples": 3,
+          "medianWallMs": 1910.3479999999981,
+          "largestEventLoopGapMs": 1918.0351659999942
+        },
+        "mainMenuRefreshSync": {
+          "samples": 3,
+          "medianWallMs": 1907.9201669999966,
+          "largestEventLoopGapMs": 1914.1182079999999
+        }
+      },
+      "sourceGuardInputs": 21,
+      "benchmarkRootsAbsent": true,
+      "recordedRunnersStopped": 2,
+      "activeMenus": 0,
+      "activeMenuReconciliationMeasured": false,
+      "actualDesktop": false,
+      "installed": false,
       "goalComplete": false
     }
   },
@@ -7310,7 +7373,8 @@
         "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
         "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
         "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
-        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
+        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+        "menuRosterBaseline": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md"
       },
       "beads": "tockteam-qwzg.8",
       "metadataBeads": "tockteam-qwzg.8.12",
@@ -7355,7 +7419,8 @@
         "ownedPreview": "historical-only",
         "installed": "not-verified",
         "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
-        "imageConstants": ".beads/reports/2026-10-18-raycast-alert-artwork.md"
+        "imageConstants": ".beads/reports/2026-10-18-raycast-alert-artwork.md",
+        "menuRosterBaseline": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md"
       },
       "beads": "tockteam-qwzg.8",
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
@@ -7394,7 +7459,8 @@
         "installed": "not-verified",
         "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
         "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md",
-        "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md"
+        "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
+        "menuRosterBaseline": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. General live native text/row/icon reconciliation, full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified.",
@@ -7588,7 +7654,8 @@
         "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
         "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
         "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
-        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
+        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+        "menuRosterBaseline": ".beads/reports/2026-10-19-raycast-menu-roster-baseline.md"
       },
       "beads": "tockteam-qwzg.7",
       "limitations": "Current typecheck passes after the separately recorded repair. Final full-root/build/stage, guarded full Desktop/installed, real-command matrix and human acceptance remain unverified."
