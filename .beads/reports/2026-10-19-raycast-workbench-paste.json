@@ -1,0 +1,846 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "Own TockTeam browser-document Paste source",
+  "sourceCommit": "bdc47a157abc779ac26aa1c07fb1bd5490d3a3ef",
+  "baseline": "9b1709923ad5db86bffb3721459162c174c62e8f",
+  "beads": "tockteam-qwzg.8.35.1",
+  "parentBeads": "tockteam-qwzg.8.35",
+  "goalComplete": false,
+  "fullPasteSourceComplete": false,
+  "scope": {
+    "originalOwnBrowserDocument": true,
+    "immutableTockTutorNoteOrOriginalSelection": false,
+    "menuAndBackgroundUseFreshExternalTarget": true,
+    "canonicalTextNumberHtmlFile": true,
+    "oneCurrentAction": true,
+    "expectedBlurAfterDispatch": true,
+    "documentIdentityAfterShow": true,
+    "externalNativePasteDispatchUsedForOwnTarget": false
+  },
+  "verification": {
+    "red": {
+      "label": "raycast-workbench-main-red-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-main-red-20261019 --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-workbench-paste-main.test.ts",
+      "exitCode": 1,
+      "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-main-red-20261019-root.json",
+      "receiptSha256": "fdaeef6207f05bcfa41d2e90188fd063ece19686a1f6023da9f67b7db7e72419",
+      "manifestPath": "/tmp/raycast-workbench-main-red-20261019-manifest.json",
+      "manifestSha256": "55fb7bc81a7dc7a7c6b8c1a1654de212956606b34c45014429c9e916acc9d47d",
+      "logPath": "/tmp/raycast-workbench-main-red-20261019.log",
+      "logSha256": "bd6b4b06fc6e2360b52097f5fc73173766b0b3f5a63a8ad1abba40c33853eb7e",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "filesCurrent": false,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-paste-main.test.ts",
+          "sha256": "c06f4dcba0f1c11019b681d7abad1a8f76205d0367d76ff8d8104d913133cb65"
+        }
+      ]
+    },
+    "focused": {
+      "label": "raycast-workbench-focused-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-focused-20261019 --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-workbench-paste-main.test.ts tests/user-raycast-workbench-paste-target.test.ts tests/user-raycast-workbench-paste-policy.test.ts tests/trusted-raycast-paste-target.test.ts tests/user-raycast-paste-api.test.ts tests/user-raycast-paste-runtime.test.ts tests/user-raycast-paste-policy.test.ts tests/user-raycast-paste-main.test.ts tests/user-raycast-clipboard-prepared.test.ts tests/trusted-raycast-paste-compat.test.ts tests/trusted-raycast-effect-callback.test.ts",
+      "exitCode": 0,
+      "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-focused-20261019-root.json",
+      "receiptSha256": "63cecf0bf0e932d28b2f14afbb5a60de68e3836bf6ac0aada7bb9ed79b134783",
+      "manifestPath": "/tmp/raycast-workbench-focused-20261019-manifest.json",
+      "manifestSha256": "79a389987a492f2dacad9d1546bab30d139afb19cc2c4653e2ed084a98fd1473",
+      "logPath": "/tmp/raycast-workbench-focused-20261019.log",
+      "logSha256": "87db55c75bb686ae9acdb6b9881090a8de33dcce26071b53f9961765b9e055ff",
+      "counts": {
+        "tests": 100,
+        "pass": 100,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "filesCurrent": true,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-paste-main.test.ts",
+          "sha256": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-target.test.ts",
+          "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-policy.test.ts",
+          "sha256": "ed2265812cc9451702f29e7a54e276602665de55bed689229d85a1ddaee11542"
+        },
+        {
+          "path": "tests/trusted-raycast-paste-target.test.ts",
+          "sha256": "0e476d3d0ad91b2c1ba8ad085ba8d287731c836a866a96645b19cbc824ac08c0"
+        },
+        {
+          "path": "tests/user-raycast-paste-api.test.ts",
+          "sha256": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9"
+        },
+        {
+          "path": "tests/user-raycast-paste-runtime.test.ts",
+          "sha256": "efad10ead6036a159db5aa9232f833e07445c1a56be5d95149edbe3a7624536d"
+        },
+        {
+          "path": "tests/user-raycast-paste-policy.test.ts",
+          "sha256": "b0e765cfcbad651b1e33336bce4e45936af0a1e5615e1f7b04758f43155d72ce"
+        },
+        {
+          "path": "tests/user-raycast-paste-main.test.ts",
+          "sha256": "3c14b43361a7e82bf02d979a9cf0479c5c53f971f473fd28510e296f819f777b"
+        },
+        {
+          "path": "tests/user-raycast-clipboard-prepared.test.ts",
+          "sha256": "1575622948fbfba9d6d0efe5c524bb21481061ed29c39d0b76d9c475d3fdafbe"
+        },
+        {
+          "path": "tests/trusted-raycast-paste-compat.test.ts",
+          "sha256": "fc2378bd7332a1da2b5023e766e484d0ad92be22ddf5b7840090518d9e1964b3"
+        },
+        {
+          "path": "tests/trusted-raycast-effect-callback.test.ts",
+          "sha256": "42fb5c141e59940663217fe7b3c67fc9ac56003527623af2c7ff661aad3ba737"
+        }
+      ]
+    },
+    "regression": {
+      "label": "raycast-workbench-regression-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-regression-20261019 --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-application-lookup-manager.test.ts tests/user-raycast-selected-text-main.test.ts tests/user-raycast-selected-text-cleanup.test.ts tests/user-raycast-command-owner-main.test.ts tests/user-raycast-command-owner-runtime.test.ts tests/user-raycast-root-command-owner.test.ts tests/user-raycast-installation-main.test.ts tests/user-raycast-menu-refresh-main.test.ts tests/user-raycast-desktop-menu-main.test.ts tests/user-raycast-native-action-lifetime.test.ts tests/user-raycast-clipboard-write-api.test.ts tests/user-raycast-clipboard-write-runtime.test.ts tests/user-raycast-action-aliases.test.ts tests/user-raycast-build.test.ts",
+      "exitCode": 0,
+      "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-regression-20261019-root.json",
+      "receiptSha256": "44e7fcbefce4b8a4b025551beb1bdf7a9df54653d941cbe2fcca3163b3ddb55c",
+      "manifestPath": "/tmp/raycast-workbench-regression-20261019-manifest.json",
+      "manifestSha256": "090ae560e5c2afb4db19840914d874e2d10b21493196a5e60acdb1d2b06386fd",
+      "logPath": "/tmp/raycast-workbench-regression-20261019.log",
+      "logSha256": "9216008045da57ce25070223e1bb166441b0fbcfb4a2f201b0822809e5dd79bd",
+      "counts": {
+        "tests": 244,
+        "pass": 244,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "filesCurrent": true,
+      "files": [
+        {
+          "path": "tests/user-raycast-application-lookup-manager.test.ts",
+          "sha256": "28247eeb1a80fb4318a6dcbea59803e0590d11c58399964879df263800fd270f"
+        },
+        {
+          "path": "tests/user-raycast-selected-text-main.test.ts",
+          "sha256": "75d8815e99bce7f43a7671ce11840b533f8bde66259f997994cc44d4a47122c4"
+        },
+        {
+          "path": "tests/user-raycast-selected-text-cleanup.test.ts",
+          "sha256": "bd71ad0fc5b1a5f08b1dbac4dd2cfab488550dbe84616799491e6361f662c421"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-main.test.ts",
+          "sha256": "c4393307582592c585cf3d1982e28b02cbcdf118f130fb608f932c267d253c2d"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-runtime.test.ts",
+          "sha256": "2bfbfd3519a583dc70d879de5f7811dffa7007018252ec06b044f17a103d7ec5"
+        },
+        {
+          "path": "tests/user-raycast-root-command-owner.test.ts",
+          "sha256": "b18942414f98e06545f2142e7ccba27a80d4c3e2520ae448940461555a95e25f"
+        },
+        {
+          "path": "tests/user-raycast-installation-main.test.ts",
+          "sha256": "7adf272fd8787a93185ef713e7fefcda0260b9e3dd5b3dfd71f1bbd02b5fde42"
+        },
+        {
+          "path": "tests/user-raycast-menu-refresh-main.test.ts",
+          "sha256": "082d41a70c965528c0668fe76f818f7afd1e0d5528caa3f08771691f63e9a8e1"
+        },
+        {
+          "path": "tests/user-raycast-desktop-menu-main.test.ts",
+          "sha256": "0c24e4fe551bd1f61cec66dd7bc1297157729a961c9dc9a22d93b1516e373ed4"
+        },
+        {
+          "path": "tests/user-raycast-native-action-lifetime.test.ts",
+          "sha256": "0dedb312cb871c094cf052120976cd11cf0536c76527bf1fe47b98455776e93d"
+        },
+        {
+          "path": "tests/user-raycast-clipboard-write-api.test.ts",
+          "sha256": "53a6226d80f0db6ecf549f47419c35a04c54ec9d003ed4b1a26c15b5258d2745"
+        },
+        {
+          "path": "tests/user-raycast-clipboard-write-runtime.test.ts",
+          "sha256": "fc7a234129d772619dab047990295c155ce41c9a693eb4b639122d03f21aa5da"
+        },
+        {
+          "path": "tests/user-raycast-action-aliases.test.ts",
+          "sha256": "a6bd9a617a9924b7d24342c73e24d801e18d892ba30b7bf0d9c19549ba09e60b"
+        },
+        {
+          "path": "tests/user-raycast-build.test.ts",
+          "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
+        }
+      ]
+    },
+    "types": {
+      "label": "raycast-workbench-types-final-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-types-final-20261019 node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exitCode": 0,
+      "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-types-final-20261019-root.json",
+      "receiptSha256": "3e342f9b7b7e2bc204b1f02ad52c8132ab8a4814d84b8745da857067217d9c4f",
+      "manifestPath": "/tmp/raycast-workbench-types-final-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logPath": "/tmp/raycast-workbench-types-final-20261019.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "filesCurrent": true,
+      "files": []
+    },
+    "independent": {
+      "label": "raycast-workbench-independent-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-independent-20261019 --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-workbench-paste-main.test.ts tests/user-raycast-workbench-paste-target.test.ts tests/user-raycast-workbench-paste-policy.test.ts tests/user-raycast-paste-api.test.ts tests/user-raycast-paste-policy.test.ts tests/user-raycast-paste-main.test.ts tests/user-raycast-paste-runtime.test.ts tests/trusted-raycast-paste-target.test.ts tests/trusted-raycast-origin.test.ts tests/user-raycast-clipboard-prepared.test.ts tests/user-raycast-clipboard-native.test.ts tests/user-raycast-command-owner-main.test.ts tests/user-raycast-command-owner-renderer.test.ts tests/user-raycast-command-owner-runtime.test.ts tests/launcher-window-controller.test.ts",
+      "exitCode": 0,
+      "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-independent-20261019-root.json",
+      "receiptSha256": "09fb161dd74e124e2ab3f6d18bbbf1517ef7def315a87594fcbec572e221da15",
+      "manifestPath": "/tmp/raycast-workbench-independent-20261019-manifest.json",
+      "manifestSha256": "a1ab0dd214368dbb1720948f77d4df3bc8e639f28561687a7b5e67ea07a3cbfa",
+      "logPath": "/tmp/raycast-workbench-independent-20261019.log",
+      "logSha256": "5e149fa8133a9f8a29a7e3c52390e6f24b606d79c1be0bbdede8b84c0afc4dbf",
+      "counts": {
+        "tests": 179,
+        "pass": 179,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "filesCurrent": true,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-paste-main.test.ts",
+          "sha256": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-target.test.ts",
+          "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-policy.test.ts",
+          "sha256": "ed2265812cc9451702f29e7a54e276602665de55bed689229d85a1ddaee11542"
+        },
+        {
+          "path": "tests/user-raycast-paste-api.test.ts",
+          "sha256": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9"
+        },
+        {
+          "path": "tests/user-raycast-paste-policy.test.ts",
+          "sha256": "b0e765cfcbad651b1e33336bce4e45936af0a1e5615e1f7b04758f43155d72ce"
+        },
+        {
+          "path": "tests/user-raycast-paste-main.test.ts",
+          "sha256": "3c14b43361a7e82bf02d979a9cf0479c5c53f971f473fd28510e296f819f777b"
+        },
+        {
+          "path": "tests/user-raycast-paste-runtime.test.ts",
+          "sha256": "efad10ead6036a159db5aa9232f833e07445c1a56be5d95149edbe3a7624536d"
+        },
+        {
+          "path": "tests/trusted-raycast-paste-target.test.ts",
+          "sha256": "0e476d3d0ad91b2c1ba8ad085ba8d287731c836a866a96645b19cbc824ac08c0"
+        },
+        {
+          "path": "tests/trusted-raycast-origin.test.ts",
+          "sha256": "3ae32d14674baa80f3d5e29126c1a61257612cd7faf8b1d1a4279a3a19c63457"
+        },
+        {
+          "path": "tests/user-raycast-clipboard-prepared.test.ts",
+          "sha256": "1575622948fbfba9d6d0efe5c524bb21481061ed29c39d0b76d9c475d3fdafbe"
+        },
+        {
+          "path": "tests/user-raycast-clipboard-native.test.ts",
+          "sha256": "0bb298e57278c991ebb3b2953d525f32d90fe42a3fd937dfe90c68e14adfc191"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-main.test.ts",
+          "sha256": "c4393307582592c585cf3d1982e28b02cbcdf118f130fb608f932c267d253c2d"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-renderer.test.ts",
+          "sha256": "79718118b035bd860f69551dfb6eecb2c0cc7ce308292a5de1fb0a6e626d3502"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-runtime.test.ts",
+          "sha256": "2bfbfd3519a583dc70d879de5f7811dffa7007018252ec06b044f17a103d7ec5"
+        },
+        {
+          "path": "tests/launcher-window-controller.test.ts",
+          "sha256": "410709995209ba374f25dbf17b858e7f2f21eaa3c5d78d9cef205169851413fa"
+        }
+      ]
+    },
+    "additional": [
+      {
+        "label": "raycast-workbench-main-green-20261019",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-main-green-20261019 --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-workbench-paste-main.test.ts",
+        "exitCode": 0,
+        "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-main-green-20261019-root.json",
+        "receiptSha256": "bf6bd95daceb0780150264b8ebd5d098ff7e5a0b506b83db1cd626fc7370555a",
+        "manifestPath": "/tmp/raycast-workbench-main-green-20261019-manifest.json",
+        "manifestSha256": "55fb7bc81a7dc7a7c6b8c1a1654de212956606b34c45014429c9e916acc9d47d",
+        "logPath": "/tmp/raycast-workbench-main-green-20261019.log",
+        "logSha256": "abba0bedfe27f07acffa1259da2c6c8b443487d3bc1f1be22284cf02b4bcf534",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "filesCurrent": false,
+        "files": [
+          {
+            "path": "tests/user-raycast-workbench-paste-main.test.ts",
+            "sha256": "c06f4dcba0f1c11019b681d7abad1a8f76205d0367d76ff8d8104d913133cb65"
+          }
+        ]
+      },
+      {
+        "label": "raycast-workbench-main-matrix-20261019",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-main-matrix-20261019 --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-workbench-paste-main.test.ts tests/user-raycast-paste-main.test.ts",
+        "exitCode": 0,
+        "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-main-matrix-20261019-root.json",
+        "receiptSha256": "10b55f52269043b40ac7ed98bf5494bbab7389a860e2f191c3f9049708d59e64",
+        "manifestPath": "/tmp/raycast-workbench-main-matrix-20261019-manifest.json",
+        "manifestSha256": "de914166361d5f4d06ea242eb9328fe9539460be416b507ca1e5501a34d38341",
+        "logPath": "/tmp/raycast-workbench-main-matrix-20261019.log",
+        "logSha256": "35a56fbb475dff01d8c517ab6270c2cb1c7068739bf6bbca85486c1b5610e877",
+        "counts": {
+          "tests": 21,
+          "pass": 21,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "filesCurrent": true,
+        "files": [
+          {
+            "path": "tests/user-raycast-workbench-paste-main.test.ts",
+            "sha256": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0"
+          },
+          {
+            "path": "tests/user-raycast-paste-main.test.ts",
+            "sha256": "3c14b43361a7e82bf02d979a9cf0479c5c53f971f473fd28510e296f819f777b"
+          }
+        ]
+      },
+      {
+        "label": "raycast-workbench-target-green-20261019-01",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-target-green-20261019-01 --test --test-timeout=90000 tests/user-raycast-workbench-paste-target.test.ts",
+        "exitCode": 0,
+        "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-target-green-20261019-01-root.json",
+        "receiptSha256": "b4559551a3a9d0cf83a3e4dd14e6f68204c651bf76f77a48dc55c4980c0e0124",
+        "manifestPath": "/tmp/raycast-workbench-target-green-20261019-01-manifest.json",
+        "manifestSha256": "7b4b25d6c20bedead75b315162052f239eac34fff13065c0c70eaf6c32cc6e30",
+        "logPath": "/tmp/raycast-workbench-target-green-20261019-01.log",
+        "logSha256": "7d120806dfdadb71ca67ee2de851655a52d5831a1bce3f0b906392c2e02ea3ee",
+        "counts": {
+          "tests": 19,
+          "pass": 19,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "filesCurrent": true,
+        "files": [
+          {
+            "path": "tests/user-raycast-workbench-paste-target.test.ts",
+            "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d"
+          }
+        ]
+      },
+      {
+        "label": "raycast-workbench-policy-green-verified-20261019",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-policy-green-verified-20261019 --test --test-timeout=20000 tests/user-raycast-workbench-paste-policy.test.ts",
+        "exitCode": 0,
+        "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-policy-green-verified-20261019-root.json",
+        "receiptSha256": "016e7d3a9758f4e4c2ce0a5412a3027a994c915a3233fc97786e769c468c0116",
+        "manifestPath": "/tmp/raycast-workbench-policy-green-verified-20261019-manifest.json",
+        "manifestSha256": "1fe0bcf41ceb4173b58ba3f71ef158c3c95b4a7822da2f481dfd8eb0a549e9de",
+        "logPath": "/tmp/raycast-workbench-policy-green-verified-20261019.log",
+        "logSha256": "77b0b5ed758cd73a4eb24adc91e27d092252cc652d4e640eccd134049254f70b",
+        "counts": {
+          "tests": 13,
+          "pass": 13,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "filesCurrent": true,
+        "files": [
+          {
+            "path": "tests/user-raycast-workbench-paste-policy.test.ts",
+            "sha256": "ed2265812cc9451702f29e7a54e276602665de55bed689229d85a1ddaee11542"
+          }
+        ]
+      }
+    ],
+    "targetRed": {
+      "label": "raycast-workbench-target-red-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-target-red-20261019 --test --test-timeout=90000 tests/user-raycast-workbench-paste-target.test.ts",
+      "exitCode": 1,
+      "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-target-red-20261019-root.json",
+      "receiptSha256": "cf295794a77b6eadd902e523eea0fa32f5ad71ba9719b06b51ed8ceb5785d7f0",
+      "manifestPath": "/tmp/raycast-workbench-target-red-20261019-manifest.json",
+      "manifestSha256": "fd3d71bc973435f286b56efa7fc6305e457615ada755cab1f80a507e148890d0",
+      "logPath": "/tmp/raycast-workbench-target-red-20261019.log",
+      "logSha256": "27db67b2000590780faf58e0c754499d38ad6ff7063ea61f3e3949ec413a0d11",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "filesCurrent": false,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-paste-target.test.ts",
+          "sha256": "f7259f64f92233e6bd3d502fcab3ecdf437666151f3aff660ce5ef87b91a1c5d"
+        }
+      ]
+    },
+    "firstTypecheckSetupFailure": {
+      "label": "raycast-workbench-types-first-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-types-first-20261019 node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exitCode": 2,
+      "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-types-first-20261019-root.json",
+      "receiptSha256": "b434902e2625676856993286a62307c60c9bdeda9efbbcfdfcb41c8580ba8b3c",
+      "manifestPath": "/tmp/raycast-workbench-types-first-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logPath": "/tmp/raycast-workbench-types-first-20261019.log",
+      "logSha256": "32d8261639c92ffff1328d34092723a300667af1e6bdfe5bcf0dc26a35a5a63a",
+      "filesCurrent": true,
+      "files": []
+    },
+    "graphs": {
+      "run": {
+        "label": "raycast-workbench-graphs-20261019",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-graphs-20261019 /tmp/tockteam-raycast-workbench-paste-graphs-20261019.mjs",
+        "exitCode": 0,
+        "exitEvidence": "Terminal exec result and independent reviewer, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-graphs-20261019-root.json",
+        "receiptSha256": "7ce8e249cb08ce19b046b1ff7d5ec99022f1c17301c6d8fe588033362c76088e",
+        "manifestPath": "/tmp/raycast-workbench-graphs-20261019-manifest.json",
+        "manifestSha256": "ead5cd438cb08e73a6707d71676ff013f92f2481efe08d14d86496973e93bd6d",
+        "logPath": "/tmp/raycast-workbench-graphs-20261019.log",
+        "logSha256": "1ca27c7d0b729b53e49d13806fe2d54d03ad2e1cf39fab4effe2fbb1055d0225",
+        "filesCurrent": true,
+        "files": []
+      },
+      "path": "/tmp/tockteam-raycast-workbench-paste-graphs-20261019.json",
+      "sha256": "4cc288a680678dcf62e59cbea8048da56e556b10827e2673c2fde1a5fbc844ba",
+      "write": false,
+      "serviceStopped": true,
+      "entries": [
+        {
+          "entry": "src/main.ts",
+          "inputs": 219,
+          "inputsUnchanged": true,
+          "externalsUnchanged": true,
+          "beforeBytes": 1950910,
+          "afterBytes": 1952452,
+          "deltaBytes": 1542,
+          "sha256": "45b1fdb6c617c31e1538b7c00d22cb00dddce796014328321fa205a2d3bf3fb7"
+        },
+        {
+          "entry": "src/user-raycast-paste.ts",
+          "inputs": 4,
+          "inputsUnchanged": true,
+          "externalsUnchanged": true,
+          "beforeBytes": 5757,
+          "afterBytes": 6220,
+          "deltaBytes": 463,
+          "sha256": "587f37427171fc84c9c5e2b0af2b4b08b9eaf513b16a4e2c5575a691ee011e04"
+        },
+        {
+          "entry": "src/trusted-raycast-native.ts",
+          "inputs": 1,
+          "inputsUnchanged": true,
+          "externalsUnchanged": true,
+          "beforeBytes": 7283,
+          "afterBytes": 7811,
+          "deltaBytes": 528,
+          "sha256": "d6b845dc807e26a2261d6b5208c8b284deb44d8c2d0579caed57f4f559d8b44c"
+        }
+      ]
+    },
+    "countsAreAdditive": false
+  },
+  "review": {
+    "agent": "/root/preference_application_lifecycle_review",
+    "allThreeReferencesApplied": true,
+    "confirmedFindings": 1,
+    "fixedFindings": 1,
+    "unresolvedConfirmedFindings": 0,
+    "findings": [
+      {
+        "severity": "P2",
+        "path": ".agents/references/tocklauncher.md",
+        "impact": "Unqualified clipboard-free and restoration wording described the legacy route and could misrepresent the newly added structured own Paste route.",
+        "status": "fixed",
+        "verification": "Independent reviewer confirmed the revised legacy/structured separation and mutation/no-rollback explanation."
+      }
+    ]
+  },
+  "documentation": {
+    "path": ".agents/references/tocklauncher.md",
+    "sha256": "e42d8a124b8596cf83dac48736b824ff9d2bdab593a2b7a160a98b4c81c7454c"
+  },
+  "sourcePins": [
+    {
+      "path": "src/main.ts",
+      "sha256": "fa7e232754976814601fadea2974421c6ef591d51e4384c6ed7d221b70639510"
+    },
+    {
+      "path": "src/trusted-raycast-native.ts",
+      "sha256": "cd5c9862b9477996d5a1ce83cc0b89ef26e5fe10b7416d2663cb6b1c2a742924"
+    },
+    {
+      "path": "src/user-raycast-paste.ts",
+      "sha256": "009afeef985cdef03d64fd0f82c0cf3eb507b6a25c50c6d186f293cdff1fdd50"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-command-owner.ts",
+      "sha256": "8c6cf5a5f007797a9798d283bb37920244e4e8835d21f99e42a49bb66c185c53"
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-main.test.ts",
+      "sha256": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0"
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-policy.test.ts",
+      "sha256": "ed2265812cc9451702f29e7a54e276602665de55bed689229d85a1ddaee11542"
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-target.test.ts",
+      "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d"
+    }
+  ],
+  "ledger": {
+    "total": 437,
+    "unchanged": 430,
+    "updated": 3,
+    "added": 4,
+    "requirements": 37,
+    "requirementAuditComplete": false
+  },
+  "execution": {
+    "firstPartyOnly": true,
+    "thirdPartyProgramsExecuted": false,
+    "actualClipboardOrWindowFocusOrPasteDispatch": false,
+    "actualNativePermissionChecks": false,
+    "nativeBridgeLoaded": false,
+    "electronOrBrowserLaunched": false,
+    "installedAppUpdated": false,
+    "productBuildOrStage": false,
+    "push": false
+  },
+  "cleanup": {
+    "rootPidAndGroups": [
+      90527,
+      90528,
+      90725,
+      90726,
+      90738,
+      90739,
+      90883,
+      90884,
+      91041,
+      91042,
+      91120,
+      91121,
+      91298,
+      91299,
+      91551,
+      91628,
+      91632,
+      91634,
+      91636,
+      91637,
+      91776,
+      91781,
+      92180,
+      92181,
+      92338,
+      92339
+    ],
+    "reportedCommandGroups": [
+      90628,
+      90745,
+      91161,
+      91163,
+      91165,
+      91167,
+      91169,
+      91173,
+      91175,
+      91177,
+      91179,
+      91182,
+      91200,
+      91212,
+      91214,
+      91253,
+      91256,
+      91258,
+      91260,
+      91262,
+      91264,
+      91268,
+      91270,
+      91656,
+      91658,
+      91659,
+      91662,
+      91664,
+      91665,
+      91668,
+      91670,
+      91671,
+      91674,
+      91676,
+      91677,
+      91681,
+      91682,
+      91683,
+      91685,
+      91687,
+      91689,
+      91691,
+      91693,
+      91695,
+      91697,
+      91699,
+      91701,
+      91703,
+      91705,
+      91707,
+      91709,
+      91799,
+      91800,
+      91806,
+      91824,
+      91825,
+      91828,
+      91829,
+      91832,
+      91834,
+      91835,
+      91839,
+      91840,
+      91874,
+      91892,
+      91894,
+      91895,
+      91899,
+      91901,
+      91902,
+      91906,
+      91907,
+      91909,
+      91910,
+      91915,
+      91916,
+      91917,
+      91926,
+      91928,
+      91931,
+      91936,
+      91938,
+      91939,
+      91943,
+      91945,
+      91946,
+      91947,
+      91963,
+      91964,
+      91965,
+      91969,
+      91972,
+      91973,
+      91978,
+      91979,
+      91980,
+      91982,
+      91987,
+      91989,
+      91990,
+      91991,
+      91994,
+      91996,
+      91998,
+      92002,
+      92004,
+      92005,
+      92009,
+      92010,
+      92011,
+      92015,
+      92016,
+      92017,
+      92020,
+      92021,
+      92023,
+      92025,
+      92027,
+      92030,
+      92031,
+      92033,
+      92035,
+      92037,
+      92039,
+      92041,
+      92043,
+      92045,
+      92066,
+      92097,
+      92099,
+      92101,
+      92103,
+      92105,
+      92107,
+      92109,
+      92111,
+      92113,
+      92115,
+      92117,
+      92119,
+      92123,
+      92125,
+      92127,
+      92129,
+      92131,
+      92133,
+      92355,
+      92358,
+      92359,
+      92374,
+      92375,
+      92386,
+      92392,
+      92393,
+      92394,
+      92395,
+      92400,
+      92402,
+      92403,
+      92404,
+      92409,
+      92410,
+      92411,
+      92412,
+      92418,
+      92419,
+      92420,
+      92422,
+      92425,
+      92426,
+      92429,
+      92430,
+      92433,
+      92434,
+      92436,
+      92438,
+      92441,
+      92442,
+      92445,
+      92446,
+      92449,
+      92451,
+      92454,
+      92455,
+      92458,
+      92459,
+      92462,
+      92463,
+      92466,
+      92467,
+      92469,
+      92471,
+      92473,
+      92476,
+      92477,
+      92479,
+      92481,
+      92483,
+      92485,
+      92487,
+      92489,
+      92491,
+      92493,
+      92495,
+      92497,
+      92499,
+      92501,
+      92503,
+      92505,
+      92508,
+      92510,
+      92512,
+      92514,
+      92516,
+      92518,
+      92520,
+      92522,
+      92524,
+      92526,
+      92528,
+      92530,
+      92532,
+      92534,
+      92536,
+      92538
+    ],
+    "allRecordedPidsAndGroupsESRCH": true,
+    "observedPrivateRoots": [],
+    "observedPrivateRootsAbsent": true,
+    "completeIndependentDescendantBirthJournal": false,
+    "additionalEarlierPolicyReceipt": {
+      "path": "/tmp/raycast-workbench-policy-green-20261019-root.json",
+      "sha256": "310464996d647b693f0c96c2e7ef35d42a77dbc75b10eeec00fe377364eb1d42",
+      "wrapper": 91298,
+      "rootGroup": 91299,
+      "bothESRCH": true
+    }
+  },
+  "limitations": [
+    "Electron webContents.paste is a void editing-command dispatch, not insertion acknowledgement.",
+    "Captured browser document and current focused editable, not an immutable TockTutor note/tab/selection. Same-document navigation is not a new lifetime unless its URL changes.",
+    "Five-second signal prevents late publication, not interruption of pending preparation, hard caller/worker shutdown or decoder quota.",
+    "No clipboard preservation or rollback guarantee.",
+    "Actual native permissions, focus, clipboard/keyboard fidelity, guarded screenshot, Electron/signed/installed and human acceptance remain open.",
+    "Full handoff and 37-group source/native/provider/release scope remains incomplete."
+  ],
+  "sources": [
+    {
+      "title": "Electron webContents.paste",
+      "url": "https://www.electronjs.org/docs/latest/api/web-contents#contentspaste"
+    },
+    {
+      "title": "Electron BrowserWindow.show",
+      "url": "https://www.electronjs.org/docs/latest/api/browser-window#winshow"
+    }
+  ]
+}
