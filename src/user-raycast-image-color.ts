@@ -47,6 +47,13 @@ const contrast = (foreground: RGBA, background: RGBA): number => {
 }
 const hex = (color: RGBA): string => '#' + [...color.rgb.map(Math.round), Math.round(color.alpha * 255)].map(byte => byte.toString(16).padStart(2, '0')).join('')
 
+/** Parse a literal SVG CSS color to canonical RGBA bytes without tint or contrast policy. */
+export function userRaycastSVGLiteralColor(value: string): string | undefined {
+  const literal = trimUserRaycastCSSWhitespace(value)
+  if (!text(literal) || /^(?:currentcolor|none)$/iu.test(literal)) return
+  try { return hex(rgba(literal)) } catch { return }
+}
+
 function adjusted(color: RGBA, background: RGBA): RGBA {
   if (color.alpha === 0 || contrast(color, background) >= 3) return color
   const black = { rgb: [0, 0, 0] as const, alpha: 1 }, white = { rgb: [255, 255, 255] as const, alpha: 1 }
