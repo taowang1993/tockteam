@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtempSync, mkdirSync, readdirSync, rmSync, symlinkSync, truncateSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, mkdirSync, readdirSync, rmSync, symlinkSync, truncateSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -133,6 +133,16 @@ test('native Clipboard content prepares all representations without an applicati
         for (const outcome of await outcomes) if (outcome.status === 'fulfilled') fixture.discard(outcome.value)
         for (const handle of handles) fixture.discard(handle)
       }
+    })
+    await t.test('a prepared receipt cannot be consumed or discarded by another native module instance', async () => {
+      const secondPath = join(root, 'second-fixture.node'); copyFileSync(output, secondPath)
+      const other = createRequire(import.meta.url)(secondPath) as Fixture
+      const handle = await fixture.prepareAsync('{"kind":"clear"}')
+      try {
+        assert.throws(() => other.consumePrepared(handle), /Invalid prepared Clipboard owner/)
+        assert.throws(() => other.discard(handle), /Invalid prepared Clipboard owner/)
+        assert.deepEqual(JSON.parse(fixture.consumePrepared(handle)), { clear: true, types: {}, hasApplication: false })
+      } finally { fixture.discard(handle) }
     })
     t.diagnostic(`private root=${root}; compiler PID=${compiler.pid}; process group=-${compiler.pid}=ESRCH; no NSApplication/pasteboard; entries=${readdirSync(root).join(',')}`)
   } finally {

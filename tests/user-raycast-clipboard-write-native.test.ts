@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -13,6 +13,7 @@ import {
 import { writeUserRaycastMacClipboard } from '../src/user-raycast-mac-clipboard.ts'
 
 const { buildUserRaycastMacClipboard } = await import(new URL('../scripts/user-raycast-clipboard-build.mjs', import.meta.url).href)
+const { stopOwnedChild } = await import(new URL('../scripts/trusted-raycast-process.mjs', import.meta.url).href)
 
 test('clipboard snapshots freeze clear, text and HTML requests in the private wire shape', () => {
   const clear = snapshotUserRaycastClipboardWrite({ kind: 'clear' })
@@ -153,6 +154,41 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
       prepared.push(await bridge.prepare('{"kind":"clear"}'))
       assert.throws(() => bridge.discard!({}), /Invalid prepared Clipboard/)
     } finally { for (const value of prepared) bridge.discard(value) }
+    const probe = spawn(process.execPath, ['--expose-gc', '--input-type=module', '-e', `
+      import { createRequire } from 'node:module'
+      const bridge = createRequire(import.meta.url)(process.argv[1])
+      async function abandon() { await Promise.all([bridge.prepare('{"kind":"clear"}'), bridge.prepare('{"kind":"clear"}')]) }
+      await abandon()
+      let recovered = false
+      for (let attempt = 0; attempt < 30 && !recovered; attempt++) {
+        global.gc(); await new Promise(resolve => setImmediate(resolve))
+        const handles = []
+        try {
+          handles.push(await bridge.prepare('{"kind":"clear"}')); handles.push(await bridge.prepare('{"kind":"clear"}'))
+          recovered = true
+        }
+        catch (error) { if (!/busy/.test(error.message)) throw error }
+        finally { for (const handle of handles) bridge.discard(handle) }
+      }
+      if (!recovered) throw Error('Abandoned native receipts retained capacity')
+      console.log(JSON.stringify({pid:process.pid,recovered}))
+    `, path], { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+    let timer: ReturnType<typeof setTimeout> | undefined
+    try {
+      const output = await new Promise<string>((resolve, reject) => {
+        let text = ''
+        const read = (chunk: Buffer) => { text += chunk; if (Buffer.byteLength(text) > 65536) reject(Error('GC probe output exceeded bound')) }
+        probe.stdout.on('data', read); probe.stderr.on('data', read)
+        probe.once('error', reject); probe.once('close', code => code === 0 ? resolve(text) : reject(Error(`GC probe failed (${code}): ${text}`)))
+        timer = setTimeout(() => reject(Error('GC probe timed out')), 5000)
+      })
+      const gc = JSON.parse(output) as { pid: number; recovered: boolean }
+      assert.equal(gc.pid, probe.pid); assert.equal(gc.recovered, true)
+    } finally {
+      clearTimeout(timer); await stopOwnedChild(probe, 250, true)
+      for (const target of [probe.pid!, -probe.pid!]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
+      t.diagnostic(`private GC probe PID=${probe.pid}; process group=-${probe.pid}=ESRCH`)
+    }
   } finally {
     rmSync(root, { recursive: true, force: true })
     for (const pid of compilerRoots) {

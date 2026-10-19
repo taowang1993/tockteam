@@ -105,3 +105,83 @@ test('no-view startup may write a declared number and field callbacks cannot bor
   assert.equal(field.nativeCalls(), 0)
   assert.deepEqual(field.errors, [])
 })
+
+test('losing the window during clipboard preparation discards without publishing', { timeout: 30000 }, async t => {
+  let release!: () => void, started!: () => void
+  const gate = new Promise<void>(resolve => { release = resolve }), preparation = new Promise<void>(resolve => { started = resolve })
+  const discarded: unknown[] = []
+  const f = await commandOwnerFixture(t, actionSource(sourceAction('Copy', `await api.Clipboard.copy({text:'window-bound'})`)), 'view', {}, 'owner-fixture', {
+    clipboardPrepare: async () => { started(); await gate },
+    clipboardDiscard: wire => discarded.push(JSON.parse(wire)),
+  })
+
+  try {
+    await f.open(); await f.invoke('Copy'); await preparation
+    f.loseWindow()
+    release()
+    const outcome = await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'action-0')
+    assert.equal(outcome.succeeded, false)
+    assert.deepEqual(f.clipboardWrites, [])
+    assert.deepEqual(discarded, [{ kind: 'copy', content: { text: 'window-bound' }, concealed: false }])
+    assert.equal(f.nativeCalls(), 0)
+  } finally {
+    release()
+    await f.owner.close()
+  }
+})
+
+test('a prepared write from a closed owner cannot publish through a replacement session', { timeout: 30000 }, async t => {
+  let releaseOld!: () => void, oldPreparationStarted!: () => void
+  const oldGate = new Promise<void>(resolve => { releaseOld = resolve }), started = new Promise<void>(resolve => { oldPreparationStarted = resolve })
+  let signalOldDiscard!: () => void
+  const oldDiscarded = new Promise<void>(resolve => { signalOldDiscard = resolve })
+  const discarded: unknown[] = []
+  let prepareCount = 0
+  const action = (title: string, text: string, subtitle: string) => `React.createElement(api.Action.CopyToClipboard,{title:${JSON.stringify(title)},content:{text:${JSON.stringify(text)}},onCopy:async()=>{await api.updateCommandMetadata({subtitle:${JSON.stringify(subtitle)}})}})`
+  const f = await commandOwnerFixture(t, actionSource([action('Old Copy', 'old-private', 'Old Callback'), action('Fresh Copy', 'fresh-public', 'Fresh Callback')].join(',')), 'view', {}, 'owner-fixture', {
+    clipboardPrepare: async () => { if (++prepareCount === 1) { oldPreparationStarted(); await oldGate } },
+    clipboardDiscard: wire => { const request = JSON.parse(wire); discarded.push(request); if (request.content?.text === 'old-private') signalOldDiscard() },
+  })
+
+  let stage = 'opening source'
+  try {
+    await f.open()
+    stage = 'waiting for the old ready session'
+    const oldReady = await f.ready(), oldEventId = f.actions(oldReady).get('Old Copy')
+    assert.ok(oldEventId)
+    stage = 'starting the old prepared action'
+    await f.owner.send({ webContentsId: 61 }, { sessionId: oldReady.sessionId, revision: oldReady.revision, eventId: oldEventId, kind: 'action' })
+    await started
+
+    stage = 'closing the old owner'
+    await f.owner.close()
+    stage = 'reopening the owner'
+    await f.open()
+    stage = 'waiting for the replacement ready session'
+    const freshReady = await f.waitRuntime(message => message.type === 'ready' && message.sessionId !== oldReady.sessionId)
+    const freshEventId = f.actions(freshReady).get('Fresh Copy')
+    assert.ok(freshEventId)
+    stage = 'starting the fresh clipboard action'
+    await f.owner.send({ webContentsId: 61 }, { sessionId: freshReady.sessionId, revision: freshReady.revision, eventId: freshEventId, kind: 'action' })
+    stage = 'waiting for the fresh clipboard outcome'
+    const freshOutcome = await f.waitRuntime(message => message.type === 'outcome' && message.sessionId === freshReady.sessionId && message.eventId === freshEventId)
+    assert.equal(freshOutcome.succeeded, true, freshOutcome.message)
+
+    stage = 'releasing and observing the stale old request'
+    releaseOld()
+    await f.waitRuntime(message => message.type === 'metadata' && message.sessionId === freshReady.sessionId && message.subtitle === 'Fresh Callback')
+    await oldDiscarded
+    assert.deepEqual(f.clipboardWrites, [{ kind: 'copy', content: { text: 'fresh-public' }, concealed: false }])
+    assert.deepEqual(discarded, [
+      { kind: 'copy', content: { text: 'fresh-public' }, concealed: false },
+      { kind: 'copy', content: { text: 'old-private' }, concealed: false },
+    ])
+    assert.equal(f.runtimeMessages.some(message => message.type === 'metadata' && message.subtitle === 'Old Callback'), false)
+    assert.equal(f.nativeCalls(), 0)
+  } catch (error) {
+    throw new Error(`Clipboard owner race failed while ${stage}; runtime=${JSON.stringify(f.runtimeMessages.map(message => ({ type: message.type, sessionId: message.sessionId, eventId: message.eventId, subtitle: message.subtitle, succeeded: message.succeeded })))}`, { cause: error })
+  } finally {
+    releaseOld()
+    await f.owner.close()
+  }
+})
