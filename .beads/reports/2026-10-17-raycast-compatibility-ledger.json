@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source ccc76f13146525db8e2debfb7eca70119c9cd2b9 adds embedded raster SVG placement, shared immutable image metadata and bounded native drawing source. Parent 89/89, noEmit 0, independent 2/2 with 105 data vectors and 0 current findings. Universal 509584-byte bridge compiled without load. Current 624 pins. Full SVG, native pixels/GUI/installed/human, OAuth/policy/Forms and all 37 requirement groups remain open.",
+  "checkpoint": "Source f2a13b9986b9cce610314bb93c37cf3e244055a0 adds pure clip resource coordinates and tight affine primitive bounds. Parent 90/90, noEmit 0, independent 2/2 with 57 data vectors and 0 current findings. The universal 509616-byte production bridge compiled without loading. All 626 source pins match. Production clipping, full SVG support, native/GUI/installed/human checks, OAuth/policy/Forms and all 37 requirement groups remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2483,11 +2483,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg-bounds.h",
-      "sha256": "2d505d81dcc2124b63f3bc50611993749f76bce99bbb219d9e9bf69d8b907bcd"
+      "sha256": "8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113"
     },
     {
       "path": "tests/user-raycast-svg-bounds-native.test.ts",
-      "sha256": "2606668ce404c007d52bab59e622f50bf87613d107c46b8d9b277f052da8a8a1"
+      "sha256": "78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17"
     },
     {
       "path": "src/user-raycast-menu-svg-gradient.h",
@@ -2512,6 +2512,14 @@
     {
       "path": "tests/user-raycast-svg-image-native.test.ts",
       "sha256": "809febb6f3e9c2537c993c1f76bcbc7bb3407ad7534b00225d4a6d4fb366be48"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-clip.h",
+      "sha256": "42d1d1afacb684df8807934c13de72db22481e1e2123b9ab425f09a92cc689bf"
+    },
+    {
+      "path": "tests/user-raycast-svg-clip-native.test.ts",
+      "sha256": "58e39776ee75716c33e4fc768d31a51da4ba8b1c1698420d152ad2e191e73785"
     }
   ],
   "verification": {
@@ -9566,7 +9574,45 @@
       "fullAcceptance": false,
       "countsOverlap": true,
       "ledgerPins": 624,
-      "proofSha256": "319e5298a379735e91e0685406385ea44cd32afecd1d614abea47043b2f4efe5"
+      "proofSha256": "319e5298a379735e91e0685406385ea44cd32afecd1d614abea47043b2f4efe5",
+      "followup": ".beads/reports/2026-10-20-raycast-svg-clip-foundation.md"
+    },
+    "nativeMenuSVGClipFoundation": {
+      "sourceCommit": "f2a13b9986b9cce610314bb93c37cf3e244055a0",
+      "clipSourceCommit": "03e81383",
+      "report": ".beads/reports/2026-10-20-raycast-svg-clip-foundation.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-clip-foundation.json",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.8.1",
+        "tockteam-qwzg.8.14.13.6.8.2"
+      ],
+      "parentPassed": 90,
+      "parentSkipped": 0,
+      "clipVectors": 23,
+      "boundsVectors": 34,
+      "independentPassed": 2,
+      "independentDataVectors": 57,
+      "typecheckExit": 0,
+      "compiledBinary": {
+        "compiled": true,
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "bytes": 509616,
+        "sha256": "d393f4b7b4f84c3d4f4482cb9307403c9174a96e1a7c1eb21f365b5af10075b5",
+        "loaded": false
+      },
+      "nativeModuleLoaded": false,
+      "nativeDrawingExecuted": false,
+      "productionClipIntegrated": false,
+      "currentConfirmedFindings": 0,
+      "fixedDevelopmentFindings": 1,
+      "fullSVGSupport": false,
+      "fullAcceptance": false,
+      "countsOverlap": true,
+      "ledgerPins": 626,
+      "proofSha256": "e34529a782de951bf850faa756923d4061a2473aab6e46ca33bd8ed670948754"
     }
   },
   "requirements": [

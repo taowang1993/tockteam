@@ -28,3 +28,5 @@ Actual native image decoding, orientation pixels, frame behavior, CoreGraphics/A
 Provider-approved Main OAuth, two pending human policy answers, the full 37-group audit and final coordinated build/stage/guarded GUI/installed/human gates remain open. No account, Keychain, clipboard or OS-input effect, broader third-party execution, installed/profile change, worktree or push occurred.
 
 The installed app is unchanged. Restart Electron after a later approved build and install to see these changes.
+
+Follow-up: [clip coordinates and affine bounds](2026-10-20-raycast-svg-clip-foundation.md) adds pure data foundations; production clipping and native output remain open.
