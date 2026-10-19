@@ -15,25 +15,26 @@ import { UserRaycastInstallSelection } from '../src/user-raycast-install-selecti
 const selectionAt = (root: string) => new UserRaycastInstallSelection({ catalog: new UserRaycastInstallCatalog({ root: join(root, 'catalog'), legacyRoot: join(root, 'installed') }), close: async () => {}, blocked: () => false })
 const evaluate = (text: string, context: object) => runInNewContext(ts.transpileModule(`(${text})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText, Object.assign(context, { Error }))
 
-test('production Main state projects approved argument metadata and an honest unavailable result without importing code', t => {
+test('production Main state projects approved argument metadata and an honest unavailable result without importing code', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-arguments-main-')), source = join(root, 'source'); mkdirSync(source); t.after(() => rmSync(root, { recursive: true, force: true }))
   const install = new UserRaycastInstall(join(root, 'installed'))
   const write = (argument: object) => { writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'argument-main', title: 'Offline', commands: [{ name: 'show', mode: 'view', arguments: [argument] }] })); writeFileSync(join(source, 'show.js'), "throw Error('Metadata must remain inert')") }
-  const state = evaluate(argumentMainBindings().state, { userRaycastSelection: selectionAt(root), userRaycastRegistry: undefined })
+  const state = evaluate(argumentMainBindings().state, { userRaycastSelection: selectionAt(root), userRaycastRegistry: undefined, quitting: false, launcherOwnerGeneration: 0 })
   write({ name: 'query', type: 'text', required: true }); const first = install.prepare(source, 'show')
-  assert.equal(state().launch, undefined); install.approve(first.digest)
-  assert.equal(state().launch.digest, first.digest); assert.equal(state().launch.arguments[0].required, true); assert.equal(isUserRaycastStatus(state()), true)
+  assert.equal((await state()).launch, undefined); install.approve(first.digest)
+  const approved = await state()
+  assert.equal(approved.launch!.digest, first.digest); assert.equal(approved.launch!.arguments[0]!.required, true); assert.equal(isUserRaycastStatus(approved), true)
   write({ name: 'query', type: 'unsupported' }); const second = install.prepare(source, 'show'); install.approve(second.digest)
-  const unavailable = state(); assert.equal(unavailable.launch, undefined); assert.match(unavailable.launchError, /unsupported argument metadata/); assert.equal(isUserRaycastStatus(unavailable), true)
+  const unavailable = await state(); assert.equal(unavailable.launch, undefined); assert.match(unavailable.launchError, /unsupported argument metadata/); assert.equal(isUserRaycastStatus(unavailable), true)
 })
 
-test('oversized implicit option labels keep installed management available with an honest command error', t => {
+test('oversized implicit option labels keep installed management available with an honest command error', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-arguments-label-')), source = join(root, 'source'); mkdirSync(source); t.after(() => rmSync(root, { recursive: true, force: true }))
   const install = new UserRaycastInstall(join(root, 'installed'))
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'argument-label', title: 'Offline', commands: [{ name: 'show', mode: 'view', arguments: [{ name: 'category', type: 'dropdown', data: [{ value: 'x'.repeat(513) }] }] }] }))
   writeFileSync(join(source, 'show.js'), "throw Error('Metadata must remain inert')")
   const candidate = install.prepare(source, 'show'); install.approve(candidate.digest); install.enable()
-  const state = evaluate(argumentMainBindings().state, { userRaycastSelection: selectionAt(root), userRaycastRegistry: undefined })()
+  const state = await evaluate(argumentMainBindings().state, { userRaycastSelection: selectionAt(root), userRaycastRegistry: undefined, quitting: false, launcherOwnerGeneration: 0 })()
   assert.equal(isUserRaycastStatus(state), true, 'An unsupported command must not break the entire management response')
   assert.equal(state.installed, true); assert.equal(state.enabled, true); assert.equal(state.launch, undefined)
   assert.match(state.launchError, /unsupported argument metadata/)

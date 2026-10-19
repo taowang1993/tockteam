@@ -220,7 +220,7 @@ test('guarded IPC reads and updates preferences through the selected Host contro
   const before = await invoke(USER_RAYCAST_PREFERENCE_IPC.get, f.request) as UserRaycastPreferenceView
   const after = await invoke(USER_RAYCAST_PREFERENCE_IPC.update, { ...f.request, revision: before.revision, patch: { endpoint: 'https://ipc.test' } }) as UserRaycastPreferenceView
   assert.equal(after.values.endpoint, 'https://ipc.test')
-  assert.equal(f.selection.state().enabled, false)
+  assert.equal((await f.selection.state()).enabled, false)
   ownerCurrent = false
   await assert.rejects(invoke(USER_RAYCAST_PREFERENCE_IPC.get, f.request), /owner/i)
 })

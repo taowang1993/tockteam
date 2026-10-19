@@ -10,20 +10,30 @@ function fixture(t: TestContext) {
   const state = { digest: '', installed: false, enabled: false, hasPrevious: false, selectedId: 'legacy', installations: [] }
   let granted = true, current = true, targetFailure = false, gets = 0, updates = 0, picks = 0
   const gate = Promise.withResolvers<void>()
+  const stateEntered = Promise.withResolvers<void>()
+  const stateGate = Promise.withResolvers<void>()
+  const admissions = { update: Promise.withResolvers<void>(), pick: Promise.withResolvers<void>() }
   let held = false
+  let holdState = false
   const dispose = registerUserRaycastIpcHandlers({
     guard: { assert(raw: unknown) { if (raw !== event || !current) throw Error('Launcher owner denied'); return owner } },
     ipcMain: { handle(name: string, handler: (...args: any[]) => any) { handlers.set(name, handler) }, removeHandler(name: string) { handlers.delete(name) } } as any,
-    getState: () => state, choose: async () => undefined, sourcePrepare: async () => { throw Error('unused') }, sourceBuild: async () => state,
+    getState: async (isCurrent: () => boolean) => {
+      if (holdState) { stateEntered.resolve(); await stateGate.promise }
+      if (!isCurrent()) throw Error('Launcher owner denied')
+      return state
+    }, choose: async () => undefined, sourcePrepare: async () => { throw Error('unused') }, sourceBuild: async () => state,
     approve: async () => state, mutate: () => state, open: async () => {}, send: () => {}, close: async () => {},
     preferencesTarget: (actual: typeof owner, target: typeof request) => { if (targetFailure) throw Error('/private/settings/secret-value'); return granted && actual.webContentsId === 42 && target.id === request.id && target.digest === request.digest && target.command === request.command },
     preferencesGet: () => { gets++; return view },
-    preferencesUpdate: async () => { updates++; if (held) await gate.promise; return view },
-    preferencesPick: async (_owner: unknown, target: object) => { picks++; if (held) await gate.promise; return { ...target, path: null } },
+    preferencesUpdate: async () => { updates++; admissions.update.resolve(); if (held) await gate.promise; return view },
+    preferencesPick: async (_owner: unknown, target: object) => { picks++; admissions.pick.resolve(); if (held) await gate.promise; return { ...target, path: null } },
   } as any)
-  t.after(() => { gate.resolve(); dispose() })
+  t.after(() => { gate.resolve(); stateGate.resolve(); dispose() })
   return { invoke: async (kind: 'get' | 'update' | 'pick', value: unknown) => await handlers.get(USER_RAYCAST_PREFERENCE_IPC[kind])!(event, value),
-    counts: () => ({ gets, updates, picks }), revoke: () => { granted = false }, failTarget: () => { targetFailure = true }, loseWindow: () => { current = false }, hold: () => { held = true }, release: () => gate.resolve() }
+    counts: () => ({ gets, updates, picks }), revoke: () => { granted = false }, failTarget: () => { targetFailure = true }, loseWindow: () => { current = false },
+    hold: () => { held = true }, release: () => gate.resolve(), waitForAdmission: (kind: 'update' | 'pick') => admissions[kind].promise,
+    holdState: () => { holdState = true }, waitForStateRead: () => stateEntered.promise, releaseState: () => stateGate.resolve() }
 }
 
 test('guarded preferences IPC permits only the exact Host-opened caller target outside the management selection', async t => {
@@ -57,8 +67,23 @@ for (const kind of ['update', 'pick'] as const) test(`a revoked editor cannot re
   const f = fixture(t); f.hold()
   const result = f.invoke(kind, kind === 'update' ? { ...request, revision: null, patch: {} } : { ...request, revision: null, name: 'file' })
   void result.catch(() => {})
-  await Promise.resolve()
+  await f.waitForAdmission(kind)
   assert.equal(f.counts()[kind === 'update' ? 'updates' : 'picks'], 1, 'The owned operation was admitted before revocation')
   f.revoke(); f.release()
   await assert.rejects(result, /identity changed|selection changed/)
+})
+
+for (const kind of ['get', 'update', 'pick'] as const) test(`retiring the owner during ${kind} authorization cannot enter the preference callback`, async t => {
+  const f = fixture(t); f.holdState()
+  const value = kind === 'get' ? request
+    : kind === 'update' ? { ...request, revision: null, patch: {} }
+      : { ...request, revision: null, name: 'file' }
+  const result = f.invoke(kind, value)
+  void result.catch(() => {})
+  await f.waitForStateRead()
+  f.loseWindow()
+  f.releaseState()
+
+  await assert.rejects(result, /owner denied/i)
+  assert.deepEqual(f.counts(), { gets: 0, updates: 0, picks: 0 })
 })

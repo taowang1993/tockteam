@@ -39,8 +39,9 @@ function fixture(t: TestContext) {
   let closes = 0, current = true, chooseCount = 0, reply = async (_options: any) => ({ response: 0 }), stop = async () => {}
   const owner = { webContentsId: 31 }, window = { isDestroyed: () => !current, webContents: { id: 31, isDestroyed: () => !current } }, warnings: any[] = [], starts: unknown[] = []
   const context = { join, UserRaycastInstallCatalog, UserRaycastInstallSelection, UserRaycastCommandOwner: class { constructor(options: object) { return options } },
-    app: { getPath: (name: string) => { assert.equal(name, 'userData'); return root } }, quitting: false, trustedRaycastDenyEffectsProofEnabled: false, userRaycastSourceBusy: false, userRaycastRegistry: undefined,
-    userRaycastCatalog: undefined as UserRaycastInstallCatalog | undefined, userRaycastSelection: undefined as UserRaycastInstallSelection | undefined, userRaycastState: undefined as (() => any) | undefined,
+    app: { getPath: (name: string) => { assert.equal(name, 'userData'); return root } }, quitting: false, launcherOwnerGeneration: 0, trustedRaycastDenyEffectsProofEnabled: false, userRaycastSourceBusy: false, userRaycastRegistry: undefined,
+    userRaycastCatalog: undefined as UserRaycastInstallCatalog | undefined, userRaycastSelection: undefined as UserRaycastInstallSelection | undefined,
+    userRaycastState: undefined as ((snapshot?: UserRaycastStatus, isCurrent?: () => boolean) => Promise<UserRaycastStatus>) | undefined,
     userRaycast: { busy: false, menuActive: false, close: async () => { closes++; await stop() }, start: async (...args: unknown[]) => { starts.push(args) } },
     BrowserWindow: { getAllWindows: () => current ? [window] : [] }, destroyUserRaycastMenu: () => {}, userRaycastDesktopMenu: undefined,
     restoreUserRaycastMenus: undefined as (() => void) | undefined, userRaycastRefresh: undefined, appendLog: () => {}, rescan: async () => {},
@@ -50,7 +51,7 @@ function fixture(t: TestContext) {
   context.restoreUserRaycastMenus = evaluate(binding.restore)
   const catalog = evaluate(binding.catalog) as UserRaycastInstallCatalog; context.userRaycastCatalog = catalog
   const selection = evaluate(binding.selection) as UserRaycastInstallSelection; context.userRaycastSelection = selection
-  const state = evaluate(binding.state) as (snapshot?: UserRaycastStatus) => any; context.userRaycastState = state
+  const state = evaluate(binding.state) as (snapshot?: UserRaycastStatus, isCurrent?: () => boolean) => Promise<UserRaycastStatus>; context.userRaycastState = state
   const call = (name: string) => { const code = binding.callbacks.get(name); assert.ok(code, `Missing production ${name} callback`); return evaluate(code) }
   return { root, marker, legacy, first, secondSource, privatePath, catalog, selection, state, owner, warnings, starts, context, call,
     ownerOptions: () => evaluate(binding.owner), closes: () => closes, chooseCount: () => chooseCount, loseOwner: () => { current = false }, stop: (fn: () => Promise<void>) => { stop = fn }, reply: (fn: (options: any) => Promise<{ response: number }>) => { reply = fn } }
@@ -58,22 +59,60 @@ function fixture(t: TestContext) {
 
 test('production Main prepares and separately approves independent installs while preserving the unsuffixed legacy capsule', async t => {
   const f = fixture(t), before = readFileSync(f.privatePath)
-  assert.equal(f.state().selectedId, 'legacy'); assert.equal(isUserRaycastStatus(f.state()), true)
+  assert.equal((await f.state()).selectedId, 'legacy'); assert.equal(isUserRaycastStatus(await f.state()), true)
   const chosen = await f.call('choose')(f.owner)
-  assert.equal(chosen.extensionId, 'second-extension'); assert.equal(f.state().candidate.digest, chosen.digest); assert.equal(f.state().digest, f.first.digest)
+  assert.equal(chosen.extensionId, 'second-extension'); assert.equal((await f.state()).candidate!.digest, chosen.digest); assert.equal((await f.state()).digest, f.first.digest)
   const applied = await f.call('approve')(f.owner, chosen.digest)
   assert.notEqual(applied.selectedId, 'legacy'); assert.equal(applied.enabled, false); assert.equal(applied.installations.length, 2)
   assert.match(f.warnings[0].detail, /account|sandbox/); assert.equal(f.legacy.status().digest, f.first.digest); assert.equal(f.legacy.status().enabled, true)
   await f.call('select')(f.owner, { id: 'legacy', digest: f.first.digest })
-  assert.equal(f.state().selectedId, 'legacy'); assert.equal(f.closes(), 1); assert.deepEqual(readFileSync(f.privatePath), before); assert.equal(existsSync(f.marker), false)
+  assert.equal((await f.state()).selectedId, 'legacy'); assert.equal(f.closes(), 1); assert.deepEqual(readFileSync(f.privatePath), before); assert.equal(existsSync(f.marker), false)
 })
 
-test('Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes', t => {
-  const f = fixture(t), snapshot = f.state()
+test('Main can return an already authenticated operation snapshot without rescanning unrelated mutable bundle bytes', async t => {
+  const f = fixture(t), snapshot = await f.state()
   writeFileSync(join(f.root, 'launcher', 'user-raycast-install', 'current', 'run.js'), 'Changed after the operation snapshot')
   assert.equal(f.legacy.status().installed, false)
-  assert.equal(f.state(snapshot), snapshot); assert.equal(f.state().installed, false)
+  assert.equal(await f.state(snapshot), snapshot); assert.equal((await f.state()).installed, false)
   assert.equal(existsSync(f.marker), false)
+})
+
+for (const reason of ['owner', 'quit', 'document'] as const) test(`production Main cancels a Settings read after ${reason} retirement`, async t => {
+  const f = fixture(t), before = readFileSync(f.privatePath)
+  let current = true
+  const scheduled = setImmediate(() => { if (reason === 'quit') f.context.quitting = true; else if (reason === 'document') f.context.launcherOwnerGeneration++; else current = false })
+  try { await assert.rejects(f.call('getState')(() => current), /current|owner changed/i) }
+  finally { clearImmediate(scheduled) }
+  assert.equal(f.legacy.status().enabled, true)
+  assert.deepEqual(readFileSync(f.privatePath), before)
+  assert.equal(f.closes(), 0); assert.deepEqual(f.starts, []); assert.equal(existsSync(f.marker), false)
+})
+
+for (const operation of ['select', 'mutate'] as const) test(`production ${operation} cannot return Settings state to a replaced document`, async t => {
+  const f = fixture(t), before = readFileSync(f.privatePath), request = { id: 'legacy', digest: f.first.digest }
+  const reading = operation === 'select' ? f.call('select')(f.owner, request) : f.call('mutate')('enable', request, f.owner)
+  void reading.catch(() => {})
+  const scheduled = setImmediate(() => { f.context.launcherOwnerGeneration++ })
+  try { await assert.rejects(reading, /current|owner changed/i) }
+  finally { clearImmediate(scheduled) }
+  assert.equal(f.legacy.status().enabled, true); assert.deepEqual(readFileSync(f.privatePath), before)
+  assert.equal(f.closes(), 0); assert.deepEqual(f.starts, []); assert.equal(existsSync(f.marker), false)
+})
+
+for (const operation of ['select', 'mutate'] as const) test(`document retirement during production ${operation} teardown prevents its write`, async t => {
+  const f = fixture(t), before = readFileSync(f.privatePath)
+  if (operation === 'select') {
+    const pending = await f.catalog.prepare(f.secondSource)
+    await f.catalog.approve(pending.digest)
+  }
+  const selected = f.catalog.selected(), enabled = selected.install.status().enabled
+  f.stop(async () => { f.context.launcherOwnerGeneration++ })
+  const changing = operation === 'select' ? f.call('select')(f.owner, { id: 'legacy', digest: f.first.digest })
+    : f.call('mutate')('disable', { id: 'legacy', digest: f.first.digest }, f.owner)
+  await assert.rejects(changing, /current|owner changed/i)
+  assert.equal(f.catalog.selected().id, selected.id); assert.equal(selected.install.status().enabled, enabled)
+  assert.deepEqual(readFileSync(f.privatePath), before); assert.equal(f.closes(), 1)
+  assert.deepEqual(f.starts, []); assert.equal(existsSync(f.marker), false)
 })
 
 test('held native install approval locks competing selection, management and launch without consuming the candidate', async t => {
@@ -84,7 +123,7 @@ test('held native install approval locks competing selection, management and lau
   await assert.rejects(f.call('mutate')('disable', { id: 'legacy', digest: f.first.digest }, f.owner), /busy/)
   await assert.rejects(f.call('open')(f.owner, { installationId: 'legacy', digest: f.first.digest, arguments: {} }), /busy/)
   gate.resolve({ response: 1 }); await assert.rejects(pending, /canceled|changed/)
-  assert.equal(f.context.userRaycastSourceBusy, false); assert.equal(f.state().selectedId, 'legacy'); assert.equal(f.state().candidate.digest, chosen.digest)
+  assert.equal(f.context.userRaycastSourceBusy, false); assert.equal((await f.state()).selectedId, 'legacy'); assert.equal((await f.state()).candidate!.digest, chosen.digest)
   assert.equal(f.legacy.status().enabled, true); assert.deepEqual(f.starts, []); assert.equal(existsSync(f.marker), false)
 })
 
@@ -92,9 +131,9 @@ test('production selection and mutation drain failures retain the active identit
   const f = fixture(t), chosen = await f.call('choose')(f.owner), applied = await f.call('approve')(f.owner, chosen.digest)
   f.stop(async () => { throw new Error('Controlled group stop failed') })
   await assert.rejects(f.call('select')(f.owner, { id: 'legacy', digest: f.first.digest }), /stop failed/)
-  assert.equal(f.state().selectedId, applied.selectedId)
+  assert.equal((await f.state()).selectedId, applied.selectedId)
   await assert.rejects(f.call('mutate')('remove', { id: applied.selectedId, digest: chosen.digest }, f.owner), /stop failed/)
-  assert.equal(f.state().installed, true); assert.equal(f.legacy.status().enabled, true)
+  assert.equal((await f.state()).installed, true); assert.equal(f.legacy.status().enabled, true)
   f.stop(async () => {}); await f.call('select')(f.owner, { id: 'legacy', digest: f.first.digest })
   await f.call('mutate')('disable', { id: 'legacy', digest: f.first.digest }, f.owner)
   assert.equal(f.legacy.status().enabled, false); assert.equal(readFileSync(f.privatePath, 'utf8'), '{"Keep":"Legacy State"}')
@@ -109,7 +148,7 @@ test('private metadata-directory faults preserve selected and unrelated installa
     const handlers = new Map<string, (...args: any[]) => any>(), event = {}, dispose = registerUserRaycastIpcHandlers({
       guard: { assert: (actual: unknown) => { assert.equal(actual, event); return { role: 'launcher', ...f.owner } } } as any,
       ipcMain: { handle: (name: string, callback: (...args: any[]) => any) => handlers.set(name, callback), removeHandler: (name: string) => handlers.delete(name) } as any,
-      getState: f.state, choose: f.call('choose'), sourcePrepare: f.call('sourcePrepare'), sourceBuild: f.call('sourceBuild'), approve: f.call('approve'), select: f.call('select'), mutate: f.call('mutate'), open: f.call('open'), send: async () => {}, close: async () => {},
+      getState: f.call('getState'), choose: f.call('choose'), sourcePrepare: f.call('sourcePrepare'), sourceBuild: f.call('sourceBuild'), approve: f.call('approve'), select: f.call('select'), mutate: f.call('mutate'), open: f.call('open'), send: async () => {}, close: async () => {},
     }); t.after(dispose)
     const state = await handlers.get(USER_RAYCAST_IPC.state)!(event)
     assert.equal(isUserRaycastStatus(state), true); assert.equal(state.installations.length, nonselected ? 2 : 1); assert.equal(state.selectedId, selected.id)

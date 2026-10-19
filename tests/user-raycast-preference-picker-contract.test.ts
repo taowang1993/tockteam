@@ -75,7 +75,8 @@ test('owned IPC checks selected identity and owner again after the native choose
   const selectedRequest = { ...request, id: digest, digest }, requestPicked = { ...selectedRequest, path: '/Applications/Fixture.app' }
   let ownerId = sender.id, currentState: any = { digest, enabled: false, hasPrevious: false, installed: true, selectedId: digest,
     installations: [{ id: digest, digest, installed: true, enabled: false, hasPrevious: false, extension }] }
-  let release!: (value: unknown) => void, chooserCalls = 0, hold = true, providerError = false, picked: unknown = requestPicked
+  const pickerStarted = Promise.withResolvers<void>()
+  let release: (value: unknown) => void = () => {}, chooserCalls = 0, hold = true, providerError = false, picked: unknown = requestPicked
   const dispose = registerUserRaycastIpcHandlers({
     guard: { assert(raw: unknown) { if ((raw as typeof event).sender !== sender) throw Error('Launcher owner denied'); return { role: 'launcher', webContentsId: ownerId } } } as any,
     ipcMain: { handle(name: string, handler: (...args: any[]) => unknown) { handlers.set(name, handler) }, removeHandler(name: string) { handlers.delete(name) } } as any,
@@ -84,14 +85,15 @@ test('owned IPC checks selected identity and owner again after the native choose
     preferencesPick: async (owner, received) => {
       chooserCalls++; assert.equal(owner.webContentsId, sender.id); assert.deepEqual(received, selectedRequest)
       if (providerError) throw Error('Private chooser diagnostics')
-      if (hold) return new Promise(resolve => { release = resolve }) as Promise<any>
+      if (hold) { pickerStarted.resolve(); return new Promise(resolve => { release = resolve }) as Promise<any> }
       return picked as any
     },
   })
   try {
     const handler = async (...args: unknown[]) => await handlers.get(contract.USER_RAYCAST_PREFERENCE_IPC.pick)!(...args)
     const pending = handler(event, selectedRequest)
-    await Promise.resolve()
+    void pending.catch(() => {})
+    await pickerStarted.promise
     ownerId = sender.id + 1
     release(requestPicked)
     await assert.rejects(pending, /owner changed/)
@@ -107,6 +109,6 @@ test('owned IPC checks selected identity and owner again after the native choose
     }
     providerError = true
     await assert.rejects(handler(event, selectedRequest), /could not be chosen/)
-  } finally { dispose() }
+  } finally { release(requestPicked); dispose() }
   assert.equal(handlers.size, 0)
 })

@@ -1,3 +1,4 @@
+import { setImmediate } from 'node:timers/promises'
 import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import { isUserRaycastApplication, isUserRaycastMutation, snapshotUserRaycastSelection, type UserRaycastInstallation, type UserRaycastMutation, type UserRaycastSelection, type UserRaycastStatus } from './user-raycast-contract.ts'
 import { redactUserRaycastPreferences, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferencePresentation, snapshotUserRaycastPreferencePresented, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView, type UserRaycastPreferencePresentation, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
@@ -18,22 +19,38 @@ export class UserRaycastInstallSelection {
   get busy(): boolean { return this.changing || this.editor?.pending !== undefined }
   get preferencesOpen(): boolean { return this.editor !== undefined }
   get install() { return this.options.catalog.selected().install }
-  state(): UserRaycastStatus {
+  async state(isCurrent: () => boolean = () => true): Promise<UserRaycastStatus> {
+    const current = () => { if (!isCurrent()) throw new Error('Extension state read is no longer current') }
+    current()
+    await setImmediate(); current()
     const catalog = this.options.catalog, selected = catalog.selected(), { candidate: _staged, ...status } = selected.install.status()
-    const installations: UserRaycastInstallation[] = catalog.entries().map(entry => {
-      const inventory = entry.inventory, install = catalog.installation(entry.id)
-      const current = inventory ? { digest: inventory.candidate.digest, hasPrevious: install.previousIdentity() !== undefined } : install.status()
-      return Object.freeze({ id: entry.id, digest: current.digest, enabled: inventory?.enabled ?? false, installed: !!inventory, hasPrevious: current.hasPrevious,
-        ...(inventory ? { extension: inventory.candidate, ...(inventory.ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName: inventory.ownerOrAuthorName }) } : {}) })
-    })
-    const pending = catalog.pending(), base: UserRaycastStatus = { ...status, enabled: status.installed && status.enabled, selectedId: selected.id, installations: Object.freeze(installations), ...(pending ? { candidate: pending } : {}) }
-    if (!status.installed) return Object.freeze(base)
-    try {
-      const launch = selected.install.launchInfo()
-      return Object.freeze(launch?.digest === status.digest ? { ...base, launch } : base)
-    } catch (error) {
-      return Object.freeze({ ...base, launchError: error instanceof Error && error.message === 'This command declares unsupported argument metadata.' ? error.message : 'Command details could not be read. Review this installation.' })
+    await setImmediate(); current()
+    const installations: UserRaycastInstallation[] = []
+    for (const entry of catalog.iterateEntries()) {
+      if (entry.inventory || entry.recoveryAvailable) {
+        const inventory = entry.inventory, install = catalog.installation(entry.id)
+        const entryStatus = inventory ? { digest: inventory.candidate.digest, hasPrevious: install.previousIdentity() !== undefined } : install.status()
+        installations.push(Object.freeze({ id: entry.id, digest: entryStatus.digest, enabled: inventory?.enabled ?? false, installed: !!inventory, hasPrevious: entryStatus.hasPrevious,
+          ...(inventory ? { extension: inventory.candidate, ...(inventory.ownerOrAuthorName === undefined ? {} : { ownerOrAuthorName: inventory.ownerOrAuthorName }) } : {}) }))
+      }
+      await setImmediate(); current()
     }
+    const pending = catalog.pending(), base: UserRaycastStatus = { ...status, enabled: status.installed && status.enabled, selectedId: selected.id, installations: Object.freeze(installations), ...(pending ? { candidate: pending } : {}) }
+    await setImmediate(); current()
+    let result = base
+    if (status.installed) {
+      try {
+        const launch = selected.install.launchInfo()
+        if (launch?.digest === status.digest) result = { ...base, launch }
+      } catch (error) {
+        result = { ...base, launchError: error instanceof Error && error.message === 'This command declares unsupported argument metadata.' ? error.message : 'Command details could not be read. Review this installation.' }
+      }
+    }
+    await setImmediate(); current()
+    const latest = catalog.selected(), latestStatus = latest.install.status(), selectedEntry = installations.find(entry => entry.id === selected.id)
+    if (latest.id !== selected.id || !(['digest', 'enabled', 'hasPrevious', 'installed', 'mode'] as const).every(key => latestStatus[key] === status[key])
+      || selectedEntry && !(['digest', 'enabled', 'hasPrevious', 'installed'] as const).every(key => selectedEntry[key] === base[key])) throw new Error('The installed selection changed. Read its settings again.')
+    return Object.freeze(result)
   }
   private async change<T>(operation: () => Promise<T>): Promise<T> {
     if (this.busy || this.options.blocked()) throw new Error('Local extensions are unavailable or busy')
@@ -178,12 +195,12 @@ export class UserRaycastInstallSelection {
     if (!request) return Promise.reject(new Error('Invalid installation selection'))
     return this.change(async () => {
       this.target(request); this.current(isCurrent)
-      if (this.options.catalog.selected().id === request.id) return this.state()
+      if (this.options.catalog.selected().id === request.id) return this.state(() => !this.options.blocked() && isCurrent())
       this.dismissPreferences()
       await this.options.close()
       this.current(isCurrent); this.target(request)
       await this.options.catalog.select(request.id, request.digest)
-      return this.state()
+      return this.state(() => !this.options.blocked() && isCurrent())
     })
   }
   mutate(action: UserRaycastMutation, value: UserRaycastSelection, isCurrent: () => boolean, command?: string): Promise<UserRaycastStatus> {
@@ -207,7 +224,7 @@ export class UserRaycastInstallSelection {
       else if (action === 'remove') await this.options.catalog.remove(request.id)
       else if (action === 'reset-confirmations') install.resetConfirmationDialogs(command!, request.digest)
       else await this.options.catalog.recover(request.id, request.digest)
-      return this.state()
+      return this.state(() => !this.options.blocked() && isCurrent())
     })
   }
 }

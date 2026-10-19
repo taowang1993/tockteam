@@ -147,6 +147,6 @@ test('owner changes, stale installation identity, and close failures cannot rese
     })
     await assert.rejects(f.selection.mutate('reset-confirmations' as any, request, () => current, 'run'), /current|changed|close|selection|installation/i)
     assert.equal(choices.get(remembered), false, 'a refusal preserves the remembered answer')
-    assert.equal(f.selection.state().selectedId, mode === 'stale' ? f.target.id : 'legacy')
+    assert.equal((await f.selection.state()).selectedId, mode === 'stale' ? f.target.id : 'legacy')
   })
 })

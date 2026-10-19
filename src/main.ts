@@ -3203,14 +3203,18 @@ function initializeLauncher(): void {
       }
     },
   })
-  const userRaycastState = (snapshot?: UserRaycastStatus) => {
+  const userRaycastState = async (snapshot?: UserRaycastStatus, isCurrent: () => boolean = () => true) => {
+    const generation = launcherOwnerGeneration
+    const current = () => !quitting && generation === launcherOwnerGeneration && isCurrent()
+    if (!current()) throw new Error('Extension state owner changed')
+    const status = snapshot ?? await userRaycastSelection?.state(current) ?? { digest: '', enabled: false, hasPrevious: false, installed: false }
+    if (!current()) throw new Error('Extension state owner changed')
     const sourceCandidate = userRaycastRegistry?.inspect()
-    const status = snapshot ?? userRaycastSelection?.state() ?? { digest: '', enabled: false, hasPrevious: false, installed: false }
     return sourceCandidate ? { ...status, sourceCandidate } : status
   }
   const disposeUserRaycast = registerUserRaycastIpcHandlers({
     guard: launcherGuard, ipcMain,
-    getState: userRaycastState,
+    getState: isCurrent => userRaycastState(undefined, isCurrent),
     preferencesTarget: (owner, request) => userRaycastSelection?.hasPreferencesEditor(owner.webContentsId, request) === true,
     preferencesPresented: (owner, request) => {
       if (!userRaycastSelection) throw Error('Extension preferences are unavailable')
@@ -3311,13 +3315,15 @@ function initializeLauncher(): void {
     },
     select: async (owner, selection) => {
       if (!userRaycastSelection) throw new Error('Local extensions are unavailable')
-      const state = await userRaycastSelection.select(selection, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
+      const generation = launcherOwnerGeneration
+      const state = await userRaycastSelection.select(selection, () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
       restoreUserRaycastMenus()
       return userRaycastState(state)
     },
     mutate: async (action, selection, owner, command) => {
       if (!userRaycastSelection || !selection || !owner) throw new Error('Local installation selection is unavailable')
-      const state = await userRaycastSelection.mutate(action, selection, () => !quitting && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId), command)
+      const generation = launcherOwnerGeneration
+      const state = await userRaycastSelection.mutate(action, selection, () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId), command)
       restoreUserRaycastMenus()
       await rescan()
       return userRaycastState(state)

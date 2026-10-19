@@ -28,15 +28,70 @@ async function fixture(t: TestContext) {
 }
 
 test('Desktop state exposes independent approved/disabled entries and a separate pending review without executing code', async t => {
-  const f = await fixture(t), before = readFileSync(f.privatePath), state = f.selection.state()
+  const f = await fixture(t), before = readFileSync(f.privatePath), state = await f.selection.state()
   assert.equal(isUserRaycastStatus(state), true); assert.equal(state.selectedId, 'legacy'); assert.equal(state.enabled, true)
   assert.deepEqual(state.installations!.map(entry => [entry.extension!.extensionId, entry.enabled]).sort(), [['first-extension', true], ['second-extension', false]])
   assert.equal(f.selection.install.runtimeDir(), f.legacy.runtimeDir())
   writeFileSync(join(f.secondSource, 'run.js'), 'exports.default=function Updated(){}')
   const pending = await f.catalog.prepare(f.secondSource)
-  assert.equal(f.selection.state().candidate?.digest, pending.digest); assert.equal(f.selection.state().digest, f.first.digest)
-  assert.equal(f.selection.state().installations!.find(entry => entry.id === f.target.id)!.digest, f.second.digest)
+  assert.equal((await f.selection.state()).candidate?.digest, pending.digest); assert.equal((await f.selection.state()).digest, f.first.digest)
+  assert.equal((await f.selection.state()).installations!.find(entry => entry.id === f.target.id)!.digest, f.second.digest)
   assert.deepEqual(readFileSync(f.privatePath), before); assert.equal(f.closes(), 0); assert.equal(existsSync(f.marker), false)
+})
+
+test('selection state waits for its event-loop heartbeat and remains a read-only snapshot', async t => {
+  const f = await fixture(t), before = readFileSync(f.privatePath)
+  let heartbeat = false
+  const scheduled = setImmediate(() => { heartbeat = true })
+  const state = await f.selection.state()
+  clearImmediate(scheduled)
+
+  assert.equal(heartbeat, true, 'the state read should yield before returning')
+  assert.equal(isUserRaycastStatus(state), true)
+  assert.equal(state.selectedId, 'legacy')
+  assert.deepEqual(readFileSync(f.privatePath), before)
+  assert.equal(f.closes(), 0)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('selection state rejects an owner that is already stale without changing installation data', async t => {
+  const f = await fixture(t), before = readFileSync(f.privatePath)
+
+  await assert.rejects(async () => await f.selection.state(() => false), /current|cancel/i)
+  assert.equal(f.catalog.selected().id, 'legacy')
+  assert.deepEqual(readFileSync(f.privatePath), before)
+  assert.equal(f.closes(), 0)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('selection state cancels when its owner becomes stale during the read', async t => {
+  const f = await fixture(t), before = readFileSync(f.privatePath)
+  let current = true
+  const scheduled = setImmediate(() => { current = false })
+  try {
+    await assert.rejects(async () => await f.selection.state(() => current), /current|cancel/i)
+  } finally {
+    clearImmediate(scheduled)
+  }
+
+  assert.equal(f.catalog.selected().id, 'legacy')
+  assert.deepEqual(readFileSync(f.privatePath), before)
+  assert.equal(f.closes(), 0)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('selection state refuses a selected installation changed during its read', async t => {
+  const f = await fixture(t), before = readFileSync(f.privatePath)
+  const reading = Promise.resolve(f.selection.state())
+  void reading.catch(() => {})
+  await new Promise<void>(resolve => setImmediate(resolve))
+  f.legacy.disable()
+  await assert.rejects(reading, /changed/i)
+  assert.equal(f.catalog.selected().id, 'legacy')
+  assert.equal(f.legacy.status().enabled, false)
+  assert.deepEqual(readFileSync(f.privatePath), before)
+  assert.equal(f.closes(), 0)
+  assert.equal(existsSync(f.marker), false)
 })
 
 test('selection waits for complete command/menu/background teardown, then selects without enabling or running', async t => {
@@ -111,6 +166,6 @@ test('management mutations keep exact selected identity and recheck it after tea
   const second = { id: f.target.id, digest: f.second.digest }, enabled = await f.selection.mutate('enable', second, () => true)
   assert.equal(enabled.enabled, true); assert.equal(f.closes(), 1, 'Enablement does not retire another command')
   await f.selection.mutate('disable', second, () => true); assert.equal(f.target.install.status().enabled, false)
-  await f.selection.mutate('remove', second, () => true); assert.equal(f.selection.state().selectedId, 'legacy')
+  await f.selection.mutate('remove', second, () => true); assert.equal((await f.selection.state()).selectedId, 'legacy')
   assert.equal(f.legacy.status().enabled, true); assert.equal(readFileSync(f.privatePath, 'utf8'), '{"Private":"Keep Legacy"}'); assert.equal(existsSync(f.marker), false)
 })
