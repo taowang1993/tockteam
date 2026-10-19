@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Root Background Refresh choice actions 7ab87d8a: opaque Enable/Disable results, exact nonselected target, full stop/recheck/restore/rescan. 25focused/57related/67independent overlapping,tsc0; zero confirmed new findings. Refresh Now/full37-group/visual/native/installed/human acceptance remains open.",
+  "checkpoint": "Refresh Now 0789e693 over core 85e3633f: one shared headless flight, cold/default/Off/On choice preservation, opaque root/fallback action and query/draft retention. 37focused/78related/45independent overlapping, global tsc0; one pre-save P2 fixed, zero unresolved. Full37-group/visual/native/installed/human acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "835db373d196381d16a06fcc2b679aeef454b6af8b0795b3cc6ad8fc6c66e150"
+      "sha256": "a6145d0e576bd99bfacdcb1d529202e59b76e0b967d8337776bea286a238d700"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -63,7 +63,7 @@
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "4e0c9a9076f6ee4106b343ec82f7235bfb95137ac2542575b49d43e7db07e94f"
+      "sha256": "75561c7a86204a21b4776fb0c03071f0d18dbb8a8ca075adade5dca49272451f"
     },
     {
       "path": "src/user-raycast-renderer.ts",
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "8b12acee665fc1c63da4a48054932dd8ad3795ebc540571f8c13fcad4f57b0f4"
+      "sha256": "8f9d70771a2400c2ba8a613f6cb0336741f047be4d1f57949321e144743f9402"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -107,11 +107,11 @@
     },
     {
       "path": "src/user-raycast-command-owner.ts",
-      "sha256": "8d41943d5b123a74063b8f9f629de0b9f0e5a82fff105e3db55cbf0d14dcdf66"
+      "sha256": "4591eee07116ffa85b36cf401969cec510e32b24c44a2d81c4d4881cd60eda00"
     },
     {
       "path": "src/launcher.ts",
-      "sha256": "19fbd481e24f7184fe3ac6d6271a89be31e3f958ef1829515c28b70a5c26dbdc"
+      "sha256": "01b99e4a0c0b8c620f9f9e5c827672d6cb1dbf902edbcbaafde5f8d366e5bd19"
     },
     {
       "path": "scripts/user-raycast-command-owner-proof.mjs",
@@ -323,7 +323,7 @@
     },
     {
       "path": "src/user-raycast-menu-refresh-scheduler.ts",
-      "sha256": "930f8f9061d0cacd8e5feaefde23f5da00bb1bdddd8686f7dfb5b33ffc3581df"
+      "sha256": "ee517dcd4df4362ee60c6e78b7cf9bab363a68846c947a52c07527e87dfbbfff"
     },
     {
       "path": "src/user-raycast-refresh-policy.ts",
@@ -1311,7 +1311,7 @@
     },
     {
       "path": "src/launcher-actions.ts",
-      "sha256": "9eb0c860bb71c192f096cefbaff63008616591260200ea3ba631d6dc29af4b0d"
+      "sha256": "a5b22673d0945b904cc3fa00e1a65fc2554e8359c6451bf4abba2aeed241eaf3"
     },
     {
       "path": "src/launcher-command-inputs.ts",
@@ -1319,7 +1319,7 @@
     },
     {
       "path": "src/launcher-contract.ts",
-      "sha256": "8014b522b710dafc3db1b0ac80bc5670ff61a19dfa7d7421b433a08f928cd440"
+      "sha256": "a0014b168cd1a65962fe3706aa29c01538d19a4a0cdce2b2a76f85a164fb02f7"
     },
     {
       "path": "src/launcher-core-search.ts",
@@ -1335,7 +1335,7 @@
     },
     {
       "path": "src/user-raycast-launcher-search.ts",
-      "sha256": "cbd5c9eb4585545e3a036dea871de34a576e7cf9e84210627448cf0f0f9a7e7a"
+      "sha256": "0048b491bbca58929297fbe46dcc0780092d7824caef611facf82259d5eea2a7"
     },
     {
       "path": "tests/launcher-command-input.test.ts",
@@ -1923,7 +1923,7 @@
     },
     {
       "path": "src/user-raycast-no-view-refresh.ts",
-      "sha256": "a5fc42966df93c4c5992155c1e25818bfd46ec57ea38749b7ea30a9aa5db4a6e"
+      "sha256": "0b829d4e18dfcf5764eb081d089b6ae4f79452574565619cf2d205bee47d02ed"
     },
     {
       "path": "tests/user-raycast-no-view-refresh-install.test.ts",
@@ -1967,7 +1967,7 @@
     },
     {
       "path": "tests/user-raycast-refresh-settings-contract.test.ts",
-      "sha256": "348c9ec85e66496e675fcb7af8a5acb4bacd5be2f8d8b5374e7b878846cc8599"
+      "sha256": "a283936cecd4dcde38dff73bd9eb93bd7fd302cc4e761781cbbbca2f8b9f2847"
     },
     {
       "path": "tests/user-raycast-refresh-settings.test.ts",
@@ -1979,7 +1979,7 @@
     },
     {
       "path": "tests/user-raycast-refresh-settings-ipc.test.ts",
-      "sha256": "c69525eee609e905ef0b40c7da376472b0f0dbafa0cb6744762c39b01266fd16"
+      "sha256": "99229dc5021784419bb19696a772d4a595e9291562426d7ec61a4c98d432c0b0"
     },
     {
       "path": "src/launcher-user-raycast-refresh-settings.ts",
@@ -2028,6 +2028,38 @@
     {
       "path": "tests/user-raycast-root-refresh-settings.test.ts",
       "sha256": "11b04d1e5f93011f5fff0c9cb3a1ab8c8eae69d4728c810892109aba9fcfa938"
+    },
+    {
+      "path": "tests/launcher-refresh-now-renderer.test.ts",
+      "sha256": "d5fb255ac807851759260224f20e1358e846a7e9d36b4a16a873c286b818d0d3"
+    },
+    {
+      "path": "tests/user-raycast-refresh-now-contract.test.ts",
+      "sha256": "c9c9790bcded5ee3d244c6729afdf455befa109d76cf487fa8c3f9aa27d2ac99"
+    },
+    {
+      "path": "tests/user-raycast-refresh-now-main.test.ts",
+      "sha256": "743baa1e07879c016164b074b9b9e047d1c255a768ad7b622c647dc14f3d0b39"
+    },
+    {
+      "path": "tests/user-raycast-refresh-now-owner.test.ts",
+      "sha256": "42e3e733ac42dd7725b2e7b3410b839f7b04162071a224aa5bd3899ff3f3ed9d"
+    },
+    {
+      "path": "tests/user-raycast-refresh-now-scheduler.test.ts",
+      "sha256": "040fbbd1c14448560493af37531f9e5fdbd55102c5f8d1b6665984b6380ece19"
+    },
+    {
+      "path": "tests/user-raycast-refresh-now-state.test.ts",
+      "sha256": "db64afb56575e2aa324422cc34524557cde6bb3939a7355faa912e0687ea2545"
+    },
+    {
+      "path": "tests/user-raycast-root-refresh-now-actions.test.ts",
+      "sha256": "6b8207b976b4aecdfa3dc301f14d7c87fb664439886971564ebae14715cc8b4d"
+    },
+    {
+      "path": "tests/user-raycast-root-refresh-now-main.test.ts",
+      "sha256": "07a7e74bc186dc363787be9c29e362b8aeb899e9b44cfffdef1998ac342a5678"
     }
   ],
   "verification": {
@@ -7965,6 +7997,27 @@
         "performance-optimization.md"
       ],
       "scope": "Enable/Disable Background Refresh actions in root and fallback results using opaque action IDs and the existing mutation/Owner/scheduler lane; no Refresh Now yet."
+    },
+    "refreshNow": {
+      "sourceCommit": "0789e6935dfd8c784b638f69f5e03c8165451c69",
+      "coreCommit": "85e3633f00f222209fe062a94809713007c0984b",
+      "evidence": ".beads/reports/2026-10-19-raycast-refresh-now.md",
+      "proof": ".beads/reports/2026-10-19-raycast-refresh-now.json",
+      "focused": "37/37 exit0",
+      "related": "78/78 exit0",
+      "independent": "45/45 exit0",
+      "coreParent": "24/24 exit0",
+      "coreRegression": "52/52 exit0",
+      "coreIndependent": "67/67 exit0",
+      "types": "global tsc --noEmit exit0",
+      "countsOverlap": true,
+      "independentBeforeAfterFrozenHashesMatched": 20,
+      "reviewReferences": [
+        "code-simplification.md",
+        "security-and-hardening.md",
+        "performance-optimization.md"
+      ],
+      "scope": "Headless one-shot Refresh Now from root/fallback result actions, preserving recurring choice, saved inputs, query and palette through the existing scheduler/Owner lane."
     }
   },
   "requirements": [
@@ -9284,7 +9337,8 @@
         "refreshSettingsBridge": ".beads/reports/2026-10-19-raycast-refresh-settings-bridge.md",
         "refreshSettingsUi": ".beads/reports/2026-10-19-raycast-refresh-settings-ui.md",
         "rootRefreshStatus": ".beads/reports/2026-10-19-raycast-root-refresh-status.md",
-        "rootRefreshActions": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md"
+        "rootRefreshActions": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md",
+        "refreshNow": ".beads/reports/2026-10-19-raycast-refresh-now.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
@@ -9296,9 +9350,10 @@
         "Selected-installation Host state now exposes bounded per-command no-view refresh title/interval/on-off/last-run/error and manual-input requirement without private launch data. Existing command-scoped mutation IPC/preload supports enable/disable with exact selection/digest/command, pre-teardown validation, full retirement/post-wait currentness, and healthy schedule restoration after failure. Disabled installations remain manageable; malformed optional state is preserved and reported generically. Source/private first-party bridge evidence only; rendered controls/launcher actions remain open.",
         "Per-command Background Refresh Settings controls now distinguish Off Until the First Run from explicit On/Off, show interval/last refresh/generic errors, and read fresh details on demand. Exact rendered installation/digest/command, single-flight changes, required-input/global-disable limits, draft/focus preservation, late-result retirement and unknown-state recovery have source/DOM/Host/CSS evidence. Private saved inputs remain Host-only. No screenshot, browser/native/installed or human acceptance claim.",
         "Root and fallback rows project bounded generic On/Off/unavailable status from one authenticated inventory snapshot. On uses one dot, Off dims that same dot, errors use a warning and native tooltip while ordinary button hints remain suppressed. Manual and scheduled completion refresh the index even without command metadata. Source/DOM/CSS/first-party-child evidence only; launcher actions and Refresh Now remain open.",
-        "Root/fallback results offer opaque Enable/Disable Background Refresh choice actions from current metadata. The existing mutation owner authenticates the exact nonselected installation/digest/command, awaits scheduler/child retirement, rechecks caller/global/required-input state, writes the choice and restores schedules/rescans. Management selection stays unchanged; current valid inputs are preserved. Source/DOM/first-party-child evidence only; Refresh Now remains open."
+        "Root/fallback results offer opaque Enable/Disable Background Refresh choice actions from current metadata. The existing mutation owner authenticates the exact nonselected installation/digest/command, awaits scheduler/child retirement, rechecks caller/global/required-input state, writes the choice and restores schedules/rescans. Management selection stays unchanged; current valid inputs are preserved. Source/DOM/first-party-child evidence only; Refresh Now remains open.",
+        "Root and fallback results offer opaque Refresh Now for eligible no-view interval commands. The existing scheduler/Owner run once with background restrictions, shared single-flight/deadline/retirement and exact saved/default input admission, preserving explicit On/Off and cold default. The action acknowledges actual start and preserves palette/query/unsaved drafts; accepted background work survives later palette loss. Source/DOM/first-party-child evidence only; guarded visual/native/installed/real-command/human acceptance remains open."
       ],
-      "limitations": "Mixed scheduling, manual history, Host/Settings controls, root/fallback status and Enable/Disable choice actions have bounded first-party source proof. One-shot Refresh Now remains unimplemented and must preserve cold default/explicit Off, saved inputs, foreground priority and full retirement. Guarded browser/screenshots/native/Electron/signed/installed behavior, maximum active-roster responsiveness, real-command/human acceptance and full37-group audit remain open.",
+      "limitations": "No-view recurring scheduler, manual history, Settings bridge/controls, root/fallback status and Enable/Disable/Refresh Now actions have bounded first-party source proof. Guarded browser/screenshots/native/Electron/signed/installed behavior, maximum-roster responsiveness, real-command/human acceptance and the full37-group audit remain open. The new private defaultChoice marker is not understood by older strict v1 readers; no downgrade guarantee is claimed.",
       "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
@@ -9352,6 +9407,12 @@
               "sourceCommit": "7ab87d8a4f63ef418921cdff18514bc3e0cf1dad",
               "evidence": ".beads/reports/2026-10-19-raycast-root-refresh-actions.md",
               "status": "Enable/Disable result choice source checkpoint; one-shot Refresh Now and full acceptance remain open."
+            },
+            "refreshNow": {
+              "sourceCommit": "0789e6935dfd8c784b638f69f5e03c8165451c69",
+              "coreCommit": "85e3633f00f222209fe062a94809713007c0984b",
+              "evidence": ".beads/reports/2026-10-19-raycast-refresh-now.md",
+              "status": "Root/fallback one-shot source checkpoint saved; full gap acceptance remains open."
             }
           }
         }
