@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Async Settings reads at b5135f23: per-install authenticated yields, captured IPC inputs and owner/document fences; three source findings fixed (2 P2, 1 P3). Same-tool 65-installation near-capacity roster gap 1975.9ms→64.2ms; wall median 1947.9ms→2410.2ms, no total-speedup claim. Final focused 91/91, independent 66/66, compiler0; broader 329 files 2622 passed/27 skipped/0 failed with matching test hashes. Ten final write:false graphs, 248 matching inputs; 367 current pins. Exact fixtures/recorded groups stopped. Full37 audit/Goal, other sync roster flows, maximum functional/private metadata/depth/cold/native/Desktop/installed/real-command/human gates stay open.",
+  "checkpoint": "Preferences preparation at 91ccbc95: per-entry authenticated yields, immediate editor reservation and owner/abort/dismiss/replacement fences. Same-tool65 near-capacity gap 1555.2ms→100.5ms; wall median 1551.5ms→1538.4ms, scheduling-only claim. Parent135/135, independent135/135, compiler0;10 write:false graphs248matching inputs,367current pins. One fixed P2; no unresolved finding in finite slice. Main menu-refresh/functional-private-metadata/depth/cold/actualDesktop/installed/full37 audit and Goal remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -179,7 +179,7 @@
     },
     {
       "path": "src/user-raycast-install-selection.ts",
-      "sha256": "c83f654dae15cc7b04307de91d4617751cc80d0f45aa4c0427aa3e347fe19ad6"
+      "sha256": "d5be3e73925342e5f47954565590acc55fb251a49d6ce7ae46c17fdebb3f3f62"
     },
     {
       "path": "src/launcher-user-raycast-installations.ts",
@@ -1219,7 +1219,7 @@
     },
     {
       "path": "tests/user-raycast-preferences-editor-owner.test.ts",
-      "sha256": "70a91870458f1bff6a36c46d79b8f92cedf1c075088eb6909a38ef72d66803e1"
+      "sha256": "59f261ee3fc33b5f986cf7d035b3570cb65858f4fb35f21abe36fe94aa728f3b"
     },
     {
       "path": "tests/user-raycast-preferences-editor-readiness.test.ts",
@@ -1479,7 +1479,7 @@
     },
     {
       "path": "scripts/user-raycast-roster-benchmark.mjs",
-      "sha256": "1d7b8babfd460abb1b85e7f4d973f1e789a71966230604157420afe6572d8f4a"
+      "sha256": "9da540b28c2516231e584fa956946d1f248186ff3161486fe526b2fd74f806fb"
     },
     {
       "path": "tests/user-raycast-install-selection.test.ts",
@@ -5880,7 +5880,8 @@
       "nativeDialogs": "not-verified",
       "installed": "not-verified",
       "humanAcceptance": "not-verified",
-      "openCommandPreferences": "separate-api-not-claimed"
+      "openCommandPreferences": "separate-api-not-claimed",
+      "responsivenessFollowup": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
     },
     "commandWindowClosing": {
       "sourceCommit": "bae86fcd27bafc0c55fb540cd93088a709b1e62e",
@@ -6654,6 +6655,89 @@
       "actualDesktop": false,
       "installed": false,
       "humanAcceptance": false,
+      "goalComplete": false,
+      "historical": true,
+      "laterSourceFollowup": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
+    },
+    "nearCapacityPreferencesOpening": {
+      "report": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md",
+      "proof": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.json",
+      "sourceCheckpoint": "91ccbc954db1de1f742975cf927268f6e87fc669",
+      "beads": "tockteam-qwzg.8.13.8.1.2",
+      "confirmedFixedFindings": 1,
+      "unresolvedConfirmedFindings": 0,
+      "beforeMetrics": {
+        "rootLoadIndexedItems": {
+          "samples": 3,
+          "medianWallMs": 1406.2518750000017,
+          "largestEventLoopGapMs": 26.751709000003757
+        },
+        "chosenFallbackSearch": {
+          "samples": 3,
+          "medianWallMs": 660.4089160000003,
+          "largestEventLoopGapMs": 25.07208299999911
+        },
+        "readOnlyOwnLinkResolution": {
+          "samples": 3,
+          "medianWallMs": 718.6674170000006,
+          "largestEventLoopGapMs": 43.51404199999524
+        },
+        "managementSelectionState": {
+          "samples": 3,
+          "medianWallMs": 2121.680625000001,
+          "largestEventLoopGapMs": 61.052584000000934
+        },
+        "preferencePreparationToPublish": {
+          "samples": 3,
+          "medianWallMs": 1551.5286660000056,
+          "largestEventLoopGapMs": 1555.2176670000008
+        }
+      },
+      "afterMetrics": {
+        "rootLoadIndexedItems": {
+          "samples": 3,
+          "medianWallMs": 1415.1202090000006,
+          "largestEventLoopGapMs": 30.408041999999114
+        },
+        "chosenFallbackSearch": {
+          "samples": 3,
+          "medianWallMs": 693.3279999999941,
+          "largestEventLoopGapMs": 36.60216600000058
+        },
+        "readOnlyOwnLinkResolution": {
+          "samples": 3,
+          "medianWallMs": 738.260374999998,
+          "largestEventLoopGapMs": 61.67920900000172
+        },
+        "managementSelectionState": {
+          "samples": 3,
+          "medianWallMs": 2150.480666999996,
+          "largestEventLoopGapMs": 48.0101250000007
+        },
+        "preferencePreparationToPublish": {
+          "samples": 3,
+          "medianWallMs": 1538.445166999998,
+          "largestEventLoopGapMs": 100.52700000000186
+        }
+      },
+      "finalFocused": {
+        "tests": 135,
+        "pass": 135,
+        "files": 15
+      },
+      "independent": {
+        "tests": 135,
+        "pass": 135,
+        "files": 15
+      },
+      "compilerExit": 0,
+      "currentGraphInputHashes": 248,
+      "recordedRunnersStopped": 16,
+      "benchmarkRootsAbsent": true,
+      "otherSynchronousRosterFlowsFixed": false,
+      "actualDesktop": false,
+      "installed": false,
+      "humanAcceptance": false,
       "goalComplete": false
     }
   },
@@ -7030,7 +7114,8 @@
       "verification": {
         "source": "Declared preferences, persistent redacted editor, finite chooser policy, Application projection and selected user-extension openExtensionPreferences Promise/Host-owned exact-caller dialog route. Latest root158/158, independent151/151, real connected first-party child proof1/1, compilers0 and broader2240passed/27skipped/0failed; counts overlap. Reports: .beads/reports/2026-10-19-raycast-declared-preferences.md, .beads/reports/2026-10-19-raycast-preferences-editor.md, .beads/reports/2026-10-19-raycast-preference-pickers.md, .beads/reports/2026-10-19-raycast-preferences-open.md",
         "ownedPreview": "not-verified",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
       },
       "beads": "tockteam-qwzg.8.2",
       "limitations": "Defaults, bounded Host overrides/cold reopen, revision/file checks, required/invalid import gates, selected-owner IPC/editor, file/folder/application chooser drafts and cancellation custody, saved/default Application projection, and selected SDK openExtensionPreferences Promise/exact-caller route are verified through source/private first-party/fake-native/DOM checks. Actual native selection/dismissal/path races, guarded modal paint/focus/keyboard/accessibility/screenshots, Desktop/installed/human and full preferences acceptance remain open. openCommandPreferences is a separate API and is not claimed by this opener slice; the legacy bundled local opener is unchanged. Application paths use a chooser and read-only field with reset. Selected custom savePreferenceValues remains rejected; it is not a pinned SDK setter."
@@ -7182,7 +7267,8 @@
         "formDraftScope": ".beads/reports/2026-10-19-raycast-draft-scope.md",
         "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
         "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
-        "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md"
+        "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
+        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
       },
       "beads": "tockteam-qwzg.8.10",
       "managementEntryBeads": "tockteam-qwzg.8.11 closed at finite verified scope",
@@ -7223,7 +7309,8 @@
         "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md",
         "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
         "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
-        "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md"
+        "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
+        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
       },
       "beads": "tockteam-qwzg.8",
       "metadataBeads": "tockteam-qwzg.8.12",
@@ -7500,7 +7587,8 @@
         "installed": "not-verified",
         "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
         "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
-        "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md"
+        "settingsResponsiveness": ".beads/reports/2026-10-19-raycast-settings-responsiveness.md",
+        "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
       },
       "beads": "tockteam-qwzg.7",
       "limitations": "Current typecheck passes after the separately recorded repair. Final full-root/build/stage, guarded full Desktop/installed, real-command matrix and human acceptance remain unverified."
