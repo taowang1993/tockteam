@@ -17,8 +17,8 @@ struct View {
 };
 struct Image { Bytes bytes; size_t width, height, frames; unsigned orientation; };
 struct Transform { double a, b, c, d, tx, ty; size_t width, height; };
-inline std::optional<Transform> orientationTransform(size_t width, size_t height, unsigned value) {
-  if (!width || !height || width > 256 || height > 256 || value < 1 || value > 8) return {};
+inline std::optional<Transform> orientationTransform(size_t width, size_t height, unsigned value, size_t maxDimension = 256) {
+  if ((maxDimension != 256 && maxDimension != 4096) || !width || !height || width > maxDimension || height > maxDimension || value < 1 || value > 8) return {};
   double w = double(width), h = double(height);
   const Transform matrices[] = {{1,0,0,1,0,0,width,height}, {-1,0,0,1,w,0,width,height}, {-1,0,0,-1,w,h,width,height}, {1,0,0,-1,0,h,width,height},
     {0,-1,-1,0,h,w,height,width}, {0,-1,1,0,0,w,height,width}, {0,1,1,0,0,0,height,width}, {0,1,-1,0,h,0,height,width}};
@@ -27,7 +27,7 @@ inline std::optional<Transform> orientationTransform(size_t width, size_t height
 inline uint32_t le(View v, size_t offset, size_t size) { uint32_t value = 0; for (size_t i = 0; i < size; i++) value |= uint32_t(v[offset + i]) << (8 * i); return value; }
 inline uint32_t be(View v, size_t offset, size_t size) { uint32_t value = 0; for (size_t i = 0; i < size; i++) value = (value << 8) | v[offset + i]; return value; }
 inline void append(Bytes &out, View v) { out.insert(out.end(), v.p, v.p + v.n); }
-inline bool side(size_t value) { return value > 0 && value <= 256; }
+inline bool side(size_t value, size_t maxDimension) { return value > 0 && value <= maxDimension; }
 inline std::optional<size_t> block(View v, size_t offset) {
   while (offset < v.n) { size_t size = v[offset++]; if (!size) return offset; if (!v.has(offset, size)) return {}; offset += size; }
   return {};
@@ -49,7 +49,7 @@ inline unsigned orientation(View source) {
   }
   return result;
 }
-inline std::optional<Image> jpeg(View v) {
+inline std::optional<Image> jpeg(View v, size_t maxDimension) {
   if (!v.has(0, 4) || be(v, 0, 2) != 0xffd8) return {};
   Bytes out{255, 0xd8}; size_t width = 0, height = 0; unsigned angle = 1; bool scan = false, sawScan = false;
   for (size_t offset = 2; offset < v.n;) {
@@ -78,7 +78,7 @@ inline std::optional<Image> jpeg(View v) {
     bool sof = code >= 0xc0 && code <= 0xcf && code != 0xc4 && code != 0xc8 && code != 0xcc;
     if (sof) {
       if (width || data.n < 6 || data[0] < 1 || data[0] > 16 || data[5] < 1 || data[5] > 4 || size != size_t(8 + data[5] * 3)) return {};
-      height = be(data, 1, 2); width = be(data, 3, 2); if (!side(width) || !side(height)) return {};
+      height = be(data, 1, 2); width = be(data, 3, 2); if (!side(width, maxDimension) || !side(height, maxDimension)) return {};
     }
     if (code == 0xda) { if (!width || data.n < 4 || !data[0] || data[0] > 4 || size != size_t(6 + data[0] * 2)) return {}; scan = true; sawScan = true; }
     if ((code == 0xdc && (data.n != 2 || be(data, 0, 2) != height)) || code == 0xde || code == 0xdf) return {};
@@ -89,9 +89,9 @@ inline std::optional<Image> jpeg(View v) {
   }
   return {};
 }
-inline std::optional<Image> gif(View v) {
+inline std::optional<Image> gif(View v, size_t maxDimension) {
   if (!v.has(0, 14) || (!v.is(0, "GIF87a") && !v.is(0, "GIF89a"))) return {};
-  size_t width = le(v, 6, 2), height = le(v, 8, 2); if (!side(width) || !side(height)) return {};
+  size_t width = le(v, 6, 2), height = le(v, 8, 2); if (!side(width, maxDimension) || !side(height, maxDimension)) return {};
   size_t colors = v[10] & 128 ? 1U << ((v[10] & 7) + 1) : 0, offset = 13 + colors * 3, frames = 0;
   if (offset > v.n || (colors && v[11] >= colors)) return {};
   Bytes out; append(out, v.sub(0, offset)); std::optional<int> transparency;
@@ -143,7 +143,7 @@ inline void chunk(Bytes &out, const Chunk &value) {
   append(out, value.data); if (size & 1) out.push_back(0);
 }
 struct Frame { size_t width, height; };
-inline std::optional<Frame> frame(const std::vector<Chunk> &values) {
+inline std::optional<Frame> frame(const std::vector<Chunk> &values, size_t maxDimension) {
   bool alpha = false; std::optional<Frame> image;
   for (const auto &value : values) {
     const auto &kind = value.kind; View data = value.data;
@@ -157,9 +157,9 @@ inline std::optional<Frame> frame(const std::vector<Chunk> &values) {
       uint32_t word = le(data, 1, 4); image = Frame{(word & 0x3fff) + 1, ((word >> 14) & 0x3fff) + 1};
     }
   }
-  return image && side(image->width) && side(image->height) ? image : std::optional<Frame>{};
+  return image && side(image->width, maxDimension) && side(image->height, maxDimension) ? image : std::optional<Frame>{};
 }
-inline std::optional<Image> webp(View v) {
+inline std::optional<Image> webp(View v, size_t maxDimension) {
   if (v.n < 20 || !v.is(0, "RIFF") || le(v, 4, 4) != v.n - 8 || !v.is(8, "WEBP")) return {};
   auto values = chunks(v.sub(12, v.n)); if (!values || values->empty()) return {};
   size_t width = 0, height = 0, frames = 0; unsigned angle = 1; bool animation = false, control = false;
@@ -168,7 +168,7 @@ inline std::optional<Image> webp(View v) {
     const auto &value = (*values)[index]; const auto &kind = value.kind; View data = value.data;
     if (kind == "VP8X") {
       if (index || data.n != 10 || (data[0] & 0xc1) || data[1] || data[2] || data[3]) return {};
-      width = le(data, 4, 3) + 1; height = le(data, 7, 3) + 1; animation = data[0] & 2; if (!side(width) || !side(height)) return {};
+      width = le(data, 4, 3) + 1; height = le(data, 7, 3) + 1; animation = data[0] & 2; if (!side(width, maxDimension) || !side(height, maxDimension)) return {};
       extended.assign(data.p, data.p + data.n); extended[0] &= uint8_t(~0x2c); output.push_back({kind, {extended.data(), extended.size()}}); continue;
     }
     if (kind == "ANIM") { if (!animation || control || frames || data.n != 6) return {}; control = true; output.push_back(value); continue; }
@@ -178,7 +178,7 @@ inline std::optional<Image> webp(View v) {
       auto nested = chunks(data.sub(16, data.n)); if (!nested) return {};
       std::vector<Chunk> pixels;
       for (const auto &part : *nested) if (part.kind == "ALPH" || part.kind == "VP8 " || part.kind == "VP8L") pixels.push_back(part);
-      auto image = frame(pixels);
+      auto image = frame(pixels, maxDimension);
       if (!image || image->width != w || image->height != h || x + w > width || y + h > height) return {};
       frameStorage.emplace_back(); Bytes &canonical = frameStorage.back(); append(canonical, data.sub(0, 16));
       for (const auto &part : pixels) chunk(canonical, part);
@@ -188,15 +188,16 @@ inline std::optional<Image> webp(View v) {
     if (kind == "EXIF") angle = orientation(data);
   }
   if (!animation) {
-    auto image = frame(still); if (!image || (width && (image->width != width || image->height != height))) return {};
+    auto image = frame(still, maxDimension); if (!image || (width && (image->width != width || image->height != height))) return {};
     width = image->width; height = image->height; frames = 1;
   } else if (!frames || !still.empty()) return {};
   Bytes body{'W', 'E', 'B', 'P'}; for (const auto &value : output) chunk(body, value);
   Bytes out{'R', 'I', 'F', 'F'}; uint32_t size = uint32_t(body.size()); for (unsigned i = 0; i < 4; i++) out.push_back(uint8_t(size >> (8 * i))); append(out, {body.data(), body.size()});
   return Image{out, width, height, frames, angle};
 }
-inline std::optional<Image> read(View v, const std::string &mime) {
+inline std::optional<Image> read(View v, const std::string &mime, size_t maxDimension = 256) {
+  if (maxDimension != 256 && maxDimension != 4096) return {};
   if (v.n > 65536) return {};
-  return mime == "image/jpeg" ? jpeg(v) : mime == "image/gif" ? gif(v) : mime == "image/webp" ? webp(v) : std::optional<Image>{};
+  return mime == "image/jpeg" ? jpeg(v, maxDimension) : mime == "image/gif" ? gif(v, maxDimension) : mime == "image/webp" ? webp(v, maxDimension) : std::optional<Image>{};
 }
 }

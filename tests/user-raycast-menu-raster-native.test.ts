@@ -170,25 +170,31 @@ int main() {
   while (std::getline(std::cin, line)) {
     if (line.size() > 140000) { std::cout << "null\n"; continue; }
     std::istringstream fields(line); std::string mode; fields >> mode;
-    if (mode == "transform") {
+    if (mode == "transform" || mode == "transform-svg" || mode == "transform-limit") {
       size_t width = 0, height = 0; unsigned orientation = 0;
       if (!(fields >> width >> height >> orientation)) { std::cout << "null\n"; continue; }
-      auto value = orientationTransform(width, height, orientation);
+      size_t maxDimension = mode == "transform-svg" ? 4096 : 256;
+      if (mode == "transform-limit" && !(fields >> maxDimension)) { std::cout << "null\n"; continue; }
+      auto value = orientationTransform(width, height, orientation, maxDimension);
       if (!value) { std::cout << "null\n"; continue; }
       std::cout << "{\"a\":" << value->a << ",\"b\":" << value->b << ",\"c\":" << value->c << ",\"d\":" << value->d
         << ",\"tx\":" << value->tx << ",\"ty\":" << value->ty << ",\"width\":" << value->width << ",\"height\":" << value->height << "}\n";
       continue;
     }
-    size_t split = line.find(' ');
-    if (split == std::string::npos || (line.size() - split - 1) % 2) { std::cout << "null\n"; continue; }
-    std::string mime = line.substr(0, split), hex = line.substr(split + 1);
+    bool svg = mode == "svg", limited = mode == "read-limit";
+    size_t maxDimension = svg ? 4096 : 256;
+    std::string mime, hex;
+    if (svg) { if (!(fields >> mime >> hex)) { std::cout << "null\n"; continue; } }
+    else if (limited) { if (!(fields >> maxDimension >> mime >> hex)) { std::cout << "null\n"; continue; } }
+    else { mime = mode; if (!(fields >> hex)) { std::cout << "null\n"; continue; } }
+    if (hex.size() % 2) { std::cout << "null\n"; continue; }
     if (hex.size() > 131072) { std::cout << "null\n"; continue; }
     Bytes bytes; bytes.reserve(hex.size() / 2);
     auto digit = [](char c) -> int { return c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1; };
     bool valid = true;
     for (size_t i = 0; i < hex.size(); i += 2) { int a = digit(hex[i]), b = digit(hex[i + 1]); if (a < 0 || b < 0) { valid = false; break; } bytes.push_back(uint8_t(a * 16 + b)); }
     if (!valid) { std::cout << "null\n"; continue; }
-    auto image = read({bytes.data(), bytes.size()}, mime);
+    auto image = read({bytes.data(), bytes.size()}, mime, maxDimension);
     if (!image) { std::cout << "null\n"; continue; }
     std::cout << "{\"width\":" << image->width << ",\"height\":" << image->height
       << ",\"frames\":" << image->frames << ",\"orientation\":" << image->orientation << ",\"hex\":\"";
@@ -236,7 +242,28 @@ function assertStopped(pid: number): void {
   for (const target of [pid, -pid]) assert.throws(() => process.kill(target, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
 }
 
-test('pure C++ menu raster reader matches TypeScript decisions and canonical bytes', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
+function resizeJPEG(bytes: Buffer, width: number): Buffer {
+  const result = Buffer.from(bytes)
+  const sof = result.findIndex((value, index) => value === 0xff && result[index + 1] === 0xc0)
+  assert.ok(sof >= 0, 'JPEG fixture has a baseline SOF marker')
+  result.writeUInt16BE(width, sof + 7)
+  return result
+}
+function resizeGIF(bytes: Buffer, width: number): Buffer {
+  const result = Buffer.from(bytes); result.writeUInt16LE(width, 6); return result
+}
+function resizeWebP(bytes: Buffer, width: number): Buffer {
+  const result = Buffer.from(bytes), marker = result.indexOf(Buffer.from('VP8L'))
+  assert.ok(marker >= 0, 'WebP fixture has a VP8L chunk')
+  const data = marker + 8, word = result.readUInt32LE(data + 1)
+  result.writeUInt32LE((word & ~0x3fff) | (width - 1), data + 1)
+  return result
+}
+function nativeImage(value: ReturnType<typeof userRaycastMenuRaster>): NativeResult | null {
+  return value ? { width: value.width, height: value.height, frames: value.frames, orientation: value.orientation, hex: value.bytes.toString('hex') } : null
+}
+
+test('pure C++ menu raster reader matches TypeScript decisions and canonical bytes', { skip: process.platform !== 'darwin', timeout: 180_000 }, async t => {
   const temporary = mkdtempSync(join(tmpdir(), 'tockteam-menu-raster-native-'))
   const root = `${temporary}.noindex`; renameSync(temporary, root); chmodSync(root, 0o700)
   const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
@@ -253,7 +280,6 @@ test('pure C++ menu raster reader matches TypeScript decisions and canonical byt
     const built = await runOwned(compiler, '', 60_000, 1024 * 1024, pid => compilerPids.push(pid))
     assert.equal(built.code, 0, `metadata-only C++ compiler failed (${built.signal ?? built.code}): ${built.stdout}${built.stderr}`)
     assert.equal(built.stderr, '')
-    assertStopped(compilerPids[0]!)
 
     const corpus = cases()
     const positiveNames = ['fixture-jpeg', 'fixture-gif', 'fixture-webp', 'gif-two-frames-offset-local-palette', 'gif-no-global-local-palette', 'gif-plain-text-valid', 'gif-plain-text-transparency-valid', 'gif-plain-text-count-128', 'webp-animation-and-exif', 'webp-extended-still', 'webp-animation-drops-unknown-nested']
@@ -275,13 +301,33 @@ test('pure C++ menu raster reader matches TypeScript decisions and canonical byt
     })
     const transformVectors = [1, 2, 3, 4, 5, 6, 7, 8, 0, 9].map(value => ({ name: `transform-${value}`, input: `transform 3 2 ${value}\n`, expected: transformExpected(value) }))
       .concat([{ name: 'transform-zero-width', input: 'transform 0 2 1\n', expected: null }, { name: 'transform-over-bound', input: 'transform 257 2 1\n', expected: null }])
-    const input = corpus.map(({ bytes, mime }) => `${mime} ${bytes.toString('hex')}\n`).join('') + transformVectors.map(value => value.input).join('')
+    const dimensionSources = [
+      { name: 'jpeg', mime: 'image/jpeg', source: corpus.find(value => value.name === 'fixture-jpeg')!.bytes, resize: resizeJPEG },
+      { name: 'gif', mime: 'image/gif', source: corpus.find(value => value.name === 'fixture-gif')!.bytes, resize: resizeGIF },
+      { name: 'webp', mime: 'image/webp', source: corpus.find(value => value.name === 'fixture-webp')!.bytes, resize: resizeWebP },
+    ]
+    const dimensionVectors: Array<{ name: string; input: string; expected: NativeResult | null }> = []
+    for (const format of dimensionSources) {
+      const narrow = format.resize(format.source, 257), wide = format.resize(format.source, 4096), over = format.resize(format.source, 4097)
+      dimensionVectors.push({ name: `${format.name}-default-257`, input: `${format.mime} ${narrow.toString('hex')}\n`, expected: nativeImage(userRaycastMenuRaster(narrow, format.mime)) })
+      dimensionVectors.push({ name: `${format.name}-svg-4096`, input: `svg ${format.mime} ${wide.toString('hex')}\n`, expected: nativeImage(userRaycastMenuRaster(wide, format.mime, 4096)) })
+      dimensionVectors.push({ name: `${format.name}-svg-4097`, input: `svg ${format.mime} ${over.toString('hex')}\n`, expected: nativeImage(userRaycastMenuRaster(over, format.mime, 4096)) })
+      dimensionVectors.push({ name: `${format.name}-invalid-limit`, input: `read-limit 512 ${format.mime} ${wide.toString('hex')}\n`, expected: nativeImage(userRaycastMenuRaster(wide, format.mime, 512 as 256 | 4096)) })
+    }
+    const dimensionTransforms = [
+      { name: 'transform-svg-4096', input: 'transform-svg 4096 2 1\n', expected: { a: 1, b: 0, c: 0, d: 1, tx: 0, ty: 0, width: 4096, height: 2 } },
+      { name: 'transform-svg-4097', input: 'transform-svg 4097 2 1\n', expected: null },
+      { name: 'transform-default-4096', input: 'transform 4096 2 1\n', expected: null },
+      { name: 'transform-invalid-limit', input: 'transform-limit 4096 2 1 512\n', expected: null },
+    ]
+    const input = corpus.map(({ bytes, mime }) => `${mime} ${bytes.toString('hex')}\n`).join('')
+      + transformVectors.map(value => value.input).join('') + dimensionVectors.map(value => value.input).join('') + dimensionTransforms.map(value => value.input).join('')
     reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
     const actualRun = await runOwned(reader, input, 15_000, 4 * 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(actualRun.code, 0, `metadata-only C++ reader failed (${actualRun.signal ?? actualRun.code}): ${actualRun.stderr}`)
     assert.equal(actualRun.stderr, '')
     const lines = actualRun.stdout.trimEnd().split('\n')
-    assert.equal(lines.length, corpus.length + transformVectors.length, 'C++ reader must return one result for every bounded test vector')
+    assert.equal(lines.length, corpus.length + transformVectors.length + dimensionVectors.length + dimensionTransforms.length, 'C++ reader must return one result for every bounded test vector')
     const actual = lines.map(line => JSON.parse(line) as NativeResult | Transform | null)
     for (let index = 0; index < corpus.length; index++) {
       assert.deepEqual(actual[index], expected[index], `parser parity failed for ${corpus[index]!.name} (${corpus[index]!.mime}, ${corpus[index]!.bytes.length} bytes)`)
@@ -301,16 +347,26 @@ test('pure C++ menu raster reader matches TypeScript decisions and canonical byt
                       : [[2,0],[2,3],[0,0],[0,3]], `${vector.name} corner mapping`)
       }
     }
-    t.diagnostic(`compared ${corpus.length} metadata vectors and ${transformVectors.length} orientation transforms; compressed pixel decoding was not exercised`)
-    assertStopped(readerPids[0]!)
+    const dimensionOffset = corpus.length + transformVectors.length
+    for (let index = 0; index < dimensionVectors.length; index++) assert.deepEqual(actual[dimensionOffset + index], dimensionVectors[index]!.expected, `${dimensionVectors[index]!.name} dimension admission`)
+    const transformOffset = dimensionOffset + dimensionVectors.length
+    for (let index = 0; index < dimensionTransforms.length; index++) assert.deepEqual(actual[transformOffset + index], dimensionTransforms[index]!.expected, `${dimensionTransforms[index]!.name} dimension admission`)
+    t.diagnostic(`compared ${corpus.length} metadata vectors, ${transformVectors.length} standard transforms, and ${dimensionVectors.length + dimensionTransforms.length} SVG/default dimension cases; compressed pixel decoding was not exercised`)
   } finally {
-    if (reader?.pid && readerPids.length === 0) await stopOwnedChild(reader, 250, true)
-    if (compiler?.pid && compilerPids.length === 0) await stopOwnedChild(compiler, 250, true)
-    for (const pid of compilerPids) assertStopped(pid)
-    for (const pid of readerPids) assertStopped(pid)
-    const after = lstatSync(root)
-    assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
-    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) removed; compiler/reader groups verified ESRCH`)
+    const cleanupErrors: unknown[] = []
+    if (reader?.pid && readerPids.length === 0) try { await stopOwnedChild(reader, 250, true) } catch (error) { cleanupErrors.push(error) }
+    if (compiler?.pid && compilerPids.length === 0) try { await stopOwnedChild(compiler, 250, true) } catch (error) { cleanupErrors.push(error) }
+    for (const pid of compilerPids) try { assertStopped(pid) } catch (error) { cleanupErrors.push(error) }
+    for (const pid of readerPids) try { assertStopped(pid) } catch (error) { cleanupErrors.push(error) }
+    let removed = false
+    try {
+      const after = lstatSync(root)
+      assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
+      rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
+      removed = true
+    } catch (error) { cleanupErrors.push(error) }
+    const retirement = cleanupErrors.length ? `${cleanupErrors.length} cleanup error(s)` : 'compiler/reader groups verified ESRCH'
+    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) ${removed ? 'removed' : 'preserved after cleanup failure'}; ${retirement}; compiler groups [${compilerPids.join(',')}], reader groups [${readerPids.join(',')}]`)
+    if (cleanupErrors.length) throw new AggregateError(cleanupErrors, 'C++ raster parity harness cleanup failed')
   }
 })
