@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Dynamic Brown and SDK fixture verification source 80d237bb: frozen deprecated Color.Dynamic namespace export with unchanged nine-enum metadata; explicit-field OAuth constructor restores direct Node24 source imports, exact API fixture census33/externals5. Color/legacy105 + disjointOAuth167, independent62 overlap, noEmit0. Source-only; full37-group audit/native/installed/real-command/human acceptance remains incomplete.",
+  "checkpoint": "Package/source identity checkpoint b227f7cc over f298d436: canonical independent repository folder and package name, cold derived metadata and build lock checks; broader106 before extra guard assertions, final8 and independent8 overlap, noEmit0. Ledger572 matching pins/37groups; full member audit/native/installed/real-command/human acceptance remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -63,7 +63,7 @@
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "c5ace8491a487b6655e77a000dfc96815c1a36d92d0751398f39da68011758da"
+      "sha256": "44b08f887652a7ee65a305677dd7907308323b8f6e3a05c758654364266f50d6"
     },
     {
       "path": "src/user-raycast-renderer.ts",
@@ -1535,11 +1535,11 @@
     },
     {
       "path": "src/user-raycast-registry.ts",
-      "sha256": "32544c9daf518e736eff7c6ec12b3453b1e8effa48b78dbe8816422b336b324d"
+      "sha256": "49067a3a837897c3235400c95b27bc4ff0c88abbacc8f18c01d1f62a6a513da7"
     },
     {
       "path": "src/user-raycast-source-build.ts",
-      "sha256": "04ab1f3be78d1875504b1a365c9f7d50d173ea1b923de01fb0ddaead863c2d80"
+      "sha256": "49d502344e2fbb020cef9f1e26b64eafa132606e632d66b570e671d85ac3cfcc"
     },
     {
       "path": "tests/user-raycast-helper-modes.test.ts",
@@ -2296,6 +2296,14 @@
     {
       "path": "tests/user-raycast-color-brown.test.ts",
       "sha256": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+    },
+    {
+      "path": "src/user-raycast-source-url.ts",
+      "sha256": "fb13144f613362fd3f3eb7a22d7d1035feef4a16dbbd3b8f943b5fef3bd9a572"
+    },
+    {
+      "path": "tests/user-raycast-source-identity.test.ts",
+      "sha256": "787db6a45a6179c0e01c246f86214dd3170bd0c553066a22d00045173c1def3e"
     }
   ],
   "verification": {
@@ -8787,6 +8795,33 @@
       "screenshots": false,
       "installed": false,
       "fullAcceptance": false
+    },
+    "independentSourceIdentity": {
+      "sourceCommit": "b227f7cc435efdabc0627d4c8268f7e359989e8f",
+      "productionCommit": "f298d4369c4832c64eebc492736182822e1ba115",
+      "beads": "tockteam-qwzg.8.13.12",
+      "report": ".beads/reports/2026-10-20-raycast-source-identity.md",
+      "proof": ".beads/reports/2026-10-20-raycast-source-identity.json",
+      "canonicalSourceFolderIndependentOfPackage": true,
+      "candidateShapeUnchanged": true,
+      "coldMetadataDerived": true,
+      "manifestAndLockIdentityMatched": true,
+      "legacyAndBundledIdentitiesUnchanged": true,
+      "broaderPassed": 106,
+      "finalPassed": 8,
+      "independentPassed": 8,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "pinnedVSCodeInertAdmission": true,
+      "thirdPartyExecution": false,
+      "native": false,
+      "gui": false,
+      "installed": false,
+      "confirmedFindings": 1,
+      "fixed": 1,
+      "openConfirmedFindings": 0,
+      "rejectedTerminatorFinding": true,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -10352,10 +10387,11 @@
         "ownedPreview": "historical-only",
         "installed": "not-verified",
         "helperModes": ".beads/reports/2026-10-19-raycast-helper-modes.md",
-        "sourceBuildOutputs": ".beads/reports/2026-10-19-raycast-source-outputs.md"
+        "sourceBuildOutputs": ".beads/reports/2026-10-19-raycast-source-outputs.md",
+        "sourcePackageIdentity": ".beads/reports/2026-10-20-raycast-source-identity.md"
       },
       "beads": "tockteam-qwzg.4",
-      "limitations": "Finite source-build output and first-party helper paths addressed. Actual third-party SDK/native compiler/helper, signing, guarded Desktop, installed, real-command matrix and human/final acceptance remain open; transient build disk is not quota bounded.",
+      "limitations": "Finite source-build output and first-party helper paths addressed. Actual third-party SDK/native compiler/helper, signing, guarded Desktop, installed, real-command matrix and human/final acceptance remain open; transient build disk is not quota bounded. Source folder and package name are now independent in 2026-10-20-raycast-source-identity.md, with canonical retained provenance and unchanged old/bundled identities. Pinned VS Code metadata admission passes without execution; Google Translate still encounters the separately tracked scoped-vendor-path restriction, and large source rosters retain their current bounds. Actual third-party build/runtime/installed acceptance remains open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
