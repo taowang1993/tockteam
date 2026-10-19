@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 import { Socket } from 'node:net'
+import { createServer as createSecureServer } from 'node:https'
 import { test } from 'node:test'
-import { listenNetworkServer, nodeNetworkFixture, until, type NodeNetworkFixture } from './fixtures/user-raycast-node-network.ts'
+import { listenNetworkServer, networkCertificate, nodeNetworkFixture, until, type NodeNetworkFixture } from './fixtures/user-raycast-node-network.ts'
 
 // A small independent RFC6455 peer: no WebSocket dependency or production transport shim.
 function frame(opcode:number,bytes:Buffer,fin=true):Buffer {
@@ -12,9 +13,13 @@ function frame(opcode:number,bytes:Buffer,fin=true):Buffer {
   if(bytes.length<126)header[1]=bytes.length;else{header[1]=126;header.writeUInt16BE(bytes.length,2)}
   return Buffer.concat([header,bytes])
 }
-async function websocketPeer(f:NodeNetworkFixture){
-  const stats={upgrades:0,rejections:0,binary:[] as Buffer[],maskedFrames:0,fragmentWrites:0,closeCode:0,closeReason:'',heldEnded:0,heldClosed:0,timeouts:0,errors:[] as string[]}
-  const server=createServer({maxHeaderSize:8192},(_request,response)=>response.writeHead(404).end())
+async function websocketPeer(f:NodeNetworkFixture,certificate?:{key:Buffer;cert:Buffer}){
+  const stats={connections:0,upgrades:0,rejections:0,binary:[] as Buffer[],maskedFrames:0,fragmentWrites:0,closeCode:0,closeReason:'',heldEnded:0,heldClosed:0,timeouts:0,errors:[] as string[]}
+  const handleRequest=(_request:import('node:http').IncomingMessage,response:import('node:http').ServerResponse)=>response.writeHead(404).end()
+  const server=certificate
+    ? createSecureServer({key:certificate.key,cert:certificate.cert,maxHeaderSize:8192},handleRequest)
+    : createServer({maxHeaderSize:8192},handleRequest)
+  server.on('connection',()=>stats.connections++)
   server.on('upgrade',(request,socket,head)=>{
     assert.ok(socket instanceof Socket)
     socket.on('error',()=>{})
@@ -59,7 +64,7 @@ async function websocketPeer(f:NodeNetworkFixture){
     socket.on('data',receive);if(head.length)receive(head)
   })
   const port=await listenNetworkServer(f,server)
-  return {stats,url:'ws://127.0.0.1:'+port}
+  return {stats,url:(certificate?'wss':'ws')+'://127.0.0.1:'+port}
 }
 
 test('a selected command exchanges masked binary WebSocket frames, reassembles fragments and observes close and refusal', {timeout:25_000}, async t=>{
@@ -101,4 +106,56 @@ test('retiring a selected view command closes its active WebSocket peer', {timeo
   await f.close();await until(()=>peer.stats.heldClosed===1?true:undefined,'owned WebSocket peer closure')
   assert.equal(peer.stats.heldEnded,1);assert.equal(peer.stats.timeouts,0)
   assert.deepEqual(peer.stats.errors,[]);assert.deepEqual(f.errors,[])
+})
+
+test('a selected command refuses an untrusted WSS peer and trusts only its child-thread fixture CA', {timeout:30_000}, async t=>{
+  const f=nodeNetworkFixture(t,'websocket-tls'),certificate=await networkCertificate(t,f),peer=await websocketPeer(f,certificate)
+  const payload=Buffer.alloc(32768)
+  for(let index=0;index<payload.length;index++)payload[index]=(index*19+13)%256
+  const code=`
+    const fs=require('node:fs'),path=require('node:path'),tls=require('node:tls'),api=require('@raycast/api');
+    const withTimeout=(promise,label)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Fixture WebSocket '+label+' timed out')),5000)})]).finally(()=>clearTimeout(timer))};
+    exports.default=async()=>{
+      const refused=await withTimeout(new Promise(resolve=>{const ws=new WebSocket(${JSON.stringify(peer.url)}+'/echo');let opened=false,errorSeen=false;ws.addEventListener('error',()=>{errorSeen=true});ws.addEventListener('open',()=>{opened=true;ws.close()});ws.addEventListener('close',event=>resolve({opened,errorSeen,code:event.code,wasClean:event.wasClean,state:ws.readyState}))}),'default-trust refusal');
+      tls.setDefaultCACertificates([...tls.getCACertificates('default'),fs.readFileSync(path.join(api.environment.assetsPath,'fixture-ca.pem'))]);
+      const payload=fs.readFileSync(path.join(api.environment.assetsPath,'payload.bin'));
+      const good=await withTimeout(new Promise((resolve,reject)=>{const ws=new WebSocket(${JSON.stringify(peer.url)}+'/echo');ws.binaryType='arraybuffer';let result;ws.addEventListener('error',()=>reject(Error('Trusted fixture WSS failed')));ws.addEventListener('open',()=>ws.send(payload));ws.addEventListener('message',event=>{if(!(event.data instanceof ArrayBuffer))return reject(Error('Expected binary ArrayBuffer'));const bytes=Buffer.from(event.data);if(!bytes.equals(payload))return reject(Error('WSS binary bytes changed'));result={bytes:bytes.length,digest:require('node:crypto').createHash('sha256').update(bytes).digest('hex')};ws.close(1000,'fixture-finished')});ws.addEventListener('close',event=>resolve({...result,code:event.code,reason:event.reason,wasClean:event.wasClean,state:ws.readyState}))}),'trusted echo');
+      fs.writeFileSync(${JSON.stringify(f.marker)},JSON.stringify({pid:process.pid,refused,good}));
+    };
+  `
+  await f.start(code,{'fixture-ca.pem':certificate.cert,'payload.bin':payload});await f.outcome()
+  const result=await f.result<{pid:number;refused:{opened:boolean;errorSeen:boolean;code:number;wasClean:boolean;state:number};good:{bytes:number;digest:string;code:number;reason:string;wasClean:boolean;state:number}}>()
+  assert.deepEqual(result.refused,{opened:false,errorSeen:true,code:1006,wasClean:false,state:3})
+  assert.deepEqual(result.good,{bytes:payload.length,digest:createHash('sha256').update(payload).digest('hex'),code:1000,reason:'fixture-finished',wasClean:true,state:3})
+  assert.deepEqual(peer.stats.binary,[payload]);assert.equal(peer.stats.upgrades,1,'the default-trust failure did not reach HTTP WebSocket upgrade');assert.equal(peer.stats.maskedFrames,2);assert.equal(peer.stats.fragmentWrites,2)
+  assert.ok(peer.stats.connections>=2,'the failed default-trust attempt reached the live TLS listener before the trusted echo')
+  assert.equal(peer.stats.closeCode,1000);assert.equal(peer.stats.closeReason,'fixture-finished');assert.equal(peer.stats.timeouts,0);assert.deepEqual(peer.stats.errors,[]);assert.deepEqual(f.errors,[]);assert.deepEqual(f.nativeEffects,[])
+  await f.manager.close()
+
+  const isolated=nodeNetworkFixture(t,'websocket-trust-isolation')
+  await isolated.start(`
+    const fs=require('node:fs');
+    exports.default=async()=>{const refusal=await new Promise(resolve=>{const ws=new WebSocket(${JSON.stringify(peer.url)}+'/echo');let opened=false,errorSeen=false;ws.addEventListener('error',()=>{errorSeen=true});ws.addEventListener('open',()=>{opened=true;ws.close()});ws.addEventListener('close',event=>resolve({opened,errorSeen,code:event.code,wasClean:event.wasClean,state:ws.readyState}))});fs.writeFileSync(${JSON.stringify(isolated.marker)},JSON.stringify({pid:process.pid,refusal}))};
+  `)
+  await isolated.outcome()
+  const fresh=await isolated.result<{pid:number;refusal:{opened:boolean;errorSeen:boolean;code:number;wasClean:boolean;state:number}}>()
+  assert.deepEqual(fresh.refusal,{opened:false,errorSeen:true,code:1006,wasClean:false,state:3},'a fresh child retains the default trust roots')
+  assert.ok(peer.stats.connections>=3,'the fresh child reached the still-live TLS listener before certificate refusal')
+  assert.equal(peer.stats.upgrades,1,'the isolated child is refused before WebSocket upgrade')
+  assert.deepEqual(isolated.errors,[]);assert.deepEqual(isolated.nativeEffects,[])
+  await isolated.manager.close();t.diagnostic(JSON.stringify({result,fresh}))
+})
+
+test('retiring a selected view closes its active WSS peer without timeout assistance', {timeout:30_000}, async t=>{
+  const f=nodeNetworkFixture(t,'websocket-tls-retirement','view'),certificate=await networkCertificate(t,f),peer=await websocketPeer(f,certificate)
+  await f.start(`
+    const React=require('react'),api=require('@raycast/api'),fs=require('node:fs'),path=require('node:path'),tls=require('node:tls');
+    tls.setDefaultCACertificates([...tls.getCACertificates('default'),fs.readFileSync(path.join(api.environment.assetsPath,'fixture-ca.pem'))]);
+    exports.default=()=>{React.useEffect(()=>{const ws=new WebSocket(${JSON.stringify(peer.url)}+'/hold');ws.addEventListener('error',()=>{});ws.addEventListener('open',()=>fs.writeFileSync(${JSON.stringify(f.marker)},JSON.stringify({pid:process.pid,state:ws.readyState})));return()=>ws.close()},[]);return React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Owned WSS Fixture'}))};
+  `,{'fixture-ca.pem':certificate.cert})
+  const result=await f.result<{pid:number;state:number}>();assert.equal(result.state,1);assert.equal(peer.stats.upgrades,1)
+  assert.ok(f.messages.some(message=>message.type==='ready'));assert.equal(peer.stats.heldClosed,0)
+  await f.manager.close();await until(()=>peer.stats.heldClosed===1?true:undefined,'owned encrypted WebSocket peer closure')
+  assert.equal(peer.stats.heldEnded,1);assert.equal(peer.stats.timeouts,0)
+  assert.deepEqual(peer.stats.errors,[]);assert.deepEqual(f.errors,[]);assert.deepEqual(f.nativeEffects,[])
 })
