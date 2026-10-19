@@ -28,7 +28,7 @@ const keys = (value: unknown, expected: string): value is Record<string, unknown
 const timestamp = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && Math.abs(value) <= 8.64e15
 
 /** Host-only encrypted token data. The caller supplies an approved identity and never accepts a renderer path. */
-export function createUserRaycastOAuthCredentialStore(path: string, rawIdentity: UserRaycastOAuthCredentialIdentity, codec: LauncherSecretCodec, current: () => void, now: () => number = () => Date.now()) {
+export function createUserRaycastOAuthCredentialStore(path: string, rawIdentity: UserRaycastOAuthCredentialIdentity, codec: LauncherSecretCodec, current: () => void, now: () => number = () => Date.now(), admitBytes?: (bytes: number, staging?: string) => void) {
   const identity = snapshotUserRaycastOAuthCredentialIdentity(rawIdentity)
   if (!isAbsolute(path) || resolve(path) !== path || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,191}$/u.test(basename(path)) || typeof current !== 'function' || typeof now !== 'function') return unavailable()
   let root: ReturnType<typeof canonicalSupportRoot>
@@ -78,9 +78,9 @@ export function createUserRaycastOAuthCredentialStore(path: string, rawIdentity:
   }
   const safely = <T>(operation: () => T): T => { try { return operation() } catch { return unavailable() } }
   const mutate = (operation: () => void): void => safely(() => {
-    check(); if (publishing.has(target)) return unavailable()
-    publishing.add(target)
-    try { operation() } finally { publishing.delete(target) }
+    check(); if (publishing.has(root.path)) return unavailable()
+    publishing.add(root.path)
+    try { operation() } finally { publishing.delete(root.path) }
   })
   return Object.freeze({
     get: (): UserRaycastStoredOAuthTokens | undefined => safely(() => read().tokens),
@@ -93,14 +93,21 @@ export function createUserRaycastOAuthCredentialStore(path: string, rawIdentity:
       const ciphertext = codec.encrypt(plaintext)
       if (!text(ciphertext, ciphertextLimit)) return unavailable()
       const bytes = JSON.stringify({ version: 1, owner, generation: randomUUID(), ciphertext })
-      if (Buffer.byteLength(bytes) > fileLimit) return unavailable()
-      check(); if (!sameFile(before, fileIdentity())) return unavailable()
+      const byteLength = Buffer.byteLength(bytes)
+      if (byteLength > fileLimit) return unavailable()
+      const admit = (staging?: string): void => {
+        check(); admitBytes?.(byteLength, staging); check()
+        if (!sameFile(before, fileIdentity())) return unavailable()
+      }
+      admit()
       let temporary: string | undefined = `${target}.${randomUUID()}.tmp`, owned: FileIdentity
       try {
         const fd = openSync(temporary, 'wx', 0o600)
         try { fchmodSync(fd, 0o600); writeFileSync(fd, bytes); fsyncSync(fd) }
         finally { try { owned = fstatSync(fd, { bigint: true }) } finally { closeSync(fd) } }
         check(); if (!sameFile(before, fileIdentity()) || !sameFile(owned, fileIdentity(temporary))) return unavailable()
+        admit(temporary)
+        if (!sameFile(owned, fileIdentity(temporary))) return unavailable()
         renameSync(temporary, target); temporary = undefined
         syncParent(); read()
       } finally {

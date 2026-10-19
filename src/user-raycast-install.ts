@@ -16,6 +16,7 @@ import type { UserRaycastAlertChoices } from './user-raycast-alert-presentation.
 import { userRaycastInvalidPreferences, userRaycastPreferenceDefinitions, userRaycastPreferencePatch, userRaycastPreferenceValues } from './user-raycast-preferences.ts'
 import { createUserRaycastPreferenceStore, type UserRaycastSavedPreferences } from './user-raycast-preference-store.ts'
 import { createUserRaycastOAuthCredentialStore, snapshotUserRaycastOAuthCredentialIdentity } from './user-raycast-oauth-credentials.ts'
+import { admitUserRaycastOAuthCredentialBytes } from './user-raycast-oauth-credential-quota.ts'
 import { snapshotUserRaycastOAuthTokens, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
 import type { LauncherSecretCodec } from './launcher-persistence.ts'
 import { createUserRaycastNoViewRefreshState, type UserRaycastNoViewRefresh, type UserRaycastNoViewRefreshTarget } from './user-raycast-no-view-refresh.ts'
@@ -679,7 +680,8 @@ export class UserRaycastInstall {
       if (create) this.statePath(identity.extensionId)
       else { try { if (!lstatSync(state).isDirectory()) throw Error('OAuth state is unavailable') } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return; throw error } }
       const providerKey = createHash('sha256').update(identity.providerId).digest('hex')
-      return createUserRaycastOAuthCredentialStore(join(state, `${identity.extensionId}.oauth.${providerKey}.v1.json`), identity, codec, current)
+      const file = join(state, `${identity.extensionId}.oauth.${providerKey}.v1.json`)
+      return createUserRaycastOAuthCredentialStore(file, identity, codec, current, undefined, (bytes, staging) => admitUserRaycastOAuthCredentialBytes(state, file, bytes, staging))
     }
     return Object.freeze({
       get: () => store(false)?.get(),

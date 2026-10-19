@@ -2664,12 +2664,15 @@ function initializeLauncher(): void {
         if (released && command.menu) userRaycastDesktopMenu?.suspend(sessionId)
         else destroyUserRaycastMenu(sessionId)
       },
-      createManager: (command, callbacks, install) => new UserRaycastManager({
+      createManager: (command, callbacks, install) => {
+      const credentialCatalog = userRaycastCatalog
+      let credentialInstallationId: string | undefined
+      return new UserRaycastManager({
       install,
       oauthCredentials: (origin, providerId, isCurrent) => {
-        const catalog = userRaycastCatalog
-        if (!catalog) throw Error('OAuth credentials are unavailable')
-        const installationId = catalog.idOf(install)
+        const catalog = credentialCatalog
+        if (!catalog || userRaycastCatalog !== catalog || quitting || trustedRaycastDenyEffectsProofEnabled || !isCurrent()) throw Error('OAuth credentials are unavailable')
+        const installationId = credentialInstallationId ??= catalog.idOf(install)
         return install.oauthTokens(installationId, providerId, origin.digest, createMainLauncherSecretCodec(),
           () => !quitting && !trustedRaycastDenyEffectsProofEnabled && isCurrent() && userRaycastCatalog === catalog && catalog.installation(installationId).sameInstallation(install))
       },
@@ -2790,7 +2793,8 @@ function initializeLauncher(): void {
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
         showItemInFolder: target => shell.showItemInFolder(target),
       }),
-    }),
+    })
+      },
     })
     userRaycastRefresh = new UserRaycastMenuRefreshScheduler({
       commands: () => [...userRaycastCatalog!.iterateMenuEntries()].flatMap((item): UserRaycastRefreshCommand[] => {
