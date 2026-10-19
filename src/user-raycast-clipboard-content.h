@@ -4,6 +4,7 @@
 #import <ImageIO/ImageIO.h>
 #include <cerrno>
 #include <cmath>
+#include <cstring>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -72,8 +73,9 @@ static CGImageRef pdfImage(NSData *bytes) {
   if (!document) return nullptr;
   CGContextRef context = nullptr;
   @try {
+    if (CGPDFDocumentIsEncrypted(document) || !CGPDFDocumentIsUnlocked(document)) return nullptr;
     size_t pages = CGPDFDocumentGetNumberOfPages(document);
-    if (CGPDFDocumentIsEncrypted(document) || !CGPDFDocumentIsUnlocked(document) || pages < 1 || pages > 128) return nullptr;
+    if (pages < 1 || pages > 128) return nullptr;
     CGPDFPageRef page = CGPDFDocumentGetPage(document, 1);
     if (!page) return nullptr;
     CGRect media = CGPDFPageGetBoxRect(page, kCGPDFMediaBox), crop = CGPDFPageGetBoxRect(page, kCGPDFCropBox);
@@ -88,14 +90,17 @@ static CGImageRef pdfImage(NSData *bytes) {
     double height = std::ceil(sideways ? effective.size.width : effective.size.height);
     if (!std::isfinite(width) || !std::isfinite(height) || width < 1 || height < 1 || width > ImageSide || height > ImageSide
       || width * height > ImagePixels || width * height > ImageOutputBytes / 4) return nullptr;
+    CGRect canvas = CGRectMake(0, 0, width, height);
+    CGAffineTransform transform = CGPDFPageGetDrawingTransform(page, kCGPDFCropBox, canvas, 0, true);
+    if (!std::isfinite(transform.a) || !std::isfinite(transform.b) || !std::isfinite(transform.c)
+      || !std::isfinite(transform.d) || !std::isfinite(transform.tx) || !std::isfinite(transform.ty)) return nullptr;
     CGColorSpaceRef color = CGColorSpaceCreateDeviceRGB();
     context = color ? CGBitmapContextCreate(nullptr, (size_t)width, (size_t)height, 8, (size_t)width * 4, color,
       kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big) : nullptr;
     if (color) CGColorSpaceRelease(color);
     if (!context) return nullptr;
-    CGRect canvas = CGRectMake(0, 0, width, height);
     CGContextClearRect(context, canvas);
-    CGContextConcatCTM(context, CGPDFPageGetDrawingTransform(page, kCGPDFCropBox, canvas, 0, true));
+    CGContextConcatCTM(context, transform);
     CGContextClipToRect(context, effective);
     CGContextDrawPDFPage(context, page);
     return CGBitmapContextCreateImage(context);
@@ -105,7 +110,7 @@ static NSData *fileImageTIFF(NSString *path) {
   NSData *bytes = fileImageBytes(path);
   if (!bytes) return nil;
   NSDictionary *properties = nil;
-  BOOL pdf = bytes.length >= 5 && memcmp(bytes.bytes, "%PDF-", 5) == 0;
+  BOOL pdf = bytes.length >= 5 && std::memcmp(bytes.bytes, "%PDF-", 5) == 0;
   CGImageRef image = pdf ? pdfImage(bytes) : rasterImage(bytes, &properties);
   if (!image) return nil;
   NSMutableData *output = [NSMutableData new];

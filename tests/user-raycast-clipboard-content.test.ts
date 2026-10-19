@@ -13,7 +13,7 @@ const { userRaycastMacToolchain } = await import(new URL('../scripts/user-raycas
 const { stopOwnedChild } = await import(new URL('../scripts/trusted-raycast-process.mjs', import.meta.url).href)
 type Prepared = { clear: boolean; types: Record<string, string>; images: Record<string, { width: number; height: number; rgba?: number[] }>; hasApplication: boolean }
 type Fixture = {
-  prepare: (wire: string) => string; fixtureJPEG: () => string
+  prepare: (wire: string) => string; fixtureJPEG: () => string; fixtureEncryptedPDF: () => string
   prepareAsync: (wire: string) => Promise<unknown>; prepareGated: (wire: string) => Promise<unknown>
   openGate: () => void; workerState: () => string; consumePrepared: (prepared: unknown) => string; discard: (prepared: unknown) => void
 }
@@ -83,13 +83,79 @@ test('native Clipboard content prepares all representations without an applicati
       assert.equal(jpegImage?.width, 2); assert.equal(jpegImage?.height, 1)
     })
     await t.test('PDF file bytes add a first-page image while retaining the file and concealed marker', () => {
-      const path = join(root, '文档 without extension'); writeFileSync(path, clipboardPDF({ pages: 2 }))
+      const path = join(root, '文档 without extension')
+      writeFileSync(path, clipboardPDF({ pages: 2, content: ['1 0 0 rg 0 0 1 1 re f\n0 1 0 rg 1 0 1 1 re f', '0 0 1 rg 0 0 2 1 re f'] }))
       const content = prepare({ file: path }, true)
       assert.equal(content.hasApplication, false)
       assert.equal(text(content, 'public.file-url'), pathToFileURL(path).href)
       assert.equal(text(content, 'public.utf8-plain-text'), path)
       assert.equal(content.types['org.nspasteboard.ConcealedType'], '')
       assert.deepEqual(content.images['public.tiff'], { width: 2, height: 1, rgba: [255, 0, 0, 255, 0, 255, 0, 255] })
+    })
+    await t.test('PDF crops, offset origins and page rotations map the visible page into the image', () => {
+      const path = join(root, 'geometry.pdf')
+      const image = (options: Parameters<typeof clipboardPDF>[0]) => {
+        writeFileSync(path, clipboardPDF(options)); return prepare({ file: path }).images['public.tiff']
+      }
+      const redGreen = { width: 2, height: 1, rgba: [255, 0, 0, 255, 0, 255, 0, 255] }
+      assert.deepEqual(image({ mediaBox: [10, 20, 12, 21], content: '1 0 0 rg 10 20 1 1 re f\n0 1 0 rg 11 20 1 1 re f' }), redGreen)
+      assert.deepEqual(image({ mediaBox: [0, 0, 4, 3], cropBox: [1, 1, 3, 2], content: '0 0 1 rg 0 0 4 3 re f\n1 0 0 rg 1 1 1 1 re f\n0 1 0 rg 2 1 1 1 re f' }), redGreen)
+      // The public PDF transform uses the crop/media intersection even when the declared crop extends outside the page.
+      assert.deepEqual(image({ cropBox: [-1, -1, 3, 2] }), redGreen)
+      assert.deepEqual(image({ rotation: 180 }), { width: 2, height: 1, rgba: [0, 255, 0, 255, 255, 0, 0, 255] })
+      assert.deepEqual(image({ rotation: 360 }), redGreen)
+      for (const rotation of [90, 270, -90]) {
+        const rotated = image({ rotation })
+        assert.equal(rotated?.width, 1); assert.equal(rotated?.height, 2)
+        assert.deepEqual([rotated!.rgba!.slice(0, 4), rotated!.rgba!.slice(4)].sort(), [[0, 255, 0, 255], [255, 0, 0, 255]])
+      }
+      const clockwise = image({ rotation: 90 })!.rgba!, opposite = image({ rotation: 270 })!.rgba!
+      assert.deepEqual(clockwise, [...opposite.slice(4), ...opposite.slice(0, 4)])
+      assert.deepEqual(image({ rotation: -90 }), image({ rotation: 270 }))
+      const fractional = image({ mediaBox: [0, 0, 1.5, 0.75] })!
+      assert.equal(fractional.width, 2); assert.equal(fractional.height, 1)
+    })
+    await t.test('invalid, empty and over-limit PDF files keep their file representations', () => {
+      const cases: [string, Buffer][] = [
+        ['invalid', Buffer.from('%PDF-1.7\nnot a document')], ['empty', clipboardPDF({ pages: 0 })],
+        ['too-many-pages', clipboardPDF({ pages: 129 })], ['empty-page', clipboardPDF({ mediaBox: [0, 0, 0, 1] })],
+        ['outside-crop', clipboardPDF({ cropBox: [10, 10, 12, 11] })],
+        ['wide', clipboardPDF({ mediaBox: [0, 0, 8193, 1] })], ['tall', clipboardPDF({ mediaBox: [0, 0, 1, 8193] })],
+        ['large-area', clipboardPDF({ mediaBox: [0, 0, 2049, 2048] })], ['unsupported-rotation', clipboardPDF({ rotation: 45 })],
+        ['encrypted', Buffer.from(fixture.fixtureEncryptedPDF(), 'base64')],
+      ]
+      for (const [name, bytes] of cases) {
+        const path = join(root, name + '.pdf'); writeFileSync(path, bytes)
+        const content = prepare({ file: path }, true)
+        assert.equal(content.hasApplication, false)
+        assert.equal(text(content, 'public.file-url'), pathToFileURL(path).href)
+        assert.equal(text(content, 'public.utf8-plain-text'), path)
+        assert.equal(content.types['org.nspasteboard.ConcealedType'], '')
+        assert.equal(content.types['public.tiff'], undefined, name)
+      }
+      const path = join(root, 'maximum-pages.pdf'); writeFileSync(path, clipboardPDF({ pages: 128 }))
+      assert.equal(prepare({ file: path }).images['public.tiff']?.width, 2)
+    })
+    await t.test('PDF edge and area limits admit their exact boundaries before rejecting larger canvases', () => {
+      const path = join(root, 'boundary.pdf')
+      for (const [width, height] of [[8192, 1], [2048, 2048]] as const) {
+        writeFileSync(path, clipboardPDF({ mediaBox: [0, 0, width, height] }))
+        const content = prepare({ file: path })
+        assert.deepEqual(content.images['public.tiff'], { width, height })
+        assert.ok(Buffer.from(content.types['public.tiff']!, 'base64').length <= 32 * 1024 * 1024)
+      }
+    })
+    await t.test('PDF image preparation also runs through the asynchronous native receipt path', async () => {
+      const path = join(root, 'asynchronous.pdf'); writeFileSync(path, clipboardPDF())
+      const handle = await fixture.prepareAsync(JSON.stringify({ kind: 'copy', content: { file: path }, concealed: true }))
+      try {
+        const prepared = JSON.parse(fixture.consumePrepared(handle))
+        assert.equal(prepared.hasApplication, false)
+        assert.ok(Buffer.from(prepared.types['public.tiff'], 'base64').length > 0)
+        assert.equal(Buffer.from(prepared.types['public.file-url'], 'base64').toString(), pathToFileURL(path).href)
+        assert.equal(Buffer.from(prepared.types['public.utf8-plain-text'], 'base64').toString(), path)
+        assert.equal(prepared.types['org.nspasteboard.ConcealedType'], '')
+      } finally { fixture.discard(handle) }
     })
     await t.test('directories, symlinks, undecodable and oversized files remain file copies without decoding', () => {
       const folder = join(root, 'folder'), bad = join(root, 'bad.png'), huge = join(root, 'huge.png'), link = join(root, 'link.png'), largePixels = join(root, 'dimensions.png')

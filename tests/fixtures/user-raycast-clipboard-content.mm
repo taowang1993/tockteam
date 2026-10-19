@@ -3,6 +3,7 @@
 #include "../../src/user-raycast-clipboard-content.h"
 #include "../../src/user-raycast-clipboard-preparation.h"
 #import <ImageIO/ImageIO.h>
+#import <CoreGraphics/CGPDFContext.h>
 #include <condition_variable>
 #include <chrono>
 #include <mutex>
@@ -36,14 +37,14 @@ static napi_value prepare(napi_env env, napi_callback_info info) {
       if (!image) continue;
       size_t width = CGImageGetWidth(image), height = CGImageGetHeight(image);
       NSMutableDictionary *description = [@{@"width": @(width), @"height": @(height)} mutableCopy];
-      if (width == 2 && height == 1) {
+      if ((width == 2 && height == 1) || (width == 1 && height == 2)) {
         unsigned char pixels[8] = {};
         CGColorSpaceRef color = CGColorSpaceCreateDeviceRGB();
-        CGContextRef context = CGBitmapContextCreate(pixels, 2, 1, 8, 8, color, kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big);
-        CGColorSpaceRelease(color);
+        CGContextRef context = color ? CGBitmapContextCreate(pixels, width, height, 8, width * 4, color, kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big) : nullptr;
+        if (color) CGColorSpaceRelease(color);
         if (context) {
-          CGContextDrawImage(context, CGRectMake(0, 0, 2, 1), image); CGContextRelease(context);
-          NSMutableArray *rgba = [NSMutableArray new]; for (int i = 0; i < 8; i++) [rgba addObject:@(pixels[i])];
+          CGContextDrawImage(context, CGRectMake(0, 0, width, height), image); CGContextRelease(context);
+          NSMutableArray *rgba = [NSMutableArray new]; for (size_t i = 0; i < width * height * 4; i++) [rgba addObject:@(pixels[i])];
           description[@"rgba"] = rgba;
         }
       }
@@ -67,6 +68,34 @@ static napi_value fixtureJPEG(napi_env env, napi_callback_info) {
     if (image) CGImageRelease(image); if (destination) CFRelease(destination);
     napi_value result;
     if (!accepted || napi_create_string_utf8(env, [data base64EncodedStringWithOptions:0].UTF8String, NAPI_AUTO_LENGTH, &result) != napi_ok) return nullptr;
+    return result;
+  }
+}
+static napi_value fixtureEncryptedPDF(napi_env env, napi_callback_info) {
+  @autoreleasepool {
+    NSMutableData *data = [NSMutableData new];
+    CGDataConsumerRef consumer = CGDataConsumerCreateWithCFData((__bridge CFMutableDataRef)data);
+    if (!consumer) return nullptr;
+    CGRect mediaBox = CGRectMake(0, 0, 2, 1);
+    NSDictionary *options = @{
+      (__bridge NSString *)kCGPDFContextUserPassword: @"fixture-user-password",
+      (__bridge NSString *)kCGPDFContextOwnerPassword: @"fixture-owner-password",
+    };
+    CGContextRef context = CGPDFContextCreate(consumer, &mediaBox, (__bridge CFDictionaryRef)options);
+    CFRelease(consumer);
+    if (!context) return nullptr;
+    @try {
+      CGPDFContextBeginPage(context, nullptr);
+      CGContextSetRGBFillColor(context, 1, 0, 0, 1); CGContextFillRect(context, CGRectMake(0, 0, 1, 1));
+      CGContextSetRGBFillColor(context, 0, 1, 0, 1); CGContextFillRect(context, CGRectMake(1, 0, 1, 1));
+      CGPDFContextEndPage(context);
+    } @finally {
+      CGPDFContextClose(context);
+      CGContextRelease(context);
+    }
+    napi_value result;
+    NSString *encoded = [data base64EncodedStringWithOptions:0];
+    if (napi_create_string_utf8(env, encoded.UTF8String, NAPI_AUTO_LENGTH, &result) != napi_ok) return nullptr;
     return result;
   }
 }
@@ -107,11 +136,13 @@ static napi_value consumePrepared(napi_env env, napi_callback_info info) {
   }
 }
 NAPI_MODULE_INIT() {
-  napi_value operation, jpeg;
+  napi_value operation, jpeg, encryptedPDF;
   if (napi_create_function(env, "prepare", NAPI_AUTO_LENGTH, prepare, nullptr, &operation) != napi_ok
     || napi_set_named_property(env, exports, "prepare", operation) != napi_ok
     || napi_create_function(env, "fixtureJPEG", NAPI_AUTO_LENGTH, fixtureJPEG, nullptr, &jpeg) != napi_ok
-    || napi_set_named_property(env, exports, "fixtureJPEG", jpeg) != napi_ok) return nullptr;
+    || napi_set_named_property(env, exports, "fixtureJPEG", jpeg) != napi_ok
+    || napi_create_function(env, "fixtureEncryptedPDF", NAPI_AUTO_LENGTH, fixtureEncryptedPDF, nullptr, &encryptedPDF) != napi_ok
+    || napi_set_named_property(env, exports, "fixtureEncryptedPDF", encryptedPDF) != napi_ok) return nullptr;
   struct Operation { const char *name; napi_callback callback; };
   for (const Operation &operation : {Operation{"prepareAsync", prepareAsync}, {"prepareGated", prepareGated}, {"openGate", openGate}, {"workerState", workerState},
     {"consumePrepared", consumePrepared}, {"discard", UserRaycastClipboardPreparation::discard}}) {
