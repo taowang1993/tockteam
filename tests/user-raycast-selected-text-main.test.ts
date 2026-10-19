@@ -71,13 +71,14 @@ test('Main reports helper cleanup failure after attempting independent reader an
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
     userRaycastApplications: provider('applications'), userRaycastSelections: provider('selection'),
     userRaycastApplicationHelper: { close: async () => { calls.push('helper'); if (failHelper) throw Error('Controlled helper cleanup pending') } },
+    userRaycastClipboardPreparer: provider('clipboard'),
     userRaycastRefresh: { stop: close('refresh') }, userRaycast: provider('commands'), destroyUserRaycastMenu: () => { calls.push('menus') },
     trustedRaycast: provider('bundled'), launcherCustomBrowser: provider('browser'),
     discovery: provider('discovery'), fileSearch: provider('files'), network: provider('network'), os: provider('os'), terminal: provider('terminal'), workflow: provider('workflow'), local: provider('local'), coreSearch: provider('core'),
   }
   const flush = evaluate(bindings.selectionFlush, context)
   await assert.rejects(flush(), /Extension cleanup could not be confirmed/)
-  for (const name of ['preferences', 'applications', 'selection', 'helper', 'refresh', 'commands', 'menus']) assert.ok(calls.includes(name), name)
+  for (const name of ['preferences', 'applications', 'selection', 'helper', 'clipboard', 'refresh', 'commands', 'menus']) assert.ok(calls.includes(name), name)
   assert.equal(calls.includes('core'), false)
   failHelper = false; await flush(); assert.equal(calls.at(-1), 'core')
 })

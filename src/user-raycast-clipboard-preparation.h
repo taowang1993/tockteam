@@ -5,7 +5,7 @@
 #include <memory>
 #include <string>
 
-// Pure preparation receipts are process-local; publication stays in Desktop Main.
+// Preparation receipts are process-local; publication stays in Desktop Main.
 namespace UserRaycastClipboardPreparation {
 static const napi_type_tag PreparedTag = {0x0fd2276ab3044e85, 0xb3961caf75dc9012};
 static std::atomic<unsigned> Outstanding{0};

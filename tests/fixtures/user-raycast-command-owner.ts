@@ -79,8 +79,10 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
     launcherThemeProjector: { get: () => ({ mode: 'dark' }) }, launcherController: { show: async () => {} }, launcherWindowRegistry: { roleOf: () => 'launcher' }, BrowserWindow: { getAllWindows: () => windowCurrent ? [window] : [] },
     trustedRaycastDenyEffectsProofEnabled: false, trustedRaycastOrigin: refreshOptions.pasteOrigin ?? new TrustedRaycastOrigin(), userRaycastApplications: { forSession: () => () => lookups?.() ?? Promise.resolve([]) },
     userRaycastSelections: { targetForSession: (mode: 'view' | 'no-view' | 'menu-bar', launchType?: 'userInitiated' | 'background') => refreshOptions.pasteTargetForSession?.(mode, launchType) ?? (async () => { throw Error('Paste target fixture unavailable') }), forSession: () => (_request: unknown, isCurrent: () => boolean, signal: AbortSignal) => refreshOptions.selectionRead?.(isCurrent, signal, _request) ?? Promise.reject(Error('Selection fixture unavailable')) },
-    pasteUserRaycastMacClipboard: async (path: string, request: UserRaycastClipboardWrite, target: UserRaycastPasteTarget, current: () => boolean, hide: () => void) => {
+    userRaycastClipboardPreparer: Object.freeze({ fixture: 'Shared Main Clipboard Preparation Owner' }),
+    pasteUserRaycastMacClipboard: async (path: string, request: UserRaycastClipboardWrite, target: UserRaycastPasteTarget, current: () => boolean, hide: () => void, preparer: unknown) => {
       assert.equal(path, join(root, 'user-raycast', 'clipboard-native.node'))
+      assert.equal(preparer, context.userRaycastClipboardPreparer)
       if (typeof target === 'function') {
         if (!refreshOptions.paste) throw Error('Paste is unavailable')
         await refreshOptions.paste(request, target, current, hide)
@@ -103,8 +105,9 @@ export async function commandOwnerFixture(t: TestContext, code: string | { modul
       return { update: (json: string) => { const snapshot = JSON.parse(json) as UserRaycastMacMenuSnapshot; menuSnapshots.push(snapshot); native.snapshots.push(snapshot) }, close: () => { native.closed = true; menusClosed++ } }
     },
     nativeImage: { createFromBuffer: (bytes: Buffer) => ({ resize: () => ({ isEmpty: () => false, toPNG: () => bytes }) }) },
-    requestUserRaycastClipboardWrite, writeUserRaycastMacClipboard: (path: string, wire: string, isCurrent: () => boolean) => {
+    requestUserRaycastClipboardWrite, writeUserRaycastMacClipboard: (path: string, wire: string, isCurrent: () => boolean, preparer: unknown) => {
       assert.equal(path, join(root, 'user-raycast', 'clipboard-native.node'))
+      assert.equal(preparer, context.userRaycastClipboardPreparer)
       return publishPreparedUserRaycastClipboard(wire, isCurrent, {
         prepare: async value => { await refreshOptions.clipboardPrepare?.(value); return value },
         write: prepared => { clipboardWrites.push(JSON.parse(prepared as string)); return refreshOptions.clipboardWrite?.(prepared as string) ?? true },

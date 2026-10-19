@@ -1,5 +1,5 @@
 import { snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
-import { userRaycastMacClipboardBridge, type PreparedClipboardBridge } from './user-raycast-mac-clipboard.ts'
+import { userRaycastMacClipboardBridge, withIsolatedUserRaycastClipboardPreparation, type UserRaycastClipboardImagePreparer, type PreparedClipboardBridge } from './user-raycast-mac-clipboard.ts'
 import type { UserRaycastSelectionTargetReader } from './user-raycast-selected-text.ts'
 
 export type UserRaycastPasteBridge = PreparedClipboardBridge & Readonly<{
@@ -12,10 +12,12 @@ export type UserRaycastPasteBridge = PreparedClipboardBridge & Readonly<{
 }>
 type Dependencies = Readonly<{
   isCurrent: () => boolean; hide: () => void; bridge: PreparedClipboardBridge
+  prepareClipboard?: (wire: string, isCurrent: () => boolean) => Promise<unknown>
   signal?: AbortSignal; now?: () => number; wait?: () => Promise<void>
 }>
 export type UserRaycastPasteTarget = UserRaycastSelectionTargetReader | Readonly<{
   pasteClipboard: (write: () => boolean, isCurrent: () => boolean) => void
+  isCurrent?: () => boolean
 }>
 
 /** Preparation is inert. Only the captured target and current action may publish and dispatch Paste. */
@@ -24,11 +26,15 @@ export async function pastePreparedUserRaycastClipboard(value: unknown, readTarg
   if (!request) throw Error('Invalid Paste content')
   const signal = AbortSignal.any([deps.signal ?? new AbortController().signal, AbortSignal.timeout(5000)])
   const current = (): void => { if (signal.aborted || !deps.isCurrent()) throw Error('Paste is no longer current') }
+  const prepare = (wire: string, check: () => void): Promise<unknown> => deps.prepareClipboard
+    ? deps.prepareClipboard(wire, () => { check(); return true }) : deps.bridge.prepare(wire)
   current()
   if (typeof readTarget !== 'function') {
-    const prepared = await deps.bridge.prepare(JSON.stringify(request))
+    const check = (): void => { current(); if (readTarget.isCurrent?.() === false) throw Error('The captured Paste target is no longer current') }
+    check()
+    const prepared = await prepare(JSON.stringify(request), check)
     try {
-      current()
+      check()
       readTarget.pasteClipboard(() => { current(); return deps.bridge.write(prepared) }, () => !signal.aborted && deps.isCurrent())
       current()
       deps.hide()
@@ -42,7 +48,7 @@ export async function pastePreparedUserRaycastClipboard(value: unknown, readTarg
   const bridge = deps.bridge as UserRaycastPasteBridge, target = bridge.preparePasteTarget(JSON.stringify(selected.target))
   let prepared: unknown, hasPrepared = false
   try {
-    prepared = await bridge.prepare(JSON.stringify(request)); hasPrepared = true
+    prepared = await prepare(JSON.stringify(request), check); hasPrepared = true
     check()
     if (bridge.activatePasteTarget(target) !== true) throw Error('The captured Paste target could not be activated')
     const now = deps.now ?? (() => performance.now()), deadline = now() + 1000
@@ -61,8 +67,10 @@ export async function pastePreparedUserRaycastClipboard(value: unknown, readTarg
   }
 }
 
-export function pasteUserRaycastMacClipboard(path: string, request: UserRaycastClipboardWrite, target: UserRaycastPasteTarget, isCurrent: () => boolean, hide: () => void): Promise<void> {
-  const bridge = userRaycastMacClipboardBridge(path) as Partial<UserRaycastPasteBridge>
+export function pasteUserRaycastMacClipboard(path: string, request: UserRaycastClipboardWrite, target: UserRaycastPasteTarget, isCurrent: () => boolean, hide: () => void, preparer: UserRaycastClipboardImagePreparer): Promise<void> {
+  const native = userRaycastMacClipboardBridge(path), bridge = native as Partial<UserRaycastPasteBridge>
   if (typeof target === 'function' && (bridge.pasteAbiVersion !== 1 || ['preparePasteTarget', 'activatePasteTarget', 'pasteTargetReady', 'commitPaste', 'discardPasteTarget'].some(key => typeof (bridge as Record<string, unknown>)[key] !== 'function'))) throw Error('The packaged Paste bridge is unavailable')
-  return pastePreparedUserRaycastClipboard(request, target, { isCurrent, hide, bridge: bridge as PreparedClipboardBridge })
+  return pastePreparedUserRaycastClipboard(request, target, { isCurrent, hide, bridge: bridge as PreparedClipboardBridge,
+    prepareClipboard: (wire, current) => withIsolatedUserRaycastClipboardPreparation(native, preparer, current).prepare(wire),
+  })
 }

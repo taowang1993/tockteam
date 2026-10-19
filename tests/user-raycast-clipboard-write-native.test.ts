@@ -90,7 +90,7 @@ test('clipboard wire limit counts cumulative UTF-8 bytes exactly', () => {
 })
 
 test('the native clipboard loader refuses a plain Node caller before reading a module', () => {
-  assert.throws(() => writeUserRaycastMacClipboard('/private/not-a-clipboard/clipboard-native.node', '{}', () => true, { prepareImage: async () => undefined, discardAfterCleanup: discard => discard() }), /Desktop Main/)
+  assert.throws(() => writeUserRaycastMacClipboard('/private/not-a-clipboard/clipboard-native.node', '{}', () => true, { prepareImage: async () => undefined, discardAfterCleanup: discard => discard(), runPreparation: work => work(() => true) }), /Desktop Main/)
 })
 
 test('clipboard compiler observer failure closes its process group and removes private output', { skip: process.platform !== 'darwin', timeout: 90_000 }, () => {
@@ -179,9 +179,15 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
         receipt = await bridge.prepare('{"kind":"clear"}')
         assert.throws(() => bridge.attachPreparedImage(receipt, original), /Invalid prepared Clipboard image/)
         bridge.discard(receipt)
+        const raster = join(root,'raster with no extension')
+        writeFileSync(raster,Buffer.concat([Buffer.from('GIF89a'),Buffer.from([1,0,1,0,128,0,0,0,0,0,255,255,255,44,0,0,0,0,1,0,1,0,0,2,2,68,1,0,59])]))
+        const rasterImage = await preparer.prepareImage(JSON.stringify({kind:'copy',content:{file:raster},concealed:false}),()=>true)
+        assert.ok(Buffer.isBuffer(rasterImage));assert.ok(rasterImage.length>8)
         for (const missing of ['missing.png', 'invalid.jpg']) {
           if (missing === 'invalid.jpg') writeFileSync(join(root, missing), 'Not an image')
+          const began = performance.now()
           assert.equal(await preparer.prepareImage(JSON.stringify({ kind: 'copy', content: { file: join(root, missing) }, concealed: false }), () => true), undefined)
+          t.diagnostic(`Private ${missing} file-only preparation including worker retirement: ${(performance.now()-began).toFixed(2)} ms`)
         }
       } finally {
         if (receipt) bridge.discard(receipt)

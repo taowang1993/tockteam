@@ -6,6 +6,22 @@ import { pastePreparedUserRaycastClipboard, type UserRaycastPasteBridge } from '
 const target: UserRaycastSelectionTarget = Object.freeze({ pid: 41, startedAt: 1700000000123456, bundleId: 'com.example.editor', path: '/Applications/Fixture.app' })
 const request = Object.freeze({ kind: 'copy', content: Object.freeze({ text: 'Paste fixture 李', html: '<p>Paste fixture 李</p>' }), concealed: false })
 
+test('isolated Paste preparation observes the captured external target during its wait', async () => {
+  const f = fixture(), targetAbort = new AbortController()
+  const deps = { bridge:f.bridge,isCurrent:()=>true,hide:()=>{f.log.push('hide')},prepareClipboard:async (_wire:string,current:()=>boolean) => { targetAbort.abort();current();throw Error('Target guard did not reject') } }
+  await assert.rejects(pastePreparedUserRaycastClipboard(request,async()=>({target,signal:targetAbort.signal,isCurrent:()=>true}),deps),/captured Paste target is no longer current/)
+  assert.equal(f.log.some(item=>['write','activate','hide'].includes(item)),false)
+  assert.equal(f.log.at(-1),'discard-target')
+})
+
+test('isolated own Paste preparation observes the original document without requiring it after focus returns', async () => {
+  const f = fixture();let live = true
+  const own = {isCurrent:()=>live,pasteClipboard:()=>{throw Error('Stale target must not paste')}}
+  const deps = {bridge:f.bridge,isCurrent:()=>true,hide:()=>{f.log.push('hide')},prepareClipboard:async (_wire:string,current:()=>boolean) => {live=false;current();throw Error('Document guard did not reject')}}
+  await assert.rejects(pastePreparedUserRaycastClipboard(request,own,deps),/captured Paste target is no longer current/)
+  assert.deepEqual(f.log,[])
+})
+
 function fixture(overrides: Partial<UserRaycastPasteBridge> & { current?: () => boolean; wait?: () => Promise<void>; now?: () => number } = {}) {
   const log: string[] = [], prepared = Object.freeze({ clipboardReceipt: true }), preparedTarget = Object.freeze({ targetReceipt: true })
   let current = true, ready = true

@@ -22,6 +22,7 @@ import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from './user-raycast-install-selection.ts'
 import { requestUserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { writeUserRaycastMacClipboard } from './user-raycast-mac-clipboard.ts'
+import { createUserRaycastClipboardPreparer } from './user-raycast-clipboard-preparer.ts'
 import { pasteUserRaycastMacClipboard } from './user-raycast-paste.ts'
 import { USER_RAYCAST_PREFERENCE_IPC } from './user-raycast-preference-contract.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
@@ -667,10 +668,12 @@ let launcherUpdater: DesktopAppUpdater | undefined
 let launcherIpcDisposer: (() => void) | undefined
 let workbenchLauncherIpcDisposer: (() => void) | undefined
 let secureTeardownPromise: Promise<void> | undefined
+let secureTeardownReady = false
 let secureTeardownExitCode: 0 | 1 = 0
 let launcherUpdaterRuntimeWasActive = false
 let launcherRescan: ((owner?: LauncherActionOwner, preserveSignal?: AbortSignal, reason?: string) => Promise<unknown>) | undefined
 let launcherCoreFlush: (() => Promise<void>) | undefined
+let launcherClipboardCleanup: (() => Promise<void>) | undefined
 let launcherPersistence: LauncherPersistenceRepository | undefined
 let launcherCustomBrowser: LauncherCustomBrowserController | undefined
 let launcherLocal: ReturnType<typeof createLauncherLocalExtensions> | undefined
@@ -2542,6 +2545,8 @@ function initializeLauncher(): void {
     },
   })
   const userRaycastApplicationHelper = createUserRaycastApplicationHelper(join(trustedCandidateRoot, 'user-raycast', 'applications-helper'))
+  const userRaycastClipboardPreparer = createUserRaycastClipboardPreparer({ nodePath: runtimePaths().nodeBinary, workerPath: join(trustedCandidateRoot, 'user-raycast', 'clipboard-preparer.mjs') })
+  launcherClipboardCleanup = userRaycastClipboardPreparer.closeBeforeQuit
   const userRaycastApplications = createUserRaycastApplicationReader({
     helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper'),
     query: userRaycastApplicationHelper.query,
@@ -2702,6 +2707,7 @@ function initializeLauncher(): void {
         const prior = mode !== 'menu-bar' && launchType !== 'background' ? trustedRaycastOrigin.current : undefined
         const ownTarget = prior?.insertText === undefined ? undefined : prior
         const target = ownTarget ? {
+          isCurrent: () => trustedRaycastOrigin.current === ownTarget && ownTarget.isCurrent?.() === true,
           pasteClipboard: (write: () => boolean, isCurrent: () => boolean) => {
             if (!ownTarget.pasteClipboard || trustedRaycastOrigin.current !== ownTarget) throw Error('The captured Paste owner is no longer current')
             ownTarget.pasteClipboard(write, () => isCurrent() && trustedRaycastOrigin.current === ownTarget)
@@ -2718,7 +2724,7 @@ function initializeLauncher(): void {
               window.hide()
               if (window.isVisible()) throw Error('The launcher could not be hidden after Paste')
             }
-          })
+          }, userRaycastClipboardPreparer)
         }
       },
       clipboardRead: (owner, request, readIsCurrent, signal) => readUserRaycastClipboard(request, {
@@ -2742,7 +2748,7 @@ function initializeLauncher(): void {
       writeClipboard: (owner, request, actionIsCurrent) => requestUserRaycastClipboardWrite(request, {
         isCurrent: () => !quitting && !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent() && (command.mode === 'menu-bar'
           || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)),
-        write: (wire, isCurrent) => writeUserRaycastMacClipboard(join(trustedCandidateRoot, 'user-raycast', 'clipboard-native.node'), wire, isCurrent),
+        write: (wire, isCurrent) => writeUserRaycastMacClipboard(join(trustedCandidateRoot, 'user-raycast', 'clipboard-native.node'), wire, isCurrent, userRaycastClipboardPreparer),
       }),
       copyText: (owner, text) => {
         if (trustedRaycastDenyEffectsProofEnabled || command.mode !== 'menu-bar' && !BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && window.webContents.id === owner.webContentsId)) throw new Error('Copy is unavailable for this owner')
@@ -3171,6 +3177,7 @@ function initializeLauncher(): void {
       userRaycastApplications.close(),
       userRaycastSelections.close(),
       userRaycastApplicationHelper.close(),
+      userRaycastClipboardPreparer.close(),
       (async () => {
         await userRaycastRefresh?.stop()
         await userRaycast?.close()
@@ -4560,12 +4567,16 @@ function requestSecureQuit(_reason: 'native-quit' | 'tray' | 'launcher-command-q
         appendLog('desktop', result.reason instanceof Error ? result.reason.message : String(result.reason))
       }
     }
+    await launcherClipboardCleanup?.()
+    secureTeardownReady = true
     logStream?.end()
     if (secureTeardownExitCode === 0) app.quit()
     else app.exit(secureTeardownExitCode)
   })()
-  void secureTeardownPromise.catch(error => {
+  void secureTeardownPromise.catch(async error => {
     appendLog('desktop', `secure quit failed: ${error instanceof Error ? error.message : String(error)}`)
+    await launcherClipboardCleanup?.()
+    secureTeardownReady = true
     if (secureTeardownExitCode === 0) app.quit()
     else app.exit(secureTeardownExitCode)
   })
@@ -5133,7 +5144,7 @@ async function bootstrap(): Promise<void> {
   assignMainWindow(createWindow())
   await showSplash()
   app.on('before-quit', event => {
-    if (quitting) return
+    if (secureTeardownReady) return
     event.preventDefault()
     requestSecureQuit('native-quit')
   })

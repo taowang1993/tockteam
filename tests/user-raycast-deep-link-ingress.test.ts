@@ -99,7 +99,7 @@ test('shutdown consumes new owned URLs without queueing, activating, or dispatch
 test('clearing the captured launcher cancels pending links before draining its existing command owner', async () => {
   const window = { webContents: { id: 71 } }, calls: string[] = []
   const context = { userRaycastLinkWindow: window as typeof window | undefined, userRaycastLinks: { cancel: () => { calls.push('cancel') } },
-    trustedRaycastOrigin: { clear() {} }, userRaycastApplications: { clear() {} }, trustedRaycastFirstUse: undefined, trustedRaycast: undefined,
+    trustedRaycastOrigin: { clear() {} }, userRaycastApplications: { clear() {} }, userRaycastSelections: { clear() {} }, trustedRaycastFirstUse: undefined, trustedRaycast: undefined,
     userRaycast: { closeOwner: async () => { calls.push('close-owner') } }, userRaycastSelection: { dismissPreferences() {}, closePreferences: async () => {} },
     invalidateAllLauncherProviders() {}, launcherOwnerGeneration: 4, launcherOwnerReady: Promise.resolve(),
     waitForLauncherProvidersIdle: async () => {}, quitting: false, rescan: async () => {}, appendLog() {},
@@ -115,12 +115,12 @@ test('clearing the captured launcher cancels pending links before draining its e
 
 test('secure quit aborts the link buffer before waiting for existing workflow and child cleanup', async () => {
   const workflow = Promise.withResolvers<void>(), calls: string[] = []
-  const context = { secureTeardownExitCode: 0, secureTeardownPromise: undefined, process: {}, quitting: false, userRaycastLinksReady: true,
+  const context = { secureTeardownExitCode: 0, secureTeardownPromise: undefined, secureTeardownReady: false, process: {}, quitting: false, userRaycastLinksReady: true,
     userRaycastLinks: { cancel: () => { calls.push('cancel') } }, invalidateAllLauncherProviders() {},
     launcherWorkflow: { waitForIdle: () => workflow.promise }, runtimeStartGate: { close() {} }, launcherLifecycle: undefined,
     launcherController: { dispose: () => { calls.push('dispose') } }, launcherIpcDisposer: undefined, workbenchLauncherIpcDisposer: undefined,
     launcherUpdater: undefined, closeLauncherSettingsOperations: async () => {}, launcherCoreFlush: async () => { calls.push('close-children') },
-    launcherCustomBrowser: undefined, launcherPersistence: undefined, stopRuntimeAndChannels: async () => {}, stopPreviewSurface: async () => {},
+    launcherClipboardCleanup: undefined, launcherCustomBrowser: undefined, launcherPersistence: undefined, stopRuntimeAndChannels: async () => {}, stopPreviewSurface: async () => {},
     marketplaceAgentGateway: undefined, logStream: undefined, appendLog: () => assert.fail('Fake teardown must succeed'),
     app: { quit: () => { calls.push('quit') }, exit: () => assert.fail('Fake teardown must succeed') },
   }

@@ -25,15 +25,17 @@ function imageFromFrame(frame: Buffer): Buffer | undefined {
 /** One Desktop owner for the fixed optional-image preparation process. */
 export function createUserRaycastClipboardPreparer(options: Options): Readonly<{
   prepareImage: (wire: string, isCurrent: () => boolean) => Promise<Buffer | undefined>
+  runPreparation: <T>(work: (isOpen: () => boolean) => Promise<T>) => Promise<T>
   discardAfterCleanup: (discard: () => void) => void
   close: () => Promise<void>
+  closeBeforeQuit: () => Promise<void>
 }> {
   if (![options.nodePath, options.workerPath].every(path => typeof path === 'string' && isAbsolute(path) && !path.includes('\0'))
     || basename(options.workerPath) !== 'clipboard-preparer.mjs') throw Error('Invalid Clipboard preparation paths')
   const timeoutMs = options.timeoutMs ?? 2000
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2000) throw Error('Invalid Clipboard preparation deadline')
   type Owned = { child: ChildProcess; stopping?: Promise<void> }
-  const children = new Set<Owned>(), active = new Set<Promise<Buffer | undefined>>(), lifetime = new AbortController()
+  const children = new Set<Owned>(), active = new Set<Promise<unknown>>(), lifetime = new AbortController()
   const deferredDiscards = new Set<() => void>()
   let closed = false, cleanupPending = false, closing: Promise<void> | undefined
   const flushDiscards = (): void => {
@@ -108,9 +110,17 @@ export function createUserRaycastClipboardPreparer(options: Options): Readonly<{
     active.add(work); void work.finally(() => active.delete(work)).catch(() => {})
     return work
   }
-  return {
+  const preparer = {
     prepareImage,
-    discardAfterCleanup: discard => {
+    runPreparation: <T>(work: (isOpen: () => boolean) => Promise<T>): Promise<T> => {
+      if (closed) return Promise.reject(Error('Clipboard preparation is closed'))
+      if (cleanupPending) return Promise.reject(Error('Clipboard preparation cleanup is still pending'))
+      // Register before invoking native reference preparation, so close owns its completion.
+      const operation = Promise.resolve().then(() => work(() => !closed && !lifetime.signal.aborted))
+      active.add(operation); void operation.finally(() => active.delete(operation)).catch(() => {})
+      return operation
+    },
+    discardAfterCleanup: (discard: () => void) => {
       if (cleanupPending && children.size) deferredDiscards.add(discard)
       else discard()
     },
@@ -127,4 +137,12 @@ export function createUserRaycastClipboardPreparer(options: Options): Readonly<{
       return closing
     },
   }
+  let quittingCleanup: Promise<void> | undefined
+  return { ...preparer, closeBeforeQuit: () => quittingCleanup ??= (async () => {
+    // A detached worker must retain a living owner until its whole group is confirmed stopped.
+    for (;;) {
+      try { await preparer.close(); return }
+      catch { await new Promise<void>(resolve => setTimeout(resolve, 1000)) }
+    }
+  })() }
 }
