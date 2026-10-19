@@ -5,6 +5,7 @@ import { digestFiles, readFiles } from './user-raycast-install.ts'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { fetchUserRaycastGitSource } from './user-raycast-git-source.ts'
 import { createUserRaycastDirectory, UserRaycastFiles, writeUserRaycastFile, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
+import { userRaycastSourceFolder } from './user-raycast-source-url.ts'
 
 const SHA = /^[a-f0-9]{40}$/
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
@@ -14,6 +15,15 @@ export type UserRaycastSourceCandidate = Readonly<{ command: string; digest: str
 type TreeEntry = { path: string; type: string; mode?: string; size?: number; sha: string }
 const record = (value: unknown): Record<string, unknown> => { if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid public source metadata'); return value as Record<string, unknown> }
 const pinned = (value: unknown): string => { if (typeof value !== 'string' || !SHA.test(value)) throw new Error('Invalid public source revision'); return value }
+
+function sourceCandidate(files: UserRaycastFiles, folder: string, command: string, revision: string, tree: string): UserRaycastSourceCandidate {
+  const manifestBytes = files.get('package.json'), lockBytes = files.get('package-lock.json')
+  if (!manifestBytes || manifestBytes.length > 128 * 1024 || !lockBytes || lockBytes.length > 4 * 1024 * 1024) throw new Error('Public source lacks a bounded manifest or lock')
+  const manifest = record(JSON.parse(manifestBytes.toString('utf8'))), lock = record(JSON.parse(lockBytes.toString('utf8')))
+  const selectedCommand = Array.isArray(manifest.commands) ? manifest.commands.map(record).find(item => item.name === command) : undefined
+  if (typeof manifest.name !== 'string' || !ID.test(manifest.name) || manifest.license !== 'MIT' || typeof manifest.title !== 'string' || !manifest.title || manifest.title.length > 128 || !selectedCommand || !['view', 'no-view', 'menu-bar'].includes(selectedCommand.mode as string) || !['.tsx', '.ts', '.jsx', '.js'].some(ext => files.has(`src/${command}${ext}`)) || lock.name !== manifest.name || !Number.isSafeInteger(lock.lockfileVersion) || (lock.lockfileVersion as number) < 2) throw new Error('Public source manifest, license or selected command is unsupported')
+  return Object.freeze({ command, digest: digestFiles(files), extensionId: manifest.name, title: manifest.title, license: 'MIT', revision, tree, files: files.size, bytes: [...files.values()].reduce((sum, bytes) => sum + bytes.length, 0), mode: selectedCommand.mode as 'view' | 'no-view' | 'menu-bar', source: `https://github.com/raycast/extensions/tree/${revision}/extensions/${folder}`, ...(typeof manifest.version === 'string' && manifest.version.length <= 64 ? { version: manifest.version } : {}) })
+}
 
 /** Read-only public-source admission. Building and applying require separate Host approvals. */
 export class UserRaycastRegistry {
@@ -74,8 +84,11 @@ export class UserRaycastRegistry {
     try {
       const candidate = record(JSON.parse(readTrustedRaycastFile(this.path('stage/candidate.json'), 4096).toString('utf8')))
       const files = readFiles(this.path('stage/source'))
-      if (candidate.digest !== digestFiles(files) || !ID.test(candidate.extensionId as string) || !COMMAND.test(candidate.command as string) || !SHA.test(candidate.revision as string) || !SHA.test(candidate.tree as string) || candidate.license !== 'MIT' || candidate.files !== files.size || candidate.bytes !== [...files.values()].reduce((sum, bytes) => sum + bytes.length, 0)) return undefined
-      return candidate as UserRaycastSourceCandidate
+      const folder = userRaycastSourceFolder(candidate.source, candidate.revision)
+      if (!folder || typeof candidate.command !== 'string' || !COMMAND.test(candidate.command)) return undefined
+      const expected = sourceCandidate(files, folder, candidate.command, pinned(candidate.revision), pinned(candidate.tree))
+      if (Object.keys(candidate).length !== Object.keys(expected).length || Object.entries(expected).some(([key, value]) => candidate[key] !== value)) return undefined
+      return expected
     } catch { return undefined }
   }
   sourceDirectory(expectedDigest: string): string {
@@ -90,13 +103,7 @@ export class UserRaycastRegistry {
       if (error instanceof Error && error.message.startsWith('GitHub public source limit reached')) return await fetchUserRaycastGitSource(extensionId, this.gitOptions, signal)
       throw error
     })
-    const manifestBytes = files.get('package.json'); const lockBytes = files.get('package-lock.json')
-    if (!manifestBytes || manifestBytes.length > 128 * 1024 || !lockBytes || lockBytes.length > 4 * 1024 * 1024) throw new Error('Public source lacks a bounded manifest or lock')
-    const manifest = record(JSON.parse(manifestBytes.toString('utf8')))
-    const lock = record(JSON.parse(lockBytes.toString('utf8')))
-    const selectedCommand = Array.isArray(manifest.commands) ? manifest.commands.map(record).find(item => item.name === command) : undefined
-    if (manifest.name !== extensionId || manifest.license !== 'MIT' || typeof manifest.title !== 'string' || !manifest.title || manifest.title.length > 128 || !selectedCommand || !['view', 'no-view', 'menu-bar'].includes(selectedCommand.mode as string) || !['.tsx', '.ts', '.jsx', '.js'].some(ext => files.has(`src/${command}${ext}`)) || lock.name !== extensionId || !Number.isSafeInteger(lock.lockfileVersion) || (lock.lockfileVersion as number) < 2) throw new Error('Public source manifest, license or selected command is unsupported')
-    const candidate: UserRaycastSourceCandidate = Object.freeze({ command, digest: digestFiles(files), extensionId, title: manifest.title, license: 'MIT', revision, tree: selected, files: files.size, bytes: [...files.values()].reduce((sum, bytes) => sum + bytes.length, 0), mode: selectedCommand.mode as 'view' | 'no-view' | 'menu-bar', source: `https://github.com/raycast/extensions/tree/${revision}/extensions/${extensionId}`, ...(typeof manifest.version === 'string' && manifest.version.length <= 64 ? { version: manifest.version } : {}) })
+    const candidate = sourceCandidate(files, extensionId, command, revision, selected)
     const temporary = this.path(`stage.${randomUUID()}`)
     createUserRaycastDirectory(temporary)
     try {

@@ -9,6 +9,7 @@ import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
 import { createUserRaycastDirectory, UserRaycastFiles, writeUserRaycastFile, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { readUserRaycastBuildOutput } from './user-raycast-build-output.ts'
+import { userRaycastSourceFolder } from './user-raycast-source-url.ts'
 
 async function tool(file: string, args: string[], cwd: string, env: NodeJS.ProcessEnv, timeout: number, signal?: AbortSignal): Promise<void> {
   if (signal?.aborted) throw new Error('Extension build was canceled')
@@ -37,9 +38,10 @@ export async function buildUserRaycastSource(options: Readonly<{ source: string;
   if (signal?.aborted) throw new Error('Extension build was canceled')
   if (!isAbsolute(workspace) || !lstatSync(workspace).isDirectory() || !isAbsolute(nodePath) || !lstatSync(nodePath).isFile() || ['source', 'built', 'output', 'home'].some(name => existsSync(join(workspace, name)))) throw new Error('Build workspace or Node runtime is unavailable')
   const files = readFiles(source)
-  if (digestFiles(files) !== candidate.digest || candidate.license !== 'MIT' || candidate.source !== `https://github.com/raycast/extensions/tree/${candidate.revision}/extensions/${candidate.extensionId}`) throw new Error('Public source changed before building')
+  if (digestFiles(files) !== candidate.digest || candidate.license !== 'MIT' || !userRaycastSourceFolder(candidate.source, candidate.revision)) throw new Error('Public source changed before building')
   const manifest = JSON.parse(files.get('package.json')?.toString('utf8') ?? 'null') as Record<string, unknown> | null
-  if (!manifest || manifest.name !== candidate.extensionId || manifest.license !== 'MIT' || manifest.title !== candidate.title || !Array.isArray(manifest.commands) || !manifest.commands.some(item => item?.name === candidate.command && item.mode === candidate.mode)) throw new Error('Public source manifest changed before building')
+  const lock = JSON.parse(files.get('package-lock.json')?.toString('utf8') ?? 'null') as Record<string, unknown> | null
+  if (!manifest || typeof manifest.name !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(manifest.name) || manifest.name !== candidate.extensionId || !lock || lock.name !== manifest.name || manifest.license !== 'MIT' || manifest.title !== candidate.title || !Array.isArray(manifest.commands) || !manifest.commands.some(item => item?.name === candidate.command && item.mode === candidate.mode)) throw new Error('Public source manifest or lock changed before building')
   const commands: string[] = []
   for (const command of manifest.commands) {
     if (!command || typeof command !== 'object' || Array.isArray(command) || typeof command.name !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(command.name) || commands.includes(command.name) || commands.length >= 128 || !['.tsx', '.ts', '.jsx', '.js'].some(ext => files.has(`src/${command.name}${ext}`))) throw new Error('Public source declares an invalid, duplicate or missing command')

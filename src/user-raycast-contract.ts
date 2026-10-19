@@ -1,6 +1,7 @@
 import type { UserRaycastCandidate } from './user-raycast-install.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import type { UserRaycastSourceCandidate } from './user-raycast-registry.ts'
+import { userRaycastSourceFolder } from './user-raycast-source-url.ts'
 import { isUserRaycastFilePath, snapshotUserRaycastFilePaths } from './user-raycast-files.ts'
 import { isUserRaycastToastProjection } from './user-raycast-toast-contract.ts'
 import { snapshotUserRaycastHudOptions } from './user-raycast-hud-contract.ts'
@@ -211,7 +212,7 @@ export function isUserRaycastSourceCandidate(value: unknown): value is UserRayca
     && Number.isSafeInteger(value.files) && (value.files as number) > 0 && (value.files as number) <= 128
     && Number.isSafeInteger(value.bytes) && (value.bytes as number) > 0 && (value.bytes as number) <= 16 * 1024 * 1024
     && (value.mode === 'view' || value.mode === 'no-view' || value.mode === 'menu-bar')
-    && value.source === `https://github.com/raycast/extensions/tree/${value.revision}/extensions/${value.extensionId}`
+    && userRaycastSourceFolder(value.source, value.revision) !== undefined
     && (value.version === undefined || typeof value.version === 'string' && value.version.length <= 64)
 }
 export function snapshotUserRaycastSelection(value: unknown): UserRaycastSelection | undefined {
