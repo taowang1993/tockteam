@@ -3,6 +3,7 @@ import type { UserRaycastInstall, UserRaycastPreparedCommand } from './user-rayc
 import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch, type UserRaycastLaunchInput, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
 import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
 import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
+import type { UserRaycastNoViewRefresh } from './user-raycast-no-view-refresh.ts'
 import type { UserRaycastCommandLaunchOrigin, UserRaycastCommandLaunchProvider, UserRaycastPreferenceOpenProvider, UserRaycastManager, UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
 import { isUserRaycastWindowCloseRequest, type UserRaycastWindowCloseProvider } from './user-raycast-window-contract.ts'
 
@@ -93,6 +94,16 @@ export class UserRaycastCommandOwner {
     const command = this.savedCommand(install, saved)
     if (command.candidate.extensionId === 'color-picker') throw new UserRaycastCommandLaunchError('not-permitted')
     return this.queueSavedMenu(owner, install, command, signal, undefined, started ? { started } : {})
+  }
+  /** Automatic no-view work uses the existing command runtime and awaits complete retirement. */
+  async refreshNoViewCommand(owner: UserRaycastOwner, install: UserRaycastInstall, saved: UserRaycastNoViewRefresh, signal?: AbortSignal, started?: () => void): Promise<void> {
+    if (owner.webContentsId !== -1) throw new UserRaycastCommandLaunchError('not-permitted')
+    if (signal?.aborted || this.busy) throw new UserRaycastCommandLaunchError('cancelled')
+    const actual = install.noViewRefresh(saved.command, saved.digest).record
+    if (!actual?.enabled || !actual.launch || actual.revision !== saved.revision || JSON.stringify(actual.launch) !== JSON.stringify(saved.launch)) throw new UserRaycastCommandLaunchError('cancelled')
+    const command = install.prepareCommandLaunch(actual.command, { ...actual.launch, launchType: 'background' }, actual.digest)
+    if (command.candidate.mode !== 'no-view' || command.interval === undefined) throw new UserRaycastCommandLaunchError('not-permitted')
+    return this.launch(owner, { install, command, refresh: { ...(signal ? { signal } : {}), ...(started ? { started } : {}) } })
   }
   private queueSavedMenu(owner: UserRaycastOwner, install: UserRaycastInstall, command: UserRaycastPreparedCommand, signal?: AbortSignal, commit?: () => void, refresh?: SavedOpen['refresh'], fresh = false): Promise<void> {
     if (this.savedOpens.length >= 64) throw new UserRaycastCommandLaunchError('busy')
@@ -231,10 +242,13 @@ export class UserRaycastCommandOwner {
   private async launch(owner: UserRaycastOwner, target: Target, source?: Source, restored = false): Promise<void> {
     const { install } = target
     let prepared = target.command
-    if (this.closing || [...this.slots].some(slot => slot.cleanupFailed) || this.transition && (!source || this.transition.slot !== source.slot) || this.transactions.size >= 8) throw new UserRaycastCommandLaunchError('busy')
-    const lane = this.lane(prepared), previous = [...this.slots].find(slot => slot.lane === lane), replacesSource = previous !== undefined && previous === source?.slot
+    const headless = target.refresh !== undefined && prepared.candidate.mode === 'no-view' && prepared.launch.launchType === 'background'
+    const lane = headless ? 'foreground' : this.lane(prepared), transitioning = this.transition?.slot
+    const preemptsAutomatic = !headless && !source && lane === 'foreground' && transitioning?.context.scheduled === true && transitioning.context.mode === 'no-view'
+    if (this.closing || [...this.slots].some(slot => slot.cleanupFailed) || this.transition && (!source || this.transition.slot !== source.slot) && !preemptsAutomatic || this.transactions.size >= 8) throw new UserRaycastCommandLaunchError('busy')
+    const previous = [...this.slots].find(slot => slot.lane === lane), replacesSource = previous !== undefined && previous === source?.slot
     if (lane === 'transient' && previous && !replacesSource) throw new UserRaycastCommandLaunchError('busy')
-    if (!this.options.isOwnerCurrent(owner) && prepared.candidate.mode !== 'menu-bar') throw new UserRaycastCommandLaunchError('cancelled')
+    if (!headless && !this.options.isOwnerCurrent(owner) && prepared.candidate.mode !== 'menu-bar') throw new UserRaycastCommandLaunchError('cancelled')
     if (source && (source.signal.aborted || !source.current())) throw new UserRaycastCommandLaunchError('cancelled')
     const transaction: Transaction = { owner: Object.freeze({ ...owner }), controller: new AbortController() }
     this.transactions.add(transaction); this.transition = transaction
@@ -242,7 +256,7 @@ export class UserRaycastCommandOwner {
     if (source) source.signal.addEventListener('abort', cancel, { once: true })
     target.refresh?.signal?.addEventListener('abort', cancel, { once: true })
     let slot: Slot | undefined, errorForwarded = false, committed = false
-    const current = () => !target.refresh?.signal?.aborted && !transaction.controller.signal.aborted && !this.closing && (prepared.candidate.mode === 'menu-bar' || this.options.isOwnerCurrent(owner))
+    const current = () => !target.refresh?.signal?.aborted && !transaction.controller.signal.aborted && !this.closing && (headless || prepared.candidate.mode === 'menu-bar' || this.options.isOwnerCurrent(owner))
     try {
       if (source?.crossExtension) {
         const approve = this.options.approveLaunch
@@ -269,7 +283,13 @@ export class UserRaycastCommandOwner {
       committed = true
       // A validated same-lane handoff commits before retiring its caller; external owner teardown still cancels it.
       if (source && replacesSource) source.signal.removeEventListener('abort', cancel)
-      if (previous) await this.retire(previous)
+      if (previous) {
+        if (previous.context.scheduled && previous.context.mode === 'no-view') {
+          previous.failure ??= new UserRaycastCommandLaunchError('cancelled')
+          previous.transaction.controller.abort()
+        }
+        await this.retire(previous)
+      }
       if (!current() || this.slots.size >= 2) throw new UserRaycastCommandLaunchError(current() ? 'busy' : 'cancelled')
       const savedMenu = !source && prepared.candidate.mode === 'menu-bar'
       if (savedMenu && !restored) install.activateMenu(prepared.candidate.command, prepared.launch, prepared.candidate.digest)
@@ -284,7 +304,7 @@ export class UserRaycastCommandOwner {
         onSession: (actual, sessionId) => {
           if (!slot || slot.retirement || !current() || actual.webContentsId !== slot.owner.webContentsId) return
           slot.sessionId = sessionId
-          if (lane === 'foreground') this.options.onMessage(actual, { type: 'launching', extensionId: prepared.candidate.extensionId, sessionId, revision: 0, launch: prepared.info, mode: context.mode }, context)
+          if (lane === 'foreground' && !headless) this.options.onMessage(actual, { type: 'launching', extensionId: prepared.candidate.extensionId, sessionId, revision: 0, launch: prepared.info, mode: context.mode }, context)
         },
         launchCommand: (actual, origin, request, live, signal) => this.fromSource(slot!, actual, origin, request, live, signal),
         openPreferences: (actual, origin, live, signal) => this.preferencesFromSource(slot!, actual, origin, live, signal),
@@ -295,7 +315,8 @@ export class UserRaycastCommandOwner {
           if (message.sessionId !== slot.sessionId || message.extensionId !== prepared.candidate.extensionId) return
           if (message.type === 'ready' && this.transition === transaction) this.transition = undefined
           if (message.type === 'error') { errorForwarded = true; slot.failure ??= new Error(message.message ?? 'Extension menu refresh failed') }
-          if (lane === 'foreground' || context.mode === 'menu-bar' || message.type === 'metadata') this.options.onMessage(actual, message, context)
+          if (headless && message.type === 'outcome' && message.eventId === 'run' && message.succeeded === false) slot.failure ??= new Error('The background refresh failed.')
+          if (lane === 'foreground' && !headless || context.mode === 'menu-bar' || message.type === 'metadata') this.options.onMessage(actual, message, context)
           if (savedMenu && this.slots.has(slot) && !slot.retirement && (message.type === 'ready' || message.type === 'patch')) {
             const button = userRaycastMenuButton(message.root)
             if (button !== undefined && JSON.stringify(button) !== JSON.stringify(slot.savedButton)) {
@@ -320,8 +341,8 @@ export class UserRaycastCommandOwner {
       target.refresh?.signal?.removeEventListener('abort', cancel)
       if (slot && error instanceof Error) slot.failure ??= error
       if (slot) await this.retire(slot)
-      if (committed && lane === 'foreground' && !slot?.handoff && !errorForwarded && current()) this.options.onMessage(owner, { type: 'error', extensionId: prepared.candidate.extensionId, sessionId: slot?.sessionId ?? previous?.sessionId ?? '', revision: 0, message: 'The target command could not be started.' }, slot?.context ?? { mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType })
-      throw error
+      if (committed && lane === 'foreground' && !headless && !slot?.handoff && !errorForwarded && current()) this.options.onMessage(owner, { type: 'error', extensionId: prepared.candidate.extensionId, sessionId: slot?.sessionId ?? previous?.sessionId ?? '', revision: 0, message: 'The target command could not be started.' }, slot?.context ?? { mode: prepared.candidate.mode ?? 'view', launchType: prepared.launch.launchType })
+      throw headless && slot?.failure instanceof UserRaycastCommandLaunchError ? slot.failure : error
     } finally {
       if (source) source.signal.removeEventListener('abort', cancel)
       this.transactions.delete(transaction); if (this.transition === transaction) this.transition = undefined

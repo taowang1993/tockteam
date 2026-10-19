@@ -2674,11 +2674,13 @@ function initializeLauncher(): void {
       presentHud: (owner, request, current, signal, applyCloseOptions) => userRaycastHud.present(owner, request, current, signal, applyCloseOptions, command.mode === 'menu-bar'),
       presentAlert: (owner, request, current, signal) => userRaycastAlerts.present(owner, request, current, signal, command.mode === 'menu-bar'),
       preferenceApplication: (owner, path, isCurrent, signal) => userRaycastApplications.application(path, () => !quitting && !trustedRaycastDenyEffectsProofEnabled && isCurrent()
-        && (command.mode === 'menu-bar' || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal),
+        && (command.mode === 'menu-bar' || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background'
+          || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal),
       applicationLookupForSession: (capturedOwner, mode) => {
         const read = userRaycastApplications.forSession(mode)
-        return (owner, request, isCurrent, signal) => read(request, () => owner.webContentsId === capturedOwner.webContentsId
+        return (owner, request, isCurrent, signal) => read(request, () => !quitting && owner.webContentsId === capturedOwner.webContentsId
           && !trustedRaycastDenyEffectsProofEnabled && isCurrent() && (command.mode === 'menu-bar'
+            || command.scheduled === true && command.mode === 'no-view' && command.launchType === 'background'
             || BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)), signal)
       },
       selectionReadForSession: (capturedOwner, mode, launchType) => {

@@ -212,7 +212,7 @@ export class UserRaycastManager {
       if (linearClientId !== undefined && !/^[a-f0-9]{32}$/i.test(linearClientId)) throw new Error('Invalid Linear test client ID')
       const manifest = JSON.parse(readFileSync(join(workspace, 'source', 'package.json'), 'utf8')) as { preferences?: unknown; commands?: Array<{ name: string; preferences?: unknown }> }
       const launch = prepareUserRaycastLaunch(manifest.commands?.find(item => item.name === chosen.command), input)
-      if (this.options.backgroundRefresh && (chosen.mode !== 'menu-bar' || launch.launchType !== 'background')) throw new Error('Invalid automatic menu launch')
+      if (this.options.backgroundRefresh && (chosen.mode !== 'menu-bar' && chosen.mode !== 'no-view' || launch.launchType !== 'background')) throw new Error('Invalid automatic command launch')
       const ownerOrAuthorName = userRaycastOwnerOrAuthorName(manifest)
       const appearance = this.options.appearanceForSession?.(owner, chosen.mode ?? 'view')
       if (appearance !== undefined && !isUserRaycastAppearance(appearance)) throw new Error('Invalid command appearance')
@@ -372,9 +372,12 @@ export class UserRaycastManager {
                 if (!live() || waiting.completed) return false
                 if (message.type === 'preferences-open' && !preferencesInteractive()) return false
                 if (message.type === 'window-close' && (owner.webContentsId <= 0 || chosen.mode === 'menu-bar' || launch.launchType !== 'userInitiated' || this.options.backgroundRefresh || !interactive())) return false
-                if (message.type !== 'command-launch' && message.type !== 'preferences-open' && message.type !== 'window-close' && message.type !== 'selection-read') return true
-                const status = this.options.install.status()
-                return status.installed && status.enabled && status.digest === chosen.digest
+                if (message.type === 'command-launch' || message.type === 'preferences-open' || message.type === 'window-close' || message.type === 'selection-read'
+                  || message.type === 'application-lookup' && this.options.backgroundRefresh && chosen.mode === 'no-view') {
+                  const status = this.options.install.status()
+                  return status.installed && status.enabled && status.digest === chosen.digest
+                }
+                return true
               }
               const complete = (succeeded: boolean, result?: unknown, error?: string): void => {
                 if (!live() || waiting.completed) return
@@ -435,6 +438,11 @@ export class UserRaycastManager {
               if (Object.keys(message).sort().join(',') !== keys
                 || (clipboard ? !write : copy ? typeof message.text !== 'string' || Buffer.byteLength(message.text) > 131072 : trash ? !isUserRaycastTrashPaths(message.paths) || message.paths.some(path => resolvePath(path) !== path) : app ? !isUserRaycastApplicationOpenTarget(message.target) || !isUserRaycastApplication(message.application) : filesystem ? !isUserRaycastFilePath(message.path) || message.kind === 'openFile' && resolvePath(message.path) !== message.path : message.kind !== 'openWeb' || !isUserRaycastWebUrl(message.url))
                 || typeof message.requestId !== 'string' || !message.requestId || message.requestId.length > 128 || !action || action.nativeUsed || message.eventId !== action.eventId || message.revision !== action.revision) throw new Error('Unowned native extension request')
+              if (!interactive()) {
+                if (child.stdin.writableLength > frameBytes) throw new Error('Extension input is busy')
+                child.stdin.write(`${JSON.stringify({ type: 'native-result', revision: message.revision, eventId: message.eventId, requestId: message.requestId, succeeded: false, message: 'Automatic refresh cannot perform this action' })}\n`)
+                continue
+              }
               action.nativeUsed = true
               const label = paste ? 'Paste' : clipboard ? 'Clipboard' : copy ? 'Copy' : finder ? 'Finder' : trash ? 'Trash' : app ? 'Application opening' : filesystem ? 'File opening' : 'Browser'
               const isCurrent = () => this.session === session && acceptedAction(session, message.eventId) === action
