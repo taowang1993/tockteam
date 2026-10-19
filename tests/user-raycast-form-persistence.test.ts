@@ -156,3 +156,41 @@ test('field-kind changes use their own defaults without discarding unrelated rem
  f.select('kind-store',shell("React.createElement(Form.Checkbox,{id:'locale',defaultValue:false,storeValue:true,label:'New Kind'})"));await f.open();assert.equal(f.field('locale').props.value,false);await f.edit('locale',true);assert.equal((await f.act()).succeeded,true)
  f.select('kind-store',shell(choices));await f.open();assert.equal(f.field('locale').props.value,'en','A different typed field cannot inherit the old choice');assert.deepEqual(f.field('tags').props.value,['blue'],'Submitting a partial form preserves absent remembered fields')
 })
+
+const pushedFormSource=`const React=require('react');const{Form,Action,ActionPanel,List,useNavigation}=require('@raycast/api');
+ function Editor({label}){const{pop}=useNavigation();return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save Editor',onSubmit:()=>pop()}))},React.createElement(Form.Dropdown,{id:'locale',title:label,defaultValue:'en',storeValue:true},React.createElement(Form.Dropdown.Item,{value:'en',title:'English'}),React.createElement(Form.Dropdown.Item,{value:'fr',title:'French'})))}
+ exports.default=function Root(){const{push}=useNavigation();return React.createElement(List,null,React.createElement(List.Item,{title:'Settings',actions:React.createElement(ActionPanel,null,...['First','Second'].map(label=>React.createElement(Action,{key:label,title:'Open '+label+' Editor',onAction:()=>push(React.createElement(Editor,{key:label,label}))})))}))};`
+
+test('an explicitly keyed pushed Form restores accepted choices when the same editor is reopened', { timeout: 20000 }, async t => {
+ const f=await fixture(t)
+ const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),label);assert.deepEqual(f.errors,[])}
+ f.select('remember-pushed-form',pushedFormSource);await f.open()
+ assert.equal((await f.act('Open First Editor')).succeeded,true)
+ await until(()=>f.nodes('raycast-form').length===1,'the pushed editor is rendered')
+ const firstId=f.nodes('raycast-form')[0].props.formId
+ assert.equal(f.field('locale').props.value,'en')
+ await f.edit('locale','fr');assert.equal((await f.act('Save Editor')).succeeded,true)
+ await until(()=>f.nodes('raycast-form').length===0,'accepted submission returns to the root')
+ assert.equal(f.cache('remember-pushed-form').get(firstId),JSON.stringify([['locale','dropdown','fr']]),'accepted values were actually saved before testing restoration')
+ assert.equal((await f.act('Open First Editor')).succeeded,true)
+ await until(()=>f.nodes('raycast-form').length===1,'the same explicitly keyed editor is rendered again')
+ t.diagnostic(`Pushed Form identities: ${JSON.stringify({first:firstId,reopened:f.nodes('raycast-form')[0].props.formId})}`)
+ assert.equal(f.field('locale').props.value,'fr','reopening the same keyed editor retains its accepted stored choice')
+})
+
+test('distinct keyed pushed Forms do not inherit another editor’s choice after a cold restart', { timeout: 20000 }, async t => {
+ const f=await fixture(t)
+ const until=async(predicate:()=>boolean,label:string)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate(),label);assert.deepEqual(f.errors,[])}
+ f.select('remember-distinct-pushed-forms',pushedFormSource);await f.open()
+ assert.equal((await f.act('Open First Editor')).succeeded,true)
+ await until(()=>f.nodes('raycast-form').length===1,'the first editor is rendered')
+ const firstId=f.nodes('raycast-form')[0].props.formId
+ await f.edit('locale','fr');assert.equal((await f.act('Save Editor')).succeeded,true)
+ await until(()=>f.nodes('raycast-form').length===0,'accepted submission returns to the root')
+ assert.equal(f.cache('remember-distinct-pushed-forms').get(firstId),JSON.stringify([['locale','dropdown','fr']]))
+ await f.open()
+ assert.equal((await f.act('Open Second Editor')).succeeded,true)
+ await until(()=>f.nodes('raycast-form').length===1,'the different keyed editor is rendered')
+ t.diagnostic(`Distinct Form identities across restart: ${JSON.stringify({first:firstId,other:f.nodes('raycast-form')[0].props.formId})}`)
+ assert.equal(f.field('locale').props.value,'en','a different keyed editor retains its own default without borrowing another screen’s saved value')
+})
