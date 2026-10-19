@@ -97,7 +97,7 @@ test('startup theme and focus updates do not duplicate the first search', () => 
   assert.match(focus, /currentItems\.length === 0 && document\.documentElement\.dataset\.launcherReady === 'true'/u)
   const close = launcherSource.slice(launcherSource.indexOf('const closeLocalTool ='), launcherSource.indexOf('const hideLauncherControls ='))
   assert.match(close, /trustedView\.dispose\(\);\s*trustedView = undefined\b/u)
-  assert.match(close, /userView\.dispose\(\);\s*userView = undefined; void bridge\.userRaycastClose\(\)/u)
+  assert.match(close, /if \(userView\) \{ userView\.dispose\(\); userView = undefined; if \(!options\.runtimeStopped\) void bridge\.userRaycastClose\(\)\.catch\(\(\) => undefined\) \}/u)
   const ready = launcherSource.slice(launcherSource.indexOf("if (message.type === 'ready')"), launcherSource.indexOf('trustedView?.update(message)'))
   assert.match(ready, /if \(!trustedOpening\) \{ closeTrusted\(\); return \}/u)
   assert.ok(ready.indexOf('if (!trustedOpening)') < ready.indexOf('firstUseView?.dispose()'), 'reject unowned readiness before disposing approval')
