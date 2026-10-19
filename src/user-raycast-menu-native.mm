@@ -6,6 +6,7 @@
 #include <memory>
 #include "user-raycast-menu-raster.h"
 #include "user-raycast-menu-artwork.h"
+#include "user-raycast-menu-svg-draw.h"
 #include "user-raycast-menu-reconcile.h"
 
 static const size_t WireBytes = 2 * 1024 * 1024;
@@ -172,8 +173,14 @@ static NSImage *artworkImage(id raw, NSImage *fallback) {
   if (raw == NSNull.null) return nil;
   NSDictionary *value = raw;
   NSMutableDictionary<NSString *, NSImage *> *decoded = [NSMutableDictionary dictionary];
+  NSDictionary *orientations = @{@"light": @"orientationLight", @"dark": @"orientationDark", @"fallbackLight": @"fallbackOrientationLight", @"fallbackDark": @"fallbackOrientationDark"};
   for (NSString *key in @[@"light", @"dark", @"fallbackLight", @"fallbackDark"]) {
     if (![value[key] length]) continue;
+    if ([value[key] hasPrefix:UserRaycastMenuSVG::ArtworkPrefix]) {
+      NSImage *image = UserRaycastMenuSVGDraw::render(value[key]);
+      if (image) decoded[key] = orientedImage(image, [value[orientations[key]] unsignedIntValue]);
+      continue;
+    }
     NSUInteger area = 0, width = 0, height = 0, frames = 0; NSString *type = nil;
     NSData *bytes = artworkRaster(value[key], &area, &width, &height, &frames, &type);
     // The class's direct list excludes user-installed image filter services.
@@ -186,7 +193,6 @@ static NSImage *artworkImage(id raw, NSImage *fallback) {
     if (frameCount) [rep setProperty:NSImageCurrentFrame withValue:@0];
     NSImage *image = [[NSImage alloc] initWithSize:NSMakeSize(rep.pixelsWide, rep.pixelsHigh)];
     [image addRepresentation:rep];
-    NSDictionary *orientations = @{@"light": @"orientationLight", @"dark": @"orientationDark", @"fallbackLight": @"fallbackOrientationLight", @"fallbackDark": @"fallbackOrientationDark"};
     decoded[key] = orientedImage(image, [value[orientations[key]] unsignedIntValue]);
   }
   if (!decoded.count) return nil;

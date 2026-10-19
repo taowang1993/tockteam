@@ -1,0 +1,235 @@
+import assert from 'node:assert/strict'
+import { spawn, type ChildProcess } from 'node:child_process'
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { test } from 'node:test'
+import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
+// @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
+import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
+// @ts-expect-error First-party cleanup owns the exact detached child and its process group.
+import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+
+const nativeSource = String.raw`#include "user-raycast-menu-svg-walk.h"
+#include <iostream>
+#include <string>
+using namespace UserRaycastMenuSVGWalk;
+using UserRaycastMenuSVGGeometry::Matrix;
+using UserRaycastMenuSVGPaint::Solid;
+using UserRaycastMenuSVGPaint::Stroke;
+using UserRaycastMenuSVGPrimitives::Primitive;
+NSString *kindName(UserRaycastMenuSVGPrimitives::Kind kind) {
+  switch (kind) {
+    case UserRaycastMenuSVGPrimitives::Kind::Empty: return @"Empty";
+    case UserRaycastMenuSVGPrimitives::Kind::Path: return @"Path";
+    case UserRaycastMenuSVGPrimitives::Kind::Rectangle: return @"Rectangle";
+    case UserRaycastMenuSVGPrimitives::Kind::Ellipse: return @"Ellipse";
+    case UserRaycastMenuSVGPrimitives::Kind::Line: return @"Line";
+  }
+  return @"Unknown";
+}
+NSArray *matrixArray(const Matrix& matrix) {
+  NSMutableArray *result = [NSMutableArray arrayWithCapacity:6];
+  for (double value : matrix) [result addObject:@(value)];
+  return result;
+}
+NSArray *valuesArray(const std::array<double, 6>& values) {
+  NSMutableArray *result = [NSMutableArray arrayWithCapacity:6];
+  for (double value : values) [result addObject:@(value)];
+  return result;
+}
+NSDictionary *solidObject(const Solid& solid) {
+  NSMutableArray *rgba = [NSMutableArray arrayWithCapacity:4];
+  for (double value : solid.rgba) [rgba addObject:@(value)];
+  return @{ @"none": @(solid.none), @"rgba": rgba };
+}
+struct Observer {
+  NSInteger failPush = -1; bool failPaint = false; NSUInteger attempts = 0;
+  NSMutableArray *pushes = [NSMutableArray array];
+  NSMutableArray *pops = [NSMutableArray array];
+  NSMutableArray *paints = [NSMutableArray array];
+  bool push(const std::optional<Clip>& clip, double opacity) {
+    if (NSInteger(attempts++)==failPush) return false;
+    id box = NSNull.null, matrix = NSNull.null;
+    if (clip) {
+      box = @{ @"x": @(clip->box.x), @"y": @(clip->box.y), @"width": @(clip->box.width), @"height": @(clip->box.height) };
+      matrix = matrixArray(clip->matrix);
+    }
+    [pushes addObject:@{ @"clip": box, @"matrix": matrix, @"opacity": @(opacity) }];
+    return true;
+  }
+  void pop(bool layer) { [pops addObject:@(layer)]; }
+  bool paint(const Primitive& primitive, const Matrix& matrix, const Solid& fill, const Solid& stroke,
+             const Stroke& metrics, bool evenodd) {
+    NSMutableArray *dashes = [NSMutableArray arrayWithCapacity:metrics.dashes.size()];
+    for (double value : metrics.dashes) [dashes addObject:@(value)];
+    [paints addObject:@{
+      @"kind": kindName(primitive.kind), @"values": valuesArray(primitive.values), @"matrix": matrixArray(matrix),
+      @"fill": solidObject(fill), @"stroke": solidObject(stroke), @"strokeWidth": @(metrics.width),
+      @"dashes": dashes, @"evenodd": @(evenodd)
+    }];
+    return !failPaint;
+  }
+};
+int main() {
+  std::string line;
+  while (std::getline(std::cin, line)) { @autoreleasepool {
+    NSData *input = [NSData dataWithBytes:line.data() length:line.size()];
+    NSDictionary *row = [NSJSONSerialization JSONObjectWithData:input options:0 error:nil];
+    NSData *modelData = [NSJSONSerialization dataWithJSONObject:row[@"model"] options:0 error:nil];
+    auto model = UserRaycastMenuSVG::read(modelData);
+    if (!model) { std::cout << "{\"read\":false}\n"; continue; }
+    Observer observer;
+    if (row[@"failPush"]) observer.failPush=[row[@"failPush"] integerValue];
+    observer.failPaint=[row[@"failPaint"] boolValue];
+    bool walked = walk(*model, observer);
+    NSDictionary *result = @{
+      @"read": @YES, @"walked": @(walked), @"pushes": observer.pushes,
+      @"pops": observer.pops, @"paints": observer.paints,
+      @"balanced": @(observer.pushes.count == observer.pops.count)
+    };
+    NSData *output = [NSJSONSerialization dataWithJSONObject:result options:0 error:nil];
+    if (!output) { std::cout << "null\n"; continue; }
+    std::cout.write(static_cast<const char *>(output.bytes), output.length); std::cout << '\n';
+  }}
+  return 0;
+}`
+
+type Paint = { kind: string; values: number[]; matrix: number[]; fill: { none: boolean; rgba: number[] }; stroke: { none: boolean; rgba: number[] }; strokeWidth: number; dashes: number[]; evenodd: boolean }
+type Observation = { read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[] }
+type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean }
+function dataClose(actual: unknown, expected: unknown): void {
+  if (typeof expected === 'number') { assert.ok(typeof actual === 'number' && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`); return }
+  if (Array.isArray(expected)) { assert.ok(Array.isArray(actual)); assert.equal(actual.length, expected.length); expected.forEach((value, index) => dataClose(actual[index], value)); return }
+  if (expected && typeof expected === 'object') {
+    assert.ok(actual && typeof actual === 'object'); assert.deepEqual(Object.keys(actual).sort(), Object.keys(expected).sort())
+    for (const [key, value] of Object.entries(expected)) dataClose((actual as Record<string, unknown>)[key], value)
+  } else assert.equal(actual, expected)
+}
+const rectangle = '<svg viewBox="0 0 16 16"><rect x="2" y="3" width="8" height="4" fill="red"/></svg>'
+const vectors: Vector[] = [{ name: 'red rectangle in its output viewport', svg: rectangle, paintCount: 1, check(actual) {
+  dataClose(actual.pushes[0], { clip: { x: 0, y: 0, width: 16, height: 16 }, matrix: [2, 0, 0, -2, 0, 32], opacity: 1 })
+  dataClose(actual.paints[0], { kind: 'Rectangle', values: [2, 3, 8, 4, 0, 0], matrix: [2, 0, 0, -2, 0, 32], fill: { none: false, rgba: [1, 0, 0, 1] }, stroke: { none: true, rgba: [0, 0, 0, 0] }, strokeWidth: 1, dashes: [], evenodd: false })
+} }]
+const add = (name: string, svg: string, check?: Vector['check'], options: Partial<Vector> = {}): void => { vectors.push({ name, svg, ...(check ? { check } : {}), ...options }) }
+const matrix = (expected: number[]) => (actual: Observation): void => {
+  const values = actual.paints[0]!.matrix
+  assert.equal(values.length, expected.length)
+  values.forEach((value, index) => assert.ok(Number.isFinite(value) && Math.abs(value - expected[index]!) < 1e-10, `matrix[${index}]: ${value}`))
+}
+add('intrinsic aspect is centered', '<svg viewBox="0 0 200 100"><rect width="100%" height="100%"/></svg>', actual => {
+  matrix([.16, 0, 0, -.16, 0, 24])(actual); dataClose(actual.paints[0]!.values, [0, 0, 200, 100, 0, 0])
+})
+add('explicit viewport retains meet clipping', '<svg width="20" height="10" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>', actual => {
+  matrix([1.6, 0, 0, -1.6, 8, 24])(actual)
+  dataClose(actual.pushes[0], { clip: { x: 0, y: 0, width: 20, height: 10 }, matrix: [1.6, 0, 0, -1.6, 0, 24], opacity: 1 })
+})
+add('aspect none maps both axes', '<svg width="20" height="10" viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10"/></svg>', matrix([3.2, 0, 0, -1.6, 0, 24]))
+add('slice maps outside retained viewport clip', '<svg width="20" height="10" viewBox="0 0 10 10" preserveAspectRatio="xMidYMid slice"><rect width="10" height="10"/></svg>', matrix([3.2, 0, 0, -3.2, 0, 32]))
+add('viewBox origin translates child user coordinates', '<svg viewBox="10 20 10 10"><rect x="10" y="20" width="10" height="10"/></svg>', matrix([3.2, 0, 0, -3.2, -32, 96]))
+add('nested viewport keeps its own clip and percentage basis', '<svg viewBox="0 0 32 32"><svg x="8" y="4" width="16" height="8" viewBox="0 0 8 8"><rect x="50%" y="50%" width="50%" height="50%"/></svg></svg>', actual => {
+  matrix([1, 0, 0, -1, 12, 28])(actual); dataClose(actual.paints[0]!.values, [4, 4, 4, 4, 0, 0])
+  dataClose(actual.pushes[1], { clip: { x: 0, y: 0, width: 16, height: 8 }, matrix: [1, 0, 0, -1, 8, 28], opacity: 1 })
+})
+add('group transforms compose in SVG order', '<svg viewBox="0 0 32 32"><g transform="translate(4 5) scale(2)"><rect width="2" height="3"/></g></svg>', matrix([2, 0, 0, -2, 4, 27]))
+add('computed inherited lengths retain their parent font size', '<svg><g font-size="20" stroke-width="2em" color="red" fill="currentColor"><rect font-size="10" color="blue" width="1em" height="2em"/></g></svg>', actual => {
+  dataClose(actual.paints[0]!.values, [0, 0, 10, 20, 0, 0]); assert.equal(actual.paints[0]!.strokeWidth, 40); dataClose(actual.paints[0]!.fill.rgba, [0, 0, 1, 1])
+})
+add('group opacity wraps both children and explicit opacity inheritance', '<svg><g opacity=".5"><rect width="2" height="2" fill="red" fill-opacity=".25"/><rect width="3" height="3" opacity="inherit"/></g></svg>', actual => {
+  dataClose(actual.pushes.map(v => v.opacity), [1, .5, 1, .5]); dataClose(actual.pops, [false, true, true, false]); dataClose(actual.paints[0]!.fill.rgba, [1, 0, 0, .25])
+}, { paintCount: 2 })
+add('solid stroke metrics and evenodd fill reach the sink', '<svg viewBox="0 0 100 100"><path d="M0 0L10 0L0 10Z" fill-rule="evenodd" stroke="red" stroke-width="2%" stroke-dasharray="1 2 3"/></svg>', actual => {
+  assert.equal(actual.paints[0]!.kind, 'Path'); assert.equal(actual.paints[0]!.evenodd, true); assert.equal(actual.paints[0]!.strokeWidth, 2); dataClose(actual.paints[0]!.dashes, [1, 2, 3, 1, 2, 3]); dataClose(actual.paints[0]!.stroke.rgba, [1, 0, 0, 1])
+})
+add('unused resources never paint', '<svg><defs><linearGradient id="g"><stop/></linearGradient><text>unused</text></defs><title>Title</title><desc>Description</desc><rect width="1" height="1"/></svg>', undefined, { paintCount: 1 })
+add('empty SVG is a valid transparent image', '<svg/>', undefined, { paintCount: 0 })
+add('zero shape is empty', '<svg><rect width="0" height="4"/></svg>', undefined, { paintCount: 0 })
+add('singular transform never reaches native CTM', '<svg><g transform="scale(0)"><rect width="1" height="1"/></g></svg>', undefined, { paintCount: 0 })
+add('one zero corner radius retains square-corner geometry data', '<svg><rect width="10" height="10" rx="0" ry="4"/></svg>', actual => dataClose(actual.paints[0]!.values, [0, 0, 10, 10, 0, 4]))
+add('circle and ellipse resolve into native ellipse primitives', '<svg viewBox="0 0 100 100"><circle cx="50%" cy="50%" r="10%"/><ellipse cx="1" cy="2" rx="3" ry="4"/></svg>', actual => {
+  dataClose(actual.paints.map(v => v.values), [[50, 50, 10, 10, 0, 0], [1, 2, 3, 4, 0, 0]])
+}, { paintCount: 2 })
+for (const [name, content] of [
+  ['visible text', '<text>pending</text>'], ['visible use', '<defs><rect id="r" width="1" height="1"/></defs><use href="#r"/>'],
+  ['gradient paint', '<defs><linearGradient id="g"><stop/></linearGradient></defs><rect width="1" height="1" fill="url(#g)"/>'],
+  ['clip reference', '<defs><clipPath id="c"><rect width="1" height="1"/></clipPath></defs><rect width="1" height="1" clip-path="url(#c)"/>'],
+  ['mask reference', '<defs><mask id="m"><rect width="1" height="1"/></mask></defs><rect width="1" height="1" mask="url(#m)"/>'],
+  ['font metric query', '<rect width="1ex" height="2"/>'], ['special join', '<rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/>'],
+  ['non-scaling stroke', '<rect width="1" height="1" stroke="red" vector-effect="non-scaling-stroke"/>'],
+  ['degenerate capped line', '<line stroke="red" stroke-linecap="round"/>'], ['transformed endpoint overflow', '<rect width="2" height="2" transform="scale(1000000000)"/>'],
+  ['degenerate capped path', '<path d="M2 2L2 2" stroke="red" stroke-linecap="round"/>'],
+  ['empty capped closed subpath', '<path d="M2 2Z" stroke="red" stroke-linecap="square"/>'],
+  ['stroke outline overflow', '<rect width="2" height="2" stroke="red" stroke-width="1000000000"/>'],
+] as const) add(`${name} omits the entire optional image`, `<svg>${content}</svg>`, undefined, { walked: false, paintCount: 0 })
+add('later unsupported content discards previously emitted artwork', '<svg><rect width="2" height="2"/><text>pending</text></svg>', undefined, { walked: false, paintCount: 1 })
+add('zero opacity subtree needs no text drawing', '<svg><g opacity="0"><text>invisible</text></g></svg>', undefined, { paintCount: 0 })
+add('derived intrinsic dimension overflow is rejected', '<svg width="4096%" viewBox="0 0 1 4"><rect width="1" height="1"/></svg>', undefined, { walked: false, paintCount: 0 })
+add('root sink allocation refusal leaves no scope', rectangle, undefined, { walked: false, paintCount: 0, failPush: 0 })
+add('child sink allocation refusal restores root scope', rectangle, actual => dataClose(actual.pops, [false]), { walked: false, paintCount: 0, failPush: 1 })
+add('sink paint refusal restores every entered scope', rectangle, actual => dataClose(actual.pops, [false, false]), { walked: false, paintCount: 1, failPaint: true })
+
+type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
+async function runOwned(child: ChildProcess, input: string, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {
+  let timer: NodeJS.Timeout | undefined, bytes = 0
+  const stdout: Buffer[] = [], stderr: Buffer[] = []
+  const completed = new Promise<Completed>((resolve, reject) => {
+    const collect = (parts: Buffer[]) => (value: Buffer): void => {
+      bytes += value.length
+      if (bytes > outputLimit) { reject(Error('Native SVG walk fixture exceeded its output limit')); return }
+      parts.push(value)
+    }
+    child.stdout?.on('data', collect(stdout)); child.stderr?.on('data', collect(stderr))
+    child.once('error', reject)
+    child.once('close', (code, signal) => resolve({ code, signal, stdout: Buffer.concat(stdout).toString('utf8'), stderr: Buffer.concat(stderr).toString('utf8') }))
+  })
+  try {
+    assert.ok(child.pid, 'detached native child has a PID'); onProcess(child.pid)
+    child.stdin?.on('error', () => {}); child.stdin?.end(input)
+    return await Promise.race([completed, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Native SVG walk fixture timed out')), timeoutMs) })])
+  } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
+}
+
+test('native SVG walker maps validated artwork and restores scopes on omission', { skip: process.platform !== 'darwin', timeout: 120_000 }, async t => {
+  const input = vectors.map(vector => {
+    try { return JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), failPush: vector.failPush, failPaint: vector.failPaint }) }
+    catch (error) { throw new Error(`Host-model setup failed for ${vector.name}`, { cause: error }) }
+  }).join('\n') + '\n'
+  const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-walk-'))
+  const root = `${temporary}.noindex`; renameSync(temporary, root); chmodSync(root, 0o700)
+  const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
+  try {
+    const [clang, sdk] = userRaycastMacToolchain(), clangxx = join(dirname(clang), 'clang++')
+    const modules = join(root, 'modules'), source = join(root, 'walk.mm'), binary = join(root, 'walk')
+    mkdirSync(modules); writeFileSync(source, nativeSource)
+    const compiler = spawn(clangxx, ['-arch', 'arm64', '-arch', 'x86_64', '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-isysroot', sdk, `-I${fileURLToPath(new URL('../src/', import.meta.url))}`, '-framework', 'Foundation', source, '-o', binary], {
+      shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: root, CLANG_MODULE_CACHE_PATH: modules },
+    })
+    const built = await runOwned(compiler, '', 60_000, 1024 * 1024, pid => compilerPids.push(pid))
+    assert.equal(built.code, 0, `Foundation-only universal compiler failed (${built.signal ?? built.code}): ${built.stdout}${built.stderr}`)
+    assert.equal(built.stderr, '')
+
+    const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
+    const result = await runOwned(reader, input, 15_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
+    assert.equal(result.code, 0, `Foundation native reader failed (${result.signal ?? result.code}): ${result.stderr}`)
+    assert.equal(result.stderr, '')
+    const observations = result.stdout.trimEnd().split('\n').map(line => JSON.parse(line))
+    assert.equal(observations.length, vectors.length)
+    vectors.forEach((vector, index) => {
+      const actual = observations[index] as Observation
+      assert.equal(actual.read, true, `${vector.name}: Foundation validates the Host-closed model`)
+      assert.equal(actual.walked, vector.walked ?? true, `${vector.name}: walk outcome`)
+      assert.equal(actual.balanced, true, `${vector.name}: all entered scopes are restored`)
+      if (vector.paintCount !== undefined) assert.equal(actual.paints.length, vector.paintCount, vector.name)
+      vector.check?.(actual)
+    })
+    t.diagnostic(`${vectors.length} Host-model vectors through Foundation and a data-only Sink; no CoreGraphics, AppKit, font, image, or drawing APIs`)
+  } finally {
+    const after = lstatSync(root)
+    assert.equal(after.dev, identity.dev, 'private root device identity is unchanged before removal')
+    assert.equal(after.ino, identity.ino, 'private root inode identity is unchanged before removal')
+    assert.ok(after.isDirectory() && !after.isSymbolicLink(), 'private root remains the original real directory')
+    rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
+    t.diagnostic(`private .noindex root ${root} (dev=${identity.dev}, ino=${identity.ino}) identity-checked then removed; compiler groups [${compilerPids.join(', ')}] and reader groups [${readerPids.join(', ')}] retired by runOwned`)
+  }
+})
