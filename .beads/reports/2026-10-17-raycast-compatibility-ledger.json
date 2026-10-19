@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "OAuth token foundation 3043858c: both public token input forms, full metadata, scope-array normalization, private snapshots and30s expiry margin; parent46, independent44 before final bound correction and16 after overlapping, noEmit0. Generic provider callbacks/secure credentials/uninstall and historical Linear cleanup, guarded/native/installed/human/full37-group acceptance remain open.",
+  "checkpoint": "OAuth requests 33a3340f: complete immutable PKCE values before sign-in; one-use/client ownership, private configured callback scope/path, canonical URL publication and exact Host/path/state; parent65, independent65 before final corrections/25 after helper delimiters/4 final public overlapping, noEmit0, bundled6+1skip. Generic provider registration/public redirect methods/customization, secure credentials/uninstall, historical real Linear cleanup and guarded/native/installed/human/full37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "99d60a48c4e437ce84a1427d99645d44590ada3751fc8f71ae59506e8088cb36"
+      "sha256": "bbc3c38a4da9e47a4cd6775021bf13c8d12f2d601363a680fd786987c8b9ee72"
     },
     {
       "path": "src/user-raycast-child.ts",
@@ -63,7 +63,7 @@
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "c7809a12ce125b8156fbf0573abdced8c5e8421a8207f2254b06285c5c86a676"
+      "sha256": "c5ace8491a487b6655e77a000dfc96815c1a36d92d0751398f39da68011758da"
     },
     {
       "path": "src/user-raycast-renderer.ts",
@@ -2204,6 +2204,22 @@
     {
       "path": "tests/user-raycast-oauth-tokens.test.ts",
       "sha256": "26ba821b41c7aa3186ef6be660f0dd84ab80543ddf54f85f329e729b018d9d95"
+    },
+    {
+      "path": "src/user-raycast-oauth.ts",
+      "sha256": "b69fcb9cece4bf9ece50fe2e4c0e4a898e3d3b94fd6dae37db370325c21dd829"
+    },
+    {
+      "path": "tests/user-raycast-oauth-authorization.test.ts",
+      "sha256": "9b8b565c3ff41efbb1b339f0a2d63d6c7d926e037a916995523dea88d7360b56"
+    },
+    {
+      "path": "tests/user-raycast-oauth-request-callback.test.ts",
+      "sha256": "72ae487fdcf36ccb2552f5a96b0e99236b0548e8b48662a9763bcaa19a9caeb9"
+    },
+    {
+      "path": "tests/user-raycast-oauth-runtime.test.ts",
+      "sha256": "d00d4574d4923102d2d72fe5228d9c281a6d6df0e0b31a68440559bb03251674"
     }
   ],
   "verification": {
@@ -8446,6 +8462,48 @@
         "failed": 0,
         "skipReason": "Configured artifact archive check has no TRUSTED_RAYCAST_ARTIFACT_TAR; no archive/runtime executed"
       }
+    },
+    "oauthAuthorizationRequests": {
+      "sourceCommit": "33a3340facf7b3614685ed1e1c48e023561e1bcf",
+      "sourceCommits": [
+        "0c3957c4d436e3462e69426ccba039734e03f0d3",
+        "33a3340facf7b3614685ed1e1c48e023561e1bcf"
+      ],
+      "beads": "tockteam-qwzg.8.37.2",
+      "beadsStatus": "closed-at-request-callback-source-foundation",
+      "report": ".beads/reports/2026-10-20-raycast-oauth-requests.md",
+      "proof": ".beads/reports/2026-10-20-raycast-oauth-requests.json",
+      "parentPassed": 65,
+      "independentBeforeDelimiter": 65,
+      "independentAfterHelperDelimiterBeforeFinalCanonicality": 25,
+      "independentFinalPublic": 4,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "bundled": {
+        "pass": 6,
+        "skip": 1,
+        "fail": 0,
+        "skipReason": "No configured artifact archive"
+      },
+      "confirmedBoundaryFindings": 4,
+      "fixed": 4,
+      "unresolvedSourceFindings": 0,
+      "requestValuesBeforeAuthorization": true,
+      "singleUse": true,
+      "perClientOwnership": true,
+      "exactRawCallbackPath": true,
+      "validatedCanonicalCustomUrlEmitted": true,
+      "publicProvider": "Linear read-only pilot only",
+      "publicCustomUrl": "Existing exact eight-key query policy; broader customization remains gated",
+      "genericProviderRegistration": false,
+      "fullRedirectMethods": false,
+      "securePersistentCredentials": false,
+      "inMemoryTokensOnly": true,
+      "realAccount": false,
+      "keychain": false,
+      "gui": false,
+      "installed": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -9895,10 +9953,11 @@
         "source": "tests/user-raycast-oauth.test.ts",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "currentTokenSets": ".beads/reports/2026-10-20-raycast-oauth-token-sets.md"
+        "currentTokenSets": ".beads/reports/2026-10-20-raycast-oauth-token-sets.md",
+        "currentAuthorizationRequests": ".beads/reports/2026-10-20-raycast-oauth-requests.md"
       },
       "beads": "tockteam-qwzg.6.6",
-      "limitations": "Shared TokenResponse/TokenSetOptions metadata and snapshot source is implemented, including string-array scopes normalized to the documented TokenSet string and30-second early expiry. The public client still uses the Linear-only direct callback helper and in-memory tokens. Generic provider-approved independent callbacks, secure per-extension/provider credential persistence/uninstall and the historical live Linear cleanup gate remain incomplete.",
+      "limitations": "Token metadata/snapshot and immutable complete authorization-request/callback foundations are implemented. The public client/Main still intentionally gate Linear read-only exact-query authorization, tokens remain in memory and legacy empty-token null is retained. Independently approved generic provider registrations, public redirect methods/customization, secure extension/provider persistence and uninstall, historical actual Linear cleanup, actual native/installed/human acceptance remain incomplete.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -9919,7 +9978,8 @@
         "freshTestsRun": false
       },
       "completedMembers": [
-        "Canonical bounded token inputs, scope/expiry/updatedAt metadata, independent returned token/Date snapshots, original-token cleanup and30-second expiry boundary; source/fake-provider/private first-party-child proof only."
+        "Canonical bounded token inputs, scope/expiry/updatedAt metadata, independent returned token/Date snapshots, original-token cleanup and30-second expiry boundary; source/fake-provider/private first-party-child proof only.",
+        "Complete immutable request values/toURL before authorization, authentic single-use and per-client ownership, private configured callback/scope/extras, reserved identity checks, canonical custom URL emission and exact raw callback/Host/state/cancel/timeout/error cleanup; source/fake-provider/real first-party child proof only."
       ]
     },
     {

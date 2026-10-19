@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-19T17:22:42.954Z",
+  "baselineCommit": "4d009fe7abd6b7eefb44f025cf235ac847dcf2ed",
+  "sourceCommit": "33a3340facf7b3614685ed1e1c48e023561e1bcf",
+  "sources": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "sha256": "bbc3c38a4da9e47a4cd6775021bf13c8d12f2d601363a680fd786987c8b9ee72"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "sha256": "c5ace8491a487b6655e77a000dfc96815c1a36d92d0751398f39da68011758da"
+    },
+    {
+      "path": "src/user-raycast-oauth.ts",
+      "sha256": "b69fcb9cece4bf9ece50fe2e4c0e4a898e3d3b94fd6dae37db370325c21dd829"
+    },
+    {
+      "path": "tests/user-raycast-oauth-authorization.test.ts",
+      "sha256": "9b8b565c3ff41efbb1b339f0a2d63d6c7d926e037a916995523dea88d7360b56"
+    },
+    {
+      "path": "tests/user-raycast-oauth-request-callback.test.ts",
+      "sha256": "72ae487fdcf36ccb2552f5a96b0e99236b0548e8b48662a9763bcaa19a9caeb9"
+    },
+    {
+      "path": "tests/user-raycast-oauth-runtime.test.ts",
+      "sha256": "d00d4574d4923102d2d72fe5228d9c281a6d6df0e0b31a68440559bb03251674"
+    }
+  ],
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "publicDeclaration": {
+    "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-feedback-reference-yENqOv/raycast-api-2.0.3.d.ts",
+    "version": "2.0.3",
+    "sha256": "1784c5f2adec5676e34d75950ebe25c12c4615df0d91a4ed596903a18bf4a2b3",
+    "requestFields": [
+      "clientId",
+      "codeChallenge",
+      "codeVerifier",
+      "state",
+      "redirectURI",
+      "toURL"
+    ],
+    "customAuthorization": "url"
+  },
+  "nodeRuntime": {
+    "path": ".stage/node-runtime/bin/node",
+    "version": "24.20.0",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "verification": {
+    "sourceCommit": "33a3340facf7b3614685ed1e1c48e023561e1bcf",
+    "sourceCommits": [
+      "0c3957c4d436e3462e69426ccba039734e03f0d3",
+      "33a3340facf7b3614685ed1e1c48e023561e1bcf"
+    ],
+    "beads": "tockteam-qwzg.8.37.2",
+    "beadsStatus": "closed-at-request-callback-source-foundation",
+    "report": ".beads/reports/2026-10-20-raycast-oauth-requests.md",
+    "proof": ".beads/reports/2026-10-20-raycast-oauth-requests.json",
+    "parentPassed": 65,
+    "independentBeforeDelimiter": 65,
+    "independentAfterHelperDelimiterBeforeFinalCanonicality": 25,
+    "independentFinalPublic": 4,
+    "countsOverlap": true,
+    "typecheckExit": 0,
+    "bundled": {
+      "pass": 6,
+      "skip": 1,
+      "fail": 0,
+      "skipReason": "No configured artifact archive"
+    },
+    "confirmedBoundaryFindings": 4,
+    "fixed": 4,
+    "unresolvedSourceFindings": 0,
+    "requestValuesBeforeAuthorization": true,
+    "singleUse": true,
+    "perClientOwnership": true,
+    "exactRawCallbackPath": true,
+    "validatedCanonicalCustomUrlEmitted": true,
+    "publicProvider": "Linear read-only pilot only",
+    "publicCustomUrl": "Existing exact eight-key query policy; broader customization remains gated",
+    "genericProviderRegistration": false,
+    "fullRedirectMethods": false,
+    "securePersistentCredentials": false,
+    "inMemoryTokensOnly": true,
+    "realAccount": false,
+    "keychain": false,
+    "gui": false,
+    "installed": false,
+    "fullAcceptance": false
+  },
+  "runs": {
+    "parent": {
+      "name": "oauth-request-final-20261020-d",
+      "exit": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-final-20261020-d --test --test-concurrency=1 --test-timeout=45000 tests/user-raycast-oauth-request-callback.test.ts tests/user-raycast-oauth-authorization.test.ts tests/user-raycast-oauth-tokens.test.ts tests/user-raycast-oauth-token-set.test.ts tests/user-raycast-oauth-token-runtime.test.ts tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth.test.ts tests/user-raycast-oauth-runtime.test.ts tests/user-raycast-build.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-request-callback.test.ts",
+            "sha256": "72ae487fdcf36ccb2552f5a96b0e99236b0548e8b48662a9763bcaa19a9caeb9"
+          },
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "9b8b565c3ff41efbb1b339f0a2d63d6c7d926e037a916995523dea88d7360b56"
+          },
+          {
+            "path": "tests/user-raycast-oauth-tokens.test.ts",
+            "sha256": "26ba821b41c7aa3186ef6be660f0dd84ab80543ddf54f85f329e729b018d9d95"
+          },
+          {
+            "path": "tests/user-raycast-oauth-token-set.test.ts",
+            "sha256": "cc17707553afd324c7ceb42a2709793dfe95afc7e8c910286b4a186f1bf69568"
+          },
+          {
+            "path": "tests/user-raycast-oauth-token-runtime.test.ts",
+            "sha256": "a9ddaa7a3a1a7a50942afc0a08a7a734f2c4101b9f4b5568b4194493763e0ce5"
+          },
+          {
+            "path": "tests/user-raycast-oauth-cleanup.test.ts",
+            "sha256": "390472bc14428a6720991b2256fc3b5dc848a64138e07e1deb6c9ba66925f690"
+          },
+          {
+            "path": "tests/user-raycast-oauth.test.ts",
+            "sha256": "c2e2b47be5232346ed4d1807662bc6a5b9228f8853648755016472efdd9d3f12"
+          },
+          {
+            "path": "tests/user-raycast-oauth-runtime.test.ts",
+            "sha256": "d00d4574d4923102d2d72fe5228d9c281a6d6df0e0b31a68440559bb03251674"
+          },
+          {
+            "path": "tests/user-raycast-build.test.ts",
+            "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=45000",
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-oauth-tokens.test.ts",
+          "tests/user-raycast-oauth-token-set.test.ts",
+          "tests/user-raycast-oauth-token-runtime.test.ts",
+          "tests/user-raycast-oauth-cleanup.test.ts",
+          "tests/user-raycast-oauth.test.ts",
+          "tests/user-raycast-oauth-runtime.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 77844,
+        "rootGroup": 77845,
+        "log": "/tmp/oauth-request-final-20261020-d.log",
+        "files": [
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-oauth-tokens.test.ts",
+          "tests/user-raycast-oauth-token-set.test.ts",
+          "tests/user-raycast-oauth-token-runtime.test.ts",
+          "tests/user-raycast-oauth-cleanup.test.ts",
+          "tests/user-raycast-oauth.test.ts",
+          "tests/user-raycast-oauth-runtime.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "logSha256": "18123e3e7a0a3e88777a9972042c6b130a8f55998035462c537269681356e1c2",
+      "summary": [
+        "ℹ tests 65",
+        "ℹ pass 65",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 10756.318584"
+      ]
+    },
+    "types": {
+      "name": "oauth-request-types-20261020-f",
+      "exit": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-types-20261020-f node_modules/typescript/lib/tsc.js --noEmit",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/lib/tsc.js",
+          "--noEmit"
+        ]
+      },
+      "receipt": {
+        "wrapper": 77769,
+        "rootGroup": 77770,
+        "log": "/tmp/oauth-request-types-20261020-f.log",
+        "files": []
+      },
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "bundled": {
+      "name": "oauth-request-bundled-contracts-20261020-c",
+      "exit": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-bundled-contracts-20261020-c --test --test-timeout=45000 tests/trusted-raycast-projection.test.ts tests/trusted-raycast-view-contract.test.ts tests/trusted-raycast-package-contract.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/trusted-raycast-projection.test.ts",
+            "sha256": "1e6734157a550c1bd4d5a499f08bde6eeec516919697ffa5a2bd789da8b3cdbb"
+          },
+          {
+            "path": "tests/trusted-raycast-view-contract.test.ts",
+            "sha256": "44422d98bbdf07a20c1999cd1cd579cbc6c314b8201f8fbb72e8b88fdccfbee9"
+          },
+          {
+            "path": "tests/trusted-raycast-package-contract.test.ts",
+            "sha256": "cc3bf4423e1c4052ca992a1dce96fad2981a900eafd99a43cbe34a2f5c8b07e6"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=45000",
+          "tests/trusted-raycast-projection.test.ts",
+          "tests/trusted-raycast-view-contract.test.ts",
+          "tests/trusted-raycast-package-contract.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 77779,
+        "rootGroup": 77780,
+        "log": "/tmp/oauth-request-bundled-contracts-20261020-c.log",
+        "files": [
+          "tests/trusted-raycast-projection.test.ts",
+          "tests/trusted-raycast-view-contract.test.ts",
+          "tests/trusted-raycast-package-contract.test.ts"
+        ]
+      },
+      "logSha256": "ddca3d826395088f2f2ef74dbe03f261054faa424945764027b19809d9fca09f",
+      "summary": [
+        "ℹ tests 7",
+        "ℹ pass 6",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 1",
+        "ℹ duration_ms 63.349542"
+      ]
+    },
+    "independentBeforeDelimiter": {
+      "name": "oauth-request-review-20261020-final",
+      "exit": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-review-20261020-final --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-oauth.test.ts tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-tokens.test.ts tests/user-raycast-oauth-token-set.test.ts tests/user-raycast-oauth-token-runtime.test.ts tests/user-raycast-oauth-runtime.test.ts tests/user-raycast-oauth-request-callback.test.ts tests/user-raycast-oauth-authorization.test.ts tests/user-raycast-build.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth.test.ts",
+            "sha256": "c2e2b47be5232346ed4d1807662bc6a5b9228f8853648755016472efdd9d3f12"
+          },
+          {
+            "path": "tests/user-raycast-oauth-cleanup.test.ts",
+            "sha256": "390472bc14428a6720991b2256fc3b5dc848a64138e07e1deb6c9ba66925f690"
+          },
+          {
+            "path": "tests/user-raycast-oauth-tokens.test.ts",
+            "sha256": "26ba821b41c7aa3186ef6be660f0dd84ab80543ddf54f85f329e729b018d9d95"
+          },
+          {
+            "path": "tests/user-raycast-oauth-token-set.test.ts",
+            "sha256": "cc17707553afd324c7ceb42a2709793dfe95afc7e8c910286b4a186f1bf69568"
+          },
+          {
+            "path": "tests/user-raycast-oauth-token-runtime.test.ts",
+            "sha256": "a9ddaa7a3a1a7a50942afc0a08a7a734f2c4101b9f4b5568b4194493763e0ce5"
+          },
+          {
+            "path": "tests/user-raycast-oauth-runtime.test.ts",
+            "sha256": "d00d4574d4923102d2d72fe5228d9c281a6d6df0e0b31a68440559bb03251674"
+          },
+          {
+            "path": "tests/user-raycast-oauth-request-callback.test.ts",
+            "sha256": "da97f96b10f111b95954145cae7f3f1baaeb162f428d2216f0f97ba3e1f524a8"
+          },
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "b27ff5489f91fc8754132a6a9fef42cc5180b79c2caa745783d03fda99496cf1"
+          },
+          {
+            "path": "tests/user-raycast-build.test.ts",
+            "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-oauth.test.ts",
+          "tests/user-raycast-oauth-cleanup.test.ts",
+          "tests/user-raycast-oauth-tokens.test.ts",
+          "tests/user-raycast-oauth-token-set.test.ts",
+          "tests/user-raycast-oauth-token-runtime.test.ts",
+          "tests/user-raycast-oauth-runtime.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 76616,
+        "rootGroup": 76617,
+        "log": "/tmp/oauth-request-review-20261020-final.log",
+        "files": [
+          "tests/user-raycast-oauth.test.ts",
+          "tests/user-raycast-oauth-cleanup.test.ts",
+          "tests/user-raycast-oauth-tokens.test.ts",
+          "tests/user-raycast-oauth-token-set.test.ts",
+          "tests/user-raycast-oauth-token-runtime.test.ts",
+          "tests/user-raycast-oauth-runtime.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-build.test.ts"
+        ]
+      },
+      "logSha256": "6d6f0f821b8d9f5583ba75bfbf7b2b2b5a80bece390304b7859ce4080c3abff1",
+      "summary": [
+        "ℹ tests 65",
+        "ℹ pass 65",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 10655.563708"
+      ]
+    },
+    "independentAfterHelperDelimiter": {
+      "name": "oauth-request-review-20261020-delimiter-final",
+      "exit": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-review-20261020-delimiter-final --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-oauth.test.ts tests/user-raycast-oauth-request-callback.test.ts tests/user-raycast-oauth-authorization.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth.test.ts",
+            "sha256": "c2e2b47be5232346ed4d1807662bc6a5b9228f8853648755016472efdd9d3f12"
+          },
+          {
+            "path": "tests/user-raycast-oauth-request-callback.test.ts",
+            "sha256": "cc5012c80efa502e468146502a7e97a338ec9415adf589b91166655710dd423c"
+          },
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "1bac3002e3f0ef7aba7e9fa7e9b1b4bb12cdf1bc586ae598445bad79cd428a2b"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-oauth.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 77062,
+        "rootGroup": 77063,
+        "log": "/tmp/oauth-request-review-20261020-delimiter-final.log",
+        "files": [
+          "tests/user-raycast-oauth.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts",
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "logSha256": "6213f42163bb593ac67e80cd04cafae2e564fc1caf8d26259b4b499d185c7a21",
+      "summary": [
+        "ℹ tests 25",
+        "ℹ pass 25",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 472.538458"
+      ]
+    },
+    "independentFinalPublic": {
+      "name": "oauth-request-review-20261020-final-canonical",
+      "exit": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-review-20261020-final-canonical --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-oauth-authorization.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "9b8b565c3ff41efbb1b339f0a2d63d6c7d926e037a916995523dea88d7360b56"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 77771,
+        "rootGroup": 77772,
+        "log": "/tmp/oauth-request-review-20261020-final-canonical.log",
+        "files": [
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "logSha256": "4e9311d6a5cbe5d3a32043a2544479e6d459ca2f92a50a881aae8941e3c776c0",
+      "summary": [
+        "ℹ tests 4",
+        "ℹ pass 4",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 323.728542"
+      ]
+    },
+    "initialPublicRed": {
+      "name": "oauth-request-red-20261020-a",
+      "exit": 1,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-red-20261020-a --test --test-timeout=45000 tests/user-raycast-oauth-authorization.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "84e9e5a12279143c819e0695587cd95297936241ed1fa99b6f8c2d5da7d14e35"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=45000",
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 74909,
+        "rootGroup": 74910,
+        "log": "/tmp/oauth-request-red-20261020-a.log",
+        "files": [
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "logSha256": "f6bfe7f9174bbd7c183ab2595b62c872a37f4137d545503b44ab8bcee6c963d4",
+      "summary": [
+        "ℹ tests 1",
+        "ℹ pass 0",
+        "ℹ fail 1",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 125.440542"
+      ]
+    },
+    "publicGetterRed": {
+      "name": "oauth-request-input-red-20261020-a",
+      "exit": 1,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-input-red-20261020-a --test --test-name-pattern=public authorization inputs --test-timeout=45000 tests/user-raycast-oauth-authorization.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "5479cfe9981ff9743f4ae358b32ac21a1087a95ad6462f6744183b83b0e17a90"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-name-pattern=public authorization inputs",
+          "--test-timeout=45000",
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 75554,
+        "rootGroup": 75555,
+        "log": "/tmp/oauth-request-input-red-20261020-a.log",
+        "files": [
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "logSha256": "045cef8212d3bf0d7e8425fba93bdd11a315bf45ec95d1121c8349317dfa4b07",
+      "summary": [
+        "ℹ tests 1",
+        "ℹ pass 0",
+        "ℹ fail 1",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 138.635333"
+      ]
+    },
+    "helperInitialRed": {
+      "name": "oauth-request-helper-20261020-main",
+      "exit": 1,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-helper-20261020-main --test --test-timeout=45000 tests/user-raycast-oauth-request-callback.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-request-callback.test.ts",
+            "sha256": "e65768e69592eabbe98b4d0477a7df2f55496fdb4eeae563cc734610e36913e6"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=45000",
+          "tests/user-raycast-oauth-request-callback.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 75559,
+        "rootGroup": 75560,
+        "log": "/tmp/oauth-request-helper-20261020-main.log",
+        "files": [
+          "tests/user-raycast-oauth-request-callback.test.ts"
+        ]
+      },
+      "logSha256": "38d8d68d2377546f51a467f080ec319caabd264ad05e7787e6295b9502fe9ddd",
+      "summary": [
+        "ℹ tests 14",
+        "ℹ pass 11",
+        "ℹ fail 3",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 88.89125"
+      ]
+    },
+    "helperGreen": {
+      "name": "oauth-request-helper-20261020-final",
+      "exit": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-helper-20261020-final --test --test-timeout=45000 tests/user-raycast-oauth-request-callback.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-request-callback.test.ts",
+            "sha256": "da97f96b10f111b95954145cae7f3f1baaeb162f428d2216f0f97ba3e1f524a8"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=45000",
+          "tests/user-raycast-oauth-request-callback.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 75952,
+        "rootGroup": 75953,
+        "log": "/tmp/oauth-request-helper-20261020-final.log",
+        "files": [
+          "tests/user-raycast-oauth-request-callback.test.ts"
+        ]
+      },
+      "logSha256": "c768cd4e2e220ca692e1f4cc54fa0c5e833f6fbcd69fb09d3365249e720e44b8",
+      "summary": [
+        "ℹ tests 15",
+        "ℹ pass 15",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 86.732041"
+      ]
+    },
+    "delimiterRed": {
+      "name": "oauth-request-delimiter-red-20261020-b",
+      "exit": 1,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-delimiter-red-20261020-b --test --test-name-pattern=rejects customized|rejects unsafe --test-timeout=45000 tests/user-raycast-oauth-request-callback.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-request-callback.test.ts",
+            "sha256": "4ade528c4e335088c6e9b427ef3f22b3a2fd4151b4f18a9d8605eadf85f22796"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-name-pattern=rejects customized|rejects unsafe",
+          "--test-timeout=45000",
+          "tests/user-raycast-oauth-request-callback.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 76812,
+        "rootGroup": 76813,
+        "log": "/tmp/oauth-request-delimiter-red-20261020-b.log",
+        "files": [
+          "tests/user-raycast-oauth-request-callback.test.ts"
+        ]
+      },
+      "logSha256": "382e777a56ab9bc6b30f16e2397d9f181584673916328623f66fe06594537730",
+      "summary": [
+        "ℹ tests 2",
+        "ℹ pass 0",
+        "ℹ fail 2",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 61.731084"
+      ]
+    },
+    "hostFragmentRed": {
+      "name": "oauth-request-host-fragment-red-20261020-a",
+      "exit": 1,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-host-fragment-red-20261020-a --test --test-name-pattern=complete PKCE values --test-timeout=45000 tests/user-raycast-oauth-authorization.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "a2d03442f6462ef0e31aca20934c158a16b3650a419b139e806cb0736a20eb51"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-name-pattern=complete PKCE values",
+          "--test-timeout=45000",
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 77090,
+        "rootGroup": 77091,
+        "log": "/tmp/oauth-request-host-fragment-red-20261020-a.log",
+        "files": [
+          "tests/user-raycast-oauth-authorization.test.ts"
+        ]
+      },
+      "logSha256": "158ef495921c4aa75c5436023aab8747c8a431cd852dcc748c1bf716650d4f80",
+      "summary": [
+        "ℹ tests 1",
+        "ℹ pass 0",
+        "ℹ fail 1",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 133.546417"
+      ]
+    },
+    "canonicalRed": {
+      "name": "oauth-request-canonical-red-20261020-a",
+      "exit": 1,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs oauth-request-canonical-red-20261020-a --test --test-concurrency=1 --test-name-pattern=complete PKCE values|allows safe URL customization --test-timeout=45000 tests/user-raycast-oauth-authorization.test.ts tests/user-raycast-oauth-request-callback.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-oauth-authorization.test.ts",
+            "sha256": "9b8b565c3ff41efbb1b339f0a2d63d6c7d926e037a916995523dea88d7360b56"
+          },
+          {
+            "path": "tests/user-raycast-oauth-request-callback.test.ts",
+            "sha256": "72ae487fdcf36ccb2552f5a96b0e99236b0548e8b48662a9763bcaa19a9caeb9"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-name-pattern=complete PKCE values|allows safe URL customization",
+          "--test-timeout=45000",
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 77597,
+        "rootGroup": 77598,
+        "log": "/tmp/oauth-request-canonical-red-20261020-a.log",
+        "files": [
+          "tests/user-raycast-oauth-authorization.test.ts",
+          "tests/user-raycast-oauth-request-callback.test.ts"
+        ]
+      },
+      "logSha256": "d2c96610bf565a7bd5f081e8a4f67263e1bbeb13961c5707874a8f2f9a09c002",
+      "summary": [
+        "ℹ tests 2",
+        "ℹ pass 0",
+        "ℹ fail 2",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 212.986125"
+      ]
+    }
+  },
+  "limits": {
+    "endpointBytes": 2048,
+    "clientIdBytes": 1024,
+    "scopeBytes": 2048,
+    "callbackBytes": 512,
+    "callbackPathCharacters": 256,
+    "extraParameters": 32,
+    "extraKeyCharacters": 64,
+    "extraValueBytes": 2048,
+    "authorizationUrlCharacters": 4096,
+    "callbackRequestCharacters": 4096,
+    "codeBytes": 2048,
+    "errorBytes": 256,
+    "httpHeaderBytes": 8192,
+    "defaultTimeoutMs": 120000,
+    "maximumTimeoutMs": 300000,
+    "localPolicyNotSdkConstants": true
+  },
+  "review": {
+    "allThreeReferencesApplied": true,
+    "finalMatchingBeforeAfterHashes": [
+      {
+        "path": "src/trusted-raycast-compat-api.ts",
+        "sha256": "bbc3c38a4da9e47a4cd6775021bf13c8d12f2d601363a680fd786987c8b9ee72"
+      },
+      {
+        "path": "src/user-raycast-contract.ts",
+        "sha256": "c5ace8491a487b6655e77a000dfc96815c1a36d92d0751398f39da68011758da"
+      },
+      {
+        "path": "src/user-raycast-oauth.ts",
+        "sha256": "b69fcb9cece4bf9ece50fe2e4c0e4a898e3d3b94fd6dae37db370325c21dd829"
+      },
+      {
+        "path": "tests/user-raycast-oauth-authorization.test.ts",
+        "sha256": "9b8b565c3ff41efbb1b339f0a2d63d6c7d926e037a916995523dea88d7360b56"
+      },
+      {
+        "path": "tests/user-raycast-oauth-request-callback.test.ts",
+        "sha256": "72ae487fdcf36ccb2552f5a96b0e99236b0548e8b48662a9763bcaa19a9caeb9"
+      },
+      {
+        "path": "tests/user-raycast-oauth-runtime.test.ts",
+        "sha256": "d00d4574d4923102d2d72fe5228d9c281a6d6df0e0b31a68440559bb03251674"
+      }
+    ],
+    "independentConfirmedCanonicality": 1,
+    "helperInitialBoundaryFindings": 3,
+    "noUnresolvedMaterialFinding": true,
+    "publicGenericScopeIntentionallyIncomplete": true,
+    "noAGPLCodeImported": true
+  },
+  "cleanup": {
+    "parent": {
+      "runs": 23,
+      "probes": 69,
+      "loggedRootReceipts": 65,
+      "records": [
+        {
+          "name": "oauth-request-red-20261020-a",
+          "wrapper": 74909,
+          "rootGroup": 74910,
+          "stopped": [
+            {
+              "pid": 74909,
+              "stopped": true
+            },
+            {
+              "pid": 74910,
+              "stopped": true
+            },
+            {
+              "pid": -74910,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-a8z22x",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-green-20261020-a",
+          "wrapper": 75134,
+          "rootGroup": 75135,
+          "stopped": [
+            {
+              "pid": 75134,
+              "stopped": true
+            },
+            {
+              "pid": 75135,
+              "stopped": true
+            },
+            {
+              "pid": -75135,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-P0mVd5",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-types-20261020-a",
+          "wrapper": 75141,
+          "rootGroup": 75143,
+          "stopped": [
+            {
+              "pid": 75141,
+              "stopped": true
+            },
+            {
+              "pid": 75143,
+              "stopped": true
+            },
+            {
+              "pid": -75143,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-input-red-20261020-a",
+          "wrapper": 75554,
+          "rootGroup": 75555,
+          "stopped": [
+            {
+              "pid": 75554,
+              "stopped": true
+            },
+            {
+              "pid": 75555,
+              "stopped": true
+            },
+            {
+              "pid": -75555,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-JgbYuM",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-public-green-20261020-b",
+          "wrapper": 75632,
+          "rootGroup": 75635,
+          "stopped": [
+            {
+              "pid": 75632,
+              "stopped": true
+            },
+            {
+              "pid": 75635,
+              "stopped": true
+            },
+            {
+              "pid": -75635,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-WtttiR",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-RVXL75",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-ggYcDh",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-i6OqQi",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-final-20261020-a",
+          "wrapper": 76067,
+          "rootGroup": 76068,
+          "stopped": [
+            {
+              "pid": 76067,
+              "stopped": true
+            },
+            {
+              "pid": 76068,
+              "stopped": true
+            },
+            {
+              "pid": -76068,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-gjDwRZ",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-s86s8U",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-q5EU9e",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-jZVJKK",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-9asQDh",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-UTK8XC",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-evV7in",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-8YPHYj",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-XL5XVT",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-MeNKVn",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-DQCnaN",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-0vwoSz",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-types-20261020-b",
+          "wrapper": 76128,
+          "rootGroup": 76129,
+          "stopped": [
+            {
+              "pid": 76128,
+              "stopped": true
+            },
+            {
+              "pid": 76129,
+              "stopped": true
+            },
+            {
+              "pid": -76129,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-types-20261020-c",
+          "wrapper": 76280,
+          "rootGroup": 76281,
+          "stopped": [
+            {
+              "pid": 76280,
+              "stopped": true
+            },
+            {
+              "pid": 76281,
+              "stopped": true
+            },
+            {
+              "pid": -76281,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-bundled-contracts-20261020-a",
+          "wrapper": 76355,
+          "rootGroup": 76356,
+          "stopped": [
+            {
+              "pid": 76355,
+              "stopped": true
+            },
+            {
+              "pid": 76356,
+              "stopped": true
+            },
+            {
+              "pid": -76356,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-types-20261020-d",
+          "wrapper": 76529,
+          "rootGroup": 76530,
+          "stopped": [
+            {
+              "pid": 76529,
+              "stopped": true
+            },
+            {
+              "pid": 76530,
+              "stopped": true
+            },
+            {
+              "pid": -76530,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-delimiter-red-20261020-a",
+          "wrapper": 76717,
+          "rootGroup": 76718,
+          "stopped": [
+            {
+              "pid": 76717,
+              "stopped": true
+            },
+            {
+              "pid": 76718,
+              "stopped": true
+            },
+            {
+              "pid": -76718,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-delimiter-red-20261020-b",
+          "wrapper": 76812,
+          "rootGroup": 76813,
+          "stopped": [
+            {
+              "pid": 76812,
+              "stopped": true
+            },
+            {
+              "pid": 76813,
+              "stopped": true
+            },
+            {
+              "pid": -76813,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-delimiter-green-20261020-a",
+          "wrapper": 76885,
+          "rootGroup": 76886,
+          "stopped": [
+            {
+              "pid": 76885,
+              "stopped": true
+            },
+            {
+              "pid": 76886,
+              "stopped": true
+            },
+            {
+              "pid": -76886,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-Y7k2WU",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-txP6Dr",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-V2QkzU",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-4bAE5s",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-host-fragment-red-20261020-a",
+          "wrapper": 77090,
+          "rootGroup": 77091,
+          "stopped": [
+            {
+              "pid": 77090,
+              "stopped": true
+            },
+            {
+              "pid": 77091,
+              "stopped": true
+            },
+            {
+              "pid": -77091,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-OHgLfw",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-final-20261020-b",
+          "wrapper": 77162,
+          "rootGroup": 77163,
+          "stopped": [
+            {
+              "pid": 77162,
+              "stopped": true
+            },
+            {
+              "pid": 77163,
+              "stopped": true
+            },
+            {
+              "pid": -77163,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-Xi13ES",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-2ohgYl",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-tL7aJl",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-cgIJyz",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-DrtIny",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-zZvOra",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-BcCTjw",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-z4vGLA",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-zj7BE8",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-Dlo23z",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-0W5hws",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-eXtlbn",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-types-20261020-e",
+          "wrapper": 77212,
+          "rootGroup": 77213,
+          "stopped": [
+            {
+              "pid": 77212,
+              "stopped": true
+            },
+            {
+              "pid": 77213,
+              "stopped": true
+            },
+            {
+              "pid": -77213,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-bundled-contracts-20261020-b",
+          "wrapper": 77301,
+          "rootGroup": 77302,
+          "stopped": [
+            {
+              "pid": 77301,
+              "stopped": true
+            },
+            {
+              "pid": 77302,
+              "stopped": true
+            },
+            {
+              "pid": -77302,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-final-20261020-c",
+          "wrapper": 77312,
+          "rootGroup": 77313,
+          "stopped": [
+            {
+              "pid": 77312,
+              "stopped": true
+            },
+            {
+              "pid": 77313,
+              "stopped": true
+            },
+            {
+              "pid": -77313,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-E8d8cw",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-tiOGSi",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-dqEPBa",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-YrXiIj",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-v6GfiI",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-FXIHM1",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-wwHTrV",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-wGsIDi",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-XyYkb3",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-bkZNmY",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-W95wOP",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-2g3jzC",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-canonical-red-20261020-a",
+          "wrapper": 77597,
+          "rootGroup": 77598,
+          "stopped": [
+            {
+              "pid": 77597,
+              "stopped": true
+            },
+            {
+              "pid": 77598,
+              "stopped": true
+            },
+            {
+              "pid": -77598,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-EdVIPQ",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-canonical-green-20261020-a",
+          "wrapper": 77673,
+          "rootGroup": 77674,
+          "stopped": [
+            {
+              "pid": 77673,
+              "stopped": true
+            },
+            {
+              "pid": 77674,
+              "stopped": true
+            },
+            {
+              "pid": -77674,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-1QsR90",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-dCS1Ea",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-Kh452g",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-lvfTp9",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "name": "oauth-request-types-20261020-f",
+          "wrapper": 77769,
+          "rootGroup": 77770,
+          "stopped": [
+            {
+              "pid": 77769,
+              "stopped": true
+            },
+            {
+              "pid": 77770,
+              "stopped": true
+            },
+            {
+              "pid": -77770,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-bundled-contracts-20261020-c",
+          "wrapper": 77779,
+          "rootGroup": 77780,
+          "stopped": [
+            {
+              "pid": 77779,
+              "stopped": true
+            },
+            {
+              "pid": 77780,
+              "stopped": true
+            },
+            {
+              "pid": -77780,
+              "stopped": true
+            }
+          ],
+          "roots": []
+        },
+        {
+          "name": "oauth-request-final-20261020-d",
+          "wrapper": 77844,
+          "rootGroup": 77845,
+          "stopped": [
+            {
+              "pid": 77844,
+              "stopped": true
+            },
+            {
+              "pid": 77845,
+              "stopped": true
+            },
+            {
+              "pid": -77845,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-TiDcux",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-A0lQXa",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-A5P06i",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-authorization-qKFW12",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-Z9CKUd",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-BXysWs",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-ZVd35J",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-C1Q3Ns",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-gTN9aK",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-r9quG7",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-AK8uR2",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-oauth-token-set-bXBM0e",
+              "absent": true
+            }
+          ]
+        }
+      ]
+    },
+    "helper": "Initial wrapper75559/group75560 and final wrapper75952/group75953 reported ESRCH once by helper; not parent re-probed. Core fixtures rebind callback ports after closure.",
+    "independent": "Reviewer reports each owned group stopped; final wrapper77771/group77772 ESRCH and all4 logged roots absent. No parent re-probes.",
+    "incompleteProbe": "oauth-request-delimiter-red-20261020-a had an inadequate invalid-URL test callback and was stopped as owned group76718. Excluded from behavioral RED; bounded b probe then failed2 as intended.",
+    "limitations": "Current owned wrappers/groups and logged roots only; existing fixtures assert their own cleanup. No complete historical descendant journal. Prior token/calendar/menu IDs not re-probed."
+  },
+  "nonProductFailures": {
+    "typecheckB": "Two exactOptionalPropertyTypes diagnostics for explicit undefined input snapshots; corrected and final noEmit exit0.",
+    "finalB": "64pass/1 assertion expected helper rejection text after Host correctly rejected earlier; accept either safe error and final65 passed."
+  },
+  "remaining": [
+    "provider-approved generic registrations, public redirect methods and broader custom URL behavior without Raycast/com.raycast takeover or proxy",
+    "secure credentials scoped by extension/provider and persistence/removal/uninstall ownership",
+    "historical real Linear cleanup warning/provider revocation remains unverified",
+    "guarded Desktop/native/installed/human/full37-group acceptance"
+  ],
+  "ledger": {
+    "pins": 551,
+    "groups": 37,
+    "complete": false,
+    "requirementAuditComplete": false
+  }
+}
