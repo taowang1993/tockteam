@@ -45,6 +45,12 @@ inline CGMutablePathRef path(const UserRaycastMenuSVGPrimitives::Primitive& prim
 }
 struct Sink {
   CGContextRef context;
+  CGColorSpaceRef space;
+  struct State {
+    CGContextRef context;
+    explicit State(CGContextRef value): context(value) { CGContextSaveGState(context); }
+    ~State() { CGContextRestoreGState(context); }
+  };
   bool push(const std::optional<UserRaycastMenuSVGWalk::Clip>& clip, double opacity) {
     CGContextSaveGState(context);
     if (clip) {
@@ -67,32 +73,63 @@ struct Sink {
     if (layer) CGContextEndTransparencyLayer(context);
     CGContextRestoreGState(context);
   }
+  static void evaluate(void *info, const CGFloat *input, CGFloat *output) {
+    const auto& paint=*static_cast<const UserRaycastMenuSVGGradient::Paint *>(info);
+    auto color=UserRaycastMenuSVGGradient::sample(paint,input[0]);
+    for (size_t i=0;i<4;++i) output[i]=color[i];
+  }
+  bool shade(const UserRaycastMenuSVGGradient::Paint& paint) {
+    // The synchronous shading draw finishes before paint goes out of scope.
+    const CGFloat domain[]={0,1}, range[]={0,1,0,1,0,1,0,1};
+    const CGFunctionCallbacks callbacks={0,evaluate,nullptr};
+    Owned<CGFunctionRef> function(CGFunctionCreate(const_cast<UserRaycastMenuSVGGradient::Paint *>(&paint),1,domain,4,range,&callbacks));
+    if (!function.value) return false;
+    const auto& v=paint.geometry;
+    Owned<CGShadingRef> shading(paint.kind==UserRaycastMenuSVGGradient::Kind::Linear
+      ? CGShadingCreateAxial(space,CGPointMake(v[0],v[1]),CGPointMake(v[2],v[3]),function.value,true,true)
+      : CGShadingCreateRadial(space,CGPointMake(v[0],v[1]),0,CGPointMake(v[2],v[3]),v[4],function.value,true,true));
+    if (!shading.value) return false;
+    State state(context); CGContextConcatCTM(context,transform(paint.matrix));
+    CGContextDrawShading(context,shading.value); return true;
+  }
+  bool fillPath(CGPathRef path, const UserRaycastMenuSVGGradient::Paint& paint, bool evenodd) {
+    using UserRaycastMenuSVGGradient::Kind;
+    if (paint.kind==Kind::None) return true;
+    State state(context); CGContextBeginPath(context); CGContextAddPath(context,path);
+    if (paint.kind==Kind::Solid) {
+      const auto& c=paint.color.rgba; CGContextSetRGBFillColor(context,c[0],c[1],c[2],c[3]);
+      CGContextDrawPath(context,evenodd ? kCGPathEOFill : kCGPathFill); return true;
+    }
+    if (evenodd) CGContextEOClip(context); else CGContextClip(context);
+    return shade(paint);
+  }
   bool paint(const UserRaycastMenuSVGPrimitives::Primitive& primitive,
              const UserRaycastMenuSVGGeometry::Matrix& matrix,
-             const UserRaycastMenuSVGPaint::Solid& fill,
-             const UserRaycastMenuSVGPaint::Solid& stroke,
+             const UserRaycastMenuSVGGradient::Paint& fill,
+             const UserRaycastMenuSVGGradient::Paint& stroke,
              const UserRaycastMenuSVGPaint::Stroke& metrics, bool evenodd) {
+    using UserRaycastMenuSVGGradient::Kind;
     Owned<CGMutablePathRef> shape(path(primitive)); if (!shape.value) return false;
-    CGContextSaveGState(context);
+    State state(context);
     CGContextConcatCTM(context, transform(matrix));
-    const auto& f = fill.rgba; const auto& s = stroke.rgba;
-    CGContextSetRGBFillColor(context, f[0], f[1], f[2], f[3]);
-    CGContextSetRGBStrokeColor(context, s[0], s[1], s[2], s[3]);
+    if (!fillPath(shape.value,fill,evenodd)) return false;
+    if (stroke.kind==Kind::None || !metrics.width) return true;
     CGContextSetLineWidth(context, metrics.width);
     const CGLineCap caps[] = {kCGLineCapButt, kCGLineCapRound, kCGLineCapSquare};
     const CGLineJoin joins[] = {kCGLineJoinMiter, kCGLineJoinRound, kCGLineJoinBevel};
     CGContextSetLineCap(context, caps[metrics.cap]); CGContextSetLineJoin(context, joins[metrics.join]);
     CGContextSetMiterLimit(context, metrics.miter);
-    CGContextSetLineDash(context, metrics.phase, metrics.dashes.data(), metrics.dashes.size());
-    bool paintFill = !fill.none, paintStroke = !stroke.none && metrics.width > 0;
-    // The current path is not part of Quartz's saved graphics state.
-    CGContextBeginPath(context); CGContextAddPath(context, shape.value);
-    if (paintFill && paintStroke) CGContextDrawPath(context, evenodd ? kCGPathEOFillStroke : kCGPathFillStroke);
-    else if (paintFill) CGContextDrawPath(context, evenodd ? kCGPathEOFill : kCGPathFill);
-    else if (paintStroke) CGContextDrawPath(context, kCGPathStroke);
-    else CGContextBeginPath(context);
-    CGContextRestoreGState(context);
-    return true;
+    if (stroke.kind==Kind::Solid) {
+      const auto& s=stroke.color.rgba; CGContextSetRGBStrokeColor(context,s[0],s[1],s[2],s[3]);
+      CGContextSetLineDash(context,metrics.phase,metrics.dashes.data(),metrics.dashes.size());
+      CGContextBeginPath(context); CGContextAddPath(context,shape.value); CGContextStrokePath(context); return true;
+    }
+    // Walker bounded dash expansion and projected outline reach before any
+    // native path copy. Work is cumulative across all instances in the image.
+    Owned<CGPathRef> dashed(metrics.dashes.empty() ? nullptr : CGPathCreateCopyByDashingPath(shape.value,nullptr,metrics.phase,metrics.dashes.data(),metrics.dashes.size()));
+    if (!metrics.dashes.empty() && !dashed.value) return false;
+    Owned<CGPathRef> outline(CGPathCreateCopyByStrokingPath(dashed.value ?: shape.value,nullptr,metrics.width,caps[metrics.cap],joins[metrics.join],metrics.miter));
+    return outline.value && fillPath(outline.value,stroke,false);
   }
 };
 inline NSImage *render(NSString *source) {
@@ -105,7 +142,7 @@ inline NSImage *render(NSString *source) {
     Owned<CGContextRef> context(CGBitmapContextCreate(nullptr, 32, 32, 8, 128, space.value, kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big));
     if (!context.value) return nil;
     CGContextClearRect(context.value, CGRectMake(0, 0, 32, 32));
-    Sink sink{context.value}; if (!UserRaycastMenuSVGWalk::walk(*model, sink)) return nil;
+    Sink sink{context.value,space.value}; if (!UserRaycastMenuSVGWalk::walk(*model, sink)) return nil;
     Owned<CGImageRef> image(CGBitmapContextCreateImage(context.value)); if (!image.value) return nil;
     return [[NSImage alloc] initWithCGImage:image.value size:NSMakeSize(16, 16)];
   } @catch (NSException *) { return nil; }

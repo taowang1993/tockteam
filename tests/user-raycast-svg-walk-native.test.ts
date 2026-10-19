@@ -18,6 +18,7 @@ using namespace UserRaycastMenuSVGWalk;
 using UserRaycastMenuSVGGeometry::Matrix;
 using UserRaycastMenuSVGPaint::Solid;
 using UserRaycastMenuSVGPaint::Stroke;
+using UserRaycastMenuSVGGradient::Paint;
 using UserRaycastMenuSVGPrimitives::Primitive;
 NSString *kindName(UserRaycastMenuSVGPrimitives::Kind kind) {
   switch (kind) {
@@ -44,6 +45,17 @@ NSDictionary *solidObject(const Solid& solid) {
   for (double value : solid.rgba) [rgba addObject:@(value)];
   return @{ @"none": @(solid.none), @"rgba": rgba };
 }
+NSDictionary *paintObject(const Paint& paint) {
+  using UserRaycastMenuSVGGradient::Kind;
+  if (paint.kind==Kind::None || paint.kind==Kind::Solid) return solidObject(paint.color);
+  NSMutableArray *geometry=[NSMutableArray array], *stops=[NSMutableArray array];
+  for (double v:paint.geometry) [geometry addObject:@(v)];
+  for (const auto& stop:paint.stops) {
+    NSMutableArray *rgba=[NSMutableArray array]; for (double v:stop.rgba) [rgba addObject:@(v)];
+    [stops addObject:@{@"offset":@(stop.offset),@"rgba":rgba}];
+  }
+  return @{@"kind":paint.kind==Kind::Linear ? @"Linear" : @"Radial",@"matrix":matrixArray(paint.matrix),@"geometry":geometry,@"stops":stops};
+}
 struct Observer {
   NSInteger failPush = -1; bool failPaint = false; NSUInteger attempts = 0;
   NSMutableArray *pushes = [NSMutableArray array];
@@ -60,13 +72,13 @@ struct Observer {
     return true;
   }
   void pop(bool layer) { [pops addObject:@(layer)]; }
-  bool paint(const Primitive& primitive, const Matrix& matrix, const Solid& fill, const Solid& stroke,
+  bool paint(const Primitive& primitive, const Matrix& matrix, const Paint& fill, const Paint& stroke,
              const Stroke& metrics, bool evenodd) {
     NSMutableArray *dashes = [NSMutableArray arrayWithCapacity:metrics.dashes.size()];
     for (double value : metrics.dashes) [dashes addObject:@(value)];
     [paints addObject:@{
       @"kind": kindName(primitive.kind), @"values": valuesArray(primitive.values), @"matrix": matrixArray(matrix),
-      @"fill": solidObject(fill), @"stroke": solidObject(stroke), @"strokeWidth": @(metrics.width),
+      @"fill": paintObject(fill), @"stroke": paintObject(stroke), @"strokeWidth": @(metrics.width),
       @"dashes": dashes, @"evenodd": @(evenodd)
     }];
     return !failPaint;
@@ -96,7 +108,8 @@ int main() {
   return 0;
 }`
 
-type Paint = { kind: string; values: number[]; matrix: number[]; fill: { none: boolean; rgba: number[] }; stroke: { none: boolean; rgba: number[] }; strokeWidth: number; dashes: number[]; evenodd: boolean }
+type Color = { none?: boolean; rgba?: number[]; kind?: string; matrix?: number[]; geometry?: number[]; stops?: { offset: number; rgba: number[] }[] }
+type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean }
 type Observation = { read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[] }
 type Vector = { name: string; svg: string; walked?: boolean; paintCount?: number; check?: (actual: Observation) => void; failPush?: number; failPaint?: boolean }
 function dataClose(actual: unknown, expected: unknown): void {
@@ -190,9 +203,40 @@ add('unsupported visible content inside an instance omits the whole image', '<sv
 add('instance translation overflow is rejected before native work', '<svg><defs><rect id="r" width="4" height="4"/></defs><use href="#r" x="1000000000"/></svg>', undefined, { walked: false, paintCount: 0 })
 add('derived instance viewport overflow is rejected before native work', '<svg><symbol id="s"><rect width="1" height="1"/></symbol><use href="#s" width="1000000000%"/></svg>', undefined, { walked: false, paintCount: 0 })
 add('derived primitive command work is charged across repeated instances', '<svg><defs><g id="r">' + '<rect width="1" height="1"/>'.repeat(32) + '</g></defs>' + '<use href="#r"/>'.repeat(128) + '</svg>', undefined, { walked: false, paintCount: 3276 })
+const gradientStops = '<stop stop-color="red"/><stop offset="1" stop-color="blue"/>'
+add('linear object-bounds gradient reaches the drawing sink', `<svg><defs><linearGradient id="g">${gradientStops}</linearGradient></defs><rect x="2" y="3" width="8" height="4" fill="url(#g)"/></svg>`, actual => {
+  dataClose(actual.paints[0]!.fill, { kind: 'Linear', matrix: [8, 0, 0, 4, 2, 3], geometry: [0, 0, 1, 0, 0], stops: [{ offset: 0, rgba: [1, 0, 0, 1] }, { offset: 1, rgba: [0, 0, 1, 1] }] })
+}, { paintCount: 1 })
+const currentStops = '<stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor"/>'
+const instanceGradient = `<defs><g id="icon"><defs><linearGradient id="g">${currentStops}</linearGradient></defs><rect width="4" height="5" fill="url(#g)"/></g></defs>`
+add('gradient definitions within a reused group inherit each copy color', `<svg>${instanceGradient}<use href="#icon" color="red"/><use href="#icon" color="blue"/></svg>`, actual => {
+  dataClose(actual.paints.map(p => p.fill.stops?.map(s => s.rgba)), [[[1, 0, 0, 1], [1, 0, 0, 1]], [[0, 0, 1, 1], [0, 0, 1, 1]]])
+}, { paintCount: 2 })
+add('a gradient outside a reused group keeps its original ancestry', `<svg color="blue"><defs><linearGradient id="g">${currentStops}</linearGradient><g id="icon"><rect width="4" height="5" fill="url(#g)"/></g></defs><use href="#icon" color="red"/></svg>`, actual => {
+  dataClose(actual.paints[0]!.fill.stops?.map(s => s.rgba), [[0, 0, 1, 1], [0, 0, 1, 1]])
+}, { paintCount: 1 })
+add('inherited paint retains the tree where the reference was specified', `<svg color="blue"><defs><g id="icon"><defs><linearGradient id="g">${currentStops}</linearGradient></defs><rect width="4" height="5"/></g></defs><use href="#icon" color="red" fill="url(#g)"/></svg>`, actual => {
+  dataClose(actual.paints[0]!.fill.stops?.map(s => s.rgba), [[0, 0, 1, 1], [0, 0, 1, 1]])
+}, { paintCount: 1 })
+add('tiny dash expansion is rejected before the drawing sink', '<svg><line x2="10" stroke="red" stroke-dasharray="1e-12 1e-12"/></svg>', undefined, { walked: false, paintCount: 0 })
+add('dash expansion is charged cumulatively across reused shapes', '<svg><defs><g id="d">' + '<line x2="10" stroke="red" stroke-dasharray="1 1"/>'.repeat(16) + '</g></defs>' + '<use href="#d"/>'.repeat(64) + '</svg>', undefined, { walked: false, paintCount: 606 })
+add('missing stroke paint does not expand an unused dash pattern', '<svg><line x2="10" stroke-dasharray="1e-12 1e-12"/></svg>', undefined, { paintCount: 1 })
+add('radial stroke keeps its own opacity and user-space coordinates', `<svg viewBox="0 0 100 50"><defs><radialGradient id="g" gradientUnits="userSpaceOnUse">${gradientStops}</radialGradient></defs><line x2="10" fill="none" stroke="url(#g)" stroke-opacity=".5" stroke-dasharray="2 3"/></svg>`, actual => {
+  dataClose(actual.paints[0]!.stroke, { kind: 'Radial', matrix: [1, 0, 0, 1, 0, 0], geometry: [50, 25, 50, 25, Math.hypot(100, 50) / Math.sqrt(2) / 2], stops: [{ offset: 0, rgba: [1, 0, 0, .5] }, { offset: 1, rgba: [0, 0, 1, .5] }] })
+}, { paintCount: 1 })
+add('one-stop gradient uses the ordinary solid drawing path', '<svg><defs><linearGradient id="g"><stop stop-color="red"/></linearGradient></defs><rect width="4" height="5" fill="url(#g)"/></svg>', actual => dataClose(actual.paints[0]!.fill, { none: false, rgba: [1, 0, 0, 1] }), { paintCount: 1 })
+add('singular gradient and overlapping radial circles have absent paint', `<svg><defs><linearGradient id="a" gradientTransform="scale(0)">${gradientStops}</linearGradient><radialGradient id="b" r="0">${gradientStops}</radialGradient></defs><rect width="4" height="5" fill="url(#a)" stroke="url(#b)"/></svg>`, actual => {
+  dataClose(actual.paints[0]!.fill, { none: true, rgba: [0, 0, 0, 0] }); dataClose(actual.paints[0]!.stroke, { none: true, rgba: [0, 0, 0, 0] })
+}, { paintCount: 1 })
+add('combined shape and gradient projection overflow omits the image', `<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x2="1000000">${gradientStops}</linearGradient></defs><rect width="1" height="1" transform="scale(1000000)" fill="url(#g)"/></svg>`, undefined, { walked: false, paintCount: 0 })
+add('nested reference searches the surrounding copy before the original', `<svg color="blue"><defs><g id="icon"><defs><linearGradient id="g">${currentStops}</linearGradient></defs><use href="#leaf"/></g><rect id="leaf" width="4" height="5" fill="url(#g)"/></defs><use href="#icon" color="red"/></svg>`, actual => {
+  dataClose(actual.paints[0]!.fill.stops?.map(s => s.rgba), [[1, 0, 0, 1], [1, 0, 0, 1]])
+}, { paintCount: 1 })
+add('an inherited nested reference stays in its declaring outer copy', `<svg color="blue"><defs><g id="icon"><defs><linearGradient id="g">${currentStops}</linearGradient></defs><use href="#leaf" fill="url(#g)"/></g><g id="leaf" color="green"><rect width="4" height="5" fill="inherit"/></g></defs><use href="#icon" color="red"/></svg>`, actual => {
+  dataClose(actual.paints[0]!.fill.stops?.map(s => s.rgba), [[1, 0, 0, 1], [1, 0, 0, 1]])
+}, { paintCount: 1 })
 for (const [name, content] of [
   ['visible text', '<text>pending</text>'],
-  ['gradient paint', '<defs><linearGradient id="g"><stop/></linearGradient></defs><rect width="1" height="1" fill="url(#g)"/>'],
   ['clip reference', '<defs><clipPath id="c"><rect width="1" height="1"/></clipPath></defs><rect width="1" height="1" clip-path="url(#c)"/>'],
   ['mask reference', '<defs><mask id="m"><rect width="1" height="1"/></mask></defs><rect width="1" height="1" mask="url(#m)"/>'],
   ['font metric query', '<rect width="1ex" height="2"/>'], ['special join', '<rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/>'],

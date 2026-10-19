@@ -15,38 +15,86 @@ struct Paint {
   std::array<double,5> geometry{};
   std::vector<Stop> stops;
 };
+// Ephemeral use-shadow scopes; the serialized model and source indices stay
+// immutable. Inherited paint references retain the scope of their declaration.
+struct Scope {
+  NSUInteger root;
+  NSDictionary *style;
+  Scope *parent;
+  NSMutableDictionary *computed=nil;
+};
+struct References { Scope *fill=nullptr, *stroke=nullptr; };
+inline References references(NSDictionary *specified, References inherited, Scope *scope) {
+  for (NSString *key in @[@"fill",@"stroke"]) {
+    id value=specified[key];
+    bool inherit=!value || [@[@"inherit",@"unset",@"revert",@"revert-layer"] containsObject:value];
+    if (!inherit) ([key isEqual:@"fill"] ? inherited.fill : inherited.stroke)=scope;
+  }
+  return inherited;
+}
 struct Resources {
   NSArray *nodes;
   std::array<NSInteger,512> parents{};
+  std::array<NSUInteger,512> ends{};
   NSMutableArray *computed;
+  size_t work=0, styles=0;
   explicit Resources(const UserRaycastMenuSVG::Model& model) : nodes(model.value[@"nodes"]), computed([NSMutableArray arrayWithCapacity:nodes.count]) {
     parents.fill(-1);
     for (NSUInteger i=0;i<nodes.count;++i) {
       [computed addObject:NSNull.null];
+      ends[i]=i+1;
       for (id child in nodes[i][@"children"]) if ([child isKindOfClass:NSNumber.class]) parents[[child unsignedIntegerValue]]=NSInteger(i);
     }
+    for (NSUInteger i=nodes.count;i>0;--i) if (parents[i-1]>=0) ends[NSUInteger(parents[i-1])]=std::max(ends[NSUInteger(parents[i-1])],ends[i-1]);
   }
-  NSDictionary *styleAt(NSUInteger index, size_t depth=0) {
+  bool charge(size_t count) { if (count>8192-work) return false; work+=count; return true; }
+  Scope *scopeAt(NSUInteger index, Scope *scope) {
+    while (scope && !(scope->root<=index && index<ends[scope->root])) scope=scope->parent;
+    return scope;
+  }
+  NSDictionary *styleAt(NSUInteger index, Scope *scope=nullptr, size_t depth=0) {
     if (index>=nodes.count || depth>32) return nil;
-    if (computed[index]!=NSNull.null) return computed[index];
-    NSDictionary *parent=parents[index]<0 ? UserRaycastMenuSVGStyle::initial() : styleAt(NSUInteger(parents[index]),depth+1);
+    scope=scopeAt(index,scope);
+    if (scope && index==scope->root) return scope->style;
+    id cached=scope ? scope->computed[@(index)] : computed[index];
+    if (cached && cached!=NSNull.null) return cached;
+    if (++styles>8192) return nil;
+    NSDictionary *parent=parents[index]<0 ? UserRaycastMenuSVGStyle::initial() : styleAt(NSUInteger(parents[index]),scope,depth+1);
     if (!parent) return nil;
     NSDictionary *node=nodes[index], *cascaded=UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent);
     if (UserRaycastMenuSVGStyle::needsFontQuery(node,cascaded)) return nil;
     auto style=UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
     if (!style) return nil;
-    computed[index]=*style; return *style;
+    if (scope) {
+      if (!scope->computed) scope->computed=[NSMutableDictionary dictionary];
+      scope->computed[@(index)]=*style;
+    } else computed[index]=*style;
+    return *style;
   }
 };
 inline Paint flat(const UserRaycastMenuSVGPaint::Solid& color) {
   Paint result; result.kind=color.none ? Kind::None : Kind::Solid; result.color=color; return result;
+}
+inline std::array<double,4> sample(const Paint& paint, double at) {
+  if (!std::isfinite(at) || paint.kind==Kind::None) return {};
+  if (paint.kind==Kind::Solid) return paint.color.rgba;
+  const auto& stops=paint.stops; if (stops.empty()) return {};
+  // upper_bound makes the later of coincident stops win at the boundary.
+  auto end=std::upper_bound(stops.begin(),stops.end(),at,[](double value,const Stop& stop) { return value<stop.offset; });
+  if (end==stops.begin()) return end->rgba;
+  if (end==stops.end()) return stops.back().rgba;
+  const auto& start=*(end-1); double ratio=(at-start.offset)/(end->offset-start.offset);
+  std::array<double,4> color{};
+  // SVG interpolates RGB and opacity independently, without premultiplication.
+  for (size_t i=0;i<4;++i) color[i]=start.rgba[i]+ratio*(end->rgba[i]-start.rgba[i]);
+  return color;
 }
 inline bool mappedPoint(const Matrix& matrix, double x, double y) {
   using UserRaycastMenuSVGGeometry::bounded;
   return bounded(x) && bounded(y) && bounded(matrix[0]*x+matrix[2]*y+matrix[4]) && bounded(matrix[1]*x+matrix[3]*y+matrix[5]);
 }
 inline std::optional<Paint> resolve(Resources& resources, id value, NSString *currentColor, double opacity,
-                                    const Box& box, double width, double height) {
+                                    const Box& box, double width, double height, Scope *scope=nullptr) {
   using namespace UserRaycastMenuSVGGeometry;
   if (!viewport({},width,height) || !bounded(opacity) || opacity<0 || opacity>1
     || !bounded(box.x) || !bounded(box.y) || !bounded(box.width) || !bounded(box.height) || box.width<0 || box.height<0
@@ -60,16 +108,17 @@ inline std::optional<Paint> resolve(Resources& resources, id value, NSString *cu
   NSUInteger reference=[value[@"ref"] unsignedIntegerValue]; NSDictionary *node=resources.nodes[reference];
   bool radial=[node[@"kind"] isEqual:@"radialGradient"];
   if (!radial && ![node[@"kind"] isEqual:@"linearGradient"]) return {};
+  if (!resources.charge(1)) return {};
   bool object=[node[@"units"] isEqual:@"objectBoundingBox"];
   if (object && (!box.width || !box.height)) return Paint{};
   Paint result; result.kind=radial ? Kind::Radial : Kind::Linear;
-  // A definition inherits from its original tree. A use instance supplies the
-  // referencing viewport/bounds, but does not replace that style ancestry.
-  NSDictionary *style=resources.styleAt(reference); if (!style) return {};
+  scope=resources.scopeAt(reference,scope);
+  NSDictionary *style=resources.styleAt(reference,scope); if (!style) return {};
   double previous=0;
   for (NSNumber *child in node[@"children"]) {
     NSDictionary *stop=resources.nodes[child.unsignedIntegerValue]; if (![stop[@"kind"] isEqual:@"stop"]) continue;
-    NSDictionary *stopStyle=resources.styleAt(child.unsignedIntegerValue); if (!stopStyle) return {};
+    if (!resources.charge(1)) return {};
+    NSDictionary *stopStyle=resources.styleAt(child.unsignedIntegerValue,scope); if (!stopStyle) return {};
     auto color=UserRaycastMenuSVGPaint::solid(stopStyle[@"stop-color"],stopStyle[@"color"],[stopStyle[@"stop-opacity"] doubleValue]*opacity);
     if (!color || color->none) return {};
     previous=std::max(previous,[stop[@"offset"] doubleValue]); result.stops.push_back(Stop{previous,color->rgba});

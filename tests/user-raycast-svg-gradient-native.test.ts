@@ -56,6 +56,14 @@ int main() {
       [stops addObject:@{ @"offset": @(stop.offset), @"rgba": rgba }];
     }
     NSMutableDictionary *paintData=[@{@"kind":kindName(paint->kind),@"matrix":matrixArray(paint->matrix),@"geometry":geometry,@"stops":stops} mutableCopy];
+    if (input[@"samples"]) {
+      NSMutableArray *samples=[NSMutableArray array];
+      for (NSNumber *at in input[@"samples"]) {
+        NSMutableArray *rgba=[NSMutableArray array]; for (double v:sample(*paint,at.doubleValue)) [rgba addObject:@(v)];
+        [samples addObject:rgba];
+      }
+      paintData[@"samples"]=samples;
+    }
     if (paint->kind==Kind::None || paint->kind==Kind::Solid) {
       NSMutableArray *rgba=[NSMutableArray array]; for(double channel:paint->color.rgba) [rgba addObject:@(channel)];
       paintData[@"color"]=@{@"none":@(paint->color.none),@"rgba":rgba};
@@ -71,8 +79,8 @@ int main() {
   return 0;
 }`
 
-type Paint = { kind: string; matrix: number[]; geometry: number[]; stops: { offset: number; rgba: number[] }[]; color?: { none: boolean; rgba: number[] } }
-type Vector = { name: string; svg: string; expected: Paint | null; paint?: string }
+type Paint = { kind: string; matrix: number[]; geometry: number[]; stops: { offset: number; rgba: number[] }[]; color?: { none: boolean; rgba: number[] }; samples?: number[][] }
+type Vector = { name: string; svg: string; expected: Paint | null; paint?: string; samples?: number[] }
 const identity = [1, 0, 0, 1, 0, 0], zeros = [0, 0, 0, 0, 0]
 const stops = [{ offset: 0, rgba: [1, 0, 0, 1] }, { offset: 1, rgba: [0, 0, 1, 1] }]
 const base: Paint = { kind: 'Linear', matrix: [40, 0, 0, 60, 10, 20], geometry: [0, 0, 1, 0, 0], stops }
@@ -121,6 +129,11 @@ add('mapped gradient coordinates above the bound are rejected', xml('x2="1000000
 add('composed gradient transform overflow is rejected', xml('gradientTransform="scale(1000000000)"'), null)
 add('font-relative gradient coordinate overflow is rejected', xml('font-size="1000000000" x2="2em" gradientUnits="userSpaceOnUse"'), null)
 add('gradient ex coordinates await actual font metrics', xml('x2="1ex"'), null)
+vectors.push({ name: 'RGB and opacity interpolate without premultiplication', svg: xml('', '<stop stop-color="transparent"/><stop offset="1" stop-color="red"/>'), samples: [.5], expected: { ...base, stops: [{ offset: 0, rgba: [0, 0, 0, 0] }, { offset: 1, rgba: [1, 0, 0, 1] }], samples: [[.5, 0, 0, .5]] } })
+vectors.push({ name: 'linear samples interpolate and pad both ends', svg: xml(), samples: [-1, 0, .25, .5, 1, 2], expected: { ...base, samples: [[1, 0, 0, 1], [1, 0, 0, 1], [.75, 0, .25, 1], [.5, 0, .5, 1], [0, 0, 1, 1], [0, 0, 1, 1]] } })
+vectors.push({ name: 'coincident stops select the later color at the discontinuity', svg: xml('', '<stop offset=".8" stop-color="red"/><stop offset=".2" stop-color="blue"/>'), samples: [.79, .8, 1], expected: { ...base, stops: [{ offset: .8, rgba: [1, 0, 0, 1] }, { offset: .8, rgba: [0, 0, 1, 1] }], samples: [[1, 0, 0, 1], [0, 0, 1, 1], [0, 0, 1, 1]] } })
+vectors.push({ name: 'equal initial stop offsets choose the last at zero', svg: xml('', '<stop stop-color="red"/><stop stop-color="blue"/><stop offset="1" stop-color="white"/>'), samples: [-.1, 0, .5, 1], expected: { ...base, stops: [{ offset: 0, rgba: [1, 0, 0, 1] }, { offset: 0, rgba: [0, 0, 1, 1] }, { offset: 1, rgba: [1, 1, 1, 1] }], samples: [[1, 0, 0, 1], [0, 0, 1, 1], [.5, .5, 1, 1], [1, 1, 1, 1]] } })
+vectors.push({ name: 'stop locations inside the vector pad up to each end', svg: xml('', '<stop offset=".2" stop-color="red"/><stop offset=".8" stop-color="blue"/>'), samples: [.1, .5, .9], expected: { ...base, stops: [{ offset: .2, rgba: [1, 0, 0, 1] }, { offset: .8, rgba: [0, 0, 1, 1] }], samples: [[1, 0, 0, 1], [.5, 0, .5, 1], [0, 0, 1, 1]] } })
 
 function dataClose(actual: unknown, expected: unknown, label: string): void {
   if (typeof expected === 'number') { assert.ok(typeof actual === 'number' && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-10, `${label}: ${actual} != ${expected}`); return }
@@ -168,7 +181,7 @@ test('native SVG linear gradients resolve normalized paint and object-bounds map
     assert.equal(built.stderr, '')
 
     const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
-    const input = vectors.map(vector => JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), paint: vector.paint })).join('\n') + '\n'
+    const input = vectors.map(vector => JSON.stringify({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), paint: vector.paint, samples: vector.samples })).join('\n') + '\n'
     const result = await runOwned(reader, input, 15_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `Foundation native reader failed (${result.signal ?? result.code}): ${result.stderr}`)
     assert.equal(result.stderr, '')

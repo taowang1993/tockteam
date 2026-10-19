@@ -3,6 +3,9 @@
 #include "user-raycast-menu-svg-primitives.h"
 #include "user-raycast-menu-svg-paint.h"
 #include "user-raycast-menu-svg-style.h"
+#include "user-raycast-menu-svg-bounds.h"
+#include "user-raycast-menu-svg-gradient.h"
+#include "user-raycast-menu-svg-work.h"
 
 // Walk the already validated model directly. The sink is either the native
 // drawing context or a data-only test observer; no second scene is serialized.
@@ -22,10 +25,10 @@ inline bool boundary(const Clip& clip) {
     && point(clip.matrix,b.x,b.y+b.height) && point(clip.matrix,b.x+b.width,b.y+b.height);
 }
 inline bool shapeBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive, const Matrix& matrix,
-                        const UserRaycastMenuSVGPaint::Solid& stroke, const UserRaycastMenuSVGPaint::Stroke& metrics) {
+                        bool stroke, const UserRaycastMenuSVGPaint::Stroke& metrics) {
   using UserRaycastMenuSVGPrimitives::Kind;
   using UserRaycastMenuSVGGeometry::bounded;
-  double reach = stroke.none ? 0 : metrics.width*.5*std::max(2.0, metrics.miter);
+  double reach = !stroke ? 0 : metrics.width*.5*std::max(2.0, metrics.miter);
   if (!bounded(reach)) return false;
   const auto& v = primitive.values;
   auto check = [&](double x, double y) { return point(matrix,x,y,reach); };
@@ -34,12 +37,12 @@ inline bool shapeBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive
   if (primitive.kind == Kind::Line) {
     // Quartz's degenerate capped/dashed subpaths need a separate fidelity
     // check. Omit the whole optional SVG instead of silently losing a dot.
-    if (!stroke.none && metrics.width && metrics.cap && v[0]==v[2] && v[1]==v[3]) return false;
+    if (stroke && metrics.width && metrics.cap && v[0]==v[2] && v[1]==v[3]) return false;
     return check(v[0],v[1]) && check(v[2],v[3]);
   }
   if (primitive.kind == Kind::Path) {
     double x = 0, y = 0, startX = 0, startY = 0; bool started = false, segment = false;
-    bool capped = !stroke.none && metrics.width && metrics.cap;
+    bool capped = stroke && metrics.width && metrics.cap;
     for (NSArray *command in primitive.path) {
       NSUInteger kind = [command[0] unsignedIntegerValue];
       if (kind==0) {
@@ -60,6 +63,15 @@ inline bool shapeBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive
   }
   return true;
 }
+inline bool paintBounds(const UserRaycastMenuSVGGradient::Paint& paint, const Matrix& matrix) {
+  using namespace UserRaycastMenuSVGGradient;
+  if (paint.kind==Kind::None || paint.kind==Kind::Solid) return true;
+  auto mapped=UserRaycastMenuSVGGeometry::multiply(matrix,paint.matrix); if (!mapped) return false;
+  const auto& v=paint.geometry;
+  if (paint.kind==Kind::Linear) return mappedPoint(*mapped,v[0],v[1]) && mappedPoint(*mapped,v[2],v[3]);
+  return mappedPoint(*mapped,v[0]-v[4],v[1]-v[4]) && mappedPoint(*mapped,v[0]+v[4],v[1]-v[4])
+    && mappedPoint(*mapped,v[0]-v[4],v[1]+v[4]) && mappedPoint(*mapped,v[0]+v[4],v[1]+v[4]);
+}
 struct Budget {
   size_t nodes=0, commands=0, offscreen=0, pixels=1024;
   bool shape(size_t count) { if (count>32768-commands) return false; commands+=count; return true; }
@@ -77,14 +89,16 @@ struct InstanceSize { std::optional<double> width, height; };
 template<class Sink> struct Walker {
   NSArray *nodes;
   Sink& sink;
+  UserRaycastMenuSVGGradient::Resources& resources;
   Budget budget;
   std::array<bool,512> active{};
   bool visit(NSUInteger index, NSDictionary *parent, Matrix matrix, double width, double height, size_t depth,
-             bool instanced=false, InstanceSize overrideSize={}) {
+             bool instanced=false, InstanceSize overrideSize={}, UserRaycastMenuSVGGradient::Scope *tree=nullptr,
+             UserRaycastMenuSVGGradient::References inheritedRefs={}) {
     using namespace UserRaycastMenuSVGGeometry;
     NSDictionary *node = nodes[index]; NSString *kind = node[@"kind"];
     if (([kind isEqual:@"symbol"] && !instanced) || UserRaycastMenuSVG::one(kind,@[@"defs",@"title",@"desc",@"linearGradient",@"radialGradient",@"stop",@"clipPath",@"mask"])) return true;
-    if (depth>64 || active[index] || ++budget.nodes>8192) return false;
+    if (depth>64 || active[index] || ++budget.nodes>8192-resources.work) return false;
     active[index]=true; Active visiting{active,index};
     NSDictionary *cascaded = UserRaycastMenuSVGStyle::cascade(node[@"style"] ?: @{},parent);
     // Actual x-height queries belong to the later font renderer slice.
@@ -92,6 +106,9 @@ template<class Sink> struct Walker {
     auto computed = UserRaycastMenuSVGStyle::compute(cascaded,[parent[@"font-size"][0] doubleValue],0,[parent[@"font-weight"] doubleValue],0);
     if (!computed) return false;
     NSDictionary *style = *computed;
+    UserRaycastMenuSVGGradient::Scope clone{index,style,tree};
+    if (instanced) tree=&clone;
+    auto refs=UserRaycastMenuSVGGradient::references(node[@"style"] ?: @{},inheritedRefs,tree);
     double em = [style[@"font-size"][0] doubleValue], opacity = [style[@"opacity"] doubleValue];
     if (opacity==0) return true;
     if (![style[@"clip-path"] isEqual:@"none"] || ![style[@"mask"] isEqual:@"none"]) return false;
@@ -154,24 +171,32 @@ template<class Sink> struct Walker {
     }
     bool container=instance || viewportNode || [kind isEqual:@"g"];
     std::optional<UserRaycastMenuSVGPrimitives::Primitive> primitive;
-    std::optional<UserRaycastMenuSVGPaint::Solid> fill,stroke;
+    std::optional<UserRaycastMenuSVGGradient::Paint> fill,stroke;
     std::optional<UserRaycastMenuSVGPaint::Stroke> metrics;
     if (!container) {
       primitive=UserRaycastMenuSVGPrimitives::resolve(node,width,height,em,0); if (!primitive) return false;
       if (primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Empty) return true;
-      fill=UserRaycastMenuSVGPaint::solid(style[@"fill"],style[@"color"],[style[@"fill-opacity"] doubleValue]);
-      stroke=UserRaycastMenuSVGPaint::solid(style[@"stroke"],style[@"color"],[style[@"stroke-opacity"] doubleValue]);
+      auto bounds=UserRaycastMenuSVGBounds::resolve(*primitive); if (!bounds) return false;
+      fill=UserRaycastMenuSVGGradient::resolve(resources,style[@"fill"],style[@"color"],[style[@"fill-opacity"] doubleValue],bounds->box,width,height,refs.fill);
+      stroke=UserRaycastMenuSVGGradient::resolve(resources,style[@"stroke"],style[@"color"],[style[@"stroke-opacity"] doubleValue],bounds->box,width,height,refs.stroke);
       metrics=UserRaycastMenuSVGPaint::stroke(style,width,height,em,0);
-      if (!fill||!stroke||!metrics||!shapeBounds(*primitive,matrix,*stroke,*metrics)) return false;
+      if (!fill||!stroke||!metrics || budget.nodes>8192-resources.work
+        || !shapeBounds(*primitive,matrix,stroke->kind!=UserRaycastMenuSVGGradient::Kind::None,*metrics)
+        || !paintBounds(*fill,matrix) || !paintBounds(*stroke,matrix)) return false;
+      auto phase=UserRaycastMenuSVGWork::dashPhase(*metrics); if (!phase) return false; metrics->phase=*phase;
+      if (stroke->kind!=UserRaycastMenuSVGGradient::Kind::None) {
+        auto expanded=UserRaycastMenuSVGWork::dashCommands(*primitive,*metrics);
+        if (!expanded || !budget.shape(*expanded)) return false;
+      }
       size_t commands=primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Path ? primitive->path.count : primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Rectangle ? 10 : primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Ellipse ? 6 : 2;
       if (!budget.shape(commands)) return false;
     }
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;
     Scope<Sink> scope{sink,opacity<1};
-    if (instance) return visit(NSUInteger(target),style,matrix,width,height,depth+1,true,instanceSize);
+    if (instance) return visit(NSUInteger(target),style,matrix,width,height,depth+1,true,instanceSize,tree,refs);
     if (container) {
-      for (NSNumber *child in node[@"children"]) if (!visit(child.unsignedIntegerValue,style,matrix,width,height,depth+1)) return false;
+      for (NSNumber *child in node[@"children"]) if (!visit(child.unsignedIntegerValue,style,matrix,width,height,depth+1,false,{},tree,refs)) return false;
       return true;
     }
     return sink.paint(*primitive,matrix,*fill,*stroke,*metrics,[style[@"fill-rule"] isEqual:@"evenodd"]);
@@ -180,7 +205,8 @@ template<class Sink> struct Walker {
 template<class Sink> bool walk(const UserRaycastMenuSVG::Model& model, Sink& sink) {
   // Only models returned by the strict reader may enter this function. Both
   // production and the data-only test fixture use that same admission gate.
-  Walker<Sink> walker{model.value[@"nodes"],sink,{}};
+  UserRaycastMenuSVGGradient::Resources resources(model);
+  Walker<Sink> walker{model.value[@"nodes"],sink,resources,{}};
   return walker.visit(0,UserRaycastMenuSVGStyle::initial(),Matrix{1,0,0,-1,0,32},32,32,0);
 }
 }
