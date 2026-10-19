@@ -1,5 +1,6 @@
 #pragma once
 #import <AppKit/AppKit.h>
+#import <CoreGraphics/CoreGraphics.h>
 #import <ImageIO/ImageIO.h>
 #include <cerrno>
 #include <cmath>
@@ -39,14 +40,12 @@ static size_t appendImage(void *context, const void *bytes, size_t count) {
   if (count > ImageOutputBytes - output.length) return 0;
   [output appendBytes:bytes length:count]; return count;
 }
-static NSData *fileImageTIFF(NSString *path) {
-  NSData *bytes = fileImageBytes(path);
-  if (!bytes) return nil;
+static CGImageRef rasterImage(NSData *bytes, NSDictionary **properties) {
   NSDictionary *options = @{(__bridge NSString *)kCGImageSourceShouldCache: @NO, (__bridge NSString *)kCGImageSourceShouldAllowFloat: @NO};
   CGImageSourceRef source = CGImageSourceCreateWithData((__bridge CFDataRef)bytes, (__bridge CFDictionaryRef)options);
-  if (!source) return nil;
-  NSDictionary *properties = CFBridgingRelease(CGImageSourceCopyPropertiesAtIndex(source, 0, (__bridge CFDictionaryRef)options));
-  id rawWidth = properties[(__bridge NSString *)kCGImagePropertyPixelWidth], rawHeight = properties[(__bridge NSString *)kCGImagePropertyPixelHeight];
+  if (!source) return nullptr;
+  *properties = CFBridgingRelease(CGImageSourceCopyPropertiesAtIndex(source, 0, (__bridge CFDictionaryRef)options));
+  id rawWidth = (*properties)[(__bridge NSString *)kCGImagePropertyPixelWidth], rawHeight = (*properties)[(__bridge NSString *)kCGImagePropertyPixelHeight];
   double width = [rawWidth isKindOfClass:NSNumber.class] ? [rawWidth doubleValue] : 0;
   double height = [rawHeight isKindOfClass:NSNumber.class] ? [rawHeight doubleValue] : 0;
   size_t frames = CGImageSourceGetCount(source);
@@ -55,10 +54,60 @@ static NSData *fileImageTIFF(NSString *path) {
     && frames >= 1 && frames <= 128 && CGImageSourceGetStatusAtIndex(source, 0) == kCGImageStatusComplete;
   CGImageRef image = bounded ? CGImageSourceCreateImageAtIndex(source, 0, (__bridge CFDictionaryRef)options) : nullptr;
   CFRelease(source);
-  if (!image) return nil;
+  if (!image) return nullptr;
   if (CGImageGetWidth(image) != width || CGImageGetHeight(image) != height || CGImageGetBytesPerRow(image) > ImageOutputBytes / CGImageGetHeight(image)) {
-    CGImageRelease(image); return nil;
+    CGImageRelease(image); return nullptr;
   }
+  return image;
+}
+static BOOL finiteBox(CGRect box) {
+  return !CGRectIsNull(box) && !CGRectIsInfinite(box) && std::isfinite(box.origin.x) && std::isfinite(box.origin.y)
+    && std::isfinite(box.size.width) && std::isfinite(box.size.height) && box.size.width > 0 && box.size.height > 0;
+}
+static CGImageRef pdfImage(NSData *bytes) {
+  // Use only captured bytes: no file/URL provider, document actions, password prompts or unlocking.
+  CGDataProviderRef provider = CGDataProviderCreateWithCFData((__bridge CFDataRef)bytes);
+  CGPDFDocumentRef document = provider ? CGPDFDocumentCreateWithProvider(provider) : nullptr;
+  if (provider) CGDataProviderRelease(provider);
+  if (!document) return nullptr;
+  CGContextRef context = nullptr;
+  @try {
+    size_t pages = CGPDFDocumentGetNumberOfPages(document);
+    if (CGPDFDocumentIsEncrypted(document) || !CGPDFDocumentIsUnlocked(document) || pages < 1 || pages > 128) return nullptr;
+    CGPDFPageRef page = CGPDFDocumentGetPage(document, 1);
+    if (!page) return nullptr;
+    CGRect media = CGPDFPageGetBoxRect(page, kCGPDFMediaBox), crop = CGPDFPageGetBoxRect(page, kCGPDFCropBox);
+    if (!finiteBox(media) || !finiteBox(crop)) return nullptr;
+    CGRect effective = CGRectIntersection(media, crop);
+    if (!finiteBox(effective)) return nullptr;
+    int rotation = CGPDFPageGetRotationAngle(page) % 360;
+    if (rotation < 0) rotation += 360;
+    if (rotation % 90) return nullptr;
+    BOOL sideways = rotation == 90 || rotation == 270;
+    double width = std::ceil(sideways ? effective.size.height : effective.size.width);
+    double height = std::ceil(sideways ? effective.size.width : effective.size.height);
+    if (!std::isfinite(width) || !std::isfinite(height) || width < 1 || height < 1 || width > ImageSide || height > ImageSide
+      || width * height > ImagePixels || width * height > ImageOutputBytes / 4) return nullptr;
+    CGColorSpaceRef color = CGColorSpaceCreateDeviceRGB();
+    context = color ? CGBitmapContextCreate(nullptr, (size_t)width, (size_t)height, 8, (size_t)width * 4, color,
+      kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big) : nullptr;
+    if (color) CGColorSpaceRelease(color);
+    if (!context) return nullptr;
+    CGRect canvas = CGRectMake(0, 0, width, height);
+    CGContextClearRect(context, canvas);
+    CGContextConcatCTM(context, CGPDFPageGetDrawingTransform(page, kCGPDFCropBox, canvas, 0, true));
+    CGContextClipToRect(context, effective);
+    CGContextDrawPDFPage(context, page);
+    return CGBitmapContextCreateImage(context);
+  } @finally { if (context) CGContextRelease(context); CGPDFDocumentRelease(document); }
+}
+static NSData *fileImageTIFF(NSString *path) {
+  NSData *bytes = fileImageBytes(path);
+  if (!bytes) return nil;
+  NSDictionary *properties = nil;
+  BOOL pdf = bytes.length >= 5 && memcmp(bytes.bytes, "%PDF-", 5) == 0;
+  CGImageRef image = pdf ? pdfImage(bytes) : rasterImage(bytes, &properties);
+  if (!image) return nil;
   NSMutableData *output = [NSMutableData new];
   CGDataConsumerCallbacks callbacks = {appendImage, nullptr};
   CGDataConsumerRef consumer = CGDataConsumerCreate((__bridge void *)output, &callbacks);
@@ -115,7 +164,7 @@ static NSDictionary<NSString *, NSData *> *prepare(NSString *wire, BOOL *clear) 
     if (!url) return nil;
     values[NSPasteboardTypeFileURL] = [url.absoluteString dataUsingEncoding:NSUTF8StringEncoding];
     values[NSPasteboardTypeString] = [url.path dataUsingEncoding:NSUTF8StringEncoding];
-    // ImageIO recognizes file contents, including JPEG/GIF/etc.; filename extensions grant no decoding authority.
+    // ImageIO and the PDF renderer recognize captured contents; filename extensions grant no decoding authority.
     // Missing, unreadable, oversized or undecodable images still copy as ordinary files.
     NSData *image = fileImageTIFF(content[@"file"]);
     if (image) values[NSPasteboardTypeTIFF] = image;

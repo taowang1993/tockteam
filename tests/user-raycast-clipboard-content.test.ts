@@ -7,6 +7,7 @@ import { dirname, join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { deflateSync } from 'node:zlib'
+import { clipboardPDF } from './fixtures/user-raycast-clipboard-pdf.ts'
 
 const { userRaycastMacToolchain } = await import(new URL('../scripts/user-raycast-applications-build.mjs', import.meta.url).href)
 const { stopOwnedChild } = await import(new URL('../scripts/trusted-raycast-process.mjs', import.meta.url).href)
@@ -38,7 +39,7 @@ test('native Clipboard content prepares all representations without an applicati
     const [clang, sdk] = userRaycastMacToolchain(), output = join(root, 'fixture.node')
     const headers = resolve(dirname(process.execPath), '../include/node')
     compiler = spawn(clang + '++', ['-mmacosx-version-min=12.0', '-isysroot', sdk, '-std=c++17', '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror',
-      '-bundle', '-undefined', 'dynamic_lookup', '-I', headers, '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'ImageIO',
+      '-bundle', '-undefined', 'dynamic_lookup', '-I', headers, '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'ImageIO', '-framework', 'CoreGraphics',
       fileURLToPath(new URL('./fixtures/user-raycast-clipboard-content.mm', import.meta.url)), '-o', output], {
       shell: false, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: root, CLANG_MODULE_CACHE_PATH: join(root, 'modules') },
     })
@@ -80,6 +81,15 @@ test('native Clipboard content prepares all representations without an applicati
       const jpeg = join(root, 'image-without-extension'); writeFileSync(jpeg, Buffer.from(fixture.fixtureJPEG(), 'base64'))
       const jpegImage = prepare({ file: jpeg }).images['public.tiff']
       assert.equal(jpegImage?.width, 2); assert.equal(jpegImage?.height, 1)
+    })
+    await t.test('PDF file bytes add a first-page image while retaining the file and concealed marker', () => {
+      const path = join(root, '文档 without extension'); writeFileSync(path, clipboardPDF({ pages: 2 }))
+      const content = prepare({ file: path }, true)
+      assert.equal(content.hasApplication, false)
+      assert.equal(text(content, 'public.file-url'), pathToFileURL(path).href)
+      assert.equal(text(content, 'public.utf8-plain-text'), path)
+      assert.equal(content.types['org.nspasteboard.ConcealedType'], '')
+      assert.deepEqual(content.images['public.tiff'], { width: 2, height: 1, rgba: [255, 0, 0, 255, 0, 255, 0, 255] })
     })
     await t.test('directories, symlinks, undecodable and oversized files remain file copies without decoding', () => {
       const folder = join(root, 'folder'), bad = join(root, 'bad.png'), huge = join(root, 'huge.png'), link = join(root, 'link.png'), largePixels = join(root, 'dimensions.png')
