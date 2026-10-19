@@ -161,3 +161,15 @@ test('queued arguments and fallback text are copied and frozen before open, with
     assert.equal(failures[0]?.length, 1)
   } finally { queue.cancel() }
 })
+
+test('background request failures carry only a non-focusing disposition and no private error', async () => {
+  const failures: unknown[][] = []
+  const queue = new UserRaycastDeepLinkQueue({ ready: () => true, open: async () => { throw Error('private background error') },
+    fail: async (...args: unknown[]) => { failures.push(args) },
+  })
+  try {
+    queue.offer(link('background', '?launchType=background')); await queue.flush()
+    assert.equal(failures.length, 1); assert.equal(failures[0]?.length, 2)
+    assert.ok(failures[0]?.[0] instanceof AbortSignal); assert.equal(failures[0]?.[1], true)
+  } finally { queue.cancel() }
+})

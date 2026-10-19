@@ -26,7 +26,10 @@ import { buildUserRaycastSource } from './user-raycast-source-build.ts'
 import { UserRaycastManager } from './user-raycast-manager.ts'
 import { UserRaycastCommandOwner } from './user-raycast-command-owner.ts'
 import { UserRaycastMenuRefreshScheduler } from './user-raycast-menu-refresh-scheduler.ts'
-import { UserRaycastCommandLaunchError } from './user-raycast-launch.ts'
+import { UserRaycastCommandLaunchError, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
+import { isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments } from './user-raycast-deep-link.ts'
+import { resolveUserRaycastDeepLinkTarget } from './user-raycast-deep-link-target.ts'
+import { UserRaycastDeepLinkQueue } from './user-raycast-deep-link-queue.ts'
 import { requestUserRaycastFinderReveal } from './user-raycast-finder.ts'
 import { requestUserRaycastFileOpen } from './user-raycast-open.ts'
 import { requestUserRaycastTrash } from './user-raycast-trash.ts'
@@ -612,6 +615,8 @@ let closeToTrayNoticeShown = false
 let transitioning = false
 let queuedPaths: string[] = []
 let queuedProtocolUrls: string[] = []
+let userRaycastLinksReady = false
+let userRaycastLinkWindow: BrowserWindow | undefined
 let tockTutorPreviousThemeSource: 'system' | 'light' | 'dark' | undefined
 let trustedRaycast: TrustedRaycastManager | undefined
 let userRaycast: UserRaycastCommandOwner | undefined
@@ -683,6 +688,98 @@ const runtimeStartGate = new RuntimeStartGate<void>()
 const launcherWindowRegistry = new LauncherWindowRegistry()
 const execFileAsync = promisify(execFile)
 const launcherToggleQueue = new LauncherToggleIntentQueue()
+const userRaycastLinks = new UserRaycastDeepLinkQueue({
+  ready: () => userRaycastLinksReady && !quitting,
+  open: openUserRaycastDeepLink,
+  fail: showUserRaycastDeepLinkFailure,
+})
+
+function captureUserRaycastDeepLinks(argv: readonly string[], additionalData: unknown): boolean {
+  const urls = userRaycastDeepLinkArguments(argv, additionalData)
+  if (!quitting) for (const url of urls) userRaycastLinks.offer(url)
+  return urls.length > 0 || argv.some(isUserRaycastDeepLinkProtocol)
+}
+
+async function showUserRaycastDeepLinkFailure(signal: AbortSignal, background = false): Promise<void> {
+  if (signal.aborted || quitting || trustedRaycastDenyEffectsProofEnabled || !app.isReady()) return
+  if (background) {
+    const body = 'The command link could not be opened. Check that its extension is installed, approved, and enabled, then try again.'
+    if (Notification.isSupported()) new Notification({ title: 'Command Link Unavailable', body, silent: true }).show()
+    else appendLog('desktop', body)
+    return
+  }
+  const options: Electron.MessageBoxOptions = {
+    title: 'Command Link Unavailable', type: 'warning', buttons: ['OK'], signal,
+    message: 'The command link could not be opened.',
+    detail: 'Check that the link is valid and its extension is installed, approved, and enabled, then try again. If several links arrived at once, open them one at a time.',
+  }
+  const parent = mainWindow
+  if (parent && !parent.isDestroyed()) await dialog.showMessageBox(parent, options)
+  else await dialog.showMessageBox(options)
+}
+
+async function openUserRaycastDeepLink(intent: UserRaycastCommandLaunch, signal: AbortSignal): Promise<void> {
+  const catalog = userRaycastCatalog, commandOwner = userRaycast, controller = launcherController, selection = userRaycastSelection
+  if (!catalog || !commandOwner || !controller || !selection) throw new UserRaycastCommandLaunchError('unavailable')
+  const available = () => !quitting && !signal.aborted && !trustedRaycastDenyEffectsProofEnabled
+    && userRaycastCatalog === catalog && userRaycast === commandOwner && launcherController === controller && userRaycastSelection === selection
+    && !selection.busy && !selection.preferencesOpen && !userRaycastSourceBusy
+  const check = (current: () => boolean) => { if (!current()) throw new UserRaycastCommandLaunchError('cancelled') }
+  const resolutionGeneration = launcherOwnerGeneration
+  const resolving = () => available() && resolutionGeneration === launcherOwnerGeneration
+  check(resolving)
+  await launcherOwnerReady
+  check(resolving)
+  const target = await resolveUserRaycastDeepLinkTarget(catalog, intent, resolving)
+  check(resolving)
+  const existingWindow = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed()
+    && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+  const preparing = () => available() && (existingWindow === undefined || resolutionGeneration === launcherOwnerGeneration)
+  const preparedWindow = await controller.prepare(preparing)
+  check(preparing)
+  const window = BrowserWindow.getAllWindows().find(window => window === preparedWindow && !window.isDestroyed() && !window.webContents.isDestroyed()
+    && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher')
+  if (!window) throw new UserRaycastCommandLaunchError('cancelled')
+  // Only a new hidden window may advance through its first document load.
+  if (existingWindow ? window !== existingWindow : launcherOwnerGeneration > resolutionGeneration + 1) throw new UserRaycastCommandLaunchError('cancelled')
+  userRaycastLinkWindow = window
+  try {
+    const generation = launcherOwnerGeneration
+    const current = () => available() && generation === launcherOwnerGeneration && !window.isDestroyed() && !window.webContents.isDestroyed()
+      && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
+    check(current)
+    await launcherOwnerReady
+    check(current)
+    const review = () => {
+      check(current)
+      catalog.reviewSelection(target.installationId, target.digest)
+      return target.install.prepareCommandLaunch(target.command, target.input, target.digest)
+    }
+    const reviewed = review()
+    if (target.mode !== 'no-view' || target.input.launchType !== 'background') {
+      await controller.show(current)
+      check(current)
+      if (!window.isVisible()) throw new UserRaycastCommandLaunchError('cancelled')
+    }
+    if (target.mode === 'menu-bar') {
+      const release = controller.retainForDialog(window.webContents.id)
+      try {
+        check(current)
+        const decision = await dialog.showMessageBox(window, {
+          title: 'Start Menu Command', type: 'warning', buttons: ['Start Menu and Save Inputs', 'Cancel'], defaultId: 1, cancelId: 1, signal,
+          message: 'Start this menu command and save its inputs?',
+          detail: `TockTeam saves this command's arguments and fallback text, including any passwords, for future menu runs.\n\nCommand: ${reviewed.ownerOrAuthorName ?? 'Unknown Creator'} / ${reviewed.candidate.extensionId} / ${target.command}\nSHA-256: ${target.digest}`,
+        })
+        check(current)
+        if (decision.response !== 0) return
+      } finally { release() }
+    }
+    review()
+    check(current)
+    await commandOwner.startInstalledCommand(Object.freeze({ webContentsId: window.webContents.id }), target.install, target.command, target.input, target.digest)
+    if (target.mode === 'menu-bar') restoreUserRaycastMenus()
+  } finally { if (userRaycastLinkWindow === window) userRaycastLinkWindow = undefined }
+}
 
 async function launchTrustedLauncherTerminal(
   platform: LauncherTerminalPlatform,
@@ -2931,6 +3028,10 @@ function initializeLauncher(): void {
   }
   launcherRescan = rescan
   const onWindowCleared = (window: { webContents: { id: number } }): void => {
+    if (userRaycastLinkWindow?.webContents.id === window.webContents.id) {
+      userRaycastLinkWindow = undefined
+      userRaycastLinks.cancel()
+    }
     trustedRaycastOrigin.clear()
     userRaycastApplications.clear()
     const owner = { role: 'launcher' as const, webContentsId: window.webContents.id }
@@ -3000,6 +3101,7 @@ function initializeLauncher(): void {
   controller = nextController
   launcherController = nextController
   launcherCoreFlush = async () => {
+    userRaycastLinks.cancel()
     userRaycastSelection?.dismissPreferences()
     userRaycastFetchAbort?.abort()
     userRaycastBuildAbort?.abort()
@@ -3924,6 +4026,7 @@ function flushQueuedPaths(): void {
 function flushQueuedOpenRequests(): void {
   flushQueuedPaths()
   flushQueuedProtocols()
+  void userRaycastLinks.flush()
 }
 
 let runtimeStopPromise: Promise<void> | undefined
@@ -4352,6 +4455,8 @@ function requestSecureQuit(_reason: 'native-quit' | 'tray' | 'launcher-command-q
   if (secureTeardownPromise !== undefined) return secureTeardownPromise
   secureTeardownPromise = (async () => {
     quitting = true
+    userRaycastLinksReady = false
+    userRaycastLinks.cancel()
     invalidateAllLauncherProviders('launcher-shutdown')
     await launcherWorkflow?.waitForIdle()
     runtimeStartGate.close()
@@ -4802,7 +4907,10 @@ async function bootstrap(): Promise<void> {
       throw new Error('legacy Desktop state migration is incomplete; refusing to start')
     }
   }
-  if (app.isPackaged && !launcherProofMode.installedFirstUse) app.setAsDefaultProtocolClient('tocktutor')
+  if (app.isPackaged && !launcherProofMode.installedFirstUse) {
+    app.setAsDefaultProtocolClient('tocktutor')
+    if (process.platform === 'darwin') app.setAsDefaultProtocolClient('tockteam')
+  }
   initializeDesktopPicker()
   app.setAboutPanelOptions({
     applicationName: PRODUCT_NAME,
@@ -4814,6 +4922,7 @@ async function bootstrap(): Promise<void> {
   launcherToggleQueue.capture(process.argv)
   const gotLock = app.requestSingleInstanceLock({
     tockTutorProtocolUrls: parseSingleInstanceProtocolUrls(process.argv, undefined),
+    tockTeamCommandUrls: userRaycastDeepLinkArguments(process.argv, undefined).slice(0, 16),
   })
   if (!gotLock) {
     app.quit()
@@ -4821,9 +4930,12 @@ async function bootstrap(): Promise<void> {
   }
   app.on('second-instance', (_event, argv, _workingDirectory, additionalData) => {
     const toggle = argv.includes('--toggle')
-    const arguments_ = argv.slice(1).filter(argument => !argument.startsWith('-') && argument !== '--toggle')
-    queuedProtocolUrls.push(...parseSingleInstanceProtocolUrls(arguments_, additionalData))
-    queuedPaths.push(...arguments_.filter(argument => !isTockTutorProtocol(argument)))
+    const arguments_ = argv.slice(app.isPackaged ? 1 : 2).filter(argument => !argument.startsWith('-') && argument !== '--toggle')
+    const commandLinks = captureUserRaycastDeepLinks(arguments_, additionalData)
+    const protocolUrls = parseSingleInstanceProtocolUrls(arguments_, additionalData)
+    const paths = arguments_.filter(argument => !isTockTutorProtocol(argument) && !isUserRaycastDeepLinkProtocol(argument))
+    queuedProtocolUrls.push(...protocolUrls)
+    queuedPaths.push(...paths)
     if (toggle) {
       if (launcherLifecycle === undefined) launcherToggleQueue.capture(argv)
       else void launcherLifecycle.handleSecondInstance(argv, activateWorkbench).catch(error => {
@@ -4832,11 +4944,12 @@ async function bootstrap(): Promise<void> {
       flushQueuedOpenRequests()
       return
     }
-    activateWorkbench()
+    if (!commandLinks || protocolUrls.length > 0 || paths.length > 0) activateWorkbench()
     flushQueuedOpenRequests()
   })
   app.on('open-url', (event, url) => {
     event.preventDefault()
+    if (isUserRaycastDeepLinkProtocol(url)) { captureUserRaycastDeepLinks([url], undefined); return }
     if (isTockTutorProtocol(url)) queuedProtocolUrls.push(url)
     if (app.isReady() && runtimeUrl !== undefined) flushQueuedProtocols()
   })
@@ -4949,20 +5062,23 @@ async function bootstrap(): Promise<void> {
   buildMenu()
   assignMainWindow(createWindow())
   await showSplash()
+  app.on('before-quit', event => {
+    if (quitting) return
+    event.preventDefault()
+    requestSecureQuit('native-quit')
+  })
   const initialArguments = process.argv.slice(app.isPackaged ? 1 : 2)
     .filter(argument => !argument.startsWith('-') && argument !== '--toggle')
+  captureUserRaycastDeepLinks(initialArguments, undefined)
   queuedProtocolUrls.push(...initialArguments.filter(isTockTutorProtocol))
-  queuedPaths.push(...initialArguments.filter(argument => !isTockTutorProtocol(argument)))
+  queuedPaths.push(...initialArguments.filter(argument => !isTockTutorProtocol(argument) && !isUserRaycastDeepLinkProtocol(argument)))
+  userRaycastLinksReady = true
+  void userRaycastLinks.flush()
   await restartRuntime()
 
   app.on('activate', () => { activateWorkbench() })
   app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit()
-  })
-  app.on('before-quit', event => {
-    if (quitting) return
-    event.preventDefault()
-    requestSecureQuit('native-quit')
   })
 }
 

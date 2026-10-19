@@ -12,7 +12,7 @@ export class UserRaycastDeepLinkQueue {
   private readonly options: Readonly<{
     ready: () => boolean
     open: (intent: UserRaycastCommandLaunch, signal: AbortSignal) => Promise<void>
-    fail: (signal: AbortSignal) => Promise<void>
+    fail: (signal: AbortSignal, background?: boolean) => Promise<void>
   }>
   constructor(options: UserRaycastDeepLinkQueue['options']) { this.options = options }
   offer(value: unknown): boolean {
@@ -38,7 +38,8 @@ export class UserRaycastDeepLinkQueue {
           if (intent) await this.options.open(intent, controller.signal)
           else await this.options.fail(controller.signal)
         } catch {
-          if (!controller.signal.aborted && intent) await this.options.fail(controller.signal).catch(() => {})
+          if (!controller.signal.aborted && intent) await (intent.type === 'background'
+            ? this.options.fail(controller.signal, true) : this.options.fail(controller.signal)).catch(() => {})
         } finally { if (this.active === controller) this.active = undefined }
       }
     }).finally(() => { this.running = undefined })

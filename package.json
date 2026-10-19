@@ -230,6 +230,13 @@
       }
     ],
     "mac": {
+      "protocols": [
+        {
+          "name": "TockTeam Command Link",
+          "schemes": ["tockteam"],
+          "role": "Viewer"
+        }
+      ],
       "category": "public.app-category.developer-tools",
       "target": [
         "dmg",
