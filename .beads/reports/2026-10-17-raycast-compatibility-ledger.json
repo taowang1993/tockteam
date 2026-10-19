@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Installed-command root search through e3507731, baseline c2153d3d. Ordinary approved enabled namespace discovery, transient declared inputs, exact live-action launch and feedback reuse have source/DOM/first-party-child evidence. Independent final source selection 146/146 and direct compiler pass. Saved-source broader selection: 302 files, 2383 passed,27 skipped,2410 total, zero failed/cancelled. Exact final hashes and all37 unique groups match. Per-install yielding fixes the measured 64×4 MiB event-loop hold; maximum per-install/roster cases remain open. Fallback configuration/publication, actual guarded Desktop/native/installed/human checks and the full37 handoff remain required; Goal and requirement-audit completion flags remain false.",
+  "checkpoint": "Installed-command fallback choices and search-prefill source through 64a03bb1, test-only contract correction 7fd589a8, baseline ff3043c4. Ordered bounded settings, available/unavailable rows, original transient query privacy, exact approved target launch and real first-party child view-prefill have focused 121/121 root and independent evidence, compiler0, and saved broader 2518 passed/27 skipped/2545 total, zero failed/cancelled. All37 unique groups remain; own links/draftValues, maximum responsiveness and actual guarded Desktop/native/installed/real-command/human gates remain incomplete. Goal and requirement-audit completion flags stay false.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "d1304ac9a19b99c63168025470d00a90c4d0ba38f09a805425f08fa8fad10063"
+      "sha256": "0712a191c75d072116ac4468daf6f9232bb3fcb09a865e97e4e3749344cf37a4"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -55,7 +55,7 @@
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "dbc1c93a63575fbc2579ebc5652784101fed2be36273aa3088d9bf93077eebba"
+      "sha256": "87f18d9f45b0566e087bd374203b490e6123f405e468da9125310355c3e3499d"
     },
     {
       "path": "src/user-raycast-manager.ts",
@@ -111,7 +111,7 @@
     },
     {
       "path": "src/launcher.ts",
-      "sha256": "51ea185968d0aa28f1814ca342cba8627167454636a9aa8abfd8d221275d41c5"
+      "sha256": "40cc48d2783e1ed649e7acc794dd3c48a945c20fa3d5b26037c62beaadc1702d"
     },
     {
       "path": "scripts/user-raycast-command-owner-proof.mjs",
@@ -167,7 +167,7 @@
     },
     {
       "path": "src/user-raycast-catalog.ts",
-      "sha256": "08188cf8d8ba07fe31301d84f05f4c81fbd7bea594e2096ecd7ded56147195ab"
+      "sha256": "adddad42832441c8086f236a6cd72cc08eef9b3e2368c06c95789af6e747673a"
     },
     {
       "path": "tests/user-raycast-catalog.test.ts",
@@ -1103,7 +1103,7 @@
     },
     {
       "path": "tests/user-raycast-markdown-image-resources.test.ts",
-      "sha256": "4cb02edfa1d3b4e360918dd1aa9dbb49ff288dea6cb4045b8d72f6ea163f9d96"
+      "sha256": "201dc1b417ee73571cb088438c40e44af5193d29452d0dcbb322fa3640839db0"
     },
     {
       "path": "tests/user-raycast-markdown-images-child.test.ts",
@@ -1307,7 +1307,7 @@
     },
     {
       "path": "scripts/user-raycast-root-search-proof.mjs",
-      "sha256": "481d6d51cf2f99ea9d94e0f3b6dc01db05730543e91b0cbda08e2b60dd7a1aaa"
+      "sha256": "3ebd54614f809fadad65e7f8b67c0f9368f9b30555cc92c7921a24aa23b7f21a"
     },
     {
       "path": "src/launcher-actions.ts",
@@ -1319,11 +1319,11 @@
     },
     {
       "path": "src/launcher-contract.ts",
-      "sha256": "de8f0322dc85fe83842893e0c39f6aaf7fed12a512d0b79a6fa3299a9b8a14ad"
+      "sha256": "1caa39a03f24dd6358e98725e63401c0b3fa8c13b4754aaa42696f56d4bb502c"
     },
     {
       "path": "src/launcher-core-search.ts",
-      "sha256": "89b0d33e9fffc26bbc8c2b6f81ca0953a084adec5e03a2097e0d45cb981f798c"
+      "sha256": "c2c0e20271f0a30758c8d535601447762eee4ba1b24372010122cf3d6fd81d8e"
     },
     {
       "path": "src/launcher-ipc.ts",
@@ -1335,7 +1335,7 @@
     },
     {
       "path": "src/user-raycast-launcher-search.ts",
-      "sha256": "9e644d3eb81a396c1feebaa8576d25917706e3de454f4482da5f34fda22790e9"
+      "sha256": "1dc31ca35cf175dcf6285e92b0c1fde52883db7c5f172e604db68d227fc6c36e"
     },
     {
       "path": "tests/launcher-command-input.test.ts",
@@ -1355,11 +1355,11 @@
     },
     {
       "path": "tests/launcher-installed-command-renderer.test.ts",
-      "sha256": "314ecb921297f9d83579215b7fec800efed68ca5ae3497eb4e2bc0d995f925f4"
+      "sha256": "704972e6d291dfd81d23d066af5f80db0a3c03f31fa6414c0736fc311292d29b"
     },
     {
       "path": "tests/user-raycast-root-command-owner.test.ts",
-      "sha256": "084d5490319c0405a2250560a3535736ff5b7e06af317e4030a39edc88d983d6"
+      "sha256": "b18942414f98e06545f2142e7ccba27a80d4c3e2520ae448940461555a95e25f"
     },
     {
       "path": "tests/user-raycast-root-input-contract.test.ts",
@@ -1372,6 +1372,70 @@
     {
       "path": "tests/user-raycast-root-search.test.ts",
       "sha256": "67b7ced0cdbc9e7888fa2570b82e33e17a13aca7e6e30517aeb6f1be491ffe98"
+    },
+    {
+      "path": "src/launcher-command-fallbacks.ts",
+      "sha256": "7cf304f3debb7d6f6be3029982cbe7ccbf9ce4b8ae852b9dd966f45e36254913"
+    },
+    {
+      "path": "src/launcher-i18n.ts",
+      "sha256": "96c7504983fc947c979842cca8ea412aee1f26da94ecb1a9c2cc4a95c8b4d6af"
+    },
+    {
+      "path": "src/launcher-setting-keys.ts",
+      "sha256": "dfcd4add15602ee5a55b53d14ed27cc211efe9eeccdb23b747ac7c36ae958a44"
+    },
+    {
+      "path": "src/launcher-settings-contract.ts",
+      "sha256": "51becd0dd813398d2cc5a803564c7c73b737ff5ead7ee0fbe44c89e8335264ff"
+    },
+    {
+      "path": "src/launcher-settings-defaults.ts",
+      "sha256": "8ad8cba7969517cd5a76993afdd6ca35ba830b329fe4a6c807d00ecb6f3e6a00"
+    },
+    {
+      "path": "src/launcher-settings.tsx",
+      "sha256": "a66a5940bab35a1911125e81238434de57758d6d3b16a673fcac44531c0e414b"
+    },
+    {
+      "path": "tests/launcher-command-fallbacks.test.ts",
+      "sha256": "568d093ce38852a6369f8c25d45146c1e2a23a04eb5cb4704dfc88e2f8468c87"
+    },
+    {
+      "path": "tests/launcher-fallback-persistence.test.ts",
+      "sha256": "7f50eb9d10f3fcc8022b4f8e2104f499e24a671a75edbd3563bdb547e008b65a"
+    },
+    {
+      "path": "tests/launcher-fallback-results.test.ts",
+      "sha256": "61fca16b2480d2b5e2e22d58d55721d13fabb253eddcdc824f2faf9cbec34b86"
+    },
+    {
+      "path": "tests/launcher-renderer-build.test.ts",
+      "sha256": "5b74520686340c4ff3b9a1e699f4d4cb30eeee1bb8191dc23bd957307e12f4d8"
+    },
+    {
+      "path": "tests/launcher-renderer-contract.test.ts",
+      "sha256": "1c242cfca931c41e52788534394b5554c02b3fa1632353d86a668ebda7ea82f1"
+    },
+    {
+      "path": "tests/launcher-settings-contract.test.ts",
+      "sha256": "e2a216b5ec9dc6c74740645e52ea529d4445779f90537fb889720225eddf6bd9"
+    },
+    {
+      "path": "tests/launcher-settings-i18n.test.ts",
+      "sha256": "6fd7a13f3fdc94986f426fb1bb8bb8e54a33764ad9ee2254e81ac1772d8fd0a8"
+    },
+    {
+      "path": "tests/user-raycast-fallback-main.test.ts",
+      "sha256": "b4a0912630c6f3e8cd01881f208e8032cb329ad38cfce7cdb05ce9a8f4106388"
+    },
+    {
+      "path": "tests/user-raycast-fallback-prefill.test.ts",
+      "sha256": "1ebdb0b1a5373fe2380ee74bdc63def3c3ddf90d9e391b19326ba6a974cb3ec3"
+    },
+    {
+      "path": "tests/user-raycast-fallback-search.test.ts",
+      "sha256": "4a49e33a4ff8d970142a15a8a6bd878fba4c6be66f0da1b622940f118008ec59"
     }
   ],
   "verification": {
@@ -5987,6 +6051,172 @@
         "wrappersStopped": 6,
         "completeLaunchJournalAvailable": false
       }
+    },
+    "installedCommandFallbacks": {
+      "beads": "tockteam-qwzg.8.13.9.1",
+      "parentBeads": "tockteam-qwzg.8.13.9",
+      "responsivenessBeads": "tockteam-qwzg.8.13.8.1",
+      "baseline": "ff3043c4",
+      "implementationCommit": "64a03bb18d015695ebe62987161c87bcf5b20166",
+      "sourceCommit": "7fd589a89273dc3c26ec7e4792067be0be29eb9c",
+      "sourceTree": "234f9a1f81aff5546b6cc2a115977822592b16ff",
+      "commits": [
+        "b56a886d",
+        "393e62f0",
+        "cf6262a0",
+        "9ad18278",
+        "64a03bb1",
+        "9481ef8c",
+        "7fd589a8"
+      ],
+      "changedSourceTestScriptPaths": 27,
+      "report": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
+      "fallbackConfigurationAndRowsImplemented": true,
+      "orderedSelectorLimit": 32,
+      "runtimeSettingKeys": 103,
+      "upstreamCatalogRowsUnchanged": 100,
+      "ordinaryRootSearchHistoricalCheckpoint": "verification.installedCommandRootSearch",
+      "rootFocused": {
+        "files": 19,
+        "tests": 121,
+        "pass": 121,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "exit": 0,
+        "log": "/tmp/fallback-final-focused.log",
+        "manifest": "/tmp/fallback-final-focused-manifest.json",
+        "root": "/tmp/fallback-final-focused-root.json"
+      },
+      "independentFinalSource": {
+        "files": 19,
+        "tests": 121,
+        "pass": 121,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "exit": 0,
+        "compilerExit": 0,
+        "agent": "/root/preference_application_lifecycle_review",
+        "allThreeReferencesApplied": true,
+        "log": "/tmp/fallback-lifecycle-independent-19.log",
+        "manifest": "/tmp/fallback-lifecycle-independent-19-manifest.json",
+        "compilerLog": "/tmp/fallback-lifecycle-independent-types.log"
+      },
+      "compiler": {
+        "exit": 0,
+        "log": "/tmp/fallback-verified-types.log",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs fallback-verified-types node_modules/typescript/bin/tsc --noEmit --pretty false"
+      },
+      "initialBroader": {
+        "files": 323,
+        "tests": 2544,
+        "pass": 2513,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 27,
+        "exit": 1,
+        "log": "/tmp/fallback-broader-final.log",
+        "manifest": "/tmp/fallback-broader-final-manifest.json",
+        "failure": "Four stale source-shape assertions in two old renderer tests; independently reproduced and corrected without a product change",
+        "notPassingFinalEvidence": true
+      },
+      "correctedRendererContracts": {
+        "files": 3,
+        "tests": 42,
+        "pass": 42,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "exit": 0,
+        "commit": "9481ef8c",
+        "log": "/tmp/fallback-renderer-contract-root-final.log",
+        "manifest": "/tmp/fallback-renderer-contract-root-final-manifest.json"
+      },
+      "clockAssumptionBroader": {
+        "files": 323,
+        "tests": 2544,
+        "pass": 2516,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 27,
+        "exit": 1,
+        "log": "/tmp/fallback-broader-saved.log",
+        "failure": "One real-clock image admission deadline test assumed identical admission timestamps; deterministic equal/staggered-clock correction, no product source change",
+        "notPassingFinalEvidence": true
+      },
+      "imageDeadlineClockCorrection": {
+        "commit": "7fd589a8",
+        "productChangeRequired": false,
+        "rootPassed": 25,
+        "independentPassed": 25,
+        "independentAllThreeReviewReferencesApplied": true,
+        "rootLog": "/tmp/markdown-image-deadline-clock-final.log",
+        "independentLog": "/tmp/markdown-image-deadline-independent-20261019.log",
+        "controlledCounterexample": "/tmp/markdown-image-deadline-clock-probe.log"
+      },
+      "finalBroader": {
+        "files": 323,
+        "tests": 2545,
+        "pass": 2518,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 27,
+        "exit": 0,
+        "log": "/tmp/fallback-broader-verified.log",
+        "manifest": "/tmp/fallback-broader-verified-manifest.json",
+        "command": ".stage/node-runtime/bin/node /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-fallback-broader.noindex-vnUUfm/run.mjs fallback-broader-verified"
+      },
+      "graph": {
+        "baseline": "ff3043c4",
+        "write": false,
+        "entries": 10,
+        "inputs": 245,
+        "report": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-fallback-graphs.noindex-IcLsJV/graphs.json",
+        "finalSourceHashesMatch": true,
+        "noAddedExternals": true,
+        "serviceStopped": true,
+        "historicalHeadMetadataPredatesFinalCommits": true
+      },
+      "reactDoctor": {
+        "version": "0.9.18",
+        "sourceCommit": "7fd589a89273dc3c26ec7e4792067be0be29eb9c",
+        "report": "/tmp/fallback-react-doctor-verified.json",
+        "newDiagnostics": 0,
+        "matchedBaselineDiagnostics": 17,
+        "analyzedFiles": 27,
+        "complete": true,
+        "score": null,
+        "remoteTelemetryAndSupplyChainDisabled": true
+      },
+      "initialBroaderCleanup": "/tmp/fallback-broader-fixture-cleanup.json",
+      "clockAssumptionBroaderCleanup": "/tmp/fallback-broader-saved-cleanup.json",
+      "earlierSpecialDiagnostics": [
+        "/tmp/fallback-broader-fixture-cleanup-special-processes.json",
+        "/tmp/fallback-broader-saved-cleanup-special-processes.json"
+      ],
+      "finalBroaderCleanup": {
+        "receipt": "/tmp/fallback-broader-verified-cleanup.json",
+        "exactRetainedRootsRemoved": 14,
+        "availableDiagnosticGroupsStopped": 1139,
+        "completeLaunchJournalAvailable": false
+      },
+      "confirmedDevelopmentFindings": 3,
+      "confirmedDevelopmentFindingSeverities": {
+        "P2": 1,
+        "P3": 2
+      },
+      "unresolvedConfirmedProductFindings": 0,
+      "maximumFallbackScanLatencyMeasured": false,
+      "actualGuardedDesktop": false,
+      "screenshotsProduced": false,
+      "actualNativeEffects": false,
+      "installed": false,
+      "humanAcceptance": false,
+      "rootProductBuildStageInstall": false,
+      "pushed": false,
+      "handoffComplete": false,
+      "sourceAudit": "/tmp/fallback-source-audit.json"
     }
   },
   "requirements": [
@@ -6508,7 +6738,8 @@
         "ownedRuntime": ".beads/reports/2026-10-17-raycast-launch-inputs.md",
         "ownedPreview": ".beads/reports/2026-10-17-raycast-command-arguments/proof.json",
         "installed": "not-verified",
-        "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md"
+        "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md",
+        "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md"
       },
       "beads": "tockteam-qwzg.8.10",
       "managementEntryBeads": "tockteam-qwzg.8.11 closed at finite verified scope",
@@ -6518,9 +6749,10 @@
         "Actual first-party launch 8/8, fresh owner/input snapshots and rejected-input recovery; no automatic private metadata renderer projection",
         "Approved installed-command management exposes bounded text/password/dropdown entry; required/choice/Unicode/empty optional, retry/busy/stale digest/disable/dispose and ephemeral-password behavior verified in current owned first-party flow across all8 palettes",
         "Resolved dropdown label bounds and active-command filter shortcut isolation fixed after three reproduced regression failures; selected source69/69 and final owned preview pass",
-        "Ordinary root-search transient text/password/dropdown inputs use exact live-action metadata, pre-import validation, finite drafts, failure recovery, password clearing and keyboard/IME ownership; actual bundled-launcher DOM and first-party child evidence, without selecting management state"
+        "Ordinary root-search transient text/password/dropdown inputs use exact live-action metadata, pre-import validation, finite drafts, failure recovery, password clearing and keyboard/IME ownership; actual bundled-launcher DOM and first-party child evidence, without selecting management state",
+        "User-chosen bounded view/no-view fallback rows deliver exact original search text transiently alongside declared arguments; every fallback-section action skips history. Real first-party List/Grid child prefill delivers once to the current root handler, preserves navigation state, and rejects a cleared or changed seed before delayed mount; source/DOM/controlled Main evidence only"
       ],
-      "limitations": "Management and ordinary root-search entry have finite source/DOM/first-party-child evidence. Fallback configuration/rows and view search prefill, draftValues and full actual Desktop/native/installed dispatch remain missing or unverified. The supported extended-display control is unavailable in this session; no fresh display inventory or native proof is claimed."
+      "limitations": "Management, ordinary root-search arguments and chosen fallback configuration/rows/view-prefill have finite source/DOM/first-party-child evidence. draftValues and full actual guarded Desktop/native/installed dispatch remain missing or unverified. Supported extended-display control is unavailable; no fresh display inventory or native proof is claimed."
     },
     {
       "id": "command-launch-metadata",
@@ -6536,7 +6768,8 @@
         "ownedPreview": ".beads/reports/2026-10-17-raycast-command-metadata/proof.json",
         "ownedDispatchPreview": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
         "installed": "not-verified",
-        "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md"
+        "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md",
+        "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md"
       },
       "beads": "tockteam-qwzg.8",
       "metadataBeads": "tockteam-qwzg.8.12",
@@ -6559,9 +6792,10 @@
         "Current approved enabled extension/command/digest and session/revision/sequence admission; no field/native-action borrowing or retired trailing-packet commit",
         "Private command metadata survives cold reopen/update/recovery, remains separate from manifest and SDK LocalStorage/Cache bytes, and clears on explicit uninstall",
         "Current view/no-view selected Main/preload/IPC/guard/Manager/child and inert caption, draft/focus and repeated-startup behavior across all8 palettes; source-resolved fast success/failure receipt ordering",
-        "Approved enabled commands publish inert volatile ordinary root-search rows across independent namespaces; metadata captions refresh and exact opaque installation/digest/command action leases gate transient input and existing-Owner dispatch without changing management selection; bounded per-install yielding and cancellation have finite source/DOM/first-party-child evidence"
+        "Approved enabled commands publish inert volatile ordinary root-search rows across independent namespaces; metadata captions refresh and exact opaque installation/digest/command action leases gate transient input and existing-Owner dispatch without changing management selection; bounded per-install yielding and cancellation have finite source/DOM/first-party-child evidence",
+        "Ordered fallback selectors use existing launcher settings and action/mutation owners, append bounded rows after ordinary search, retain removable unavailable choices, recheck saved choice plus current approved enabled namespace/digest/command at execution, and leave management selection/favorites/approval separate; source/DOM/first-party-child evidence"
       ],
-      "limitations": "Ordinary root-search publication/input/dispatch and independent-install catalog/selection/resolver/fresh consent are source-wired with controlled DOM/first-party-child/fake-native evidence. Own deep links, fallback configuration/rows, view prefill, larger maximum-capacity responsiveness, real permission/native effects, full Desktop/installed and third-party acceptance remain open. Parent .8.13 is incomplete.",
+      "limitations": "Ordinary and chosen fallback root-search publication/input/dispatch, view-prefill and independent-install resolution/fresh consent have controlled source/DOM/first-party-child/fake-native evidence. Own independent deep links, maximum-capacity responsiveness, real permission/native effects, full Desktop/installed and third-party acceptance remain open. Parent .8.13 is incomplete.",
       "rootSearchBeads": "tockteam-qwzg.8.13.9"
     },
     {
@@ -6616,7 +6850,8 @@
         "ownedPreview": "not-verified",
         "installed": "not-verified",
         "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
-        "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md"
+        "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md",
+        "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. General live native text/row/icon reconciliation, full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified.",
@@ -6629,7 +6864,8 @@
         "Saved native openings enter an existing-Owner FIFO of at most64 pending requests, preserve/recheck exact launch identity, cancel while waiting, reuse exact manual startup, admit same-menu reopen before held cleanup resolves, and execute only after full prior cleanup; first-party Main/fake-native source evidence only",
         "Explicit generic idle release retains primitive rows under a fresh Host generation; prepared clicks wait for current unambiguous path/label/shortcut/alternate-primary callback identity, preserve accepted work through collapse, use fresh owner/session/revision, and reject changed/ambiguous rows with a pending reopen hint. Source/first-party Main/fake-native evidence; ABI3 same-generation/exact-row availability source compiled, actual Native unverified",
         "Explicitly activated generic interval menus share one phased nearest timer and existing Owner lane; exact saved inputs stay separate from background props, openings reuse the child, foreground/explicit work has priority, newer manual runs consume queued ticks, bounded cold last-run/failure state backs off, null retains the schedule, and management/shutdown cancel full owned work. Unreadable installations are isolated. Source/first-party Main/fake-native/mock-clock evidence only.",
-        "Explicit ordinary root-search menu activation reuses the saved-open queue and labels input persistence; a queued fresh start writes/imports only after admission and owner loss cancels waiting work. Existing active-menu lifetime is preserved; source/first-party-child/fake-native evidence only"
+        "Explicit ordinary root-search menu activation reuses the saved-open queue and labels input persistence; a queued fresh start writes/imports only after admission and owner loss cancels waiting work. Existing active-menu lifetime is preserved; source/first-party-child/fake-native evidence only",
+        "Configured root-search fallbacks exclude menu commands because saved menu activation persists inputs; imported menu choices remain removable unavailable rows without launch authority. This adds no general menu lifecycle or native acceptance claim"
       ],
       "menuDeadlineBeads": "tockteam-qwzg.8.14.4",
       "savedActivationStateBeads": "tockteam-qwzg.8.14.5",
