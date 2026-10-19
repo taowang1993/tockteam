@@ -10,6 +10,20 @@ export function isUserRaycastDeepLinkProtocol(value: unknown): value is string {
   return /^[A-Za-z]+:$/u.test(prefix) && prefix.toLowerCase() === 'tockteam:'
 }
 
+/** Electron may provide a URL in argv, additionalData, or both. */
+export function userRaycastDeepLinkArguments(argv: readonly string[], additionalData: unknown): readonly string[] {
+  const urls = new Set<string>()
+  const accept = (value: unknown) => {
+    if (isUserRaycastDeepLinkProtocol(value)) urls.add(value.length <= USER_RAYCAST_DEEP_LINK_MAX_BYTES && Buffer.byteLength(value) <= USER_RAYCAST_DEEP_LINK_MAX_BYTES ? value : 'tockteam:invalid')
+  }
+  for (const value of argv.slice(0, 128)) accept(value)
+  if (typeof additionalData === 'object' && additionalData !== null) {
+    const extra = Object.getOwnPropertyDescriptor(additionalData, 'tockTeamCommandUrls')?.value as unknown
+    if (Array.isArray(extra) && extra.length <= 16) for (let index = 0; index < extra.length; index++) accept(Object.getOwnPropertyDescriptor(extra, String(index))?.value)
+  }
+  return Object.freeze([...urls])
+}
+
 /** Independent command links are inert launch data, never installation or execution approval. */
 export function parseUserRaycastDeepLink(value: unknown): UserRaycastCommandLaunch | undefined {
   try {

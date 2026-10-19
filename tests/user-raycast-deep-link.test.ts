@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { isUserRaycastDeepLinkProtocol, parseUserRaycastDeepLink, USER_RAYCAST_DEEP_LINK_MAX_BYTES } from '../src/user-raycast-deep-link.ts'
+import { isUserRaycastDeepLinkProtocol, parseUserRaycastDeepLink, userRaycastDeepLinkArguments, USER_RAYCAST_DEEP_LINK_MAX_BYTES } from '../src/user-raycast-deep-link.ts'
+
+test('single-instance command URLs stay separate, bounded and deduplicated without evaluating extra-data accessors', () => {
+  const link = 'tockteam://extensions/Studio/translate_now/run', malformed = 'tockteam:unknown'
+  assert.deepEqual(userRaycastDeepLinkArguments(['electron', '/workspace', link, malformed, link, 'tocktutor://open'], { tockTeamCommandUrls: [link, 'tockteam:other', 'https://invalid.test'] }), [link, malformed, 'tockteam:other'])
+  let reads = 0
+  assert.deepEqual(userRaycastDeepLinkArguments([], { get tockTeamCommandUrls() { reads++; return [link] } }), [])
+  const values = [link]; Object.defineProperty(values, '0', { get() { reads++; return link } })
+  assert.deepEqual(userRaycastDeepLinkArguments([], { tockTeamCommandUrls: values }), [])
+  assert.equal(reads, 0)
+  assert.deepEqual(userRaycastDeepLinkArguments(Array(128).fill('/ignored').concat(link), undefined), [])
+  assert.deepEqual(userRaycastDeepLinkArguments([], { tockTeamCommandUrls: Array(17).fill(link) }), [])
+})
 
 test('classifies the owned protocol before parsing, including malformed owned links', () => {
   for (const value of ['tockteam:', 'TOCKTEAM://unknown', 'ToCkTeAm:garbage']) assert.equal(isUserRaycastDeepLinkProtocol(value), true)
