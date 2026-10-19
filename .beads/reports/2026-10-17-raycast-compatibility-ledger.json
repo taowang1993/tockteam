@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Menu absent-state fix at497facf0: owned negative-only state probe and canonical menu iterator preserve full positive auth and synchronous lifecycle. Same-tool65nearcapacity no-state/no-menu gaps restore1918.0→62.5ms, refresh1914.1→59.0ms; two P2 measured cases fixed. Parent/independent115/115, compilers0,10write:falsegraphs248matchinginputs/9identical,370currentpins37groups. Fourbenchmarkroots/15runnergroups/96reportedOwnergroupsstopped. Existing-state/active64/maxmetadata/cold/actualDesktop/installed/full37audit and Goal remainopen.",
+  "checkpoint": "Full37-group source inventory at947c188c recorded11 confirmed remaining implementation gaps;370 pins and87 prior literal evidence links checked. No fresh test or final acceptance upgrade. Next finite actual-child Node I/O proof.8.29 in progress separately. Existing source/DOM/private-child checkpoints retained; full requirementAuditComplete and Goal remainfalse, all guarded Desktop/native/OS-link/installed/real-command/human/final barriers open.",
   "goal": {
     "active": true,
     "id": null,
@@ -6912,6 +6912,17 @@
       "installed": false,
       "humanAcceptance": false,
       "goalComplete": false
+    },
+    "fullSourceInventory": {
+      "report": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+      "proof": ".beads/reports/2026-10-19-raycast-full-source-inventory.json",
+      "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+      "groups": 37,
+      "confirmedImplementationGaps": 11,
+      "sourcePins": 370,
+      "sourceInventoryRecorded": true,
+      "behavioralRequirementAuditComplete": false,
+      "freshTestsRun": false
     }
   },
   "requirements": [
@@ -6935,7 +6946,22 @@
         "emptyViewImages": ".beads/reports/2026-10-19-raycast-empty-images.md"
       },
       "beads": "tockteam-qwzg.8.7",
-      "limitations": "List accessories, leading images and EmptyView artwork/text/actions have bounded source/JSDOM/offline first-party-child evidence. EmptyView actions appear only for zero filtered rows while not loading, using the existing owned action lane. Actual paint, native keyboard/accessibility, full ImageLike/icon fidelity and installed composition remain open."
+      "limitations": "List accessories, leading images and EmptyView artwork/text/actions have bounded source/JSDOM/offline first-party-child evidence. EmptyView actions appear only for zero filtered rows while not loading, using the existing owned action lane. Actual paint, native keyboard/accessibility, full ImageLike/icon fidelity and installed composition remain open.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:52",
+          "src/user-raycast-child.ts:190",
+          "src/user-raycast-manager.ts:113",
+          "src/user-raycast-renderer.ts:1016"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-collection-renderer.test.ts"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "collection-dropdown",
@@ -6958,7 +6984,22 @@
       },
       "beads": "tockteam-qwzg.8.7.11",
       "canonicalFollowup": "tockteam-qwzg.8.7.12 closed: own browser field module moved into existing launcher source registration without touching protected CSS; Lucide/utility/bounds/focus/selected marks and all8 palettes verified",
-      "limitations": "Existing first-party owned preview covers the earlier filter without icons, including empty/loading/error/recovery, bounds, focus/keyboard/composition and eight palettes. New optional item icons have source/JSDOM/offline first-party-child evidence through the shared image pipeline; their guarded browser/Desktop screenshot, native pixels/accessibility, full remote/Finder ImageLike and final installed command coverage remain unverified. Earlier extracted launcher/DSH preview is not full ThemeService/Main/installed composition."
+      "limitations": "Existing first-party owned preview covers the earlier filter without icons, including empty/loading/error/recovery, bounds, focus/keyboard/composition and eight palettes. New optional item icons have source/JSDOM/offline first-party-child evidence through the shared image pipeline; their guarded browser/Desktop screenshot, native pixels/accessibility, full remote/Finder ImageLike and final installed command coverage remain unverified. Earlier extracted launcher/DSH preview is not full ThemeService/Main/installed composition.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:109",
+          "src/user-raycast-renderer.ts:1300",
+          "src/launcher-user-raycast-fields.ts:224"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-search-dropdown-api.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "collection-accessories",
@@ -6977,7 +7018,25 @@
         "gridItemAccessory": ".beads/reports/2026-10-19-raycast-grid-accessory.md"
       },
       "beads": "tockteam-qwzg.8.7",
-      "limitations": "Bounded List text/date/tag/icon/color-wrapper/tooltip/null forms and Grid optional icon/tooltip accessories have source, JSDOM and actual offline first-party-child evidence. Full Color formats/Brown, remote/Finder ImageLike, exact date/locale/pixels and guarded native/installed/human acceptance remain incomplete."
+      "limitations": "Bounded List text/date/tag/icon/color-wrapper/tooltip/null forms and Grid optional icon/tooltip accessories have source, JSDOM and actual offline first-party-child evidence. Full Color formats/Brown, remote/Finder ImageLike, exact date/locale/pixels and guarded native/installed/human acceptance remain incomplete.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-list-accessories.ts:4",
+          "src/user-raycast-list-accessory-renderer.ts:18",
+          "src/user-raycast-grid-accessory.ts:3"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-list-accessories.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts"
+        ],
+        "confirmedGapIds": [
+          "full-images"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "grid-artwork",
@@ -6998,7 +7057,24 @@
         "gridItemAccessory": ".beads/reports/2026-10-19-raycast-grid-accessory.md"
       },
       "beads": "tockteam-qwzg.8.7",
-      "limitations": "Current bounded approved asset/data/built-in/emoji sources, independent per-theme template/fallback, live closed-nine SVG palettes, custom Grid image tint and live Grid swatch contrast have source/DOM/actual first-party-child evidence. Admitted literal families retain native notation for opt-out; shared automatic contrast uses independent clipped sRGB conversions. Full Color formats/ImageLike, pixel parity and actual painting/theme/native/installed matrix remain open. Grid.Item optional icon/tooltip accessory and its conditional footer now have bounded source/DOM/offline first-party-child evidence."
+      "limitations": "Current bounded approved asset/data/built-in/emoji sources, independent per-theme template/fallback, live closed-nine SVG palettes, custom Grid image tint and live Grid swatch contrast have source/DOM/actual first-party-child evidence. Admitted literal families retain native notation for opt-out; shared automatic contrast uses independent clipped sRGB conversions. Full Color formats/ImageLike, pixel parity and actual painting/theme/native/installed matrix remain open. Grid.Item optional icon/tooltip accessory and its conditional footer now have bounded source/DOM/offline first-party-child evidence.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-grid-content.ts:31",
+          "src/user-raycast-image-assets.ts:13",
+          "src/user-raycast-grid-image-renderer.ts:9"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-images.test.ts"
+        ],
+        "confirmedGapIds": [
+          "full-images"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "detail-markdown",
@@ -7018,7 +7094,23 @@
         "markdownImages": ".beads/reports/2026-10-19-raycast-markdown-images.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Bounded CommonMark, GFM tables, owned links and asset/data/trusted-child HTTP(S) Markdown images have source/JSDOM/offline first-party-child and fake-adapter evidence. Positive finite pixel hints and natural/max-width styles are checked; actual decode/painting/layout/scrolling/native network/opening/keyboard/AT/guarded/signed/installed/human and full Detail remain open. All projected List item images may preload; selection alone does not cancel resources still in the command projection. Raw HTML stays literal and rejected resources have readable unavailable notices."
+      "limitations": "Bounded CommonMark, GFM tables, owned links and asset/data/trusted-child HTTP(S) Markdown images have source/JSDOM/offline first-party-child and fake-adapter evidence. Positive finite pixel hints and natural/max-width styles are checked; actual decode/painting/layout/scrolling/native network/opening/keyboard/AT/guarded/signed/installed/human and full Detail remain open. All projected List item images may preload; selection alone does not cancel resources still in the command projection. Raw HTML stays literal and rejected resources have readable unavailable notices.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-detail-markdown.ts:8",
+          "src/user-raycast-detail-content.ts:17",
+          "src/user-raycast-renderer.ts:760"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-detail-markdown.test.ts",
+          "tests/user-raycast-detail-link.test.ts",
+          "tests/user-raycast-markdown-tables.test.ts"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "detail-metadata",
@@ -7036,7 +7128,24 @@
         "detailMetadataImages": ".beads/reports/2026-10-19-raycast-detail-images.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Bounded Label icons and enum text-color wrappers, optional text/icon Tag items, raw/dynamic tag colors and owned callbacks now have source/DOM/offline first-party-child evidence. Full remote/Finder ImageLike, Brown/native color fidelity, exact pixels/native keyboard/accessibility and guarded/signed/installed/human acceptance remain open."
+      "limitations": "Bounded Label icons and enum text-color wrappers, optional text/icon Tag items, raw/dynamic tag colors and owned callbacks now have source/DOM/offline first-party-child evidence. Full remote/Finder ImageLike, Brown/native color fidelity, exact pixels/native keyboard/accessibility and guarded/signed/installed/human acceptance remain open.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-detail-metadata.ts:32",
+          "src/user-raycast-detail-metadata-renderer.ts:10",
+          "src/user-raycast-detail-content.ts:17"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-detail-api.test.ts",
+          "tests/user-raycast-detail-renderer.test.ts"
+        ],
+        "confirmedGapIds": [
+          "full-images"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "forms-basic",
@@ -7053,7 +7162,24 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.3",
-      "limitations": "Current pure DOM source tests; final Desktop/installed and complete keyboard flow remain"
+      "limitations": "Current pure DOM source tests; final Desktop/installed and complete keyboard flow remain",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:331",
+          "src/launcher-user-raycast-fields.ts:10",
+          "src/user-raycast-renderer.ts:654"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-persistence.test.ts"
+        ],
+        "confirmedGapIds": [
+          "form-traversal"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "forms-choices",
@@ -7071,7 +7197,23 @@
         "formChoicePickers": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md"
       },
       "beads": "tockteam-qwzg.8.3.5",
-      "limitations": "Rich single/multi choice controls, shared icons, ranking/sections, keyboard/IME/focus/buttons/pending values/submission/validation and saturated-search reset have bounded source/JSDOM/offline first-party-child proof. Closed single selection is currently an input placeholder, so exact exposed selected-value and native/AT announcement remain concerns. Native separate-panel material, pixels, keyboard/accessibility, guarded screenshots, signed/installed and human acceptance remain open."
+      "limitations": "Rich single/multi choice controls, shared icons, ranking/sections, keyboard/IME/focus/buttons/pending values/submission/validation and saturated-search reset have bounded source/JSDOM/offline first-party-child proof. Closed single selection is currently an input placeholder, so exact exposed selected-value and native/AT announcement remain concerns. Native separate-panel material, pixels, keyboard/accessibility, guarded screenshots, signed/installed and human acceptance remain open.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:502",
+          "src/launcher-user-raycast-fields.ts:70",
+          "src/user-raycast-renderer.ts:370"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-form-persistence.test.ts"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "forms-date",
@@ -7088,7 +7230,25 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.3.6",
-      "limitations": "Owned date/instant subset exists; full-day UI, natural expressions and complete visible calendar remain"
+      "limitations": "Owned date/instant subset exists; full-day UI, natural expressions and complete visible calendar remain",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:334",
+          "src/user-raycast-renderer.ts:628",
+          "src/user-raycast-renderer.ts:708"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-form-date.test.ts",
+          "tests/user-raycast-form-date.test.ts:106",
+          "tests/user-raycast-form-date.test.ts:129"
+        ],
+        "confirmedGapIds": [
+          "date-expression"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "forms-files",
@@ -7113,7 +7273,22 @@
         "SDK-default and explicit finite selection flags; exact identity-only fileRequested, current owner/revision/field lease, cancellation and late-owner rejection",
         "Native HTML button, accessible labels/busy/error states, Space/Enter/Meta+Enter, reset/retry, private accepted-only persistence and 320-CSS-pixel containment across all eight palettes"
       ],
-      "limitations": "Actual native dialog behavior/dismissal/modality/focus and full Desktop/installed remain unverified. Wrapper abort rejects late paths but does not prove native sheet dismissal. The current guard forbids native dialogs; a supported separately authorized path or manual evidence is required"
+      "limitations": "Actual native dialog behavior/dismissal/modality/focus and full Desktop/installed remain unverified. Wrapper abort rejects late paths but does not prove native sheet dismissal. The current guard forbids native dialogs; a supported separately authorized path or manual evidence is required",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-files.ts:1",
+          "src/user-raycast-file-picker.ts:1",
+          "src/main.ts",
+          "src/trusted-raycast-compat-api.ts:491"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-form-files.test.ts"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "forms-presentation",
@@ -7130,7 +7305,25 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.3.7",
-      "limitations": "Presentation exists; complete documented keyboard/long-form accessibility remains unverified"
+      "limitations": "Presentation exists; complete documented keyboard/long-form accessibility remains unverified",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:497",
+          "src/user-raycast-renderer.ts:654",
+          "src/launcher-user-raycast-fields.ts:224"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-form-presentation.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts"
+        ],
+        "confirmedGapIds": [
+          "form-traversal"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "forms-remembered",
@@ -7147,7 +7340,21 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.3.5",
-      "limitations": "Stable mounted-order storage, canonical dates and private file arrays have source checks; dynamic navigation identity, richer calendar behavior and final full Desktop/installed persistence remain unproven"
+      "limitations": "Stable mounted-order storage, canonical dates and private file arrays have source checks; dynamic navigation identity, richer calendar behavior and final full Desktop/installed persistence remain unproven",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:361",
+          "src/trusted-raycast-compat-api.ts:426"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-form-persistence.test.ts:39",
+          "tests/user-raycast-form-date.test.ts"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "actions-variants",
@@ -7165,7 +7372,25 @@
         "actionImages": ".beads/reports/2026-10-19-raycast-action-images.md"
       },
       "beads": "tockteam-qwzg.8.9",
-      "limitations": "Most finite variants exist; Paste is rejected and full outcome/native matrix remains"
+      "limitations": "Most finite variants exist; Paste is rejected and full outcome/native matrix remains",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:651",
+          "src/user-raycast-child.ts:428",
+          "src/user-raycast-manager.ts:418"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-action-aliases.test.ts:200",
+          "tests/user-raycast-pick-date-renderer.test.ts:20",
+          "tests/user-raycast-action-shortcuts.test.ts:103"
+        ],
+        "confirmedGapIds": [
+          "clipboard-selection"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "actions-open-with",
@@ -7182,7 +7407,23 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.9.28",
-      "limitations": "First-party providers/opening receipts; no real application opening or installed acceptance"
+      "limitations": "First-party providers/opening receipts; no real application opening or installed acceptance",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:616",
+          "src/trusted-raycast-compat-api.ts:664",
+          "src/user-raycast-manager.ts:430"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-open-with-api.test.ts:20",
+          "tests/user-raycast-open-with-runtime.test.ts:56",
+          "tests/user-raycast-open-with-proof.test.ts:9"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "actions-panel",
@@ -7201,7 +7442,26 @@
         "actionImages": ".beads/reports/2026-10-19-raycast-action-images.md"
       },
       "beads": "tockteam-qwzg.8.9",
-      "limitations": "Supplied Action icons and four existing defaults now have bounded source/DOM/first-party-child evidence with theme/fallback/action ownership. Full searchable action-panel experience, remote/Finder ImageLike and native/installed/human acceptance remain open."
+      "limitations": "Supplied Action icons and four existing defaults now have bounded source/DOM/first-party-child evidence with theme/fallback/action ownership. Full searchable action-panel experience, remote/Finder ImageLike and native/installed/human acceptance remain open.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:710",
+          "src/user-raycast-renderer.ts:854",
+          "src/user-raycast-renderer.ts:1318"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-action-submenu.test.ts:33",
+          "tests/user-raycast-action-shortcuts.test.ts:97",
+          "tests/user-raycast-action-images-child.test.ts"
+        ],
+        "confirmedGapIds": [
+          "full-images",
+          "action-panel"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "common-shortcuts",
@@ -7219,7 +7479,23 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.9.29",
-      "limitations": "17 synthesized macOS key cases and three safe app-scoped keyboard samples, not OS-level input; Windows verified as data only. SDK 2.0.3 pins names, unversioned official docs supply tuples; no executable SDK runtime-value claim. Full action panel remains separate"
+      "limitations": "17 synthesized macOS key cases and three safe app-scoped keyboard samples, not OS-level input; Windows verified as data only. SDK 2.0.3 pins names, unversioned official docs supply tuples; no executable SDK runtime-value claim. Full action panel remains separate",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-common-shortcuts.ts:1",
+          "src/trusted-raycast-compat-api.ts:612",
+          "src/user-raycast-renderer.ts:1350"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-common-shortcuts.test.ts:26",
+          "tests/user-raycast-common-shortcuts.test.ts:81",
+          "tests/user-raycast-action-shortcuts.test.ts:103"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "navigation",
@@ -7238,7 +7514,24 @@
         "commandWindowClosing": ".beads/reports/2026-10-19-raycast-window-close.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Mounted views/back are measured. closeMainWindow now has finite exact-source ownership, acknowledged root/clear/suspended state, verified captured-window hide and caller continuation through source/JSDOM/real first-party child/actual extracted Main/IPC/preload with fake native interfaces. Default uses the existing TockLauncher root policy, not Raycast timed preference settings. Actual guarded paint/keyboard/accessibility, native hide/cancellation, full Desktop/installed and human acceptance remain unverified; navigation remains partial."
+      "limitations": "Mounted views/back are measured. closeMainWindow now has finite exact-source ownership, acknowledged root/clear/suspended state, verified captured-window hide and caller continuation through source/JSDOM/real first-party child/actual extracted Main/IPC/preload with fake native interfaces. Default uses the existing TockLauncher root policy, not Raycast timed preference settings. Actual guarded paint/keyboard/accessibility, native hide/cancellation, full Desktop/installed and human acceptance remain unverified; navigation remains partial.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-child.ts:410",
+          "src/user-raycast-child.ts:448",
+          "src/user-raycast-renderer.ts:1064",
+          "src/user-raycast-renderer.ts:1350"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-navigation.test.ts:46",
+          "tests/user-raycast-navigation.test.ts:155",
+          "tests/user-raycast-window-proof.test.ts:40"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "storage",
@@ -7255,7 +7548,23 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.2",
-      "limitations": "Source implementation/historical checkpoints exist; fresh full persistence and installed gate still required"
+      "limitations": "Source implementation/historical checkpoints exist; fresh full persistence and installed gate still required",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-storage.ts:10",
+          "src/user-raycast-storage.ts:72",
+          "src/trusted-raycast-compat-api.ts:775"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-storage.test.ts:105",
+          "tests/user-raycast-storage.test.ts:155",
+          "tests/user-raycast-storage.test.ts:381"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "cache",
@@ -7272,7 +7581,24 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.2.8",
-      "limitations": "Large cache safety checkpoints are not full SDK/rollout acceptance; reconcile every remaining cache leaf"
+      "limitations": "Large cache safety checkpoints are not full SDK/rollout acceptance; reconcile every remaining cache leaf",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-cache.ts:110",
+          "src/user-raycast-cache.ts:390",
+          "src/user-raycast-cache.ts:560",
+          "src/trusted-raycast-compat-api.ts:751"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-cache.test.ts",
+          "tests/user-raycast-cache-admission.test.ts:13",
+          "tests/user-raycast-cache-publication.test.ts"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "preferences",
@@ -7291,7 +7617,26 @@
         "preferencesResponsiveness": ".beads/reports/2026-10-19-raycast-preferences-responsiveness.md"
       },
       "beads": "tockteam-qwzg.8.2",
-      "limitations": "Defaults, bounded Host overrides/cold reopen, revision/file checks, required/invalid import gates, selected-owner IPC/editor, file/folder/application chooser drafts and cancellation custody, saved/default Application projection, and selected SDK openExtensionPreferences Promise/exact-caller route are verified through source/private first-party/fake-native/DOM checks. Actual native selection/dismissal/path races, guarded modal paint/focus/keyboard/accessibility/screenshots, Desktop/installed/human and full preferences acceptance remain open. openCommandPreferences is a separate API and is not claimed by this opener slice; the legacy bundled local opener is unchanged. Application paths use a chooser and read-only field with reset. Selected custom savePreferenceValues remains rejected; it is not a pinned SDK setter."
+      "limitations": "Defaults, bounded Host overrides/cold reopen, revision/file checks, required/invalid import gates, selected-owner IPC/editor, file/folder/application chooser drafts and cancellation custody, saved/default Application projection, and selected SDK openExtensionPreferences Promise/exact-caller route are verified through source/private first-party/fake-native/DOM checks. Actual native selection/dismissal/path races, guarded modal paint/focus/keyboard/accessibility/screenshots, Desktop/installed/human and full preferences acceptance remain open. openCommandPreferences is a separate API and is not claimed by this opener slice; the legacy bundled local opener is unchanged. Application paths use a chooser and read-only field with reset. Selected custom savePreferenceValues remains rejected; it is not a pinned SDK setter.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-preferences.ts:25",
+          "src/user-raycast-install.ts:306",
+          "src/launcher-user-raycast-preferences.ts:1",
+          "src/trusted-raycast-compat-api.ts:808",
+          "src/user-raycast-manager.ts:346"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-preferences.test.ts:15",
+          "tests/user-raycast-preferences-child.test.ts:94",
+          "tests/user-raycast-preferences-install.test.ts:47",
+          "tests/user-raycast-preferences-renderer.test.ts"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "feedback",
@@ -7336,7 +7681,27 @@
         "Confirmation artwork uses a copied admitted theme and exact original request follow-up, selected asset/fallback recovery, passive data-only mask/tint CSS and independently validated decode fallback. TockTeam own 3:1 contrast policy covers eight palettes with explicit false/transparent semantics. Actual isolated preload VM and first-party startup child pass; no native painting/focus/installed acceptance claim."
       ],
       "toastHandlesBeads": "tockteam-qwzg.8.2.12",
-      "alertBeads": "tockteam-qwzg.8.2.15"
+      "alertBeads": "tockteam-qwzg.8.2.15",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-toast.ts:1",
+          "src/user-raycast-hud-contract.ts:1",
+          "src/user-raycast-alert-contract.ts:1",
+          "src/user-raycast-child.ts:428",
+          "src/user-raycast-manager.ts:418"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-toast-api.test.ts",
+          "tests/user-raycast-hud-api.test.ts:14",
+          "tests/user-raycast-alert-api.test.ts",
+          "tests/user-raycast-toast-presentation-runtime.test.ts",
+          "tests/user-raycast-hud-launcher.test.ts"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "environment",
@@ -7360,7 +7725,28 @@
         "Identity/path and truthful appearance snapshots",
         "Deeply immutable optional legacy environment.launchContext from validated launch JSON, available before import; no invented missing context"
       ],
-      "limitations": "Current owned first-party child retains appearance 4/4 and adds launch 8/8 including view/no-view/menu context import/run snapshots and next-owner metadata. Main extraction is finite, not full product binding. Text size and complete launch/dispatch metadata remain"
+      "limitations": "Current owned first-party child retains appearance 4/4 and adds launch 8/8 including view/no-view/menu context import/run snapshots and next-owner metadata. Main extraction is finite, not full product binding. Text size and complete launch/dispatch metadata remain",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:597",
+          "src/user-raycast-environment.ts:1",
+          "src/user-raycast-child.ts:412",
+          "src/user-raycast-manager.ts:216"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-environment.test.ts:37",
+          "tests/user-raycast-environment.test.ts:119",
+          "tests/user-raycast-appearance-runtime.test.ts:54",
+          "tests/user-raycast-launch.test.ts:17",
+          "tests/user-raycast-launch.test.ts:105"
+        ],
+        "confirmedGapIds": [
+          "environment-text-size"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "clipboard-selection",
@@ -7384,7 +7770,27 @@
         "64 KiB cumulative encoded snapshots, honest empty/missing/refusal/malformed results and no native-action borrowing",
         "Actual first-party child 7 clipboard plus 7 retained application cases, full owned cleanup; no user clipboard access"
       ],
-      "limitations": "Finite latest-content leaf .8.9.30 only. History1-5 explicitly unavailable; compound/concealed copy, clear, paste and selection remain. No atomic pasteboard, native allocation/latency, actual clipboard/menu/Main/installed proof; native/OS input separately gated"
+      "limitations": "Finite latest-content leaf .8.9.30 only. History1-5 explicitly unavailable; compound/concealed copy, clear, paste and selection remain. No atomic pasteboard, native allocation/latency, actual clipboard/menu/Main/installed proof; native/OS input separately gated",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:802",
+          "src/user-raycast-clipboard.ts:37",
+          "src/user-raycast-child.ts:429",
+          "src/user-raycast-child.ts:443"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-clipboard-api.test.ts:19",
+          "tests/user-raycast-clipboard-native.test.ts:15",
+          "tests/user-raycast-clipboard-child.test.ts:17",
+          "tests/user-raycast-runtime.test.ts:155"
+        ],
+        "confirmedGapIds": [
+          "clipboard-selection"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "application-reads",
@@ -7401,7 +7807,25 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.9.27",
-      "limitations": "Finite native helper and first-party child proofs; full actual Main/installed binding and x86_64 execution not proven"
+      "limitations": "Finite native helper and first-party child proofs; full actual Main/installed binding and x86_64 execution not proven",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-applications.ts:43",
+          "src/user-raycast-application-lookup.ts:1",
+          "src/trusted-raycast-compat-api.ts:928",
+          "src/trusted-raycast-compat-api.ts:942"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-native-applications.test.ts:12",
+          "tests/user-raycast-native-applications.test.ts:61",
+          "tests/user-raycast-native-applications-runtime.test.ts:18",
+          "tests/user-raycast-native-applications-main.test.ts:39"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "application-file-effects",
@@ -7418,7 +7842,25 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8.9",
-      "limitations": "Finite controlled adapters and previews exist; real OS effects/final product route remain unverified"
+      "limitations": "Finite controlled adapters and previews exist; real OS effects/final product route remain unverified",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:871",
+          "src/trusted-raycast-compat-api.ts:890",
+          "src/user-raycast-application-open.ts:5",
+          "src/user-raycast-manager.ts:419"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-application-open.test.ts:46",
+          "tests/user-raycast-application-open.test.ts:81",
+          "tests/user-raycast-application-open.test.ts:206",
+          "tests/user-raycast-native-context.test.ts:45"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "arguments-context",
@@ -7461,6 +7903,27 @@
         "historicalDraftMember": "Transient in-form draft/caret/focus preservation, tracked under forms-basic; not restoration after command exit.",
         "draftValues": "Raycast opt-in unfinished-form restoration is unsupported and not documented by the approved pinned Tinycast baseline. No invented launchCommand/deep-link draft field.",
         "rememberedForms": "Accepted-submit storeValue persistence remains separately partial under forms-remembered."
+      },
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-launch.ts:139",
+          "src/launcher-user-raycast-arguments.ts:5",
+          "src/launcher-user-raycast-arguments.ts:15",
+          "src/user-raycast-deep-link.ts:28",
+          "src/launcher-command-inputs.ts:157",
+          "src/launcher.ts:1288"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-argument-renderer.test.ts:17",
+          "tests/user-raycast-argument-renderer.test.ts:67",
+          "tests/user-raycast-argument-main.test.ts:43",
+          "tests/user-raycast-deep-link-child.test.ts:86",
+          "tests/launcher-command-inputs.test.ts:203"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
       }
     },
     {
@@ -7514,7 +7977,25 @@
       ],
       "limitations": "Ordinary and chosen fallback root search plus own independent command-link source routing, exact installed identity resolution and fresh cross-extension consent have controlled source/DOM/first-party-child/fake-native evidence. Actual OS URL registration, maximum-capacity responsiveness, real permission/native effects, full Desktop/installed and third-party/human acceptance remain open. Parent .8.13 is incomplete.",
       "rootSearchBeads": "tockteam-qwzg.8.13.9",
-      "commandLinksBeads": "tockteam-qwzg.8.13.10"
+      "commandLinksBeads": "tockteam-qwzg.8.13.10",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/trusted-raycast-compat-api.ts:833",
+          "src/trusted-raycast-compat-api.ts:841",
+          "src/user-raycast-install.ts:368",
+          "src/user-raycast-deep-link-target.ts:9"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-command-target-runtime.test.ts:38",
+          "tests/user-raycast-command-target-runtime.test.ts:47",
+          "tests/user-raycast-deep-link-child.test.ts:86",
+          "tests/user-raycast-deep-link-child.test.ts:101"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "menu-api",
@@ -7553,7 +8034,28 @@
       "genericIdleReleaseBeads": "tockteam-qwzg.8.14.7",
       "savedNativeOpenQueueBeads": "tockteam-qwzg.8.14.8",
       "preparedRowsBeads": "tockteam-qwzg.8.14.9",
-      "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10"
+      "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-menu.ts:29",
+          "src/user-raycast-desktop-menu.ts:63",
+          "src/user-raycast-menu-native.mm:145",
+          "src/user-raycast-menu-native.mm:203"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-menu-api.test.ts:1",
+          "tests/user-raycast-desktop-menu.test.ts:1",
+          "tests/user-raycast-desktop-menu-main.test.ts:1",
+          "tests/user-raycast-menu-build.test.ts:1"
+        ],
+        "confirmedGapIds": [
+          "menu-live",
+          "full-images"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "menu-lifecycle",
@@ -7595,7 +8097,28 @@
       "genericIdleReleaseBeads": "tockteam-qwzg.8.14.7",
       "savedNativeOpenQueueBeads": "tockteam-qwzg.8.14.8",
       "preparedRowsBeads": "tockteam-qwzg.8.14.9",
-      "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10"
+      "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-desktop-menus.ts:39",
+          "src/user-raycast-desktop-menu.ts:63",
+          "src/user-raycast-menu-lifetime.ts:1",
+          "src/user-raycast-command-owner.ts:1",
+          "src/user-raycast-manager.ts:259"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-menu-idle-main.test.ts:1",
+          "tests/user-raycast-menu-open-queue-main.test.ts:1",
+          "tests/user-raycast-menu-prepared-main.test.ts:1",
+          "tests/user-raycast-menu-refresh-main.test.ts:20"
+        ],
+        "confirmedGapIds": [
+          "menu-live"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "background-refresh",
@@ -7619,7 +8142,26 @@
         "Explicitly activated generic interval menus share one phased nearest timer and existing Owner lane; exact saved inputs stay separate from background props, openings reuse the child, foreground/explicit work has priority, newer manual runs consume queued ticks, bounded cold last-run/failure state backs off, null retains the schedule, and management/shutdown cancel full owned work. Unreadable installations are isolated. Source/first-party Main/fake-native/mock-clock evidence only."
       ],
       "limitations": "Automatic scheduling is source-wired only for explicitly activated generic menus. Shared interval parsing includes the no-view minute floor; no-view opt-in/settings/status UI and automatic no-view execution remain incomplete. Full interactive feedback/provider behavior, SDK/Color Picker parity, actual native/Electron/installed and final scope acceptance remain unverified.",
-      "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10"
+      "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-refresh-policy.ts:4",
+          "src/user-raycast-menu-refresh-scheduler.ts:15",
+          "src/main.ts:2722"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-menu-refresh-scheduler.test.ts:28",
+          "tests/user-raycast-menu-refresh-scheduler.test.ts:90",
+          "tests/user-raycast-menu-refresh-main.test.ts:20",
+          "tests/user-raycast-menu-refresh-main.test.ts:68"
+        ],
+        "confirmedGapIds": [
+          "no-view-refresh"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "oauth-pkce",
@@ -7637,7 +8179,26 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.6.6",
-      "limitations": "Linear-only direct callback helper; generic providers/secure credentials and historical cleanup gate remain"
+      "limitations": "Linear-only direct callback helper; generic providers/secure credentials and historical cleanup gate remain",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-oauth.ts:14",
+          "src/trusted-raycast-compat-api.ts:540",
+          "src/trusted-raycast-compat-api.ts:595"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-oauth.test.ts:7",
+          "tests/user-raycast-oauth.test.ts:37",
+          "tests/user-raycast-oauth.test.ts:83",
+          "tests/user-raycast-oauth-cleanup.test.ts:63"
+        ],
+        "confirmedGapIds": [
+          "pkce-general"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "images-enums",
@@ -7671,7 +8232,27 @@
         "emptyViewImages": ".beads/reports/2026-10-19-raycast-empty-images.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter items, Form choices and List/Grid EmptyView images now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline. EmptyView actions reuse the existing owned lane; actual paint, full remote/Finder and markdown images, native/AT/installed and human acceptance remain open."
+      "limitations": "Exact477Icon/9Color enum metadata,458 independently sourced glyph entries, single emoji and confirmation/Grid/List.Item template/decode-fallback/live-theme, closed-nine inline SVG palettes, shared modern literal tint and Grid swatch contrast have bounded source/DOM/actual first-party-child evidence with retained provenance/licenses. List.Item has bounded leading image/tooltip/null-wrapper support. Grid/List now resolve initial primary/fallback resources independently per appearance, retain valid primaries and promote admitted fallbacks once. Full Color formats/Brown, remote/Finder and other surface ImageLike, semantic/artwork/pixel fidelity and guarded native/installed/human acceptance remain incomplete. Grid.Item optional icon/tooltip accessories now use the shared image pipeline with the same bounded evidence. Collection filter items, Form choices and List/Grid EmptyView images now have bounded source/JSDOM/offline first-party-child evidence through the shared image pipeline. EmptyView actions reuse the existing owned lane; actual paint, full remote/Finder and markdown images, native/AT/installed and human acceptance remain open.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-image-constants.ts:1",
+          "src/user-raycast-grid-content.ts:154",
+          "src/user-raycast-image-assets.ts:29",
+          "src/user-raycast-image-color.ts:1"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-image-constants.test.ts:1",
+          "tests/user-raycast-grid-images.test.ts:1",
+          "tests/user-raycast-builtin-images.test.ts:1",
+          "tests/user-raycast-markdown-images-child.test.ts:1"
+        ],
+        "confirmedGapIds": [
+          "full-images"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "install-recovery",
@@ -7689,7 +8270,28 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.4",
-      "limitations": "Historical selected-command proof; broader commands/recovery/final matrix unproven; protected install sources require current authority"
+      "limitations": "Historical selected-command proof; broader commands/recovery/final matrix unproven; protected install sources require current authority",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-install.ts:140",
+          "src/user-raycast-catalog.ts:49",
+          "src/user-raycast-registry.ts:84",
+          "src/user-raycast-source-build.ts:32"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-install.test.ts:20",
+          "tests/user-raycast-install.test.ts:106",
+          "tests/user-raycast-catalog.test.ts:31",
+          "tests/user-raycast-catalog.test.ts:78",
+          "tests/user-raycast-source-build.test.ts:10"
+        ],
+        "confirmedGapIds": [
+          "source-build-assets"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "native-helpers",
@@ -7706,7 +8308,26 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Assets/support checkpoint exists; general helper mode/admission and full recovery remain"
+      "limitations": "Assets/support checkpoint exists; general helper mode/admission and full recovery remain",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-registry.ts:60",
+          "src/user-raycast-source-build.ts:45",
+          "src/user-raycast-install.ts:431",
+          "src/user-raycast-install.ts:531"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-source-build.test.ts:10",
+          "tests/user-raycast-install.test.ts:50",
+          "tests/user-raycast-install.test.ts:172"
+        ],
+        "confirmedGapIds": [
+          "helpers-mode"
+        ],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "node-runtime",
@@ -7723,7 +8344,25 @@
         "installed": "not-verified"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Do not regress working real Node; import presence alone is not lifecycle evidence"
+      "limitations": "Do not regress working real Node; import presence alone is not lifecycle evidence",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-manager.ts:253",
+          "src/user-raycast-child.ts:1",
+          "scripts/user-raycast-build.mjs:1",
+          "scripts/trusted-raycast-process.mjs:1"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-runtime.test.ts:19",
+          "tests/user-raycast-runtime.test.ts:99",
+          "tests/user-raycast-native-context.test.ts:45",
+          "tests/user-raycast-command-target-runtime.test.ts:38"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "unsupported-services",
@@ -7747,7 +8386,22 @@
         "all seven denials observed in actual appearance child modes; no service authority"
       ],
       "evidence": ".beads/reports/2026-10-17-raycast-appearance.md",
-      "limitations": "Finite service namespace source/import/denial behavior completed; full tool/AI entry-point and sign-in-proxy exclusion audit and final installed composition remain separate. Never stub successful calls"
+      "limitations": "Finite service namespace source/import/denial behavior completed; full tool/AI entry-point and sign-in-proxy exclusion audit and final installed composition remain separate. Never stub successful calls",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "src/user-raycast-unavailable-services.ts:155",
+          "src/user-raycast-registry.ts:97",
+          "src/user-raycast-install.ts:80"
+        ],
+        "testAnchors": [
+          "tests/user-raycast-unsupported-services.test.ts:26",
+          "tests/user-raycast-appearance-runtime.test.ts:1"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     },
     {
       "id": "final-product-gates",
@@ -7772,7 +8426,23 @@
         "menuStateAbsence": ".beads/reports/2026-10-19-raycast-menu-state-absence.md"
       },
       "beads": "tockteam-qwzg.7",
-      "limitations": "Current typecheck passes after the separately recorded repair. Final full-root/build/stage, guarded full Desktop/installed, real-command matrix and human acceptance remain unverified."
+      "limitations": "Current typecheck passes after the separately recorded repair. Final full-root/build/stage, guarded full Desktop/installed, real-command matrix and human acceptance remain unverified.",
+      "sourceInventory": {
+        "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+        "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
+        "productionAnchors": [
+          "tests/fixtures/raycast-compatibility-matrix.json:1",
+          "scripts/build.mjs:1",
+          "package.json:1"
+        ],
+        "testAnchors": [
+          "tests/raycast-compatibility-matrix.test.ts:10",
+          "tests/raycast-compatibility-matrix.test.ts:27",
+          "tests/user-raycast-runtime.test.ts:92"
+        ],
+        "confirmedGapIds": [],
+        "freshTestsRun": false
+      }
     }
   ],
   "explicitExceptions": [
@@ -7797,7 +8467,17 @@
     "dispatchAndLifecycle": "Activated generic menu timer/floors/backoff/teardown now have finite source evidence in menuRefresh. Continue independent deep-link owner/slug/JSON/fallback/type/unknown-command behavior, no-view opt-in/settings/status and full SDK menu lifecycle without Raycast scheme takeover.",
     "runtime": "Audit concrete real-Node streaming/children/WebSocket/WASM/helper lifetimes, not import counts; do not deliberately regress working real Node to Tinycast exclusions",
     "custody": "Audit all per-extension/command preferences, support/assets, metadata, scheduler/menu records and uninstall cleanup; preserve existing compatibility IDs/data and user disablement",
-    "feedback": "Verify HUD through guarded rendered/native/signed/installed/human proof. Continue confirmAlert after its source API/window-hold foundation: owned child/Host/modal transport, current owner and original callback/native context, startup/human-answer deadline, faithful styles/icons, confirmed cleanup and remembered choices with command-settings reset. Full feedback remains open; source imports and copied icon data are not presentation or persistence acceptance."
+    "feedback": "Verify HUD through guarded rendered/native/signed/installed/human proof. Continue confirmAlert after its source API/window-hold foundation: owned child/Host/modal transport, current owner and original callback/native context, startup/human-answer deadline, faithful styles/icons, confirmed cleanup and remembered choices with command-settings reset. Full feedback remains open; source imports and copied icon data are not presentation or persistence acceptance.",
+    "fullReferenceMapping": {
+      "invariants": "Menu/command ownership, no install-time execution, idle release, namespace/currentness and cancellation map to menu-lifecycle/background-refresh/node-runtime/install-recovery; private HTTP/task guarantees remain concrete runtime proof work.",
+      "runtimeAndHost": "How it works / JS runtime / Swift host describe Tinycast mechanisms. TockTeam retains its approved fresh Node child, bounded inert renderer, finite Desktop adapters and DSH composition; no JavaScriptCore/SwiftUI runtime is imported.",
+      "rendering": "Every List/Grid/Detail/Form/Action/feedback/argument paragraph maps to the corresponding37 groups. Separate Swift popup windows, exact glass/timing and system-symbol catalog implementation are not independently mandated TockTeam architecture; behavior/pixel/AT fidelity still needs evidence.",
+      "installsAndRegistries": "Installing/Registries/data/removal map to install-recovery/native-helpers/persistence/final-product-gates. The approved explicit TockTeam source/build/built consent and rights review control any broader channel; unofficial Store and Raycast-import routes are not silently added.",
+      "shortcutsAliasesVisibility": "Tinycast-specific launcher switches, command shortcut/alias configuration, visibility/ranking/icon customization and orphan-workspace UI are adjacent product clauses, not evidence supplied by the SDK inventory. Preserve TockTeam existing launcher behavior and track any remaining scope reconciliation before full acceptance; this inventory grants no new exclusion.",
+      "linksAndScheduling": "Own independent command links and view fallback prefill map to arguments-context/command-launch-metadata; no Raycast handler takeover. Background refresh maps to background-refresh/menu-lifecycle with the no-view gap explicit.",
+      "supportedAndExcluded": "Supported API/components/Node/helpers map to the37 groups. Approved AI/browser/window/tool/proxy/scheme exceptions remain exact; do not regress working real Node to Tinycast limitations.",
+      "storageAndAppearance": "Per-extension/command data, uninstall and resource cleanup map to install-recovery/persistence/native-helpers/node-runtime; native-looking icon mechanics are behavior/artwork context rather than permission to copy AGPL UI/runtime/assets."
+    }
   },
   "interpretation": "Current finite inventory and proving-scope map, not a completion claim. Missing or partial rows remain work under Beads; historical reports and closed leaves do not satisfy broader final gates. Rendered artifacts prove their captured source pins only: newer backend runtime checks do not silently refresh earlier full visual/composition evidence. The October3 ledger remains unchanged."
 }
