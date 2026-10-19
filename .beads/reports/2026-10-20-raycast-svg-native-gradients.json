@@ -1,0 +1,2393 @@
+{
+  "schemaVersion": 1,
+  "verification": {
+    "sourceCommit": "81faba8aa2ea05a1a41b36dab6a0bbb752a608fa",
+    "report": ".beads/reports/2026-10-20-raycast-svg-native-gradients.md",
+    "proof": ".beads/reports/2026-10-20-raycast-svg-native-gradients.json",
+    "beads": "tockteam-qwzg.8.14.13.6.6",
+    "parentPassed": 88,
+    "parentSkipped": 0,
+    "gradientVectors": 42,
+    "dashWorkVectors": 14,
+    "walkVectors": 70,
+    "boundsVectors": 19,
+    "typecheckExit": 0,
+    "universalBridgeCompiled": true,
+    "compiledBinary": {
+      "compiled": true,
+      "architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "bytes": 490544,
+      "sha256": "d3486b9e3f7c311dd29ad3f9de04eb7618ef6a2ae21e994d1712aec17448bd92",
+      "loaded": false
+    },
+    "nativeModuleLoaded": false,
+    "nativeDrawingExecuted": false,
+    "fullSVGSupport": false,
+    "fullAcceptance": false,
+    "independentReview": "Complete for the saved source/data scope",
+    "independentPassed": 3,
+    "independentVectors": 126,
+    "countsOverlap": true,
+    "currentConfirmedFindings": 0,
+    "fixedPreSaveFindings": 2,
+    "ledgerPins": 622
+  },
+  "sourcePins": [
+    {
+      "path": "src/user-raycast-menu-svg-gradient.h",
+      "sha256": "548e9ce9b07f650f314565201453a26d6881afae3a1f98f45709cc97e329fe0e"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-work.h",
+      "sha256": "8a4cb6bd42d20a275bb11cf6f7a8664631ce047029b729ff33246cc712f79fe3"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-walk.h",
+      "sha256": "78cbe97f3b3a3703ebf43f6ba0b8ccb9860001be713a404e3f4257fff500884e"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-draw.h",
+      "sha256": "d969b58b6ad93f27e94e68210b4680afa304c26701dbd2df108d38c077bd8d2a"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-style.h",
+      "sha256": "83baada6b877af2c2c234f67a1f8e2d8ae8a9b37c7c30068768ac8a54f22c654"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-bounds.h",
+      "sha256": "2d505d81dcc2124b63f3bc50611993749f76bce99bbb219d9e9bf69d8b907bcd"
+    },
+    {
+      "path": "tests/user-raycast-svg-gradient-native.test.ts",
+      "sha256": "4f70bef4df88b9b1b870b9754ad5adc1382316a8423a19b9acb989d9b92867b2"
+    },
+    {
+      "path": "tests/user-raycast-svg-work-native.test.ts",
+      "sha256": "f9c96d27e0aeb4489d99ac36760487c3cd49bf06c4ac4e362012212ede5c0cf1"
+    },
+    {
+      "path": "tests/user-raycast-svg-walk-native.test.ts",
+      "sha256": "be21d2d9a2c53f4276353944370c2ae72896f308725c146ef669a0cd3a79faf9"
+    },
+    {
+      "path": "tests/user-raycast-svg-bounds-native.test.ts",
+      "sha256": "2606668ce404c007d52bab59e622f50bf87613d107c46b8d9b277f052da8a8a1"
+    },
+    {
+      "path": "src/user-raycast-menu-native.mm",
+      "sha256": "c9191f353ae94a62e76f485aaa89bc73f2339ef174cc8dc2f6143bcde5f0801f"
+    },
+    {
+      "path": "scripts/user-raycast-menu-build.mjs",
+      "sha256": "d8c9de4fd5841fd9a4e74dac2a12da0befd7eb0f4e58e693ee8ffdf8777e7e03"
+    }
+  ],
+  "parentSourceSnapshot": {
+    "path": "/tmp/raycast-svg-native-gradient-final-source-20261020-parent-a.json",
+    "sha256": "e07ea3bfe4986f64fb7665bd7a3191e55c06d83f47b992024657fa484b3e75d5",
+    "captured": {
+      "head": "b83d1fdb6578f5721e576fa2cd7563441f94ea82",
+      "pins": {
+        "src/user-raycast-menu-svg-gradient.h": "548e9ce9b07f650f314565201453a26d6881afae3a1f98f45709cc97e329fe0e",
+        "src/user-raycast-menu-svg-work.h": "8a4cb6bd42d20a275bb11cf6f7a8664631ce047029b729ff33246cc712f79fe3",
+        "src/user-raycast-menu-svg-walk.h": "78cbe97f3b3a3703ebf43f6ba0b8ccb9860001be713a404e3f4257fff500884e",
+        "src/user-raycast-menu-svg-draw.h": "d969b58b6ad93f27e94e68210b4680afa304c26701dbd2df108d38c077bd8d2a",
+        "src/user-raycast-menu-svg-style.h": "83baada6b877af2c2c234f67a1f8e2d8ae8a9b37c7c30068768ac8a54f22c654",
+        "src/user-raycast-menu-svg-bounds.h": "2d505d81dcc2124b63f3bc50611993749f76bce99bbb219d9e9bf69d8b907bcd",
+        "tests/user-raycast-svg-gradient-native.test.ts": "4f70bef4df88b9b1b870b9754ad5adc1382316a8423a19b9acb989d9b92867b2",
+        "tests/user-raycast-svg-work-native.test.ts": "f9c96d27e0aeb4489d99ac36760487c3cd49bf06c4ac4e362012212ede5c0cf1",
+        "tests/user-raycast-svg-walk-native.test.ts": "be21d2d9a2c53f4276353944370c2ae72896f308725c146ef669a0cd3a79faf9",
+        "tests/user-raycast-svg-bounds-native.test.ts": "2606668ce404c007d52bab59e622f50bf87613d107c46b8d9b277f052da8a8a1",
+        "src/user-raycast-menu-native.mm": "c9191f353ae94a62e76f485aaa89bc73f2339ef174cc8dc2f6143bcde5f0801f",
+        "scripts/user-raycast-menu-build.mjs": "d8c9de4fd5841fd9a4e74dac2a12da0befd7eb0f4e58e693ee8ffdf8777e7e03"
+      }
+    }
+  },
+  "parentCustody": {
+    "path": "/tmp/raycast-svg-native-gradient-parent-custody-20261020-a.json",
+    "sha256": "514cd857d6eed194b0be8789d3c7fd13f48ac4bc5be5934456420d8ac3b3ff36",
+    "receipt": {
+      "phase": "Complete; all recorded observations are once-only",
+      "createdAt": "2026-10-19T22:32:50.248Z",
+      "rows": [
+        {
+          "label": "raycast-svg-native-bounds-parent-20261020-a",
+          "meta": {
+            "wrapper": 14973,
+            "rootGroup": 14974,
+            "log": "/tmp/raycast-svg-native-bounds-parent-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-bounds-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "--test-timeout=180000",
+            "tests/user-raycast-svg-bounds-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-bounds-parent-20261020-a.log",
+              "sha256": "506c9a7c5de1ba107b4c929079d4cd1ae7d18d20e680ed6722a5da805d0bdc0e"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-bounds-parent-20261020-a-root.json",
+              "sha256": "4fe08ef001912f6b74341d1c6247c0331cdbe782503fde26ceba340da3f2e7f1"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-bounds-parent-20261020-a-manifest.json",
+              "sha256": "57c1a6ebc7ebb6dbfd4cb2774f5957c35691232edc960204e0943a00f299a69e"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 14973,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 14974,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -14974,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-data-green-20261020-a",
+          "meta": {
+            "wrapper": 15260,
+            "rootGroup": 15261,
+            "log": "/tmp/raycast-svg-native-gradient-data-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-gradient-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "--test-timeout=180000",
+            "tests/user-raycast-svg-gradient-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-data-green-20261020-a.log",
+              "sha256": "8ce2339d953faa5e3ae091d1e81581a0aa784cc405664cac97cba2c01b792be1"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-data-green-20261020-a-root.json",
+              "sha256": "b09d131ce681b6fd71d3e7b16564be9391ab408920b2e9904cf8c63b184490a5"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-data-green-20261020-a-manifest.json",
+              "sha256": "23fa74851a50b238e5841dca1826a79a184c681a933ac28f8f809bd9ba15900c"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 15260,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 15261,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -15261,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-types-20261020-a",
+          "meta": {
+            "wrapper": 15282,
+            "rootGroup": 15283,
+            "log": "/tmp/raycast-svg-native-gradient-types-20261020-a.log",
+            "files": []
+          },
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--noEmit",
+            "--pretty",
+            "false"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-types-20261020-a.log",
+              "sha256": "b794edded5a57fa172622c192f685d3a9ce736226fd2012f527d4291bbf80c48"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-types-20261020-a-root.json",
+              "sha256": "90ffac2588a660206043aee529394911d9d35ea33bd54f057493ecaad1d5259b"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-types-20261020-a-manifest.json",
+              "sha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 15282,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 15283,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -15283,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-data-green-20261020-b",
+          "meta": {
+            "wrapper": 15354,
+            "rootGroup": 15355,
+            "log": "/tmp/raycast-svg-native-gradient-data-green-20261020-b.log",
+            "files": [
+              "tests/user-raycast-svg-gradient-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "--test-timeout=180000",
+            "tests/user-raycast-svg-gradient-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-data-green-20261020-b.log",
+              "sha256": "69314b7702a8b7e0585d46133cdc999298dc0eb0db3e617c53d7a3d2d7e9c938"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-data-green-20261020-b-root.json",
+              "sha256": "d8d6a47a1877687fe1631e4ba6ef347c11625df6588fa1443620eaec9ee974b6"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-data-green-20261020-b-manifest.json",
+              "sha256": "176b73ef28c9eceddb141d98d83d344a399806c2569eb8e067f5c2b37302c0e8"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 15354,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 15355,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -15355,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-types-20261020-b",
+          "meta": {
+            "wrapper": 15372,
+            "rootGroup": 15375,
+            "log": "/tmp/raycast-svg-native-gradient-types-20261020-b.log",
+            "files": []
+          },
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--noEmit",
+            "--pretty",
+            "false"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-types-20261020-b.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-types-20261020-b-root.json",
+              "sha256": "4688f5de246115f63ec14e3b96f4cc402be82380028162547bf228ad183e2f13"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-types-20261020-b-manifest.json",
+              "sha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 15372,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 15375,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -15375,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-context-20261020-a",
+          "meta": {
+            "wrapper": 15373,
+            "rootGroup": 15374,
+            "log": "/tmp/raycast-svg-native-gradient-context-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-bounds-native.test.ts",
+              "tests/user-raycast-svg-style-native.test.ts",
+              "tests/user-raycast-svg-walk-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "--test-concurrency=2",
+            "--test-timeout=180000",
+            "tests/user-raycast-svg-bounds-native.test.ts",
+            "tests/user-raycast-svg-style-native.test.ts",
+            "tests/user-raycast-svg-walk-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-context-20261020-a.log",
+              "sha256": "1248d9e0eccdeb7f3668d4469050f90c8a5a28f8d3f7847dfb7e485b4841ba29"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-context-20261020-a-root.json",
+              "sha256": "66ad1b551a024f16a280090ced1d21f795df1148c8ef69fb8ec9d53c49a30646"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-context-20261020-a-manifest.json",
+              "sha256": "e763288589623ef6b38f667a4984c68837b8f27ba450888202b5a52e47932520"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 15373,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 15374,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -15374,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-radial-red-20261020-a",
+          "meta": {
+            "wrapper": 15865,
+            "rootGroup": 15866,
+            "log": "/tmp/raycast-svg-native-gradient-radial-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-gradient-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "tests/user-raycast-svg-gradient-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-radial-red-20261020-a.log",
+              "sha256": "023803ed0011aa4c75d2513c0c5760b59ebc86513c8f91d316e36cf293bdb894"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-radial-red-20261020-a-root.json",
+              "sha256": "f00ca46203fd19b5261e3342c2888861dc1bdb853fc857f00b93e6309a353bba"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-radial-red-20261020-a-manifest.json",
+              "sha256": "b906dc185e8cf4646cef861cad46472dc9596dcb76d763d12225b24ef7bcccdf"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 15865,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 15866,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -15866,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-radial-green-20261020-a",
+          "meta": {
+            "wrapper": 15903,
+            "rootGroup": 15906,
+            "log": "/tmp/raycast-svg-native-gradient-radial-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-gradient-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "tests/user-raycast-svg-gradient-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-radial-green-20261020-a.log",
+              "sha256": "a3cd7ba85c304e41c77bd26134e8ef3afa26bf7e7679493c00f630a022fdab98"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-radial-green-20261020-a-root.json",
+              "sha256": "aecd62d0fa42e894703d504d5d66a8cfe6464b02eb1e21c17fa3a31a0a91696a"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-radial-green-20261020-a-manifest.json",
+              "sha256": "d2d186de2c46d297f5d3427997edf580bda756ac085a9138057eb4428d885bf5"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 15903,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 15906,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -15906,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-walk-red-20261020-a",
+          "meta": {
+            "wrapper": 16119,
+            "rootGroup": 16120,
+            "log": "/tmp/raycast-svg-native-gradient-walk-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-walk-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "tests/user-raycast-svg-walk-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-walk-red-20261020-a.log",
+              "sha256": "9c72bc50320b8ea59683ba6dad82898b014f50a31d010a1bc762dab653432d7e"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-walk-red-20261020-a-root.json",
+              "sha256": "f6d62c4e727fb3ec0aa33c788fa1026c4b0868be19f7fd18e6163c4c77710ffc"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-walk-red-20261020-a-manifest.json",
+              "sha256": "5d62f615a317554564e97961651bfce6b834ba9a57b35ddef5163df9ac47aeed"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16119,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16120,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16120,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-walk-green-20261020-a",
+          "meta": {
+            "wrapper": 16238,
+            "rootGroup": 16239,
+            "log": "/tmp/raycast-svg-native-gradient-walk-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-walk-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "tests/user-raycast-svg-walk-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-walk-green-20261020-a.log",
+              "sha256": "a1e7cc47d3d5ce465b0bdebf30cea13f7ecea1a7f86281ba37796b6c436fda1c"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-walk-green-20261020-a-root.json",
+              "sha256": "3b393532a0ee39ba376b97149f7075b84b37aed7d349ca290c32d71928e0524a"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-walk-green-20261020-a-manifest.json",
+              "sha256": "93e31f16faf4f9699e33ca158892dfa8b6697a48330c0a4ae6c0317dc7c491d2"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16238,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16239,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16239,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-sample-red-20261020-a",
+          "meta": {
+            "wrapper": 16257,
+            "rootGroup": 16258,
+            "log": "/tmp/raycast-svg-native-gradient-sample-red-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-gradient-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "tests/user-raycast-svg-gradient-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-sample-red-20261020-a.log",
+              "sha256": "6b06e086bacdd74a05c036058c13d635e55ec19a88f400d780f7fd42fcda9d9b"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-sample-red-20261020-a-root.json",
+              "sha256": "74e8238f716b85125a406f0dc23534dc63b00d13bed5cac25d623fe8ea750a64"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-sample-red-20261020-a-manifest.json",
+              "sha256": "3c2216a7d06177f09efca1f0ef8e6a0e1a1198f5ef82ee8f758127191191afda"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16257,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16258,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16258,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-current-types-20261020-a",
+          "meta": {
+            "wrapper": 16268,
+            "rootGroup": 16269,
+            "log": "/tmp/raycast-svg-native-gradient-current-types-20261020-a.log",
+            "files": []
+          },
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--noEmit",
+            "--pretty",
+            "false"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-current-types-20261020-a.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-current-types-20261020-a-root.json",
+              "sha256": "6e90d395a72f708644be237d773b47f536ac5f7fabca231516b83d2e2eb2e95f"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-current-types-20261020-a-manifest.json",
+              "sha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16268,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16269,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16269,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-sample-green-20261020-a",
+          "meta": {
+            "wrapper": 16323,
+            "rootGroup": 16324,
+            "log": "/tmp/raycast-svg-native-gradient-sample-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-gradient-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "tests/user-raycast-svg-gradient-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-sample-green-20261020-a.log",
+              "sha256": "9c5e876a639b118f5cee1535c816e6265e9953fede169d9155eed63494a1c6b2"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-sample-green-20261020-a-root.json",
+              "sha256": "4260c3ddcb32770ac531811ef18f45b1bf5ad50f343a631a27bca5ab2d18f6eb"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-sample-green-20261020-a-manifest.json",
+              "sha256": "3c2216a7d06177f09efca1f0ef8e6a0e1a1198f5ef82ee8f758127191191afda"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16323,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16324,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16324,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-draw-compile-20261020-a",
+          "meta": {
+            "wrapper": 16333,
+            "rootGroup": 16334,
+            "log": "/tmp/raycast-svg-native-gradient-draw-compile-20261020-a.log",
+            "files": []
+          },
+          "args": [
+            "/tmp/tockteam-raycast-menu-compile-only-20261020-a.mjs"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-draw-compile-20261020-a.log",
+              "sha256": "e57c61d312f34942884a9d654a44646d790ba79400c02153cd58673c63062065"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-draw-compile-20261020-a-root.json",
+              "sha256": "24e114aa7551660f01e36e60b057286e8b3e0255efa79ff7c4983a036088e625"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-draw-compile-20261020-a-manifest.json",
+              "sha256": "bc9b5778d9b1fcc084c258f9e20a3d45b85a2a2bc68cd7d11d69e125139cb5b9"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16333,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16334,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16334,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-work-subpath-red-20261020-parent-a",
+          "meta": {
+            "wrapper": 16379,
+            "rootGroup": 16380,
+            "log": "/tmp/raycast-svg-native-work-subpath-red-20261020-parent-a.log",
+            "files": [
+              "tests/user-raycast-svg-work-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "tests/user-raycast-svg-work-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-work-subpath-red-20261020-parent-a.log",
+              "sha256": "bcbd76642283c6e0e7885435128158e5eaac55b18e3fdf3e0865786f53eb6007"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-work-subpath-red-20261020-parent-a-root.json",
+              "sha256": "0973b5415393b3771b408b2eb9fe287f741f8d061239ce41224f4d1743f59d7f"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-work-subpath-red-20261020-parent-a-manifest.json",
+              "sha256": "069f923b764b7c7e167f06d3c5b332ca869b657fdd9b11b8a6846bd3d20d73c7"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16379,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16380,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16380,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-focused-20261020-parent-a",
+          "meta": {
+            "wrapper": 16394,
+            "rootGroup": 16395,
+            "log": "/tmp/raycast-svg-native-gradient-focused-20261020-parent-a.log",
+            "files": [
+              "tests/user-raycast-svg-gradient-native.test.ts",
+              "tests/user-raycast-svg-work-native.test.ts",
+              "tests/user-raycast-svg-walk-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "--test-concurrency=2",
+            "tests/user-raycast-svg-gradient-native.test.ts",
+            "tests/user-raycast-svg-work-native.test.ts",
+            "tests/user-raycast-svg-walk-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-focused-20261020-parent-a.log",
+              "sha256": "c79ee7580487f268e360f129c40b8beacd38c862fcaeceb3aa01d38f16f79207"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-focused-20261020-parent-a-root.json",
+              "sha256": "318955a4a72a29005cd1dc16b7e6a2411fee326217ed578f64e3cdfe6a85b924"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-focused-20261020-parent-a-manifest.json",
+              "sha256": "dfc366cdd80a391a8f98cbc5be155fa4eaa0122f1c1b7cde32a866880bcac1c4"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16394,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16395,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16395,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-walk-edges-20261020-parent-a",
+          "meta": {
+            "wrapper": 16430,
+            "rootGroup": 16431,
+            "log": "/tmp/raycast-svg-native-gradient-walk-edges-20261020-parent-a.log",
+            "files": [
+              "tests/user-raycast-svg-walk-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "tests/user-raycast-svg-walk-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-walk-edges-20261020-parent-a.log",
+              "sha256": "ef23ba7ec4105f03659babbd7881e0bb273dea3e036491d06737729acc921d75"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-walk-edges-20261020-parent-a-root.json",
+              "sha256": "94ffae271147b467ae476e93cdf3ca7fb81d7bca20c0aa4264ded54110fff7ae"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-walk-edges-20261020-parent-a-manifest.json",
+              "sha256": "30569470a70f64cdf5a0482f5f9e6fc3029fc29a628cd9d4ee6bbe2443ae76ec"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16430,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16431,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16431,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-final-compile-20261020-parent-a",
+          "meta": {
+            "wrapper": 16500,
+            "rootGroup": 16501,
+            "log": "/tmp/raycast-svg-native-gradient-final-compile-20261020-parent-a.log",
+            "files": []
+          },
+          "args": [
+            "/tmp/tockteam-raycast-menu-compile-only-20261020-a.mjs"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-final-compile-20261020-parent-a.log",
+              "sha256": "0404fe040e3a0f83e4636b4a7ac24d27928d293e55928f52c6a2c9f0a7c7c3e1"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-final-compile-20261020-parent-a-root.json",
+              "sha256": "d1996462604b6a42c79eac302a3d68cdab219af19904ee2c10c1e28059aeae8b"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-final-compile-20261020-parent-a-manifest.json",
+              "sha256": "bc9b5778d9b1fcc084c258f9e20a3d45b85a2a2bc68cd7d11d69e125139cb5b9"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16500,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16501,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16501,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-final-types-20261020-parent-a",
+          "meta": {
+            "wrapper": 16510,
+            "rootGroup": 16511,
+            "log": "/tmp/raycast-svg-native-gradient-final-types-20261020-parent-a.log",
+            "files": []
+          },
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--noEmit",
+            "--pretty",
+            "false"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-final-types-20261020-parent-a.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-final-types-20261020-parent-a-root.json",
+              "sha256": "661f2c4b8ae1d10ea4fabbe11659692e71de71047c9d46979849231b2b4bf790"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-final-types-20261020-parent-a-manifest.json",
+              "sha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16510,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16511,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16511,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-native-gradient-regression-20261020-parent-a",
+          "meta": {
+            "wrapper": 16552,
+            "rootGroup": 16553,
+            "log": "/tmp/raycast-svg-native-gradient-regression-20261020-parent-a.log",
+            "files": [
+              "tests/user-raycast-svg-model.test.ts",
+              "tests/user-raycast-menu-artwork.test.ts",
+              "tests/user-raycast-menu-image-data.test.ts",
+              "tests/user-raycast-menu-raster.test.ts",
+              "tests/user-raycast-svg-model-native.test.ts",
+              "tests/user-raycast-menu-raster-native.test.ts",
+              "tests/user-raycast-svg-geometry-native.test.ts",
+              "tests/user-raycast-svg-style-native.test.ts",
+              "tests/user-raycast-menu-artwork-native.test.ts",
+              "tests/user-raycast-desktop-menu.test.ts",
+              "tests/user-raycast-menu-api.test.ts",
+              "tests/user-raycast-svg-primitives-native.test.ts",
+              "tests/user-raycast-svg-paint-native.test.ts",
+              "tests/user-raycast-svg-walk-native.test.ts",
+              "tests/user-raycast-svg-bounds-native.test.ts",
+              "tests/user-raycast-svg-gradient-native.test.ts",
+              "tests/user-raycast-svg-work-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "--test-concurrency=2",
+            "--test-timeout=180000",
+            "tests/user-raycast-svg-model.test.ts",
+            "tests/user-raycast-menu-artwork.test.ts",
+            "tests/user-raycast-menu-image-data.test.ts",
+            "tests/user-raycast-menu-raster.test.ts",
+            "tests/user-raycast-svg-model-native.test.ts",
+            "tests/user-raycast-menu-raster-native.test.ts",
+            "tests/user-raycast-svg-geometry-native.test.ts",
+            "tests/user-raycast-svg-style-native.test.ts",
+            "tests/user-raycast-menu-artwork-native.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-menu-api.test.ts",
+            "tests/user-raycast-svg-primitives-native.test.ts",
+            "tests/user-raycast-svg-paint-native.test.ts",
+            "tests/user-raycast-svg-walk-native.test.ts",
+            "tests/user-raycast-svg-bounds-native.test.ts",
+            "tests/user-raycast-svg-gradient-native.test.ts",
+            "tests/user-raycast-svg-work-native.test.ts"
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-regression-20261020-parent-a.log",
+              "sha256": "8de9dd10af9bef643a0eecea74447ae26fbd49dd1b8c8fffc22c467dff0549e9"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-regression-20261020-parent-a-root.json",
+              "sha256": "b92e63e0cedfc834b21a0e7e7dc576e088f6e82b130f50c0db42dac5a6b14356"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-regression-20261020-parent-a-manifest.json",
+              "sha256": "ad06d33fd420b0614ea655444ecb01f34cdd4d17254ddc92bcbfe64bdc68edc9"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 16552,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 16553,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -16553,
+              "result": "ESRCH"
+            }
+          ]
+        }
+      ],
+      "superseded": {
+        "label": "raycast-svg-native-work-green-20261020-a",
+        "rootGroup": 15905,
+        "exitCode": 0,
+        "probes": [
+          {
+            "pid": 15905,
+            "result": "ESRCH"
+          },
+          {
+            "pid": -15905,
+            "result": "ESRCH"
+          }
+        ],
+        "status": "Historical parent one-vector GREEN; metadata/log/manifest overwritten by helper label collision. Original wrapper PID was not retained, so no wrapper probe is claimed. Exclude the overwritten files from parent proof. Helper expansion receipt owns the current same-named files and different IDs."
+      },
+      "fixtureGroups": "Never re-probed: each fixture runOwned owns compiler/reader cleanup.",
+      "observations": 62
+    }
+  },
+  "historicalReceipts": [
+    {
+      "path": "/tmp/raycast-svg-native-bounds-helper-20261020-a.json",
+      "sha256": "8a5e3a11e37032baa29c4d64a85b4de89b311fb5aa6ab80b980d592f25ca6b18",
+      "receipt": {
+        "receipt": "raycast-svg-native-bounds-helper-run-receipt",
+        "createdAt": "2026-10-20",
+        "scope": {
+          "ownedPaths": [
+            "src/user-raycast-menu-svg-bounds.h",
+            "tests/user-raycast-svg-bounds-native.test.ts"
+          ],
+          "noCommitStagePush": true,
+          "FoundationOnly": true,
+          "architecture": "Universal arm64/x86_64 compile; execute on current host architecture only. No CoreGraphics/AppKit/CoreText/font/image/draw APIs."
+        },
+        "runtime": {
+          "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "version": "v24.20.0",
+          "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+          "wrapper": "/tmp/tockteam-raycast-swatch-run.mjs",
+          "wrapperSha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd",
+          "toolchainResolverSha256": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20",
+          "childCleanupHelperSha256": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056"
+        },
+        "runs": [
+          {
+            "label": "raycast-svg-native-bounds-red-20261020-a",
+            "phase": "initial RED setup failure",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-bounds-red-20261020-a --test tests/user-raycast-svg-bounds-native.test.ts",
+            "terminalOutcome": {
+              "exitCode": 1,
+              "wrapperStdout": {
+                "rootGroup": 14748,
+                "code": 1,
+                "signal": null,
+                "log": "/tmp/raycast-svg-native-bounds-red-20261020-a.log"
+              }
+            },
+            "wrapperPid": 14743,
+            "rootGroupPid": 14748,
+            "wrapperProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "rootGroupNegativeProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "compilerPid": 14751,
+            "readerPid": null,
+            "compilerReaderRetirement": "runOwned owns stopOwnedChild exactly once for each launched compiler/reader; no compiler/reader PID probes performed.",
+            "privateRoot": {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-QGbwe0.noindex",
+              "device": 16777234,
+              "inode": 479742031,
+              "type": "real directory",
+              "identityCheckedBeforeRecursiveRemoval": true,
+              "absentAfterTest": true
+            },
+            "manifestSourcePins": [
+              {
+                "path": "tests/user-raycast-svg-bounds-native.test.ts",
+                "sha256": "20c042952fd68271b6faf71c05f05da70a5cf7cef220b8aabbd778b6f71973ee"
+              }
+            ],
+            "detail": "Compilation failed because the fixture had not included user-raycast-menu-svg.h; the attempted model reader therefore was not compiled. Test was corrected to include the public validator header.",
+            "artifacts": [
+              {
+                "path": "/tmp/raycast-svg-native-bounds-red-20261020-a.log",
+                "sha256": "1fadf2861ae7824254bdb0e1d2261865c32f65555441b94a564d1cdda77dcfce"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-red-20261020-a-root.json",
+                "sha256": "7876da8c245e316a88fc05da0da24b61d1282716a16fc2d3bf6b0d2302e56de7"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-red-20261020-a-manifest.json",
+                "sha256": "284410d9a03e9cfda21df9742d6d8acae7f791a7580f3a7f13552605d205ed5c"
+              }
+            ]
+          },
+          {
+            "label": "raycast-svg-native-bounds-red-20261020-b",
+            "phase": "behavioral RED",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-bounds-red-20261020-b --test tests/user-raycast-svg-bounds-native.test.ts",
+            "terminalOutcome": {
+              "exitCode": 1,
+              "wrapperStdout": {
+                "rootGroup": 14760,
+                "code": 1,
+                "signal": null,
+                "log": "/tmp/raycast-svg-native-bounds-red-20261020-b.log"
+              }
+            },
+            "wrapperPid": 14759,
+            "rootGroupPid": 14760,
+            "wrapperProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "rootGroupNegativeProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "compilerPid": 14762,
+            "readerPid": 14768,
+            "compilerReaderRetirement": "runOwned owns stopOwnedChild exactly once for each launched compiler/reader; no compiler/reader PID probes performed.",
+            "privateRoot": {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-UZASp8.noindex",
+              "device": 16777234,
+              "inode": 479742071,
+              "type": "real directory",
+              "identityCheckedBeforeRecursiveRemoval": true,
+              "absentAfterTest": true
+            },
+            "manifestSourcePins": [
+              {
+                "path": "tests/user-raycast-svg-bounds-native.test.ts",
+                "sha256": "0a69bc5282692240438b8205f79a03ddd341563ee239454ae76ccff33037e4be"
+              }
+            ],
+            "detail": "Universal Foundation-only compile and Host-model JSON read succeeded; test failed only because bounds was null from the intentional stub, expected cubic box [0,0,100,75].",
+            "artifacts": [
+              {
+                "path": "/tmp/raycast-svg-native-bounds-red-20261020-b.log",
+                "sha256": "834a824cec4bc8911f08baeac06e9b9c9a05f66740ac15316add469dbd6f9c11"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-red-20261020-b-root.json",
+                "sha256": "479720176067a58d6e67f7441bd9f1862c50aec36a85ed6e6fe730fa89b62f57"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-red-20261020-b-manifest.json",
+                "sha256": "e508da4b70d81b4cd225884896961c552783dfa44338213e8adc666fc32808db"
+              }
+            ]
+          },
+          {
+            "label": "raycast-svg-native-bounds-green-20261020-a",
+            "phase": "GREEN compile setup failure",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-bounds-green-20261020-a --test tests/user-raycast-svg-bounds-native.test.ts",
+            "terminalOutcome": {
+              "exitCode": 1,
+              "wrapperStdout": {
+                "rootGroup": 14867,
+                "code": 1,
+                "signal": null,
+                "log": "/tmp/raycast-svg-native-bounds-green-20261020-a.log"
+              }
+            },
+            "wrapperPid": 14866,
+            "rootGroupPid": 14867,
+            "wrapperProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "rootGroupNegativeProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "compilerPid": 14869,
+            "readerPid": null,
+            "compilerReaderRetirement": "runOwned owns stopOwnedChild exactly once for each launched compiler/reader; no compiler/reader PID probes performed.",
+            "privateRoot": {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-XTpduy.noindex",
+              "device": 16777234,
+              "inode": 479742273,
+              "type": "real directory",
+              "identityCheckedBeforeRecursiveRemoval": true,
+              "absentAfterTest": true
+            },
+            "manifestSourcePins": [
+              {
+                "path": "tests/user-raycast-svg-bounds-native.test.ts",
+                "sha256": "584c153a2532f326051909ae98a269968946c4665f344b111c80e62af0f7e6f9"
+              }
+            ],
+            "detail": "Compilation failed on rawCommand.count because the Objective-C++ id needed an NSArray cast. Corrected to [(NSArray *)rawCommand count]. No test behavior executed.",
+            "artifacts": [
+              {
+                "path": "/tmp/raycast-svg-native-bounds-green-20261020-a.log",
+                "sha256": "e89308cd7e4776e2b00fc6f5817b3eeed1d53a0d54a06b001075c72880430fa1"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-green-20261020-a-root.json",
+                "sha256": "c70f2d88e88a7adf1f43f264fc5f59af7372779f55dbb59ffc76bca6ccf8d283"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-green-20261020-a-manifest.json",
+                "sha256": "38408d7b522fdf2821ea60df6461e5be296e18c22354e613b11aecab1010692a"
+              }
+            ]
+          },
+          {
+            "label": "raycast-svg-native-bounds-green-20261020-b",
+            "phase": "GREEN",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-bounds-green-20261020-b --test tests/user-raycast-svg-bounds-native.test.ts",
+            "terminalOutcome": {
+              "exitCode": 0,
+              "wrapperStdout": {
+                "rootGroup": 14879,
+                "code": 0,
+                "signal": null,
+                "log": "/tmp/raycast-svg-native-bounds-green-20261020-b.log"
+              }
+            },
+            "wrapperPid": 14878,
+            "rootGroupPid": 14879,
+            "wrapperProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "rootGroupNegativeProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "compilerPid": 14881,
+            "readerPid": 14887,
+            "compilerReaderRetirement": "runOwned owns stopOwnedChild exactly once for each launched compiler/reader; no compiler/reader PID probes performed.",
+            "privateRoot": {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-Hnv5EQ.noindex",
+              "device": 16777234,
+              "inode": 479742313,
+              "type": "real directory",
+              "identityCheckedBeforeRecursiveRemoval": true,
+              "absentAfterTest": true
+            },
+            "manifestSourcePins": [
+              {
+                "path": "tests/user-raycast-svg-bounds-native.test.ts",
+                "sha256": "584c153a2532f326051909ae98a269968946c4665f344b111c80e62af0f7e6f9"
+              }
+            ],
+            "detail": "12 vectors passed after helper compilation correction.",
+            "artifacts": [
+              {
+                "path": "/tmp/raycast-svg-native-bounds-green-20261020-b.log",
+                "sha256": "d5749def99af55b10a206d5abb35b79898939b407813024d6f7907219b4424c5"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-green-20261020-b-root.json",
+                "sha256": "7294e7a6bbc1e2b5e21cb7f67c0a471f4bd3edb02f0f9c7ca009344e9d3e0dd7"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-green-20261020-b-manifest.json",
+                "sha256": "38408d7b522fdf2821ea60df6461e5be296e18c22354e613b11aecab1010692a"
+              }
+            ]
+          },
+          {
+            "label": "raycast-svg-native-bounds-green-20261020-c",
+            "phase": "final GREEN",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-bounds-green-20261020-c --test tests/user-raycast-svg-bounds-native.test.ts",
+            "terminalOutcome": {
+              "exitCode": 0,
+              "wrapperStdout": {
+                "rootGroup": 14901,
+                "code": 0,
+                "signal": null,
+                "log": "/tmp/raycast-svg-native-bounds-green-20261020-c.log"
+              }
+            },
+            "wrapperPid": 14900,
+            "rootGroupPid": 14901,
+            "wrapperProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "rootGroupNegativeProbe": {
+              "once": true,
+              "result": "ESRCH"
+            },
+            "compilerPid": 14903,
+            "readerPid": 14909,
+            "compilerReaderRetirement": "runOwned owns stopOwnedChild exactly once for each launched compiler/reader; no compiler/reader PID probes performed.",
+            "privateRoot": {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-oRmJ8e.noindex",
+              "device": 16777234,
+              "inode": 479742370,
+              "type": "real directory",
+              "identityCheckedBeforeRecursiveRemoval": true,
+              "absentAfterTest": true
+            },
+            "manifestSourcePins": [
+              {
+                "path": "tests/user-raycast-svg-bounds-native.test.ts",
+                "sha256": "c2a78675be38958353d69448d4cc4c3c814d3581159fd0838dbac5475acd7a1b"
+              }
+            ],
+            "detail": "14 vectors passed, including negative/repeated/two-root derivative cases.",
+            "artifacts": [
+              {
+                "path": "/tmp/raycast-svg-native-bounds-green-20261020-c.log",
+                "sha256": "a575a4545f0a7962c1bdb4c958ecc1b0a772d0e33710d22af934d8cf83470dc4"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-green-20261020-c-root.json",
+                "sha256": "5258953cf8e8e8b7dffd467f2db0bb72be0e18a2f4c80c6d0b78599e13a19b30"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-bounds-green-20261020-c-manifest.json",
+                "sha256": "92dbc57c37507e19c0e8ab924892e0070d5566f79ba62e3d52b7fcc7ea8609b6"
+              }
+            ]
+          }
+        ],
+        "sourcePins": {
+          "src/user-raycast-menu-svg-bounds.h": "2d505d81dcc2124b63f3bc50611993749f76bce99bbb219d9e9bf69d8b907bcd",
+          "tests/user-raycast-svg-bounds-native.test.ts": "c2a78675be38958353d69448d4cc4c3c814d3581159fd0838dbac5475acd7a1b",
+          "src/user-raycast-menu-svg-primitives.h": "d5d8f68e03e0892057369e76b0991198881ce5cdd561c48dd5db94b6e82e5aaa",
+          "src/user-raycast-menu-svg-geometry.h": "40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2",
+          "src/user-raycast-menu-svg.h": "7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341",
+          "src/user-raycast-menu-raster.h": "1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52",
+          "src/user-raycast-svg-model.ts": "aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d",
+          "src/user-raycast-svg-path.ts": "b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f",
+          "src/user-raycast-svg-geometry.ts": "4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be",
+          "src/user-raycast-svg-values.ts": "df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b",
+          "src/user-raycast-svg-style.ts": "520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991",
+          "src/user-raycast-svg.ts": "20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a",
+          "src/user-raycast-menu-image-data.ts": "2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54",
+          "scripts/user-raycast-applications-build.mjs": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20",
+          "scripts/trusted-raycast-process.mjs": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056"
+        },
+        "redStubHeaderHistoricalHash": "Not captured by the wrapper manifest (which pins test files only); behavioral RED-B was against the nullopt stub in the bounds header. Final implementation header hash is pinned above.",
+        "limits": {
+          "testTimeoutMs": 120000,
+          "compilerTimeoutMs": 60000,
+          "compilerOutputLimitBytes": 1048576,
+          "readerTimeoutMs": 15000,
+          "readerOutputLimitBytes": 2097152,
+          "compilerFlags": [
+            "-arch arm64",
+            "-arch x86_64",
+            "-std=c++17",
+            "-mmacosx-version-min=12.0",
+            "-fobjc-arc",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-isysroot <resolved SDK>",
+            "-framework Foundation"
+          ],
+          "forbidden": [
+            "CoreGraphics",
+            "AppKit",
+            "CoreText",
+            "font queries",
+            "image decoding",
+            "drawing",
+            "GUI",
+            "production builds",
+            "trusted-raycast-native-effects.test.ts"
+          ]
+        },
+        "verification": {
+          "focusedCommand": "node --test tests/user-raycast-svg-bounds-native.test.ts",
+          "latestRun": "raycast-svg-native-bounds-green-20261020-c",
+          "latestOutcome": "pass 1, fail 0, 14 Host SVG vectors",
+          "coverage": "Rect, ellipse, reversed/zero-length line, empty primitive, path moves/line/close and subpath resets, cubic extrema with linear/quadratic/repeated/no-real-root derivatives, and derived width limit."
+        }
+      }
+    },
+    {
+      "path": "/tmp/raycast-svg-native-bounds-independent-review-20261020-a.json",
+      "sha256": "4a31d579ef4e9b35c0b93c581122e72e1951c90e7ad8069c0bde1a6542baa7c6",
+      "receipt": {
+        "review": "independent-svg-bounds-helper",
+        "baseline": "384119a8a5eb429ef44c91490be493340a13bc7e",
+        "scope": [
+          "src/user-raycast-menu-svg-bounds.h",
+          "tests/user-raycast-svg-bounds-native.test.ts"
+        ],
+        "review_references": {
+          "skill": "/Users/taowang/.agents/skills/review/SKILL.md",
+          "code_simplification": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+          "security_and_hardening": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+          "performance_optimization": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+          "all_three_applied": true
+        },
+        "review_focus": [
+          "bounded Foundation model-to-primitive input",
+          "cubic Bezier derivative roots and de Casteljau evaluation",
+          "move/line/close subpath state and close-then-cubic current point",
+          "rectangle, ellipse/circle, line, polyline, polygon extents",
+          "finite coordinate and extent rejection"
+        ],
+        "findings": [],
+        "confirmed_finding_count": 0,
+        "verification": {
+          "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-bounds-independent-20261020-a --test --test-concurrency=2 --test-timeout=180000 tests/user-raycast-svg-bounds-native.test.ts",
+          "exit_code": 0,
+          "node_test_counts": {
+            "tests": 1,
+            "pass": 1,
+            "fail": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "native_data_vectors": 19,
+          "log": {
+            "path": "/tmp/raycast-svg-native-bounds-independent-20261020-a.log",
+            "sha256": "798f5065c1f62624a852e2ce93ba1882bc5f417e1ce6692138082bea43cdcad8"
+          },
+          "manifest": {
+            "path": "/tmp/raycast-svg-native-bounds-independent-20261020-a-manifest.json",
+            "sha256": "6472fb528ec4cbf2a88dcf7c608ba36567b0c9876bd5fbabdaee824a79e0ce22"
+          },
+          "root_metadata": {
+            "path": "/tmp/raycast-svg-native-bounds-independent-20261020-a-root.json",
+            "sha256": "886d1293fa19989aaf9beb5e7000c4a164ceb2599cc963494c5fe3791fc81e3f"
+          },
+          "runtime": "Pinned Node 24.20.0; fixture compiled a universal arm64/x86_64 Foundation-only reader and executed 19 host-model vectors. No native module was loaded."
+        },
+        "inputs": [
+          {
+            "path": "src/user-raycast-menu-svg-bounds.h",
+            "sha256": "2d505d81dcc2124b63f3bc50611993749f76bce99bbb219d9e9bf69d8b907bcd",
+            "pre_run": true
+          },
+          {
+            "path": "tests/user-raycast-svg-bounds-native.test.ts",
+            "sha256": "a911e3eb3f0e7980679bcf6865f040f711bd970d6ccbefa330e4de4d4faab94a",
+            "pre_run": true
+          },
+          {
+            "path": "src/user-raycast-menu-svg.h",
+            "sha256": "7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341",
+            "pre_run": false
+          },
+          {
+            "path": "src/user-raycast-menu-svg-primitives.h",
+            "sha256": "d5d8f68e03e0892057369e76b0991198881ce5cdd561c48dd5db94b6e82e5aaa",
+            "pre_run": true
+          },
+          {
+            "path": "src/user-raycast-menu-svg-geometry.h",
+            "sha256": "40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2",
+            "pre_run": true
+          },
+          {
+            "path": "scripts/user-raycast-applications-build.mjs",
+            "sha256": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20",
+            "pre_run": false
+          },
+          {
+            "path": "scripts/trusted-raycast-process.mjs",
+            "sha256": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056",
+            "pre_run": false
+          },
+          {
+            "path": "/tmp/tockteam-raycast-swatch-run.mjs",
+            "sha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd",
+            "pre_run": true
+          }
+        ],
+        "process_custody": {
+          "wrapper_pid": 15059,
+          "wrapper_process_kill_zero_result": "ESRCH",
+          "root_group_pid": 15060,
+          "negative_group_process_kill_zero_result": "ESRCH",
+          "probed_once_after_terminal": true,
+          "fixture_compiler_group": 15062,
+          "fixture_reader_group": 15068,
+          "fixture_groups_independently_probed": false,
+          "fixture_cleanup_observation": "The test's runOwned helper retired both fixture groups; its private .noindex root was identity-checked and removed.",
+          "owned_root": {
+            "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-H1PTlj.noindex",
+            "device": 16777234,
+            "inode": 479742675,
+            "test_reported_removed": true
+          }
+        },
+        "limitations": [
+          "Pure geometry and Foundation schema-path evidence only; no gradient use, CoreGraphics/AppKit rendering, raster decode, fonts, GUI, installed build, or full feature acceptance is established."
+        ]
+      }
+    },
+    {
+      "path": "/tmp/raycast-svg-native-gradient-data-helper-20261020-a.json",
+      "sha256": "ed8c807e2cba728e6b69ca23335f853ddb0d7439b6096449dd1a3a9dc0bbcdce",
+      "receipt": {
+        "receipt": "raycast-svg-native-gradient-data-helper-red-a",
+        "createdAt": "2026-10-20",
+        "scope": {
+          "ownedPath": "tests/user-raycast-svg-gradient-native.test.ts",
+          "headerOwnership": "Parent owns src/user-raycast-menu-svg-gradient.h and all other source.",
+          "purpose": "Single Foundation-only behavioral RED against the null gradient resolver stub."
+        },
+        "runtime": {
+          "cwd": "/Users/taowang/projects/tockteam",
+          "stagedNodePath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "stagedNodeVersion": "v24.20.0",
+          "stagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+          "auditedWrapperPath": "/tmp/tockteam-raycast-swatch-run.mjs",
+          "auditedWrapperSha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd"
+        },
+        "invocation": {
+          "label": "raycast-svg-native-gradient-data-red-20261020-a",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-gradient-data-red-20261020-a --test tests/user-raycast-svg-gradient-native.test.ts",
+          "exitCode": 1,
+          "wrapperStdout": "{\"rootGroup\":15195,\"code\":1,\"signal\":null,\"log\":\"/tmp/raycast-svg-native-gradient-data-red-20261020-a.log\"}",
+          "manifestPins": [
+            {
+              "path": "tests/user-raycast-svg-gradient-native.test.ts",
+              "sha256": "3903e3b1052e7330705df376369562b89fa26e0a895ebac6d69041d1f32e6b40"
+            }
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-gradient-data-red-20261020-a.log",
+              "sha256": "ba00bcec2181756af8e83ff179dc4bd4f7e5b2ad37daae3800043eb3506e0c5c"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-data-red-20261020-a-root.json",
+              "sha256": "32bc5be232254da38e63f8b7565d30291e95963e1638915b974eb5ce0034ee03"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-gradient-data-red-20261020-a-manifest.json",
+              "sha256": "71173db173b7b31722995f29580a5bba52c7095270709ff866f0bbac612e84aa"
+            }
+          ]
+        },
+        "behavioralResult": {
+          "compile": "Clean universal arm64/x86_64 Objective-C++ build using Foundation only; compiler stderr empty.",
+          "read": "Host-generated image/svg+xml data URI was converted by userRaycastSVGModel to the closed JSON model and accepted by UserRaycastMenuSVG::read.",
+          "primitivesAndBounds": "The last rect resolved to a Primitive and Bounds {x:10,y:20,width:40,height:60}.",
+          "red": "Test failed only at expected gradient result: stub returned null; expected Kind Linear, matrix [40,0,0,60,10,20], geometry [0,0,1,0,0], red/blue stops.",
+          "expectedAssertion": "gradient stops and object-bounds mapping are returned without drawing"
+        },
+        "cleanup": {
+          "privateRoot": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-gradient-YShSBi.noindex",
+          "device": 16777234,
+          "inode": 479742830,
+          "type": "real directory, not symlink",
+          "rootIdentityCheckedBeforeRecursiveRemoval": true,
+          "absentAfterTest": true,
+          "compilerPid": 15197,
+          "readerPid": 15207,
+          "childGroupRetirement": "runOwned called stopOwnedChild once for compiler and once for reader in their respective finally blocks; no child PID probes.",
+          "wrapperPid": 15190,
+          "wrapperProbe": {
+            "count": 1,
+            "result": "ESRCH"
+          },
+          "rootGroupPid": 15195,
+          "rootGroupNegativeProbe": {
+            "count": 1,
+            "result": "ESRCH"
+          }
+        },
+        "limits": {
+          "testTimeoutMs": 120000,
+          "compilerTimeoutMs": 60000,
+          "compilerOutputLimitBytes": 1048576,
+          "readerTimeoutMs": 15000,
+          "readerOutputLimitBytes": 2097152,
+          "compilerArgs": [
+            "-arch arm64",
+            "-arch x86_64",
+            "-std=c++17",
+            "-mmacosx-version-min=12.0",
+            "-fobjc-arc",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-framework Foundation"
+          ],
+          "excluded": [
+            "CoreGraphics",
+            "AppKit",
+            "CoreText",
+            "font queries",
+            "image decoding",
+            "drawing",
+            "GUI",
+            "production builds",
+            "module loading",
+            "trusted-raycast-native-effects.test.ts"
+          ]
+        },
+        "sourcePins": {
+          "tests/user-raycast-svg-gradient-native.test.ts": "3903e3b1052e7330705df376369562b89fa26e0a895ebac6d69041d1f32e6b40",
+          "src/user-raycast-menu-svg-gradient.h": "fa02dfecb511f904de0d3d5b241fc49cdbe327b8330f5fd2f32e8e82f8eb3c2e",
+          "src/user-raycast-menu-svg.h": "7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341",
+          "src/user-raycast-menu-svg-primitives.h": "d5d8f68e03e0892057369e76b0991198881ce5cdd561c48dd5db94b6e82e5aaa",
+          "src/user-raycast-menu-svg-bounds.h": "2d505d81dcc2124b63f3bc50611993749f76bce99bbb219d9e9bf69d8b907bcd",
+          "src/user-raycast-menu-svg-geometry.h": "40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2",
+          "src/user-raycast-menu-svg-paint.h": "603fdfe5be4ac8f2e85e69003dee6e21fecc7988faf77acfba7d387b7e21ab0c",
+          "src/user-raycast-menu-svg-style.h": "2972d0316e8285c9626d44dd6705071b5fd62c5f00305edb040bf384b65ac88c",
+          "src/user-raycast-menu-raster.h": "1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52",
+          "src/user-raycast-svg-model.ts": "aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d",
+          "src/user-raycast-svg-path.ts": "b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f",
+          "src/user-raycast-svg-geometry.ts": "4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be",
+          "src/user-raycast-svg-values.ts": "df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b",
+          "src/user-raycast-svg-style.ts": "520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991",
+          "src/user-raycast-svg.ts": "20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a",
+          "src/user-raycast-menu-image-data.ts": "2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54",
+          "scripts/user-raycast-applications-build.mjs": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20",
+          "scripts/trusted-raycast-process.mjs": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056"
+        },
+        "handoff": "Test-only scaffold delivered to parent for expansion. No header edits, extra vectors, GREEN runs, commits, or staging."
+      }
+    },
+    {
+      "path": "/tmp/raycast-svg-gradient-independent-review-20261020-a.json",
+      "sha256": "fc52f55a9acb32e44de9d5110f36cfc59952910dbac3adfa840bf2ac843ab9b2",
+      "receipt": {
+        "schemaVersion": 1,
+        "task": "Independent review of the pure SVG gradient data slice",
+        "reviewedAt": "2026-10-20",
+        "baselineHead": "384119a8a5eb429ef44c91490be493340a13bc7e",
+        "reviewedPaths": {
+          "src/user-raycast-menu-svg-gradient.h": "9a2050a2be2f550b9e2fb630b75c720378601c4760c6b89ae607f7ec81462a2d",
+          "tests/user-raycast-svg-gradient-native.test.ts": "94ec6d0bc90e1f740f38366cfb26c6e10c5dc7a7e4ed925b96192657a5fdf1ef",
+          "src/user-raycast-menu-svg-style.h": "83baada6b877af2c2c234f67a1f8e2d8ae8a9b37c7c30068768ac8a54f22c654",
+          "src/user-raycast-menu-svg-walk.h": "27699715163904b4496f44c7a573efd049df6745f03c3719f43ae1f70fc0ef70"
+        },
+        "contextInputs": {
+          "src/user-raycast-menu-svg-bounds.h": "2d505d81dcc2124b63f3bc50611993749f76bce99bbb219d9e9bf69d8b907bcd",
+          "tests/user-raycast-svg-bounds-native.test.ts": "2606668ce404c007d52bab59e622f50bf87613d107c46b8d9b277f052da8a8a1",
+          "src/user-raycast-menu-svg.h": "7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341",
+          "src/user-raycast-menu-svg-primitives.h": "d5d8f68e03e0892057369e76b0991198881ce5cdd561c48dd5db94b6e82e5aaa",
+          "src/user-raycast-menu-svg-paint.h": "603fdfe5be4ac8f2e85e69003dee6e21fecc7988faf77acfba7d387b7e21ab0c",
+          "src/user-raycast-menu-svg-geometry.h": "40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2",
+          "src/user-raycast-menu-raster.h": "1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52",
+          "src/user-raycast-svg-model.ts": "aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d",
+          "src/user-raycast-svg-style.ts": "520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991",
+          "src/user-raycast-svg-values.ts": "df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b",
+          "src/user-raycast-svg.ts": "20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a",
+          "src/user-raycast-svg-content.ts": "0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782",
+          "src/user-raycast-svg-declarations.ts": "27ff32d4b9ded2142b2e7c0f3aee33638aa026f0610718a6e59eb3a47f927a36",
+          "src/user-raycast-svg-path.ts": "b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f",
+          "src/user-raycast-svg-geometry.ts": "4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be",
+          "src/user-raycast-svg-palette.ts": "2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81",
+          "src/user-raycast-css-color.ts": "c7a3d9fd73cb506471849c7d0ea78d7f8b622ba84de9f574e94330dfa44fd910",
+          "src/user-raycast-image-color.ts": "e626333384089a451523ea6fd1a210ebc2c597fb6e01d0b59e49d6d59c953afe",
+          "src/user-raycast-svg-font-values.ts": "b3d3a251662042a168d2f761cf7f59a8ac4b31b74cea33fd74c4984908dfad56",
+          "src/user-raycast-menu-image-data.ts": "2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54",
+          "src/user-raycast-grid-content.ts": "74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7",
+          "scripts/user-raycast-applications-build.mjs": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20",
+          "scripts/trusted-raycast-process.mjs": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056",
+          "package.json": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500",
+          "pnpm-lock.yaml": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457",
+          ".stage/node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+          "/tmp/tockteam-raycast-swatch-run.mjs": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd"
+        },
+        "verification": {
+          "command": [
+            ".stage/node-runtime/bin/node",
+            "/tmp/tockteam-raycast-swatch-run.mjs",
+            "raycast-svg-gradient-independent-20261020-a",
+            "--test",
+            "--test-concurrency=2",
+            "--test-timeout=180000",
+            "tests/user-raycast-svg-gradient-native.test.ts",
+            "tests/user-raycast-svg-style-native.test.ts",
+            "tests/user-raycast-svg-walk-native.test.ts"
+          ],
+          "runtime": "Node v24.20.0",
+          "exitCode": 0,
+          "counts": {
+            "tests": 3,
+            "pass": 3,
+            "fail": 0,
+            "skipped": 0,
+            "gradientVectors": 35,
+            "styleVectors": 58,
+            "walkVectors": 58
+          },
+          "log": {
+            "path": "/tmp/raycast-svg-gradient-independent-20261020-a.log",
+            "sha256": "bbc36d5addac518cdec92c6bdd32af27f7ba1838013fefe06762327f367deb7e"
+          },
+          "manifest": {
+            "path": "/tmp/raycast-svg-gradient-independent-20261020-a-manifest.json",
+            "sha256": "fa9ef1f10652fdbfb3279284373880ddad2a1485c74b712114d13dac3c8a2a06"
+          },
+          "rootMetadata": {
+            "path": "/tmp/raycast-svg-gradient-independent-20261020-a-root.json",
+            "sha256": "b4ba62d08565e1773b2044299f62b1560edaf13030a6c87a93eb337d883529f1"
+          },
+          "preRunAndPostRunPinsMatch": true
+        },
+        "processCustody": {
+          "wrapperPid": 15781,
+          "detachedRootGroupPid": 15782,
+          "oneTimeChecks": [
+            {
+              "operation": "process.kill(wrapperPid, 0)",
+              "result": "ESRCH"
+            },
+            {
+              "operation": "process.kill(detachedRootGroupPid, 0)",
+              "result": "ESRCH"
+            },
+            {
+              "operation": "process.kill(-detachedRootGroupPid, 0)",
+              "result": "ESRCH"
+            }
+          ],
+          "fixtureCompilerAndReaderGroups": "Not re-probed; the fixture's owned-child cleanup ran in each test."
+        },
+        "review": {
+          "referencesApplied": [
+            "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+            "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+            "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+          ],
+          "confirmedFindings": 1,
+          "findings": [
+            {
+              "id": 1,
+              "severity": "P2",
+              "path": "src/user-raycast-menu-svg-gradient.h:99; tests/user-raycast-svg-gradient-native.test.ts:98",
+              "impact": "A valid radial gradient with r=0 is reported as a solid fill using the final stop. SVG2 defines the default focal circle as zero-radius at the center; with an end radius of zero these circles fully overlap, and the gradient paints no area. The current data is semantically wrong for this boundary.",
+              "recommendedChange": "Return no paint for the coincident zero-radius radial case and change the vector to expect none; keep the separate linear zero-vector rule that explicitly uses the last stop.",
+              "status": "Reported to parent; no source edits made."
+            }
+          ],
+          "unverifiedConcerns": [
+            "The helper is not yet wired to the production nativeSink or actual CoreGraphics drawing; no pixel/fidelity claim is established.",
+            "Actual x-height lookup remains deferred; ex-based gradient coordinates are rejected by this helper.",
+            "Radial fx/fy/fr, gradient href templating, and spreadMethod are excluded by the current source contract and are not asserted here."
+          ],
+          "scopeLimits": [
+            "The Foundation-only executables did not use CoreGraphics, AppKit, CoreText/font lookup, compressed image decode, native drawing, GUI, or installed-product paths.",
+            "No broad product or full-goal acceptance claim is made; no typecheck was run as part of this independent review."
+          ],
+          "specReferences": [
+            {
+              "url": "https://www.w3.org/TR/SVG2/pservers.html",
+              "support": "§14.2.3 radial-gradient notes: the focal circle defaults and no paint when the start circle fully overlaps the end circle; §14.2.2 notes explicitly specify last-stop paint for a zero-length linear vector."
+            },
+            {
+              "url": "https://www.w3.org/TR/SVG2/coords.html#ObjectBoundingBoxUnits",
+              "support": "Object-bounding-box gradient mapping and zero-dimension applicability."
+            },
+            {
+              "url": "https://www.w3.org/TR/SVG2/styling.html#PresentationAttributes",
+              "support": "gradientTransform is the presentation attribute for transform on linearGradient/radialGradient."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "/tmp/raycast-svg-gradient-independent-review-20261020-b.json",
+      "sha256": "bf72baf6341ed1d41d6897add906a267c9177dbdf36af8a2684ac3cd3cbc2d02",
+      "receipt": {
+        "schemaVersion": 1,
+        "task": "Independent follow-up review of the radial zero-radius gradient correction",
+        "reviewedAt": "2026-10-20",
+        "gitHead": "b83d1fdb6578f5721e576fa2cd7563441f94ea82",
+        "priorReceipt": {
+          "path": "/tmp/raycast-svg-gradient-independent-review-20261020-a.json",
+          "sha256": "fc52f55a9acb32e44de9d5110f36cfc59952910dbac3adfa840bf2ac843ab9b2",
+          "findingId": 1,
+          "priorFindingStatus": "P2 reported; the prior receipt remains unchanged"
+        },
+        "reviewedPaths": {
+          "src/user-raycast-menu-svg-gradient.h": {
+            "previousSha256": "9a2050a2be2f550b9e2fb630b75c720378601c4760c6b89ae607f7ec81462a2d",
+            "currentSha256": "6322d53f14ada08dbcd4f1912c3584e671098d4ee902d5c6559a7e11a53921c2"
+          },
+          "tests/user-raycast-svg-gradient-native.test.ts": {
+            "previousSha256": "94ec6d0bc90e1f740f38366cfb26c6e10c5dc7a7e4ed925b96192657a5fdf1ef",
+            "currentSha256": "a2ea3fc2041df8648e2a08e5ea35258fbe4e5720a6c9feac7cf3f5b677ac92cd"
+          },
+          "sourceAndTestPinsMatchedBeforeAndAfterRun": true
+        },
+        "verification": {
+          "command": [
+            ".stage/node-runtime/bin/node",
+            "/tmp/tockteam-raycast-swatch-run.mjs",
+            "raycast-svg-gradient-radial-independent-20261020-a",
+            "--test",
+            "--test-concurrency=1",
+            "--test-timeout=180000",
+            "tests/user-raycast-svg-gradient-native.test.ts"
+          ],
+          "runtime": "Node v24.20.0",
+          "exitCode": 0,
+          "counts": {
+            "tests": 1,
+            "pass": 1,
+            "fail": 0,
+            "skipped": 0,
+            "gradientVectors": 37
+          },
+          "log": {
+            "path": "/tmp/raycast-svg-gradient-radial-independent-20261020-a.log",
+            "sha256": "01185263e8f2a93e73990ab83eb73a1e9bf9978abb6c5260a11b74472508eae3"
+          },
+          "manifest": {
+            "path": "/tmp/raycast-svg-gradient-radial-independent-20261020-a-manifest.json",
+            "sha256": "a337fd57897f884ba786e4fcaa4fc3b3b3ccd8bf1493fa04384444c3e67c8b71"
+          },
+          "rootMetadata": {
+            "path": "/tmp/raycast-svg-gradient-radial-independent-20261020-a-root.json",
+            "sha256": "02e28e446aa9a454b822ea6ed7108b63851c3f5ee5b8c12b5d6e07e6b67ac513"
+          },
+          "pinnedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+          "runnerSha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd"
+        },
+        "processCustody": {
+          "wrapperPid": 16130,
+          "detachedRootGroupPid": 16131,
+          "oneTimeChecks": [
+            {
+              "operation": "process.kill(wrapperPid, 0)",
+              "result": "ESRCH"
+            },
+            {
+              "operation": "process.kill(detachedRootGroupPid, 0)",
+              "result": "ESRCH"
+            },
+            {
+              "operation": "process.kill(-detachedRootGroupPid, 0)",
+              "result": "ESRCH"
+            }
+          ],
+          "fixtureCompilerAndReaderGroups": "The test's owned-child cleanup reported compiler group 16135 and reader group 16141 retired; neither was re-probed."
+        },
+        "review": {
+          "referencesApplied": [
+            "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+            "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+            "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+          ],
+          "confirmedFindings": 0,
+          "priorFindingDisposition": {
+            "id": 1,
+            "severity": "P2",
+            "status": "Fixed and independently verified in this follow-up",
+            "path": "src/user-raycast-menu-svg-gradient.h; tests/user-raycast-svg-gradient-native.test.ts",
+            "change": "Radial r=0 now returns no paint before the one-stop solid fallback. The vectors cover both a two-stop zero-radius radial gradient and the single-stop case, ensuring the one-stop shortcut cannot mask the radial geometry result. The linear zero-vector last-stop behavior remains separate."
+          },
+          "sourceOnlyLimits": [
+            "The executable was a Foundation-only data-vector fixture; it did not load the production module or use CoreGraphics, AppKit, CoreText/font lookup, image decoding, or drawing.",
+            "This follow-up verifies the 37 gradient data vectors only; it makes no end-to-end SVG rendering, fidelity, installed-product, or full-goal acceptance claim."
+          ],
+          "specReference": "SVG2 paint servers: https://www.w3.org/TR/SVG2/pservers.html"
+        }
+      }
+    },
+    {
+      "path": "/tmp/raycast-svg-native-work-helper-20261020-a.json",
+      "sha256": "f4306c9bffd2628b4792ce1c668d9e776000bc2a6a4aaed1e59eb7081ecf7445",
+      "receipt": {
+        "receipt": "raycast-svg-native-work-helper-red-a",
+        "createdAt": "2026-10-20",
+        "scope": {
+          "ownedPath": "tests/user-raycast-svg-work-native.test.ts",
+          "parentOwnedPaths": [
+            "src/user-raycast-menu-svg-work.h",
+            "all other source/header paths"
+          ],
+          "objective": "One clean-compiling behavioral RED for excess dash command expansion against the current zero stub."
+        },
+        "runtime": {
+          "cwd": "/Users/taowang/projects/tockteam",
+          "stagedNodePath": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "stagedNodeVersion": "v24.20.0",
+          "stagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+          "auditedWrapperPath": "/tmp/tockteam-raycast-swatch-run.mjs",
+          "auditedWrapperSha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd",
+          "verificationCommand": "pwd && /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --version && shasum -a 256 /Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs src/user-raycast-menu-svg-work.h tests/user-raycast-svg-work-native.test.ts"
+        },
+        "invocation": {
+          "label": "raycast-svg-native-work-red-20261020-a",
+          "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-work-red-20261020-a --test tests/user-raycast-svg-work-native.test.ts",
+          "exitCode": 1,
+          "wrapperStdout": "{\"rootGroup\":15739,\"code\":1,\"signal\":null,\"log\":\"/tmp/raycast-svg-native-work-red-20261020-a.log\"}",
+          "testManifestSources": [
+            {
+              "path": "tests/user-raycast-svg-work-native.test.ts",
+              "sha256": "18ce74b5205b32e786401d47d9235da0414ace598e1da3591e3b1b49019c49bf"
+            }
+          ],
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-native-work-red-20261020-a.log",
+              "sha256": "29967ff60af08edf1ba054a423f238e0b629b24beaec00bdbbe7ab6c3655a27a"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-work-red-20261020-a-root.json",
+              "sha256": "fbabad6bb9475a423225cb998b74f4b69912c6a015f7d7c5e2d29820d5c3a563"
+            },
+            {
+              "path": "/tmp/raycast-svg-native-work-red-20261020-a-manifest.json",
+              "sha256": "49c9962e0c2542b94a86506d513286444c55c86cf7e2c67ce52f9d6d59f14059"
+            }
+          ]
+        },
+        "behavior": {
+          "pipeline": "The Host image/svg+xml data URI was turned into model JSON, accepted by UserRaycastMenuSVG::read, passed through native style cascade and computed values (16em, 8ex, weight 400, currentEx 8), Primitive::resolve at 100x50, then Stroke::stroke with explicit 16/8 metrics.",
+          "strokeDashValues": [
+            1e-12,
+            1e-12
+          ],
+          "dashCount": 2,
+          "expected": "UserRaycastMenuSVGWork::dashCommands must return null because a 2e-12 repeated cycle over a 10-unit line would imply far more than 32768 commands.",
+          "actual": "Returned 0 from the stub; the test failed only at the intended null assertion. Compiler and all prerequisite pipeline stages succeeded."
+        },
+        "sourcePins": {
+          "tests/user-raycast-svg-work-native.test.ts": "18ce74b5205b32e786401d47d9235da0414ace598e1da3591e3b1b49019c49bf",
+          "src/user-raycast-menu-svg-work.h": "2b2f23c69dfc2887a8f4fa84d2ff8ae8d7ae75c2e983c3ee1f6c13657fb802ae",
+          "sourceState": "The direct helper/test hashes were captured immediately before this run. Wrapper manifest fingerprints tests only; further transitive source hashes were not captured per-run."
+        },
+        "cleanup": {
+          "privateRoot": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-work-9o8PPn.noindex",
+          "device": 16777234,
+          "inode": 479744762,
+          "type": "real directory, not symlink",
+          "identityCheckedBeforeRecursiveRemoval": true,
+          "absentAfterTest": true,
+          "compilerPid": 15741,
+          "readerPid": 15747,
+          "runOwnedStopsEachChildExactlyOnce": true,
+          "childPidProbes": "None; runOwned owns cleanup.",
+          "wrapperPid": 15734,
+          "wrapperProbe": {
+            "once": true,
+            "result": "ESRCH"
+          },
+          "rootGroupPid": 15739,
+          "rootGroupNegativeProbe": {
+            "once": true,
+            "result": "ESRCH"
+          }
+        },
+        "limits": {
+          "compilerTimeoutMs": 60000,
+          "compilerOutputLimitBytes": 1048576,
+          "readerTimeoutMs": 15000,
+          "readerOutputLimitBytes": 2097152,
+          "testTimeoutMs": 120000,
+          "compilerFlags": [
+            "-arch arm64",
+            "-arch x86_64",
+            "-std=c++17",
+            "-mmacosx-version-min=12.0",
+            "-fobjc-arc",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-framework Foundation"
+          ],
+          "excluded": [
+            "CoreGraphics",
+            "AppKit",
+            "CoreText",
+            "font query",
+            "image",
+            "draw",
+            "GUI",
+            "production build",
+            "module load"
+          ]
+        },
+        "handoff": "The RED test is transferred to parent for expansion. No header edits, extra cases, GREEN run, stage, commit, or issue closure."
+      }
+    },
+    {
+      "path": "/tmp/raycast-svg-native-work-expansion-20261020-a.json",
+      "sha256": "d1c910c5e915f5633bea6192e691ed52c10f47a4a5a61628b0a5e1e31445684c",
+      "receipt": {
+        "receipt": "raycast-svg-native-work-helper-expansion",
+        "createdAt": "2026-10-20",
+        "scope": "Only tests/user-raycast-svg-work-native.test.ts was changed. Parent owns all headers and other paths.",
+        "priorREDReceipt": {
+          "path": "/tmp/raycast-svg-native-work-helper-20261020-a.json",
+          "sha256": "f4306c9bffd2628b4792ce1c668d9e776000bc2a6a4aaed1e59eb7081ecf7445"
+        },
+        "runtime": {
+          "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+          "version": "v24.20.0",
+          "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+          "wrapper": "/tmp/tockteam-raycast-swatch-run.mjs",
+          "wrapperSha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd"
+        },
+        "sourcePins": {
+          "tests/user-raycast-svg-work-native.test.ts": "4b019a7bbe532c2222252d35cb0a9c86b4842b16ff83dc81897845dc54018b0b",
+          "src/user-raycast-menu-svg-work.h": "f286c26851d5250562c470d9bb573734b1ab3186176484908d85af4095dbdfd2",
+          "otherCompilerHeaders": "Not fingerprinted at invocation; wrapper manifests fingerprint the test path only."
+        },
+        "runs": [
+          {
+            "label": "raycast-svg-native-work-green-20261020-a",
+            "status": "fixture expectation failure",
+            "exitCode": 1,
+            "wrapperPid": 16080,
+            "rootGroupPid": 16085,
+            "wrapperProbe": "ESRCH",
+            "groupProbe": "ESRCH",
+            "compilerPid": 16087,
+            "readerPid": 16103,
+            "root": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-work-4ERPgG.noindex",
+            "device": 16777234,
+            "inode": 479745339,
+            "testHash": "71e7e1656909545f65d6e72018fc2a64c09893bce3d02aff7ce154f64d9b8e8a",
+            "detail": "14-vector run reached the phase assertion; actual phase was 0 because the proposed +1000000002 source length is above the Host parser absolute 1e9 limit and was omitted. This was invalid fixture data, not a product finding. Replaced it with bounded +/-999999997 inputs.",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-work-green-20261020-a --test tests/user-raycast-svg-work-native.test.ts",
+            "wrapperOutput": {
+              "rootGroup": 16085,
+              "code": 1,
+              "signal": null,
+              "log": "/tmp/raycast-svg-native-work-green-20261020-a.log"
+            },
+            "manifest": {
+              "files": [
+                {
+                  "path": "tests/user-raycast-svg-work-native.test.ts",
+                  "sha256": "71e7e1656909545f65d6e72018fc2a64c09893bce3d02aff7ce154f64d9b8e8a"
+                }
+              ],
+              "args": [
+                "--test",
+                "tests/user-raycast-svg-work-native.test.ts"
+              ]
+            },
+            "privateRoot": {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-work-4ERPgG.noindex",
+              "device": 16777234,
+              "inode": 479745339,
+              "type": "real directory; identity checked before recursive removal; absent after run"
+            },
+            "childRetirement": "runOwned called stopOwnedChild once in finally for each compiler/reader; no child PID probes.",
+            "artifacts": [
+              {
+                "path": "/tmp/raycast-svg-native-work-green-20261020-a.log",
+                "sha256": "260da3994c3dfeb83fe5d84d4df4bb0905a889dba00c37c8173467aa2aa29c09"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-work-green-20261020-a-root.json",
+                "sha256": "f417e9b7e0850d3853c38f763ab195f28dad931cddfe80438a2e9c244c69db42"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-work-green-20261020-a-manifest.json",
+                "sha256": "09f2ff2abb51f1a92d353065253b48871acd8a199a197db92fedd815ada02008"
+              }
+            ]
+          },
+          {
+            "label": "raycast-svg-native-work-green-20261020-b",
+            "status": "pass",
+            "exitCode": 0,
+            "wrapperPid": 16193,
+            "rootGroupPid": 16195,
+            "wrapperProbe": "ESRCH",
+            "groupProbe": "ESRCH",
+            "compilerPid": 16197,
+            "readerPid": 16204,
+            "root": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-work-lkBUO1.noindex",
+            "device": 16777234,
+            "inode": 479745483,
+            "testHash": "4b019a7bbe532c2222252d35cb0a9c86b4842b16ff83dc81897845dc54018b0b",
+            "detail": "14 focused vectors passed.",
+            "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-native-work-green-20261020-b --test tests/user-raycast-svg-work-native.test.ts",
+            "wrapperOutput": {
+              "rootGroup": 16195,
+              "code": 0,
+              "signal": null,
+              "log": "/tmp/raycast-svg-native-work-green-20261020-b.log"
+            },
+            "manifest": {
+              "files": [
+                {
+                  "path": "tests/user-raycast-svg-work-native.test.ts",
+                  "sha256": "4b019a7bbe532c2222252d35cb0a9c86b4842b16ff83dc81897845dc54018b0b"
+                }
+              ],
+              "args": [
+                "--test",
+                "tests/user-raycast-svg-work-native.test.ts"
+              ]
+            },
+            "privateRoot": {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-work-lkBUO1.noindex",
+              "device": 16777234,
+              "inode": 479745483,
+              "type": "real directory; identity checked before recursive removal; absent after run"
+            },
+            "childRetirement": "runOwned called stopOwnedChild once in finally for each compiler/reader; no child PID probes.",
+            "artifacts": [
+              {
+                "path": "/tmp/raycast-svg-native-work-green-20261020-b.log",
+                "sha256": "8dccc478d17a9acc882b1c46c20648ffac721b9b7ebccb8b985fb9ca17c2ec3f"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-work-green-20261020-b-root.json",
+                "sha256": "678b6642694cc0169d71a061e09b9805f83c6de9c90a4cd6d20d01592fa10b87"
+              },
+              {
+                "path": "/tmp/raycast-svg-native-work-green-20261020-b-manifest.json",
+                "sha256": "894429311e1e7668a9ed078ada1e7fb7b2af980b9ef00e626b1634bb500bba12"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "vectors": 14,
+          "cases": [
+            "tiny cycle rejected",
+            "no dash list",
+            "zero stroke width",
+            "odd Host list repetition",
+            "all-zero computed em dashes",
+            "normal line length",
+            "exact 32768 admission",
+            "next count rejected",
+            "multiple subpath resets",
+            "close then cubic",
+            "rectangle perimeter with 10 segment allowance",
+            "ellipse conservative radius with 6 segment allowance",
+            "positive large phase",
+            "negative large phase"
+          ],
+          "expectedCalculations": {
+            "normalLine": "4*((ceil(10/5)+1)*2+1)=28",
+            "oddNormalized": "4*((ceil(10/12)+1)*6+1)=52",
+            "threshold": "two path segments length4094, cycle1, dashCount2 => 4*((4094+1)*2+2)=32768",
+            "overThreshold": "two path segments length4095, cycle1 => 32776",
+            "multiSubpath": "length10, cycle2, subpaths2, segments2, dashes2 => 64",
+            "closeCubic": "length=20+sqrt(200)+20, cycle4, subpaths1, segments3, dashes2 => 132",
+            "rectangle": "perimeter100, cycle10, segments10,dashes2 => 128",
+            "ellipse": "16*3=48, cycle4, segments6,dashes2 =>128",
+            "phase": "cycle 5: +999999997 =>2; -999999997 =>3"
+          }
+        },
+        "limits": {
+          "compiler": "Universal arm64/x86_64 Objective-C++17; Foundation only; executes host architecture.",
+          "testTimeoutMs": 120000,
+          "compilerTimeoutMs": 60000,
+          "compilerOutputBytes": 1048576,
+          "readerTimeoutMs": 15000,
+          "readerOutputBytes": 2097152,
+          "forbidden": [
+            "CoreGraphics",
+            "AppKit",
+            "CoreText",
+            "font queries",
+            "image",
+            "draw",
+            "GUI",
+            "product builds",
+            "module loading"
+          ]
+        },
+        "handoff": "Final GREEN-B is current. No additional tests, edits, probes, staging, or commit performed after it."
+      }
+    },
+    {
+      "path": "/tmp/raycast-svg-native-work-expansion-label-collision-correction-20261020-a.json",
+      "sha256": "2fde794e0202e6af4a8f0b984b3fc0b9afd9d286f66254f0e38fd8add57e2189",
+      "receipt": {
+        "receiptType": "append-only correction",
+        "corrects": "/tmp/raycast-svg-native-work-expansion-20261020-a.json",
+        "correction": "The expansion reused the label raycast-svg-native-work-green-20261020-a, which the parent had already used for its one-vector GREEN run. The duplicate label means the expansion overwrote the parent's same-named log/root/manifest artifacts. The currently available artifacts under that label belong to this agent's expansion fixture-failure run, not the parent's earlier GREEN run.",
+        "parentRun": {
+          "label": "raycast-svg-native-work-green-20261020-a",
+          "rootPid": 15905,
+          "result": "completed, exit 0",
+          "logAndMetadata": "unavailable because overwritten by the colliding expansion run",
+          "wrapperPid": "not retained; no wrapper custody claim is made"
+        },
+        "expansionRun": {
+          "label": "raycast-svg-native-work-green-20261020-a",
+          "rootPid": 16085,
+          "result": "fixture failure: out-of-range phase input exceeded Host input bound",
+          "artifactsCurrentlyBearingLabel": "belong to this expansion fixture-failure run"
+        },
+        "custody": {
+          "parentOriginalRootAndNegativeGroup": "parent audited once and observed ESRCH in /tmp/raycast-svg-native-gradient-parent-custody-20261020-a.json",
+          "helperOwnedProcessIds": "do not re-probe",
+          "additionalProbesOrReruns": "none"
+        },
+        "preservation": "The existing expansion receipt is preserved unchanged. This correction does not restore or claim the unavailable parent artifacts."
+      }
+    }
+  ],
+  "scope": {
+    "data": "Foundation/schema/metadata/math only. Observers are compiled arm64/x86_64 and execute the host architecture; they do not call graphics/font/image APIs.",
+    "production": "The existing complete public AppKit/CoreGraphics bridge is compiled for arm64/x86_64 only; never loaded or constructed.",
+    "preservedGates": "Actual fonts, image queries or decoding, drawing/pixels, guarded GUI/screenshots, Electron/signed loading, build/stage/installed, provider-approved OAuth, two pending human policy answers, full 37-group audit and human acceptance remain open."
+  },
+  "tdd": [
+    {
+      "case": "Native gradient data",
+      "red": "Strict model, primitive and bounds succeed; null gradient stub fails the expected Linear paint assertion.",
+      "receipt": "/tmp/raycast-svg-native-gradient-data-helper-20261020-a.json"
+    },
+    {
+      "case": "Radial zero radius",
+      "red": "Solid != None at the public Host-model gradient assertion.",
+      "parentLabel": "raycast-svg-native-gradient-radial-red-20261020-a"
+    },
+    {
+      "case": "Gradient drawing handoff",
+      "red": "Validated linear object-bounds gradient walk returned false before gradient integration.",
+      "parentLabel": "raycast-svg-native-gradient-walk-red-20261020-a"
+    },
+    {
+      "case": "Straight RGBA interpolation",
+      "red": "Sampler stub returned 0 instead of .5 for transparent-black to red midpoint.",
+      "parentLabel": "raycast-svg-native-gradient-sample-red-20261020-a"
+    },
+    {
+      "case": "Tiny dash expansion",
+      "red": "Strict model/style/primitive/stroke succeeded; zero stub admitted excessive tiny dashes.",
+      "receipt": "/tmp/raycast-svg-native-work-helper-20261020-a.json"
+    },
+    {
+      "case": "Dash reset following close",
+      "red": "Admission estimate 132 != 140 because the implicit new subpath after Z was not charged.",
+      "parentLabel": "raycast-svg-native-work-subpath-red-20261020-parent-a"
+    }
+  ],
+  "preSaveFindings": [
+    {
+      "severity": "P2",
+      "path": "src/user-raycast-menu-svg-gradient.h",
+      "impact": "Zero-radius concentric radial gradients were incorrectly flattened to a solid last-stop color.",
+      "status": "Fixed with public RED/GREEN and an independent correction snapshot."
+    },
+    {
+      "severity": "P2",
+      "path": "src/user-raycast-menu-svg-work.h",
+      "impact": "The admission estimate omitted the dash-cycle reset for a drawing segment immediately following closepath.",
+      "status": "Fixed with public RED 132 != 140, then GREEN and final regression."
+    }
+  ],
+  "workflowLimits": {
+    "labelCollision": "A helper reused the parent one-vector work GREEN label. That original log/root/manifest was overwritten. Its original wrapper PID was not retained and no wrapper custody claim is made. The current colliding files belong to the helper fixture-failure run. The correction receipt is embedded. Final uniquely labeled regressions provide current proof.",
+    "nonBehavioralFailures": "Initial bounds header/include and Objective-C++ fixture setup errors, one TS narrowing error and an out-of-range phase fixture are recorded historically; none is claimed as product behavioral RED."
+  },
+  "independent": {
+    "path": "/tmp/raycast-svg-gradient-walk-independent-review-20261020-a.json",
+    "sha256": "53f6a587f04cbf612cb0a8da6c74d4df809085ac9fe046afc5b33b00cc12017e",
+    "receipt": {
+      "review": "Independent source review of the frozen SVG gradient/work/walk integration",
+      "source_commit": "81faba8aa2ea05a1a41b36dab6a0bbb752a608fa",
+      "scope": [
+        "src/user-raycast-menu-svg-gradient.h",
+        "src/user-raycast-menu-svg-work.h",
+        "src/user-raycast-menu-svg-walk.h",
+        "src/user-raycast-menu-svg-draw.h",
+        "tests/user-raycast-svg-gradient-native.test.ts",
+        "tests/user-raycast-svg-work-native.test.ts",
+        "tests/user-raycast-svg-walk-native.test.ts"
+      ],
+      "review_references": [
+        {
+          "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+          "sha256": "84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130"
+        },
+        {
+          "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+          "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"
+        },
+        {
+          "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+          "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"
+        },
+        {
+          "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+          "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"
+        }
+      ],
+      "input_hashes": {
+        "pre_run_and_post_run_match": {
+          "src/user-raycast-menu-svg-gradient.h": "548e9ce9b07f650f314565201453a26d6881afae3a1f98f45709cc97e329fe0e",
+          "src/user-raycast-menu-svg-work.h": "8a4cb6bd42d20a275bb11cf6f7a8664631ce047029b729ff33246cc712f79fe3",
+          "src/user-raycast-menu-svg-walk.h": "78cbe97f3b3a3703ebf43f6ba0b8ccb9860001be713a404e3f4257fff500884e",
+          "src/user-raycast-menu-svg-draw.h": "d969b58b6ad93f27e94e68210b4680afa304c26701dbd2df108d38c077bd8d2a",
+          "tests/user-raycast-svg-gradient-native.test.ts": "4f70bef4df88b9b1b870b9754ad5adc1382316a8423a19b9acb989d9b92867b2",
+          "tests/user-raycast-svg-work-native.test.ts": "f9c96d27e0aeb4489d99ac36760487c3cd49bf06c4ac4e362012212ede5c0cf1",
+          "tests/user-raycast-svg-walk-native.test.ts": "be21d2d9a2c53f4276353944370c2ae72896f308725c146ef669a0cd3a79faf9",
+          "src/user-raycast-menu-svg.h": "7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341",
+          "src/user-raycast-menu-svg-style.h": "83baada6b877af2c2c234f67a1f8e2d8ae8a9b37c7c30068768ac8a54f22c654",
+          "src/user-raycast-menu-svg-primitives.h": "d5d8f68e03e0892057369e76b0991198881ce5cdd561c48dd5db94b6e82e5aaa",
+          "src/user-raycast-menu-svg-geometry.h": "40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2",
+          "src/user-raycast-menu-svg-bounds.h": "2d505d81dcc2124b63f3bc50611993749f76bce99bbb219d9e9bf69d8b907bcd",
+          "src/user-raycast-menu-svg-paint.h": "603fdfe5be4ac8f2e85e69003dee6e21fecc7988faf77acfba7d387b7e21ab0c",
+          "scripts/user-raycast-applications-build.mjs": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20",
+          "scripts/trusted-raycast-process.mjs": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056",
+          ".stage/node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+          "/tmp/tockteam-raycast-swatch-run.mjs": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd"
+        },
+        "post_run_only_transitive_host_source": {
+          "src/user-raycast-svg-model.ts": "aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d"
+        },
+        "note": "The three reviewed test files and native include/build/cleanup inputs were SHA-256 pinned before launch and rechecked after; user-raycast-svg-model.ts was captured only after the run, so a complete pre-run transitive TypeScript input graph is not claimed. The source was frozen at the same commit during this run."
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-gradient-walk-independent-final-20261020-a --test --test-concurrency=1 --test-timeout=180000 tests/user-raycast-svg-gradient-native.test.ts tests/user-raycast-svg-work-native.test.ts tests/user-raycast-svg-walk-native.test.ts",
+      "result": {
+        "exit_code": 0,
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "data_vectors": {
+          "gradient": 42,
+          "work": 14,
+          "walk": 70,
+          "total": 126
+        }
+      },
+      "artifacts": {
+        "log": {
+          "path": "/tmp/raycast-svg-gradient-walk-independent-final-20261020-a.log",
+          "sha256": "ac69fcc9230b2b2482a50adf30872c7c9b9e7c6e7ee9deb14a850f5f4c7da79c"
+        },
+        "manifest": {
+          "path": "/tmp/raycast-svg-gradient-walk-independent-final-20261020-a-manifest.json",
+          "sha256": "07fe2efe3335346d8e6a4095b1ca9520e20f18dc5665599007a933a3d9f46dec"
+        },
+        "root_metadata": {
+          "path": "/tmp/raycast-svg-gradient-walk-independent-final-20261020-a-root.json",
+          "sha256": "08ad7cb4f603a9da33b06189985c5026ffa9d0c6d6438b791820c214c36dd2c4"
+        }
+      },
+      "custody": {
+        "wrapper_pid": {
+          "pid": 16930,
+          "single_process_kill_zero_result": "ESRCH"
+        },
+        "root_pid": {
+          "pid": 16931,
+          "single_process_kill_zero_result": "ESRCH"
+        },
+        "negative_process_group": {
+          "pid": -16931,
+          "single_process_kill_zero_result": "ESRCH"
+        },
+        "fixture_cleanup": "The three exact temporary .noindex roots were identity-checked and removed by the test finally blocks; compiler/reader process groups were retired through the fixture-owned stopOwnedChild cleanup. No fixture child PID/group was independently re-probed."
+      },
+      "findings": [],
+      "confirmed_finding_count": 0,
+      "unverified_concerns": [
+        "For equal-offset stops at offset zero, sample() selects the later stop at exactly t=0 and the first stop for t<0. SVG2 specifies the later stop at the overlap and terminal colors for pad; the tested CGShading callback domain is [0,1], and actual native extension pixels were not exercised. This remains a native fidelity question, not a confirmed source defect."
+      ],
+      "verification_limits": [
+        "The tests compile universal ARM64/x86_64 Foundation-only readers and exercise the strict model plus data-only geometry/work/walk helpers.",
+        "No production module was loaded; CoreGraphics drawing, AppKit, actual gradient pixels, font queries, image decoding, GUI, installed behavior, and whole-feature acceptance were not verified.",
+        "The parent separately reported its own 88/88 focused selection, noEmit success, and compile-only bridge output; those are not this independent run."
+      ],
+      "full_goal_complete": false
+    }
+  },
+  "unverifiedConcerns": [
+    "For equal-offset stops at offset zero, sample() selects the later stop at exactly t=0 and the first stop for t<0. SVG2 specifies the later stop at the overlap and terminal colors for pad; the tested CGShading callback domain is [0,1], and actual native extension pixels were not exercised. This remains a native fidelity question, not a confirmed source defect."
+  ]
+}
