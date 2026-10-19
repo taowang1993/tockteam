@@ -1,5 +1,6 @@
 import { parseUserRaycastDateExpression, userRaycastDateSuggestions, type UserRaycastDateExpressionContext, type UserRaycastDateSuggestion } from './user-raycast-date-expression.ts'
 import { isUserRaycastCalendarDay, userRaycastDate } from './user-raycast-date.ts'
+import { createUserRaycastCalendar } from './user-raycast-calendar-renderer.ts'
 
 export type UserRaycastDateControlOptions = {
   label(): string
@@ -25,12 +26,13 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
   control.setAttribute('role', 'combobox'); control.setAttribute('aria-autocomplete', 'list'); control.setAttribute('aria-haspopup', 'listbox'); control.setAttribute('aria-expanded', 'false')
   calendar.type = 'button'; calendar.textContent = 'Calendar'; calendar.setAttribute('aria-expanded', 'false')
   calendar.className = 'shrink-0 rounded border-0 bg-transparent px-1 text-xs text-muted-foreground focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
-  editor.hidden = true; editor.className = 'min-w-0'; editor.id = id + '-calendar'; calendar.setAttribute('aria-controls', editor.id)
-  panel.hidden = true; panel.className = 'fixed z-50 hidden box-border min-w-0 flex-col gap-1 overflow-auto rounded-md border border-border bg-background p-2 text-foreground shadow-md'
+  const popupClass = 'fixed z-50 hidden box-border min-w-0 flex-col gap-2 overflow-auto rounded-md border border-border bg-background p-2 text-foreground shadow-md'
+  editor.hidden = true; editor.className = popupClass; editor.id = id + '-calendar'
+  panel.hidden = true; panel.className = popupClass
   panel.dataset.slot = 'date-suggestions'; list.id = id + '-suggestions'; list.setAttribute('role', 'listbox'); control.setAttribute('aria-controls', list.id)
   status.className = 'm-0 px-2 py-1 text-sm text-muted-foreground'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite')
   panel.append(status, list); line.append(control, calendar); input.before(root); root.append(line, editor, panel); editor.append(input)
-  let disposed = false, opened = false, composing = false, highlighted = 0, generation = 0, snapshotNow: number | undefined, lastType: string | undefined
+  let disposed = false, opened = false, calendarOpened = false, composing = false, highlighted = 0, generation = 0, snapshotNow: number | undefined, lastType: string | undefined
   let choices: UserRaycastDateSuggestion[] = [], buttons: HTMLButtonElement[] = []
   const current = () => !disposed && root.isConnected && !root.closest('[hidden], [inert], [aria-hidden="true"]') && options.current()
   const enabled = () => current() && !composing && !options.disabled()
@@ -43,13 +45,18 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
       return new Intl.DateTimeFormat(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', ...fullDay ? {} : { hour: 'numeric', minute: '2-digit' } }).format(userRaycastDate(value))
     } catch { return value }
   }
-  const visibility = () => { panel.hidden = !opened; panel.classList.toggle('hidden', !opened); panel.classList.toggle('flex', opened); control.setAttribute('aria-expanded', String(opened)) }
+  const visibility = (): void => {
+    for (const [popup, visible] of [[panel, opened], [editor, calendarOpened]] as const) { popup.hidden = !visible; popup.classList.toggle('hidden', !visible); popup.classList.toggle('flex', visible) }
+    control.setAttribute('aria-expanded', String(opened || calendarOpened)); calendar.setAttribute('aria-expanded', String(calendarOpened))
+    control.setAttribute('aria-haspopup', calendarOpened ? 'grid' : 'listbox'); control.setAttribute('aria-controls', calendarOpened ? dateCalendar.id : list.id)
+    control.setAttribute('aria-autocomplete', calendarOpened ? 'none' : 'list')
+  }
   const close = (restore: boolean): void => {
-    opened = false; generation++; visibility(); control.removeAttribute('aria-activedescendant')
+    opened = calendarOpened = false; generation++; dateCalendar.close(); visibility(); control.removeAttribute('aria-activedescendant')
     if (!control.value.trim()) snapshotNow = undefined
     if (restore && enabled()) control.focus()
   }
-  const reset = (): void => { if (disposed) return; composing = false; control.value = ''; snapshotNow = undefined; close(false); editor.hidden = true; calendar.setAttribute('aria-expanded', 'false'); options.changed() }
+  const reset = (): void => { if (disposed) return; composing = false; control.value = ''; snapshotNow = undefined; close(false); options.changed() }
   const error = (): string | undefined => {
     if (composing || !control.value.trim()) return
     const state = context()
@@ -69,6 +76,12 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
     if (!disposed) { reset(); update(); if (restore && enabled()) control.focus() }
     return true
   }
+  const dateCalendar = createUserRaycastCalendar(document, {
+    label: options.label, context, value: read, fullDay: () => input.type === 'date', current: enabled, disabled: options.disabled,
+    choose: value => select({ id: 'calendar', title: display(value), value }), close,
+    highlight: id => { if (id) control.setAttribute('aria-activedescendant', id); else control.removeAttribute('aria-activedescendant') },
+  })
+  editor.prepend(dateCalendar.element); calendar.setAttribute('aria-controls', dateCalendar.id); calendar.setAttribute('aria-haspopup', 'grid')
   const commit = (): boolean => {
     if (composing) return false
     if (!control.value.trim()) return true
@@ -107,25 +120,28 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
     }
     status.textContent = choices.length ? '' : 'No Matching Dates'; status.hidden = Boolean(choices.length); highlight()
   }
+  const place = (popup: HTMLElement, preferredHeight: number): void => {
+    const bounds = line.getBoundingClientRect(), viewport = document.defaultView!, width = Math.min(400, Math.max(0, viewport.innerWidth - 16)), height = Math.min(preferredHeight, Math.max(0, viewport.innerHeight - 16))
+    popup.style.width = width + 'px'; popup.style.maxHeight = height + 'px'
+    const measured = Math.min(popup.scrollHeight || height, height)
+    popup.style.left = Math.max(8, Math.min(bounds.left, viewport.innerWidth - width - 8)) + 'px'
+    popup.style.top = (bounds.bottom + measured + 8 <= viewport.innerHeight ? bounds.bottom + 4 : Math.max(8, bounds.top - measured - 4)) + 'px'
+  }
   const open = (): void => {
     if (!enabled()) return
     if (!opened) { snapshotNow ??= options.context().now; highlighted = 0 }
-    opened = true; editor.hidden = true; calendar.setAttribute('aria-expanded', 'false'); visibility(); paint()
-    const bounds = line.getBoundingClientRect(), viewport = document.defaultView!, width = Math.min(400, Math.max(0, viewport.innerWidth - 16)), height = Math.min(320, Math.max(0, viewport.innerHeight - 16))
-    panel.style.width = width + 'px'; panel.style.maxHeight = height + 'px'
-    const measured = Math.min(panel.scrollHeight || height, height)
-    panel.style.left = Math.max(8, Math.min(bounds.left, viewport.innerWidth - width - 8)) + 'px'
-    panel.style.top = (bounds.bottom + measured + 8 <= viewport.innerHeight ? bounds.bottom + 4 : Math.max(8, bounds.top - measured - 4)) + 'px'
+    opened = true; calendarOpened = false; dateCalendar.close(); visibility(); paint(); place(panel, 320)
   }
   const update = (): void => {
     if (disposed) return
-    const type = options.context().type
+    const type = options.context().type + ':' + input.type
     if (lastType !== undefined && lastType !== type) reset()
     lastType = type; control.disabled = calendar.disabled = options.disabled()
     control.setAttribute('aria-label', options.label() + ' Date Expression'); list.setAttribute('aria-label', options.label() + ' Date Suggestions'); calendar.setAttribute('aria-label', 'Show Calendar for ' + options.label())
     control.placeholder = opened ? 'Enter date expression such as: tomorrow at 10' : display(read())
     if (!enabled()) close(false)
     else if (opened) paint()
+    else if (calendarOpened) dateCalendar.update()
   }
   control.addEventListener('click', open)
   const edited = (): void => { if (!enabled()) return; snapshotNow = options.context().now; highlighted = 0; options.changed(); open() }
@@ -133,6 +149,7 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
   control.addEventListener('input', event => { if (event.isComposing) { composing = true; close(false) } else edited() })
   control.addEventListener('compositionend', () => { composing = false; edited() })
   control.addEventListener('keydown', event => {
+    if (calendarOpened && document.activeElement === control && enabled() && !event.defaultPrevented) { dateCalendar.key(event); return }
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph') || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey && event.key !== 'Tab' || document.activeElement !== control || !enabled()) return
     if (event.key === 'Enter') {
       event.preventDefault(); event.stopPropagation()
@@ -145,13 +162,17 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
       else { highlighted = choices.length ? (highlighted + (event.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length : 0; highlight(); buttons[highlighted]?.scrollIntoView?.({ block: 'nearest' }) }
     } else if (event.key === 'Tab') { commit(); close(false) }
   })
-  calendar.addEventListener('click', () => { if (!enabled()) return; reset(); editor.hidden = false; calendar.setAttribute('aria-expanded', 'true'); input.focus() })
+  calendar.addEventListener('click', () => {
+    if (!enabled()) return
+    if (calendarOpened) { close(true); return }
+    reset(); snapshotNow = options.context().now; calendarOpened = true; visibility(); dateCalendar.open(); place(editor, 420); control.focus()
+  })
   input.addEventListener('input', () => { if (enabled()) { control.value = ''; snapshotNow = undefined; update(); options.changed() } })
   const within = (element: HTMLElement, target: EventTarget | null): boolean => target instanceof document.defaultView!.Node && element.contains(target)
   const outside = (event: Event): void => { if (!within(root, event.target)) { if (control.value) commit(); close(false) } }
   const focusout = (event: FocusEvent): void => { if (!within(root, event.relatedTarget)) { if (control.value) commit(); close(false) } }
-  const scrolled = (event: Event): void => { if (!within(panel, event.target)) close(false) }
+  const scrolled = (event: Event): void => { if (!within(panel, event.target) && !within(editor, event.target)) close(false) }
   document.addEventListener('pointerdown', outside); root.addEventListener('focusout', focusout); document.addEventListener('scroll', scrolled, true); document.defaultView!.addEventListener('resize', scrolled)
   update()
-  return { control, update, open, reset, commit, error, dispose: () => { disposed = true; close(false); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', scrolled, true); document.defaultView!.removeEventListener('resize', scrolled); root.removeEventListener('focusout', focusout) } }
+  return { control, update, open, reset, commit, error, dispose: () => { disposed = true; close(false); dateCalendar.dispose(); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', scrolled, true); document.defaultView!.removeEventListener('resize', scrolled); root.removeEventListener('focusout', focusout) } }
 }

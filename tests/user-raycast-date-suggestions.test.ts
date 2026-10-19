@@ -136,8 +136,11 @@ test('invalid expressions stay visible, valid expressions commit, and calendar a
   f.document.querySelector<HTMLButtonElement>('button[aria-label^="Show Calendar"]')!.click()
   const editor = f.document.querySelector<HTMLElement>('[id$="-calendar"]')!
   assert.equal(editor.hidden, false)
-  assert.equal(f.date.control.getAttribute('aria-expanded'), 'false')
-  assert.equal(f.chosen.length, 1, 'opening the native editor has no date-selection effect')
+  assert.equal(f.date.control.getAttribute('aria-expanded'), 'true')
+  assert.equal(f.date.control.getAttribute('aria-haspopup'), 'grid')
+  assert.ok(editor.querySelector('[role="grid"]'))
+  assert.equal(f.document.activeElement, f.date.control)
+  assert.equal(f.chosen.length, 1, 'opening Calendar has no date-selection effect')
   f.date.reset()
   assert.equal(editor.hidden, true)
   assert.equal(f.chosen.length, 1)

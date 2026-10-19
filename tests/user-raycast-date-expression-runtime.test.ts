@@ -123,6 +123,43 @@ test('date expressions flow through the selected Main owner for Form and PickDat
     assert.ok(document.body.textContent?.includes(JSON.stringify(expected)), 'the new callback result is visibly rendered')
   }
 
+  const formCalendar = (): HTMLButtonElement => {
+    const button = document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')
+    assert.ok(button, 'Form DatePicker exposes its public Calendar trigger')
+    assert.equal(button.disabled, false)
+    return button
+  }
+  const calendarDayButton = (container: ParentNode, day: string): HTMLButtonElement => {
+    const grid = container.querySelector<HTMLElement>('[role="grid"]')
+    assert.ok(grid, 'the public calendar grid is open')
+    const cell = [...grid.querySelectorAll<HTMLElement>('td[id]')].find(item => item.id.endsWith('-' + day))
+    assert.ok(cell, `the calendar contains ${day}`)
+    const button = cell.querySelector<HTMLButtonElement>('button')
+    assert.ok(button, `${day} has a selectable public day button`)
+    assert.equal(button.disabled, false)
+    return button
+  }
+  const chooseFormCalendarDay = async (day: string, expectedValue: string): Promise<void> => {
+    formCalendar().click()
+    const start = sent.length
+    calendarDayButton(document, day).click()
+    const event = await waitSent(item => sent.indexOf(item) >= start && item.kind === 'fieldChanged' && item.value === expectedValue, `Form calendar day ${day}`)
+    assert.equal(event.kind, 'fieldChanged')
+    await waitFor(message => message.type === 'patch' && fieldValueFor(message, 'when') === expectedValue, `Form calendar projection ${day}`)
+  }
+
+  // The public calendar preserves the current wall-clock value in date-time mode.
+  await chooseFormCalendarDay('2026-10-20', '2026-10-20T10:35:15.123Z')
+  await submitForm({ iso: '2026-10-20T10:35:15.123Z', fullDay: false })
+
+  // All Day changes the same calendar control to canonical day-only selection.
+  const allDay = document.querySelector<HTMLInputElement>('[aria-label="All Day for When"]')
+  assert.ok(allDay)
+  allDay.click()
+  await waitFor(message => message.type === 'patch' && fieldValueFor(message, 'when') === '2026-10-20', 'All Day projection')
+  await chooseFormCalendarDay('2026-10-21', '2026-10-21')
+  await submitForm({ iso: '2026-10-21T00:00:00.000Z', fullDay: true })
+
   await chooseFormPhrase('tomorrow at10am', '2026-10-20T10:00:00.000Z')
   await submitForm({ iso: '2026-10-20T10:00:00.000Z', fullDay: false })
   await chooseFormPhrase('in3days', '2026-10-22')
@@ -140,6 +177,22 @@ test('date expressions flow through the selected Main owner for Form and PickDat
     assert.ok(group)
     return group
   }
+  const initialGroup = await openPicker()
+  const pickCalendarTrigger = initialGroup.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for Date and Time"]')
+  assert.ok(pickCalendarTrigger, 'PickDate exposes the shared public Calendar trigger')
+  pickCalendarTrigger.click()
+  const pickDay = calendarDayButton(initialGroup, '2026-10-23')
+  const beforeCalendarPick = f.messages.length, sentBeforeCalendarPick = sent.length
+  pickDay.click()
+  const calendarEvent = await waitSent(item => sent.indexOf(item) >= sentBeforeCalendarPick && item.kind === 'datePicked' && item.value === '2026-10-23T10:35:15.123Z', 'PickDate calendar selection')
+  await waitFor(message => f.messages.indexOf(message) >= beforeCalendarPick && message.type === 'outcome' && message.eventId === calendarEvent.eventId && message.revision === calendarEvent.revision && message.succeeded === true, 'PickDate calendar outcome')
+  const calendarResult = f.messages.find(message => f.messages.indexOf(message) >= beforeCalendarPick && message.type === 'patch' && resultFor(message)?.iso === '2026-10-23T10:35:15.123Z' && resultFor(message)?.fullDay === false)
+  assert.ok(calendarResult, 'Action.PickDate callback receives a real timed SDK Date from the calendar')
+  assert.equal(initialGroup.isConnected, false)
+  const afterCalendarPick = sent.length
+  pickDay.click(); await pause()
+  assert.equal(sent.length, afterCalendarPick, 'a detached calendar day cannot replay the PickDate callback')
+
   const group = await openPicker()
   const pickInput = group.querySelector<HTMLInputElement>('[aria-label="Date and Time Date Expression"]')
   assert.ok(pickInput, 'PickDate shares the primary expression control')

@@ -72,6 +72,11 @@ const launcherTailwindCss = await buildTailwindCss(root, [
   {
     base: root,
     negated: false,
+    pattern: 'src/user-raycast-calendar-renderer.ts',
+  },
+  {
+    base: root,
+    negated: false,
     pattern: 'src/launcher-user-raycast-refresh-settings.ts',
   },
   {

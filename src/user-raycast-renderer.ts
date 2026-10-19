@@ -809,7 +809,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       changed() {},
     })
     label.htmlFor = dateControl.control.id
-    group.addEventListener('keydown', event => { if (event.isComposing) return; if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dismiss() } else if (event.key === 'Enter' && event.target === input) { event.preventDefault(); event.stopPropagation(); apply.click() } })
+    group.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph') || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); if (!event.repeat) dismiss() }
+      else if (event.key === 'Enter' && event.target === input) { event.preventDefault(); event.stopPropagation(); if (!event.repeat) apply.click() }
+    })
     clear.disabled = cancel.disabled = false
     actions.append(apply, clear, cancel); (control.closest('[data-slot="action-panel"]') ?? rendered).append(group); dateControl.update(); dateControl.control.focus()
   }

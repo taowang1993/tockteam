@@ -26,7 +26,7 @@ test('date action activation offers an explicit picker without calling the comma
     assert.ok(expression); assert.equal(expression.type, 'text'); assert.equal(f.document.activeElement, expression)
     f.button('Show Calendar for Date and Time').click()
     const input = f.document.querySelector<HTMLInputElement>('[aria-label="Pick a Date"] input[aria-label="Date and Time"]')!
-    assert.ok(input); assert.equal(input.type, 'datetime-local'); assert.equal(input.step, 'any'); assert.equal(f.document.activeElement, input)
+    assert.ok(input); assert.equal(input.type, 'datetime-local'); assert.equal(input.step, 'any'); assert.equal(f.document.activeElement, expression); assert.ok(f.document.querySelector('[role="grid"][aria-label="Date and Time Calendar"]')); input.focus()
     input.value = '2026-10-09T12:34:56.789'; input.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); assert.deepEqual(f.events, [])
     f.button('Apply Date').click(); await flush()
     assert.deepEqual(f.events, [{ sessionId: 'date-session', revision: 0, eventId: 'date-0', kind: 'datePicked', value: '2026-10-09T12:34:56.789Z' }])

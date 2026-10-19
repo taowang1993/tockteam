@@ -158,6 +158,7 @@ test('production CSS scans the shared date choice and keeps the redundant day-on
   const files = new Set<string>(), css = await buildTailwindCss(resolve('.'), sources, event => { if (event.kind === 'scanner') for (const file of event.files) files.add(file) })
   assert.ok(files.has(resolve('src/launcher-user-raycast-fields.ts')))
   assert.ok(files.has(resolve('src/user-raycast-date-renderer.ts')), 'Production scans the shared date expression control')
+  assert.ok(files.has(resolve('src/user-raycast-calendar-renderer.ts')), 'Production scans the shared calendar grid')
   assert.ok(/\.accent-primary\{accent-color:/.test(css), 'Production emits the shared checkbox accent')
   assert.ok(css.includes('.focus-visible\\:outline-foreground'), 'Production emits the semantic foreground focus outline')
   assert.ok(css.includes('.focus-within\\:outline-foreground'), 'Production emits the primary date box focus outline')
