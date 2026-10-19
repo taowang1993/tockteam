@@ -101,6 +101,7 @@ function setup(
   beforeShow?: () => Promise<void>,
 ) {
   const windows: FakeWindow[] = []
+  const registered: FakeWindow[] = []
   const callbacks: (() => void)[] = []
   const unregistered: string[] = []
   let registerResult = true
@@ -128,17 +129,163 @@ function setup(
     ...(beforeShow === undefined ? {} : { beforeShow }),
     platform,
     showInactive,
-    registerWindow: () => () => {},
+    registerWindow: (_role, window) => { registered.push(window as FakeWindow); return () => {} },
   })
   return {
     callbacks,
     controller,
     focusAppCount: () => focusAppCount,
+    registered,
     setRegisterResult: (value: boolean) => { registerResult = value },
     unregistered,
     windows,
   }
 }
+
+test('prepare creates, loads, registers, and reuses one hidden launcher window without opening it', async () => {
+  let beforeShowCount = 0
+  const result = setup('darwin', undefined, undefined, false, async () => { beforeShowCount++ })
+  try {
+    const prepared = await result.controller.prepare()
+    assert.ok(prepared)
+    const window = prepared as FakeWindow
+    assert.equal(result.windows.length, 1)
+    assert.equal(window, result.windows[0])
+    assert.equal(result.registered.length, 1)
+    assert.equal(result.registered[0], window)
+    assert.equal(window.loadCount, 1)
+    assert.equal(window.visible, false)
+    assert.equal(window.focused, false)
+    assert.equal(window.showCount, 0)
+    assert.equal(window.focusCount, 0)
+    assert.equal(window.webContents.sent.includes(LAUNCHER_WINDOW_IPC_CHANNELS.focusSearch), false)
+    assert.equal(beforeShowCount, 0)
+    assert.equal(result.focusAppCount(), 0)
+
+    assert.equal(await result.controller.prepare(), window)
+    assert.equal(result.windows.length, 1)
+    assert.equal(result.registered.length, 1)
+    assert.equal(window.loadCount, 1)
+  } finally { result.controller.dispose() }
+})
+
+test('prepare on an already visible launcher preserves its focus and sends no open signals', async () => {
+  let beforeShowCount = 0
+  const result = setup('darwin', undefined, undefined, false, async () => { beforeShowCount++ })
+  try {
+    await result.controller.show()
+    const window = result.windows[0]!, sent = [...window.webContents.sent]
+    const focused = window.focused, visible = window.visible, focusCount = window.focusCount
+    const beforeShowBeforePrepare = beforeShowCount, focusAppBeforePrepare = result.focusAppCount()
+
+    assert.equal(await result.controller.prepare(), window)
+    assert.equal(window.visible, visible)
+    assert.equal(window.focused, focused)
+    assert.equal(window.focusCount, focusCount)
+    assert.deepEqual(window.webContents.sent, sent)
+    assert.equal(beforeShowCount, beforeShowBeforePrepare)
+    assert.equal(result.focusAppCount(), focusAppBeforePrepare)
+    assert.equal(result.windows.length, 1)
+  } finally { result.controller.dispose() }
+})
+
+test('prepare does not create a window when its caller is already obsolete', async () => {
+  const result = setup()
+  try {
+    assert.equal(await result.controller.prepare(() => false), undefined)
+    assert.equal(result.windows.length, 0)
+    assert.equal(result.registered.length, 0)
+  } finally { result.controller.dispose() }
+})
+
+test('prepare returns undefined when its caller becomes obsolete during document load', async () => {
+  const load = Promise.withResolvers<void>()
+  const result = setup('darwin', window => { window.load = () => load.promise })
+  let current = true
+  const preparing = result.controller.prepare(() => current)
+  try {
+    await new Promise<void>(resolve => setImmediate(resolve))
+    assert.equal(result.windows.length, 1)
+    assert.equal(result.windows[0]?.loadCount, 1)
+    current = false
+    load.resolve()
+    assert.equal(await preparing, undefined)
+    assert.equal(result.windows[0]?.showCount, 0)
+    assert.equal(result.windows[0]?.focusCount, 0)
+    assert.equal(result.focusAppCount(), 0)
+  } finally { load.resolve(); await preparing.catch(() => {}); result.controller.dispose() }
+})
+
+test('hide while prepare is loading invalidates the prepared result without showing it', async () => {
+  const load = Promise.withResolvers<void>()
+  const result = setup('darwin', window => { window.load = () => load.promise })
+  const preparing = result.controller.prepare()
+  try {
+    await new Promise<void>(resolve => setImmediate(resolve))
+    const window = result.windows[0]!
+    result.controller.hide()
+    load.resolve()
+    assert.equal(await preparing, undefined)
+    assert.equal(window.visible, false)
+    assert.equal(window.showCount, 0)
+    assert.equal(window.focusCount, 0)
+  } finally { load.resolve(); await preparing.catch(() => {}); result.controller.dispose() }
+})
+
+test('concurrent prepares share one loaded and registered hidden window', async () => {
+  const load = Promise.withResolvers<void>()
+  const result = setup('linux', window => { window.load = () => load.promise })
+  const first = result.controller.prepare(), second = result.controller.prepare()
+  try {
+    await new Promise<void>(resolve => setImmediate(resolve))
+    assert.equal(result.windows.length, 1)
+    assert.equal(result.registered.length, 1)
+    load.resolve()
+    const [left, right] = await Promise.all([first, second])
+    assert.equal(left, result.windows[0])
+    assert.equal(right, left)
+    assert.equal(result.windows[0]?.showCount, 0)
+    assert.equal(result.windows[0]?.focusCount, 0)
+  } finally { load.resolve(); await Promise.all([first.catch(() => {}), second.catch(() => {})]); result.controller.dispose() }
+})
+
+test('destroying or disposing a launcher during prepare rejects without creating a replacement', async t => {
+  for (const action of ['close', 'dispose'] as const) await t.test(action, async () => {
+    const load = Promise.withResolvers<void>()
+    const result = setup('linux', window => { window.load = () => load.promise })
+    const preparing = result.controller.prepare()
+    try {
+      await new Promise<void>(resolve => setImmediate(resolve))
+      const window = result.windows[0]!
+      if (action === 'close') window.destroy()
+      else result.controller.dispose()
+      await assert.rejects(preparing, /destroyed|disposed|unavailable/i)
+      assert.equal(result.windows.length, 1)
+      assert.equal(result.registered.length, 1)
+      assert.equal(window.showCount, 0)
+    } finally { load.resolve(); await preparing.catch(() => {}); result.controller.dispose() }
+  })
+})
+
+test('prepare rejects a failed load and a later retry creates one replacement window', async () => {
+  let attempts = 0
+  const result = setup('linux', window => {
+    window.load = async () => { attempts++; if (attempts === 1) throw new Error('Fixture load failure') }
+  })
+  try {
+    await assert.rejects(result.controller.prepare(), /Fixture load failure/)
+    assert.equal(result.windows.length, 1)
+    assert.equal(result.windows[0]?.destroyed, true)
+    const retry = await result.controller.prepare()
+    assert.ok(retry)
+    assert.equal(result.windows.length, 2)
+    assert.equal(result.registered.length, 2)
+    assert.equal(retry, result.windows[1])
+    assert.equal(retry.isVisible(), false)
+    assert.equal(retry.isFocused(), false)
+    assert.equal(attempts, 2)
+  } finally { result.controller.dispose() }
+})
 
 test('main-frame navigation revokes document ownership without discarding the reusable window', async () => {
   const revoked: number[] = []

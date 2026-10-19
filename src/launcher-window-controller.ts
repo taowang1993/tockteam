@@ -199,6 +199,18 @@ export class LauncherOverlayController {
     })
   }
 
+  /** Load an owned command host without opening or refocusing the launcher. */
+  async prepare(isCurrent: () => boolean = () => true): Promise<LauncherOverlayWindow | undefined> {
+    this.assertUsable()
+    if (!isCurrent()) return
+    const epoch = this.visibilityEpoch
+    const window = await this.getOrCreateWindow()
+    this.assertUsable()
+    if (epoch !== this.visibilityEpoch || !isCurrent()) return
+    if (this.window !== window || window.isDestroyed()) throw new Error('Launcher window is unavailable')
+    return window
+  }
+
   async show(isCurrent: () => boolean = () => true): Promise<void> {
     this.assertUsable()
     if (!isCurrent()) return
