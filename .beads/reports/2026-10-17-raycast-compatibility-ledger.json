@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Finder selection source 0ee8c2be: private path-only API/Host original Finder/public process-serial GetData reader; 174 focused / 47 pure native / 241 + 1 skip regression, tsc 0, independent review,421 pins. Actual Finder/permission/Desktop/installed/human and full 37 audit/goal remain incomplete.",
+  "checkpoint": "Paste external app source 6ba247c3: structured SDK/legacy aliases/private action and Main original target/native PSN dispatcher; 271 focused, 208 broader first-party, 270 independent, tsc 0; 433 pins. Two fixed P2 findings. Own TockTeam paste source, hard preparation cancellation and native/installed/full 37-group goal remain incomplete. Unexpected three pinned offline artifact tests disclosed.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "a80348bce2c49e8b12fa5e84bd6f9d0a54dafbbeabd7e1b052a899655d700079"
+      "sha256": "34638ea6ac8f67f0555a5afade3ea6ef8dc548d3dea967ed8b0ead6a91c772a2"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -51,15 +51,15 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "002e1726db1d0ea8668f0d6840b643d51d230d42f7833ab6a389d798aa6ec7bf"
+      "sha256": "9b1f737c4b0d6782744ed549c4a0f1408b99bbe37299e093a665e7ab026af00f"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "0ac3b7cc7e3bacb5998619757de235a332229397d733a9b88dcb5fa4ea4bb531"
+      "sha256": "70b0b3177462b8eaa2ef8b4b1e21c84464df06e4b67d2236851203b29d1e401a"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "0ee8ae6b79f306d78c959018059aca8b3c13870f9fe55c0efb74a52ca5b65879"
+      "sha256": "77808590748ba9f52799e75650677452d555908c6ce8689893f140b53eb62413"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "b28832a19dd3f47a9dd5647cec09bb9bac0cd2649c8c7c36c9d768d59ee65883"
+      "sha256": "91cedcb2ad5ca9d5c5a173b43312fc3434ce4b8cb16c1e9c6290ca706ad25686"
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -535,7 +535,7 @@
     },
     {
       "path": "tests/user-raycast-runtime.test.ts",
-      "sha256": "e5e1ffbaf6122a03e9b273c00dd073c62b5c18d53343f152dd31d5dedca1da64"
+      "sha256": "309747a2f391aa0b091f15cc553ba5b540cfe5e6ebda7dd0987d1332ba2f3422"
     },
     {
       "path": "tests/user-raycast-trash.test.ts",
@@ -1163,7 +1163,7 @@
     },
     {
       "path": "src/user-raycast-applications.m",
-      "sha256": "e417d851856c9401178adc03224278519035fdf8268d9a5cde00f6dc5f7f54df"
+      "sha256": "c8ef67890b47e04a2af0bf95f4a68f3e8b735cc7eb19b5c2a986580f5fbc8137"
     },
     {
       "path": "src/user-raycast-preference-applications.ts",
@@ -1571,11 +1571,11 @@
     },
     {
       "path": "scripts/user-raycast-clipboard-build.mjs",
-      "sha256": "7ed19743f4335f252e148f5c810d207f8a2faf76b8283f8ddb0cb447471e3fe2"
+      "sha256": "aed308006cae25d40d41b9f6b7c01383c9c08d2a9024c4afd91d4f0f6367a180"
     },
     {
       "path": "src/user-raycast-clipboard-api.ts",
-      "sha256": "353123205780cd8d94565ce57baeb250aec77a51e925374f4707cb58bc845ce3"
+      "sha256": "6665aa3cdbf5aee1a52c06df10e224bcc57911fc241536ab21e1bacd344ecf12"
     },
     {
       "path": "src/user-raycast-clipboard-content.h",
@@ -1583,15 +1583,15 @@
     },
     {
       "path": "src/user-raycast-clipboard-native.mm",
-      "sha256": "ecb1775ffa9cc385706bda626ee4dba4b2ee57d8343fcd6bf4aeea4acf0d9d42"
+      "sha256": "dd9629ff4c85548fd25e1bac934aa5ea834dc562211987be8ecba3f144801779"
     },
     {
       "path": "src/user-raycast-clipboard-write.ts",
-      "sha256": "c88cd0677891111bd798692969a770e6eb354fc3c3cd0a1ec7ce10421ddfc084"
+      "sha256": "6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f"
     },
     {
       "path": "src/user-raycast-mac-clipboard.ts",
-      "sha256": "35e803fd947eb8a4b83e90f40056d3f64d6209313f44192215495713c056db3b"
+      "sha256": "31789ad75555dba0ec160e0d79c3bd8f7a19d1861b97149d7cee73120483d167"
     },
     {
       "path": "tests/fixtures/user-raycast-clipboard-content.mm",
@@ -1607,7 +1607,7 @@
     },
     {
       "path": "tests/user-raycast-clipboard-write-native.test.ts",
-      "sha256": "71d0ac04001a4907812cd334220617b3aafb52e78ac9c28435027375ac3854f6"
+      "sha256": "7027eac46e7e1307d0ace5df45e60bce5b6ada6ea86a778f4bed4753c16a78a1"
     },
     {
       "path": "tests/user-raycast-clipboard-write-runtime.test.ts",
@@ -1631,7 +1631,7 @@
     },
     {
       "path": "src/user-raycast-selected-text.ts",
-      "sha256": "893081f8867417435fb6d0cd6c284512fb666c3e93efc106b7c8543a26961772"
+      "sha256": "fb6c4fcb9883adf019e5437b7da008db9f69dd144ff0464047871ad10eb1c28c"
     },
     {
       "path": "src/user-raycast-selection.ts",
@@ -1643,7 +1643,7 @@
     },
     {
       "path": "tests/user-raycast-application-lookup-manager.test.ts",
-      "sha256": "d7d12bcc1417ed9e2142d6e1082796052e3a215c76bd2fd39839c7b1b1ef4d7c"
+      "sha256": "28247eeb1a80fb4318a6dcbea59803e0590d11c58399964879df263800fd270f"
     },
     {
       "path": "tests/user-raycast-applications-build.test.ts",
@@ -1700,6 +1700,54 @@
     {
       "path": "tests/user-raycast-finder-selection-runtime.test.ts",
       "sha256": "a0ee8c517a366b45e61b511cc2d9dc22ba35f649e2ea613389fcc3830ed8b77b"
+    },
+    {
+      "path": "src/trusted-raycast-child.ts",
+      "sha256": "0ca7ad2ce09b54113ba03f7c1fcfeecaa185dbe3137ddd11ca42e753d286ee66"
+    },
+    {
+      "path": "src/user-raycast-paste-dispatch.h",
+      "sha256": "f33fc33acac971fdf0589c6b78958b4bc50b97981c42e4d6392edb0611c62906"
+    },
+    {
+      "path": "src/user-raycast-paste-native.h",
+      "sha256": "79da743aab21c85915b9e5b9c224999d655405be57e3c7e947725893672f52a4"
+    },
+    {
+      "path": "src/user-raycast-paste.ts",
+      "sha256": "737728096ba8a7263e62736de313415be7b1db635a7cf612b32ed871fa854767"
+    },
+    {
+      "path": "src/user-raycast-process-target.h",
+      "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-paste-dispatch.m",
+      "sha256": "70b277a745655c5c14c8ac99f6bb66584285deb1f59bbbaf6cfc67a3f27ed99d"
+    },
+    {
+      "path": "tests/trusted-raycast-paste-compat.test.ts",
+      "sha256": "fc2378bd7332a1da2b5023e766e484d0ad92be22ddf5b7840090518d9e1964b3"
+    },
+    {
+      "path": "tests/user-raycast-paste-api.test.ts",
+      "sha256": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9"
+    },
+    {
+      "path": "tests/user-raycast-paste-main.test.ts",
+      "sha256": "3c14b43361a7e82bf02d979a9cf0479c5c53f971f473fd28510e296f819f777b"
+    },
+    {
+      "path": "tests/user-raycast-paste-native.test.ts",
+      "sha256": "bcb90cacf7068e931643a411438cdbdb916097542c436acf5307e2851c42cedd"
+    },
+    {
+      "path": "tests/user-raycast-paste-policy.test.ts",
+      "sha256": "b0e765cfcbad651b1e33336bce4e45936af0a1e5615e1f7b04758f43155d72ce"
+    },
+    {
+      "path": "tests/user-raycast-paste-runtime.test.ts",
+      "sha256": "efad10ead6036a159db5aa9232f833e07445c1a56be5d95149edbe3a7624536d"
     }
   ],
   "verification": {
@@ -7344,6 +7392,28 @@
       "installed": false,
       "humanAcceptance": false,
       "goalComplete": false
+    },
+    "paste": {
+      "sourceCommit": "6ba247c35c2ec49d35c7f7b4fca06307442c29e6",
+      "evidence": ".beads/reports/2026-10-19-raycast-paste.md",
+      "proof": ".beads/reports/2026-10-19-raycast-paste.json",
+      "beads": "tockteam-qwzg.8.35",
+      "beadsStatus": "in_progress",
+      "externalAppSourceVerified": true,
+      "fullPasteSourceComplete": false,
+      "parentFocusedPassed": 271,
+      "parentBroaderFirstPartyPassed": 208,
+      "independentPassed": 270,
+      "nativePureDispatchCases": 11,
+      "compilerExit": 0,
+      "countsAreAdditive": false,
+      "actualNative": false,
+      "installed": false,
+      "humanAcceptance": false,
+      "ownTockTeamSourceComplete": false,
+      "hardPreparationCancellation": false,
+      "unexpectedArtifactExecutionDisclosed": true,
+      "goalComplete": false
     }
   },
   "requirements": [
@@ -7823,10 +7893,11 @@
         "source": "tests/user-raycast-{action-aliases,open-with-api,pick-date-renderer}.test.ts",
         "ownedPreview": "historical-only",
         "installed": "not-verified",
-        "actionImages": ".beads/reports/2026-10-19-raycast-action-images.md"
+        "actionImages": ".beads/reports/2026-10-19-raycast-action-images.md",
+        "paste": ".beads/reports/2026-10-19-raycast-paste.md"
       },
       "beads": "tockteam-qwzg.8.9",
-      "limitations": "Most finite variants exist; Paste is rejected and full outcome/native matrix remains",
+      "limitations": "Finite variants include external app Paste source and first-party fixtures. Own TockTeam/TockTutor paste source, hard preparation cancellation, full native outcome/focus/input/clipboard and guarded/installed/human matrix remain open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -7844,7 +7915,10 @@
           "clipboard-selection"
         ],
         "freshTestsRun": false
-      }
+      },
+      "completedMembers": [
+        "Paste/PasteAction external app source route and callbacks, including default label/Icon.Clipboard, structured snapshots and original-owner callback publication. Own TockTeam targets and full native/installed acceptance remain incomplete."
+      ]
     },
     {
       "id": "actions-open-with",
@@ -8227,7 +8301,8 @@
         "ownedPreview": "not-verified",
         "installed": "not-verified",
         "selectedTextReads": ".beads/reports/2026-10-19-raycast-selected-text.md",
-        "finderSelectionReads": ".beads/reports/2026-10-19-raycast-finder-selection.md"
+        "finderSelectionReads": ".beads/reports/2026-10-19-raycast-finder-selection.md",
+        "paste": ".beads/reports/2026-10-19-raycast-paste.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
@@ -8239,9 +8314,10 @@
         "Off-Main native ABI2 pure preparation, env/module-tagged single-use receipt, fresh original Main action guard, idempotent discard/GC, two reservations held through work/publication; private worker-gate and real-child window/owner replacement checks; .8.32 still in_progress",
         "Optional PDF first-page TIFF from captured bytes, finite crop/media/rotation/canvas checks and encrypted/invalid/over-budget file fallback; private pixel/asynchronous/universal checks, .8.32 still in_progress",
         "getSelectedText source route through owned SDK/private child/Manager/Main, fixed original external process incarnation and public read-only AX selected text; exact bounded replies and late/window/digest/cancel guards, shared helper cleanup retry. Fake-only runtime/policy tests and private universal malformed-input refusal; .8.33 remains in_progress",
-        "getSelectedFinderItems source route through existing private selection channel and Host original System Finder identity; public process-serial core/GetData selected-item URL reader, exact path-only/empty results, bounded parsing, no-prompt flags and currentness/cancellation. Controlled real-child and 47 pure native cases only; .8.34 remains in_progress"
+        "getSelectedFinderItems source route through existing private selection channel and Host original System Finder identity; public process-serial core/GetData selected-item URL reader, exact path-only/empty results, bounded parsing, no-prompt flags and currentness/cancellation. Controlled real-child and 47 pure native cases only; .8.34 remains in_progress",
+        "Clipboard.paste/pasteText and Action.Paste/PasteAction external app source path: canonical structured data, existing owned action channel, original process target, off-Main preparation, Main hide after accepted dispatch, public no-prompt permission checks and PSN key pair. Controlled first-party/pure fixtures only; own TockTeam source and native acceptance remain open under .8.35."
       ],
-      "limitations": "Clipboard .8.32 in_progress: off-Main raster/PDF first-page preparation verified; no full NSImage/vector/animation/native fidelity guarantee. PDF recognition requires a byte-zero header; encrypted, unsupported or over-budget PDF remains a file copy with URL/full path. CoreGraphics drawing has no completion status and damaged accepted data may be blank/partial. No hard kernel-I/O/shutdown/decoder CPU/heap quota; two shared-pool/two32MiB output reservations are not whole-process memory limits. Actual Clipboard/Electron/signed/installed/human proof remains open; no clear/write rollback or universal privacy promise. History1-5, paste, Finder selection and full target/OS-input lifecycle remain open. Selected text now has finite private source/transport/Host target and AX implementation evidence, but actual AX permission/fidelity, own TockTeam selection, atomic capture, Electron/signed/installed/human proof remain open under .8.33.",
+      "limitations": "Clipboard .8.32 in_progress: off-Main raster/PDF first-page preparation verified; no full NSImage/vector/animation/native fidelity guarantee. PDF recognition requires a byte-zero header; encrypted, unsupported or over-budget PDF remains a file copy with URL/full path. CoreGraphics drawing has no completion status and damaged accepted data may be blank/partial. No hard kernel-I/O/shutdown/decoder CPU/heap quota; two shared-pool/two32MiB output reservations are not whole-process memory limits. Actual Clipboard/Electron/signed/installed/human proof remains open; no clear/write rollback or universal privacy promise. History 1–5 and full target/OS-input lifecycle remain open. Finder .8.34 has finite source/private/Host/public-AE fixture evidence; actual Finder/Automation/fidelity/installed acceptance remains open. Paste .8.35 has external app SDK/private/Main/PSN source and controlled fixture evidence; own TockTeam document-bound paste remains an implementation gap. The five-second signal is a late-commit guard, not hard query/preparation/caller cancellation. Actual native permission/focus/input/fidelity, screenshot and installed/human acceptance remain open. Selected text now has finite private source/transport/Host target and AX implementation evidence, but actual AX permission/fidelity, own TockTeam selection, atomic capture, Electron/signed/installed/human proof remain open under .8.33.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
