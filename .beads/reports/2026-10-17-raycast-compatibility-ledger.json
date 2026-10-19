@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "No-view refresh inert state foundation 158e1e75: exact approved command/digest, private captured inputs, explicit off and one-shot history;26focused/60related/29independent overlapping,tsc0. Automatic no-view scheduling/controls and full 37-group/native/installed/human goal remain incomplete.",
+  "checkpoint": "No-view refresh Host runtime foundation9ca21f5c over saved state158e1e75: headless exact inputs/full retirement/foreground priority/failed outcomes/provider silence;15focused/75related/74independent overlapping,tsc0. Mixed scheduling/manual opt-in/UI and full37-group/native/installed/human goal remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "fb8f4a6393a2b24a0aada74fc6a6bbb8ed9fb8058c18d159e0349c687dcb9cff"
+      "sha256": "a9c1dc78f1c5c8029171438e4e40901b4df1f191883739e68b3d29ee03f952be"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -59,7 +59,7 @@
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "b5ef2f2089b8bc72554ff7d858c2cf9c4028e4790ec8d2b5d837f04e59486a47"
+      "sha256": "755e9da2810e9855ba3beac7d8bdf6f7ecf0004394c692706f7df224011db3e7"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -107,7 +107,7 @@
     },
     {
       "path": "src/user-raycast-command-owner.ts",
-      "sha256": "09dc6aa441db3f7ac171de79a3c292e61b63c99e18846976937cd2252763fa7e"
+      "sha256": "d84c663489332c6c2ebe4099b7866ba2619edcbe1b999e82eddb64b65b7323aa"
     },
     {
       "path": "src/launcher.ts",
@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "d1cdb4a6c7f8bc5bed0d53b31f7223a0bad40868a755a585d3c0fd382fdf1020"
+      "sha256": "ad4319957d6e0d3587fa3d4d21db98a3076295518c31f7c8707beb0c9ba8875c"
     },
     {
       "path": "src/user-raycast-catalog.ts",
@@ -1932,6 +1932,14 @@
     {
       "path": "tests/user-raycast-no-view-refresh-state-boundaries.test.ts",
       "sha256": "fa35c1dafe5fc6671ed79a165dd52610ca68dd3b063ebe2c8651763380f36272"
+    },
+    {
+      "path": "tests/user-raycast-no-view-refresh-owner.test.ts",
+      "sha256": "7ffc73eb14770c4358f9f84b1d64b2b42a7cfb4f57eef632397d24fe82835f31"
+    },
+    {
+      "path": "tests/user-raycast-no-view-refresh-owner-boundaries.test.ts",
+      "sha256": "8de9585974c91af2d30bc9dfb870114034d306852daf4327fdee688254e0c5af"
     }
   ],
   "verification": {
@@ -7771,6 +7779,17 @@
       "independent": "29/29 exit0, all three refs",
       "types": "exit0",
       "scope": "Inert Host state only; no scheduler/Owner/UI completion"
+    },
+    "noViewRefreshOwner": {
+      "sourceCommit": "9ca21f5c5acc8773677a0b662559754fdb6b410d",
+      "evidence": ".beads/reports/2026-10-19-raycast-no-view-refresh-owner.md",
+      "proof": ".beads/reports/2026-10-19-raycast-no-view-refresh-owner.json",
+      "focused": "15/15 exit0",
+      "related": "75/75 exit0",
+      "independent": "74/74 exit0, all three review references, all six current hashes matched",
+      "types": "exit0",
+      "countsOverlap": true,
+      "scope": "Host-only no-view runtime admission/retirement; scheduler and actual manual metadata recording/UI remain unwired"
     }
   },
   "requirements": [
@@ -9084,13 +9103,15 @@
         "ownedPreview": ".beads/reports/2026-10-17-raycast-command-owner/proof.json",
         "installed": "not-verified",
         "ownedRuntime": ".beads/reports/2026-10-18-raycast-menu-refresh.md",
-        "noViewState": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md"
+        "noViewState": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md",
+        "noViewOwner": ".beads/reports/2026-10-19-raycast-no-view-refresh-owner.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
         "Explicit same-extension SDK background no-view launch, real start-before-completion acknowledgement, source/target ownership, two-slot accounting and drains; no scheduler claim",
         "Explicitly activated generic interval menus share one phased nearest timer and existing Owner lane; exact saved inputs stay separate from background props, openings reuse the child, foreground/explicit work has priority, newer manual runs consume queued ticks, bounded cold last-run/failure state backs off, null retains the schedule, and management/shutdown cancel full owned work. Unreadable installations are isolated. Source/first-party Main/fake-native/mock-clock evidence only.",
-        "Inert Host no-view opt-in/history foundation: explicit off before required inputs, manual input snapshots, exact command/digest validation, current/previous recovery and one-shot revision outcomes. Source/install tests only; scheduler/Owner/UI wiring remains open."
+        "Inert Host no-view opt-in/history foundation: explicit off before required inputs, manual input snapshots, exact command/digest validation, current/previous recovery and one-shot revision outcomes. Source/install tests only; scheduler/Owner/UI wiring remains open.",
+        "Host-only scheduled no-view Owner/Manager admission authenticates exact saved opt-in/inputs, runs without a window on the existing foreground slot, yields during startup or readiness to explicit foreground work, waits full retirement, rejects failed defaults and blocks automatic native providers. Only metadata is forwarded; read-only app queries use the private scheduled owner with live identity checks. First-party child/source proof; scheduler/manual recording/UI remain unwired."
       ],
       "limitations": "Automatic scheduling is source-wired only for explicitly activated generic menus. Inert no-view choice/history operations now exist, but actual manual-run recording, automatic no-view execution, Settings/row status and controls remain unwired. Full interactive feedback/provider behavior, SDK/Color Picker parity, actual native/Electron/installed and final scope acceptance remain unverified.",
       "menuRefreshSchedulerBeads": "tockteam-qwzg.8.14.10",
@@ -9116,11 +9137,17 @@
           "no-view-refresh": {
             "sourceCommit": "158e1e75a891c91ca78dd4da413f7fdd6a3d14b5",
             "evidence": ".beads/reports/2026-10-19-raycast-no-view-refresh-state.md",
-            "status": "State foundation only; complete gap remains open."
+            "status": "State foundation only; complete gap remains open.",
+            "runtimeFoundation": {
+              "sourceCommit": "9ca21f5c5acc8773677a0b662559754fdb6b410d",
+              "evidence": ".beads/reports/2026-10-19-raycast-no-view-refresh-owner.md",
+              "status": "Host runtime admission only; shared timer/manual recording/UI gap remains open."
+            }
           }
         }
       },
-      "noViewRefreshBeads": "tockteam-qwzg.8.14.11"
+      "noViewRefreshBeads": "tockteam-qwzg.8.14.11",
+      "noViewRefreshOwnerBeads": "tockteam-qwzg.8.14.11.2.1"
     },
     {
       "id": "oauth-pkce",
