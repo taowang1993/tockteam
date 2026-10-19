@@ -1,24 +1,25 @@
 #pragma once
 #include "user-raycast-menu-svg.h"
 #include "user-raycast-menu-svg-primitives.h"
+#include <memory>
 
 namespace UserRaycastMenuSVGImage {
 using UserRaycastMenuSVGGeometry::Matrix;
 using UserRaycastMenuSVGGeometry::Box;
 struct Placement {
   bool empty=true;
-  UserRaycastMenuRaster::Image raster{{},0,0,0,1};
+  std::shared_ptr<const UserRaycastMenuRaster::Image> raster;
   unsigned orientation=1;
   Box box{};
   Matrix matrix{1,0,0,1,0,0};
 };
-inline std::optional<Placement> resolve(NSDictionary *node, double viewportWidth, double viewportHeight, double em, double ex) {
+inline std::optional<Placement> layout(NSDictionary *node, double viewportWidth, double viewportHeight, double em, double ex,
+                                      const std::shared_ptr<const UserRaycastMenuRaster::Image>& raster) {
   using namespace UserRaycastMenuSVGGeometry;
   using UserRaycastMenuSVGPrimitives::detail::axisLength;
   if (![node[@"kind"] isEqual:@"image"] || !UserRaycastMenuSVGPrimitives::detail::finiteViewport(viewportWidth,viewportHeight)
     || !bounded(em) || !bounded(ex) || em<0 || ex<0) return {};
   if (!node[@"image"]) return Placement{};
-  auto raster=UserRaycastMenuSVG::raster(node[@"image"][@"encoded"]);
   if (!raster || !UserRaycastMenuSVG::integer(node[@"image"][@"orientation"],1,8)
     || !raster->frames || raster->width*raster->height*raster->frames>1024*1024) return {};
   unsigned orientation=[node[@"image"][@"orientation"] unsignedIntValue];
@@ -53,7 +54,26 @@ inline std::optional<Placement> resolve(NSDictionary *node, double viewportWidth
     if (!bounded((*matrix)[0]*px+(*matrix)[2]*py+(*matrix)[4])
       || !bounded((*matrix)[1]*px+(*matrix)[3]*py+(*matrix)[5])) return {};
   }
-  Placement result; result.empty=false; result.raster=std::move(*raster);
+  Placement result; result.empty=false; result.raster=raster;
   result.orientation=orientation; result.box=Box{x,y,w,h}; result.matrix=*matrix; return result;
 }
+struct Resources {
+  NSArray *nodes;
+  std::array<bool,512> seen{};
+  std::array<std::shared_ptr<const UserRaycastMenuRaster::Image>,512> rasters{};
+  size_t reads=0;
+  explicit Resources(const UserRaycastMenuSVG::Model& model): nodes(model.value[@"nodes"]) {}
+  std::optional<Placement> resolve(NSUInteger index, double width, double height, double em, double ex) {
+    if (index>=nodes.count) return {};
+    NSDictionary *node=nodes[index];
+    if (node[@"image"] && !seen[index]) {
+      // Each original source node is admitted once after the strict model
+      // reader. Copies share immutable canonical bytes; only layout repeats.
+      seen[index]=true; ++reads;
+      auto raster=UserRaycastMenuSVG::raster(node[@"image"][@"encoded"]);
+      if (raster) rasters[index]=std::make_shared<const UserRaycastMenuRaster::Image>(std::move(*raster));
+    }
+    return layout(node,width,height,em,ex,rasters[index]);
+  }
+};
 }

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { crc32, deflateSync } from 'node:zlib'
 import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
-import { menuJPEG } from './fixtures/user-raycast-menu-rasters.ts'
+import { menuJPEG, menuGIF, menuWebP } from './fixtures/user-raycast-menu-rasters.ts'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
 // @ts-expect-error First-party cleanup owns the detached child and its process group.
@@ -27,23 +27,28 @@ int main() {
     auto model = UserRaycastMenuSVG::read(data);
     if (!model) { std::cout << "{\"read\":false,\"placement\":null}\n"; continue; }
     NSArray *nodes = model->value[@"nodes"];
-    NSDictionary *node = [nodes lastObject];
-    auto placement = UserRaycastMenuSVGImage::resolve(node, 100, 50, 16, 8);
-    if (!placement) { std::cout << "{\"read\":true,\"placement\":null}\n"; continue; }
+    UserRaycastMenuSVGImage::Resources resources(*model);
+    auto placement = resources.resolve(nodes.count-1, 100, 50, 16, 8);
+    auto first=placement ? placement->raster : nullptr;
+    for (NSDictionary *call in payload[@"calls"]) placement=resources.resolve(
+      call[@"index"] ? [call[@"index"] unsignedIntegerValue] : nodes.count-1,
+      call[@"width"] ? [call[@"width"] doubleValue] : 100, call[@"height"] ? [call[@"height"] doubleValue] : 50,
+      call[@"em"] ? [call[@"em"] doubleValue] : 16, call[@"ex"] ? [call[@"ex"] doubleValue] : 8);
+    if (!placement) { std::cout << "{\"read\":true,\"reads\":" << resources.reads << ",\"placement\":null}\n"; continue; }
     NSMutableArray *box = [NSMutableArray arrayWithCapacity:4];
     for (double value : {placement->box.x, placement->box.y, placement->box.width, placement->box.height}) [box addObject:@(value)];
     NSMutableArray *matrix = [NSMutableArray arrayWithCapacity:6];
     for (double value : placement->matrix) [matrix addObject:@(value)];
     NSDictionary *result = @{
-      @"read": @YES,
+      @"read": @YES, @"reads":@(resources.reads), @"shared":@(first && first==placement->raster),
       @"placement": @{
         @"empty": @(placement->empty),
         @"raster": @{
-          @"byteCount": @(placement->raster.bytes.size()),
-          @"width": @(placement->raster.width),
-          @"height": @(placement->raster.height),
-          @"frames": @(placement->raster.frames),
-          @"orientation": @(placement->raster.orientation)
+          @"byteCount": @(placement->raster ? placement->raster->bytes.size() : 0),
+          @"width": @(placement->raster ? placement->raster->width : 0),
+          @"height": @(placement->raster ? placement->raster->height : 0),
+          @"frames": @(placement->raster ? placement->raster->frames : 0),
+          @"orientation": @(placement->raster ? placement->raster->orientation : 1)
         },
         @"orientation": @(placement->orientation),
         @"box": box,
@@ -86,7 +91,7 @@ type Placement = Readonly<{
   matrix: readonly number[]
 }>
 type ExpectedPlacement = Omit<Placement, 'raster'> & { raster: Omit<Placement['raster'], 'byteCount'> }
-type Vector = Readonly<{ name: string; model: unknown; expected: ExpectedPlacement | null }>
+type Vector = Readonly<{ name: string; model: unknown; expected: ExpectedPlacement | null; calls?: readonly { index?: number; width?: number; height?: number; em?: number; ex?: number }[]; reads?: number; shared?: boolean }>
 
 function pngChunk(type: string, data: Buffer): Buffer {
   const value = Buffer.alloc(data.length + 12)
@@ -176,6 +181,40 @@ test('native SVG image placement resolves intrinsic sizing, aspect fitting, and 
         model: toModel(`<svg><image x="999999999" width="10" href="${natural}"/></svg>`),
         expected: null,
       },
+      {
+        name: 'reused source data is read once while each viewport changes placement',
+        model: toModel(`<svg><image width="50%" height="25%" preserveAspectRatio="none" href="${natural}"/></svg>`),
+        calls: [{ width: 200, height: 100 }], reads: 1, shared: true,
+        expected: { empty: false, raster: { width: 2, height: 1, frames: 1, orientation: 1 }, orientation: 1, box: [0, 0, 100, 25], matrix: [50, 0, 0, -25, 0, 25] },
+      },
+      {
+        name: 'cached raster bytes are shared while font-relative placement changes',
+        model: toModel(`<svg><image width="1em" href="${natural}"/></svg>`), calls: [{ em: 10 }], reads: 1, shared: true,
+        expected: { empty: false, raster: { width: 2, height: 1, frames: 1, orientation: 1 }, orientation: 1, box: [0, 0, 10, 5], matrix: [5, 0, 0, -5, 0, 5] },
+      },
+      {
+        name: 'missing source never reads or retains raster data',
+        model: toModel('<svg><image/></svg>'), calls: [{ width: 200 }], reads: 0, shared: false,
+        expected: { empty: true, raster: { width: 0, height: 0, frames: 0, orientation: 1 }, orientation: 1, box: [0, 0, 0, 0], matrix: [1, 0, 0, 1, 0, 0] },
+      },
+      {
+        name: 'out-of-range resource index is rejected without another read',
+        model: toModel(`<svg><image href="${natural}"/></svg>`), calls: [{ index: 512 }], reads: 1, expected: null,
+      },
+      {
+        name: 'each original source node has its own cached raster',
+        model: toModel(`<svg><image href="${natural}"/><image href="${menuJPEG}"/></svg>`), calls: [{ index: 1 }], reads: 2, shared: false,
+        expected: { empty: false, raster: { width: 2, height: 1, frames: 1, orientation: 1 }, orientation: 1, box: [0, 0, 2, 1], matrix: [1, 0, 0, -1, 0, 1] },
+      },
+      {
+        name: 'returning to an earlier resource reuses its cached byte handle',
+        model: toModel(`<svg><image href="${natural}"/><image href="${menuJPEG}"/></svg>`), calls: [{ index: 1 }, { index: 2 }], reads: 2, shared: true,
+        expected: { empty: false, raster: { width: 2, height: 2, frames: 1, orientation: 1 }, orientation: 1, box: [0, 0, 2, 2], matrix: [1, 0, 0, -1, 0, 2] },
+      },
+      ...[menuGIF, menuWebP].map((source, index): Vector => ({
+        name: `${index ? 'WebP' : 'GIF'} retains first-frame metadata without native decode`, model: toModel(`<svg><image href="${source}"/></svg>`),
+        expected: { empty: false, raster: { width: 2, height: 2, frames: 1, orientation: 1 }, orientation: 1, box: [0, 0, 2, 2], matrix: [1, 0, 0, -1, 0, 2] },
+      })),
     ]
     const orientationBase = JSON.parse(JSON.stringify(toModel(`<svg><image href="${natural}"/></svg>`))) as { nodes: Array<{ image?: { orientation: number } }> }
     const orientationCases = [
@@ -200,11 +239,13 @@ test('native SVG image placement resolves intrinsic sizing, aspect fitting, and 
       })
     }
     const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
-    const result = await runOwned(reader, `${vectors.map(vector => JSON.stringify({ name: vector.name, model: vector.model })).join('\n')}\n`, 15_000, 1024 * 1024, pid => readerPids.push(pid))
+    const result = await runOwned(reader, `${vectors.map(vector => JSON.stringify({ name: vector.name, model: vector.model, calls: vector.calls })).join('\n')}\n`, 15_000, 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `Foundation native reader failed (${result.signal ?? result.code}): ${result.stderr}`)
     assert.equal(result.stderr, '')
     const observations = result.stdout.trim().split('\n').map(line => JSON.parse(line)) as {
       read: boolean
+      reads: number
+      shared: boolean
       placement: null | {
         empty: boolean
         raster: { byteCount: number; width: number; height: number; frames: number; orientation: number }
@@ -217,6 +258,8 @@ test('native SVG image placement resolves intrinsic sizing, aspect fitting, and 
     for (let index = 0; index < vectors.length; index++) {
       const vector = vectors[index]!, observed = observations[index]!
       assert.equal(observed.read, true, `${vector.name}: Foundation independently accepts the Host-normalized SVG model and embedded metadata`)
+      if (vector.reads !== undefined) assert.equal(observed.reads, vector.reads, `${vector.name}: metadata read count`)
+      if (vector.shared !== undefined) assert.equal(observed.shared, vector.shared, `${vector.name}: immutable canonical bytes are shared`)
       if (vector.expected === null) {
         assert.equal(observed.placement, null, `${vector.name}: unsafe derived geometry is rejected`)
         continue
