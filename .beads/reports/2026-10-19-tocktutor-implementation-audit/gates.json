@@ -1,0 +1,153 @@
+{
+  "sourceCommits": [
+    "e28bdaed",
+    "118c1802",
+    "5e398667",
+    "f4ccf76a"
+  ],
+  "payloadCommit": "c6d00ae7",
+  "sourceHashes": [
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+      "sha256": "e0d46ebd5f2d0e0563a78ed54e5c9ae442bb8b3201f0c08f9f301792ef7ec865"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/route.tsx",
+      "sha256": "fc19375419fda502c1309e2d58d3921b4cbd5fe3a3b96b9b87b3e6328cf02b8b"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/canvas.ts",
+      "sha256": "4e2326d2d4a7c277bbf7f9e5ff5384cde82fc4ca1da16ba03f1a71f2a0f525e9"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-assistant/src/index.ts",
+      "sha256": "516dd3402e01b7dbb6896e15bf7e66f7d51c2f51184878cc811cb289cf35955b"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-desktop/src/host-actions.ts",
+      "sha256": "2fc11ce9b988b92ee808111488d32058188623a747479e150120d7537944062e"
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/formats/converters.ts",
+      "sha256": "0e5ccf4f8a622ca9429c24a6d16147e030ebfcfd1638680cae550d59066280bb"
+    },
+    {
+      "path": "scripts/tocktutor-workbench-dispatch-proof.mjs",
+      "sha256": "ea35172578e9beb34fdfce53290a52b19961cd5cfa2487e1d3c8a52fd70055b5"
+    }
+  ],
+  "buildManifestSha256": "9732ef892f613f601d6486869f4089f859f01ba5c89cb0606cee4daf2e292642",
+  "gates": [
+    {
+      "command": "PATH=\"$PWD/.stage/node-runtime/bin:$PATH\" VITEST_MAX_WORKERS=2 pnpm run test:tocktutor",
+      "exitCode": 0,
+      "passed": 2624,
+      "failed": 0,
+      "log": "/tmp/tocktutor-review-workspace-accepted.log"
+    },
+    {
+      "command": "pnpm run typecheck:tocktutor",
+      "exitCode": 0,
+      "log": "/tmp/tocktutor-review-typecheck-accepted.log"
+    },
+    {
+      "command": "pnpm run build:tocktutor",
+      "exitCode": 0,
+      "log": "/tmp/tocktutor-review-build-accepted.log"
+    },
+    {
+      "command": "node scripts/tocktutor-build-manifest.mjs",
+      "exitCode": 0,
+      "log": "/tmp/tocktutor-review-manifest-accepted.log"
+    },
+    {
+      "command": "pnpm run typecheck",
+      "exitCode": 0,
+      "log": "/tmp/tocktutor-review-root-typecheck-final.log"
+    },
+    {
+      "command": "pnpm run build",
+      "exitCode": 0,
+      "log": "/tmp/tocktutor-review-root-build-final.log"
+    },
+    {
+      "command": "pnpm run build:dsh",
+      "exitCode": 0,
+      "log": "/tmp/tocktutor-review-dsh-build-final.log"
+    },
+    {
+      "command": "pnpm run stage:dsh",
+      "exitCode": 0,
+      "log": "/tmp/tocktutor-review-stage-final.log"
+    },
+    {
+      "command": "pnpm run smoke:web",
+      "exitCode": 0,
+      "rootPid": 22459,
+      "processGroupStopped": true,
+      "log": "/tmp/tocktutor-review-web-smoke-final.log"
+    },
+    {
+      "command": "node scripts/stage-dsh.mjs --quick",
+      "exitCode": 0,
+      "rootPid": 36297,
+      "rootStopped": true,
+      "log": "/tmp/tocktutor-review-quick-stage-accepted.log"
+    },
+    {
+      "command": "staged Node: six changed module copies match source outputs and each imports",
+      "exitCode": 0,
+      "modules": 6,
+      "log": "/tmp/tocktutor-review-staged-payloads-accepted.json"
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test tests/tocktutor-route.test.ts tests/tocktutor-note-link.test.ts tests/tocktutor-watcher.test.ts tests/tocktutor-parity-ledger.test.ts tests/tocktutor-diagnostics.test.ts",
+      "exitCode": 0,
+      "passed": 28,
+      "log": "/tmp/tocktutor-review-root-source-final.log"
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test tests/desktop-caller-authorization.test.ts tests/desktop-caller-channel.test.ts tests/desktop-caller-bridge.test.ts tests/desktop-native-caller-abort.test.ts",
+      "exitCode": 0,
+      "passed": 20,
+      "log": "/tmp/tocktutor-review-native-root-final.log"
+    },
+    {
+      "command": ".stage/node-runtime/bin/node --test --test-name-pattern=\"TockTutor tracked|packaged TockTutor manifest|TockTutor build manifest|Desktop packaging\" tests/tocktutor-build-manifest.test.ts",
+      "exitCode": 0,
+      "passed": 4,
+      "log": "/tmp/tocktutor-review-manifest-contracts-accepted.log"
+    },
+    {
+      "command": "node scripts/tocktutor-workbench-dispatch-proof.mjs",
+      "exitCode": 0,
+      "scenarios": 3,
+      "rootPid": 27111,
+      "trackedBrowserIdentities": 8,
+      "cleanupVerified": true,
+      "proof": "parent-check/proof.json"
+    }
+  ],
+  "rootBroadGate": {
+    "command": "pnpm test",
+    "exitCode": 1,
+    "tests": 4234,
+    "pass": 4052,
+    "fail": 137,
+    "skip": 45,
+    "node": "24.22.0",
+    "sqlite": "3.54.0",
+    "accepted": false,
+    "log": "/tmp/tocktutor-review-root-tests.log",
+    "notes": "Wrong runtime for strict Raycast cache; additional older profile/stylesheet/gallery/provenance checks failed; this does not constitute a green root gate."
+  },
+  "unverified": [
+    "Real Electron/native-window and installed/release acceptance: required isolated-display launcher unavailable",
+    "Dedicated failed bound-agent save/follow-up mapping regression; common persistence helper is tested via main staging"
+  ],
+  "reviewReferencesApplied": [
+    "code-simplification",
+    "security-and-hardening",
+    "performance-optimization"
+  ]
+}

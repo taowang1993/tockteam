@@ -1,0 +1,45 @@
+{
+  "notes": 6666,
+  "rootPattern": "notes/${String(i).padStart(5,\"0\")}/",
+  "members": [
+    {
+      "path": "text.md",
+      "utf8": "# Note\n"
+    },
+    {
+      "path": "info.json",
+      "utf8": "{}"
+    },
+    {
+      "path": "assets/photo.jpg",
+      "bytes": [
+        1
+      ]
+    }
+  ],
+  "entries": 19998,
+  "archiveBytes": 2493106,
+  "beforeRuntime": {
+    "node": "24.22.0",
+    "sqlite": "3.54.0"
+  },
+  "ambientAfterRuntime": {
+    "node": "24.22.0",
+    "sqlite": "3.54.0"
+  },
+  "stagedAfterRuntime": {
+    "node": "24.20.0",
+    "sqlite": "3.53.4"
+  },
+  "limits": {
+    "maxArchiveBytes": 524288000,
+    "maxCompressionRatio": 100,
+    "maxDepth": 64,
+    "maxEntries": 20000,
+    "maxEntryBytes": 52428800,
+    "maxFilenameBytes": 4096,
+    "maxParserMs": 120000,
+    "maxTotalBytes": 524288000
+  },
+  "timingScope": "parseZip occurs before old lookup measurement; full planBear includes parsing and conversion; separate runs on a shared machine, no isolated throughput guarantee"
+}

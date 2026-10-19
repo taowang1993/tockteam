@@ -1,0 +1,44 @@
+{
+  "runtime": {
+    "node": "v24.20.0",
+    "sqlite": "3.53.4"
+  },
+  "verified": [
+    {
+      "source": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-vault/inspection.js",
+      "target": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/tockbot-note-vault/inspection.js",
+      "sha256": "e0d46ebd5f2d0e0563a78ed54e5c9ae442bb8b3201f0c08f9f301792ef7ec865",
+      "exports": 1
+    },
+    {
+      "source": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockbot-note-desktop/dist/host-actions.js",
+      "target": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/tockbot-note-desktop/dist/host-actions.js",
+      "sha256": "b5d33a4aceceab870efee4fe91b6f8bc44d8c1e2bfd6db78dc17282989f259ef",
+      "exports": 2
+    },
+    {
+      "source": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-assistant/lib/index.js",
+      "target": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@tockteam/tocktutor-assistant/lib/index.js",
+      "sha256": "ed3dd1942dfbea7eb27f7e038dcd25a053f398e86f25c6601cfb254d417b6055",
+      "exports": 35
+    },
+    {
+      "source": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/route.js",
+      "target": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/route.js",
+      "sha256": "50f443824f20816742af2aff95e5dcaa424e3563b187df09d212b52a12a61176",
+      "exports": 8
+    },
+    {
+      "source": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-workbench/dist/canvas.js",
+      "target": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@tockteam/tocktutor-workbench/dist/canvas.js",
+      "sha256": "6058abe8c4d093f8c17727b0aae336892bee45e02713483c4609be8a3009ca6c",
+      "exports": 12
+    },
+    {
+      "source": "/Users/taowang/projects/tockteam/plugins/tocktutor/packages/tockteam-tocktutor-import-export/dist/formats/converters.js",
+      "target": "/Users/taowang/projects/tockteam/.stage/dsh-runtime/node_modules/@tockteam/tocktutor-import-export/dist/formats/converters.js",
+      "sha256": "e7b06c8561180c88ade6366fa7b5b87e02004c5e086a1be36d531c48081f698b",
+      "exports": 10
+    }
+  ]
+}

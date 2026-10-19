@@ -1,0 +1,31 @@
+{
+  "source": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-dispatch-proof-TtRrk3",
+  "files": [
+    {
+      "name": "proof.json",
+      "sha256": "e8d373bf3e686cad74f8e3135fe61fecfbcd79aa8d8f4c1d9a43d149b6a9bdee",
+      "bytes": 16221
+    },
+    {
+      "name": "playwright-console-errors.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "name": "workbench-dispatch-proof.png",
+      "sha256": "e5105d6d406945417767f091a7044a85b4d3f3c05b45a9f24b1b378f13f0c5fd",
+      "bytes": 73869
+    }
+  ],
+  "geometry": [
+    1512,
+    949,
+    2
+  ],
+  "png": [
+    3024,
+    1898
+  ],
+  "parentExecutedProof": true,
+  "parentVerifiedProcessAbsence": true
+}

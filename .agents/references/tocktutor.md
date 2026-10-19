@@ -119,6 +119,8 @@ The runtime uses `flexsearch@0.8.212` with `sqlite3@5.1.7`. Its rebuildable cach
 
 The index supplies candidate paths, not authoritative content: shared inspection rereads candidates and applies the query and output budgets. Unsupported queries, incomplete/not-ready indexes, candidate overflow, unavailable native dependencies, or unsuitable state storage fall back to the bounded scanner. Do not equate successful fallback searches with a working native index, or claim that every search avoids a vault scan.
 
+The bounded scanner also compares each supplied read revision with its inventory revision. A note changed between inventory and read is omitted with an explicit incomplete-result warning, rather than returning new text with an older citation or modification time. Read bytes still count toward the scan budget, and a fresh request can retrieve the changed note. Real-filesystem coverage for literal, query, and Related search is in `tockbot-note-runtime/tests/inspection-revision.test.ts`.
+
 ### `@tockteam/note-vault-tools`
 
 `src/index.ts` injects `tools` and `noteVault`. It registers the same eight `vault_*` contracts as the standalone vault package, plus `notes_search` and `notes_read`. Every call is bound to the current `{ id, generation }` vault reference and forwards the tool `AbortSignal`; generation remains Host-owned rather than becoming model-supplied authority.
@@ -209,6 +211,8 @@ The mounted search palette supports **Keyword** and **Related** modes, title/fol
 
 The note menu's **Open Linked View** renders Backlinks, Outgoing Links and Properties below their source, and Outline and Local Graph to its right. Linked leaves persist exact source group/tab IDs in the existing session/layout store. Bound pin state comes from the source tab; unlinked views follow the active editor unless independently pinned. Linked focus does not become editor-navigation authority. Closing a source detaches its linked views with pin state retained; closing a linked leaf leaves its source intact. Properties reuse the shared document record and guarded frontmatter editor; structured or oversized values require Source Mode. Outline navigation scopes its editor DOM target explicitly, and linked graphs have separate abortable requests rather than replacing the global graph. Source/model/component and isolated Desktop checks cover these flows; linked-view evidence is in `.beads/reports/2026-09-21-linked-view-desktop-gate/`, with the subsequent inbound-link repair in `.beads/reports/2026-09-21-wikilink-rename-gate/`. Full release acceptance still has separately recorded environment/native gates.
 
+Inbound note requests recheck their dispatch and vault ownership after awaited saves and existing-file reads. A newer navigation, edit, or vault selection withdraws the older request before it can split the layout or append/overwrite an existing note. Source regressions are in `tests/route-dispatch-races.test.tsx`. Canvas edge endpoints must identify nodes; edge IDs share the document's duplicate-ID namespace but cannot be used as endpoints (`tests/canvas-edge-endpoints.test.tsx`).
+
 Feature helpers and isolated component tests are not proof of complete route integration. In the current `src/route.tsx`:
 
 - **Backlinks in Document** renders the shared linked/unlinked mention list below Markdown notes in Source, Live Preview, and Reading modes. The per-vault toggle persists; enabling it and vault-tree refreshes reload bounded, generation/path-checked relationships. Loading, unavailable/retry, empty, and incomplete-result states are explicit. The relationship panel uses the same list; the status bar still uses loaded backlink details and defaults to zero before they arrive, rather than proving an exhaustive count. **Page Preview** is stored, but hover-preview rendering is not wired.
@@ -233,6 +237,8 @@ The client contributes the **Native Actions** controls for:
 - **Export HTML** and **Export PDF**
 
 The note dropdown also exposes **Open in New Window**, **Export PDF**, **Open in Default App**, **Reveal in Finder**, and the **Copy Path** submenu. Absolute-path copying and default-app opening resolve the active note through the trusted Runtime and preserve the caller operation identity; browser code cannot supply a canonical filesystem path. The existing native contribution publishes lifecycle-bound UI callbacks through its owner props; the dropdown does not mount another dispatch loop or gain native authority. These shortcuts reuse the panel's save/authorization handlers, reject note/vault changes during awaited saves or authorization, and show native status in the Workbench status bar. Removing the contribution removes its shortcuts. No Claudian action is included.
+
+Reveal response recovery binds the caller authorization to its original operation identity, path, and vault generation before native work begins. Exact concurrent retries share the pending reveal; changed targets fail. The owner retains that reservation until the native operation settles, including when cancellation is ignored by the native seam, so unload can drain the actual work. Source gateway coverage is in `tests/host-actions-replay-source.test.ts`.
 
 The separate vault-action contribution supplies **Open Folder as Vault** and the existing **Rename vault...**, **Move vault...**, **Reveal vault in Finder**, and **Remove from list** menu labels. Removing a recent selection does not delete vault contents.
 
@@ -266,6 +272,8 @@ The seven model-facing Pennivo read adapters are `list_files`, `read_file`, `sea
 
 Queue and permission epoch persist in the version-1 DSH storage domain `tocktutor_assistant`, separate from vault files. Defaults are 100 pending proposals, 500 audit records, and five-minute expiry (at most ten minutes); proposal content is capped at 1 MiB and serialized queue state at 8 MiB. Ordinary TockDriver proposals can survive assistant restart after revalidation; child-bound live-turn state is not resumed. The browser reviews a redacted 1,000-character summary, not the full proposed content or a complete diff. Summary previews stay below transport limits, and a stage rejected by aggregate serialization limits leaves the accepted queue and audit intact. The assistant panel reloads proposals/audit as the selected conversation's running/tool state changes, so asynchronously staged writes become reviewable without leaving the note.
 
+Staging and queue persistence share one serialized queue. Unpublished stages cannot be listed or approved. A failed save withdraws only that pending stage and attempts one bounded compensating save; later saves serialize the corrected live queue, allowing recovery even if compensation also fails once. Storage failure before or after publication and queued-stage/restart coverage is in `tests/settings-context.test.ts`. Permanent storage failure still has an unknown durable outcome and is not a crash-atomicity guarantee.
+
 An accepted assistant approval retains its original proposal deadline through persistence, source/target reads, and the Runtime write. Deadline cancellation uses the queue's clock and reaches the Runtime's precommit check, so waiting for a save cannot extend approval authority. The timer is released when the decision settles. A successful Runtime commit remains `applied` when its response arrives after expiry.
 
 Assistant unload also withdraws ordinary TockDriver proposal-staging authority immediately. A pending `notes_stage_write` or `notes_organize_capture` source read cannot publish a new proposal once unload has begun; already accepted durable proposals retain their existing restart behavior. Real Runtime, DSH tool, and storage coverage is in `tests/settings-context.test.ts`.
@@ -281,6 +289,10 @@ The browser client mounts its generated transport before registering the Shared 
 The 2026-10-02 Desktop proof in `.beads/reports/2026-10-02-tocktutor-code-review.md` verifies reviewed import and backup, exact committed/archive bytes, and expiry after awaited preflight without new files or archives. It uses disposable Native dialog selections and a Host clock fixture; it does not claim fresh acceptance of every import format or native feature.
 
 Supported inputs include Markdown folders and ZIPs, HTML with bounded media/PDF resources, CSV, Apple Journal, Bear, Evernote, Google Keep, Roam Research, Textbundle/Textpack, and TockTutor backup archives. Craft, Notion, Apple Notes, and compatible exports delegate to the reviewed Markdown or HTML paths instead of adding parser stacks.
+
+Bear conversion groups archive assets by note directory once rather than rescanning the full archive for each note; attachment ordering, nested assets, and sibling-directory isolation remain unchanged. Bear/Evernote tags retain punctuation within the existing length bound and serialize as quoted YAML strings. Google Keep's normalized label tags also remain strings, including numeric or boolean-like names.
+
+Destination allocation retains the first unused name and suffix under case/compatibility alias matching. Conversion-local, grow-only destination sets hold weakly keyed suffix hints by normalized prefix/suffix family, avoiding repeated probes for duplicate note titles without changing the 10,000-candidate ceiling.
 
 The transaction is:
 
