@@ -20,6 +20,7 @@ test('Main stops extension work while shutdown waits for a native preference dia
   const picker = Promise.withResolvers<void>(), calls: string[] = []
   const service = (name: string) => ({ close: async () => { calls.push(name) } })
   const context = {
+    userRaycastLinks: { cancel: () => { calls.push('links') } },
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
     userRaycastSelection: { dismissPreferences: () => { calls.push('editor') }, closePreferences: async () => { calls.push('picker'); await picker.promise } },
     userRaycastRefresh: { stop: async () => { calls.push('refresh') } }, userRaycast: service('extension'), userRaycastApplications: service('applications'),
@@ -32,7 +33,8 @@ test('Main stops extension work while shutdown waits for a native preference dia
   try {
     await new Promise(resolve => setImmediate(resolve))
     assert.ok(calls.includes('extension'), 'A native dialog must not leave an extension running during shutdown')
-    assert.equal(calls[0], 'editor', 'Editor authority is revoked before shutdown waits')
+    assert.equal(calls[0], 'links', 'Queued command links are cancelled before shutdown waits')
+    assert.equal(calls[1], 'editor', 'Editor authority is revoked before shutdown waits')
     assert.ok(calls.includes('refresh')); assert.ok(calls.includes('applications')); assert.equal(complete, false)
   } finally { picker.resolve(); await pending }
   assert.equal(complete, true); assert.ok(calls.includes('search'))
@@ -41,6 +43,7 @@ test('Main stops extension work while shutdown waits for a native preference dia
 test('Main waits for both picker and runtime cleanup even when one reports failure', async () => {
   const picker = Promise.withResolvers<void>(), runtime = Promise.withResolvers<void>(), entered: string[] = []
   const context = {
+    userRaycastLinks: { cancel: () => { entered.push('links') } },
     userRaycastFetchAbort: undefined, userRaycastBuildAbort: undefined, userRaycastFetchDone: undefined, userRaycastBuildDone: undefined,
     userRaycastSelection: { dismissPreferences: () => { entered.push('editor') }, closePreferences: () => { entered.push('picker'); return picker.promise } },
     userRaycastRefresh: { stop: async () => {} }, userRaycast: { close: () => { entered.push('runtime'); return runtime.promise } },
@@ -50,7 +53,7 @@ test('Main waits for both picker and runtime cleanup even when one reports failu
   const pending = mainFlush(context)().finally(() => { complete = true })
   const outcome = assert.rejects(pending, /Extension cleanup could not be confirmed/)
   try {
-    await new Promise(resolve => setImmediate(resolve)); assert.deepEqual(entered, ['editor', 'picker', 'runtime'])
+    await new Promise(resolve => setImmediate(resolve)); assert.deepEqual(entered, ['links', 'editor', 'picker', 'runtime'])
     picker.reject(Error('Controlled native cleanup refusal'))
     await new Promise(resolve => setImmediate(resolve)); assert.equal(complete, false)
     runtime.resolve(); await outcome; assert.equal(complete, true)
