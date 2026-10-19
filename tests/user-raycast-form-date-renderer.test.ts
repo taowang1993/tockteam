@@ -87,15 +87,18 @@ test('date validation belongs to its SubmitForm; reset actions and a separate he
 })
 
 test('projected day-only values keep their local calendar day and wire meaning until a time is edited',async()=>{
- const previous=process.env.TZ;process.env.TZ='America/New_York';const f=await setup()
+ const previous=process.env.TZ;process.env.TZ='America/New_York';let f!:Awaited<ReturnType<typeof setup>>,revision=2;const limits={min:'2026-11-01',max:'2026-11-02'}
+ f=await setup(async event=>{if(event.kind==='fieldChanged'&&event.eventId==='field-when')f.emit(++revision,dates(event.value,limits))})
  try{
   f.emit(1,dates('2026-11-01',{min:'2026-11-01',max:'2026-11-02'}))
   const when=f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!
-  assert.equal(when.value,'2026-11-01T00:00');assert.equal(when.min,'2026-11-01T00:00');assert.equal(when.max,'2026-11-02T00:00');assert.equal(when.getAttribute('aria-invalid'),'false')
+  const allDay=f.document.querySelector<HTMLInputElement>('input[aria-label="All Day for When"]')!
+  assert.equal(when.type,'date');assert.equal(allDay.checked,true);assert.equal(when.value,'2026-11-01');assert.equal(when.min,'2026-11-01');assert.equal(when.max,'2026-11-02');assert.equal(when.getAttribute('aria-invalid'),'false')
   when.focus();await flush();assert.equal(f.events.find(e=>e.kind==='fieldFocused'&&e.eventId==='field-when').value,'2026-11-01')
-  f.emit(2,dates('2026-11-01',{min:'2026-11-01',max:'2026-11-02',info:'Choose a Time'}));assert.equal(f.document.querySelector('input[aria-label="When"]'),when);assert.equal(when.value,'2026-11-01T00:00')
+  f.emit(2,dates('2026-11-01',{...limits,info:'Choose a Time'}));assert.equal(f.document.querySelector('input[aria-label="When"]'),when);assert.equal(when.value,'2026-11-01');assert.equal(allDay.checked,true)
+  allDay.click();await flush();assert.equal(when.type,'datetime-local');assert.equal(allDay.checked,false);assert.equal(when.value,'2026-11-01T00:00')
   when.value='2026-11-01T01:30:25.123';when.dispatchEvent(new f.dom.window.Event('input',{bubbles:true}));await flush()
-  assert.equal(f.events.find(e=>e.kind==='fieldChanged'&&e.eventId==='field-when').value,'2026-11-01T05:30:25.123Z');assert.equal(when.getAttribute('aria-invalid'),'false')
+  assert.equal(f.events.filter(e=>e.kind==='fieldChanged'&&e.eventId==='field-when').at(-1).value,'2026-11-01T05:30:25.123Z');assert.equal(when.getAttribute('aria-invalid'),'false')
  }finally{f.close();if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous}
 })
 

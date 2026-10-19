@@ -4,8 +4,24 @@ import { createUserRaycastDropdownIcon } from './user-raycast-dropdown-icon-rend
 
 export type UserRaycastFieldNode = { type: string; props: Record<string, string | number | boolean | null | readonly string[]>; children: Array<UserRaycastFieldNode | string> }
 export type UserRaycastSearchAccessory = { readonly control: HTMLInputElement | HTMLButtonElement; update(): void; open(): void; dispose(): void }
-export type UserRaycastFieldInteraction = UserRaycastFieldEvent['kind'] | 'fileRequested'
-export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLLabelElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory; choiceNodes?: WeakMap<HTMLOptionElement, UserRaycastFieldNode> }
+export type UserRaycastFieldInteraction = UserRaycastFieldEvent['kind'] | 'fileRequested' | 'dateModeChanged'
+export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLLabelElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; allDay?: UserRaycastAllDayControl; fullDay?: boolean; emptyFullDay?: boolean; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory; choiceNodes?: WeakMap<HTMLOptionElement, UserRaycastFieldNode> }
+
+type UserRaycastAllDayControl = { element: HTMLLabelElement; input: HTMLInputElement }
+/** Both date surfaces use the same accessible choice and native Space/owned Return behavior. */
+export function createUserRaycastAllDayControl(document: Document, change: () => void): UserRaycastAllDayControl {
+  const element = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span')
+  element.className = 'flex min-w-0 items-center gap-2 text-sm text-foreground'
+  input.type = 'checkbox'; input.className = 'm-0 box-border size-4 shrink-0 p-0 accent-primary focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
+  text.textContent = 'All Day'; element.append(input, text)
+  input.addEventListener('change', change)
+  input.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph') || event.key !== 'Enter' || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    event.preventDefault(); event.stopPropagation()
+    if (!event.repeat && document.activeElement === input && input.isConnected && !input.disabled && !input.closest('[hidden], [inert], [aria-hidden="true"]')) input.click()
+  })
+  return { element, input }
+}
 
 /** The same inert field controls back forms and collection accessories. */
 export function createUserRaycastField(document: Document, node: UserRaycastFieldNode, sessionId: string, dispatch: (field: UserRaycastField, kind: UserRaycastFieldInteraction) => boolean, query: (field: UserRaycastField) => void): UserRaycastField {
@@ -30,6 +46,7 @@ export function createUserRaycastField(document: Document, node: UserRaycastFiel
     line.append(input, label); row.append(title, line, info, error)
   } else row.append(title, label, input, info, error)
   const field: UserRaycastField = { input, row, title, label, info, error, node, sessionId, version: 0, focused: 0, autoFocused: false }
+  if (node.props.fieldKind === 'date') { field.allDay = createUserRaycastAllDayControl(document, () => { dispatch(field, 'dateModeChanged') }); row.insertBefore(field.allDay.element, info) }
   if (node.props.fieldKind === 'file') {
     const names = document.createElement('ul'); names.id = `${input.id}-files`; names.className = 'm-0 min-w-0 list-none space-y-1 p-0 text-sm text-muted-foreground'; names.setAttribute('aria-live', 'polite'); row.insertBefore(names, info); field.fileNames = names
     input.addEventListener('click', () => { if (!input.disabled) dispatch(field, 'fileRequested') })

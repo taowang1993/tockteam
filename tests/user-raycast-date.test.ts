@@ -4,7 +4,7 @@ import { isUserRaycastFieldValue, isUserRaycastEvent } from '../src/user-raycast
 import { isUserRaycastCalendarDay, userRaycastDate, userRaycastDateKey } from '../src/user-raycast-date.ts'
 
 test('date wires accept exact calendar days and existing ISO instants without accepting date normalization', () => {
-  for (const day of ['0001-01-01', '0099-02-28', '2000-02-29', '2026-10-20', '9999-12-31']) {
+  for (const day of ['0001-01-01', '0099-02-28', '2000-02-29', '2026-10-20', '9999-12-31', '10000-01-01', '100000-02-28', '275760-09-13']) {
     assert.equal(isUserRaycastCalendarDay(day), true, day)
     assert.equal(isUserRaycastFieldValue('date', day), true, day)
     assert.equal(isUserRaycastEvent({ sessionId: 'owned', revision: 0, eventId: 'pick', kind: 'datePicked', value: day }), true)
@@ -14,7 +14,7 @@ test('date wires accept exact calendar days and existing ISO instants without ac
     assert.equal(isUserRaycastFieldValue('date', instant), true)
     assert.equal(userRaycastDate(instant).toISOString(), instant)
   }
-  for (const value of [undefined, false, 0, {}, [], ['2026-10-20'], new Date(), '', '0000-01-01', '1900-02-29', '2026-02-29', '2026-04-31', '2026-13-01', '2026-00-10', '2026-10-00', '2026-1-20', '+010000-01-01', '2026-10-20\n', '2026-10-20\0', ' 2026-10-20', '2026-10-20T00:00:00Z', '2026-10-20T00:00:00.000+00:00']) {
+  for (const value of [undefined, false, 0, {}, [], ['2026-10-20'], new Date(), '', '0000-01-01', '1900-02-29', '2026-02-29', '2026-04-31', '2026-13-01', '2026-00-10', '2026-10-00', '2026-1-20', '+010000-01-01', '010000-01-01', '275760-09-14', '275761-01-01', '100000-02-30', '999999-01-01', '2026-10-20\n', '2026-10-20\0', ' 2026-10-20', '2026-10-20T00:00:00Z', '2026-10-20T00:00:00.000+00:00']) {
     assert.equal(isUserRaycastFieldValue('date', value), false, String(value))
     assert.throws(() => userRaycastDate(value as string), /Invalid date field value/)
   }

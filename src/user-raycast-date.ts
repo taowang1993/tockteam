@@ -1,8 +1,9 @@
 /** Private picker values distinguish a local calendar day from an exact instant. */
 export const isUserRaycastCalendarDay = (value: unknown): boolean => {
-  if (typeof value !== 'string' || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value) || value.startsWith('0000-')) return false
-  const date = new Date(`${value}T00:00:00.000Z`)
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+  if (typeof value !== 'string' || !/^(?:[0-9]{4}|[1-9][0-9]{4,5})-[0-9]{2}-[0-9]{2}$/.test(value) || value.startsWith('0000-')) return false
+  const [year, month, day] = value.split('-').map(Number), date = new Date(0)
+  date.setUTCFullYear(year!, month! - 1, day!); date.setUTCHours(0, 0, 0, 0)
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month! - 1 && date.getUTCDate() === day
 }
 
 export const isUserRaycastDateValue = (value: unknown): value is string | null => value === null || typeof value === 'string'
