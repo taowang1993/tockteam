@@ -37,6 +37,7 @@ import { requestUserRaycastFileOpen } from './user-raycast-open.ts'
 import { requestUserRaycastTrash } from './user-raycast-trash.ts'
 import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'
 import { createUserRaycastApplicationReader } from './user-raycast-applications.ts'
+import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'
 import { createUserRaycastSelectedTextReader } from './user-raycast-selected-text.ts'
 import { readUserRaycastClipboard } from './user-raycast-clipboard.ts'
 import { requestUserRaycastFileSelection, requestUserRaycastPreferenceSelection } from './user-raycast-file-picker.ts'
@@ -2539,12 +2540,14 @@ function initializeLauncher(): void {
       }
     },
   })
+  const userRaycastApplicationHelper = createUserRaycastApplicationHelper(join(trustedCandidateRoot, 'user-raycast', 'applications-helper'))
   const userRaycastApplications = createUserRaycastApplicationReader({
     helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper'),
+    query: userRaycastApplicationHelper.query,
     roots: () => repository.getSetting('extension[ApplicationSearch].macOsFolders',
       LAUNCHER_DISCOVERY_DEFAULTS(platform, app.getPath('home'), app.getPath('appData')).ApplicationSearch.macOsFolders),
   })
-  const userRaycastSelections = createUserRaycastSelectedTextReader({ helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper') })
+  const userRaycastSelections = createUserRaycastSelectedTextReader({ helperPath: join(trustedCandidateRoot, 'user-raycast', 'applications-helper'), query: userRaycastApplicationHelper.query })
   const googleTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'google-translate')
   const kaomojiTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'kaomoji-search')
   const canIUseTrustedPaths = trustedRaycastDataPaths(app.getPath('userData'), 'can-i-use')
@@ -3133,6 +3136,7 @@ function initializeLauncher(): void {
       userRaycastSelection?.closePreferences(),
       userRaycastApplications.close(),
       userRaycastSelections.close(),
+      userRaycastApplicationHelper.close(),
       (async () => {
         await userRaycastRefresh?.stop()
         await userRaycast?.close()

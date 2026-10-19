@@ -9,17 +9,20 @@ import { PassThrough, Writable } from 'node:stream'
 import { test, type TestContext } from 'node:test'
 import type { UserRaycastApplicationLookup } from '../src/user-raycast-contract.ts'
 import type { UserRaycastClipboardRequest } from '../src/user-raycast-clipboard.ts'
+import type { UserRaycastSelectionRequest } from '../src/user-raycast-selection.ts'
+import type { UserRaycastLaunchType } from '../src/user-raycast-launch.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage, type UserRaycastOwner } from '../src/user-raycast-manager.ts'
 
 const app = { name: 'Fixture Editor', path: '/fixture/Editor.app', bundleId: 'com.example.editor' }
 type Lookup = (owner: UserRaycastOwner, request: UserRaycastApplicationLookup, isCurrent: () => boolean, signal: AbortSignal) => unknown
 type ClipboardLookup = (owner: UserRaycastOwner, request: UserRaycastClipboardRequest, isCurrent: () => boolean, signal: AbortSignal) => unknown
+type SelectionLookup = (owner: UserRaycastOwner, request: UserRaycastSelectionRequest, isCurrent: () => boolean, signal: AbortSignal) => unknown
 const flush = async (): Promise<void> => { await new Promise<void>(resolve => setImmediate(resolve)) }
 
 // Only OS process boundaries are replaced. The real Manager and install admission run;
 // no fixture has a PID, and neither these bytes nor an extension module are executed.
-async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead?: ClipboardLookup; clipboardStartup?: boolean; startup?: boolean; mode?: 'view' | 'no-view'; starts?: 0 | 1 | 2; factory?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => Lookup | undefined } = {}) {
+async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead?: ClipboardLookup; clipboardStartup?: boolean; selectionReadForSession?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar', launchType: UserRaycastLaunchType) => SelectionLookup | undefined; selectionStartup?: boolean; startup?: boolean; mode?: 'view' | 'no-view'; starts?: 0 | 1 | 2; factory?: (owner: UserRaycastOwner, mode: 'view' | 'no-view' | 'menu-bar') => Lookup | undefined } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-lookup-manager-unit-')), runtime = join(root, 'runtime'), source = join(root, 'source')
   const original = { spawn: childProcess.spawn, execFileSync: childProcess.execFileSync, kill: process.kill }
   const forbidden = () => { throw Error('Real subprocesses and signals are prohibited in this unit test') }
@@ -55,6 +58,7 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead
     queueMicrotask(() => {
       if (options.startup) stdout.write(`${JSON.stringify({ type: 'application-lookup', extensionId, sessionId, revision: 0, requestId: 'application-1', request: { kind: 'all' } })}\n`)
       if (options.clipboardStartup) stdout.write(`${JSON.stringify({ type: 'clipboard-read', extensionId, sessionId, revision: 0, requestId: 'clipboard-1', request: { kind: 'content' } })}\n`)
+      if (options.selectionStartup) stdout.write(`${JSON.stringify({ type: 'selection-read', extensionId, sessionId, revision: 0, requestId: 'selection-1', request: { kind: 'text' } })}\n`)
       stdout.write(`${JSON.stringify({ type: 'ready', extensionId, sessionId, revision: 0, root: { type: 'root', props: {}, children: [{ type: 'raycast-action', props: { title: 'Copy Fixture', actionEventId: 'action-0' }, children: [] }] } })}\n`)
     })
     return pipe
@@ -71,12 +75,14 @@ async function fixture(t: TestContext, lookup?: Lookup, options: { clipboardRead
     ...(lookup ? { applicationLookup: lookup } : {}),
     ...(options.factory ? { applicationLookupForSession: options.factory } : {}),
     ...(options.clipboardRead ? { clipboardRead: options.clipboardRead } : {}),
+    ...(options.selectionReadForSession ? { selectionReadForSession: options.selectionReadForSession } : {}),
   })
   await manager.start(owner)
   const send = (frame: object): void => { stdout.write(`${JSON.stringify({ extensionId, sessionId, revision: 0, ...frame })}\n`) }
   const read = (sequence: number, request: UserRaycastApplicationLookup = { kind: 'all' }): void => send({ type: 'application-lookup', requestId: `application-${sequence}`, request })
   const readClipboard = (sequence: number, kind: 'content' | 'text' = 'content'): void => send({ type: 'clipboard-read', requestId: `clipboard-${sequence}`, request: { kind } })
-  return { manager, owner, replies, messages, errors, copies, read, readClipboard, send, stdin, get identity() { return { extensionId, sessionId } } }
+  const readSelection = (sequence: number, request: UserRaycastSelectionRequest = { kind: 'text' }): void => send({ type: 'selection-read', requestId: `selection-${sequence}`, request })
+  return { manager, install, source, owner, replies, messages, errors, copies, read, readClipboard, readSelection, send, stdin, get identity() { return { extensionId, sessionId } } }
 }
 
 test('the Manager returns clipboard data privately without borrowing native-action authority', async t => {
@@ -426,4 +432,135 @@ test('an undrained private input pipe cannot accumulate unbounded application re
   const f = await fixture(t, () => new Promise(resolve => { release = resolve }))
   f.read(1); await flush(); f.stdin.cork(); f.stdin.write(Buffer.alloc(1024 * 1024 + 1)); release([app]); await flush()
   assert.equal(f.errors.length, 1); assert.match(f.errors[0]!.message, /input is busy/); assert.deepEqual(f.replies, [])
+})
+
+test('the Manager returns exact selected text privately without borrowing a native-action slot', async t => {
+  const selected = '  exact\tselection\n'
+  const requests: UserRaycastSelectionRequest[] = []
+  const f = await fixture(t, undefined, { selectionReadForSession: () => (_owner, request, current, signal) => {
+    assert.equal(current(), true); assert.equal(signal.aborted, false); requests.push(request); return selected
+  } })
+  f.readSelection(1); await flush()
+  assert.deepEqual(f.errors, [])
+  assert.deepEqual(requests, [{ kind: 'text' }])
+  assert.deepEqual(f.replies, [{ type: 'selection-result', ...f.identity, revision: 0, requestId: 'selection-1', succeeded: true, result: selected }])
+  assert.equal(JSON.stringify(f.messages).includes(selected), false)
+  assert.deepEqual(f.copies, [])
+  f.manager.send(f.owner, { sessionId: f.identity.sessionId, revision: 0, eventId: 'action-0', kind: 'action' })
+  f.send({ type: 'native', eventId: 'action-0', requestId: 'native-1', kind: 'copy', text: 'Independent Action' }); await flush()
+  assert.deepEqual(f.copies, ['Independent Action']); assert.equal(f.errors.length, 0)
+})
+
+for (const mode of ['view', 'no-view'] as const) test(`the ${mode} session captures its selected-text provider before startup replies`, async t => {
+  const calls: Array<{ owner: UserRaycastOwner; mode: string; launchType: UserRaycastLaunchType }> = []
+  const f = await fixture(t, undefined, { mode, selectionStartup: true, selectionReadForSession: (owner, actualMode, launchType) => {
+    calls.push({ owner, mode: actualMode, launchType })
+    return () => 'startup selection stays private'
+  } })
+  assert.deepEqual(calls, [{ owner: f.owner, mode, launchType: 'userInitiated' }])
+  await flush()
+  assert.deepEqual(f.errors, [])
+  assert.deepEqual(f.replies, [{ type: 'selection-result', ...f.identity, revision: 0, requestId: 'selection-1', succeeded: true, result: 'startup selection stays private' }])
+  assert.equal(JSON.stringify(f.messages).includes('startup selection stays private'), false)
+})
+
+test('application, clipboard and selected-text reads share eight pending slots', async t => {
+  const pending: Array<{ channel: string; current: () => boolean; signal: AbortSignal; release: (value: unknown) => void }> = []
+  const provider = (channel: string) => (_owner: unknown, _request: unknown, current: () => boolean, signal: AbortSignal) => new Promise(resolve => {
+    pending.push({ channel, current, signal, release: resolve })
+  })
+  const f = await fixture(t, provider('application'), {
+    clipboardRead: provider('clipboard'),
+    selectionReadForSession: () => provider('selection'),
+  })
+  for (let sequence = 1; sequence <= 2; sequence++) {
+    f.read(sequence); f.readClipboard(sequence); f.readSelection(sequence)
+  }
+  f.read(3); f.readClipboard(3); f.readSelection(3); await flush()
+  assert.equal(pending.length, 8)
+  assert.deepEqual(pending.map(item => item.channel), ['application', 'clipboard', 'selection', 'application', 'clipboard', 'selection', 'application', 'clipboard'])
+  assert.equal(f.replies.length, 1); assert.equal(f.replies[0]!.requestId, 'selection-3'); assert.match(String(f.replies[0]!.message), /busy/)
+  f.send({ type: 'selection-cancel', requestId: 'selection-1' }); await flush()
+  assert.equal(pending[2]!.signal.aborted, true); assert.equal(pending[2]!.current(), false)
+  assert.equal(pending[0]!.current(), true); assert.equal(pending[5]!.signal.aborted, false)
+  pending[2]!.release('Late selected text'); pending[0]!.release([app]); await flush()
+  assert.equal(f.replies.length, 2); assert.equal(f.replies[1]!.type, 'application-result')
+  f.readSelection(4); await flush(); assert.equal(pending.length, 9)
+  pending[8]!.release('Recovered selection'); await flush()
+  assert.deepEqual(f.replies[2], { type: 'selection-result', ...f.identity, revision: 0, requestId: 'selection-4', succeeded: true, result: 'Recovered selection' })
+  await f.manager.close(); assert.ok(pending.every(item => !item.current())); assert.deepEqual(f.errors, [])
+})
+
+for (const [label, frame] of [
+  ['invalid PID target', { request: { kind: 'text', target: { pid: 0 } } }],
+  ['path target', { request: { kind: 'text', path: '/fixture/Document.txt' } }],
+  ['extra frame authority', { pid: 12 }],
+  ['application channel ID', { requestId: 'application-1' }],
+  ['padded ID', { requestId: 'selection-01' }],
+  ['future ID', { requestId: 'selection-2' }],
+  ['wrong revision', { revision: 1 }],
+  ['wrong session', { sessionId: 'another-session' }],
+] as const) test(`invalid selected-text request with ${label} cannot reach its provider`, async t => {
+  let calls = 0
+  const f = await fixture(t, undefined, { selectionReadForSession: () => () => { calls++; return 'must stay unreachable' } })
+  f.send({ type: 'selection-read', requestId: 'selection-1', request: { kind: 'text' }, ...frame }); await flush()
+  assert.equal(calls, 0); assert.equal(f.errors.length, 1); assert.match(f.errors[0]!.message, /identity|Unowned selected text request/)
+  assert.deepEqual(f.replies, [])
+})
+
+test('a replayed selected-text request cannot trigger a second provider read', async t => {
+  let calls = 0
+  const f = await fixture(t, undefined, { selectionReadForSession: () => () => { calls++; return 'only once' } })
+  f.readSelection(1); await flush(); f.readSelection(1); await flush()
+  assert.equal(calls, 1); assert.equal(f.replies.length, 1); assert.equal(f.replies[0]!.result, 'only once')
+  assert.equal(f.errors.length, 1); assert.match(f.errors[0]!.message, /Unowned selected text request/)
+})
+
+test('malformed, empty and oversized selected text is refused without poisoning a later read', async t => {
+  let result: unknown
+  const f = await fixture(t, undefined, { selectionReadForSession: () => () => result })
+  for (const [sequence, value] of [[1, undefined], [2, ''], [3, 'x'.repeat(65537)]] as const) {
+    result = value; f.readSelection(sequence); await flush()
+    assert.equal(f.replies[sequence - 1]!.succeeded, false)
+    assert.match(String(f.replies[sequence - 1]!.message), /invalid or oversized/)
+  }
+  result = 'Recovered exact text'; f.readSelection(4); await flush()
+  assert.equal(f.replies[3]!.succeeded, true); assert.equal(f.replies[3]!.result, result); assert.deepEqual(f.errors, [])
+})
+
+test('late selected-text results lose disabled, changed-digest and closed-session authority', async t => {
+  await t.test('disabled install', async t => {
+    let release!: (value: unknown) => void, current!: () => boolean, signal!: AbortSignal
+    const f = await fixture(t, undefined, { selectionReadForSession: () => (_owner, _request, isCurrent, abort) => {
+      current = isCurrent; signal = abort; return new Promise(resolve => { release = resolve })
+    } })
+    const original = f.identity; f.readSelection(1); await flush(); f.install.disable()
+    assert.equal(current(), false); assert.equal(signal.aborted, false)
+    release('Disabled late text'); await flush()
+    assert.deepEqual(f.replies, [{ type: 'selection-result', ...original, revision: 0, requestId: 'selection-1', succeeded: false, message: 'Selected text is no longer current' }])
+    assert.equal(JSON.stringify(f.messages).includes('Disabled late text'), false)
+  })
+  await t.test('changed install digest', async t => {
+    let release!: (value: unknown) => void, current!: () => boolean
+    const f = await fixture(t, undefined, { selectionReadForSession: () => (_owner, _request, isCurrent) => {
+      current = isCurrent; return new Promise(resolve => { release = resolve })
+    } })
+    const original = f.identity, oldDigest = f.install.status().digest
+    f.readSelection(1); await flush()
+    writeFileSync(join(f.source, 'run.js'), "throw Error('changed inert fixture bytes')")
+    const replacement = f.install.prepare(f.source, 'run'); f.install.approve(replacement.digest); f.install.enable()
+    assert.notEqual(f.install.status().digest, oldDigest); assert.equal(f.install.status().enabled, true); assert.equal(current(), false)
+    release('Changed digest late text'); await flush()
+    assert.deepEqual(f.replies, [{ type: 'selection-result', ...original, revision: 0, requestId: 'selection-1', succeeded: false, message: 'Selected text is no longer current' }])
+    assert.equal(JSON.stringify(f.messages).includes('Changed digest late text'), false)
+  })
+  await t.test('closed owner', async t => {
+    let release!: (value: unknown) => void, signal!: AbortSignal
+    const f = await fixture(t, undefined, { selectionReadForSession: () => (_owner, _request, _current, abort) => {
+      signal = abort; return new Promise(resolve => { release = resolve })
+    } })
+    f.readSelection(1); await flush(); await f.manager.closeOwner(f.owner)
+    assert.equal(signal.aborted, true); release('Closed late text'); await flush()
+    assert.deepEqual(f.replies, []); assert.equal(JSON.stringify(f.messages).includes('Closed late text'), false); assert.deepEqual(f.errors, [])
+  })
 })

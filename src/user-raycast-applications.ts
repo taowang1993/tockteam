@@ -1,9 +1,6 @@
 import { isAbsolute } from 'node:path'
-import { execFile } from 'node:child_process'
-// @ts-expect-error Shared first-party cleanup operates on the exact owned child object.
-import { stopOwnedChild } from '../scripts/trusted-raycast-process.mjs'
+import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'
 import { isUserRaycastApplication, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, MAX_USER_RAYCAST_APPLICATION_BYTES, type UserRaycastApplicationInfo, type UserRaycastApplicationLookup } from './user-raycast-contract.ts'
-import type { UserRaycastNativeSelectionRequest } from './user-raycast-selected-text.ts'
 
 export type NativeApplicationRequest = Readonly<{ kind: 'all'; roots: readonly string[] }>
   | Readonly<{ kind: 'suitable' | 'default' | 'info'; path: string }>
@@ -23,23 +20,6 @@ function snapshotRoots(value: unknown): readonly string[] {
   return Object.freeze(roots)
 }
 
-export async function queryUserRaycastApplicationHelper(helperPath: string, request: NativeApplicationRequest | UserRaycastNativeSelectionRequest, signal: AbortSignal): Promise<unknown> {
-  if (signal.aborted) throw new Error('Application lookup is no longer current')
-  const input = JSON.stringify(request)
-  if (Buffer.byteLength(input) > MAX_USER_RAYCAST_APPLICATION_BYTES) throw new Error('Application lookup request exceeded its bound')
-  let complete!: (error: Error | null, stdout: string) => void
-  const pending = new Promise<string>((resolve, reject) => { complete = (error, stdout) => { if (error) reject(error); else resolve(stdout) } })
-  void pending.catch(() => {})
-  // Retain execFile's actual child; instrumentation need not preserve promisify's extra properties.
-  const child = execFile(helperPath, [], { encoding: 'utf8', shell: false, signal, timeout: 5000, maxBuffer: MAX_USER_RAYCAST_APPLICATION_BYTES + 1 }, (error, stdout) => complete(error, stdout))
-  try {
-    // An early helper refusal can close stdin before its bounded input is written.
-    child.stdin?.on('error', () => {})
-    child.stdin?.end(input)
-    return JSON.parse(await pending) as unknown
-  } finally { await stopOwnedChild(child) }
-}
-
 /** Desktop-owned read policy; no app opening, Apple Events or renderer authority. */
 export function createUserRaycastApplicationReader(options: Options): Readonly<{
   capture: () => Promise<void>; clear: () => void; close: () => Promise<void>
@@ -49,7 +29,8 @@ export function createUserRaycastApplicationReader(options: Options): Readonly<{
   if (!isAbsolute(options.helperPath) || options.helperPath.includes('\0')) throw new Error('Invalid application helper path')
   const platform = options.platform ?? process.platform, ownProcessId = options.ownProcessId ?? process.pid
   if (!Number.isSafeInteger(ownProcessId) || ownProcessId <= 0 || ownProcessId > 0x7fffffff) throw new Error('Invalid application owner process')
-  const query = options.query ?? ((request: NativeApplicationRequest, signal: AbortSignal) => queryUserRaycastApplicationHelper(options.helperPath, request, signal))
+  const helper = options.query ? undefined : createUserRaycastApplicationHelper(options.helperPath)
+  const query = options.query ?? helper!.query
   const lifetime = new AbortController(), active = new Set<Promise<unknown>>()
   let closed = false, epoch = 0, captured: UserRaycastApplicationInfo | undefined, capturing: AbortController | undefined
   const clear = (): void => { epoch++; captured = undefined; capturing?.abort(); capturing = undefined }
@@ -89,7 +70,11 @@ export function createUserRaycastApplicationReader(options: Options): Readonly<{
       } catch { /* A failed capture must not guess an app or keep an older opening's target. */ }
       finally { if (capturing === controller) capturing = undefined }
     },
-    close: async () => { closed = true; clear(); lifetime.abort(); await Promise.allSettled([...active]) },
+    close: async () => {
+      closed = true; clear(); lifetime.abort()
+      const results = await Promise.allSettled([...(helper ? [helper.close()] : []), ...active])
+      if (helper && results[0]?.status === 'rejected') throw results[0].reason
+    },
     forSession: mode => {
       const prior = mode === 'menu-bar' || !captured ? undefined : snapshotUserRaycastApplicationInfo(captured)
       return async (request, isCurrent, ownerSignal) => {

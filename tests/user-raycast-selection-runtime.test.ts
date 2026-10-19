@@ -113,6 +113,7 @@ test('a late old-session selection cannot update or write through a reopened com
     await f.waitRuntime(message => message.type === 'metadata' && message.sessionId === freshReady.sessionId && message.subtitle === freshText)
 
     releaseOld(oldText)
+    await new Promise(resolve => setImmediate(resolve))
     assert.deepEqual(f.clipboardWrites, [{ kind: 'copy', content: { text: '42' }, concealed: false }])
     assert.equal(f.runtimeMessages.some(message => message.type === 'metadata' && message.subtitle === oldText), false)
     assert.equal(f.nativeCalls(), 0)

@@ -1,6 +1,6 @@
 import { isUserRaycastFilePath } from './user-raycast-contract.ts'
 import { resolve } from 'node:path'
-import { queryUserRaycastApplicationHelper } from './user-raycast-applications.ts'
+import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'
 import { isUserRaycastSelectionRequest, snapshotUserRaycastSelectedText, type UserRaycastSelectionRequest } from './user-raycast-selection.ts'
 
 export type UserRaycastSelectionTarget = Readonly<{ pid: number; startedAt: number; bundleId: string; path: string }>
@@ -29,7 +29,8 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
   if (!isUserRaycastFilePath(options.helperPath)) throw Error('Invalid selected text helper path')
   const platform = options.platform ?? process.platform, ownProcessId = options.ownProcessId ?? process.pid
   if (!Number.isSafeInteger(ownProcessId) || ownProcessId < 1 || ownProcessId > 0x7fffffff) throw Error('Invalid selected text owner process')
-  const query = options.query ?? ((request, signal) => queryUserRaycastApplicationHelper(options.helperPath, request, signal))
+  const helper = options.query ? undefined : createUserRaycastApplicationHelper(options.helperPath)
+  const query = options.query ?? helper!.query
   const lifetime = new AbortController(), active = new Set<Promise<unknown>>()
   let opening = new AbortController(), captured: UserRaycastSelectionTarget | undefined, closed = false
   const clear = (): void => { captured = undefined; opening.abort(); opening = new AbortController() }
@@ -63,7 +64,11 @@ export function createUserRaycastSelectedTextReader(options: Options): Readonly<
       try { const result = await target(signal, () => !signal.aborted); if (!signal.aborted && !closed) captured = result }
       catch { /* A failed opening never keeps an older application's target. */ }
     },
-    close: async () => { closed = true; clear(); lifetime.abort(); await Promise.allSettled([...active]) },
+    close: async () => {
+      closed = true; clear(); lifetime.abort()
+      const results = await Promise.allSettled([...(helper ? [helper.close()] : []), ...active])
+      if (helper && results[0]?.status === 'rejected') throw results[0].reason
+    },
     forSession: (mode, launchType = 'userInitiated') => {
       const dynamic = mode === 'menu-bar' || launchType === 'background', prior = captured, originalOpening = opening.signal
       return async (request, isCurrent, ownerSignal) => {

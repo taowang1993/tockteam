@@ -14,9 +14,18 @@ const check = scope => { assert.ok(Date.now()+5000<scope.workEnd); for (const pi
 const pins = result => Object.keys(result.metafile.inputs).filter(name => name !== '<stdin>').map(name => { const path = resolve(repo, name); return { path, sha256: hash(readFileSync(path)) } })
 
 /** Extract unchanged production bindings, not a second implementation of state/dispatch/mutations. */
-export function argumentMainBindings({ commandOwner = false, installationSelection = false, nativeMenu = false, menuRefresh = false, alerts = false, windowCloser = false } = {}) {
+export function argumentMainBindings({ commandOwner = false, installationSelection = false, nativeMenu = false, menuRefresh = false, alerts = false, windowCloser = false, selectionReads = false } = {}) {
   const source = ts.createSourceFile('main.ts', readFileSync(join(repo, 'src/main.ts'), 'utf8'), ts.ScriptTarget.ES2024, true), found = { state: [], open: [], mutate: [], files: [], ...(commandOwner ? { owner: [], close: [] } : {}), ...(installationSelection ? { catalog: [], selection: [], select: [], preferencesGet: [], preferencesUpdate: [], preferencesPick: [], flush: [] } : {}), ...(nativeMenu ? { menuSetup: [], destroyMenu: [], restoreMenus: [] } : {}), ...(menuRefresh ? { refreshSetup: [] } : {}), ...(alerts ? { alertSetup: [], alertPresenter: [] } : {}), ...(windowCloser ? { windowCloserSetup: [], windowCloser: [] } : {}) }
   const visit = node => {
+    if (selectionReads && ts.isBinaryExpression(node) && node.left.getText(source) === 'launcherCoreFlush') (found.selectionFlush ??= []).push(node.right.getText(source))
+    if (selectionReads && ts.isVariableDeclaration(node)) {
+      const names = { userRaycastApplicationHelper: 'selectionHelper', userRaycastApplications: 'applicationSetup', userRaycastSelections: 'selectionSetup', onWindowCleared: 'selectionWindowClear' }
+      const key = names[node.name.getText(source)]
+      if (key) (found[key] ??= []).push(node.initializer.getText(source))
+    }
+    if (selectionReads && ts.isNewExpression(node) && node.expression.getText(source) === 'LauncherOverlayController') for (const property of node.arguments[0].properties) {
+      if (ts.isPropertyAssignment(property) && property.name.getText(source) === 'beforeShow') (found.selectionBeforeShow ??= []).push(property.initializer.getText(source))
+    }
     if (installationSelection && ts.isBinaryExpression(node) && node.left.getText(source) === 'launcherCoreFlush') found.flush.push(node.right.getText(source))
     if (menuRefresh && ts.isBinaryExpression(node) && node.left.getText(source) === 'userRaycastRefresh') {
       found.refreshSetup.push(node.right.getText(source))
@@ -43,7 +52,9 @@ export function argumentMainBindings({ commandOwner = false, installationSelecti
     }
     ts.forEachChild(node, visit)
   }
-  visit(source); for (const values of Object.values(found)) assert.equal(values.length, 1)
+  visit(source)
+  if (selectionReads) for (const name of ['selectionHelper', 'applicationSetup', 'selectionSetup', 'selectionWindowClear', 'selectionBeforeShow', 'selectionFlush']) assert.equal(found[name]?.length, 1, name)
+  for (const values of Object.values(found)) assert.equal(values.length, 1)
   return Object.fromEntries(Object.entries(found).map(([name, values]) => [name, values[0]]))
 }
 export function argumentCommand() {
