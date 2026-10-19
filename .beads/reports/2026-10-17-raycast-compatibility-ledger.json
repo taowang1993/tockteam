@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source3d644579: source-only512files/1024entries/16MiB intake with one total180s prepare deadline; built128/1152/16MiB unchanged. Parent110/independent8/noEmit0; pinned13/13 inert intake and unchanged1085files/10trees/13blobs. Two known remaining source gaps (Main generic OAuth, native-menu SVG); full member audit and native/guarded/real-command/build/stage/installed/notices/human acceptance remain incomplete.",
+  "checkpoint": "Source42b0ddd1: closed Form picker selected-value/query separation and bounded composition event retirement; parent143/independent39/noEmit0. Pushed Form public REDs saved d76f3278 remain two failures (loss and cross-view borrowing). Three known remaining source gaps: Form navigation persistence, Main generic OAuth, native-menu SVG. The37-group/131-clause member evidence audit is in progress; native/guarded/real-command/full-root/build/stage/installed/notices/human acceptance remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -67,11 +67,11 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "2fbb3d975ef0aa014cfee7cb03580c71f89241f1f86048cd6d47655fa9dbb70b"
+      "sha256": "31bbbb0ad59b78537901d97a2b8cce744bc16e1f91555fda4643c6900c17d7a2"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
-      "sha256": "64e50c7d0bc6c0bd9a46081786655758024481d3269912d46c32f629acc67b7c"
+      "sha256": "900bce88d11d09cf356d99e47e3de7f06034f1b59890ca8000b948a124d2b62d"
     },
     {
       "path": "src/user-raycast-files.ts",
@@ -1011,7 +1011,7 @@
     },
     {
       "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
-      "sha256": "bd69bc98af96b23e49322e3e92d178df596c8fa80442d552aa9582418dc6b372"
+      "sha256": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee"
     },
     {
       "path": "tests/user-raycast-form-renderer.test.ts",
@@ -2328,6 +2328,10 @@
     {
       "path": "tests/user-raycast-source-deadline.test.ts",
       "sha256": "12ae2b4ec7941ecaa8ce515114b0cf6cc1b1604d83fcdfae21712688688df8ba"
+    },
+    {
+      "path": "tests/user-raycast-form-persistence.test.ts",
+      "sha256": "a661ace6d70286f4279dc1c2abc8cb50590675b511a2fe2a91db2df475e732c9"
     }
   ],
   "verification": {
@@ -8933,16 +8937,36 @@
       "fullAcceptance": false
     },
     "currentSourceGapDisposition": {
-      "sourceCommit": "3d644579ea202717ada978b00402df44857ea080",
+      "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
       "priorCensus": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
       "sourceCapacityResolved": ".beads/reports/2026-10-20-raycast-source-capacity.md",
-      "confirmedRemainingSourceGaps": 2,
+      "pickerValueResolved": ".beads/reports/2026-10-20-raycast-picker-selected-value.md",
+      "confirmedRemainingSourceGaps": 3,
       "knownGaps": [
+        "Pushed Form stored-value loss and cross-view borrowing",
         "Main generic OAuth registration/presenter",
         "Native-menu SVG"
       ],
       "allMembersAudited": false,
-      "pendingPolicy": "SDK-launched menu persistence/lifetime question has no answer",
+      "pendingPolicies": [
+        "SDK-launched menu persistence/lifetime",
+        "Unidentified pushed Form screen persistence"
+      ],
+      "fullAcceptance": false
+    },
+    "pickerSelectedValue": {
+      "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
+      "beads": "tockteam-qwzg.8.3.5.5",
+      "report": ".beads/reports/2026-10-20-raycast-picker-selected-value.md",
+      "proof": ".beads/reports/2026-10-20-raycast-picker-selected-value.json",
+      "confirmedFindings": 5,
+      "fixed": 5,
+      "openConfirmedIntroducedFindings": 0,
+      "parentPassed": 143,
+      "independentPassed": 39,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "realBrowserOrNativeAT": false,
       "fullAcceptance": false
     }
   },
@@ -9249,10 +9273,11 @@
         "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md",
         "generalRemoteImages": ".beads/reports/2026-10-19-raycast-remote-images.md",
         "finderIconImages": ".beads/reports/2026-10-19-raycast-file-icon-images.md",
-        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
+        "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
+        "selectedValue": ".beads/reports/2026-10-20-raycast-picker-selected-value.md"
       },
       "beads": "tockteam-qwzg.8.3.5",
-      "limitations": "Rich single/multi choice controls, shared icons, ranking/sections, keyboard/IME/focus/buttons/pending values/submission/validation and saturated-search reset have bounded source/JSDOM/offline first-party-child proof. Closed single selection is currently an input placeholder, so exact exposed selected-value and native/AT announcement remain concerns. Native separate-panel material, pixels, keyboard/accessibility, guarded screenshots, signed/installed and human acceptance remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme.",
+      "limitations": "Rich single/multi choice controls, shared icons, ranking/sections, keyboard/IME/focus/buttons/pending values/submission/validation and saturated-search reset have bounded source/JSDOM/offline first-party-child proof. Closed single selection is currently an input placeholder, so exact exposed selected-value and native/AT announcement remain concerns. Native separate-panel material, pixels, keyboard/accessibility, guarded screenshots, signed/installed and human acceptance remain open. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Source42b0ddd1 exposes a closed single picker selection through input.value while keeping canonical search separate; pre-edit/composition/dismissal event ownership has finite DOM proof. Native text-edit/IME/AT, guarded screenshots and installed/human acceptance remain unverified.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -9450,7 +9475,7 @@
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md"
       },
       "beads": "tockteam-qwzg.8.3.5",
-      "limitations": "Stable mounted-order storage, canonical dates and private file arrays have source checks; dynamic navigation identity, richer calendar behavior and final full Desktop/installed persistence remain unproven",
+      "limitations": "Root stable-mounted-order persistence remains supported by its existing bounded proofs. New public tests at d76f3278 reproduce two unfixed failures: accepted choices are lost when the same explicitly keyed pushed editor is reopened, and a different keyed editor can borrow those choices across a cold child restart. Stable dynamic identity design and the unidentified-screen policy remain unresolved. No ambiguous stored-value migration or route guessing is included. Full native/installed/human persistence acceptance remains open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -9462,7 +9487,9 @@
           "tests/user-raycast-form-persistence.test.ts:39",
           "tests/user-raycast-form-date.test.ts"
         ],
-        "confirmedGapIds": [],
+        "confirmedGapIds": [
+          "remembered-pushed-forms"
+        ],
         "freshTestsRun": false
       }
     },

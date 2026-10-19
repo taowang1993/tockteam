@@ -1,0 +1,1918 @@
+{
+  "schemaVersion": 1,
+  "beads": "tockteam-qwzg.8.3.5.5",
+  "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
+  "implementationCommits": [
+    "a02ab3bd3219e6e2c66bbfa2d5d1ff104a2b0b33",
+    "10dfbf2cf1d9abeda4e48d657b9d14b6081bfb0d",
+    "42b0ddd18fce3db9503b1471de383a3a8d1add3f"
+  ],
+  "sourcePins": [
+    {
+      "path": "src/launcher-user-raycast-fields.ts",
+      "sha256": "900bce88d11d09cf356d99e47e3de7f06034f1b59890ca8000b948a124d2b62d"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "sha256": "31bbbb0ad59b78537901d97a2b8cce744bc16e1f91555fda4643c6900c17d7a2"
+    },
+    {
+      "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "sha256": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee"
+    }
+  ],
+  "confirmedFindings": 5,
+  "fixed": 5,
+  "openConfirmedIntroducedFindings": 0,
+  "findings": [
+    {
+      "severity": "P2",
+      "title": "Closed single-choice selection existed only in placeholder text",
+      "origin": "Original audited implementation",
+      "impact": "The input-backed combobox exposed an empty value despite the visible selected title.",
+      "path": "src/launcher-user-raycast-fields.ts",
+      "status": "Fixed; public selected-value RED then GREEN. No real assistive-technology result claimed."
+    },
+    {
+      "severity": "P2",
+      "title": "Paste and other pre-edit paths could append to the selected display",
+      "origin": "Intermediate uncommitted patch",
+      "impact": "Opening only after input could turn the display label into part of a query.",
+      "path": "src/launcher-user-raycast-fields.ts",
+      "status": "Fixed by a single-choice beforeinput boundary; edit-source DOM checks pass. Native default edits are explicitly emulated by JSDOM."
+    },
+    {
+      "severity": "P2",
+      "title": "AltGraph text bypassed the initial keydown pre-edit path",
+      "origin": "Intermediate uncommitted patch",
+      "impact": "Layouts reporting Ctrl/Alt for text could edit the selected display before the query opened.",
+      "path": "src/launcher-user-raycast-fields.ts",
+      "status": "Fixed by replacing character-key enumeration with beforeinput. Simulated modifier/input events pass; actual international-layout typing remains unverified."
+    },
+    {
+      "severity": "P2",
+      "title": "An empty composition draft could retain the last committed query on close",
+      "origin": "Intermediate uncommitted patch",
+      "impact": "A DOM-only clear guard skipped the canonical query, leaving its owner/filter stale.",
+      "path": "src/launcher-user-raycast-fields.ts",
+      "status": "Public RED proved missing empty callback; clear now checks canonical query and DOM draft. GREEN."
+    },
+    {
+      "severity": "P2",
+      "title": "Late composition events reopened a dismissed picker",
+      "origin": "Source checkpoint a02ab3bd before final follow-up",
+      "impact": "Finishing composition after an outside dismissal reopened the popup and could dispatch a query after its reset.",
+      "path": "src/launcher-user-raycast-fields.ts",
+      "status": "Public RED confirmed reopening. Owned composition state retires late events while closed; both final-event orders, composition beforeinput, forced final input, callback silence and explicit reopening pass."
+    }
+  ],
+  "behavior": {
+    "closedValue": "Selected title through input.value",
+    "canonicalQuery": "Existing field.searchText, independent from display",
+    "beforeEdit": "beforeinput plus compositionstart",
+    "close": "Clear canonical query even when current composition text is empty; deferred reset retains existing action/queue ownership",
+    "dismissedComposition": "Ignore late input/compositionend and composing beforeinput while dismissed; explicit reopening resets the local composition state",
+    "preserved": [
+      "Open query/caret/focus through source patches",
+      "Selected-label changes and removed-option retained label",
+      "Local/custom filtering, search callback ordering and pending/saturated resets",
+      "Existing TagPicker chips, ordered selection and remove focus",
+      "Field information/error descriptions, current disabled/loading/icon behavior"
+    ],
+    "newRuntimeOrDependency": false
+  },
+  "red": {
+    "label": "picker-value-helper-red-20261020-a",
+    "exitCode": 1,
+    "scope": "Original public DOM failure:12passed/1failed; selected value empty instead of English.",
+    "stats": {
+      "tests": 13,
+      "pass": 12,
+      "fail": 1,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-helper-red-20261020-a --test tests/user-raycast-form-choice-picker-renderer.test.ts",
+    "manifestPath": "/tmp/picker-value-helper-red-20261020-a-manifest.json",
+    "manifestSha256": "50a93c92af73c31a85e600711c176e21aa4945f09981acc585bc876f44d64710",
+    "manifest": {
+      "files": [
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "09a14ab85ab01935b77f57e6cd24cbd2b2d26051825487ff7e5a2339da75c76c"
+        }
+      ],
+      "args": [
+        "--test",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "rootPath": "/tmp/picker-value-helper-red-20261020-a-root.json",
+    "rootSha256": "ebe60bad4eae1fe049a5ae49e5afc4d9f6d3f46a6e9db4aecc03dfac866f54c1",
+    "root": {
+      "wrapper": 97839,
+      "rootGroup": 97840,
+      "log": "/tmp/picker-value-helper-red-20261020-a.log",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "log": "/tmp/picker-value-helper-red-20261020-a.log",
+    "logSha256": "c42b82ac74301eb205a757f7591d4b4f082fc7b5962c3dd0834aa2e3bdc92c58"
+  },
+  "beforeInputRed": {
+    "label": "picker-beforeinput-parent-red-20261020-a",
+    "exitCode": 1,
+    "scope": "Removed only pre-edit hook from parent-owned patch to verify the new event-boundary regression; first edit-source case failed. Hook restored afterward.",
+    "stats": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-beforeinput-parent-red-20261020-a --test --test-concurrency=1 --test-timeout=30000 --test-name-pattern=closed picker text edits tests/user-raycast-form-choice-picker-renderer.test.ts",
+    "manifestPath": "/tmp/picker-beforeinput-parent-red-20261020-a-manifest.json",
+    "manifestSha256": "b2a95a097282048f6153e36d5e21adcee69125f2d1e871a917b4f8401553445b",
+    "manifest": {
+      "files": [
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "ca73b5b61f9aa6e126c41b4b20410407f4d30607bc3f9dd3cf7b237b3789cab2"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=30000",
+        "--test-name-pattern=closed picker text edits",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "rootPath": "/tmp/picker-beforeinput-parent-red-20261020-a-root.json",
+    "rootSha256": "2095c034854d1d0cdc62af458ac6754e6e1c9ccbc2fe38d31e3cfd067c58c975",
+    "root": {
+      "wrapper": 98158,
+      "rootGroup": 98159,
+      "log": "/tmp/picker-beforeinput-parent-red-20261020-a.log",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "log": "/tmp/picker-beforeinput-parent-red-20261020-a.log",
+    "logSha256": "98a39a84d3768ec5a06adfdcf82512d26099614c642d680b716dcfef2c0b4796"
+  },
+  "emptyCompositionRed": {
+    "label": "picker-composition-close-parent-red-20261020-a",
+    "exitCode": 1,
+    "scope": "Expected real-query/empty-reset callbacks but received only the real query.",
+    "stats": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-composition-close-parent-red-20261020-a --test --test-concurrency=1 --test-timeout=30000 --test-name-pattern=closing during an empty composition tests/user-raycast-form-choice-picker-renderer.test.ts",
+    "manifestPath": "/tmp/picker-composition-close-parent-red-20261020-a-manifest.json",
+    "manifestSha256": "4b74092374f07019d2ce96151e718a190ea292b1940a161e15eed6458952fd2a",
+    "manifest": {
+      "files": [
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "5e64b28dd185814aea8838c38c067888c21c6b22b2f149c761a56afd1896863d"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=30000",
+        "--test-name-pattern=closing during an empty composition",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "rootPath": "/tmp/picker-composition-close-parent-red-20261020-a-root.json",
+    "rootSha256": "ab8de40ad0a727d8dc4262d44e5868a7ebb937b8b1ff65a2e32e26ded06b53fe",
+    "root": {
+      "wrapper": 98275,
+      "rootGroup": 98276,
+      "log": "/tmp/picker-composition-close-parent-red-20261020-a.log",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "log": "/tmp/picker-composition-close-parent-red-20261020-a.log",
+    "logSha256": "0ea2fe83d6420f8a1adb24998025e940dbdfa59a99813f24f96e7cbe412255bc"
+  },
+  "endBeforeCloseRed": {
+    "label": "picker-composition-end-close-parent-red-20261020-a",
+    "exitCode": 1,
+    "scope": "Compositionend before close also allowed its final input to reopen the popup; ownership now remains until dismissal.",
+    "stats": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-composition-end-close-parent-red-20261020-a --test --test-concurrency=1 --test-timeout=30000 --test-name-pattern=dismissing after compositionend tests/user-raycast-form-choice-picker-renderer.test.ts",
+    "manifestPath": "/tmp/picker-composition-end-close-parent-red-20261020-a-manifest.json",
+    "manifestSha256": "c21d22b1ddb6d69b77ba55fcb34d94ea92094bca9def1c759f72c762874f2cd7",
+    "manifest": {
+      "files": [
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=30000",
+        "--test-name-pattern=dismissing after compositionend",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "rootPath": "/tmp/picker-composition-end-close-parent-red-20261020-a-root.json",
+    "rootSha256": "08d7cd7b9490653d93c88e1bf40a223b549bfbe17407525d4c1bafc6735814ad",
+    "root": {
+      "wrapper": 98815,
+      "rootGroup": 98816,
+      "log": "/tmp/picker-composition-end-close-parent-red-20261020-a.log",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "log": "/tmp/picker-composition-end-close-parent-red-20261020-a.log",
+    "logSha256": "1c3a7e08b4adf0d06efd2d94b2d4c8e6aac6ae2672bedc738d74ec721ab85766"
+  },
+  "dismissalRed": {
+    "label": "picker-composition-dismiss-parent-red-20261020-a",
+    "exitCode": 1,
+    "scope": "Late composition event reopened the dismissed popup.",
+    "stats": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-composition-dismiss-parent-red-20261020-a --test --test-concurrency=1 --test-timeout=30000 --test-name-pattern=late composition events cannot reopen tests/user-raycast-form-choice-picker-renderer.test.ts",
+    "manifestPath": "/tmp/picker-composition-dismiss-parent-red-20261020-a-manifest.json",
+    "manifestSha256": "e7ad7e1912b3af9b9e849605f8c23a75abeadfcdaa2b4f34c276463694dff9ec",
+    "manifest": {
+      "files": [
+        {
+          "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "sha256": "6027fe117f7d95fa00de4dabef4b6e7988116b592ed49a2665fe4dbadb0bbb67"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=30000",
+        "--test-name-pattern=late composition events cannot reopen",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "rootPath": "/tmp/picker-composition-dismiss-parent-red-20261020-a-root.json",
+    "rootSha256": "a6b7eb193713e8cd7a0cd7429b886da8f80e0739a338a359455abd49f5b74a35",
+    "root": {
+      "wrapper": 98549,
+      "rootGroup": 98550,
+      "log": "/tmp/picker-composition-dismiss-parent-red-20261020-a.log",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ]
+    },
+    "log": "/tmp/picker-composition-dismiss-parent-red-20261020-a.log",
+    "logSha256": "3eb22f6d1658efdec77afad8c893adcc0f65c081e570b133cabb32b7fbbec0c2"
+  },
+  "verification": {
+    "parent": {
+      "label": "picker-value-parent-green-20261020-h",
+      "exitCode": 0,
+      "scope": "Final twelve-file first-party renderer/field/navigation regression;143passed,0failed/skipped.",
+      "stats": {
+        "tests": 143,
+        "pass": 143,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-green-20261020-h --test --test-concurrency=1 --test-timeout=30000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts tests/user-raycast-form-renderer.test.ts tests/user-raycast-form-navigation.test.ts tests/user-raycast-form-entry-focus.test.ts tests/user-raycast-form-activation.test.ts tests/user-raycast-form-date-renderer.test.ts tests/user-raycast-form-files-renderer.test.ts tests/user-raycast-dropdown-images-renderer.test.ts tests/user-raycast-renderer.test.ts tests/user-raycast-navigation-renderer.test.ts tests/user-raycast-collection-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-parent-green-20261020-h-manifest.json",
+      "manifestSha256": "774b3f96d4e5bad61a266c2c356fea41486822e57dec799e589cd13e1d58d068",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          },
+          {
+            "path": "tests/user-raycast-form-renderer.test.ts",
+            "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17"
+          },
+          {
+            "path": "tests/user-raycast-form-navigation.test.ts",
+            "sha256": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea"
+          },
+          {
+            "path": "tests/user-raycast-form-entry-focus.test.ts",
+            "sha256": "b1f8bb3f4c8b087da497b29e7f9b7357f4645144ad5987048e5a3c37cc6b8d63"
+          },
+          {
+            "path": "tests/user-raycast-form-activation.test.ts",
+            "sha256": "4b79e43a2a601bb8c4c9d7f9227e055ae3b29fb867e937aa4add020c4c86fe90"
+          },
+          {
+            "path": "tests/user-raycast-form-date-renderer.test.ts",
+            "sha256": "92bbca4ed448310631aa1ebb1215693284bfe637604da84d3a632ff9f968860b"
+          },
+          {
+            "path": "tests/user-raycast-form-files-renderer.test.ts",
+            "sha256": "c02136c339d4daa7098a22ee99fa0a7b22966eb8e74023af2a279d7b5f7bbe31"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+            "sha256": "7029bfb6598c7003ea3a9ff64d00b653d3019719f0f8ac5d23664555854605a5"
+          },
+          {
+            "path": "tests/user-raycast-renderer.test.ts",
+            "sha256": "fb5b3066c9e3ceb50551dd942203221a9894bf17d7a6c7c5fdc95b4cfde663b6"
+          },
+          {
+            "path": "tests/user-raycast-navigation-renderer.test.ts",
+            "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+          },
+          {
+            "path": "tests/user-raycast-collection-renderer.test.ts",
+            "sha256": "8b70857d21a22a1fee5a478dc011379c5cb293cc742c1f9db0a7cd19b9aaf79e"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-green-20261020-h-root.json",
+      "rootSha256": "ea47d3df8ef86f96950bbd096096542987034e973616823a04f6ec648d6240e3",
+      "root": {
+        "wrapper": 98821,
+        "rootGroup": 98822,
+        "log": "/tmp/picker-value-parent-green-20261020-h.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-parent-green-20261020-h.log",
+      "logSha256": "28a171b0c2c7cf8862a832cd34ef53323d15841b817da540f4a1a25970d02f36"
+    },
+    "typecheck": {
+      "label": "picker-value-parent-types-20261020-d",
+      "exitCode": 0,
+      "scope": "Final tsc --noEmit.",
+      "stats": {},
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-types-20261020-d node_modules/typescript/bin/tsc --noEmit",
+      "manifestPath": "/tmp/picker-value-parent-types-20261020-d-manifest.json",
+      "manifestSha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-types-20261020-d-root.json",
+      "rootSha256": "4849f2e76d87a8d1159bc4dfe1985e35d303fd3c63f3618f0729f5549174a4c6",
+      "root": {
+        "wrapper": 98825,
+        "rootGroup": 98826,
+        "log": "/tmp/picker-value-parent-types-20261020-d.log",
+        "files": []
+      },
+      "log": "/tmp/picker-value-parent-types-20261020-d.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent": {
+      "label": "picker-value-independent-final-20261020-e",
+      "exitCode": 0,
+      "scope": "Final independent picker + collection-dropdown selection with source/test pins captured before execution.",
+      "stats": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-independent-final-20261020-e --test --test-concurrency=2 --test-timeout=90000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-independent-final-20261020-e-manifest.json",
+      "manifestSha256": "0fb1318c52ed41d124890dec4116c468e6014e81d49b0f27d72da07a175b1962",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=90000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-independent-final-20261020-e-root.json",
+      "rootSha256": "6aa95e89aa91b02d95854a0f51b015cb93249c351b381f250fd052a91515920f",
+      "root": {
+        "wrapper": 98947,
+        "rootGroup": 98948,
+        "log": "/tmp/picker-value-independent-final-20261020-e.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-independent-final-20261020-e.log",
+      "logSha256": "41c6bb5563f29788f47192d408852bf0f2a6c7b6da60054d49e6b221428b97ec"
+    },
+    "countsOverlap": true
+  },
+  "earlierRuns": [
+    {
+      "label": "picker-value-parent-green-20261020-g",
+      "exitCode": 0,
+      "scope": "142/142before end-before-close regression.",
+      "stats": {
+        "tests": 142,
+        "pass": 142,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-green-20261020-g --test --test-concurrency=1 --test-timeout=30000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts tests/user-raycast-form-renderer.test.ts tests/user-raycast-form-navigation.test.ts tests/user-raycast-form-entry-focus.test.ts tests/user-raycast-form-activation.test.ts tests/user-raycast-form-date-renderer.test.ts tests/user-raycast-form-files-renderer.test.ts tests/user-raycast-dropdown-images-renderer.test.ts tests/user-raycast-renderer.test.ts tests/user-raycast-navigation-renderer.test.ts tests/user-raycast-collection-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-parent-green-20261020-g-manifest.json",
+      "manifestSha256": "d9edbc463a9a49489e02743a8e870aa966210c7533377c9d3387e592debc2f02",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "4768e4d69ddad24a68136961e5284a221610da24de340f5d1941c04406add8e9"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          },
+          {
+            "path": "tests/user-raycast-form-renderer.test.ts",
+            "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17"
+          },
+          {
+            "path": "tests/user-raycast-form-navigation.test.ts",
+            "sha256": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea"
+          },
+          {
+            "path": "tests/user-raycast-form-entry-focus.test.ts",
+            "sha256": "b1f8bb3f4c8b087da497b29e7f9b7357f4645144ad5987048e5a3c37cc6b8d63"
+          },
+          {
+            "path": "tests/user-raycast-form-activation.test.ts",
+            "sha256": "4b79e43a2a601bb8c4c9d7f9227e055ae3b29fb867e937aa4add020c4c86fe90"
+          },
+          {
+            "path": "tests/user-raycast-form-date-renderer.test.ts",
+            "sha256": "92bbca4ed448310631aa1ebb1215693284bfe637604da84d3a632ff9f968860b"
+          },
+          {
+            "path": "tests/user-raycast-form-files-renderer.test.ts",
+            "sha256": "c02136c339d4daa7098a22ee99fa0a7b22966eb8e74023af2a279d7b5f7bbe31"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+            "sha256": "7029bfb6598c7003ea3a9ff64d00b653d3019719f0f8ac5d23664555854605a5"
+          },
+          {
+            "path": "tests/user-raycast-renderer.test.ts",
+            "sha256": "fb5b3066c9e3ceb50551dd942203221a9894bf17d7a6c7c5fdc95b4cfde663b6"
+          },
+          {
+            "path": "tests/user-raycast-navigation-renderer.test.ts",
+            "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+          },
+          {
+            "path": "tests/user-raycast-collection-renderer.test.ts",
+            "sha256": "8b70857d21a22a1fee5a478dc011379c5cb293cc742c1f9db0a7cd19b9aaf79e"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-green-20261020-g-root.json",
+      "rootSha256": "2e16c184c2b23c6922df9e01c768cca06f154359f9f08fe4e56d052a017465a1",
+      "root": {
+        "wrapper": 98577,
+        "rootGroup": 98578,
+        "log": "/tmp/picker-value-parent-green-20261020-g.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-parent-green-20261020-g.log",
+      "logSha256": "73ddbcc9028066d12f59fdb39835ea842b17244df2c3acc544496cf0d1a43d0d"
+    },
+    {
+      "label": "picker-value-parent-types-20261020-c",
+      "exitCode": 0,
+      "scope": "Earlier noEmit.",
+      "stats": {},
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-types-20261020-c node_modules/typescript/bin/tsc --noEmit",
+      "manifestPath": "/tmp/picker-value-parent-types-20261020-c-manifest.json",
+      "manifestSha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-types-20261020-c-root.json",
+      "rootSha256": "abc27457ffbe02223ccd232fbe89f480159713ff1ad3b7169ba6e4d4500b0adf",
+      "root": {
+        "wrapper": 98581,
+        "rootGroup": 98583,
+        "log": "/tmp/picker-value-parent-types-20261020-c.log",
+        "files": []
+      },
+      "log": "/tmp/picker-value-parent-types-20261020-c.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "picker-value-independent-final-20261020-c",
+      "exitCode": 0,
+      "scope": "38/38before retaining composition ownership after compositionend.",
+      "stats": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-independent-final-20261020-c --test --test-concurrency=2 --test-timeout=90000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-independent-final-20261020-c-manifest.json",
+      "manifestSha256": "5a95d30b4c9724f0f654c8a4769c92f3924490e792eeb810bccc9ef99d7aaee3",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "4768e4d69ddad24a68136961e5284a221610da24de340f5d1941c04406add8e9"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=90000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-independent-final-20261020-c-root.json",
+      "rootSha256": "e18240b2c7de34c7b4dde75bcc662e395808e69764b2f0ce1694cb71e653c74f",
+      "root": {
+        "wrapper": 98700,
+        "rootGroup": 98701,
+        "log": "/tmp/picker-value-independent-final-20261020-c.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-independent-final-20261020-c.log",
+      "logSha256": "676de91f48cc3f3f00e9101821be642540d40eb742ab7a8ba228a22699d5fa3d"
+    },
+    {
+      "label": "picker-value-independent-final-20261020-d",
+      "exitCode": 0,
+      "scope": "Targeted end-before-close regression, superseded by final E.",
+      "stats": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-independent-final-20261020-d --test --test-concurrency=1 --test-timeout=90000 --test-name-pattern=dismissing after compositionend also retires its trailing input tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-independent-final-20261020-d-manifest.json",
+      "manifestSha256": "242fa463130d9f598943d18f09c3b6e237cc4118bf4b236fa9da603955f8d3ea",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "--test-name-pattern=dismissing after compositionend also retires its trailing input",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-independent-final-20261020-d-root.json",
+      "rootSha256": "e3c317182e0524ea588b4550f5f0cba706bdd79226938dced68f36d72f89d6b2",
+      "root": {
+        "wrapper": 98898,
+        "rootGroup": 98899,
+        "log": "/tmp/picker-value-independent-final-20261020-d.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-independent-final-20261020-d.log",
+      "logSha256": "b7c40116078dabdd076d8765c13ebac191f6d0beb580df7e5ddf65a88b4676c7"
+    },
+    {
+      "label": "picker-value-parent-green-20261020-a",
+      "exitCode": 1,
+      "scope": "32/35passed; one new fixture incorrectly expected no callbacks with searchable:true, and two old assertions expected placeholder/empty presentation. Corrected expectations without suppressing real callbacks.",
+      "stats": {
+        "tests": 35,
+        "pass": 32,
+        "fail": 3,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-green-20261020-a --test --test-concurrency=1 --test-timeout=30000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-parent-green-20261020-a-manifest.json",
+      "manifestSha256": "f6f01c94ae75ec2f018bc1599e5945a7f00b686e473fd5d8e6d2f19e25841edd",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "9521e4656f7f6e01e9eae2e4df8428177b47653ea193d0d4544972bcea5bdba0"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-green-20261020-a-root.json",
+      "rootSha256": "edff5f8f1355af1123d4aa0f56451abbbd35380c84fd98c284ccd3b9f80cd9fe",
+      "root": {
+        "wrapper": 98079,
+        "rootGroup": 98080,
+        "log": "/tmp/picker-value-parent-green-20261020-a.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-parent-green-20261020-a.log",
+      "logSha256": "e1afcaaef21854f24f25631b7ffdb5bf4245a43cf250e33696995d354eaf2db7"
+    },
+    {
+      "label": "picker-value-parent-green-20261020-b",
+      "exitCode": 0,
+      "scope": "35/35before new pre-edit test.",
+      "stats": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-green-20261020-b --test --test-concurrency=1 --test-timeout=30000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-parent-green-20261020-b-manifest.json",
+      "manifestSha256": "36d98d499af542393d529541589c0a72e96f4d47296c989f0e6b42b55c04f8be",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "3ef0b277445a2d22fd916d13d998c80a514222b37b3f1f5e5e1dd70799c6f629"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-green-20261020-b-root.json",
+      "rootSha256": "2db9987f924ddb72fbf6371424ac080be5900c5606329919b1c0c4b1fe32fcec",
+      "root": {
+        "wrapper": 98101,
+        "rootGroup": 98102,
+        "log": "/tmp/picker-value-parent-green-20261020-b.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-parent-green-20261020-b.log",
+      "logSha256": "418a035aa7b9b3203a57480e88866e612e263dd179b38e6922a08a2268a03ced"
+    },
+    {
+      "label": "picker-value-parent-green-20261020-c",
+      "exitCode": 0,
+      "scope": "36/36before empty composition close test.",
+      "stats": {
+        "tests": 36,
+        "pass": 36,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-green-20261020-c --test --test-concurrency=1 --test-timeout=30000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-parent-green-20261020-c-manifest.json",
+      "manifestSha256": "e031545fef4bcac6238b6c92367f8f25bcebd49ba6b2f99c417f7107c64fccac",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "ca73b5b61f9aa6e126c41b4b20410407f4d30607bc3f9dd3cf7b237b3789cab2"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-green-20261020-c-root.json",
+      "rootSha256": "3d937a4d6df5bdc6a60f49a8e99941c1ee978d9e74f7826a57173849905e374b",
+      "root": {
+        "wrapper": 98135,
+        "rootGroup": 98136,
+        "log": "/tmp/picker-value-parent-green-20261020-c.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-parent-green-20261020-c.log",
+      "logSha256": "5fedac2419f118ba7f2fd228e479295a0d1b1ab24a7fe76e6831d2f01f41c262"
+    },
+    {
+      "label": "picker-value-parent-green-20261020-d",
+      "exitCode": 0,
+      "scope": "140/140before empty composition close guard.",
+      "stats": {
+        "tests": 140,
+        "pass": 140,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-green-20261020-d --test --test-concurrency=1 --test-timeout=30000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts tests/user-raycast-form-renderer.test.ts tests/user-raycast-form-navigation.test.ts tests/user-raycast-form-entry-focus.test.ts tests/user-raycast-form-activation.test.ts tests/user-raycast-form-date-renderer.test.ts tests/user-raycast-form-files-renderer.test.ts tests/user-raycast-dropdown-images-renderer.test.ts tests/user-raycast-renderer.test.ts tests/user-raycast-navigation-renderer.test.ts tests/user-raycast-collection-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-parent-green-20261020-d-manifest.json",
+      "manifestSha256": "a4c275cbef5c73541492ce7bf9a75a703aa3eddb55ff6b5b0307a3ad3519f1d3",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "ca73b5b61f9aa6e126c41b4b20410407f4d30607bc3f9dd3cf7b237b3789cab2"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          },
+          {
+            "path": "tests/user-raycast-form-renderer.test.ts",
+            "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17"
+          },
+          {
+            "path": "tests/user-raycast-form-navigation.test.ts",
+            "sha256": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea"
+          },
+          {
+            "path": "tests/user-raycast-form-entry-focus.test.ts",
+            "sha256": "b1f8bb3f4c8b087da497b29e7f9b7357f4645144ad5987048e5a3c37cc6b8d63"
+          },
+          {
+            "path": "tests/user-raycast-form-activation.test.ts",
+            "sha256": "4b79e43a2a601bb8c4c9d7f9227e055ae3b29fb867e937aa4add020c4c86fe90"
+          },
+          {
+            "path": "tests/user-raycast-form-date-renderer.test.ts",
+            "sha256": "92bbca4ed448310631aa1ebb1215693284bfe637604da84d3a632ff9f968860b"
+          },
+          {
+            "path": "tests/user-raycast-form-files-renderer.test.ts",
+            "sha256": "c02136c339d4daa7098a22ee99fa0a7b22966eb8e74023af2a279d7b5f7bbe31"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+            "sha256": "7029bfb6598c7003ea3a9ff64d00b653d3019719f0f8ac5d23664555854605a5"
+          },
+          {
+            "path": "tests/user-raycast-renderer.test.ts",
+            "sha256": "fb5b3066c9e3ceb50551dd942203221a9894bf17d7a6c7c5fdc95b4cfde663b6"
+          },
+          {
+            "path": "tests/user-raycast-navigation-renderer.test.ts",
+            "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+          },
+          {
+            "path": "tests/user-raycast-collection-renderer.test.ts",
+            "sha256": "8b70857d21a22a1fee5a478dc011379c5cb293cc742c1f9db0a7cd19b9aaf79e"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-green-20261020-d-root.json",
+      "rootSha256": "973608a08a9e5e3bd3aa1cbe515689c0005dafb9f9d8449cfde3408e6c525ffb",
+      "root": {
+        "wrapper": 98164,
+        "rootGroup": 98165,
+        "log": "/tmp/picker-value-parent-green-20261020-d.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-parent-green-20261020-d.log",
+      "logSha256": "4e628a48e91dba2a526a5054e56864d521e7bf1e2deac533a4288e566c8ef579"
+    },
+    {
+      "label": "picker-value-parent-types-20261020-a",
+      "exitCode": 0,
+      "scope": "Earlier noEmit.",
+      "stats": {},
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-types-20261020-a node_modules/typescript/bin/tsc --noEmit",
+      "manifestPath": "/tmp/picker-value-parent-types-20261020-a-manifest.json",
+      "manifestSha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-types-20261020-a-root.json",
+      "rootSha256": "6c407b66fbbeaa1b292fa64032a1a7b56d9b5a11e0e55290cf570b905cb3c144",
+      "root": {
+        "wrapper": 98168,
+        "rootGroup": 98169,
+        "log": "/tmp/picker-value-parent-types-20261020-a.log",
+        "files": []
+      },
+      "log": "/tmp/picker-value-parent-types-20261020-a.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "picker-value-parent-green-20261020-e",
+      "exitCode": 0,
+      "scope": "141/141before trailing composition regression.",
+      "stats": {
+        "tests": 141,
+        "pass": 141,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-green-20261020-e --test --test-concurrency=1 --test-timeout=30000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts tests/user-raycast-form-renderer.test.ts tests/user-raycast-form-navigation.test.ts tests/user-raycast-form-entry-focus.test.ts tests/user-raycast-form-activation.test.ts tests/user-raycast-form-date-renderer.test.ts tests/user-raycast-form-files-renderer.test.ts tests/user-raycast-dropdown-images-renderer.test.ts tests/user-raycast-renderer.test.ts tests/user-raycast-navigation-renderer.test.ts tests/user-raycast-collection-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-parent-green-20261020-e-manifest.json",
+      "manifestSha256": "ac60346dc3ded6359a5ed7a6fcfa0b81b43e27db953d8e592ef1f0db714c5a3c",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "5e64b28dd185814aea8838c38c067888c21c6b22b2f149c761a56afd1896863d"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          },
+          {
+            "path": "tests/user-raycast-form-renderer.test.ts",
+            "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17"
+          },
+          {
+            "path": "tests/user-raycast-form-navigation.test.ts",
+            "sha256": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea"
+          },
+          {
+            "path": "tests/user-raycast-form-entry-focus.test.ts",
+            "sha256": "b1f8bb3f4c8b087da497b29e7f9b7357f4645144ad5987048e5a3c37cc6b8d63"
+          },
+          {
+            "path": "tests/user-raycast-form-activation.test.ts",
+            "sha256": "4b79e43a2a601bb8c4c9d7f9227e055ae3b29fb867e937aa4add020c4c86fe90"
+          },
+          {
+            "path": "tests/user-raycast-form-date-renderer.test.ts",
+            "sha256": "92bbca4ed448310631aa1ebb1215693284bfe637604da84d3a632ff9f968860b"
+          },
+          {
+            "path": "tests/user-raycast-form-files-renderer.test.ts",
+            "sha256": "c02136c339d4daa7098a22ee99fa0a7b22966eb8e74023af2a279d7b5f7bbe31"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+            "sha256": "7029bfb6598c7003ea3a9ff64d00b653d3019719f0f8ac5d23664555854605a5"
+          },
+          {
+            "path": "tests/user-raycast-renderer.test.ts",
+            "sha256": "fb5b3066c9e3ceb50551dd942203221a9894bf17d7a6c7c5fdc95b4cfde663b6"
+          },
+          {
+            "path": "tests/user-raycast-navigation-renderer.test.ts",
+            "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07"
+          },
+          {
+            "path": "tests/user-raycast-collection-renderer.test.ts",
+            "sha256": "8b70857d21a22a1fee5a478dc011379c5cb293cc742c1f9db0a7cd19b9aaf79e"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-green-20261020-e-root.json",
+      "rootSha256": "b0738992cc666d20d926bae2affa83a977abcfee1f86308dc6b90ddcaeb4eecb",
+      "root": {
+        "wrapper": 98280,
+        "rootGroup": 98281,
+        "log": "/tmp/picker-value-parent-green-20261020-e.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts",
+          "tests/user-raycast-form-renderer.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-form-entry-focus.test.ts",
+          "tests/user-raycast-form-activation.test.ts",
+          "tests/user-raycast-form-date-renderer.test.ts",
+          "tests/user-raycast-form-files-renderer.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/user-raycast-navigation-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-parent-green-20261020-e.log",
+      "logSha256": "9d8bf626ede4574722e26117845aeda5886cffb330391842295da4d9dc0431b6"
+    },
+    {
+      "label": "picker-value-parent-types-20261020-b",
+      "exitCode": 0,
+      "scope": "Earlier noEmit.",
+      "stats": {},
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-types-20261020-b node_modules/typescript/bin/tsc --noEmit",
+      "manifestPath": "/tmp/picker-value-parent-types-20261020-b-manifest.json",
+      "manifestSha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-types-20261020-b-root.json",
+      "rootSha256": "091935529e83086626a887fdef06a46b4cb805a29bfba7894d01b15e8a42832c",
+      "root": {
+        "wrapper": 98288,
+        "rootGroup": 98289,
+        "log": "/tmp/picker-value-parent-types-20261020-b.log",
+        "files": []
+      },
+      "log": "/tmp/picker-value-parent-types-20261020-b.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "picker-value-parent-green-20261020-f",
+      "exitCode": 0,
+      "scope": "Focused38/38before expanding the late beforeinput event assertion.",
+      "stats": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-parent-green-20261020-f --test --test-concurrency=1 --test-timeout=30000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-parent-green-20261020-f-manifest.json",
+      "manifestSha256": "6d9f349cdbbf30068ac129effd08c1c9b2409215fb0e37a2d09d5f674bfde12e",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "6027fe117f7d95fa00de4dabef4b6e7988116b592ed49a2665fe4dbadb0bbb67"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-parent-green-20261020-f-root.json",
+      "rootSha256": "c3e069174e8b614e3af3563990ec3e7c166cd959d0ccf72f162fcdd015084700",
+      "root": {
+        "wrapper": 98567,
+        "rootGroup": 98568,
+        "log": "/tmp/picker-value-parent-green-20261020-f.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-parent-green-20261020-f.log",
+      "logSha256": "e3c146a54aa4824977f8f00fa5733b9e7e7a1776f48f541a0b25a5cc8430a7ea"
+    },
+    {
+      "label": "picker-value-independent-final-20261020-a",
+      "exitCode": 0,
+      "scope": "Historical36/36; its raw test manifest differs from B/C. Production source was not execution-time pinned, so no final-source claim follows.",
+      "stats": {
+        "tests": 36,
+        "pass": 36,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-independent-final-20261020-a --test --test-concurrency=2 --test-timeout=90000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-independent-final-20261020-a-manifest.json",
+      "manifestSha256": "c5ac4e91e00c123a4f976d45acce2ff8624df61b3a6e193d947569b0c890836d",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "ca73b5b61f9aa6e126c41b4b20410407f4d30607bc3f9dd3cf7b237b3789cab2"
+          },
+          {
+            "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+            "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=90000",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-independent-final-20261020-a-root.json",
+      "rootSha256": "a24d8013bc5362273d0752d5fc7090038498748b9e5ff96a286499f52f2c68c9",
+      "root": {
+        "wrapper": 98269,
+        "rootGroup": 98270,
+        "log": "/tmp/picker-value-independent-final-20261020-a.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts",
+          "tests/user-raycast-search-dropdown-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-independent-final-20261020-a.log",
+      "logSha256": "ddb027687197192e098452c2a8ec6142b183bc377ec586c7e3345eeed2a7f825"
+    },
+    {
+      "label": "picker-value-independent-final-20261020-b",
+      "exitCode": 0,
+      "scope": "One new empty-composition-close test against the prior source checkpoint. Not final dismissal proof.",
+      "stats": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-independent-final-20261020-b --test --test-concurrency=2 --test-timeout=90000 --test-name-pattern=closing during an empty composition draft still resets the last committed query tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "manifestPath": "/tmp/picker-value-independent-final-20261020-b-manifest.json",
+      "manifestSha256": "10de8ebb05d2ff250d9c8372e88189957546dd9441cf44ba997068357150b903",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+            "sha256": "5e64b28dd185814aea8838c38c067888c21c6b22b2f149c761a56afd1896863d"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=90000",
+          "--test-name-pattern=closing during an empty composition draft still resets the last committed query",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/picker-value-independent-final-20261020-b-root.json",
+      "rootSha256": "78144406a70e203e6af31e9fccf96e3b0dcd3c4badb2b0865cb3c83852d90648",
+      "root": {
+        "wrapper": 98394,
+        "rootGroup": 98395,
+        "log": "/tmp/picker-value-independent-final-20261020-b.log",
+        "files": [
+          "tests/user-raycast-form-choice-picker-renderer.test.ts"
+        ]
+      },
+      "log": "/tmp/picker-value-independent-final-20261020-b.log",
+      "logSha256": "37bf2c597d92c0181adcad0e31204966a2ae0fd84612b20b4c5e7d6e12f0878b"
+    }
+  ],
+  "review": {
+    "review": {
+      "baseline": "10dfbf2cf1d9abeda4e48d657b9d14b6081bfb0d",
+      "final_commit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
+      "scope": [
+        "src/launcher-user-raycast-fields.ts",
+        "src/user-raycast-renderer.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "references_applied": [
+        "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+      ],
+      "final_path_sha256": {
+        "src/launcher-user-raycast-fields.ts": "900bce88d11d09cf356d99e47e3de7f06034f1b59890ca8000b948a124d2b62d",
+        "src/user-raycast-renderer.ts": "31bbbb0ad59b78537901d97a2b8cce744bc16e1f91555fda4643c6900c17d7a2",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee"
+      },
+      "confirmed_findings": {
+        "count": 0,
+        "items": []
+      },
+      "review_limits": [
+        "The renderer tests use JSDOM and emulate native edits; they do not prove real-browser or real-IME ordering.",
+        "No native, GUI, account, installed-product, or accessibility-assistive-technology verification was performed."
+      ]
+    },
+    "verification_phases": {
+      "A": {
+        "label": "picker-value-independent-final-20261020-a",
+        "scope": "Full picker and search-dropdown renderer selection, historical snapshot",
+        "result": "36 passed",
+        "input_test_sha256": {
+          "tests/user-raycast-form-choice-picker-renderer.test.ts": "ca73b5b61f9aa6e126c41b4b20410407f4d30607bc3f9dd3cf7b237b3789cab2",
+          "tests/user-raycast-search-dropdown-renderer.test.ts": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+        },
+        "pin_correction": "A's picker-test hash predates the appended empty-composition-close test. Its manifest does not pin production-source hashes. Treat A as a historical test run only; do not claim its source bytes match B, C, D, or E.",
+        "artifacts_sha256": {
+          "log": "ddb027687197192e098452c2a8ec6142b183bc377ec586c7e3345eeed2a7f825",
+          "root": "a24d8013bc5362273d0752d5fc7090038498748b9e5ff96a286499f52f2c68c9",
+          "manifest": "c5ac4e91e00c123a4f976d45acce2ff8624df61b3a6e193d947569b0c890836d"
+        },
+        "process_custody": {
+          "wrapper_pid": 98269,
+          "wrapper_probe": "ESRCH",
+          "negative_root_group": -98270,
+          "negative_root_group_probe": "ESRCH",
+          "probes": "Each checked once after its run"
+        }
+      },
+      "B": {
+        "label": "picker-value-independent-final-20261020-b",
+        "scope": "Empty-composition-draft close/reset regression only; source preceded the composition-dismissal fix",
+        "result": "1 passed",
+        "input_test_sha256": {
+          "tests/user-raycast-form-choice-picker-renderer.test.ts": "5e64b28dd185814aea8838c38c067888c21c6b22b2f149c761a56afd1896863d"
+        },
+        "artifacts_sha256": {
+          "log": "37bf2c597d92c0181adcad0e31204966a2ae0fd84612b20b4c5e7d6e12f0878b",
+          "root": "78144406a70e203e6af31e9fccf96e3b0dcd3c4badb2b0865cb3c83852d90648",
+          "manifest": "10de8ebb05d2ff250d9c8372e88189957546dd9441cf44ba997068357150b903"
+        },
+        "process_custody": {
+          "wrapper_pid": 98394,
+          "wrapper_probe": "ESRCH",
+          "negative_root_group": -98395,
+          "negative_root_group_probe": "ESRCH",
+          "probes": "Each checked once after its run"
+        }
+      },
+      "C": {
+        "label": "picker-value-independent-final-20261020-c",
+        "scope": "Full picker and search-dropdown renderer selection before composition ownership was retained after compositionend",
+        "result": "38 passed",
+        "pre_run_source_sha256": {
+          "src/launcher-user-raycast-fields.ts": "6b919f2880aa99dbb95db8c6c8bc32332acce3b2101473f278ef7227b4fde681",
+          "src/user-raycast-renderer.ts": "31bbbb0ad59b78537901d97a2b8cce744bc16e1f91555fda4643c6900c17d7a2",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts": "4768e4d69ddad24a68136961e5284a221610da24de340f5d1941c04406add8e9"
+        },
+        "artifacts_sha256": {
+          "log": "676de91f48cc3f3f00e9101821be642540d40eb742ab7a8ba228a22699d5fa3d",
+          "root": "e18240b2c7de34c7b4dde75bcc662e395808e69764b2f0ce1694cb71e653c74f",
+          "manifest": "5a95d30b4c9724f0f654c8a4769c92f3924490e792eeb810bccc9ef99d7aaee3"
+        },
+        "process_custody": {
+          "wrapper_pid": 98700,
+          "wrapper_probe": "ESRCH",
+          "negative_root_group": -98701,
+          "negative_root_group_probe": "ESRCH",
+          "probes": "Each checked once after its run"
+        }
+      },
+      "D": {
+        "label": "picker-value-independent-final-20261020-d",
+        "scope": "Only 'dismissing after compositionend also retires its trailing input', using the retained-owned-composition fix",
+        "result": "1 passed",
+        "pre_run_source_sha256": {
+          "src/launcher-user-raycast-fields.ts": "900bce88d11d09cf356d99e47e3de7f06034f1b59890ca8000b948a124d2b62d",
+          "src/user-raycast-renderer.ts": "31bbbb0ad59b78537901d97a2b8cce744bc16e1f91555fda4643c6900c17d7a2",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee"
+        },
+        "artifacts_sha256": {
+          "log": "b7c40116078dabdd076d8765c13ebac191f6d0beb580df7e5ddf65a88b4676c7",
+          "root": "e3c317182e0524ea588b4550f5f0cba706bdd79226938dced68f36d72f89d6b2",
+          "manifest": "242fa463130d9f598943d18f09c3b6e237cc4118bf4b236fa9da603955f8d3ea"
+        },
+        "process_custody": {
+          "wrapper_pid": 98898,
+          "wrapper_probe": "ESRCH",
+          "negative_root_group": -98899,
+          "negative_root_group_probe": "ESRCH",
+          "probes": "Each checked once after its run"
+        }
+      },
+      "E": {
+        "label": "picker-value-independent-final-20261020-e",
+        "scope": "Full picker and search-dropdown renderer selection on final commit 42b0ddd1",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs picker-value-independent-final-20261020-e --test --test-concurrency=2 --test-timeout=90000 tests/user-raycast-form-choice-picker-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts",
+        "result": {
+          "tests": 39,
+          "passed": 39,
+          "failed": 0,
+          "skipped": 0,
+          "exit_code": 0
+        },
+        "pre_run_source_sha256": {
+          "src/launcher-user-raycast-fields.ts": "900bce88d11d09cf356d99e47e3de7f06034f1b59890ca8000b948a124d2b62d",
+          "src/user-raycast-renderer.ts": "31bbbb0ad59b78537901d97a2b8cce744bc16e1f91555fda4643c6900c17d7a2",
+          "tests/user-raycast-form-choice-picker-renderer.test.ts": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee",
+          "tests/user-raycast-search-dropdown-renderer.test.ts": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f"
+        },
+        "artifacts_sha256": {
+          "log": "41c6bb5563f29788f47192d408852bf0f2a6c7b6da60054d49e6b221428b97ec",
+          "root": "6aa95e89aa91b02d95854a0f51b015cb93249c351b381f250fd052a91515920f",
+          "manifest": "0fb1318c52ed41d124890dec4116c468e6014e81d49b0f27d72da07a175b1962"
+        },
+        "process_custody": {
+          "wrapper_pid": 98947,
+          "wrapper_probe": "ESRCH",
+          "negative_root_group": -98948,
+          "negative_root_group_probe": "ESRCH",
+          "probes": "Each checked once after its run"
+        }
+      }
+    },
+    "parent_reported_checks_not_independently_run": {
+      "focused_regressions": "143 passed",
+      "typecheck": "noEmit exit 0"
+    },
+    "historical_reds_addressed": [
+      "Parent reproduced dismissal during owned composition followed by late input/end; final code keeps dismissed ownership and suppresses post-close edits.",
+      "Parent reproduced compositionend before outside dismissal followed by a trailing input; final code retains ownership after compositionend until close, then suppresses the trailing edit."
+    ]
+  },
+  "cleanup": {
+    "parent": [
+      {
+        "path": "/tmp/picker-value-parent-process-audit-20261020-a.json",
+        "sha256": "93a20aa0a51c1ed146a2136db8d2d0c8ece624991bff60100accd35b5ed8ca96",
+        "evidence": {
+          "scope": "Each listed new parent wrapper/root/group checked once after its terminal result. No internal fixture or earlier helper/historical process identity re-probed.",
+          "rows": [
+            {
+              "label": "picker-value-parent-green-20261020-a",
+              "root": {
+                "wrapper": 98079,
+                "rootGroup": 98080,
+                "log": "/tmp/picker-value-parent-green-20261020-a.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts",
+                  "tests/user-raycast-search-dropdown-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98079,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98080,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98080,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-green-20261020-b",
+              "root": {
+                "wrapper": 98101,
+                "rootGroup": 98102,
+                "log": "/tmp/picker-value-parent-green-20261020-b.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts",
+                  "tests/user-raycast-search-dropdown-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98101,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98102,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98102,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-green-20261020-c",
+              "root": {
+                "wrapper": 98135,
+                "rootGroup": 98136,
+                "log": "/tmp/picker-value-parent-green-20261020-c.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts",
+                  "tests/user-raycast-search-dropdown-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98135,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98136,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98136,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-beforeinput-parent-red-20261020-a",
+              "root": {
+                "wrapper": 98158,
+                "rootGroup": 98159,
+                "log": "/tmp/picker-beforeinput-parent-red-20261020-a.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98158,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98159,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98159,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-green-20261020-d",
+              "root": {
+                "wrapper": 98164,
+                "rootGroup": 98165,
+                "log": "/tmp/picker-value-parent-green-20261020-d.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts",
+                  "tests/user-raycast-search-dropdown-renderer.test.ts",
+                  "tests/user-raycast-form-renderer.test.ts",
+                  "tests/user-raycast-form-navigation.test.ts",
+                  "tests/user-raycast-form-entry-focus.test.ts",
+                  "tests/user-raycast-form-activation.test.ts",
+                  "tests/user-raycast-form-date-renderer.test.ts",
+                  "tests/user-raycast-form-files-renderer.test.ts",
+                  "tests/user-raycast-dropdown-images-renderer.test.ts",
+                  "tests/user-raycast-renderer.test.ts",
+                  "tests/user-raycast-navigation-renderer.test.ts",
+                  "tests/user-raycast-collection-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98164,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98165,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98165,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-types-20261020-a",
+              "root": {
+                "wrapper": 98168,
+                "rootGroup": 98169,
+                "log": "/tmp/picker-value-parent-types-20261020-a.log",
+                "files": []
+              },
+              "probes": [
+                {
+                  "pid": 98168,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98169,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98169,
+                  "code": "ESRCH"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tmp/picker-value-parent-process-audit-20261020-b.json",
+        "sha256": "eb71f0b1829137e3153b935531a3428c2934dd6dd23239d1097835fe84d8f6f3",
+        "evidence": {
+          "rows": [
+            {
+              "label": "picker-composition-close-parent-red-20261020-a",
+              "root": {
+                "wrapper": 98275,
+                "rootGroup": 98276,
+                "log": "/tmp/picker-composition-close-parent-red-20261020-a.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98275,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98276,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98276,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-green-20261020-e",
+              "root": {
+                "wrapper": 98280,
+                "rootGroup": 98281,
+                "log": "/tmp/picker-value-parent-green-20261020-e.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts",
+                  "tests/user-raycast-search-dropdown-renderer.test.ts",
+                  "tests/user-raycast-form-renderer.test.ts",
+                  "tests/user-raycast-form-navigation.test.ts",
+                  "tests/user-raycast-form-entry-focus.test.ts",
+                  "tests/user-raycast-form-activation.test.ts",
+                  "tests/user-raycast-form-date-renderer.test.ts",
+                  "tests/user-raycast-form-files-renderer.test.ts",
+                  "tests/user-raycast-dropdown-images-renderer.test.ts",
+                  "tests/user-raycast-renderer.test.ts",
+                  "tests/user-raycast-navigation-renderer.test.ts",
+                  "tests/user-raycast-collection-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98280,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98281,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98281,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-types-20261020-b",
+              "root": {
+                "wrapper": 98288,
+                "rootGroup": 98289,
+                "log": "/tmp/picker-value-parent-types-20261020-b.log",
+                "files": []
+              },
+              "probes": [
+                {
+                  "pid": 98288,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98289,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98289,
+                  "code": "ESRCH"
+                }
+              ]
+            }
+          ],
+          "scope": "Only these three new parent wrappers, roots and groups checked once; no internal, helper, historical or previously audited PID re-probed."
+        }
+      },
+      {
+        "path": "/tmp/picker-value-parent-process-audit-20261020-c.json",
+        "sha256": "5cb3a0374b8733e16f7b366287a8bb94adf4531c9956d4b3f1a0a242422e2e7d",
+        "evidence": {
+          "rows": [
+            {
+              "label": "picker-composition-dismiss-parent-red-20261020-a",
+              "root": {
+                "wrapper": 98549,
+                "rootGroup": 98550,
+                "log": "/tmp/picker-composition-dismiss-parent-red-20261020-a.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98549,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98550,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98550,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-green-20261020-f",
+              "root": {
+                "wrapper": 98567,
+                "rootGroup": 98568,
+                "log": "/tmp/picker-value-parent-green-20261020-f.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts",
+                  "tests/user-raycast-search-dropdown-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98567,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98568,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98568,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-green-20261020-g",
+              "root": {
+                "wrapper": 98577,
+                "rootGroup": 98578,
+                "log": "/tmp/picker-value-parent-green-20261020-g.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts",
+                  "tests/user-raycast-search-dropdown-renderer.test.ts",
+                  "tests/user-raycast-form-renderer.test.ts",
+                  "tests/user-raycast-form-navigation.test.ts",
+                  "tests/user-raycast-form-entry-focus.test.ts",
+                  "tests/user-raycast-form-activation.test.ts",
+                  "tests/user-raycast-form-date-renderer.test.ts",
+                  "tests/user-raycast-form-files-renderer.test.ts",
+                  "tests/user-raycast-dropdown-images-renderer.test.ts",
+                  "tests/user-raycast-renderer.test.ts",
+                  "tests/user-raycast-navigation-renderer.test.ts",
+                  "tests/user-raycast-collection-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98577,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98578,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98578,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-types-20261020-c",
+              "root": {
+                "wrapper": 98581,
+                "rootGroup": 98583,
+                "log": "/tmp/picker-value-parent-types-20261020-c.log",
+                "files": []
+              },
+              "probes": [
+                {
+                  "pid": 98581,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98583,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98583,
+                  "code": "ESRCH"
+                }
+              ]
+            }
+          ],
+          "scope": "Only these four new parent wrappers, roots and groups checked once; no internal, helper, historical or previously audited PID re-probed."
+        }
+      },
+      {
+        "path": "/tmp/picker-value-parent-process-audit-20261020-d.json",
+        "sha256": "b74e9397b59baf39dc254927e659742bbc0ee78e44831799409bb9b29ac2e29d",
+        "evidence": {
+          "rows": [
+            {
+              "label": "picker-composition-end-close-parent-red-20261020-a",
+              "root": {
+                "wrapper": 98815,
+                "rootGroup": 98816,
+                "log": "/tmp/picker-composition-end-close-parent-red-20261020-a.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98815,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98816,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98816,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-green-20261020-h",
+              "root": {
+                "wrapper": 98821,
+                "rootGroup": 98822,
+                "log": "/tmp/picker-value-parent-green-20261020-h.log",
+                "files": [
+                  "tests/user-raycast-form-choice-picker-renderer.test.ts",
+                  "tests/user-raycast-search-dropdown-renderer.test.ts",
+                  "tests/user-raycast-form-renderer.test.ts",
+                  "tests/user-raycast-form-navigation.test.ts",
+                  "tests/user-raycast-form-entry-focus.test.ts",
+                  "tests/user-raycast-form-activation.test.ts",
+                  "tests/user-raycast-form-date-renderer.test.ts",
+                  "tests/user-raycast-form-files-renderer.test.ts",
+                  "tests/user-raycast-dropdown-images-renderer.test.ts",
+                  "tests/user-raycast-renderer.test.ts",
+                  "tests/user-raycast-navigation-renderer.test.ts",
+                  "tests/user-raycast-collection-renderer.test.ts"
+                ]
+              },
+              "probes": [
+                {
+                  "pid": 98821,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98822,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98822,
+                  "code": "ESRCH"
+                }
+              ]
+            },
+            {
+              "label": "picker-value-parent-types-20261020-d",
+              "root": {
+                "wrapper": 98825,
+                "rootGroup": 98826,
+                "log": "/tmp/picker-value-parent-types-20261020-d.log",
+                "files": []
+              },
+              "probes": [
+                {
+                  "pid": 98825,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": 98826,
+                  "code": "ESRCH"
+                },
+                {
+                  "pid": -98826,
+                  "code": "ESRCH"
+                }
+              ]
+            }
+          ],
+          "scope": "Only these three new parent wrappers, roots and groups checked once; no earlier identities re-probed."
+        }
+      }
+    ],
+    "helper": {
+      "wrapper": 97839,
+      "group": -97840,
+      "source": "Helper reported one-time ESRCH for wrapper and negative group only; no positive-root probe claimed."
+    },
+    "independent": "Independent receipt records its own once-only probes; parent did not repeat them.",
+    "limits": "No historical process or fixture-owned child identity re-probed. All test wrappers were terminal before their recorded audit."
+  },
+  "sources": [
+    {
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#combobox",
+      "supports": "Input-backed combobox value derives from input.value; placeholder is a data-entry hint, not the selected value."
+    },
+    {
+      "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+      "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+      "lines": [
+        299,
+        309,
+        374,
+        376
+      ],
+      "supports": "Approved Form activation model and title/selection accessibility contract."
+    }
+  ],
+  "authority": {
+    "actualExtensionOrSDKExecution": false,
+    "gui": false,
+    "nativeAT": false,
+    "account": false,
+    "keychain": false,
+    "clipboard": false,
+    "installedAppChanged": false,
+    "productBuildStage": false,
+    "push": false
+  },
+  "remaining": [
+    "Pushed Form persistence loss/cross-view borrowing remains reproduced by two intentionally failing public tests in d76f3278; no Form fix or unkeyed identity policy is included.",
+    "Generic Main OAuth and native-menu SVG source gaps.",
+    "Unanswered SDK-menu persistence/lifetime question and unidentified Form screen policy.",
+    "Guarded screenshots, actual browser/native text-edit/IME/AT behavior, current full Desktop/installed, real-command matrix, full-root/build/stage, licensing/notices and human acceptance."
+  ],
+  "fullAcceptance": false
+}
