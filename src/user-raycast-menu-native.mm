@@ -5,6 +5,7 @@
 #include <cstring>
 #include <memory>
 #include "user-raycast-menu-raster.h"
+#include "user-raycast-menu-artwork.h"
 #include "user-raycast-menu-reconcile.h"
 
 static const size_t WireBytes = 2 * 1024 * 1024;
@@ -79,25 +80,10 @@ static NSData *artworkRaster(NSString *source, NSUInteger *pixels, NSUInteger *w
   }
   return nil;
 }
-static BOOL artwork(id value, NSUInteger *bytes, NSUInteger *pixels) {
-  if (value == NSNull.null) return YES;
-  if (!exact(value, @[@"light", @"dark", @"fallbackLight", @"fallbackDark", @"templateLight", @"templateDark", @"fallbackTemplateLight", @"fallbackTemplateDark", @"orientationLight", @"orientationDark", @"fallbackOrientationLight", @"fallbackOrientationDark", @"tintLight", @"tintDark", @"mask"])) return NO;
-  for (NSString *key in @[@"light", @"dark", @"fallbackLight", @"fallbackDark"]) {
-    if (!text(value[key], 87416, NULL)) return NO;
-    if ([value[key] length]) { NSUInteger area = 0; if (!artworkRaster(value[key], &area)) return NO; *pixels += area; *bytes += [value[key] length]; }
-    if (*pixels > 1024 * 1024 || *bytes > 256 * 1024) return NO;
-  }
-  for (NSString *key in @[@"templateLight", @"templateDark", @"fallbackTemplateLight", @"fallbackTemplateDark"]) if (!boolean(value[key])) return NO;
-  for (NSString *key in @[@"orientationLight", @"orientationDark", @"fallbackOrientationLight", @"fallbackOrientationDark"]) {
-    id number = value[key]; if (![number isKindOfClass:NSNumber.class] || boolean(number) || [number doubleValue] != [number intValue] || [number intValue] < 1 || [number intValue] > 8) return NO;
-  }
-  for (NSString *key in @[@"tintLight", @"tintDark"]) if (!text(value[key], 9, NULL) || ([value[key] length] && !match(value[key], @"^#[0-9a-f]{8}$"))) return NO;
-  return [@[@"", @"circle", @"roundedRectangle"] containsObject:value[@"mask"]];
-}
 static BOOL rows(id value, NSUInteger depth, NSUInteger nesting, NSUInteger *count, NSUInteger *items, NSUInteger *bytes, NSUInteger *imageBytes, NSUInteger *pixels, NSMutableSet *handles) {
   if (![value isKindOfClass:NSArray.class] || [value count] > 512 || depth > 16) return NO;
   for (id row in value) {
-    if (!exact(row, @[@"kind", @"title", @"subtitle", @"tooltip", @"symbol", @"artwork", @"alternate", @"key", @"modifiers", @"eventId", @"children"]) || ++*count > 512 || !artwork(row[@"artwork"], imageBytes, pixels)) return NO;
+    if (!exact(row, @[@"kind", @"title", @"subtitle", @"tooltip", @"symbol", @"artwork", @"alternate", @"key", @"modifiers", @"eventId", @"children"]) || ++*count > 512 || !UserRaycastMenuArtwork::validate(row[@"artwork"], imageBytes, pixels)) return NO;
     NSString *kind = row[@"kind"];
     if (![@[@"item", @"heading", @"separator", @"submenu"] containsObject:kind] || !boolean(row[@"alternate"])) return NO;
     for (NSString *key in @[@"title", @"subtitle", @"tooltip", @"symbol", @"key", @"eventId"]) {
@@ -126,7 +112,7 @@ static NSDictionary *decode(NSString *wire) {
   id snapshot = [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
   if (!exact(snapshot, @[@"generation", @"title", @"tooltip", @"symbol", @"artwork", @"image", @"loading", @"busy", @"placeholder", @"rows"])) return nil;
   NSUInteger count = 0, items = 0, bytes = 0, imageBytes = 0, pixels = 0;
-  if (!artwork(snapshot[@"artwork"], &imageBytes, &pixels)) return nil;
+  if (!UserRaycastMenuArtwork::validate(snapshot[@"artwork"], &imageBytes, &pixels)) return nil;
   if (!text(snapshot[@"generation"], 128, NULL) || !match(snapshot[@"generation"], @"^[a-f0-9-]{36}$") || !boolean(snapshot[@"loading"]) || !boolean(snapshot[@"busy"]) || !boolean(snapshot[@"placeholder"])) return nil;
   for (NSString *key in @[@"title", @"tooltip", @"symbol"]) if (!text(snapshot[key], [key isEqualToString:@"tooltip"] ? 4096 : 512, &bytes)) return nil;
   if ([snapshot[@"symbol"] length] && !match(snapshot[@"symbol"], @"^[a-z0-9.]{1,128}$")) return nil;
