@@ -1,0 +1,918 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "Owned first-party real-Node TLS, HTTPS, WebSocket and UDP characterization",
+  "sourceCommit": "b22b4b9a908f1d624b1ad95985a253b552b9fc9d",
+  "beads": "tockteam-qwzg.8.36",
+  "goalComplete": false,
+  "requirementAuditComplete": false,
+  "scope": {
+    "testOnly": true,
+    "productionChanges": false,
+    "newDependency": false,
+    "privateFirstPartyRuntimeBuild": true,
+    "actualSelectedManagerChild": true,
+    "loopbackOnly": true,
+    "privateCertificateOnly": true,
+    "systemTrustOrKeychain": false,
+    "insecureTlsEnvironment": false,
+    "thirdPartyExtensionExecuted": false,
+    "nativeProvidersDeniedAndUnusedInNewFixtures": true,
+    "guiOrElectron": false,
+    "productBuildStageInstall": false,
+    "pushed": false
+  },
+  "runtime": {
+    "node": "24.20.0",
+    "sqlite": "3.53.4",
+    "binaryPath": ".stage/node-runtime/bin/node",
+    "binarySha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "certificateGenerator": "/usr/bin/openssl (LibreSSL 3.3.6)"
+  },
+  "sourcePins": [
+    {
+      "path": "tests/fixtures/user-raycast-node-network.ts",
+      "sha256": "32fd3d1b30c494861785895fb2eefdc029762c12e12cca1dc073c64be759f200"
+    },
+    {
+      "path": "tests/user-raycast-node-tls.test.ts",
+      "sha256": "3b995bf641eab568496d6518d75d53b1562c7f83defb11e5b6a0b10e0a453d8d"
+    },
+    {
+      "path": "tests/user-raycast-node-websocket.test.ts",
+      "sha256": "149071b1b4722b708db426fefbe93923c4c900d1fc676d97a7c66138e115084d"
+    },
+    {
+      "path": "tests/user-raycast-node-dgram.test.ts",
+      "sha256": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e"
+    },
+    {
+      "path": "tests/user-raycast-node-network-retirement.test.ts",
+      "sha256": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2"
+    }
+  ],
+  "existingPinsUnchanged": 449,
+  "receipts": [
+    {
+      "label": "raycast-node-tls-characterization-20261019",
+      "rootPath": "/tmp/raycast-node-tls-characterization-20261019-root.json",
+      "rootSha256": "835c69b67e4a080e2e74140fc9dd688ccfbfc330796ee3e77acab690a96e0e5b",
+      "manifestPath": "/tmp/raycast-node-tls-characterization-20261019-manifest.json",
+      "manifestSha256": "80b5c688bde2a2764f9cb69249adc4f0942bf0cc4dae7ecd4bd7a3b708f177cb",
+      "logPath": "/tmp/raycast-node-tls-characterization-20261019.log",
+      "logSha256": "cc1db4edc46eab60cc5878994328e827d1935c3d970cb02b54ea9592570423ea",
+      "root": {
+        "wrapper": 192,
+        "rootGroup": 193,
+        "log": "/tmp/raycast-node-tls-characterization-20261019.log",
+        "files": [
+          "tests/user-raycast-node-tls.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-tls.test.ts",
+          "sha256": "ef85abe4c0af228df97ae605540828fea4d72367fefe2c359e6d8f25786e0b56"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-timeout=35000",
+        "--test-reporter=spec",
+        "tests/user-raycast-node-tls.test.ts"
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "Parent terminal: private-key permission fixture assertion, not production RED",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-tls-characterization2-20261019",
+      "rootPath": "/tmp/raycast-node-tls-characterization2-20261019-root.json",
+      "rootSha256": "9ae49f69bad5bd7ad3c5414d8cb42d61feda2bdcc036356d872ef4534d0802cd",
+      "manifestPath": "/tmp/raycast-node-tls-characterization2-20261019-manifest.json",
+      "manifestSha256": "80b5c688bde2a2764f9cb69249adc4f0942bf0cc4dae7ecd4bd7a3b708f177cb",
+      "logPath": "/tmp/raycast-node-tls-characterization2-20261019.log",
+      "logSha256": "ec807f6bf778b5daa653cd8ed6ffc16b77604b0509bf6abb64be1cde0ab572bd",
+      "root": {
+        "wrapper": 210,
+        "rootGroup": 211,
+        "log": "/tmp/raycast-node-tls-characterization2-20261019.log",
+        "files": [
+          "tests/user-raycast-node-tls.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-tls.test.ts",
+          "sha256": "ef85abe4c0af228df97ae605540828fea4d72367fefe2c359e6d8f25786e0b56"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-timeout=35000",
+        "--test-reporter=spec",
+        "tests/user-raycast-node-tls.test.ts"
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "Parent terminal",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-websocket-characterization-20261019",
+      "rootPath": "/tmp/raycast-node-websocket-characterization-20261019-root.json",
+      "rootSha256": "af82bd072b77eb6190007850cf0c65ba2fd4a5d08684ee9fb211bf681b7aaa3c",
+      "manifestPath": "/tmp/raycast-node-websocket-characterization-20261019-manifest.json",
+      "manifestSha256": "93ddbcfc08afab9b237c2f6f4c842daec74ed7d885fd4764ca820b2313d19204",
+      "logPath": "/tmp/raycast-node-websocket-characterization-20261019.log",
+      "logSha256": "6d2645cc696d011c97a5f521c0bd1971b9f74bc82d9965c4ba073983d434488c",
+      "root": {
+        "wrapper": 618,
+        "rootGroup": 619,
+        "log": "/tmp/raycast-node-websocket-characterization-20261019.log",
+        "files": [
+          "tests/user-raycast-node-websocket.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-websocket.test.ts",
+          "sha256": "d98b730315c3e4f1e338e38873e59eab17f31bb3265335c10ef3ccceb53bc017"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "--test-reporter=spec",
+        "tests/user-raycast-node-websocket.test.ts"
+      ],
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "Parent terminal; pre-hardening retirement could be satisfied by peer idle timeout",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-dgram-characterization-20261019",
+      "rootPath": "/tmp/raycast-node-dgram-characterization-20261019-root.json",
+      "rootSha256": "5850cff4cb58fe6f100f5dbd06083d226a616c6a121e97c9ed609b35d59ad0db",
+      "manifestPath": "/tmp/raycast-node-dgram-characterization-20261019-manifest.json",
+      "manifestSha256": "4a307dada7cf1f166f9e95cc28ebf91929515b5ca6eba90fe821f1b88c74bb87",
+      "logPath": "/tmp/raycast-node-dgram-characterization-20261019.log",
+      "logSha256": "7e83a19f4b56e7c48749b6cc1ece9f6bb0df3c814d261a861f65ba324eb49d41",
+      "root": {
+        "wrapper": 490,
+        "rootGroup": 491,
+        "log": "/tmp/raycast-node-dgram-characterization-20261019.log",
+        "files": [
+          "tests/user-raycast-node-dgram.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-dgram.test.ts",
+          "sha256": "ad2522ed47ac06fb93604906a6ae8816e31cc23a929c6a0ca34d5081783192f9"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-timeout=20000",
+        "tests/user-raycast-node-dgram.test.ts"
+      ],
+      "counts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "Agent terminal report; 32KiB EMSGSIZE and duplicate probe close in teardown",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-dgram-characterization-r2-20261019",
+      "rootPath": "/tmp/raycast-node-dgram-characterization-r2-20261019-root.json",
+      "rootSha256": "f1f8c965be508117e7b792220d88bc567a71dca16385e7a6eb0a4a5170d10320",
+      "manifestPath": "/tmp/raycast-node-dgram-characterization-r2-20261019-manifest.json",
+      "manifestSha256": "3cac65fdb5220c2a1d5360daf1a6476086b08d91adbab0a260127321f8732820",
+      "logPath": "/tmp/raycast-node-dgram-characterization-r2-20261019.log",
+      "logSha256": "33e630f8b8476e5bce24549df336527ae748e6fc9bd7d3fc6f08371d930ca1ac",
+      "root": {
+        "wrapper": 536,
+        "rootGroup": 539,
+        "log": "/tmp/raycast-node-dgram-characterization-r2-20261019.log",
+        "files": [
+          "tests/user-raycast-node-dgram.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-dgram.test.ts",
+          "sha256": "357d1c2615c95579835ccfb32959cbe261f489b4c725b1b6c786e1e9e9c1e39e"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-timeout=20000",
+        "tests/user-raycast-node-dgram.test.ts"
+      ],
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "Agent terminal report; duplicate closed-probe address inspection in teardown",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-dgram-characterization-r3-20261019",
+      "rootPath": "/tmp/raycast-node-dgram-characterization-r3-20261019-root.json",
+      "rootSha256": "8261fefca619efb413e4ac6f92c268ba5d750822eaefaccb3c738c05406f605c",
+      "manifestPath": "/tmp/raycast-node-dgram-characterization-r3-20261019-manifest.json",
+      "manifestSha256": "5ee6dc4515f41fd911f538d99c47b1add08ee07c781a5dcda85a761f77b911ed",
+      "logPath": "/tmp/raycast-node-dgram-characterization-r3-20261019.log",
+      "logSha256": "a143cdfcfce5404922ccadf86293e7ae32878671c26bd7e50b544a16a9ea72be",
+      "root": {
+        "wrapper": 571,
+        "rootGroup": 572,
+        "log": "/tmp/raycast-node-dgram-characterization-r3-20261019.log",
+        "files": [
+          "tests/user-raycast-node-dgram.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-dgram.test.ts",
+          "sha256": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-timeout=20000",
+        "tests/user-raycast-node-dgram.test.ts"
+      ],
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "Agent terminal report",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-network-retirement-characterization-20261019",
+      "rootPath": "/tmp/raycast-node-network-retirement-characterization-20261019-root.json",
+      "rootSha256": "e3127a13e4815bc9c9ce2c1c1bc6bd5b88e0460163c11364f4303d1346206f36",
+      "manifestPath": "/tmp/raycast-node-network-retirement-characterization-20261019-manifest.json",
+      "manifestSha256": "5443663f47c455cb5e469c6c4023a966b9f2695f59e34573a26d0fda017b48ae",
+      "logPath": "/tmp/raycast-node-network-retirement-characterization-20261019.log",
+      "logSha256": "1f6bc204f11216670e4884b71e3dcb8d1d15c019e9a5911e71282bedc1b1cea7",
+      "root": {
+        "wrapper": 480,
+        "rootGroup": 481,
+        "log": "/tmp/raycast-node-network-retirement-characterization-20261019.log",
+        "files": [
+          "tests/user-raycast-node-network-retirement.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-network-retirement.test.ts",
+          "sha256": "65dd80b24f52e01c6d660ccd18eba3d75eb5fb822c64291d619c92d74c2bf8b0"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-node-network-retirement.test.ts"
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "exitEvidence": "Agent terminal report; ready/patch observation ordering assertion",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-network-retirement-characterization-20261019-02",
+      "rootPath": "/tmp/raycast-node-network-retirement-characterization-20261019-02-root.json",
+      "rootSha256": "47e86e544483fc8933d82186adee86c4c8568b37b6dcab52e0460b497a625614",
+      "manifestPath": "/tmp/raycast-node-network-retirement-characterization-20261019-02-manifest.json",
+      "manifestSha256": "89d83ce8dcb96e44b476ca7247e2278009a13807071a04411871a450df8ed38c",
+      "logPath": "/tmp/raycast-node-network-retirement-characterization-20261019-02.log",
+      "logSha256": "11671233db1fe7c648f13562a6abde1fcc8835ab0b1c8f376745c36670f1b915",
+      "root": {
+        "wrapper": 559,
+        "rootGroup": 561,
+        "log": "/tmp/raycast-node-network-retirement-characterization-20261019-02.log",
+        "files": [
+          "tests/user-raycast-node-network-retirement.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-network-retirement.test.ts",
+          "sha256": "ffd06e8feddf4972ff275749a02bead8b6843b354f7ccb913b6a92fce358c02f"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "tests/user-raycast-node-network-retirement.test.ts"
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "Agent terminal report",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-network-focused-20261019",
+      "rootPath": "/tmp/raycast-node-network-focused-20261019-root.json",
+      "rootSha256": "7070a96b49977493bd3e0b4847ca5ffa7b8aa1423418d94d4b556588485cfdc5",
+      "manifestPath": "/tmp/raycast-node-network-focused-20261019-manifest.json",
+      "manifestSha256": "ed1fce703665d07157ecd0ad7cf89c9700628539650aa24a7552dcf56f246969",
+      "logPath": "/tmp/raycast-node-network-focused-20261019.log",
+      "logSha256": "bf1c65bc39426b78fc4ce6e24f63e4a8029f750df23649dc728eb20ef95a4598",
+      "root": {
+        "wrapper": 837,
+        "rootGroup": 838,
+        "log": "/tmp/raycast-node-network-focused-20261019.log",
+        "files": [
+          "tests/user-raycast-node-tls.test.ts",
+          "tests/user-raycast-node-websocket.test.ts",
+          "tests/user-raycast-node-dgram.test.ts",
+          "tests/user-raycast-node-network-retirement.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-tls.test.ts",
+          "sha256": "3b995bf641eab568496d6518d75d53b1562c7f83defb11e5b6a0b10e0a453d8d"
+        },
+        {
+          "path": "tests/user-raycast-node-websocket.test.ts",
+          "sha256": "149071b1b4722b708db426fefbe93923c4c900d1fc676d97a7c66138e115084d"
+        },
+        {
+          "path": "tests/user-raycast-node-dgram.test.ts",
+          "sha256": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e"
+        },
+        {
+          "path": "tests/user-raycast-node-network-retirement.test.ts",
+          "sha256": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=40000",
+        "--test-reporter=spec",
+        "tests/user-raycast-node-tls.test.ts",
+        "tests/user-raycast-node-websocket.test.ts",
+        "tests/user-raycast-node-dgram.test.ts",
+        "tests/user-raycast-node-network-retirement.test.ts"
+      ],
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "Parent terminal",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-network-typecheck-20261019",
+      "rootPath": "/tmp/raycast-node-network-typecheck-20261019-root.json",
+      "rootSha256": "3b94a19fe0d0e2fe6c197d99eb94b8ae42714bdfbfbf40a56e58321ebb25aa74",
+      "manifestPath": "/tmp/raycast-node-network-typecheck-20261019-manifest.json",
+      "manifestSha256": "272c6c9b974215e4a7a0289bc48e87c44fdc68462c6b4ad824bfe391645aacf0",
+      "logPath": "/tmp/raycast-node-network-typecheck-20261019.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root": {
+        "wrapper": 867,
+        "rootGroup": 870,
+        "log": "/tmp/raycast-node-network-typecheck-20261019.log",
+        "files": []
+      },
+      "files": [],
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "counts": {},
+      "exitCode": 0,
+      "exitEvidence": "Parent terminal",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-network-related-20261019",
+      "rootPath": "/tmp/raycast-node-network-related-20261019-root.json",
+      "rootSha256": "a5b07d5c469f76c0cb2dcef24072bb2882c6a60a349fa40480276a31c7cae9ba",
+      "manifestPath": "/tmp/raycast-node-network-related-20261019-manifest.json",
+      "manifestSha256": "6ecb30ff82be48bb9c2084a8bb05470624932c7c6a05361912a179ef76cdac41",
+      "logPath": "/tmp/raycast-node-network-related-20261019.log",
+      "logSha256": "b15477557bbe616371e5579905f6c119e6807cc94151d9e16f52cab6817c1eb2",
+      "root": {
+        "wrapper": 994,
+        "rootGroup": 995,
+        "log": "/tmp/raycast-node-network-related-20261019.log",
+        "files": [
+          "tests/user-raycast-node-runtime.test.ts",
+          "tests/user-raycast-runtime.test.ts",
+          "tests/user-raycast-native-context.test.ts",
+          "tests/user-raycast-command-owner-runtime.test.ts",
+          "tests/user-raycast-command-target-runtime.test.ts",
+          "tests/user-raycast-node-tls.test.ts",
+          "tests/user-raycast-node-websocket.test.ts",
+          "tests/user-raycast-node-dgram.test.ts",
+          "tests/user-raycast-node-network-retirement.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-runtime.test.ts",
+          "sha256": "a699fcdff7c91fb7c731e2836dd1f0ae04e45816323f2ce003dc47b91f77dbc7"
+        },
+        {
+          "path": "tests/user-raycast-runtime.test.ts",
+          "sha256": "309747a2f391aa0b091f15cc553ba5b540cfe5e6ebda7dd0987d1332ba2f3422"
+        },
+        {
+          "path": "tests/user-raycast-native-context.test.ts",
+          "sha256": "80645a446120ea5e18f48aa51771bdb186d9ac0e95d86084b05706ce8cc144f8"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-runtime.test.ts",
+          "sha256": "2bfbfd3519a583dc70d879de5f7811dffa7007018252ec06b044f17a103d7ec5"
+        },
+        {
+          "path": "tests/user-raycast-command-target-runtime.test.ts",
+          "sha256": "0e37656e8b316297a1913a90be97078964f3dc0e42079b9e870e38343afe8d54"
+        },
+        {
+          "path": "tests/user-raycast-node-tls.test.ts",
+          "sha256": "3b995bf641eab568496d6518d75d53b1562c7f83defb11e5b6a0b10e0a453d8d"
+        },
+        {
+          "path": "tests/user-raycast-node-websocket.test.ts",
+          "sha256": "149071b1b4722b708db426fefbe93923c4c900d1fc676d97a7c66138e115084d"
+        },
+        {
+          "path": "tests/user-raycast-node-dgram.test.ts",
+          "sha256": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e"
+        },
+        {
+          "path": "tests/user-raycast-node-network-retirement.test.ts",
+          "sha256": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=40000",
+        "--test-reporter=spec",
+        "tests/user-raycast-node-runtime.test.ts",
+        "tests/user-raycast-runtime.test.ts",
+        "tests/user-raycast-native-context.test.ts",
+        "tests/user-raycast-command-owner-runtime.test.ts",
+        "tests/user-raycast-command-target-runtime.test.ts",
+        "tests/user-raycast-node-tls.test.ts",
+        "tests/user-raycast-node-websocket.test.ts",
+        "tests/user-raycast-node-dgram.test.ts",
+        "tests/user-raycast-node-network-retirement.test.ts"
+      ],
+      "counts": {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "Parent terminal",
+      "rootReceiptContainsExitCode": false
+    },
+    {
+      "label": "raycast-node-network-independent-20261019",
+      "rootPath": "/tmp/raycast-node-network-independent-20261019-root.json",
+      "rootSha256": "e40000c1c74154c90f906328f626118fedd97d0cb93f5840abd43363d1d9ae88",
+      "manifestPath": "/tmp/raycast-node-network-independent-20261019-manifest.json",
+      "manifestSha256": "141408520bda09b9c3b0301018570120261f7800cabe1d6651aa21eace8d4159",
+      "logPath": "/tmp/raycast-node-network-independent-20261019.log",
+      "logSha256": "868cc302ec053abce0636566a0d8e69b6536f6206894be45f8928cc875b3a697",
+      "root": {
+        "wrapper": 1197,
+        "rootGroup": 1198,
+        "log": "/tmp/raycast-node-network-independent-20261019.log",
+        "files": [
+          "tests/user-raycast-node-tls.test.ts",
+          "tests/user-raycast-node-websocket.test.ts",
+          "tests/user-raycast-node-dgram.test.ts",
+          "tests/user-raycast-node-network-retirement.test.ts"
+        ]
+      },
+      "files": [
+        {
+          "path": "tests/user-raycast-node-tls.test.ts",
+          "sha256": "3b995bf641eab568496d6518d75d53b1562c7f83defb11e5b6a0b10e0a453d8d"
+        },
+        {
+          "path": "tests/user-raycast-node-websocket.test.ts",
+          "sha256": "149071b1b4722b708db426fefbe93923c4c900d1fc676d97a7c66138e115084d"
+        },
+        {
+          "path": "tests/user-raycast-node-dgram.test.ts",
+          "sha256": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e"
+        },
+        {
+          "path": "tests/user-raycast-node-network-retirement.test.ts",
+          "sha256": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-concurrency=4",
+        "--test-timeout=90000",
+        "tests/user-raycast-node-tls.test.ts",
+        "tests/user-raycast-node-websocket.test.ts",
+        "tests/user-raycast-node-dgram.test.ts",
+        "tests/user-raycast-node-network-retirement.test.ts"
+      ],
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "exitEvidence": "Independent reviewer terminal report",
+      "rootReceiptContainsExitCode": false
+    }
+  ],
+  "behaviors": [
+    "The actual selected no-view child exchanges 7 exact binary TLS bytes with fixture-only CA trust; absent trust fails DEPTH_ZERO_SELF_SIGNED_CERT and wrong servername fails ERR_TLS_CERT_ALTNAME_INVALID. Numeric loopback connections avoid outside DNS.",
+    "HTTPS transfers exactly 2,097,152 independently generated bytes with SHA256 ef0069aea8ac485d4af08e1814f9ce03a22851c231c32313a95e9b4fe5dfc68b. The fixture observes 32 write backpressure/drain cycles. AbortController produces AbortError and closes a held HTTPS response.",
+    "The built-in global WebSocket sends a masked 32,768-byte binary frame to an independent bounded RFC6455 peer; two fragmented server frames reassemble exactly. Close1000/reason/wasClean/CLOSED and HTTP403 refusal error/close1006 are asserted.",
+    "A selected view keeps a WebSocket open. Manager.close retires the child; the peer observes end then close before its timeout. Fixture timeout count must remain zero.",
+    "Real node:dgram exchanges exact 8,192-byte binary UDP packets on127.0.0.1, verifies source address/port and local close plus post-close ERR_SOCKET_DGRAM_NOT_RUNNING. Closing a view frees its exact bound UDP port for parent rebind.",
+    "A ready List view owns two authenticated connections simultaneously: direct TLS and a held HTTPS response. Manager.close precedes assertion of both peer closes and held response closure; teardown cannot manufacture this success."
+  ],
+  "review": {
+    "allThreeReferencesApplied": true,
+    "independentFinalTests": 6,
+    "independentFinalExitCode": 0,
+    "remainingConfirmedFindings": 0,
+    "productionFindings": 0,
+    "fixedHarnessFindings": 2,
+    "characterizationNotProductionRed": true,
+    "forcedCertificateStopRefusalInduced": false
+  },
+  "cleanup": {
+    "auditedAt": "2026-10-19T08:32:30.599Z",
+    "recordedIdentities": [
+      192,
+      193,
+      195,
+      210,
+      211,
+      213,
+      216,
+      480,
+      481,
+      483,
+      486,
+      490,
+      491,
+      496,
+      498,
+      536,
+      539,
+      545,
+      547,
+      559,
+      561,
+      563,
+      568,
+      571,
+      572,
+      577,
+      579,
+      618,
+      619,
+      624,
+      626,
+      837,
+      838,
+      845,
+      847,
+      857,
+      858,
+      859,
+      860,
+      863,
+      865,
+      867,
+      870,
+      994,
+      995,
+      1013,
+      1014,
+      1015,
+      1017,
+      1022,
+      1023,
+      1024,
+      1025,
+      1029,
+      1030,
+      1034,
+      1040,
+      1041,
+      1049,
+      1051,
+      1052,
+      1055,
+      1062,
+      1063,
+      1064,
+      1065,
+      1066,
+      1072,
+      1074,
+      1075,
+      1078,
+      1079,
+      1082,
+      1085,
+      1089,
+      1095,
+      1099,
+      1104,
+      1107,
+      1109,
+      1112,
+      1113,
+      1117,
+      1119,
+      1121,
+      1123,
+      1125,
+      1127,
+      1134,
+      1136,
+      1138,
+      1140,
+      1142,
+      1144,
+      1146,
+      1148,
+      1150,
+      1152,
+      1154,
+      1156,
+      1158,
+      1160,
+      1162,
+      1164,
+      1166,
+      1168,
+      1170,
+      1172,
+      1174,
+      1176,
+      1178,
+      1180,
+      1182,
+      1184,
+      1186,
+      1188,
+      1190,
+      1192,
+      1197,
+      1198,
+      1203,
+      1205,
+      1213,
+      1214,
+      1215,
+      1216,
+      1219,
+      1220
+    ],
+    "positiveAndNegativeZeroSignalChecks": 256,
+    "allRecordedIdentitiesEsrch": true,
+    "privateFixtures": [
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-tls-LME7Q6",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-tls-bOQxvP",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-diuQKE",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-retirement-3SkC35",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-echo-AgVtHY",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-port-release-WnsWY5",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-echo-WxF1yg",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-port-release-YewoL3",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-echo-uIrdOJ",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-port-release-s1l9tp",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-retirement-px0Epg",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-retirement-kkUgjc",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-echo-gAQX9h",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-port-release-BlKMA1",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-retirement-bSbqB2",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-tls-0frvdc",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-4yQ8EI",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-retirement-jHSoqt",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-echo-i0AEck",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-port-release-6AYGhH",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-retirement-aRRrAU",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-node-runtime-qMLYUK",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-node-runtime-VBNDP6",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-tls-rpk8Te",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-KDjvGs",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-retirement-W1T796",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-echo-nJKX8u",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-port-release-Eob8bF",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-retirement-1j1rju",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-tls-HOMpdl",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-XuozXp",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-websocket-retirement-mGGjAE",
+        "absent": true
+      }
+    ],
+    "completeDescendantLaunchJournalAvailable": false,
+    "knownRetirementFailureRoot": {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-retirement-px0Epg",
+      "dev": 16777234,
+      "ino": 474740510,
+      "mode": "0700",
+      "agentRemovedAfterIdentityAndPidConfirmation": true,
+      "originalCleanupErrorDetailUnavailable": true
+    },
+    "datagramFailureRoots": [
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-port-release-WnsWY5",
+        "dev": 16777234,
+        "ino": 474742322,
+        "mode": "0700",
+        "child": 498,
+        "agentRemovedAfterIdentityAndPidConfirmation": true,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-node-network-dgram-port-release-YewoL3",
+        "dev": 16777234,
+        "ino": 474744202,
+        "mode": "0700",
+        "child": 547,
+        "agentRemovedAfterIdentityAndPidConfirmation": true,
+        "absent": true
+      }
+    ]
+  },
+  "limitations": [
+    "Finite representative first-party source characterization only; no universal Node compatibility or product acceptance claim.",
+    "WSS/global-WebSocket custom trust, broader TLS certificate/protocol/cipher cases, multicast/mDNS, DNS/LAN, descriptor exhaustion, detached/escaped descendants, large/long-running work and broad process protocols remain unverified. No Tinycast runtime limitation was added.",
+    "The initial32KiB UDP send failed EMSGSIZE on this host; the final fixture characterizes8KiB only and does not claim32KiB UDP support or a product regression.",
+    "Observed backpressure covers this finite HTTPS server/payload, not a sustained-throughput, memory or hard-deadline guarantee.",
+    "The registered certificate cleanup refusal branch was reviewed but not fault-induced. Successful exact-group retirement and normal network owner retirement were exercised.",
+    "No actual native effect, signed Desktop, installed app, pinned third-party command matrix, screenshot, OS input/focus/AX/account/Keychain or human acceptance. All37 requirement groups and full implementation/release gates remain open.",
+    "6focused,43related and6independent overlap and must not be added. Historical draft receipts have earlier hashes and are not final proof."
+  ],
+  "references": [
+    "https://raw.githubusercontent.com/nodejs/node/v24.20.0/doc/api/tls.md",
+    "https://raw.githubusercontent.com/nodejs/node/v24.20.0/doc/api/globals.md",
+    "https://raw.githubusercontent.com/nodejs/node/v24.20.0/doc/api/dgram.md",
+    "https://www.rfc-editor.org/rfc/rfc6455"
+  ],
+  "ledgerBeforeSha256": "1d11eed1c4981db576d552bdced440c36b5108de432cef25232dafa84a85bfa3"
+}

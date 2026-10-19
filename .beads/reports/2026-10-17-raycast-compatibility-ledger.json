@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Clipboard isolation source e8a76775: fixed existing-Node optional image/PDF worker, strict framing, original action/target guards, retained receipts and retrying normal/proof quit gates.126 focused/66 broader/26 pure native/25 emergency checks,63+18 overlapping independent,tsc0. Full metadata/resource/native/installed/37-group goal remains incomplete.",
+  "checkpoint": "Node network source b22b4b9a: finite first-party TLS/HTTPS/WebSocket/UDP and owner retirement characterization, 6focused/43related/6independent overlapping tests and tsc0. No production changes. Full37-group/source/native/installed/real-command/human acceptance remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -1812,6 +1812,26 @@
     {
       "path": "tests/user-raycast-clipboard-quit.test.ts",
       "sha256": "6eff3714e23b46d1e88f6a13835663635baa04f0de554df36e82a165cf9f3c0b"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-node-network.ts",
+      "sha256": "32fd3d1b30c494861785895fb2eefdc029762c12e12cca1dc073c64be759f200"
+    },
+    {
+      "path": "tests/user-raycast-node-tls.test.ts",
+      "sha256": "3b995bf641eab568496d6518d75d53b1562c7f83defb11e5b6a0b10e0a453d8d"
+    },
+    {
+      "path": "tests/user-raycast-node-websocket.test.ts",
+      "sha256": "149071b1b4722b708db426fefbe93923c4c900d1fc676d97a7c66138e115084d"
+    },
+    {
+      "path": "tests/user-raycast-node-dgram.test.ts",
+      "sha256": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e"
+    },
+    {
+      "path": "tests/user-raycast-node-network-retirement.test.ts",
+      "sha256": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2"
     }
   ],
   "verification": {
@@ -7543,6 +7563,22 @@
       "installed": false,
       "humanAcceptance": false,
       "goalComplete": false
+    },
+    "nodeNetworkCharacterization": {
+      "sourceCommit": "b22b4b9a908f1d624b1ad95985a253b552b9fc9d",
+      "report": ".beads/reports/2026-10-19-raycast-node-network.md",
+      "proof": ".beads/reports/2026-10-19-raycast-node-network.json",
+      "beads": "tockteam-qwzg.8.36",
+      "parentFocused": 6,
+      "parentRelated": 43,
+      "independent": 6,
+      "compilerExit": 0,
+      "sourcePins": 454,
+      "productionChanges": false,
+      "actualDesktop": false,
+      "installed": false,
+      "humanAcceptance": false,
+      "goalComplete": false
     }
   },
   "requirements": [
@@ -9057,13 +9093,14 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "tests/user-raycast-node-runtime.test.ts; existing runtime/native-context/command-owner/target lifecycle tests",
+        "source": "tests/user-raycast-node-runtime.test.ts; existing runtime/native-context/command-owner/target lifecycle tests; tests/user-raycast-node-{tls,websocket,dgram,network-retirement}.test.ts and shared private network fixture",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "ownedRuntime": ".beads/reports/2026-10-19-raycast-node-runtime.md"
+        "ownedRuntime": ".beads/reports/2026-10-19-raycast-node-runtime.md",
+        "ownedNetworkRuntime": ".beads/reports/2026-10-19-raycast-node-network.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Real Node remains intact. Representative11-byte file/HTTP/TCP, missing-input/abort, WASMadd42 and nondetached descendant stdin/PGID/normal cleanup are source-characterized. WebSocket/TLS/dgram, broad backpressure/descriptors/large/long-running/escaped-child behavior and final real-command/installed/human acceptance remain unverified.",
+      "limitations": "Real Node remains intact. Earlier11-byte file/HTTP/TCP/WASM/descendant characterization is supplemented by finite TLS/HTTPS/WebSocket/UDP source fixtures. WSS/custom global-WebSocket trust, broad TLS/mDNS/DNS/LAN/descriptors/large/long-running/escaped-child behavior, pinned real-command matrix and final native/installed/human acceptance remain unverified. Initial32KiB UDP fixture received host EMSGSIZE; final8KiB proof is not a broader packet-size guarantee.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -9083,7 +9120,8 @@
         "freshTestsRun": false
       },
       "completedMembers": [
-        "First-party actual selected child has finite file/HTTP/TCP/WASM computation and incremental-stdin descendant normal-cleanup characterization; no broader Node/real-command/installed claim."
+        "First-party actual selected child has finite file/HTTP/TCP/WASM computation and incremental-stdin descendant normal-cleanup characterization; no broader Node/real-command/installed claim.",
+        "Actual selected first-party child: explicit TLS trust/hostname refusal, exact2MiB HTTPS plus backpressure/abort, masked32KiB binary WebSocket fragment/close/refusal,8KiB loopback UDP and exact port release; owner-close TLS/HTTPS/WebSocket peers verified. Test-only characterization, no broad runtime/native/installed acceptance."
       ]
     },
     {
