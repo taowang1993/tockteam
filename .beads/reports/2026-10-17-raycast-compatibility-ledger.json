@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "OAuth requests 33a3340f: complete immutable PKCE values before sign-in; one-use/client ownership, private configured callback scope/path, canonical URL publication and exact Host/path/state; parent65, independent65 before final corrections/25 after helper delimiters/4 final public overlapping, noEmit0, bundled6+1skip. Generic provider registration/public redirect methods/customization, secure credentials/uninstall, historical real Linear cleanup and guarded/native/installed/human/full37-group acceptance remain open.",
+  "checkpoint": "OAuth credentials 96fbd894: private Host encrypted per-installation/extension/provider store consumed by UserRaycastInstall; cold Node reopen, scoped removal/uninstall, ownership/corruption/failure guards. Parent90 OAuth+33 disjoint lifecycle, independent25 overlapping, noEmit0, bundled6+1skip. Private transport/SDK/Main and generic approved providers remain open; full37-group acceptance false.",
   "goal": {
     "active": true,
     "id": null,
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "a0a814593b9f47fdf27b77f424a1050f3967af19f821b606b5a762b605cfbc03"
+      "sha256": "1ee111db556bbfc429f1e14d31cdd271df11c8aba27dfd290c3a2c2a370a6640"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -2220,6 +2220,18 @@
     {
       "path": "tests/user-raycast-oauth-runtime.test.ts",
       "sha256": "d00d4574d4923102d2d72fe5228d9c281a6d6df0e0b31a68440559bb03251674"
+    },
+    {
+      "path": "src/user-raycast-oauth-credentials.ts",
+      "sha256": "9adb31d550be8d1f9fa0bf82650135be2b49678f15b9ec61926aa4a2ee4bca5d"
+    },
+    {
+      "path": "tests/user-raycast-oauth-credentials.test.ts",
+      "sha256": "8d0886bd7dd350e89675ef38545fa651d43b1832e931318a3b54ec4f259fed04"
+    },
+    {
+      "path": "tests/user-raycast-oauth-credentials-install.test.ts",
+      "sha256": "557f3ee6a7867c643247223daa74cfee4fe86da0a5eefb6f2ee490ea3dab38ca"
     }
   ],
   "verification": {
@@ -8504,6 +8516,39 @@
       "gui": false,
       "installed": false,
       "fullAcceptance": false
+    },
+    "oauthCredentialStore": {
+      "sourceCommit": "96fbd8948ed4e5a5be327a61862b91666f454d47",
+      "beads": "tockteam-qwzg.8.37.3",
+      "beadsStatus": "closed-at-host-credential-store-installation-source-scope",
+      "report": ".beads/reports/2026-10-20-raycast-oauth-credentials.md",
+      "proof": ".beads/reports/2026-10-20-raycast-oauth-credentials.json",
+      "parentOAuthPassed": 90,
+      "parentDisjointLifecyclePassed": 33,
+      "independentPassed": 25,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "bundled": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 1,
+        "skipReason": "No configured artifact archive"
+      },
+      "confirmedFindings": 2,
+      "fixed": 2,
+      "unresolved": 0,
+      "hostEncryptedPersistence": true,
+      "coldNodeReopen": true,
+      "installationScopedUninstall": true,
+      "publicSdkPersistence": false,
+      "privateTransport": false,
+      "mainCodecWiring": false,
+      "genericProviderRegistration": false,
+      "actualKeychain": false,
+      "actualAccount": false,
+      "gui": false,
+      "installed": false,
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -9954,10 +9999,11 @@
         "ownedPreview": "not-verified",
         "installed": "not-verified",
         "currentTokenSets": ".beads/reports/2026-10-20-raycast-oauth-token-sets.md",
-        "currentAuthorizationRequests": ".beads/reports/2026-10-20-raycast-oauth-requests.md"
+        "currentAuthorizationRequests": ".beads/reports/2026-10-20-raycast-oauth-requests.md",
+        "currentHostCredentials": ".beads/reports/2026-10-20-raycast-oauth-credentials.md"
       },
       "beads": "tockteam-qwzg.6.6",
-      "limitations": "Token metadata/snapshot and immutable complete authorization-request/callback foundations are implemented. The public client/Main still intentionally gate Linear read-only exact-query authorization, tokens remain in memory and legacy empty-token null is retained. Independently approved generic provider registrations, public redirect methods/customization, secure extension/provider persistence and uninstall, historical actual Linear cleanup, actual native/installed/human acceptance remain incomplete.",
+      "limitations": "Token/request and encrypted Host credential-store/installation foundations are implemented. Public client/Main still intentionally gate the Linear read-only pilot; public SDK tokens remain in memory with legacy empty-token null. Private credential transport/Main wiring, independently approved generic provider registrations and public redirect/customization behavior, historical actual Linear cleanup and actual native/installed/human acceptance remain incomplete.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -9979,7 +10025,8 @@
       },
       "completedMembers": [
         "Canonical bounded token inputs, scope/expiry/updatedAt metadata, independent returned token/Date snapshots, original-token cleanup and30-second expiry boundary; source/fake-provider/private first-party-child proof only.",
-        "Complete immutable request values/toURL before authorization, authentic single-use and per-client ownership, private configured callback/scope/extras, reserved identity checks, canonical custom URL emission and exact raw callback/Host/state/cancel/timeout/error cleanup; source/fake-provider/real first-party child proof only."
+        "Complete immutable request values/toURL before authorization, authentic single-use and per-client ownership, private configured callback/scope/extras, reserved identity checks, canonical custom URL emission and exact raw callback/Host/state/cancel/timeout/error cleanup; source/fake-provider/real first-party child proof only.",
+        "Encrypted Host per-installation/extension/provider credentials through UserRaycastInstall: complete metadata/timestamp, separate Node restoration with injected test codec, scoped local removal/uninstall, fail-closed ownership/corruption/publication checks. Private transport, Main codec wiring and public SDK persistence remain incomplete."
       ]
     },
     {
