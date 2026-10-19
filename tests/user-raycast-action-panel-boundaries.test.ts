@@ -119,4 +119,3 @@ test('search preserves section boundaries while flattening nested groups and ret
   assert.deepEqual(f.rows().map(row => row.getAttribute('aria-label')), ['Nested File'])
   assert.equal(f.document.querySelector('[data-slot="action-panel"]')?.querySelectorAll('button[data-user-raycast-action]').length, 1)
 })
-
