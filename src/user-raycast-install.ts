@@ -661,15 +661,17 @@ export class UserRaycastInstall {
     if (!selected || selected.extensionId !== extensionId || selected.digest !== expectedDigest || trust.digest !== selected.digest || !trust.enabled) throw new Error('Approved extension must be enabled with matching support identity')
   }
   /** Private Host token storage; logical installation/provider identity is never selected by a renderer path. */
-  oauthTokens(installationId: string, providerId: string, expectedDigest: string, codec: LauncherSecretCodec) {
+  oauthTokens(installationId: string, providerId: string, expectedDigest: string, codec: LauncherSecretCodec, isCurrent: () => boolean = () => true) {
     const selected = this.inspect('current')
     if (!selected) throw Error('Approved extension OAuth identity is unavailable')
     const identity = snapshotUserRaycastOAuthCredentialIdentity({ installationId, extensionId: selected.extensionId, providerId }), root = canonicalSupportRoot(this.root)
     const current = (): void => {
+      if (!isCurrent()) throw Error('OAuth caller is no longer current')
       const next = canonicalSupportRoot(this.root)
       if (next.path !== root.path || !sameDirectory(next.identity, root.identity) || next.ancestors.length !== root.ancestors.length
         || root.ancestors.some((before, index) => before.path !== next.ancestors[index]!.path || !sameDirectory(before, next.ancestors[index]!))) throw Error('OAuth installation identity changed')
       this.requireSupportIdentity(identity.extensionId, expectedDigest)
+      if (!isCurrent()) throw Error('OAuth caller is no longer current')
     }
     current()
     const store = (create: boolean) => {

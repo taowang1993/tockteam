@@ -18,6 +18,7 @@ import { createUserRaycastApplicationLookup } from './user-raycast-application-l
 import { createUserRaycastClipboardLookup } from './user-raycast-clipboard.ts'
 import { createUserRaycastSelectionLookup } from './user-raycast-selection.ts'
 import { createUserRaycastReadChannel } from './user-raycast-read.ts'
+import { snapshotUserRaycastOAuthCredentialRequest, snapshotUserRaycastOAuthCredentialResult, type UserRaycastOAuthCredentialRequest } from './user-raycast-oauth-credential-contract.ts'
 import { isUserRaycastPreferenceOpenRequest } from './user-raycast-preference-contract.ts'
 import { isUserRaycastWindowCloseRequest } from './user-raycast-window-contract.ts'
 import { snapshotUserRaycastHudRequest, type UserRaycastHudRequest, type UserRaycastHudOptions } from './user-raycast-hud-contract.ts'
@@ -189,6 +190,11 @@ const commandLaunches = createUserRaycastReadChannel({ extensionId, sessionId, r
 const preferenceOpens = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
   channel: 'preferences', label: 'Extension preferences', isRequest: isUserRaycastPreferenceOpenRequest,
   snapshot: (_request, value) => value === null ? null : undefined,
+})
+const oauthCredentials = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
+  channel: 'oauth', label: 'OAuth credentials',
+  isRequest: (value: unknown): value is UserRaycastOAuthCredentialRequest => snapshotUserRaycastOAuthCredentialRequest(value) !== undefined,
+  snapshot: snapshotUserRaycastOAuthCredentialResult,
 })
 const windowCloses = createUserRaycastReadChannel({ extensionId, sessionId, revision: () => revision }, send, {
   channel: 'window', label: 'Window closing', isRequest: isUserRaycastWindowCloseRequest,
@@ -486,6 +492,11 @@ api.configureCompatibility({
   // The launcher has fixed normal typography, represented by the SDK's medium level.
   environment: { extensionName: extensionId, entryPointName: command, entryPointMode: mode, launchType: launchProps.launchType, launchContext: launchProps.launchContext, textSize: 'medium', appearance: process.env.TOCKTEAM_USER_RAYCAST_APPEARANCE, assetsPath: process.env.TOCKTEAM_USER_RAYCAST_ASSETS, supportPath: process.env.TOCKTEAM_USER_RAYCAST_SUPPORT, ownerOrAuthorName: process.env.TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME },
   authUrl: (url: string) => send({ type: 'auth-url', extensionId, sessionId, revision: Math.max(0, revision), url }),
+  oauthCredentials: async (request: UserRaycastOAuthCredentialRequest) => {
+    const captured = snapshotUserRaycastOAuthCredentialRequest(request)
+    if (!captured) throw Error('Invalid OAuth credential request')
+    return oauthCredentials.lookup(captured)
+  },
   applicationLookup: applicationReads.lookup,
   clipboardRead: clipboardReads.lookup,
   updateCommandMetadata: async (metadata: UserRaycastCommandMetadata) => { await metadataUpdates.lookup(metadata) },
@@ -603,7 +614,7 @@ process.stdin.on('data', (chunk: string) => {
       setImmediate(() => send({ type: 'window-result-ack', extensionId, sessionId, revision: event.revision, requestId: event.requestId }))
       continue
     }
-    if (applicationReads.receive(event) || clipboardReads.receive(event) || selectionReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || preferenceOpens.receive(event) || hudPresentations.receive(event) || alertPresentations.receive(event)) continue
+    if (applicationReads.receive(event) || clipboardReads.receive(event) || selectionReads.receive(event) || metadataUpdates.receive(event) || commandLaunches.receive(event) || preferenceOpens.receive(event) || hudPresentations.receive(event) || alertPresentations.receive(event) || oauthCredentials.receive(event)) continue
     if (event.type === 'feedback-popped') {
       if (Object.keys(event).sort().join(',') !== 'sessionId,type' || event.sessionId !== sessionId || feedbackPopped) throw new Error('Invalid feedback retirement')
       feedbackPopped = true
@@ -730,7 +741,7 @@ process.stdin.on('end', () => {
   imageResources.close()
   for (const pending of toastPresentations.values()) pending.reject(new Error('Toast owner closed'))
   toastPresentations.clear()
-  applicationReads.close(); clipboardReads.close(); selectionReads.close(); metadataUpdates.close(); commandLaunches.close(); preferenceOpens.close(); windowCloses.close(); hudPresentations.close(); alertPresentations.close(); process.exit(0)
+  applicationReads.close(); clipboardReads.close(); selectionReads.close(); metadataUpdates.close(); commandLaunches.close(); preferenceOpens.close(); windowCloses.close(); hudPresentations.close(); alertPresentations.close(); oauthCredentials.close(); process.exit(0)
 })
 // Every imported byte is from an approved digest snapshot. No build or source probe runs before approval.
 const imported = await import(pathToFileURL(join(process.cwd(), 'source', `${command}.js`)).href)

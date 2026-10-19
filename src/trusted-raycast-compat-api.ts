@@ -28,10 +28,10 @@ import { projectUserRaycastGridAccessory } from './user-raycast-grid-accessory.t
 import { projectUserRaycastDetailLabel, projectUserRaycastDetailTag } from './user-raycast-detail-metadata.ts'
 import { UserRaycastIcon as Icon, UserRaycastColor as Color } from './user-raycast-image-constants.ts'
 export { Icon, Color }
-import { createUserRaycastPkceRequest, authorizeUserRaycastPkceRequest } from './user-raycast-oauth.ts'
-import { snapshotUserRaycastOAuthTokens, userRaycastOAuthTokenSet, type UserRaycastOAuthTokenValues, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
+import { createUserRaycastOAuthClients } from './user-raycast-oauth-client.ts'
+import type { UserRaycastOAuthCredentialProvider } from './user-raycast-oauth-credential-contract.ts'
 import type { UserRaycastLocalStorageValue } from './user-raycast-storage.ts'
-import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldKind, type UserRaycastFieldValue, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, type UserRaycastFieldKind, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
 const element = (type: string, props: Record<string, unknown> | null, children: React.ReactNode[] = []) => React.createElement(type, props, ...children)
 const component = (type: string) => (props: Record<string, unknown>) => element(type, props, React.Children.toArray(props.children as React.ReactNode))
@@ -222,8 +222,9 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { closeMainWindow?: (options: UserRaycastHudOptions) => void | Promise<void>; confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; finderSelection?: () => unknown; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { oauthCredentials?: UserRaycastOAuthCredentialProvider; closeMainWindow?: (options: UserRaycastHudOptions) => void | Promise<void>; confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; finderSelection?: () => unknown; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
+let oauthCredentials: UserRaycastOAuthCredentialProvider | undefined
 let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
 let commandMetadata: Compatibility['updateCommandMetadata']
@@ -239,6 +240,9 @@ export let queryEpoch = 0
 export let queryText = ''
 export function advanceQuery(value: string): void { queryText = value; queryEpoch++ }
 export function configureCompatibility(value: Compatibility): void {
+  const credentials = Object.getOwnPropertyDescriptor(value, 'oauthCredentials')
+  if (credentials && (!Object.hasOwn(credentials, 'value') || credentials.value !== undefined && typeof credentials.value !== 'function')
+    || !credentials && 'oauthCredentials' in value) throw Error('Invalid OAuth credential provider')
   const applications = Object.getOwnPropertyDescriptor(value, 'applicationLookup')
   if (applications && (!Object.hasOwn(applications, 'value') || applications.value !== undefined && typeof applications.value !== 'function')
     || !applications && 'applicationLookup' in value) throw new Error('Invalid application lookup provider')
@@ -289,6 +293,7 @@ export function configureCompatibility(value: Compatibility): void {
     || [next.assetsPath, next.supportPath].some(path => path !== undefined && (typeof path !== 'string' || Buffer.byteLength(path) > 4096 || path.includes('\0') || !path.startsWith('/'))))) throw new Error('Invalid command environment')
   const snapshot = next ? Object.freeze(next) : undefined
   compatibility = value
+  oauthCredentials = credentials?.value
   applicationLookup = applications?.value
   clipboardRead = clipboard?.value
   commandMetadata = metadata?.value
@@ -530,102 +535,11 @@ export const FormDatePicker = Form.DatePicker, FormSeparator = Form.Separator
 export const FormDropdown = Form.Dropdown, FormDropdownItem = dropdownItem, FormDropdownSection = section
 export const FormTagPicker = Form.TagPicker, FormTagPickerItem = dropdownItem
 
-type LinearAuthRequest = import('./user-raycast-oauth.ts').UserRaycastPkceRequest
-const linearPkceClients = new Set<LinearPkceClient>()
-// Count settled first-party requests across this child's lifetime, never repeated cleanup callers.
-const oauthCleanupCounts = { attempted: 0, confirmed: 0, failed: 0 }
-export async function revokeUserRaycastOAuthTokens(): Promise<void> {
-  const results = await Promise.allSettled([...linearPkceClients].map(async client => client.removeTokens()))
-  const reasons = results.flatMap<UserRaycastOAuthCleanupReason>(result => result.status === 'fulfilled' ? []
-    : result.reason instanceof Error && isUserRaycastOAuthCleanupReasons(result.reason.cause) ? result.reason.cause : ['unknown'])
-  if (reasons.length) {
-    const complete = results.every(result => result.status === 'fulfilled' || result.reason instanceof Error && isUserRaycastOAuthCleanupReasons(result.reason.cause)
-      && 'cleanupCounts' in result.reason && isUserRaycastOAuthCleanupCounts(result.reason.cleanupCounts) && result.reason.cleanupCounts.failed >= result.reason.cause.length)
-    // Omit incomplete or over-bound totals rather than clamp them or imply zero failures.
-    const counts = complete && isUserRaycastOAuthCleanupCounts(oauthCleanupCounts) && oauthCleanupCounts.failed > 0 ? { ...oauthCleanupCounts } : undefined
-    throw Object.assign(new Error('Linear OAuth token revocation could not be confirmed', { cause: [...new Set(reasons)].sort() }), counts ? { cleanupCounts: counts } : {})
-  }
-}
-class LinearPkceClient {
-  readonly providerName = 'Linear'
-  description = 'Connect your Linear account'
-  private tokens: { values: UserRaycastOAuthTokenValues; updatedAt: number } | null = null
-  private pending: AbortController | undefined
-  private cleanup: Promise<void> | undefined
-  private requests = new WeakSet<LinearAuthRequest>()
-  private latestRequest: LinearAuthRequest | undefined
-  constructor(options: { providerId?: string; redirectMethod?: string }) {
-    if (process.env.TOCKTEAM_USER_RAYCAST_ID !== 'linear' || options.providerId !== 'linear' || options.redirectMethod !== 'web') unsupported('OAuth.PKCEClient')
-    linearPkceClients.add(this)
-  }
-  async authorizationRequest(options: { endpoint: string; clientId: string; scope: string; extraParameters?: { actor?: string } }): Promise<LinearAuthRequest> {
-    if (this.pending) throw new Error('Linear sign-in is already pending')
-    let request: LinearAuthRequest
-    try {
-      const fields = Object.getOwnPropertyDescriptors(options)
-      if (Reflect.ownKeys(fields).some(key => !['endpoint', 'clientId', 'scope', 'extraParameters'].includes(String(key)))) throw new Error()
-      request = createUserRaycastPkceRequest(Object.defineProperties({ redirectURI: 'http://127.0.0.1:38437/linear/callback' }, fields) as Parameters<typeof createUserRaycastPkceRequest>[0])
-      if (!isUserRaycastAuthUrl(request.toURL())) throw new Error()
-    } catch { throw new Error('Only direct read-only Linear OAuth is supported') }
-    this.requests.add(request); this.latestRequest = request
-    return request
-  }
-  async authorize(options: LinearAuthRequest | { url: string }): Promise<{ authorizationCode: string }> {
-    const onAuthorizeUrl = compatibility.authUrl
-    if (!onAuthorizeUrl) throw new Error('Raycast API OAuth.PKCEClient.authorize is unavailable')
-    if (this.pending) throw new Error('Linear sign-in is already pending')
-    const direct = this.requests.has(options as LinearAuthRequest)
-    const request = direct ? options as LinearAuthRequest : this.latestRequest
-    let custom: unknown
-    if (!direct) {
-      try {
-        const fields = Object.getOwnPropertyDescriptors(options)
-        if (Reflect.ownKeys(fields).length !== 1 || !Object.hasOwn(fields, 'url') || !Object.hasOwn(fields.url!, 'value') || !fields.url!.enumerable) throw new Error()
-        custom = fields.url!.value
-      } catch { throw new Error('Invalid Linear OAuth authorization request') }
-    }
-    if (!request || !direct && (typeof custom !== 'string' || !isUserRaycastAuthUrl(custom))) throw new Error('Invalid Linear OAuth authorization request')
-    this.pending = new AbortController()
-    try {
-      const result = await authorizeUserRaycastPkceRequest(request, { signal: this.pending.signal, onAuthorizeUrl, ...(typeof custom === 'string' ? { url: custom } : {}) })
-      return { authorizationCode: result.code }
-    } finally { this.pending = undefined }
-  }
-  async getTokens() { return this.tokens ? userRaycastOAuthTokenSet(this.tokens.values, this.tokens.updatedAt, () => Date.now()) : null }
-  async setTokens(raw: UserRaycastOAuthTokenOptions | UserRaycastOAuthTokenResponse): Promise<void> {
-    const values = snapshotUserRaycastOAuthTokens(raw)
-    if (this.cleanup) await this.cleanup
-    this.cleanup = undefined
-    this.tokens = { values, updatedAt: Date.now() }
-  }
-  async removeTokens(): Promise<void> {
-    this.pending?.abort()
-    // Keep only the cleanup outcome: repeated/concurrent callers must not turn a failed revoke into success.
-    if (this.cleanup) return this.cleanup
-    const tokens = this.tokens?.values
-    this.tokens = null
-    if (!tokens) return
-    const values = [...new Set([tokens.refreshToken, tokens.accessToken].filter((value): value is string => !!value))]
-    this.cleanup = Promise.all(values.map(async (token): Promise<UserRaycastOAuthCleanupReason | undefined> => {
-      const signal = AbortSignal.timeout(1500)
-      try {
-        const { status } = await fetch('https://api.linear.app/oauth/revoke', {
-          method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ token }), signal,
-        })
-        // Linear documents only HTTP 200 as confirmation; never read a failure body.
-        if (status === 200) return
-        return Number.isInteger(status) && status >= 100 && status <= 599 ? `http-${status}` : 'unknown'
-      } catch { return signal.aborted ? 'timeout' : 'transport' }
-    })).then(results => {
-      const reasons = results.filter((reason): reason is UserRaycastOAuthCleanupReason => reason !== undefined)
-      const cleanupCounts = { attempted: results.length, confirmed: results.length - reasons.length, failed: reasons.length }
-      for (const key of ['attempted', 'confirmed', 'failed'] as const) oauthCleanupCounts[key] += cleanupCounts[key]
-      if (reasons.length) throw Object.assign(new Error('Linear OAuth token revocation could not be confirmed', { cause: [...new Set(reasons)].sort() }), { cleanupCounts })
-    })
-    return this.cleanup
-  }
-}
-export const OAuth = { RedirectMethod: { Web: 'web' }, PKCEClient: LinearPkceClient }
+const oauthClients = createUserRaycastOAuthClients({
+  extensionId: () => process.env.TOCKTEAM_USER_RAYCAST_ID, owner: () => compatibilityOwner, credentials: () => oauthCredentials, authUrl: () => compatibility?.authUrl,
+})
+export const OAuth = oauthClients.OAuth
+export const revokeUserRaycastOAuthTokens = oauthClients.revokeUserRaycastOAuthTokens
 
 export const environment = Object.freeze({
   isDevelopment: false,

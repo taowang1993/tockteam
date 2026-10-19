@@ -125,6 +125,11 @@ export class UserRaycastInstallCatalog {
     this.member(id, base)
     return new UserRaycastInstall(this.path(id))
   }
+  /** Resolve an already owned Host installer without accepting a child or renderer path. */
+  idOf(install: UserRaycastInstall): string {
+    for (const id of this.entryIds(true)) if (this.installation(id).sameInstallation(install)) return id
+    throw Error('Unknown installation')
+  }
   private selection(): string {
     const base = this.base(); if (!base || !present(this.path('selected.v1.json'))) return 'legacy'
     const value = record(json(this.path('selected.v1.json')))

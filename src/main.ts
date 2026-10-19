@@ -2666,6 +2666,13 @@ function initializeLauncher(): void {
       },
       createManager: (command, callbacks, install) => new UserRaycastManager({
       install,
+      oauthCredentials: (origin, providerId, isCurrent) => {
+        const catalog = userRaycastCatalog
+        if (!catalog) throw Error('OAuth credentials are unavailable')
+        const installationId = catalog.idOf(install)
+        return install.oauthTokens(installationId, providerId, origin.digest, createMainLauncherSecretCodec(),
+          () => !quitting && !trustedRaycastDenyEffectsProofEnabled && isCurrent() && userRaycastCatalog === catalog && catalog.installation(installationId).sameInstallation(install))
+      },
       ...(command.scheduled ? { backgroundRefresh: true } : {}),
       runtime: join(trustedCandidateRoot, 'user-raycast'),
       artifact: join(trustedCandidateRoot, 'trusted-raycast', 'artifact.tar'),
