@@ -1,0 +1,805 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "f444bd931a2ee53bd1ed53f7016b52d92596f5c1",
+  "sourceCommit": "8f2366bb261dfd112148b72d5dc505d59673e25e",
+  "beads": "tockteam-qwzg.8.7.10.3.2",
+  "sources": [
+    {
+      "path": "src/user-raycast-file-icon.ts",
+      "sha256": "6508781c2b7be8ffd2b1d34385c30ba1b4792431485db43ace477d4e45c7b093"
+    },
+    {
+      "path": "src/user-raycast-applications.ts",
+      "sha256": "a9105ffb3ac32dc413cd95b7bb3cc506242cca74e83e695ce700787731cb187b"
+    },
+    {
+      "path": "src/user-raycast-applications.m",
+      "sha256": "d496d1d50c553e101e16d1487631db88e6e98fc39c9827f76f5fd25831ce962b"
+    },
+    {
+      "path": "tests/user-raycast-file-icon-reader.test.ts",
+      "sha256": "bb9ab46115e01c3060eb5732c58ab25561fc670759f331dd823f70109e26d684"
+    },
+    {
+      "path": "tests/user-raycast-applications-build.test.ts",
+      "sha256": "e90bb651bf4c7e65ac9f30e682e75aec512723f0f8b16101fa27ce474e5c9768"
+    }
+  ],
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "scope": "Private Finder-icon reader and fixed existing macOS application-helper source foundation; no ImageLike/resource-pool or browser/native-menu/confirmation integration yet.",
+  "runtime": {
+    "version": "v24.20.0",
+    "sqlite": "3.53.4",
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "verification": {
+    "sourceCommit": "8f2366bb261dfd112148b72d5dc505d59673e25e",
+    "evidence": ".beads/reports/2026-10-19-raycast-file-icon-reader.md",
+    "proof": ".beads/reports/2026-10-19-raycast-file-icon-reader.json",
+    "focused": "24/24 exit0",
+    "independent": "24/24 exit0",
+    "relatedEarlier": "14/14 exit0",
+    "nativeCompileAndMalformedRefusal": "1/1 exit0, universal arm64/x86_64 and six invalid inputs only",
+    "types": "global noEmit parent and independent exit0",
+    "countsOverlap": true,
+    "frozenHashesMatched": 5,
+    "reviewReferences": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "confirmedFindings": 1,
+    "fixed": 1,
+    "unresolved": 0,
+    "resourcePoolConnection": false,
+    "browserConnection": false,
+    "actualIconQuery": false,
+    "nativeAcceptance": false,
+    "installed": false,
+    "fullAcceptance": false
+  },
+  "bounds": {
+    "pixelsWide": 64,
+    "pixelsHigh": 64,
+    "pngBytes": 32768,
+    "existingHelperWireBytes": 65536,
+    "pathUtf8Bytes": 4096,
+    "existingHelperPending": 8,
+    "existingHelperDeadlineMs": 5000
+  },
+  "confirmedFindingsTotal": 1,
+  "unresolvedConfirmedFindings": 0,
+  "confirmedFindings": [
+    {
+      "severity": "P2",
+      "path": "src/user-raycast-file-icon.ts",
+      "impact": "The initial helper-reply validator accepted a 64x64 PNG header/IEND without IDAT pixel data or a valid chunk CRC.",
+      "status": "Fixed before save with bounded chunk lengths, CRC32, IHDR methods/depth/type, PLTE placement, contiguous nonempty IDAT and exact terminal IEND.",
+      "verification": "Public Desktop reader Missing expected rejection RED, same check GREEN; final vectors reject corrupted CRC, missing IDAT, malformed lengths/order/high-bit names and duplicate/trailing IEND while admitting split IDAT and the exact32768-byte container."
+    }
+  ],
+  "receipts": [
+    {
+      "label": "raycast-file-icon-reader-focused-final-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 48681,
+        "rootGroup": 48684,
+        "log": "/tmp/raycast-file-icon-reader-focused-final-20261019.log",
+        "files": [
+          "tests/user-raycast-file-icon-reader.test.ts",
+          "tests/user-raycast-application-helper.test.ts",
+          "tests/user-raycast-preference-application-reader.test.ts",
+          "tests/user-raycast-application-lookup-contract.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-file-icon-reader.test.ts",
+            "sha256": "bb9ab46115e01c3060eb5732c58ab25561fc670759f331dd823f70109e26d684"
+          },
+          {
+            "path": "tests/user-raycast-application-helper.test.ts",
+            "sha256": "198ddc78bf5beb36b26d104c6b3ea3d07314fb44a7ddc6fa8391f9dfdec575de"
+          },
+          {
+            "path": "tests/user-raycast-preference-application-reader.test.ts",
+            "sha256": "eab72476adb4c81e4fac483e18125ae9704bcdd794f3f11edfc7fa06217a37fe"
+          },
+          {
+            "path": "tests/user-raycast-application-lookup-contract.test.ts",
+            "sha256": "a82dc89cf94cf6f702fcf2b2ee355a557a428782a09c4ca140aec13c40fd590b"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-file-icon-reader.test.ts",
+          "tests/user-raycast-application-helper.test.ts",
+          "tests/user-raycast-preference-application-reader.test.ts",
+          "tests/user-raycast-application-lookup-contract.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-focused-final-20261019.log",
+        "sha256": "34b7ad5e038f00a3e1c8c1b8f3fb6ccebf7b9c1f07ab3f625ca1c35361afe886",
+        "counts": {
+          "tests": 24,
+          "pass": 24,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-file-icon-reader-green-20261019-a",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 47614,
+        "rootGroup": 47615,
+        "log": "/tmp/raycast-file-icon-reader-green-20261019-a.log",
+        "files": [
+          "tests/user-raycast-file-icon-reader.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-file-icon-reader.test.ts",
+            "sha256": "9b03b6015a3f2feed28536ee92c897c4e5fb6acf2d682adc928ba498e917d5a4"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-file-icon-reader.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-green-20261019-a.log",
+        "sha256": "03bb337a280604c06d3fce24bc8b5c4097edaf8ffe9f66dad320eab1fecf26d7",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-file-icon-reader-independent-final-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 48769,
+        "rootGroup": 48770,
+        "log": "/tmp/raycast-file-icon-reader-independent-final-20261019.log",
+        "files": [
+          "tests/user-raycast-file-icon-reader.test.ts",
+          "tests/user-raycast-application-helper.test.ts",
+          "tests/user-raycast-preference-application-reader.test.ts",
+          "tests/user-raycast-application-lookup-contract.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-file-icon-reader.test.ts",
+            "sha256": "bb9ab46115e01c3060eb5732c58ab25561fc670759f331dd823f70109e26d684"
+          },
+          {
+            "path": "tests/user-raycast-application-helper.test.ts",
+            "sha256": "198ddc78bf5beb36b26d104c6b3ea3d07314fb44a7ddc6fa8391f9dfdec575de"
+          },
+          {
+            "path": "tests/user-raycast-preference-application-reader.test.ts",
+            "sha256": "eab72476adb4c81e4fac483e18125ae9704bcdd794f3f11edfc7fa06217a37fe"
+          },
+          {
+            "path": "tests/user-raycast-application-lookup-contract.test.ts",
+            "sha256": "a82dc89cf94cf6f702fcf2b2ee355a557a428782a09c4ca140aec13c40fd590b"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-file-icon-reader.test.ts",
+          "tests/user-raycast-application-helper.test.ts",
+          "tests/user-raycast-preference-application-reader.test.ts",
+          "tests/user-raycast-application-lookup-contract.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-independent-final-20261019.log",
+        "sha256": "42d325a0982708cc8a92b15a0d7a6c7764d918af2d937a0d29e15669a9986ba7",
+        "counts": {
+          "tests": 24,
+          "pass": 24,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "independentlyAudited": true
+    },
+    {
+      "label": "raycast-file-icon-reader-native-compile-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 47776,
+        "rootGroup": 47779,
+        "log": "/tmp/raycast-file-icon-reader-native-compile-20261019.log",
+        "files": [
+          "tests/user-raycast-applications-build.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-applications-build.test.ts",
+            "sha256": "e90bb651bf4c7e65ac9f30e682e75aec512723f0f8b16101fa27ce474e5c9768"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=90000",
+          "--test-reporter=spec",
+          "tests/user-raycast-applications-build.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-native-compile-20261019.log",
+        "sha256": "69c85aef95ec09d5d4c179b959fc2f82e79b29cd5832b565c40d469ed1c4f79d",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "independentlyAudited": false,
+      "nativeCompileCleanup": {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-applications-build.noindex-gZOS9p",
+        "compilerPids": [
+          47783,
+          47784
+        ],
+        "helperPids": [
+          47829,
+          47830,
+          47831,
+          47832,
+          47833,
+          47834
+        ]
+      }
+    },
+    {
+      "label": "raycast-file-icon-reader-parent-container-green-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 48294,
+        "rootGroup": 48295,
+        "log": "/tmp/raycast-file-icon-reader-parent-container-green-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "--test",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "/tmp/tockteam-file-icon-container-red-20261019.mjs"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-parent-container-green-20261019.log",
+        "sha256": "e641111051fbc344a7ce3da621378c02cb4b831e962b340dafbdc3ab33ba561d",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-file-icon-reader-parent-container-red-20261019",
+      "observedExitCode": 1,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 48287,
+        "rootGroup": 48288,
+        "log": "/tmp/raycast-file-icon-reader-parent-container-red-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "--test",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "/tmp/tockteam-file-icon-container-red-20261019.mjs"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-parent-container-red-20261019.log",
+        "sha256": "1285886bbe4fe496620db18a462b6509d0efaa03184c60997b94f7d3be4aead3",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-file-icon-reader-red-20261019-a",
+      "observedExitCode": 1,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 47541,
+        "rootGroup": 47542,
+        "log": "/tmp/raycast-file-icon-reader-red-20261019-a.log",
+        "files": [
+          "tests/user-raycast-file-icon-reader.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-file-icon-reader.test.ts",
+            "sha256": "9b03b6015a3f2feed28536ee92c897c4e5fb6acf2d682adc928ba498e917d5a4"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-file-icon-reader.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-red-20261019-a.log",
+        "sha256": "7e644ce87945d036aa0d888285a22071817923f6eef0b93cb014bc556aa37763",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-file-icon-reader-red-20261019-b",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 48105,
+        "rootGroup": 48106,
+        "log": "/tmp/raycast-file-icon-reader-red-20261019-b.log",
+        "files": [
+          "tests/user-raycast-file-icon-reader.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-file-icon-reader.test.ts",
+            "sha256": "d0114ccc68598495c456ac855cfa507220dfb071c20b639da5245a6f5e304603"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-file-icon-reader.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-red-20261019-b.log",
+        "sha256": "bcc102b212fd01d9b36ab153569db54e5b3566ff71a63a4cba0e7a8d33ddb196",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-file-icon-reader-related-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 47777,
+        "rootGroup": 47778,
+        "log": "/tmp/raycast-file-icon-reader-related-20261019.log",
+        "files": [
+          "tests/user-raycast-application-helper.test.ts",
+          "tests/user-raycast-preference-application-reader.test.ts",
+          "tests/user-raycast-application-lookup-contract.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-application-helper.test.ts",
+            "sha256": "198ddc78bf5beb36b26d104c6b3ea3d07314fb44a7ddc6fa8391f9dfdec575de"
+          },
+          {
+            "path": "tests/user-raycast-preference-application-reader.test.ts",
+            "sha256": "eab72476adb4c81e4fac483e18125ae9704bcdd794f3f11edfc7fa06217a37fe"
+          },
+          {
+            "path": "tests/user-raycast-application-lookup-contract.test.ts",
+            "sha256": "a82dc89cf94cf6f702fcf2b2ee355a557a428782a09c4ca140aec13c40fd590b"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-application-helper.test.ts",
+          "tests/user-raycast-preference-application-reader.test.ts",
+          "tests/user-raycast-application-lookup-contract.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-related-20261019.log",
+        "sha256": "3690307c7d2dee9f81461b5ff6f8fd79f905b4bdd1fecebc8e6cecf1ec9b1952",
+        "counts": {
+          "tests": 14,
+          "pass": 14,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-file-icon-reader-types-20261019",
+      "observedExitCode": 2,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 48545,
+        "rootGroup": 48553,
+        "log": "/tmp/raycast-file-icon-reader-types-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-types-20261019.log",
+        "sha256": "62a75ee07caea6a1b8269103782543f97eb12edcf4bb71f7d87277be9f94a35c",
+        "counts": {}
+      },
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-file-icon-reader-types-final-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 48682,
+        "rootGroup": 48683,
+        "log": "/tmp/raycast-file-icon-reader-types-final-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-types-final-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {}
+      },
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-file-icon-reader-types-independent-final-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root JSON does not itself record exit.",
+      "root": {
+        "wrapper": 48786,
+        "rootGroup": 48787,
+        "log": "/tmp/raycast-file-icon-reader-types-independent-final-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-file-icon-reader-types-independent-final-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {}
+      },
+      "independentlyAudited": true
+    }
+  ],
+  "cleanup": {
+    "startedAt": "2026-10-19T14:09:08.404Z",
+    "identities": [
+      {
+        "pid": 48681,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48684,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47614,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47615,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47776,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47779,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47783,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47783,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47784,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47784,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47829,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47829,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47830,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47830,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47831,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47831,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47832,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47832,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47833,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47833,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47834,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47834,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48294,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48295,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48287,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48288,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47541,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47542,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48105,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48106,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47777,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 47778,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48545,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48553,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48682,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 48683,
+        "group": true,
+        "result": "ESRCH"
+      }
+    ],
+    "fixtureRoots": [
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-applications-build.noindex-gZOS9p",
+        "identityMetadataRecorded": false,
+        "absent": true
+      }
+    ],
+    "independentReceiptsNotReprobed": [
+      "raycast-file-icon-reader-independent-final-20261019",
+      "raycast-file-icon-reader-types-independent-final-20261019"
+    ],
+    "completeDescendantJournal": false,
+    "priorCheckpointPidsNotRechecked": true,
+    "guiProcessesStarted": false,
+    "finishedAt": "2026-10-19T14:09:08.407Z"
+  },
+  "additionalTestInput": {
+    "path": "/tmp/tockteam-file-icon-container-red-20261019.mjs",
+    "sha256": "9dc09c0c45b1a0f0be355f88df0ef7543e78c1dd97bd7786a998f5b5dd7e3d10",
+    "purpose": "Parent public-reader missing-IDAT RED and GREEN. The generic runner test-input manifest hashes tests/ paths only."
+  },
+  "setupCorrections": [
+    "The initial public-method RED is genuine: the Desktop reader had no fileIcon method.",
+    "Helper red-b passed8/8 but malformed PNG strings were mistakenly supplied outside the required {source} result wrapper. It is not parser RED or parser acceptance evidence. Parent corrected those fixtures before final24 verification.",
+    "An intermediate global typecheck found two test-only errors: reading path on a request union and a possibly undefined byte during CRC corruption. Both were fixed before the final parent/independent global checks.",
+    "The reviewer root-path concern was a misread and withdrawn; JS/native both deliberately accept / and preserve admitted Unicode/symlink spelling without realpath/stat normalization."
+  ],
+  "limitations": [
+    "The PNG checks establish a bounded complete container and dimensions, not decompressed pixel validity or decoder/paint proof.",
+    "NSWorkspace icon lookup/drawing may have internal filesystem/LaunchServices costs. Fixed output geometry/bytes and the existing helper deadline do not establish exact CPU/resident-memory limits.",
+    "The reader still needs connection to the existing private resource pool and ImageLike normalization/manager/Main ownership across browser, confirmations and native menus.",
+    "Native output was not queried. AppKit behavior, colors, actual graphics context/PNG interoperability, layout/paint and guarded browser/Electron/signed/installed/real-command/human/full37-group acceptance remain open.",
+    "The native compiler fixture removal recorded its path but no dev/ino; complete descendant PID journaling was not captured."
+  ],
+  "apiSources": [
+    "https://developer.apple.com/documentation/appkit/nsworkspace/icon(forfile:)",
+    "https://developer.apple.com/documentation/appkit/nsbitmapimagerep/representation(using:properties:)"
+  ],
+  "gates": {
+    "complete": false,
+    "requirementAuditComplete": false,
+    "requirements": 37,
+    "nativeSourceCompiled": true,
+    "malformedNativeRefusal": true,
+    "actualIconQuery": false,
+    "gui": false,
+    "supportedDisplayGuardAvailable": false,
+    "physicalDisplayInventoryPerformed": false,
+    "productBuildStageInstall": false,
+    "thirdPartyCommandExecution": false,
+    "nativeAccountClipboardKeychainInputEffects": false,
+    "push": false
+  }
+}
