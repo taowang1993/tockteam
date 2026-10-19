@@ -26,3 +26,5 @@ The separate container collector and its tests remain unfinished WIP. Source res
 Full container/clip/mask/text/stroke work, actual drawing/pixels/font/image queries, GUI/screenshots, Electron loading, installed behavior and human acceptance remain open. No account/Keychain/clipboard/OS-input effects, third-party execution, product build/stage, worktree, push or installed/profile change occurred. Restart Electron after a later approved build/install to view eventual drawing changes. The overall goal remains active.
 
 Proof maintenance: accidental embedded runtime binary contents were removed; byte counts and checksums remain. Source bytes and verification artifacts are unchanged. The original unpublished history is retained in the local recovery reference refs/codex/raycast-proof-binary-recovery-20261020-a.
+
+Follow-up: [container geometry bounds](2026-10-20-raycast-svg-container-bounds.md) records the pure data helper built on this layout. Production clipping remains open.

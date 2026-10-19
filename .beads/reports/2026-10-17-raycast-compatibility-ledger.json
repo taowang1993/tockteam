@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source dcd3a1f4aa0aa4f2019026ac33b9df04cf2d580b shares Paint SVG node layout for future geometry passes. Parent 5/5 (192 vector cases), noEmit 0, fresh independent 2/2 (91 cases), 0 current findings; 1 development compile issue fixed before save. The universal 509792-byte bridge compiled but was never loaded. All 628 saved-source pins match. Collector WIP is separate; full SVG/clip/native/installed/human and 37-group acceptance remain open.",
+  "checkpoint": "Source d48440257a431ef5b2db843b8b32dadbfac7c126 adds pure bounded container/effect-local SVG bounds, with 35 container vectors. Parent 9/9 (310 cases), noEmit 0, independent 4/4 (153 cases), 0 current findings. Universal 510224-byte bridge compiled but was never loaded; the new host-tested Collector is not production-connected. All 630 saved-source pins match. Production clipping, full SVG/native/installed/human and 37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2507,7 +2507,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-image.h",
-      "sha256": "1405093840151175a802f66632bd95bad8d11b96894f57530f4a0c9d67198b82"
+      "sha256": "1a3f8598d384831866099aa8275aae7ecf343c85b31198d1ecbcd300c6bdbcf8"
     },
     {
       "path": "tests/user-raycast-svg-image-native.test.ts",
@@ -2523,11 +2523,19 @@
     },
     {
       "path": "src/user-raycast-menu-svg-layout.h",
-      "sha256": "8f7385b8e1e698eaba4046d0a4debd687154168bab9e7bdf2592f6fbf3127c22"
+      "sha256": "f0439455622b611697799a6703252546e9b74a4b033070313085d73f4ee2a9dd"
     },
     {
       "path": "tests/user-raycast-svg-layout-native.test.ts",
       "sha256": "77458a614ba5ceee2239184dcab2e7355d91391fca76b31a67594b562c44512d"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-container.h",
+      "sha256": "cd05f27861c511a2cc2a9f7aac823d2930b90a59836cc4231a3eba77ab57bd02"
+    },
+    {
+      "path": "tests/user-raycast-svg-container-native.test.ts",
+      "sha256": "9a7a17b336022c4cfe59dddcc17224cd4d6b60380aabb4ed58feb25be38c77ba"
     }
   ],
   "verification": {
@@ -9686,6 +9694,39 @@
       "fullAcceptance": false,
       "productionClipIntegrated": false,
       "containerCollectorComplete": false
+    },
+    "nativeMenuSVGContainerBounds": {
+      "sourceCommit": "d48440257a431ef5b2db843b8b32dadbfac7c126",
+      "report": ".beads/reports/2026-10-20-raycast-svg-container-bounds.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-container-bounds.json",
+      "proofSha256": "8bda5d1dfa1ff90085f4fd3d1d4ba576eb99349cf4d4ac786ad20d1cd54c0e27",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.8.3",
+        "tockteam-qwzg.8.14.13.6.8.3.3"
+      ],
+      "parentPassed": 9,
+      "parentVectorCases": 310,
+      "containerVectors": 35,
+      "independentPassed": 4,
+      "independentVectorCases": 153,
+      "typecheckExit": 0,
+      "compiledBinary": {
+        "compiled": true,
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "bytes": 510224,
+        "sha256": "de54dee43cd5e8c81eb71e8a523e32aeae4f8629256d4245c59b9563ce528dec",
+        "loaded": false
+      },
+      "productionCollectorIncludedInBridge": false,
+      "currentConfirmedFindings": 0,
+      "fixedDevelopmentFindings": 2,
+      "productionClipIntegrated": false,
+      "fullAcceptance": false,
+      "countsOverlap": true,
+      "ledgerPins": 630
     }
   },
   "requirements": [
