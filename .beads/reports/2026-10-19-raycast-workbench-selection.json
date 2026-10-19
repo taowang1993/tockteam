@@ -1,0 +1,1357 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "Own TockTeam selected-text finite source",
+  "baseline": "264642ba20aa573200a4336c9d8f29858676777a",
+  "sourceCommit": "9c0902f6599506cd367eea5548c36f4d49087f74",
+  "initialSourceCommit": "031899c1d38c55402d50a4928eb89cd1c56687d4",
+  "beads": "tockteam-qwzg.8.33.2",
+  "parentBeads": "tockteam-qwzg.8.33",
+  "goalComplete": false,
+  "requirementAuditComplete": false,
+  "scope": {
+    "originalOwnBrowserDocument": true,
+    "currentSelectionAtQuery": true,
+    "immutableNoteOrPreLaunchSelectionSnapshot": false,
+    "fixedMainScriptOnly": true,
+    "isolatedWorld": 1004,
+    "userGesture": false,
+    "clipboardOrActivationOrMutation": false,
+    "passwordAndUnsupportedInputRefusal": true,
+    "iframeUnsupported": true,
+    "shadowFocusDepth": 16,
+    "documentVisitedNodes": 4096,
+    "selectedTextCodeUnits": 65536,
+    "encodedResultBytes": 65536,
+    "explicitTraversalPreflightBeforeMaterialization": true,
+    "hardRendererLayoutOrCpuLimit": false,
+    "pendingExecutionInterrupted": false,
+    "menuAndBackgroundUseFreshExternalTarget": true,
+    "finderRouteUnchanged": true
+  },
+  "verification": {
+    "red": {
+      "label": "raycast-workbench-selection-main-red-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-main-red-20261019 --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-workbench-selection-main.test.ts",
+      "exitCode": 1,
+      "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-selection-main-red-20261019-root.json",
+      "receiptSha256": "7e7c3f89a94087a6b26175b68cd4882f491fd75785c64d2c60e47e2525ef9648",
+      "manifestPath": "/tmp/raycast-workbench-selection-main-red-20261019-manifest.json",
+      "manifestSha256": "61bd1fd3d4e061a1178561cf8b5e68b4fc7a0dcc44165a792ef6568c1aa22da9",
+      "logPath": "/tmp/raycast-workbench-selection-main-red-20261019.log",
+      "logSha256": "427560f9e035ef95d2c1f47bd05a07da726b15fd0976a61f943e1f31f3d8f4e0",
+      "filesCurrent": false,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-selection-main.test.ts",
+          "sha256": "ec77d289c9dc9395e6adcb85e2e0d67b5827201d86649f21f266ed2584935c7e"
+        }
+      ],
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "publicationRed": {
+      "label": "raycast-workbench-selection-publication-red-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-publication-red-20261019 --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-workbench-selection-main.test.ts",
+      "exitCode": 1,
+      "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-selection-publication-red-20261019-root.json",
+      "receiptSha256": "031b1d1607bc34625fc01262cdaaabef9e27dc31e9447be3959ba2b0596b244f",
+      "manifestPath": "/tmp/raycast-workbench-selection-publication-red-20261019-manifest.json",
+      "manifestSha256": "d560e36e46d791f80b2b796ee10f85282e0ba8d8d01c0ed669d1ef298c0ec5b5",
+      "logPath": "/tmp/raycast-workbench-selection-publication-red-20261019.log",
+      "logSha256": "f7edd0fa548222297afe7d40d986eaa6f4cfa900af813c77c3f353edfc5ec93c",
+      "filesCurrent": false,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-selection-main.test.ts",
+          "sha256": "e9a393a68b9f8605320e046739a18d751ec55416103b8b35d07728d282580f8e"
+        }
+      ],
+      "counts": {
+        "tests": 3,
+        "pass": 1,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "rangeRed": {
+      "label": "raycast-workbench-selection-range-red-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-range-red-20261019 --test --test-timeout=90000 tests/user-raycast-workbench-selection-read.test.ts",
+      "exitCode": 1,
+      "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-selection-range-red-20261019-root.json",
+      "receiptSha256": "384483b1ff6bca83d813e6d2482a9cf4657ce3b31e9dcf3b98eb36296f9ffed3",
+      "manifestPath": "/tmp/raycast-workbench-selection-range-red-20261019-manifest.json",
+      "manifestSha256": "62850398e520cfa1c3cc184f751281830182237db67585b8d81a29629829c797",
+      "logPath": "/tmp/raycast-workbench-selection-range-red-20261019.log",
+      "logSha256": "b4312b0b072115c98bb3fc0def83e704f40128e39810d992fa57858ea5ae9272",
+      "filesCurrent": false,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-selection-read.test.ts",
+          "sha256": "c4763c50dab63cbcb6ec72ba8bc4f93bd583bb3cb36ac211e27ec47cf4111f2c"
+        }
+      ],
+      "counts": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "green": {
+      "main": {
+        "label": "raycast-workbench-selection-main-green-20261019",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-main-green-20261019 --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-workbench-selection-main.test.ts",
+        "exitCode": 0,
+        "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-selection-main-green-20261019-root.json",
+        "receiptSha256": "dfaa2a70e73ffca8e9d994928291dcffdfb45a897c57a978be5f232e846f64f4",
+        "manifestPath": "/tmp/raycast-workbench-selection-main-green-20261019-manifest.json",
+        "manifestSha256": "61bd1fd3d4e061a1178561cf8b5e68b4fc7a0dcc44165a792ef6568c1aa22da9",
+        "logPath": "/tmp/raycast-workbench-selection-main-green-20261019.log",
+        "logSha256": "76a470267e6c4c4f731f2bc12f1edf69214583f4abb3d27082a4a578212a8c8a",
+        "filesCurrent": false,
+        "files": [
+          {
+            "path": "tests/user-raycast-workbench-selection-main.test.ts",
+            "sha256": "ec77d289c9dc9395e6adcb85e2e0d67b5827201d86649f21f266ed2584935c7e"
+          }
+        ],
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "publication": {
+        "label": "raycast-workbench-selection-publication-green-20261019",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-publication-green-20261019 --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-workbench-selection-main.test.ts",
+        "exitCode": 0,
+        "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-selection-publication-green-20261019-root.json",
+        "receiptSha256": "d98f04faae6c3394644941a9d9e48b650ae2d61c74151bf01b331617b273587c",
+        "manifestPath": "/tmp/raycast-workbench-selection-publication-green-20261019-manifest.json",
+        "manifestSha256": "d560e36e46d791f80b2b796ee10f85282e0ba8d8d01c0ed669d1ef298c0ec5b5",
+        "logPath": "/tmp/raycast-workbench-selection-publication-green-20261019.log",
+        "logSha256": "577638da1114931533dd51b2314080ffa7d3b14815142ad3cebb5d6806f14740",
+        "filesCurrent": false,
+        "files": [
+          {
+            "path": "tests/user-raycast-workbench-selection-main.test.ts",
+            "sha256": "e9a393a68b9f8605320e046739a18d751ec55416103b8b35d07728d282580f8e"
+          }
+        ],
+        "counts": {
+          "tests": 3,
+          "pass": 3,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "range": {
+        "label": "raycast-workbench-selection-range-green-20261019",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-range-green-20261019 --test --test-timeout=90000 tests/user-raycast-workbench-selection-read.test.ts",
+        "exitCode": 0,
+        "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-selection-range-green-20261019-root.json",
+        "receiptSha256": "f23118b032c0f1e713db934adff0a68afe3347e3837f9f4b05c3a7420aa5ca79",
+        "manifestPath": "/tmp/raycast-workbench-selection-range-green-20261019-manifest.json",
+        "manifestSha256": "7826d86f0753fe7e7371c8523cb74f7ee7acefe6fd9abf5daefac597bca05dfd",
+        "logPath": "/tmp/raycast-workbench-selection-range-green-20261019.log",
+        "logSha256": "048f5f76720b1968b02fa080ffdd97714ded3fc91f797a62845d486d6d997631",
+        "filesCurrent": false,
+        "files": [
+          {
+            "path": "tests/user-raycast-workbench-selection-read.test.ts",
+            "sha256": "7e09def0a3da85a4f7e4eae87812f96da0206acb287a7b5def80a0e010367e43"
+          }
+        ],
+        "counts": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "rangeMatrix": {
+        "label": "raycast-workbench-selection-range-matrix-20261019",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-range-matrix-20261019 --test --test-timeout=90000 tests/user-raycast-workbench-selection-read.test.ts",
+        "exitCode": 0,
+        "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-selection-range-matrix-20261019-root.json",
+        "receiptSha256": "9e4882866d17ac4bc70b57860b029acec5b049f3e8e8723900185d54f31e0d1c",
+        "manifestPath": "/tmp/raycast-workbench-selection-range-matrix-20261019-manifest.json",
+        "manifestSha256": "c205096d17a5d5e59b15a1d6f4de12120962554fe9760e3fed7c4943668c17c2",
+        "logPath": "/tmp/raycast-workbench-selection-range-matrix-20261019.log",
+        "logSha256": "efe575fcb2a5302bcdf9c1879805423c30946b3a4b48d2b91e718d7cbb1c902f",
+        "filesCurrent": true,
+        "files": [
+          {
+            "path": "tests/user-raycast-workbench-selection-read.test.ts",
+            "sha256": "a541aa7a70fc4917199aa10bb08883762120c452977db386d38ebe27f4fc0f23"
+          }
+        ],
+        "counts": {
+          "tests": 14,
+          "pass": 14,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "focused": {
+      "label": "raycast-workbench-selection-focused2-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-focused2-20261019 --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-workbench-selection-main.test.ts tests/user-raycast-workbench-selection-read.test.ts tests/user-raycast-workbench-selection-target.test.ts tests/user-raycast-selection-api.test.ts tests/user-raycast-selection-child.test.ts tests/user-raycast-selection-runtime.test.ts tests/user-raycast-selected-text.test.ts tests/user-raycast-selected-text-main.test.ts tests/user-raycast-selected-text-cleanup.test.ts tests/user-raycast-finder-selection-api.test.ts tests/user-raycast-finder-selection-channel.test.ts tests/user-raycast-finder-selection-reader.test.ts tests/user-raycast-finder-selection-runtime.test.ts tests/user-raycast-workbench-paste-main.test.ts tests/user-raycast-workbench-paste-target.test.ts tests/user-raycast-workbench-paste-policy.test.ts tests/trusted-raycast-paste-target.test.ts tests/trusted-raycast-paste-compat.test.ts",
+      "exitCode": 0,
+      "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-selection-focused2-20261019-root.json",
+      "receiptSha256": "803655c3dea779df4dcc45659ac3f2dcd3fa3c564f79b78a59c176ff430fb5ed",
+      "manifestPath": "/tmp/raycast-workbench-selection-focused2-20261019-manifest.json",
+      "manifestSha256": "d01f07526ea3cdf5c50ce70ee0f652b9d99eb60afde607973e8c4dad78ed6903",
+      "logPath": "/tmp/raycast-workbench-selection-focused2-20261019.log",
+      "logSha256": "18277eb58a4caf6f1cfa8135ff8ddf3fe61af2bff2034b1bcec147957485bc6e",
+      "filesCurrent": true,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-selection-main.test.ts",
+          "sha256": "7add3a1fd76b9ec0b0d7def8d765ac0c242c309fcb37541441508609368a51b4"
+        },
+        {
+          "path": "tests/user-raycast-workbench-selection-read.test.ts",
+          "sha256": "a541aa7a70fc4917199aa10bb08883762120c452977db386d38ebe27f4fc0f23"
+        },
+        {
+          "path": "tests/user-raycast-workbench-selection-target.test.ts",
+          "sha256": "96425f37be8d218d00388a4d3d61164f96613f59e5615db765ac0bdb54b4edb5"
+        },
+        {
+          "path": "tests/user-raycast-selection-api.test.ts",
+          "sha256": "3f59ebcfc834f3f009127a3e79063d0ca83105dbaf818f541957c014a659723f"
+        },
+        {
+          "path": "tests/user-raycast-selection-child.test.ts",
+          "sha256": "515279437ef630ff6418903e5881d80b0451bbe52d1b2f22a879ba3937ae0321"
+        },
+        {
+          "path": "tests/user-raycast-selection-runtime.test.ts",
+          "sha256": "adb4405147e81d5c5e594be4a5f0878b4b0b492661e4ddc14d807eac6869b30b"
+        },
+        {
+          "path": "tests/user-raycast-selected-text.test.ts",
+          "sha256": "bd6873f76312e8eddb74e2863e4dd5d8105c481725d0ed904a1f751778c5ab30"
+        },
+        {
+          "path": "tests/user-raycast-selected-text-main.test.ts",
+          "sha256": "75d8815e99bce7f43a7671ce11840b533f8bde66259f997994cc44d4a47122c4"
+        },
+        {
+          "path": "tests/user-raycast-selected-text-cleanup.test.ts",
+          "sha256": "bd71ad0fc5b1a5f08b1dbac4dd2cfab488550dbe84616799491e6361f662c421"
+        },
+        {
+          "path": "tests/user-raycast-finder-selection-api.test.ts",
+          "sha256": "d929df34f87502a6ccd0da9af9903499021a723ac9c5c78fe6fdb3c6c2873af5"
+        },
+        {
+          "path": "tests/user-raycast-finder-selection-channel.test.ts",
+          "sha256": "38e9bd36a9cfd0262d86d8a5355271b4dfce9412b963ec3ebe9b20bac10c2ae5"
+        },
+        {
+          "path": "tests/user-raycast-finder-selection-reader.test.ts",
+          "sha256": "66fe8ef525f3a6e8157d76a1ca6f2e440cdd360656d689df35b9e594b8847b51"
+        },
+        {
+          "path": "tests/user-raycast-finder-selection-runtime.test.ts",
+          "sha256": "a0ee8c517a366b45e61b511cc2d9dc22ba35f649e2ea613389fcc3830ed8b77b"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-main.test.ts",
+          "sha256": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-target.test.ts",
+          "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-policy.test.ts",
+          "sha256": "ed2265812cc9451702f29e7a54e276602665de55bed689229d85a1ddaee11542"
+        },
+        {
+          "path": "tests/trusted-raycast-paste-target.test.ts",
+          "sha256": "0e476d3d0ad91b2c1ba8ad085ba8d287731c836a866a96645b19cbc824ac08c0"
+        },
+        {
+          "path": "tests/trusted-raycast-paste-compat.test.ts",
+          "sha256": "fc2378bd7332a1da2b5023e766e484d0ad92be22ddf5b7840090518d9e1964b3"
+        }
+      ],
+      "counts": {
+        "tests": 167,
+        "pass": 167,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "regression": {
+      "label": "raycast-workbench-selection-regression2-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-regression2-20261019 --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-application-lookup-manager.test.ts tests/user-raycast-application-lookup-child.test.ts tests/user-raycast-application-lookup-runtime.test.ts tests/user-raycast-applications.test.ts tests/user-raycast-native-action-lifetime.test.ts tests/user-raycast-command-owner-main.test.ts tests/user-raycast-command-owner-runtime.test.ts tests/user-raycast-root-command-owner.test.ts tests/user-raycast-installation-main.test.ts tests/user-raycast-menu-refresh-main.test.ts tests/user-raycast-desktop-menu-main.test.ts tests/user-raycast-paste-api.test.ts tests/user-raycast-paste-runtime.test.ts tests/user-raycast-paste-policy.test.ts tests/user-raycast-paste-main.test.ts",
+      "exitCode": 0,
+      "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-selection-regression2-20261019-root.json",
+      "receiptSha256": "b39a27395ce8571fe12323e6a2d0b7ac2ec38f8c4531a1f5633327677a071449",
+      "manifestPath": "/tmp/raycast-workbench-selection-regression2-20261019-manifest.json",
+      "manifestSha256": "4d3bf652b995996044d5b50735dd8fc50816d9e0e5375ffcab1a4e86c5a3de95",
+      "logPath": "/tmp/raycast-workbench-selection-regression2-20261019.log",
+      "logSha256": "b0ffcc471e4514b6714c2b4fda3a6ca7ee3ded5f9a17c86510af520d8b97cd37",
+      "filesCurrent": true,
+      "files": [
+        {
+          "path": "tests/user-raycast-application-lookup-manager.test.ts",
+          "sha256": "28247eeb1a80fb4318a6dcbea59803e0590d11c58399964879df263800fd270f"
+        },
+        {
+          "path": "tests/user-raycast-application-lookup-child.test.ts",
+          "sha256": "bf242a1c7c0d9477fc5165aee0f3dd301397bd82162eca231b453125f2080b44"
+        },
+        {
+          "path": "tests/user-raycast-application-lookup-runtime.test.ts",
+          "sha256": "594ab9b51f6a236759afd5e6a8c572807d94b1728c7713c77c3047d84d1b9042"
+        },
+        {
+          "path": "tests/user-raycast-applications.test.ts",
+          "sha256": "f60a9580da3e2d00edacee2a4466112cf62a8a4feef8f5752dcfac7b014e2de8"
+        },
+        {
+          "path": "tests/user-raycast-native-action-lifetime.test.ts",
+          "sha256": "0dedb312cb871c094cf052120976cd11cf0536c76527bf1fe47b98455776e93d"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-main.test.ts",
+          "sha256": "c4393307582592c585cf3d1982e28b02cbcdf118f130fb608f932c267d253c2d"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-runtime.test.ts",
+          "sha256": "2bfbfd3519a583dc70d879de5f7811dffa7007018252ec06b044f17a103d7ec5"
+        },
+        {
+          "path": "tests/user-raycast-root-command-owner.test.ts",
+          "sha256": "b18942414f98e06545f2142e7ccba27a80d4c3e2520ae448940461555a95e25f"
+        },
+        {
+          "path": "tests/user-raycast-installation-main.test.ts",
+          "sha256": "7adf272fd8787a93185ef713e7fefcda0260b9e3dd5b3dfd71f1bbd02b5fde42"
+        },
+        {
+          "path": "tests/user-raycast-menu-refresh-main.test.ts",
+          "sha256": "082d41a70c965528c0668fe76f818f7afd1e0d5528caa3f08771691f63e9a8e1"
+        },
+        {
+          "path": "tests/user-raycast-desktop-menu-main.test.ts",
+          "sha256": "0c24e4fe551bd1f61cec66dd7bc1297157729a961c9dc9a22d93b1516e373ed4"
+        },
+        {
+          "path": "tests/user-raycast-paste-api.test.ts",
+          "sha256": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9"
+        },
+        {
+          "path": "tests/user-raycast-paste-runtime.test.ts",
+          "sha256": "efad10ead6036a159db5aa9232f833e07445c1a56be5d95149edbe3a7624536d"
+        },
+        {
+          "path": "tests/user-raycast-paste-policy.test.ts",
+          "sha256": "b0e765cfcbad651b1e33336bce4e45936af0a1e5615e1f7b04758f43155d72ce"
+        },
+        {
+          "path": "tests/user-raycast-paste-main.test.ts",
+          "sha256": "3c14b43361a7e82bf02d979a9cf0479c5c53f971f473fd28510e296f819f777b"
+        }
+      ],
+      "counts": {
+        "tests": 297,
+        "pass": 297,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "types": {
+      "label": "raycast-workbench-selection-types2-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-types2-20261019 node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exitCode": 0,
+      "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-selection-types2-20261019-root.json",
+      "receiptSha256": "082ce986b983a472c9517a6240610051d64c08f102d7efb17f959e20afab6347",
+      "manifestPath": "/tmp/raycast-workbench-selection-types2-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "logPath": "/tmp/raycast-workbench-selection-types2-20261019.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "filesCurrent": true,
+      "files": []
+    },
+    "independent": {
+      "label": "raycast-workbench-selection-independent2-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-independent2-20261019 --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-workbench-selection-read.test.ts tests/user-raycast-workbench-selection-target.test.ts tests/user-raycast-workbench-selection-main.test.ts tests/user-raycast-selection-api.test.ts tests/user-raycast-selection-child.test.ts tests/user-raycast-selection-runtime.test.ts tests/trusted-raycast-origin.test.ts tests/user-raycast-workbench-paste-main.test.ts tests/user-raycast-workbench-paste-target.test.ts tests/user-raycast-paste-api.test.ts tests/user-raycast-paste-main.test.ts tests/user-raycast-paste-policy.test.ts tests/trusted-raycast-paste-target.test.ts",
+      "exitCode": 0,
+      "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-selection-independent2-20261019-root.json",
+      "receiptSha256": "2cb3feada1fdef57470226f8f0fb6c65c8ae1fb818b3cfb96b34b733be859bb2",
+      "manifestPath": "/tmp/raycast-workbench-selection-independent2-20261019-manifest.json",
+      "manifestSha256": "9f51667ef941cde1abf9ec50102c3f808a9e1dfae147ad0f636f1002967d7a52",
+      "logPath": "/tmp/raycast-workbench-selection-independent2-20261019.log",
+      "logSha256": "ce79a61288b136270938c45c2a9ea073acffd2d9c918975ac047655d875443d1",
+      "filesCurrent": true,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-selection-read.test.ts",
+          "sha256": "a541aa7a70fc4917199aa10bb08883762120c452977db386d38ebe27f4fc0f23"
+        },
+        {
+          "path": "tests/user-raycast-workbench-selection-target.test.ts",
+          "sha256": "96425f37be8d218d00388a4d3d61164f96613f59e5615db765ac0bdb54b4edb5"
+        },
+        {
+          "path": "tests/user-raycast-workbench-selection-main.test.ts",
+          "sha256": "7add3a1fd76b9ec0b0d7def8d765ac0c242c309fcb37541441508609368a51b4"
+        },
+        {
+          "path": "tests/user-raycast-selection-api.test.ts",
+          "sha256": "3f59ebcfc834f3f009127a3e79063d0ca83105dbaf818f541957c014a659723f"
+        },
+        {
+          "path": "tests/user-raycast-selection-child.test.ts",
+          "sha256": "515279437ef630ff6418903e5881d80b0451bbe52d1b2f22a879ba3937ae0321"
+        },
+        {
+          "path": "tests/user-raycast-selection-runtime.test.ts",
+          "sha256": "adb4405147e81d5c5e594be4a5f0878b4b0b492661e4ddc14d807eac6869b30b"
+        },
+        {
+          "path": "tests/trusted-raycast-origin.test.ts",
+          "sha256": "3ae32d14674baa80f3d5e29126c1a61257612cd7faf8b1d1a4279a3a19c63457"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-main.test.ts",
+          "sha256": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-target.test.ts",
+          "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d"
+        },
+        {
+          "path": "tests/user-raycast-paste-api.test.ts",
+          "sha256": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9"
+        },
+        {
+          "path": "tests/user-raycast-paste-main.test.ts",
+          "sha256": "3c14b43361a7e82bf02d979a9cf0479c5c53f971f473fd28510e296f819f777b"
+        },
+        {
+          "path": "tests/user-raycast-paste-policy.test.ts",
+          "sha256": "b0e765cfcbad651b1e33336bce4e45936af0a1e5615e1f7b04758f43155d72ce"
+        },
+        {
+          "path": "tests/trusted-raycast-paste-target.test.ts",
+          "sha256": "0e476d3d0ad91b2c1ba8ad085ba8d287731c836a866a96645b19cbc824ac08c0"
+        }
+      ],
+      "counts": {
+        "tests": 147,
+        "pass": 147,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "countsAreAdditive": false,
+    "earlierIndependentBeforeRangeFix": {
+      "label": "raycast-workbench-selection-independent-final-20261019",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-independent-final-20261019 --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-workbench-selection-read.test.ts tests/user-raycast-workbench-selection-target.test.ts tests/user-raycast-workbench-selection-main.test.ts tests/user-raycast-selection-api.test.ts tests/user-raycast-selection-child.test.ts tests/user-raycast-selection-runtime.test.ts tests/trusted-raycast-origin.test.ts tests/user-raycast-workbench-paste-main.test.ts tests/user-raycast-workbench-paste-target.test.ts tests/user-raycast-paste-api.test.ts tests/user-raycast-paste-main.test.ts tests/user-raycast-paste-policy.test.ts tests/trusted-raycast-paste-target.test.ts",
+      "exitCode": 0,
+      "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+      "receiptPath": "/tmp/raycast-workbench-selection-independent-final-20261019-root.json",
+      "receiptSha256": "e2a5c19b861b0548b3e3160476545ecc0c5f3a55dfc051d18db9972f34b7aeac",
+      "manifestPath": "/tmp/raycast-workbench-selection-independent-final-20261019-manifest.json",
+      "manifestSha256": "c99b16eb3f5ee4e900ece058f7f0c837c0e1a23229886bebb6e1e5929e1af1b0",
+      "logPath": "/tmp/raycast-workbench-selection-independent-final-20261019.log",
+      "logSha256": "da3d5d53bf01d9b5bfca5603a073817a6884d5fde1d75d61cdae495be8260c38",
+      "filesCurrent": false,
+      "files": [
+        {
+          "path": "tests/user-raycast-workbench-selection-read.test.ts",
+          "sha256": "3803ea908b2f78c0d8c1bb64306a11c50189f5ca53bfd1e48e48400b257468ae"
+        },
+        {
+          "path": "tests/user-raycast-workbench-selection-target.test.ts",
+          "sha256": "96425f37be8d218d00388a4d3d61164f96613f59e5615db765ac0bdb54b4edb5"
+        },
+        {
+          "path": "tests/user-raycast-workbench-selection-main.test.ts",
+          "sha256": "7add3a1fd76b9ec0b0d7def8d765ac0c242c309fcb37541441508609368a51b4"
+        },
+        {
+          "path": "tests/user-raycast-selection-api.test.ts",
+          "sha256": "3f59ebcfc834f3f009127a3e79063d0ca83105dbaf818f541957c014a659723f"
+        },
+        {
+          "path": "tests/user-raycast-selection-child.test.ts",
+          "sha256": "515279437ef630ff6418903e5881d80b0451bbe52d1b2f22a879ba3937ae0321"
+        },
+        {
+          "path": "tests/user-raycast-selection-runtime.test.ts",
+          "sha256": "adb4405147e81d5c5e594be4a5f0878b4b0b492661e4ddc14d807eac6869b30b"
+        },
+        {
+          "path": "tests/trusted-raycast-origin.test.ts",
+          "sha256": "3ae32d14674baa80f3d5e29126c1a61257612cd7faf8b1d1a4279a3a19c63457"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-main.test.ts",
+          "sha256": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0"
+        },
+        {
+          "path": "tests/user-raycast-workbench-paste-target.test.ts",
+          "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d"
+        },
+        {
+          "path": "tests/user-raycast-paste-api.test.ts",
+          "sha256": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9"
+        },
+        {
+          "path": "tests/user-raycast-paste-main.test.ts",
+          "sha256": "3c14b43361a7e82bf02d979a9cf0479c5c53f971f473fd28510e296f819f777b"
+        },
+        {
+          "path": "tests/user-raycast-paste-policy.test.ts",
+          "sha256": "b0e765cfcbad651b1e33336bce4e45936af0a1e5615e1f7b04758f43155d72ce"
+        },
+        {
+          "path": "tests/trusted-raycast-paste-target.test.ts",
+          "sha256": "0e476d3d0ad91b2c1ba8ad085ba8d287731c836a866a96645b19cbc824ac08c0"
+        }
+      ],
+      "counts": {
+        "tests": 141,
+        "pass": 141,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "graphs": {
+      "run": {
+        "label": "raycast-workbench-selection-graphs2-20261019",
+        "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-workbench-selection-graphs2-20261019 /tmp/tockteam-raycast-workbench-selection-graphs2-20261019.mjs",
+        "exitCode": 0,
+        "exitEvidence": "Terminal tool results and agent reports, not the root receipt",
+        "receiptPath": "/tmp/raycast-workbench-selection-graphs2-20261019-root.json",
+        "receiptSha256": "2c80673e19e873d1ba19d19ec2651566e9ef4afa3ef5291ea2c69e998353c7e9",
+        "manifestPath": "/tmp/raycast-workbench-selection-graphs2-20261019-manifest.json",
+        "manifestSha256": "c1711a6e1761f3d7c66d07e09c364fc4b8cb99e6339ae763d2dd8eded5e8ddcc",
+        "logPath": "/tmp/raycast-workbench-selection-graphs2-20261019.log",
+        "logSha256": "b5732d01c971ec616960b1147e85c31cac0bae264c0cf17026816ace294e5dbb",
+        "filesCurrent": false,
+        "files": []
+      },
+      "path": "/tmp/tockteam-raycast-workbench-selection-graphs2-20261019.json",
+      "sha256": "1652ca7502281a0e013e1925bf00c8ff6736b31997b7014001b1f57192e7d075",
+      "write": false,
+      "serviceStopped": true,
+      "entries": [
+        {
+          "entry": "src/main.ts",
+          "inputs": 220,
+          "addedInputs": [
+            "src/user-raycast-workbench-selection.ts"
+          ],
+          "removedInputs": [],
+          "externalsUnchanged": true,
+          "beforeBytes": 1952452,
+          "afterBytes": 1955926,
+          "deltaBytes": 3474,
+          "sha256": "4429c9959e3774a36a938811bd47136bcd4a47bbb79a922b734906ae3f3847c7"
+        },
+        {
+          "entry": "src/trusted-raycast-native.ts",
+          "inputs": 5,
+          "addedInputs": [
+            "src/user-raycast-files.ts",
+            "src/user-raycast-read.ts",
+            "src/user-raycast-selection.ts",
+            "src/user-raycast-workbench-selection.ts"
+          ],
+          "removedInputs": [],
+          "externalsUnchanged": true,
+          "beforeBytes": 7811,
+          "afterBytes": 11125,
+          "deltaBytes": 3314,
+          "sha256": "a9e7233c9babd3e6205471a9e277f47517678edeb69d4e1f61571a93d5323783"
+        }
+      ]
+    },
+    "fixtureCorrections": [
+      {
+        "label": "raycast-workbench-selection-read-20261019-01",
+        "exitCode": 1,
+        "reason": "Impossible fake DOM selectionEnd 2 for a one-character input returned a valid one-character slice; corrected to Infinity for the safe-integer rejection. No source change."
+      },
+      {
+        "label": "raycast-workbench-selection-target-20261019",
+        "exitCode": 1,
+        "reason": "Fake owner-currentness callback was not changed before resolving the pending read. Corrected fixture, no source change."
+      },
+      {
+        "kind": "typecheck",
+        "exitCode": 2,
+        "reason": "In-progress target fake webContents annotated as generic Record lacked required members. Corrected fixture; final parent and agent noEmit passed."
+      }
+    ]
+  },
+  "review": {
+    "agent": "/root/preference_application_lifecycle_review",
+    "allThreeReferencesApplied": true,
+    "confirmedFindings": 2,
+    "fixedFindings": 2,
+    "unresolvedConfirmedFindings": 0,
+    "findings": [
+      {
+        "severity": "P2",
+        "path": "src/main.ts",
+        "impact": "A microtask between the completed own read and Main resumption could publish text after the original origin or document was retired.",
+        "status": "fixed",
+        "verification": "Two public real-child RED cases returned success before the guard; both pass after original-origin and document checks before and after await."
+      },
+      {
+        "severity": "P2",
+        "path": "src/user-raycast-workbench-selection.ts",
+        "impact": "Selection.toString materialized the entire selected document before applying the result bound, potentially freezing the renderer for a huge range.",
+        "status": "fixed",
+        "verification": "Public fixed-script VM RED observed one conversion for an over-limit range; GREEN observes zero. Partial-node, nested cumulative text, disjoint subtree and markup-node boundary cases pass."
+      }
+    ]
+  },
+  "sourcePins": [
+    {
+      "path": "src/main.ts",
+      "sha256": "87c2ba73702f8800f100d5215a925225e6602ac2d1df4fc6678daa2577b6ac7b"
+    },
+    {
+      "path": "src/trusted-raycast-native.ts",
+      "sha256": "028e30b406d166a9ce8745c332f1fab9cf363c37d09a32433bf2e8578bdb6b32"
+    },
+    {
+      "path": "src/user-raycast-workbench-selection.ts",
+      "sha256": "07a40010b3a884fcf9ed8fe2b14a5ee14b4a73cb6380afa53ec667f4913df267"
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-main.test.ts",
+      "sha256": "7add3a1fd76b9ec0b0d7def8d765ac0c242c309fcb37541441508609368a51b4"
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-read.test.ts",
+      "sha256": "a541aa7a70fc4917199aa10bb08883762120c452977db386d38ebe27f4fc0f23"
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-target.test.ts",
+      "sha256": "96425f37be8d218d00388a4d3d61164f96613f59e5615db765ac0bdb54b4edb5"
+    }
+  ],
+  "documentation": {
+    "path": ".agents/references/tocklauncher.md",
+    "sha256": "ab31729f3e8dac3c9900835ae65215578b746eac93eca1488808cdc1a5714a05"
+  },
+  "ledger": {
+    "pins": 441,
+    "unchanged": 435,
+    "updated": 2,
+    "added": 4,
+    "requirements": 37
+  },
+  "execution": {
+    "firstPartyOnly": true,
+    "thirdPartyProgramsExecuted": false,
+    "actualBrowserSelection": false,
+    "nativeAxOrPermissionCalls": false,
+    "clipboardOrFocusOrInputEffects": false,
+    "browserOrElectronLaunch": false,
+    "productBuildOrStage": false,
+    "installedAppUpdated": false,
+    "keychainOrAccountEffects": false,
+    "push": false
+  },
+  "cleanup": {
+    "audited": [
+      {
+        "path": "/tmp/raycast-workbench-selection-focused-20261019-root.json",
+        "sha256": "6f810677f41b79ddf93084d8543dbafec2e2ccd5070074f18912a59c70c1a1a5",
+        "wrapper": 93559,
+        "rootGroup": 93560,
+        "log": "/tmp/raycast-workbench-selection-focused-20261019.log",
+        "logSha256": "5b581ea798ca7ee5d74994953127bbfa36c4a693924d9519367dab6e338b87c1"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-focused2-20261019-root.json",
+        "sha256": "803655c3dea779df4dcc45659ac3f2dcd3fa3c564f79b78a59c176ff430fb5ed",
+        "wrapper": 94432,
+        "rootGroup": 94437,
+        "log": "/tmp/raycast-workbench-selection-focused2-20261019.log",
+        "logSha256": "18277eb58a4caf6f1cfa8135ff8ddf3fe61af2bff2034b1bcec147957485bc6e"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-graphs-20261019-root.json",
+        "sha256": "6f99f9549b88f18f1b320732938132285c77c59e85affa800a6d1248d83ca4e1",
+        "wrapper": 94082,
+        "rootGroup": 94083,
+        "log": "/tmp/raycast-workbench-selection-graphs-20261019.log",
+        "logSha256": "ed69f3501e573ecb812b54188311f2d1a7ed5a0148198da44e3addbcb6f4eaf1"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-graphs2-20261019-root.json",
+        "sha256": "2c80673e19e873d1ba19d19ec2651566e9ef4afa3ef5291ea2c69e998353c7e9",
+        "wrapper": 94785,
+        "rootGroup": 94787,
+        "log": "/tmp/raycast-workbench-selection-graphs2-20261019.log",
+        "logSha256": "b5732d01c971ec616960b1147e85c31cac0bae264c0cf17026816ace294e5dbb"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-independent-final-20261019-root.json",
+        "sha256": "e2a5c19b861b0548b3e3160476545ecc0c5f3a55dfc051d18db9972f34b7aeac",
+        "wrapper": 93955,
+        "rootGroup": 93956,
+        "log": "/tmp/raycast-workbench-selection-independent-final-20261019.log",
+        "logSha256": "da3d5d53bf01d9b5bfca5603a073817a6884d5fde1d75d61cdae495be8260c38"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-independent2-20261019-root.json",
+        "sha256": "2cb3feada1fdef57470226f8f0fb6c65c8ae1fb818b3cfb96b34b733be859bb2",
+        "wrapper": 94846,
+        "rootGroup": 94847,
+        "log": "/tmp/raycast-workbench-selection-independent2-20261019.log",
+        "logSha256": "ce79a61288b136270938c45c2a9ea073acffd2d9c918975ac047655d875443d1"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-main-final-20261019-root.json",
+        "sha256": "539ffeba26e9a2bf1e88953d4cf60fdd65cca59f2155c61758af3d372ca201f6",
+        "wrapper": 93452,
+        "rootGroup": 93453,
+        "log": "/tmp/raycast-workbench-selection-main-final-20261019.log",
+        "logSha256": "067e1722b7cc8d9cc866ed4f8849c040cdae92fb9926d66cae71ee19f4f1632e"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-main-green-20261019-root.json",
+        "sha256": "dfaa2a70e73ffca8e9d994928291dcffdfb45a897c57a978be5f232e846f64f4",
+        "wrapper": 92961,
+        "rootGroup": 92962,
+        "log": "/tmp/raycast-workbench-selection-main-green-20261019.log",
+        "logSha256": "76a470267e6c4c4f731f2bc12f1edf69214583f4abb3d27082a4a578212a8c8a"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-main-red-20261019-root.json",
+        "sha256": "7e7c3f89a94087a6b26175b68cd4882f491fd75785c64d2c60e47e2525ef9648",
+        "wrapper": 92941,
+        "rootGroup": 92942,
+        "log": "/tmp/raycast-workbench-selection-main-red-20261019.log",
+        "logSha256": "427560f9e035ef95d2c1f47bd05a07da726b15fd0976a61f943e1f31f3d8f4e0"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-publication-green-20261019-root.json",
+        "sha256": "d98f04faae6c3394644941a9d9e48b650ae2d61c74151bf01b331617b273587c",
+        "wrapper": 93278,
+        "rootGroup": 93279,
+        "log": "/tmp/raycast-workbench-selection-publication-green-20261019.log",
+        "logSha256": "577638da1114931533dd51b2314080ffa7d3b14815142ad3cebb5d6806f14740"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-publication-red-20261019-root.json",
+        "sha256": "031b1d1607bc34625fc01262cdaaabef9e27dc31e9447be3959ba2b0596b244f",
+        "wrapper": 93228,
+        "rootGroup": 93229,
+        "log": "/tmp/raycast-workbench-selection-publication-red-20261019.log",
+        "logSha256": "f7edd0fa548222297afe7d40d986eaa6f4cfa900af813c77c3f353edfc5ec93c"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-range-green-20261019-root.json",
+        "sha256": "f23118b032c0f1e713db934adff0a68afe3347e3837f9f4b05c3a7420aa5ca79",
+        "wrapper": 94335,
+        "rootGroup": 94336,
+        "log": "/tmp/raycast-workbench-selection-range-green-20261019.log",
+        "logSha256": "048f5f76720b1968b02fa080ffdd97714ded3fc91f797a62845d486d6d997631"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-range-matrix-20261019-root.json",
+        "sha256": "9e4882866d17ac4bc70b57860b029acec5b049f3e8e8723900185d54f31e0d1c",
+        "wrapper": 94423,
+        "rootGroup": 94424,
+        "log": "/tmp/raycast-workbench-selection-range-matrix-20261019.log",
+        "logSha256": "efe575fcb2a5302bcdf9c1879805423c30946b3a4b48d2b91e718d7cbb1c902f"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-range-red-20261019-root.json",
+        "sha256": "384483b1ff6bca83d813e6d2482a9cf4657ce3b31e9dcf3b98eb36296f9ffed3",
+        "wrapper": 94311,
+        "rootGroup": 94312,
+        "log": "/tmp/raycast-workbench-selection-range-red-20261019.log",
+        "logSha256": "b4312b0b072115c98bb3fc0def83e704f40128e39810d992fa57858ea5ae9272"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-read-20261019-01-root.json",
+        "sha256": "a59ebe959bbfdc7197c5d1fe53b7f6a4baa1db47212c6ed68b8f69c366554f45",
+        "wrapper": 93095,
+        "rootGroup": 93096,
+        "log": "/tmp/raycast-workbench-selection-read-20261019-01.log",
+        "logSha256": "8e2f4b3daef353a126d9f5cc427ef39cb9efd08ef921690aa2de1db4acdb8a1e"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-read-20261019-02-root.json",
+        "sha256": "eb6ba2a17725509727ceb7eb8561a5a79692ce9228e3f85fe7c65fedb071851d",
+        "wrapper": 93124,
+        "rootGroup": 93125,
+        "log": "/tmp/raycast-workbench-selection-read-20261019-02.log",
+        "logSha256": "14cc1f366ee573b2bd342dc2ce5c68d68eaefb59e8f1c8b88f8775e615be6b1e"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-regression-20261019-root.json",
+        "sha256": "a49630e9728661450119d755e3b2ad82662820c390a01fa0eb12997bf326e2c7",
+        "wrapper": 93594,
+        "rootGroup": 93595,
+        "log": "/tmp/raycast-workbench-selection-regression-20261019.log",
+        "logSha256": "4692843df047c485c14193f893355838bbdde0fd2d832d3176a5672068a086bf"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-regression2-20261019-root.json",
+        "sha256": "b39a27395ce8571fe12323e6a2d0b7ac2ec38f8c4531a1f5633327677a071449",
+        "wrapper": 94433,
+        "rootGroup": 94436,
+        "log": "/tmp/raycast-workbench-selection-regression2-20261019.log",
+        "logSha256": "b0ffcc471e4514b6714c2b4fda3a6ca7ee3ded5f9a17c86510af520d8b97cd37"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-target-20261019-final-root.json",
+        "sha256": "02c4bf94f506157893f63b106ed6c2a5bd91a293e2cb17920983e9d75c78a036",
+        "wrapper": 93240,
+        "rootGroup": 93265,
+        "log": "/tmp/raycast-workbench-selection-target-20261019-final.log",
+        "logSha256": "bea3c800d79aa0db0c26004b2e029ebe3cc583f1f45d100e7d39cdaf22cc8c84"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-target-20261019-root.json",
+        "sha256": "55f67217cc20006c8e3f145f4e676e9e71843758232f42b0c3bad36dcd1bb975",
+        "wrapper": 93180,
+        "rootGroup": 93181,
+        "log": "/tmp/raycast-workbench-selection-target-20261019.log",
+        "logSha256": "9dec87795214bf2799184c9319160709178bac9b083313338416266af87fd0ee"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-target-20261019-verified-root.json",
+        "sha256": "ad0e96d206e7360c97a8afe182b6c5a1eafadb06fb5f13d959efebf81bc7d0f6",
+        "wrapper": 93193,
+        "rootGroup": 93194,
+        "log": "/tmp/raycast-workbench-selection-target-20261019-verified.log",
+        "logSha256": "ec46b61abbff7062abc7230f4fc78237fc7fb494830b1d5ac7b11b5b8ebc01c5"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-types-20261019-root.json",
+        "sha256": "68eaa83d552ab1e2faa5ca89bde3b76d28e27a308fd03620f135958a3fae2f36",
+        "wrapper": 93465,
+        "rootGroup": 93466,
+        "log": "/tmp/raycast-workbench-selection-types-20261019.log",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/raycast-workbench-selection-types2-20261019-root.json",
+        "sha256": "082ce986b983a472c9517a6240610051d64c08f102d7efb17f959e20afab6347",
+        "wrapper": 94434,
+        "rootGroup": 94435,
+        "log": "/tmp/raycast-workbench-selection-types2-20261019.log",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "recordedRootPidAndGroups": [
+      92941,
+      92942,
+      92961,
+      92962,
+      93095,
+      93096,
+      93124,
+      93125,
+      93180,
+      93181,
+      93193,
+      93194,
+      93228,
+      93229,
+      93240,
+      93265,
+      93278,
+      93279,
+      93452,
+      93453,
+      93465,
+      93466,
+      93559,
+      93560,
+      93594,
+      93595,
+      93955,
+      93956,
+      94082,
+      94083,
+      94311,
+      94312,
+      94335,
+      94336,
+      94423,
+      94424,
+      94432,
+      94433,
+      94434,
+      94435,
+      94436,
+      94437,
+      94785,
+      94787,
+      94846,
+      94847
+    ],
+    "reportedCommandGroups": [
+      92946,
+      92966,
+      93233,
+      93235,
+      93237,
+      93284,
+      93286,
+      93288,
+      93457,
+      93462,
+      93464,
+      93468,
+      93470,
+      93481,
+      93483,
+      93485,
+      93487,
+      93489,
+      93491,
+      93493,
+      93495,
+      93497,
+      93499,
+      93501,
+      93503,
+      93505,
+      93507,
+      93582,
+      93589,
+      93590,
+      93592,
+      93593,
+      93606,
+      93607,
+      93610,
+      93614,
+      93621,
+      93623,
+      93626,
+      93628,
+      93631,
+      93632,
+      93633,
+      93641,
+      93643,
+      93644,
+      93648,
+      93653,
+      93654,
+      93656,
+      93657,
+      93659,
+      93673,
+      93675,
+      93678,
+      93681,
+      93684,
+      93685,
+      93686,
+      93693,
+      93694,
+      93695,
+      93696,
+      93703,
+      93705,
+      93706,
+      93707,
+      93714,
+      93716,
+      93717,
+      93719,
+      93723,
+      93724,
+      93728,
+      93729,
+      93732,
+      93734,
+      93738,
+      93739,
+      93744,
+      93747,
+      93750,
+      93754,
+      93755,
+      93758,
+      93759,
+      93761,
+      93762,
+      93768,
+      93770,
+      93771,
+      93774,
+      93776,
+      93786,
+      93787,
+      93791,
+      93792,
+      93793,
+      93799,
+      93800,
+      93802,
+      93803,
+      93805,
+      93807,
+      93809,
+      93812,
+      93813,
+      93814,
+      93820,
+      93821,
+      93822,
+      93823,
+      93824,
+      93831,
+      93832,
+      93833,
+      93834,
+      93835,
+      93838,
+      93842,
+      93843,
+      93844,
+      93849,
+      93852,
+      93853,
+      93854,
+      93860,
+      93862,
+      93863,
+      93867,
+      93868,
+      93870,
+      93872,
+      93873,
+      93877,
+      93878,
+      93880,
+      93881,
+      93884,
+      93886,
+      93887,
+      93891,
+      93892,
+      93893,
+      93896,
+      93898,
+      93899,
+      93902,
+      93903,
+      93905,
+      93907,
+      93909,
+      93927,
+      93930,
+      93932,
+      93934,
+      93936,
+      93938,
+      93942,
+      93944,
+      93946,
+      93948,
+      93950,
+      93952,
+      93954,
+      93965,
+      93972,
+      93979,
+      93983,
+      93984,
+      93985,
+      93986,
+      93990,
+      93992,
+      93994,
+      93995,
+      93997,
+      94000,
+      94002,
+      94004,
+      94005,
+      94006,
+      94011,
+      94012,
+      94014,
+      94015,
+      94018,
+      94022,
+      94024,
+      94025,
+      94026,
+      94031,
+      94033,
+      94034,
+      94036,
+      94038,
+      94041,
+      94042,
+      94045,
+      94046,
+      94049,
+      94050,
+      94053,
+      94054,
+      94057,
+      94058,
+      94061,
+      94062,
+      94065,
+      94066,
+      94069,
+      94070,
+      94073,
+      94074,
+      94076,
+      94078,
+      94080,
+      94475,
+      94478,
+      94483,
+      94484,
+      94486,
+      94487,
+      94489,
+      94492,
+      94496,
+      94497,
+      94500,
+      94503,
+      94508,
+      94509,
+      94513,
+      94514,
+      94517,
+      94518,
+      94523,
+      94525,
+      94527,
+      94529,
+      94531,
+      94532,
+      94538,
+      94541,
+      94542,
+      94544,
+      94545,
+      94546,
+      94549,
+      94557,
+      94558,
+      94560,
+      94561,
+      94563,
+      94571,
+      94572,
+      94574,
+      94575,
+      94580,
+      94582,
+      94585,
+      94586,
+      94589,
+      94592,
+      94596,
+      94597,
+      94604,
+      94607,
+      94609,
+      94611,
+      94616,
+      94619,
+      94620,
+      94623,
+      94626,
+      94629,
+      94630,
+      94634,
+      94636,
+      94638,
+      94646,
+      94647,
+      94648,
+      94650,
+      94656,
+      94658,
+      94659,
+      94660,
+      94661,
+      94662,
+      94669,
+      94670,
+      94671,
+      94672,
+      94673,
+      94674,
+      94681,
+      94682,
+      94683,
+      94684,
+      94685,
+      94686,
+      94694,
+      94695,
+      94696,
+      94697,
+      94698,
+      94701,
+      94705,
+      94706,
+      94707,
+      94708,
+      94713,
+      94714,
+      94720,
+      94721,
+      94722,
+      94724,
+      94730,
+      94731,
+      94732,
+      94733,
+      94736,
+      94738,
+      94740,
+      94741,
+      94744,
+      94746,
+      94748,
+      94750,
+      94751,
+      94753,
+      94756,
+      94759,
+      94760,
+      94761,
+      94764,
+      94766,
+      94767,
+      94769,
+      94771,
+      94773,
+      94775,
+      94777,
+      94779,
+      94782,
+      94801,
+      94809,
+      94811,
+      94813,
+      94816,
+      94818,
+      94820,
+      94822,
+      94824,
+      94826,
+      94828,
+      94830,
+      94832,
+      94834,
+      94836,
+      94838,
+      94863,
+      94868,
+      94869,
+      94870,
+      94873,
+      94876,
+      94877,
+      94878,
+      94882,
+      94883,
+      94885,
+      94886,
+      94890,
+      94892,
+      94893,
+      94894,
+      94899,
+      94900,
+      94901,
+      94902,
+      94907,
+      94909,
+      94910,
+      94913,
+      94914,
+      94917,
+      94918,
+      94921,
+      94922,
+      94926,
+      94927,
+      94930,
+      94931,
+      94934,
+      94935,
+      94938,
+      94939,
+      94942,
+      94943,
+      94946,
+      94947,
+      94950,
+      94951,
+      94953,
+      94955,
+      94957
+    ],
+    "allRecordedPidsAndGroupsESRCH": true,
+    "completeIndependentDescendantBirthJournal": false
+  },
+  "limitations": [
+    "The original browser document and its current queried selection are bound, not an immutable TockTutor note or the selection before opening the launcher.",
+    "Very complex ranges, unsupported controls and iframe selections are refused. Canonical nonempty Unicode/whitespace text is returned without truncation.",
+    "DOM preflight caps visited nodes and selected text inputs, not all browser layout work, CPU or heap.",
+    "Cancellation rejects late results; pending isolated execution is not interrupted or given a hard shutdown guarantee.",
+    "Actual Electron selection fidelity, AX/permission races, guarded Desktop/signed/installed and human acceptance remain open.",
+    "Full 37-group source/native/provider/release requirements remain incomplete."
+  ],
+  "sources": [
+    {
+      "title": "Electron isolated-world execution",
+      "url": "https://www.electronjs.org/docs/latest/api/web-contents#contentsexecutejavascriptinisolatedworldworldid-scripts-usergesture"
+    }
+  ]
+}

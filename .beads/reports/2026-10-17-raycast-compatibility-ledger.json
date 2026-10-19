@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Own TockTeam rich Paste source bdc47a15: original captured browser document, prepared clipboard commit and WebContents Paste before expected blur. Parent100 focused/244 broader and independent179, tsc0;437matchingpins. Full Paste hard-cancellation/native/installed/human and 37-group goal remain incomplete.",
+  "checkpoint": "Own TockTeam selected-text source 9c0902f6: bound original browser document/current selection, fixed isolated reader, node/text preflight and Main post-wait guards.167focused/297broader/147independent,tsc0;441matchingpins.2P2fixed. Full source/native/installed/37-group goal remains incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "fa7e232754976814601fadea2974421c6ef591d51e4384c6ed7d221b70639510"
+      "sha256": "87c2ba73702f8800f100d5215a925225e6602ac2d1df4fc6678daa2577b6ac7b"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -1751,7 +1751,7 @@
     },
     {
       "path": "src/trusted-raycast-native.ts",
-      "sha256": "cd5c9862b9477996d5a1ce83cc0b89ef26e5fe10b7416d2663cb6b1c2a742924"
+      "sha256": "028e30b406d166a9ce8745c332f1fab9cf363c37d09a32433bf2e8578bdb6b32"
     },
     {
       "path": "tests/user-raycast-workbench-paste-main.test.ts",
@@ -1764,6 +1764,22 @@
     {
       "path": "tests/user-raycast-workbench-paste-target.test.ts",
       "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d"
+    },
+    {
+      "path": "src/user-raycast-workbench-selection.ts",
+      "sha256": "07a40010b3a884fcf9ed8fe2b14a5ee14b4a73cb6380afa53ec667f4913df267"
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-main.test.ts",
+      "sha256": "7add3a1fd76b9ec0b0d7def8d765ac0c242c309fcb37541441508609368a51b4"
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-read.test.ts",
+      "sha256": "a541aa7a70fc4917199aa10bb08883762120c452977db386d38ebe27f4fc0f23"
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-target.test.ts",
+      "sha256": "96425f37be8d218d00388a4d3d61164f96613f59e5615db765ac0bdb54b4edb5"
     }
   ],
   "verification": {
@@ -7373,7 +7389,24 @@
       "native": false,
       "installed": false,
       "humanAcceptance": false,
-      "goalComplete": false
+      "goalComplete": false,
+      "ownTockTeamSourceComplete": true,
+      "ownTockTeamSourceScope": "Original browser document/current queried selection, not an immutable note or a pre-launch selection snapshot; finite controls/range bounds.",
+      "workbench": {
+        "sourceCommit": "9c0902f6599506cd367eea5548c36f4d49087f74",
+        "evidence": ".beads/reports/2026-10-19-raycast-workbench-selection.md",
+        "proof": ".beads/reports/2026-10-19-raycast-workbench-selection.json",
+        "beads": "tockteam-qwzg.8.33.2",
+        "parentFocusedPassed": 167,
+        "parentBroaderPassed": 297,
+        "independentPassed": 147,
+        "compilerExit": 0,
+        "confirmedFindings": 2,
+        "fixedFindings": 2,
+        "actualElectronSelection": false,
+        "installed": false,
+        "humanAcceptance": false
+      }
     },
     "applicationReadHelperLifetime": {
       "sourceCommit": "17ba24dbf193da06a61de26cded98330f7061589",
@@ -8335,7 +8368,8 @@
         "selectedTextReads": ".beads/reports/2026-10-19-raycast-selected-text.md",
         "finderSelectionReads": ".beads/reports/2026-10-19-raycast-finder-selection.md",
         "paste": ".beads/reports/2026-10-19-raycast-paste.md",
-        "workbenchPaste": ".beads/reports/2026-10-19-raycast-workbench-paste.md"
+        "workbenchPaste": ".beads/reports/2026-10-19-raycast-workbench-paste.md",
+        "workbenchSelectedText": ".beads/reports/2026-10-19-raycast-workbench-selection.md"
       },
       "beads": "tockteam-qwzg.8",
       "completedMembers": [
@@ -8349,9 +8383,10 @@
         "getSelectedText source route through owned SDK/private child/Manager/Main, fixed original external process incarnation and public read-only AX selected text; exact bounded replies and late/window/digest/cancel guards, shared helper cleanup retry. Fake-only runtime/policy tests and private universal malformed-input refusal; .8.33 remains in_progress",
         "getSelectedFinderItems source route through existing private selection channel and Host original System Finder identity; public process-serial core/GetData selected-item URL reader, exact path-only/empty results, bounded parsing, no-prompt flags and currentness/cancellation. Controlled real-child and 47 pure native cases only; .8.34 remains in_progress",
         "Clipboard.paste/pasteText and Action.Paste/PasteAction external app source path: canonical structured data, existing owned action channel, original process target, off-Main preparation, Main hide after accepted dispatch, public no-prompt permission checks and PSN key pair. Controlled first-party/pure fixtures only; own TockTeam browser-document source now has separate proof; native acceptance remains open under .8.35.",
-        "Own TockTeam rich Paste finite source bdc47a15: original opening/browser-document and action checks, canonical prepared clipboard contents, WebContents Paste before intentional blur, launcher-only hide. First-party source fixtures; actual native/installed/human acceptance remains open."
+        "Own TockTeam rich Paste finite source bdc47a15: original opening/browser-document and action checks, canonical prepared clipboard contents, WebContents Paste before intentional blur, launcher-only hide. First-party source fixtures; actual native/installed/human acceptance remains open.",
+        "Own TockTeam getSelectedText finite source 9c0902f6: fixed isolated reader, current original browser-document/origin/window guards, password and unsupported-target refusal, exact bounded text and preflight before conversion. First-party VM/Main/real-child fixtures only; no actual Electron selection/native/installed/human proof."
       ],
-      "limitations": "Clipboard .8.32 in_progress: off-Main raster/PDF first-page preparation verified; no full NSImage/vector/animation/native fidelity guarantee. PDF recognition requires a byte-zero header; encrypted, unsupported or over-budget PDF remains a file copy with URL/full path. CoreGraphics drawing has no completion status and damaged accepted data may be blank/partial. No hard kernel-I/O/shutdown/decoder CPU/heap quota; two shared-pool/two32MiB output reservations are not whole-process memory limits. Actual Clipboard/Electron/signed/installed/human proof remains open; no clear/write rollback or universal privacy promise. History 1–5 and full target/OS-input lifecycle remain open. Finder .8.34 has finite source/private/Host/public-AE fixture evidence; actual Finder/Automation/fidelity/installed acceptance remains open. Paste .8.35 has external app SDK/private/Main/PSN source and controlled fixture evidence; own TockTeam browser-document Paste source is now verified separately; immutable note/selection binding is not promised. The five-second signal is a late-commit guard, not hard query/preparation/caller cancellation. Actual native permission/focus/input/fidelity, screenshot and installed/human acceptance remain open. Selected text now has finite private source/transport/Host target and AX implementation evidence, but actual AX permission/fidelity, own TockTeam selection, atomic capture, Electron/signed/installed/human proof remain open under .8.33.",
+      "limitations": "Clipboard .8.32 in_progress: off-Main raster/PDF first-page preparation verified; no full NSImage/vector/animation/native fidelity guarantee. PDF recognition requires a byte-zero header; encrypted, unsupported or over-budget PDF remains a file copy with URL/full path. CoreGraphics drawing has no completion status and damaged accepted data may be blank/partial. No hard kernel-I/O/shutdown/decoder CPU/heap quota; two shared-pool/two32MiB output reservations are not whole-process memory limits. Actual Clipboard/Electron/signed/installed/human proof remains open; no clear/write rollback or universal privacy promise. History 1–5 and full target/OS-input lifecycle remain open. Finder .8.34 has finite source/private/Host/public-AE fixture evidence; actual Finder/Automation/fidelity/installed acceptance remains open. Paste .8.35 has external app SDK/private/Main/PSN source and controlled fixture evidence; own TockTeam browser-document Paste source is now verified separately; immutable note/selection binding is not promised. The five-second signal is a late-commit guard, not hard query/preparation/caller cancellation. Actual native permission/focus/input/fidelity, screenshot and installed/human acceptance remain open. Selected text now has finite private source/transport/Host target and AX implementation evidence, but actual AX permission/fidelity, atomic pre-launch selection capture, Electron/signed/installed/human proof remain open under .8.33.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
