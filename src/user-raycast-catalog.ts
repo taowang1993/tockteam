@@ -14,6 +14,7 @@ type Store = Readonly<{ id: string; install: UserRaycastInstall }>
 type Member = Readonly<Base & { kind: 'extension' | 'review'; namespace?: Namespace }>
 type Pending = Readonly<{ id: string; digest: string }>
 export type UserRaycastCatalogEntry = Readonly<{ id: string; inventory?: UserRaycastInstalledInventory; recoveryAvailable?: true }>
+export type UserRaycastCatalogIdentityEntry = Readonly<{ id: string; identity?: UserRaycastInstallIdentity }>
 const SHA = /^[a-f0-9]{64}$/
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
@@ -143,6 +144,14 @@ export class UserRaycastInstallCatalog {
   entries(): readonly UserRaycastCatalogEntry[] {
     return Object.freeze([...this.iterateEntries()].filter(entry => entry.inventory !== undefined || entry.recoveryAvailable === true))
   }
+  /** Current identities reserve their namespace without granting approval or enablement. */
+  *iterateIdentities(): Generator<UserRaycastCatalogIdentityEntry> {
+    for (const id of this.entryIds(true)) {
+      const identity = this.installation(id).reviewCurrentIdentity()
+      if (identity) this.assertNamespace(id, identity)
+      yield Object.freeze({ id, ...(identity ? { identity } : {}) })
+    }
+  }
   /** Read one namespace through the same ownership checks as roster discovery. */
   entry(id: string): UserRaycastCatalogEntry {
     const install = this.installation(id), inventory = install.inventory()
@@ -152,14 +161,20 @@ export class UserRaycastInstallCatalog {
     }
     return Object.freeze({ id, ...(install.status().hasPrevious ? { recoveryAvailable: true as const } : {}) })
   }
-  /** Each step admits one installation; async consumers can yield without retaining the entire roster. */
-  *iterateEntries(): Generator<UserRaycastCatalogEntry> {
+  private *entryIds(requireOwned = false): Generator<string> {
     const base = this.base(), ids = ['legacy', ...(base ? this.keys(base) : [])]
     for (const id of ids) {
-      // Unprovable folders are not entries; explicit selection or retry still refuses them.
-      if (id !== 'legacy' && (!lstatSync(this.path(id)).isDirectory() || !present(join(this.path(id), 'member.v1.json')))) continue
-      yield this.entry(id)
+      // Discovery can omit loose slots; resolution must prove that no identity was hidden.
+      if (id !== 'legacy' && (!lstatSync(this.path(id)).isDirectory() || !present(join(this.path(id), 'member.v1.json')))) {
+        if (requireOwned) throw new Error('Installation namespace is unavailable; recovery is required')
+        continue
+      }
+      yield id
     }
+  }
+  /** Each step admits one installation; async consumers can yield without retaining the entire roster. */
+  *iterateEntries(): Generator<UserRaycastCatalogEntry> {
+    for (const id of this.entryIds()) yield this.entry(id)
   }
   resolveInstall(request: Readonly<{ extensionName: string; ownerOrAuthorName: string }>): UserRaycastInstall | undefined {
     if (typeof request.extensionName !== 'string' || !ID.test(request.extensionName) || !isUserRaycastCreatorName(request.ownerOrAuthorName)) return

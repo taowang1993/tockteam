@@ -380,6 +380,13 @@ export class UserRaycastInstall {
     const snapshot = this.inspectSnapshot(this.path('stage'))
     return snapshot ? installationIdentity(snapshot) : undefined
   }
+  /** Inert current-byte identity for resolution, including unapproved bytes; never execution admission. */
+  reviewCurrentIdentity(): UserRaycastInstallIdentity | undefined {
+    const directory = this.path('current'), snapshot = this.inspectSnapshot(directory)
+    if (snapshot) return installationIdentity(snapshot)
+    try { lstatSync(directory) } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return; throw error }
+    throw new Error('Installed identity is unavailable; recovery is required')
+  }
   /** Authenticated installed identity without reading or depending on mutable private command state. */
   installedIdentity(): UserRaycastInstallIdentity | undefined {
     const snapshot = this.inspectSnapshot(this.path('current'))
