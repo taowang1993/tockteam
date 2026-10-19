@@ -234,6 +234,7 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   if (value.type === 'raycast-menu-item' && Object.hasOwn(value.props, 'actionEventId')) throw new Error('Invalid extension projection: caller-supplied menu handle')
   const fileField = value.type === 'raycast-text-field' && value.props.fieldKind === 'file'
   const itemIcon = value.type === 'raycast-list-item' || value.type === 'raycast-list-accessory' || value.type === 'raycast-grid-accessory' || value.type === 'raycast-action' || value.type === 'raycast-detail-label' || value.type === 'raycast-detail-tag' || value.type === 'raycast-dropdown-item' || value.type === 'raycast-form-dropdown-item' || value.type === 'raycast-empty'
+    || value.type === 'raycast-menu-bar' || value.type === 'raycast-menu-item' || value.type === 'raycast-menu-submenu'
   const imageFields: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS
     : itemIcon ? USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS : undefined
   const imagePairs = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS : itemIcon ? USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS : undefined

@@ -7,7 +7,7 @@ import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, realpat
 import { tmpdir } from 'node:os'
 import { isAbsolute, join, resolve as resolvePath } from 'node:path'
 import { admitTrustedRaycastArtifact, readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
-import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
+import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT, userRaycastMenuLoading } from './user-raycast-menu.ts'
 import { UserRaycastMenuLifetime } from './user-raycast-menu-lifetime.ts'
 import { createUserRaycastHudSession } from './user-raycast-hud-session.ts'
 import type { UserRaycastHudPresenter } from './user-raycast-hud-contract.ts'
@@ -497,7 +497,7 @@ export class UserRaycastManager {
               // The ordered input pipe places already accepted clicks before this acknowledgement.
               // The child can then release older render callbacks without retargeting those clicks.
               if (chosen.mode === 'menu-bar') {
-                session.menuLifetime!.setLoading((message.root as { children: Array<{ props: { isLoading?: boolean } }> }).children[0]?.props.isLoading === true)
+                session.menuLifetime!.setLoading(userRaycastMenuLoading(message.root))
                 if (child.stdin.writableLength > 32768) throw new Error('Extension input is busy')
                 child.stdin.write(`${JSON.stringify({ type: 'menu-projection-ack', sessionId: id, revision: message.revision })}\n`)
               }

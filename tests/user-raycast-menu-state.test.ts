@@ -8,6 +8,8 @@ import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 import { createUserRaycastMenuState } from '../src/user-raycast-menu-state.ts'
 import { UserRaycastCommandOwner } from '../src/user-raycast-command-owner.ts'
 import type { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { crc32 } from 'node:zlib'
+import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 
 const tree = (props: Record<string, unknown> = {}) => ({ type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props, children: [] }] })
 
@@ -62,6 +64,22 @@ test('settled buttons stay command and launch owned; loading preserves them and 
   assert.equal(f.install.menuRecords().find(entry => entry.command === 'first')!.button, undefined)
   assert.deepEqual(readFileSync(f.install.statePath(f.selected.extensionId) + '.local-storage.v1.json'), local)
   assert.equal(f.install.launchInfo('first')!.subtitle, 'Saved Subtitle')
+})
+
+test('optional menu artwork preserves prior saved state when the command file is full', t => {
+  const f = fixture(t), input = { arguments: { query: 'Owned' } }
+  f.install.activateMenu('first', input, f.selected.digest)
+  f.install.updateMenuButton(f.selected.extensionId, 'first', f.selected.digest, input, tree({ title: 'Keep Saved' }))
+  const store = createUserRaycastMenuState(f.state, f.selected.extensionId), original = store.read()[0]!
+  store.update(records => [...records, ...Array.from({ length: 31 }, (_, index) => ({ ...original, command: `filler-${index}`, launch: { ...original.launch, launchContext: { payload: 'x'.repeat(32000) } } }))])
+  const before = readFileSync(f.state), bytes = Buffer.from(fileIconPNG.split(',')[1]!, 'base64')
+  const metadata = Buffer.from('Comment\0' + 'x'.repeat(50000)), chunk = Buffer.alloc(metadata.length + 12)
+  chunk.writeUInt32BE(metadata.length); chunk.write('tEXt', 4); metadata.copy(chunk, 8)
+  chunk.writeUInt32BE(crc32(chunk.subarray(4, chunk.length - 4)), chunk.length - 4)
+  const source = 'data:image/png;base64,' + Buffer.concat([bytes.subarray(0, 33), chunk, bytes.subarray(33)]).toString('base64')
+  assert.doesNotThrow(() => f.install.updateMenuButton(f.selected.extensionId, 'first', f.selected.digest, input, tree({ title: 'Live Artwork', iconLight: source, iconDark: source })))
+  assert.deepEqual(readFileSync(f.state), before, 'The last settled button and every sibling record remain intact')
+  assert.ok(before.length <= 1024 * 1024)
 })
 
 test('disabled and changed digests stay inert, recovery retains its own activation and deactivation preserves sibling data', t => {

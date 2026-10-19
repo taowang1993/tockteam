@@ -6,7 +6,7 @@ export { USER_RAYCAST_FILE_ICON_PIXELS, USER_RAYCAST_FILE_ICON_BYTES, isUserRayc
 const PNG_DEPTHS: Readonly<Record<number, readonly number[]>> = { 0: [1, 2, 4, 8, 16], 2: [8, 16], 3: [1, 2, 4, 8], 4: [8, 16], 6: [8, 16] }
 
 // Check the whole bounded container. Pixel decompression remains the image decoder's job.
-function hasFileIconPNGChunks(bytes: Buffer): boolean {
+export function hasFileIconPNGChunks(bytes: Buffer): boolean {
   let dataBytes = 0, sawData = false, endedData = false, palette = false
   for (let offset = 8; offset + 12 <= bytes.length;) {
     const size = bytes.readUInt32BE(offset), end = offset + 12 + size, kind = bytes.toString('latin1', offset + 4, offset + 8)

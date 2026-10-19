@@ -5,6 +5,7 @@ import { createUserRaycastDesktopMenu, type UserRaycastMacMenuClick, type UserRa
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { UserRaycastCommandLaunchError } from '../src/user-raycast-launch.ts'
+import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 
 const node = (type: string, props: Record<string, unknown> = {}, children: unknown[] = []) => ({ type, props, children })
 const item = (title: string, props: Record<string, unknown> = {}) => node('raycast-menu-item', { title, ...props })
@@ -22,6 +23,26 @@ function fixture(open?: (opening: UserRaycastMenuOpen) => Promise<void>, commitB
   })
   return { menu, owner, snapshots, events, errors, trackingEvents, tracking: () => { assert.ok(tracking, 'Native tracking must be wired'); return tracking }, click: (...args: Parameters<UserRaycastMacMenuClick>) => { assert.ok(click); click(...args) }, created: () => created, stopped: () => stopped, refuseClose: (value: boolean) => { refuseClose = value }, clickDuringClose: () => { clickDuringClose = true }, refuseUpdate: () => { refuseUpdate = true }, rejectSend: () => { rejectSend = true } }
 }
+
+test('resolved PNG artwork reaches native buttons, rows and submenus without changing actions', () => {
+  const f = fixture(), icon = { iconLight: fileIconPNG, iconDark: fileIconPNG, iconMask: 'circle', iconTintLight: '#123456', iconTintDark: '#abcdef', iconTintAdjustContrast: false }
+  try {
+    f.menu.accept(f.owner, frame(tree([node('raycast-menu-submenu', { title: 'More', ...icon }, [item('Run', { ...icon, actionEventId: 'action-0' })])], icon)))
+    const snapshot = f.snapshots.at(-1)!
+    for (const value of [snapshot, snapshot.rows[0], snapshot.rows[0].children[0]]) {
+      assert.equal(value.artwork.light, fileIconPNG.split(',')[1])
+      assert.equal(value.artwork.dark, fileIconPNG.split(',')[1])
+      assert.equal(value.artwork.tintLight, '#123456ff')
+      assert.equal(value.artwork.tintDark, '#abcdefff')
+      assert.equal(value.artwork.mask, 'circle')
+    }
+    f.click(snapshot.generation, 'action-0', 'right-click')
+    assert.equal(f.events.at(-1)!.kind, 'menuAction')
+    f.menu.close()
+    f.menu.restore({ title: 'Saved', tooltip: '', icon: '', ...icon })
+    assert.equal(f.snapshots.at(-1)!.artwork.light, fileIconPNG.split(',')[1])
+  } finally { f.menu.close() }
+})
 
 test('pinned SDK icon values reach native menus while saved legacy names retain their symbols', () => {
   const canonical = fixture()

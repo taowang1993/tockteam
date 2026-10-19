@@ -1,4 +1,5 @@
 import React from 'react'
+import { userRaycastMenuSymbol } from './user-raycast-menu-symbol.ts'
 import type { PathLike } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -182,11 +183,19 @@ export const List = Object.assign(list, {
   Dropdown: searchDropdown,
 })
 export const ListItem = List.Item, ListSection = List.Section
-export const MenuBarExtra = Object.assign(component('raycast-menu-bar'), {
+const menuElement = (type: string, props: Record<string, unknown>) => {
+  const values = { ...props }
+  if (process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined && props.icon !== '' && userRaycastMenuSymbol(props.icon) === undefined) {
+    delete values.icon
+    Object.assign(values, projectUserRaycastItemIcon(props.icon))
+  }
+  return element(type, values, React.Children.toArray(props.children as React.ReactNode))
+}
+export const MenuBarExtra = Object.assign((props: Record<string, unknown>) => menuElement('raycast-menu-bar', props), {
   Section: component('raycast-menu-section'),
-  Submenu: component('raycast-menu-submenu'),
+  Submenu: (props: Record<string, unknown>) => menuElement('raycast-menu-submenu', props),
   Separator: component('raycast-menu-separator'),
-  Item: (props: Record<string, unknown>) => element('raycast-menu-item', { ...props, shortcut: JSON.stringify(props.shortcut ?? null) }, React.Children.toArray(props.children as React.ReactNode)),
+  Item: (props: Record<string, unknown>) => menuElement('raycast-menu-item', { ...props, shortcut: JSON.stringify(props.shortcut ?? null) }),
 })
 export const Grid = Object.assign(searchableCollection('raycast-grid'), {
   Fit: Object.freeze({ Contain: 'contain', Fill: 'fill' } as const),

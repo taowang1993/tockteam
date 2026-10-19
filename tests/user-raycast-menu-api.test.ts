@@ -9,6 +9,7 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
+import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
@@ -74,6 +75,18 @@ test('the public menu API preserves generic sections, submenus, separators and i
   assert.deepEqual(JSON.parse(item.props.shortcut as string), { macOS: { modifiers: ['cmd', 'shift'], key: 'r' } })
   assert.equal(typeof item.props.actionEventId, 'string'); assert.equal(Object.hasOwn(f.item('Static Item').props, 'actionEventId'), false)
   assert.equal(JSON.stringify(f.latest().root).includes('onAction'), false)
+})
+
+test('menu buttons, rows and submenus retain public ImageLike artwork and their owned actions', { timeout: 15000 }, async t => {
+  const icon = { source: { light: fileIconPNG, dark: fileIconPNG }, mask: 'circle', tintColor: { light: '#123456', dark: '#abcdef', adjustContrast: false } }
+  const f = await fixture(t, `exports.default=()=>React.createElement(api.MenuBarExtra,{title:'Artwork',icon:${JSON.stringify(icon)}},React.createElement(api.MenuBarExtra.Submenu,{title:'More',icon:${JSON.stringify(icon)}},React.createElement(api.MenuBarExtra.Item,{title:'Run',icon:${JSON.stringify(icon)},onAction:()=>api.updateCommandMetadata({subtitle:'Image Action'})})))`)
+  for (const value of nodes(f.latest().root as Node).filter(node => ['raycast-menu-bar', 'raycast-menu-item', 'raycast-menu-submenu'].includes(node.type))) {
+    assert.equal(value.props.iconLight, fileIconPNG)
+    assert.equal(value.props.iconDark, fileIconPNG)
+    assert.equal(value.props.iconMask, 'circle')
+    assert.equal(Object.hasOwn(value.props, 'icon'), false)
+  }
+  await f.click('Run', 'right-click')
 })
 
 test('only current menu handles receive exact left/right click events and asynchronous rejection remains a real failure', { timeout: 15000 }, async t => {

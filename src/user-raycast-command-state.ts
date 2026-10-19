@@ -36,12 +36,12 @@ export function createUserRaycastCommandState<T extends Readonly<{ command: stri
     check(); if (!sameFile(identity, fileIdentity())) throw new Error(prefix + ' changed')
     return { records: Object.freeze(records), identity }
   }
-  const update = (change: (records: readonly T[]) => readonly T[]): void => {
+  const update = (change: (records: readonly T[]) => readonly T[], options?: { preserveOnCapacity: true }): void => {
     const { records: previous, identity } = load(), records = change(previous).map(snapshot)
     if (records.length > recordLimit || new Set(records.map(entry => entry.digest + ':' + entry.command)).size !== records.length) return invalid()
     if (JSON.stringify(previous) === JSON.stringify(records)) return
     const data = JSON.stringify({ version: 1, extensionId, records })
-    if (Buffer.byteLength(data) > byteLimit) return invalid()
+    if (Buffer.byteLength(data) > byteLimit) { if (options?.preserveOnCapacity) return; return invalid() }
     check()
     const temporary = path + '.' + randomUUID() + '.tmp'
     try {
@@ -54,6 +54,6 @@ export function createUserRaycastCommandState<T extends Readonly<{ command: stri
   }
   return {
     read: (): readonly T[] => { try { return load().records } catch { throw new Error(prefix + ' is invalid or unavailable') } },
-    update: (change: Parameters<typeof update>[0]): void => { try { update(change) } catch { throw new Error(prefix + ' could not be updated') } },
+    update: (change: Parameters<typeof update>[0], options?: Parameters<typeof update>[1]): void => { try { update(change, options) } catch { throw new Error(prefix + ' could not be updated') } },
   }
 }

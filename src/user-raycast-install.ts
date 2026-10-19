@@ -423,7 +423,7 @@ export class UserRaycastInstall {
       if (!entry || JSON.stringify(entry.launch) !== JSON.stringify(prepared.launch)) throw new Error('Saved menu launch changed')
       const { button: _previousButton, ...retained } = entry
       return records.map(record => record !== entry ? record : { ...retained, ...(button === null ? {} : { button }) })
-    })
+    }, { preserveOnCapacity: true })
   }
   /** Bounded Host-derived timing, bound to the existing explicit activation; never activates code. */
   updateMenuRefresh(command: string, expectedDigest: string, launch: UserRaycastLaunchInput, refresh: UserRaycastMenuRefresh): void {

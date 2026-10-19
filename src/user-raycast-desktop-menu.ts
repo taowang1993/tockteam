@@ -3,7 +3,8 @@ import { isUserRaycastMenuTree, validMenuIcon, USER_RAYCAST_MENU_ACTION_LIMIT, t
 import { userRaycastShortcut } from './user-raycast-shortcut.ts'
 import { UserRaycastCommandLaunchError } from './user-raycast-launch.ts'
 import { userRaycastMenuActionKeys } from './user-raycast-menu-action-keys.ts'
-import { UserRaycastIcon } from './user-raycast-image-constants.ts'
+import { userRaycastMenuSymbol } from './user-raycast-menu-symbol.ts'
+import { createUserRaycastMenuArtwork, type UserRaycastMenuArtwork } from './user-raycast-menu-artwork.ts'
 import type { UserRaycastEvent } from './user-raycast-contract.ts'
 import type { UserRaycastMessage, UserRaycastOwner } from './user-raycast-manager.ts'
 
@@ -12,41 +13,27 @@ export type UserRaycastMacMenuClick = (generation: string, eventId: string, clic
 export type UserRaycastMacMenuTracking = (open: boolean) => void
 export type UserRaycastMenuOpen = Readonly<{ signal: AbortSignal; commit: () => void }>
 export type UserRaycastMacMenuRow = {
-  kind: 'item' | 'heading' | 'separator' | 'submenu'; title: string; subtitle: string; tooltip: string; symbol: string
+  kind: 'item' | 'heading' | 'separator' | 'submenu'; title: string; subtitle: string; tooltip: string; symbol: string; artwork: UserRaycastMenuArtwork | null
   alternate: boolean; key: string; modifiers: number; eventId: string; children: UserRaycastMacMenuRow[]
 }
-export type UserRaycastMacMenuSnapshot = { generation: string; title: string; tooltip: string; symbol: string; image: string; loading: boolean; busy: boolean; placeholder: boolean; rows: UserRaycastMacMenuRow[] }
-type Node = { type: string; props: Record<string, string | boolean | null>; children: Node[] }
+export type UserRaycastMacMenuSnapshot = { generation: string; title: string; tooltip: string; symbol: string; artwork: UserRaycastMenuArtwork | null; image: string; loading: boolean; busy: boolean; placeholder: boolean; rows: UserRaycastMacMenuRow[] }
+type Node = { type: string; props: Record<string, unknown>; children: Node[] }
 type Current = { owner: UserRaycastOwner; sessionId: string; extensionId: string; revision: number; keys: ReadonlyMap<string, string>; model?: UserRaycastMacMenuSnapshot }
 type Prepared = { model: UserRaycastMacMenuSnapshot; keys: ReadonlyMap<string, string>; waiting: Array<{ key: string; clickType: 'left-click' | 'right-click' }>; failed: boolean }
-// Closed named symbols, never filenames, URLs, selectors or native roles.
-const symbols: Readonly<Record<string, string>> = Object.freeze({ Circle: 'circle', Star: 'star', Checkmark: 'checkmark', XMark: 'xmark', Plus: 'plus', Minus: 'minus', Ellipsis: 'ellipsis',
-  ArrowUp: 'arrow.up', ArrowDown: 'arrow.down', ArrowLeft: 'arrow.left', ArrowRight: 'arrow.right', CopyClipboard: 'doc.on.clipboard', Clipboard: 'clipboard',
-  Eye: 'eye', EyeDropper: 'eyedropper', Gear: 'gearshape', Clock: 'clock', Bolt: 'bolt', Warning: 'exclamationmark.triangle', Document: 'doc', Folder: 'folder',
-  Link: 'link', Trash: 'trash', Heart: 'heart', Sun: 'sun.max', Moon: 'moon', House: 'house', MagnifyingGlass: 'magnifyingglass', ArrowClockwise: 'arrow.clockwise' })
-// Saved key names remain valid. SDK aliases share their declared literal value.
-// The old Clipboard key keeps its symbol; its SDK value uses the copy symbol.
-const sdkSymbols: Readonly<Record<string, string>> = Object.freeze({
-  ...Object.fromEntries(Object.entries(symbols).flatMap(([key, image]) => {
-    const value = Object.getOwnPropertyDescriptor(UserRaycastIcon, key)?.value as string | undefined
-    return value ? [[value, image]] : []
-  })),
-  [UserRaycastIcon.CopyClipboard]: 'doc.on.clipboard', [UserRaycastIcon.Xmark]: 'xmark',
-})
 const symbol = (value: unknown): string => {
   if (value == null || value === '') return ''
-  if (typeof value !== 'string') throw new Error('This menu icon is unsupported; use a supported named symbol.')
-  if (Object.hasOwn(symbols, value)) return symbols[value]!
-  if (Object.hasOwn(sdkSymbols, value)) return sdkSymbols[value]!
+  const result = userRaycastMenuSymbol(value)
+  if (result !== undefined) return result
   throw new Error('This menu icon is unsupported; use a supported named symbol.')
 }
 function project(root: Node, image: string): UserRaycastMacMenuSnapshot | undefined {
   const menu = root.children[0]
   if (!menu) return
+  const artwork = createUserRaycastMenuArtwork(), buttonArtwork = artwork(menu.props)
   const visit = (nodes: Node[]): UserRaycastMacMenuRow[] => nodes.flatMap(node => {
     const { type, props } = node, children = visit(node.children)
     const row: UserRaycastMacMenuRow = { kind: type === 'raycast-menu-separator' ? 'separator' : type === 'raycast-menu-submenu' ? 'submenu' : type === 'raycast-menu-section' ? 'heading' : 'item',
-      title: String(props.title ?? ''), subtitle: String(props.subtitle ?? ''), tooltip: String(props.tooltip ?? ''), symbol: symbol(props.icon),
+      title: String(props.title ?? ''), subtitle: String(props.subtitle ?? ''), tooltip: String(props.tooltip ?? ''), symbol: symbol(props.icon), artwork: artwork(props),
       alternate: props.isAlternate === true, eventId: String(props.actionEventId ?? ''), key: '', modifiers: 0, children: type === 'raycast-menu-submenu' ? children : [] }
     if (props.shortcut != null && props.shortcut !== 'null') {
       const shortcut = userRaycastShortcut(props.shortcut, false)
@@ -55,7 +42,7 @@ function project(root: Node, image: string): UserRaycastMacMenuSnapshot | undefi
     }
     return type === 'raycast-menu-section' ? children.length ? [...(row.title ? [row] : []), ...children] : [] : [row]
   })
-  return { generation: randomUUID(), title: String(menu.props.title ?? ''), tooltip: String(menu.props.tooltip ?? ''), symbol: symbol(menu.props.icon), image,
+  return { generation: randomUUID(), title: String(menu.props.title ?? ''), tooltip: String(menu.props.tooltip ?? ''), symbol: symbol(menu.props.icon), artwork: buttonArtwork, image,
     loading: menu.props.isLoading === true, busy: false, placeholder: false, rows: visit(menu.children) }
 }
 
@@ -79,7 +66,7 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
   const publish = () => {
     const model = prepared && (trackingOpen || current?.model?.loading) ? prepared.model : current?.model ?? cold?.model
     if (!native || !model) return
-    const rows = reopenHint ? [{ kind: 'item', title: 'Reopen the Menu', subtitle: '', tooltip: 'Menu content changed. Reopen the menu and try again.', symbol: '', alternate: false, key: '', modifiers: 0, eventId: '', children: [] }] : model.rows
+    const rows = reopenHint ? [{ kind: 'item', title: 'Reopen the Menu', subtitle: '', tooltip: 'Menu content changed. Reopen the menu and try again.', symbol: '', artwork: null, alternate: false, key: '', modifiers: 0, eventId: '', children: [] }] : model.rows
     const wire = JSON.stringify({ ...model, rows, busy: pending.length + (prepared?.waiting.length ?? 0) >= USER_RAYCAST_MENU_ACTION_LIMIT })
     // Re-publishing identical prepared rows would disable an already tracked native menu.
     if (wire !== published) { native.update(wire); published = wire }
@@ -173,7 +160,7 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
     native?.close(); native = undefined; current = undefined; cleanupPending = false
   }
   const ensureNative = () => { if (!native) { published = undefined; const identity = {}; nativeIdentity = identity; native = options.createNative(click, open => tracking(identity, open)) } }
-  const placeholder = (): UserRaycastMacMenuRow[] => [{ kind: 'item', title: 'Loading…', subtitle: '', tooltip: '', symbol: '', alternate: false, key: '', modifiers: 0, eventId: '', children: [] }]
+  const placeholder = (): UserRaycastMacMenuRow[] => [{ kind: 'item', title: 'Loading…', subtitle: '', tooltip: '', symbol: '', artwork: null, alternate: false, key: '', modifiers: 0, eventId: '', children: [] }]
   return { close, get sessionId() { return current?.sessionId }, suspend: (sessionId: string, open: (opening: UserRaycastMenuOpen) => Promise<void>): void => {
     if (current?.sessionId !== sessionId) return
     if (cleanupPending || trackingOpen || pending.length) throw new Error('Native menu is not idle')

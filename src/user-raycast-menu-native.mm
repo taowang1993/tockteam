@@ -19,10 +19,58 @@ static BOOL text(id value, NSUInteger limit, NSUInteger *total) {
   return YES;
 }
 static BOOL match(NSString *value, NSString *pattern) { return [value rangeOfString:pattern options:NSRegularExpressionSearch].location != NSNotFound; }
-static BOOL rows(id value, NSUInteger depth, NSUInteger nesting, NSUInteger *count, NSUInteger *items, NSUInteger *bytes, NSMutableSet *handles) {
+static uint32_t word(const unsigned char *p) { uint32_t value; memcpy(&value, p, 4); return CFSwapInt32BigToHost(value); }
+// Only canonical static PNG chunks reach AppKit; bound dimensions before decompression.
+static NSData *artworkPNG(NSString *encoded, NSUInteger *pixels) {
+  if (!text(encoded, 87384, NULL)) return nil;
+  NSData *data = [[NSData alloc] initWithBase64EncodedString:encoded options:0];
+  if (!data || data.length < 45 || data.length > 65536 || ![[data base64EncodedStringWithOptions:0] isEqualToString:encoded]) return nil;
+  const unsigned char *p = (const unsigned char *)data.bytes;
+  const unsigned char signature[8] = {137,80,78,71,13,10,26,10};
+  if (memcmp(p, signature, 8) || memcmp(p + 12, "IHDR", 4) || !word(p + 16) || !word(p + 20) || word(p + 16) > 256 || word(p + 20) > 256) return nil;
+  BOOL sawData = NO, palette = NO, transparency = NO; NSUInteger dataBytes = 0, colors = 0;
+  for (NSUInteger offset = 8; offset + 12 <= data.length;) {
+    NSUInteger size = word(p + offset), end = offset + size + 12;
+    if (end > data.length) return nil;
+    uint32_t crc = 0xffffffff;
+    for (NSUInteger i = offset + 4; i < end - 4; i++) { crc ^= p[i]; for (int bit = 0; bit < 8; bit++) crc = (crc >> 1) ^ (0xedb88320U & (0U - (crc & 1U))); }
+    if ((crc ^ 0xffffffff) != word(p + end - 4)) return nil;
+    const unsigned char *kind = p + offset + 4;
+    if (!memcmp(kind, "IHDR", 4)) {
+      if (offset != 8 || size != 13 || p[26] || p[27] || p[28] > 1) return nil;
+      unsigned depth = p[24], color = p[25];
+      if (!((color == 0 && (depth == 1 || depth == 2 || depth == 4 || depth == 8 || depth == 16))
+        || (color == 3 && (depth == 1 || depth == 2 || depth == 4 || depth == 8))
+        || ((color == 2 || color == 4 || color == 6) && (depth == 8 || depth == 16)))) return nil;
+    } else if (!memcmp(kind, "PLTE", 4)) {
+      if (palette || sawData || !size || size % 3 || size > 768 || p[25] == 0 || p[25] == 4 || (p[25] == 3 && size / 3 > (1U << p[24]))) return nil;
+      palette = YES; colors = size / 3;
+    } else if (!memcmp(kind, "tRNS", 4)) {
+      if (transparency || sawData || !((p[25] == 0 && size == 2) || (p[25] == 2 && size == 6) || (p[25] == 3 && size && size <= colors))) return nil;
+      transparency = YES;
+    } else if (!memcmp(kind, "IDAT", 4)) { if (p[25] == 3 && !palette) return nil; sawData = YES; dataBytes += size; }
+    else if (!memcmp(kind, "IEND", 4)) { if (size || !dataBytes || end != data.length) return nil; *pixels = word(p + 16) * word(p + 20); return data; }
+    else return nil;
+    offset = end;
+  }
+  return nil;
+}
+static BOOL artwork(id value, NSUInteger *bytes, NSUInteger *pixels) {
+  if (value == NSNull.null) return YES;
+  if (!exact(value, @[@"light", @"dark", @"fallbackLight", @"fallbackDark", @"templateLight", @"templateDark", @"fallbackTemplateLight", @"fallbackTemplateDark", @"tintLight", @"tintDark", @"mask"])) return NO;
+  for (NSString *key in @[@"light", @"dark", @"fallbackLight", @"fallbackDark"]) {
+    if (!text(value[key], 87384, NULL)) return NO;
+    if ([value[key] length]) { NSUInteger area = 0; if (!artworkPNG(value[key], &area)) return NO; *pixels += area; *bytes += [value[key] length]; }
+    if (*pixels > 1024 * 1024 || *bytes > 256 * 1024) return NO;
+  }
+  for (NSString *key in @[@"templateLight", @"templateDark", @"fallbackTemplateLight", @"fallbackTemplateDark"]) if (!boolean(value[key])) return NO;
+  for (NSString *key in @[@"tintLight", @"tintDark"]) if (!text(value[key], 9, NULL) || ([value[key] length] && !match(value[key], @"^#[0-9a-f]{8}$"))) return NO;
+  return [@[@"", @"circle", @"roundedRectangle"] containsObject:value[@"mask"]];
+}
+static BOOL rows(id value, NSUInteger depth, NSUInteger nesting, NSUInteger *count, NSUInteger *items, NSUInteger *bytes, NSUInteger *imageBytes, NSUInteger *pixels, NSMutableSet *handles) {
   if (![value isKindOfClass:NSArray.class] || [value count] > 512 || depth > 16) return NO;
   for (id row in value) {
-    if (!exact(row, @[@"kind", @"title", @"subtitle", @"tooltip", @"symbol", @"alternate", @"key", @"modifiers", @"eventId", @"children"]) || ++*count > 512) return NO;
+    if (!exact(row, @[@"kind", @"title", @"subtitle", @"tooltip", @"symbol", @"artwork", @"alternate", @"key", @"modifiers", @"eventId", @"children"]) || ++*count > 512 || !artwork(row[@"artwork"], imageBytes, pixels)) return NO;
     NSString *kind = row[@"kind"];
     if (![@[@"item", @"heading", @"separator", @"submenu"] containsObject:kind] || !boolean(row[@"alternate"])) return NO;
     for (NSString *key in @[@"title", @"subtitle", @"tooltip", @"symbol", @"key", @"eventId"]) {
@@ -37,7 +85,7 @@ static BOOL rows(id value, NSUInteger depth, NSUInteger nesting, NSUInteger *cou
     if ([kind isEqualToString:@"item"]) { if (++*items > 256) return NO; }
     else if (event.length || [row[@"alternate"] boolValue] || [row[@"key"] length] || modifiers.intValue) return NO;
     NSUInteger next = nesting + ([kind isEqualToString:@"submenu"] ? 1 : 0);
-    if (next > 8 || !rows(row[@"children"], depth + 1, next, count, items, bytes, handles)) return NO;
+    if (next > 8 || !rows(row[@"children"], depth + 1, next, count, items, bytes, imageBytes, pixels, handles)) return NO;
     if (![kind isEqualToString:@"submenu"] && [row[@"children"] count]) return NO;
     NSString *key = row[@"key"];
     if (key.length && !(key.length == 1 && [@"abcdefghijklmnopqrstuvwxyz0123456789.,;=+-[]{}«»()/\\'`§^@$ " containsString:key])
@@ -49,12 +97,13 @@ static NSDictionary *decode(NSString *wire) {
   NSData *data = [wire dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
   if (!data || data.length > WireBytes) return nil;
   id snapshot = [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
-  if (!exact(snapshot, @[@"generation", @"title", @"tooltip", @"symbol", @"image", @"loading", @"busy", @"placeholder", @"rows"])) return nil;
-  NSUInteger count = 0, items = 0, bytes = 0;
+  if (!exact(snapshot, @[@"generation", @"title", @"tooltip", @"symbol", @"artwork", @"image", @"loading", @"busy", @"placeholder", @"rows"])) return nil;
+  NSUInteger count = 0, items = 0, bytes = 0, imageBytes = 0, pixels = 0;
+  if (!artwork(snapshot[@"artwork"], &imageBytes, &pixels)) return nil;
   if (!text(snapshot[@"generation"], 128, NULL) || !match(snapshot[@"generation"], @"^[a-f0-9-]{36}$") || !boolean(snapshot[@"loading"]) || !boolean(snapshot[@"busy"]) || !boolean(snapshot[@"placeholder"])) return nil;
   for (NSString *key in @[@"title", @"tooltip", @"symbol"]) if (!text(snapshot[key], [key isEqualToString:@"tooltip"] ? 4096 : 512, &bytes)) return nil;
   if ([snapshot[@"symbol"] length] && !match(snapshot[@"symbol"], @"^[a-z0-9.]{1,128}$")) return nil;
-  if (!text(snapshot[@"image"], 1398104, NULL) || !rows(snapshot[@"rows"], 0, 0, &count, &items, &bytes, [NSMutableSet set])) return nil;
+  if (!text(snapshot[@"image"], 1398104, NULL) || !rows(snapshot[@"rows"], 0, 0, &count, &items, &bytes, &imageBytes, &pixels, [NSMutableSet set])) return nil;
   return snapshot;
 }
 static NSEventModifierFlags modifiers(NSUInteger flags) {
@@ -83,6 +132,61 @@ static NSImage *png(NSString *encoded) {
   NSImage *image = [[NSImage alloc] initWithData:bytes];
   if (image) image.size = NSMakeSize(18, 18);
   return image;
+}
+
+static NSColor *artworkColor(NSString *value) {
+  if (!value.length) return NSColor.labelColor;
+  unsigned int rgba = 0; [[NSScanner scannerWithString:[value substringFromIndex:1]] scanHexInt:&rgba];
+  return [NSColor colorWithSRGBRed:((rgba >> 24) & 255) / 255.0 green:((rgba >> 16) & 255) / 255.0 blue:((rgba >> 8) & 255) / 255.0 alpha:(rgba & 255) / 255.0];
+}
+static NSImage *artworkImage(id raw, NSImage *fallback) {
+  if (raw == NSNull.null) return nil;
+  NSDictionary *value = raw;
+  NSMutableDictionary<NSString *, NSImage *> *decoded = [NSMutableDictionary dictionary];
+  for (NSString *key in @[@"light", @"dark", @"fallbackLight", @"fallbackDark"]) {
+    if (![value[key] length]) continue;
+    NSUInteger area = 0; NSData *bytes = artworkPNG(value[key], &area);
+    NSBitmapImageRep *rep = bytes ? [[NSBitmapImageRep alloc] initWithData:bytes] : nil;
+    // Decoder failure is optional artwork failure, never loss of menu text or actions.
+    if (!rep || rep.pixelsWide <= 0 || rep.pixelsHigh <= 0 || rep.pixelsWide > 256 || rep.pixelsHigh > 256) continue;
+    NSImage *image = [[NSImage alloc] initWithSize:NSMakeSize(rep.pixelsWide, rep.pixelsHigh)];
+    [image addRepresentation:rep]; decoded[key] = image;
+  }
+  if (!decoded.count) return nil;
+  NSDictionary<NSString *, NSImage *> *images = decoded.copy;
+  // Read the appearance at drawing time; immutable captures may be drawn on any thread.
+  NSImage *result = [NSImage imageWithSize:NSMakeSize(16, 16) flipped:NO drawingHandler:^BOOL(NSRect destination) {
+    @autoreleasepool {
+      NSString *appearance = [NSAppearance.currentDrawingAppearance bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua, NSAppearanceNameDarkAqua]];
+      BOOL dark = [appearance isEqualToString:NSAppearanceNameDarkAqua];
+      NSString *key = dark ? @"dark" : @"light", *templateKey = dark ? @"templateDark" : @"templateLight";
+      if (!images[key]) { key = dark ? @"fallbackDark" : @"fallbackLight"; templateKey = dark ? @"fallbackTemplateDark" : @"fallbackTemplateLight"; }
+      NSImage *source = images[key]; BOOL custom = source != nil; source = source ?: fallback; if (!source) return YES;
+      NSBitmapImageRep *bitmap = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL pixelsWide:32 pixelsHigh:32 bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSCalibratedRGBColorSpace bytesPerRow:0 bitsPerPixel:0];
+      NSGraphicsContext *context = bitmap ? [NSGraphicsContext graphicsContextWithBitmapImageRep:bitmap] : nil;
+      if (!context) return NO;
+      NSString *tint = value[dark ? @"tintDark" : @"tintLight"];
+      NSColor *color = artworkColor(tint);
+      [NSGraphicsContext saveGraphicsState];
+      @try {
+        NSGraphicsContext.currentContext = context;
+        NSRect bounds = NSMakeRect(0, 0, 32, 32);
+        // Clear only this owned bitmap; compositing never touches the menu's background.
+        [NSColor.clearColor setFill]; NSRectFillUsingOperation(bounds, NSCompositingOperationCopy);
+        if (custom && [value[@"mask"] isEqualToString:@"circle"]) [[NSBezierPath bezierPathWithOvalInRect:bounds] addClip];
+        else if (custom && [value[@"mask"] isEqualToString:@"roundedRectangle"]) [[NSBezierPath bezierPathWithRoundedRect:bounds xRadius:3.84 yRadius:3.84] addClip];
+        CGFloat ratio = MIN(32 / source.size.width, 32 / source.size.height);
+        NSSize size = NSMakeSize(source.size.width * ratio, source.size.height * ratio);
+        [source drawInRect:NSMakeRect((32 - size.width) / 2, (32 - size.height) / 2, size.width, size.height) fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1 respectFlipped:NO hints:nil];
+        if (custom && (tint.length || [value[templateKey] boolValue])) { [color setFill]; NSRectFillUsingOperation(bounds, NSCompositingOperationSourceIn); }
+      } @finally { [NSGraphicsContext restoreGraphicsState]; }
+      NSImage *paint = [[NSImage alloc] initWithSize:NSMakeSize(16, 16)]; bitmap.size = paint.size; [paint addRepresentation:bitmap];
+      [paint drawInRect:destination fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1 respectFlipped:NO hints:nil];
+      return YES;
+    }
+  }];
+  result.cacheMode = NSImageCacheNever;
+  return result;
 }
 
 struct Click { std::string generation, event, type; };
@@ -150,7 +254,8 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
     NSString *title = row[@"title"], *subtitle = row[@"subtitle"];
     NSString *combined = subtitle.length ? [NSString stringWithFormat:@"%@  %@", title, subtitle] : title;
     NSMenuItem *item = [[NSMenuItem alloc] initWithTitle:combined action:nil keyEquivalent:equivalent(row[@"key"])];
-    item.toolTip = row[@"tooltip"]; item.image = symbol(row[@"symbol"]);
+    NSImage *fallback = symbol(row[@"symbol"]);
+    item.toolTip = row[@"tooltip"]; item.image = artworkImage(row[@"artwork"], fallback) ?: fallback;
     if (subtitle.length) {
       NSMutableAttributedString *label = [[NSMutableAttributedString alloc] initWithString:combined attributes:@{NSFontAttributeName: [NSFont menuFontOfSize:0]}];
       [label addAttribute:NSForegroundColorAttributeName value:NSColor.secondaryLabelColor range:NSMakeRange(title.length + 2, subtitle.length)]; item.attributedTitle = label;
@@ -171,7 +276,8 @@ static void deliverTracking(napi_env env, napi_value callback, void *, void *dat
   NSString *title = snapshot[@"title"];
   if ([snapshot[@"loading"] boolValue]) title = [title stringByAppendingString:@" …"];
   self.status.button.title = title; self.status.button.toolTip = snapshot[@"tooltip"];
-  self.status.button.image = [snapshot[@"symbol"] length] ? symbol(snapshot[@"symbol"]) : self.image;
+  NSImage *fallback = [snapshot[@"symbol"] length] ? symbol(snapshot[@"symbol"]) : self.image;
+  self.status.button.image = artworkImage(snapshot[@"artwork"], fallback) ?: fallback;
   self.status.button.imagePosition = NSImageLeft;
   self.status.button.cell.lineBreakMode = NSLineBreakByTruncatingTail;
   CGFloat width = [title sizeWithAttributes:@{NSFontAttributeName: [NSFont menuBarFontOfSize:0]}].width + 32;
@@ -299,6 +405,6 @@ static napi_value create(napi_env env, napi_callback_info info) {
 NAPI_MODULE_INIT() {
   napi_value factory, version;
   if (napi_create_function(env, "create", NAPI_AUTO_LENGTH, create, nullptr, &factory) != napi_ok || napi_set_named_property(env, exports, "create", factory) != napi_ok
-    || napi_create_int32(env, 3, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
+    || napi_create_int32(env, 4, &version) != napi_ok || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
   return exports;
 }

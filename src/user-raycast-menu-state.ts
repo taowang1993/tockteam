@@ -1,6 +1,7 @@
 import { createUserRaycastCommandState } from './user-raycast-command-state.ts'
 import { snapshotUserRaycastCommandLaunch, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
 import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
+import { USER_RAYCAST_ITEM_ICON_FIELDS } from './user-raycast-item-icon.ts'
 
 export type UserRaycastMenuRefresh = Readonly<{ lastRun: number; failures: number; lastError?: string }>
 export type UserRaycastSavedMenu = Readonly<{ command: string; digest: string; launch: UserRaycastLaunchProps; button?: UserRaycastMenuButton; refresh?: UserRaycastMenuRefresh }>
@@ -24,9 +25,10 @@ function snapshot(value: unknown): UserRaycastSavedMenu {
     ...(launch.launchContext === undefined ? {} : { context: launch.launchContext }), ...(launch.fallbackText === undefined ? {} : { fallbackText: launch.fallbackText }) })
   let button: UserRaycastMenuButton | undefined
   if (Object.hasOwn(entry, 'button')) {
-    const props = record(entry.button, ['title', 'tooltip', 'icon'], ['title', 'tooltip', 'icon'])
-    if (Object.values(props).some(value => typeof value !== 'string')) return invalid()
+    const props = record(entry.button, ['title', 'tooltip', 'icon', ...USER_RAYCAST_ITEM_ICON_FIELDS], ['title', 'tooltip', 'icon'])
+    if (['title', 'tooltip', 'icon'].some(key => typeof props[key] !== 'string')) return invalid()
     button = userRaycastMenuButton({ type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props, children: [] }] }) ?? undefined
+    if (!button) return invalid()
   }
   let refresh: UserRaycastMenuRefresh | undefined
   if (Object.hasOwn(entry, 'refresh')) {
