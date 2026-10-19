@@ -21,7 +21,7 @@ const info: UserRaycastRootCommandInfo = Object.freeze({
   ]) }),
 })
 
-async function launcher(onInvoke: (actionId: string, input?: UserRaycastRootInput) => Promise<unknown> = async () => ({ ok: true })) {
+async function launcher(onInvoke: (actionId: string, input?: UserRaycastRootInput) => Promise<unknown> = async () => ({ ok: true }), fallback = false, unavailable = false) {
   const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
   const document = dom.window.document as Document
   Object.defineProperty(dom.window.navigator, 'platform', { value: 'MacIntel' })
@@ -32,14 +32,15 @@ async function launcher(onInvoke: (actionId: string, input?: UserRaycastRootInpu
   dom.window.tockteamLauncher = {
     onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastPreferencesView() { return () => {} },
     onUserRaycastView(listener: (message: UserRaycastMessage) => void) { viewListeners.add(listener); return () => viewListeners.delete(listener) },
-    getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }), getSurfaceSettings: async () => settings,
+    getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }), getSurfaceSettings: async () => ({ ...settings, historyEnabled: fallback }),
     recordSearch: async (query: string) => { recorded.push(query); return settings },
-    search: async () => {
+    search: async (query: string) => {
       searches++
-      const item = { commandInput: 'command', id: 'user-raycast:' + 'a'.repeat(64) + ':run', name: 'Installed Command', description: 'Safe Summary', sourceExtension: 'User Extensions', defaultAction: { actionId: `launcher-action:${searches}`, description: 'Open Command' } }
-      return { before: [], after: [item], sections: [{ id: 'results', items: [item] }], resultSetId: `launcher-results:${searches}`, status: { indexedItemCount: 1, rescanStatus: 'idle' } }
+      const item = { ...(unavailable ? {} : { commandInput: fallback ? 'fallback' : 'command' }), id: (fallback ? 'user-raycast-fallback:' : 'user-raycast:') + 'a'.repeat(64) + ':run', name: 'Installed Command', description: 'Safe Summary', sourceExtension: 'User Extensions', defaultAction: { actionId: `launcher-action:${searches}`, description: unavailable ? 'Remove From Fallbacks' : 'Open Command' } }
+      const rows = fallback && !query.trim() ? [] : [item]
+      return { before: [], after: rows, sections: rows.length ? [{ id: fallback ? 'fallbacks' : 'results', items: rows }] : [], resultSetId: `launcher-results:${searches}`, status: { indexedItemCount: 1, rescanStatus: 'idle' } }
     },
-    commandInfo: async () => { commandInfoCalls++; return dom.window.JSON.parse(JSON.stringify(info)) },
+    commandInfo: async () => { commandInfoCalls++; return dom.window.JSON.parse(JSON.stringify({ ...info, fallback })) },
     invokeAction: async (actionId: string, input?: UserRaycastRootInput) => { actions.push({ actionId, ...(input === undefined ? {} : { input }) }); return onInvoke(actionId, input) },
     cancelAction: async () => ({ ok: true }),
     userRaycastEvent: async (event: UserRaycastEvent) => { events.push(JSON.parse(JSON.stringify(event))) }, userRaycastClose: async () => {},
@@ -54,6 +55,34 @@ async function launcher(onInvoke: (actionId: string, input?: UserRaycastRootInpu
   }
   return { dom, document, search, actions, recorded, events, emit, get searches() { return searches }, get commandInfoCalls() { return commandInfoCalls } }
 }
+
+test('a fallback sends the original search text transiently without adding it to enabled history', async () => {
+  const f = await launcher(undefined, true)
+  try {
+    const original = '  Original 李 🙂  '
+    f.search.value = original; f.search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await drain()
+    f.document.querySelector<HTMLInputElement>('[name="query"]')!.value = 'Separate Argument'
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await drain()
+    assert.equal(f.actions[0]?.input?.fallbackText, original)
+    assert.equal(f.actions[0]?.input?.arguments.query, 'Separate Argument')
+    assert.deepEqual(f.recorded, [], 'Fallback text is command input and must not be persisted as a search-history entry')
+    f.search.value = original; f.search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await drain()
+    assert.match(f.document.querySelector('#launcher-results')!.textContent!, /Use Search Text With/)
+  } finally { f.dom.window.close() }
+})
+
+test('removing an unavailable fallback also keeps its query out of search history', async () => {
+  const f = await launcher(undefined, true, true)
+  try {
+    f.search.value = 'Private Fallback Text'; f.search.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); await drain()
+    assert.equal(f.commandInfoCalls, 0)
+    const primary = f.document.querySelector<HTMLButtonElement>('#launcher-footer button[aria-label="Remove From Fallbacks"]')!
+    assert.equal(primary.querySelector('span')!.textContent, 'Remove From Fallbacks')
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await drain()
+    assert.equal(f.actions.length, 1); assert.equal(f.actions[0]!.input, undefined)
+    assert.deepEqual(f.recorded, [])
+  } finally { f.dom.window.close() }
+})
 
 test('an installed command reveals bounded fields and Enter focuses a missing required value', async () => {
   const f = await launcher()

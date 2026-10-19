@@ -85,6 +85,7 @@ type LauncherMessages = Readonly<{
   recent: string
   refreshed: string
   results: string
+  fallbacks: string
   search: string
   searching: string
   unavailable: string
@@ -118,6 +119,7 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     providerState: (state: string) => state,
     recent: 'Recent',
     results: 'Results',
+    fallbacks: 'Use Search Text With',
     search: 'Search TockTeam',
     unavailable: 'TockLauncher destinations are unavailable.',
     searching: 'Searching…',
@@ -149,6 +151,7 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     providerState: (state: string) => ({ disabled: '已禁用', unavailable: '不可用', unsupported: '不支持', ready: '就绪' } as Record<string, string>)[state] ?? state,
     recent: '最近',
     results: '结果',
+    fallbacks: '将搜索内容用于',
     search: '搜索 TockTeam',
     unavailable: 'TockLauncher 目标不可用。',
     searching: '正在搜索…',
@@ -710,6 +713,7 @@ async function bootstrap(): Promise<void> {
   const invoke = async (action: LauncherPublicAction): Promise<void> => {
     if (invoking || workflowInteractionBlocked()) return
     const candidate = selectedItem()
+    const fallbackResult = currentSections.some(section => section.id === 'fallbacks' && section.items.some(item => item.id === candidate?.id))
     const commandInput = commandInputs.collect(action.actionId, search.value)
     if (commandInput === false) return
     const isInstalledCommand = candidate?.commandInput !== undefined && candidate.defaultAction.actionId === action.actionId
@@ -774,7 +778,7 @@ async function bootstrap(): Promise<void> {
       activeCancellation = Object.freeze({ actionId: action.actionId, resultSetId: invocationResultSetId })
       renderDetails()
     }
-    const historyPending = rememberSearch()
+    const historyPending = fallbackResult ? Promise.resolve() : rememberSearch()
     setStatus(messages().invoking(action.description), 'muted')
     try {
       await historyPending
@@ -929,7 +933,8 @@ async function bootstrap(): Promise<void> {
     const openShortcut = actionAriaShortcut(item.defaultAction, true)
     if (openShortcut !== undefined) open.setAttribute('aria-keyshortcuts', openShortcut)
     const openText = document.createElement('span')
-    openText.textContent = item.commandInput ? item.defaultAction.description : item.sourceExtension === 'Calculator' ? messages().copyAnswer : messages().openCommand
+    const fallbackResult = currentSections.some(section => section.id === 'fallbacks' && section.items.some(row => row.id === item.id))
+    openText.textContent = item.commandInput || fallbackResult ? item.defaultAction.description : item.sourceExtension === 'Calculator' ? messages().copyAnswer : messages().openCommand
     open.append(openText, createLauncherShortcut('Enter'))
     open.addEventListener('click', () => {
       if (workflowInteractionBlocked()) return
@@ -1162,7 +1167,7 @@ async function bootstrap(): Promise<void> {
             ? copy.commands
             : section.id === 'applications'
               ? copy.applications
-              : copy.results
+              : section.id === 'fallbacks' ? copy.fallbacks : copy.results
       if (section.id === 'results' && section.items[0]?.sourceExtension === 'Calculator' && section.items[0]?.id === 'calculator:instantResult') {
         renderGroup('calculator', copy.calculator, section.items.slice(0, 1), start)
         renderGroup('files', copy.files, section.items.slice(1), start + 1)

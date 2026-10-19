@@ -9,7 +9,7 @@ import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proo
 import { LauncherActionStore, launcherActionCompletion } from '../src/launcher-actions.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
-import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER } from '../src/user-raycast-launcher-search.ts'
+import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER } from '../src/user-raycast-launcher-search.ts'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 
 test('an explicit installed command launches independently of management selection with exact inputs', { timeout: 20000 }, async t => {
@@ -56,4 +56,29 @@ test('closing a launcher cancels a queued menu intent before saving inputs or im
   assert.deepEqual(install.menuRecords(), []); assert.equal(f.managers.length, 1)
   assert.equal(f.owner.liveCommandCount, 1, 'The previously activated menu retains its independent lifetime')
   assert.equal(f.nativeCalls(), 0)
+})
+
+test('root fallback actions reach real view and no-view children without changing management or saved inputs', { timeout: 20000 }, async t => {
+  const f = await commandOwnerFixture(t, "throw Error('The management command must not run')")
+  const source = join(f.root, 'fallback-source'); mkdirSync(source)
+  const commands = [{ name: 'view', mode: 'view' }, { name: 'run', mode: 'no-view' }]
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'root-fallback-fixture', title: 'Root Fallback', commands: commands.map(command => ({ ...command, arguments: [{ name: 'query', type: 'text', required: true }] })) }))
+  const input = { arguments: { query: 'Separate Argument' }, fallbackText: '  Original 李 🙂  ' }
+  for (const command of commands) writeFileSync(join(source, `${command.name}.js`), `const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=${command.mode === 'no-view' ? 'async ' : ''}props=>{if(JSON.stringify(props.arguments)!==${JSON.stringify(JSON.stringify(input.arguments))}||props.fallbackText!==${JSON.stringify(input.fallbackText)}||props.launchType!=='userInitiated')throw Error('Wrong fallback input');${command.mode === 'view' ? "return React.createElement(api.List,null,React.createElement(api.List.Item,{id:'view',title:'Fallback View'}))" : "await api.updateCommandMetadata({subtitle:'Fallback No-View Received'})"}}`)
+  const install = new UserRaycastInstall(join(f.root, 'fallback-installed')), selected = install.prepare(source, 'view'); install.approve(selected.digest); install.enable()
+  const catalog = new UserRaycastInstallCatalog({ root: join(f.root, 'fallback-catalog'), legacyRoot: join(f.root, 'fallback-installed') })
+  const provider = createUserRaycastLauncherSearch(() => catalog, { readFallbacks: () => commands.map(command => ({ installationId: 'legacy', command: command.name })), writeFallbacks: () => { throw Error('Launch must not change fallback settings') } })
+  const code = ts.transpileModule(`(${rootSearchMainBindings('execute')})`, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
+  const execute = runInNewContext(code, { USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, launcherActionCompletion, userRaycastSearch: provider, userRaycast: f.owner, userRaycastSelection: { busy: false }, userRaycastSourceBusy: false, quitting: false, restoreUserRaycastMenus: f.restoreMenus })
+  const actions = new LauncherActionStore({ execute }), owner = { role: 'launcher' as const, webContentsId: 61 }
+  for (const command of commands) {
+    const row = (await provider.searchFallbacks(input.fallbackText)).find(row => row.id.endsWith(':' + command.name))!, published = actions.publish({ items: [row], owner })
+    await actions.invoke({ owner, actionId: published.items[0]!.defaultAction.actionId, commandInput: input })
+    const message = await f.waitRuntime(message => message.extensionId === selected.extensionId && (command.mode === 'view' ? message.type === 'ready' : message.type === 'metadata' && message.command === command.name))
+    if (command.mode === 'view') assert.equal((message.root as { props: { searchText: string } }).props.searchText, input.fallbackText)
+    else assert.equal(message.subtitle, 'Fallback No-View Received')
+    await f.owner.close()
+    assert.equal(f.install.launchInfo()!.command, 'source'); assert.equal(install.launchInfo()!.command, 'view')
+  }
+  assert.equal(install.menuRecords().length, 0); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
 })
