@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "931fa025f25f727128e556379dcb8bc1d3363f25",
+  "testPath": "tests/user-raycast-node-runtime.test.ts",
+  "testSha256": "a699fcdff7c91fb7c731e2836dd1f0ae04e45816323f2ce003dc47b91f77dbc7",
+  "beads": "tockteam-qwzg.8.29",
+  "goalComplete": false,
+  "requirementAuditComplete": false,
+  "scope": "Test-only first-party characterization of representative real-Node I/O and resource lifetime through the actual selected command Manager; no production behavior changed.",
+  "runtime": {
+    "node": "24.20.0",
+    "sqlite": "3.53.4",
+    "path": ".stage/node-runtime/bin/node",
+    "binarySha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "parentVersionsCheckedBeforeAndAfter": true,
+    "independentVersionRead": false
+  },
+  "productionPinsUnchanged": 370,
+  "receipts": [
+    {
+      "label": "raycast-node-characterization-first-20261019",
+      "rootPath": "/tmp/raycast-node-characterization-first-20261019-root.json",
+      "rootSha256": "d6eaeb51cc9dad258910582f2fe25831837a99e8378438186b1efd940a808692",
+      "manifestPath": "/tmp/raycast-node-characterization-first-20261019-manifest.json",
+      "manifestSha256": "3df7521968e3bb92c9cd1d9f15ab07748e43d6bce9dc2c7a6458f9245947d2d2",
+      "wrapper": 43833,
+      "rootGroup": 43836,
+      "log": "/tmp/raycast-node-characterization-first-20261019.log",
+      "files": [
+        {
+          "path": "tests/user-raycast-node-runtime.test.ts",
+          "sha256": "a699fcdff7c91fb7c731e2836dd1f0ae04e45816323f2ce003dc47b91f77dbc7"
+        }
+      ],
+      "logSha256": "029c9691d6c559e4ce09fb83ce8e523cb98f62bac8f46b62262e9c110a93512d",
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-node-runtime.test.ts"
+      ],
+      "tests": 2,
+      "exitCode": 0,
+      "terminalSummaryComplete": true
+    },
+    {
+      "label": "raycast-node-characterization-types-first-20261019",
+      "rootPath": "/tmp/raycast-node-characterization-types-first-20261019-root.json",
+      "rootSha256": "44439df330fb6c67bd0928302756ebb670ef43bebae018547f2930ae35ca4a89",
+      "manifestPath": "/tmp/raycast-node-characterization-types-first-20261019-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "wrapper": 43834,
+      "rootGroup": 43835,
+      "log": "/tmp/raycast-node-characterization-types-first-20261019.log",
+      "files": [],
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "tests": null,
+      "exitCode": 0,
+      "terminalSummaryComplete": true
+    },
+    {
+      "label": "raycast-node-characterization-final-focused-20261019",
+      "rootPath": "/tmp/raycast-node-characterization-final-focused-20261019-root.json",
+      "rootSha256": "1e4e0bfd8970b0dc90ff3ca28699262941de5d313f7b5f03a071bc34a07eedbc",
+      "manifestPath": "/tmp/raycast-node-characterization-final-focused-20261019-manifest.json",
+      "manifestSha256": "d4ab2861b849b3ef9739151f2e8861bd82d9b5024eddb9d381c002cd8d4041da",
+      "wrapper": 43918,
+      "rootGroup": 43919,
+      "log": "/tmp/raycast-node-characterization-final-focused-20261019.log",
+      "files": [
+        {
+          "path": "tests/user-raycast-node-runtime.test.ts",
+          "sha256": "a699fcdff7c91fb7c731e2836dd1f0ae04e45816323f2ce003dc47b91f77dbc7"
+        },
+        {
+          "path": "tests/user-raycast-runtime.test.ts",
+          "sha256": "e5e1ffbaf6122a03e9b273c00dd073c62b5c18d53343f152dd31d5dedca1da64"
+        },
+        {
+          "path": "tests/user-raycast-native-context.test.ts",
+          "sha256": "80645a446120ea5e18f48aa51771bdb186d9ac0e95d86084b05706ce8cc144f8"
+        },
+        {
+          "path": "tests/user-raycast-command-owner-runtime.test.ts",
+          "sha256": "2bfbfd3519a583dc70d879de5f7811dffa7007018252ec06b044f17a103d7ec5"
+        },
+        {
+          "path": "tests/user-raycast-command-target-runtime.test.ts",
+          "sha256": "0e37656e8b316297a1913a90be97078964f3dc0e42079b9e870e38343afe8d54"
+        }
+      ],
+      "logSha256": "e14c96b6739f336d9c5553596a6e9c77d740f7f74a90f9f8822883079be13bac",
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-node-runtime.test.ts",
+        "tests/user-raycast-runtime.test.ts",
+        "tests/user-raycast-native-context.test.ts",
+        "tests/user-raycast-command-owner-runtime.test.ts",
+        "tests/user-raycast-command-target-runtime.test.ts"
+      ],
+      "tests": 37,
+      "exitCode": null,
+      "terminalSummaryComplete": true,
+      "exitReceiptLimitation": "The direct tool call did not retain the PTY/session terminal exit receipt; the full37/37/0failure summary and stopped wrapper/root were separately observed. No inferred exit_code0 is claimed."
+    },
+    {
+      "label": "raycast-node-characterization-independent-20261019",
+      "rootPath": "/tmp/raycast-node-characterization-independent-20261019-root.json",
+      "rootSha256": "27f611444dee2efcc412851443c3d70f5d7ffd9f85b43b4f3c7a04aba139e51d",
+      "manifestPath": "/tmp/raycast-node-characterization-independent-20261019-manifest.json",
+      "manifestSha256": "3df7521968e3bb92c9cd1d9f15ab07748e43d6bce9dc2c7a6458f9245947d2d2",
+      "wrapper": 43976,
+      "rootGroup": 43978,
+      "log": "/tmp/raycast-node-characterization-independent-20261019.log",
+      "files": [
+        {
+          "path": "tests/user-raycast-node-runtime.test.ts",
+          "sha256": "a699fcdff7c91fb7c731e2836dd1f0ae04e45816323f2ce003dc47b91f77dbc7"
+        }
+      ],
+      "logSha256": "9d6546bb257217028aa476b3d535b59e991c385c2a613007c639357e3dcc4c58",
+      "args": [
+        "--test",
+        "--test-timeout=30000",
+        "tests/user-raycast-node-runtime.test.ts"
+      ],
+      "tests": 2,
+      "exitCode": 0,
+      "terminalSummaryComplete": true
+    }
+  ],
+  "behavior": [
+    "Approved first-party no-view command reads its copied assets through environment.assetsPath;3-byte highWaterMarks produce at least4 Transform chunks, preserving11 exact binary bytes. Read/write closed flags and missing-input ENOENT plus both stream closures are asserted.",
+    "Actual selected child fetches parent-owned127.0.0.1 chunked HTTP into Readable.fromWeb/pipeline/file, checks exact bytes, aborts a held response and verifies AbortError plus server response closure.",
+    "Actual selected child uses real node:net TCP connection to a parent-owned127.0.0.1 echo fixture and checks exact binary output.",
+    "An independently written nonempty WASM module exports add; compile/instantiate and both streaming forms compute42 inside the selected child. The parent setup validates identical fixture bytes.",
+    "A view command creates one nondetached Node descendant in useEffect; two separated stdin writes receive ordered ACKs. Captured PID/PPID and actual ps PGID match the Manager root. A bounded heartbeat proves it was live.",
+    "Normal Manager.close must make root groups and descendant disappear before emergency SIGKILL is considered. After ESRCH a later observation confirms no heartbeat write; fallback cleanup would fail/preserve evidence, not turn the test green."
+  ],
+  "review": {
+    "allThreeReferencesApplied": true,
+    "independentBlockingFindings": 0,
+    "parentReviewedFinalHash": true,
+    "productionFindings": 0,
+    "characterizationNotBehavioralRed": true,
+    "fixtureDraftDefectsCorrectedBeforeExecution": true
+  },
+  "cleanup": {
+    "runnerRootsAndWrappers": 4,
+    "allStopped": true,
+    "reportedCommandGroups": [
+      43840,
+      43843,
+      43934,
+      43935,
+      43936,
+      43938,
+      43939,
+      43945,
+      43946,
+      43947,
+      43948,
+      43949,
+      43957,
+      43959,
+      43961,
+      43966,
+      43967,
+      43971,
+      43975,
+      43985,
+      43986,
+      43991,
+      43992,
+      43993,
+      43997,
+      44000,
+      44001,
+      44005,
+      44007,
+      44009,
+      44012,
+      44014,
+      44016,
+      44018,
+      44020,
+      44022,
+      44024,
+      44026,
+      44033,
+      44035,
+      44037,
+      44039,
+      44041,
+      44043,
+      44045,
+      44047,
+      44049,
+      44051,
+      44053,
+      44055,
+      44057,
+      44059,
+      44061,
+      44064,
+      44069,
+      44071,
+      44073,
+      44075,
+      44077,
+      44079,
+      44081,
+      44083,
+      44085,
+      44088,
+      44090,
+      44092,
+      44094,
+      44096
+    ],
+    "reportedDescendants": [
+      43844,
+      43950,
+      43995
+    ],
+    "fixtures": [
+      {
+        "label": "raycast-node-characterization-first-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-node-runtime-qXECPU",
+        "dev": 16777234,
+        "ino": 470109720,
+        "absent": true
+      },
+      {
+        "label": "raycast-node-characterization-first-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-node-runtime-oCT0h0",
+        "dev": 16777234,
+        "ino": 470110629,
+        "absent": true
+      },
+      {
+        "label": "raycast-node-characterization-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-node-runtime-z1tfLN",
+        "dev": 16777234,
+        "ino": 470111603,
+        "absent": true
+      },
+      {
+        "label": "raycast-node-characterization-final-focused-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-node-runtime-HM6o6l",
+        "dev": 16777234,
+        "ino": 470116213,
+        "absent": true
+      },
+      {
+        "label": "raycast-node-characterization-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-node-runtime-ErLjsA",
+        "dev": 16777234,
+        "ino": 470131189,
+        "absent": true
+      },
+      {
+        "label": "raycast-node-characterization-independent-20261019",
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-node-runtime-MKO6LZ",
+        "dev": 16777234,
+        "ino": 470133860,
+        "absent": true
+      }
+    ],
+    "normalCleanupOnly": true,
+    "completeChildLaunchJournalAvailable": false
+  },
+  "limitations": [
+    "Only11 binary bytes and one TCP echo are characterized; no broad throughput, large backpressure or all descriptor-error guarantee.",
+    "WebSocket, TLS, dgram/mDNS, arbitrary subprocess protocols, detached/escaped descendants, long-running workloads and all Node built-ins remain unverified.",
+    "No pinned third-party command or SDK/native/GUI/account/clipboard/Keychain/OS-input effect is exercised. Native mutation providers deny/count and remain unused.",
+    "Private first-party runtime builds only; no root product build/stage/install/installed smoke. No actual Electron UI/screenshot/human acceptance.",
+    "Counts overlap:37 includes the new2; independent2 is the same test file. The broader terminal exit receipt was not retained, as explicitly recorded."
+  ],
+  "sourceInventory": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
+  "remainingConfirmedImplementationGaps": 11
+}

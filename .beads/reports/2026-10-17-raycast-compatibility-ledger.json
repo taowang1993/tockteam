@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Full37-group source inventory at947c188c recorded11 confirmed remaining implementation gaps;370 pins and87 prior literal evidence links checked. No fresh test or final acceptance upgrade. Next finite actual-child Node I/O proof.8.29 in progress separately. Existing source/DOM/private-child checkpoints retained; full requirementAuditComplete and Goal remainfalse, all guarded Desktop/native/OS-link/installed/real-command/human/final barriers open.",
+  "checkpoint": "Node characterization test-only931fa025 saved: actualfirstpartyselectedchild file/HTTP/TCP/WASMadd42 and nondetachedincrementalstdin descendantnormalcleanup; initial2/independent2 explicit0, related37/37complete summary (PTYexitreceipt notretained), compiler0.370prod/sourcepins unchanged plusnewtest=371. Sixnewfixtures/4runnerroots/68reportedgroups/3reporteddescendants stopped. Full37inventory11implementationgaps unchanged, fullGoal/requirementAuditComplete false; broaderNode/realcommand/guardedDesktop/native/installed/human/final gates open.",
   "goal": {
     "active": true,
     "id": null,
@@ -1496,6 +1496,10 @@
     {
       "path": "tests/user-raycast-menu-discovery.test.ts",
       "sha256": "ba44f46d6e823e22fb5abc17a4ae1f84a66983600e5f7bb1fc99f62c4d9392dd"
+    },
+    {
+      "path": "tests/user-raycast-node-runtime.test.ts",
+      "sha256": "a699fcdff7c91fb7c731e2836dd1f0ae04e45816323f2ce003dc47b91f77dbc7"
     }
   ],
   "verification": {
@@ -6923,6 +6927,18 @@
       "sourceInventoryRecorded": true,
       "behavioralRequirementAuditComplete": false,
       "freshTestsRun": false
+    },
+    "nodeRuntimeCharacterization": {
+      "report": ".beads/reports/2026-10-19-raycast-node-runtime.md",
+      "proof": ".beads/reports/2026-10-19-raycast-node-runtime.json",
+      "sourceCommit": "931fa025f25f727128e556379dcb8bc1d3363f25",
+      "parentFocused": 2,
+      "parentRelated": 37,
+      "independent": 2,
+      "compilerExit": 0,
+      "broaderExitReceiptRetained": false,
+      "sourcePins": 371,
+      "goalComplete": false
     }
   },
   "requirements": [
@@ -8339,12 +8355,13 @@
       ],
       "implementation": "partial",
       "verification": {
-        "source": "not-verified",
+        "source": "tests/user-raycast-node-runtime.test.ts; existing runtime/native-context/command-owner/target lifecycle tests",
         "ownedPreview": "not-verified",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "ownedRuntime": ".beads/reports/2026-10-19-raycast-node-runtime.md"
       },
       "beads": "tockteam-qwzg.8",
-      "limitations": "Do not regress working real Node; import presence alone is not lifecycle evidence",
+      "limitations": "Real Node remains intact. Representative11-byte file/HTTP/TCP, missing-input/abort, WASMadd42 and nondetached descendant stdin/PGID/normal cleanup are source-characterized. WebSocket/TLS/dgram, broad backpressure/descriptors/large/long-running/escaped-child behavior and final real-command/installed/human acceptance remain unverified.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -8362,7 +8379,10 @@
         ],
         "confirmedGapIds": [],
         "freshTestsRun": false
-      }
+      },
+      "completedMembers": [
+        "First-party actual selected child has finite file/HTTP/TCP/WASM computation and incremental-stdin descendant normal-cleanup characterization; no broader Node/real-command/installed claim."
+      ]
     },
     {
       "id": "unsupported-services",
