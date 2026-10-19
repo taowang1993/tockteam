@@ -25,3 +25,5 @@ Evidence corrections, separate from product findings:
 2. A former reviewer copied optional SDKSettings and five package-tree hashes without measuring them. Those claims were rejected. The original receipt and correction are retained as rejected history. Final acceptance uses the fresh independent run, whose source and artifact hashes were computed from actual file reads and verified by the parent. The correction's current SDK bytes establish no historical identity.
 
 Production container bounds, clip silhouette union/intersection, masks, text/ex and special strokes remain open. Actual native drawing/pixels, image/font queries, GUI screenshots, Electron loading, installed behavior, OAuth/policy/Forms and human acceptance remain unverified. The overall goal remains active. No third-party execution, account/Keychain/clipboard/OS-input effect, worktree, push, profile or installed-app change occurred. Restart Electron after a later approved build/install to view the eventual drawing change.
+
+Follow-up: [shared SVG node layout](2026-10-20-raycast-svg-shared-layout.md) records the preserved Paint rules reused by the unfinished container-bounds pass.

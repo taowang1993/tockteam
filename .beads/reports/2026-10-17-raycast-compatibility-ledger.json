@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source d531131904025f4205178fdc8765fa0d21184250 preserves positioned zero-size SVG geometry for pure bounds without changing painting. Parent 7/7 with 262 vector cases, noEmit 0, fresh independent 2/2 with 78 cases and 0 confirmed source findings. The universal 509632-byte bridge compiled without loading. All 626 pins match; full container/clip/native/installed acceptance and the 37-group audit remain open.",
+  "checkpoint": "Source dcd3a1f4aa0aa4f2019026ac33b9df04cf2d580b shares Paint SVG node layout for future geometry passes. Parent 5/5 (192 vector cases), noEmit 0, fresh independent 2/2 (91 cases), 0 current findings; 1 development compile issue fixed before save. The universal 509792-byte bridge compiled but was never loaded. All 628 saved-source pins match. Collector WIP is separate; full SVG/clip/native/installed/human and 37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2471,7 +2471,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "a3a8e4fb59b17fb244eb88fd567d598c7e16546038e0916eb2a7f24e6a33fa2d"
+      "sha256": "4c43b5ace468bb7326a1d18267445615b6012fc390b44e40368da578f9377094"
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
@@ -2520,6 +2520,14 @@
     {
       "path": "tests/user-raycast-svg-clip-native.test.ts",
       "sha256": "58e39776ee75716c33e4fc768d31a51da4ba8b1c1698420d152ad2e191e73785"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-layout.h",
+      "sha256": "8f7385b8e1e698eaba4046d0a4debd687154168bab9e7bdf2592f6fbf3127c22"
+    },
+    {
+      "path": "tests/user-raycast-svg-layout-native.test.ts",
+      "sha256": "77458a614ba5ceee2239184dcab2e7355d91391fca76b31a67594b562c44512d"
     }
   ],
   "verification": {
@@ -9648,6 +9656,36 @@
       "countsOverlap": true,
       "ledgerPins": 626,
       "evidenceCorrections": "See proof: helper root digest typo corrected with historical timing limitation; old reviewer SDK/package-tree claims rejected and final evidence replaced by a fresh independent run."
+    },
+    "nativeMenuSVGSharedLayout": {
+      "sourceCommit": "dcd3a1f4aa0aa4f2019026ac33b9df04cf2d580b",
+      "report": ".beads/reports/2026-10-20-raycast-svg-shared-layout.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-shared-layout.json",
+      "proofSha256": "a59c13245e2c71e817353c50efd60a9b39a55103eb1c36431344b4ee409ad9fa",
+      "beads": "tockteam-qwzg.8.14.13.6.8.3.2",
+      "parentPassed": 5,
+      "parentVectorCases": 192,
+      "independentPassed": 2,
+      "independentVectorCases": 91,
+      "layoutVectors": 13,
+      "typecheckExit": 0,
+      "compiledBinary": {
+        "compiled": true,
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "bytes": 509792,
+        "sha256": "eb8911da6e1f14a12d05c1b331a14341c44e2a73aaa4f14f89a272ae295dd47d",
+        "loaded": false
+      },
+      "currentConfirmedFindings": 0,
+      "fixedDevelopmentFindings": 1,
+      "ledgerPins": 628,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "productionClipIntegrated": false,
+      "containerCollectorComplete": false
     }
   },
   "requirements": [
