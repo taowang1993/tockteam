@@ -56,8 +56,9 @@ test('date actions keep their owned picker in the panel and send its chosen valu
   f.open(); f.rows()[0]!.click(); await flush()
   const input = f.document.querySelector<HTMLInputElement>('[data-slot="action-panel"] input[aria-label="Date"]')!
   assert.ok(input); assert.equal(f.events.length, 0)
+  f.document.querySelector<HTMLButtonElement>('[data-slot="action-panel"] [aria-label="Show Calendar for Date"]')!.click()
   input.value = '2026-10-21'; input.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
-  f.document.querySelector<HTMLButtonElement>('[data-slot="action-panel"] [data-date-action-picker] button')!.click(); await flush()
+  ;[...f.document.querySelectorAll<HTMLButtonElement>('[data-slot="action-panel"] [data-date-action-picker] button')].find(button => button.textContent === 'Apply Date')!.click(); await flush()
   assert.equal(f.events.at(-1)?.kind, 'datePicked'); assert.equal(f.events.at(-1)?.eventId, 'date')
   assert.match(String(f.events.at(-1)?.value), /^2026-10-2[01]T/)
 })

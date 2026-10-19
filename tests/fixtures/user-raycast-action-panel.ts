@@ -11,7 +11,7 @@ export const action = (id: string, title = id, props: Node['props'] = {}): Node 
 export const panel = (...children: Node[]): Node => ({ type: 'raycast-action-panel', props: {}, children })
 export const section = (title: string, ...children: Node[]): Node => ({ type: 'raycast-action-section', props: { title }, children })
 export const detail = (...children: Node[]): Node => ({ type: 'raycast-detail', props: { markdown: 'Action Panel Fixture' }, children: [panel(...children)] })
-export async function actionPanelFixture(t: TestContext, content: Node, run?: (event: Record<string, unknown>) => Promise<void>) {
+export async function actionPanelFixture(t: TestContext, content: Node, run?: (event: Record<string, unknown>) => Promise<void>, options: Parameters<typeof createUserRaycastView>[3] = {}) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   document.documentElement.style.colorScheme = 'dark'
   let listener: ((message: UserRaycastMessage) => void) | undefined, revision = 1, closed = 0
@@ -27,7 +27,7 @@ export async function actionPanelFixture(t: TestContext, content: Node, run?: (e
     userRaycastEvent: async (event: Record<string, unknown>) => { events.push(event); if (run) await run(event); else setImmediate(() => outcome(String(event.eventId))) },
     onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = undefined } },
   } as unknown as LauncherPreloadBridge
-  const view = createUserRaycastView(document, bridge, () => {})
+  const view = createUserRaycastView(document, bridge, () => {}, options)
   document.body.append(view.element); t.after(() => { view.dispose(); dom.window.close() }); await flush()
   document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click(); await flush()
   const key = (key: string, options: KeyboardEventInit = {}, target: Element = document.activeElement ?? view.element) => {

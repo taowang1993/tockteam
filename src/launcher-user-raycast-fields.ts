@@ -1,11 +1,12 @@
 import { Check, ChevronDown, X, type IconNode } from 'lucide'
 import { isUserRaycastFieldValue, type UserRaycastFieldEvent } from './user-raycast-contract.ts'
 import { createUserRaycastDropdownIcon } from './user-raycast-dropdown-icon-renderer.ts'
+import type { UserRaycastDateControl } from './user-raycast-date-renderer.ts'
 
 export type UserRaycastFieldNode = { type: string; props: Record<string, string | number | boolean | null | readonly string[]>; children: Array<UserRaycastFieldNode | string> }
 export type UserRaycastSearchAccessory = { readonly control: HTMLInputElement | HTMLButtonElement; update(): void; open(): void; dispose(): void }
 export type UserRaycastFieldInteraction = UserRaycastFieldEvent['kind'] | 'fileRequested' | 'dateModeChanged'
-export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLLabelElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; resetRequest?: number; allDay?: UserRaycastAllDayControl; fullDay?: boolean; emptyFullDay?: boolean; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory; choiceNodes?: WeakMap<HTMLOptionElement, UserRaycastFieldNode> }
+export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLLabelElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; dateControl?: UserRaycastDateControl; dateChoice?: string | null; resetRequest?: number; allDay?: UserRaycastAllDayControl; fullDay?: boolean; emptyFullDay?: boolean; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory; choiceNodes?: WeakMap<HTMLOptionElement, UserRaycastFieldNode> }
 
 type UserRaycastAllDayControl = { element: HTMLLabelElement; input: HTMLInputElement }
 /** Both date surfaces use the same accessible choice and native Space/owned Return behavior. */
@@ -50,7 +51,7 @@ export function createUserRaycastField(document: Document, node: UserRaycastFiel
   if (node.props.fieldKind === 'file') {
     const names = document.createElement('ul'); names.id = `${input.id}-files`; names.className = 'm-0 min-w-0 list-none space-y-1 p-0 text-sm text-muted-foreground'; names.setAttribute('aria-live', 'polite'); row.insertBefore(names, info); field.fileNames = names
     input.addEventListener('click', () => { if (!input.disabled) dispatch(field, 'fileRequested') })
-  } else input.addEventListener(input.tagName === 'SELECT' || node.props.fieldKind === 'checkbox' ? 'change' : 'input', () => dispatch(field, 'fieldChanged'))
+  } else input.addEventListener(input.tagName === 'SELECT' || node.props.fieldKind === 'checkbox' ? 'change' : 'input', () => { if (node.props.fieldKind === 'date') delete field.dateChoice; dispatch(field, 'fieldChanged') })
   row.addEventListener('focusin', event => { if (!row.contains(event.relatedTarget as globalThis.Node | null)) dispatch(field, 'fieldFocused') })
   row.addEventListener('focusout', event => { if (!row.contains(event.relatedTarget as globalThis.Node | null)) dispatch(field, 'fieldBlurred') })
   if (input.tagName === 'SELECT') {

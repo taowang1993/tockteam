@@ -51,15 +51,16 @@ test('All Day Return is focused, composition-safe and repeat-safe while Tab stil
   let f!: Awaited<ReturnType<typeof actionPanelFixture>>
   f = await actionPanelFixture(t, form('2026-10-22T12:34:56.789Z'), async event => { if (event.kind === 'fieldChanged') f.emit(form(event.value as string | null)); if (event.kind === 'action') f.outcome(String(event.eventId)) })
   const date = f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!, allDay = f.document.querySelector<HTMLInputElement>('input[aria-label="All Day for When"]')!, next = f.document.querySelector<HTMLInputElement>('input[aria-label="Next Field"]')!
-  date.focus(); f.key('Tab'); assert.equal(f.document.activeElement, allDay)
+  const expression = f.document.querySelector<HTMLInputElement>('input[aria-label="When Date Expression"]')!, calendar = f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!
+  expression.focus(); f.key('Tab'); assert.equal(f.document.activeElement, calendar); f.key('Tab'); assert.equal(f.document.activeElement, allDay)
   for (const options of [{ isComposing: true }, { keyCode: 229 }, { repeat: true }]) { f.key('Enter', options, allDay); await flush(); assert.equal(allDay.checked, false) }
   f.key('Enter', {}, allDay); await flush(); assert.equal(allDay.checked, true); assert.equal(date.type, 'date')
   assert.equal(f.events.filter(event => event.kind === 'action').length, 0)
   const before = f.events.filter(event => event.kind === 'fieldChanged').length
   f.key('Enter', { repeat: true }, allDay); await flush(); assert.equal(f.events.filter(event => event.kind === 'fieldChanged').length, before)
   f.key('Tab'); assert.equal(f.document.activeElement, next); f.key('Tab', { shiftKey: true }); assert.equal(f.document.activeElement, allDay)
-  f.key('ArrowDown'); assert.equal(f.document.activeElement, next); f.key('ArrowUp'); assert.equal(f.document.activeElement, date)
-  f.key('Tab'); assert.equal(f.document.activeElement, allDay)
+  f.key('ArrowDown'); assert.equal(f.document.activeElement, next); f.key('ArrowUp'); assert.equal(f.document.activeElement, expression)
+  f.key('Tab'); assert.equal(f.document.activeElement, calendar); f.key('Tab'); assert.equal(f.document.activeElement, allDay)
   f.key('Enter', { ctrlKey: true }, allDay); await flush(); assert.equal(f.events.filter(event => event.kind === 'action').length, 1)
 })
 
@@ -156,12 +157,21 @@ test('production CSS scans the shared date choice and keeps the redundant day-on
   const sources = [...source.matchAll(/pattern: '([^']+)'/g)].map(match => ({ base: resolve('.'), negated: false, pattern: match[1]! }))
   const files = new Set<string>(), css = await buildTailwindCss(resolve('.'), sources, event => { if (event.kind === 'scanner') for (const file of event.files) files.add(file) })
   assert.ok(files.has(resolve('src/launcher-user-raycast-fields.ts')))
+  assert.ok(files.has(resolve('src/user-raycast-date-renderer.ts')), 'Production scans the shared date expression control')
   assert.ok(/\.accent-primary\{accent-color:/.test(css), 'Production emits the shared checkbox accent')
   assert.ok(css.includes('.focus-visible\\:outline-foreground'), 'Production emits the semantic foreground focus outline')
+  assert.ok(css.includes('.focus-within\\:outline-foreground'), 'Production emits the primary date box focus outline')
+  assert.ok(/\.hidden\{display:none\}/.test(css), 'Production emits the closed popup state')
   const f = await actionPanelFixture(t, form(null, { dateType: 'date' }))
   const style = f.document.createElement('style'); style.textContent = css.match(/\.flex\{[^}]+\}/)?.[0] ?? ''; assert.ok(style.textContent); f.document.head.append(style)
   const hidden = f.document.querySelector<HTMLInputElement>('input[aria-label="All Day for When"]')!.closest('label')!
   assert.equal(hidden.hidden, true); assert.equal(f.dom.window.getComputedStyle(hidden).display, 'none')
+  const query = f.document.querySelector<HTMLInputElement>('[aria-label="When Date Expression"]')!
+  query.click()
+  const popup = f.document.querySelector<HTMLElement>('[data-slot="date-suggestions"]')!
+  assert.equal(popup.hidden, false); assert.equal(popup.classList.contains('flex'), true)
+  f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!.click()
+  assert.equal(popup.hidden, true); assert.equal(popup.classList.contains('hidden'), true); assert.equal(popup.classList.contains('flex'), false)
   f.emit(detail(action('date', 'Choose a Day', { pickDateType: 'date' })))
   f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="date"]')!.click(); await flush()
   const actionHidden = f.document.querySelector<HTMLInputElement>('[data-date-action-picker] input[aria-label="All Day"]')!.closest('label')!

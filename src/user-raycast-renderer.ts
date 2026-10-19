@@ -7,6 +7,8 @@ import { createUserRaycastPreferencesEditor } from './launcher-user-raycast-pref
 import { createUserRaycastAllDayControl, createUserRaycastField, createUserRaycastSearchAccessory, type UserRaycastField as Field, type UserRaycastFieldNode as Node, type UserRaycastFieldInteraction } from './launcher-user-raycast-fields.ts'
 import { isUserRaycastFileNames } from './user-raycast-files.ts'
 import { isUserRaycastCalendarDay, userRaycastDate, userRaycastDateKey } from './user-raycast-date.ts'
+import { createUserRaycastLocalDateCalendar, type UserRaycastDateExpressionContext } from './user-raycast-date-expression.ts'
+import { createUserRaycastDateControl, type UserRaycastDateControl } from './user-raycast-date-renderer.ts'
 import { renderUserRaycastDetailMarkdown } from './user-raycast-detail-markdown.ts'
 import { USER_RAYCAST_GRID_COLOR_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
 import { createUserRaycastGridColor, paintUserRaycastGridColor } from './user-raycast-grid-color-renderer.ts'
@@ -46,7 +48,9 @@ const dateModeValue = (value: string, fullDay: boolean): string => {
 }
 
 /** Inert native controls only: extension code and React never enter the launcher renderer. */
-export function createUserRaycastView(document: Document, bridge: LauncherPreloadBridge, onClose: () => void, options: Readonly<{ presentation?: 'command' | 'feedback' }> = {}) {
+export function createUserRaycastView(document: Document, bridge: LauncherPreloadBridge, onClose: () => void, options: Readonly<{ presentation?: 'command' | 'feedback'; dateNow?: () => number }> = {}) {
+  const dateCalendar = createUserRaycastLocalDateCalendar(), dateNow = options.dateNow ?? Date.now
+  const dateContext = (type: unknown, min: unknown, max: unknown): UserRaycastDateExpressionContext => ({ now: dateNow(), calendar: dateCalendar, type: type === 'date' ? 'date' : 'date_time', ...typeof min === 'string' ? { min } : {}, ...typeof max === 'string' ? { max } : {} })
   const element = document.createElement('section')
   element.className = 'flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-4 text-foreground'
   element.setAttribute('aria-label', 'Raycast-Compatible Extensions')
@@ -463,6 +467,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (input.tagName === 'SELECT') { syncChoices(field); return }
     if (field.node.props.fieldKind === 'checkbox') { (input as HTMLInputElement).checked = field.node.props.value === true; return }
     if (field.node.props.fieldKind === 'date') {
+      delete field.dateChoice
       syncDateFieldMode(field)
       const control = input as HTMLInputElement, next = dateControlValue(field.node.props.value, control.type)
       if (control.valueAsNumber !== next.number) control.value = next.value
@@ -529,11 +534,13 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       field.selection = [...previous.filter(value => selected.includes(value)), ...selected.filter(value => !previous.includes(value))]
       return [...field.selection]
     }
-    if (field.node.props.fieldKind === 'date') return readDateInput(field.input as HTMLInputElement, field.fullDay ? 'date' : field.node.props.dateType, field.node.props.value, field.node.props.dateType === 'date_time' && field.fullDay === true)
+    if (field.node.props.fieldKind === 'date') return readDateInput(field.input as HTMLInputElement, field.fullDay ? 'date' : field.node.props.dateType, field.dateChoice === undefined ? field.node.props.value : field.dateChoice, field.node.props.dateType === 'date_time' && field.fullDay === true)
     return field.node.props.fieldKind === 'checkbox' ? (field.input as HTMLInputElement).checked : field.input.value
   }
   const dateError = (field: Field): string | undefined => {
     if (field.node.props.fieldKind !== 'date') return
+    const expressionError = field.dateControl?.error()
+    if (expressionError) return expressionError
     if (field.dateModeError) return 'The date mode changed while the draft was invalid. Re-enter the date to continue.'
     const input = field.input as HTMLInputElement, props = field.node.props
     if (input.validity.badInput) return 'Enter a valid date and time.'
@@ -572,10 +579,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
       if (checkbox.checked === field.fullDay) return true
       const value = input.value
+      delete field.dateChoice; field.dateControl?.reset()
       field.fullDay = field.emptyFullDay = checkbox.checked
       input.type = checkbox.checked ? 'date' : 'datetime-local'; input.value = dateModeValue(value, checkbox.checked)
       input.min = dateControlValue(field.node.props.min, input.type).value; input.max = dateControlValue(field.node.props.max, input.type).value
-      if (!value) return true
+      if (!value) { field.dateControl?.update(); return true }
       kind = 'fieldChanged'
     }
     if (kind === 'fileRequested') field.filePending = true
@@ -616,6 +624,20 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (queuedFields === 0 && feedback.textContent === 'Waiting for field edits.') setFeedback('Fields Updated')
     })
     return true
+  }
+  const chooseDateField = (field: Field, value: string | null): boolean => {
+    if (disposed || active?.sessionId !== field.sessionId || fields.get(String(field.node.props.fieldEventId)) !== field || fieldDisabled(field)) return false
+    const input = field.input as HTMLInputElement
+    const previous = { fullDay: field.fullDay, emptyFullDay: field.emptyFullDay, dateChoice: field.dateChoice, dirty: field.dirty, dateError: field.dateError, dateModeError: field.dateModeError }
+    const before = { type: input.type, value: input.value, min: input.min, max: input.max }
+    if (value !== null) field.fullDay = field.emptyFullDay = field.node.props.dateType === 'date_time' && isUserRaycastCalendarDay(value)
+    input.type = field.node.props.dateType === 'date' || field.fullDay ? 'date' : 'datetime-local'
+    input.value = dateControlValue(value, input.type).value
+    input.min = dateControlValue(field.node.props.min, input.type).value; input.max = dateControlValue(field.node.props.max, input.type).value
+    field.dateChoice = value; field.allDay!.input.checked = field.fullDay === true
+    if (enqueueField(field, 'fieldChanged')) return true
+    Object.assign(field, previous); Object.assign(input, before); field.allDay!.input.checked = field.fullDay === true; paintFieldError(field)
+    return false
   }
   const flushSearch = (field: Field): void => {
     clearTimeout(field.searchTimer); delete field.searchTimer
@@ -689,12 +711,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   let closeDatePicker: (() => void) | undefined
   const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {
+    if (submitForm !== undefined) for (const field of fields.values()) if (field.formId === submitForm && field.dateControl && !field.dateControl.commit()) {
+      field.dateError = dateError(field); paintFieldError(field); field.dateControl.control.focus(); throw new Error(field.dateError ?? 'Choose a date suggestion.')
+    }
     for (const field of fields.values()) flushSearch(field)
     let pending: Promise<void>
     do { pending = fieldQueue; await pending } while (pending !== fieldQueue)
     if (submitForm !== undefined) for (const field of fields.values()) if (field.formId === submitForm && field.node.props.fieldKind === 'date') {
       field.dateError = dateError(field); paintFieldError(field)
-      if (field.dateError) { field.input.focus(); throw new Error(field.dateError) }
+      if (field.dateError) { (field.accessory?.control ?? field.input).focus(); throw new Error(field.dateError) }
     }
     if (fieldFailures.size) throw fieldFailures.values().next().value
     if (disposed || active?.sessionId !== sessionId) throw new Error('Extension is no longer open')
@@ -712,7 +737,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (actionPending || active?.sessionId !== sessionId || !control.isConnected || control.closest('[hidden], [inert], [aria-hidden="true"]') || isVisible && !isVisible()) return
     closeDatePicker?.()
     const revision = active.revision, type = action.props.pickDateType, group = document.createElement('div'), label = document.createElement('label'), caption = document.createElement('span'), input = document.createElement('input'), error = document.createElement('p'), actions = document.createElement('div')
-    let fullDay = false
+    let fullDay = false, dateControl: UserRaycastDateControl | undefined
     group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Pick a Date'); group.className = 'flex min-w-0 flex-col gap-2 rounded-md border border-border bg-surface p-3'; group.dataset.dateActionPicker = 'true'
     caption.textContent = type === 'date' ? 'Date' : 'Date and Time'; label.className = 'flex min-w-0 flex-col gap-1 text-sm text-foreground'
     input.type = type === 'date' ? 'date' : 'datetime-local'; input.step = 'any'; input.required = true; input.className = 'min-w-0 rounded-md border border-border bg-surface px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-ring'; input.setAttribute('aria-label', caption.textContent)
@@ -726,12 +751,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       input.type = fullDay ? 'date' : 'datetime-local'; input.value = dateModeValue(value, fullDay)
       caption.textContent = fullDay ? 'Date' : 'Date and Time'; input.setAttribute('aria-label', caption.textContent)
       for (const key of ['min', 'max'] as const) input[key] = dateControlValue(action.props[key], input.type).value
-      validate()
+      dateControl?.reset(); dateControl?.update(); validate()
     })
     allDay.input.setAttribute('aria-label', 'All Day'); allDay.element.hidden = type === 'date'; allDay.input.disabled = type === 'date'
     actions.className = 'flex flex-wrap gap-2'; label.append(caption, input); group.append(label, allDay.element, error, actions)
     const current = () => !disposed && active?.sessionId === sessionId && active.revision === revision && group.isConnected && control.isConnected && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!isVisible || isVisible())
-    const dismiss = () => { const restore = current(); group.remove(); if (closeDatePicker === dismiss) closeDatePicker = undefined; if (restore) control.focus() }; closeDatePicker = dismiss
+    const dismiss = () => { const restore = current(); dateControl?.dispose(); group.remove(); if (closeDatePicker === dismiss) closeDatePicker = undefined; if (restore) control.focus() }; closeDatePicker = dismiss
     const read = (): string => {
       if (!input.value || input.validity.badInput) throw new Error('Choose a valid date and time.')
       const value = readDateInput(input, fullDay ? 'date' : type, undefined, fullDay)!
@@ -743,9 +768,16 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const apply = button('Apply Date', id, () => send(read()), true), clear = button('Clear Date', id, () => send(null)), cancel = button('Cancel', 'date-cancel', dismiss)
     const validate = () => { if (!current()) return; try { read(); error.textContent = ''; apply.disabled = false } catch (failure) { error.textContent = input.value ? failure instanceof Error ? failure.message : 'Choose a valid date and time.' : ''; apply.disabled = true }; error.hidden = !error.textContent; input.setAttribute('aria-invalid', String(!error.hidden)) }
     input.addEventListener('input', validate)
+    dateControl = createUserRaycastDateControl(document, input, {
+      label: () => caption.textContent!, context: () => dateContext(type, action.props.min, action.props.max),
+      value: () => { try { return read() } catch { return null } }, current, disabled: () => actionPending,
+      choose: value => { if (!current()) return false; void send(value).catch(failure => { if (!disposed && active?.sessionId === sessionId) setFeedback(failure instanceof Error ? failure.message : String(failure), 'alert') }); return true },
+      changed() {},
+    })
+    label.htmlFor = dateControl.control.id
     group.addEventListener('keydown', event => { if (event.isComposing) return; if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dismiss() } else if (event.key === 'Enter' && event.target === input) { event.preventDefault(); event.stopPropagation(); apply.click() } })
     clear.disabled = cancel.disabled = false
-    actions.append(apply, clear, cancel); (control.closest('[data-slot="action-panel"]') ?? rendered).append(group); input.focus()
+    actions.append(apply, clear, cancel); (control.closest('[data-slot="action-panel"]') ?? rendered).append(group); dateControl.update(); dateControl.control.focus()
   }
   actionsMenu = createUserRaycastActionPanel(document, {
     retire: () => closeDatePicker?.(),
@@ -862,10 +894,21 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           if (field.input.tagName === 'SELECT') field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(choiceField, 'fieldChanged'), () => {
             setFeedback('Some choice icons could not be displayed.', 'alert'); dropdownIconFeedbackRevision = feedbackRevision
           }, 'form')
+          if (node.props.fieldKind === 'date') {
+            field.dateControl = createUserRaycastDateControl(document, field.input as HTMLInputElement, {
+              label: () => choiceField.label.textContent || String(choiceField.node.props.title ?? 'Date'),
+              context: () => dateContext(choiceField.node.props.dateType, choiceField.node.props.min, choiceField.node.props.max),
+              value: () => fieldValue(choiceField) as string | null,
+              current: () => !disposed && active?.sessionId === choiceField.sessionId && fields.get(String(choiceField.node.props.fieldEventId)) === choiceField,
+              disabled: () => fieldDisabled(choiceField), choose: value => chooseDateField(choiceField, value),
+              changed: () => { choiceField.dateError = dateError(choiceField); paintFieldError(choiceField) },
+            })
+            field.accessory = field.dateControl; field.label.htmlFor = field.dateControl.control.id
+          }
         }
         if (node.props.fieldKind === 'date') {
           const reset = Number(node.props.resetRequest ?? 0)
-          if (reset > (field.resetRequest ?? 0)) delete field.emptyFullDay
+          if (reset > (field.resetRequest ?? 0)) { delete field.emptyFullDay; field.dateControl?.reset() }
           if (reset > (field.resetRequest ?? 0) && field.dateError) { delete field.dirty; delete field.dateModeError }
           field.resetRequest = reset
           syncDateFieldMode(field, node)
