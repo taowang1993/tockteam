@@ -33,7 +33,7 @@ function pngWithTextChunk(targetBytes: number): Buffer {
   return result
 }
 
-type PublicCase = 'valid' | 'public-extra' | 'raw-private-flags' | 'raw-unknown-fields' | 'illegal-metadata' | 'arbitrary-children' | 'multiple-panels' | 'wrong-parent' | 'duplicate-empty' | 'unsafe-svg' | 'http' | 'missing-resource'
+type PublicCase = 'valid' | 'public-extra' | 'raw-private-flags' | 'raw-unknown-fields' | 'illegal-metadata' | 'arbitrary-children' | 'multiple-panels' | 'wrong-parent' | 'duplicate-empty' | 'unsafe-svg' | 'unsupported-protocol' | 'missing-resource'
 function publicSource(kind: PublicCase): string {
   const prefix = `global.fetch=()=>{throw Error('Network prohibited')};const React=require('react');const{List,Grid,Form,Action,ActionPanel,Icon}=require('@raycast/api');`
   const unsafeSvg = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>').toString('base64')}`
@@ -48,7 +48,7 @@ function publicSource(kind: PublicCase): string {
     case 'wrong-parent': return `${prefix}exports.default=()=>React.createElement(Form,null,React.createElement(List.EmptyView,{title:'Wrong Parent'}));`
     case 'duplicate-empty': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:'First'}),React.createElement(List.EmptyView,{title:'Second'}));`
     case 'unsafe-svg': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:'Unsafe',icon:${JSON.stringify(unsafeSvg)}}));`
-    case 'http': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:'Remote',icon:'https://example.invalid/icon.png'}));`
+    case 'unsupported-protocol': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:'Remote',icon:'ftp://example.invalid/icon.png'}));`
     case 'missing-resource': return `${prefix}exports.default=()=>React.createElement(List,null,React.createElement(List.EmptyView,{title:'Missing',icon:'missing.png'}));`
   }
 }
@@ -77,7 +77,7 @@ function forgedHost(kind: HostCase): string {
 test('EmptyView public and Host projections admit only safe icons and one ActionPanel', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-empty-image-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
-  const publicCases: PublicCase[] = ['valid', 'public-extra', 'raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'http', 'missing-resource']
+  const publicCases: PublicCase[] = ['valid', 'public-extra', 'raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'unsupported-protocol', 'missing-resource']
   const hostCases = ['host-template', 'host-unsafe-svg', 'host-http', 'host-incomplete-pair', 'host-unknown-field', 'host-invalid-image-mode', 'host-illegal-metadata', 'host-multiple-panels', 'host-wrong-parent', 'host-duplicate-empty', 'host-arbitrary-child'] as const
   const names = [...publicCases, ...hostCases]
   try {
@@ -109,7 +109,7 @@ test('EmptyView public and Host projections admit only safe icons and one Action
     try { assert.equal(hostTemplate.error, undefined); const ready = hostTemplate.messages.find(message => message.type === 'ready'); assert.ok(ready); const empty = ready.root.children[0].children[0]; assert.equal(empty.props.iconRenderingLight, 'template'); assert.equal(empty.children[0].type, 'raycast-action-panel'); assert.equal(empty.children[0].children[0].props.actionEventId, 'action-0') }
     finally { await hostTemplate.manager.close(); assert.throws(() => process.kill(-hostTemplate.pid!, 0), /ESRCH/); t.diagnostic(`Stopped legal Host EmptyView process group: ${hostTemplate.pid}`) }
 
-    const publicRejected: PublicCase[] = ['raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'http', 'missing-resource']
+    const publicRejected: PublicCase[] = ['raw-private-flags', 'raw-unknown-fields', 'illegal-metadata', 'arbitrary-children', 'multiple-panels', 'wrong-parent', 'duplicate-empty', 'unsafe-svg', 'unsupported-protocol', 'missing-resource']
     for (const [index, command] of publicRejected.entries()) {
       const result = await start(command, 324 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }

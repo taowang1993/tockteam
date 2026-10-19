@@ -1,16 +1,21 @@
-import { projectUserRaycastGridImage, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS } from './user-raycast-grid-content.ts'
+import { projectUserRaycastGridImage, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS, USER_RAYCAST_GRID_IMAGE_STATE_FIELDS } from './user-raycast-grid-content.ts'
 
 // Reuse the existing finite image packet; only the owning node's field names change.
 const fields: Readonly<Record<string, string>> = Object.freeze({
   contentLight: 'iconLight', contentDark: 'iconDark', contentFallbackLight: 'iconFallbackLight', contentFallbackDark: 'iconFallbackDark',
   contentRenderingLight: 'iconRenderingLight', contentRenderingDark: 'iconRenderingDark',
   contentFallbackRenderingLight: 'iconFallbackRenderingLight', contentFallbackRenderingDark: 'iconFallbackRenderingDark',
+  contentStateLight: 'iconStateLight', contentStateDark: 'iconStateDark',
+  contentFallbackStateLight: 'iconFallbackStateLight', contentFallbackStateDark: 'iconFallbackStateDark',
   contentTintLight: 'iconTintLight', contentTintDark: 'iconTintDark', contentTintAdjustContrast: 'iconTintAdjustContrast',
   contentMask: 'iconMask', contentTooltip: 'iconTooltip',
 })
 export const USER_RAYCAST_ITEM_ICON_FIELDS = Object.freeze(Object.values(fields))
 export const USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(
   Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS).map(([source, rendering]) => [fields[source]!, fields[rendering]!]),
+))
+export const USER_RAYCAST_ITEM_ICON_STATE_FIELDS: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(
+  Object.entries(USER_RAYCAST_GRID_IMAGE_STATE_FIELDS).map(([source, state]) => [fields[source]!, fields[state]!]),
 ))
 export const USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS = Object.freeze(USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS.map(
   ([primary, fallback]) => Object.freeze([fields[primary]!, fields[fallback]!] as const),

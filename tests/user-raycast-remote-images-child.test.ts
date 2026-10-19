@@ -1,0 +1,289 @@
+import assert from 'node:assert/strict'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { after, test, type TestContext } from 'node:test'
+import { stop } from 'esbuild'
+// @ts-expect-error First-party private build helper is JavaScript.
+import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+
+type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
+const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
+const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
+const waitFor = async (check: () => boolean, label: string, timeout = 10000): Promise<void> => {
+  const deadline = performance.now() + timeout
+  while (!check() && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 5))
+  assert.ok(check(), label)
+}
+after(() => stop())
+
+async function fixture(t: TestContext, makeSource: (base: string, otherBase: string) => string) {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-remote-images-child-'))
+  const rootStat = statSync(root)
+  const folder = join(root, 'source'), runtime = join(root, 'runtime')
+  const install = new UserRaycastInstall(join(root, 'installed'))
+  const owner = { webContentsId: 83 }, messages: UserRaycastMessage[] = [], groups = new Set<number>(), requests: string[] = [], otherRequests: string[] = [], errors: string[] = []
+  let manager: UserRaycastManager | undefined
+  let heldAborts = 0
+  let otherBase = ''
+  const respondWithPNG = (response: import('node:http').ServerResponse, data = png): void => {
+    response.writeHead(200, { 'content-type': 'image/png', 'content-length': String(data.byteLength) })
+    response.end(data)
+  }
+  const otherServer = createServer((request, response) => {
+    otherRequests.push(request.url ?? '')
+    const path = new URL(request.url ?? '/', 'http://127.0.0.1').pathname
+    if (path !== '/pixel.png') { response.writeHead(404); response.end(); return }
+    respondWithPNG(response)
+  })
+  const server = createServer((request, response) => {
+    const path = request.url ?? ''
+    requests.push(path)
+    const route = new URL(path, 'http://127.0.0.1').pathname
+    if (route === '/hold.png') {
+      request.on('close', () => { if (!response.writableEnded) heldAborts++ })
+      return
+    }
+    if (route === '/redirect.png') { response.writeHead(302, { location: `${otherBase}/pixel.png` }); response.end(); return }
+    if (route === '/invalid-redirect.png') { response.writeHead(302, { location: `${otherBase.replace('http://', 'http://user:pass@')}/never.png` }); response.end(); return }
+    if (/^\/target-\d+\.png$/.test(route)) { respondWithPNG(response); return }
+    if (/^\/large-\d+\.png$/.test(route)) {
+      const large = Buffer.alloc(50 * 1024); png.copy(large, 0, 0, 33)
+      large.writeUInt32BE(0, large.length - 12); large.write('IEND', large.length - 8); respondWithPNG(response, large); return
+    }
+    if (route !== '/pixel.png' && route !== '/replacement.png') {
+      response.writeHead(404); response.end(); return
+    }
+    response.writeHead(200, { 'content-type': 'image/png', 'content-length': String(png.byteLength) })
+    response.end(png)
+  })
+  t.after(async () => {
+    try {
+      await manager?.close()
+      for (const pid of groups) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+      t.diagnostic(`Stopped remote-image child groups: ${[...groups].join(', ')}`)
+    } finally {
+      await Promise.all([server, otherServer].map(value => new Promise<void>(resolve => value.close(() => resolve()))))
+      rmSync(root, { recursive: true, force: true })
+      assert.equal(existsSync(root), false, 'Owned remote-image fixture root must be removed')
+      t.diagnostic(`Removed remote-image fixture root: ${root} dev=${rootStat.dev} ino=${rootStat.ino}`)
+    }
+  })
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject)
+    server.listen(0, '127.0.0.1', () => { server.off('error', reject); resolve() })
+  })
+  const address = server.address()
+  assert.ok(address && typeof address === 'object')
+  const base = `http://127.0.0.1:${address.port}`
+  await new Promise<void>((resolve, reject) => {
+    otherServer.once('error', reject)
+    otherServer.listen(0, '127.0.0.1', () => { otherServer.off('error', reject); resolve() })
+  })
+  const otherAddress = otherServer.address()
+  assert.ok(otherAddress && typeof otherAddress === 'object')
+  otherBase = `http://127.0.0.1:${otherAddress.port}`
+  await buildUserRaycast(runtime)
+  mkdirSync(join(folder, 'assets'), { recursive: true })
+  writeFileSync(join(folder, 'assets', 'pixel.png'), png)
+  writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'remote-image-child', title: 'Remote Image Child', commands: [{ name: 'show', title: 'Show', mode: 'view' }] }))
+  const source = makeSource(base, otherBase)
+  writeFileSync(join(folder, 'show.js'), source)
+  manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
+    onMessage: (_owner, message) => { const pid = manager?.childPid; if (pid) groups.add(pid); messages.push(message) }, onError: (_owner, error) => { const pid = manager?.childPid; if (pid) groups.add(pid); errors.push(error.message) } })
+  const chosen = install.prepare(folder, 'show'); install.approve(chosen.digest); install.enable()
+  let startError: unknown
+  try { await manager.start(owner) } catch (error) { startError = error }
+  if (manager.childPid) groups.add(manager.childPid)
+  const latest = () => messages.findLast(message => message.type === 'ready' || message.type === 'patch')!
+  await waitFor(() => Boolean(latest() || messages.some(message => message.type === 'error') || errors.length), 'Selected first-party child did not publish its initial tree or an owned validation error')
+  return { errors, heldAborts: () => heldAborts, latest, manager, messages, otherRequests, requests, startError, url: (path: string) => `${base}${path}`, otherURL: (path: string) => `${otherBase}${path}` }
+}
+
+test('a normal Grid ImageLike URL resolves through the selected first-party child', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => `const React=require('react');const{Grid,Image}=require('@raycast/api');exports.default=()=>React.createElement(Grid,null,React.createElement(Grid.Item,{id:'remote',title:'Remote Image',content:{source:{light:${JSON.stringify(`${base}/pixel.png`)},dark:${JSON.stringify(`${base}/pixel.png`)}},mask:Image.Mask.Circle}}))`)
+  const { url } = f
+  await waitFor(() => f.requests.length > 0, 'Grid ImageLike URL was not fetched from the loopback server')
+  await waitFor(() => {
+    const item = nodes(f.latest().root as Node).find(node => node.type === 'raycast-grid-item')
+    return typeof item?.props.contentDark === 'string' && item.props.contentDark.startsWith('data:image/')
+  }, 'Grid ImageLike URL did not resolve to a bounded data image')
+  const item = nodes(f.latest().root as Node).find(node => node.type === 'raycast-grid-item')!
+  assert.equal(item.props.contentDark, `data:image/png;base64,${png.toString('base64')}`)
+  assert.equal(item.props.contentLight, item.props.contentDark)
+  assert.deepEqual(f.requests, ['/pixel.png'], 'Identical light/dark URLs share one bounded fetch')
+  assert.ok(!JSON.stringify(f.latest().root).includes(url('/pixel.png')), 'Raw remote URLs never cross into the general projection')
+})
+
+test('one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => {
+    const image = `${base}/pixel.png`
+    return `global.fetch=()=>{throw Error('User fetch override must not intercept Host image resources')};const React=require('react');const{Grid,List,Detail,Form,ActionPanel,Action}=require('@raycast/api');const image=${JSON.stringify(image)};\nexports.default=()=>React.createElement(React.Fragment,null,
+      React.createElement(Grid,null,React.createElement(Grid.Item,{id:'shared',title:'Shared',content:{source:image,fallback:image}}),React.createElement(Grid.EmptyView,{title:'Empty',icon:image})),
+      React.createElement(List,null,React.createElement(List.Item,{id:'shared-list',title:'Shared List',icon:image,accessories:[{icon:image,text:'Shared'}],actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Shared Action',icon:image,onAction:()=>{}}))})),
+      React.createElement(Form,null,React.createElement(Form.Dropdown,{id:'choice',title:'Choice',value:'one',onChange:()=>{}},React.createElement(Form.Dropdown.Item,{value:'one',title:'One',icon:image}))),
+      React.createElement(Detail,{markdown:'![Shared]('+image+')',metadata:React.createElement(Detail.Metadata,null,React.createElement(Detail.Metadata.Label,{title:'Shared Metadata',icon:image}))}))`
+  })
+  await waitFor(() => f.requests.length > 0, 'Cross-surface ImageLike target was not fetched')
+  await waitFor(() => {
+    const all = nodes(f.latest().root as Node)
+    const grid = all.find(node => node.type === 'raycast-grid-item')
+    const markdown = all.find(node => node.type === 'raycast-detail-markdown-image')
+    return typeof grid?.props.contentDark === 'string' && grid.props.contentDark.startsWith('data:image/')
+      && markdown?.props.status === 'ready'
+  }, 'Shared image resources did not resolve across the selected tree')
+  const tree = f.latest().root as Node, all = nodes(tree), dataSource = `data:image/png;base64,${png.toString('base64')}`
+  assert.deepEqual(f.requests, ['/pixel.png'], 'Grid variants, fallback, item/action/accessory/metadata icons and Markdown share one fetch')
+  const imageNodes = all.filter(node => Object.values(node.props).some(value => value === dataSource))
+  assert.ok(imageNodes.some(node => node.type === 'raycast-grid-item'))
+  assert.ok(imageNodes.some(node => node.type === 'raycast-list-item'))
+  assert.ok(imageNodes.some(node => node.type === 'raycast-list-accessory'))
+  assert.ok(imageNodes.some(node => node.type === 'raycast-action'))
+  assert.ok(imageNodes.some(node => node.type === 'raycast-detail-label'))
+  assert.ok(imageNodes.some(node => node.type === 'raycast-form-dropdown-item'))
+  assert.ok(imageNodes.some(node => node.type === 'raycast-empty'))
+  assert.ok(all.some(node => node.type === 'raycast-detail-markdown-image' && node.props.source === dataSource))
+  const imageFields = all.flatMap(node => Object.entries(node.props).filter(([key]) => /^(?:content|icon)(?:Light|Dark|FallbackLight|FallbackDark)$|^source$/.test(key)).map(([, value]) => value))
+  assert.ok(!imageFields.some(value => value === f.url('/pixel.png')), 'Image resource fields never contain the original URL (authored Markdown remains intact)')
+})
+
+test('replacing a selected URL aborts its old request and publishes only the current image', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => `const React=require('react');const{Grid,ActionPanel,Action}=require('@raycast/api');exports.default=()=>{const[source,setSource]=React.useState(${JSON.stringify(`${base}/hold.png`)});return React.createElement(Grid,null,React.createElement(Grid.Item,{id:'changing',title:'Changing',content:{source},actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Replace Image',onAction:()=>setSource(${JSON.stringify(`${base}/replacement.png`)})}))}))}`)
+  const old = f.latest(), oldItem = nodes(old.root as Node).find(node => node.type === 'raycast-grid-item')!
+  assert.equal(oldItem.props.contentStateDark, 'loading')
+  await waitFor(() => f.requests.includes('/hold.png'), 'Old remote image request did not start')
+  const action = nodes(old.root as Node).find(node => node.type === 'raycast-action' && node.props.title === 'Replace Image')!
+  await f.manager.send({ webContentsId: 83 }, { kind: 'action', revision: old.revision, eventId: String(action.props.actionEventId), sessionId: old.sessionId })
+  await waitFor(() => f.messages.some(message => message.type === 'outcome' && message.eventId === action.props.actionEventId && message.revision === old.revision), 'Image replacement action was not acknowledged')
+  await waitFor(() => f.requests.includes('/replacement.png') && f.heldAborts() > 0, 'Replacing the image did not fetch the new URL and abort the old request')
+  await waitFor(() => {
+    const item = nodes(f.latest().root as Node).find(node => node.type === 'raycast-grid-item')
+    return item?.props.contentDark === `data:image/png;base64,${png.toString('base64')}`
+  }, 'Current replacement image did not resolve')
+  const current = nodes(f.latest().root as Node).find(node => node.type === 'raycast-grid-item')!
+  assert.equal(current.props.contentDark, `data:image/png;base64,${png.toString('base64')}`)
+  assert.equal(current.props.contentStateDark, undefined)
+  assert.ok(!JSON.stringify(f.latest().root).includes(f.url('/hold.png')), 'Retired URL never appears in the current projection')
+})
+
+test('closing the selected image owner aborts its outstanding loopback request', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => `const React=require('react');const{Grid}=require('@raycast/api');exports.default=()=>React.createElement(Grid,null,React.createElement(Grid.Item,{id:'held',title:'Held',content:${JSON.stringify(`${base}/hold.png`)}}))`)
+  assert.equal(nodes(f.latest().root as Node).find(node => node.type === 'raycast-grid-item')?.props.contentStateDark, 'loading')
+  await waitFor(() => f.requests.includes('/hold.png'), 'Held image request did not start')
+  await f.manager.close()
+  await waitFor(() => f.heldAborts() > 0, 'Closing the owner did not abort the outstanding image request')
+})
+
+test('remote target count and aggregate URL byte limits leave over-budget images unavailable', { timeout: 30000 }, async t => {
+  const f = await fixture(t, base => {
+    const items = Array.from({ length: 256 }, (_, index) => `React.createElement(Grid.Item,{id:'target-${index}',title:'Target ${index}',content:${JSON.stringify(`${base}/target-${index}.png`)}})`).join(',')
+    return `const React=require('react');const{Grid,Detail}=require('@raycast/api');exports.default=()=>React.createElement(React.Fragment,null,React.createElement(Grid,null,${items}),React.createElement(Detail,{markdown:${JSON.stringify(`![Extra](${base}/target-256.png)`)}}))`
+  })
+  await waitFor(() => f.requests.length === 256, 'The 256 admitted distinct image targets did not complete', 25000)
+  const countRows = nodes(f.latest().root as Node).filter(node => node.type === 'raycast-grid-item')
+  assert.equal(countRows.length, 256)
+  assert.equal(countRows[0]!.props.contentDark, `data:image/png;base64,${png.toString('base64')}`)
+  const extraMarkdown = nodes(f.latest().root as Node).find(node => node.type === 'raycast-detail-markdown-image')!
+  assert.equal(extraMarkdown.props.source, undefined)
+  assert.equal(extraMarkdown.props.status, 'unavailable')
+  assert.ok(!f.requests.some(path => new URL(path, 'http://127.0.0.1').pathname === '/target-256.png'))
+
+  const aggregate = await fixture(t, base => {
+    const suffix = 'x'.repeat(3800)
+    const items = Array.from({ length: 70 }, (_, index) => `React.createElement(Grid.Item,{id:'bytes-${index}',title:'Bytes ${index}',content:${JSON.stringify(`${base}/target-${index}.png?${suffix}`)}})`).join(',')
+    return `const React=require('react');const{Grid}=require('@raycast/api');exports.default=()=>React.createElement(Grid,null,${items})`
+  })
+  await waitFor(() => nodes(aggregate.latest().root as Node).filter(node => node.type === 'raycast-grid-item').every(row => typeof row.props.contentDark === 'string' || row.props.contentStateDark === 'unavailable'), 'Aggregate target byte limit did not settle all admitted and excess rows')
+  const rows = nodes(aggregate.latest().root as Node).filter(node => node.type === 'raycast-grid-item')
+  assert.equal(rows.length, 70)
+  assert.ok(aggregate.requests.length > 0 && aggregate.requests.length < 70, 'Aggregate source-byte admission bounds the requested targets')
+  assert.ok(rows.slice(aggregate.requests.length).every(row => row.props.contentDark === undefined && row.props.contentStateDark === 'unavailable'))
+})
+
+test('mixed remote and local fallback images remain pending independently by appearance', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => `const React=require('react');const{Grid,Icon}=require('@raycast/api');exports.default=()=>React.createElement(Grid,null,React.createElement(Grid.Item,{id:'mixed',title:'Mixed',content:{source:{light:${JSON.stringify(`${base}/hold.png`)},dark:Icon.Star},fallback:{light:'pixel.png',dark:'pixel.png'}}}))`)
+  const item = nodes(f.latest().root as Node).find(node => node.type === 'raycast-grid-item')!
+  assert.equal(item.props.contentStateLight, 'loading')
+  assert.equal(item.props.contentStateDark, undefined, 'Resolved local built-in artwork is independent of the pending remote Light source')
+  assert.equal(typeof item.props.contentDark, 'string')
+  assert.ok(String(item.props.contentDark).startsWith('data:image/'))
+  assert.equal(typeof item.props.contentFallbackLight, 'string')
+  assert.ok(String(item.props.contentFallbackLight).startsWith('data:image/'), 'A local raster fallback resolves while the remote primary is pending')
+  await waitFor(() => f.requests.includes('/hold.png'), 'Remote Light source did not begin loading')
+})
+
+test('optional image data that exceeds the shared presentation allowance preserves text and actions', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => {
+    const rows = Array.from({ length: 6 }, (_, index) => `React.createElement(Grid.Item,{id:'large-${index}',title:'Readable Item ${index}',content:${JSON.stringify(`${base}/large-${index}.png`)}})`).join(',')
+    return `const React=require('react');const{Grid,ActionPanel,Action}=require('@raycast/api');exports.default=()=>React.createElement(Grid,{actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Still Available',onAction:()=>{}}))},${rows})`
+  })
+  await waitFor(() => {
+    const rows = nodes(f.latest().root as Node).filter(node => node.type === 'raycast-grid-item')
+    return rows.some(row => typeof row.props.contentDark === 'string' && row.props.contentDark.startsWith('data:image/'))
+      && rows.some(row => row.props.contentStateDark === 'unavailable')
+  }, 'Optional image budget did not produce both admitted and unavailable artwork')
+  const all = nodes(f.latest().root as Node), rows = all.filter(node => node.type === 'raycast-grid-item')
+  assert.equal(rows.length, 6)
+  assert.deepEqual(rows.map(row => row.props.title), Array.from({ length: 6 }, (_, index) => `Readable Item ${index}`))
+  assert.ok(rows.some(row => typeof row.props.contentDark === 'string'))
+  assert.ok(rows.some(row => row.props.contentStateDark === 'unavailable'))
+  assert.ok(all.some(node => node.type === 'raycast-action' && node.props.title === 'Still Available'))
+  assert.equal(f.messages.some(message => message.type === 'error'), false)
+})
+
+test('a generic image packet omitted for text-budget pressure never starts its optional download', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => {
+    const titles = Array.from({ length: 16 }, (_, index) => {
+      const url = JSON.stringify(`${base}/pixel.png`), tooltip = JSON.stringify('t'.repeat(512))
+      const content = index === 0 ? `,content:{value:{source:${url}},tooltip:${tooltip}}` : ''
+      return `React.createElement(Grid.Item,{id:'near-limit-${index}',title:${JSON.stringify('T'.repeat(16340))}${content}})`
+    }).join(',')
+    return `const React=require('react');const{Grid,ActionPanel,Action}=require('@raycast/api');exports.default=()=>React.createElement(Grid,{actions:React.createElement(ActionPanel,null,React.createElement(Action,{title:'Keep Text Action',onAction:async()=>{await fetch(${JSON.stringify(`${base}/barrier`)})}}))},${titles})`
+  })
+  const frame = f.latest()
+  assert.ok(frame, `Ordinary projection should remain valid: ${f.errors.join('; ')}`)
+  const all = nodes(frame.root as Node), rows = all.filter(node => node.type === 'raycast-grid-item')
+  assert.equal(rows.length, 16)
+  assert.equal(rows[0]!.props.title, 'T'.repeat(16340))
+  assert.equal(rows[0]!.props.contentDark, undefined)
+  assert.equal(rows[0]!.props.contentStateDark, undefined)
+  const action = all.find(node => node.type === 'raycast-action' && node.props.title === 'Keep Text Action')!
+  assert.ok(action)
+  await f.manager.send({ webContentsId: 83 }, { kind: 'action', revision: frame.revision, eventId: String(action.props.actionEventId), sessionId: frame.sessionId })
+  await waitFor(() => f.messages.some(message => message.type === 'outcome' && message.eventId === action.props.actionEventId), 'The retained action did not finish its owned loopback round trip')
+  assert.deepEqual(f.requests, ['/barrier'], 'After a child action and loopback round trip, omitted artwork has not fetched its URL')
+  assert.equal(f.messages.some(message => message.type === 'error'), false)
+})
+
+test('bounded cross-origin redirects resolve; HTTP errors and credential redirects fail closed', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => `const React=require('react');const{Grid}=require('@raycast/api');exports.default=()=>React.createElement(Grid,null,
+    React.createElement(Grid.Item,{id:'redirect',title:'Redirect',content:${JSON.stringify(`${base}/redirect.png`)}}),
+    React.createElement(Grid.Item,{id:'missing',title:'Missing',content:${JSON.stringify(`${base}/missing.png`)}}),
+    React.createElement(Grid.Item,{id:'invalid-redirect',title:'Invalid Redirect',content:${JSON.stringify(`${base}/invalid-redirect.png`)}}))`)
+  await waitFor(() => f.requests.includes('/redirect.png') && f.requests.includes('/missing.png') && f.requests.includes('/invalid-redirect.png') && f.otherRequests.includes('/pixel.png'), 'Both owned loopback servers should record the bounded redirect flow')
+  await waitFor(() => {
+    const rows = nodes(f.latest().root as Node).filter(node => node.type === 'raycast-grid-item')
+    return rows.length === 3 && rows[0]?.props.contentDark === `data:image/png;base64,${png.toString('base64')}`
+      && rows.slice(1).every(node => node.props.contentStateDark === 'unavailable')
+  }, 'Redirect success and failure states did not settle')
+  const rows = nodes(f.latest().root as Node).filter(node => node.type === 'raycast-grid-item')
+  assert.equal(rows.length, 3)
+  assert.equal(rows[0]!.props.contentDark, `data:image/png;base64,${png.toString('base64')}`)
+  assert.ok(rows.slice(1).every(row => row.props.contentDark === undefined && row.props.contentStateDark === 'unavailable'))
+  assert.ok(!JSON.stringify(rows).includes(f.url('/redirect.png')))
+  assert.ok(!JSON.stringify(f.latest().root).includes(f.url('/missing.png')))
+  assert.ok(!JSON.stringify(rows).includes(f.url('/invalid-redirect.png')))
+  assert.deepEqual(f.requests.map(value => new URL(value, 'http://127.0.0.1').pathname).sort(), ['/invalid-redirect.png', '/missing.png', '/redirect.png'])
+  assert.deepEqual(f.otherRequests, ['/pixel.png'], 'Only the valid redirect reaches the second loopback server; credentials never do')
+})
+
+test('caller-forged private remote-image status fields are rejected by the selected child', { timeout: 20000 }, async t => {
+  const f = await fixture(t, () => `const React=require('react');exports.default=()=>React.createElement('raycast-grid-item',{id:'forged',title:'Forged',contentDark:'data:image/png;base64,${png.toString('base64')}',contentStateDark:'ready'})`)
+  const error = f.messages.find(message => message.type === 'error')
+  assert.ok(f.startError || error || f.errors.length, 'A caller cannot supply Host-owned remote-image state or ready data fields')
+  assert.match(`${error?.message ?? ''} ${f.errors.join(' ')} ${String(f.startError ?? '')}`, /image resource state|caller-supplied/i)
+})

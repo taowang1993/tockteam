@@ -33,7 +33,7 @@ function pngWithTextChunk(targetBytes: number): Buffer {
   return result
 }
 
-type PublicCase = 'valid' | 'public-unknown-field' | 'raw-unknown-field' | 'raw-private-image-flag' | 'wrong-parent' | 'wrong-section-ancestor' | 'collection-dropdown' | 'child-node' | 'incomplete-pair' | 'missing-value' | 'action-handle' | 'unsafe-svg' | 'http'
+type PublicCase = 'valid' | 'public-unknown-field' | 'raw-unknown-field' | 'raw-private-image-flag' | 'wrong-parent' | 'wrong-section-ancestor' | 'collection-dropdown' | 'child-node' | 'incomplete-pair' | 'missing-value' | 'action-handle' | 'unsafe-svg' | 'unsupported-protocol'
 function publicSource(kind: PublicCase): string {
   const prefix = `global.fetch=()=>{throw Error('Network prohibited')};const React=require('react');const{Form,List,Icon,Image,Color}=require('@raycast/api');`
   const unsafeSvg = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>').toString('base64')}`
@@ -50,7 +50,7 @@ function publicSource(kind: PublicCase): string {
     case 'missing-value': return `${prefix}exports.default=()=>React.createElement(Form,null,React.createElement(Form.Dropdown,{id:'choice',title:'Choice'},React.createElement('raycast-form-dropdown-item',{title:'Missing Value'})));`
     case 'action-handle': return `${prefix}exports.default=()=>React.createElement(Form,null,React.createElement(Form.Dropdown,{id:'choice',title:'Choice'},React.createElement('raycast-form-dropdown-item',{value:'bad',title:'Bad',actionEventId:'forged'})));`
     case 'unsafe-svg': return `${prefix}exports.default=()=>React.createElement(Form,null,React.createElement(Form.Dropdown,{id:'choice',title:'Choice'},React.createElement(Form.Dropdown.Item,{value:'bad',title:'Bad',icon:${JSON.stringify(unsafeSvg)}})));`
-    case 'http': return `${prefix}exports.default=()=>React.createElement(Form,null,React.createElement(Form.Dropdown,{id:'choice',title:'Choice'},React.createElement(Form.Dropdown.Item,{value:'bad',title:'Bad',icon:'https://example.invalid/icon.png'})));`
+    case 'unsupported-protocol': return `${prefix}exports.default=()=>React.createElement(Form,null,React.createElement(Form.Dropdown,{id:'choice',title:'Choice'},React.createElement(Form.Dropdown.Item,{value:'bad',title:'Bad',icon:'ftp://example.invalid/icon.png'})));`
   }
 }
 
@@ -76,7 +76,7 @@ function forgedHost(kind: HostCase): string {
 test('Form choice item admission accepts public icons and a legal Host template, and rejects forged projections', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-form-choice-image-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
-  const publicCases: PublicCase[] = ['valid', 'public-unknown-field', 'raw-unknown-field', 'raw-private-image-flag', 'wrong-parent', 'wrong-section-ancestor', 'collection-dropdown', 'child-node', 'incomplete-pair', 'missing-value', 'action-handle', 'unsafe-svg', 'http']
+  const publicCases: PublicCase[] = ['valid', 'public-unknown-field', 'raw-unknown-field', 'raw-private-image-flag', 'wrong-parent', 'wrong-section-ancestor', 'collection-dropdown', 'child-node', 'incomplete-pair', 'missing-value', 'action-handle', 'unsafe-svg', 'unsupported-protocol']
   const hostCases = ['host-template', 'host-unsafe-svg', 'host-http', 'host-incomplete-pair', 'host-unknown-field', 'host-invalid-image-mode', 'host-action-handle', 'host-missing-value', 'host-wrong-parent', 'host-child-node'] as const
   const names = [...publicCases, ...hostCases]
   try {
@@ -118,7 +118,7 @@ test('Form choice item admission accepts public icons and a legal Host template,
     try { assert.equal(legalHost.error, undefined); const ready = legalHost.messages.find(message => message.type === 'ready'); assert.ok(ready); assert.equal(ready.root.children[0].children[0].children[0].props.iconRenderingLight, 'template') }
     finally { await legalHost.manager.close(); assert.throws(() => process.kill(-legalHost.pid!, 0), /ESRCH/); t.diagnostic(`Stopped admitted Host template Form choice process group: ${legalHost.pid}`) }
 
-    const publicRejected: PublicCase[] = ['raw-unknown-field', 'raw-private-image-flag', 'wrong-parent', 'wrong-section-ancestor', 'collection-dropdown', 'child-node', 'incomplete-pair', 'missing-value', 'action-handle', 'unsafe-svg', 'http']
+    const publicRejected: PublicCase[] = ['raw-unknown-field', 'raw-private-image-flag', 'wrong-parent', 'wrong-section-ancestor', 'collection-dropdown', 'child-node', 'incomplete-pair', 'missing-value', 'action-handle', 'unsafe-svg', 'unsupported-protocol']
     for (const [index, command] of publicRejected.entries()) {
       const result = await start(command, 254 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }

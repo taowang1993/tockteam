@@ -34,7 +34,7 @@ function pngWithTextChunk(targetBytes: number): Buffer {
   return result
 }
 
-type PublicCase = 'valid' | 'unknown-fields' | 'unknown-intrinsic-fields' | 'wrong-parent' | 'wrong-section-ancestor' | 'child-node' | 'incomplete-icon-pair' | 'caller-private-image-flag' | 'forged-action-handle' | 'unsafe-svg' | 'http' | 'invalid-keywords'
+type PublicCase = 'valid' | 'unknown-fields' | 'unknown-intrinsic-fields' | 'wrong-parent' | 'wrong-section-ancestor' | 'child-node' | 'incomplete-icon-pair' | 'caller-private-image-flag' | 'forged-action-handle' | 'unsafe-svg' | 'unsupported-protocol' | 'invalid-keywords'
 function publicSource(kind: PublicCase): string {
   const prefix = `global.fetch=()=>{throw Error('Network prohibited')};const React=require('react');const{List,Grid,Icon,Image,Color}=require('@raycast/api');`
   const unsafeSvg = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>').toString('base64')}`
@@ -49,7 +49,7 @@ function publicSource(kind: PublicCase): string {
     case 'caller-private-image-flag': return `${prefix}exports.default=()=>React.createElement(List,{searchBarAccessory:React.createElement(List.Dropdown,{tooltip:'Choices'},React.createElement('raycast-dropdown-item',{value:'bad',title:'Bad',iconLight:${JSON.stringify(data)},iconDark:${JSON.stringify(data)},iconRenderingLight:'template',iconRenderingDark:'template'}))});`
     case 'forged-action-handle': return `${prefix}exports.default=()=>React.createElement(List,{searchBarAccessory:React.createElement(List.Dropdown,{tooltip:'Choices'},React.createElement('raycast-dropdown-item',{value:'bad',title:'Bad',actionEventId:'action-0'}))});`
     case 'unsafe-svg': return `${prefix}exports.default=()=>React.createElement(List,{searchBarAccessory:React.createElement(List.Dropdown,{tooltip:'Choices'},React.createElement(List.Dropdown.Item,{value:'bad',title:'Bad',icon:${JSON.stringify(unsafeSvg)}}))});`
-    case 'http': return `${prefix}exports.default=()=>React.createElement(List,{searchBarAccessory:React.createElement(List.Dropdown,{tooltip:'Choices'},React.createElement(List.Dropdown.Item,{value:'bad',title:'Bad',icon:'https://example.invalid/icon.png'}))});`
+    case 'unsupported-protocol': return `${prefix}exports.default=()=>React.createElement(List,{searchBarAccessory:React.createElement(List.Dropdown,{tooltip:'Choices'},React.createElement(List.Dropdown.Item,{value:'bad',title:'Bad',icon:'ftp://example.invalid/icon.png'}))});`
     case 'invalid-keywords': return `${prefix}exports.default=()=>React.createElement(List,{searchBarAccessory:React.createElement(List.Dropdown,{tooltip:'Choices'},React.createElement(List.Dropdown.Item,{value:'bad',title:'Bad',keywords:[1]}))});`
   }
 }
@@ -72,7 +72,7 @@ function forgedHost(kind: HostCase): string {
 test('Dropdown image boundary accepts public icons and a legal Host template image, and rejects forged projections', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-dropdown-image-boundary-'))
   const folder = join(root, 'source'), runtime = join(root, 'runtime'), install = new UserRaycastInstall(join(root, 'installed'))
-  const names = ['valid', 'unknown-fields', 'unknown-intrinsic-fields', 'wrong-parent', 'wrong-section-ancestor', 'child-node', 'incomplete-icon-pair', 'caller-private-image-flag', 'forged-action-handle', 'unsafe-svg', 'http', 'invalid-keywords', 'host-template', 'host-unsafe-svg', 'host-http', 'host-incomplete-pair', 'host-unknown-fields', 'host-action-handle']
+  const names = ['valid', 'unknown-fields', 'unknown-intrinsic-fields', 'wrong-parent', 'wrong-section-ancestor', 'child-node', 'incomplete-icon-pair', 'caller-private-image-flag', 'forged-action-handle', 'unsafe-svg', 'unsupported-protocol', 'invalid-keywords', 'host-template', 'host-unsafe-svg', 'host-http', 'host-incomplete-pair', 'host-unknown-fields', 'host-action-handle']
   try {
     mkdirSync(folder); mkdirSync(join(folder, 'assets')); writeFileSync(join(folder, 'assets', 'pixel.png'), png); writeFileSync(join(folder, 'assets', 'dark.png'), pngWithTextChunk(100)); writeFileSync(join(folder, 'assets', 'fallback.png'), png)
     writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'dropdown-image-boundaries', title: 'Dropdown Image Boundaries', commands: names.map(name => ({ name, title: name, mode: 'view' })) }))
@@ -117,7 +117,7 @@ test('Dropdown image boundary accepts public icons and a legal Host template ima
     try { assert.equal(template.error, undefined); const ready = template.messages.find(message => message.type === 'ready'); assert.ok(ready); assert.equal(ready.root.children[0].children[0].children[0].props.iconRenderingLight, 'template') }
     finally { await template.manager.close(); assert.throws(() => process.kill(-template.pid!, 0), /ESRCH/); t.diagnostic(`Stopped admitted Host template dropdown process group: ${template.pid}`) }
 
-    const publicRejected = ['unknown-intrinsic-fields', 'wrong-parent', 'wrong-section-ancestor', 'child-node', 'incomplete-icon-pair', 'caller-private-image-flag', 'forged-action-handle', 'unsafe-svg', 'http', 'invalid-keywords']
+    const publicRejected = ['unknown-intrinsic-fields', 'wrong-parent', 'wrong-section-ancestor', 'child-node', 'incomplete-icon-pair', 'caller-private-image-flag', 'forged-action-handle', 'unsafe-svg', 'unsupported-protocol', 'invalid-keywords']
     for (const [index, command] of publicRejected.entries()) {
       const result = await start(command, 203 + index)
       try { assert.ok(result.error, `${command} rejects`); assert.equal(result.messages.some(message => message.type === 'ready' || message.type === 'patch'), false) }

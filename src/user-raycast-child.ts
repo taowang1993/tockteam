@@ -26,11 +26,12 @@ import { USER_RAYCAST_ALERT_ANSWER_MS } from './user-raycast-alert-presentation.
 import { USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { isUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import { resolveUserRaycastImagePair, type UserRaycastResolvedImage } from './user-raycast-image-assets.ts'
-import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS } from './user-raycast-grid-content.ts'
-import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS, USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS } from './user-raycast-item-icon.ts'
+import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS, USER_RAYCAST_GRID_IMAGE_STATE_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS } from './user-raycast-grid-content.ts'
+import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS, USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS, USER_RAYCAST_ITEM_ICON_STATE_FIELDS, USER_RAYCAST_ITEM_ICON_FIELDS } from './user-raycast-item-icon.ts'
 import { parseUserRaycastDetailContent } from './user-raycast-detail-content.ts'
 import type { UserRaycastMarkdownImageTarget } from './user-raycast-markdown-image.ts'
 import { createUserRaycastMarkdownImageResources } from './user-raycast-markdown-image-resources.ts'
+import { userRaycastImageResourceTarget } from './user-raycast-image-resource-target.ts'
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
@@ -40,9 +41,29 @@ type Node = { type: string; props: Record<string, unknown>; children: Array<Node
 const markdownLinkNodes = new WeakSet<Node>()
 const markdownLinkOwners = new WeakMap<Node, { markdown: string; links: Array<{ url: string; node: Node }>; images: Node[] }>()
 const markdownImageNodes = new WeakMap<Node, UserRaycastMarkdownImageTarget>()
-const markdownImages = createUserRaycastMarkdownImageResources(process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, () => emitAfterLayout())
-let markdownImageTargets: UserRaycastMarkdownImageTarget[] = []
+const imageResources = createUserRaycastMarkdownImageResources(process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, () => emitAfterLayout())
+let imageTargets: UserRaycastMarkdownImageTarget[] = []
+let imageTargetKeys = new Set<string>(), imageTargetBytes = 0
 let markdownImageSlots: Array<{ props: Record<string, unknown>; target: UserRaycastMarkdownImageTarget }> = []
+type ImageResource = ReturnType<typeof userRaycastImageResourceTarget>
+type ImageSlot = { props: Record<string, unknown>; presentation: Record<string, unknown>; states: Readonly<Record<string, string>>; rendering: Readonly<Record<string, string>>;
+  resources: Array<{ key: string; resource: ImageResource | undefined }> }
+let imageSlots: ImageSlot[] = []
+const admitImageTarget = (target: UserRaycastMarkdownImageTarget): boolean => {
+  const key = `${target.kind}:${target.source}`
+  if (imageTargetKeys.has(key)) return true
+  const bytes = Buffer.byteLength(key)
+  if (imageTargetKeys.size >= 256 || imageTargetBytes + bytes > USER_RAYCAST_PROJECTION_TEXT_BYTES) return false
+  imageTargetKeys.add(key); imageTargetBytes += bytes; imageTargets.push(target)
+  imageResources.read(target)
+  return true
+}
+const imageResource = (source: string): ImageResource | undefined => {
+  try {
+    const resource = userRaycastImageResourceTarget(source, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
+    return admitImageTarget(resource.target) ? resource : undefined
+  } catch { return undefined }
+}
 const root: Node = { type: 'root', props: {}, children: [] }
 const extensionId = process.env.TOCKTEAM_USER_RAYCAST_ID!
 const sessionId = process.env.TOCKTEAM_USER_RAYCAST_SESSION!
@@ -204,9 +225,7 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   if (value.type === 'raycast-detail-markdown-image') {
     const target = markdownImageNodes.get(value)
     if (!target) throw new Error('Invalid caller-supplied Markdown image')
-    markdownImageTargets.push(target)
-    markdownImages.read(target)
-    markdownImageSlots.push({ props, target })
+    if (admitImageTarget(target)) markdownImageSlots.push({ props, target })
   }
   // Tag callbacks acquire handles only through the private runtime, never caller props.
   if ((value.type === 'raycast-detail-tag' || value.type === 'raycast-detail-link') && Object.hasOwn(value.props, 'actionEventId')) throw new Error(`Invalid extension projection: caller-supplied Detail ${value.type === 'raycast-detail-tag' ? 'tag' : 'link'} handle`)
@@ -216,12 +235,24 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   const imageFields: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS
     : itemIcon ? USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS : undefined
   const imagePairs = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS : itemIcon ? USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS : undefined
+  const imageStates: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_STATE_FIELDS : itemIcon ? USER_RAYCAST_ITEM_ICON_STATE_FIELDS : undefined
+  const artworkFields = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_FIELDS : itemIcon ? USER_RAYCAST_ITEM_ICON_FIELDS : []
+  const asynchronousImage = imagePairs?.some(pair => pair.some(key => typeof value.props[key] === 'string' && /^https?:/i.test(value.props[key])))
   if (imageFields && Object.values(imageFields).some(key => Object.hasOwn(value.props, key))) throw Error(`Invalid caller-supplied ${value.type === 'raycast-grid-item' ? 'Grid' : 'item icon'} image rendering mode`)
+  if (imageStates && Object.values(imageStates).some(key => Object.hasOwn(value.props, key))) throw Error('Invalid caller-supplied image resource state')
   const images: Record<string, UserRaycastResolvedImage> = {}
+  const slot: ImageSlot | undefined = asynchronousImage ? { props, states: imageStates!, rendering: imageFields!, resources: [],
+    presentation: Object.fromEntries(Object.entries(value.props).filter(([key]) => artworkFields.includes(key) && !Object.hasOwn(imageFields!, key))) } : undefined
+  if (slot) imageSlots.push(slot)
   if (imagePairs?.some(pair => pair.some(key => Object.hasOwn(value.props, key)))) for (const [primary, fallback] of imagePairs) {
     const source = Object.hasOwn(value.props, primary) ? value.props[primary] : undefined
     const alternative = Object.hasOwn(value.props, fallback) ? value.props[fallback] : undefined
     if (typeof source !== 'string' || Object.hasOwn(value.props, fallback) && typeof alternative !== 'string') throw Error('Invalid image source projection')
+    if (slot) {
+      slot.resources.push({ key: primary, resource: imageResource(source) })
+      if (typeof alternative === 'string') slot.resources.push({ key: fallback, resource: imageResource(alternative) })
+      continue
+    }
     const resolved = resolveUserRaycastImagePair(source, alternative as string | undefined, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
     // Stop resource work before building an image packet the receiving text budget cannot admit.
     resolvedImageBytes += Buffer.byteLength(resolved.primary.source) + (resolved.fallback ? Buffer.byteLength(resolved.fallback.source) : 0)
@@ -232,6 +263,8 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   for (const [key, entry] of Object.entries(value.props)) {
     if (fileField && ['value', 'defaultValue', 'fileNames'].includes(key)) continue
     if (imageFields && Object.hasOwn(imageFields, key)) continue
+    if (imageStates && Object.values(imageStates).includes(key)) continue
+    if (asynchronousImage && artworkFields.includes(key)) continue
     if (key === 'keywords' && value.type === 'raycast-form-dropdown-item' && entry !== undefined) {
       if (!Array.isArray(entry) || entry.length > 128 || Object.keys(entry).length !== entry.length || !Array.from(entry).every(word => typeof word === 'string') || !isUserRaycastFieldValue('text', JSON.stringify([...entry]))) throw new Error('Invalid dropdown keywords')
       props[key] = JSON.stringify([...entry])
@@ -323,7 +356,7 @@ const emit = (): void => {
   fields = new Map()
   collectionItems = 0
   resolvedImageBytes = 0
-  markdownImageTargets = []; markdownImageSlots = []
+  imageTargets = []; imageTargetKeys = new Set(); imageTargetBytes = 0; markdownImageSlots = []; imageSlots = []
   projectionBudget = { nodes: 0, text: 0, frame: 0 }
   selectionIds = new Set()
   const collection = visibleCollection(root)
@@ -344,15 +377,35 @@ const emit = (): void => {
   const nextRevision = revision + 1
   projectionBudget.frame = Buffer.byteLength(JSON.stringify({ type: ready ? 'patch' : 'ready', extensionId, sessionId, revision: nextRevision, root: projection }))
   if (projectionBudget.frame > USER_RAYCAST_FRAME_BYTES) throw Error('Extension projection frame limit exceeded')
-  markdownImages.prepare(markdownImageTargets)
+  imageResources.prepare(imageTargets)
+  const retainedImageTargets = new Map(markdownImageSlots.map(slot => [`${slot.target.kind}:${slot.target.source}`, slot.target]))
   // Reserve the ordinary document first. Optional image data must not make an
   // otherwise readable command fail when shared text/frame budgets are exhausted.
   for (const slot of markdownImageSlots) {
-    const value = markdownImages.read(slot.target), candidate = { index: slot.props.index, ...value }
+    const value = imageResources.read(slot.target), candidate = { index: slot.props.index, ...value }
     const textDelta = Object.values(value).reduce((sum, value) => sum + Buffer.byteLength(value), 0) - Buffer.byteLength('unavailable')
     const frameDelta = Buffer.byteLength(JSON.stringify(candidate)) - Buffer.byteLength(JSON.stringify(slot.props))
     if (projectionBudget.text + textDelta > USER_RAYCAST_PROJECTION_TEXT_BYTES || projectionBudget.frame + frameDelta > USER_RAYCAST_FRAME_BYTES) continue
     Object.assign(slot.props, value); projectionBudget.text += textDelta; projectionBudget.frame += frameDelta
+  }
+  for (const slot of imageSlots) {
+    const before = slot.props, candidate = { ...before, ...slot.presentation }
+    for (const { key, resource } of slot.resources) candidate[slot.states[key]!] = resource ? imageResources.read(resource.target).status === 'loading' ? 'loading' : 'unavailable' : 'unavailable'
+    const textBytes = (props: Record<string, unknown>): number => Object.values(props).reduce<number>((sum, value) => sum + (typeof value === 'string' ? Buffer.byteLength(value) : 0), 0)
+    const fits = (value: Record<string, unknown>): boolean => projectionBudget.text + textBytes(value) - textBytes(before) <= USER_RAYCAST_PROJECTION_TEXT_BYTES
+      && projectionBudget.frame + Buffer.byteLength(JSON.stringify(value)) - Buffer.byteLength(JSON.stringify(before)) <= USER_RAYCAST_FRAME_BYTES
+    if (!fits(candidate)) continue
+    for (const { resource } of slot.resources) if (resource) retainedImageTargets.set(`${resource.target.kind}:${resource.target.source}`, resource.target)
+    for (const { key, resource } of slot.resources) {
+      const value = resource ? imageResources.read(resource.target) : undefined
+      if (value?.status !== 'ready') continue
+      const promoted = { ...candidate, [key]: value.source, ...(resource?.rendering ? { [slot.rendering[key]!]: resource.rendering } : {}) }
+      delete promoted[slot.states[key]!]
+      if (fits(promoted)) { delete candidate[slot.states[key]!]; Object.assign(candidate, promoted) }
+    }
+    projectionBudget.text += textBytes(candidate) - textBytes(before)
+    projectionBudget.frame += Buffer.byteLength(JSON.stringify(candidate)) - Buffer.byteLength(JSON.stringify(before))
+    Object.assign(slot.props, candidate)
   }
   revision = nextRevision
   if (mode === 'menu-bar') {
@@ -360,7 +413,7 @@ const emit = (): void => {
     menuProjections.set(nextRevision, new Map([...menuActions].map(id => [id, handles.get(id)!])))
   }
   send({ type: ready ? 'patch' : 'ready', extensionId, sessionId, revision: nextRevision, root: projection })
-  markdownImages.commit(markdownImageTargets)
+  imageResources.commit([...retainedImageTargets.values()])
   ready = true
   flushStartupFeedback()
   if (pendingFallbackSearch !== undefined && viewKey === 0 && searchHandler) {
@@ -375,7 +428,7 @@ const emit = (): void => {
   }
 }
 const reportError = (error: unknown): void => {
-  markdownImages.clear()
+  imageResources.clear()
   if (!ready) { startupFailed = true; startupFeedback.length = 0; startupFeedbackBytes = 0 }
   send({ type: 'error', extensionId, sessionId, revision: ++revision, message: String(error).slice(0, 512) })
 }
@@ -663,7 +716,7 @@ process.stdin.on('data', (chunk: string) => {
   }
 })
 process.stdin.on('end', () => {
-  markdownImages.close()
+  imageResources.close()
   for (const pending of toastPresentations.values()) pending.reject(new Error('Toast owner closed'))
   toastPresentations.clear()
   applicationReads.close(); clipboardReads.close(); selectionReads.close(); metadataUpdates.close(); commandLaunches.close(); preferenceOpens.close(); windowCloses.close(); hudPresentations.close(); alertPresentations.close(); process.exit(0)

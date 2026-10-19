@@ -1,4 +1,4 @@
-import { isUserRaycastGridImageProjection, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS } from './user-raycast-grid-content.ts'
+import { isUserRaycastGridImageProjection, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_STATE_FIELDS } from './user-raycast-grid-content.ts'
 import { prepareUserRaycastBrowserImage, userRaycastBrowserImagePalette, userRaycastBrowserImageTint } from './user-raycast-image-browser-palette.ts'
 import type { UserRaycastMarkdownImageSize } from './user-raycast-markdown-image.ts'
 
@@ -30,9 +30,26 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
     return image.resolve(image.usesPalette ? userRaycastBrowserImagePalette(document) : undefined)
   }
   const reportFailure = (): void => { generation++; fail() }
+  const showState = (state: 'loading' | 'unavailable'): void => {
+    generation++; shownKey = undefined; shownPaint = undefined; shownSource = undefined
+    frame.dataset.gridImageState = state; frame.setAttribute('role', 'img')
+    frame.setAttribute('aria-label', `${state === 'loading' ? 'Loading Image…' : 'Image Unavailable'}${alt ? ': ' + alt : ''}`)
+    const marker = document.createElement('span'); marker.setAttribute('aria-hidden', 'true')
+    marker.textContent = state === 'loading' ? '…' : '?'
+    Object.assign(marker.style, { display: 'grid', placeItems: 'center', width: '100%', height: '100%', overflow: 'hidden' })
+    frame.replaceChildren(marker)
+  }
+  const fallbackKey = (): 'contentFallbackLight' | 'contentFallbackDark' => mode === 'light' ? 'contentFallbackLight' : 'contentFallbackDark'
+  const showFallback = (): void => {
+    const next = fallbackKey()
+    if (sources[next]) show(next, true)
+    else if (props[USER_RAYCAST_GRID_IMAGE_STATE_FIELDS[next]] === 'loading') showState('loading')
+    else reportFailure()
+  }
   const show = (key: string, fallback: boolean): void => {
     const source = resolve(key), color = tintColor(), version = ++generation, image = document.createElement('img')
     shownKey = key; shownFallback = fallback; shownSource = source
+    delete frame.dataset.gridImageState; frame.removeAttribute('role'); frame.removeAttribute('aria-label')
     image.alt = alt; image.title = title
     image.style.width = image.style.height = '100%'; image.style.objectFit = fit; image.style.display = 'block'
     if (natural) {
@@ -56,10 +73,8 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
     const alive = (): boolean => current() && frame.isConnected && version === generation && image.parentElement === frame
     const failed = (): void => {
       if (!alive()) return
-      const next = mode === 'light' ? 'contentFallbackLight' : 'contentFallbackDark'
-      if (!fallback && sources[next]) {
-        try { show(next, true) } catch { reportFailure() }
-      } else reportFailure()
+      if (!fallback) { try { showFallback() } catch { reportFailure() } }
+      else reportFailure()
     }
     image.addEventListener('error', failed, { once: true })
     image.src = source
@@ -75,7 +90,13 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
       return
     }
     mode = selected
-    show(selected === 'light' ? 'contentLight' : 'contentDark', false)
+    const primary = selected === 'light' ? 'contentLight' : 'contentDark', state = props[USER_RAYCAST_GRID_IMAGE_STATE_FIELDS[primary]]
+    if (state === 'loading') showState('loading')
+    else if (state === 'unavailable') {
+      const fallback = fallbackKey(), nextState = props[USER_RAYCAST_GRID_IMAGE_STATE_FIELDS[fallback]]
+      if (sources[fallback]) show(fallback, true)
+      else showState(nextState === 'loading' ? 'loading' : 'unavailable')
+    } else show(primary, false)
   }
   painters.set(frame, () => { try { paint() } catch { reportFailure() } }); paint()
   return frame
