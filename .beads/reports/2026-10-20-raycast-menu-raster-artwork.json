@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-19T16:05:50.064Z",
+  "baselineCommit": "0688d14782cd2df715f3667dc2ae29f9aa74dded",
+  "sourceCommit": "390a49bf689fd410a1fe8810b20aef4e61a5869c",
+  "beads": "tockteam-qwzg.8.7.10.3.6",
+  "sources": [
+    {
+      "path": "src/user-raycast-mac-menu.ts",
+      "sha256": "c80f2906a164e42a28f402d71b174b4f75643e78fdda8082d433ee22785e1806"
+    },
+    {
+      "path": "src/user-raycast-menu-artwork.ts",
+      "sha256": "ced5f246672924b00cdcd632b4ee1512201788da6272048617347ea15d629d6f"
+    },
+    {
+      "path": "src/user-raycast-menu-native.mm",
+      "sha256": "3d190e95db166a6953f1c1f5e41d7a23f7022bfbcb66430d98c02b3febe48f48"
+    },
+    {
+      "path": "src/user-raycast-menu-raster.h",
+      "sha256": "38857b06a7407cc54be870670affdf04444e40a2439906fa7d9fd59d8493e550"
+    },
+    {
+      "path": "src/user-raycast-menu-raster.ts",
+      "sha256": "aa63d5b1c8bb17342858d7c6d82e1c8af97965aa927cdc38c49edc3d517de549"
+    },
+    {
+      "path": "tests/user-raycast-desktop-menu.test.ts",
+      "sha256": "6c482da1abef2966c68b1ba5b4ef7687b6f77aeba4a3bed74ac94a335e25ee03"
+    },
+    {
+      "path": "tests/user-raycast-menu-artwork.test.ts",
+      "sha256": "f9c86743e0602bdc6dd8bd04c9e2d68963ebe6bb4f006ae69bd54f9ad8730a39"
+    },
+    {
+      "path": "tests/user-raycast-menu-build.test.ts",
+      "sha256": "9266928701980540536028fd1c99f852a513a4d4f8b415720b34d2df7635aa23"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-menu-rasters.ts",
+      "sha256": "118c93b44931b6bcf49ae0934677ee5c1f3bc3d5f3f20a24fd50e6f4a6fdbb21"
+    },
+    {
+      "path": "tests/user-raycast-menu-raster-native.test.ts",
+      "sha256": "cd8ce04078fbbb7b155f38ab74e8002045c783971f2080f58725334f23416e13"
+    },
+    {
+      "path": "tests/user-raycast-menu-raster-runtime.test.ts",
+      "sha256": "cc7a60816ce12d9b0689424edf96cc626ffab2361f6127ce474083c5bc7e924d"
+    },
+    {
+      "path": "tests/user-raycast-menu-raster.test.ts",
+      "sha256": "1c905d65d1c63ae78248dc69def5fab27e53f41175d40344c6e5208269da753e"
+    }
+  ],
+  "nodeRuntime": {
+    "path": ".stage/node-runtime/bin/node",
+    "version": "24.20.0",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "scope": "Finite JPEG/GIF/WebP extension of saved PNG menu source. Original shared image pool and public-AppKit module; actual native/GUI/installed/full acceptance remain open.",
+  "verification": {
+    "sourceCommit": "390a49bf689fd410a1fe8810b20aef4e61a5869c",
+    "beads": "tockteam-qwzg.8.7.10.3.6",
+    "evidence": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.md",
+    "proof": ".beads/reports/2026-10-20-raycast-menu-raster-artwork.json",
+    "parent": "84/84",
+    "independent": "41/41 plus overlapping40/40",
+    "nativeMetadataParity": "1 test;324 raster vectors;12 orientation transforms;no pixel decoding",
+    "types": "global noEmit exit0",
+    "countsOverlap": true,
+    "confirmedFindings": 3,
+    "fixed": 3,
+    "unresolvedConfirmed": 0,
+    "finiteRasterSourceAcceptance": true,
+    "nativeABI": 5,
+    "inProcessPublicAppKit": true,
+    "isolatedUniversalCompileAndConstructorRefusal": true,
+    "nativeJPEGGIFWebPSource": true,
+    "webPDirectDecoderConditional": true,
+    "nativeSVG": false,
+    "actualNativeImageDecodeOrDraw": false,
+    "nativeAvailabilityVerified": false,
+    "actualFinderQuery": false,
+    "browserOrElectronGUI": false,
+    "screenshot": false,
+    "installed": false,
+    "humanAcceptance": false,
+    "fullAcceptance": false
+  },
+  "runs": {
+    "parent": {
+      "name": "raycast-menu-raster-final-20261020-b",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-raster-final-20261020-b --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-menu-raster.test.ts tests/user-raycast-menu-artwork.test.ts tests/user-raycast-menu-raster-runtime.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-menu-image-contract.test.ts tests/user-raycast-menu-image-runtime.test.ts tests/user-raycast-menu-state.test.ts tests/user-raycast-menu-api.test.ts tests/user-raycast-menu-build.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-raster.test.ts",
+            "sha256": "1c905d65d1c63ae78248dc69def5fab27e53f41175d40344c6e5208269da753e"
+          },
+          {
+            "path": "tests/user-raycast-menu-artwork.test.ts",
+            "sha256": "f9c86743e0602bdc6dd8bd04c9e2d68963ebe6bb4f006ae69bd54f9ad8730a39"
+          },
+          {
+            "path": "tests/user-raycast-menu-raster-runtime.test.ts",
+            "sha256": "cc7a60816ce12d9b0689424edf96cc626ffab2361f6127ce474083c5bc7e924d"
+          },
+          {
+            "path": "tests/user-raycast-desktop-menu.test.ts",
+            "sha256": "6c482da1abef2966c68b1ba5b4ef7687b6f77aeba4a3bed74ac94a335e25ee03"
+          },
+          {
+            "path": "tests/user-raycast-menu-image-contract.test.ts",
+            "sha256": "b70c5368d34f70c87d719ca04cbac84cb7037246f90aa03e0c88f60c0c38eeb2"
+          },
+          {
+            "path": "tests/user-raycast-menu-image-runtime.test.ts",
+            "sha256": "f09791e74895d23d9e3f1be4307a4d9da982ac48fe4f5234a3e554fcfc016508"
+          },
+          {
+            "path": "tests/user-raycast-menu-state.test.ts",
+            "sha256": "9ce52b039b14ae674d7b9801a0c38c76511584dcbbfa2fcef4a956c077eb763b"
+          },
+          {
+            "path": "tests/user-raycast-menu-api.test.ts",
+            "sha256": "816f7c32560a8accb4b48e8fb0191960d8518042aa2544c35f94ccaa7dc2f2a0"
+          },
+          {
+            "path": "tests/user-raycast-menu-build.test.ts",
+            "sha256": "9266928701980540536028fd1c99f852a513a4d4f8b415720b34d2df7635aa23"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-menu-raster.test.ts",
+          "tests/user-raycast-menu-artwork.test.ts",
+          "tests/user-raycast-menu-raster-runtime.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts",
+          "tests/user-raycast-menu-image-contract.test.ts",
+          "tests/user-raycast-menu-image-runtime.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-menu-api.test.ts",
+          "tests/user-raycast-menu-build.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 63231,
+        "rootGroup": 63239,
+        "log": "/tmp/raycast-menu-raster-final-20261020-b.log",
+        "files": [
+          "tests/user-raycast-menu-raster.test.ts",
+          "tests/user-raycast-menu-artwork.test.ts",
+          "tests/user-raycast-menu-raster-runtime.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts",
+          "tests/user-raycast-menu-image-contract.test.ts",
+          "tests/user-raycast-menu-image-runtime.test.ts",
+          "tests/user-raycast-menu-state.test.ts",
+          "tests/user-raycast-menu-api.test.ts",
+          "tests/user-raycast-menu-build.test.ts"
+        ]
+      },
+      "log": "/tmp/raycast-menu-raster-final-20261020-b.log",
+      "logSha256": "9fc4b897ba31dee8636ed441fea06c1badf875e1cec2d09220d2b269e470687d",
+      "summary": [
+        "ℹ tests 84",
+        "ℹ pass 84",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 11781.824458"
+      ],
+      "exitCode": 0
+    },
+    "types": {
+      "name": "raycast-menu-raster-types-20261020-final",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-raster-types-20261020-final node_modules/typescript/bin/tsc --noEmit",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "receipt": {
+        "wrapper": 63360,
+        "rootGroup": 63367,
+        "log": "/tmp/raycast-menu-raster-types-20261020-final.log",
+        "files": []
+      },
+      "log": "/tmp/raycast-menu-raster-types-20261020-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [],
+      "exitCode": 0
+    },
+    "nativeParity": {
+      "name": "raycast-menu-raster-native-20261020-a",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-raster-native-20261020-a --test --test-concurrency=1 --test-timeout=120000 --test-reporter=spec tests/user-raycast-menu-raster-native.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-raster-native.test.ts",
+            "sha256": "cd8ce04078fbbb7b155f38ab74e8002045c783971f2080f58725334f23416e13"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=120000",
+          "--test-reporter=spec",
+          "tests/user-raycast-menu-raster-native.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 63167,
+        "rootGroup": 63168,
+        "log": "/tmp/raycast-menu-raster-native-20261020-a.log",
+        "files": [
+          "tests/user-raycast-menu-raster-native.test.ts"
+        ]
+      },
+      "log": "/tmp/raycast-menu-raster-native-20261020-a.log",
+      "logSha256": "5d2a4a44c518cf7bd9d2cd30b35f7a4afa12af99f71771e3292b7190714d6a74",
+      "summary": [
+        "ℹ tests 1",
+        "ℹ pass 1",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 932.097833"
+      ],
+      "exitCode": 0
+    },
+    "independent": {
+      "name": "raycast-menu-raster-independent-final-20261020",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-raster-independent-final-20261020 --test --test-concurrency=4 --test-timeout=90000 --test-reporter=spec tests/user-raycast-menu-raster.test.ts tests/user-raycast-menu-artwork.test.ts tests/user-raycast-menu-raster-runtime.test.ts tests/user-raycast-desktop-menu.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-raster.test.ts",
+            "sha256": "1c905d65d1c63ae78248dc69def5fab27e53f41175d40344c6e5208269da753e"
+          },
+          {
+            "path": "tests/user-raycast-menu-artwork.test.ts",
+            "sha256": "f9c86743e0602bdc6dd8bd04c9e2d68963ebe6bb4f006ae69bd54f9ad8730a39"
+          },
+          {
+            "path": "tests/user-raycast-menu-raster-runtime.test.ts",
+            "sha256": "cc7a60816ce12d9b0689424edf96cc626ffab2361f6127ce474083c5bc7e924d"
+          },
+          {
+            "path": "tests/user-raycast-desktop-menu.test.ts",
+            "sha256": "6c482da1abef2966c68b1ba5b4ef7687b6f77aeba4a3bed74ac94a335e25ee03"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "--test-reporter=spec",
+          "tests/user-raycast-menu-raster.test.ts",
+          "tests/user-raycast-menu-artwork.test.ts",
+          "tests/user-raycast-menu-raster-runtime.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 63409,
+        "rootGroup": 63410,
+        "log": "/tmp/raycast-menu-raster-independent-final-20261020.log",
+        "files": [
+          "tests/user-raycast-menu-raster.test.ts",
+          "tests/user-raycast-menu-artwork.test.ts",
+          "tests/user-raycast-menu-raster-runtime.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts"
+        ]
+      },
+      "log": "/tmp/raycast-menu-raster-independent-final-20261020.log",
+      "logSha256": "62dca083a04ccc762021dc6fec2919778b6e28c1d7895e7386e8fde09abacfe0",
+      "summary": [
+        "ℹ tests 41",
+        "ℹ pass 41",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 969.357792"
+      ],
+      "exitCode": 0
+    },
+    "independentPure": {
+      "name": "raycast-menu-raster-independent-pure-final-20261020",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-menu-raster-independent-pure-final-20261020 --test --test-concurrency=4 --test-timeout=90000 --test-reporter=spec tests/user-raycast-menu-raster.test.ts tests/user-raycast-menu-artwork.test.ts tests/user-raycast-desktop-menu.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-menu-raster.test.ts",
+            "sha256": "1c905d65d1c63ae78248dc69def5fab27e53f41175d40344c6e5208269da753e"
+          },
+          {
+            "path": "tests/user-raycast-menu-artwork.test.ts",
+            "sha256": "f9c86743e0602bdc6dd8bd04c9e2d68963ebe6bb4f006ae69bd54f9ad8730a39"
+          },
+          {
+            "path": "tests/user-raycast-desktop-menu.test.ts",
+            "sha256": "6c482da1abef2966c68b1ba5b4ef7687b6f77aeba4a3bed74ac94a335e25ee03"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "--test-reporter=spec",
+          "tests/user-raycast-menu-raster.test.ts",
+          "tests/user-raycast-menu-artwork.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts"
+        ]
+      },
+      "receipt": {
+        "wrapper": 63557,
+        "rootGroup": 63558,
+        "log": "/tmp/raycast-menu-raster-independent-pure-final-20261020.log",
+        "files": [
+          "tests/user-raycast-menu-raster.test.ts",
+          "tests/user-raycast-menu-artwork.test.ts",
+          "tests/user-raycast-desktop-menu.test.ts"
+        ]
+      },
+      "log": "/tmp/raycast-menu-raster-independent-pure-final-20261020.log",
+      "logSha256": "48cca04c777f1c3dc5f3b2f586f77b8aabaef5a36384e61d4da8cd38c562c4a8",
+      "summary": [
+        "ℹ tests 40",
+        "ℹ pass 40",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ duration_ms 112.122125"
+      ],
+      "exitCode": 0
+    }
+  },
+  "tdd": [
+    {
+      "test": "JPEG, GIF and WebP menu icons",
+      "file": "tests/user-raycast-desktop-menu.test.ts",
+      "red": "one intended public failure: empty artwork",
+      "green": "one selected pass after format projection"
+    },
+    {
+      "test": "GIF background indices|GIF text graphics|WebP animation permits",
+      "file": "tests/user-raycast-menu-raster.test.ts",
+      "red": "three intended guard failures before corresponding fixes",
+      "green": "three selected passes"
+    },
+    {
+      "test": "binary raster signatures",
+      "file": "tests/user-raycast-menu-raster.test.ts",
+      "red": "one private parser failure before latin1 comparisons",
+      "green": "one selected pass; outer signatures already Host guarded"
+    }
+  ],
+  "review": {
+    "reviewer": "preference_application_lifecycle_review",
+    "allThreeReferences": true,
+    "references": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "confirmedFindings": 3,
+    "fixed": 3,
+    "finalAdditionalConfirmedFindings": 0,
+    "findings": [
+      {
+        "severity": "P3",
+        "paths": [
+          "src/user-raycast-menu-raster.ts",
+          "src/user-raycast-menu-raster.h"
+        ],
+        "problem": "GIF background index outside global table admitted",
+        "status": "fixed and verified"
+      },
+      {
+        "severity": "P3",
+        "paths": [
+          "src/user-raycast-menu-raster.ts",
+          "src/user-raycast-menu-raster.h"
+        ],
+        "problem": "GIF text graphic geometry and work undercount",
+        "status": "fixed and verified"
+      },
+      {
+        "severity": "P3",
+        "paths": [
+          "src/user-raycast-menu-raster.ts",
+          "src/user-raycast-menu-raster.h"
+        ],
+        "problem": "Permitted bounded WebP frame extensions rejected",
+        "status": "fixed and verified"
+      }
+    ],
+    "parserConsistency": "Exact8bit binary comparisons fix TS/C++ parity; outer bad signatures were already Host rejected; no further native impact established.",
+    "privateState": "Original resolved inline metadata remains private saved-state data for cold re-projection. Metadata is stripped only at decoder projection; no original URL/path persisted."
+  },
+  "cleanup": {
+    "parentAudit": {
+      "createdAt": "2026-10-19T16:01:08.747Z",
+      "receipts": [
+        {
+          "name": "raycast-menu-raster-final-20261019-a",
+          "wrapper": 63003,
+          "rootGroup": 63008,
+          "log": "/tmp/raycast-menu-raster-final-20261019-a.log",
+          "files": [
+            "tests/user-raycast-menu-raster.test.ts",
+            "tests/user-raycast-menu-artwork.test.ts",
+            "tests/user-raycast-menu-raster-runtime.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-menu-image-contract.test.ts",
+            "tests/user-raycast-menu-image-runtime.test.ts",
+            "tests/user-raycast-menu-state.test.ts",
+            "tests/user-raycast-menu-api.test.ts",
+            "tests/user-raycast-menu-build.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 63003,
+              "stopped": true
+            },
+            {
+              "pid": 63008,
+              "stopped": true
+            },
+            {
+              "pid": -63008,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-build.noindex-zVIVDW",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xNmDsm",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xNmDsm",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-1ZXS2t",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-1ZXS2t",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-sdJoJk",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-sdJoJk",
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 83",
+            "ℹ pass 83",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 11232.697042"
+          ]
+        },
+        {
+          "name": "raycast-menu-raster-types-20261019-final",
+          "wrapper": 63004,
+          "rootGroup": 63007,
+          "log": "/tmp/raycast-menu-raster-types-20261019-final.log",
+          "files": [],
+          "stopped": [
+            {
+              "pid": 63004,
+              "stopped": true
+            },
+            {
+              "pid": 63007,
+              "stopped": true
+            },
+            {
+              "pid": -63007,
+              "stopped": true
+            }
+          ],
+          "roots": [],
+          "summary": []
+        },
+        {
+          "name": "raycast-menu-raster-final-20261020-b",
+          "wrapper": 63231,
+          "rootGroup": 63239,
+          "log": "/tmp/raycast-menu-raster-final-20261020-b.log",
+          "files": [
+            "tests/user-raycast-menu-raster.test.ts",
+            "tests/user-raycast-menu-artwork.test.ts",
+            "tests/user-raycast-menu-raster-runtime.test.ts",
+            "tests/user-raycast-desktop-menu.test.ts",
+            "tests/user-raycast-menu-image-contract.test.ts",
+            "tests/user-raycast-menu-image-runtime.test.ts",
+            "tests/user-raycast-menu-state.test.ts",
+            "tests/user-raycast-menu-api.test.ts",
+            "tests/user-raycast-menu-build.test.ts"
+          ],
+          "stopped": [
+            {
+              "pid": 63231,
+              "stopped": true
+            },
+            {
+              "pid": 63239,
+              "stopped": true
+            },
+            {
+              "pid": -63239,
+              "stopped": true
+            }
+          ],
+          "roots": [
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-build.noindex-QLp1Bp",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xNte91",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-xNte91",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-VHTFCq",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-VHTFCq",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-cRj5px",
+              "absent": true
+            },
+            {
+              "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-command-owner-cRj5px",
+              "absent": true
+            }
+          ],
+          "summary": [
+            "ℹ tests 84",
+            "ℹ pass 84",
+            "ℹ fail 0",
+            "ℹ cancelled 0",
+            "ℹ skipped 0",
+            "ℹ duration_ms 11781.824458"
+          ]
+        },
+        {
+          "name": "raycast-menu-raster-types-20261020-final",
+          "wrapper": 63360,
+          "rootGroup": 63367,
+          "log": "/tmp/raycast-menu-raster-types-20261020-final.log",
+          "files": [],
+          "stopped": [
+            {
+              "pid": 63360,
+              "stopped": true
+            },
+            {
+              "pid": 63367,
+              "stopped": true
+            },
+            {
+              "pid": -63367,
+              "stopped": true
+            }
+          ],
+          "roots": [],
+          "summary": []
+        }
+      ]
+    },
+    "nativeParity": {
+      "helperVerified": true,
+      "compilerAndReaderGroups": "ESRCH asserted in test",
+      "wrapperAndRootGroup": "ESRCH reported by helper",
+      "root": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-raster-native-MoEuQX.noindex",
+      "dev": 16777234,
+      "ino": 477854043,
+      "removed": true
+    },
+    "independent": {
+      "reviewerVerified": true,
+      "wrappersAndGroups": "63409/63410 and63557/63558 ESRCH",
+      "fixtureGroup": "63417 stopped per fixture log",
+      "rootRemoved": true
+    },
+    "limitations": "No complete historical PID journal; no old PNG/earlier-turn PID re-probes. No browser/app/server remains owned by these terminal fixtures."
+  },
+  "remaining": [
+    "native SVG source",
+    "actual direct decoder availability and pixels",
+    "native frame0/orientation/tint/mask/appearance/performance",
+    "AppKit tracking/accessibility and Electron/signed loading",
+    "guarded screenshots, installed and human acceptance",
+    "complete37-group acceptance"
+  ],
+  "ledger": {
+    "pins": 536,
+    "uniqueRequirementGroups": 37,
+    "affectedGroups": 4,
+    "complete": false,
+    "requirementAuditComplete": false
+  }
+}
