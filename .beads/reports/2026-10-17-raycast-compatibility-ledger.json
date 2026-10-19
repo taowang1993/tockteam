@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source f2a13b9986b9cce610314bb93c37cf3e244055a0 adds pure clip resource coordinates and tight affine primitive bounds. Parent 90/90, noEmit 0, independent 2/2 with 57 data vectors and 0 current findings. The universal 509616-byte production bridge compiled without loading. All 626 source pins match. Production clipping, full SVG support, native/GUI/installed/human checks, OAuth/policy/Forms and all 37 requirement groups remain open.",
+  "checkpoint": "Source d531131904025f4205178fdc8765fa0d21184250 preserves positioned zero-size SVG geometry for pure bounds without changing painting. Parent 7/7 with 262 vector cases, noEmit 0, fresh independent 2/2 with 78 cases and 0 confirmed source findings. The universal 509632-byte bridge compiled without loading. All 626 pins match; full container/clip/native/installed acceptance and the 37-group audit remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2455,7 +2455,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-primitives.h",
-      "sha256": "d5d8f68e03e0892057369e76b0991198881ce5cdd561c48dd5db94b6e82e5aaa"
+      "sha256": "99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42"
     },
     {
       "path": "src/user-raycast-menu-svg-paint.h",
@@ -2463,7 +2463,7 @@
     },
     {
       "path": "tests/user-raycast-svg-primitives-native.test.ts",
-      "sha256": "f45a726f634a4ff9b625bfc3741632efd4bdb27dd4f61a5fa8f63b6c9f999d20"
+      "sha256": "c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7"
     },
     {
       "path": "tests/user-raycast-svg-paint-native.test.ts",
@@ -9613,6 +9613,41 @@
       "countsOverlap": true,
       "ledgerPins": 626,
       "proofSha256": "e34529a782de951bf850faa756923d4061a2473aab6e46ca33bd8ed670948754"
+    },
+    "nativeMenuSVGZeroGeometry": {
+      "sourceCommit": "d531131904025f4205178fdc8765fa0d21184250",
+      "report": ".beads/reports/2026-10-20-raycast-svg-zero-geometry.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-zero-geometry.json",
+      "proofSha256": "93ce2057bee008c72d1347a0be1f190e1d863274e02b42c93104a27be744e6fe",
+      "beads": "tockteam-qwzg.8.14.13.6.8.3.1",
+      "parentPassed": 7,
+      "parentSkipped": 0,
+      "parentVectorCases": 262,
+      "primitiveVectors": 44,
+      "priorPaintVectors": 28,
+      "newGeometryVectors": 16,
+      "independentPassed": 2,
+      "independentVectorCases": 78,
+      "currentConfirmedFindings": 0,
+      "typecheckExit": 0,
+      "compiledBinary": {
+        "compiled": true,
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "bytes": 509632,
+        "sha256": "ce6bd65c7254647989f04579d767fff2fbc55110eda57219a22cf3fe0d791440",
+        "loaded": false
+      },
+      "nativeDrawingExecuted": false,
+      "containerBoundsIntegrated": false,
+      "productionClipIntegrated": false,
+      "fullSVGSupport": false,
+      "fullAcceptance": false,
+      "countsOverlap": true,
+      "ledgerPins": 626,
+      "evidenceCorrections": "See proof: helper root digest typo corrected with historical timing limitation; old reviewer SDK/package-tree claims rejected and final evidence replaced by a fresh independent run."
     }
   },
   "requirements": [

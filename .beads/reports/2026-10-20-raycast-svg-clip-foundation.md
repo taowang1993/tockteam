@@ -28,3 +28,5 @@ The first helper fixture failed compilation because of an unqualified namespace;
 Unverified work remains: production clip union/intersection drawing, container object bounds, masks, text/ex, special/non-scaling strokes and selected capped degeneracies. Actual native drawing/pixels, image/font queries, screenshots, Electron/signed loading, installed behavior and human acceptance remain open. The overall goal and full 37-group audit remain incomplete.
 
 No account, Keychain, clipboard or OS-input effect, third-party execution, installed/profile change, worktree or push occurred. The installed app is unchanged. Restart Electron after a later approved build and install to view the eventual drawing changes.
+
+Follow-up: [zero-extent primitive geometry](2026-10-20-raycast-svg-zero-geometry.md) records source/data/compile-only proof for positioned points and lines needed by the unfinished container-bounds pass.

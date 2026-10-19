@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d531131904025f4205178fdc8765fa0d21184250",
+  "scope": "Finite pure geometry purpose for primitive bounds; default painting remains unchanged",
+  "sourcePaths": [
+    "src/user-raycast-menu-svg-primitives.h",
+    "tests/user-raycast-svg-primitives-native.test.ts"
+  ],
+  "confirmedSourceFindingCount": 0,
+  "findings": [],
+  "tdd": {
+    "red": "The clean Foundation fixture expected Rectangle for a positioned zero-width shape but the purpose stub returned Empty. The prior 28 Paint cases were preserved.",
+    "green": "44 primitive vectors: 28 prior Paint cases and 16 Geometry cases, including positioned zero extents, radii, unit resolution, invalid metrics, bounded endpoints and transformed analytical bounds."
+  },
+  "parent": {
+    "selectedInputSnapshot": {
+      "timing": "Before final parent launches; selected explicit inputs, not the complete transitive graph",
+      "pins": [
+        {
+          "path": "src/user-raycast-menu-svg-primitives.h",
+          "sha256": "99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42"
+        },
+        {
+          "path": "tests/user-raycast-svg-primitives-native.test.ts",
+          "sha256": "c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-bounds.h",
+          "sha256": "8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-walk.h",
+          "sha256": "a3a8e4fb59b17fb244eb88fd567d598c7e16546038e0916eb2a7f24e6a33fa2d"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-clip.h",
+          "sha256": "42d1d1afacb684df8807934c13de72db22481e1e2123b9ab425f09a92cc689bf"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-gradient.h",
+          "sha256": "548e9ce9b07f650f314565201453a26d6881afae3a1f98f45709cc97e329fe0e"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-image.h",
+          "sha256": "1405093840151175a802f66632bd95bad8d11b96894f57530f4a0c9d67198b82"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-style.h",
+          "sha256": "83baada6b877af2c2c234f67a1f8e2d8ae8a9b37c7c30068768ac8a54f22c654"
+        },
+        {
+          "path": "src/user-raycast-menu-svg.h",
+          "sha256": "7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-geometry.h",
+          "sha256": "40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2"
+        },
+        {
+          "path": "src/user-raycast-menu-svg-draw.h",
+          "sha256": "718eafe46b03b37530c29919dfc1615fdae1af323c0a76de82ec36b52ae7f823"
+        },
+        {
+          "path": "src/user-raycast-menu-native.mm",
+          "sha256": "c9191f353ae94a62e76f485aaa89bc73f2339ef174cc8dc2f6143bcde5f0801f"
+        },
+        {
+          "path": "scripts/user-raycast-menu-build.mjs",
+          "sha256": "d8c9de4fd5841fd9a4e74dac2a12da0befd7eb0f4e58e693ee8ffdf8777e7e03"
+        },
+        {
+          "path": ".stage/node-runtime/bin/node",
+          "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+        },
+        {
+          "path": "/tmp/tockteam-raycast-swatch-run.mjs",
+          "sha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd"
+        },
+        {
+          "path": "/tmp/tockteam-raycast-menu-compile-only-20261020-a.mjs",
+          "sha256": "9d9a95bf8ef5ef709a87d13ef3ab2e30d968bc12153452b59abce56171d0301f"
+        }
+      ]
+    },
+    "custody": {
+      "phase": "Complete; observations once-only",
+      "rows": [
+        {
+          "label": "raycast-svg-zero-geometry-parent-green-20261020-a",
+          "meta": {
+            "wrapper": 20155,
+            "rootGroup": 20156,
+            "log": "/tmp/raycast-svg-zero-geometry-parent-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-primitives-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "--test-timeout=180000",
+            "tests/user-raycast-svg-primitives-native.test.ts"
+          ],
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-primitives-native.test.ts",
+                "sha256": "9308745dfc20cd9576a719370ab2b36ff0e300d9463763cfcbb0fca324893148"
+              }
+            ],
+            "args": [
+              "--test",
+              "--test-timeout=180000",
+              "tests/user-raycast-svg-primitives-native.test.ts"
+            ]
+          },
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-parent-green-20261020-a.log",
+              "sha256": "eb9b2daa906fd7f43fff2fdc16ba5b30c70a547fbe38a72d68e132385ee00767"
+            },
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-parent-green-20261020-a-root.json",
+              "sha256": "085e67453d598f14c8e88cd3dfdff85ccacfce8bf77dda41032c03bae459cc1a"
+            },
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-parent-green-20261020-a-manifest.json",
+              "sha256": "7ee1c9f502e256a3f3e5e4e51600b4e71c467ba8059c11f2a5756befad25753e"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 20155,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 20156,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -20156,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-zero-geometry-final-parent-focused-20261020-a",
+          "meta": {
+            "wrapper": 20344,
+            "rootGroup": 20349,
+            "log": "/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a.log",
+            "files": [
+              "tests/user-raycast-svg-primitives-native.test.ts",
+              "tests/user-raycast-svg-bounds-native.test.ts",
+              "tests/user-raycast-svg-clip-native.test.ts",
+              "tests/user-raycast-svg-walk-native.test.ts",
+              "tests/user-raycast-svg-gradient-native.test.ts",
+              "tests/user-raycast-svg-image-native.test.ts",
+              "tests/user-raycast-svg-work-native.test.ts"
+            ]
+          },
+          "args": [
+            "--test",
+            "--test-concurrency=2",
+            "--test-timeout=180000",
+            "tests/user-raycast-svg-primitives-native.test.ts",
+            "tests/user-raycast-svg-bounds-native.test.ts",
+            "tests/user-raycast-svg-clip-native.test.ts",
+            "tests/user-raycast-svg-walk-native.test.ts",
+            "tests/user-raycast-svg-gradient-native.test.ts",
+            "tests/user-raycast-svg-image-native.test.ts",
+            "tests/user-raycast-svg-work-native.test.ts"
+          ],
+          "manifest": {
+            "files": [
+              {
+                "path": "tests/user-raycast-svg-primitives-native.test.ts",
+                "sha256": "c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7"
+              },
+              {
+                "path": "tests/user-raycast-svg-bounds-native.test.ts",
+                "sha256": "78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17"
+              },
+              {
+                "path": "tests/user-raycast-svg-clip-native.test.ts",
+                "sha256": "58e39776ee75716c33e4fc768d31a51da4ba8b1c1698420d152ad2e191e73785"
+              },
+              {
+                "path": "tests/user-raycast-svg-walk-native.test.ts",
+                "sha256": "6f6fc8e397db829049608c4adc885a52ea77a187ac36d84a77415d04e0a15322"
+              },
+              {
+                "path": "tests/user-raycast-svg-gradient-native.test.ts",
+                "sha256": "4f70bef4df88b9b1b870b9754ad5adc1382316a8423a19b9acb989d9b92867b2"
+              },
+              {
+                "path": "tests/user-raycast-svg-image-native.test.ts",
+                "sha256": "809febb6f3e9c2537c993c1f76bcbc7bb3407ad7534b00225d4a6d4fb366be48"
+              },
+              {
+                "path": "tests/user-raycast-svg-work-native.test.ts",
+                "sha256": "f9c96d27e0aeb4489d99ac36760487c3cd49bf06c4ac4e362012212ede5c0cf1"
+              }
+            ],
+            "args": [
+              "--test",
+              "--test-concurrency=2",
+              "--test-timeout=180000",
+              "tests/user-raycast-svg-primitives-native.test.ts",
+              "tests/user-raycast-svg-bounds-native.test.ts",
+              "tests/user-raycast-svg-clip-native.test.ts",
+              "tests/user-raycast-svg-walk-native.test.ts",
+              "tests/user-raycast-svg-gradient-native.test.ts",
+              "tests/user-raycast-svg-image-native.test.ts",
+              "tests/user-raycast-svg-work-native.test.ts"
+            ]
+          },
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a.log",
+              "sha256": "2a93b96c05cfcf990ac0289a9ed031d13eaae55a72c9320efbfb0ad183d8f075"
+            },
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a-root.json",
+              "sha256": "bb9704184a52728b1c01604c35fcebc12cb69d78e0d51a3f356f5f5dc3b422a7"
+            },
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a-manifest.json",
+              "sha256": "22abf0841da63f847391a38250747249974597dee902e66c293418478db09135"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 20344,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 20349,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -20349,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-zero-geometry-final-parent-types-20261020-a",
+          "meta": {
+            "wrapper": 20345,
+            "rootGroup": 20347,
+            "log": "/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a.log",
+            "files": []
+          },
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--noEmit",
+            "--pretty",
+            "false"
+          ],
+          "manifest": {
+            "files": [],
+            "args": [
+              "node_modules/typescript/bin/tsc",
+              "--noEmit",
+              "--pretty",
+              "false"
+            ]
+          },
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a-root.json",
+              "sha256": "3edfbbe3ef264c496f23c21acd9fedca484e43cfa0f29a423941cecebc000244"
+            },
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a-manifest.json",
+              "sha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 20345,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 20347,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -20347,
+              "result": "ESRCH"
+            }
+          ]
+        },
+        {
+          "label": "raycast-svg-zero-geometry-final-parent-compile-20261020-a",
+          "meta": {
+            "wrapper": 20346,
+            "rootGroup": 20348,
+            "log": "/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a.log",
+            "files": []
+          },
+          "args": [
+            "/tmp/tockteam-raycast-menu-compile-only-20261020-a.mjs"
+          ],
+          "manifest": {
+            "files": [],
+            "args": [
+              "/tmp/tockteam-raycast-menu-compile-only-20261020-a.mjs"
+            ]
+          },
+          "artifacts": [
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a.log",
+              "sha256": "4f1a6469cf6f9695a647d3ece044bf6e26a66332bf13aa9d3ef3c3e38c0d17ab"
+            },
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a-root.json",
+              "sha256": "dca73c015da42afafe237db2513f891c1684c22fb43161b3eba51fc57a18bbfa"
+            },
+            {
+              "path": "/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a-manifest.json",
+              "sha256": "bc9b5778d9b1fcc084c258f9e20a3d45b85a2a2bc68cd7d11d69e125139cb5b9"
+            }
+          ],
+          "probes": [
+            {
+              "pid": 20346,
+              "result": "ESRCH"
+            },
+            {
+              "pid": 20348,
+              "result": "ESRCH"
+            },
+            {
+              "pid": -20348,
+              "result": "ESRCH"
+            }
+          ]
+        }
+      ]
+    },
+    "terminalResults": {
+      "focusedTests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "typecheckExit": 0,
+      "compileExit": 0,
+      "provenance": "Exit statuses observed in the parent tool completions; retained logs and manifests embedded below"
+    },
+    "vectors": {
+      "primitives": 44,
+      "bounds": 34,
+      "clip": 23,
+      "walk": 78,
+      "gradients": 42,
+      "images": 27,
+      "work": 14,
+      "total": 262
+    },
+    "compiledBinary": {
+      "compiled": true,
+      "architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "bytes": 509632,
+      "sha256": "ce6bd65c7254647989f04579d767fff2fbc55110eda57219a22cf3fe0d791440",
+      "loaded": false
+    },
+    "selectedPinsAreCompleteTransitiveGraph": false
+  },
+  "freshIndependentReview": {
+    "review": {
+      "type": "independent finite data-helper review",
+      "baseCommit": "92554e85aba0429e18934b986e153c8edc0586b9",
+      "scope": [
+        "src/user-raycast-menu-svg-primitives.h",
+        "tests/user-raycast-svg-primitives-native.test.ts"
+      ],
+      "confirmedFindingCount": 0,
+      "findings": [],
+      "referencesApplied": [
+        "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+      ],
+      "assessment": {
+        "correctness": "The new Purpose::Geometry path retains positioned zero-size rectangles and ellipses while sharing the existing finite viewport, length, radius, endpoint, and extrema validation. The default remains Purpose::Paint, and its early empty-shape returns preserve existing paint behavior.",
+        "simplification": "The explicit enum makes the two policies legible at the call site and changes only the existing early-return conditions; no material structural regression was found in this scope.",
+        "security": "The change consumes the already validated closed SVG model and adds no authority, I/O, or trust boundary. Geometry mode still passes through the existing numeric and coordinate bounds.",
+        "performance": "The added work is limited to enum comparisons and existing validation for a requested geometry mode; the default paint path retains its early exits."
+      },
+      "verdict": "correct within the reviewed scope"
+    },
+    "verification": {
+      "command": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-zero-geometry-fresh-independent-20261020-a --test --test-concurrency=1 --test-timeout=180000 tests/user-raycast-svg-primitives-native.test.ts tests/user-raycast-svg-bounds-native.test.ts > /tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-terminal.log 2>&1",
+      "argv": [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "/tmp/tockteam-raycast-swatch-run.mjs",
+        "raycast-svg-zero-geometry-fresh-independent-20261020-a",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=180000",
+        "tests/user-raycast-svg-primitives-native.test.ts",
+        "tests/user-raycast-svg-bounds-native.test.ts"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "host": {
+        "platform": "darwin",
+        "arch": "arm64"
+      },
+      "runtime": {
+        "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "version": "v24.20.0",
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      "testCounts": {
+        "tests": 2,
+        "suites": 0,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "passingTestNames": [
+        "native SVG geometric bounds include actual primitive and curve extents",
+        "native SVG primitive resolver matches the validated host geometry model"
+      ],
+      "fixtureCleanupEvidence": [
+        "ℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-pcdjQN.noindex (dev=16777234, ino=479807466) identity-checked then removed; compiler groups [21220] and reader groups [21226] retired by runOwned",
+        "ℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-primitives-XJSPw6.noindex (dev=16777234, ino=479807480) identity-checked then removed; compiler groups [21229] and reader groups [21232] retired by runOwned"
+      ],
+      "boundsFixtureCompilation": "universal arm64+x86_64 compile; execution occurred on the arm64 host",
+      "primitiveFixtureCompilation": "host-architecture compile and execution on the arm64 host",
+      "coverage": "Foundation schema and analytical math only; the fixture output explicitly excludes CoreGraphics, AppKit drawing, fonts, image decoding, and draw APIs."
+    },
+    "selectedInputSnapshots": {
+      "count": 30,
+      "unchangedBetweenPreAndPost": true,
+      "changedPaths": [],
+      "pre": {
+        "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-pre.json",
+        "generatedAt": "2026-10-19T23:14:22.008Z",
+        "runtimeVersion": "v24.20.0",
+        "entries": [
+          {
+            "path": "/Users/taowang/projects/tockteam/AGENTS.md",
+            "bytes": 16262,
+            "sha256": "55f125379ad79111ef44da5e30850829bb4184b36324056b9760c75e377b6e2a"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-primitives.h",
+            "bytes": 7309,
+            "sha256": "99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg-primitives-native.test.ts",
+            "bytes": 19717,
+            "sha256": "c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-bounds.h",
+            "bytes": 9523,
+            "sha256": "8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg-bounds-native.test.ts",
+            "bytes": 14308,
+            "sha256": "78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg.h",
+            "bytes": 20746,
+            "sha256": "7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-raster.h",
+            "bytes": 13150,
+            "sha256": "1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-geometry.h",
+            "bytes": 2765,
+            "sha256": "40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-walk.h",
+            "bytes": 14258,
+            "sha256": "a3a8e4fb59b17fb244eb88fd567d598c7e16546038e0916eb2a7f24e6a33fa2d"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-model.ts",
+            "bytes": 13111,
+            "sha256": "aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-palette.ts",
+            "bytes": 2938,
+            "sha256": "2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-geometry.ts",
+            "bytes": 4890,
+            "sha256": "4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-path.ts",
+            "bytes": 6754,
+            "sha256": "b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-values.ts",
+            "bytes": 3088,
+            "sha256": "df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-style.ts",
+            "bytes": 7345,
+            "sha256": "520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-image-data.ts",
+            "bytes": 3014,
+            "sha256": "2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+            "bytes": 5107,
+            "sha256": "20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+            "bytes": 17119,
+            "sha256": "74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+            "bytes": 5598,
+            "sha256": "0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-applications-build.mjs",
+            "bytes": 3165,
+            "sha256": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+            "bytes": 1418,
+            "sha256": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/package.json",
+            "bytes": 12367,
+            "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/pnpm-lock.yaml",
+            "bytes": 579061,
+            "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457"
+          },
+          {
+            "path": "/tmp/tockteam-raycast-swatch-run.mjs",
+            "bytes": 1240,
+            "sha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd"
+          },
+          {
+            "path": "/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs",
+            "bytes": 2018,
+            "sha256": "5a7a31aeb73ba2b894fed3dff8db05d1c8e72d18cba44530bac82a717a739cde"
+          },
+          {
+            "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+            "bytes": 25105,
+            "sha256": "84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130"
+          },
+          {
+            "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+            "bytes": 4631,
+            "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"
+          },
+          {
+            "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+            "bytes": 7685,
+            "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"
+          },
+          {
+            "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+            "bytes": 6484,
+            "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "bytes": 121911744,
+            "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+          }
+        ]
+      },
+      "post": {
+        "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-post.json",
+        "generatedAt": "2026-10-19T23:15:39.633Z",
+        "runtimeVersion": "v24.20.0",
+        "entries": [
+          {
+            "path": "/Users/taowang/projects/tockteam/AGENTS.md",
+            "bytes": 16262,
+            "sha256": "55f125379ad79111ef44da5e30850829bb4184b36324056b9760c75e377b6e2a"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-primitives.h",
+            "bytes": 7309,
+            "sha256": "99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg-primitives-native.test.ts",
+            "bytes": 19717,
+            "sha256": "c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-bounds.h",
+            "bytes": 9523,
+            "sha256": "8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/tests/user-raycast-svg-bounds-native.test.ts",
+            "bytes": 14308,
+            "sha256": "78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg.h",
+            "bytes": 20746,
+            "sha256": "7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-raster.h",
+            "bytes": 13150,
+            "sha256": "1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-geometry.h",
+            "bytes": 2765,
+            "sha256": "40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-walk.h",
+            "bytes": 14258,
+            "sha256": "a3a8e4fb59b17fb244eb88fd567d598c7e16546038e0916eb2a7f24e6a33fa2d"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-model.ts",
+            "bytes": 13111,
+            "sha256": "aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-palette.ts",
+            "bytes": 2938,
+            "sha256": "2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-geometry.ts",
+            "bytes": 4890,
+            "sha256": "4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-path.ts",
+            "bytes": 6754,
+            "sha256": "b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-values.ts",
+            "bytes": 3088,
+            "sha256": "df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-style.ts",
+            "bytes": 7345,
+            "sha256": "520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-menu-image-data.ts",
+            "bytes": 3014,
+            "sha256": "2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg.ts",
+            "bytes": 5107,
+            "sha256": "20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts",
+            "bytes": 17119,
+            "sha256": "74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts",
+            "bytes": 5598,
+            "sha256": "0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-applications-build.mjs",
+            "bytes": 3165,
+            "sha256": "67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+            "bytes": 1418,
+            "sha256": "d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/package.json",
+            "bytes": 12367,
+            "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/pnpm-lock.yaml",
+            "bytes": 579061,
+            "sha256": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457"
+          },
+          {
+            "path": "/tmp/tockteam-raycast-swatch-run.mjs",
+            "bytes": 1240,
+            "sha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd"
+          },
+          {
+            "path": "/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs",
+            "bytes": 2018,
+            "sha256": "5a7a31aeb73ba2b894fed3dff8db05d1c8e72d18cba44530bac82a717a739cde"
+          },
+          {
+            "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+            "bytes": 25105,
+            "sha256": "84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130"
+          },
+          {
+            "path": "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+            "bytes": 4631,
+            "sha256": "874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993"
+          },
+          {
+            "path": "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+            "bytes": 7685,
+            "sha256": "08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140"
+          },
+          {
+            "path": "/Users/taowang/.agents/skills/review/references/performance-optimization.md",
+            "bytes": 6484,
+            "sha256": "d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9"
+          },
+          {
+            "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+            "bytes": 121911744,
+            "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+          }
+        ]
+      }
+    },
+    "custody": {
+      "rootMetadataPath": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-root.json",
+      "wrapperPid": 21217,
+      "rootPid": 21218,
+      "auditedOnceAfterTerminal": [
+        {
+          "name": "wrapperPid",
+          "pid": 21217,
+          "result": "absent",
+          "errorCode": "ESRCH"
+        },
+        {
+          "name": "rootPid",
+          "pid": 21218,
+          "result": "absent",
+          "errorCode": "ESRCH"
+        },
+        {
+          "name": "negativeRootGroup",
+          "pid": -21218,
+          "result": "absent",
+          "errorCode": "ESRCH"
+        }
+      ],
+      "auditAt": "2026-10-19T23:14:43.098Z"
+    },
+    "artifacts": [
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-pre.json",
+        "bytes": 6064,
+        "sha256": "485eb626e42309521ab9df4acb6018308a5a3ca5a696bcb38b5a615b25984dd8"
+      },
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-post.json",
+        "bytes": 6065,
+        "sha256": "8b39a659bc5cac525a0c198c9492bf4774b60a396dfcd9511bd36645591f5ccd"
+      },
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-terminal.log",
+        "bytes": 115,
+        "sha256": "331ba016a513e019882ce07eeaf7d6f93ba4f3c998e84296616a80c2cec53012"
+      },
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a.log",
+        "bytes": 1120,
+        "sha256": "6155d759cb0d8a6acbf94af135743a3ff5cc4ff98c59217677f3454d6262538c"
+      },
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-manifest.json",
+        "bytes": 535,
+        "sha256": "56a45f3f9a3ce97a21936d642ab1dde14306f5d0f396b3ce2dd845016a86ba98"
+      },
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-root.json",
+        "bytes": 246,
+        "sha256": "ca9857c7ca09a517671b57417215ea5d4901acd6996fd2230afbf652f41b4196"
+      },
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-custody.json",
+        "bytes": 506,
+        "sha256": "520a7818679f30159209a682325cebc28dbecd483dca648afc6fc27677b19be0"
+      },
+      {
+        "path": "/tmp/tockteam-raycast-swatch-run.mjs",
+        "bytes": 1240,
+        "sha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd"
+      },
+      {
+        "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs",
+        "bytes": 2018,
+        "sha256": "5a7a31aeb73ba2b894fed3dff8db05d1c8e72d18cba44530bac82a717a739cde"
+      },
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-review-custody-audit.mjs",
+        "bytes": 915,
+        "sha256": "1edb797585ab1a518e8fb56ea1e17b802c82c090e47e5d59f9333aaac0a0c726"
+      },
+      {
+        "path": "/tmp/raycast-svg-zero-geometry-review-receipt.mjs",
+        "bytes": 7913,
+        "sha256": "fa7ca56105164dcb8ac608f561490209e725bca721d6ccfd3dd969d01fdfded1"
+      }
+    ],
+    "limitations": [
+      "This review covers only the finite private primitive resolver and its Foundation test fixture.",
+      "It does not establish full SVG production behavior, native CoreGraphics/AppKit drawing, font or image processing, GUI behavior, production build or staging, or broader repository test results.",
+      "The bounds fixture compiles for arm64 and x86_64 but executes only on the arm64 host; the primitive fixture compiles and executes on the arm64 host.",
+      "The 30 selected input pins are an explicit review snapshot, not a claim about the complete transitive dependency graph."
+    ]
+  },
+  "evidenceCorrections": [
+    {
+      "type": "Helper root-artifact digest transcription",
+      "status": "Original retained; append-only correction verifies current saved bytes only",
+      "original": "/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a.json",
+      "correction": "/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a-correction.json",
+      "timingLimit": "No separate saved evidence proves the historical root bytes. The parent integrity-check batch initially continued into its own explanatory comment and fresh verification before diagnosis; subsequent dependent steps fail fast."
+    },
+    {
+      "type": "Former reviewer optional integrity claims",
+      "status": "Rejected and replaced for final acceptance by the fresh independent review",
+      "original": "/tmp/raycast-svg-zero-geometry-independent-review-20261020-reviewer-a.json",
+      "correction": "/tmp/raycast-svg-zero-geometry-independent-review-20261020-reviewer-a-correction.json",
+      "rejectedClaims": "The SDKSettings and five package-tree digest values were copied literals, not measured. Their presence in the embedded historical receipt is not an accepted verification claim.",
+      "currentByteLimit": "The correction records current SDKSettings bytes only and establishes no historical SDK or package-tree identity."
+    }
+  ],
+  "limitations": [
+    "Selected 16 parent and 30 reviewer inputs are explicit snapshots, not a complete transitive graph.",
+    "Primitive fixture compiles and executes on host arm64; bounds fixture compiles arm64 and x86_64 but executes only on host arm64.",
+    "The universal production bridge was compiled but never loaded. No native drawing, pixel, font, image decoding, GUI, account, Keychain, clipboard or OS-input effect was executed.",
+    "Container bounds, production clip union/intersection, masks, fonts/text, special strokes, full SVG and all broader installed/human/37-group acceptance remain incomplete.",
+    "No worktree, push, profile or installed-app change. Restart Electron after a later approved build/install to view eventual drawing changes."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-source-20261020-a.json",
+      "bytes": 2513,
+      "sha256": "ba1ba14a3c40aadcb7b89b5165944b9344477bbf806e7bda977ad8a44a548497",
+      "content": "{\n  \"timing\": \"Before final parent launches; selected explicit inputs, not the complete transitive graph\",\n  \"pins\": [\n    {\n      \"path\": \"src/user-raycast-menu-svg-primitives.h\",\n      \"sha256\": \"99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-primitives-native.test.ts\",\n      \"sha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-bounds.h\",\n      \"sha256\": \"8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-walk.h\",\n      \"sha256\": \"a3a8e4fb59b17fb244eb88fd567d598c7e16546038e0916eb2a7f24e6a33fa2d\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-clip.h\",\n      \"sha256\": \"42d1d1afacb684df8807934c13de72db22481e1e2123b9ab425f09a92cc689bf\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-gradient.h\",\n      \"sha256\": \"548e9ce9b07f650f314565201453a26d6881afae3a1f98f45709cc97e329fe0e\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-image.h\",\n      \"sha256\": \"1405093840151175a802f66632bd95bad8d11b96894f57530f4a0c9d67198b82\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-style.h\",\n      \"sha256\": \"83baada6b877af2c2c234f67a1f8e2d8ae8a9b37c7c30068768ac8a54f22c654\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg.h\",\n      \"sha256\": \"7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-geometry.h\",\n      \"sha256\": \"40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-draw.h\",\n      \"sha256\": \"718eafe46b03b37530c29919dfc1615fdae1af323c0a76de82ec36b52ae7f823\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-native.mm\",\n      \"sha256\": \"c9191f353ae94a62e76f485aaa89bc73f2339ef174cc8dc2f6143bcde5f0801f\"\n    },\n    {\n      \"path\": \"scripts/user-raycast-menu-build.mjs\",\n      \"sha256\": \"d8c9de4fd5841fd9a4e74dac2a12da0befd7eb0f4e58e693ee8ffdf8777e7e03\"\n    },\n    {\n      \"path\": \".stage/node-runtime/bin/node\",\n      \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n    },\n    {\n      \"path\": \"/tmp/tockteam-raycast-swatch-run.mjs\",\n      \"sha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\"\n    },\n    {\n      \"path\": \"/tmp/tockteam-raycast-menu-compile-only-20261020-a.mjs\",\n      \"sha256\": \"9d9a95bf8ef5ef709a87d13ef3ab2e30d968bc12153452b59abce56171d0301f\"\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-custody-20261020-a.json",
+      "bytes": 8520,
+      "sha256": "d11da6c07413e18142dcab3769e9f9624d9e66497c42a3d25ac09bfb57e441ed",
+      "content": "{\n  \"phase\": \"Complete; observations once-only\",\n  \"rows\": [\n    {\n      \"label\": \"raycast-svg-zero-geometry-parent-green-20261020-a\",\n      \"meta\": {\n        \"wrapper\": 20155,\n        \"rootGroup\": 20156,\n        \"log\": \"/tmp/raycast-svg-zero-geometry-parent-green-20261020-a.log\",\n        \"files\": [\n          \"tests/user-raycast-svg-primitives-native.test.ts\"\n        ]\n      },\n      \"args\": [\n        \"--test\",\n        \"--test-timeout=180000\",\n        \"tests/user-raycast-svg-primitives-native.test.ts\"\n      ],\n      \"manifest\": {\n        \"files\": [\n          {\n            \"path\": \"tests/user-raycast-svg-primitives-native.test.ts\",\n            \"sha256\": \"9308745dfc20cd9576a719370ab2b36ff0e300d9463763cfcbb0fca324893148\"\n          }\n        ],\n        \"args\": [\n          \"--test\",\n          \"--test-timeout=180000\",\n          \"tests/user-raycast-svg-primitives-native.test.ts\"\n        ]\n      },\n      \"artifacts\": [\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-parent-green-20261020-a.log\",\n          \"sha256\": \"eb9b2daa906fd7f43fff2fdc16ba5b30c70a547fbe38a72d68e132385ee00767\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-parent-green-20261020-a-root.json\",\n          \"sha256\": \"085e67453d598f14c8e88cd3dfdff85ccacfce8bf77dda41032c03bae459cc1a\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-parent-green-20261020-a-manifest.json\",\n          \"sha256\": \"7ee1c9f502e256a3f3e5e4e51600b4e71c467ba8059c11f2a5756befad25753e\"\n        }\n      ],\n      \"probes\": [\n        {\n          \"pid\": 20155,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"pid\": 20156,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"pid\": -20156,\n          \"result\": \"ESRCH\"\n        }\n      ]\n    },\n    {\n      \"label\": \"raycast-svg-zero-geometry-final-parent-focused-20261020-a\",\n      \"meta\": {\n        \"wrapper\": 20344,\n        \"rootGroup\": 20349,\n        \"log\": \"/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a.log\",\n        \"files\": [\n          \"tests/user-raycast-svg-primitives-native.test.ts\",\n          \"tests/user-raycast-svg-bounds-native.test.ts\",\n          \"tests/user-raycast-svg-clip-native.test.ts\",\n          \"tests/user-raycast-svg-walk-native.test.ts\",\n          \"tests/user-raycast-svg-gradient-native.test.ts\",\n          \"tests/user-raycast-svg-image-native.test.ts\",\n          \"tests/user-raycast-svg-work-native.test.ts\"\n        ]\n      },\n      \"args\": [\n        \"--test\",\n        \"--test-concurrency=2\",\n        \"--test-timeout=180000\",\n        \"tests/user-raycast-svg-primitives-native.test.ts\",\n        \"tests/user-raycast-svg-bounds-native.test.ts\",\n        \"tests/user-raycast-svg-clip-native.test.ts\",\n        \"tests/user-raycast-svg-walk-native.test.ts\",\n        \"tests/user-raycast-svg-gradient-native.test.ts\",\n        \"tests/user-raycast-svg-image-native.test.ts\",\n        \"tests/user-raycast-svg-work-native.test.ts\"\n      ],\n      \"manifest\": {\n        \"files\": [\n          {\n            \"path\": \"tests/user-raycast-svg-primitives-native.test.ts\",\n            \"sha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n          },\n          {\n            \"path\": \"tests/user-raycast-svg-bounds-native.test.ts\",\n            \"sha256\": \"78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17\"\n          },\n          {\n            \"path\": \"tests/user-raycast-svg-clip-native.test.ts\",\n            \"sha256\": \"58e39776ee75716c33e4fc768d31a51da4ba8b1c1698420d152ad2e191e73785\"\n          },\n          {\n            \"path\": \"tests/user-raycast-svg-walk-native.test.ts\",\n            \"sha256\": \"6f6fc8e397db829049608c4adc885a52ea77a187ac36d84a77415d04e0a15322\"\n          },\n          {\n            \"path\": \"tests/user-raycast-svg-gradient-native.test.ts\",\n            \"sha256\": \"4f70bef4df88b9b1b870b9754ad5adc1382316a8423a19b9acb989d9b92867b2\"\n          },\n          {\n            \"path\": \"tests/user-raycast-svg-image-native.test.ts\",\n            \"sha256\": \"809febb6f3e9c2537c993c1f76bcbc7bb3407ad7534b00225d4a6d4fb366be48\"\n          },\n          {\n            \"path\": \"tests/user-raycast-svg-work-native.test.ts\",\n            \"sha256\": \"f9c96d27e0aeb4489d99ac36760487c3cd49bf06c4ac4e362012212ede5c0cf1\"\n          }\n        ],\n        \"args\": [\n          \"--test\",\n          \"--test-concurrency=2\",\n          \"--test-timeout=180000\",\n          \"tests/user-raycast-svg-primitives-native.test.ts\",\n          \"tests/user-raycast-svg-bounds-native.test.ts\",\n          \"tests/user-raycast-svg-clip-native.test.ts\",\n          \"tests/user-raycast-svg-walk-native.test.ts\",\n          \"tests/user-raycast-svg-gradient-native.test.ts\",\n          \"tests/user-raycast-svg-image-native.test.ts\",\n          \"tests/user-raycast-svg-work-native.test.ts\"\n        ]\n      },\n      \"artifacts\": [\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a.log\",\n          \"sha256\": \"2a93b96c05cfcf990ac0289a9ed031d13eaae55a72c9320efbfb0ad183d8f075\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a-root.json\",\n          \"sha256\": \"bb9704184a52728b1c01604c35fcebc12cb69d78e0d51a3f356f5f5dc3b422a7\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a-manifest.json\",\n          \"sha256\": \"22abf0841da63f847391a38250747249974597dee902e66c293418478db09135\"\n        }\n      ],\n      \"probes\": [\n        {\n          \"pid\": 20344,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"pid\": 20349,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"pid\": -20349,\n          \"result\": \"ESRCH\"\n        }\n      ]\n    },\n    {\n      \"label\": \"raycast-svg-zero-geometry-final-parent-types-20261020-a\",\n      \"meta\": {\n        \"wrapper\": 20345,\n        \"rootGroup\": 20347,\n        \"log\": \"/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a.log\",\n        \"files\": []\n      },\n      \"args\": [\n        \"node_modules/typescript/bin/tsc\",\n        \"--noEmit\",\n        \"--pretty\",\n        \"false\"\n      ],\n      \"manifest\": {\n        \"files\": [],\n        \"args\": [\n          \"node_modules/typescript/bin/tsc\",\n          \"--noEmit\",\n          \"--pretty\",\n          \"false\"\n        ]\n      },\n      \"artifacts\": [\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a.log\",\n          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a-root.json\",\n          \"sha256\": \"3edfbbe3ef264c496f23c21acd9fedca484e43cfa0f29a423941cecebc000244\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a-manifest.json\",\n          \"sha256\": \"af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d\"\n        }\n      ],\n      \"probes\": [\n        {\n          \"pid\": 20345,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"pid\": 20347,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"pid\": -20347,\n          \"result\": \"ESRCH\"\n        }\n      ]\n    },\n    {\n      \"label\": \"raycast-svg-zero-geometry-final-parent-compile-20261020-a\",\n      \"meta\": {\n        \"wrapper\": 20346,\n        \"rootGroup\": 20348,\n        \"log\": \"/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a.log\",\n        \"files\": []\n      },\n      \"args\": [\n        \"/tmp/tockteam-raycast-menu-compile-only-20261020-a.mjs\"\n      ],\n      \"manifest\": {\n        \"files\": [],\n        \"args\": [\n          \"/tmp/tockteam-raycast-menu-compile-only-20261020-a.mjs\"\n        ]\n      },\n      \"artifacts\": [\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a.log\",\n          \"sha256\": \"4f1a6469cf6f9695a647d3ece044bf6e26a66332bf13aa9d3ef3c3e38c0d17ab\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a-root.json\",\n          \"sha256\": \"dca73c015da42afafe237db2513f891c1684c22fb43161b3eba51fc57a18bbfa\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a-manifest.json\",\n          \"sha256\": \"bc9b5778d9b1fcc084c258f9e20a3d45b85a2a2bc68cd7d11d69e125139cb5b9\"\n        }\n      ],\n      \"probes\": [\n        {\n          \"pid\": 20346,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"pid\": 20348,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"pid\": -20348,\n          \"result\": \"ESRCH\"\n        }\n      ]\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-parent-green-20261020-a.log",
+      "bytes": 624,
+      "sha256": "eb9b2daa906fd7f43fff2fdc16ba5b30c70a547fbe38a72d68e132385ee00767",
+      "content": "✔ native SVG primitive resolver matches the validated host geometry model (847.118666ms)\nℹ 29 host-model vectors passed through Foundation native schema validation before geometry resolution; no CoreGraphics, AppKit, font, image decoding, or draw APIs\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-primitives-BwQRHV.noindex (dev=16777234, ino=479806043) identity-checked then removed; compiler groups [20158] and reader groups [20161] retired by runOwned\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 922.477167\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-parent-green-20261020-a-root.json",
+      "bytes": 189,
+      "sha256": "085e67453d598f14c8e88cd3dfdff85ccacfce8bf77dda41032c03bae459cc1a",
+      "content": "{\n  \"wrapper\": 20155,\n  \"rootGroup\": 20156,\n  \"log\": \"/tmp/raycast-svg-zero-geometry-parent-green-20261020-a.log\",\n  \"files\": [\n    \"tests/user-raycast-svg-primitives-native.test.ts\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-parent-green-20261020-a-manifest.json",
+      "bytes": 297,
+      "sha256": "7ee1c9f502e256a3f3e5e4e51600b4e71c467ba8059c11f2a5756befad25753e",
+      "content": "{\n  \"files\": [\n    {\n      \"path\": \"tests/user-raycast-svg-primitives-native.test.ts\",\n      \"sha256\": \"9308745dfc20cd9576a719370ab2b36ff0e300d9463763cfcbb0fca324893148\"\n    }\n  ],\n  \"args\": [\n    \"--test\",\n    \"--test-timeout=180000\",\n    \"tests/user-raycast-svg-primitives-native.test.ts\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a.log",
+      "bytes": 3531,
+      "sha256": "2a93b96c05cfcf990ac0289a9ed031d13eaae55a72c9320efbfb0ad183d8f075",
+      "content": "✔ native SVG geometric bounds include actual primitive and curve extents (1702.232083ms)\nℹ 34 Host SVG vectors passed through Foundation schema validation before native bounds resolution; no CoreGraphics, AppKit, font, image, or drawing APIs\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-knoSIp.noindex (dev=16777234, ino=479806352) identity-checked then removed; compiler groups [20354] and reader groups [20365] retired by runOwned\n✔ native SVG clip reference resolves bounded coordinate regions and definition context (2258.302833ms)\nℹ 23 Host and explicit copy-scope clip metadata vectors; no subtree traversal or drawing API\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-clip-expanded-FfVNAO.noindex (dev=16777234, ino=479806355) identity-checked then removed; compiler groups [20355] and reader groups [20368] retired by runOwned\n✔ native SVG linear gradients resolve normalized paint and object-bounds mapping (1751.451417ms)\nℹ 42 Host-model gradient data vectors through Foundation and geometry helpers; no CoreGraphics, AppKit, font, image, or drawing APIs\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-gradient-CsCSo5.noindex (dev=16777234, ino=479806380) identity-checked then removed; compiler groups [20372] and reader groups [20388] retired by runOwned\n✔ native SVG image placement resolves intrinsic sizing, aspect fitting, and orientation (1784.41975ms)\nℹ 27 Host and strict-schema SVG image placement vectors through Foundation metadata reader; no image decoder or drawing API\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-image-placement-tFFrT9.noindex (dev=16777234, ino=479806401) identity-checked then removed; compiler groups [20377] and reader groups [20391] retired by runOwned\n✔ native SVG primitive resolver matches the validated host geometry model (801.940458ms)\nℹ 44 host-model vectors passed through Foundation native schema validation before geometry resolution; no CoreGraphics, AppKit, font, image decoding, or draw APIs\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-primitives-GcPT6l.noindex (dev=16777234, ino=479806422) identity-checked then removed; compiler groups [20393] and reader groups [20397] retired by runOwned\n✔ native SVG walker maps validated artwork and restores scopes on omission (1891.090125ms)\nℹ 78 Host-model vectors through Foundation and a data-only Sink; no CoreGraphics, AppKit, font, image, or drawing APIs\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-walk-JmvwuM.noindex (dev=16777234, ino=479806434) identity-checked then removed; compiler groups [20398] and reader groups [20409] retired by runOwned\n✔ native SVG dash-work admission is bounded from validated geometry (2120.735083ms)\nℹ 14 Host SVG vectors passed through strict Foundation model, style, primitive, and stroke stages to the data-only work helper; no CoreGraphics, AppKit, font query, image, or draw APIs\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-work-HopjMw.noindex (dev=16777234, ino=479806442) identity-checked then removed; compiler groups [20401] and reader groups [20412] retired by runOwned\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 6682.195333\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a-root.json",
+      "bytes": 504,
+      "sha256": "bb9704184a52728b1c01604c35fcebc12cb69d78e0d51a3f356f5f5dc3b422a7",
+      "content": "{\n  \"wrapper\": 20344,\n  \"rootGroup\": 20349,\n  \"log\": \"/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a.log\",\n  \"files\": [\n    \"tests/user-raycast-svg-primitives-native.test.ts\",\n    \"tests/user-raycast-svg-bounds-native.test.ts\",\n    \"tests/user-raycast-svg-clip-native.test.ts\",\n    \"tests/user-raycast-svg-walk-native.test.ts\",\n    \"tests/user-raycast-svg-gradient-native.test.ts\",\n    \"tests/user-raycast-svg-image-native.test.ts\",\n    \"tests/user-raycast-svg-work-native.test.ts\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-focused-20261020-a-manifest.json",
+      "bytes": 1575,
+      "sha256": "22abf0841da63f847391a38250747249974597dee902e66c293418478db09135",
+      "content": "{\n  \"files\": [\n    {\n      \"path\": \"tests/user-raycast-svg-primitives-native.test.ts\",\n      \"sha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-bounds-native.test.ts\",\n      \"sha256\": \"78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-clip-native.test.ts\",\n      \"sha256\": \"58e39776ee75716c33e4fc768d31a51da4ba8b1c1698420d152ad2e191e73785\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-walk-native.test.ts\",\n      \"sha256\": \"6f6fc8e397db829049608c4adc885a52ea77a187ac36d84a77415d04e0a15322\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-gradient-native.test.ts\",\n      \"sha256\": \"4f70bef4df88b9b1b870b9754ad5adc1382316a8423a19b9acb989d9b92867b2\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-image-native.test.ts\",\n      \"sha256\": \"809febb6f3e9c2537c993c1f76bcbc7bb3407ad7534b00225d4a6d4fb366be48\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-work-native.test.ts\",\n      \"sha256\": \"f9c96d27e0aeb4489d99ac36760487c3cd49bf06c4ac4e362012212ede5c0cf1\"\n    }\n  ],\n  \"args\": [\n    \"--test\",\n    \"--test-concurrency=2\",\n    \"--test-timeout=180000\",\n    \"tests/user-raycast-svg-primitives-native.test.ts\",\n    \"tests/user-raycast-svg-bounds-native.test.ts\",\n    \"tests/user-raycast-svg-clip-native.test.ts\",\n    \"tests/user-raycast-svg-walk-native.test.ts\",\n    \"tests/user-raycast-svg-gradient-native.test.ts\",\n    \"tests/user-raycast-svg-image-native.test.ts\",\n    \"tests/user-raycast-svg-work-native.test.ts\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content": ""
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a-root.json",
+      "bytes": 137,
+      "sha256": "3edfbbe3ef264c496f23c21acd9fedca484e43cfa0f29a423941cecebc000244",
+      "content": "{\n  \"wrapper\": 20345,\n  \"rootGroup\": 20347,\n  \"log\": \"/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a.log\",\n  \"files\": []\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-types-20261020-a-manifest.json",
+      "bytes": 118,
+      "sha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "content": "{\n  \"files\": [],\n  \"args\": [\n    \"node_modules/typescript/bin/tsc\",\n    \"--noEmit\",\n    \"--pretty\",\n    \"false\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a.log",
+      "bytes": 532,
+      "sha256": "4f1a6469cf6f9695a647d3ece044bf6e26a66332bf13aa9d3ef3c3e38c0d17ab",
+      "content": "{\"rootProcessGroup\":20348,\"root\":\"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-svg-compile-DR8izw.noindex\",\"dev\":16777234,\"ino\":479806345,\"scope\":\"Universal production bridge compilation only; module not loaded or constructed\"}\n{\"compiled\":true,\"architectures\":[\"arm64\",\"x86_64\"],\"bytes\":509632,\"sha256\":\"ce6bd65c7254647989f04579d767fff2fbc55110eda57219a22cf3fe0d791440\",\"loaded\":false}\n{\"removed\":\"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-menu-svg-compile-DR8izw.noindex\",\"identityChecked\":true}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a-root.json",
+      "bytes": 139,
+      "sha256": "dca73c015da42afafe237db2513f891c1684c22fb43161b3eba51fc57a18bbfa",
+      "content": "{\n  \"wrapper\": 20346,\n  \"rootGroup\": 20348,\n  \"log\": \"/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a.log\",\n  \"files\": []\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-final-parent-compile-20261020-a-manifest.json",
+      "bytes": 96,
+      "sha256": "bc9b5778d9b1fcc084c258f9e20a3d45b85a2a2bc68cd7d11d69e125139cb5b9",
+      "content": "{\n  \"files\": [],\n  \"args\": [\n    \"/tmp/tockteam-raycast-menu-compile-only-20261020-a.mjs\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-review-20261020-a.json",
+      "bytes": 21328,
+      "sha256": "30588fdf15bf9a11618f60216caeb61c5ac85619048d6d49a0c5884e726228fb",
+      "content": "{\n  \"review\": {\n    \"type\": \"independent finite data-helper review\",\n    \"baseCommit\": \"92554e85aba0429e18934b986e153c8edc0586b9\",\n    \"scope\": [\n      \"src/user-raycast-menu-svg-primitives.h\",\n      \"tests/user-raycast-svg-primitives-native.test.ts\"\n    ],\n    \"confirmedFindingCount\": 0,\n    \"findings\": [],\n    \"referencesApplied\": [\n      \"/Users/taowang/.agents/skills/review/references/code-simplification.md\",\n      \"/Users/taowang/.agents/skills/review/references/security-and-hardening.md\",\n      \"/Users/taowang/.agents/skills/review/references/performance-optimization.md\"\n    ],\n    \"assessment\": {\n      \"correctness\": \"The new Purpose::Geometry path retains positioned zero-size rectangles and ellipses while sharing the existing finite viewport, length, radius, endpoint, and extrema validation. The default remains Purpose::Paint, and its early empty-shape returns preserve existing paint behavior.\",\n      \"simplification\": \"The explicit enum makes the two policies legible at the call site and changes only the existing early-return conditions; no material structural regression was found in this scope.\",\n      \"security\": \"The change consumes the already validated closed SVG model and adds no authority, I/O, or trust boundary. Geometry mode still passes through the existing numeric and coordinate bounds.\",\n      \"performance\": \"The added work is limited to enum comparisons and existing validation for a requested geometry mode; the default paint path retains its early exits.\"\n    },\n    \"verdict\": \"correct within the reviewed scope\"\n  },\n  \"verification\": {\n    \"command\": \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-zero-geometry-fresh-independent-20261020-a --test --test-concurrency=1 --test-timeout=180000 tests/user-raycast-svg-primitives-native.test.ts tests/user-raycast-svg-bounds-native.test.ts > /tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-terminal.log 2>&1\",\n    \"argv\": [\n      \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n      \"/tmp/tockteam-raycast-swatch-run.mjs\",\n      \"raycast-svg-zero-geometry-fresh-independent-20261020-a\",\n      \"--test\",\n      \"--test-concurrency=1\",\n      \"--test-timeout=180000\",\n      \"tests/user-raycast-svg-primitives-native.test.ts\",\n      \"tests/user-raycast-svg-bounds-native.test.ts\"\n    ],\n    \"exitCode\": 0,\n    \"signal\": null,\n    \"host\": {\n      \"platform\": \"darwin\",\n      \"arch\": \"arm64\"\n    },\n    \"runtime\": {\n      \"path\": \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n      \"version\": \"v24.20.0\",\n      \"bytes\": 121911744,\n      \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n    },\n    \"testCounts\": {\n      \"tests\": 2,\n      \"suites\": 0,\n      \"pass\": 2,\n      \"fail\": 0,\n      \"cancelled\": 0,\n      \"skipped\": 0,\n      \"todo\": 0\n    },\n    \"passingTestNames\": [\n      \"native SVG geometric bounds include actual primitive and curve extents\",\n      \"native SVG primitive resolver matches the validated host geometry model\"\n    ],\n    \"fixtureCleanupEvidence\": [\n      \"ℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-pcdjQN.noindex (dev=16777234, ino=479807466) identity-checked then removed; compiler groups [21220] and reader groups [21226] retired by runOwned\",\n      \"ℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-primitives-XJSPw6.noindex (dev=16777234, ino=479807480) identity-checked then removed; compiler groups [21229] and reader groups [21232] retired by runOwned\"\n    ],\n    \"boundsFixtureCompilation\": \"universal arm64+x86_64 compile; execution occurred on the arm64 host\",\n    \"primitiveFixtureCompilation\": \"host-architecture compile and execution on the arm64 host\",\n    \"coverage\": \"Foundation schema and analytical math only; the fixture output explicitly excludes CoreGraphics, AppKit drawing, fonts, image decoding, and draw APIs.\"\n  },\n  \"selectedInputSnapshots\": {\n    \"count\": 30,\n    \"unchangedBetweenPreAndPost\": true,\n    \"changedPaths\": [],\n    \"pre\": {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-pre.json\",\n      \"generatedAt\": \"2026-10-19T23:14:22.008Z\",\n      \"runtimeVersion\": \"v24.20.0\",\n      \"entries\": [\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/AGENTS.md\",\n          \"bytes\": 16262,\n          \"sha256\": \"55f125379ad79111ef44da5e30850829bb4184b36324056b9760c75e377b6e2a\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-primitives.h\",\n          \"bytes\": 7309,\n          \"sha256\": \"99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/tests/user-raycast-svg-primitives-native.test.ts\",\n          \"bytes\": 19717,\n          \"sha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-bounds.h\",\n          \"bytes\": 9523,\n          \"sha256\": \"8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/tests/user-raycast-svg-bounds-native.test.ts\",\n          \"bytes\": 14308,\n          \"sha256\": \"78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg.h\",\n          \"bytes\": 20746,\n          \"sha256\": \"7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-raster.h\",\n          \"bytes\": 13150,\n          \"sha256\": \"1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-geometry.h\",\n          \"bytes\": 2765,\n          \"sha256\": \"40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-walk.h\",\n          \"bytes\": 14258,\n          \"sha256\": \"a3a8e4fb59b17fb244eb88fd567d598c7e16546038e0916eb2a7f24e6a33fa2d\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-model.ts\",\n          \"bytes\": 13111,\n          \"sha256\": \"aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-palette.ts\",\n          \"bytes\": 2938,\n          \"sha256\": \"2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-geometry.ts\",\n          \"bytes\": 4890,\n          \"sha256\": \"4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-path.ts\",\n          \"bytes\": 6754,\n          \"sha256\": \"b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-values.ts\",\n          \"bytes\": 3088,\n          \"sha256\": \"df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-style.ts\",\n          \"bytes\": 7345,\n          \"sha256\": \"520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-image-data.ts\",\n          \"bytes\": 3014,\n          \"sha256\": \"2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg.ts\",\n          \"bytes\": 5107,\n          \"sha256\": \"20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts\",\n          \"bytes\": 17119,\n          \"sha256\": \"74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts\",\n          \"bytes\": 5598,\n          \"sha256\": \"0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/scripts/user-raycast-applications-build.mjs\",\n          \"bytes\": 3165,\n          \"sha256\": \"67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs\",\n          \"bytes\": 1418,\n          \"sha256\": \"d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/package.json\",\n          \"bytes\": 12367,\n          \"sha256\": \"c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/pnpm-lock.yaml\",\n          \"bytes\": 579061,\n          \"sha256\": \"57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457\"\n        },\n        {\n          \"path\": \"/tmp/tockteam-raycast-swatch-run.mjs\",\n          \"bytes\": 1240,\n          \"sha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs\",\n          \"bytes\": 2018,\n          \"sha256\": \"5a7a31aeb73ba2b894fed3dff8db05d1c8e72d18cba44530bac82a717a739cde\"\n        },\n        {\n          \"path\": \"/Users/taowang/.agents/skills/review/SKILL.md\",\n          \"bytes\": 25105,\n          \"sha256\": \"84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130\"\n        },\n        {\n          \"path\": \"/Users/taowang/.agents/skills/review/references/code-simplification.md\",\n          \"bytes\": 4631,\n          \"sha256\": \"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993\"\n        },\n        {\n          \"path\": \"/Users/taowang/.agents/skills/review/references/security-and-hardening.md\",\n          \"bytes\": 7685,\n          \"sha256\": \"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140\"\n        },\n        {\n          \"path\": \"/Users/taowang/.agents/skills/review/references/performance-optimization.md\",\n          \"bytes\": 6484,\n          \"sha256\": \"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n          \"bytes\": 121911744,\n          \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n        }\n      ]\n    },\n    \"post\": {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-post.json\",\n      \"generatedAt\": \"2026-10-19T23:15:39.633Z\",\n      \"runtimeVersion\": \"v24.20.0\",\n      \"entries\": [\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/AGENTS.md\",\n          \"bytes\": 16262,\n          \"sha256\": \"55f125379ad79111ef44da5e30850829bb4184b36324056b9760c75e377b6e2a\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-primitives.h\",\n          \"bytes\": 7309,\n          \"sha256\": \"99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/tests/user-raycast-svg-primitives-native.test.ts\",\n          \"bytes\": 19717,\n          \"sha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-bounds.h\",\n          \"bytes\": 9523,\n          \"sha256\": \"8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/tests/user-raycast-svg-bounds-native.test.ts\",\n          \"bytes\": 14308,\n          \"sha256\": \"78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg.h\",\n          \"bytes\": 20746,\n          \"sha256\": \"7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-raster.h\",\n          \"bytes\": 13150,\n          \"sha256\": \"1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-geometry.h\",\n          \"bytes\": 2765,\n          \"sha256\": \"40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-walk.h\",\n          \"bytes\": 14258,\n          \"sha256\": \"a3a8e4fb59b17fb244eb88fd567d598c7e16546038e0916eb2a7f24e6a33fa2d\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-model.ts\",\n          \"bytes\": 13111,\n          \"sha256\": \"aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-palette.ts\",\n          \"bytes\": 2938,\n          \"sha256\": \"2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-geometry.ts\",\n          \"bytes\": 4890,\n          \"sha256\": \"4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-path.ts\",\n          \"bytes\": 6754,\n          \"sha256\": \"b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-values.ts\",\n          \"bytes\": 3088,\n          \"sha256\": \"df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-style.ts\",\n          \"bytes\": 7345,\n          \"sha256\": \"520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-image-data.ts\",\n          \"bytes\": 3014,\n          \"sha256\": \"2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg.ts\",\n          \"bytes\": 5107,\n          \"sha256\": \"20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts\",\n          \"bytes\": 17119,\n          \"sha256\": \"74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts\",\n          \"bytes\": 5598,\n          \"sha256\": \"0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/scripts/user-raycast-applications-build.mjs\",\n          \"bytes\": 3165,\n          \"sha256\": \"67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs\",\n          \"bytes\": 1418,\n          \"sha256\": \"d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/package.json\",\n          \"bytes\": 12367,\n          \"sha256\": \"c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/pnpm-lock.yaml\",\n          \"bytes\": 579061,\n          \"sha256\": \"57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457\"\n        },\n        {\n          \"path\": \"/tmp/tockteam-raycast-swatch-run.mjs\",\n          \"bytes\": 1240,\n          \"sha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\"\n        },\n        {\n          \"path\": \"/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs\",\n          \"bytes\": 2018,\n          \"sha256\": \"5a7a31aeb73ba2b894fed3dff8db05d1c8e72d18cba44530bac82a717a739cde\"\n        },\n        {\n          \"path\": \"/Users/taowang/.agents/skills/review/SKILL.md\",\n          \"bytes\": 25105,\n          \"sha256\": \"84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130\"\n        },\n        {\n          \"path\": \"/Users/taowang/.agents/skills/review/references/code-simplification.md\",\n          \"bytes\": 4631,\n          \"sha256\": \"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993\"\n        },\n        {\n          \"path\": \"/Users/taowang/.agents/skills/review/references/security-and-hardening.md\",\n          \"bytes\": 7685,\n          \"sha256\": \"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140\"\n        },\n        {\n          \"path\": \"/Users/taowang/.agents/skills/review/references/performance-optimization.md\",\n          \"bytes\": 6484,\n          \"sha256\": \"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9\"\n        },\n        {\n          \"path\": \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n          \"bytes\": 121911744,\n          \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n        }\n      ]\n    }\n  },\n  \"custody\": {\n    \"rootMetadataPath\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-root.json\",\n    \"wrapperPid\": 21217,\n    \"rootPid\": 21218,\n    \"auditedOnceAfterTerminal\": [\n      {\n        \"name\": \"wrapperPid\",\n        \"pid\": 21217,\n        \"result\": \"absent\",\n        \"errorCode\": \"ESRCH\"\n      },\n      {\n        \"name\": \"rootPid\",\n        \"pid\": 21218,\n        \"result\": \"absent\",\n        \"errorCode\": \"ESRCH\"\n      },\n      {\n        \"name\": \"negativeRootGroup\",\n        \"pid\": -21218,\n        \"result\": \"absent\",\n        \"errorCode\": \"ESRCH\"\n      }\n    ],\n    \"auditAt\": \"2026-10-19T23:14:43.098Z\"\n  },\n  \"artifacts\": [\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-pre.json\",\n      \"bytes\": 6064,\n      \"sha256\": \"485eb626e42309521ab9df4acb6018308a5a3ca5a696bcb38b5a615b25984dd8\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-post.json\",\n      \"bytes\": 6065,\n      \"sha256\": \"8b39a659bc5cac525a0c198c9492bf4774b60a396dfcd9511bd36645591f5ccd\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-terminal.log\",\n      \"bytes\": 115,\n      \"sha256\": \"331ba016a513e019882ce07eeaf7d6f93ba4f3c998e84296616a80c2cec53012\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a.log\",\n      \"bytes\": 1120,\n      \"sha256\": \"6155d759cb0d8a6acbf94af135743a3ff5cc4ff98c59217677f3454d6262538c\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-manifest.json\",\n      \"bytes\": 535,\n      \"sha256\": \"56a45f3f9a3ce97a21936d642ab1dde14306f5d0f396b3ce2dd845016a86ba98\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-root.json\",\n      \"bytes\": 246,\n      \"sha256\": \"ca9857c7ca09a517671b57417215ea5d4901acd6996fd2230afbf652f41b4196\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-custody.json\",\n      \"bytes\": 506,\n      \"sha256\": \"520a7818679f30159209a682325cebc28dbecd483dca648afc6fc27677b19be0\"\n    },\n    {\n      \"path\": \"/tmp/tockteam-raycast-swatch-run.mjs\",\n      \"bytes\": 1240,\n      \"sha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n      \"bytes\": 121911744,\n      \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs\",\n      \"bytes\": 2018,\n      \"sha256\": \"5a7a31aeb73ba2b894fed3dff8db05d1c8e72d18cba44530bac82a717a739cde\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-review-custody-audit.mjs\",\n      \"bytes\": 915,\n      \"sha256\": \"1edb797585ab1a518e8fb56ea1e17b802c82c090e47e5d59f9333aaac0a0c726\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-review-receipt.mjs\",\n      \"bytes\": 7913,\n      \"sha256\": \"fa7ca56105164dcb8ac608f561490209e725bca721d6ccfd3dd969d01fdfded1\"\n    }\n  ],\n  \"limitations\": [\n    \"This review covers only the finite private primitive resolver and its Foundation test fixture.\",\n    \"It does not establish full SVG production behavior, native CoreGraphics/AppKit drawing, font or image processing, GUI behavior, production build or staging, or broader repository test results.\",\n    \"The bounds fixture compiles for arm64 and x86_64 but executes only on the arm64 host; the primitive fixture compiles and executes on the arm64 host.\",\n    \"The 30 selected input pins are an explicit review snapshot, not a claim about the complete transitive dependency graph.\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-pre.json",
+      "bytes": 6064,
+      "sha256": "485eb626e42309521ab9df4acb6018308a5a3ca5a696bcb38b5a615b25984dd8",
+      "content": "{\n  \"snapshot\": \"pre\",\n  \"generatedAt\": \"2026-10-19T23:14:22.008Z\",\n  \"runtimeVersion\": \"v24.20.0\",\n  \"entries\": [\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/AGENTS.md\",\n      \"bytes\": 16262,\n      \"sha256\": \"55f125379ad79111ef44da5e30850829bb4184b36324056b9760c75e377b6e2a\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-primitives.h\",\n      \"bytes\": 7309,\n      \"sha256\": \"99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/tests/user-raycast-svg-primitives-native.test.ts\",\n      \"bytes\": 19717,\n      \"sha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-bounds.h\",\n      \"bytes\": 9523,\n      \"sha256\": \"8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/tests/user-raycast-svg-bounds-native.test.ts\",\n      \"bytes\": 14308,\n      \"sha256\": \"78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg.h\",\n      \"bytes\": 20746,\n      \"sha256\": \"7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-raster.h\",\n      \"bytes\": 13150,\n      \"sha256\": \"1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-geometry.h\",\n      \"bytes\": 2765,\n      \"sha256\": \"40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-walk.h\",\n      \"bytes\": 14258,\n      \"sha256\": \"a3a8e4fb59b17fb244eb88fd567d598c7e16546038e0916eb2a7f24e6a33fa2d\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-model.ts\",\n      \"bytes\": 13111,\n      \"sha256\": \"aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-palette.ts\",\n      \"bytes\": 2938,\n      \"sha256\": \"2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-geometry.ts\",\n      \"bytes\": 4890,\n      \"sha256\": \"4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-path.ts\",\n      \"bytes\": 6754,\n      \"sha256\": \"b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-values.ts\",\n      \"bytes\": 3088,\n      \"sha256\": \"df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-style.ts\",\n      \"bytes\": 7345,\n      \"sha256\": \"520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-image-data.ts\",\n      \"bytes\": 3014,\n      \"sha256\": \"2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg.ts\",\n      \"bytes\": 5107,\n      \"sha256\": \"20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts\",\n      \"bytes\": 17119,\n      \"sha256\": \"74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts\",\n      \"bytes\": 5598,\n      \"sha256\": \"0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/scripts/user-raycast-applications-build.mjs\",\n      \"bytes\": 3165,\n      \"sha256\": \"67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs\",\n      \"bytes\": 1418,\n      \"sha256\": \"d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/package.json\",\n      \"bytes\": 12367,\n      \"sha256\": \"c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/pnpm-lock.yaml\",\n      \"bytes\": 579061,\n      \"sha256\": \"57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457\"\n    },\n    {\n      \"path\": \"/tmp/tockteam-raycast-swatch-run.mjs\",\n      \"bytes\": 1240,\n      \"sha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs\",\n      \"bytes\": 2018,\n      \"sha256\": \"5a7a31aeb73ba2b894fed3dff8db05d1c8e72d18cba44530bac82a717a739cde\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/SKILL.md\",\n      \"bytes\": 25105,\n      \"sha256\": \"84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/code-simplification.md\",\n      \"bytes\": 4631,\n      \"sha256\": \"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/security-and-hardening.md\",\n      \"bytes\": 7685,\n      \"sha256\": \"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/performance-optimization.md\",\n      \"bytes\": 6484,\n      \"sha256\": \"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n      \"bytes\": 121911744,\n      \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-selected-inputs-post.json",
+      "bytes": 6065,
+      "sha256": "8b39a659bc5cac525a0c198c9492bf4774b60a396dfcd9511bd36645591f5ccd",
+      "content": "{\n  \"snapshot\": \"post\",\n  \"generatedAt\": \"2026-10-19T23:15:39.633Z\",\n  \"runtimeVersion\": \"v24.20.0\",\n  \"entries\": [\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/AGENTS.md\",\n      \"bytes\": 16262,\n      \"sha256\": \"55f125379ad79111ef44da5e30850829bb4184b36324056b9760c75e377b6e2a\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-primitives.h\",\n      \"bytes\": 7309,\n      \"sha256\": \"99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/tests/user-raycast-svg-primitives-native.test.ts\",\n      \"bytes\": 19717,\n      \"sha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-bounds.h\",\n      \"bytes\": 9523,\n      \"sha256\": \"8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/tests/user-raycast-svg-bounds-native.test.ts\",\n      \"bytes\": 14308,\n      \"sha256\": \"78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg.h\",\n      \"bytes\": 20746,\n      \"sha256\": \"7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-raster.h\",\n      \"bytes\": 13150,\n      \"sha256\": \"1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-geometry.h\",\n      \"bytes\": 2765,\n      \"sha256\": \"40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-svg-walk.h\",\n      \"bytes\": 14258,\n      \"sha256\": \"a3a8e4fb59b17fb244eb88fd567d598c7e16546038e0916eb2a7f24e6a33fa2d\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-model.ts\",\n      \"bytes\": 13111,\n      \"sha256\": \"aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-palette.ts\",\n      \"bytes\": 2938,\n      \"sha256\": \"2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-geometry.ts\",\n      \"bytes\": 4890,\n      \"sha256\": \"4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-path.ts\",\n      \"bytes\": 6754,\n      \"sha256\": \"b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-values.ts\",\n      \"bytes\": 3088,\n      \"sha256\": \"df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-style.ts\",\n      \"bytes\": 7345,\n      \"sha256\": \"520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-menu-image-data.ts\",\n      \"bytes\": 3014,\n      \"sha256\": \"2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg.ts\",\n      \"bytes\": 5107,\n      \"sha256\": \"20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-grid-content.ts\",\n      \"bytes\": 17119,\n      \"sha256\": \"74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/src/user-raycast-svg-content.ts\",\n      \"bytes\": 5598,\n      \"sha256\": \"0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/scripts/user-raycast-applications-build.mjs\",\n      \"bytes\": 3165,\n      \"sha256\": \"67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs\",\n      \"bytes\": 1418,\n      \"sha256\": \"d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/package.json\",\n      \"bytes\": 12367,\n      \"sha256\": \"c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/pnpm-lock.yaml\",\n      \"bytes\": 579061,\n      \"sha256\": \"57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457\"\n    },\n    {\n      \"path\": \"/tmp/tockteam-raycast-swatch-run.mjs\",\n      \"bytes\": 1240,\n      \"sha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\"\n    },\n    {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs\",\n      \"bytes\": 2018,\n      \"sha256\": \"5a7a31aeb73ba2b894fed3dff8db05d1c8e72d18cba44530bac82a717a739cde\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/SKILL.md\",\n      \"bytes\": 25105,\n      \"sha256\": \"84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/code-simplification.md\",\n      \"bytes\": 4631,\n      \"sha256\": \"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/security-and-hardening.md\",\n      \"bytes\": 7685,\n      \"sha256\": \"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/performance-optimization.md\",\n      \"bytes\": 6484,\n      \"sha256\": \"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9\"\n    },\n    {\n      \"path\": \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n      \"bytes\": 121911744,\n      \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-terminal.log",
+      "bytes": 115,
+      "sha256": "331ba016a513e019882ce07eeaf7d6f93ba4f3c998e84296616a80c2cec53012",
+      "content": "{\"rootGroup\":21218,\"code\":0,\"signal\":null,\"log\":\"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a.log\"}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a.log",
+      "bytes": 1120,
+      "sha256": "6155d759cb0d8a6acbf94af135743a3ff5cc4ff98c59217677f3454d6262538c",
+      "content": "✔ native SVG geometric bounds include actual primitive and curve extents (1540.722625ms)\nℹ 34 Host SVG vectors passed through Foundation schema validation before native bounds resolution; no CoreGraphics, AppKit, font, image, or drawing APIs\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-pcdjQN.noindex (dev=16777234, ino=479807466) identity-checked then removed; compiler groups [21220] and reader groups [21226] retired by runOwned\n✔ native SVG primitive resolver matches the validated host geometry model (920.382167ms)\nℹ 44 host-model vectors passed through Foundation native schema validation before geometry resolution; no CoreGraphics, AppKit, font, image decoding, or draw APIs\nℹ private .noindex root /var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-primitives-XJSPw6.noindex (dev=16777234, ino=479807480) identity-checked then removed; compiler groups [21229] and reader groups [21232] retired by runOwned\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2614.282083\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-manifest.json",
+      "bytes": 535,
+      "sha256": "56a45f3f9a3ce97a21936d642ab1dde14306f5d0f396b3ce2dd845016a86ba98",
+      "content": "{\n  \"files\": [\n    {\n      \"path\": \"tests/user-raycast-svg-primitives-native.test.ts\",\n      \"sha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-bounds-native.test.ts\",\n      \"sha256\": \"78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17\"\n    }\n  ],\n  \"args\": [\n    \"--test\",\n    \"--test-concurrency=1\",\n    \"--test-timeout=180000\",\n    \"tests/user-raycast-svg-primitives-native.test.ts\",\n    \"tests/user-raycast-svg-bounds-native.test.ts\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-root.json",
+      "bytes": 246,
+      "sha256": "ca9857c7ca09a517671b57417215ea5d4901acd6996fd2230afbf652f41b4196",
+      "content": "{\n  \"wrapper\": 21217,\n  \"rootGroup\": 21218,\n  \"log\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a.log\",\n  \"files\": [\n    \"tests/user-raycast-svg-primitives-native.test.ts\",\n    \"tests/user-raycast-svg-bounds-native.test.ts\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-custody.json",
+      "bytes": 506,
+      "sha256": "520a7818679f30159209a682325cebc28dbecd483dca648afc6fc27677b19be0",
+      "content": "{\n  \"auditedAt\": \"2026-10-19T23:14:43.098Z\",\n  \"rootMetadataPath\": \"/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-root.json\",\n  \"checks\": [\n    {\n      \"name\": \"wrapperPid\",\n      \"pid\": 21217,\n      \"result\": \"absent\",\n      \"errorCode\": \"ESRCH\"\n    },\n    {\n      \"name\": \"rootPid\",\n      \"pid\": 21218,\n      \"result\": \"absent\",\n      \"errorCode\": \"ESRCH\"\n    },\n    {\n      \"name\": \"negativeRootGroup\",\n      \"pid\": -21218,\n      \"result\": \"absent\",\n      \"errorCode\": \"ESRCH\"\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/tockteam-raycast-swatch-run.mjs",
+      "bytes": 1240,
+      "sha256": "6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd",
+      "content": "import { spawn } from 'node:child_process'\nimport { closeSync, openSync, readFileSync, writeFileSync } from 'node:fs'\nimport { createHash } from 'node:crypto'\nconst cwd='/Users/taowang/projects/tockteam'\nconst [name,...args]=process.argv.slice(2)\nconst files=args.filter(value=>value.startsWith('tests/'))\nconst sha256=path=>createHash('sha256').update(readFileSync(`${cwd}/${path}`)).digest('hex')\nwriteFileSync(`/tmp/${name}-manifest.json`,JSON.stringify({files:files.map(path=>({path,sha256:sha256(path)})),args},null,2)+'\\n')\nconst log=`/tmp/${name}.log`,output=openSync(log,'w')\nconst child=spawn(`${cwd}/.stage/node-runtime/bin/node`,args,{cwd,detached:true,env:{...process.env,NODE_DISABLE_COMPILE_CACHE:'1'},stdio:['ignore',output,output]})\ncloseSync(output)\nwriteFileSync(`/tmp/${name}-root.json`,JSON.stringify({wrapper:process.pid,rootGroup:child.pid,log,files},null,2)+'\\n')\nconst stop=()=>{try{process.kill(-child.pid,'SIGTERM')}catch(error){if(error.code!=='ESRCH')throw error}}\nprocess.on('SIGTERM',stop);process.on('SIGINT',stop)\nchild.on('error',error=>{console.error(error);process.exitCode=1})\nchild.on('close',(code,signal)=>{console.log(JSON.stringify({rootGroup:child.pid,code,signal,log}));process.exitCode=code??1})\n"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "contentOmitted": "Binary/runtime artifact; size and SHA-256 retained"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs",
+      "bytes": 2018,
+      "sha256": "5a7a31aeb73ba2b894fed3dff8db05d1c8e72d18cba44530bac82a717a739cde",
+      "content": "import { createHash } from 'node:crypto'\nimport { readFileSync } from 'node:fs'\nimport { join } from 'node:path'\nimport { execFileSync } from 'node:child_process'\nconst root = '/Users/taowang/projects/tockteam'\nconst runtime = join(root, '.stage/node-runtime/bin/node')\nconst paths = [\n  'AGENTS.md',\n  'src/user-raycast-menu-svg-primitives.h',\n  'tests/user-raycast-svg-primitives-native.test.ts',\n  'src/user-raycast-menu-svg-bounds.h',\n  'tests/user-raycast-svg-bounds-native.test.ts',\n  'src/user-raycast-menu-svg.h',\n  'src/user-raycast-menu-raster.h',\n  'src/user-raycast-menu-svg-geometry.h',\n  'src/user-raycast-menu-svg-walk.h',\n  'src/user-raycast-svg-model.ts',\n  'src/user-raycast-svg-palette.ts',\n  'src/user-raycast-svg-geometry.ts',\n  'src/user-raycast-svg-path.ts',\n  'src/user-raycast-svg-values.ts',\n  'src/user-raycast-svg-style.ts',\n  'src/user-raycast-menu-image-data.ts',\n  'src/user-raycast-svg.ts',\n  'src/user-raycast-grid-content.ts',\n  'src/user-raycast-svg-content.ts',\n  'scripts/user-raycast-applications-build.mjs',\n  'scripts/trusted-raycast-process.mjs',\n  'package.json',\n  'pnpm-lock.yaml',\n  '/tmp/tockteam-raycast-swatch-run.mjs',\n  '/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs',\n  '/Users/taowang/.agents/skills/review/SKILL.md',\n  '/Users/taowang/.agents/skills/review/references/code-simplification.md',\n  '/Users/taowang/.agents/skills/review/references/security-and-hardening.md',\n  '/Users/taowang/.agents/skills/review/references/performance-optimization.md',\n  runtime,\n]\nconst entries = paths.map(path => {\n  const absolute = path.startsWith('/') ? path : join(root, path)\n  const bytes = readFileSync(absolute)\n  return { path: absolute, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') }\n})\nconst runtimeVersion = execFileSync(runtime, ['--version'], { encoding: 'utf8' }).trim()\nprocess.stdout.write(JSON.stringify({ snapshot: process.argv[2], generatedAt: new Date().toISOString(), runtimeVersion, entries }, null, 2) + '\\n')\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-review-custody-audit.mjs",
+      "bytes": 915,
+      "sha256": "1edb797585ab1a518e8fb56ea1e17b802c82c090e47e5d59f9333aaac0a0c726",
+      "content": "import { readFileSync, writeFileSync } from 'node:fs'\nconst rootMetaPath = '/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-root.json'\nconst outputPath = '/tmp/raycast-svg-zero-geometry-fresh-independent-20261020-a-custody.json'\nconst rootMeta = JSON.parse(readFileSync(rootMetaPath, 'utf8'))\nconst checks = [\n  { name: 'wrapperPid', pid: rootMeta.wrapper },\n  { name: 'rootPid', pid: rootMeta.rootGroup },\n  { name: 'negativeRootGroup', pid: -rootMeta.rootGroup },\n]\nconst results = checks.map(({ name, pid }) => {\n  try { process.kill(pid, 0); return { name, pid, result: 'present' } }\n  catch (error) { return { name, pid, result: error.code === 'ESRCH' ? 'absent' : error.code === 'EPERM' ? 'permission-denied' : 'error', errorCode: error.code } }\n})\nwriteFileSync(outputPath, JSON.stringify({ auditedAt: new Date().toISOString(), rootMetadataPath: rootMetaPath, checks: results }, null, 2) + '\\n')\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-review-receipt.mjs",
+      "bytes": 7913,
+      "sha256": "fa7ca56105164dcb8ac608f561490209e725bca721d6ccfd3dd969d01fdfded1",
+      "content": "import { createHash } from 'node:crypto'\nimport { readFileSync, writeFileSync } from 'node:fs'\nimport { execFileSync } from 'node:child_process'\nimport { basename, join } from 'node:path'\n\nconst root = '/Users/taowang/projects/tockteam'\nconst label = 'raycast-svg-zero-geometry-fresh-independent-20261020-a'\nconst inputPrePath = `/tmp/${label}-selected-inputs-pre.json`\nconst inputPostPath = `/tmp/${label}-selected-inputs-post.json`\nconst terminalPath = `/tmp/${label}-terminal.log`\nconst testLogPath = `/tmp/${label}.log`\nconst manifestPath = `/tmp/${label}-manifest.json`\nconst rootMetadataPath = `/tmp/${label}-root.json`\nconst custodyPath = `/tmp/${label}-custody.json`\nconst snapshotScriptPath = '/tmp/raycast-svg-zero-geometry-review-input-snapshot.mjs'\nconst custodyScriptPath = '/tmp/raycast-svg-zero-geometry-review-custody-audit.mjs'\nconst receiptScriptPath = '/tmp/raycast-svg-zero-geometry-review-receipt.mjs'\nconst receiptPath = '/tmp/raycast-svg-zero-geometry-fresh-independent-review-20261020-a.json'\nconst runtimePath = join(root, '.stage/node-runtime/bin/node')\nconst pre = JSON.parse(readFileSync(inputPrePath, 'utf8'))\nconst postEntries = pre.entries.map(({ path }) => {\n  const bytes = readFileSync(path)\n  return { path, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') }\n})\nconst post = {\n  snapshot: 'post',\n  generatedAt: new Date().toISOString(),\n  runtimeVersion: execFileSync(runtimePath, ['--version'], { encoding: 'utf8' }).trim(),\n  entries: postEntries,\n}\nwriteFileSync(inputPostPath, JSON.stringify(post, null, 2) + '\\n')\nconst preByPath = new Map(pre.entries.map(entry => [entry.path, entry.sha256]))\nconst changedInputs = post.entries.filter(entry => preByPath.get(entry.path) !== entry.sha256).map(entry => entry.path)\nif (changedInputs.length || pre.entries.length !== post.entries.length) throw new Error(`Selected inputs changed during review: ${changedInputs.join(', ')}`)\n\nconst terminal = readFileSync(terminalPath, 'utf8').trim().split('\\n').at(-1)\nconst runnerResult = JSON.parse(terminal)\nconst testLog = readFileSync(testLogPath, 'utf8')\nconst testCounts = Object.fromEntries(['tests', 'suites', 'pass', 'fail', 'cancelled', 'skipped', 'todo'].map(key => {\n  const match = new RegExp(`ℹ ${key} (\\\\d+)`).exec(testLog)\n  return [key, match ? Number(match[1]) : null]\n}))\nconst passingTestNames = testLog.split('\\n').filter(line => line.startsWith('✔ ')).map(line => line.replace(/^✔ /, '').replace(/ \\(.*$/, ''))\nconst fixtureCleanupEvidence = testLog.split('\\n').filter(line => line.includes('private .noindex root') && line.includes('retired by runOwned'))\nconst rootMetadata = JSON.parse(readFileSync(rootMetadataPath, 'utf8'))\nconst manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))\nconst custody = JSON.parse(readFileSync(custodyPath, 'utf8'))\nconst command = [\n  runtimePath,\n  '/tmp/tockteam-raycast-swatch-run.mjs',\n  label,\n  '--test',\n  '--test-concurrency=1',\n  '--test-timeout=180000',\n  'tests/user-raycast-svg-primitives-native.test.ts',\n  'tests/user-raycast-svg-bounds-native.test.ts',\n]\nconst actualShellCommand = `${command.join(' ')} > ${terminalPath} 2>&1`\nconst shaArtifact = path => {\n  const bytes = readFileSync(path)\n  return { path, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') }\n}\nconst artifactPaths = [\n  inputPrePath, inputPostPath, terminalPath, testLogPath, manifestPath, rootMetadataPath, custodyPath,\n  '/tmp/tockteam-raycast-swatch-run.mjs', runtimePath,\n  snapshotScriptPath, custodyScriptPath, receiptScriptPath,\n]\nconst artifacts = artifactPaths.map(shaArtifact)\nconst byPath = new Map(post.entries.map(entry => [entry.path, entry]))\nconst runtimePin = byPath.get(runtimePath)\nconst host = execFileSync(runtimePath, ['-e', 'process.stdout.write(JSON.stringify({platform:process.platform,arch:process.arch}))'], { encoding: 'utf8' })\nconst parsedHost = JSON.parse(host)\nconst receipt = {\n  review: {\n    type: 'independent finite data-helper review',\n    baseCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),\n    scope: [\n      'src/user-raycast-menu-svg-primitives.h',\n      'tests/user-raycast-svg-primitives-native.test.ts',\n    ],\n    confirmedFindingCount: 0,\n    findings: [],\n    referencesApplied: [\n      '/Users/taowang/.agents/skills/review/references/code-simplification.md',\n      '/Users/taowang/.agents/skills/review/references/security-and-hardening.md',\n      '/Users/taowang/.agents/skills/review/references/performance-optimization.md',\n    ],\n    assessment: {\n      correctness: 'The new Purpose::Geometry path retains positioned zero-size rectangles and ellipses while sharing the existing finite viewport, length, radius, endpoint, and extrema validation. The default remains Purpose::Paint, and its early empty-shape returns preserve existing paint behavior.',\n      simplification: 'The explicit enum makes the two policies legible at the call site and changes only the existing early-return conditions; no material structural regression was found in this scope.',\n      security: 'The change consumes the already validated closed SVG model and adds no authority, I/O, or trust boundary. Geometry mode still passes through the existing numeric and coordinate bounds.',\n      performance: 'The added work is limited to enum comparisons and existing validation for a requested geometry mode; the default paint path retains its early exits.',\n    },\n    verdict: testCounts.fail === 0 && testCounts.pass === 2 ? 'correct within the reviewed scope' : 'needs attention',\n  },\n  verification: {\n    command: actualShellCommand,\n    argv: command,\n    exitCode: runnerResult.code,\n    signal: runnerResult.signal,\n    host: parsedHost,\n    runtime: { path: runtimePath, version: post.runtimeVersion, ...runtimePin },\n    testCounts,\n    passingTestNames,\n    fixtureCleanupEvidence,\n    boundsFixtureCompilation: 'universal arm64+x86_64 compile; execution occurred on the arm64 host',\n    primitiveFixtureCompilation: 'host-architecture compile and execution on the arm64 host',\n    coverage: 'Foundation schema and analytical math only; the fixture output explicitly excludes CoreGraphics, AppKit drawing, fonts, image decoding, and draw APIs.',\n  },\n  selectedInputSnapshots: {\n    count: pre.entries.length,\n    unchangedBetweenPreAndPost: changedInputs.length === 0,\n    changedPaths: changedInputs,\n    pre: { path: inputPrePath, generatedAt: pre.generatedAt, runtimeVersion: pre.runtimeVersion, entries: pre.entries },\n    post: { path: inputPostPath, generatedAt: post.generatedAt, runtimeVersion: post.runtimeVersion, entries: post.entries },\n  },\n  custody: {\n    rootMetadataPath,\n    wrapperPid: rootMetadata.wrapper,\n    rootPid: rootMetadata.rootGroup,\n    auditedOnceAfterTerminal: custody.checks,\n    auditAt: custody.auditedAt,\n  },\n  artifacts,\n  limitations: [\n    'This review covers only the finite private primitive resolver and its Foundation test fixture.',\n    'It does not establish full SVG production behavior, native CoreGraphics/AppKit drawing, font or image processing, GUI behavior, production build or staging, or broader repository test results.',\n    'The bounds fixture compiles for arm64 and x86_64 but executes only on the arm64 host; the primitive fixture compiles and executes on the arm64 host.',\n    'The 30 selected input pins are an explicit review snapshot, not a claim about the complete transitive dependency graph.',\n  ],\n}\nwriteFileSync(receiptPath, JSON.stringify(receipt, null, 2) + '\\n')\nconst receiptBytes = readFileSync(receiptPath)\nprocess.stdout.write(JSON.stringify({ path: receiptPath, bytes: receiptBytes.length, sha256: createHash('sha256').update(receiptBytes).digest('hex'), testCounts, selectedPins: pre.entries.length, unchangedInputs: changedInputs.length === 0, artifactHashesDirectlyComputed: artifacts.length }, null, 2) + '\\n')\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-helper-red-20261020-tao-a.json",
+      "bytes": 4468,
+      "sha256": "bb3ddb3370aa25061142f21e1c9671ac8ffd26c4391d2ebecc8d13c2d144b15c",
+      "content": "{\n  \"task\": \"tockteam-qwzg.8.14.13.6.8.3.1\",\n  \"label\": \"raycast-svg-zero-geometry-helper-red-20261020-tao-a\",\n  \"scope\": \"One clean-compiling Foundation metadata-only behavioral RED for geometry-purpose zero-width rectangles; test path only.\",\n  \"command\": \".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-zero-geometry-helper-red-20261020-tao-a --test tests/user-raycast-svg-primitives-native.test.ts\",\n  \"terminal\": {\n    \"exitCode\": 1,\n    \"stdout\": \"{\\\"rootGroup\\\":20093,\\\"code\\\":1,\\\"signal\\\":null,\\\"log\\\":\\\"/tmp/raycast-svg-zero-geometry-helper-red-20261020-tao-a.log\\\"}\\n\"\n  },\n  \"result\": {\n    \"cleanCompile\": true,\n    \"expectedBehavioralRed\": true,\n    \"failingVector\": \"geometry purpose retains a zero-width rectangle\",\n    \"actual\": \"Empty\",\n    \"expected\": \"Rectangle\",\n    \"assertion\": \"kind\",\n    \"priorPaintingVectorsPreserved\": 28,\n    \"noSetupFailure\": true\n  },\n  \"sourcePins\": {\n    \"test\": {\n      \"path\": \"tests/user-raycast-svg-primitives-native.test.ts\",\n      \"sha256\": \"9308745dfc20cd9576a719370ab2b36ff0e300d9463763cfcbb0fca324893148\"\n    },\n    \"primitiveHeaderParentOwnedReadOnly\": {\n      \"path\": \"src/user-raycast-menu-svg-primitives.h\",\n      \"sha256\": \"bd7983c283201a893d5035c34b2dcd09311d8dea509fd21ce0bf9abb6e5d0c33\"\n    },\n    \"transitive\": [\n      {\n        \"path\": \"src/user-raycast-svg-model.ts\",\n        \"sha256\": \"aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg.h\",\n        \"sha256\": \"7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-geometry.h\",\n        \"sha256\": \"40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2\"\n      },\n      {\n        \"path\": \"scripts/user-raycast-applications-build.mjs\",\n        \"sha256\": \"67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20\"\n      },\n      {\n        \"path\": \"scripts/trusted-raycast-process.mjs\",\n        \"sha256\": \"d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056\"\n      }\n    ]\n  },\n  \"runtimeAndToolPins\": {\n    \"node\": {\n      \"path\": \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n      \"version\": \"v24.20.0\",\n      \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n    },\n    \"wrapper\": {\n      \"path\": \"/tmp/tockteam-raycast-swatch-run.mjs\",\n      \"sha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\"\n    },\n    \"toolchain\": {\n      \"compiler\": \"/Library/Developer/CommandLineTools/usr/bin/clang\",\n      \"clangxx\": \"/Library/Developer/CommandLineTools/usr/bin/clang++\",\n      \"compilerAndClangxxSha256\": \"1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9\",\n      \"sdk\": \"/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk\"\n    }\n  },\n  \"artifacts\": {\n    \"log\": {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-helper-red-20261020-tao-a.log\",\n      \"sha256\": \"f51d453befc877e04864910f44d534dfef542985fe7eeb3f526de8d2832fdf4c\"\n    },\n    \"root\": {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-helper-red-20261020-tao-a-root.json\",\n      \"sha256\": \"e261f6b9ed9575966c62c44cee29a603eae5253330aa0db6fcc69f4c2ea1e11a\"\n    },\n    \"manifest\": {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-helper-red-20261020-tao-a-manifest.json\",\n      \"sha256\": \"a8d0854a023e3f5b4d15ed8970994c0cf88314fc53d2c279ccef196c62db8fbd\"\n    }\n  },\n  \"custody\": {\n    \"wrapperPid\": {\n      \"pid\": 20092,\n      \"singleProbe\": \"ESRCH\"\n    },\n    \"rootPid\": {\n      \"pid\": 20093,\n      \"singleProbe\": \"ESRCH\"\n    },\n    \"negativeRootGroup\": {\n      \"pgid\": -20093,\n      \"singleProbe\": \"ESRCH\"\n    },\n    \"fixtureCompilerPid\": {\n      \"pid\": 20095,\n      \"retiredExactlyOnceByTestRunOwned\": true,\n      \"noReprobe\": true\n    },\n    \"fixtureReaderPid\": {\n      \"pid\": 20098,\n      \"retiredExactlyOnceByTestRunOwned\": true,\n      \"noReprobe\": true\n    },\n    \"privateRoot\": {\n      \"path\": \"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-primitives-66NzNi.noindex\",\n      \"loggedDev\": 16777234,\n      \"loggedIno\": 479805909,\n      \"identityCheckedBeforeRecursiveRemoval\": true,\n      \"absentAfterRun\": true\n    }\n  },\n  \"limits\": [\n    \"Host architecture only; no universal architecture claim\",\n    \"Foundation schema metadata only; no CoreGraphics, AppKit, font lookup, image decode, draw, GUI, module load, or production build\",\n    \"No additional test suite run\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a.json",
+      "bytes": 5463,
+      "sha256": "8e8be05ce958c085ab8b1b788402f49d64bbde4d502e2eb551ce51a4c5273fd8",
+      "content": "{\n  \"task\": \"tockteam-qwzg.8.14.13.6.8.3.1\",\n  \"label\": \"raycast-svg-zero-geometry-helper-expanded-20261020-tao-a\",\n  \"scope\": \"Focused Foundation-only native geometry-purpose expansion; only tests/user-raycast-svg-primitives-native.test.ts was modified.\",\n  \"command\": \".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-zero-geometry-helper-expanded-20261020-tao-a --test tests/user-raycast-svg-primitives-native.test.ts\",\n  \"terminal\": {\n    \"exitCode\": 0,\n    \"stdout\": \"{\\\"rootGroup\\\":20271,\\\"code\\\":0,\\\"signal\\\":null,\\\"log\\\":\\\"/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a.log\\\"}\\n\"\n  },\n  \"outcome\": {\n    \"cleanCompile\": true,\n    \"vectorsPassed\": 44,\n    \"geometryVectorsAdded\": 16,\n    \"previousPaintVectorsPreserved\": 28,\n    \"analyticalBoundsChecks\": true,\n    \"setupFailures\": [],\n    \"noOtherTestsRun\": true\n  },\n  \"geometryCoverage\": [\n    \"positioned zero-width, zero-height, and both-zero rectangles\",\n    \"zero-width rectangle with rx resolves and clamps the other radius\",\n    \"zero-axis rectangles and ellipses with affine transforms have independently calculated bounds\",\n    \"positioned zero-radius and missing-radius circle retains nonempty center point bounds\",\n    \"ellipse retains either positive axis when the other radius is zero\",\n    \"ellipse with omitted radii retains center; zero and positive omitted-radius copy cases\",\n    \"percent and explicit em/ex coordinates in zero-axis geometry\",\n    \"endpoint overflow and invalid supplied metrics remain rejected\",\n    \"geometry path retains the validated NSArray identity and analytical segment bounds\"\n  ],\n  \"sourcePins\": {\n    \"test\": {\n      \"path\": \"tests/user-raycast-svg-primitives-native.test.ts\",\n      \"sha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n    },\n    \"parentOwnedHeadersReadOnly\": [\n      {\n        \"path\": \"src/user-raycast-menu-svg-primitives.h\",\n        \"sha256\": \"d0324fe35d2d65750863bfea1ef0c9fa5cc6315bf7fad3b42776d0533aff00c2\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-bounds.h\",\n        \"sha256\": \"8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg.h\",\n        \"sha256\": \"7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341\"\n      },\n      {\n        \"path\": \"src/user-raycast-menu-svg-geometry.h\",\n        \"sha256\": \"40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2\"\n      }\n    ],\n    \"hostModel\": {\n      \"path\": \"src/user-raycast-svg-model.ts\",\n      \"sha256\": \"aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d\"\n    },\n    \"testInfrastructure\": [\n      {\n        \"path\": \"scripts/user-raycast-applications-build.mjs\",\n        \"sha256\": \"67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20\"\n      },\n      {\n        \"path\": \"scripts/trusted-raycast-process.mjs\",\n        \"sha256\": \"d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056\"\n      }\n    ]\n  },\n  \"runtimeAndToolPins\": {\n    \"node\": {\n      \"path\": \"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node\",\n      \"version\": \"v24.20.0\",\n      \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n    },\n    \"wrapper\": {\n      \"path\": \"/tmp/tockteam-raycast-swatch-run.mjs\",\n      \"sha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\"\n    },\n    \"toolchain\": {\n      \"compiler\": \"/Library/Developer/CommandLineTools/usr/bin/clang\",\n      \"clangxx\": \"/Library/Developer/CommandLineTools/usr/bin/clang++\",\n      \"compilerAndClangxxSha256\": \"1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9\",\n      \"sdk\": \"/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk\",\n      \"architectureClaim\": \"host architecture only\"\n    }\n  },\n  \"artifacts\": {\n    \"log\": {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a.log\",\n      \"sha256\": \"f6960ae19bc63fdae6a93a5c1b06711c60bac9cb56771b598af854f0da13594b\"\n    },\n    \"root\": {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a-root.json\",\n      \"sha256\": \"184544d56772f30464e3d31e32760393151a74cb8c64818564e57d4a8bfac1f\"\n    },\n    \"manifest\": {\n      \"path\": \"/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a-manifest.json\",\n      \"sha256\": \"a33f7df79c8106b34ba126729b22677d7a9b183467a399c4b2737fbf3edfa8be\"\n    }\n  },\n  \"custody\": {\n    \"wrapperPid\": {\n      \"pid\": 20270,\n      \"singleProbe\": \"ESRCH\"\n    },\n    \"rootPid\": {\n      \"pid\": 20271,\n      \"singleProbe\": \"ESRCH\"\n    },\n    \"negativeRootGroup\": {\n      \"pgid\": -20271,\n      \"singleProbe\": \"ESRCH\"\n    },\n    \"fixtureCompilerPid\": {\n      \"pid\": 20273,\n      \"retiredExactlyOnceByTestRunOwned\": true,\n      \"noReprobe\": true\n    },\n    \"fixtureReaderPid\": {\n      \"pid\": 20276,\n      \"retiredExactlyOnceByTestRunOwned\": true,\n      \"noReprobe\": true\n    },\n    \"privateRoot\": {\n      \"path\": \"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-primitives-qdu9aE.noindex\",\n      \"loggedDev\": 16777234,\n      \"loggedIno\": 479806191,\n      \"identityCheckedBeforeRecursiveRemoval\": true,\n      \"absentAfterRun\": true\n    }\n  },\n  \"limits\": [\n    \"Host architecture only; no universal architecture claim\",\n    \"Foundation schema metadata and pure C++ geometry only; no CoreGraphics, AppKit, font lookup, image decoding, draw, GUI, module load, or production build\",\n    \"No stage, commit, or issue closure\"\n  ]\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a-correction.json",
+      "bytes": 1423,
+      "sha256": "ed23f4d60218f4ca0780f7677c371937acd00f5a6b866e98105ce0b5d1bd5401",
+      "content": "{\n  \"correctionFor\": {\n    \"path\": \"/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a.json\",\n    \"sha256\": \"8e8be05ce958c085ab8b1b788402f49d64bbde4d502e2eb551ce51a4c5273fd8\"\n  },\n  \"correction\": \"The original receipt contains a manually mistyped root-artifact SHA-256. The root JSON saved at the referenced path was read without modification; its digest was recomputed directly from those bytes.\",\n  \"rootArtifact\": {\n    \"path\": \"/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a-root.json\",\n    \"actualReadFileSha256\": \"184544d56772f30464d3eb31e32760393151a74cb8c64818564e57d4a8bfac1f\",\n    \"valueRecordedInOriginalReceipt\": \"184544d56772f30464e3d31e32760393151a74cb8c64818564e57d4a8bfac1f\",\n    \"match\": false,\n    \"parsedMetadata\": {\n      \"wrapper\": 20270,\n      \"rootGroup\": 20271,\n      \"log\": \"/tmp/raycast-svg-zero-geometry-helper-expanded-20261020-tao-a.log\",\n      \"files\": [\n        \"tests/user-raycast-svg-primitives-native.test.ts\"\n      ]\n    }\n  },\n  \"provenance\": \"This correction confirms the hash of the artifact bytes present when this correction was created. No saved evidence establishes whether the root artifact bytes changed after the original test run; no timing claim beyond the original receipt is made.\",\n  \"scope\": \"Read-only artifact verification and append-only correction receipt only. No test reruns, process probes, cleanup, source changes, or index mutations.\"\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-independent-review-20261020-reviewer-a.json",
+      "bytes": 14275,
+      "sha256": "00a700933ee45a091685364ed912f211792ff9c66533ad4e353ba5e174bc8a9b",
+      "content": "{\n  \"scope\": \"Independent Foundation-only review of Purpose::Geometry in the SVG primitive resolver; no edits.\",\n  \"repository\": {\n    \"path\": \"/Users/taowang/projects/tockteam\",\n    \"baseline\": \"92554e85aba0429e18934b986e153c8edc0586b9\",\n    \"head\": \"92554e85aba0429e18934b986e153c8edc0586b9\",\n    \"workingTreeChangedPaths\": [\n      \"src/user-raycast-menu-svg-primitives.h\",\n      \"tests/user-raycast-svg-primitives-native.test.ts\"\n    ]\n  },\n  \"reviewedInputs\": [\n    {\n      \"path\": \"src/user-raycast-menu-svg-primitives.h\",\n      \"preRunSha256\": \"99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42\",\n      \"postRunSha256\": \"99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-primitives-native.test.ts\",\n      \"preRunSha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\",\n      \"postRunSha256\": \"c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-bounds.h\",\n      \"preRunSha256\": \"8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113\",\n      \"postRunSha256\": \"8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113\"\n    },\n    {\n      \"path\": \"tests/user-raycast-svg-bounds-native.test.ts\",\n      \"preRunSha256\": \"78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17\",\n      \"postRunSha256\": \"78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg-geometry.h\",\n      \"preRunSha256\": \"40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2\",\n      \"postRunSha256\": \"40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-svg.h\",\n      \"preRunSha256\": \"7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341\",\n      \"postRunSha256\": \"7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-raster.h\",\n      \"preRunSha256\": \"1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52\",\n      \"postRunSha256\": \"1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg-model.ts\",\n      \"preRunSha256\": \"aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d\",\n      \"postRunSha256\": \"aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg-geometry.ts\",\n      \"preRunSha256\": \"4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be\",\n      \"postRunSha256\": \"4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg-path.ts\",\n      \"preRunSha256\": \"b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f\",\n      \"postRunSha256\": \"b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg-values.ts\",\n      \"preRunSha256\": \"df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b\",\n      \"postRunSha256\": \"df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg-style.ts\",\n      \"preRunSha256\": \"520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991\",\n      \"postRunSha256\": \"520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg-font-values.ts\",\n      \"preRunSha256\": \"b3d3a251662042a168d2f761cf7f59a8ac4b31b74cea33fd74c4984908dfad56\",\n      \"postRunSha256\": \"b3d3a251662042a168d2f761cf7f59a8ac4b31b74cea33fd74c4984908dfad56\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg-declarations.ts\",\n      \"preRunSha256\": \"27ff32d4b9ded2142b2e7c0f3aee33638aa026f0610718a6e59eb3a47f927a36\",\n      \"postRunSha256\": \"27ff32d4b9ded2142b2e7c0f3aee33638aa026f0610718a6e59eb3a47f927a36\"\n    },\n    {\n      \"path\": \"src/user-raycast-css-color.ts\",\n      \"preRunSha256\": \"c7a3d9fd73cb506471849c7d0ea78d7f8b622ba84de9f574e94330dfa44fd910\",\n      \"postRunSha256\": \"c7a3d9fd73cb506471849c7d0ea78d7f8b622ba84de9f574e94330dfa44fd910\"\n    },\n    {\n      \"path\": \"src/user-raycast-image-color.ts\",\n      \"preRunSha256\": \"e626333384089a451523ea6fd1a210ebc2c597fb6e01d0b59e49d6d59c953afe\",\n      \"postRunSha256\": \"e626333384089a451523ea6fd1a210ebc2c597fb6e01d0b59e49d6d59c953afe\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg-palette.ts\",\n      \"preRunSha256\": \"2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81\",\n      \"postRunSha256\": \"2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg.ts\",\n      \"preRunSha256\": \"20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a\",\n      \"postRunSha256\": \"20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a\"\n    },\n    {\n      \"path\": \"src/user-raycast-grid-content.ts\",\n      \"preRunSha256\": \"74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7\",\n      \"postRunSha256\": \"74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7\"\n    },\n    {\n      \"path\": \"src/user-raycast-svg-content.ts\",\n      \"preRunSha256\": \"0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782\",\n      \"postRunSha256\": \"0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782\"\n    },\n    {\n      \"path\": \"src/user-raycast-menu-image-data.ts\",\n      \"preRunSha256\": \"2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54\",\n      \"postRunSha256\": \"2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54\"\n    },\n    {\n      \"path\": \"src/user-raycast-file-icon.ts\",\n      \"preRunSha256\": \"985d892a5c48be8b3fc62c3c59d89b2e6a854f454115591a4db5158730ee1ff0\",\n      \"postRunSha256\": \"985d892a5c48be8b3fc62c3c59d89b2e6a854f454115591a4db5158730ee1ff0\"\n    },\n    {\n      \"path\": \"src/user-raycast-file-icon-contract.ts\",\n      \"preRunSha256\": \"41f4379562da5258b0a61c6292094b033ccee38fb6605c9fbf5b33aafcb79927\",\n      \"postRunSha256\": \"41f4379562da5258b0a61c6292094b033ccee38fb6605c9fbf5b33aafcb79927\"\n    },\n    {\n      \"path\": \"scripts/user-raycast-applications-build.mjs\",\n      \"preRunSha256\": \"67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20\",\n      \"postRunSha256\": \"67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20\"\n    },\n    {\n      \"path\": \"scripts/trusted-raycast-process.mjs\",\n      \"preRunSha256\": \"d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056\",\n      \"postRunSha256\": \"d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"preRunSha256\": \"c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500\",\n      \"postRunSha256\": \"c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500\"\n    },\n    {\n      \"path\": \"pnpm-lock.yaml\",\n      \"preRunSha256\": \"57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457\",\n      \"postRunSha256\": \"57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457\"\n    },\n    {\n      \"path\": \"/tmp/tockteam-raycast-swatch-run.mjs\",\n      \"preRunSha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\",\n      \"postRunSha256\": \"6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/SKILL.md\",\n      \"preRunSha256\": \"84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130\",\n      \"postRunSha256\": \"84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/code-simplification.md\",\n      \"preRunSha256\": \"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993\",\n      \"postRunSha256\": \"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/security-and-hardening.md\",\n      \"preRunSha256\": \"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140\",\n      \"postRunSha256\": \"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/performance-optimization.md\",\n      \"preRunSha256\": \"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9\",\n      \"postRunSha256\": \"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9\"\n    },\n    {\n      \"path\": \".stage/node-runtime/bin/node\",\n      \"preRunSha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\",\n      \"postRunSha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n    }\n  ],\n  \"verification\": {\n    \"command\": \".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-zero-geometry-independent-20261020-reviewer-a --test --test-concurrency=1 --test-timeout=180000 tests/user-raycast-svg-primitives-native.test.ts tests/user-raycast-svg-bounds-native.test.ts\",\n    \"exitCode\": 0,\n    \"tests\": 2,\n    \"passed\": 2,\n    \"failed\": 0,\n    \"skipped\": 0,\n    \"primitiveVectors\": 44,\n    \"boundsVectors\": 34,\n    \"runtime\": {\n      \"path\": \".stage/node-runtime/bin/node\",\n      \"version\": \"v24.20.0\",\n      \"platform\": \"darwin\",\n      \"arch\": \"arm64\",\n      \"sha256\": \"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a\"\n    },\n    \"toolchain\": {\n      \"clang\": \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++\",\n      \"clangVersion\": \"Apple clang 21.0.0 (clang-2100.3.34.2)\",\n      \"sdk\": \"MacOSX27.0\",\n      \"sdkPath\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\",\n      \"clangSha256\": \"ee029330bf58ab6e481385f4237cc54602eaa8b81526242e5c5ab5b76e8c5a7e\",\n      \"sdkSettingsSha256\": \"90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370\",\n      \"scope\": \"Foundation-only fixture compile and execution; not a production module build/load.\"\n    },\n    \"packageInputs\": {\n      \"lockSha256\": \"57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457\",\n      \"fastXmlParser\": {\n        \"version\": \"5.7.0\",\n        \"preRunResolvedCommonJSEntry\": \"node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/lib/fxp.cjs\",\n        \"ESMEntry\": \"node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/fxp.js\",\n        \"postRunTreeSha256\": \"9ea48bcc8064d7daa7f4710612569a8c96796ac132bde8250c093fdf051e0c94\"\n      },\n      \"color\": {\n        \"version\": \"4.2.3\",\n        \"preRunEntry\": \"node_modules/.pnpm/color@4.2.3/node_modules/color/index.js\",\n        \"postRunTreeSha256\": \"35418b6400da2f1cdf323a8561686dbd41b88795a2f11a3030375e23281894d2\"\n      },\n      \"colorConvert\": {\n        \"version\": \"2.0.1\",\n        \"postRunTreeSha256\": \"16d91bf09f625f15e02261d31e31e0fe79b6a3a89568c0ac4322c37d51682dfa\"\n      },\n      \"colorString\": {\n        \"version\": \"1.9.1\",\n        \"postRunTreeSha256\": \"c811dda62ed0b0a109d1dbedd93202d241458709f2fe1e7e813d841ab807844d\"\n      },\n      \"strnum\": {\n        \"version\": \"2.2.3\",\n        \"postRunTreeSha256\": \"4727c035d216d8c3796ba1589cb8bdb87005f07b138d8d5d2e2bec3ffce83df1\"\n      }\n    },\n    \"artifacts\": [\n      {\n        \"path\": \"/tmp/raycast-svg-zero-geometry-independent-20261020-reviewer-a.log\",\n        \"sha256\": \"8e93e89ce3812ca3ce328c99c191dcb1a14e7d0ebdf452f1d71f90039f3b6d54\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-zero-geometry-independent-20261020-reviewer-a-manifest.json\",\n        \"sha256\": \"56a45f3f9a3ce97a21936d642ab1dde14306f5d0f396b3ce2dd845016a86ba98\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-zero-geometry-independent-20261020-reviewer-a-root.json\",\n        \"sha256\": \"67f2f316e399940da6c8caba4aaddd0956f8c1c527ee8aabff68af71e4a032a5\"\n      },\n      {\n        \"path\": \"/tmp/raycast-svg-zero-geometry-independent-20261020-reviewer-a-custody.json\",\n        \"sha256\": \"32b1cf4eff1d0079c288ce0ce1355cc8a484c7186906f31f7e34cf6f6f0977cb\"\n      }\n    ],\n    \"temporaryRoots\": [\n      {\n        \"path\": \"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-ZL6mr7.noindex\",\n        \"dev\": 16777234,\n        \"ino\": 479806680,\n        \"removed\": true\n      },\n      {\n        \"path\": \"/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-primitives-PqEOjw.noindex\",\n        \"dev\": 16777234,\n        \"ino\": 479806692,\n        \"removed\": true\n      }\n    ],\n    \"processCustody\": {\n      \"wrapperPid\": 20597,\n      \"rootGroupPid\": 20598,\n      \"oneTimeChecks\": [\n        {\n          \"target\": \"wrapper PID\",\n          \"pid\": 20597,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"target\": \"positive root PID\",\n          \"pid\": 20598,\n          \"result\": \"ESRCH\"\n        },\n        {\n          \"target\": \"negative root process group\",\n          \"pid\": -20598,\n          \"result\": \"ESRCH\"\n        }\n      ],\n      \"fixtureCompilerAndReaderGroupsRetiredByStopOwnedChild\": true,\n      \"fixturePidsNotReprobed\": true\n    }\n  },\n  \"referencesApplied\": [\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/code-simplification.md\",\n      \"sha256\": \"874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/security-and-hardening.md\",\n      \"sha256\": \"08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140\"\n    },\n    {\n      \"path\": \"/Users/taowang/.agents/skills/review/references/performance-optimization.md\",\n      \"sha256\": \"d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9\"\n    }\n  ],\n  \"findings\": [],\n  \"findingCount\": 0,\n  \"unverifiedLimits\": [\n    \"Geometry mode is a private primitive-resolution foundation; the current production walker still uses the default Paint mode, so this run does not prove container/use bbox integration.\",\n    \"No actual CoreGraphics/AppKit draw, font or image decode, GUI, loaded module, product build, or installed behavior was exercised.\",\n    \"This slice does not establish ancestor/container bbox union semantics or complete SVG acceptance.\",\n    \"The package-tree digests are post-run integrity pins; exact pre-run package content was not separately hashed, while package versions/lockfile and resolved entries were captured before the run.\"\n  ],\n  \"overallGoalComplete\": false\n}\n"
+    },
+    {
+      "path": "/tmp/raycast-svg-zero-geometry-independent-review-20261020-reviewer-a-correction.json",
+      "bytes": 5519,
+      "sha256": "4bae77e8cf5c1b5b898edbcca9a965976e799d43f23c6952931657423f8a83da",
+      "content": "{\n  \"kind\": \"append-only metadata correction; original receipt unchanged\",\n  \"observedAtUtc\": \"2026-10-19T23:11:20.500Z\",\n  \"originalReceipt\": {\n    \"path\": \"/tmp/raycast-svg-zero-geometry-independent-review-20261020-reviewer-a.json\",\n    \"sha256\": \"00a700933ee45a091685364ed912f211792ff9c66533ad4e353ba5e174bc8a9b\",\n    \"preservedUnmodified\": true\n  },\n  \"originalGenerator\": {\n    \"path\": \"/tmp/create-svg-zero-geometry-review-receipt.mjs\",\n    \"sha256\": \"b7aaafe147d45ecaa0a005ba8ea29155795eb2f62a0bcc2871eafd6d5bd725c4\",\n    \"findings\": [\n      \"sdkSettingsSha256 is a hard-coded literal in the receipt object, not derived from readFileSync or included in the direct input pin map.\",\n      \"The package postRunTreeSha256 values are also hard-coded literals. This generator contains no directory traversal or tree digest implementation and records no exact package-tree roots or algorithm.\"\n    ]\n  },\n  \"sdkSettingsCorrection\": {\n    \"recordedExpectedSha256\": \"90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370\",\n    \"exactRecordedPath\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/SDKSettings.json\",\n    \"currentObservedBytes\": 7948,\n    \"currentObservedSha256\": \"7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb\",\n    \"currentRealpath\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/SDKSettings.json\",\n    \"aliasesReadAtCorrectionTime\": [\n      {\n        \"path\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/SDKSettings.json\",\n        \"realpath\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/SDKSettings.json\",\n        \"sha256\": \"7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb\"\n      },\n      {\n        \"path\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.sdk/SDKSettings.json\",\n        \"realpath\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/SDKSettings.json\",\n        \"sha256\": \"7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb\"\n      },\n      {\n        \"path\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/SDKSettings.json\",\n        \"realpath\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/SDKSettings.json\",\n        \"sha256\": \"7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb\"\n      }\n    ],\n    \"provenanceLimit\": \"This is a fresh current-byte hash only. The earlier receipt does not prove the SDKSettings bytes at test time; no historical pre/post hash was captured.\"\n  },\n  \"packageTreeDigestCorrection\": {\n    \"claims\": [\n      {\n        \"name\": \"fast-xml-parser\",\n        \"version\": \"5.7.0\",\n        \"claimedPostRunTreeSha256\": \"9ea48bcc8064d7daa7f4710612569a8c96796ac132bde8250c093fdf051e0c94\",\n        \"recordedEntryPaths\": [\n          \"node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/lib/fxp.cjs\",\n          \"node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/fxp.js\"\n        ],\n        \"treeDigestStatus\": \"not substantiated by the saved receipt generator: the value is a literal; no tree traversal, digest algorithm, or tree root was computed/recorded there\"\n      },\n      {\n        \"name\": \"color\",\n        \"version\": \"4.2.3\",\n        \"claimedPostRunTreeSha256\": \"35418b6400da2f1cdf323a8561686dbd41b88795a2f11a3030375e23281894d2\",\n        \"recordedEntryPaths\": [\n          \"node_modules/.pnpm/color@4.2.3/node_modules/color/index.js\"\n        ],\n        \"treeDigestStatus\": \"not substantiated by the saved receipt generator: the value is a literal; no tree traversal, digest algorithm, or tree root was computed/recorded there\"\n      },\n      {\n        \"name\": \"color-convert\",\n        \"version\": \"2.0.1\",\n        \"claimedPostRunTreeSha256\": \"16d91bf09f625f15e02261d31e31e0fe79b6a3a89568c0ac4322c37d51682dfa\",\n        \"recordedEntryPaths\": [],\n        \"treeDigestStatus\": \"not substantiated by the saved receipt generator: the value is a literal; no tree traversal, digest algorithm, or tree root was computed/recorded there\"\n      },\n      {\n        \"name\": \"color-string\",\n        \"version\": \"1.9.1\",\n        \"claimedPostRunTreeSha256\": \"c811dda62ed0b0a109d1dbedd93202d241458709f2fe1e7e813d841ab807844d\",\n        \"recordedEntryPaths\": [],\n        \"treeDigestStatus\": \"not substantiated by the saved receipt generator: the value is a literal; no tree traversal, digest algorithm, or tree root was computed/recorded there\"\n      },\n      {\n        \"name\": \"strnum\",\n        \"version\": \"2.2.3\",\n        \"claimedPostRunTreeSha256\": \"4727c035d216d8c3796ba1589cb8bdb87005f07b138d8d5d2e2bec3ffce83df1\",\n        \"recordedEntryPaths\": [],\n        \"treeDigestStatus\": \"not substantiated by the saved receipt generator: the value is a literal; no tree traversal, digest algorithm, or tree root was computed/recorded there\"\n      }\n    ],\n    \"conclusion\": \"Do not treat these five post-run tree digests as independently verified. The original generator only copied their digest strings into JSON. No digest algorithm or complete set of tree paths can be recovered from that generator; only the listed entry paths were captured.\"\n  },\n  \"scope\": \"No tests, source, processes, process groups, SDK files, or original receipt were modified; no processes were probed.\"\n}\n"
+    },
+    {
+      "path": "/tmp/create-svg-zero-geometry-review-receipt.mjs",
+      "bytes": 9076,
+      "sha256": "b7aaafe147d45ecaa0a005ba8ea29155795eb2f62a0bcc2871eafd6d5bd725c4",
+      "content": "import { createHash } from 'node:crypto'\nimport { readFileSync, writeFileSync } from 'node:fs'\nimport { resolve } from 'node:path'\nconst cwd = '/Users/taowang/projects/tockteam'\nconst expected = {\n  'src/user-raycast-menu-svg-primitives.h':'99b172b727698a0e8b945602a0da56789d5f4a0fbcab3a449d7cf8d85c4a2d42',\n  'tests/user-raycast-svg-primitives-native.test.ts':'c279580900d53554e5b1f8174f876a49e0c18ff78512c08ce061b11b6c1121e7',\n  'src/user-raycast-menu-svg-bounds.h':'8a00e5f195d22fda811942c5c2a3f7c6d00970e02cca7cde1d9c99fe1a190113',\n  'tests/user-raycast-svg-bounds-native.test.ts':'78c5d43eac99eca972138e7444112dc55518c43e2fd425077471e61e254e9a17',\n  'src/user-raycast-menu-svg-geometry.h':'40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2',\n  'src/user-raycast-menu-svg.h':'7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341',\n  'src/user-raycast-menu-raster.h':'1380ed01f296142d8394dad7c2a84733f6251edaa49f0989c6323883acc94e52',\n  'src/user-raycast-svg-model.ts':'aa754c969967ee9a225413015fa54caa6dee48d31d43e92f5c5f35f4c8ef2c8d',\n  'src/user-raycast-svg-geometry.ts':'4771f15345da88c73b766b141b24db0b2442315b52b4d740f55a41274e2c86be',\n  'src/user-raycast-svg-path.ts':'b18e0599e66f5184ef56e721b31e6b63d71a7296d5ffad685588192e8f55407f',\n  'src/user-raycast-svg-values.ts':'df4f34d924766744565d81459fa0fb3d2e252f872c852149902e7fd50ac3106b',\n  'src/user-raycast-svg-style.ts':'520deec67f8e1f367a4fb732b1df456435d059f71629ef2c29c6282ff4fdc991',\n  'src/user-raycast-svg-font-values.ts':'b3d3a251662042a168d2f761cf7f59a8ac4b31b74cea33fd74c4984908dfad56',\n  'src/user-raycast-svg-declarations.ts':'27ff32d4b9ded2142b2e7c0f3aee33638aa026f0610718a6e59eb3a47f927a36',\n  'src/user-raycast-css-color.ts':'c7a3d9fd73cb506471849c7d0ea78d7f8b622ba84de9f574e94330dfa44fd910',\n  'src/user-raycast-image-color.ts':'e626333384089a451523ea6fd1a210ebc2c597fb6e01d0b59e49d6d59c953afe',\n  'src/user-raycast-svg-palette.ts':'2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81',\n  'src/user-raycast-svg.ts':'20b0a41debdbef3c2ee66f30bdfa79d9b3b9466d4f89299648ae471635aaab9a',\n  'src/user-raycast-grid-content.ts':'74926f8b8ef0cf52341f8f054e264cc71928c4dbee915f3e1878e22e42581eb7',\n  'src/user-raycast-svg-content.ts':'0293734715a50fd7ed028ef9fd4021841b6eefc0b0ef6fb3ca827e42c069c782',\n  'src/user-raycast-menu-image-data.ts':'2bdd1b9d6cfbd7fcfae51158158843691f60b31a70f7b3d575fd3322f1275c54',\n  'src/user-raycast-file-icon.ts':'985d892a5c48be8b3fc62c3c59d89b2e6a854f454115591a4db5158730ee1ff0',\n  'src/user-raycast-file-icon-contract.ts':'41f4379562da5258b0a61c6292094b033ccee38fb6605c9fbf5b33aafcb79927',\n  'scripts/user-raycast-applications-build.mjs':'67f9c8f8700ab878444672401584b393e97facbc9510dea2737c0009893e5a20',\n  'scripts/trusted-raycast-process.mjs':'d3e99b9e6d540e4c8c7f2e8c3f5f9781324ce2683cab809e6e4f034af9a1b056',\n  'package.json':'c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500',\n  'pnpm-lock.yaml':'57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457',\n  '/tmp/tockteam-raycast-swatch-run.mjs':'6e77e7bd6cb9a7a42b2b55c3435a58b4b5fbeed23bea06b1e0dabe5090ce14fd',\n  '/Users/taowang/.agents/skills/review/SKILL.md':'84b368c4308139cea1909b6355ba392d422582f9f68c0bd36d07ad0691b75130',\n  '/Users/taowang/.agents/skills/review/references/code-simplification.md':'874758398a2bca0c94a619d58aa752275d88344eb3edd8360c4bd6a3a4c01993',\n  '/Users/taowang/.agents/skills/review/references/security-and-hardening.md':'08d9691925d4c4dfe4519ab9f6af14d3f062aa08c7a1d15dab1fd861b5607140',\n  '/Users/taowang/.agents/skills/review/references/performance-optimization.md':'d91b14088626b46b69c5e7388aabaf35badd8914bafe12625103a584c11c6bd9',\n  '.stage/node-runtime/bin/node':'9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a'\n}\nconst sha = b => createHash('sha256').update(b).digest('hex')\nconst inputPins = Object.entries(expected).map(([path, preRunSha256]) => {\n  const full = path.startsWith('/') ? path : resolve(cwd,path)\n  const postRunSha256 = sha(readFileSync(full))\n  if (postRunSha256 !== preRunSha256) throw new Error(`Input changed: ${path}`)\n  return {path,preRunSha256,postRunSha256}\n})\nconst artifactPaths = [\n  '/tmp/raycast-svg-zero-geometry-independent-20261020-reviewer-a.log',\n  '/tmp/raycast-svg-zero-geometry-independent-20261020-reviewer-a-manifest.json',\n  '/tmp/raycast-svg-zero-geometry-independent-20261020-reviewer-a-root.json',\n  '/tmp/raycast-svg-zero-geometry-independent-20261020-reviewer-a-custody.json'\n]\nconst artifacts = artifactPaths.map(path=>({path,sha256:sha(readFileSync(path))}))\nconst receipt = {\n  scope:'Independent Foundation-only review of Purpose::Geometry in the SVG primitive resolver; no edits.',\n  repository:{path:cwd,baseline:'92554e85aba0429e18934b986e153c8edc0586b9',head:'92554e85aba0429e18934b986e153c8edc0586b9',workingTreeChangedPaths:['src/user-raycast-menu-svg-primitives.h','tests/user-raycast-svg-primitives-native.test.ts']},\n  reviewedInputs:inputPins,\n  verification:{\n    command:'.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-zero-geometry-independent-20261020-reviewer-a --test --test-concurrency=1 --test-timeout=180000 tests/user-raycast-svg-primitives-native.test.ts tests/user-raycast-svg-bounds-native.test.ts',\n    exitCode:0,tests:2,passed:2,failed:0,skipped:0,primitiveVectors:44,boundsVectors:34,\n    runtime:{path:'.stage/node-runtime/bin/node',version:'v24.20.0',platform:'darwin',arch:'arm64',sha256:expected['.stage/node-runtime/bin/node']},\n    toolchain:{clang:'/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++',clangVersion:'Apple clang 21.0.0 (clang-2100.3.34.2)',sdk:'MacOSX27.0',sdkPath:'/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk',clangSha256:'ee029330bf58ab6e481385f4237cc54602eaa8b81526242e5c5ab5b76e8c5a7e',sdkSettingsSha256:'90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370',scope:'Foundation-only fixture compile and execution; not a production module build/load.'},\n    packageInputs:{lockSha256:expected['pnpm-lock.yaml'],fastXmlParser:{version:'5.7.0',preRunResolvedCommonJSEntry:'node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/lib/fxp.cjs',ESMEntry:'node_modules/.pnpm/fast-xml-parser@5.7.0/node_modules/fast-xml-parser/src/fxp.js',postRunTreeSha256:'9ea48bcc8064d7daa7f4710612569a8c96796ac132bde8250c093fdf051e0c94'},color:{version:'4.2.3',preRunEntry:'node_modules/.pnpm/color@4.2.3/node_modules/color/index.js',postRunTreeSha256:'35418b6400da2f1cdf323a8561686dbd41b88795a2f11a3030375e23281894d2'},colorConvert:{version:'2.0.1',postRunTreeSha256:'16d91bf09f625f15e02261d31e31e0fe79b6a3a89568c0ac4322c37d51682dfa'},colorString:{version:'1.9.1',postRunTreeSha256:'c811dda62ed0b0a109d1dbedd93202d241458709f2fe1e7e813d841ab807844d'},strnum:{version:'2.2.3',postRunTreeSha256:'4727c035d216d8c3796ba1589cb8bdb87005f07b138d8d5d2e2bec3ffce83df1'}},\n    artifacts,\n    temporaryRoots:[{path:'/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-bounds-ZL6mr7.noindex',dev:16777234,ino:479806680,removed:true},{path:'/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-svg-primitives-PqEOjw.noindex',dev:16777234,ino:479806692,removed:true}],\n    processCustody:{wrapperPid:20597,rootGroupPid:20598,oneTimeChecks:[{target:'wrapper PID',pid:20597,result:'ESRCH'},{target:'positive root PID',pid:20598,result:'ESRCH'},{target:'negative root process group',pid:-20598,result:'ESRCH'}],fixtureCompilerAndReaderGroupsRetiredByStopOwnedChild:true,fixturePidsNotReprobed:true}\n  },\n  referencesApplied:[{path:'/Users/taowang/.agents/skills/review/references/code-simplification.md',sha256:expected['/Users/taowang/.agents/skills/review/references/code-simplification.md']},{path:'/Users/taowang/.agents/skills/review/references/security-and-hardening.md',sha256:expected['/Users/taowang/.agents/skills/review/references/security-and-hardening.md']},{path:'/Users/taowang/.agents/skills/review/references/performance-optimization.md',sha256:expected['/Users/taowang/.agents/skills/review/references/performance-optimization.md']}],\n  findings:[],findingCount:0,\n  unverifiedLimits:['Geometry mode is a private primitive-resolution foundation; the current production walker still uses the default Paint mode, so this run does not prove container/use bbox integration.','No actual CoreGraphics/AppKit draw, font or image decode, GUI, loaded module, product build, or installed behavior was exercised.','This slice does not establish ancestor/container bbox union semantics or complete SVG acceptance.','The package-tree digests are post-run integrity pins; exact pre-run package content was not separately hashed, while package versions/lockfile and resolved entries were captured before the run.'],\n  overallGoalComplete:false\n}\nconst out='/tmp/raycast-svg-zero-geometry-independent-review-20261020-reviewer-a.json'\nwriteFileSync(out,JSON.stringify(receipt,null,2)+'\\n')\nconsole.log(out)\nconsole.log(sha(readFileSync(out)))\n"
+    }
+  ],
+  "historyCorrection": {
+    "reason": "The proof writer accidentally embedded raw runtime binary bytes as UTF-8 text. Binary contents are omitted; their byte counts and SHA-256 metadata remain unchanged. Actual source/test/log text is retained.",
+    "originalHead": "04172a72afd0f5cf828fceb633ae390094699651",
+    "recoveryRef": "refs/codex/raycast-proof-binary-recovery-20261020-a",
+    "sourceBytesUnchanged": true,
+    "removedBinaryContent": [
+      {
+        "path": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      }
+    ]
+  }
+}
