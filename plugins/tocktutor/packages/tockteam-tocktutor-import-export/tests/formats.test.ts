@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 
-import { projectBase } from '@tockteam/tocktutor-workbench'
+import { parseFrontmatterProperties, projectBase } from '@tockteam/tocktutor-workbench'
 import { createDeterministicZip } from '../src/archive.ts'
 import { ImportExportError } from '../src/core.ts'
 import {
@@ -38,6 +38,36 @@ test('converts bounded CSV rows into deterministic Markdown and an inert Base', 
   assert.match(ada, /formula: "=1\+1"/u)
   assert.doesNotMatch(ada, /eval|Function/u)
   assert.equal(projectBase(text(result.files[2]!.bytes)).status, 'ready')
+})
+
+test('allocates the first unused destination suffix across explicit and case-folded names', () => {
+  const result = planCsv(encode('Name\nNote\nNote\nNote-3\nnOtE\nNote\n'), 'names.csv')
+  const destinations = new Map(result.files
+    .filter(entry => entry.sourceKey.startsWith('row:'))
+    .map(entry => [entry.sourceKey, entry.destination]))
+
+  assert.deepEqual([...destinations].sort(([left], [right]) => left.localeCompare(right)), [
+    ['row:2', 'Imported/names/Note.md'],
+    ['row:3', 'Imported/names/Note-2.md'],
+    ['row:4', 'Imported/names/Note-3.md'],
+    ['row:5', 'Imported/names/nOtE-4.md'],
+    ['row:6', 'Imported/names/Note-5.md'],
+  ])
+})
+
+test('keeps collision suffix families separate when compatibility dots change the split', () => {
+  const resources = ['A.png．png', 'A.png．png', 'A．png'].map(name => `<resource><mime>image/png</mime><data>AQ==</data><resource-attributes><file-name>${name}</file-name></resource-attributes></resource>`).join('')
+  const enex = `<en-export><note><title>Image Note</title><content><![CDATA[<en-note>Body</en-note>]]></content>${resources}</note></en-export>`
+  const result = planEvernote(encode(enex), 'notes.enex')
+  const destinations = new Map(result.files
+    .filter(entry => entry.kind === 'attachment')
+    .map(entry => [entry.sourceKey, entry.destination]))
+
+  assert.deepEqual([...destinations].sort(([left], [right]) => left.localeCompare(right)), [
+    ['resource:0:0', 'Imported/Evernote/notes/Attachments/Image Note/A.png．png'],
+    ['resource:0:1', 'Imported/Evernote/notes/Attachments/Image Note/A-2.png．png'],
+    ['resource:0:2', 'Imported/Evernote/notes/Attachments/Image Note/A．png-2.png'],
+  ])
 })
 
 test('keeps HTML inert, rewrites accepted local notes, and copies reviewed local assets', () => {
@@ -140,7 +170,7 @@ test('converts Google Keep JSON and only referenced supported attachments', () =
     'Imported/Google Keep/Attachments/photo.png',
     'Imported/Google Keep/Keep Note.md',
   ])
-  assert.match(text(result.files[1]!.bytes), /tags:\n  - work/u)
+  assert.deepEqual(parseFrontmatterProperties(text(result.files[1]!.bytes)).find(property => property.key === 'tags')?.value, ['work'])
   assert.deepEqual(result.skipped, [{ label: 'Takeout/Keep/unused.exe', reason: 'unsupported-type' }])
 })
 
@@ -208,6 +238,28 @@ test('preserves Evernote dates, source URL, and Stack@@@Notebook hierarchy', () 
   assert.match(markdown, /source-url: "https:\/\/example\.com\/source\?a=1&b=2"/u)
 })
 
+test('preserves imported Bear and Evernote tags as bounded YAML strings', () => {
+  const tags = ['#focus', 'parent/child', 'a:b', 'true', 'null', '[brackets]', `quote " and 'single'`, 'x'.repeat(120)]
+  const expected = [...tags.slice(0, -1), 'x'.repeat(96)]
+  const bear = planBear(createDeterministicZip([
+    { path: 'notes/one/text.md', bytes: encode('# Tagged Note\n') },
+    { path: 'notes/one/info.json', bytes: encode(JSON.stringify({ title: 'Tagged Note', tags })) },
+  ]))
+  const evernote = planEvernote(encode(`<en-export><note><title>Tagged Note</title>${tags.map(tag => `<tag>${tag}</tag>`).join('')}<content><![CDATA[<en-note>Body</en-note>]]></content></note></en-export>`), 'tags.enex')
+  const keep = planGoogleKeep(createDeterministicZip([
+    { path: 'Takeout/Keep/note.json', bytes: encode(JSON.stringify({ title: 'Tagged Note', labels: [{ name: 'true' }, { name: 'null' }, { name: '42' }] })) },
+  ]))
+
+  for (const result of [bear, evernote]) {
+    const markdown = text(result.files.find(entry => entry.kind === 'document')!.bytes)
+    const property = parseFrontmatterProperties(markdown).find(entry => entry.key === 'tags')
+    assert.ok(property)
+    assert.deepEqual(property.value, expected)
+  }
+  const keepMarkdown = text(keep.files.find(entry => entry.kind === 'document')!.bytes)
+  assert.deepEqual(parseFrontmatterProperties(keepMarkdown).find(entry => entry.key === 'tags')?.value, ['true', 'null', '42'])
+})
+
 test('imports normal Bear Markdown and assets while surfacing unknown records', () => {
   const archive = createDeterministicZip([
     { path: 'notes/one/text.md', bytes: encode('# Bear Note\nBody\n') },
@@ -220,7 +272,7 @@ test('imports normal Bear Markdown and assets while surfacing unknown records', 
     'Imported/Bear/Attachments/Bear Note/photo.jpg',
     'Imported/Bear/Bear Note.md',
   ])
-  assert.match(text(result.files[1]!.bytes), /tags:\n  - tag/u)
+  assert.deepEqual(parseFrontmatterProperties(text(result.files[1]!.bytes)).find(property => property.key === 'tags')?.value, ['tag'])
   assert.deepEqual(result.skipped, [{ label: 'notes/one/state.bin', reason: 'unsupported-record' }])
 })
 
@@ -242,6 +294,36 @@ test('Bear attachments follow relocated, sanitized, and collision-resolved desti
   assert.ok(second.includes('![Photo](Attachments/Same/file-2.pdf)'))
   for (const unchanged of ['`![Code](assets/file.pdf)`', '```md\n![Code](assets/file.pdf)\n```', '![Remote](https://example.com/file.pdf)', '![Missing](assets/missing.jpg)', '![Unsafe](assets/no.svg)']) assert.ok(first.includes(unchanged))
   assert.equal(result.files.filter(file => file.kind === 'attachment').length, 3)
+})
+
+test('keeps Bear attachments isolated to each sibling note directory', () => {
+  const archive = createDeterministicZip([
+    { path: 'notes/alpha/text.md', bytes: encode('# Alpha\n![Image](assets/photo.jpg)\n![Audio](assets/clip.mp3)\n') },
+    { path: 'notes/alpha/info.json', bytes: encode(JSON.stringify({ title: 'Alpha' })) },
+    { path: 'notes/alpha/assets/photo.jpg', bytes: new Uint8Array([1, 11]) },
+    { path: 'notes/alpha/assets/clip.mp3', bytes: new Uint8Array([1, 12]) },
+    { path: 'notes/beta/text.md', bytes: encode('# Beta\n![Image](assets/photo.jpg)\n![Audio](assets/clip.mp3)\n') },
+    { path: 'notes/beta/info.json', bytes: encode(JSON.stringify({ title: 'Beta' })) },
+    { path: 'notes/beta/assets/photo.jpg', bytes: new Uint8Array([2, 21]) },
+    { path: 'notes/beta/assets/clip.mp3', bytes: new Uint8Array([2, 22]) },
+    { path: 'notes/gamma/text.md', bytes: encode('# Gamma\n![Image](assets/photo.jpg)\n') },
+    { path: 'notes/gamma/info.json', bytes: encode(JSON.stringify({ title: 'Gamma' })) },
+    { path: 'notes/gamma/assets/photo.jpg', bytes: new Uint8Array([3, 31]) },
+  ])
+
+  const result = planBear(archive)
+  const byDestination = new Map(result.files.map(entry => [entry.destination, entry]))
+  for (const [title, photo] of [['Alpha', [1, 11]], ['Beta', [2, 21]], ['Gamma', [3, 31]]] as const) {
+    const note = text(byDestination.get(`Imported/Bear/${title}.md`)!.bytes)
+    assert.match(note, new RegExp(`!\\[Image\\]\\(Attachments/${title}/photo\\.jpg\\)`, 'u'))
+    assert.deepEqual([...byDestination.get(`Imported/Bear/Attachments/${title}/photo.jpg`)!.bytes], photo)
+  }
+  for (const [title, audio] of [['Alpha', [1, 12]], ['Beta', [2, 22]]] as const) {
+    const note = text(byDestination.get(`Imported/Bear/${title}.md`)!.bytes)
+    assert.match(note, new RegExp(`!\\[Audio\\]\\(Attachments/${title}/clip\\.mp3\\)`, 'u'))
+    assert.deepEqual([...byDestination.get(`Imported/Bear/Attachments/${title}/clip.mp3`)!.bytes], audio)
+  }
+  assert.equal(result.files.filter(entry => entry.kind === 'attachment').length, 5)
 })
 
 test('Bear malformed link destinations cannot stall the Host parser', () => {
