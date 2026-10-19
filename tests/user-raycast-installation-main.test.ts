@@ -115,6 +115,24 @@ for (const operation of ['select', 'mutate'] as const) test(`document retirement
   assert.deepEqual(f.starts, []); assert.equal(existsSync(f.marker), false)
 })
 
+test('production mutation finishes its search refresh but rejects a response to a retired document', async t => {
+  const f = fixture(t), before = readFileSync(f.privatePath), entered = Promise.withResolvers<void>(), gate = Promise.withResolvers<void>()
+  let refreshed = false
+  f.context.rescan = async () => { entered.resolve(); await gate.promise; refreshed = true }
+  const changing = f.call('mutate')('disable', { id: 'legacy', digest: f.first.digest }, f.owner)
+  void changing.catch(() => {})
+  try {
+    await entered.promise
+    assert.equal(f.legacy.status().enabled, false, 'The approved change completed before search refresh')
+    f.context.launcherOwnerGeneration++
+    gate.resolve()
+    await assert.rejects(changing, /current|owner changed/i)
+    assert.equal(refreshed, true, 'Search refresh must finish even after the document retires')
+  } finally { gate.resolve() }
+  assert.equal(f.legacy.status().enabled, false); assert.deepEqual(readFileSync(f.privatePath), before)
+  assert.equal(f.closes(), 1); assert.deepEqual(f.starts, []); assert.equal(existsSync(f.marker), false)
+})
+
 test('held native install approval locks competing selection, management and launch without consuming the candidate', async t => {
   const f = fixture(t), chosen = await f.call('choose')(f.owner), gate = Promise.withResolvers<{ response: number }>()
   f.reply(() => gate.promise)

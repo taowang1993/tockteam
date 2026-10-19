@@ -3316,17 +3316,19 @@ function initializeLauncher(): void {
     select: async (owner, selection) => {
       if (!userRaycastSelection) throw new Error('Local extensions are unavailable')
       const generation = launcherOwnerGeneration
-      const state = await userRaycastSelection.select(selection, () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId))
+      const current = () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+      const state = await userRaycastSelection.select(selection, current)
       restoreUserRaycastMenus()
-      return userRaycastState(state)
+      return userRaycastState(state, current)
     },
     mutate: async (action, selection, owner, command) => {
       if (!userRaycastSelection || !selection || !owner) throw new Error('Local installation selection is unavailable')
       const generation = launcherOwnerGeneration
-      const state = await userRaycastSelection.mutate(action, selection, () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId), command)
+      const current = () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+      const state = await userRaycastSelection.mutate(action, selection, current, command)
       restoreUserRaycastMenus()
       await rescan()
-      return userRaycastState(state)
+      return userRaycastState(state, current)
     },
     open: async (owner, request) => {
       if (!userRaycast || !userRaycastSelection || userRaycastSelection.busy || userRaycastSourceBusy) throw new Error('Local extensions are unavailable or busy')
