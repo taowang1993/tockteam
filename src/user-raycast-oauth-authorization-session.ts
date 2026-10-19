@@ -1,4 +1,4 @@
-import { isUserRaycastPkceAuthorizationUrl, snapshotUserRaycastPkceRegistration } from './user-raycast-oauth.ts'
+import { isUserRaycastPkceAuthorizationUrl, snapshotUserRaycastPkceRegistration, type UserRaycastPkceRegistration } from './user-raycast-oauth.ts'
 import type { UserRaycastOAuthAuthorizationQuery, UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'
 
 type Entry = { requestId: string; revision: number; query: UserRaycastOAuthAuthorizationQuery; controller: AbortController; timer: ReturnType<typeof setTimeout>; work: Promise<void>; replied: boolean; released: boolean; done: boolean }
@@ -17,6 +17,14 @@ export function createUserRaycastOAuthAuthorizations(options: Options) {
   const ownerCurrent = (): boolean => { try { return options.current() } catch { return false } }
   const canPresent = (): boolean => { try { return options.canPresent?.() === true } catch { return false } }
   const current = (entry: Entry): boolean => !closed && !entry.released && entries.get(entry.requestId) === entry && !entry.controller.signal.aborted && ownerCurrent()
+  const registrationFor = (entry: Entry) => snapshotUserRaycastPkceRegistration(options.registration?.(Object.freeze({ providerId: entry.query.providerId, redirectMethod: entry.query.redirectMethod }), () => current(entry)))
+  const registered = (entry: Entry, approved: UserRaycastPkceRegistration): boolean => {
+    if (!current(entry) || !canPresent()) return false
+    try {
+      const latest = registrationFor(entry)
+      return latest !== undefined && latest.endpoint === approved.endpoint && latest.clientId === approved.clientId && latest.redirectURI === approved.redirectURI && current(entry) && canPresent()
+    } catch { return false }
+  }
   const report = (message: string): void => options.onError?.(Error(message))
   const reply = (entry: Entry, succeeded: boolean): boolean => {
     if (entry.replied || closed || succeeded && !ownerCurrent()) return false
@@ -36,10 +44,10 @@ export function createUserRaycastOAuthAuthorizations(options: Options) {
   const run = async (entry: Entry): Promise<void> => {
     try {
       if (!current(entry) || !canPresent() || !options.registration || !options.present) throw Error()
-      const registration = snapshotUserRaycastPkceRegistration(options.registration(Object.freeze({ providerId: entry.query.providerId, redirectMethod: entry.query.redirectMethod }), () => current(entry)))
+      const registration = registrationFor(entry)
       if (!registration || !current(entry) || !canPresent() || !isUserRaycastPkceAuthorizationUrl(entry.query.url, registration)) throw Error()
-      await options.present(entry.query, () => current(entry) && canPresent(), entry.controller.signal)
-      if (!current(entry) || !canPresent() || !reply(entry, true)) throw Error()
+      await options.present(entry.query, () => registered(entry, registration), entry.controller.signal)
+      if (!registered(entry, registration) || !reply(entry, true)) throw Error()
     } catch { entry.released = true; reply(entry, false) }
     finally { entry.done = true; finish(entry) }
   }

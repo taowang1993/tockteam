@@ -163,6 +163,21 @@ test('presentation that outlives visible authority cannot grant a successful lea
   assert.equal(f.session.busy, false)
 })
 
+for (const change of ['replace', 'revoke'] as const) test('a '+change+'d registration invalidates pending presentation and its current predicate', async t => {
+  let approved: { endpoint: string; clientId: string; redirectURI: string } | undefined = registration
+  let current: (() => boolean) | undefined
+  const entered = Promise.withResolvers<void>(), finish = Promise.withResolvers<void>()
+  const f = fixture(t, { registration: () => approved, present: async (_query, live) => { current = live; entered.resolve(); await finish.promise } })
+  try {
+    f.session.receive(authorizationFrame()); await entered.promise
+    approved = change === 'replace' ? { ...registration, clientId: 'replacement-client' } : undefined
+    const currentAfterChange = current!()
+    finish.resolve(); await waitFor(() => f.sent.length === 1, 'retired registration did not return a result')
+    assert.deepEqual(f.sent[0], { type: 'oauth-result', ...identity, revision: 4, requestId: 'oauth-1', succeeded: false, message: 'OAuth authorization is unavailable' })
+    assert.equal(currentAfterChange, false); assert.equal(f.session.busy, false)
+  } finally { finish.resolve(); await f.session.close() }
+})
+
 test('eight authorization leases bound retained work and matching completions restore capacity', async t => {
   const f = fixture(t)
   for (let sequence = 1; sequence <= 9; sequence++) assert.equal(f.session.receive(authorizationFrame(`oauth-${sequence}`)), true)
