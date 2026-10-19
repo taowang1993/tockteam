@@ -30,6 +30,8 @@ import {
   type AssistantPromptInput,
 } from '../src/context.ts'
 import { PennivoChildManager } from '../src/pennivo-child.ts'
+import { AssistantProposalStateStore } from '../src/proposal-state.ts'
+import { ProposalQueue } from '../src/proposals.ts'
 
 class QuickAnswerAdapter extends LlmAdapter {
   private calls = 0
@@ -269,6 +271,89 @@ test('ordinary DSH agents stage durable reviewed Notes writes through the shared
     await rm(root, { recursive: true, force: true })
   }
 })
+
+for (const compensationFails of [false, true]) {
+test(`failed proposal persistence leaves no approvable stage or poisoned queue (compensation fails: ${compensationFails})`, async t => {
+  const { ctx, assistant, assistantFiber, root } = await boot(true)
+  const agent = { id: 'agent-main-notes-12345678', ctx, options: {}, session: { id: 'session-main-notes-12345678' }, status: 'running' } as unknown as Agent
+  const entered = Promise.withResolvers<void>()
+  const release = Promise.withResolvers<void>()
+  let writes = 0
+  const save = AssistantProposalStateStore.prototype.saveSerialized
+  const stage = (path: string) => ctx.tools.execute({
+    agent,
+    arguments: { path, content: '# Proposal\n', operation: 'create' },
+    callId: ToolCallId(`call-${path.replace(/\W/gu, '')}-12345678`),
+    name: 'notes_stage_write',
+    signal: new AbortController().signal,
+  })
+  try {
+    await assistant.saveSettings({ ...defaults, writePermission: 'propose' })
+    assert.equal((await stage('Accepted.md')).isError, false)
+    t.mock.method(AssistantProposalStateStore.prototype, 'saveSerialized', async function (this: AssistantProposalStateStore, ...args: Parameters<typeof save>) {
+      writes++
+      if (writes === 1) {
+        entered.resolve()
+        await release.promise
+        if (compensationFails) await save.apply(this, args)
+        throw new Error('Proposal storage unavailable')
+      }
+      if (writes === 2 && compensationFails) throw new Error('Proposal compensation unavailable')
+      return save.apply(this, args)
+    })
+    const failed = stage('Failed.md')
+    await entered.promise
+    const later = stage('Later.md')
+    const listing = assistant.listProposals()
+    release.resolve()
+    assert.equal((await failed).isError, true)
+    assert.equal((await later).isError, false)
+    assert.equal((await listing).some(proposal => proposal.destination === 'Failed.md'), false)
+    assert.deepEqual((await assistant.listProposals()).map(proposal => proposal.destination).sort(), ['Accepted.md', 'Later.md'])
+    await assistantFiber.dispose()
+    await ctx.plugin(NoteAssistant, defaults)
+    assert.deepEqual((await ctx.noteAssistant.listProposals()).map(proposal => proposal.destination).sort(), ['Accepted.md', 'Later.md'])
+  } finally {
+    release.resolve()
+    t.mock.restoreAll()
+    await ctx.fiber.dispose()
+    await rm(root, { recursive: true, force: true })
+  }
+})
+}
+
+for (const publication of ['before', 'after'] as const) {
+  test(`a failed ${publication}-publication stage withdraws its persisted review record`, async t => {
+    const { ctx, assistant, root } = await boot(true)
+    const agent = { id: 'agent-main-notes-12345678', ctx, options: {}, session: { id: 'session-main-notes-12345678' }, status: 'running' } as unknown as Agent
+    try {
+      await assistant.saveSettings({ ...defaults, writePermission: 'propose' })
+      const save = AssistantProposalStateStore.prototype.saveSerialized
+      let fail = true
+      t.mock.method(AssistantProposalStateStore.prototype, 'saveSerialized', async function (this: AssistantProposalStateStore, ...args: Parameters<typeof save>) {
+        if (!fail) return save.apply(this, args)
+        fail = false
+        if (publication === 'after') await save.apply(this, args)
+        throw new Error('Proposal publication was interrupted')
+      })
+      const result = await ctx.tools.execute({
+        agent,
+        arguments: { path: 'Failed.md', content: '# Proposal\n', operation: 'create' },
+        callId: ToolCallId('call-interrupted-stage-12345678'),
+        name: 'notes_stage_write',
+        signal: new AbortController().signal,
+      })
+      assert.equal(result.isError, true)
+      // Read persisted state before list/unload has a chance to repair it.
+      const stored = JSON.parse(await readFile(join(root, 'storage', 'tocktutor_assistant.json'), 'utf8'))
+      assert.deepEqual(ProposalQueue.hydrate(stored.global.queue).list(), [])
+    } finally {
+      t.mock.restoreAll()
+      await ctx.fiber.dispose()
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+}
 
 test('ordinary staging rejects a permission revoke-and-restore during its source read', async () => {
   const { ctx, assistant, root } = await boot(true)

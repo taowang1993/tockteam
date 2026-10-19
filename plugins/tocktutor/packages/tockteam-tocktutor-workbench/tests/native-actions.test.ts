@@ -106,19 +106,20 @@ test('route renders an accessible Native Actions area with bounded owner props',
   const html = renderToStaticMarkup(createElement(TockTutorRoute, {
     location: { hash: '', pathname: '/tocktutor', search: '' },
     navigate() {},
-    remote: {},
+    remote: { $on: () => () => {}, tocktutorWorkbench: {} },
     renderSlot(key: string, owner: unknown, options?: { fallback?: unknown }) {
       dispatched.push({ key, options, owner })
       return options?.fallback
     },
   } as never))
   assert.deepEqual(dispatched.map(entry => entry.key), [
+    'tockteam.tocktutor.workbench.palette-commands',
     TOCKTUTOR_ASSISTANT_PANEL_SLOT,
     TOCKTUTOR_WEB_VIEWER_PANEL_SLOT,
     TOCKTUTOR_REVIEW_PANEL_SLOT,
     TOCKTUTOR_NATIVE_ACTIONS_SLOT,
   ])
-  assert.deepEqual(Object.keys(dispatched[3]?.owner as object).sort(), [
+  assert.deepEqual(Object.keys(dispatched[4]?.owner as object).sort(), [
     'activePath',
     'handleDispatch',
     'noteOwnerKey',
@@ -130,9 +131,9 @@ test('route renders an accessible Native Actions area with bounded owner props',
     'vault',
     'withNoteTarget',
   ])
-  assert.equal(typeof (dispatched[3]?.owner as { handleDispatch?: unknown }).handleDispatch, 'function')
-  assert.equal(typeof (dispatched[3]?.owner as { saveCurrent?: unknown }).saveCurrent, 'function')
-  assert.equal(typeof (dispatched[3]?.owner as { storeAudio?: unknown }).storeAudio, 'function')
+  assert.equal(typeof (dispatched[4]?.owner as { handleDispatch?: unknown }).handleDispatch, 'function')
+  assert.equal(typeof (dispatched[4]?.owner as { saveCurrent?: unknown }).saveCurrent, 'function')
+  assert.equal(typeof (dispatched[4]?.owner as { storeAudio?: unknown }).storeAudio, 'function')
   assert.equal(JSON.stringify(dispatched).includes('source'), false)
   assert.equal(JSON.stringify(dispatched).includes('content'), false)
   assert.equal(JSON.stringify(dispatched).includes('session'), false)
@@ -144,7 +145,7 @@ test('Native Actions preserves contribution order while inactive entries render 
   const html = renderToStaticMarkup(createElement(TockTutorRoute, {
     location: { hash: '', pathname: '/tocktutor', search: '' },
     navigate() {},
-    remote: {},
+    remote: { $on: () => () => {}, tocktutorWorkbench: {} },
     renderSlot(key: string) {
       if (key !== TOCKTUTOR_NATIVE_ACTIONS_SLOT) return null
       return [

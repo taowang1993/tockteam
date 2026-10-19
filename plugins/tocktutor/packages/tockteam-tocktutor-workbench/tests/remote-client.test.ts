@@ -36,6 +36,7 @@ test('publishes deterministic strict read, tree, save, and recovery Remote artif
     'clearDraft',
     'clearSnapshots',
     'createDocument',
+    'createFolder',
     'createManagedVault',
     'currentVault',
     'duplicateDocument',
@@ -139,6 +140,26 @@ test('publishes deterministic strict read, tree, save, and recovery Remote artif
     generation: 7,
     path: 'Note.md',
     revision: `file:${'e'.repeat(64)}`,
+    status: 'saved',
+  }), false)
+
+  const createFolder = remote.descriptors.find(descriptor => descriptor.method === 'createFolder')!
+  assert.equal(codecAccepts(createFolder.parameters[0]!.codec, {
+    expectedVault,
+    path: 'Notes/New Folder',
+  }), true)
+  assert.equal(codecAccepts(createFolder.parameters[0]!.codec, {
+    expectedVault,
+    path: 42,
+  }), false)
+  assert.equal(codecAccepts(createFolder.result, {
+    generation: 7,
+    path: 'Notes/New Folder',
+    status: 'created',
+  }), true)
+  assert.equal(codecAccepts(createFolder.result, {
+    generation: 7,
+    path: 'Notes/New Folder',
     status: 'saved',
   }), false)
 })

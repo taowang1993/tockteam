@@ -52,7 +52,7 @@ test('route renders an accessible empty Review panel without using the Assistant
   const html = renderToStaticMarkup(createElement(TockTutorRoute, {
     location: { hash: '', pathname: '/tocktutor', search: '' },
     navigate() {},
-    remote: {},
+    remote: { $on: () => () => {}, tocktutorWorkbench: {} },
     renderSlot(key: string, owner: unknown, options?: { fallback?: unknown }) {
       dispatched.push({ key, options, owner })
       if (key === TOCKTUTOR_ASSISTANT_PANEL_SLOT) return null
@@ -60,12 +60,13 @@ test('route renders an accessible empty Review panel without using the Assistant
     },
   } as never))
   assert.deepEqual(dispatched.map(entry => entry.key), [
+    'tockteam.tocktutor.workbench.palette-commands',
     TOCKTUTOR_ASSISTANT_PANEL_SLOT,
     TOCKTUTOR_WEB_VIEWER_PANEL_SLOT,
     TOCKTUTOR_REVIEW_PANEL_SLOT,
     TOCKTUTOR_NATIVE_ACTIONS_SLOT,
   ])
-  assert.deepEqual(dispatched[2]?.owner, { activePath: null, vault: null })
+  assert.deepEqual(dispatched[3]?.owner, { activePath: null, vault: null })
   assert.equal(JSON.stringify(dispatched).includes('source'), false)
   assert.equal(JSON.stringify(dispatched).includes('content'), false)
   assert.match(html, /<aside[^>]+aria-label="Right Sidebar"/u)
@@ -77,7 +78,7 @@ test('Review panel preserves contribution order while inactive entries render no
   const html = renderToStaticMarkup(createElement(TockTutorRoute, {
     location: { hash: '', pathname: '/tocktutor', search: '' },
     navigate() {},
-    remote: {},
+    remote: { $on: () => () => {}, tocktutorWorkbench: {} },
     renderSlot(key: string) {
       if (key !== TOCKTUTOR_REVIEW_PANEL_SLOT) return null
       return [

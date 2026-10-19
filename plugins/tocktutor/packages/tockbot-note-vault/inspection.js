@@ -1879,6 +1879,12 @@ async function scanVault(input, config, signal, visitor, options = {}) {
     const byteLength = Buffer.byteLength(document.content)
     state.bytes += byteLength
     state.lastPath = item.path
+    if (document.revision !== undefined && item.revision !== undefined && document.revision !== item.revision) {
+      state.truncated = true
+      state.truncationReason ??= 'file-limit'
+      warn(`${item.path}: changed between inventory and read`)
+      continue
+    }
     const result = await visitor({
       content: document.content,
       createdMs: item.createdMs,

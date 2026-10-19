@@ -290,6 +290,7 @@ async function verifyPackedClient(
     assert.deepEqual(activeRegistration?.options.children, {
       'tockteam.tocktutor.workbench.assistant': { kind: 'single', scope: 'root' },
       'tockteam.tocktutor.workbench.native-actions': { kind: 'list', scope: 'root' },
+      'tockteam.tocktutor.workbench.palette-commands': { kind: 'list', scope: 'root' },
       'tockteam.tocktutor.workbench.review': { kind: 'list', scope: 'root' },
       'tockteam.tocktutor.workbench.vault-actions': { kind: 'list', scope: 'root' },
       'tockteam.tocktutor.workbench.web-viewer': { kind: 'single', scope: 'root' },

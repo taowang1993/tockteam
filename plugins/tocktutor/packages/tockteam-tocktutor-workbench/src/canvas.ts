@@ -133,11 +133,13 @@ export function parseCanvasDocument(content: string): CanvasParseResult {
   if (Array.isArray(value.edges) && value.edges.length > MAX_CANVAS_EDGES) return unsupported('Canvas document exceeds the edge limit.')
 
   const ids = new Set<string>()
+  const nodeIds = new Set<string>()
   const nodes: CanvasNode[] = []
   for (const entry of value.nodes) {
     const node = parseNode(entry)
     if (node === null || ids.has(node.id)) return unsupported('Canvas document contains an invalid or duplicate node.')
     ids.add(node.id)
+    nodeIds.add(node.id)
     nodes.push(node)
   }
 
@@ -145,7 +147,7 @@ export function parseCanvasDocument(content: string): CanvasParseResult {
   if (Array.isArray(value.edges)) {
     for (const entry of value.edges) {
       const edge = parseEdge(entry)
-      if (edge === null || ids.has(edge.id) || !ids.has(edge.fromNode) || !ids.has(edge.toNode)) {
+      if (edge === null || ids.has(edge.id) || !nodeIds.has(edge.fromNode) || !nodeIds.has(edge.toNode)) {
         return unsupported('Canvas document contains an invalid, duplicate, or dangling edge.')
       }
       ids.add(edge.id)

@@ -55,7 +55,7 @@ test('route dispatches only bounded owner props into the accessible Right Sideba
   const html = renderToStaticMarkup(createElement(TockTutorRoute, {
     location: { hash: '', pathname: '/tocktutor', search: '' },
     navigate() {},
-    remote: {},
+    remote: { $on: () => () => {}, tocktutorWorkbench: {} },
     renderSlot(key: string, owner: unknown) {
       if (key !== TOCKTUTOR_ASSISTANT_PANEL_SLOT) return null
       dispatched = { key, owner }
