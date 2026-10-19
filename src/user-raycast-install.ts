@@ -15,6 +15,7 @@ import { createUserRaycastAlertChoices } from './user-raycast-alert-choices.ts'
 import type { UserRaycastAlertChoices } from './user-raycast-alert-presentation.ts'
 import { userRaycastInvalidPreferences, userRaycastPreferenceDefinitions, userRaycastPreferencePatch, userRaycastPreferenceValues } from './user-raycast-preferences.ts'
 import { createUserRaycastPreferenceStore, type UserRaycastSavedPreferences } from './user-raycast-preference-store.ts'
+import { createUserRaycastNoViewRefreshState, type UserRaycastNoViewRefresh } from './user-raycast-no-view-refresh.ts'
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const COMMAND = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/
@@ -186,6 +187,92 @@ export class UserRaycastInstall {
     const state = this.path('state')
     if (!existsSync(state)) return
     return createUserRaycastMenuState(join(state, `${extensionId}.json.menu-commands.v1.json`), extensionId)
+  }
+  private noViewRefreshContext(command: string, expectedDigest: string) {
+    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    if (!snapshot || snapshot.candidate.digest !== expectedDigest || decision.digest !== expectedDigest) throw new Error('Refresh command identity changed or is not approved')
+    const selected = candidate(snapshot.files, command), manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
+    const definition = manifest.commands.find(item => item.name === command)!, interval = userRaycastRefreshInterval(definition.interval, 'no-view')
+    if (selected.mode !== 'no-view' || interval === undefined) throw new Error('This command has no background refresh interval')
+    const store = (create = false) => {
+      if (create) this.statePath(selected.extensionId)
+      const state = this.path('state')
+      if (!existsSync(state)) return
+      return createUserRaycastNoViewRefreshState(join(state, selected.extensionId + '.json.command-refresh.v1.json'), selected.extensionId)
+    }
+    const validate = (entry: UserRaycastNoViewRefresh | undefined) => {
+      if (entry?.launch && JSON.stringify(prepareUserRaycastLaunch(definition, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved refresh inputs changed')
+      return entry
+    }
+    return { selected, definition, interval, enabled: decision.enabled, store, validate }
+  }
+  /** Cold settings read: disabled installations remain manageable; no file or runtime is created. */
+  noViewRefresh(command: string, expectedDigest: string): Readonly<{ interval: number; record?: UserRaycastNoViewRefresh }> {
+    const context = this.noViewRefreshContext(command, expectedDigest)
+    const record = context.validate(context.store()?.read().find(entry => entry.command === command && entry.digest === expectedDigest))
+    return Object.freeze({ interval: context.interval, ...(record ? { record } : {}) })
+  }
+  private changeNoViewRefresh(command: string, expectedDigest: string, enabledRequired: boolean, change: (entry: UserRaycastNoViewRefresh | undefined) => UserRaycastNoViewRefresh | undefined): UserRaycastNoViewRefresh | undefined {
+    const context = this.noViewRefreshContext(command, expectedDigest)
+    if (enabledRequired && !context.enabled) throw new Error('The refresh extension is disabled')
+    const previousDigest = this.inspect('previous')?.digest
+    let result: UserRaycastNoViewRefresh | undefined
+    context.store(true)!.update(records => {
+      const current = this.noViewRefreshContext(command, expectedDigest)
+      if (enabledRequired && !current.enabled) throw new Error('The refresh extension is disabled')
+      const previous = current.validate(records.find(entry => entry.command === command && entry.digest === expectedDigest))
+      result = change(previous)
+      if (result === previous) return records
+      if (!result) throw new Error('Refresh state changed')
+      return [...records.filter(entry => (entry.digest === expectedDigest || entry.digest === previousDigest) && (entry.command !== command || entry.digest !== expectedDigest)), result]
+    })
+    return result
+  }
+  /** Explicit setting; an off record can precede the first run and needs no argument values. */
+  setNoViewRefresh(command: string, expectedDigest: string, enabled: boolean, input?: UserRaycastLaunchInput): UserRaycastNoViewRefresh {
+    if (typeof enabled !== 'boolean') throw new Error('Invalid background refresh choice')
+    const context = this.noViewRefreshContext(command, expectedDigest), previous = this.noViewRefresh(command, expectedDigest).record
+    const supplied = input === undefined && (!enabled || previous?.launch) ? undefined : prepareUserRaycastLaunch(context.definition, input)
+    if (supplied && supplied.launchType !== 'userInitiated') throw new Error('Automatic refresh cannot opt itself in')
+    return this.changeNoViewRefresh(command, expectedDigest, enabled, previous => {
+      if (previous?.enabled === enabled && input === undefined) return previous
+      const launch = supplied ?? previous?.launch ?? (enabled ? prepareUserRaycastLaunch(context.definition) : undefined)
+      return Object.freeze({ ...previous, command, digest: expectedDigest, enabled, revision: randomUUID(), failures: previous?.failures ?? 0, ...(launch ? { launch } : {}) })
+    })!
+  }
+  /** Called only when an explicit foreground run is actually admitted; this does not execute it. */
+  recordNoViewManualRun(command: string, expectedDigest: string, input: UserRaycastLaunchInput, now: number): UserRaycastNoViewRefresh {
+    if (!Number.isSafeInteger(now) || now < 0 || now > 8_640_000_000_000_000) throw new Error('Refresh clock is unavailable')
+    const context = this.noViewRefreshContext(command, expectedDigest), launch = prepareUserRaycastLaunch(context.definition, input)
+    if (launch.launchType !== 'userInitiated') throw new Error('Automatic refresh cannot opt itself in')
+    return this.changeNoViewRefresh(command, expectedDigest, true, previous => Object.freeze({ ...previous, command, digest: expectedDigest, launch,
+      enabled: previous?.enabled ?? true, revision: randomUUID(), lastRun: now, failures: previous?.failures ?? 0 }))!
+  }
+  /** A scheduled run can only consume an enabled, unchanged choice and its already saved inputs. */
+  beginNoViewRefresh(command: string, expectedDigest: string, revision: string, now: number): UserRaycastNoViewRefresh {
+    if (!Number.isSafeInteger(now) || now < 0 || now > 8_640_000_000_000_000) throw new Error('Refresh clock is unavailable')
+    return this.changeNoViewRefresh(command, expectedDigest, true, previous => {
+      if (!previous || previous.revision !== revision) throw new Error('Refresh state changed')
+      if (!previous.enabled || !previous.launch) throw new Error('Background refresh is not enabled')
+      return Object.freeze({ ...previous, revision: randomUUID(), lastRun: now })
+    })!
+  }
+  /** An outcome consumes its private run revision once; settings edits retire that receipt too. */
+  finishNoViewRefresh(command: string, expectedDigest: string, revision: string, failed: boolean): boolean {
+    if (typeof failed !== 'boolean') throw new Error('Invalid refresh outcome')
+    if (!this.noViewRefreshContext(command, expectedDigest).enabled) return false
+    const record = this.noViewRefresh(command, expectedDigest).record
+    if (!record || record.revision !== revision) return false
+    let accepted = false
+    this.changeNoViewRefresh(command, expectedDigest, true, previous => {
+      if (!previous || previous.revision !== revision) return previous
+      if (previous.lastRun === undefined) throw new Error('Refresh run has not started')
+      const { lastError: _lastError, ...retained } = previous
+      accepted = true
+      return Object.freeze({ ...retained, revision: randomUUID(), failures: failed ? Math.min(16, previous.failures + 1) : 0,
+        ...(failed ? { lastError: 'The background refresh failed. Try again later.' } : {}) })
+    })
+    return accepted
   }
   confirmationChoices(extensionId: string, command: string, expectedDigest: string): UserRaycastAlertChoices {
     const current = (): void => {
