@@ -2689,7 +2689,14 @@ function initializeLauncher(): void {
         }
       },
       pasteClipboardForSession: (capturedOwner, mode, launchType) => {
-        const target = userRaycastSelections.targetForSession(mode, launchType)
+        const prior = mode !== 'menu-bar' && launchType !== 'background' ? trustedRaycastOrigin.current : undefined
+        const ownTarget = prior?.insertText === undefined ? undefined : prior
+        const target = ownTarget ? {
+          pasteClipboard: (write: () => boolean, isCurrent: () => boolean) => {
+            if (!ownTarget.pasteClipboard || trustedRaycastOrigin.current !== ownTarget) throw Error('The captured Paste owner is no longer current')
+            ownTarget.pasteClipboard(write, () => isCurrent() && trustedRaycastOrigin.current === ownTarget)
+          },
+        } : userRaycastSelections.targetForSession(mode, launchType)
         return async (owner, request, actionIsCurrent) => {
           const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
           const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent()

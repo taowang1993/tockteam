@@ -3,9 +3,13 @@ import type { BrowserWindow, WebContents } from 'electron'
 
 const byteLength = (value: string): number => Buffer.byteLength(value)
 
-export type TrustedRaycastPriorApp = Readonly<{ name: string; capturedAt: number; insertText?: (text: string) => Promise<void> }>
+export type TrustedRaycastPriorApp = Readonly<{
+  name: string; capturedAt: number
+  insertText?: (text: string) => Promise<void>
+  pasteClipboard?: (write: () => boolean, isCurrent: () => boolean) => void
+}>
 type PasteWorkbench = Pick<BrowserWindow, 'isDestroyed' | 'isFocused' | 'show'> & {
-  webContents: Pick<WebContents, 'isDestroyed' | 'getURL' | 'insertText'> & {
+  webContents: Pick<WebContents, 'isDestroyed' | 'getURL' | 'insertText'> & Partial<Pick<WebContents, 'paste'>> & {
     on(event: 'did-start-navigation', listener: (_event: unknown, url: string, inPlace: boolean, isMainFrame: boolean) => void): unknown
     on(event: 'render-process-gone', listener: () => void): unknown
   }
@@ -75,6 +79,22 @@ export async function captureTrustedRaycastPriorApp(deps: TrustedRaycastNativeDe
         await contents.insertText(text)
         assertTarget()
         workbench.show()
+      },
+      pasteClipboard: (write: () => boolean, isCurrent: () => boolean) => {
+        const check = (): void => {
+          assertTarget()
+          if (!isCurrent()) throw Error('The captured Paste owner is no longer current')
+        }
+        check()
+        if (typeof contents.paste !== 'function') throw Error('Paste is unavailable in the captured window')
+        if (write() !== true) throw Error('Clipboard write was not accepted')
+        check()
+        contents.paste()
+        check()
+        // Returning focus clears the launcher's origin. All publication/dispatch
+        // checks must precede this intentional blur; the document must still live.
+        workbench.show()
+        assertTarget()
       },
     })
   }
