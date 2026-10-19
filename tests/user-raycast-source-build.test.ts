@@ -7,7 +7,15 @@ import { buildUserRaycastSource } from '../src/user-raycast-source-build.ts'
 import { digestFiles, readFiles, UserRaycastInstall } from '../src/user-raycast-install.ts'
 import type { UserRaycastSourceCandidate } from '../src/user-raycast-registry.ts'
 
-test('approved source build uses no lifecycle scripts, pins metadata and stages only the selected command', async t => {
+function assertProcessGroupStopped(pid: number): void {
+  for (const target of [pid, -pid]) {
+    let failure: unknown
+    try { process.kill(target, 0) } catch (error) { failure = error }
+    assert.equal((failure as NodeJS.ErrnoException | undefined)?.code, 'ESRCH', `Owned process or group ${target} should be gone`)
+  }
+}
+
+test('approved source build uses the pinned SDK without lifecycle scripts and retains all commands and assets', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-build-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const source = join(root, 'source'); mkdirSync(join(source, 'src'), { recursive: true })
@@ -21,12 +29,36 @@ test('approved source build uses no lifecycle scripts, pins metadata and stages 
   const helper = join(source, 'assets/helper'), helperBytes = Buffer.from('#!/bin/sh\nprintf helper\n')
   writeFileSync(helper, helperBytes); chmodSync(helper, 0o700)
   const candidate: UserRaycastSourceCandidate = { command: 'generate', digest: digestFiles(readFiles(source)), extensionId: 'uuid-generator', title: 'UUID Generator', license: 'MIT', revision: 'a'.repeat(40), tree: 'b'.repeat(40), files: 6, bytes: 0, mode: 'no-view', source: `https://github.com/raycast/extensions/tree/${'a'.repeat(40)}/extensions/uuid-generator` }
+  const sdkSource = `#!/usr/bin/env node
+const fs = require('node:fs'); const path = require('node:path');
+const args = process.argv.slice(2);
+fs.writeFileSync('sdk-proof.json', JSON.stringify({args, pid: process.pid, ppid: process.ppid}));
+if (args.length !== 5 || args[0] !== 'build' || args[1] !== '-e' || args[2] !== 'dev' || args[3] !== '-o' || !path.isAbsolute(args[4])) process.exit(31);
+const out = args[4];
+if (fs.readdirSync(out).length !== 0) process.exit(32);
+const manifest = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+manifest.repository = 'https://github.com/raycast/extensions/tree/${'a'.repeat(40)}/extensions/uuid-generator';
+fs.writeFileSync(path.join(out, 'package.json'), JSON.stringify(manifest));
+for (const command of manifest.commands) fs.writeFileSync(path.join(out, command.name + '.js'), 'module.exports={default:()=>42}');
+function copyTree(source, destination) {
+  fs.mkdirSync(destination, {recursive:true});
+  for (const entry of fs.readdirSync(source, {withFileTypes:true})) {
+    const from = path.join(source, entry.name), to = path.join(destination, entry.name);
+    if (entry.isDirectory()) copyTree(from, to);
+    else { fs.copyFileSync(from, to); fs.chmodSync(to, fs.statSync(from).mode & 0o777); }
+  }
+}
+copyTree('assets', path.join(out, 'assets'));
+`
   const npm = join(root, 'fake-npm')
   writeFileSync(npm, `#!/usr/bin/env node
 const fs = require('node:fs'); const path = require('node:path');
-fs.writeFileSync(path.join(process.cwd(), 'npm-proof.json'), JSON.stringify({args: process.argv.slice(2), home: process.env.HOME, token: process.env.NPM_TOKEN, userconfig: process.env.npm_config_userconfig, globalconfig: process.env.npm_config_globalconfig}));
-fs.mkdirSync(path.join(process.cwd(), 'node_modules/esbuild/bin'), {recursive:true});
-fs.writeFileSync(path.join(process.cwd(), 'node_modules/esbuild/bin/esbuild'), "const fs=require('node:fs');fs.writeFileSync('esbuild-args.json',JSON.stringify(process.argv.slice(2)));fs.writeFileSync(process.argv.find(a=>a.startsWith('--outfile=')).slice(10), 'module.exports={default:()=>42}')");
+const cwd = process.cwd();
+fs.writeFileSync(path.join(cwd, 'npm-proof.json'), JSON.stringify({args: process.argv.slice(2), pid: process.pid, ppid: process.ppid, home: process.env.HOME, token: process.env.NPM_TOKEN, userconfig: process.env.npm_config_userconfig, globalconfig: process.env.npm_config_globalconfig}));
+const sdk = path.join(cwd, 'node_modules/@raycast/api');
+fs.mkdirSync(path.join(sdk, 'bin'), {recursive:true});
+fs.writeFileSync(path.join(sdk, 'package.json'), JSON.stringify({name:'@raycast/api',version:'2.0.3',bin:{ray:'bin/run.js'}}));
+fs.writeFileSync(path.join(sdk, 'bin/run.js'), ${JSON.stringify(sdkSource)});
 `)
   chmodSync(npm, 0o700)
   const workspace = join(root, 'workspace'); mkdirSync(workspace)
@@ -46,7 +78,7 @@ fs.writeFileSync(path.join(process.cwd(), 'node_modules/esbuild/bin/esbuild'), "
     const built = await buildUserRaycastSource({ source, candidate, workspace, nodePath: process.execPath, npmPath: npm })
     assert.equal(lstatSync(join(workspace, 'source/assets/helper')).mode & 0o777, 0o700, 'The approved build copy preserves owner execute permission')
     assert.deepEqual(readFileSync(join(workspace, 'source/assets/helper')), helperBytes)
-    const proof = JSON.parse(readFileSync(join(workspace, 'source', 'npm-proof.json'), 'utf8')) as { args: string[]; home: string; token?: string; userconfig: string; globalconfig: string }
+    const proof = JSON.parse(readFileSync(join(workspace, 'source', 'npm-proof.json'), 'utf8')) as { args: string[]; pid: number; ppid: number; home: string; token?: string; userconfig: string; globalconfig: string }
     assert.ok(proof.args.includes('--ignore-scripts'))
     assert.ok(proof.args.includes('--no-audit'))
     assert.equal(proof.token, undefined)
@@ -54,10 +86,18 @@ fs.writeFileSync(path.join(process.cwd(), 'node_modules/esbuild/bin/esbuild'), "
     assert.notEqual(proof.userconfig, proof.globalconfig, 'npm must not load one config file twice')
     assert.equal(readFileSync(proof.userconfig, 'utf8'), '')
     assert.equal(readFileSync(proof.globalconfig, 'utf8'), '')
+    const sdkProof = JSON.parse(readFileSync(join(workspace, 'source', 'sdk-proof.json'), 'utf8')) as { args: string[]; pid: number; ppid: number }
+    assert.deepEqual(sdkProof.args, ['build', '-e', 'dev', '-o', join(workspace, 'output')])
+    assert.ok(Number.isSafeInteger(proof.ppid) && proof.ppid > 0)
+    assert.ok(Number.isSafeInteger(sdkProof.ppid) && sdkProof.ppid > 0)
+    assertProcessGroupStopped(proof.pid)
+    assertProcessGroupStopped(sdkProof.pid)
+    t.diagnostic(`fake npm pid=${proof.pid} ppid=${proof.ppid}; fake SDK pid=${sdkProof.pid} ppid=${sdkProof.ppid}; both process groups exited`)
     assert.equal(readFileSync(join(built, 'generate.js'), 'utf8'), 'module.exports={default:()=>42}')
-    const buildArgs = JSON.parse(readFileSync(join(workspace, 'source', 'esbuild-args.json'), 'utf8')) as string[]
-    assert.equal(buildArgs[0], 'src/generate.tsx')
-    assert.ok(buildArgs.includes('--outfile=../built/generate.js'))
+    assert.equal(readFileSync(join(built, 'menu-bar.js'), 'utf8'), 'module.exports={default:()=>42}')
+    assert.equal(lstatSync(join(built, 'assets/helper')).mode & 0o777, 0o700)
+    assert.deepEqual(readFileSync(join(built, 'assets/helper')), helperBytes)
+    assert.deepEqual(readFileSync(join(built, 'assets/icon.png')), icon)
     assert.equal(existsSync(join(built, 'package-lock.json')), false)
     const manifest = JSON.parse(readFileSync(join(built, 'package.json'), 'utf8')) as { repository: string }
     assert.equal(manifest.repository, candidate.source)
@@ -69,6 +109,14 @@ fs.writeFileSync(path.join(process.cwd(), 'node_modules/esbuild/bin/esbuild'), "
     const menuWorkspace = join(root, 'menu-workspace'); mkdirSync(menuWorkspace)
     const menuBuilt = await buildUserRaycastSource({ source, candidate: { ...candidate, command: 'menu-bar', mode: 'menu-bar' }, workspace: menuWorkspace, nodePath: process.execPath, npmPath: npm })
     assert.deepEqual(readFileSync(join(menuBuilt, 'icon.png')), icon, 'the separate menu icon is copied only from approved source bytes')
+    assert.equal(readFileSync(join(menuBuilt, 'generate.js'), 'utf8'), 'module.exports={default:()=>42}')
+    assert.equal(readFileSync(join(menuBuilt, 'menu-bar.js'), 'utf8'), 'module.exports={default:()=>42}')
+    assert.equal(lstatSync(join(menuBuilt, 'assets/helper')).mode & 0o777, 0o700)
     assert.equal(install.prepare(menuBuilt, 'menu-bar').mode, 'menu-bar')
+    const menuProof = JSON.parse(readFileSync(join(menuWorkspace, 'source', 'npm-proof.json'), 'utf8')) as { pid: number; ppid: number }
+    const menuSdkProof = JSON.parse(readFileSync(join(menuWorkspace, 'source', 'sdk-proof.json'), 'utf8')) as { pid: number; ppid: number }
+    assertProcessGroupStopped(menuProof.pid)
+    assertProcessGroupStopped(menuSdkProof.pid)
+    t.diagnostic(`menu fake npm pid=${menuProof.pid} ppid=${menuProof.ppid}; fake SDK pid=${menuSdkProof.pid} ppid=${menuSdkProof.ppid}; both process groups exited`)
   } finally { if (previousToken === undefined) delete process.env.NPM_TOKEN; else process.env.NPM_TOKEN = previousToken }
 })

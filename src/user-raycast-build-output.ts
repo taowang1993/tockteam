@@ -1,0 +1,46 @@
+import { lstatSync, opendirSync } from 'node:fs'
+import { isAbsolute, join } from 'node:path'
+import { readFiles } from './user-raycast-install.ts'
+import { readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
+import { UserRaycastFiles } from './user-raycast-file-modes.ts'
+
+/** Admit only the supported distribution layout, without reading or publishing source maps. */
+export function readUserRaycastBuildOutput(directory: string, commands: readonly string[], manifest: Buffer): UserRaycastFiles {
+  if (!isAbsolute(directory) || !lstatSync(directory).isDirectory()) throw new Error('Extension build output is not a real directory')
+  const expected = JSON.parse(manifest.toString('utf8')) as { name: string }
+  const allowed = new Set(['package.json', 'assets', 'HELP.md', ...commands.flatMap(name => [`${name}.js`, `${name}.js.map`])])
+  const present = new Set<string>(), entries = opendirSync(directory)
+  try {
+    let entry
+    while ((entry = entries.readSync())) {
+      if (present.size >= 256 || !allowed.has(entry.name)) throw new Error('Extension build output has an unexpected path or exceeds its entry bound')
+      const stat = lstatSync(join(directory, entry.name))
+      if (entry.name === 'assets' ? !stat.isDirectory() : !stat.isFile()) throw new Error('Extension build output contains a link or special file')
+      present.add(entry.name)
+    }
+  } finally { entries.closeSync() }
+  const raw = readTrustedRaycastFileSnapshot(join(directory, 'package.json'), 128 * 1024)
+  if (raw.mode & 0o7000) throw new Error('Extension build output contains a privileged manifest')
+  const emitted: unknown = JSON.parse(raw.bytes.toString('utf8'))
+  if (!emitted || typeof emitted !== 'object' || Array.isArray(emitted)) throw new Error('Extension build manifest is invalid')
+  const record = emitted as Record<string, unknown>
+  if (record.name !== expected.name || !Array.isArray(record.commands) || JSON.stringify(record.commands.map(command => command?.name)) !== JSON.stringify(commands)) throw new Error('Extension build manifest changed its identity or commands')
+  const files = new UserRaycastFiles()
+  let total = 0
+  const add = (path: string, bytes: Buffer, executable = false): void => {
+    if (files.size >= 127 || total + bytes.length > 16 * 1024 * 1024 - 4096) throw new Error('Extension build output exceeds its installable file or byte bound')
+    total += bytes.length; files.set(path, bytes, executable)
+  }
+  if (manifest.length > 128 * 1024) throw new Error('Extension build manifest exceeds its size bound')
+  add('package.json', manifest)
+  if (present.has('assets')) {
+    const assets = readFiles(join(directory, 'assets'))
+    for (const [path, bytes] of assets) add(`assets/${path}`, bytes, assets.isExecutable(path))
+  }
+  for (const command of commands) {
+    const { bytes, mode } = readTrustedRaycastFileSnapshot(join(directory, `${command}.js`), 16 * 1024 * 1024 - 4096 - total)
+    if (mode & 0o7000) throw new Error('Extension build output contains a privileged command')
+    add(`${command}.js`, bytes, (mode & 0o100) !== 0)
+  }
+  return files
+}
