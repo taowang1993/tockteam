@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Form entry source d265f542 saved after navigation d5902913: one-shot owned first available focus, empty/newsession/replacement and current displayed shell order; explicit focus/drafts/caret retained. Public3RED/GREEN, final208/compiler0, independent97;375pins. Full37 audit/goal false; fullactivation/horizontal/actions/windowresume/native/guardedDesktop/installed/human/final gates open.",
+  "checkpoint": "Form activation source 683a7ff1: checkbox Enter, held Return cancellation, Form IME/prevented/AltGraph guards and closed choice repeat suppression; six public RED/GREEN steps, parent217/compiler0, independent63;376pins. Goal/full37 audit false; actual native Space/file keys, horizontal choices, actions, windowresume, guardedDesktop/installed/human/final gates remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -67,11 +67,11 @@
     },
     {
       "path": "src/user-raycast-renderer.ts",
-      "sha256": "aac27b46126d71a40681c3a330e36c4c4a6d1946b651feefc28b48caecf8309d"
+      "sha256": "65c38f50592967d722e38979022d7d14c4186bfbfa4de0f7182edfd764080dd8"
     },
     {
       "path": "src/launcher-user-raycast-fields.ts",
-      "sha256": "09228110e3d9b161bd5e34f5ab14cc36148dd300317940f90784f4b05d69fe12"
+      "sha256": "c40da3b3d064ed245dc0441f1122b2930a0ed5308eef3af0821ab1bdc2363ff4"
     },
     {
       "path": "src/user-raycast-files.ts",
@@ -1516,6 +1516,10 @@
     {
       "path": "tests/user-raycast-form-entry-focus.test.ts",
       "sha256": "b1f8bb3f4c8b087da497b29e7f9b7357f4645144ad5987048e5a3c37cc6b8d63"
+    },
+    {
+      "path": "tests/user-raycast-form-activation.test.ts",
+      "sha256": "4b79e43a2a601bb8c4c9d7f9227e055ae3b29fb867e937aa4add020c4c86fe90"
     }
   ],
   "verification": {
@@ -6982,6 +6986,20 @@
       "native": false,
       "installed": false,
       "humanAcceptance": false
+    },
+    "formActivation": {
+      "sourceCommit": "683a7ff188b67b5d15543b04b8192bcaab6b68e0",
+      "evidence": ".beads/reports/2026-10-19-raycast-form-activation.md",
+      "proof": ".beads/reports/2026-10-19-raycast-form-activation.json",
+      "beads": "tockteam-qwzg.8.3.14",
+      "beadsStatus": "in_progress",
+      "publicRedGreenSteps": 6,
+      "parentTests": 217,
+      "independentTests": 63,
+      "compilerExit": 0,
+      "native": false,
+      "installed": false,
+      "humanAcceptance": false
     }
   },
   "requirements": [
@@ -7220,7 +7238,8 @@
         "ownedPreview": "historical-only",
         "installed": "not-verified",
         "formKeyboardNavigation": ".beads/reports/2026-10-19-raycast-form-navigation.md",
-        "formEntryFocus": ".beads/reports/2026-10-19-raycast-form-entry-focus.md"
+        "formEntryFocus": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
+        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md"
       },
       "beads": "tockteam-qwzg.8.3",
       "limitations": "Current pure DOM source tests; final Desktop/installed and complete keyboard flow remain",
@@ -7243,7 +7262,8 @@
       },
       "completedMembers": [
         "Current displayed primary arrows and cyclic native control Tab access, popup ownership/ShiftTab and final-composition guards; public DOM source checks only.",
-        "Default first available entry focus follows current form/field order once, with empty/new-session/replacement handling and explicit-focus/draft/caret preservation; source/DOM evidence only."
+        "Default first available entry focus follows current form/field order once, with empty/new-session/replacement handling and explicit-focus/draft/caret preservation; source/DOM evidence only.",
+        "Focused checkbox Return/keypad Enter uses the existing click/change path; held Return and Form IME/prevented/AltGraph guards have source/DOM proof. Native checkbox Space remains unverified."
       ]
     },
     {
@@ -7261,7 +7281,8 @@
         "installed": "not-verified",
         "formChoicePickers": ".beads/reports/2026-10-19-raycast-form-choice-pickers.md",
         "formKeyboardNavigation": ".beads/reports/2026-10-19-raycast-form-navigation.md",
-        "formEntryFocus": ".beads/reports/2026-10-19-raycast-form-entry-focus.md"
+        "formEntryFocus": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
+        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md"
       },
       "beads": "tockteam-qwzg.8.3.5",
       "limitations": "Rich single/multi choice controls, shared icons, ranking/sections, keyboard/IME/focus/buttons/pending values/submission/validation and saturated-search reset have bounded source/JSDOM/offline first-party-child proof. Closed single selection is currently an input placeholder, so exact exposed selected-value and native/AT announcement remain concerns. Native separate-panel material, pixels, keyboard/accessibility, guarded screenshots, signed/installed and human acceptance remain open.",
@@ -7283,7 +7304,8 @@
       },
       "completedMembers": [
         "Current displayed primary arrows and cyclic native control Tab access, popup ownership/ShiftTab and final-composition guards; public DOM source checks only.",
-        "Default first available entry focus follows current form/field order once, with empty/new-session/replacement handling and explicit-focus/draft/caret preservation; source/DOM evidence only."
+        "Default first available entry focus follows current form/field order once, with empty/new-session/replacement handling and explicit-focus/draft/caret preservation; source/DOM evidence only.",
+        "Open choice repeated Enter does not commit, and closed Form Dropdown/TagPicker repeated Return/keypad Enter does not reopen; fresh keys still open. Source/DOM proof only."
       ]
     },
     {
@@ -7335,14 +7357,16 @@
         "source": "tests/user-raycast-{files,file-picker,file-picker-main,form-files,form-files-renderer}.test.ts",
         "ownedPreview": ".beads/reports/2026-10-17-raycast-file-picker/proof.json",
         "nativeDialog": "not-verified",
-        "installed": "not-verified"
+        "installed": "not-verified",
+        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md"
       },
       "beads": "tockteam-qwzg.8.3.10",
       "nativeVerificationBeads": "tockteam-qwzg.8.3.11",
       "completedMembers": [
         "Private immutable bounded string-array defaults/controlled values/ref reset/focus/callbacks/submission; only null and inert basename labels project",
         "SDK-default and explicit finite selection flags; exact identity-only fileRequested, current owner/revision/field lease, cancellation and late-owner rejection",
-        "Native HTML button, accessible labels/busy/error states, Space/Enter/Meta+Enter, reset/retry, private accepted-only persistence and 320-CSS-pixel containment across all eight palettes"
+        "Native HTML button, accessible labels/busy/error states, Space/Enter/Meta+Enter, reset/retry, private accepted-only persistence and 320-CSS-pixel containment across all eight palettes",
+        "Repeated Enter/keypad default is cancelled after a held file request settles; fresh native Enter/Space remains unclaimed. Source/DOM proof does not establish actual browser button defaults or native dialog behavior."
       ],
       "limitations": "Actual native dialog behavior/dismissal/modality/focus and full Desktop/installed remain unverified. Wrapper abort rejects late paths but does not prove native sheet dismissal. The current guard forbids native dialogs; a supported separately authorized path or manual evidence is required",
       "sourceInventory": {
@@ -7375,10 +7399,11 @@
         "ownedPreview": "historical-only",
         "installed": "not-verified",
         "formKeyboardNavigation": ".beads/reports/2026-10-19-raycast-form-navigation.md",
-        "formEntryFocus": ".beads/reports/2026-10-19-raycast-form-entry-focus.md"
+        "formEntryFocus": ".beads/reports/2026-10-19-raycast-form-entry-focus.md",
+        "formActivation": ".beads/reports/2026-10-19-raycast-form-activation.md"
       },
       "beads": "tockteam-qwzg.8.3.7",
-      "limitations": "Traversal and default first-field entry focus have source/DOM proof. Full Return/keypad/repeat/checkbox/file/horizontal keys, searchable actions, window-resume focus and actual long-form/native/installed/accessibility acceptance remain open. Auxiliary and multiple footer controls remain in the Tab cycle until the full action panel exists.",
+      "limitations": "Traversal, default entry focus and custom Return/repeat/input-ownership behavior have source/DOM proof. Actual native checkbox Space/file-button keys, horizontal dropdown/tag-chip keys, searchable actions, exact field-only footer, window-resume focus and long-form/native/installed/accessibility/human acceptance remain open.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -7406,7 +7431,8 @@
       },
       "completedMembers": [
         "Current displayed primary arrows and cyclic native control Tab access, popup ownership/ShiftTab and final-composition guards; public DOM source checks only.",
-        "Default first available entry focus follows current form/field order once, with empty/new-session/replacement handling and explicit-focus/draft/caret preservation; source/DOM evidence only."
+        "Default first available entry focus follows current form/field order once, with empty/new-session/replacement handling and explicit-focus/draft/caret preservation; source/DOM evidence only.",
+        "Current Form ownership handles checkbox custom Return, held Enter default/action/choice suppression and IME/prevented/AltGraph precedence at source/DOM scope; actual native keyboard acceptance remains open."
       ]
     },
     {
