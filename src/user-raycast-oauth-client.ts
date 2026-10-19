@@ -1,6 +1,6 @@
-import { createUserRaycastPkceRequest, authorizeUserRaycastPkceRequest, snapshotUserRaycastPkceParameters, snapshotUserRaycastPkceRegistration, type UserRaycastPkceParameters } from './user-raycast-oauth.ts'
+import { createUserRaycastPkceRequest, authorizeUserRaycastPkceRequest, snapshotUserRaycastPkceParameters, snapshotUserRaycastPkceRegistration, type UserRaycastPkceParameters, type UserRaycastPkceRequest } from './user-raycast-oauth.ts'
 import { isUserRaycastAuthUrl, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
-import { isUserRaycastOAuthProviderId, snapshotUserRaycastOAuthCredentialResult, type UserRaycastOAuthCredentialProvider, type UserRaycastOAuthCredentialRequest, type UserRaycastOAuthRegistrationProvider } from './user-raycast-oauth-credential-contract.ts'
+import { isUserRaycastOAuthProviderId, snapshotUserRaycastOAuthCredentialResult, type UserRaycastOAuthCredentialProvider, type UserRaycastOAuthCredentialRequest, type UserRaycastOAuthRegistrationProvider, type UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
 import { snapshotUserRaycastOAuthTokens, userRaycastOAuthTokenSet, type UserRaycastOAuthTokenValues, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
 
 export type UserRaycastOAuthClientOptions = Readonly<{ redirectMethod: string; providerName?: string; providerId?: string; providerIcon?: unknown; description?: string }>
@@ -18,55 +18,105 @@ export function snapshotUserRaycastOAuthClientOptions(raw: UserRaycastOAuthClien
   } catch { throw Error('Invalid OAuth client options') }
 }
 
-/** Host storage and explicit registrations; request creation grants no browser presentation authority. */
-export class UserRaycastOAuthClient {
-  readonly providerId: string
-  readonly providerName: string
-  description: string
-  private readonly redirectMethod: string
-  constructor(options: ReturnType<typeof snapshotUserRaycastOAuthClientOptions>, private readonly credentials: UserRaycastOAuthCredentialProvider, private readonly registration?: UserRaycastOAuthRegistrationProvider) {
-    this.providerId = options.providerId; this.providerName = options.providerName; this.description = options.description
-    this.redirectMethod = options.redirectMethod
-  }
-  async authorizationRequest(options: unknown): Promise<import('./user-raycast-oauth.ts').UserRaycastPkceRequest> {
-    if (!this.registration || this.redirectMethod !== 'web') throw Error('OAuth provider registration is unavailable')
-    const captured = snapshotUserRaycastPkceParameters(options)
-    let approved
-    try { approved = snapshotUserRaycastPkceRegistration(await this.registration(Object.freeze({ providerId: this.providerId, redirectMethod: this.redirectMethod }))) }
-    catch { throw Error('OAuth provider registration is unavailable') }
-    if (!approved || approved.endpoint !== captured.endpoint || approved.clientId !== captured.clientId) throw Error('OAuth provider registration is unavailable')
-    return createUserRaycastPkceRequest({ ...captured, redirectURI: approved.redirectURI })
-  }
-  async authorize(_options: unknown): Promise<{ authorizationCode: string }> { throw Error('OAuth provider registration is unavailable') }
-  private async apply(request: UserRaycastOAuthCredentialRequest) {
-    try {
-      const result = snapshotUserRaycastOAuthCredentialResult(request, await this.credentials(request))
-      if (result === undefined) throw Error()
-      return result
-    } catch { throw Error('OAuth credentials are unavailable') }
-  }
-  async getTokens() {
-    const result = await this.apply(Object.freeze({ kind: 'get', providerId: this.providerId }))
-    return result === null ? undefined : userRaycastOAuthTokenSet(result.values, result.updatedAt, () => Date.now())
-  }
-  async setTokens(raw: UserRaycastOAuthTokenOptions | UserRaycastOAuthTokenResponse): Promise<void> {
-    const tokens = Object.freeze(snapshotUserRaycastOAuthTokens(raw))
-    await this.apply(Object.freeze({ kind: 'set', providerId: this.providerId, tokens }))
-  }
-  async removeTokens(): Promise<void> { await this.apply(Object.freeze({ kind: 'remove', providerId: this.providerId })) }
-}
-
 /** Separate legacy pilot cleanup from persistent clients without giving storage sign-in authority. */
 export function createUserRaycastOAuthClients(host: Readonly<{
   extensionId: () => string | undefined; owner: () => symbol; credentials: () => UserRaycastOAuthCredentialProvider | undefined
   registration?: () => UserRaycastOAuthRegistrationProvider | undefined
+  authorizeUrl?: () => UserRaycastOAuthAuthorizationProvider | undefined
   authUrl: () => ((url: string) => void | Promise<void>) | undefined
 }>) {
-  type LinearAuthRequest = import('./user-raycast-oauth.ts').UserRaycastPkceRequest
+  const authorizations = new Map<AbortController, Promise<unknown>>()
+  async function cancelUserRaycastOAuthAuthorizations(): Promise<void> {
+    const pending = [...authorizations]
+    for (const [controller] of pending) controller.abort()
+    await Promise.allSettled(pending.map(([, work]) => work))
+  }
+  /** Host storage and explicit registrations; request creation grants no browser presentation authority. */
+  class UserRaycastOAuthClient {
+    private readonly owner = host.owner()
+    readonly providerId: string
+    readonly providerName: string
+    description: string
+    private readonly redirectMethod: string
+    private readonly requests = new WeakSet<UserRaycastPkceRequest>()
+    private latestRequest: UserRaycastPkceRequest | undefined
+    private pending: AbortController | undefined
+    private authorization: Promise<{ authorizationCode: string }> | undefined
+    constructor(options: ReturnType<typeof snapshotUserRaycastOAuthClientOptions>, private readonly credentials: UserRaycastOAuthCredentialProvider, private readonly registration?: UserRaycastOAuthRegistrationProvider, private readonly authorizeUrl?: UserRaycastOAuthAuthorizationProvider) {
+      this.providerId = options.providerId; this.providerName = options.providerName; this.description = options.description
+      this.redirectMethod = options.redirectMethod
+    }
+    async authorizationRequest(options: unknown): Promise<UserRaycastPkceRequest> {
+      if (this.pending) throw Error('OAuth sign-in is already pending')
+      if (!this.registration || this.redirectMethod !== 'web') throw Error('OAuth provider registration is unavailable')
+      const captured = snapshotUserRaycastPkceParameters(options)
+      let approved
+      try { approved = snapshotUserRaycastPkceRegistration(await this.registration(Object.freeze({ providerId: this.providerId, redirectMethod: this.redirectMethod }))) }
+      catch { throw Error('OAuth provider registration is unavailable') }
+      if (!approved || approved.endpoint !== captured.endpoint || approved.clientId !== captured.clientId) throw Error('OAuth provider registration is unavailable')
+      const request = createUserRaycastPkceRequest({ ...captured, redirectURI: approved.redirectURI })
+      this.requests.add(request); this.latestRequest = request
+      return request
+    }
+    async authorize(options: unknown): Promise<{ authorizationCode: string }> {
+      if (this.owner !== host.owner()) throw Error('OAuth authorization is unavailable')
+      if (!this.authorizeUrl) throw Error('OAuth provider registration is unavailable')
+      if (this.pending) throw Error('OAuth sign-in is already pending')
+      const direct = this.requests.has(options as UserRaycastPkceRequest)
+      const request = direct ? options as UserRaycastPkceRequest : this.latestRequest
+      let custom: unknown
+      if (!direct) {
+        try {
+          const fields = Object.getOwnPropertyDescriptors(options)
+          if (Reflect.ownKeys(fields).length !== 1 || !Object.hasOwn(fields, 'url') || !Object.hasOwn(fields.url!, 'value') || !fields.url!.enumerable || typeof fields.url!.value !== 'string') throw Error()
+          custom = fields.url!.value
+        } catch { throw Error('Invalid OAuth authorization request') }
+      }
+      if (!request) throw Error('Invalid OAuth authorization request')
+      if (authorizations.size >= 8) throw Error('OAuth sign-in is busy')
+      const controller = new AbortController(); this.pending = controller
+      const work = authorizeUserRaycastPkceRequest(request, { signal: controller.signal, ...(typeof custom === 'string' ? { url: custom } : {}), onAuthorizeUrl: async url => {
+        try {
+          const result = await this.authorizeUrl!(Object.freeze({ providerId: this.providerId, redirectMethod: this.redirectMethod, url }), controller.signal)
+          if (result !== null) throw Error()
+        } catch { throw Error('OAuth authorization is unavailable') }
+      } }).then(result => {
+        if (controller.signal.aborted || this.owner !== host.owner()) throw Error('OAuth authorization is unavailable')
+        return { authorizationCode: result.code }
+      }).finally(() => {
+        controller.abort(); authorizations.delete(controller); this.pending = undefined; this.authorization = undefined
+      })
+      this.authorization = work; authorizations.set(controller, work)
+      return work
+    }
+    private async apply(request: UserRaycastOAuthCredentialRequest) {
+      try {
+        const result = snapshotUserRaycastOAuthCredentialResult(request, await this.credentials(request))
+        if (result === undefined) throw Error()
+        return result
+      } catch { throw Error('OAuth credentials are unavailable') }
+    }
+    async getTokens() {
+      const result = await this.apply(Object.freeze({ kind: 'get', providerId: this.providerId }))
+      return result === null ? undefined : userRaycastOAuthTokenSet(result.values, result.updatedAt, () => Date.now())
+    }
+    async setTokens(raw: UserRaycastOAuthTokenOptions | UserRaycastOAuthTokenResponse): Promise<void> {
+      const tokens = Object.freeze(snapshotUserRaycastOAuthTokens(raw))
+      await this.apply(Object.freeze({ kind: 'set', providerId: this.providerId, tokens }))
+    }
+    async removeTokens(): Promise<void> {
+      const pending = this.authorization; this.pending?.abort()
+      if (pending) await pending.catch(() => {})
+      await this.apply(Object.freeze({ kind: 'remove', providerId: this.providerId }))
+    }
+  }
+
+  type LinearAuthRequest = UserRaycastPkceRequest
   const linearPkceClients = new Set<Pick<LinearPkceClient, 'removeTokens'>>()
   // Count settled first-party requests across this child's lifetime, never repeated cleanup callers.
   const oauthCleanupCounts = { attempted: 0, confirmed: 0, failed: 0 }
   async function revokeUserRaycastOAuthTokens(): Promise<void> {
+    await cancelUserRaycastOAuthAuthorizations()
     const results = await Promise.allSettled([...linearPkceClients].map(async client => client.removeTokens()))
     const reasons = results.flatMap<UserRaycastOAuthCleanupReason>(result => result.status === 'fulfilled' ? []
       : result.reason instanceof Error && isUserRaycastOAuthCleanupReasons(result.reason.cause) ? result.reason.cause : ['unknown'])
@@ -162,7 +212,7 @@ export function createUserRaycastOAuthClients(host: Readonly<{
     readonly redirectMethod: string
     readonly providerIcon: unknown
     constructor(raw: UserRaycastOAuthClientOptions) {
-      const options = snapshotUserRaycastOAuthClientOptions(raw), provider = host.credentials(), registration = host.registration?.(), owner = host.owner()
+      const options = snapshotUserRaycastOAuthClientOptions(raw), provider = host.credentials(), registration = host.registration?.(), authorizeUrl = host.authorizeUrl?.(), owner = host.owner()
       this.providerId = options.providerId; this.redirectMethod = options.redirectMethod; this.providerIcon = options.providerIcon
       this.client = host.extensionId() === 'linear' && options.providerId === 'linear' && options.redirectMethod === 'web'
         ? new LinearPkceClient(options) : new UserRaycastOAuthClient(options, async request => {
@@ -174,6 +224,11 @@ export function createUserRaycastOAuthClients(host: Readonly<{
           if (owner !== host.owner()) throw Error('OAuth provider registration is unavailable')
           const result = await registration(request)
           if (owner !== host.owner()) throw Error('OAuth provider registration is unavailable')
+          return result
+        } : undefined, authorizeUrl ? async (query, signal) => {
+          if (owner !== host.owner()) throw Error('OAuth authorization is unavailable')
+          const result = await authorizeUrl(query, signal)
+          if (owner !== host.owner()) throw Error('OAuth authorization is unavailable')
           return result
         } : undefined)
       // Cleanup must observe the original public client, including consumer overrides.
@@ -189,5 +244,5 @@ export function createUserRaycastOAuthClients(host: Readonly<{
     removeTokens() { return this.client.removeTokens() }
   }
   const OAuth = { RedirectMethod: { Web: 'web', App: 'app', AppURI: 'appURI', ClientIdMetadataDocument: 'clientIdMetadataDocument' }, PKCEClient: PkceClient }
-  return { OAuth, revokeUserRaycastOAuthTokens }
+  return { OAuth, revokeUserRaycastOAuthTokens, cancelUserRaycastOAuthAuthorizations }
 }

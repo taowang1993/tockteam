@@ -6,6 +6,8 @@ export type UserRaycastOAuthCredentialRequest = Readonly<{ providerId: string } 
 export type UserRaycastOAuthCredentialProvider = (request: UserRaycastOAuthCredentialRequest) => Promise<unknown>
 export type UserRaycastOAuthRegistrationQuery = Readonly<{ providerId: string; redirectMethod: string }>
 export type UserRaycastOAuthRegistrationProvider = (request: UserRaycastOAuthRegistrationQuery) => Promise<unknown>
+export type UserRaycastOAuthAuthorizationQuery = UserRaycastOAuthRegistrationQuery & Readonly<{ url: string }>
+export type UserRaycastOAuthAuthorizationProvider = (request: UserRaycastOAuthAuthorizationQuery, signal: AbortSignal) => Promise<unknown>
 export type UserRaycastOAuthRequest = UserRaycastOAuthCredentialRequest | Readonly<{ kind: 'registration'; providerId: string; redirectMethod: 'web' }>
 const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value.isWellFormed() && !/[\u0000-\u001f\u007f]/u.test(value) && Buffer.byteLength(value) <= 128
 const fields = (raw: unknown): Record<string, unknown> => {

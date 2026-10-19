@@ -29,7 +29,7 @@ import { projectUserRaycastDetailLabel, projectUserRaycastDetailTag } from './us
 import { UserRaycastIcon as Icon, UserRaycastColor as Color } from './user-raycast-image-constants.ts'
 export { Icon, Color }
 import { createUserRaycastOAuthClients } from './user-raycast-oauth-client.ts'
-import type { UserRaycastOAuthCredentialProvider, UserRaycastOAuthRegistrationProvider } from './user-raycast-oauth-credential-contract.ts'
+import type { UserRaycastOAuthCredentialProvider, UserRaycastOAuthRegistrationProvider, UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
 import type { UserRaycastLocalStorageValue } from './user-raycast-storage.ts'
 import { snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, isUserRaycastApplication, type UserRaycastApplication, type UserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastFieldValue, isUserRaycastSelectionId, type UserRaycastFieldKind, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
@@ -222,10 +222,11 @@ type CompatibilityStorage = { removeItem: (key: string) => Promise<void>; clear:
   { typed?: false; allItems?: () => Promise<Record<string, string>>; getItem: (key: string) => Promise<string | undefined>; setItem: (key: string, value: string) => Promise<void> }
   | { typed: true; allItems?: () => Promise<Record<string, UserRaycastLocalStorageValue>>; getItem: (key: string) => Promise<UserRaycastLocalStorageValue | undefined>; setItem: (key: string, value: UserRaycastLocalStorageValue) => Promise<void> }
 )
-type Compatibility = { oauthRegistration?: UserRaycastOAuthRegistrationProvider; oauthCredentials?: UserRaycastOAuthCredentialProvider; closeMainWindow?: (options: UserRaycastHudOptions) => void | Promise<void>; confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; finderSelection?: () => unknown; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
+type Compatibility = { oauthAuthorizeUrl?: UserRaycastOAuthAuthorizationProvider; oauthRegistration?: UserRaycastOAuthRegistrationProvider; oauthCredentials?: UserRaycastOAuthCredentialProvider; closeMainWindow?: (options: UserRaycastHudOptions) => void | Promise<void>; confirmAlert?: (request: UserRaycastAlertRequest) => boolean | Promise<boolean>; launchCommand?: (request: UserRaycastCommandLaunch) => void | Promise<void>; environment?: CommandEnvironment; updateCommandMetadata?: (metadata: UserRaycastCommandMetadata) => void | Promise<void>; native: (request: NativeEffectRequest) => Promise<void>; authUrl?: (url: string) => void | Promise<void>; openPreferences?: () => void | Promise<void>; clearSearchBar?: (options: { forceScrollToTop: boolean }) => void | Promise<void>; selection: () => Promise<string>; finderSelection?: () => unknown; clipboardRead?: (request: UserRaycastClipboardRequest) => unknown; applicationLookup?: (request: UserRaycastApplicationLookup) => Promise<unknown>; toast: (toast: { title: string; message: string; style: 'failure' | 'success' | 'animated' }) => void; toastLifecycle?: (toast: ToastLifecycle) => void | Promise<void>; hud?: (message: string, options: UserRaycastHudOptions) => void | Promise<void>; storage?: CompatibilityStorage; cache?: ((namespace?: string, options?: Readonly<{ capacity?: number; directory?: string }>) => { get: (key: string) => string | undefined; has?: (key: string) => boolean; readonly isEmpty?: boolean; readonly storageDirectory?: string; set: (key: string, value: string) => void; remove: (key: string) => boolean; clear: (options?: { notifySubscribers: boolean }) => void; subscribe: (listener: (key: string | undefined, data: string | undefined) => void) => () => void }) & { options?: true } }
 let compatibility: Compatibility
 let oauthCredentials: UserRaycastOAuthCredentialProvider | undefined
 let oauthRegistration: UserRaycastOAuthRegistrationProvider | undefined
+let oauthAuthorizeUrl: UserRaycastOAuthAuthorizationProvider | undefined
 let applicationLookup: Compatibility['applicationLookup']
 let clipboardRead: Compatibility['clipboardRead']
 let commandMetadata: Compatibility['updateCommandMetadata']
@@ -241,6 +242,9 @@ export let queryEpoch = 0
 export let queryText = ''
 export function advanceQuery(value: string): void { queryText = value; queryEpoch++ }
 export function configureCompatibility(value: Compatibility): void {
+  const authorizeUrl = Object.getOwnPropertyDescriptor(value, 'oauthAuthorizeUrl')
+  if (authorizeUrl && (!Object.hasOwn(authorizeUrl, 'value') || authorizeUrl.value !== undefined && typeof authorizeUrl.value !== 'function')
+    || !authorizeUrl && 'oauthAuthorizeUrl' in value) throw Error('Invalid OAuth authorization provider')
   const registration = Object.getOwnPropertyDescriptor(value, 'oauthRegistration')
   if (registration && (!Object.hasOwn(registration, 'value') || registration.value !== undefined && typeof registration.value !== 'function')
     || !registration && 'oauthRegistration' in value) throw Error('Invalid OAuth registration provider')
@@ -299,6 +303,7 @@ export function configureCompatibility(value: Compatibility): void {
   compatibility = value
   oauthCredentials = credentials?.value
   oauthRegistration = registration?.value
+  oauthAuthorizeUrl = authorizeUrl?.value
   applicationLookup = applications?.value
   clipboardRead = clipboard?.value
   commandMetadata = metadata?.value
@@ -309,6 +314,7 @@ export function configureCompatibility(value: Compatibility): void {
   hud = hudProvider?.value
   alert = alertProvider?.value
   compatibilityOwner = Symbol()
+  void oauthClients.cancelUserRaycastOAuthAuthorizations()
   commandEnvironment = snapshot
 }
 
@@ -541,6 +547,7 @@ export const FormDropdown = Form.Dropdown, FormDropdownItem = dropdownItem, Form
 export const FormTagPicker = Form.TagPicker, FormTagPickerItem = dropdownItem
 
 const oauthClients = createUserRaycastOAuthClients({
+  authorizeUrl: () => oauthAuthorizeUrl,
   registration: () => oauthRegistration,
   extensionId: () => process.env.TOCKTEAM_USER_RAYCAST_ID, owner: () => compatibilityOwner, credentials: () => oauthCredentials, authUrl: () => compatibility?.authUrl,
 })
