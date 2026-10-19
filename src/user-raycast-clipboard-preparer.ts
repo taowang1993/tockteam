@@ -11,7 +11,7 @@ type Options = Readonly<{
 }>
 const IMAGE_BYTES = 32 * 1024 * 1024, HEADER_BYTES = 12
 function imageFromFrame(frame: Buffer): Buffer | undefined {
-  if (frame.length < HEADER_BYTES || frame.toString('ascii', 0, 4) !== 'TTCB' || frame[4] !== 1 || frame[5]! > 1
+  if (frame.length < HEADER_BYTES || frame.readUInt32BE(0) !== 0x54544342 || frame[4] !== 1 || frame[5]! > 1
     || frame.readUInt16BE(6) !== 0 || frame.readUInt32BE(8) !== frame.length - HEADER_BYTES) throw Error('Clipboard preparation returned invalid image data')
   const image = frame.subarray(HEADER_BYTES)
   if (frame[5] === 0) {

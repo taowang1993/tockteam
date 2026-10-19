@@ -52,7 +52,7 @@ test('worker protocol distinguishes no image from an empty or malformed success'
   t.after(async () => { try { await preparer.close(); for(const pid of roots)assert.throws(()=>process.kill(-pid,0),/ESRCH/);t.diagnostic('Stopped Clipboard preparation groups: '+roots.join(',')) } finally { rmSync(root,{recursive:true,force:true}) } })
   writeFileSync(workerPath, `for await(const chunk of process.stdin){};process.stdout.write(Buffer.from(${JSON.stringify([...frame()])}));`)
   assert.equal(await preparer.prepareImage(request, () => true), undefined)
-  for (const malformed of [Buffer.alloc(0), image, frame(image).subarray(0, 13), Buffer.concat([frame(), image]), Buffer.from([...frame()].map((v,i)=>i===4?2:v)), frame(Buffer.alloc(8))]) {
+  for (const malformed of [Buffer.alloc(0), image, frame(image).subarray(0, 13), Buffer.concat([frame(), image]), Buffer.from([...frame()].map((v,i)=>i===4?2:v)), Buffer.from([...frame(image)].map((v,i)=>i<4?v|128:v)), frame(Buffer.alloc(8))]) {
     writeFileSync(workerPath, `for await(const chunk of process.stdin){};process.stdout.write(Buffer.from(${JSON.stringify([...malformed])}));`)
     await assert.rejects(preparer.prepareImage(request, () => true), /invalid image data/)
   }
