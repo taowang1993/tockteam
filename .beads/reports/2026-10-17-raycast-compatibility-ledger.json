@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Static Mac link packaging and release checks through c5a60d3a: both owned Mac schemes declared, common/non-Mac scope preserved, exact existing reviewed Markdown packages admitted. Three fixed findings; root and independent34/34 each, direct compiler and pure audit exit0.365current source pins and248unchanged historical graph-input hashes match;37unique groups. Prior link174/116 and329-file2592passed/27skipped evidence retains its saved-source scope. Draft scope reconciled at439d30f9; unfinished-form restoration remains unsupported/outside pinned baseline. Actual native/OS/Desktop/installed/real-command/human, maximum responsiveness and full37 Goal/audit gates remain open.",
+  "checkpoint": "Near-capacity byte-roster baseline a59428fa over unchanged production9892d94a:65current/previous installations,128KiB manifests,126built commands each and8190rows measured3samples. Settings state blocks synchronously1933.8-1975.9ms; confirmed P2 remains unfixed under.8.13.8.1/.1.1. Search/fallback/link measured separately; no responsiveness guarantee or source optimization. Final3.287GB fixture removed and five recorded runs stopped/fixtures absent.366current source pins; prior static packaging34/34 root+independent/compiler0 and historical248graph hashes retain scope. Full37 audit/Goal, remaining metadata/depth/cold/native/Desktop/installed/real-command/human gates stay open.",
   "goal": {
     "active": true,
     "id": null,
@@ -1476,6 +1476,10 @@
     {
       "path": "tests/user-raycast-deep-link.test.ts",
       "sha256": "8529f1e3b707d4ee4689051a0cf996405e19e6374ae43375f00ad3811241a99f"
+    },
+    {
+      "path": "scripts/user-raycast-roster-benchmark.mjs",
+      "sha256": "1d7b8babfd460abb1b85e7f4d973f1e789a71966230604157420afe6572d8f4a"
     }
   ],
   "verification": {
@@ -6510,6 +6514,74 @@
       "pushed": false,
       "audit": "/tmp/command-link-package-source-audit.json",
       "scope": "Static source/configuration/release-audit checks only; no native/installed/full-handoff acceptance."
+    },
+    "nearCapacityRosterBaseline": {
+      "report": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md",
+      "proof": ".beads/reports/2026-10-19-raycast-roster-responsiveness.json",
+      "benchmarkCommit": "a59428faa20ab36852bf999c16c37749377c84df",
+      "productSourceCheckpoint": "9892d94a",
+      "beads": "tockteam-qwzg.8.13.8.1",
+      "nextFix": "tockteam-qwzg.8.13.8.1.1",
+      "metrics": {
+        "rootLoadIndexedItems": {
+          "samples": 3,
+          "medianWallMs": 1297.7344999999987,
+          "largestEventLoopGapMs": 26.969958000001498
+        },
+        "chosenFallbackSearch": {
+          "samples": 3,
+          "medianWallMs": 625.0672500000001,
+          "largestEventLoopGapMs": 23.839083000006212
+        },
+        "readOnlyOwnLinkResolution": {
+          "samples": 3,
+          "medianWallMs": 666.9032079999961,
+          "largestEventLoopGapMs": 45.24775000000227
+        },
+        "managementSelectionState": {
+          "samples": 3,
+          "medianWallMs": 1947.9415000000008,
+          "largestEventLoopGapMs": 1975.8986669999977
+        }
+      },
+      "confirmedUnfixedFindings": 1,
+      "sourceOptimized": false,
+      "fixture": {
+        "keyedInstallations": 64,
+        "legacyInstallations": 1,
+        "rootLoadRows": 8190,
+        "distinctChosenFallbacks": 32,
+        "maxCandidateInputBytes": 16773120,
+        "maxManifestBytes": 131072,
+        "maxDeclaredCommands": 128,
+        "maxBuiltCommands": 126,
+        "maxUnbuiltCommands": 2,
+        "maxSourceFilesIncludingPackage": 127,
+        "savedSelectionAddsOneFile": true,
+        "maxCurrentAndPreviousEachNearCapacity": true,
+        "installationsWithNearCapacityCurrentAndPrevious": 65,
+        "maxManifestPadding": "Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.",
+        "selectedCommandTitleBytes": 512,
+        "selectedCommandSubtitleBytes": 400,
+        "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+        "totalFixtureBytesOnDisk": 3287587172
+      },
+      "cleanup": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "bytes": 3287587172,
+        "files": 25156,
+        "directories": 264,
+        "symlinks": 0
+      },
+      "allFiveRecordedRunnersStoppedAndFixturesAbsent": true,
+      "completeChildLaunchJournalAvailable": false,
+      "allAdmittedBoundsVerified": false,
+      "maximumArgumentPrivateMetadataAndDepthMeasured": false,
+      "actualDesktop": false,
+      "installed": false,
+      "humanAcceptance": false,
+      "goalComplete": false
     }
   },
   "requirements": [
@@ -7035,7 +7107,8 @@
         "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
         "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md",
         "formDraftScope": ".beads/reports/2026-10-19-raycast-draft-scope.md",
-        "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md"
+        "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
+        "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md"
       },
       "beads": "tockteam-qwzg.8.10",
       "managementEntryBeads": "tockteam-qwzg.8.11 closed at finite verified scope",
@@ -7074,7 +7147,8 @@
         "rootSearch": ".beads/reports/2026-10-19-raycast-root-search.md",
         "commandFallbacks": ".beads/reports/2026-10-19-raycast-command-fallbacks.md",
         "commandLinks": ".beads/reports/2026-10-19-raycast-command-links.md",
-        "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md"
+        "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
+        "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md"
       },
       "beads": "tockteam-qwzg.8",
       "metadataBeads": "tockteam-qwzg.8.12",
@@ -7349,7 +7423,8 @@
         "source": "not-verified",
         "ownedPreview": "not-verified",
         "installed": "not-verified",
-        "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md"
+        "staticCommandLinkPackaging": ".beads/reports/2026-10-19-raycast-command-link-packaging.md",
+        "rosterResponsiveness": ".beads/reports/2026-10-19-raycast-roster-responsiveness.md"
       },
       "beads": "tockteam-qwzg.7",
       "limitations": "Current typecheck passes after the separately recorded repair. Final full-root/build/stage, guarded full Desktop/installed, real-command matrix and human acceptance remain unverified."

@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "benchmarkCommit": "a59428faa20ab36852bf999c16c37749377c84df",
+  "productSourceCheckpoint": "9892d94a",
+  "benchmarkScript": "scripts/user-raycast-roster-benchmark.mjs",
+  "final": {
+    "mode": "max-capacity",
+    "samples": 3,
+    "baseline": "current-working-tree",
+    "sourceSha256": {
+      "src/user-raycast-catalog.ts": "695cd6fb143c1f373b0b835f099007e172e61ff1e721dc733a34671f44cd19bd",
+      "src/user-raycast-install.ts": "7fe0f5dc0020a9475120b5a4ab2a849fe54e4c247acc33ab59b50e762d7b77aa",
+      "src/user-raycast-install-selection.ts": "1f19c1748d8f82ce98d09ae8bc1b2d3b7663c1ec52105cafd9fe2a577654cfdc",
+      "src/user-raycast-launcher-search.ts": "1dc31ca35cf175dcf6285e92b0c1fde52883db7c5f172e604db68d227fc6c36e",
+      "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+      "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+      "scripts/user-raycast-roster-benchmark.mjs": "1d7b8babfd460abb1b85e7f4d973f1e789a71966230604157420afe6572d8f4a"
+    },
+    "fixture": {
+      "keyedInstallations": 64,
+      "legacyInstallations": 1,
+      "rootLoadRows": 8190,
+      "distinctChosenFallbacks": 32,
+      "maxCandidateInputBytes": 16773120,
+      "maxManifestBytes": 131072,
+      "maxDeclaredCommands": 128,
+      "maxBuiltCommands": 126,
+      "maxUnbuiltCommands": 2,
+      "maxSourceFilesIncludingPackage": 127,
+      "savedSelectionAddsOneFile": true,
+      "maxCurrentAndPreviousEachNearCapacity": true,
+      "installationsWithNearCapacityCurrentAndPrevious": 65,
+      "maxManifestPadding": "Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.",
+      "selectedCommandTitleBytes": 512,
+      "selectedCommandSubtitleBytes": 400,
+      "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+      "totalFixtureBytesOnDisk": 3287587172
+    },
+    "measurements": {
+      "rootLoadIndexedItems": [
+        {
+          "wallMs": 1369.310207999999,
+          "initialTimerLatenessMs": 19.610000000000582,
+          "maxEventLoopGapMs": 26.969958000001498,
+          "rowCount": 8190
+        },
+        {
+          "wallMs": 1297.7344999999987,
+          "initialTimerLatenessMs": 18.80604200000016,
+          "maxEventLoopGapMs": 24.09345900000335,
+          "rowCount": 8190
+        },
+        {
+          "wallMs": 1293.942375000006,
+          "initialTimerLatenessMs": 19.84124999999767,
+          "maxEventLoopGapMs": 24.318333000002895,
+          "rowCount": 8190
+        }
+      ],
+      "chosenFallbackSearch": [
+        {
+          "wallMs": 625.0672500000001,
+          "initialTimerLatenessMs": 19.699540999998135,
+          "maxEventLoopGapMs": 21.163625000001048,
+          "resultCount": 32
+        },
+        {
+          "wallMs": 616.3713329999991,
+          "initialTimerLatenessMs": 19.005291999998008,
+          "maxEventLoopGapMs": 20.742582999999286,
+          "resultCount": 32
+        },
+        {
+          "wallMs": 633.5994999999966,
+          "initialTimerLatenessMs": 19.007916000002297,
+          "maxEventLoopGapMs": 23.839083000006212,
+          "resultCount": 32
+        }
+      ],
+      "readOnlyOwnLinkResolution": [
+        {
+          "wallMs": 677.9412909999992,
+          "initialTimerLatenessMs": 8.6618750000016,
+          "maxEventLoopGapMs": 41.26287500000035,
+          "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+        },
+        {
+          "wallMs": 666.9032079999961,
+          "initialTimerLatenessMs": 8.608457999995153,
+          "maxEventLoopGapMs": 45.24775000000227,
+          "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+        },
+        {
+          "wallMs": 661.7018749999988,
+          "initialTimerLatenessMs": 8.51320900000428,
+          "maxEventLoopGapMs": 40.95437499999389,
+          "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+        }
+      ],
+      "managementSelectionState": [
+        {
+          "wallMs": 1975.8460000000014,
+          "initialTimerLatenessMs": 1975.8986669999977,
+          "maxEventLoopGapMs": 1975.8986669999977,
+          "installationCount": 65
+        },
+        {
+          "wallMs": 1947.9415000000008,
+          "initialTimerLatenessMs": 1948.1126250000016,
+          "maxEventLoopGapMs": 1948.1126250000016,
+          "installationCount": 65
+        },
+        {
+          "wallMs": 1933.5952499999985,
+          "initialTimerLatenessMs": 1933.7542079999985,
+          "maxEventLoopGapMs": 1933.7542079999985,
+          "installationCount": 65
+        }
+      ]
+    },
+    "memory": {
+      "rss": 502874112,
+      "heapTotal": 166100992,
+      "heapUsed": 72318992,
+      "external": 60312369,
+      "arrayBuffers": 50531898
+    },
+    "limitations": [
+      "Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.",
+      "128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.",
+      "Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.",
+      "No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior."
+    ],
+    "ownedRootReceipt": {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-6adf9b44-f12a-4e1e-95e8-a06d35f9a0dc.noindex",
+      "dev": 16777234,
+      "ino": 464613276,
+      "cleanup": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "bytes": 3287587172,
+        "files": 25156,
+        "directories": 264,
+        "symlinks": 0
+      }
+    }
+  },
+  "finalCpuProfile": {
+    "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-roster-cpu.noindex-bzIvHw/CPU.20261019.090927.68976.0.001.cpuprofile",
+    "sha256": "ec190e4246a6602c632bf8eca54fc6c7321a9a94fb4a6dd1674cffe4c2f69684",
+    "bytes": 914201,
+    "root": {
+      "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-roster-cpu.noindex-bzIvHw",
+      "dev": 16777234,
+      "ino": 464562044
+    },
+    "samples": 26636,
+    "durationMs": 41325.292,
+    "top": [
+      {
+        "name": "update",
+        "url": "node:internal/crypto/hash",
+        "line": 145,
+        "hits": 8605
+      },
+      {
+        "name": "open",
+        "url": "",
+        "line": 0,
+        "hits": 4547
+      },
+      {
+        "name": "(idle)",
+        "url": "",
+        "line": 0,
+        "hits": 2278
+      },
+      {
+        "name": "candidate",
+        "url": "file:///Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+        "line": 82,
+        "hits": 2272
+      },
+      {
+        "name": "lstat",
+        "url": "",
+        "line": 0,
+        "hits": 1669
+      },
+      {
+        "name": "read",
+        "url": "",
+        "line": 0,
+        "hits": 1492
+      },
+      {
+        "name": "rmSync",
+        "url": "",
+        "line": 0,
+        "hits": 1140
+      },
+      {
+        "name": "(garbage collector)",
+        "url": "",
+        "line": 0,
+        "hits": 595
+      },
+      {
+        "name": "toString",
+        "url": "node:buffer",
+        "line": 918,
+        "hits": 558
+      },
+      {
+        "name": "fsync",
+        "url": "",
+        "line": 0,
+        "hits": 518
+      },
+      {
+        "name": "writeBuffer",
+        "url": "",
+        "line": 0,
+        "hits": 466
+      },
+      {
+        "name": "close",
+        "url": "",
+        "line": 0,
+        "hits": 316
+      },
+      {
+        "name": "FastBuffer",
+        "url": "node:internal/buffer",
+        "line": 960,
+        "hits": 160
+      },
+      {
+        "name": "",
+        "url": "file:///Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+        "line": 92,
+        "hits": 153
+      }
+    ],
+    "scope": "Profile includes seeding, all three measurement rounds, and fixture cleanup; it is not isolated to a single operation."
+  },
+  "priorRunScope": "Earlier max run used the same product sources and measurement logic before a tool-only source-hash setup cleanup guard; final run above is authoritative.",
+  "runs": [
+    {
+      "name": "raycast-roster-smoke",
+      "data": {
+        "mode": "smoke",
+        "samples": 1,
+        "baseline": "current-working-tree",
+        "sourceSha256": {
+          "src/user-raycast-catalog.ts": "695cd6fb143c1f373b0b835f099007e172e61ff1e721dc733a34671f44cd19bd",
+          "src/user-raycast-install.ts": "7fe0f5dc0020a9475120b5a4ab2a849fe54e4c247acc33ab59b50e762d7b77aa",
+          "src/user-raycast-install-selection.ts": "1f19c1748d8f82ce98d09ae8bc1b2d3b7663c1ec52105cafd9fe2a577654cfdc",
+          "src/user-raycast-launcher-search.ts": "1dc31ca35cf175dcf6285e92b0c1fde52883db7c5f172e604db68d227fc6c36e",
+          "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+          "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+          "scripts/user-raycast-roster-benchmark.mjs": "7337faf3f48f81afacd3de925cdd052b2794c8225248e7da7e064cdd7d172a98"
+        },
+        "fixture": {
+          "keyedInstallations": 2,
+          "legacyInstallations": 1,
+          "rootLoadRows": 5,
+          "distinctChosenFallbacks": 2,
+          "maxCandidateInputBytes": null,
+          "maxManifestBytes": null,
+          "maxDeclaredCommands": null,
+          "maxBuiltCommands": null,
+          "maxUnbuiltCommands": null,
+          "maxSourceFilesIncludingPackage": null,
+          "savedSelectionAddsOneFile": false,
+          "maxCurrentAndPreviousEachNearCapacity": false,
+          "installationsWithNearCapacityCurrentAndPrevious": 0,
+          "maxManifestPadding": null,
+          "selectedCommandTitleBytes": null,
+          "selectedCommandSubtitleBytes": null,
+          "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+          "totalFixtureBytesOnDisk": 3913
+        },
+        "measurements": {
+          "rootLoadIndexedItems": [
+            {
+              "wallMs": 4.692416000000009,
+              "initialTimerLatenessMs": 1.056999999999988,
+              "maxEventLoopGapMs": 1.946832999999998,
+              "rowCount": 5
+            }
+          ],
+          "chosenFallbackSearch": [
+            {
+              "wallMs": 3.5306249999999864,
+              "initialTimerLatenessMs": 1.844208000000009,
+              "maxEventLoopGapMs": 1.844208000000009,
+              "resultCount": 2
+            }
+          ],
+          "readOnlyOwnLinkResolution": [
+            {
+              "wallMs": 5.930041000000017,
+              "initialTimerLatenessMs": 0.7029170000000136,
+              "maxEventLoopGapMs": 2.1374169999999992,
+              "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+            }
+          ],
+          "managementSelectionState": [
+            {
+              "wallMs": 7.448292000000009,
+              "initialTimerLatenessMs": 7.459040999999985,
+              "maxEventLoopGapMs": 7.459040999999985,
+              "installationCount": 3
+            }
+          ]
+        },
+        "memory": {
+          "rss": 112328704,
+          "heapTotal": 16433152,
+          "heapUsed": 13007144,
+          "external": 9934040,
+          "arrayBuffers": 149966
+        },
+        "limitations": [
+          "Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.",
+          "128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.",
+          "Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.",
+          "No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior."
+        ],
+        "ownedRootReceipt": {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-98a8575d-70cc-4a40-bba5-f23c8d6d292f.noindex",
+          "dev": 16777234,
+          "ino": 464561912,
+          "cleanup": {
+            "removed": true,
+            "verifiedIdentity": true,
+            "bytes": 3913,
+            "files": 31,
+            "directories": 13,
+            "symlinks": 0
+          }
+        }
+      },
+      "runner": {
+        "wrapper": 68776,
+        "rootGroup": 68777,
+        "log": "/tmp/raycast-roster-smoke.log",
+        "files": []
+      },
+      "wrapperAndGroupStopped": true,
+      "fixtureAbsent": true
+    },
+    {
+      "name": "raycast-roster-max-baseline",
+      "data": {
+        "mode": "max-capacity",
+        "samples": 3,
+        "baseline": "current-working-tree",
+        "sourceSha256": {
+          "src/user-raycast-catalog.ts": "695cd6fb143c1f373b0b835f099007e172e61ff1e721dc733a34671f44cd19bd",
+          "src/user-raycast-install.ts": "7fe0f5dc0020a9475120b5a4ab2a849fe54e4c247acc33ab59b50e762d7b77aa",
+          "src/user-raycast-install-selection.ts": "1f19c1748d8f82ce98d09ae8bc1b2d3b7663c1ec52105cafd9fe2a577654cfdc",
+          "src/user-raycast-launcher-search.ts": "1dc31ca35cf175dcf6285e92b0c1fde52883db7c5f172e604db68d227fc6c36e",
+          "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+          "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+          "scripts/user-raycast-roster-benchmark.mjs": "7337faf3f48f81afacd3de925cdd052b2794c8225248e7da7e064cdd7d172a98"
+        },
+        "fixture": {
+          "keyedInstallations": 64,
+          "legacyInstallations": 1,
+          "rootLoadRows": 8190,
+          "distinctChosenFallbacks": 32,
+          "maxCandidateInputBytes": 16773120,
+          "maxManifestBytes": 131072,
+          "maxDeclaredCommands": 128,
+          "maxBuiltCommands": 126,
+          "maxUnbuiltCommands": 2,
+          "maxSourceFilesIncludingPackage": 127,
+          "savedSelectionAddsOneFile": true,
+          "maxCurrentAndPreviousEachNearCapacity": true,
+          "installationsWithNearCapacityCurrentAndPrevious": 65,
+          "maxManifestPadding": "Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.",
+          "selectedCommandTitleBytes": 512,
+          "selectedCommandSubtitleBytes": 400,
+          "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+          "totalFixtureBytesOnDisk": 3287587172
+        },
+        "measurements": {
+          "rootLoadIndexedItems": [
+            {
+              "wallMs": 1349.8349999999991,
+              "initialTimerLatenessMs": 20.360666999997193,
+              "maxEventLoopGapMs": 27.69933300000048,
+              "rowCount": 8190
+            },
+            {
+              "wallMs": 1279.075582999998,
+              "initialTimerLatenessMs": 18.64629199999763,
+              "maxEventLoopGapMs": 24.430625000000873,
+              "rowCount": 8190
+            },
+            {
+              "wallMs": 1363.3080420000042,
+              "initialTimerLatenessMs": 21.161207999997714,
+              "maxEventLoopGapMs": 24.862832999999227,
+              "rowCount": 8190
+            }
+          ],
+          "chosenFallbackSearch": [
+            {
+              "wallMs": 624.7266660000023,
+              "initialTimerLatenessMs": 21.912124999998923,
+              "maxEventLoopGapMs": 21.912124999998923,
+              "resultCount": 32
+            },
+            {
+              "wallMs": 621.1643750000003,
+              "initialTimerLatenessMs": 20.451750000000175,
+              "maxEventLoopGapMs": 21.643959000000905,
+              "resultCount": 32
+            },
+            {
+              "wallMs": 620.1497499999969,
+              "initialTimerLatenessMs": 19.320999999996275,
+              "maxEventLoopGapMs": 21.250082999998995,
+              "resultCount": 32
+            }
+          ],
+          "readOnlyOwnLinkResolution": [
+            {
+              "wallMs": 677.028875,
+              "initialTimerLatenessMs": 8.667750000000524,
+              "maxEventLoopGapMs": 40.757416999997076,
+              "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+            },
+            {
+              "wallMs": 660.7564159999965,
+              "initialTimerLatenessMs": 8.522250000001804,
+              "maxEventLoopGapMs": 40.26033399999869,
+              "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+            },
+            {
+              "wallMs": 673.5950830000002,
+              "initialTimerLatenessMs": 9.117459000000963,
+              "maxEventLoopGapMs": 40.09425000000192,
+              "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+            }
+          ],
+          "managementSelectionState": [
+            {
+              "wallMs": 1978.5019589999974,
+              "initialTimerLatenessMs": 1978.552582999997,
+              "maxEventLoopGapMs": 1978.552582999997,
+              "installationCount": 65
+            },
+            {
+              "wallMs": 2068.0448749999996,
+              "initialTimerLatenessMs": 2068.227958000003,
+              "maxEventLoopGapMs": 2068.227958000003,
+              "installationCount": 65
+            },
+            {
+              "wallMs": 1971.5364580000023,
+              "initialTimerLatenessMs": 1971.5891249999986,
+              "maxEventLoopGapMs": 1971.5891249999986,
+              "installationCount": 65
+            }
+          ]
+        },
+        "memory": {
+          "rss": 496828416,
+          "heapTotal": 165609472,
+          "heapUsed": 73703208,
+          "external": 77086262,
+          "arrayBuffers": 67305791
+        },
+        "limitations": [
+          "Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.",
+          "128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.",
+          "Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.",
+          "No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior."
+        ],
+        "ownedRootReceipt": {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-19d74a26-d417-4913-a460-dff68e4b3c9c.noindex",
+          "dev": 16777234,
+          "ino": 464562048,
+          "cleanup": {
+            "removed": true,
+            "verifiedIdentity": true,
+            "bytes": 3287587172,
+            "files": 25156,
+            "directories": 264,
+            "symlinks": 0
+          }
+        }
+      },
+      "runner": {
+        "wrapper": 68854,
+        "rootGroup": 68855,
+        "log": "/tmp/raycast-roster-max-baseline.log",
+        "files": []
+      },
+      "wrapperAndGroupStopped": true,
+      "fixtureAbsent": true
+    },
+    {
+      "name": "raycast-roster-final-smoke",
+      "data": {
+        "mode": "smoke",
+        "samples": 1,
+        "baseline": "current-working-tree",
+        "sourceSha256": {
+          "src/user-raycast-catalog.ts": "695cd6fb143c1f373b0b835f099007e172e61ff1e721dc733a34671f44cd19bd",
+          "src/user-raycast-install.ts": "7fe0f5dc0020a9475120b5a4ab2a849fe54e4c247acc33ab59b50e762d7b77aa",
+          "src/user-raycast-install-selection.ts": "1f19c1748d8f82ce98d09ae8bc1b2d3b7663c1ec52105cafd9fe2a577654cfdc",
+          "src/user-raycast-launcher-search.ts": "1dc31ca35cf175dcf6285e92b0c1fde52883db7c5f172e604db68d227fc6c36e",
+          "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+          "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+          "scripts/user-raycast-roster-benchmark.mjs": "1d7b8babfd460abb1b85e7f4d973f1e789a71966230604157420afe6572d8f4a"
+        },
+        "fixture": {
+          "keyedInstallations": 2,
+          "legacyInstallations": 1,
+          "rootLoadRows": 5,
+          "distinctChosenFallbacks": 2,
+          "maxCandidateInputBytes": null,
+          "maxManifestBytes": null,
+          "maxDeclaredCommands": null,
+          "maxBuiltCommands": null,
+          "maxUnbuiltCommands": null,
+          "maxSourceFilesIncludingPackage": null,
+          "savedSelectionAddsOneFile": false,
+          "maxCurrentAndPreviousEachNearCapacity": false,
+          "installationsWithNearCapacityCurrentAndPrevious": 0,
+          "maxManifestPadding": null,
+          "selectedCommandTitleBytes": null,
+          "selectedCommandSubtitleBytes": null,
+          "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+          "totalFixtureBytesOnDisk": 3913
+        },
+        "measurements": {
+          "rootLoadIndexedItems": [
+            {
+              "wallMs": 4.879583999999994,
+              "initialTimerLatenessMs": 1.1384580000000142,
+              "maxEventLoopGapMs": 1.9150419999999997,
+              "rowCount": 5
+            }
+          ],
+          "chosenFallbackSearch": [
+            {
+              "wallMs": 3.6759999999999877,
+              "initialTimerLatenessMs": 1.9973750000000052,
+              "maxEventLoopGapMs": 1.9973750000000052,
+              "resultCount": 2
+            }
+          ],
+          "readOnlyOwnLinkResolution": [
+            {
+              "wallMs": 6.197249999999997,
+              "initialTimerLatenessMs": 0.7458750000000123,
+              "maxEventLoopGapMs": 2.1607079999999996,
+              "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+            }
+          ],
+          "managementSelectionState": [
+            {
+              "wallMs": 7.455416999999983,
+              "initialTimerLatenessMs": 7.639082999999999,
+              "maxEventLoopGapMs": 7.639082999999999,
+              "installationCount": 3
+            }
+          ]
+        },
+        "memory": {
+          "rss": 112852992,
+          "heapTotal": 20889600,
+          "heapUsed": 12461400,
+          "external": 9932669,
+          "arrayBuffers": 148595
+        },
+        "limitations": [
+          "Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.",
+          "128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.",
+          "Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.",
+          "No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior."
+        ],
+        "ownedRootReceipt": {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-ffb0be96-58b1-49d6-ae14-a8824f26ba6b.noindex",
+          "dev": 16777234,
+          "ino": 464613213,
+          "cleanup": {
+            "removed": true,
+            "verifiedIdentity": true,
+            "bytes": 3913,
+            "files": 31,
+            "directories": 13,
+            "symlinks": 0
+          }
+        }
+      },
+      "runner": {
+        "wrapper": 68971,
+        "rootGroup": 68972,
+        "log": "/tmp/raycast-roster-final-smoke.log",
+        "files": []
+      },
+      "wrapperAndGroupStopped": true,
+      "fixtureAbsent": true
+    },
+    {
+      "name": "raycast-roster-max-final-baseline",
+      "data": {
+        "mode": "max-capacity",
+        "samples": 3,
+        "baseline": "current-working-tree",
+        "sourceSha256": {
+          "src/user-raycast-catalog.ts": "695cd6fb143c1f373b0b835f099007e172e61ff1e721dc733a34671f44cd19bd",
+          "src/user-raycast-install.ts": "7fe0f5dc0020a9475120b5a4ab2a849fe54e4c247acc33ab59b50e762d7b77aa",
+          "src/user-raycast-install-selection.ts": "1f19c1748d8f82ce98d09ae8bc1b2d3b7663c1ec52105cafd9fe2a577654cfdc",
+          "src/user-raycast-launcher-search.ts": "1dc31ca35cf175dcf6285e92b0c1fde52883db7c5f172e604db68d227fc6c36e",
+          "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+          "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+          "scripts/user-raycast-roster-benchmark.mjs": "1d7b8babfd460abb1b85e7f4d973f1e789a71966230604157420afe6572d8f4a"
+        },
+        "fixture": {
+          "keyedInstallations": 64,
+          "legacyInstallations": 1,
+          "rootLoadRows": 8190,
+          "distinctChosenFallbacks": 32,
+          "maxCandidateInputBytes": 16773120,
+          "maxManifestBytes": 131072,
+          "maxDeclaredCommands": 128,
+          "maxBuiltCommands": 126,
+          "maxUnbuiltCommands": 2,
+          "maxSourceFilesIncludingPackage": 127,
+          "savedSelectionAddsOneFile": true,
+          "maxCurrentAndPreviousEachNearCapacity": true,
+          "installationsWithNearCapacityCurrentAndPrevious": 65,
+          "maxManifestPadding": "Inert JSON string padding fills package.json to 128 KiB; it is not functional metadata.",
+          "selectedCommandTitleBytes": 512,
+          "selectedCommandSubtitleBytes": 400,
+          "inertJavaScript": "JavaScript fixtures contain comment bytes only and are never imported or executed.",
+          "totalFixtureBytesOnDisk": 3287587172
+        },
+        "measurements": {
+          "rootLoadIndexedItems": [
+            {
+              "wallMs": 1369.310207999999,
+              "initialTimerLatenessMs": 19.610000000000582,
+              "maxEventLoopGapMs": 26.969958000001498,
+              "rowCount": 8190
+            },
+            {
+              "wallMs": 1297.7344999999987,
+              "initialTimerLatenessMs": 18.80604200000016,
+              "maxEventLoopGapMs": 24.09345900000335,
+              "rowCount": 8190
+            },
+            {
+              "wallMs": 1293.942375000006,
+              "initialTimerLatenessMs": 19.84124999999767,
+              "maxEventLoopGapMs": 24.318333000002895,
+              "rowCount": 8190
+            }
+          ],
+          "chosenFallbackSearch": [
+            {
+              "wallMs": 625.0672500000001,
+              "initialTimerLatenessMs": 19.699540999998135,
+              "maxEventLoopGapMs": 21.163625000001048,
+              "resultCount": 32
+            },
+            {
+              "wallMs": 616.3713329999991,
+              "initialTimerLatenessMs": 19.005291999998008,
+              "maxEventLoopGapMs": 20.742582999999286,
+              "resultCount": 32
+            },
+            {
+              "wallMs": 633.5994999999966,
+              "initialTimerLatenessMs": 19.007916000002297,
+              "maxEventLoopGapMs": 23.839083000006212,
+              "resultCount": 32
+            }
+          ],
+          "readOnlyOwnLinkResolution": [
+            {
+              "wallMs": 677.9412909999992,
+              "initialTimerLatenessMs": 8.6618750000016,
+              "maxEventLoopGapMs": 41.26287500000035,
+              "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+            },
+            {
+              "wallMs": 666.9032079999961,
+              "initialTimerLatenessMs": 8.608457999995153,
+              "maxEventLoopGapMs": 45.24775000000227,
+              "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+            },
+            {
+              "wallMs": 661.7018749999988,
+              "initialTimerLatenessMs": 8.51320900000428,
+              "maxEventLoopGapMs": 40.95437499999389,
+              "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304"
+            }
+          ],
+          "managementSelectionState": [
+            {
+              "wallMs": 1975.8460000000014,
+              "initialTimerLatenessMs": 1975.8986669999977,
+              "maxEventLoopGapMs": 1975.8986669999977,
+              "installationCount": 65
+            },
+            {
+              "wallMs": 1947.9415000000008,
+              "initialTimerLatenessMs": 1948.1126250000016,
+              "maxEventLoopGapMs": 1948.1126250000016,
+              "installationCount": 65
+            },
+            {
+              "wallMs": 1933.5952499999985,
+              "initialTimerLatenessMs": 1933.7542079999985,
+              "maxEventLoopGapMs": 1933.7542079999985,
+              "installationCount": 65
+            }
+          ]
+        },
+        "memory": {
+          "rss": 502874112,
+          "heapTotal": 166100992,
+          "heapUsed": 72318992,
+          "external": 60312369,
+          "arrayBuffers": 50531898
+        },
+        "limitations": [
+          "Timings are finite same-machine measurements, not performance assertions or broad performance claims; fixture creation warms filesystem data.",
+          "128 KiB manifest padding is inert and does not model a manifest containing 128 KiB of functional metadata.",
+          "Saved private subtitle stores, maximum nested-directory depth and directory-entry count, native painting and other-machine performance are not covered.",
+          "No command JavaScript is imported or executed; this does not measure app startup, Electron, or command runtime behavior."
+        ],
+        "ownedRootReceipt": {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-6adf9b44-f12a-4e1e-95e8-a06d35f9a0dc.noindex",
+          "dev": 16777234,
+          "ino": 464613276,
+          "cleanup": {
+            "removed": true,
+            "verifiedIdentity": true,
+            "bytes": 3287587172,
+            "files": 25156,
+            "directories": 264,
+            "symlinks": 0
+          }
+        }
+      },
+      "runner": {
+        "wrapper": 68974,
+        "rootGroup": 68976,
+        "log": "/tmp/raycast-roster-max-final-baseline.log",
+        "files": []
+      },
+      "wrapperAndGroupStopped": true,
+      "fixtureAbsent": true
+    },
+    {
+      "name": "raycast-roster-hash-failure",
+      "data": {
+        "error": "Injected benchmark source-hash read failure",
+        "ownedRootReceipt": {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-user-raycast-roster-0111e909-5541-4451-9784-9b9a73d6a473.noindex",
+          "dev": 16777234,
+          "ino": 464664136,
+          "cleanup": {
+            "removed": true,
+            "verifiedIdentity": true,
+            "bytes": 0,
+            "files": 0,
+            "directories": 1,
+            "symlinks": 0
+          }
+        }
+      },
+      "runner": {
+        "wrapper": 69028,
+        "rootGroup": 69029,
+        "log": "/tmp/raycast-roster-hash-failure.log",
+        "files": []
+      },
+      "wrapperAndGroupStopped": true,
+      "fixtureAbsent": true
+    }
+  ],
+  "matchedExistingSourcePins": 365,
+  "goalComplete": false,
+  "actualDesktop": false,
+  "actualNativeEffects": false,
+  "installed": false,
+  "screenshotsProduced": false,
+  "productSourceOptimized": false
+}
