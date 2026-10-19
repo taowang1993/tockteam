@@ -224,6 +224,30 @@ test('currentness lost before the started callback rejects without writing one-s
   }
 })
 
+test('owner checks refuse stale admission, deferred start and reentrant loss before acknowledgement', async t => {
+  for (const stage of ['admission', 'deferred', 'acknowledgement'] as const) {
+    const f = fixture(t)
+    let current = stage !== 'admission', imports = 0
+    const scheduler = new UserRaycastMenuRefreshScheduler({ commands: () => [], blocked: () => false, run: async () => {},
+      runNoViewOnce: async (_install, _target, _signal, started) => { started(); imports++ },
+      onNoViewChange: () => { if (stage === 'acknowledgement') current = false },
+    })
+    try {
+      scheduler.sync()
+      const request = scheduler.refreshNow('fixture', f.install, 'daily', f.selected.digest, () => current)
+      if (stage === 'deferred') current = false
+      await assert.rejects(request, error => error instanceof UserRaycastCommandLaunchError && error.code === 'cancelled')
+      await scheduler.stop()
+      assert.equal(imports, 0, `${stage} owner loss must precede command import`)
+      const record = f.install.noViewRefresh('daily', f.selected.digest).record
+      if (stage === 'acknowledgement') {
+        assert.equal(record?.defaultChoice, true, 'the Owner claimed its slot before acknowledgement was revoked')
+        assert.equal(record?.failures, 0, 'cancellation is not a refresh failure')
+      } else assert.equal(record, undefined, 'an unstarted request cannot write history')
+    } finally { await scheduler.stop() }
+  }
+})
+
 test('a foreground manual admission cancels a pending one-shot without overwriting its newer record', { timeout: 15000 }, async t => {
   const f = fixture(t), h = schedulerFixture(t, f)
   try {

@@ -10,6 +10,7 @@ export const USER_RAYCAST_FALLBACK_HANDLER = 'user-raycast-fallback'
 const ADD_FALLBACK = 'user-raycast-add-fallback', REMOVE_FALLBACK = 'user-raycast-remove-fallback'
 const MOVE_UP = 'user-raycast-fallback-up', MOVE_DOWN = 'user-raycast-fallback-down'
 const ENABLE_REFRESH = 'user-raycast-enable-refresh', DISABLE_REFRESH = 'user-raycast-disable-refresh'
+const REFRESH_NOW = 'user-raycast-refresh-now'
 type CommandTarget = LauncherCommandFallback & Readonly<{ digest: string }>
 type AvailableCommand = Extract<UserRaycastInstalledCommand, { launch: unknown }>
 type Options = Readonly<{ readFallbacks: () => unknown; writeFallbacks: (choices: readonly LauncherCommandFallback[]) => void | Promise<void> }>
@@ -62,6 +63,16 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
     if (mode !== 'no-view' || !setting || setting.enabled === enabled || enabled && setting.requiresManualRun) throw Error('Background refresh choice changed or is unavailable')
     return Object.freeze({ install, ...target, enabled })
   }
+  const isRefreshNowAction = (record: LauncherActionRecord): boolean => {
+    if (record.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE || record.isDefaultAction !== false || record.acceptsCommandInput !== undefined || record.handlerKey !== REFRESH_NOW) return false
+    try { targetFrom(record.argument); return true } catch { return false }
+  }
+  const resolveRefreshNow = (record: LauncherActionRecord) => {
+    if (!isRefreshNowAction(record)) throw Error('Invalid Refresh Now action')
+    const target = targetFrom(record.argument), { install } = catalog()!.reviewSelection(target.installationId, target.digest)
+    install.prepareNoViewRefreshNow(target.command, target.digest)
+    return Object.freeze({ install, ...target })
+  }
   const choiceActions = (choice: LauncherCommandFallback, choices: readonly LauncherCommandFallback[], digest?: string): readonly LauncherInternalAction[] => {
     if (!options) return Object.freeze([])
     const index = choices.findIndex(value => sameChoice(value, choice))
@@ -77,6 +88,10 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
     if (state === 'on' || state === 'off' && command.canEnableBackgroundRefresh) actions.push(Object.freeze({
       handlerKey: state === 'on' ? DISABLE_REFRESH : ENABLE_REFRESH,
       description: state === 'on' ? 'Disable Background Refresh' : 'Enable Background Refresh',
+      argument: JSON.stringify({ installationId, digest: command.launch.digest, command: command.command }),
+    }))
+    if ((state === 'on' || state === 'off') && command.canEnableBackgroundRefresh) actions.push(Object.freeze({
+      handlerKey: REFRESH_NOW, description: 'Refresh Now', preserveUserInput: true, hideWindowAfterInvocation: false,
       argument: JSON.stringify({ installationId, digest: command.launch.digest, command: command.command }),
     }))
     return Object.freeze({
@@ -170,5 +185,7 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
     resolve,
     isRefreshAction,
     resolveRefresh,
+    isRefreshNowAction,
+    resolveRefreshNow,
   })
 }

@@ -345,12 +345,13 @@ function parsePublicAction(value: unknown): asserts value is LauncherPublicActio
     || !hasAllowedKeys(
       value,
       ['actionId', 'description'],
-      ['hideWindowAfterInvocation', 'keyboardShortcut', 'requiresConfirmation'],
+      ['hideWindowAfterInvocation', 'preserveUserInput', 'keyboardShortcut', 'requiresConfirmation'],
     )
     || typeof value.actionId !== 'string'
     || !ACTION_ID_PATTERN.test(value.actionId)
     || !isBoundedText(value.description, 512)
     || (value.hideWindowAfterInvocation !== undefined && typeof value.hideWindowAfterInvocation !== 'boolean')
+    || (value.preserveUserInput !== undefined && value.preserveUserInput !== true)
     || (value.keyboardShortcut !== undefined && !isBoundedText(value.keyboardShortcut, 128))
     || (value.requiresConfirmation !== undefined && typeof value.requiresConfirmation !== 'boolean')) {
     throw new Error('Invalid launcher action result')

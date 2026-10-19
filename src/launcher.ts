@@ -699,7 +699,7 @@ async function bootstrap(): Promise<void> {
     }
   }
 
-  const invocationSearchTerm = (): string => surfaceSettings.preserveUserInput ? search.value : ''
+  const invocationSearchTerm = (action: LauncherPublicAction): string => surfaceSettings.preserveUserInput || action.preserveUserInput ? search.value : ''
 
   const actionLabel = (action: LauncherPublicAction): string => (
     action.keyboardShortcut === undefined
@@ -812,7 +812,7 @@ async function bootstrap(): Promise<void> {
       }
       if (trustedView !== undefined) { trustedView.focus(); return }
       if (setupCommand) { openFirstUse(setupCommand.extensionId); return }
-      if (!surfaceSettings.preserveUserInput) search.value = ''
+      if (!surfaceSettings.preserveUserInput && !action.preserveUserInput) search.value = ''
       if (toolId !== undefined) {
         await openLocalTool(toolId)
         return
@@ -829,7 +829,7 @@ async function bootstrap(): Promise<void> {
         openTrustedRaycastTrustView()
         return
       }
-      search.value = invocationSearchTerm()
+      search.value = invocationSearchTerm(action)
       await renderSearch(search.value)
       restoreSearchFocus()
     } catch {
@@ -843,7 +843,7 @@ async function bootstrap(): Promise<void> {
           for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
         }
         commandInputs.failed()
-      } else search.value = invocationSearchTerm()
+      } else search.value = invocationSearchTerm(action)
       await renderSearch(search.value).catch(() => undefined)
       setStatus(cancellationRequested && isWorkflowAction ? messages().canceled : messages().invokeFailed(action.description), cancellationRequested && isWorkflowAction ? 'muted' : 'error')
       restoreSearchFocus()

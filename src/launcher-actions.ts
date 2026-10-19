@@ -15,6 +15,7 @@ export type LauncherInternalAction = Readonly<{
   description: string
   handlerKey: string
   hideWindowAfterInvocation?: boolean
+  preserveUserInput?: true
   keyboardShortcut?: string
   requiresConfirmation?: boolean
 }>
@@ -38,6 +39,7 @@ export type LauncherPublicAction = Readonly<{
   actionId: string
   description: string
   hideWindowAfterInvocation?: boolean
+  preserveUserInput?: true
   keyboardShortcut?: string
   requiresConfirmation?: boolean
 }>
@@ -387,6 +389,7 @@ export class LauncherActionStore {
     if (action.hideWindowAfterInvocation !== undefined && typeof action.hideWindowAfterInvocation !== 'boolean') {
       throw new Error('Invalid launcher action window policy')
     }
+    if (action.preserveUserInput !== undefined && action.preserveUserInput !== true) throw new Error('Invalid launcher action input policy')
     if (action.keyboardShortcut !== undefined
       && (typeof action.keyboardShortcut !== 'string'
         || action.keyboardShortcut.length === 0
@@ -423,6 +426,7 @@ export class LauncherActionStore {
       actionId,
       description: action.description,
       ...(action.hideWindowAfterInvocation === undefined ? null : { hideWindowAfterInvocation: action.hideWindowAfterInvocation }),
+      ...(action.preserveUserInput === true ? { preserveUserInput: true as const } : {}),
       ...(action.keyboardShortcut === undefined ? null : { keyboardShortcut: action.keyboardShortcut }),
       ...(action.requiresConfirmation === undefined ? null : { requiresConfirmation: action.requiresConfirmation }),
     })

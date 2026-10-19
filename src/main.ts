@@ -2989,7 +2989,7 @@ function initializeLauncher(): void {
   let controller: LauncherOverlayController | undefined
   const actions = new LauncherActionStore({
     // Installed no-view commands may clear root search before their SDK call returns.
-    allowSearchWhileActive: record => (record.handlerKey === USER_RAYCAST_SEARCH_HANDLER || record.handlerKey === USER_RAYCAST_FALLBACK_HANDLER) && record.acceptsCommandInput === true || userRaycastSearch.isRefreshAction(record),
+    allowSearchWhileActive: record => (record.handlerKey === USER_RAYCAST_SEARCH_HANDLER || record.handlerKey === USER_RAYCAST_FALLBACK_HANDLER) && record.acceptsCommandInput === true || userRaycastSearch.isRefreshAction(record) || userRaycastSearch.isRefreshNowAction(record),
     ...(launcherWorkflowFixtureActionTtlMs === undefined ? {} : { ttlMsForSource: sourceExtension => sourceExtension === 'Workflow' ? launcherWorkflowFixtureActionTtlMs : undefined }),
     cancel: async record => await workflow.cancelAction(record),
     onSuccessfulDefaultAction: async record => {
@@ -2998,6 +2998,13 @@ function initializeLauncher(): void {
     },
     execute: async (record, commandInput) => {
       if (commandInput !== undefined && record.handlerKey !== USER_RAYCAST_SEARCH_HANDLER && record.handlerKey !== USER_RAYCAST_FALLBACK_HANDLER) throw new Error('This action does not accept command inputs')
+      if (userRaycastSearch.isRefreshNowAction(record)) {
+        if (!userRaycast || !userRaycastRefresh || userRaycastSelection?.busy || userRaycastSourceBusy || quitting) throw new Error('Background refresh is unavailable or busy')
+        const target = userRaycastSearch.resolveRefreshNow(record), generation = launcherOwnerGeneration
+        const current = () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === record.owner.webContentsId)
+        await userRaycastRefresh.refreshNow(target.installationId, target.install, target.command, target.digest, current)
+        return launcherActionCompletion(true)
+      }
       if (userRaycastSearch.isRefreshAction(record)) {
         if (!userRaycastSelection || userRaycastSelection.busy || userRaycastSourceBusy || quitting) throw new Error('Background refresh settings are unavailable or busy')
         const target = userRaycastSearch.resolveRefresh(record), generation = launcherOwnerGeneration
