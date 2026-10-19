@@ -15,6 +15,9 @@ import { createUserRaycastAlertChoices } from './user-raycast-alert-choices.ts'
 import type { UserRaycastAlertChoices } from './user-raycast-alert-presentation.ts'
 import { userRaycastInvalidPreferences, userRaycastPreferenceDefinitions, userRaycastPreferencePatch, userRaycastPreferenceValues } from './user-raycast-preferences.ts'
 import { createUserRaycastPreferenceStore, type UserRaycastSavedPreferences } from './user-raycast-preference-store.ts'
+import { createUserRaycastOAuthCredentialStore, snapshotUserRaycastOAuthCredentialIdentity } from './user-raycast-oauth-credentials.ts'
+import { snapshotUserRaycastOAuthTokens, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
+import type { LauncherSecretCodec } from './launcher-persistence.ts'
 import { createUserRaycastNoViewRefreshState, type UserRaycastNoViewRefresh, type UserRaycastNoViewRefreshTarget } from './user-raycast-no-view-refresh.ts'
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/
@@ -656,6 +659,31 @@ export class UserRaycastInstall {
     if (!ID.test(extensionId)) throw new Error('Invalid extension support identity')
     const selected = this.inspect('current'), trust = this.readDecision()
     if (!selected || selected.extensionId !== extensionId || selected.digest !== expectedDigest || trust.digest !== selected.digest || !trust.enabled) throw new Error('Approved extension must be enabled with matching support identity')
+  }
+  /** Private Host token storage; logical installation/provider identity is never selected by a renderer path. */
+  oauthTokens(installationId: string, providerId: string, expectedDigest: string, codec: LauncherSecretCodec) {
+    const selected = this.inspect('current')
+    if (!selected) throw Error('Approved extension OAuth identity is unavailable')
+    const identity = snapshotUserRaycastOAuthCredentialIdentity({ installationId, extensionId: selected.extensionId, providerId }), root = canonicalSupportRoot(this.root)
+    const current = (): void => {
+      const next = canonicalSupportRoot(this.root)
+      if (next.path !== root.path || !sameDirectory(next.identity, root.identity) || next.ancestors.length !== root.ancestors.length
+        || root.ancestors.some((before, index) => before.path !== next.ancestors[index]!.path || !sameDirectory(before, next.ancestors[index]!))) throw Error('OAuth installation identity changed')
+      this.requireSupportIdentity(identity.extensionId, expectedDigest)
+    }
+    current()
+    const store = (create: boolean) => {
+      current(); const state = this.path('state')
+      if (create) this.statePath(identity.extensionId)
+      else { try { if (!lstatSync(state).isDirectory()) throw Error('OAuth state is unavailable') } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return; throw error } }
+      const providerKey = createHash('sha256').update(identity.providerId).digest('hex')
+      return createUserRaycastOAuthCredentialStore(join(state, `${identity.extensionId}.oauth.${providerKey}.v1.json`), identity, codec, current)
+    }
+    return Object.freeze({
+      get: () => store(false)?.get(),
+      set: (raw: UserRaycastOAuthTokenOptions | UserRaycastOAuthTokenResponse): void => { const values = snapshotUserRaycastOAuthTokens(raw); store(true)!.set(values) },
+      remove: (): void => { store(false)?.remove() },
+    })
   }
   /** Locators only, not proof of cache ownership. Existing reserved contents must be admitted by the private backend. */
   cacheLocators(extensionId: string, expectedDigest: string): UserRaycastCacheLocators {
