@@ -31,8 +31,9 @@ export async function buildUserRaycastMacClipboard(output, options = {}) {
       child.once('close', code => code === 0 ? resolve() : reject(Error(`Clipboard compiler failed (${code}): ${diagnostics}`)))
     })
     try {
-      options.onProcess?.(child.pid)
-      await Promise.race([completed, new Promise((_, reject) => { timer = setTimeout(() => reject(Error('Clipboard compilation timed out')), 60_000) })])
+      // Attach both rejection handlers before an observer can fail and trigger compiler cleanup.
+      await Promise.race([Promise.all([completed, Promise.resolve().then(() => options.onProcess?.(child.pid))]),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(Error('Clipboard compilation timed out')), 60_000) })])
     } finally { clearTimeout(timer); await stopOwnedChild(child, 250, true) }
     chmodSync(binary, 0o755); renameSync(binary, join(output, 'clipboard-native.node'))
   } finally { rmSync(temporary, { recursive: true, force: true }) }

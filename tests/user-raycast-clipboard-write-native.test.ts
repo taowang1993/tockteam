@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -70,6 +71,36 @@ test('clipboard wire limit counts cumulative UTF-8 bytes exactly', () => {
 
 test('the native clipboard loader refuses a plain Node caller before reading a module', () => {
   assert.throws(() => writeUserRaycastMacClipboard('/private/not-a-clipboard/clipboard-native.node', '{}'), /Desktop Main/)
+})
+
+test('clipboard compiler observer failure closes its process group and removes private output', { skip: process.platform !== 'darwin', timeout: 90_000 }, () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-observer.noindex-'))
+  const builderUrl = new URL('../scripts/user-raycast-clipboard-build.mjs', import.meta.url).href
+  const childSource = `
+    import { readdirSync } from 'node:fs'
+    const { buildUserRaycastMacClipboard } = await import(${JSON.stringify(builderUrl)})
+    const output = ${JSON.stringify(root)}
+    console.log('PRIVATE_OUTPUT=' + output)
+    let compilerPid
+    try {
+      await buildUserRaycastMacClipboard(output, { onProcess(pid) { compilerPid = pid; console.log('COMPILER_PID=' + pid); throw Error('fixture observer failure') } })
+      console.log('BUILD_RESOLVED')
+    } catch (error) { console.log('BUILD_REJECTED=' + error.message) }
+    console.log('OUTPUT_ENTRIES=' + JSON.stringify(readdirSync(output)))
+    if (compilerPid) for (const target of [compilerPid, -compilerPid]) {
+      try { process.kill(target, 0); console.log('PROCESS_ALIVE=' + target) }
+      catch (error) { console.log('PROCESS_STOPPED=' + target + ':' + error.code) }
+    }
+  `
+  try {
+    const result = spawnSync(process.execPath, ['--input-type=module', '-e', childSource], { encoding: 'utf8', timeout: 80_000 })
+    const output = `${result.stdout ?? ''}${result.stderr ?? ''}`
+    assert.match(output, /BUILD_REJECTED=fixture observer failure/)
+    assert.match(output, /COMPILER_PID=\d+/)
+    assert.match(output, /OUTPUT_ENTRIES=\[\]/)
+    assert.match(output, /PROCESS_STOPPED=-?\d+:ESRCH/)
+    assert.equal(result.status, 0, `observer child exited ${result.status ?? result.signal}\n${output}`)
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
 test('the first-party universal clipboard bridge compiles privately and refuses plain Node writes', { skip: process.platform !== 'darwin', timeout: 90_000 }, async t => {
