@@ -3405,8 +3405,9 @@ function initializeLauncher(): void {
       if (!userRaycastSelection || !selection || !owner) throw new Error('Local installation selection is unavailable')
       const generation = launcherOwnerGeneration
       const current = () => !quitting && generation === launcherOwnerGeneration && BrowserWindow.getAllWindows().some(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
-      const state = await userRaycastSelection.mutate(action, selection, current, command)
-      restoreUserRaycastMenus()
+      let state: UserRaycastStatus
+      try { state = await userRaycastSelection.mutate(action, selection, current, command) }
+      finally { if (!userRaycastSelection.busy && !userRaycastSourceBusy) restoreUserRaycastMenus() }
       await rescan()
       return userRaycastState(state, current)
     },

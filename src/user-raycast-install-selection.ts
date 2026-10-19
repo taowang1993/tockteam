@@ -1,6 +1,6 @@
 import { setImmediate } from 'node:timers/promises'
 import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
-import { isUserRaycastApplication, isUserRaycastMutation, snapshotUserRaycastSelection, type UserRaycastInstallation, type UserRaycastMutation, type UserRaycastSelection, type UserRaycastStatus } from './user-raycast-contract.ts'
+import { isUserRaycastApplication, snapshotUserRaycastMutation, snapshotUserRaycastSelection, type UserRaycastInstallation, type UserRaycastMutation, type UserRaycastSelection, type UserRaycastStatus } from './user-raycast-contract.ts'
 import { redactUserRaycastPreferences, snapshotUserRaycastPreferencePick, snapshotUserRaycastPreferencePicked, snapshotUserRaycastPreferenceRequest, snapshotUserRaycastPreferenceUpdate, snapshotUserRaycastPreferencePresentation, snapshotUserRaycastPreferencePresented, type UserRaycastPreferencePick, type UserRaycastPreferencePicked, type UserRaycastPreferenceRequest, type UserRaycastPreferenceUpdate, type UserRaycastPreferenceView, type UserRaycastPreferencePresentation, type UserRaycastPreferencePresented } from './user-raycast-preference-contract.ts'
 import { userRaycastPreferencePatch } from './user-raycast-preferences.ts'
 import type { UserRaycastInstall } from './user-raycast-install.ts'
@@ -45,6 +45,8 @@ export class UserRaycastInstallSelection {
       } catch (error) {
         result = { ...base, launchError: error instanceof Error && error.message === 'This command declares unsupported argument metadata.' ? error.message : 'Command details could not be read. Review this installation.' }
       }
+      try { result = { ...result, backgroundRefresh: selected.install.noViewRefreshSettings(status.digest) } }
+      catch { result = { ...result, backgroundRefreshError: 'Background refresh details could not be read. Review this installation.' } }
     }
     await setImmediate(); current()
     const latest = catalog.selected(), latestStatus = latest.install.status(), selectedEntry = installations.find(entry => entry.id === selected.id)
@@ -221,10 +223,14 @@ export class UserRaycastInstallSelection {
   }
   mutate(action: UserRaycastMutation, value: UserRaycastSelection, isCurrent: () => boolean, command?: string): Promise<UserRaycastStatus> {
     const request = snapshotUserRaycastSelection(value)
-    if (!request || !isUserRaycastMutation(action) || (action === 'reset-confirmations'
-      ? typeof command !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(command) : command !== undefined)) return Promise.reject(new Error('Invalid installation action or selection'))
+    if (!request || !snapshotUserRaycastMutation({ action, ...request, ...(command === undefined ? {} : { command }) })) return Promise.reject(new Error('Invalid installation action or selection'))
+    const refresh = action === 'enable-background-refresh' || action === 'disable-background-refresh'
     return this.change(async () => {
       const target = this.target(request, true); this.current(isCurrent)
+      if (refresh) {
+        const setting = target.install.noViewRefreshSettings(request.digest).find(entry => entry.command === command)
+        if (!setting || action === 'enable-background-refresh' && (!target.install.status().enabled || setting.requiresManualRun)) throw new Error('Run this enabled command once before enabling background refresh')
+      }
       if (action === 'reset-confirmations') {
         const inventory = target.install.inventory(), selected = inventory?.commands.find(entry => entry.command === command)
         if (!inventory || inventory.candidate.digest !== request.digest || !selected || selected.mode === undefined
@@ -239,6 +245,7 @@ export class UserRaycastInstallSelection {
       else if (action === 'disable') install.disable()
       else if (action === 'remove') await this.options.catalog.remove(request.id)
       else if (action === 'reset-confirmations') install.resetConfirmationDialogs(command!, request.digest)
+      else if (refresh) install.setNoViewRefresh(command!, request.digest, action === 'enable-background-refresh')
       else await this.options.catalog.recover(request.id, request.digest)
       return this.state(() => !this.options.blocked() && isCurrent())
     })

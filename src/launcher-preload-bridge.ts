@@ -269,11 +269,11 @@ export function createLauncherPreloadBridge(ipcRenderer: IpcInvoker): LauncherPr
       return result
     },
     userRaycastMutate: async (action: UserRaycastMutation, value?: UserRaycastSelection, command?: string, ...extra: unknown[]): Promise<UserRaycastStatus> => {
-      if (extra.length || !isUserRaycastMutation(action) || command !== undefined && action !== 'reset-confirmations') throw new Error('Invalid extension action')
+      if (extra.length || !isUserRaycastMutation(action)) throw new Error('Invalid extension action')
       const selection = value === undefined ? undefined : snapshotUserRaycastSelection(value)
       if (value !== undefined && !selection) throw new Error('Invalid installation selection')
-      const request = selection ? snapshotUserRaycastMutation({ action, ...selection, ...(action === 'reset-confirmations' ? { command } : {}) }) : undefined
-      if (selection && !request || action === 'reset-confirmations' && !request) throw new Error('Invalid command confirmation reset')
+      const request = selection ? snapshotUserRaycastMutation({ action, ...selection, ...(command === undefined ? {} : { command }) }) : undefined
+      if (selection && !request || !request && (command !== undefined || !['enable', 'disable', 'remove', 'recover'].includes(action))) throw new Error('Invalid extension command action')
       const result = await ipcRenderer.invoke(USER_RAYCAST_IPC.mutate, request ?? action)
       if (!isUserRaycastStatus(result)) throw new Error('Invalid extension result')
       return result

@@ -149,7 +149,7 @@ export function registerUserRaycastIpcHandlers(args: Readonly<{
     [USER_RAYCAST_IPC.mutate, async (event: unknown, raw: unknown, ...extra: unknown[]) => {
       const owner = args.guard.assert(event, 'launcher'), request = snapshotUserRaycastMutation(raw)
       const action = request?.action ?? raw, selection = request ? snapshotUserRaycastSelection({ id: request.id, digest: request.digest }) : undefined
-      if (extra.length || !isUserRaycastMutation(action) || action === 'reset-confirmations' && !request) throw new Error('Invalid extension action')
+      if (extra.length || !isUserRaycastMutation(action) || !request && !['enable', 'disable', 'remove', 'recover'].includes(action)) throw new Error('Invalid extension action')
       const state = await readState(event, owner)
       assertOwner(event, owner)
       if (state.selectedId === undefined ? selection !== undefined : !selection || selection.id !== state.selectedId || selection.digest !== state.digest) throw new Error('The installed selection changed. Refresh it again.')

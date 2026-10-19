@@ -26,8 +26,9 @@ export type UserRaycastRootInput = Readonly<{ arguments: Readonly<Record<string,
 export type UserRaycastRootCommandInfo = Readonly<{ installationId: string; launch: UserRaycastLaunchInfo; fallback: boolean; savesInputs?: true }>
 export type UserRaycastSelection = Readonly<{ id: string; digest: string }>
 export type UserRaycastInstallation = Readonly<UserRaycastSelection & { installed: boolean; enabled: boolean; hasPrevious: boolean; extension?: UserRaycastCandidate; ownerOrAuthorName?: string }>
-export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar'; selectedId?: string; installations?: readonly UserRaycastInstallation[] }>
-export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover' | 'reset-confirmations'
+export type UserRaycastRefreshSetting = Readonly<{ command: string; title: string; interval: number; enabled: boolean; requiresManualRun: boolean; lastRun?: number; lastError?: string }>
+export type UserRaycastStatus = Readonly<{ candidate?: UserRaycastCandidate; sourceCandidate?: UserRaycastSourceCandidate; launch?: UserRaycastLaunchInfo; launchError?: string; digest: string; enabled: boolean; hasPrevious: boolean; installed: boolean; mode?: 'no-view' | 'menu-bar'; selectedId?: string; installations?: readonly UserRaycastInstallation[]; backgroundRefresh?: readonly UserRaycastRefreshSetting[]; backgroundRefreshError?: string }>
+export type UserRaycastMutation = 'enable' | 'disable' | 'remove' | 'recover' | 'reset-confirmations' | 'enable-background-refresh' | 'disable-background-refresh'
 export type UserRaycastFieldKind = 'text' | 'password' | 'textarea' | 'checkbox' | 'dropdown' | 'tagpicker' | 'date' | 'file'
 export type UserRaycastFieldValue = string | boolean | readonly string[] | null
 export type UserRaycastFieldEvent = Readonly<{ sessionId: string; revision: number; eventId: string; requestId: string; kind: 'fieldChanged' | 'fieldFocused' | 'fieldBlurred' | 'fieldSearchChanged'; value: UserRaycastFieldValue }>
@@ -210,14 +211,25 @@ function isUserRaycastInstallation(value: unknown): value is UserRaycastInstalla
   return value.installed ? argumentRecord(value.extension) && isUserRaycastCandidate(value.extension) && value.extension.digest === value.digest
     : value.enabled === false && value.hasPrevious === true && !Object.hasOwn(value, 'extension') && !Object.hasOwn(value, 'ownerOrAuthorName')
 }
+function isUserRaycastRefreshSetting(value: unknown): value is UserRaycastRefreshSetting {
+  return argumentRecord(value) && exact(value, ['command', 'title', 'interval', 'enabled', 'requiresManualRun', ...(['lastRun', 'lastError'] as const).filter(key => Object.hasOwn(value, key))])
+    && commandIdentity(value.command) && argumentText(value.title, 512) && value.title.length > 0
+    && typeof value.interval === 'number' && Number.isSafeInteger(value.interval) && value.interval >= 60_000 && value.interval <= 365 * 86_400_000
+    && typeof value.enabled === 'boolean' && typeof value.requiresManualRun === 'boolean' && !(value.enabled && value.requiresManualRun)
+    && (!Object.hasOwn(value, 'lastRun') || typeof value.lastRun === 'number' && Number.isSafeInteger(value.lastRun) && value.lastRun >= 0 && value.lastRun <= 8_640_000_000_000_000)
+    && (!Object.hasOwn(value, 'lastError') || argumentText(value.lastError, 512) && value.lastError.length > 0)
+}
 export function isUserRaycastStatus(value: unknown): value is UserRaycastStatus {
-  if (!argumentRecord(value) || !exact(value, ['digest', 'enabled', 'hasPrevious', 'installed', ...(['candidate', 'sourceCandidate', 'mode', 'launch', 'launchError', 'selectedId', 'installations'] as const).filter(key => Object.hasOwn(value, key))])
+  if (!argumentRecord(value) || !exact(value, ['digest', 'enabled', 'hasPrevious', 'installed', ...(['candidate', 'sourceCandidate', 'mode', 'launch', 'launchError', 'selectedId', 'installations', 'backgroundRefresh', 'backgroundRefreshError'] as const).filter(key => Object.hasOwn(value, key))])
     || !(value.digest === '' || digest(value.digest)) || typeof value.enabled !== 'boolean' || typeof value.hasPrevious !== 'boolean' || typeof value.installed !== 'boolean'
     || !(value.mode === undefined || value.mode === 'no-view' || value.mode === 'menu-bar')
     || Object.hasOwn(value, 'candidate') && !isUserRaycastCandidate(value.candidate)
     || Object.hasOwn(value, 'sourceCandidate') && !isUserRaycastSourceCandidate(value.sourceCandidate)
     || Object.hasOwn(value, 'launch') && !(value.installed === true && !Object.hasOwn(value, 'launchError') && isUserRaycastLaunchInfo(value.launch) && value.launch.digest === value.digest)
-    || Object.hasOwn(value, 'launchError') && !(value.installed === true && argumentText(value.launchError, 512))) return false
+    || Object.hasOwn(value, 'launchError') && !(value.installed === true && argumentText(value.launchError, 512))
+    || Object.hasOwn(value, 'backgroundRefreshError') && !(value.installed === true && digest(value.digest) && !Object.hasOwn(value, 'backgroundRefresh') && argumentText(value.backgroundRefreshError, 512) && value.backgroundRefreshError.length > 0)
+    || Object.hasOwn(value, 'backgroundRefresh') && !(value.installed === true && digest(value.digest) && argumentArray(value.backgroundRefresh, 128) && value.backgroundRefresh.every(isUserRaycastRefreshSetting)
+      && new Set(value.backgroundRefresh.map(entry => entry.command)).size === value.backgroundRefresh.length && new TextEncoder().encode(JSON.stringify(value.backgroundRefresh)).byteLength <= 262144)) return false
   if (!Object.hasOwn(value, 'selectedId') && !Object.hasOwn(value, 'installations')) return true
   if (!(value.selectedId === 'legacy' || digest(value.selectedId)) || !argumentArray(value.installations, 65) || !value.installations.every(isUserRaycastInstallation)
     || new Set(value.installations.map(entry => entry.id)).size !== value.installations.length || new TextEncoder().encode(JSON.stringify(value.installations)).byteLength > 262144) return false
@@ -229,15 +241,15 @@ export function isUserRaycastApproval(value: unknown): value is Readonly<{ diges
   return record(value) && exact(value, ['digest']) && digest(value.digest)
 }
 export function isUserRaycastMutation(value: unknown): value is UserRaycastMutation {
-  return value === 'enable' || value === 'disable' || value === 'remove' || value === 'recover' || value === 'reset-confirmations'
+  return value === 'enable' || value === 'disable' || value === 'remove' || value === 'recover' || value === 'reset-confirmations' || value === 'enable-background-refresh' || value === 'disable-background-refresh'
 }
 export function snapshotUserRaycastMutation(value: unknown): Readonly<UserRaycastSelection & { action: UserRaycastMutation; command?: string }> | undefined {
   if (!argumentRecord(value) || !isUserRaycastMutation(value.action)) return
-  const reset = value.action === 'reset-confirmations'
-  if (!exact(value, reset ? ['action', 'id', 'digest', 'command'] : ['action', 'id', 'digest'])
-    || reset && (typeof value.command !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(value.command))) return
+  const commandScoped = value.action === 'reset-confirmations' || value.action === 'enable-background-refresh' || value.action === 'disable-background-refresh'
+  if (!exact(value, commandScoped ? ['action', 'id', 'digest', 'command'] : ['action', 'id', 'digest'])
+    || commandScoped && !commandIdentity(value.command)) return
   const selection = snapshotUserRaycastSelection({ id: value.id, digest: value.digest })
-  return selection ? Object.freeze({ ...selection, action: value.action, ...(reset ? { command: value.command as string } : {}) }) : undefined
+  return selection ? Object.freeze({ ...selection, action: value.action, ...(commandScoped ? { command: value.command as string } : {}) }) : undefined
 }
 // Filesystem targets stay in private action requests, never in the inert view.
 export type UserRaycastApplication = Readonly<{ kind: 'name' | 'bundleId' | 'path'; value: string }>

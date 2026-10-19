@@ -6,7 +6,7 @@ import { UserRaycastFiles, userRaycastFileMode, writeUserRaycastFiles } from './
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
 import { createUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
-import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo } from './user-raycast-contract.ts'
+import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo, type UserRaycastRefreshSetting } from './user-raycast-contract.ts'
 import { createUserRaycastStorage } from './user-raycast-storage.ts'
 import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
 import { prepareUserRaycastLaunch, UserRaycastCommandLaunchError, type UserRaycastLaunchInput, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
@@ -224,6 +224,24 @@ export class UserRaycastInstall {
       if (!definition || definition.mode !== 'no-view' || interval === undefined || !record.launch
         || JSON.stringify(prepareUserRaycastLaunch(definition, record.launch)) !== JSON.stringify(record.launch)) throw new Error('Saved refresh command changed')
       return Object.freeze({ record, interval })
+    }))
+  }
+  /** Selected-installation settings only; private inputs and run revisions never leave the Host. */
+  noViewRefreshSettings(expectedDigest: string): readonly UserRaycastRefreshSetting[] {
+    const snapshot = this.inspectSnapshot(this.path('current')), decision = this.readDecision()
+    if (!snapshot || snapshot.candidate.digest !== expectedDigest || decision.digest !== expectedDigest) throw new Error('Refresh installation changed or is not approved')
+    const manifest = JSON.parse(snapshot.files.get('package.json')!.toString('utf8')) as { commands: ManifestCommand[] }
+    const definitions = manifest.commands.filter(command => command.mode === 'no-view' && snapshot.files.has(command.name + '.js') && userRaycastRefreshInterval(command.interval, 'no-view') !== undefined)
+    if (!definitions.length) return Object.freeze([])
+    const records = this.noViewRefreshState(snapshot.candidate.extensionId)?.read() ?? []
+    return Object.freeze(definitions.flatMap((definition): UserRaycastRefreshSetting[] => {
+      const arguments_ = snapshotUserRaycastArgumentDefinitions(definition.arguments), title = definition.title ?? definition.name
+      if (!arguments_ || typeof title !== 'string' || !title.length || !title.isWellFormed() || Buffer.byteLength(title) > 512) return []
+      const record = records.find(entry => entry.command === definition.name && entry.digest === expectedDigest)
+      if (record?.launch && JSON.stringify(prepareUserRaycastLaunch(definition, record.launch)) !== JSON.stringify(record.launch) || record?.enabled && !record.launch) throw new Error('Saved refresh inputs changed')
+      return [Object.freeze({ command: definition.name, title, interval: userRaycastRefreshInterval(definition.interval, 'no-view')!, enabled: record?.enabled ?? false,
+        requiresManualRun: !record?.launch && arguments_.some(argument => argument.required),
+        ...(record?.lastRun === undefined ? {} : { lastRun: record.lastRun }), ...(record?.lastError === undefined ? {} : { lastError: record.lastError }) })]
     }))
   }
   private changeNoViewRefresh(command: string, expectedDigest: string, enabledRequired: boolean, change: (entry: UserRaycastNoViewRefresh | undefined) => UserRaycastNoViewRefresh | undefined): UserRaycastNoViewRefresh | undefined {
