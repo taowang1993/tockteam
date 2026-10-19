@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "OAuth credentials 96fbd894: private Host encrypted per-installation/extension/provider store consumed by UserRaycastInstall; cold Node reopen, scoped removal/uninstall, ownership/corruption/failure guards. Parent90 OAuth+33 disjoint lifecycle, independent25 overlapping, noEmit0, bundled6+1skip. Private transport/SDK/Main and generic approved providers remain open; full37-group acceptance false.",
+  "checkpoint": "OAuth SDK persistence ce14ac19: private existing child/Manager/Main channel and encrypted per-install credentials, cold real first-party child restoration, scoped removal/uninstall and bounded provider storage. Parent115 OAuth+33 disjoint lifecycle, current quota1/typecheck0; independent25+19+1 overlap; bundled6+1skip. Generic sign-in and full37-group acceptance remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -23,7 +23,7 @@
     },
     {
       "path": "src/user-raycast-read.ts",
-      "sha256": "778dfd06fb788c3305d2a08a4f7375cb43e622292daa5daeb1faa34bc8432c96"
+      "sha256": "0a5d1c401578402a43d558d30140e4e11c569cb5095b0026ca31ee74d5f3da9b"
     },
     {
       "path": "src/user-raycast-clipboard.ts",
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/main.ts",
-      "sha256": "a6145d0e576bd99bfacdcb1d529202e59b76e0b967d8337776bea286a238d700"
+      "sha256": "e9299d5d31ff7886c3ae7630687c1ea1f3fa595c954bff3d4b708b3556a8a291"
     },
     {
       "path": "src/user-raycast-environment.ts",
@@ -51,15 +51,15 @@
     },
     {
       "path": "src/trusted-raycast-compat-api.ts",
-      "sha256": "bbc3c38a4da9e47a4cd6775021bf13c8d12f2d601363a680fd786987c8b9ee72"
+      "sha256": "90615d702fe1fed134da31138bf66c3a7f25234b6652689966e8a050fca5bc2c"
     },
     {
       "path": "src/user-raycast-child.ts",
-      "sha256": "4a492c32fea221a4c4f5cd4d1898e4c1bf5fb72784eb156a1b41545f0bc17210"
+      "sha256": "51742bdef41f0aa13609d5f7a00aece879d10110c75232e0a4ed81c189018610"
     },
     {
       "path": "src/user-raycast-manager.ts",
-      "sha256": "543062613687436f909e0d060ae2bf2395696c72cefcc9a48b905e981fdde5af"
+      "sha256": "2b0a9ade10b41b5c0cc387c3ee8d1296ef32ff6194158796ff752daad155f1c1"
     },
     {
       "path": "src/user-raycast-contract.ts",
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "1ee111db556bbfc429f1e14d31cdd271df11c8aba27dfd290c3a2c2a370a6640"
+      "sha256": "fda542a868c55f19ba08d91bfbeb4a55ee4128e3bbf670c275eb3c4c718a57fe"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -163,11 +163,11 @@
     },
     {
       "path": "tests/fixtures/user-raycast-command-owner.ts",
-      "sha256": "a04ae1168e6965d190f967ed15ce4992c6b4e2e99a697e852abb5a039fe0e64b"
+      "sha256": "c37e93e053dafa02731e35117125257b3f4134b02dca21c016e6934eed3836e8"
     },
     {
       "path": "src/user-raycast-catalog.ts",
-      "sha256": "e61489b8c30e775200095b22ac20b83c71c7b6848089e98be5112e3e73bae4c3"
+      "sha256": "068a258549adaccf53b3188ecd6a3930b97201de999cb3b01d4799be49fe8beb"
     },
     {
       "path": "tests/user-raycast-catalog.test.ts",
@@ -2223,7 +2223,7 @@
     },
     {
       "path": "src/user-raycast-oauth-credentials.ts",
-      "sha256": "9adb31d550be8d1f9fa0bf82650135be2b49678f15b9ec61926aa4a2ee4bca5d"
+      "sha256": "16aa6b4d00d88ae9f2bba27c8320f699a74d97c7ff2034fb61c16d0f4054c9fd"
     },
     {
       "path": "tests/user-raycast-oauth-credentials.test.ts",
@@ -2232,6 +2232,46 @@
     {
       "path": "tests/user-raycast-oauth-credentials-install.test.ts",
       "sha256": "557f3ee6a7867c643247223daa74cfee4fe86da0a5eefb6f2ee490ea3dab38ca"
+    },
+    {
+      "path": "src/user-raycast-oauth-client.ts",
+      "sha256": "10252ca4509b6e3dc53378417219488c11ed3c737e679548e97dc42bfa24b972"
+    },
+    {
+      "path": "src/user-raycast-oauth-credential-contract.ts",
+      "sha256": "4ea7b646f856605b8b7b868cbbd2fef92e8cde803757abfde29185b1359e5138"
+    },
+    {
+      "path": "src/user-raycast-oauth-credential-session.ts",
+      "sha256": "5aa57033f004014f60c9e5cf30628cc4d5757404d8d68133e7192b4aeba923c8"
+    },
+    {
+      "path": "src/user-raycast-oauth-credential-quota.ts",
+      "sha256": "2ef1044ee4f3e001ac4607a4b3e34d71dc3205e6e542496e926d3263651244c1"
+    },
+    {
+      "path": "tests/user-raycast-oauth-credential-channel.test.ts",
+      "sha256": "ef66551c56a37736c22cdf8b16720d935253fd98aae28d489eb3610c49751aea"
+    },
+    {
+      "path": "tests/user-raycast-oauth-persistence-runtime.test.ts",
+      "sha256": "b3fa42e43da04668d994df18d00796b9f11a20e1fe1dbc75998a0e2b3d556bce"
+    },
+    {
+      "path": "tests/user-raycast-oauth-persistence.test.ts",
+      "sha256": "ae35c2d395c45ec84c900e0f1bd89dbecc11618d94d0471b568fdbe0913aae80"
+    },
+    {
+      "path": "tests/user-raycast-oauth-credential-capacity.test.ts",
+      "sha256": "35189a44914adfa7e015f75c6fa50c3ecb21ce276ca5ae4d7c86a2c84715e868"
+    },
+    {
+      "path": "tests/user-raycast-oauth-credential-quota.test.ts",
+      "sha256": "ce7b35d5cb83a1f5c41a1a56b91f8d4fb098d95d3cdb516d7c6dace51ca6eecf"
+    },
+    {
+      "path": "tests/user-raycast-oauth-cleanup.test.ts",
+      "sha256": "390472bc14428a6720991b2256fc3b5dc848a64138e07e1deb6c9ba66925f690"
     }
   ],
   "verification": {
@@ -8473,7 +8513,9 @@
         "skipped": 1,
         "failed": 0,
         "skipReason": "Configured artifact archive check has no TRUSTED_RAYCAST_ARTIFACT_TAR; no archive/runtime executed"
-      }
+      },
+      "historicalCheckpoint": true,
+      "currentIntegration": "oauthSdkPersistence"
     },
     "oauthAuthorizationRequests": {
       "sourceCommit": "33a3340facf7b3614685ed1e1c48e023561e1bcf",
@@ -8515,7 +8557,9 @@
       "keychain": false,
       "gui": false,
       "installed": false,
-      "fullAcceptance": false
+      "fullAcceptance": false,
+      "historicalCheckpoint": true,
+      "currentIntegration": "oauthSdkPersistence"
     },
     "oauthCredentialStore": {
       "sourceCommit": "96fbd8948ed4e5a5be327a61862b91666f454d47",
@@ -8544,6 +8588,58 @@
       "privateTransport": false,
       "mainCodecWiring": false,
       "genericProviderRegistration": false,
+      "actualKeychain": false,
+      "actualAccount": false,
+      "gui": false,
+      "installed": false,
+      "fullAcceptance": false,
+      "historicalCheckpoint": true,
+      "currentIntegration": "oauthSdkPersistence"
+    },
+    "oauthSdkPersistence": {
+      "sourceCommits": [
+        "fc9e1aa8593d98301f61591c1923a6901236e2e5",
+        "ce14ac19207791a98d07c88694e2b0b9b4623f18"
+      ],
+      "reviewBase": "6a623d04ba794ece030b679ae9b42861dfe7d192",
+      "beads": "tockteam-qwzg.8.37.4",
+      "beadsStatus": "closed-at-sdk-token-persistence-source-scope",
+      "report": ".beads/reports/2026-10-20-raycast-oauth-persistence.md",
+      "proof": ".beads/reports/2026-10-20-raycast-oauth-persistence.json",
+      "parentOAuthPassed": 115,
+      "parentDisjointLifecyclePassed": 33,
+      "afterTypeAnnotationQuotaPassed": 1,
+      "independentPassed": [
+        25,
+        19,
+        1
+      ],
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "bundled": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 1,
+        "skipReason": "No configured artifact archive"
+      },
+      "confirmedFindings": 3,
+      "fixed": 3,
+      "unresolved": 0,
+      "publicGenericTokenPersistence": true,
+      "privateTransport": true,
+      "mainCodecWired": true,
+      "coldRealFirstPartyChild": true,
+      "scopedRemovalUninstall": true,
+      "providerLimits": {
+        "durableFiles": 32,
+        "prospectiveStableAndOldStagingBytes": 2097152,
+        "scannedRootEntries": 1024,
+        "currentCandidateBytes": 262144
+      },
+      "legacyLinearMemoryCleanupPreserved": true,
+      "genericSignIn": false,
+      "fullRedirectMethods": false,
+      "automaticLogoutPreferences": false,
       "actualKeychain": false,
       "actualAccount": false,
       "gui": false,
@@ -10000,10 +10096,11 @@
         "installed": "not-verified",
         "currentTokenSets": ".beads/reports/2026-10-20-raycast-oauth-token-sets.md",
         "currentAuthorizationRequests": ".beads/reports/2026-10-20-raycast-oauth-requests.md",
-        "currentHostCredentials": ".beads/reports/2026-10-20-raycast-oauth-credentials.md"
+        "currentHostCredentials": ".beads/reports/2026-10-20-raycast-oauth-credentials.md",
+        "currentSdkPersistence": ".beads/reports/2026-10-20-raycast-oauth-persistence.md"
       },
       "beads": "tockteam-qwzg.6.6",
-      "limitations": "Token/request and encrypted Host credential-store/installation foundations are implemented. Public client/Main still intentionally gate the Linear read-only pilot; public SDK tokens remain in memory with legacy empty-token null. Private credential transport/Main wiring, independently approved generic provider registrations and public redirect/customization behavior, historical actual Linear cleanup and actual native/installed/human acceptance remain incomplete.",
+      "limitations": "Canonical token/request foundations and encrypted Host storage are now connected through public generic token methods, the existing private child/Manager channel and selected Main codec binding. Generic registered sign-in, independent public redirect/custom URL behavior, automatic logout preferences/provider presentation and historical actual Linear cleanup remain incomplete. Actual Keychain/provider account/native/guarded Desktop/installed/human acceptance is unverified.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",
@@ -10026,7 +10123,8 @@
       "completedMembers": [
         "Canonical bounded token inputs, scope/expiry/updatedAt metadata, independent returned token/Date snapshots, original-token cleanup and30-second expiry boundary; source/fake-provider/private first-party-child proof only.",
         "Complete immutable request values/toURL before authorization, authentic single-use and per-client ownership, private configured callback/scope/extras, reserved identity checks, canonical custom URL emission and exact raw callback/Host/state/cancel/timeout/error cleanup; source/fake-provider/real first-party child proof only.",
-        "Encrypted Host per-installation/extension/provider credentials through UserRaycastInstall: complete metadata/timestamp, separate Node restoration with injected test codec, scoped local removal/uninstall, fail-closed ownership/corruption/publication checks. Private transport, Main codec wiring and public SDK persistence remain incomplete."
+        "Encrypted Host per-installation/extension/provider credentials through UserRaycastInstall: complete metadata/timestamp, separate Node restoration with injected test codec, scoped local removal/uninstall, fail-closed ownership/corruption/publication checks. Private transport, Main codec wiring and public SDK persistence remain incomplete.",
+        "Generic public token methods through the existing private child/Manager/Main channel and current installation/digest authority to encrypted Host storage: fresh-client/real first-party-child restoration, provider/default/install isolation, scoped removal/uninstall, sanitized failures and bounded credential capacity; source/fake-codec proof only."
       ]
     },
     {
