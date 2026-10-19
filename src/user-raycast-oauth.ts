@@ -5,7 +5,9 @@ export type UserRaycastPkceRequest = Readonly<{
   clientId: string; codeChallenge: string; codeVerifier: string; state: string; redirectURI: string
   toURL(): string
 }>
-type RequestOptions = Readonly<{ endpoint: string; clientId: string; scope: string; extraParameters?: Readonly<Record<string, string>> | undefined; redirectURI: string }>
+export type UserRaycastPkceParameters = Readonly<{ endpoint: string; clientId: string; scope: string; extraParameters?: Readonly<Record<string, string>> | undefined }>
+export type UserRaycastPkceRegistration = Readonly<{ endpoint: string; clientId: string; redirectURI: string }>
+type RequestOptions = UserRaycastPkceParameters & Readonly<{ redirectURI: string }>
 type RequestData = Readonly<{ endpoint: string; clientId: string; scope: string; extraParameters: Readonly<Record<string, string>>; redirectURI: string; codeVerifier: string; codeChallenge: string; state: string }>
 const requests = new WeakMap<UserRaycastPkceRequest, { data: RequestData; used: boolean }>()
 const reserved = new Set(['client_id', 'response_type', 'redirect_uri', 'state', 'code_challenge', 'code_challenge_method', 'scope'])
@@ -18,26 +20,55 @@ function properties(raw: unknown, maximum: number): Record<string, PropertyDescr
     || Object.values(values).some(value => !Object.hasOwn(value, 'value') || !value.enumerable)) return invalidRequest()
   return values
 }
+function endpointAddress(raw: unknown): string {
+  if (!text(raw, 2048)) return invalidRequest()
+  const endpoint = new URL(raw)
+  if (endpoint.protocol !== 'https:' && !(endpoint.protocol === 'http:' && endpoint.hostname === '127.0.0.1') || endpoint.username || endpoint.password || endpoint.href.includes('#')) return invalidRequest()
+  return endpoint.href
+}
+function callbackAddress(raw: unknown, allowDynamicPort = false): string {
+  if (!text(raw, 512)) return invalidRequest()
+  const redirect = new URL(raw), port = Number(redirect.port)
+  if (redirect.protocol !== 'http:' || redirect.hostname !== '127.0.0.1' || redirect.username || redirect.password || /[?#]/u.test(redirect.href) || redirect.href !== raw
+    || !Number.isSafeInteger(port) || port < (allowDynamicPort ? 0 : 1) || port > 65535 || !redirect.port || !/^\/[A-Za-z0-9/_-]{1,255}$/u.test(redirect.pathname)) return invalidRequest()
+  return redirect.href
+}
+function parameters(fields: Record<string, PropertyDescriptor>) {
+  const endpoint = endpointAddress(fields.endpoint?.value), clientId: unknown = fields.clientId?.value, scope: unknown = fields.scope?.value
+  if (!text(clientId, 1024) || !text(scope, 2048, true)) return invalidRequest()
+  const extraParameters: Record<string, string> = Object.create(null)
+  if (fields.extraParameters?.value !== undefined) {
+    const extra = properties(fields.extraParameters.value, 32)
+    for (const [key, field] of Object.entries(extra)) {
+      if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/u.test(key) || reserved.has(key) || !text(field.value, 2048, true)) return invalidRequest()
+      extraParameters[key] = field.value
+    }
+  }
+  return Object.freeze({ endpoint, clientId, scope, extraParameters: Object.freeze(extraParameters) })
+}
+/** Capture public options before waiting for Host registration. No listener or randomness is created. */
+export function snapshotUserRaycastPkceParameters(raw: unknown): UserRaycastPkceParameters {
+  try {
+    const fields = properties(raw, 4)
+    if (Object.keys(fields).some(key => !['endpoint', 'clientId', 'scope', 'extraParameters'].includes(key))) return invalidRequest()
+    return parameters(fields)
+  } catch { return invalidRequest() }
+}
+/** Explicit independent loopback registration supplied by the Host, never inferred from a provider ID. */
+export function snapshotUserRaycastPkceRegistration(raw: unknown): UserRaycastPkceRegistration | undefined {
+  try {
+    const fields = properties(raw, 3), clientId: unknown = fields.clientId?.value
+    if (Object.keys(fields).sort().join(',') !== 'clientId,endpoint,redirectURI' || !text(clientId, 1024)) return
+    return Object.freeze({ endpoint: endpointAddress(fields.endpoint?.value), clientId, redirectURI: callbackAddress(fields.redirectURI?.value) })
+  } catch { return undefined }
+}
 function requestData(raw: RequestOptions, allowDynamicPort = false): RequestData {
   try {
     const fields = properties(raw, 5)
     if (Object.keys(fields).some(key => !['endpoint', 'clientId', 'scope', 'extraParameters', 'redirectURI'].includes(key))) return invalidRequest()
-    const endpointText: unknown = fields.endpoint?.value, clientId: unknown = fields.clientId?.value, scope: unknown = fields.scope?.value, redirectText: unknown = fields.redirectURI?.value
-    if (!text(endpointText, 2048) || !text(clientId, 1024) || !text(scope, 2048, true) || !text(redirectText, 512)) return invalidRequest()
-    const endpoint = new URL(endpointText), redirect = new URL(redirectText), port = Number(redirect.port)
-    if (endpoint.protocol !== 'https:' && !(endpoint.protocol === 'http:' && endpoint.hostname === '127.0.0.1') || endpoint.username || endpoint.password || endpoint.href.includes('#')
-      || redirect.protocol !== 'http:' || redirect.hostname !== '127.0.0.1' || redirect.username || redirect.password || /[?#]/u.test(redirect.href) || redirect.href !== redirectText
-      || !Number.isSafeInteger(port) || port < (allowDynamicPort ? 0 : 1) || port > 65535 || !redirect.port || !/^\/[A-Za-z0-9/_-]{1,255}$/u.test(redirect.pathname)) return invalidRequest()
-    const extraParameters: Record<string, string> = Object.create(null)
-    if (fields.extraParameters?.value !== undefined) {
-      const extra = properties(fields.extraParameters.value, 32)
-      for (const [key, field] of Object.entries(extra)) {
-        if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/u.test(key) || reserved.has(key) || !text(field.value, 2048, true)) return invalidRequest()
-        extraParameters[key] = field.value
-      }
-    }
+    const values = parameters(fields), redirectURI = callbackAddress(fields.redirectURI?.value, allowDynamicPort)
     const codeVerifier = randomBytes(32).toString('base64url')
-    const data = Object.freeze({ endpoint: endpoint.href, clientId, scope, extraParameters: Object.freeze(extraParameters), redirectURI: redirect.href, codeVerifier, codeChallenge: createHash('sha256').update(codeVerifier).digest('base64url'), state: randomBytes(32).toString('base64url') })
+    const data = Object.freeze({ ...values, redirectURI, codeVerifier, codeChallenge: createHash('sha256').update(codeVerifier).digest('base64url'), state: randomBytes(32).toString('base64url') })
     authorizationUrl(data)
     return data
   } catch { return invalidRequest() }
