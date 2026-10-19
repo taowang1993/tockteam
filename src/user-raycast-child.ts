@@ -433,7 +433,7 @@ api.configureCompatibility({
     const copy = request.kind === 'copy', finder = request.kind === 'showInFinder', trash = request.kind === 'trash', app = request.kind === 'openApplication', filesystem = finder || request.kind === 'openFile', label = clipboard ? 'Clipboard' : copy ? 'Copy' : finder ? 'Finder' : trash ? 'Trash' : app ? 'Application opening' : filesystem ? 'File opening' : 'Browser'
     const bounded = clipboard ? write !== undefined : copy ? typeof request.text === 'string' && Buffer.byteLength(request.text) <= 131072 : trash ? isUserRaycastTrashPaths(request.paths) : app ? isUserRaycastApplicationOpenTarget(request.target) && isUserRaycastApplication(request.application) : filesystem ? isUserRaycastFilePath(request.path) : isUserRaycastWebUrl(request.url)
     const currentAction = actionContext.getStore()
-    if (!isCurrentAction(currentAction) || nativeAdmissionClosed.has(currentAction) || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
+    if (!isCurrentAction(currentAction) || nativeAdmissionClosed.has(currentAction) || !bounded) { reject(new Error(`${label} requires a current approved action and bounded ${clipboard ? 'clipboard data' : copy ? 'text' : trash ? 'filesystem paths' : app ? 'application and target' : filesystem ? 'filesystem path' : 'HTTP(S) target'}`)); return }
     if (nativePending.size >= USER_RAYCAST_TOAST_LIMIT + 1 || nativeSequence >= Number.MAX_SAFE_INTEGER) { reject(new Error('Native requests are busy')); return }
     const requestId = `native-${++nativeSequence}`
     const completion = Promise.withResolvers<void>()

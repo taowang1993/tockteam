@@ -14,8 +14,9 @@ import { isUserRaycastAppearance, isUserRaycastCreatorName } from './user-raycas
 import { userRaycastCommonShortcuts } from './user-raycast-common-shortcuts.ts'
 import { snapshotUserRaycastCommandLaunch, snapshotUserRaycastLaunchContext, type UserRaycastCommandLaunch, type UserRaycastCommandLaunchOptions, type UserRaycastLaunchContext } from './user-raycast-launch.ts'
 import { snapshotUserRaycastFilePickerOptions, userRaycastFileOptionKeys } from './user-raycast-files.ts'
-import { snapshotUserRaycastClipboard, validateUserRaycastClipboardOptions, type UserRaycastClipboardRequest, type UserRaycastClipboardContent } from './user-raycast-clipboard.ts'
-import { copyUserRaycastClipboardContent, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
+import type { UserRaycastClipboardRequest } from './user-raycast-clipboard.ts'
+import type { UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
+import { createUserRaycastClipboardApi } from './user-raycast-clipboard-api.ts'
 import { projectUserRaycastGridColor, projectUserRaycastGridImage } from './user-raycast-grid-content.ts'
 import { projectUserRaycastItemIcon } from './user-raycast-item-icon.ts'
 import { projectUserRaycastEmptyView } from './user-raycast-empty-view.ts'
@@ -666,18 +667,7 @@ export const Action = Object.assign(action, {
       await callback(decodeFormDate(value, dateType))
     } })
   }, { Type: Object.freeze({ Date: 'date', DateTime: 'date_time' } as const), isFullDay: isFullDayFormDate }),
-  CopyToClipboard: (props: Record<string, unknown>) => actionElement({ icon: props.icon, title: props.title ?? 'Copy to Clipboard', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
-    const original = props.content, callback = props.onCopy
-    const options = props.concealed === undefined && props.transient === undefined ? undefined : { concealed: props.concealed, transient: props.transient }
-    if (typeof original === 'string' && options === undefined) return afterSucceededEffect(() => Clipboard.copy(original), callback, original)
-    const request = copyUserRaycastClipboardContent(original, options)
-    let copied = original
-    if (original && typeof original === 'object' && request.kind === 'copy') {
-      const file = Object.getOwnPropertyDescriptor(original, 'file')?.value
-      copied = Object.freeze({ ...request.content, ...(file === undefined ? {} : { file: file instanceof URL ? new URL(URL.prototype.toString.call(file)) : Buffer.isBuffer(file) ? Buffer.from(file) : file }) })
-    }
-    return afterSucceededEffect(() => writeClipboard(request), callback, copied)
-  } }),
+  CopyToClipboard: (props: Record<string, unknown>) => actionElement({ icon: props.icon, title: props.title ?? 'Copy to Clipboard', shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => clipboardApi.copyAction(props.content, props.onCopy, props.concealed, props.transient) }),
   Open: (props: Record<string, unknown>) => actionElement({ title: props.title, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => afterSucceededEffect(() => open(props.target as string, props.application), props.onOpen, props.target) }, props),
   OpenWith: (props: Record<string, unknown>) => actionElement({ title: props.title ?? 'Open With', icon: props.icon ?? Icon.Upload, shortcut: JSON.stringify(props.shortcut ?? null), onAction: () => {
     const original = props.path
@@ -802,41 +792,8 @@ export const LocalStorage = {
 }
 export const allLocalStorageItems = LocalStorage.allItems, getLocalStorageItem = LocalStorage.getItem, setLocalStorageItem = LocalStorage.setItem
 export const removeLocalStorageItem = LocalStorage.removeItem, clearLocalStorage = LocalStorage.clear
-async function readClipboard(request: UserRaycastClipboardRequest, options?: { offset?: number }): Promise<UserRaycastClipboardContent | string | null> {
-  validateUserRaycastClipboardOptions(options)
-  const provider = clipboardRead, owner = compatibilityOwner
-  if (!provider) throw new Error('Clipboard read is unavailable')
-  const current = (): void => { if (owner !== compatibilityOwner) throw new Error('Clipboard read is no longer current') }
-  let value: unknown
-  try { value = await provider(Object.freeze(request)) } catch (error) { current(); throw error }
-  current()
-  const result = snapshotUserRaycastClipboard(request, value)
-  current()
-  if (result === undefined) throw new Error('Clipboard read returned invalid or oversized results')
-  return result
-}
-async function writeClipboard(clipboard: UserRaycastClipboardWrite): Promise<void> {
-  const owner = compatibilityOwner, native = compatibility.native
-  const current = (): void => { if (owner !== compatibilityOwner) throw Error('Clipboard write is no longer current') }
-  try {
-    const result = await native(Object.freeze({ kind: 'clipboard', clipboard }))
-    current()
-    if (result !== undefined) throw Error('Clipboard write was not accepted')
-  } catch (error) { current(); throw error }
-}
-export const Clipboard = {
-  copy: async (value: string | number | { text: string } | { html: string; text?: string } | { file: PathLike }, options?: { concealed?: boolean; transient?: boolean }) => {
-    if (typeof value === 'string' && options === undefined) return compatibility.native({ kind: 'copy', text: value })
-    await writeClipboard(copyUserRaycastClipboardContent(value, options))
-  },
-  clear: async function (): Promise<void> {
-    if (arguments.length) throw Error('Clipboard.clear accepts no arguments')
-    await writeClipboard(Object.freeze({ kind: 'clear' }))
-  },
-  paste: async (_value: string) => unsupported('Clipboard.paste'),
-  read: async (options?: { offset?: number }): Promise<UserRaycastClipboardContent> => await readClipboard({ kind: 'content' }, options) as UserRaycastClipboardContent,
-  readText: async (options?: { offset?: number }): Promise<string | undefined> => (await readClipboard({ kind: 'text' }, options) as string | null) ?? undefined,
-}
+const clipboardApi = createUserRaycastClipboardApi(() => ({ owner: compatibilityOwner, native: compatibility.native, read: clipboardRead }))
+export const Clipboard = clipboardApi.Clipboard
 export const copyTextToClipboard = Clipboard.copy, clearClipboard = Clipboard.clear
 export async function openExtensionPreferences(): Promise<void> {
   if (arguments.length) throw Error('openExtensionPreferences accepts no arguments')

@@ -58,6 +58,7 @@ static napi_value write(napi_env env, napi_callback_info info) {
     }
     // Prepare every representation and marker before replacing the general pasteboard.
     NSPasteboard *pasteboard = NSPasteboard.generalPasteboard;
+    if (!pasteboard) return failure(env, "Clipboard is unavailable");
     NSInteger change = [pasteboard clearContents];
     BOOL accepted = change >= 0 && (item ? [pasteboard writeObjects:@[item]] : pasteboard.changeCount == change && pasteboard.types.count == 0);
     napi_value result; if (napi_get_boolean(env, accepted, &result) != napi_ok) return failure(env, "Clipboard result is unavailable");
