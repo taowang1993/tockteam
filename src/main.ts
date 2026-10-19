@@ -302,7 +302,7 @@ const launcherInactiveVisualProofEnabled = launcherProofMode.inactive
 installLauncherFocusProof({
   app: app as unknown as LauncherFocusProofApp,
   channel: typeof process.send === 'function' ? process as unknown as LauncherFocusProofChannel : undefined,
-  emergencyExit: code => { const timer = setTimeout(() => { app.exit(code) }, 5_000); timer.unref() },
+  emergencyExit: code => { const timer = setTimeout(() => { void emergencyExitAfterClipboardCleanup(code) }, 5_000); timer.unref() },
   enabled: launcherInactiveVisualProofEnabled,
   getAllWindows: () => BrowserWindow.getAllWindows(),
   nonce: process.env.TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE,
@@ -4524,6 +4524,12 @@ function initializeLauncherTray(): void {
       throw error
     }
   })
+}
+
+async function emergencyExitAfterClipboardCleanup(exitCode: 0 | 1): Promise<void> {
+  await launcherClipboardCleanup?.()
+  secureTeardownReady = true
+  app.exit(exitCode)
 }
 
 function requestSecureQuit(_reason: 'native-quit' | 'tray' | 'launcher-command-quit' | 'updater-install' | 'visual-proof', exitCode: 0 | 1 = 0): Promise<void> {

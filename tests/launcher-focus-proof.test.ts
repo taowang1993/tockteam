@@ -38,7 +38,7 @@ test('main installs the side-effect-free focus seam before bootstrap or any Brow
   const seam = await readFile(new URL('../src/launcher-focus-proof.ts', import.meta.url), 'utf8')
   const install = main.indexOf('installLauncherFocusProof({')
   assert.ok(install >= 0 && install < main.indexOf('new BrowserWindow(') && install < main.indexOf('void bootstrap()'))
-  assert.match(main, /emergencyExit: code => \{ const timer = setTimeout\(\(\) => \{ app\.exit\(code\) \}, 5_000\); timer\.unref\(\) \}/u)
+  assert.match(main, /emergencyExit: code => \{ const timer = setTimeout\(\(\) => \{ void emergencyExitAfterClipboardCleanup\(code\) \}, 5_000\); timer\.unref\(\) \}/u)
   assert.match(main, /shutdown: code => \{ void requestSecureQuit\('visual-proof', code\) \}/u)
   assert.match(main, /secureTeardownExitCode = Math\.max\(secureTeardownExitCode, exitCode\)/u)
   assert.match(main, /if \(secureTeardownExitCode === 0\) app\.quit\(\)\s+else app\.exit\(secureTeardownExitCode\)/u)

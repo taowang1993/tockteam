@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { runInNewContext } from 'node:vm'
@@ -10,6 +10,32 @@ import { createUserRaycastClipboardPreparer } from '../src/user-raycast-clipboar
 import { commandLinkMainBinding, commandLinkMainEvent } from '../scripts/user-raycast-deep-link-proof.mjs'
 
 function pause(ms: number): Promise<void> { return new Promise(resolve => setTimeout(resolve, ms)) }
+
+test('the actual focus-proof emergency timer also waits for owned Clipboard retirement', async () => {
+  const source = ts.createSourceFile('main.ts',readFileSync(new URL('../src/main.ts',import.meta.url),'utf8'),ts.ScriptTarget.ES2024,true)
+  let emergency: ts.Expression | undefined
+  const visit = (node:ts.Node):void => {
+    if(ts.isCallExpression(node)&&node.expression.getText(source)==='installLauncherFocusProof') {
+      const object = node.arguments[0]
+      assert.ok(object&&ts.isObjectLiteralExpression(object))
+      const property = object.properties.find(item=>ts.isPropertyAssignment(item)&&item.name.getText(source)==='emergencyExit')
+      assert.ok(property&&ts.isPropertyAssignment(property));emergency=property.initializer
+    }
+    ts.forEachChild(node,visit)
+  }
+  visit(source);assert.ok(emergency)
+  const helper = source.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text==='emergencyExitAfterClipboardCleanup')
+  const gate=Promise.withResolvers<void>(),exits:number[]=[],context={launcherClipboardCleanup:()=>gate.promise,secureTeardownReady:false,app:{exit:(code:number)=>exits.push(code)},setTimeout:(callback:()=>void)=>{callback();return{unref(){}}}}
+  const code=ts.transpileModule((helper?.getText(source)??'')+'\n('+emergency.getText(source)+')',{compilerOptions:{target:ts.ScriptTarget.ES2024}}).outputText
+  const exit=runInNewContext(code,context) as (code:0|1)=>void
+  try {
+    exit(1);await pause(0)
+    assert.deepEqual(exits,[],'The emergency timer must not abandon a detached worker')
+    assert.equal(context.secureTeardownReady,false)
+    gate.resolve();await pause(0)
+    assert.deepEqual(exits,[1]);assert.equal(context.secureTeardownReady,true)
+  } finally {gate.resolve()}
+})
 
 test('quit cleanup gate retries refused worker retirement before resolving', { timeout: 15_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-clipboard-quit-'))
