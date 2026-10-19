@@ -133,8 +133,10 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
     assert.equal(binary.readUInt32BE(0), 0xcafebabe)
     assert.equal(binary.readUInt32BE(4), 2)
     assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
-    const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; write: (value: unknown) => boolean; prepare?: (wire: string) => Promise<unknown>; discard?: (value: unknown) => void }
+    const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; pasteAbiVersion: number; preparePasteTarget: (wire: string) => unknown; write: (value: unknown) => boolean; prepare?: (wire: string) => Promise<unknown>; discard?: (value: unknown) => void }
     assert.equal(bridge.abiVersion, 2)
+    assert.equal(bridge.pasteAbiVersion, 1)
+    assert.throws(() => bridge.preparePasteTarget('{"pid":0}'), /existing Desktop application/i)
     assert.throws(() => bridge.write('{}'), /existing Desktop application/i)
     assert.equal(typeof bridge.prepare, 'function', 'native content preparation must be asynchronous and separately owned')
     assert.ok(bridge.prepare); assert.ok(bridge.discard)

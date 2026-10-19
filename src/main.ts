@@ -22,6 +22,7 @@ import { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import { UserRaycastInstallSelection } from './user-raycast-install-selection.ts'
 import { requestUserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { writeUserRaycastMacClipboard } from './user-raycast-mac-clipboard.ts'
+import { pasteUserRaycastMacClipboard } from './user-raycast-paste.ts'
 import { USER_RAYCAST_PREFERENCE_IPC } from './user-raycast-preference-contract.ts'
 import { UserRaycastRegistry } from './user-raycast-registry.ts'
 import { buildUserRaycastSource } from './user-raycast-source-build.ts'
@@ -2685,6 +2686,22 @@ function initializeLauncher(): void {
           const value = await read(request, current, signal)
           if (!current()) throw Error('Selection is unavailable for this owner')
           return value
+        }
+      },
+      pasteClipboardForSession: (capturedOwner, mode, launchType) => {
+        const target = userRaycastSelections.targetForSession(mode, launchType)
+        return async (owner, request, actionIsCurrent) => {
+          const window = BrowserWindow.getAllWindows().find(window => !window.isDestroyed() && !window.webContents.isDestroyed() && window.webContents.id === owner.webContentsId)
+          const current = () => !quitting && !trustedRaycastDenyEffectsProofEnabled && actionIsCurrent()
+            && owner.webContentsId === capturedOwner.webContentsId && (mode === 'menu-bar' || window !== undefined && !window.isDestroyed() && !window.webContents.isDestroyed())
+          if (!current()) throw Error('Paste is unavailable for this owner')
+          await pasteUserRaycastMacClipboard(join(trustedCandidateRoot, 'user-raycast', 'clipboard-native.node'), request, target, current, () => {
+            if (!current()) throw Error('Paste is no longer current')
+            if (window && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher') {
+              window.hide()
+              if (window.isVisible()) throw Error('The launcher could not be hidden after Paste')
+            }
+          })
         }
       },
       clipboardRead: (owner, request, readIsCurrent, signal) => readUserRaycastClipboard(request, {

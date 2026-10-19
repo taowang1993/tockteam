@@ -1,6 +1,7 @@
 #define NAPI_VERSION 8
 #include <node_api.h>
 #include "user-raycast-clipboard-preparation.h"
+#include "user-raycast-paste-native.h"
 
 static napi_value failure(napi_env env, const char *message) { napi_throw_error(env, nullptr, message); return nullptr; }
 static napi_value prepare(napi_env env, napi_callback_info info) { return UserRaycastClipboardPreparation::prepare(env, info); }
@@ -40,5 +41,5 @@ NAPI_MODULE_INIT() {
     || napi_create_function(env, "discard", NAPI_AUTO_LENGTH, UserRaycastClipboardPreparation::discard, nullptr, &discard) != napi_ok
     || napi_set_named_property(env, exports, "discard", discard) != napi_ok || napi_create_int32(env, 2, &version) != napi_ok
     || napi_set_named_property(env, exports, "abiVersion", version) != napi_ok) return nullptr;
-  return exports;
+  return UserRaycastPaste::install(env, exports) ? exports : nullptr;
 }

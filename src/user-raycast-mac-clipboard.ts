@@ -2,7 +2,7 @@ import { lstatSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, isAbsolute } from 'node:path'
 
-type PreparedClipboardBridge = Readonly<{
+export type PreparedClipboardBridge = Readonly<{
   prepare: (wire: string) => Promise<unknown>
   write: (prepared: unknown) => boolean
   discard: (prepared: unknown) => void
@@ -22,7 +22,7 @@ export async function publishPreparedUserRaycastClipboard(wire: string, isCurren
 }
 
 /** A fixed first-party Main bridge, never an extension-supplied module or clipboard format. */
-export function writeUserRaycastMacClipboard(path: string, wire: string, isCurrent: () => boolean): Promise<boolean> {
+export function userRaycastMacClipboardBridge(path: string): PreparedClipboardBridge {
   if (process.platform !== 'darwin' || (process as NodeJS.Process & { type?: string }).type !== 'browser') throw Error('Clipboard writes require macOS Desktop Main')
   if (!isAbsolute(path) || basename(path) !== 'clipboard-native.node') throw Error('The packaged Clipboard bridge is unavailable')
   try {
@@ -30,6 +30,10 @@ export function writeUserRaycastMacClipboard(path: string, wire: string, isCurre
     if (!file.isFile() || file.size <= 0 || file.size > 8 * 1024 * 1024) throw Error()
     const module = createRequire(import.meta.url)(path) as Partial<PreparedClipboardBridge> & { abiVersion?: unknown }
     if (module.abiVersion !== 2 || typeof module.prepare !== 'function' || typeof module.write !== 'function' || typeof module.discard !== 'function') throw Error()
-    return publishPreparedUserRaycastClipboard(wire, isCurrent, module as PreparedClipboardBridge)
+    return module as PreparedClipboardBridge
   } catch { throw Error('Clipboard write was not accepted') }
+}
+
+export function writeUserRaycastMacClipboard(path: string, wire: string, isCurrent: () => boolean): Promise<boolean> {
+  return publishPreparedUserRaycastClipboard(wire, isCurrent, userRaycastMacClipboardBridge(path))
 }
