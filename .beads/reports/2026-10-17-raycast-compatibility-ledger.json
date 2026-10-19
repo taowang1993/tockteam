@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source09f0a56c: scoped vendor paths fixed (parent106/independent7/noEmit0). All37 groups source/evidence-indexed, full member audit stillfalse; three confirmed remaining source gaps (Main generic OAuth, larger source trees, native-menu SVG). Pinned1085files/10trees/13commandblobs verified;11/13 inert intake only, all runtime/native/installed/human gates incomplete.",
+  "checkpoint": "Source3d644579: source-only512files/1024entries/16MiB intake with one total180s prepare deadline; built128/1152/16MiB unchanged. Parent110/independent8/noEmit0; pinned13/13 inert intake and unchanged1085files/10trees/13blobs. Two known remaining source gaps (Main generic OAuth, native-menu SVG); full member audit and native/guarded/real-command/build/stage/installed/notices/human acceptance remain incomplete.",
   "goal": {
     "active": true,
     "id": null,
@@ -63,7 +63,7 @@
     },
     {
       "path": "src/user-raycast-contract.ts",
-      "sha256": "44b08f887652a7ee65a305677dd7907308323b8f6e3a05c758654364266f50d6"
+      "sha256": "f559433a8c3d5ca6366da6345bcfb899d7ef234c4d8b1402549b54906198f453"
     },
     {
       "path": "src/user-raycast-renderer.ts",
@@ -91,7 +91,7 @@
     },
     {
       "path": "src/user-raycast-install.ts",
-      "sha256": "fda542a868c55f19ba08d91bfbeb4a55ee4128e3bbf670c275eb3c4c718a57fe"
+      "sha256": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72"
     },
     {
       "path": "src/user-raycast-storage.ts",
@@ -1531,15 +1531,15 @@
     },
     {
       "path": "src/user-raycast-git-source.ts",
-      "sha256": "5c3fa3a309749d28d5201f1048677bfb7a9368580e657495d9a86772a19d0e64"
+      "sha256": "3c522f559308bccc7cabdd6e5c21389012f83a612282c547a8f46a9c16090e63"
     },
     {
       "path": "src/user-raycast-registry.ts",
-      "sha256": "e2e89b6460dbd6283087193b9b7178ef55ebdaae86c969d05a12344e32dab396"
+      "sha256": "59abacd0ca777e94ccddd291b3f4f12d93ee6ee1c7a410081d48e952b7b4622d"
     },
     {
       "path": "src/user-raycast-source-build.ts",
-      "sha256": "49d502344e2fbb020cef9f1e26b64eafa132606e632d66b570e671d85ac3cfcc"
+      "sha256": "41959594f32f2650b560a22f9085042a9b75cc3df935c0ad36b91977aecfc1fd"
     },
     {
       "path": "tests/user-raycast-helper-modes.test.ts",
@@ -2312,6 +2312,22 @@
     {
       "path": "tests/user-raycast-registry.test.ts",
       "sha256": "6aa696d7ac2d99c4a030960aad50d24d1e9056e0acc8b2481b3048de13eff0ec"
+    },
+    {
+      "path": "src/user-raycast-source-limits.ts",
+      "sha256": "33c338751640c23a985bd392a2d0e4ad3df34a2983d148e7ea15a513450c21a1"
+    },
+    {
+      "path": "tests/user-raycast-source-capacity.test.ts",
+      "sha256": "94241f5d670837da6c719f71a913e4737d40f0faaf908bf56fd2b289b08a0353"
+    },
+    {
+      "path": "tests/user-raycast-source-capacity-git.test.ts",
+      "sha256": "a64b7a5792c94ce17d4596748cf8635e7dde3291f7d9f1b19900104cb23a7a24"
+    },
+    {
+      "path": "tests/user-raycast-source-deadline.test.ts",
+      "sha256": "12ae2b4ec7941ecaa8ce515114b0cf6cc1b1604d83fcdfae21712688688df8ba"
     }
   ],
   "verification": {
@@ -8876,6 +8892,58 @@
       "allMembersAudited": false,
       "freshTests": false,
       "fullAcceptance": false
+    },
+    "sourceCapacity": {
+      "sourceCommit": "3d644579ea202717ada978b00402df44857ea080",
+      "beads": "tockteam-qwzg.8.13.14",
+      "report": ".beads/reports/2026-10-20-raycast-source-capacity.md",
+      "proof": ".beads/reports/2026-10-20-raycast-source-capacity.json",
+      "parentPassed": 110,
+      "independentPassed": 8,
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "confirmedFindings": 1,
+      "fixed": 1,
+      "openConfirmedFindings": 0,
+      "sourcePolicy": {
+        "files": 512,
+        "entries": 1024,
+        "bytes": 16777216,
+        "timeoutMs": 180000
+      },
+      "builtUnchanged": {
+        "files": 128,
+        "entries": 1152,
+        "bytes": 16777216,
+        "payloadFilesWithReservedSelection": 127
+      },
+      "pinned": {
+        "commands": 13,
+        "inertAccepted": 13,
+        "inertRejected": 0,
+        "files": 1085,
+        "trees": 10,
+        "priorAcceptedCandidatesUnchanged": 11,
+        "boot": "not-run",
+        "render": "not-run",
+        "action": "not-run",
+        "effect": "not-run"
+      },
+      "thirdPartyExecution": false,
+      "fullAcceptance": false
+    },
+    "currentSourceGapDisposition": {
+      "sourceCommit": "3d644579ea202717ada978b00402df44857ea080",
+      "priorCensus": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
+      "sourceCapacityResolved": ".beads/reports/2026-10-20-raycast-source-capacity.md",
+      "confirmedRemainingSourceGaps": 2,
+      "knownGaps": [
+        "Main generic OAuth registration/presenter",
+        "Native-menu SVG"
+      ],
+      "allMembersAudited": false,
+      "pendingPolicy": "SDK-launched menu persistence/lifetime question has no answer",
+      "fullAcceptance": false
     }
   },
   "requirements": [
@@ -10476,10 +10544,11 @@
         "sourceBuildOutputs": ".beads/reports/2026-10-19-raycast-source-outputs.md",
         "sourcePackageIdentity": ".beads/reports/2026-10-20-raycast-source-identity.md",
         "currentSourceEvidenceIndex": ".beads/reports/2026-10-20-raycast-source-reconciliation.md",
-        "scopedVendorSourcePaths": ".beads/reports/2026-10-20-raycast-source-vendor-paths.md"
+        "scopedVendorSourcePaths": ".beads/reports/2026-10-20-raycast-source-vendor-paths.md",
+        "largerSourceReview": ".beads/reports/2026-10-20-raycast-source-capacity.md"
       },
       "beads": "tockteam-qwzg.4",
-      "limitations": "Finite source-build output and first-party helper paths addressed. Actual third-party SDK/native compiler/helper, signing, guarded Desktop, installed, real-command matrix and human/final acceptance remain open; transient build disk is not quota bounded. Source folder and package name are now independent in 2026-10-20-raycast-source-identity.md, with canonical retained provenance and unchanged old/bundled identities. Pinned VS Code metadata admission passes without execution; Google Translate still encounters the separately tracked scoped-vendor-path restriction, and large source rosters retain their current bounds. Actual third-party build/runtime/installed acceptance remains open. Scoped vendor @ paths are now source-verified in 2026-10-20-raycast-source-vendor-paths.md; older @-gap wording is historical. Current pinned inert intake accepts11/13; larger Spotify/Linear source trees still require .8.13.14. No runtime or installed acceptance follows.",
+      "limitations": "Source-folder/package aliases, scoped vendor paths, helper modes and complete approved build output now have finite source/first-party-fake evidence. Source-only512file/1024entry/16MiB intake accepts all13 pinned selections; built128file/1152entry/16MiB admission is unchanged. No pinned third-party SDK/build/runtime execution follows. Actual third-party/native helpers, signing, guarded Desktop, installed, real-command matrix, notices/licensing and human/final acceptance remain open; transient build disk is not quota bounded.",
       "sourceInventory": {
         "evidence": ".beads/reports/2026-10-19-raycast-full-source-inventory.md",
         "sourceCheckpoint": "947c188cd83665db3753493d8af65402b29f3c12",

@@ -1,0 +1,1207 @@
+{
+  "schemaVersion": 1,
+  "beads": "tockteam-qwzg.8.13.14",
+  "base": "348b2999bccdc0bbc27cf34f470a1dad770126d2",
+  "sourceCommit": "3d644579ea202717ada978b00402df44857ea080",
+  "sourcePins": [
+    {
+      "path": "src/user-raycast-source-limits.ts",
+      "sha256": "33c338751640c23a985bd392a2d0e4ad3df34a2983d148e7ea15a513450c21a1"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "sha256": "f559433a8c3d5ca6366da6345bcfb899d7ef234c4d8b1402549b54906198f453"
+    },
+    {
+      "path": "src/user-raycast-git-source.ts",
+      "sha256": "3c522f559308bccc7cabdd6e5c21389012f83a612282c547a8f46a9c16090e63"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "sha256": "853c04fb380d2ea0e3dc8688ae8dfad1f0a9cc744e6d79df0c50f0d506cb8d72"
+    },
+    {
+      "path": "src/user-raycast-registry.ts",
+      "sha256": "59abacd0ca777e94ccddd291b3f4f12d93ee6ee1c7a410081d48e952b7b4622d"
+    },
+    {
+      "path": "src/user-raycast-source-build.ts",
+      "sha256": "41959594f32f2650b560a22f9085042a9b75cc3df935c0ad36b91977aecfc1fd"
+    },
+    {
+      "path": "tests/user-raycast-source-capacity.test.ts",
+      "sha256": "94241f5d670837da6c719f71a913e4737d40f0faaf908bf56fd2b289b08a0353"
+    },
+    {
+      "path": "tests/user-raycast-source-capacity-git.test.ts",
+      "sha256": "a64b7a5792c94ce17d4596748cf8635e7dde3291f7d9f1b19900104cb23a7a24"
+    },
+    {
+      "path": "tests/user-raycast-source-deadline.test.ts",
+      "sha256": "12ae2b4ec7941ecaa8ce515114b0cf6cc1b1604d83fcdfae21712688688df8ba"
+    }
+  ],
+  "policy": {
+    "source": {
+      "files": 512,
+      "entries": 1024,
+      "bytes": 16777216,
+      "timeoutMs": 180000
+    },
+    "builtUnchanged": {
+      "files": 128,
+      "entries": 1152,
+      "bytes": 16777216,
+      "payloadFilesWithReservedSelection": 127
+    },
+    "sourceOptIns": [
+      "Registry.inspect staged source",
+      "buildUserRaycastSource initial input read"
+    ],
+    "entryAccounting": "Regular files plus all unique directory path prefixes, independently of whether an API listing includes directory rows.",
+    "timeoutScope": "One prepare signal spans all API requests and rate-limit Git fallback; existing per-request15s and fallback180s maxima remain. Abort is rechecked before publication. Synchronous filesystem work cannot be preempted in real time."
+  },
+  "confirmedFindings": 1,
+  "fixed": 1,
+  "openConfirmedFindings": 0,
+  "findings": [
+    {
+      "severity": "P2",
+      "title": "The source-file cap rejected two pinned review inputs",
+      "impact": "Linear485files and Spotify188files could not reach source review before any code ran.",
+      "paths": [
+        "src/user-raycast-registry.ts",
+        "src/user-raycast-git-source.ts",
+        "src/user-raycast-install.ts",
+        "src/user-raycast-source-build.ts",
+        "src/user-raycast-contract.ts"
+      ],
+      "status": "fixed and verified",
+      "verification": "Public512-file RED before source implementation; boundary/retention/fake-build/default-built-limit/Git/cancellation checks and pinned inert review now pass."
+    }
+  ],
+  "red": {
+    "label": "source-capacity-helper-red-20261020-b",
+    "tests": 2,
+    "passed": 1,
+    "failed": 1,
+    "exitCode": 1,
+    "scope": "Clean public source-limit reproduction; built129 rejection passed. Earlier A run also had a fixture setup failure and is not counted as a second product RED.",
+    "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs source-capacity-helper-red-20261020-b --test --test-concurrency=1 --test-reporter=spec tests/user-raycast-source-capacity.test.ts",
+    "manifest": {
+      "files": [
+        {
+          "path": "tests/user-raycast-source-capacity.test.ts",
+          "sha256": "4ccb2c6126cbcef7cf696dd40b6f8d490eba449de230c9237e83009111a91757"
+        }
+      ],
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=spec",
+        "tests/user-raycast-source-capacity.test.ts"
+      ]
+    },
+    "manifestPath": "/tmp/source-capacity-helper-red-20261020-b-manifest.json",
+    "manifestSha256": "a355c71c8b59e4d1aa54db9a736728377f47ef34c78b8a47463f83a090e641b8",
+    "root": {
+      "wrapper": 93203,
+      "rootGroup": 93204,
+      "log": "/tmp/source-capacity-helper-red-20261020-b.log",
+      "files": [
+        "tests/user-raycast-source-capacity.test.ts"
+      ]
+    },
+    "rootPath": "/tmp/source-capacity-helper-red-20261020-b-root.json",
+    "rootSha256": "58399ec9f9028633fb18553f1f2fb7eb9fbc723d6f0e26256409d0168ea38aae",
+    "log": "/tmp/source-capacity-helper-red-20261020-b.log",
+    "logSha256": "6d79bc57163156663387d492c2d2b58a141b5ccba15cd1fa5adaad915abc8856"
+  },
+  "verification": {
+    "parent": {
+      "label": "source-capacity-regression-20261020-a",
+      "tests": 110,
+      "passed": 110,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs source-capacity-regression-20261020-a --test --test-concurrency=4 --test-timeout=90000 tests/user-raycast-source-capacity.test.ts tests/user-raycast-source-capacity-git.test.ts tests/user-raycast-source-deadline.test.ts tests/user-raycast-source-identity.test.ts tests/user-raycast-registry.test.ts tests/user-raycast-git-fallback.test.ts tests/user-raycast-source-build.test.ts tests/user-raycast-source-output.test.ts tests/user-raycast-source-helper-runtime.test.ts tests/user-raycast-helper-source-modes.test.ts tests/user-raycast-ipc.test.ts tests/user-raycast-install.test.ts tests/user-raycast-catalog.test.ts tests/user-raycast-build.test.ts tests/user-raycast-renderer.test.ts tests/launcher-preload-bridge.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-source-capacity.test.ts",
+            "sha256": "94241f5d670837da6c719f71a913e4737d40f0faaf908bf56fd2b289b08a0353"
+          },
+          {
+            "path": "tests/user-raycast-source-capacity-git.test.ts",
+            "sha256": "a64b7a5792c94ce17d4596748cf8635e7dde3291f7d9f1b19900104cb23a7a24"
+          },
+          {
+            "path": "tests/user-raycast-source-deadline.test.ts",
+            "sha256": "12ae2b4ec7941ecaa8ce515114b0cf6cc1b1604d83fcdfae21712688688df8ba"
+          },
+          {
+            "path": "tests/user-raycast-source-identity.test.ts",
+            "sha256": "787db6a45a6179c0e01c246f86214dd3170bd0c553066a22d00045173c1def3e"
+          },
+          {
+            "path": "tests/user-raycast-registry.test.ts",
+            "sha256": "6aa696d7ac2d99c4a030960aad50d24d1e9056e0acc8b2481b3048de13eff0ec"
+          },
+          {
+            "path": "tests/user-raycast-git-fallback.test.ts",
+            "sha256": "ee039dacdd867746759a8dc32e279841198fcf69dbade23f1d2a12d8075d315a"
+          },
+          {
+            "path": "tests/user-raycast-source-build.test.ts",
+            "sha256": "c863ecb52ad99bac03592366c6e9820c5fe06c86b4b44e408b01850148e9278b"
+          },
+          {
+            "path": "tests/user-raycast-source-output.test.ts",
+            "sha256": "cf1570cd3b8d82740aaad13de6272bfaa5696554ab7a25758387a56a740865a9"
+          },
+          {
+            "path": "tests/user-raycast-source-helper-runtime.test.ts",
+            "sha256": "482d94ddee7d0755d8163e4a75db83081913184bd857a4def91cd32a4492a817"
+          },
+          {
+            "path": "tests/user-raycast-helper-source-modes.test.ts",
+            "sha256": "d836363132a3e89ba1c6492fd244b68a5fbb70919687138a37cf7dec70a17ab8"
+          },
+          {
+            "path": "tests/user-raycast-ipc.test.ts",
+            "sha256": "e14005dda75e7a6d8c5e04b01f532b9198eff422b9c6c9c7a7f817c3236567bd"
+          },
+          {
+            "path": "tests/user-raycast-install.test.ts",
+            "sha256": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0"
+          },
+          {
+            "path": "tests/user-raycast-catalog.test.ts",
+            "sha256": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4"
+          },
+          {
+            "path": "tests/user-raycast-build.test.ts",
+            "sha256": "38c331ced66e22e31fbb64e366ebf54a30b6e2d506bf72992451498b5d76bb31"
+          },
+          {
+            "path": "tests/user-raycast-renderer.test.ts",
+            "sha256": "fb5b3066c9e3ceb50551dd942203221a9894bf17d7a6c7c5fdc95b4cfde663b6"
+          },
+          {
+            "path": "tests/launcher-preload-bridge.test.ts",
+            "sha256": "106f857d91734042a14a55e31166a78fce4b200c4ab7f41052d78bb79af59b0b"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-capacity.test.ts",
+          "tests/user-raycast-source-capacity-git.test.ts",
+          "tests/user-raycast-source-deadline.test.ts",
+          "tests/user-raycast-source-identity.test.ts",
+          "tests/user-raycast-registry.test.ts",
+          "tests/user-raycast-git-fallback.test.ts",
+          "tests/user-raycast-source-build.test.ts",
+          "tests/user-raycast-source-output.test.ts",
+          "tests/user-raycast-source-helper-runtime.test.ts",
+          "tests/user-raycast-helper-source-modes.test.ts",
+          "tests/user-raycast-ipc.test.ts",
+          "tests/user-raycast-install.test.ts",
+          "tests/user-raycast-catalog.test.ts",
+          "tests/user-raycast-build.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/launcher-preload-bridge.test.ts"
+        ]
+      },
+      "manifestPath": "/tmp/source-capacity-regression-20261020-a-manifest.json",
+      "manifestSha256": "ef6b9ceb545e4a7c29e59a835e485e8a1d99f90e326c2141bcf61420ef874861",
+      "root": {
+        "wrapper": 94194,
+        "rootGroup": 94197,
+        "log": "/tmp/source-capacity-regression-20261020-a.log",
+        "files": [
+          "tests/user-raycast-source-capacity.test.ts",
+          "tests/user-raycast-source-capacity-git.test.ts",
+          "tests/user-raycast-source-deadline.test.ts",
+          "tests/user-raycast-source-identity.test.ts",
+          "tests/user-raycast-registry.test.ts",
+          "tests/user-raycast-git-fallback.test.ts",
+          "tests/user-raycast-source-build.test.ts",
+          "tests/user-raycast-source-output.test.ts",
+          "tests/user-raycast-source-helper-runtime.test.ts",
+          "tests/user-raycast-helper-source-modes.test.ts",
+          "tests/user-raycast-ipc.test.ts",
+          "tests/user-raycast-install.test.ts",
+          "tests/user-raycast-catalog.test.ts",
+          "tests/user-raycast-build.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/launcher-preload-bridge.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/source-capacity-regression-20261020-a-root.json",
+      "rootSha256": "47258f81fb61ca58ee6578a45edeffd1be03bf702f16c70226929023b092b788",
+      "log": "/tmp/source-capacity-regression-20261020-a.log",
+      "logSha256": "482714c7cae6a6df20c3e2abe3814c576285099c7a19f9847142ccde424a3670"
+    },
+    "typecheck": {
+      "label": "source-capacity-types-20261020-a",
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs source-capacity-types-20261020-a node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      },
+      "manifestPath": "/tmp/source-capacity-types-20261020-a-manifest.json",
+      "manifestSha256": "af3f5535ac747ef20f7021906456e5e1c48fc7d02f9cf9012e2bf3279f81888d",
+      "root": {
+        "wrapper": 94195,
+        "rootGroup": 94196,
+        "log": "/tmp/source-capacity-types-20261020-a.log",
+        "files": []
+      },
+      "rootPath": "/tmp/source-capacity-types-20261020-a-root.json",
+      "rootSha256": "2b666f189656b9836d74b8ca69c6b231d9d615d1d0e6cebe7402f8ecf7f66c2d",
+      "log": "/tmp/source-capacity-types-20261020-a.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent": {
+      "label": "source-capacity-review-20261020-a",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs source-capacity-review-20261020-a --test --test-concurrency=2 --test-timeout=90000 tests/user-raycast-source-capacity.test.ts tests/user-raycast-source-capacity-git.test.ts tests/user-raycast-source-deadline.test.ts tests/user-raycast-registry.test.ts tests/user-raycast-source-build.test.ts tests/user-raycast-helper-source-modes.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-source-capacity.test.ts",
+            "sha256": "94241f5d670837da6c719f71a913e4737d40f0faaf908bf56fd2b289b08a0353"
+          },
+          {
+            "path": "tests/user-raycast-source-capacity-git.test.ts",
+            "sha256": "a64b7a5792c94ce17d4596748cf8635e7dde3291f7d9f1b19900104cb23a7a24"
+          },
+          {
+            "path": "tests/user-raycast-source-deadline.test.ts",
+            "sha256": "12ae2b4ec7941ecaa8ce515114b0cf6cc1b1604d83fcdfae21712688688df8ba"
+          },
+          {
+            "path": "tests/user-raycast-registry.test.ts",
+            "sha256": "6aa696d7ac2d99c4a030960aad50d24d1e9056e0acc8b2481b3048de13eff0ec"
+          },
+          {
+            "path": "tests/user-raycast-source-build.test.ts",
+            "sha256": "c863ecb52ad99bac03592366c6e9820c5fe06c86b4b44e408b01850148e9278b"
+          },
+          {
+            "path": "tests/user-raycast-helper-source-modes.test.ts",
+            "sha256": "d836363132a3e89ba1c6492fd244b68a5fbb70919687138a37cf7dec70a17ab8"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-capacity.test.ts",
+          "tests/user-raycast-source-capacity-git.test.ts",
+          "tests/user-raycast-source-deadline.test.ts",
+          "tests/user-raycast-registry.test.ts",
+          "tests/user-raycast-source-build.test.ts",
+          "tests/user-raycast-helper-source-modes.test.ts"
+        ]
+      },
+      "manifestPath": "/tmp/source-capacity-review-20261020-a-manifest.json",
+      "manifestSha256": "53b6a32008bb85a7d69e713f71aa873f67b2e769085bb3454022f6ed2760ab49",
+      "root": {
+        "wrapper": 95086,
+        "rootGroup": 95088,
+        "log": "/tmp/source-capacity-review-20261020-a.log",
+        "files": [
+          "tests/user-raycast-source-capacity.test.ts",
+          "tests/user-raycast-source-capacity-git.test.ts",
+          "tests/user-raycast-source-deadline.test.ts",
+          "tests/user-raycast-registry.test.ts",
+          "tests/user-raycast-source-build.test.ts",
+          "tests/user-raycast-helper-source-modes.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/source-capacity-review-20261020-a-root.json",
+      "rootSha256": "5210f1db2701c15d1fc2b85865b73d8887627e52d7f7deb3ae0800eab427ae2a",
+      "log": "/tmp/source-capacity-review-20261020-a.log",
+      "logSha256": "868d7cbe15bf7d2d871378751af3dda75abd8ca0b4da1a648014839688083fdf"
+    },
+    "capacityHelper": {
+      "label": "source-capacity-helper-green-20261020-a",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs source-capacity-helper-green-20261020-a --test --test-concurrency=1 --test-reporter=spec tests/user-raycast-source-capacity.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-source-capacity.test.ts",
+            "sha256": "94241f5d670837da6c719f71a913e4737d40f0faaf908bf56fd2b289b08a0353"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=spec",
+          "tests/user-raycast-source-capacity.test.ts"
+        ]
+      },
+      "manifestPath": "/tmp/source-capacity-helper-green-20261020-a-manifest.json",
+      "manifestSha256": "bdb1f8e08e079234d03378d1464d6bad331b8227167a0021bf754198938d28cc",
+      "root": {
+        "wrapper": 93502,
+        "rootGroup": 93503,
+        "log": "/tmp/source-capacity-helper-green-20261020-a.log",
+        "files": [
+          "tests/user-raycast-source-capacity.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/source-capacity-helper-green-20261020-a-root.json",
+      "rootSha256": "30f45001a7bef69615f2299ba4da3cc36227d4214dd845803fe329585328f742",
+      "log": "/tmp/source-capacity-helper-green-20261020-a.log",
+      "logSha256": "37c2d3a7e54c2d62d341fa76693a67ecca939248ad18f3d5ddd5675c5734912b"
+    },
+    "gitHelper": {
+      "label": "source-capacity-git-helper-20261020-a",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs source-capacity-git-helper-20261020-a --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-source-capacity-git.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-source-capacity-git.test.ts",
+            "sha256": "a64b7a5792c94ce17d4596748cf8635e7dde3291f7d9f1b19900104cb23a7a24"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-capacity-git.test.ts"
+        ]
+      },
+      "manifestPath": "/tmp/source-capacity-git-helper-20261020-a-manifest.json",
+      "manifestSha256": "91fb071e338a138cd3b1c2885014705ac2288a825e3ae95eea356177555d1c5c",
+      "root": {
+        "wrapper": 93547,
+        "rootGroup": 93548,
+        "log": "/tmp/source-capacity-git-helper-20261020-a.log",
+        "files": [
+          "tests/user-raycast-source-capacity-git.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/source-capacity-git-helper-20261020-a-root.json",
+      "rootSha256": "be36329153441756727505573c7de61933d5579f9485c5d5678b2bd4c76571ad",
+      "log": "/tmp/source-capacity-git-helper-20261020-a.log",
+      "logSha256": "ed8ef71478fdf49bf62d7ef8d3bbdd5f759a4d3154f48c62a1a9189e45000e74"
+    },
+    "deadlineParent": {
+      "label": "source-deadline-parent-green-20261020-a",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "scope": "Positive wiring coverage added after the feature-level RED; no separate pre-change deadline RED is claimed.",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs source-deadline-parent-green-20261020-a --test --test-concurrency=1 --test-reporter=spec tests/user-raycast-source-deadline.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-source-deadline.test.ts",
+            "sha256": "12ae2b4ec7941ecaa8ce515114b0cf6cc1b1604d83fcdfae21712688688df8ba"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=spec",
+          "tests/user-raycast-source-deadline.test.ts"
+        ]
+      },
+      "manifestPath": "/tmp/source-deadline-parent-green-20261020-a-manifest.json",
+      "manifestSha256": "d4a8ab41b2236f9d1d76846a2d472870fd685bd64846a3f8c9cb069611cd3f56",
+      "root": {
+        "wrapper": 94169,
+        "rootGroup": 94170,
+        "log": "/tmp/source-deadline-parent-green-20261020-a.log",
+        "files": [
+          "tests/user-raycast-source-deadline.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/source-deadline-parent-green-20261020-a-root.json",
+      "rootSha256": "774de452d90aba8fbc39b7fa92994f6e21d491fd71e6c1846f9eedceeaf8cdbd",
+      "log": "/tmp/source-deadline-parent-green-20261020-a.log",
+      "logSha256": "0f2a93ccbd688a456e2836a5df463e2d625460b0b969f84602c6bc050b82fc0b"
+    },
+    "initialParent": {
+      "label": "source-capacity-parent-green-20261020-a",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "scope": "Earlier test bytes; superseded by the110-test final regression.",
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs source-capacity-parent-green-20261020-a --test --test-concurrency=1 --test-timeout=90000 tests/user-raycast-source-capacity.test.ts",
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-source-capacity.test.ts",
+            "sha256": "a6ac8af4593ed36c90d63ddcf31df74c33860d2896e0f92121b1287d23a87794"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-source-capacity.test.ts"
+        ]
+      },
+      "manifestPath": "/tmp/source-capacity-parent-green-20261020-a-manifest.json",
+      "manifestSha256": "5b68142a16ce280a41439a56bdbabd88949569bed2e22ed3b421704e0959e9b7",
+      "root": {
+        "wrapper": 93317,
+        "rootGroup": 93318,
+        "log": "/tmp/source-capacity-parent-green-20261020-a.log",
+        "files": [
+          "tests/user-raycast-source-capacity.test.ts"
+        ]
+      },
+      "rootPath": "/tmp/source-capacity-parent-green-20261020-a-root.json",
+      "rootSha256": "c6779656109bddbab25960a7e8b615db349466e305a78692947a2d8dd77ab9a2",
+      "log": "/tmp/source-capacity-parent-green-20261020-a.log",
+      "logSha256": "535987d5efd3ad7c396295413cb8f21ef5ce15bf0dea06756fff998570bc729f"
+    },
+    "countsOverlap": true
+  },
+  "review": {
+    "references": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "parentAndIndependent": true,
+    "confirmedIntroducedFindings": 0,
+    "verdict": "Finite source slice passes relevant checks with no material finding.",
+    "unverifiedConsideration": "Main userRaycastState synchronously inspects staged source. The larger cap permits more file opens within the same byte cap; no latency measurement or confirmed blocker follows."
+  },
+  "cleanup": {
+    "auditPath": "/tmp/source-capacity-parent-process-audit-20261020.json",
+    "auditSha256": "0f5b254c06147be6676968390b9628064ddacf345605fcd7da00d8a121662c45",
+    "audit": {
+      "state": "finished",
+      "wrappers": 5,
+      "probes": 15,
+      "records": [
+        {
+          "label": "source-capacity-parent-green-20261020-a",
+          "root": {
+            "wrapper": 93317,
+            "rootGroup": 93318,
+            "log": "/tmp/source-capacity-parent-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-source-capacity.test.ts"
+            ]
+          },
+          "probes": [
+            {
+              "pid": 93317,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 93318,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -93318,
+              "code": "ESRCH"
+            }
+          ],
+          "scope": "source-capacity"
+        },
+        {
+          "label": "source-deadline-parent-green-20261020-a",
+          "root": {
+            "wrapper": 94169,
+            "rootGroup": 94170,
+            "log": "/tmp/source-deadline-parent-green-20261020-a.log",
+            "files": [
+              "tests/user-raycast-source-deadline.test.ts"
+            ]
+          },
+          "probes": [
+            {
+              "pid": 94169,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 94170,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -94170,
+              "code": "ESRCH"
+            }
+          ],
+          "scope": "source-capacity"
+        },
+        {
+          "label": "source-capacity-regression-20261020-a",
+          "root": {
+            "wrapper": 94194,
+            "rootGroup": 94197,
+            "log": "/tmp/source-capacity-regression-20261020-a.log",
+            "files": [
+              "tests/user-raycast-source-capacity.test.ts",
+              "tests/user-raycast-source-capacity-git.test.ts",
+              "tests/user-raycast-source-deadline.test.ts",
+              "tests/user-raycast-source-identity.test.ts",
+              "tests/user-raycast-registry.test.ts",
+              "tests/user-raycast-git-fallback.test.ts",
+              "tests/user-raycast-source-build.test.ts",
+              "tests/user-raycast-source-output.test.ts",
+              "tests/user-raycast-source-helper-runtime.test.ts",
+              "tests/user-raycast-helper-source-modes.test.ts",
+              "tests/user-raycast-ipc.test.ts",
+              "tests/user-raycast-install.test.ts",
+              "tests/user-raycast-catalog.test.ts",
+              "tests/user-raycast-build.test.ts",
+              "tests/user-raycast-renderer.test.ts",
+              "tests/launcher-preload-bridge.test.ts"
+            ]
+          },
+          "probes": [
+            {
+              "pid": 94194,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 94197,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -94197,
+              "code": "ESRCH"
+            }
+          ],
+          "scope": "source-capacity"
+        },
+        {
+          "label": "source-capacity-types-20261020-a",
+          "root": {
+            "wrapper": 94195,
+            "rootGroup": 94196,
+            "log": "/tmp/source-capacity-types-20261020-a.log",
+            "files": []
+          },
+          "probes": [
+            {
+              "pid": 94195,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 94196,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -94196,
+              "code": "ESRCH"
+            }
+          ],
+          "scope": "source-capacity"
+        },
+        {
+          "label": "pinned-inputs-review-20261020-c",
+          "root": {
+            "wrapper": 95021,
+            "rootGroup": 95022,
+            "log": "/tmp/pinned-inputs-review-20261020-c.log",
+            "files": []
+          },
+          "probes": [
+            {
+              "pid": 95021,
+              "code": "ESRCH"
+            },
+            {
+              "pid": 95022,
+              "code": "ESRCH"
+            },
+            {
+              "pid": -95022,
+              "code": "ESRCH"
+            }
+          ],
+          "scope": "static-input-review"
+        }
+      ],
+      "limits": "Only these newly recorded parent wrapper/root identities were probed once. Helper/reviewer/internal tool identities were not re-probed. No complete historical descendant birth journal is claimed."
+    },
+    "helperCapacity": [
+      {
+        "label": "source-capacity-helper-red-20261020-a",
+        "wrapper": 93184,
+        "group": -93185,
+        "result": "Helper reported once-only ESRCH checks; mixed setup run excluded from product RED count."
+      },
+      {
+        "label": "source-capacity-helper-red-20261020-b",
+        "wrapper": 93203,
+        "group": -93204,
+        "result": "Helper reported once-only ESRCH checks."
+      },
+      {
+        "label": "source-capacity-helper-green-20261020-a",
+        "wrapper": 93502,
+        "group": -93503,
+        "result": "Helper reported once-only ESRCH checks."
+      }
+    ],
+    "helperGit": {
+      "wrapper": 93547,
+      "rootGroup": 93548,
+      "command": "ps -axo pid=,ppid=,pgid=,stat=,command= | awk '$1 == 93547 || $3 == 93548 { print }'",
+      "result": "One process-table snapshot produced no rows. No kill-0 or ESRCH probe was made; the earlier helper wording was corrected without re-probing."
+    },
+    "independent": {
+      "wrapper": 95086,
+      "group": -95088,
+      "result": "Independent reviewer reported once-only ESRCH checks."
+    },
+    "limits": "Only recorded one-time probes/table snapshots and fixture-owned assertions. Internal fake-tool PIDs are checked in the tests and not re-probed externally. No complete historical descendant birth journal is claimed."
+  },
+  "pinnedInputEvidence": {
+    "path": "/tmp/raycast-pinned-inputs-parent-20261020-c.json",
+    "sha256": "c9fb55e7b4a179cb969a5b2173e65059daac00b2c930f0c339b6bdfe1802acf8",
+    "script": "/tmp/review-raycast-pinned-inputs-20261020-c.mjs",
+    "scriptSha256": "9f21e11a77eacf5c7839c6445d46351b66cc4829dc93022be9ba3e0bb124ed2c",
+    "run": {
+      "label": "pinned-inputs-review-20261020-c",
+      "exitCode": 0,
+      "command": ".stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs pinned-inputs-review-20261020-c /tmp/review-raycast-pinned-inputs-20261020-c.mjs",
+      "manifest": {
+        "files": [],
+        "args": [
+          "/tmp/review-raycast-pinned-inputs-20261020-c.mjs"
+        ]
+      },
+      "manifestPath": "/tmp/pinned-inputs-review-20261020-c-manifest.json",
+      "manifestSha256": "592354a1addf92d90de53d0cf6020a73880cbe8a5554f6ba5a56753f67fa73a7",
+      "root": {
+        "wrapper": 95021,
+        "rootGroup": 95022,
+        "log": "/tmp/pinned-inputs-review-20261020-c.log",
+        "files": []
+      },
+      "rootPath": "/tmp/pinned-inputs-review-20261020-c-root.json",
+      "rootSha256": "63868593cc664b3c8c5a59e1bf07a33a69e8ebf1835894f89025686cffc0bb0f",
+      "log": "/tmp/pinned-inputs-review-20261020-c.log",
+      "logSha256": "66c1dd9a9ac3a77b33c6b04115a4de6979264d9b923d9906e56143ea33ac2976"
+    },
+    "priorAcceptedCandidatesUnchanged": 11,
+    "evidence": {
+      "sourceRevision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+      "sourceManifest": "/Users/taowang/research/launcher/raycast-extension-samples/SOURCE.json",
+      "sourceManifestSha256": "07f77c92ff69134ca9ded92032ba552c0186ee1adeaa59f2525f69c9941efcf2",
+      "matrix": "/Users/taowang/projects/tockteam/tests/fixtures/raycast-compatibility-matrix.json",
+      "matrixSha256": "8f729418b9ff19bcacbb69e08a3396ac5f391311b4d6c4b787c459cd9768f804",
+      "algorithm": "Git blob SHA-1, reconstructed Git trees using raw recorded modes and Git byte-sort ordering; production digestFiles over complete declared source including executable-mode identities; pinIndexSha256 hashes JSON sorted by UTF-8 relative path.",
+      "extensions": [
+        {
+          "folder": "kill-process",
+          "packageName": "kill-process",
+          "lockName": "kill-process",
+          "treeSha1": "e60960b16144e566e6d8a71135e381923b052d1f",
+          "files": 27,
+          "bytes": 5213684,
+          "artifactDigest": "b3ecb1406f9cd809769d269783f3d02c88a9f4c23393acef6a10bd0c1cccc411",
+          "pinIndexSha256": "4ac0e804bc2e7732c5a78f1c2eced913b6c47f956b7415b72d5e23371a77b92a",
+          "manifestSha256": "6fb3259ecc029bdeee0e88e3c79afedfdabefa5f2a6fd72c968c5ac665a7b592",
+          "lockSha256": "8997536ace81fef3a4f780b4eee90aa20039cf4639bd0f9ed28a7c92886f90d3"
+        },
+        {
+          "folder": "color-picker",
+          "packageName": "color-picker",
+          "lockName": "color-picker",
+          "treeSha1": "63400ca55daa1c9bf4cf5ec1dc08d75c0f2e3dd5",
+          "files": 60,
+          "bytes": 9457694,
+          "artifactDigest": "8e27d679f0643cc6aae9d3fccafd580c1018b93515940754dd0098ea6c82bfa8",
+          "pinIndexSha256": "8c5cf5af05fdde6aecb35b77f31d4ba8a7d74706bca63c0283147fcb968189b0",
+          "manifestSha256": "69dcdd3dc53afebf12b0e5306e4039f07ae45e30204f977735ff4e1099932dce",
+          "lockSha256": "bb60278b1a8b48ae556786ad4925d66eb8bb9affcf631871a8f43faa3e51c3ea"
+        },
+        {
+          "folder": "google-chrome",
+          "packageName": "google-chrome",
+          "lockName": "google-chrome",
+          "treeSha1": "3c93a10a0fc414cc77e951db4df64b614d36f266",
+          "files": 51,
+          "bytes": 5787792,
+          "artifactDigest": "e044f7f8aa79367d1b03ae1d132928fcc4ce44fcb8a068d19a93a3f21f261bac",
+          "pinIndexSha256": "f482dae99f137c760d29bbd2dde57e65cfd2600b2f7c71a1cb104fd1b3576eff",
+          "manifestSha256": "e377719b11d21db05c787339301f14035662ac879107b528370190d3f28af01c",
+          "lockSha256": "efc082617b66b63bbd90b782d48f69b27020196abf87da6ee15a434e57a20845"
+        },
+        {
+          "folder": "google-translate",
+          "packageName": "translate",
+          "lockName": "translate",
+          "treeSha1": "0e64923f8986c908ce2d89c4dfd8968895f5ade3",
+          "files": 35,
+          "bytes": 3276327,
+          "artifactDigest": "97ee80270c5c2ea243c7ac35bfee21e01c4de47d27bfe662f3e04a3ff3d7fec7",
+          "pinIndexSha256": "952f69f78eaa4e74de90b959a9114ada131d74ea6994a0d945d1ae2ef1e1c852",
+          "manifestSha256": "b2742fcd346c2699e3c83e7e3391c6f389d96642e84b8b6602a18cca3aa2d9a0",
+          "lockSha256": "f122318d5b55b5abf4b08a26ceb855c000d62ea4c54eed669e2be96d38791de7"
+        },
+        {
+          "folder": "spotify-player",
+          "packageName": "spotify-player",
+          "lockName": "spotify-player",
+          "treeSha1": "c3d5ed23f72d0d600fdb437116c5ec0944570911",
+          "files": 188,
+          "bytes": 15059830,
+          "artifactDigest": "f6cc6a383453fc79a0d29d7a15220a6d4e03ce539c15bd314aa7613f02a88114",
+          "pinIndexSha256": "45add8a0f26f528863cad8ec7eaf55eccb207c29c826d7220ef7a9684971f933",
+          "manifestSha256": "26511aa24863ff03b80eab03fd1e240e6ed658c665d514f65acba18c7ad4e996",
+          "lockSha256": "389d310998985b9cc9c4cfa5d36596e4c1bca25f318ab0b2da9eb21152aa53cc"
+        },
+        {
+          "folder": "visual-studio-code-recent-projects",
+          "packageName": "visual-studio-code",
+          "lockName": "visual-studio-code",
+          "treeSha1": "97ebc1fb2cad5dfa2c8f610ab0b39f8373982b45",
+          "files": 34,
+          "bytes": 4316988,
+          "artifactDigest": "021807f7a917650277ebc8090862b15151a226005f7cc339340f32c89ece87d9",
+          "pinIndexSha256": "363323f2c10ad1e663b073a5fffb4cd590be34029672e81a4cb85a4fc655db24",
+          "manifestSha256": "fea1e385c140ff8a9746bed9320a82dfd9154c480269c6c954a56847f5bb6ec1",
+          "lockSha256": "d06a624b371f579eb04648f7faa7909609d7fb0f76e0010ce86dc1a5ed0c187d"
+        },
+        {
+          "folder": "linear",
+          "packageName": "linear",
+          "lockName": "linear",
+          "treeSha1": "27232a0110c812184496554b2661049c29954145",
+          "files": 485,
+          "bytes": 7701377,
+          "artifactDigest": "7c607e6199b932208059bf0ba6e5633bc69f4b03bcbeaea39679411c76e2783f",
+          "pinIndexSha256": "7076a897ee0fcb64447c0c2de1075febf4d2b6b56a37d008af96bcd4a159b822",
+          "manifestSha256": "103ed5b28d1c8712df5f9b34101f7a39b65cff11c77139e22d33ae13d990d07f",
+          "lockSha256": "641032d3cefec811dd5dd4cacd1d4c254fd40d5afb4403f519f801e6665543f2"
+        },
+        {
+          "folder": "slack",
+          "packageName": "slack",
+          "lockName": "slack",
+          "treeSha1": "f62648007c5934a8df8a39b2fbfa825176359ff8",
+          "files": 55,
+          "bytes": 4785003,
+          "artifactDigest": "72eb42f6cf5fc57a90d5d3caf54f841eb7d6c0a186f08ed72c6024a2e272305f",
+          "pinIndexSha256": "01663a67dedb13d6a20b0a3d4182bbc0b24564fd0307dcb1ae8daa4a3988951a",
+          "manifestSha256": "f9ab80d341ac9096221e90e3c5427eb39aa4d662d3b4396df03972f02128787b",
+          "lockSha256": "03eb14b339fddb68a44151710cb960790ad7efc72ed91ab21b9eb6f9ade86ffe"
+        },
+        {
+          "folder": "brew",
+          "packageName": "brew",
+          "lockName": "brew",
+          "treeSha1": "a8689f0dbab96cbe3d189f5b2a28df01194ce3d1",
+          "files": 79,
+          "bytes": 4764713,
+          "artifactDigest": "28d72a2b2efb8bcf8625a4f6f6d1d1df660cfce7aab5444bb9c86d3821b25b90",
+          "pinIndexSha256": "19e326815a36c01fad7e8d1fef803a25b7bfb41c11c312953aad278729d5d7a1",
+          "manifestSha256": "5d6ddae43ee597d2391cba8fedffc70b4aae6cff6f0a77e2c529d7880a718940",
+          "lockSha256": "ac4bdf3250661bdcb56de798a8fbc3585db302b2c9c5da136169b7ac8ce97dc9"
+        },
+        {
+          "folder": "notion",
+          "packageName": "notion",
+          "lockName": "notion",
+          "treeSha1": "8b0e764bec524f6625b8fe760f43c71bef267c9c",
+          "files": 71,
+          "bytes": 15740483,
+          "artifactDigest": "13e8ab2f9d9bacd785cc512e289f10b4f142d8b49d550dd7aed1242f8eadfea0",
+          "pinIndexSha256": "70f0270c4d7cf7fbd760931838e4bf8059d48852347c997120274782813e443b",
+          "manifestSha256": "2901efb953777ab5c56c9dfd63604a7fb1e9fa916bbaa64bb1f45da6b8dacc99",
+          "lockSha256": "f06a91c540f4018c1723043de9c1e0d968086ce298bb2f4364c92bb1759f6c36"
+        }
+      ],
+      "declaredFiles": 1085,
+      "declaredBytes": 76103891,
+      "reconstructedTrees": 10,
+      "cases": [
+        {
+          "folder": "google-translate",
+          "command": "translate",
+          "mode": "view",
+          "commandBlob": "c9105aeb52f500097a681c7db4ed54def32197eb",
+          "sourcePath": "google-translate/src/translate.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "translate",
+            "digest": "97ee80270c5c2ea243c7ac35bfee21e01c4de47d27bfe662f3e04a3ff3d7fec7",
+            "extensionId": "translate",
+            "title": "Google Translate",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "0e64923f8986c908ce2d89c4dfd8968895f5ade3",
+            "files": 35,
+            "bytes": 3276327,
+            "mode": "view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/google-translate"
+          }
+        },
+        {
+          "folder": "google-translate",
+          "command": "instant-translate-copy",
+          "mode": "no-view",
+          "commandBlob": "f0abd1129a0687d7cddada097e6522ddc22aec6f",
+          "sourcePath": "google-translate/src/instant-translate-copy.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "instant-translate-copy",
+            "digest": "97ee80270c5c2ea243c7ac35bfee21e01c4de47d27bfe662f3e04a3ff3d7fec7",
+            "extensionId": "translate",
+            "title": "Google Translate",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "0e64923f8986c908ce2d89c4dfd8968895f5ade3",
+            "files": 35,
+            "bytes": 3276327,
+            "mode": "no-view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/google-translate"
+          }
+        },
+        {
+          "folder": "color-picker",
+          "command": "menu-bar",
+          "mode": "menu-bar",
+          "commandBlob": "0795d721b2c2873eb19ae32e91d4323979291dd5",
+          "sourcePath": "color-picker/src/menu-bar.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "menu-bar",
+            "digest": "8e27d679f0643cc6aae9d3fccafd580c1018b93515940754dd0098ea6c82bfa8",
+            "extensionId": "color-picker",
+            "title": "Color Picker",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "63400ca55daa1c9bf4cf5ec1dc08d75c0f2e3dd5",
+            "files": 60,
+            "bytes": 9457694,
+            "mode": "menu-bar",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/color-picker"
+          }
+        },
+        {
+          "folder": "color-picker",
+          "command": "pick-color",
+          "mode": "no-view",
+          "commandBlob": "cfa46d3d0cfbf84e829a9f3fd1ade01783cd6eae",
+          "sourcePath": "color-picker/src/pick-color.ts",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "pick-color",
+            "digest": "8e27d679f0643cc6aae9d3fccafd580c1018b93515940754dd0098ea6c82bfa8",
+            "extensionId": "color-picker",
+            "title": "Color Picker",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "63400ca55daa1c9bf4cf5ec1dc08d75c0f2e3dd5",
+            "files": 60,
+            "bytes": 9457694,
+            "mode": "no-view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/color-picker"
+          }
+        },
+        {
+          "folder": "google-chrome",
+          "command": "new-window",
+          "mode": "no-view",
+          "commandBlob": "12166beecdc40845e602ff171d941787b3faabed",
+          "sourcePath": "google-chrome/src/new-window.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "new-window",
+            "digest": "e044f7f8aa79367d1b03ae1d132928fcc4ce44fcb8a068d19a93a3f21f261bac",
+            "extensionId": "google-chrome",
+            "title": "Google Chrome",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "3c93a10a0fc414cc77e951db4df64b614d36f266",
+            "files": 51,
+            "bytes": 5787792,
+            "mode": "no-view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/google-chrome"
+          }
+        },
+        {
+          "folder": "google-chrome",
+          "command": "search-tab",
+          "mode": "view",
+          "commandBlob": "4bb24d454049e9fc027561725a38d34c4f7003c6",
+          "sourcePath": "google-chrome/src/search-tab.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "search-tab",
+            "digest": "e044f7f8aa79367d1b03ae1d132928fcc4ce44fcb8a068d19a93a3f21f261bac",
+            "extensionId": "google-chrome",
+            "title": "Google Chrome",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "3c93a10a0fc414cc77e951db4df64b614d36f266",
+            "files": 51,
+            "bytes": 5787792,
+            "mode": "view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/google-chrome"
+          }
+        },
+        {
+          "folder": "spotify-player",
+          "command": "nowPlayingMenuBar",
+          "mode": "menu-bar",
+          "commandBlob": "0330533b3eaee321e1607f5e17ad435dcf9c60a0",
+          "sourcePath": "spotify-player/src/nowPlayingMenuBar.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "nowPlayingMenuBar",
+            "digest": "f6cc6a383453fc79a0d29d7a15220a6d4e03ce539c15bd314aa7613f02a88114",
+            "extensionId": "spotify-player",
+            "title": "Spotify Player",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "c3d5ed23f72d0d600fdb437116c5ec0944570911",
+            "files": 188,
+            "bytes": 15059830,
+            "mode": "menu-bar",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/spotify-player"
+          }
+        },
+        {
+          "folder": "linear",
+          "command": "search-issues",
+          "mode": "view",
+          "commandBlob": "e3936a161e856c07461eb0f70637bd027f13f1bd",
+          "sourcePath": "linear/src/search-issues.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "search-issues",
+            "digest": "7c607e6199b932208059bf0ba6e5633bc69f4b03bcbeaea39679411c76e2783f",
+            "extensionId": "linear",
+            "title": "Linear",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "27232a0110c812184496554b2661049c29954145",
+            "files": 485,
+            "bytes": 7701377,
+            "mode": "view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/linear"
+          }
+        },
+        {
+          "folder": "slack",
+          "command": "search",
+          "mode": "view",
+          "commandBlob": "6b2e09d3bc6bd6a4cf332227123d313ef449f28d",
+          "sourcePath": "slack/src/search.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "search",
+            "digest": "72eb42f6cf5fc57a90d5d3caf54f841eb7d6c0a186f08ed72c6024a2e272305f",
+            "extensionId": "slack",
+            "title": "Slack",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "f62648007c5934a8df8a39b2fbfa825176359ff8",
+            "files": 55,
+            "bytes": 4785003,
+            "mode": "view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/slack"
+          }
+        },
+        {
+          "folder": "notion",
+          "command": "search-page",
+          "mode": "view",
+          "commandBlob": "57e151d5e120d885ea536e9bd7ed9bc25f3170a2",
+          "sourcePath": "notion/src/search-page.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "search-page",
+            "digest": "13e8ab2f9d9bacd785cc512e289f10b4f142d8b49d550dd7aed1242f8eadfea0",
+            "extensionId": "notion",
+            "title": "Notion",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "8b0e764bec524f6625b8fe760f43c71bef267c9c",
+            "files": 71,
+            "bytes": 15740483,
+            "mode": "view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/notion"
+          }
+        },
+        {
+          "folder": "brew",
+          "command": "services-menu",
+          "mode": "menu-bar",
+          "commandBlob": "b4dcd568702b0922721c9c03df5e1a6765b0a73b",
+          "sourcePath": "brew/src/services-menu.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "services-menu",
+            "digest": "28d72a2b2efb8bcf8625a4f6f6d1d1df660cfce7aab5444bb9c86d3821b25b90",
+            "extensionId": "brew",
+            "title": "Brew",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "a8689f0dbab96cbe3d189f5b2a28df01194ce3d1",
+            "files": 79,
+            "bytes": 4764713,
+            "mode": "menu-bar",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/brew"
+          }
+        },
+        {
+          "folder": "visual-studio-code-recent-projects",
+          "command": "index",
+          "mode": "view",
+          "commandBlob": "7c85fdc673dab8bcda69e354a976bdf09017996a",
+          "sourcePath": "visual-studio-code-recent-projects/src/index.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "index",
+            "digest": "021807f7a917650277ebc8090862b15151a226005f7cc339340f32c89ece87d9",
+            "extensionId": "visual-studio-code",
+            "title": "Visual Studio Code",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "97ebc1fb2cad5dfa2c8f610ab0b39f8373982b45",
+            "files": 34,
+            "bytes": 4316988,
+            "mode": "view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/visual-studio-code-recent-projects"
+          }
+        },
+        {
+          "folder": "kill-process",
+          "command": "index",
+          "mode": "view",
+          "commandBlob": "f54e66f928e22f3d3743cae1436cd2aad2d87bb8",
+          "sourcePath": "kill-process/src/index.tsx",
+          "boot": "not run",
+          "render": "not run",
+          "action": "not run",
+          "effect": "not run",
+          "inertAdmission": "accepted",
+          "candidate": {
+            "command": "index",
+            "digest": "b3ecb1406f9cd809769d269783f3d02c88a9f4c23393acef6a10bd0c1cccc411",
+            "extensionId": "kill-process",
+            "title": "Kill Process",
+            "license": "MIT",
+            "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+            "tree": "e60960b16144e566e6d8a71135e381923b052d1f",
+            "files": 27,
+            "bytes": 5213684,
+            "mode": "view",
+            "source": "https://github.com/raycast/extensions/tree/1063bfaa34be81528c4e397c91b57c42ec370d79/extensions/kill-process"
+          }
+        }
+      ],
+      "accepted": 13,
+      "rejected": 0,
+      "cleanup": {
+        "root": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-pinned-inputs-oLCY6j",
+        "absent": true,
+        "loopbackServerClosed": true
+      },
+      "scope": "First-party registry over an owned loopback fixture serving previously pinned local bytes only. No external source fetch, package installation, SDK/compiler/build tool, extension code, account, native effect, GUI, product build/stage/install or push. All boot/render/action/effect results remain unrun."
+    }
+  },
+  "effects": {
+    "thirdPartyExecution": false,
+    "actualSDK": false,
+    "dependenciesChanged": false,
+    "native": false,
+    "gui": false,
+    "account": false,
+    "keychain": false,
+    "clipboard": false,
+    "productBuildStage": false,
+    "installedAppChanged": false,
+    "push": false
+  },
+  "remaining": [
+    "Main production generic OAuth registration/presenter and independently approved callback prerequisites",
+    "Native-menu SVG source path",
+    "SDK-launched menu persistence/lifetime policy question remains unanswered",
+    "All-member audit, full-root/build/stage, real-command boot/render/action/effect, guarded/native/accessibility/installed/licensing/human gates"
+  ],
+  "fullAcceptance": false
+}
