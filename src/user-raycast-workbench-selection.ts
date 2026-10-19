@@ -18,6 +18,24 @@ const selectedText = `(() => {
   }
   const selection = window.getSelection();
   if (!selection || selection.isCollapsed || selection.rangeCount !== 1) return null;
+  const range = selection.getRangeAt(0), root = range.commonAncestorContainer;
+  let node = root, visited = 0, units = 0;
+  while (node) {
+    if (++visited > 4096) return null;
+    if (range.intersectsNode(node)) {
+      if (node.nodeType === 3) {
+        const start = node === range.startContainer ? range.startOffset : 0;
+        const end = node === range.endContainer ? range.endOffset : node.length;
+        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end < start || end > node.length) return null;
+        units += end - start;
+        if (units > limit) return null;
+      }
+      if (node.firstChild) { node = node.firstChild; continue; }
+    }
+    while (node !== root && !node.nextSibling) node = node.parentNode;
+    if (node === root) break;
+    node = node.nextSibling;
+  }
   const text = selection.toString();
   return text.length <= limit ? text : null;
 })()`

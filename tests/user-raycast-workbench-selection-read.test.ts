@@ -18,6 +18,11 @@ function runner(document: Record<string, any>, selection: unknown = null) {
 const current = () => true
 const signal = () => new AbortController().signal
 
+function documentSelection(text: string) {
+  const node = { nodeType: 3, length: text.length, firstChild: null }
+  return { isCollapsed: false, rangeCount: 1, getRangeAt: () => ({ commonAncestorContainer: node, startContainer: node, startOffset: 0, endContainer: node, endOffset: node.length, intersectsNode: () => true }), toString: () => text }
+}
+
 test('reads only the selected range from supported input and textarea controls', async () => {
   for (const type of ['text', 'search', 'url', 'tel']) {
     const f = runner({ activeElement: { tagName: 'INPUT', type, value: 'before exact text after', selectionStart: 7, selectionEnd: 17 } })
@@ -39,7 +44,7 @@ test('rejects password and unsupported input types without reading their value',
 })
 
 test('reads a noncollapsed one-range document selection and preserves exact whitespace', async () => {
-  const f = runner({ activeElement: { tagName: 'BODY' } }, { isCollapsed: false, rangeCount: 1, toString: () => '  李\ntext  ' })
+  const f = runner({ activeElement: { tagName: 'BODY' } }, documentSelection('  李\ntext  '))
   assert.equal(await readUserRaycastWorkbenchSelectedText(f.contents, current, signal()), '  李\ntext  ')
   for (const value of [null, { isCollapsed: true, rangeCount: 1, toString: () => 'x' }, { isCollapsed: false, rangeCount: 2, toString: () => 'x' }]) {
     const invalid = runner({ activeElement: { tagName: 'BODY' } }, value)
@@ -57,7 +62,7 @@ test('rejects iframe targets, invalid ranges and over-limit text', async () => {
     const f = runner({ activeElement })
     await assert.rejects(readUserRaycastWorkbenchSelectedText(f.contents, current, signal()), /No valid selected text/)
   }
-  const f = runner({ activeElement: { tagName: 'BODY' } }, { isCollapsed: false, rangeCount: 1, toString: () => 'a'.repeat(65_537) })
+  const f = runner({ activeElement: { tagName: 'BODY' } }, documentSelection('a'.repeat(65_537)))
   await assert.rejects(readUserRaycastWorkbenchSelectedText(f.contents, current, signal()), /No valid selected text/)
 })
 
@@ -99,4 +104,74 @@ test('checks currentness and abort before and after isolated execution', async (
 
 test('refuses when isolated-world execution is unavailable', async () => {
   await assert.rejects(readUserRaycastWorkbenchSelectedText({}, current, signal()), /unavailable/)
+})
+
+test('refuses a huge document range before copying its selected text', async () => {
+  let copies = 0
+  const node = { nodeType: 3, length: 1_000_000, firstChild: null }
+  const range = { commonAncestorContainer: node, startContainer: node, startOffset: 0, endContainer: node, endOffset: node.length, intersectsNode: () => true }
+  const selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => range, toString: () => { copies++; return 'x'.repeat(65_537) } }
+  const f = runner({ activeElement: { tagName: 'BODY' } }, selection)
+  await assert.rejects(readUserRaycastWorkbenchSelectedText(f.contents, current, signal()), /No valid selected text/)
+  assert.equal(copies, 0, 'Refuse the over-limit DOM range before calling Selection.toString')
+})
+
+type RangeNode = { nodeType: number; length: number; firstChild: RangeNode | null; nextSibling: RangeNode | null; parentNode: RangeNode | null }
+const textNode = (length: number): RangeNode => ({ nodeType: 3, length, firstChild: null, nextSibling: null, parentNode: null })
+function elementNode(children: RangeNode[]): RangeNode {
+  const node = { ...textNode(0), nodeType: 1, firstChild: children[0] ?? null }
+  for (let index = 0; index < children.length; index++) { children[index]!.parentNode = node; children[index]!.nextSibling = children[index + 1] ?? null }
+  return node
+}
+
+test('preflights only selected text offsets and preserves normal browser selection output', async () => {
+  const first = textNode(40_000), middle = textNode(30_000), last = textNode(40_000)
+  const root = elementNode([first, elementNode([middle]), last]), expected = 'a'.repeat(10_000)+'b'.repeat(30_000)+'c'.repeat(10_000)
+  let copies = 0
+  const range = { commonAncestorContainer: root, startContainer: first, startOffset: 30_000, endContainer: last, endOffset: 10_000, intersectsNode: () => true }
+  const selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => range, toString: () => { copies++; return expected } }
+  assert.equal(await readUserRaycastWorkbenchSelectedText(runner({ activeElement: { tagName: 'BODY' } }, selection).contents, current, signal()), expected)
+  assert.equal(copies, 1)
+})
+
+test('a small selection in a huge text node does not copy the whole node', async () => {
+  const node = textNode(1_000_000), expected = '  selected 李  '
+  const range = { commonAncestorContainer: node, startContainer: node, startOffset: 500_000, endContainer: node, endOffset: 500_000+expected.length, intersectsNode: () => true }
+  let copies = 0
+  const selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => range, toString: () => { copies++; return expected } }
+  assert.equal(await readUserRaycastWorkbenchSelectedText(runner({ activeElement: { tagName: 'BODY' } }, selection).contents, current, signal()), expected)
+  assert.equal(copies, 1)
+})
+
+test('document-range preflight skips unselected subtrees instead of inspecting their large text', async () => {
+  const ignored = elementNode([textNode(1_000_000)]), selected = textNode(5), root = elementNode([ignored, selected])
+  let copies = 0, inspectedIgnoredText = false
+  const range = { commonAncestorContainer: root, startContainer: selected, startOffset: 0, endContainer: selected, endOffset: 5,
+    intersectsNode: (node: RangeNode) => { if (node === ignored.firstChild) inspectedIgnoredText = true; return node !== ignored },
+  }
+  const selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => range, toString: () => { copies++; return 'hello' } }
+  assert.equal(await readUserRaycastWorkbenchSelectedText(runner({ activeElement: { tagName: 'BODY' } }, selection).contents, current, signal()), 'hello')
+  assert.equal(copies, 1); assert.equal(inspectedIgnoredText, false)
+})
+
+test('the total selected text budget applies across nodes before any string copy', async () => {
+  const first = textNode(40_000), last = textNode(30_000), root = elementNode([first, last])
+  let copies = 0
+  const range = { commonAncestorContainer: root, startContainer: first, startOffset: 0, endContainer: last, endOffset: last.length, intersectsNode: () => true }
+  const selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => range, toString: () => { copies++; return 'oversized' } }
+  await assert.rejects(readUserRaycastWorkbenchSelectedText(runner({ activeElement: { tagName: 'BODY' } }, selection).contents, current, signal()), /No valid selected text/)
+  assert.equal(copies, 0)
+})
+
+test('markup-only document selections obey the DOM-node budget before conversion', async () => {
+  for (const children of [4095, 4096]) {
+    const root = elementNode(Array.from({ length: children }, () => elementNode([])))
+    let copies = 0
+    const range = { commonAncestorContainer: root, startContainer: root, startOffset: 0, endContainer: root, endOffset: children, intersectsNode: () => true }
+    const selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => range, toString: () => { copies++; return '\n'.repeat(children) } }
+    const pending = readUserRaycastWorkbenchSelectedText(runner({ activeElement: { tagName: 'BODY' } }, selection).contents, current, signal())
+    if (children === 4095) assert.equal(await pending, '\n'.repeat(children))
+    else await assert.rejects(pending, /No valid selected text/)
+    assert.equal(copies, children === 4095 ? 1 : 0)
+  }
 })
