@@ -43,9 +43,9 @@ const lengths: Readonly<Record<string, readonly [number, UserRaycastSVGLength[1]
 /** Only literal SVG lengths; native receives neither CSS expressions nor guessed font metrics. */
 export function userRaycastSVGLength(source: string): UserRaycastSVGLength | undefined {
   if (typeof source !== 'string' || source.length > 4096) return
-  const match = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(px|%|em|ex|in|cm|mm|pt|pc)?$/.exec(trimUserRaycastCSSWhitespace(source))
+  const match = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(px|%|em|ex|in|cm|mm|pt|pc)?$/i.exec(trimUserRaycastCSSWhitespace(source))
   if (!match) return
-  const [factor, unit] = lengths[match[2] ?? '']!, value = Number(match[1]) * factor
+  const [factor, unit] = lengths[match[2]?.toLowerCase() ?? '']!, value = Number(match[1]) * factor
   if (!Number.isFinite(value) || Math.abs(value) > 1e9) return
   return Object.freeze([value === 0 ? 0 : value, unit])
 }

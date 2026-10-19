@@ -1,3 +1,5 @@
+import { userRaycastSVGDeclarations } from './user-raycast-svg-declarations.ts'
+
 /** Closed pseudo-color tokens from the pinned SDK, not SVG/CSS color keywords. */
 export const USER_RAYCAST_SVG_COLOR_NAMES = Object.freeze([
   'raycast-blue', 'raycast-green', 'raycast-magenta', 'raycast-orange', 'raycast-purple', 'raycast-red', 'raycast-yellow',
@@ -32,7 +34,7 @@ export function resolveUserRaycastSVGPaint(name: string, value: string, palette?
     usesPalette = true
     return before + (palette?.[token] ?? token) + after
   })
-  const result = paintAttributes.has(name) ? paint(value) : name === 'style' ? value.split(';').map(part => {
+  const result = paintAttributes.has(name) ? paint(value) : name === 'style' ? (userRaycastSVGDeclarations(value) ?? [value]).map(part => {
     const colon = part.indexOf(':')
     return colon >= 0 && paintAttributes.has(part.slice(0, colon).trim()) ? part.slice(0, colon + 1) + paint(part.slice(colon + 1), true) : part
   }).join(';') : value

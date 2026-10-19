@@ -7,6 +7,7 @@ test('SVG literal lengths normalize absolute units and retain font/viewport-rela
     ['12', [12, 'px']], ['-.5px', [-.5, 'px']], ['1in', [96, 'px']], ['2.54cm', [96, 'px']],
     ['25.4mm', [96, 'px']], ['72pt', [96, 'px']], ['6pc', [96, 'px']], ['1e2%', [100, '%']],
     ['2em', [2, 'em']], [' .5ex ', [.5, 'ex']], ['1e9px', [1e9, 'px']], ['-0', [0, 'px']],
+    ['2EM', [2, 'em']], ['.5EX', [.5, 'ex']], ['1IN', [96, 'px']], ['12PX', [12, 'px']],
   ] as const) {
     const actual = userRaycastSVGLength(source)
     assert.ok(actual, source); assert.equal(actual[1], expected[1]); assert.ok(Math.abs(actual[0] - expected[0]) < 1e-10, source)

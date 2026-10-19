@@ -51,6 +51,21 @@ test('browser preparation retains its independent passive-SVG and resource bound
   } finally { dom.window.close() }
 })
 
+test('browser admission and palette rewriting preserve semicolons inside quoted font names', () => {
+  const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
+  try {
+    const input = data('<svg style="font-family:&quot;A; B;fill:raycast-red&quot;;fill:raycast-blue"/>')
+    const prepared = prepareUserRaycastBrowserImage(document, input), palette = userRaycastImageThemePalette(theme)
+    assert.equal(prepared.usesPalette, true)
+    const svg = decodeUserRaycastSVG(prepared.resolve(palette))!
+    const parsed = new dom.window.DOMParser().parseFromString(svg, 'image/svg+xml')
+    assert.equal(parsed.documentElement.getAttribute('style'), `font-family:"A; B;fill:raycast-red";fill:${palette['raycast-blue']}`)
+    assert.equal(isUserRaycastBrowserImageSource(document, prepared.resolve(palette)), true)
+    assert.throws(() => prepareUserRaycastBrowserImage(document, data('<svg style="font-family:&quot;A; B&quot;;fill:url(https://example.invalid/paint)"/>')), /invalid/i)
+    assert.equal(document.body.childNodes.length, 0)
+  } finally { dom.window.close() }
+})
+
 test('browser palette cache follows the real root tokens and keeps documents independent', () => {
   const one = new JSDOM('<!doctype html><html><body></body></html>'), two = new JSDOM('<!doctype html><html><body></body></html>')
   const apply = (document: Document, primary: string) => {

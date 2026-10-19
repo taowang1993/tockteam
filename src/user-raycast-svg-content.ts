@@ -1,4 +1,5 @@
 import { decodeUserRaycastSVG, isUserRaycastRasterSource } from './user-raycast-grid-content.ts'
+import { userRaycastSVGDeclarations } from './user-raycast-svg-declarations.ts'
 
 const tags = new Set(['svg', 'g', 'defs', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'linearGradient', 'radialGradient', 'stop', 'clipPath', 'mask', 'use', 'image', 'text', 'tspan', 'title', 'desc', 'symbol'])
 const presentation = new Set(['fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-opacity', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset', 'clip-path', 'clip-rule', 'mask', 'opacity', 'color', 'stop-color', 'stop-opacity', 'vector-effect', 'text-anchor', 'dominant-baseline', 'font-family', 'font-size', 'font-weight', 'letter-spacing'])
@@ -14,9 +15,12 @@ export function isUserRaycastSVGAttribute(tag: string, name: string, value: unkn
   if (name === 'xmlns:xlink') return value === 'http://www.w3.org/1999/xlink'
   if (name === 'href' || name === 'xlink:href') return tag === 'use' ? fragment.test(value) : tag === 'image' && isUserRaycastRasterSource(value)
   if (!safeValue(value)) return false
-  if (name === 'style') return value.split(';').filter(part => part.trim()).every(part => {
-    const colon = part.indexOf(':'); return colon > 0 && presentation.has(part.slice(0, colon).trim()) && safeValue(part.slice(colon + 1))
-  })
+  if (name === 'style') {
+    const declarations = userRaycastSVGDeclarations(value)
+    return !!declarations && declarations.filter(part => part.trim()).every(part => {
+      const colon = part.indexOf(':'); return colon > 0 && presentation.has(part.slice(0, colon).trim()) && safeValue(part.slice(colon + 1))
+    })
+  }
   if (tag === 'svg' && (name === 'width' || name === 'height')) {
     const size = /^(\d+(?:\.\d+)?|\.\d+)(?:px|%)?$/.exec(value)
     return !!size && Number(size[1]) > 0 && Number(size[1]) <= 4096
