@@ -143,18 +143,22 @@ export class UserRaycastInstallCatalog {
   entries(): readonly UserRaycastCatalogEntry[] {
     return Object.freeze([...this.iterateEntries()].filter(entry => entry.inventory !== undefined || entry.recoveryAvailable === true))
   }
+  /** Read one namespace through the same ownership checks as roster discovery. */
+  entry(id: string): UserRaycastCatalogEntry {
+    const install = this.installation(id), inventory = install.inventory()
+    if (inventory) {
+      this.assertNamespace(id, inventory)
+      return Object.freeze({ id, inventory })
+    }
+    return Object.freeze({ id, ...(install.status().hasPrevious ? { recoveryAvailable: true as const } : {}) })
+  }
   /** Each step admits one installation; async consumers can yield without retaining the entire roster. */
   *iterateEntries(): Generator<UserRaycastCatalogEntry> {
     const base = this.base(), ids = ['legacy', ...(base ? this.keys(base) : [])]
     for (const id of ids) {
       // Unprovable folders are not entries; explicit selection or retry still refuses them.
       if (id !== 'legacy' && (!lstatSync(this.path(id)).isDirectory() || !present(join(this.path(id), 'member.v1.json')))) continue
-      const install = this.installation(id), inventory = install.inventory()
-      if (inventory) {
-        this.assertNamespace(id, inventory)
-        yield Object.freeze({ id, inventory })
-      } else if (install.status().hasPrevious) yield Object.freeze({ id, recoveryAvailable: true })
-      else yield Object.freeze({ id })
+      yield this.entry(id)
     }
   }
   resolveInstall(request: Readonly<{ extensionName: string; ownerOrAuthorName: string }>): UserRaycastInstall | undefined {

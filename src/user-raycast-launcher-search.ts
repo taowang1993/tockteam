@@ -1,70 +1,149 @@
-import type { LauncherActionRecord, LauncherInternalResultItem } from './launcher-actions.ts'
-import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import { setImmediate } from 'node:timers/promises'
+import type { LauncherActionRecord, LauncherInternalAction, LauncherInternalResultItem } from './launcher-actions.ts'
+import { LAUNCHER_MAX_COMMAND_FALLBACKS, snapshotLauncherCommandFallbacks, type LauncherCommandFallback } from './launcher-command-fallbacks.ts'
+import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
+import type { UserRaycastInstalledCommand } from './user-raycast-install.ts'
 
 export const USER_RAYCAST_SEARCH_SOURCE = 'User Extensions'
 export const USER_RAYCAST_SEARCH_HANDLER = 'user-raycast-command'
-type CommandTarget = Readonly<{ installationId: string; digest: string; command: string }>
+export const USER_RAYCAST_FALLBACK_HANDLER = 'user-raycast-fallback'
+const ADD_FALLBACK = 'user-raycast-add-fallback', REMOVE_FALLBACK = 'user-raycast-remove-fallback'
+const MOVE_UP = 'user-raycast-fallback-up', MOVE_DOWN = 'user-raycast-fallback-down'
+type CommandTarget = LauncherCommandFallback & Readonly<{ digest: string }>
+type AvailableCommand = Extract<UserRaycastInstalledCommand, { launch: unknown }>
+type Options = Readonly<{ readFallbacks: () => unknown; writeFallbacks: (choices: readonly LauncherCommandFallback[]) => void | Promise<void> }>
+const sameChoice = (left: LauncherCommandFallback, right: LauncherCommandFallback) => left.installationId === right.installationId && left.command === right.command
+
+function targetFrom(argument: string, hasDigest = true): CommandTarget {
+  try {
+    const value = JSON.parse(argument)
+    const keys = hasDigest ? 'command,digest,installationId' : 'command,installationId'
+    if (!value || Object.keys(value).sort().join(',') !== keys) throw Error()
+    const choice = snapshotLauncherCommandFallbacks([{ installationId: value.installationId, command: value.command }])?.[0]
+    if (!choice || hasDigest && (typeof value.digest !== 'string' || !/^[a-f0-9]{64}$/.test(value.digest))) throw Error()
+    return Object.freeze({ ...choice, digest: hasDigest ? value.digest : '' })
+  } catch { throw new Error('Invalid installed command action') }
+}
 
 /** Search reads approved installed bytes; an action still re-admits its exact target at use. */
-export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstallCatalog | undefined) {
-  let lastError: string | undefined
-  let scanSequence = 0
-  const resolve = (record: LauncherActionRecord) => {
-    if (record.handlerKey !== USER_RAYCAST_SEARCH_HANDLER || record.isDefaultAction !== true || record.acceptsCommandInput !== true) throw new Error('Unknown installed command action')
-    let target: CommandTarget
-    try {
-      const value = JSON.parse(record.argument)
-      if (!value || Object.keys(value).sort().join(',') !== 'command,digest,installationId'
-        || !(value.installationId === 'legacy' || /^[a-f0-9]{64}$/.test(value.installationId))
-        || typeof value.digest !== 'string' || !/^[a-f0-9]{64}$/.test(value.digest)
-        || typeof value.command !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(value.command)) throw new Error()
-      target = value
-    } catch { throw new Error('Invalid installed command action') }
+export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstallCatalog | undefined, options?: Options) {
+  let lastError: string | undefined, scanSequence = 0, fallbackSequence = 0
+  let mutationTail: Promise<unknown> = Promise.resolve()
+  const readChoices = (): readonly LauncherCommandFallback[] => {
+    const choices = snapshotLauncherCommandFallbacks(options ? options.readFallbacks() : [])
+    if (!choices) throw Error('Fallback choices could not be read. Review Settings.')
+    return choices
+  }
+  const resolveTarget = (target: CommandTarget) => {
     const { install } = catalog()!.reviewSelection(target.installationId, target.digest)
     const inventory = install.inventory()
     const command = inventory?.enabled && inventory.candidate.digest === target.digest ? inventory.commands.find(command => command.command === target.command && command.launch) : undefined
     if (!command?.launch || !command.mode) throw new Error('Installed command changed or is unavailable')
     return Object.freeze({ install, ...target, launch: command.launch, mode: command.mode })
   }
+  const resolve = (record: LauncherActionRecord) => {
+    if (record.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE || ![USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER].includes(record.handlerKey)
+      || record.isDefaultAction !== true || record.acceptsCommandInput !== true) throw new Error('Unknown installed command action')
+    const target = targetFrom(record.argument), resolved = resolveTarget(target)
+    const fallback = record.handlerKey === USER_RAYCAST_FALLBACK_HANDLER
+    if (fallback && (resolved.mode === 'menu-bar' || !readChoices().some(choice => sameChoice(choice, target)))) throw Error('Fallback command changed or is unavailable')
+    return Object.freeze({ ...resolved, fallback })
+  }
+  const choiceActions = (choice: LauncherCommandFallback, choices: readonly LauncherCommandFallback[], digest?: string): readonly LauncherInternalAction[] => {
+    if (!options) return Object.freeze([])
+    const index = choices.findIndex(value => sameChoice(value, choice))
+    const action = (handlerKey: string, description: string): LauncherInternalAction => Object.freeze({ handlerKey, description,
+      argument: JSON.stringify({ installationId: choice.installationId, command: choice.command, ...(handlerKey === ADD_FALLBACK ? { digest } : {}) }) })
+    if (index < 0) return Object.freeze(digest && choices.length < LAUNCHER_MAX_COMMAND_FALLBACKS ? [action(ADD_FALLBACK, 'Add to Fallbacks')] : [])
+    return Object.freeze([action(REMOVE_FALLBACK, 'Remove From Fallbacks'), ...(index > 0 ? [action(MOVE_UP, 'Move Fallback Up')] : []),
+      ...(index < choices.length - 1 ? [action(MOVE_DOWN, 'Move Fallback Down')] : [])])
+  }
+  const row = (installationId: string, title: string, command: AvailableCommand, choices?: readonly LauncherCommandFallback[], fallback = false): LauncherInternalResultItem => {
+    const actions = command.mode !== 'menu-bar' && choices ? choiceActions({ installationId, command: command.command }, choices, command.launch.digest) : []
+    return Object.freeze({
+      id: `${fallback ? 'user-raycast-fallback' : 'user-raycast'}:${installationId}:${command.command}`,
+      name: command.launch.title, description: command.launch.subtitle || title, details: title,
+      sourceExtension: USER_RAYCAST_SEARCH_SOURCE, imageKey: 'ueli-command', commandInput: fallback ? 'fallback' : 'command',
+      ...(actions.length ? { additionalActions: actions } : {}),
+      defaultAction: Object.freeze({ argument: JSON.stringify({ installationId, digest: command.launch.digest, command: command.command }),
+        description: command.mode === 'menu-bar' ? 'Start Menu and Save Inputs' : fallback ? 'Use Search Text' : 'Open Command',
+        handlerKey: fallback ? USER_RAYCAST_FALLBACK_HANDLER : USER_RAYCAST_SEARCH_HANDLER, acceptsCommandInput: true }),
+    })
+  }
   return Object.freeze({
     get lastError() { return lastError },
     async loadIndexedItems(signal?: AbortSignal): Promise<readonly LauncherInternalResultItem[]> {
       const sequence = ++scanSequence
-      let scanError: string | undefined
+      ++fallbackSequence
+      let scanError: string | undefined, choices: readonly LauncherCommandFallback[] | undefined
+      try { choices = readChoices() } catch { scanError = 'Fallback choices could not be read. Review Settings.' }
       const current = () => { if (signal?.aborted || sequence !== scanSequence) throw new Error('Installed command search was canceled') }
       try {
         current()
         const items: LauncherInternalResultItem[] = []
         for (const entry of catalog()?.iterateEntries() ?? []) {
           if (entry.inventory?.enabled) for (const command of entry.inventory.commands) {
-            if (!command.launch) { scanError = 'Some extension commands are unavailable. Review Extensions.'; continue }
-            items.push(Object.freeze({
-              id: `user-raycast:${entry.id}:${command.command}`,
-              name: command.launch.title,
-              description: command.launch.subtitle || entry.inventory.candidate.title,
-              details: entry.inventory.candidate.title,
-              sourceExtension: USER_RAYCAST_SEARCH_SOURCE,
-              imageKey: 'ueli-command',
-              commandInput: 'command' as const,
-              defaultAction: Object.freeze({ argument: JSON.stringify({ installationId: entry.id, digest: command.launch.digest, command: command.command }), description: command.mode === 'menu-bar' ? 'Start Menu and Save Inputs' : 'Open Command', handlerKey: USER_RAYCAST_SEARCH_HANDLER, acceptsCommandInput: true }),
-            }))
+            if (!command.launch) { scanError ??= 'Some extension commands are unavailable. Review Extensions.'; continue }
+            items.push(row(entry.id, entry.inventory.candidate.title, command, choices))
           }
-          await setImmediate()
-          current()
+          await setImmediate(); current()
         }
-        current()
-        lastError = scanError
+        current(); lastError = scanError
         return Object.freeze(items)
       } catch {
-        current()
-        lastError = 'Installed commands could not be read. Review Extensions.'
+        current(); lastError = 'Installed commands could not be read. Review Extensions.'
         return Object.freeze([])
       }
     },
+    async searchFallbacks(query: string): Promise<readonly LauncherInternalResultItem[]> {
+      const sequence = ++fallbackSequence, choices = readChoices()
+      if (typeof query !== 'string' || !query.trim() || !query.isWellFormed() || query.includes('\0') || query.length > 512) return Object.freeze([])
+      const current = () => { if (sequence !== fallbackSequence) throw Error('Fallback search was canceled') }
+      const rows = new Map<LauncherCommandFallback, LauncherInternalResultItem>(), remaining = new Set(choices.map(choice => choice.installationId))
+      for (const installationId of remaining) {
+        let inventory
+        try { inventory = catalog()?.entry(installationId).inventory } catch { /* Preserve a removable choice when its installation is unavailable. */ }
+        for (const choice of choices.filter(choice => choice.installationId === installationId)) {
+          const command = inventory?.commands.find(command => command.command === choice.command)
+          if (inventory?.enabled && command?.launch && command.mode !== 'menu-bar') rows.set(choice, row(choice.installationId, inventory.candidate.title, command, choices, true))
+          else {
+            const actions = choiceActions(choice, choices)
+            rows.set(choice, Object.freeze({ id: `user-raycast-fallback:${choice.installationId}:${choice.command}`, name: `${choice.command} (Unavailable)`,
+              description: 'Remove this fallback or review Extensions.', sourceExtension: USER_RAYCAST_SEARCH_SOURCE, imageKey: 'ueli-command',
+              defaultAction: actions[0]!, ...(actions.length > 1 ? { additionalActions: actions.slice(1) } : {}) }))
+          }
+        }
+        await setImmediate(); current()
+      }
+      return Object.freeze(choices.map(choice => rows.get(choice)!))
+    },
+    executeAction(record: LauncherActionRecord): Promise<boolean> {
+      if (![ADD_FALLBACK, REMOVE_FALLBACK, MOVE_UP, MOVE_DOWN].includes(record.handlerKey)) return Promise.resolve(false)
+      const pending = mutationTail.then(async () => {
+        if (!options || record.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE || record.acceptsCommandInput) throw Error('Fallback settings are unavailable')
+        const target = targetFrom(record.argument, record.handlerKey === ADD_FALLBACK), choices = readChoices(), next = [...choices]
+        const index = choices.findIndex(choice => sameChoice(choice, target))
+        if (record.handlerKey === ADD_FALLBACK) {
+          if (record.isDefaultAction || index >= 0 || next.length >= LAUNCHER_MAX_COMMAND_FALLBACKS || resolveTarget(target).mode === 'menu-bar') throw Error('Fallback command changed or is unavailable')
+          next.push(Object.freeze({ installationId: target.installationId, command: target.command }))
+        } else {
+          if (index < 0) throw Error('Fallback choice changed; refresh search again')
+          if (record.handlerKey === REMOVE_FALLBACK) next.splice(index, 1)
+          else {
+            const adjacent = index + (record.handlerKey === MOVE_UP ? -1 : 1)
+            if (adjacent < 0 || adjacent >= next.length) throw Error('Fallback order changed; refresh search again')
+            ;[next[index], next[adjacent]] = [next[adjacent]!, next[index]!]
+          }
+        }
+        await options.writeFallbacks(Object.freeze(next))
+        return true
+      })
+      mutationTail = pending.catch(() => undefined)
+      return pending
+    },
     inspect(record: LauncherActionRecord) {
       const target = resolve(record)
-      return Object.freeze({ installationId: target.installationId, launch: target.launch, fallback: false, ...(target.mode === 'menu-bar' ? { savesInputs: true as const } : {}) })
+      return Object.freeze({ installationId: target.installationId, launch: target.launch, fallback: target.fallback, ...(target.mode === 'menu-bar' ? { savesInputs: true as const } : {}) })
     },
     resolve,
   })

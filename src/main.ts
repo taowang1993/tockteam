@@ -209,7 +209,8 @@ import type { LauncherLocalExtensionSettings } from './launcher-local-extension-
 import { isLauncherRendererSettingValue } from './launcher-settings-contract.ts'
 import { LAUNCHER_COMPOSITION, LAUNCHER_HIDE_WINDOW_ON_DEFAULT, normalizeLauncherLocale, type LauncherLocale, type LauncherProviderStatus } from './launcher-contract.ts'
 import { registerLauncherIpcHandlers } from './launcher-ipc.ts'
-import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_SEARCH_SOURCE } from './user-raycast-launcher-search.ts'
+import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SEARCH_SOURCE } from './user-raycast-launcher-search.ts'
+import { LAUNCHER_COMMAND_FALLBACK_SETTING } from './launcher-command-fallbacks.ts'
 import {
   executeTockTeamDestination,
   createTockTeamDestinationResults,
@@ -2758,7 +2759,16 @@ function initializeLauncher(): void {
       catch (error) { appendLog('desktop', `Bundled ${name} activation failed: ${error instanceof Error ? error.message.slice(0, 512) : String(error).slice(0, 512)}`) }
     }
   })
-  const userRaycastSearch = createUserRaycastLauncherSearch(() => userRaycastCatalog)
+  const userRaycastSearch = createUserRaycastLauncherSearch(() => userRaycastCatalog, {
+    readFallbacks: () => repository.getSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, []),
+    writeFallbacks: async choices => await runLauncherSettingsOperation(
+      async () => await runLauncherMutation('launcher-command-fallback-mutation', async signal => {
+        await repository.updateSetting(LAUNCHER_COMMAND_FALLBACK_SETTING, choices, signal)
+        assertLauncherSignal(signal)
+      }),
+      { mutation: true },
+    ),
+  })
   const coreSearch = createLauncherCoreSearch({
     initialExcludedItemIds: repository.getSetting('searchEngine.excludedItems', []),
     initialFavoriteItemIds: repository.getSetting('favorites', []),
@@ -2784,6 +2794,7 @@ function initializeLauncher(): void {
           : { lastError: networkResults.lastError }),
       })
     },
+    searchFallbacks: searchTerm => userRaycastSearch.searchFallbacks(searchTerm),
     getIndexedError: () => userRaycastSearch.lastError,
     persistIndex: async items => { await repository.writeIndex(items.filter(item => item.sourceExtension !== USER_RAYCAST_SEARCH_SOURCE)) },
     persistUsage: async (itemId, timestamp) => { await repository.recordUsage(itemId, timestamp) },
@@ -2801,7 +2812,7 @@ function initializeLauncher(): void {
   let controller: LauncherOverlayController | undefined
   const actions = new LauncherActionStore({
     // Installed no-view commands may clear root search before their SDK call returns.
-    allowSearchWhileActive: record => record.handlerKey === USER_RAYCAST_SEARCH_HANDLER && record.acceptsCommandInput === true,
+    allowSearchWhileActive: record => (record.handlerKey === USER_RAYCAST_SEARCH_HANDLER || record.handlerKey === USER_RAYCAST_FALLBACK_HANDLER) && record.acceptsCommandInput === true,
     ...(launcherWorkflowFixtureActionTtlMs === undefined ? {} : { ttlMsForSource: sourceExtension => sourceExtension === 'Workflow' ? launcherWorkflowFixtureActionTtlMs : undefined }),
     cancel: async record => await workflow.cancelAction(record),
     onSuccessfulDefaultAction: async record => {
@@ -2809,13 +2820,17 @@ function initializeLauncher(): void {
       await coreSearch.recordUsage(record.resultItemId)
     },
     execute: async (record, commandInput) => {
-      if (commandInput !== undefined && record.handlerKey !== USER_RAYCAST_SEARCH_HANDLER) throw new Error('This action does not accept command inputs')
-      if (record.handlerKey === USER_RAYCAST_SEARCH_HANDLER) {
+      if (commandInput !== undefined && record.handlerKey !== USER_RAYCAST_SEARCH_HANDLER && record.handlerKey !== USER_RAYCAST_FALLBACK_HANDLER) throw new Error('This action does not accept command inputs')
+      if (record.handlerKey === USER_RAYCAST_SEARCH_HANDLER || record.handlerKey === USER_RAYCAST_FALLBACK_HANDLER) {
         if (!userRaycast || userRaycastSelection?.busy || userRaycastSourceBusy || quitting) throw new Error('Installed commands are unavailable or busy')
         const target = userRaycastSearch.resolve(record)
-        if (commandInput?.fallbackText !== undefined) throw new Error('This is not a fallback command action')
+        if (target.fallback ? !commandInput?.fallbackText?.trim() || commandInput.fallbackText.length > 512 : commandInput?.fallbackText !== undefined) throw new Error('Fallback commands require bounded search text; ordinary commands do not accept it')
         await userRaycast.startInstalledCommand(record.owner, target.install, target.command, commandInput, target.digest)
         restoreUserRaycastMenus()
+        return launcherActionCompletion(true)
+      }
+      if (['user-raycast-add-fallback', 'user-raycast-remove-fallback', 'user-raycast-fallback-up', 'user-raycast-fallback-down'].includes(record.handlerKey)) {
+        await userRaycastSearch.executeAction(record)
         return launcherActionCompletion(true)
       }
       const trustedCommand = trustedRaycastCommands.find(command => command.handler === record.handlerKey)
