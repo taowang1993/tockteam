@@ -1,0 +1,4616 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "6506f8939a61ee81d85192e678391260bc068783",
+  "maintenanceCommit": "8bfdec1ec34369fe7749c8bc565719d783bd25e6",
+  "sourceCommit": "852432fff3e77bbd149829b42ce2c937d940a7b0",
+  "beads": "tockteam-qwzg.8.7.10.3.1",
+  "sources": [
+    {
+      "path": "src/user-raycast-child.ts",
+      "sha256": "f32fb1bf725a694d9886b38cdec101799be3a0bbc4c76334d8012a6000f9f3ad"
+    },
+    {
+      "path": "src/user-raycast-grid-content.ts",
+      "sha256": "e54c5c9cb2544f01e7c843d17ef4a96f5507621811beb3e16c71da3d5925c63c"
+    },
+    {
+      "path": "src/user-raycast-grid-image-renderer.ts",
+      "sha256": "2a0cca260dd3880ec4794919a382148ddb0db76b9c4b24e9cdb0170242760687"
+    },
+    {
+      "path": "src/user-raycast-item-icon.ts",
+      "sha256": "a938b3e306456083b7ec090c8e8d9d797f66c1e02eea5b21f7fde5fb0168397e"
+    },
+    {
+      "path": "tests/user-raycast-action-images.test.ts",
+      "sha256": "8e843202d55611eaf3d08d8b95ede9e9ef8893d2279b0f607c202de50533d062"
+    },
+    {
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "sha256": "8b70857d21a22a1fee5a478dc011379c5cb293cc742c1f9db0a7cd19b9aaf79e"
+    },
+    {
+      "path": "tests/user-raycast-detail-images-renderer.test.ts",
+      "sha256": "e302acb89c62c1049b97559db6d74b47461885dd8635e04be4dd6c1d74a94dc9"
+    },
+    {
+      "path": "tests/user-raycast-detail-renderer.test.ts",
+      "sha256": "912d8218daf711da7cb4cb37c5455690506349cb7a1cad76a38ff6ebb697d11c"
+    },
+    {
+      "path": "tests/user-raycast-dropdown-image-boundaries.test.ts",
+      "sha256": "507a773c345fc515eed298be7082604abe1bd9b00ffc3dec4e589ecf3adb7ec8"
+    },
+    {
+      "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+      "sha256": "7029bfb6598c7003ea3a9ff64d00b653d3019719f0f8ac5d23664555854605a5"
+    },
+    {
+      "path": "tests/user-raycast-empty-image-boundaries.test.ts",
+      "sha256": "0a2a44af6b5553f560e19efbbe9252f806bc6cd8d0c470de704855fe73440b2b"
+    },
+    {
+      "path": "tests/user-raycast-empty-images-renderer.test.ts",
+      "sha256": "f1542db91b88b2f4faf7a9d94887434734aac59171b2c50cae060e6f8ff330a1"
+    },
+    {
+      "path": "tests/user-raycast-form-choice-image-boundaries.test.ts",
+      "sha256": "183747c6962aa7c85dba7b58ee4605036b74281d815de4a632b74dfab3e9bd11"
+    },
+    {
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "sha256": "13b2e49362570fe6f2819d44987b1a91f3a239e02e5f59d2dc221b1983edaa71"
+    },
+    {
+      "path": "tests/user-raycast-list-images.test.ts",
+      "sha256": "46bba98278450734eda8fd935ddee323778d7b04c5eb0e66aada89e174093b1f"
+    },
+    {
+      "path": "src/user-raycast-image-resource-target.ts",
+      "sha256": "007076ce1b4a74596cf504a8c09b6a0fe846503da3b9b9e46df99aab03562a0c"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-unhidden-alert.ts",
+      "sha256": "600d03463f495e5c282b91e5848390fd43faaacfed87950dc451a92fff9bcfa4"
+    },
+    {
+      "path": "tests/user-raycast-remote-image-packets.test.ts",
+      "sha256": "c42156e3b9703670c38a6ae78a07d4d70b7794588423809b1636b950d14ed207"
+    },
+    {
+      "path": "tests/user-raycast-remote-images-child.test.ts",
+      "sha256": "71e0a8730cdfa00fc48f732793269994b499345d31bbbac8eb92bf7e612e073a"
+    }
+  ],
+  "reference": {
+    "revision": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+    "sdkVersion": "2.0.3",
+    "path": "/Users/taowang/research/launcher/tinycast/docs/features/extensions.md",
+    "sha256": "e7ffaf9168d5f3f4f0085ae94d3e58ae7385a03349ec1d42af7c91dffff44aab",
+    "scope": "Documented extension API/render/lifecycle behavior, independent implementation; no universal Store promise or copying Tinycast UI/runtime"
+  },
+  "verification": {
+    "sourceCommit": "852432fff3e77bbd149829b42ce2c937d940a7b0",
+    "evidence": ".beads/reports/2026-10-19-raycast-remote-images.md",
+    "proof": ".beads/reports/2026-10-19-raycast-remote-images.json",
+    "focused": "16/16 exit0, final3",
+    "related": "151/151 exit0",
+    "independent": "64/64 exit0 before final test-only barrier strengthening, then targeted omission 1/1 exit0",
+    "types": "global tsc --noEmit exit0 parent final3 and independent omission final",
+    "countsOverlap": true,
+    "frozenHashesMatched": 19,
+    "reviewReferences": [
+      "code-simplification.md",
+      "security-and-hardening.md",
+      "performance-optimization.md"
+    ],
+    "sourceAcceptance": true,
+    "browserPaint": false,
+    "screenshot": false,
+    "finder": false,
+    "confirmationRemote": false,
+    "nativeMenuRemote": false,
+    "installed": false,
+    "fullAcceptance": false
+  },
+  "scope": "General HTTP(S) ImageLike in Grid and shared browser item icons using the existing single private child image resource pool. Ready inert data or loading/unavailable state, current-tree cancellation, shared Markdown resources and optional artwork budgets.",
+  "runtime": {
+    "version": "v24.20.0",
+    "sqlite": "3.53.4",
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "bounds": {
+    "imageBytes": 65536,
+    "cumulativeActiveBodyProcessingBytes": 262144,
+    "retainedImageBytes": 262144,
+    "privateDistinctTargets": 256,
+    "privateTargetKeyUtf8Bytes": 262144,
+    "projectionTextBytes": 262144,
+    "frameBytes": 1048576,
+    "concurrentFetches": 4,
+    "redirectLimit": 5,
+    "admissionDeadlineMs": 15000
+  },
+  "confirmedFindingsTotal": 0,
+  "unresolvedConfirmedFindings": 0,
+  "reviewReferencesApplied": [
+    "code-simplification.md",
+    "security-and-hardening.md",
+    "performance-optimization.md"
+  ],
+  "receipts": [
+    {
+      "label": "raycast-remote-image-omission-independent-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46683,
+        "rootGroup": 46685,
+        "log": "/tmp/raycast-remote-image-omission-independent-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "71e0a8730cdfa00fc48f732793269994b499345d31bbbac8eb92bf7e612e073a"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "--test-name-pattern=a generic image packet omitted for text-budget pressure never starts its optional download",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-image-omission-independent-20261019.log",
+        "sha256": "1e827c8debca404253fff165b79629b98d9103d248dba4e6f800cc6e6ce17d43",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        46689
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-4J61Cc",
+          "dev": 16777234,
+          "ino": 477378270
+        }
+      ],
+      "independentlyAudited": true
+    },
+    {
+      "label": "raycast-remote-image-omission-types-independent-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46682,
+        "rootGroup": 46684,
+        "log": "/tmp/raycast-remote-image-omission-types-independent-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-image-omission-types-independent-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {}
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": true
+    },
+    {
+      "label": "raycast-remote-images-baseline-feedback-20261019",
+      "observedExitCode": 1,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 45345,
+        "rootGroup": 45346,
+        "log": "/tmp/raycast-remote-images-baseline-feedback-20261019.log",
+        "files": [
+          "tests/user-raycast-list-images.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-list-images.test.ts",
+            "sha256": "20ddf6a7308071b3685325f45d57bbfde6f40e8a012e99bf03a2f1c881bb44b8"
+          }
+        ],
+        "args": [
+          "--import",
+          "/tmp/tockteam-remote-images-baseline-20261019.mjs",
+          "--test",
+          "--test-name-pattern",
+          "public List item icons use bounded",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-list-images.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-baseline-feedback-20261019.log",
+        "sha256": "32ca73b30bc486b181dcd7a5dd4f88ef7077981a2327ac04020f5f0efd83497d",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-child-green-20261019-a",
+      "observedExitCode": 1,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 45114,
+        "rootGroup": 45115,
+        "log": "/tmp/raycast-remote-images-child-green-20261019-a.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "e233ff11307489a408c4c545a7a61b94d8a8f12b7fda144d60efd06498fbe85d"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-child-green-20261019-a.log",
+        "sha256": "a79836d765e684dd76784e3df7adea81e03ab165c1cf2117f8eff5ed5c423997",
+        "counts": {
+          "tests": 4,
+          "pass": 3,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        45119,
+        45121,
+        45123,
+        45125
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Rl66p9",
+          "dev": 16777234,
+          "ino": 477150213
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-lyLoCB",
+          "dev": 16777234,
+          "ino": 477151112
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-si4h2M",
+          "dev": 16777234,
+          "ino": 477152011
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-HxsNU3",
+          "dev": 16777234,
+          "ino": 477152910
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-child-green-20261019-b",
+      "observedExitCode": null,
+      "exitEvidence": "Terminal code unavailable after handoff; log counts retained without inferring exit.",
+      "root": {
+        "wrapper": 45136,
+        "rootGroup": 45137,
+        "log": "/tmp/raycast-remote-images-child-green-20261019-b.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "b41eb1ab293c1d65385ce688d8da41c94d85bfe4d08f211bc490547ae89c731f"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-child-green-20261019-b.log",
+        "sha256": "1c0a25b55bcf9f4829b1e204b9a17a9a5f161b506b4565be8a1e89787600d712",
+        "counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        45141,
+        45143,
+        45145,
+        45147
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-iLMzUl",
+          "dev": 16777234,
+          "ino": 477153827
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-bmYyA9",
+          "dev": 16777234,
+          "ino": 477154729
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-f3gLuI",
+          "dev": 16777234,
+          "ino": 477155634
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-TsdS25",
+          "dev": 16777234,
+          "ino": 477156533
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-child-green-20261019-c",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 45198,
+        "rootGroup": 45199,
+        "log": "/tmp/raycast-remote-images-child-green-20261019-c.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "249e77bcb1b748d10a7f3952fe950cac3846042c5f8bb0b719adfc97eec37a16"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-child-green-20261019-c.log",
+        "sha256": "7a8912647c1e110aa5b4847538ca3c4bf8c2f1d6b77184f077bab7e7596f0e52",
+        "counts": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        45203,
+        45205,
+        45207,
+        45209,
+        45211
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-2mUAul",
+          "dev": 16777234,
+          "ino": 477157547
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-UNuEWC",
+          "dev": 16777234,
+          "ino": 477158446
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-mRCNYv",
+          "dev": 16777234,
+          "ino": 477159346
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-YTJFHm",
+          "dev": 16777234,
+          "ino": 477160245
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-seuk6B",
+          "dev": 16777234,
+          "ino": 477161144
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-child-green-20261019-d",
+      "observedExitCode": null,
+      "exitEvidence": "Terminal code unavailable after handoff; log counts retained without inferring exit.",
+      "root": {
+        "wrapper": 45502,
+        "rootGroup": 45503,
+        "log": "/tmp/raycast-remote-images-child-green-20261019-d.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "a94dc0c58b3e2f799b1182fa286acdbdfab8378ba96fde09896a879d8a09ab20"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-child-green-20261019-d.log",
+        "sha256": "098eae7176ac502c1a5e743f32d3eacbebcec2d7dd3b8cab8a5af4db829a5923",
+        "counts": {
+          "tests": 9,
+          "pass": 7,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        45507,
+        45509,
+        45511,
+        45513,
+        45515,
+        45527,
+        45529,
+        45531,
+        45533
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-x3Z5yi",
+          "dev": 16777234,
+          "ino": 477162463
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-kdXCor",
+          "dev": 16777234,
+          "ino": 477163368
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-hmr2qi",
+          "dev": 16777234,
+          "ino": 477164273
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-85LUoA",
+          "dev": 16777234,
+          "ino": 477165178
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-sZl8r1",
+          "dev": 16777234,
+          "ino": 477166083
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-FCfqmG",
+          "dev": 16777234,
+          "ino": 477166990
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-kGiiB5",
+          "dev": 16777234,
+          "ino": 477167895
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Rj41GY",
+          "dev": 16777234,
+          "ino": 477168800
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-xvLQ8U",
+          "dev": 16777234,
+          "ino": 477169705
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-child-green-20261019-e",
+      "observedExitCode": 1,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 45716,
+        "rootGroup": 45718,
+        "log": "/tmp/raycast-remote-images-child-green-20261019-e.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "1c2ddfce8ec8c505fd67e4159bc5b7b3bde0b7f1db6f266aed4d5af39215b449"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-child-green-20261019-e.log",
+        "sha256": "a88bcac3fa9a7e09ab6bc8983298c2fbe30c12ead26e14f39f6fa3680e50aac4",
+        "counts": {
+          "tests": 10,
+          "pass": 9,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        45725,
+        45729,
+        45733,
+        45738,
+        45743,
+        45758,
+        45768,
+        45772,
+        45777,
+        45782,
+        45789
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-uvggHV",
+          "dev": 16777234,
+          "ino": 477209649
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-vX8Wl9",
+          "dev": 16777234,
+          "ino": 477211543
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-UGeZhT",
+          "dev": 16777234,
+          "ino": 477213817
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-MOAiLm",
+          "dev": 16777234,
+          "ino": 477215834
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-WLEFUA",
+          "dev": 16777234,
+          "ino": 477217596
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-1ThJsa",
+          "dev": 16777234,
+          "ino": 477223365
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-qW97xK",
+          "dev": 16777234,
+          "ino": 477227140
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-8Jltxh",
+          "dev": 16777234,
+          "ino": 477229044
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-PmsGNY",
+          "dev": 16777234,
+          "ino": 477231532
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-GYVC3K",
+          "dev": 16777234,
+          "ino": 477233298
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-w1qo4Y",
+          "dev": 16777234,
+          "ino": 477235171
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-child-green-20261019-f",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 45821,
+        "rootGroup": 45822,
+        "log": "/tmp/raycast-remote-images-child-green-20261019-f.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "85d22e43ec459443b1f8c4da54aaa154020aff45e7f1fae36fa596686da99b10"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "--test-name-pattern=generic image packet omitted",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-child-green-20261019-f.log",
+        "sha256": "94f932f85116afb120feecff73612928958e1f17ffd0155ae8fa4cbf296244a0",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        45830
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-W8PYrt",
+          "dev": 16777234,
+          "ino": 477241182
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-child-green-20261019-g",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 45834,
+        "rootGroup": 45835,
+        "log": "/tmp/raycast-remote-images-child-green-20261019-g.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "85d22e43ec459443b1f8c4da54aaa154020aff45e7f1fae36fa596686da99b10"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-child-green-20261019-g.log",
+        "sha256": "3fb9bda33a34ec83b86fffd6e6bc34006d12daa87933a7dac97bfc450c3f3a68",
+        "counts": {
+          "tests": 10,
+          "pass": 10,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        45839,
+        45841,
+        45843,
+        45845,
+        45850,
+        45852,
+        45854,
+        45856,
+        45859,
+        45872,
+        45874
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-cSurYK",
+          "dev": 16777234,
+          "ino": 477242092
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-i85AHJ",
+          "dev": 16777234,
+          "ino": 477242999
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-UU0x0A",
+          "dev": 16777234,
+          "ino": 477243904
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-80Z0rT",
+          "dev": 16777234,
+          "ino": 477244810
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-5KAPO9",
+          "dev": 16777234,
+          "ino": 477245716
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-fa3uot",
+          "dev": 16777234,
+          "ino": 477246622
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-xTdUQS",
+          "dev": 16777234,
+          "ino": 477247527
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-x5myG5",
+          "dev": 16777234,
+          "ino": 477248432
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-c3VADd",
+          "dev": 16777234,
+          "ino": 477249337
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-fHQFFW",
+          "dev": 16777234,
+          "ino": 477250249
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-l8gzBt",
+          "dev": 16777234,
+          "ino": 477251154
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-child-green-parent-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 44612,
+        "rootGroup": 44613,
+        "log": "/tmp/raycast-remote-images-child-green-parent-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "36bbee24dfb1ae547c755596f32131ff36a13a2eacd7deee6b9a4cb5e8b34c9b"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-child-green-parent-20261019.log",
+        "sha256": "2455035a9d81332290eceeddd0db72da0dda0c57b33e5870915ddefeae36cff6",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        44617
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-3dgdqa",
+          "dev": 16777234,
+          "ino": 477137353
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-child-red-20261019",
+      "observedExitCode": 1,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 44127,
+        "rootGroup": 44128,
+        "log": "/tmp/raycast-remote-images-child-red-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "36bbee24dfb1ae547c755596f32131ff36a13a2eacd7deee6b9a4cb5e8b34c9b"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-child-red-20261019.log",
+        "sha256": "c96db74a0e4627f6a9c08bc85c9631cd6a2b5824afeb8d836caeb0261976d4ee",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        44132
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-ikEllD",
+          "dev": 16777234,
+          "ino": 477135643
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-final-focused-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46092,
+        "rootGroup": 46098,
+        "log": "/tmp/raycast-remote-images-final-focused-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-image-packets.test.ts",
+            "sha256": "c42156e3b9703670c38a6ae78a07d4d70b7794588423809b1636b950d14ed207"
+          },
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "85d22e43ec459443b1f8c4da54aaa154020aff45e7f1fae36fa596686da99b10"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-final-focused-20261019.log",
+        "sha256": "0d121374b8e7e4caa9c6bd644f9d262500a48891f3e302b26c712116d1098b69",
+        "counts": {
+          "tests": 16,
+          "pass": 16,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        46109,
+        46113,
+        46116,
+        46124,
+        46131,
+        46158,
+        46178,
+        46190,
+        46197,
+        46209,
+        46219
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-7Ml7ND",
+          "dev": 16777234,
+          "ino": 477252463
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-mcuJZU",
+          "dev": 16777234,
+          "ino": 477254275
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-MNvCGa",
+          "dev": 16777234,
+          "ino": 477255180
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-bgJ7C3",
+          "dev": 16777234,
+          "ino": 477256177
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-wih0PN",
+          "dev": 16777234,
+          "ino": 477258780
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-dX56KD",
+          "dev": 16777234,
+          "ino": 477268514
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-b4rmis",
+          "dev": 16777234,
+          "ino": 477277161
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-jQjebU",
+          "dev": 16777234,
+          "ino": 477281012
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-qLJbtI",
+          "dev": 16777234,
+          "ino": 477284515
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-uYUnAT",
+          "dev": 16777234,
+          "ino": 477287559
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-VSBPFL",
+          "dev": 16777234,
+          "ino": 477291334
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-final-focused2-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46399,
+        "rootGroup": 46406,
+        "log": "/tmp/raycast-remote-images-final-focused2-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-image-packets.test.ts",
+            "sha256": "c42156e3b9703670c38a6ae78a07d4d70b7794588423809b1636b950d14ed207"
+          },
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "b0e647eaa43ed8ec2d213042bea6898a6dc92e61ea55487486c469ebf0e5082d"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-final-focused2-20261019.log",
+        "sha256": "88d566172a800b3b666b3db2b26decdac28b09f67d7a696ac7afe4498aba1c7f",
+        "counts": {
+          "tests": 16,
+          "pass": 16,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        46411,
+        46415,
+        46417,
+        46419,
+        46421,
+        46434,
+        46436,
+        46438,
+        46440,
+        46442,
+        46444
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-gierrU",
+          "dev": 16777234,
+          "ino": 477346280
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-mBnQvI",
+          "dev": 16777234,
+          "ino": 477347185
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-zFlnVU",
+          "dev": 16777234,
+          "ino": 477348091
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-2ikZEc",
+          "dev": 16777234,
+          "ino": 477348996
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-SYSGCl",
+          "dev": 16777234,
+          "ino": 477349902
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-0IXD7x",
+          "dev": 16777234,
+          "ino": 477350814
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-QOQa2D",
+          "dev": 16777234,
+          "ino": 477351721
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-bSJ3Zk",
+          "dev": 16777234,
+          "ino": 477352626
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-A5ErzE",
+          "dev": 16777234,
+          "ino": 477353531
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-362ZQa",
+          "dev": 16777234,
+          "ino": 477354437
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-d2nLZM",
+          "dev": 16777234,
+          "ino": 477355342
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-final-focused3-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46624,
+        "rootGroup": 46628,
+        "log": "/tmp/raycast-remote-images-final-focused3-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-image-packets.test.ts",
+            "sha256": "c42156e3b9703670c38a6ae78a07d4d70b7794588423809b1636b950d14ed207"
+          },
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "71e0a8730cdfa00fc48f732793269994b499345d31bbbac8eb92bf7e612e073a"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=2",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-final-focused3-20261019.log",
+        "sha256": "471fcc4d1bbef4974ac34bd0afce0a8ee081409c0294eef0b878f3ab3defe832",
+        "counts": {
+          "tests": 16,
+          "pass": 16,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        46633,
+        46635,
+        46637,
+        46639,
+        46641,
+        46643,
+        46648,
+        46650,
+        46652,
+        46654,
+        46656
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-dYt1iR",
+          "dev": 16777234,
+          "ino": 477368241
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-SBmpud",
+          "dev": 16777234,
+          "ino": 477369146
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-bh883N",
+          "dev": 16777234,
+          "ino": 477370051
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Wx2Ues",
+          "dev": 16777234,
+          "ino": 477370956
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-9E5oIq",
+          "dev": 16777234,
+          "ino": 477371863
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-jQGqXk",
+          "dev": 16777234,
+          "ino": 477372770
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-LwMjdl",
+          "dev": 16777234,
+          "ino": 477373690
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-keWBJs",
+          "dev": 16777234,
+          "ino": 477374595
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-xSLhTt",
+          "dev": 16777234,
+          "ino": 477375501
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Ma7pOA",
+          "dev": 16777234,
+          "ino": 477376407
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-V5KOPG",
+          "dev": 16777234,
+          "ino": 477377313
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-final-related-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46091,
+        "rootGroup": 46097,
+        "log": "/tmp/raycast-remote-images-final-related-20261019.log",
+        "files": [
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-images.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-detail-images-renderer.test.ts",
+          "tests/user-raycast-markdown-image-resources.test.ts",
+          "tests/user-raycast-markdown-images.test.ts",
+          "tests/user-raycast-markdown-images-child.test.ts",
+          "tests/user-raycast-action-images-child.test.ts",
+          "tests/user-raycast-dropdown-images-child.test.ts",
+          "tests/user-raycast-empty-images-child.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-empty-images-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts",
+          "tests/user-raycast-detail-renderer.test.ts",
+          "tests/user-raycast-dropdown-image-boundaries.test.ts",
+          "tests/user-raycast-form-choice-image-boundaries.test.ts",
+          "tests/user-raycast-empty-image-boundaries.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-grid-content.test.ts",
+            "sha256": "13b2e49362570fe6f2819d44987b1a91f3a239e02e5f59d2dc221b1983edaa71"
+          },
+          {
+            "path": "tests/user-raycast-grid-images.test.ts",
+            "sha256": "01b450d0786ab76622c7db5bff66dd30aa98c526d3cd4efb5aada052dcb853e9"
+          },
+          {
+            "path": "tests/user-raycast-list-images.test.ts",
+            "sha256": "46bba98278450734eda8fd935ddee323778d7b04c5eb0e66aada89e174093b1f"
+          },
+          {
+            "path": "tests/user-raycast-detail-images-renderer.test.ts",
+            "sha256": "e302acb89c62c1049b97559db6d74b47461885dd8635e04be4dd6c1d74a94dc9"
+          },
+          {
+            "path": "tests/user-raycast-markdown-image-resources.test.ts",
+            "sha256": "201dc1b417ee73571cb088438c40e44af5193d29452d0dcbb322fa3640839db0"
+          },
+          {
+            "path": "tests/user-raycast-markdown-images.test.ts",
+            "sha256": "27523b9c37a32e2249c2ef58f40d4bab386b7fdfc1b0ff6587f2fb85c84cede9"
+          },
+          {
+            "path": "tests/user-raycast-markdown-images-child.test.ts",
+            "sha256": "817c238e061dae3f294d90e54ed9b874a7530285fa8c4e4e5ee350fb400412e5"
+          },
+          {
+            "path": "tests/user-raycast-action-images-child.test.ts",
+            "sha256": "1f1d23ff0598f8ca992a9b831330546ff2db50cb4ba08c00fed4e569e1f7607f"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-images-child.test.ts",
+            "sha256": "b4de3c2521cc6d04c935403fa2dbe278810238148e62629bbf40db7f45a53bd9"
+          },
+          {
+            "path": "tests/user-raycast-empty-images-child.test.ts",
+            "sha256": "63fdd4e6c034fbe38494b5a5f83df974359f623a5cfa8ef6929dc5131dcb89b8"
+          },
+          {
+            "path": "tests/user-raycast-action-images.test.ts",
+            "sha256": "8e843202d55611eaf3d08d8b95ede9e9ef8893d2279b0f607c202de50533d062"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+            "sha256": "7029bfb6598c7003ea3a9ff64d00b653d3019719f0f8ac5d23664555854605a5"
+          },
+          {
+            "path": "tests/user-raycast-empty-images-renderer.test.ts",
+            "sha256": "f1542db91b88b2f4faf7a9d94887434734aac59171b2c50cae060e6f8ff330a1"
+          },
+          {
+            "path": "tests/user-raycast-collection-renderer.test.ts",
+            "sha256": "8b70857d21a22a1fee5a478dc011379c5cb293cc742c1f9db0a7cd19b9aaf79e"
+          },
+          {
+            "path": "tests/user-raycast-detail-renderer.test.ts",
+            "sha256": "912d8218daf711da7cb4cb37c5455690506349cb7a1cad76a38ff6ebb697d11c"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-image-boundaries.test.ts",
+            "sha256": "507a773c345fc515eed298be7082604abe1bd9b00ffc3dec4e589ecf3adb7ec8"
+          },
+          {
+            "path": "tests/user-raycast-form-choice-image-boundaries.test.ts",
+            "sha256": "183747c6962aa7c85dba7b58ee4605036b74281d815de4a632b74dfab3e9bd11"
+          },
+          {
+            "path": "tests/user-raycast-empty-image-boundaries.test.ts",
+            "sha256": "0a2a44af6b5553f560e19efbbe9252f806bc6cd8d0c470de704855fe73440b2b"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=3",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-images.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-detail-images-renderer.test.ts",
+          "tests/user-raycast-markdown-image-resources.test.ts",
+          "tests/user-raycast-markdown-images.test.ts",
+          "tests/user-raycast-markdown-images-child.test.ts",
+          "tests/user-raycast-action-images-child.test.ts",
+          "tests/user-raycast-dropdown-images-child.test.ts",
+          "tests/user-raycast-empty-images-child.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-empty-images-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts",
+          "tests/user-raycast-detail-renderer.test.ts",
+          "tests/user-raycast-dropdown-image-boundaries.test.ts",
+          "tests/user-raycast-form-choice-image-boundaries.test.ts",
+          "tests/user-raycast-empty-image-boundaries.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-final-related-20261019.log",
+        "sha256": "944f8d28e552fee37fb76b20b7eb026f508d7a0f8f05feb5ce8752f87d696a24",
+        "counts": {
+          "tests": 151,
+          "pass": 151,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        46108,
+        46122,
+        46129,
+        46134,
+        46139,
+        46146,
+        46152,
+        46159,
+        46165,
+        46171,
+        46179,
+        46187,
+        46195,
+        46201,
+        46210,
+        46218,
+        46228,
+        46234,
+        46243,
+        46250,
+        46257,
+        46127,
+        46138,
+        46144,
+        46150,
+        46157,
+        46164,
+        46170,
+        46177,
+        46185,
+        46193,
+        46199,
+        46207,
+        46216,
+        46227,
+        46233,
+        46242,
+        46247,
+        46252,
+        46258,
+        46263,
+        46267,
+        46271,
+        46276,
+        46280,
+        46287,
+        46296,
+        46145,
+        46151,
+        46160,
+        46166,
+        46172,
+        46180,
+        46211,
+        46220,
+        46229,
+        46235,
+        46244,
+        46249,
+        46255,
+        46262,
+        46266,
+        46270,
+        46275,
+        46279,
+        46286,
+        46295,
+        46299,
+        46302,
+        46315,
+        46321,
+        46328,
+        46332,
+        46338,
+        46344,
+        46349,
+        46353,
+        46356,
+        46284,
+        46316,
+        46324,
+        46340,
+        46346
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-action-images-child-zREoXZ"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-image-boundary-moMhas"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-image-budget-6mAFqy"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-images-public-red-lqazAs"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-image-boundary-znXzWP"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-image-budget-hnsU4d"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-images-public-mYLUVp"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-boundary-ruYexB"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-budget-rW8KvP"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-aHmpk2"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-rLWkb3"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-wudJbk"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-Sf8vqc"
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-final-types-20261019",
+      "observedExitCode": 2,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46093,
+        "rootGroup": 46096,
+        "log": "/tmp/raycast-remote-images-final-types-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-final-types-20261019.log",
+        "sha256": "facff515254eac3503f3049107ac2f9a580672476539aee50cc7cbec9c29e136",
+        "counts": {}
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-final-types2-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46398,
+        "rootGroup": 46405,
+        "log": "/tmp/raycast-remote-images-final-types2-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-final-types2-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {}
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-final-types3-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46625,
+        "rootGroup": 46627,
+        "log": "/tmp/raycast-remote-images-final-types3-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-final-types3-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {}
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-independent-final2-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46446,
+        "rootGroup": 46448,
+        "log": "/tmp/raycast-remote-images-independent-final2-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-images.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-action-images-child.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-image-packets.test.ts",
+            "sha256": "c42156e3b9703670c38a6ae78a07d4d70b7794588423809b1636b950d14ed207"
+          },
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "b0e647eaa43ed8ec2d213042bea6898a6dc92e61ea55487486c469ebf0e5082d"
+          },
+          {
+            "path": "tests/user-raycast-grid-content.test.ts",
+            "sha256": "13b2e49362570fe6f2819d44987b1a91f3a239e02e5f59d2dc221b1983edaa71"
+          },
+          {
+            "path": "tests/user-raycast-grid-images.test.ts",
+            "sha256": "01b450d0786ab76622c7db5bff66dd30aa98c526d3cd4efb5aada052dcb853e9"
+          },
+          {
+            "path": "tests/user-raycast-list-images.test.ts",
+            "sha256": "46bba98278450734eda8fd935ddee323778d7b04c5eb0e66aada89e174093b1f"
+          },
+          {
+            "path": "tests/user-raycast-action-images.test.ts",
+            "sha256": "8e843202d55611eaf3d08d8b95ede9e9ef8893d2279b0f607c202de50533d062"
+          },
+          {
+            "path": "tests/user-raycast-action-images-child.test.ts",
+            "sha256": "1f1d23ff0598f8ca992a9b831330546ff2db50cb4ba08c00fed4e569e1f7607f"
+          },
+          {
+            "path": "tests/user-raycast-image-browser-palette.test.ts",
+            "sha256": "30d7f7e76c4e526d2e3357773cce61e254a311d725c6ceb933c185b3e0ce3f5a"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-images.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-action-images-child.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-independent-final2-20261019.log",
+        "sha256": "42dc875c336789b81f5bb2012323354b8534f1de98f98a08346d8219ee453325",
+        "counts": {
+          "tests": 64,
+          "pass": 64,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        46455,
+        46459,
+        46467,
+        46469,
+        46471,
+        46473,
+        46475,
+        46479,
+        46481,
+        46483,
+        46485,
+        46487,
+        46489
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-action-images-child-ZyXxVg"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Fzn9Bo",
+          "dev": 16777234,
+          "ino": 477358080
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Zwo3Zp",
+          "dev": 16777234,
+          "ino": 477358985
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-xbiRau",
+          "dev": 16777234,
+          "ino": 477359890
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-y2HAvY",
+          "dev": 16777234,
+          "ino": 477360795
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-vqGVVd",
+          "dev": 16777234,
+          "ino": 477361702
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-n6KDhi",
+          "dev": 16777234,
+          "ino": 477362623
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-PrUg2J",
+          "dev": 16777234,
+          "ino": 477363531
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-xwweB3",
+          "dev": 16777234,
+          "ino": 477364436
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-OJadUw",
+          "dev": 16777234,
+          "ino": 477365351
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-OrU42i",
+          "dev": 16777234,
+          "ino": 477366256
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-ncBfNE",
+          "dev": 16777234,
+          "ino": 477367161
+        }
+      ],
+      "independentlyAudited": true
+    },
+    {
+      "label": "raycast-remote-images-independent-focused-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46307,
+        "rootGroup": 46310,
+        "log": "/tmp/raycast-remote-images-independent-focused-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-images.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-action-images-child.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-image-packets.test.ts",
+            "sha256": "c42156e3b9703670c38a6ae78a07d4d70b7794588423809b1636b950d14ed207"
+          },
+          {
+            "path": "tests/user-raycast-remote-images-child.test.ts",
+            "sha256": "85d22e43ec459443b1f8c4da54aaa154020aff45e7f1fae36fa596686da99b10"
+          },
+          {
+            "path": "tests/user-raycast-grid-content.test.ts",
+            "sha256": "13b2e49362570fe6f2819d44987b1a91f3a239e02e5f59d2dc221b1983edaa71"
+          },
+          {
+            "path": "tests/user-raycast-grid-images.test.ts",
+            "sha256": "01b450d0786ab76622c7db5bff66dd30aa98c526d3cd4efb5aada052dcb853e9"
+          },
+          {
+            "path": "tests/user-raycast-list-images.test.ts",
+            "sha256": "46bba98278450734eda8fd935ddee323778d7b04c5eb0e66aada89e174093b1f"
+          },
+          {
+            "path": "tests/user-raycast-action-images.test.ts",
+            "sha256": "8e843202d55611eaf3d08d8b95ede9e9ef8893d2279b0f607c202de50533d062"
+          },
+          {
+            "path": "tests/user-raycast-action-images-child.test.ts",
+            "sha256": "1f1d23ff0598f8ca992a9b831330546ff2db50cb4ba08c00fed4e569e1f7607f"
+          },
+          {
+            "path": "tests/user-raycast-image-browser-palette.test.ts",
+            "sha256": "30d7f7e76c4e526d2e3357773cce61e254a311d725c6ceb933c185b3e0ce3f5a"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=4",
+          "--test-timeout=90000",
+          "tests/user-raycast-remote-image-packets.test.ts",
+          "tests/user-raycast-remote-images-child.test.ts",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-images.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-action-images-child.test.ts",
+          "tests/user-raycast-image-browser-palette.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-independent-focused-20261019.log",
+        "sha256": "8dccef435557a49523b5b668cf46f17e4044e77dbca346b81178d70bfb20e6af",
+        "counts": {
+          "tests": 64,
+          "pass": 64,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        46322,
+        46329,
+        46342,
+        46348,
+        46352,
+        46357,
+        46361,
+        46363,
+        46365,
+        46367,
+        46369,
+        46371,
+        46373
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-action-images-child-M5n3kz"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-pSoaLN",
+          "dev": 16777234,
+          "ino": 477330994
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-dbsNzs",
+          "dev": 16777234,
+          "ino": 477334162
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-LkYmWn",
+          "dev": 16777234,
+          "ino": 477336332
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-5srOYh",
+          "dev": 16777234,
+          "ino": 477338146
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-BBJjL2",
+          "dev": 16777234,
+          "ino": 477339887
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-gKFarJ",
+          "dev": 16777234,
+          "ino": 477340797
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-B0lj3E",
+          "dev": 16777234,
+          "ino": 477341705
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-u94DiJ",
+          "dev": 16777234,
+          "ino": 477342610
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-KVokzi",
+          "dev": 16777234,
+          "ino": 477343516
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Ej6jEm",
+          "dev": 16777234,
+          "ino": 477344422
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-QYHYVF",
+          "dev": 16777234,
+          "ino": 477345327
+        }
+      ],
+      "independentlyAudited": true
+    },
+    {
+      "label": "raycast-remote-images-independent-types-20261019",
+      "observedExitCode": 2,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46308,
+        "rootGroup": 46309,
+        "log": "/tmp/raycast-remote-images-independent-types-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-independent-types-20261019.log",
+        "sha256": "facff515254eac3503f3049107ac2f9a580672476539aee50cc7cbec9c29e136",
+        "counts": {}
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": true
+    },
+    {
+      "label": "raycast-remote-images-independent-types-final2-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 46445,
+        "rootGroup": 46447,
+        "log": "/tmp/raycast-remote-images-independent-types-final2-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-independent-types-final2-20261019.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {}
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": true
+    },
+    {
+      "label": "raycast-remote-images-packets-green-20261019",
+      "observedExitCode": 1,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 44719,
+        "rootGroup": 44720,
+        "log": "/tmp/raycast-remote-images-packets-green-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-image-packets.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-image-packets.test.ts",
+            "sha256": "f9160c0b7a681dc6a112a18f26c9b14ef8b05bf57b8527b75ab0d918f0aa2b97"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=30000",
+          "tests/user-raycast-remote-image-packets.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-packets-green-20261019.log",
+        "sha256": "cedd9b6480ad6f2420f72fb5c3eaeb9360a89eb2fa5d138870d446ec6a2e3d68",
+        "counts": {
+          "tests": 6,
+          "pass": 5,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-packets-green2-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 44788,
+        "rootGroup": 44789,
+        "log": "/tmp/raycast-remote-images-packets-green2-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-image-packets.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-image-packets.test.ts",
+            "sha256": "c42156e3b9703670c38a6ae78a07d4d70b7794588423809b1636b950d14ed207"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=30000",
+          "tests/user-raycast-remote-image-packets.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-packets-green2-20261019.log",
+        "sha256": "376e11714f9f8e11178fb7c733a60eedeb2f89447dcff5b96c02292b6303d803",
+        "counts": {
+          "tests": 6,
+          "pass": 6,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-packets-red-20261019",
+      "observedExitCode": 1,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 44253,
+        "rootGroup": 44254,
+        "log": "/tmp/raycast-remote-images-packets-red-20261019.log",
+        "files": [
+          "tests/user-raycast-remote-image-packets.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-remote-image-packets.test.ts",
+            "sha256": "e23a5390ade6a5665c037cb00f1d79568825d8fbc90589e88b2f73a2591a9771"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-timeout=30000",
+          "tests/user-raycast-remote-image-packets.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-packets-red-20261019.log",
+        "sha256": "ef0b391e188a1f93ff7cacc6637eaf3fd3b44ca8d736ac8bb27b5e50a72b2b37",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-regression-20261019",
+      "observedExitCode": 1,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 44997,
+        "rootGroup": 44998,
+        "log": "/tmp/raycast-remote-images-regression-20261019.log",
+        "files": [
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-images.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-detail-images-renderer.test.ts",
+          "tests/user-raycast-markdown-image-resources.test.ts",
+          "tests/user-raycast-markdown-images.test.ts",
+          "tests/user-raycast-markdown-images-child.test.ts",
+          "tests/user-raycast-action-images-child.test.ts",
+          "tests/user-raycast-dropdown-images-child.test.ts",
+          "tests/user-raycast-empty-images-child.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-grid-content.test.ts",
+            "sha256": "5cf0ddeacc1b1e7b92f77b7074e803383518a6f2a706bbb34fee98d4fdf84eac"
+          },
+          {
+            "path": "tests/user-raycast-grid-images.test.ts",
+            "sha256": "01b450d0786ab76622c7db5bff66dd30aa98c526d3cd4efb5aada052dcb853e9"
+          },
+          {
+            "path": "tests/user-raycast-list-images.test.ts",
+            "sha256": "20ddf6a7308071b3685325f45d57bbfde6f40e8a012e99bf03a2f1c881bb44b8"
+          },
+          {
+            "path": "tests/user-raycast-detail-images-renderer.test.ts",
+            "sha256": "f67897a505b8674b4c7f30c3d30c43b38ac1c5bd7a62585101de67db035a17db"
+          },
+          {
+            "path": "tests/user-raycast-markdown-image-resources.test.ts",
+            "sha256": "201dc1b417ee73571cb088438c40e44af5193d29452d0dcbb322fa3640839db0"
+          },
+          {
+            "path": "tests/user-raycast-markdown-images.test.ts",
+            "sha256": "27523b9c37a32e2249c2ef58f40d4bab386b7fdfc1b0ff6587f2fb85c84cede9"
+          },
+          {
+            "path": "tests/user-raycast-markdown-images-child.test.ts",
+            "sha256": "817c238e061dae3f294d90e54ed9b874a7530285fa8c4e4e5ee350fb400412e5"
+          },
+          {
+            "path": "tests/user-raycast-action-images-child.test.ts",
+            "sha256": "1f1d23ff0598f8ca992a9b831330546ff2db50cb4ba08c00fed4e569e1f7607f"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-images-child.test.ts",
+            "sha256": "b4de3c2521cc6d04c935403fa2dbe278810238148e62629bbf40db7f45a53bd9"
+          },
+          {
+            "path": "tests/user-raycast-empty-images-child.test.ts",
+            "sha256": "63fdd4e6c034fbe38494b5a5f83df974359f623a5cfa8ef6929dc5131dcb89b8"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=3",
+          "--test-timeout=30000",
+          "--test-reporter=spec",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-grid-images.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-detail-images-renderer.test.ts",
+          "tests/user-raycast-markdown-image-resources.test.ts",
+          "tests/user-raycast-markdown-images.test.ts",
+          "tests/user-raycast-markdown-images-child.test.ts",
+          "tests/user-raycast-action-images-child.test.ts",
+          "tests/user-raycast-dropdown-images-child.test.ts",
+          "tests/user-raycast-empty-images-child.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-regression-20261019.log",
+        "sha256": "04960d86ef5ceaf79dc802023a9cdd3019e1a1787d78bdae5c5f8c66cd47b1d3",
+        "counts": {
+          "tests": 68,
+          "pass": 44,
+          "fail": 24,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        45006,
+        45007,
+        45013,
+        45017,
+        45021,
+        45024,
+        45033,
+        45036,
+        45018,
+        45034,
+        45038,
+        45040,
+        45042
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-action-images-child-OOmThd"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-images-public-red-ig0c0o"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-images-public-rWmmT1"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-i6LdwH"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-FhWbXv"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-nezrX3"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-mjenn2"
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-test-scope-20261019",
+      "observedExitCode": 0,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 45586,
+        "rootGroup": 45587,
+        "log": "/tmp/raycast-remote-images-test-scope-20261019.log",
+        "files": [
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-detail-images-renderer.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-empty-images-renderer.test.ts",
+          "tests/user-raycast-markdown-images-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts",
+          "tests/user-raycast-detail-renderer.test.ts",
+          "tests/user-raycast-dropdown-image-boundaries.test.ts",
+          "tests/user-raycast-form-choice-image-boundaries.test.ts",
+          "tests/user-raycast-empty-image-boundaries.test.ts"
+        ]
+      },
+      "manifest": {
+        "files": [
+          {
+            "path": "tests/user-raycast-grid-content.test.ts",
+            "sha256": "13b2e49362570fe6f2819d44987b1a91f3a239e02e5f59d2dc221b1983edaa71"
+          },
+          {
+            "path": "tests/user-raycast-list-images.test.ts",
+            "sha256": "46bba98278450734eda8fd935ddee323778d7b04c5eb0e66aada89e174093b1f"
+          },
+          {
+            "path": "tests/user-raycast-detail-images-renderer.test.ts",
+            "sha256": "e302acb89c62c1049b97559db6d74b47461885dd8635e04be4dd6c1d74a94dc9"
+          },
+          {
+            "path": "tests/user-raycast-action-images.test.ts",
+            "sha256": "8e843202d55611eaf3d08d8b95ede9e9ef8893d2279b0f607c202de50533d062"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+            "sha256": "7029bfb6598c7003ea3a9ff64d00b653d3019719f0f8ac5d23664555854605a5"
+          },
+          {
+            "path": "tests/user-raycast-empty-images-renderer.test.ts",
+            "sha256": "f1542db91b88b2f4faf7a9d94887434734aac59171b2c50cae060e6f8ff330a1"
+          },
+          {
+            "path": "tests/user-raycast-markdown-images-renderer.test.ts",
+            "sha256": "003b858ce2a15a19d3964a7430b4e576d91b7dd7c626da9e8dff0abd45920e22"
+          },
+          {
+            "path": "tests/user-raycast-collection-renderer.test.ts",
+            "sha256": "8b70857d21a22a1fee5a478dc011379c5cb293cc742c1f9db0a7cd19b9aaf79e"
+          },
+          {
+            "path": "tests/user-raycast-detail-renderer.test.ts",
+            "sha256": "912d8218daf711da7cb4cb37c5455690506349cb7a1cad76a38ff6ebb697d11c"
+          },
+          {
+            "path": "tests/user-raycast-dropdown-image-boundaries.test.ts",
+            "sha256": "507a773c345fc515eed298be7082604abe1bd9b00ffc3dec4e589ecf3adb7ec8"
+          },
+          {
+            "path": "tests/user-raycast-form-choice-image-boundaries.test.ts",
+            "sha256": "183747c6962aa7c85dba7b58ee4605036b74281d815de4a632b74dfab3e9bd11"
+          },
+          {
+            "path": "tests/user-raycast-empty-image-boundaries.test.ts",
+            "sha256": "0a2a44af6b5553f560e19efbbe9252f806bc6cd8d0c470de704855fe73440b2b"
+          }
+        ],
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-timeout=90000",
+          "tests/user-raycast-grid-content.test.ts",
+          "tests/user-raycast-list-images.test.ts",
+          "tests/user-raycast-detail-images-renderer.test.ts",
+          "tests/user-raycast-action-images.test.ts",
+          "tests/user-raycast-dropdown-images-renderer.test.ts",
+          "tests/user-raycast-empty-images-renderer.test.ts",
+          "tests/user-raycast-markdown-images-renderer.test.ts",
+          "tests/user-raycast-collection-renderer.test.ts",
+          "tests/user-raycast-detail-renderer.test.ts",
+          "tests/user-raycast-dropdown-image-boundaries.test.ts",
+          "tests/user-raycast-form-choice-image-boundaries.test.ts",
+          "tests/user-raycast-empty-image-boundaries.test.ts"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-test-scope-20261019.log",
+        "sha256": "c6f2b58b727d37f14a88528e5c85c7921e97dc5cfd8bb374d259a812ebae5d8c",
+        "counts": {
+          "tests": 132,
+          "pass": 132,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "stoppedGroups": [
+        45597,
+        45599,
+        45601,
+        45603,
+        45605,
+        45608,
+        45610,
+        45613,
+        45615,
+        45617,
+        45619,
+        45621,
+        45623,
+        45625,
+        45627,
+        45629,
+        45631,
+        45633,
+        45635,
+        45637,
+        45642,
+        45644,
+        45646,
+        45648,
+        45650,
+        45652,
+        45654,
+        45656,
+        45658,
+        45660,
+        45662,
+        45664,
+        45675,
+        45677,
+        45679,
+        45681,
+        45683,
+        45685,
+        45687,
+        45689,
+        45691,
+        45693,
+        45700,
+        45702,
+        45704,
+        45724,
+        45728,
+        45731,
+        45735,
+        45739,
+        45742,
+        45745,
+        45750,
+        45752,
+        45754,
+        45756,
+        45760,
+        45762,
+        45764,
+        45767,
+        45771,
+        45774,
+        45778,
+        45781,
+        45788,
+        45793,
+        45795,
+        45797,
+        45799,
+        45801
+      ],
+      "removedRoots": [
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-image-boundary-hd6uwd"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-image-budget-Tg0UHr"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-image-boundary-Zgm3pG"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-image-budget-n1F9xM"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-boundary-0FJi0O"
+        },
+        {
+          "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-budget-ikJmqr"
+        }
+      ],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-types-20261019",
+      "observedExitCode": 2,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 45133,
+        "rootGroup": 45135,
+        "log": "/tmp/raycast-remote-images-types-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-types-20261019.log",
+        "sha256": "a9329700f7fb4bc7d77c886b093f7f2d7b3caaf5930d583bff2cbae08aa84316",
+        "counts": {}
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": false
+    },
+    {
+      "label": "raycast-remote-images-types2-20261019",
+      "observedExitCode": 2,
+      "exitEvidence": "Observed parent/helper/reviewer terminal result; root receipt does not itself record exit.",
+      "root": {
+        "wrapper": 45536,
+        "rootGroup": 45537,
+        "log": "/tmp/raycast-remote-images-types2-20261019.log",
+        "files": []
+      },
+      "manifest": {
+        "files": [],
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
+      },
+      "log": {
+        "path": "/tmp/raycast-remote-images-types2-20261019.log",
+        "sha256": "0e78e4f6ba9e276985bf86960aff7518063dc5c3013209b99af6fc686163098f",
+        "counts": {}
+      },
+      "stoppedGroups": [],
+      "removedRoots": [],
+      "independentlyAudited": false
+    }
+  ],
+  "cleanup": {
+    "startedAt": "2026-10-19T13:50:11.154Z",
+    "identities": [
+      {
+        "pid": 45345,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45346,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45114,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45115,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45119,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45121,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45123,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45125,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45136,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45137,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45141,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45143,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45145,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45147,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45198,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45199,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45203,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45205,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45207,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45209,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45211,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45502,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45503,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45507,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45509,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45511,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45513,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45515,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45527,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45529,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45531,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45533,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45716,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45718,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45725,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45729,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45733,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45738,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45743,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45758,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45768,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45772,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45777,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45782,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45789,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45821,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45822,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45830,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45834,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45835,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45839,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45841,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45843,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45845,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45850,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45852,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45854,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45856,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45859,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45872,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45874,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44612,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44613,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44617,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44127,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44128,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44132,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46092,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46098,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46109,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46113,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46116,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46124,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46131,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46158,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46178,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46190,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46197,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46209,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46219,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46399,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46406,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46411,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46415,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46417,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46419,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46421,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46434,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46436,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46438,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46440,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46442,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46444,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46624,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46628,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46633,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46635,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46637,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46639,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46641,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46643,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46648,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46650,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46652,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46654,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46656,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46091,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46097,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46108,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46122,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46129,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46134,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46139,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46146,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46152,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46159,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46165,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46171,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46179,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46187,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46195,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46201,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46210,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46218,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46228,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46234,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46243,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46250,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46257,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46127,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46138,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46144,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46150,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46157,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46164,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46170,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46177,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46185,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46193,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46199,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46207,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46216,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46227,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46233,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46242,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46247,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46252,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46258,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46263,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46267,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46271,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46276,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46280,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46287,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46296,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46145,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46151,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46160,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46166,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46172,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46180,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46211,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46220,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46229,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46235,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46244,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46249,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46255,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46262,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46266,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46270,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46275,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46279,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46286,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46295,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46299,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46302,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46315,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46321,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46328,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46332,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46338,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46344,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46349,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46353,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46356,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46284,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46316,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46324,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46340,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46346,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46093,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46096,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46398,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46405,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46625,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 46627,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44719,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44720,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44788,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44789,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44253,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44254,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44997,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 44998,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45006,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45007,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45013,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45017,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45021,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45024,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45033,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45036,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45018,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45034,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45038,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45040,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45042,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45586,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45587,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45597,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45599,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45601,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45603,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45605,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45608,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45610,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45613,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45615,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45617,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45619,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45621,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45623,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45625,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45627,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45629,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45631,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45633,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45635,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45637,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45642,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45644,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45646,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45648,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45650,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45652,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45654,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45656,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45658,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45660,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45662,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45664,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45675,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45677,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45679,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45681,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45683,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45685,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45687,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45689,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45691,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45693,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45700,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45702,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45704,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45724,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45728,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45731,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45735,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45739,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45742,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45745,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45750,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45752,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45754,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45756,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45760,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45762,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45764,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45767,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45771,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45774,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45778,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45781,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45788,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45793,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45795,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45797,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45799,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45801,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45133,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45135,
+        "group": true,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45536,
+        "group": false,
+        "result": "ESRCH"
+      },
+      {
+        "pid": 45537,
+        "group": true,
+        "result": "ESRCH"
+      }
+    ],
+    "fixtureRoots": [
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Rl66p9",
+        "dev": 16777234,
+        "ino": 477150213,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-lyLoCB",
+        "dev": 16777234,
+        "ino": 477151112,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-si4h2M",
+        "dev": 16777234,
+        "ino": 477152011,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-HxsNU3",
+        "dev": 16777234,
+        "ino": 477152910,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-iLMzUl",
+        "dev": 16777234,
+        "ino": 477153827,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-bmYyA9",
+        "dev": 16777234,
+        "ino": 477154729,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-f3gLuI",
+        "dev": 16777234,
+        "ino": 477155634,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-TsdS25",
+        "dev": 16777234,
+        "ino": 477156533,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-2mUAul",
+        "dev": 16777234,
+        "ino": 477157547,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-UNuEWC",
+        "dev": 16777234,
+        "ino": 477158446,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-mRCNYv",
+        "dev": 16777234,
+        "ino": 477159346,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-YTJFHm",
+        "dev": 16777234,
+        "ino": 477160245,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-seuk6B",
+        "dev": 16777234,
+        "ino": 477161144,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-x3Z5yi",
+        "dev": 16777234,
+        "ino": 477162463,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-kdXCor",
+        "dev": 16777234,
+        "ino": 477163368,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-hmr2qi",
+        "dev": 16777234,
+        "ino": 477164273,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-85LUoA",
+        "dev": 16777234,
+        "ino": 477165178,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-sZl8r1",
+        "dev": 16777234,
+        "ino": 477166083,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-FCfqmG",
+        "dev": 16777234,
+        "ino": 477166990,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-kGiiB5",
+        "dev": 16777234,
+        "ino": 477167895,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Rj41GY",
+        "dev": 16777234,
+        "ino": 477168800,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-xvLQ8U",
+        "dev": 16777234,
+        "ino": 477169705,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-uvggHV",
+        "dev": 16777234,
+        "ino": 477209649,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-vX8Wl9",
+        "dev": 16777234,
+        "ino": 477211543,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-UGeZhT",
+        "dev": 16777234,
+        "ino": 477213817,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-MOAiLm",
+        "dev": 16777234,
+        "ino": 477215834,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-WLEFUA",
+        "dev": 16777234,
+        "ino": 477217596,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-1ThJsa",
+        "dev": 16777234,
+        "ino": 477223365,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-qW97xK",
+        "dev": 16777234,
+        "ino": 477227140,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-8Jltxh",
+        "dev": 16777234,
+        "ino": 477229044,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-PmsGNY",
+        "dev": 16777234,
+        "ino": 477231532,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-GYVC3K",
+        "dev": 16777234,
+        "ino": 477233298,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-w1qo4Y",
+        "dev": 16777234,
+        "ino": 477235171,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-W8PYrt",
+        "dev": 16777234,
+        "ino": 477241182,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-cSurYK",
+        "dev": 16777234,
+        "ino": 477242092,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-i85AHJ",
+        "dev": 16777234,
+        "ino": 477242999,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-UU0x0A",
+        "dev": 16777234,
+        "ino": 477243904,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-80Z0rT",
+        "dev": 16777234,
+        "ino": 477244810,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-5KAPO9",
+        "dev": 16777234,
+        "ino": 477245716,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-fa3uot",
+        "dev": 16777234,
+        "ino": 477246622,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-xTdUQS",
+        "dev": 16777234,
+        "ino": 477247527,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-x5myG5",
+        "dev": 16777234,
+        "ino": 477248432,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-c3VADd",
+        "dev": 16777234,
+        "ino": 477249337,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-fHQFFW",
+        "dev": 16777234,
+        "ino": 477250249,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-l8gzBt",
+        "dev": 16777234,
+        "ino": 477251154,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-3dgdqa",
+        "dev": 16777234,
+        "ino": 477137353,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-ikEllD",
+        "dev": 16777234,
+        "ino": 477135643,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-7Ml7ND",
+        "dev": 16777234,
+        "ino": 477252463,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-mcuJZU",
+        "dev": 16777234,
+        "ino": 477254275,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-MNvCGa",
+        "dev": 16777234,
+        "ino": 477255180,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-bgJ7C3",
+        "dev": 16777234,
+        "ino": 477256177,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-wih0PN",
+        "dev": 16777234,
+        "ino": 477258780,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-dX56KD",
+        "dev": 16777234,
+        "ino": 477268514,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-b4rmis",
+        "dev": 16777234,
+        "ino": 477277161,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-jQjebU",
+        "dev": 16777234,
+        "ino": 477281012,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-qLJbtI",
+        "dev": 16777234,
+        "ino": 477284515,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-uYUnAT",
+        "dev": 16777234,
+        "ino": 477287559,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-VSBPFL",
+        "dev": 16777234,
+        "ino": 477291334,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-gierrU",
+        "dev": 16777234,
+        "ino": 477346280,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-mBnQvI",
+        "dev": 16777234,
+        "ino": 477347185,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-zFlnVU",
+        "dev": 16777234,
+        "ino": 477348091,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-2ikZEc",
+        "dev": 16777234,
+        "ino": 477348996,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-SYSGCl",
+        "dev": 16777234,
+        "ino": 477349902,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-0IXD7x",
+        "dev": 16777234,
+        "ino": 477350814,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-QOQa2D",
+        "dev": 16777234,
+        "ino": 477351721,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-bSJ3Zk",
+        "dev": 16777234,
+        "ino": 477352626,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-A5ErzE",
+        "dev": 16777234,
+        "ino": 477353531,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-362ZQa",
+        "dev": 16777234,
+        "ino": 477354437,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-d2nLZM",
+        "dev": 16777234,
+        "ino": 477355342,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-dYt1iR",
+        "dev": 16777234,
+        "ino": 477368241,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-SBmpud",
+        "dev": 16777234,
+        "ino": 477369146,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-bh883N",
+        "dev": 16777234,
+        "ino": 477370051,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Wx2Ues",
+        "dev": 16777234,
+        "ino": 477370956,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-9E5oIq",
+        "dev": 16777234,
+        "ino": 477371863,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-jQGqXk",
+        "dev": 16777234,
+        "ino": 477372770,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-LwMjdl",
+        "dev": 16777234,
+        "ino": 477373690,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-keWBJs",
+        "dev": 16777234,
+        "ino": 477374595,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-xSLhTt",
+        "dev": 16777234,
+        "ino": 477375501,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-Ma7pOA",
+        "dev": 16777234,
+        "ino": 477376407,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-remote-images-child-V5KOPG",
+        "dev": 16777234,
+        "ino": 477377313,
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-action-images-child-zREoXZ",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-image-boundary-moMhas",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-image-budget-6mAFqy",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-images-public-red-lqazAs",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-image-boundary-znXzWP",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-image-budget-hnsU4d",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-images-public-mYLUVp",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-boundary-ruYexB",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-budget-rW8KvP",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-aHmpk2",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-rLWkb3",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-wudJbk",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-Sf8vqc",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-action-images-child-OOmThd",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-images-public-red-ig0c0o",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-images-public-rWmmT1",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-i6LdwH",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-FhWbXv",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-nezrX3",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-markdown-images-child-mjenn2",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-image-boundary-hd6uwd",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-dropdown-image-budget-Tg0UHr",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-image-boundary-Zgm3pG",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-empty-image-budget-n1F9xM",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-boundary-0FJi0O",
+        "absent": true
+      },
+      {
+        "path": "/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tockteam-raycast-form-choice-image-budget-ikJmqr",
+        "absent": true
+      }
+    ],
+    "independentReceiptsNotReprobed": [
+      "raycast-remote-image-omission-independent-20261019",
+      "raycast-remote-image-omission-types-independent-20261019",
+      "raycast-remote-images-independent-final2-20261019",
+      "raycast-remote-images-independent-focused-20261019",
+      "raycast-remote-images-independent-types-20261019",
+      "raycast-remote-images-independent-types-final2-20261019"
+    ],
+    "completeDescendantJournal": false,
+    "priorCheckpointPidsNotRechecked": true,
+    "guiProcessesStarted": false,
+    "finishedAt": "2026-10-19T13:50:11.171Z"
+  },
+  "decisions": [
+    "Reuse one existing resource pool across Markdown and general ImageLike; no second runtime or downloader.",
+    "URL/path inputs remain private; per-appearance primary/fallback state or validated inert image data crosses the browser boundary.",
+    "Reserve ordinary text/actions first. Optional image packets that cannot fit are wholly omitted and excluded before network work begins.",
+    "Metadata target-count/byte bounds accompany existing per-image, shared work, retained data, projection and frame limits. These are logical/application bounds, not process-resident memory or exact wire-transfer guarantees.",
+    "HTTP(S) cross-origin redirects are supported within the existing manual redirect limit and URL admission. Credential-bearing or unsupported-protocol destinations fail closed; no private-IP/host allowlist is claimed."
+  ],
+  "setupCorrections": [
+    "Initial RED reproduces Unsupported Grid image protocol; packet RED reproduces rejection of a dark loading state.",
+    "Early regression was 44/68 with 24 hidden-alert query failures. A baseline6506 loader reproduced the same query mismatch. Test-only unhidden-alert scoping preserves current Settings product/accessibility behavior.",
+    "The old public HTTP-negative cases became unsupported-protocol FTP cases; forged Host/browser raw remote sources remain rejected.",
+    "Earlier redirect tests incorrectly assumed cross-origin denial and used an external placeholder host; those historical attempts do not prove loopback-only activity. Final tests use two owned loopback servers and prove valid cross-origin success and credential-bearing redirect denial.",
+    "Child helper fixture corrections included authored Markdown versus image-field URL checks and ordinary-text budget sizing. Two historical terminal codes remain unknown, not inferred.",
+    "Global TypeScript checks caught a type-predicate false-branch narrowing issue and a test-only waitFor arity mismatch. Both are corrected; final parent and independent global checks pass.",
+    "The omitted-packet test now runs a retained child action and awaits its owned loopback barrier before asserting no artwork request. Earlier immediate request-log absence alone was weaker evidence."
+  ],
+  "limitations": [
+    "Finder fileIcon, remote confirmation artwork and remote native-menu artwork remain source work under the full image parent.",
+    "Existing local-only image resolution retains its previous behavior. A mixed remote/local node uses the shared pool for all its variants.",
+    "All projected image rows can preload; selection alone does not remove still-projected resources. Removing resources or closing the child aborts their requests.",
+    "Actual browser image decode, geometry, paint, keyboard/assistive-technology behavior, supported screenshots, native/Electron/signed/installed/real-command and human/full37-group acceptance remain unverified.",
+    "No complete descendant PID journal was captured. Evidence covers recorded process groups, wrapper identities and journaled fixture removals."
+  ],
+  "gates": {
+    "complete": false,
+    "requirementAuditComplete": false,
+    "requirements": 37,
+    "supportedDisplayGuardAvailable": false,
+    "physicalDisplayInventoryPerformed": false,
+    "browserLaunchAttempted": false,
+    "productBuildStageInstall": false,
+    "thirdPartyExecution": false,
+    "nativeAccountClipboardKeychainInputEffects": false,
+    "push": false
+  }
+}
