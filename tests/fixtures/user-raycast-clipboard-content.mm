@@ -113,6 +113,7 @@ static NSDictionary<NSString *, NSData *> *gatedContent(NSString *wire, BOOL *cl
   lock.unlock(); return UserRaycastClipboard::prepare(wire, clear);
 }
 static napi_value prepareAsync(napi_env env, napi_callback_info info) { return UserRaycastClipboardPreparation::prepare(env, info); }
+static napi_value prepareReference(napi_env env, napi_callback_info info) { return UserRaycastClipboardPreparation::prepare(env, info, UserRaycastClipboard::prepareReference); }
 static napi_value prepareGated(napi_env env, napi_callback_info info) { return UserRaycastClipboardPreparation::prepare(env, info, gatedContent); }
 static napi_value openGate(napi_env env, napi_callback_info) {
   { std::lock_guard<std::mutex> lock(GateMutex); GateOpen = true; } GateChanged.notify_all();
@@ -145,7 +146,7 @@ NAPI_MODULE_INIT() {
     || napi_set_named_property(env, exports, "fixtureEncryptedPDF", encryptedPDF) != napi_ok) return nullptr;
   struct Operation { const char *name; napi_callback callback; };
   for (const Operation &operation : {Operation{"prepareAsync", prepareAsync}, {"prepareGated", prepareGated}, {"openGate", openGate}, {"workerState", workerState},
-    {"consumePrepared", consumePrepared}, {"discard", UserRaycastClipboardPreparation::discard}}) {
+    {"consumePrepared", consumePrepared}, {"prepareReference", prepareReference}, {"attachPreparedImage", UserRaycastClipboardPreparation::attachPreparedImage}, {"discard", UserRaycastClipboardPreparation::discard}}) {
     napi_value function;
     if (napi_create_function(env, operation.name, NAPI_AUTO_LENGTH, operation.callback, nullptr, &function) != napi_ok
       || napi_set_named_property(env, exports, operation.name, function) != napi_ok) return nullptr;

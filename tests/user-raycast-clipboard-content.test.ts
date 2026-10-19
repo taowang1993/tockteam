@@ -15,6 +15,7 @@ type Prepared = { clear: boolean; types: Record<string, string>; images: Record<
 type Fixture = {
   prepare: (wire: string) => string; fixtureJPEG: () => string; fixtureEncryptedPDF: () => string
   prepareAsync: (wire: string) => Promise<unknown>; prepareGated: (wire: string) => Promise<unknown>
+  prepareReference: (wire: string) => Promise<unknown>; attachPreparedImage: (receipt: unknown, image: Buffer) => void
   openGate: () => void; workerState: () => string; consumePrepared: (prepared: unknown) => string; discard: (prepared: unknown) => void
 }
 
@@ -55,6 +56,26 @@ test('native Clipboard content prepares all representations without an applicati
     const fixture = createRequire(import.meta.url)(output) as Fixture
     const prepare = (content: unknown, concealed = false): Prepared => JSON.parse(fixture.prepare(JSON.stringify({ kind: 'copy', content, concealed })))
     const text = (prepared: Prepared, type: string) => Buffer.from(prepared.types[type]!, 'base64').toString('utf8')
+    await t.test('reference preparation and image attachment preserve the original file, full path and privacy marker together', async () => {
+      const file = join(root,'原始 图像'), wire = JSON.stringify({kind:'copy',content:{file},concealed:true})
+      writeFileSync(file,png())
+      const complete = prepare({file},true), image = Buffer.from(complete.types['public.tiff']!,'base64')
+      const receipt = await fixture.prepareReference(wire)
+      try {
+        fixture.attachPreparedImage(receipt,image)
+        const attached = JSON.parse(fixture.consumePrepared(receipt))
+        assert.deepEqual(attached.types,complete.types)
+        assert.equal(attached.hasApplication,false)
+      } finally { fixture.discard(receipt) }
+      const reference = await fixture.prepareReference(wire)
+      try {
+        const content = JSON.parse(fixture.consumePrepared(reference))
+        assert.equal(content.types['public.tiff'],undefined)
+        assert.equal(Buffer.from(content.types['public.file-url'],'base64').toString(),pathToFileURL(file).href)
+        assert.equal(Buffer.from(content.types['public.utf8-plain-text'],'base64').toString(),file)
+        assert.equal(content.types['org.nspasteboard.ConcealedType'],'')
+      } finally { fixture.discard(reference) }
+    })
     await t.test('clear, text, inert HTML and concealed marker stay in one prepared set', () => {
       assert.deepEqual(JSON.parse(fixture.prepare('{"kind":"clear"}')), { clear: true, types: {}, images: {}, hasApplication: false })
       const content = prepare({ text: '你好 🧭', html: '<img src="https://never-request.invalid/x">' }, true)

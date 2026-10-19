@@ -154,7 +154,7 @@ static NSDictionary *decode(NSString *wire) {
     || [file rangeOfString:[NSString stringWithFormat:@"%C", (unichar)0]].location != NSNotFound)) return nil;
   return value;
 }
-static NSDictionary<NSString *, NSData *> *prepare(NSString *wire, BOOL *clear) {
+static NSDictionary<NSString *, NSData *> *prepareContent(NSString *wire, BOOL *clear, bool includeImage) {
   NSDictionary *request = decode(wire);
   if (!request) return nil;
   *clear = [request[@"kind"] isEqual:@"clear"];
@@ -171,10 +171,12 @@ static NSDictionary<NSString *, NSData *> *prepare(NSString *wire, BOOL *clear) 
     values[NSPasteboardTypeString] = [url.path dataUsingEncoding:NSUTF8StringEncoding];
     // ImageIO and the PDF renderer recognize captured contents; filename extensions grant no decoding authority.
     // Missing, unreadable, oversized or undecodable images still copy as ordinary files.
-    NSData *image = fileImageTIFF(content[@"file"]);
+    NSData *image = includeImage ? fileImageTIFF(content[@"file"]) : nil;
     if (image) values[NSPasteboardTypeTIFF] = image;
   }
   if ([request[@"concealed"] boolValue]) values[@"org.nspasteboard.ConcealedType"] = [NSData data];
   return values;
 }
+static NSDictionary<NSString *, NSData *> *prepare(NSString *wire, BOOL *clear) { return prepareContent(wire, clear, true); }
+static NSDictionary<NSString *, NSData *> *prepareReference(NSString *wire, BOOL *clear) { return prepareContent(wire, clear, false); }
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -11,6 +11,8 @@ import {
   snapshotUserRaycastClipboardWrite,
 } from '../src/user-raycast-clipboard-write.ts'
 import { writeUserRaycastMacClipboard } from '../src/user-raycast-mac-clipboard.ts'
+import { createUserRaycastClipboardPreparer } from '../src/user-raycast-clipboard-preparer.ts'
+import { clipboardPDF } from './fixtures/user-raycast-clipboard-pdf.ts'
 
 const { buildUserRaycastMacClipboard } = await import(new URL('../scripts/user-raycast-clipboard-build.mjs', import.meta.url).href)
 const { stopOwnedChild } = await import(new URL('../scripts/trusted-raycast-process.mjs', import.meta.url).href)
@@ -88,7 +90,7 @@ test('clipboard wire limit counts cumulative UTF-8 bytes exactly', () => {
 })
 
 test('the native clipboard loader refuses a plain Node caller before reading a module', () => {
-  assert.throws(() => writeUserRaycastMacClipboard('/private/not-a-clipboard/clipboard-native.node', '{}', () => true), /Desktop Main/)
+  assert.throws(() => writeUserRaycastMacClipboard('/private/not-a-clipboard/clipboard-native.node', '{}', () => true, { prepareImage: async () => undefined, discardAfterCleanup: discard => discard() }), /Desktop Main/)
 })
 
 test('clipboard compiler observer failure closes its process group and removes private output', { skip: process.platform !== 'darwin', timeout: 90_000 }, () => {
@@ -128,13 +130,13 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
     await assert.rejects(buildUserRaycastMacClipboard('relative'), /absolute/i)
     await buildUserRaycastMacClipboard(root, { onProcess: (pid: number) => compilerRoots.push(pid) })
     assert.equal(compilerRoots.length, 1)
-    assert.deepEqual(readdirSync(root), ['clipboard-native.node'])
+    assert.deepEqual(readdirSync(root).sort(), ['clipboard-native.node', 'clipboard-preparer.mjs'])
     const path = join(root, 'clipboard-native.node'), binary = readFileSync(path)
     assert.equal(binary.readUInt32BE(0), 0xcafebabe)
     assert.equal(binary.readUInt32BE(4), 2)
     assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
-    const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; pasteAbiVersion: number; preparePasteTarget: (wire: string) => unknown; write: (value: unknown) => boolean; prepare?: (wire: string) => Promise<unknown>; discard?: (value: unknown) => void }
-    assert.equal(bridge.abiVersion, 2)
+    const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; pasteAbiVersion: number; preparePasteTarget: (wire: string) => unknown; write: (value: unknown) => boolean; prepare: (wire: string) => Promise<unknown>; discard: (value: unknown) => void; prepareImage: (wire: string) => Promise<unknown>; takePreparedImage: (value: unknown) => Buffer | undefined; attachPreparedImage: (value: unknown, image: Buffer) => void }
+    assert.equal(bridge.abiVersion, 3)
     assert.equal(bridge.pasteAbiVersion, 1)
     assert.throws(() => bridge.preparePasteTarget('{"pid":0}'), /existing Desktop application/i)
     assert.throws(() => bridge.write('{}'), /existing Desktop application/i)
@@ -156,6 +158,65 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
       prepared.push(await bridge.prepare('{"kind":"clear"}'))
       assert.throws(() => bridge.discard!({}), /Invalid prepared Clipboard/)
     } finally { for (const value of prepared) bridge.discard(value) }
+    await t.test('fixed limited worker prepares an extensionless PDF while Main holds only a bounded reference receipt', async () => {
+      const workerRoots: number[] = [], file = join(root, '文档 without extension'), wire = JSON.stringify({ kind: 'copy', content: { file }, concealed: true })
+      writeFileSync(file, clipboardPDF({ pages: 2 }))
+      const preparer = createUserRaycastClipboardPreparer({ nodePath: process.execPath, workerPath: join(root, 'clipboard-preparer.mjs'), onProcess: pid => workerRoots.push(pid) })
+      let receipt: unknown
+      try {
+        assert.throws(() => bridge.prepareImage(wire), /limited Node process/)
+        receipt = await bridge.prepare(wire)
+        assert.equal(bridge.takePreparedImage(receipt), undefined, 'Main reference preparation never decodes the valid PDF')
+        receipt = await bridge.prepare(wire)
+        const image = await preparer.prepareImage(wire, () => true)
+        assert.ok(Buffer.isBuffer(image)); assert.ok(image.length > 8)
+        assert.throws(() => bridge.attachPreparedImage({}, image), /Invalid prepared Clipboard/)
+        bridge.attachPreparedImage(receipt, image)
+        assert.throws(() => bridge.attachPreparedImage(receipt, image), /Invalid prepared Clipboard image/)
+        const original = Buffer.from(image); image.fill(0)
+        assert.deepEqual(bridge.takePreparedImage(receipt), original, 'Main owns an immutable copy independent of the worker reply')
+        assert.throws(() => bridge.attachPreparedImage(receipt, original), /Invalid prepared Clipboard image/)
+        receipt = await bridge.prepare('{"kind":"clear"}')
+        assert.throws(() => bridge.attachPreparedImage(receipt, original), /Invalid prepared Clipboard image/)
+        bridge.discard(receipt)
+        for (const missing of ['missing.png', 'invalid.jpg']) {
+          if (missing === 'invalid.jpg') writeFileSync(join(root, missing), 'Not an image')
+          assert.equal(await preparer.prepareImage(JSON.stringify({ kind: 'copy', content: { file: join(root, missing) }, concealed: false }), () => true), undefined)
+        }
+      } finally {
+        if (receipt) bridge.discard(receipt)
+        await preparer.close()
+        for (const pid of workerRoots) assert.throws(() => process.kill(-pid, 0), /ESRCH/)
+        t.diagnostic('Stopped native image worker groups: '+workerRoots.join(','))
+      }
+    })
+    await t.test('only the separate plain Node process can apply the CPU budget and excessive CPU terminates it', async () => {
+      const child = spawn(process.execPath, ['--input-type=module','-e',`
+        import {createRequire} from 'node:module'
+        const bridge=createRequire(import.meta.url)(process.argv[1])
+        process.type='browser'
+        let refused=false;try{bridge.limitPreparationProcess()}catch{refused=true}
+        if(!refused)throw Error('Main must not receive process limits')
+        delete process.type;bridge.limitPreparationProcess()
+        for(;;){}
+      `,path],{detached:true,stdio:['ignore','pipe','pipe']})
+      let timer: ReturnType<typeof setTimeout> | undefined
+      try {
+        const result = await new Promise<{code:number|null;signal:NodeJS.Signals|null}>((resolve,reject)=>{
+          let size=0
+          const read=(chunk:Buffer)=>{size+=chunk.length;if(size>65536)reject(Error('CPU probe exceeded its output bound'))}
+          child.stdout.on('data',read);child.stderr.on('data',read);child.once('error',reject)
+          child.once('close',(code,signal)=>resolve({code,signal}))
+          timer=setTimeout(()=>reject(Error('Native CPU limit did not terminate its worker')),6000)
+        })
+        assert.equal(result.code,null);assert.ok(['SIGXCPU','SIGKILL'].includes(result.signal!))
+        t.diagnostic('Native CPU probe termination: '+result.signal)
+      } finally {
+        clearTimeout(timer);await stopOwnedChild(child,250,true)
+        assert.throws(()=>process.kill(-child.pid!,0),/ESRCH/)
+        t.diagnostic('Stopped limited CPU probe group: '+child.pid)
+      }
+    })
     const probe = spawn(process.execPath, ['--expose-gc', '--input-type=module', '-e', `
       import { createRequire } from 'node:module'
       const bridge = createRequire(import.meta.url)(process.argv[1])
