@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Sources97c55231/b65809e1/57084ed9: four themed/fallback SVG model slots now pass the real native snapshot/row descriptor gate; pure C++ viewports/lengths and Foundation25-field inherited presentation/font contexts are implemented. Parent82/82, noEmit0, universal production bridge compiled without load; independent11/2/13/1 overlapping selections pass,2 findings fixed. Current609 pins. Actual native SVG drawing is still absent: renderer omits SVG optionally while retaining menu text/actions. Full22-kind/25-style rendering, native/font/pixel/guarded GUI/signed/installed/human gates, Main generic OAuth, partial Forms, two policies and full37-group acceptance remain open.",
+  "checkpoint": "Sourcesb16374de/68f4050a: actual native SVG consumer is connected for primitive geometry/solid inherited paints/strokes, viewports/transforms/group opacity, fixed32px presented16pt and existing4appearance/fallback slots. Unsupported reachable features discard the whole optional image. Parent85/85, noEmit0, independent3tests96vectors0currentfindings; universal bridge compiled without load. Current616pins. Actual native drawing/pixels/GUI/installed and remaining full22-kind/25-style support remain unverified/open, as do Main generic OAuth, policies, Forms, full37-group/native/release/human acceptance.",
   "goal": {
     "active": true,
     "id": null,
@@ -255,11 +255,11 @@
     },
     {
       "path": "src/user-raycast-menu-native.mm",
-      "sha256": "0b144c9a7104fd2c9dd5472dad477856684bb50fb7ed174e901e17647aa4a0ef"
+      "sha256": "c9191f353ae94a62e76f485aaa89bc73f2339ef174cc8dc2f6143bcde5f0801f"
     },
     {
       "path": "scripts/user-raycast-menu-build.mjs",
-      "sha256": "56d520ae257c07d9c2af3dadf425b7d1b3e81a11ec43c91b253f924a3c78e8dc"
+      "sha256": "d8c9de4fd5841fd9a4e74dac2a12da0befd7eb0f4e58e693ee8ffdf8777e7e03"
     },
     {
       "path": "tests/user-raycast-desktop-menu.test.ts",
@@ -2452,6 +2452,34 @@
     {
       "path": "tests/user-raycast-menu-artwork-native.test.ts",
       "sha256": "bb1a1c4efe805259d989028cbe5795f33fa371198fb4a0df4aa40399d257aa7a"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-primitives.h",
+      "sha256": "d5d8f68e03e0892057369e76b0991198881ce5cdd561c48dd5db94b6e82e5aaa"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-paint.h",
+      "sha256": "603fdfe5be4ac8f2e85e69003dee6e21fecc7988faf77acfba7d387b7e21ab0c"
+    },
+    {
+      "path": "tests/user-raycast-svg-primitives-native.test.ts",
+      "sha256": "f45a726f634a4ff9b625bfc3741632efd4bdb27dd4f61a5fa8f63b6c9f999d20"
+    },
+    {
+      "path": "tests/user-raycast-svg-paint-native.test.ts",
+      "sha256": "70f740d770eb475f09f09984b1a39948fff35fc4fae508f4de2f53acf0b364b8"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-walk.h",
+      "sha256": "ef98b3d4d3954a886e53c44110bd363cc5858dfbf9b5eec2d06640a3f2a9f72d"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-draw.h",
+      "sha256": "9d9e497cf31ca06154cf12f980834a3ad3dc66edab2ae903fc8f29a718563c2a"
+    },
+    {
+      "path": "tests/user-raycast-svg-walk-native.test.ts",
+      "sha256": "b8209239a6e415a3efb2166d2753b33889a71fa479e99d3881f8b78e2313624f"
     }
   ],
   "verification": {
@@ -9091,7 +9119,8 @@
       "nativeSVGValues": ".beads/reports/2026-10-20-raycast-svg-values.md",
       "nativeSVGPresentation": ".beads/reports/2026-10-20-raycast-svg-presentation.md",
       "nativeSVGDrawingModel": ".beads/reports/2026-10-20-raycast-svg-drawing-model.md",
-      "nativeSVGSnapshotAdmission": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md"
+      "nativeSVGSnapshotAdmission": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md",
+      "nativeSVGDrawingSource": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md"
     },
     "pickerSelectedValue": {
       "sourceCommit": "42b0ddd18fce3db9503b1471de383a3a8d1add3f",
@@ -9284,7 +9313,7 @@
       "nativeDrawing": false,
       "fullSVGSupport": false,
       "fullAcceptance": false,
-      "followup": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md"
+      "followup": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md"
     },
     "nativeMenuSVGValidation": {
       "sourceCommits": {
@@ -9350,7 +9379,8 @@
       "fullAcceptance": false,
       "confirmedFindings": 2,
       "fixedFindings": 2,
-      "openConfirmedFindings": 0
+      "openConfirmedFindings": 0,
+      "followup": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md"
     },
     "nativeMenuSVGContexts": {
       "sourceCommits": [
@@ -9385,6 +9415,36 @@
       "openConfirmedFindings": 0,
       "geometryVectors": 21,
       "presentationVectors": 58
+    },
+    "nativeMenuSVGSolidDrawing": {
+      "sourceCommits": [
+        "b16374de4c157e18a7e563f127fe0b4472a14f62",
+        "68f4050a66a1be7db550077b1c18298763c6412a"
+      ],
+      "report": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.json",
+      "sourcePaths": 9,
+      "ledgerPins": 616,
+      "parentPassed": 85,
+      "independentPassed": 3,
+      "vectors": {
+        "primitives": 28,
+        "paint": 32,
+        "walk": 36
+      },
+      "countsOverlap": true,
+      "typecheckExit": 0,
+      "universalBridgeCompiled": true,
+      "nativeModuleLoaded": false,
+      "productionDrawingConsumer": true,
+      "nativeDrawingExecuted": false,
+      "fullSVGSupport": false,
+      "fullAcceptance": false,
+      "parentConfirmedPreSaveFindings": 3,
+      "fixedFindings": 3,
+      "openFindings": 0,
+      "independentCurrentFindings": 0,
+      "beads": "tockteam-qwzg.8.14.13.6.4"
     }
   },
   "requirements": [
@@ -9538,7 +9598,8 @@
         "nativeMenuSVGValues": ".beads/reports/2026-10-20-raycast-svg-values.md",
         "nativeMenuSVGPresentation": ".beads/reports/2026-10-20-raycast-svg-presentation.md",
         "nativeMenuSVGDrawingModel": ".beads/reports/2026-10-20-raycast-svg-drawing-model.md",
-        "nativeMenuSVGProjection": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md"
+        "nativeMenuSVGProjection": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md",
+        "nativeMenuSVGSolidDrawing": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md"
       },
       "beads": "tockteam-qwzg.8.7",
       "limitations": "Current bounded approved asset/data/built-in/emoji sources, independent per-theme template/fallback, live closed-nine SVG palettes, custom Grid image tint and live Grid swatch contrast have source/DOM/actual first-party-child evidence. Admitted literal families retain native notation for opt-out; shared automatic contrast uses independent clipped sRGB conversions. Full Color formats/ImageLike, pixel parity and actual painting/theme/native/installed matrix remain open. Grid.Item optional icon/tooltip accessory and its conditional footer now have bounded source/DOM/offline first-party-child evidence. General HTTP(S) browser ImageLike now has bounded source/JSDOM/real first-party loopback-child proof through the shared Markdown resource pool; earlier remote-gap wording remains historical to those reports. Finder, confirmation/native-menu remote artwork and actual browser/native/installed/human acceptance remain open. Finder browser ImageLike source is now connected through the existing image pool and private app-read/Main/native-reader path, with actual first-party-child and fake-native ownership proof in 2026-10-19-raycast-file-icon-images.md. Earlier Finder connection-gap statements describe their historical checkpoints. Confirmation/native-menu artwork and actual NSWorkspace/browser paint/guarded/installed/human acceptance remain open; this does not extend Markdown syntax with a fileIcon scheme. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints.",
@@ -10676,7 +10737,8 @@
         "nativeMenuSVGValues": ".beads/reports/2026-10-20-raycast-svg-values.md",
         "nativeMenuSVGPresentation": ".beads/reports/2026-10-20-raycast-svg-presentation.md",
         "nativeMenuSVGDrawingModel": ".beads/reports/2026-10-20-raycast-svg-drawing-model.md",
-        "nativeMenuSVGProjection": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md"
+        "nativeMenuSVGProjection": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md",
+        "nativeMenuSVGSolidDrawing": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md"
       },
       "beads": "tockteam-qwzg.8",
       "menuTransportBeads": "tockteam-qwzg.8.14.1",
@@ -10748,7 +10810,8 @@
         "nativeMenuSVGValues": ".beads/reports/2026-10-20-raycast-svg-values.md",
         "nativeMenuSVGPresentation": ".beads/reports/2026-10-20-raycast-svg-presentation.md",
         "nativeMenuSVGDrawingModel": ".beads/reports/2026-10-20-raycast-svg-drawing-model.md",
-        "nativeMenuSVGProjection": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md"
+        "nativeMenuSVGProjection": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md",
+        "nativeMenuSVGSolidDrawing": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Explicit generic cold/idle/prepared rows, interval/background scheduling and ordinary root-search activation have source/first-party Main/fake-native evidence. App restart without prepared rows retains Loading fallback. Full interactive feedback/provider policy, SDK-launched-menu/Color Picker lifecycle parity and actual native/Electron/installed/human acceptance remain missing or unverified. Native menu HTTP/Finder/static PNG source now has shared-pool, cold-state, first-party-child/fake-native and universal-compile/constructor-refusal evidence in 2026-10-19-raycast-menu-png-artwork.md. Native JPEG/GIF/WebP source is now connected through the same pool and public-AppKit module with bounded container/work/metadata/orientation handling; see 2026-10-20-raycast-menu-raster-artwork.md. Private saved state retains original inline metadata. WebP decode remains conditional on direct support. Native SVG and actual raster decode/drawing/appearance/tracking/accessibility, Finder query, guarded Desktop/installed/human and full37-group acceptance remain open; older format-gap wording describes earlier checkpoints. Live row/callback/structure/artwork source now reconciles the existing attached menu immediately, retaining settled loading appearance with current matching actions and deferring only the button; see 2026-10-20-raycast-menu-live-rows.md. Earlier missing-live-reconciliation statements describe previous source checkpoints. Native setters/tracking/anchor/pixels/Option/keyboard/accessibility and full acceptance remain unverified.",
@@ -11000,7 +11063,8 @@
         "nativeMenuSVGValues": ".beads/reports/2026-10-20-raycast-svg-values.md",
         "nativeMenuSVGPresentation": ".beads/reports/2026-10-20-raycast-svg-presentation.md",
         "nativeMenuSVGDrawingModel": ".beads/reports/2026-10-20-raycast-svg-drawing-model.md",
-        "nativeMenuSVGProjection": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md"
+        "nativeMenuSVGProjection": ".beads/reports/2026-10-20-raycast-svg-native-artwork-handoff.md",
+        "nativeMenuSVGSolidDrawing": ".beads/reports/2026-10-20-raycast-svg-native-solid-drawing.md"
       },
       "beads": "tockteam-qwzg.8",
       "limitations": "Exact477Icon/9Color metadata and458 independently sourced glyph entries have bounded source/DOM/first-party-child evidence with retained provenance and notices. Current literal tint support, Grid swatch contrast and the deprecated Color.Brown namespace have source proofs; native semantic/color/artwork fidelity remains unverified. Brown source is recorded in2026-10-20-raycast-dynamic-brown.md. Collection filters, Form choices, EmptyView, browser HTTP(S)/Finder resources and confirmation artwork use their existing shared pipelines with finite source/DOM/owned-loopback/fake-native proofs. Finder and confirmation source reports are2026-10-19-raycast-file-icon-images.md and2026-10-19-raycast-alert-image-sources.md. Native menu HTTP/Finder/PNG and JPEG/GIF/WebP source uses the shared pool and public-AppKit module with bounded container/work/metadata/orientation handling; see2026-10-19-raycast-menu-png-artwork.md and2026-10-20-raycast-menu-raster-artwork.md. WebP decode remains conditional on direct support. Native SVG source is missing. Actual raster decode/drawing, image appearance/tracking/accessibility, Finder queries, guarded browser/Desktop screenshots, signed/installed and human acceptance remain open. Earlier missing-Brown/remote/Finder/confirmation/menu-raster statements describe historical checkpoints; their reports are unchanged. No Finder-backed Markdown syntax or exact native artwork/color parity is claimed.",
