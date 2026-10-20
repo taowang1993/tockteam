@@ -102,8 +102,7 @@ const circularArcControls = (center: Point, start: Point, end: Point): readonly 
   const middle: Hom = [weight * center[0] + (start[0] + end[0] - 2 * center[0]) / (2 * weight), weight * center[1] + (start[1] + end[1] - 2 * center[1]) / (2 * weight), weight]
   return [[start[0], start[1], 1], middle, [end[0], end[1], 1]]
 }
-// Candidate fragment for tests/user-raycast-svg-arcs-native.test.ts.
-// Uses the existing Vector/ep/expected/edge/circularArcControls helpers. All expected
+// Expected
 // intersections below come from the separate supplied reference probe and its known
 // circle centers, not the production implicit-circle or clipping-root calculation.
 const referenceClipVectors: readonly Vector[] = [
@@ -172,7 +171,111 @@ const referenceClipVectors: readonly Vector[] = [
 ]
 
 
+// Candidate fragment for tests/user-raycast-svg-arcs-native.test.ts.
+// Arc intersections are specified from the supplied adjusted-circle geometry; rational
+// controls use known centers/endpoints rather than the production intersection solver.
+const adjustmentVectors: readonly Vector[] = [
+  {
+    name: 'adjusted enclosing radius below two keeps arcs instead of repeating round fallback', at: [0, 0], incoming: ep([1, 0], 0.9), outgoing: ep([-1, 0], -0.9), width: 2, limit: 100,
+    expected: expected([0, 29 / 18, 11 / 18, 0], { sources: [3, 2, 1, 0], curves: [false, true, true, false], vertices: [[0, 0], [0, 1], [0, 20 / 9], [0, -1]], edges: [edge(3, false), edge(2, true, [[0, 1, 1], [11 / 18, 0, 0], [0, 20 / 9, 1]]), edge(1, true, [[0, 20 / 9, 1], [29 / 18, 0, 0], [0, -1, 1]]), edge(0, false)] }),
+  },
+  {
+    name: 'reflected and scaled external adjustment retains clockwise complete corner', at: [10, 20], incoming: ep([1, 0], 0.5), outgoing: ep([0, -1], 0.5), width: 4, limit: 100,
+    expected: expected([0, 2 + 2 * Math.SQRT2, 2 + 2 * Math.SQRT2, 0], { sources: [0, 1, 2, 3], curves: [false, true, true, false], vertices: [[10, 20], [10, 22], [12 + Math.SQRT2, 22 + Math.SQRT2], [12, 20]] }),
+  },
+  { name: 'near-reversal adjustment with unrepresentable squared angle rejects', at: [0, 0], incoming: ep([1, 0], -0.5), outgoing: ep([-1, 1e-200], -0.5), width: 2, limit: 4, expected: null },
+  { name: 'nested radius difference lost at extreme relative scale rejects', at: [0, 0], incoming: ep([1, 0], 1e-300), outgoing: ep([-1, 0], -1e-300), width: 2, limit: 4, expected: null },
+  {
+    name: 'nested adjustment supports an outgoing enclosing circle', at: [0, 0], incoming: ep([1, 0], -0.5), outgoing: ep([-1, 0], 0.5), width: 2, limit: 100,
+    expected: expected([0, 1.5, 2.5, 0], { sources: [3, 2, 1, 0], curves: [false, true, true, false], vertices: [[0, 0], [0, 1], [0, -4], [0, -1]], edges: [edge(3, false), edge(2, true, [[0, 1, 1], [2.5, 0, 0], [0, -4, 1]]), edge(1, true, [[0, -4, 1], [1.5, 0, 0], [0, -1, 1]]), edge(0, false)] }),
+  },
+  {
+    name: 'incoming circle adjusts to the straight outgoing side', at: [0, 0], incoming: ep([1, 0], -0.5), outgoing: ep([-0.5, Math.sqrt(3) / 2]), width: 2, limit: 100,
+    expected: expected([0, 3, 0, 0], { sources: [3, 2, 1, 0], curves: [false, false, true, false], vertices: [[0, 0], [Math.sqrt(3) / 2, 0.5], [3 * Math.sqrt(3) / 2, -2.5], [0, -1]], edges: [edge(3, false), edge(2, false), edge(1, true, circularArcControls([0, -4], [3 * Math.sqrt(3) / 2, -2.5], [0, -1])), edge(0, false)] }),
+  },
+  {
+    name: 'unequal external radii use the cancellation-safe positive adjustment root', at: [0, 0], incoming: ep([1, 0], -0.25), outgoing: ep([0, 1], -0.5), width: 2, limit: 100,
+    expected: expected([0, 2 + Math.sqrt(3), Math.sqrt(3), 0], { sources: [3, 2, 1, 0], curves: [false, true, true, false], vertices: [[0, 0], [1, 0], [(1 + Math.sqrt(3)) * (2 + Math.sqrt(3)) / (2 + 2 * Math.sqrt(3)), -(3 + Math.sqrt(3)) * Math.sqrt(3) / (2 + 2 * Math.sqrt(3))], [0, -1]] }),
+  },
+  {
+    name: 'wide turn with external gap uses the other stable adjustment root', at: [0, 0], incoming: ep([1, 0], -0.5), outgoing: ep([-0.5, Math.sqrt(3) / 2], -0.5), width: 2, limit: 100,
+    expected: expected([0, 3 + 2 * Math.sqrt(3), 3 + 2 * Math.sqrt(3), 0], { sources: [3, 2, 1, 0], curves: [false, true, true, false], vertices: [[0, 0], [Math.sqrt(3) / 2, 0.5], [1.5 + Math.sqrt(3), -1 - Math.sqrt(3) / 2], [0, -1]] }),
+  },
+  {
+    name: 'nonconcentric nested contact agrees with independent circle-distance bisection', at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([Math.cos(5 * Math.PI / 6), Math.sin(5 * Math.PI / 6)], -0.5), width: 2, limit: 100,
+    expected: expected([0, 2.6293737815122915, 1.3706262184877085, 0], { sources: [3, 2, 1, 0], curves: [false, true, true, false], vertices: [[0, 0], [Math.sin(5 * Math.PI / 6), -Math.cos(5 * Math.PI / 6)], [2.475977951321552, 2.5143255697322924], [0, -1]], edges: [edge(3, false), edge(2, true, circularArcControls([1.185313109243854, 2.0530225280877947], [Math.sin(5 * Math.PI / 6), -Math.cos(5 * Math.PI / 6)], [2.475977951321552, 2.5143255697322924])), edge(1, true, circularArcControls([0, 1.6293737815122915], [2.475977951321552, 2.5143255697322924], [0, -1])), edge(0, false)] }),
+  },
+  {
+    name: 'adjusted concentric contact is then clipped at the reference arc limit', at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([-1, 0], -0.5), width: 2, limit: 1,
+    expected: expected([0, 2.5, 1.5, 0], { sources: [3, 2, -1, 1, 0], curves: [false, true, false, true, false], plane: { normal: [Math.cos(0.5), Math.sin(0.5)], distance: 2 * Math.sin(0.5) }, vertices: [[0, 0], [0, 1], [0.49952821996064506, 1.0856197267131624], [1.4034090996502437, -0.5689231254492981], [0, -1]], edges: [edge(3, false), edge(2, true, circularArcControls([0, 2.5], [0, 1], [0.49952821996064506, 1.0856197267131624])), edge(-1, false), edge(1, true, circularArcControls([0, 1.5], [1.4034090996502437, -0.5689231254492981], [0, -1])), edge(0, false)] }),
+  },
+  {
+    name: 'tiny negative curvature at exact reversal still uses the bounded rectangle', at: [0, 0], incoming: ep([1, 0], -1e-300), outgoing: ep([-1, 0], -1e-300), width: 2, limit: 2,
+    expected: expected([0, 0, 0, 0], { curves: [false, false, false, false], vertices: [[0, -1], [0, 1], [2, 1], [2, -1]] }),
+  },
+  {
+    name: 'tiny negative curvature against a reversed straight side uses the bounded rectangle', at: [0, 0], incoming: ep([1, 0]), outgoing: ep([-1, 0], -1e-300), width: 2, limit: 2,
+    expected: expected([0, 0, 0, 0], { curves: [false, false, false, false], vertices: [[0, -1], [0, 1], [2, 1], [2, -1]] }),
+  },
+  {
+    name: 'exact reversal adjustment joins two semicircles at the finite contact point',
+    at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([-1, 0], -0.5), width: 2, limit: 100,
+    expected: expected([0, 2.5, 1.5, 0], {
+      sources: [3, 2, 1, 0], curves: [false, true, true, false],
+      vertices: [[0, 0], [0, 1], [0, 4], [0, -1]],
+      edges: [
+        edge(3, false, [[0, 0, 1], [0, 0.5, 1], [0, 1, 1]]),
+        // The semicircle is represented explicitly: w=0 makes the ordinary
+        // finite-center middle-control formula divide by zero.
+        edge(2, true, [[0, 1, 1], [1.5, 0, 0], [0, 4, 1]]),
+        edge(1, true, [[0, 4, 1], [2.5, 0, 0], [0, -1, 1]]),
+        edge(0, false, [[0, -1, 1], [0, -0.5, 1], [0, 0, 1]]),
+      ],
+    }),
+  },
+  {
+    name: 'two negative-curvature circles adjust across the external gap',
+    at: [0, 0], incoming: ep([1, 0], -0.5), outgoing: ep([0, 1], -0.5), width: 2, limit: 100,
+    expected: expected([0, 1 + Math.SQRT2, 1 + Math.SQRT2, 0], {
+      sources: [3, 2, 1, 0], curves: [false, true, true, false],
+      vertices: [
+        [0, 0], [1, 0],
+        [(2 + Math.SQRT2) / 2, -(2 + Math.SQRT2) / 2], [0, -1],
+      ],
+      edges: [
+        edge(3, false),
+        edge(2, true, circularArcControls([2 + Math.SQRT2, 0], [1, 0], [(2 + Math.SQRT2) / 2, -(2 + Math.SQRT2) / 2])),
+        edge(1, true, circularArcControls([0, -2 - Math.SQRT2], [(2 + Math.SQRT2) / 2, -(2 + Math.SQRT2) / 2], [0, -1])),
+        edge(0, false),
+      ],
+    }),
+  },
+  {
+    name: 'exact reversal of equal negative curvature uses the finite-limit rectangle policy',
+    at: [0, 0], incoming: ep([1, 0], -0.5), outgoing: ep([-1, 0], -0.5), width: 2, limit: 2,
+    expected: expected([0, 0, 0, 0], {
+      curves: [false, false, false, false],
+      vertices: [[0, -1], [0, 1], [2, 1], [2, -1]],
+    }),
+  },
+  {
+    name: 'line-circle external gap adjustment reaches the prescribed tangent contact',
+    at: [0, 0], incoming: ep([1, 0]), outgoing: ep([-0.5, Math.sqrt(3) / 2], -0.5), width: 2, limit: 100,
+    expected: expected([0, 0, 3, 0], {
+      sources: [3, 2, 1, 0], curves: [false, true, false, false],
+      vertices: [[0, 0], [Math.sqrt(3) / 2, 0.5], [2 * Math.sqrt(3), -1], [0, -1]],
+      edges: [
+        edge(3, false),
+        edge(2, true, circularArcControls([2 * Math.sqrt(3), 2], [Math.sqrt(3) / 2, 0.5], [2 * Math.sqrt(3), -1])),
+        edge(1, false),
+        edge(0, false),
+      ],
+    }),
+  },
+]
+
 const vectors: readonly Vector[] = [
+  ...adjustmentVectors,
   ...referenceClipVectors,
   {
     name: 'exact-reversal curved corner clips on the forward reference line', at: [0, 0], incoming: ep([1, 0], 0.5), outgoing: ep([-1, 0], 0.5), width: 2, limit: 1,

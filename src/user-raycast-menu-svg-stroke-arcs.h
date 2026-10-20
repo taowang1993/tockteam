@@ -67,6 +67,75 @@ inline std::optional<double> physicalRadius(double h, double k) {
   if (!(radius>0) || !std::isfinite(radius)) return {};
   return radius;
 }
+struct Adjusted { Point at{}; std::array<double,2> radii{}; bool rectangle=false; };
+inline std::optional<Adjusted> adjusted(Point v, double k1, double k2) {
+  if (!v[1] && v[0]<0 && k1<=0 && k2<=0) return Adjusted{{},{},true};
+  auto r1=physicalRadius(1,k1),r2=physicalRadius(1,k2); if (!r1 || !r2) return {};
+  Point a{0,-1},b{v[1],-v[0]},n1{0,1},n2{-v[1],v[0]};
+  if (!k1 || !k2) {
+    if ((k1 ? k1 : k2)>=0) return {};
+    if (!v[1] && v[0]<0) return Adjusted{{},{},true};
+    double ratio=v[0]>=0 ? v[1]/(1+v[0]) : (1-v[0])/v[1],radius=ratio*ratio;
+    if (!(radius>(k1 ? *r1 : *r2)) || !std::isfinite(radius)) return {};
+    Point center=k1 ? Point{0,-1-radius} : Point{b[0]-n2[0]*radius,b[1]-n2[1]*radius};
+    Point normal=k1 ? n2 : n1;
+    double distance=dot(normal,center)+1;
+    Point point{std::fma(-normal[0],distance,center[0]),std::fma(-normal[1],distance,center[1])};
+    if (!UserRaycastMenuSVGStrokeClip::finite(point)) return {};
+    return Adjusted{point,k1 ? std::array<double,2>{radius,0} : std::array<double,2>{0,radius}};
+  }
+  std::array<Point,2> q{Point{0,std::copysign(1.0,k1)},Point{std::copysign(1.0,k2)*n2[0],std::copysign(1.0,k2)*n2[1]}};
+  std::array<double,2> radii{*r1,*r2};
+  auto centers=[&]() { return std::array<Point,2>{Point{a[0]+q[0][0]*radii[0],a[1]+q[0][1]*radii[0]},Point{b[0]+q[1][0]*radii[1],b[1]+q[1][1]*radii[1]}}; };
+  auto center=centers(); double scale=std::max({1.0,radii[0],radii[1]});
+  Point d{center[1][0]/scale-center[0][0]/scale,center[1][1]/scale-center[0][1]/scale};
+  double length=std::hypot(d[0],d[1]),sum=radii[0]/scale+radii[1]/scale,difference=std::abs(radii[0]-radii[1])/scale;
+  bool external=length>sum,internal=length<difference;
+  if (!external && !internal) return {}; // Intersections outside the forward arcs are unsupported.
+  double boundary=external ? sum : difference;
+  if (std::abs(length-boundary)<=32*std::numeric_limits<double>::epsilon()*(length+boundary)) return {};
+  size_t big=radii[0]>radii[1] ? 0 : 1,small=1-big;
+  Point w{},axis{};
+  if (external) {
+    w=subtract(q[1],q[0]); axis={q[0][0]+q[1][0],q[0][1]+q[1][1]};
+  } else {
+    if (big==1) d={-d[0],-d[1]};
+    w={q[small][0]+q[big][0],q[small][1]+q[big][1]}; axis=subtract(q[small],q[big]);
+  }
+  double norm=std::hypot(axis[0],axis[1]),aa=-norm*norm;
+  if (norm && !aa) return {};
+  double bb=2*dot(d,w)+(external ? -4*sum : 4*difference),rr=external ? sum : difference;
+  double cc=std::fma(d[0],d[0],std::fma(d[1],d[1],-rr*rr));
+  if ((external && !(cc>0)) || (internal && !(cc<0))) return {};
+  if (!aa && external && bb>=0) {
+    if (!v[1] && v[0]<0 && k1<0 && k2<0) return Adjusted{{},{},true};
+    return {};
+  }
+  double ac=4*aa*cc,disc=std::fma(bb,bb,-ac)-std::fma(4*aa,cc,-ac);
+  if (disc<0 || (disc && disc<=16*std::numeric_limits<double>::epsilon()*(bb*bb+std::abs(ac)))) return {};
+  double root=std::sqrt(disc),delta=0;
+  if (internal) delta=-2*cc/(bb+root);
+  else if (!aa) delta=-cc/bb;
+  else if (bb>=0) delta=(-bb-root)/(2*aa);
+  else delta=2*cc/(-bb+root);
+  if (!(delta>0) || !std::isfinite(delta) || (internal && delta>difference*.5)) return {};
+  delta*=scale;
+  if (!std::isfinite(delta)) return {};
+  if (external) { radii[0]+=delta; radii[1]+=delta; }
+  else { radii[big]-=delta; radii[small]+=delta; if (!(radii[big]>1)) return {}; }
+  if (!(radii[0]>0 && radii[1]>0) || !std::isfinite(radii[0]) || !std::isfinite(radii[1])) return {};
+  center=centers(); Point point{};
+  if (external) {
+    double scale=std::max(radii[0],radii[1]),fraction=(radii[0]/scale)/(radii[0]/scale+radii[1]/scale);
+    point={std::fma(fraction,center[1][0],(1-fraction)*center[0][0]),std::fma(fraction,center[1][1],(1-fraction)*center[0][1])};
+  } else {
+    Point difference{center[small][0]/scale-center[big][0]/scale,center[small][1]/scale-center[big][1]/scale};
+    auto direction=UserRaycastMenuSVGStrokeEndpoint::direction(difference); if (!direction) return {};
+    point={std::fma(direction->tangent[0],radii[big],center[big][0]),std::fma(direction->tangent[1],radii[big],center[big][1])};
+  }
+  if (!UserRaycastMenuSVGStrokeClip::finite(point)) return {};
+  return Adjusted{point,radii};
+}
 struct Reference { UserRaycastMenuSVGStrokeClip::Plane plane{}; bool cut=false; };
 inline std::optional<Reference> reference(Point point, double c, double s, double limit) {
   auto bisector=UserRaycastMenuSVGStrokeEndpoint::direction(c>=0 ? Point{s,-1-c} : Point{1-c,-s});
@@ -120,24 +189,39 @@ template<class Reserve> std::optional<Join> joined(Point at, Endpoint incoming, 
     result.radii[1]=h;
   } else {
     double k1=orientation*incoming.bend,k2=orientation*outgoing.bend;
-    auto meeting=intersection({c,s},k1,k2); if (!meeting || !meeting->found) return {};
-    Point point=meeting->at;
-    auto firstSweep=minorSweep({1,0},subtract(point,a)),lastSweep=minorSweep({-c,-s},subtract(point,b));
-    if (!firstSweep || !lastSweep || (k1 && (!*firstSweep || std::signbit(*firstSweep)!=std::signbit(k1)))
-      || (k2 && (!*lastSweep || std::signbit(-*lastSweep)!=std::signbit(k2)))) return {};
-    auto boundary=reference(point,c,s,limit); if (!boundary) return {};
-    if (!append({0,0},a,0,0) || !append(a,point,k1 ? *firstSweep : 0,1)
-      || !append(point,b,k2 ? -*lastSweep : 0,2) || !append(b,{0,0},0,3)) return {};
-    auto firstRadius=physicalRadius(h,k1),lastRadius=physicalRadius(h,k2);
-    if (!firstRadius || !lastRadius) return {};
-    result.radii[1]=*firstRadius; result.radii[2]=*lastRadius;
-    if (boundary->cut) {
-      Corner corner; corner.count=result.contour.count;
-      std::copy_n(result.contour.edges.begin(),corner.count,corner.edges.begin());
-      // The outer reserve(28) already admitted four source and24 output slots.
-      auto admitted=[](size_t amount) { return amount==24; };
-      auto contour=clipped(corner,boundary->plane,admitted); if (!contour) return {};
-      result.contour=*contour;
+    auto meeting=intersection({c,s},k1,k2); if (!meeting) return {};
+    std::optional<Adjusted> adjustment;
+    if (!meeting->found) { adjustment=adjusted({c,s},k1,k2); if (!adjustment) return {}; }
+    if (adjustment && adjustment->rectangle) {
+      std::array<Point,4> points{a,Point{limit,-1},Point{limit,1},b};
+      for (size_t i=0;i<4;++i) if (!append(points[i],points[(i+1)%4],0,-1)) return {};
+    } else {
+      Point point=adjustment ? adjustment->at : meeting->at;
+      auto firstSweep=minorSweep({1,0},subtract(point,a)),lastSweep=minorSweep({-c,-s},subtract(point,b));
+      if (!firstSweep || !lastSweep || (k1 && (!*firstSweep || std::signbit(*firstSweep)!=std::signbit(k1)))
+        || (k2 && (!*lastSweep || std::signbit(-*lastSweep)!=std::signbit(k2)))) return {};
+      auto boundary=reference(point,c,s,limit); if (!boundary) return {};
+      if (!append({0,0},a,0,0) || !append(a,point,k1 ? *firstSweep : 0,1)
+        || !append(point,b,k2 ? -*lastSweep : 0,2) || !append(b,{0,0},0,3)) return {};
+      auto scaledRadius=[&](double radius)->std::optional<double> {
+        if (!radius) return 0;
+        auto product=UserRaycastMenuSVGStrokeEndpoint::scaledProduct(h,radius);
+        double value=std::scalbn(product.value+product.error,product.exponent);
+        if (!(value>0) || !std::isfinite(value)) return {};
+        return value;
+      };
+      auto firstRadius=adjustment ? scaledRadius(adjustment->radii[0]) : physicalRadius(h,k1);
+      auto lastRadius=adjustment ? scaledRadius(adjustment->radii[1]) : physicalRadius(h,k2);
+      if (!firstRadius || !lastRadius) return {};
+      result.radii[1]=*firstRadius; result.radii[2]=*lastRadius;
+      if (boundary->cut) {
+        Corner corner; corner.count=result.contour.count;
+        std::copy_n(result.contour.edges.begin(),corner.count,corner.edges.begin());
+        // The outer reserve(28) already admitted four source and24 output slots.
+        auto admitted=[](size_t amount) { return amount==24; };
+        auto contour=clipped(corner,boundary->plane,admitted); if (!contour) return {};
+        result.contour=*contour;
+      }
     }
   }
   // The canonical left-turn outline is counterclockwise. Reflection changes
