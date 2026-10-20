@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source cf3ee7df548fdfe3fe98524e23fecc41157c7ac2 adds source-preserving normal PhaseI whitespace collapse. CompilednilRED43/47 thenGREEN47,rootnoEmit0,independent47/current0/all3refs; universalFoundationreadersonly. All656pins/37IDschecked; productiontext/shaping/native/installed/full acceptanceOPEN.",
+  "checkpoint": "Source 76b0365561a12bd67d9820cedbdc512f68734bf4 adds bounded non-scaling shape-stroke source and preserves intrinsic root-host fit. Compiled behavioral RED→GREEN,10Foundation fixtures/549data,noEmit0,universal bridge compile-only0,independent source/data review/all3refs. All658pins/37IDschecked; use-level/native/installed/full acceptanceOPEN.",
   "goal": {
     "active": true,
     "id": null,
@@ -2459,7 +2459,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-paint.h",
-      "sha256": "603fdfe5be4ac8f2e85e69003dee6e21fecc7988faf77acfba7d387b7e21ab0c"
+      "sha256": "0f168926bd587fa60787f349f134971209fd8f4c6ecde63906ff11ac282304f7"
     },
     {
       "path": "tests/user-raycast-svg-primitives-native.test.ts",
@@ -2467,19 +2467,19 @@
     },
     {
       "path": "tests/user-raycast-svg-paint-native.test.ts",
-      "sha256": "70f740d770eb475f09f09984b1a39948fff35fc4fae508f4de2f53acf0b364b8"
+      "sha256": "84b92781338043e10eaf7020d398f95069c3b0a3013becb4f64023517cfb1653"
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "b3bd3adaf767683ffd435d3c888c104c39b18f033414ce2b987930235e7a18e1"
+      "sha256": "583a48424b93953a347a55027f22c564b717a09c27a7df0ccd94780d0682a688"
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "ac817ce1e0500f789e64a0b06ce4900c65d8fdea4117e114032cd03299d3cd98"
+      "sha256": "9d425954b59883c0444f9037181ca2d9affbc0239e72cdbcde95258f1b116ce9"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
-      "sha256": "95623a77376e38044890acd8e3c183fe7114515388391b63f7cf497298b3afe6"
+      "sha256": "47a0373f56fa7242fbe25f91af98341227fcdf9a129269971ff7084bfd51f958"
     },
     {
       "path": "src/user-raycast-menu-svg-bounds.h",
@@ -2499,11 +2499,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg-work.h",
-      "sha256": "8a4cb6bd42d20a275bb11cf6f7a8664631ce047029b729ff33246cc712f79fe3"
+      "sha256": "1afb79ebea215604c948c7da075df047722cbca8a202553336f50b420dc30c06"
     },
     {
       "path": "tests/user-raycast-svg-work-native.test.ts",
-      "sha256": "f9c96d27e0aeb4489d99ac36760487c3cd49bf06c4ac4e362012212ede5c0cf1"
+      "sha256": "a243a555438b6b3d476c96a685b582b99085449a4d3264b61f819847addc51fe"
     },
     {
       "path": "src/user-raycast-menu-svg-image.h",
@@ -2523,7 +2523,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-layout.h",
-      "sha256": "3dce292626638be1420ac2988a50905921cb080c520e0604cf1d1576274450ca"
+      "sha256": "56adab39447ca8dee02e153eb47701800c96748a0ed9010f916a89b2dcacd730"
     },
     {
       "path": "tests/user-raycast-svg-layout-native.test.ts",
@@ -2640,6 +2640,14 @@
     {
       "path": "tests/user-raycast-svg-text-space-native.test.ts",
       "sha256": "4fdf934015f1784ceade72b7f3d91105a78e8f5d535c847fae6e6a92958c7eaa"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-stroke-space.h",
+      "sha256": "cfca549fd2afcf72b0b5750068122084e73969f9726040bf5d7d0ed163f22e7f"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-svg-stroke-vectors.ts",
+      "sha256": "691e1118c7b8a06109994c915bcecb90feaea8dc581a57df806408bc07cf3b3b"
     }
   ],
   "verification": {
@@ -10370,6 +10378,26 @@
       "installedChanged": false,
       "fullAcceptance": false,
       "ledgerPins": 656
+    },
+    "nativeMenuSVGStrokeSpace": {
+      "sourceCommit": "76b0365561a12bd67d9820cedbdc512f68734bf4",
+      "report": ".beads/reports/2026-10-20-raycast-svg-stroke-space.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-stroke-space.json",
+      "proofSha256": "b0951607a0e067ca44d7bee6402bacc1919f8fc4f03896fa595f3e825f6624f9",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.11"
+      ],
+      "parentTests": 10,
+      "parentDataCases": 549,
+      "countsOverlap": true,
+      "currentConfirmedFindings": 0,
+      "intrinsicRootViewportHost": true,
+      "useLevelVectorEffectSupported": false,
+      "nativeModuleLoaded": false,
+      "actualDrawingExecuted": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 658
     }
   },
   "requirements": [
