@@ -1,0 +1,46 @@
+{
+  "createdAt": "2026-10-20T01:51:47.574Z",
+  "reviewer": "/root",
+  "baseRevision": "7654da64",
+  "command": ".stage/node-runtime/bin/node .beads/reports/2026-10-20-tocktutor-installed-baseline-reproduce.mjs",
+  "helper": {
+    "path": "scripts/check-installed-baseline-run.mjs",
+    "sha256": "d8ab132b9ff57ac72ebd721147df8d2720593aa83284ca2453281e42d7de67bd"
+  },
+  "test": {
+    "path": "tests/installed-baseline-run.test.mjs",
+    "sha256": "1bd0e7d10e25c4f5a04e0e6727f6ce3fe54535788a6080123501dfc5ad193b5d"
+  },
+  "results": [
+    {
+      "name": "before",
+      "pid": 95769,
+      "exitCode": 1,
+      "stdout": "✖ the rollback baseline rejects successful PR and other-workflow runs before downloading artifacts (363.170417ms)\n✖ the rollback baseline accepts one marker artifact from a successful installed-evidence dispatch run (365.08ms)\n✔ the pure baseline validator fails closed on malformed or non-trusted run metadata (0.309042ms)\nℹ tests 3\nℹ suites 0\nℹ pass 1\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 758.485792\n\n✖ failing tests:\n\ntest at tests/installed-baseline-run.test.mjs:79:1\n✖ the rollback baseline rejects successful PR and other-workflow runs before downloading artifacts (363.170417ms)\n  AssertionError [ERR_ASSERTION]: pull request run should fail validation: \n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-installed-baseline-reproduction-n5MVl5/tests/installed-baseline-run.test.mjs:85:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.start (node:internal/test_runner/test:1257:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 0,\n    operator: 'notStrictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/installed-baseline-run.test.mjs:90:1\n✖ the rollback baseline accepts one marker artifact from a successful installed-evidence dispatch run (365.08ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n  + undefined\n  - [\n  -   'api',\n  -   'repos/example/tockteam/actions/workflows/tocklauncher-installed.yml',\n  -   '--jq',\n  -   '.id'\n  - ]\n  \n      at TestContext.<anonymous> (file:///private/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/tocktutor-installed-baseline-reproduction-n5MVl5/tests/installed-baseline-run.test.mjs:101:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: [ 'api', 'repos/example/tockteam/actions/workflows/tocklauncher-installed.yml', '--jq', '.id' ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n",
+      "stderr": "",
+      "workflowSha256": "b3a05bbd399ed64489e1ceb04d7ed00cd64cff0f82ed84f93c49cae90475c540",
+      "cleanup": {
+        "remaining": ""
+      }
+    },
+    {
+      "name": "after",
+      "pid": 95785,
+      "exitCode": 0,
+      "stdout": "✔ the rollback baseline rejects successful PR and other-workflow runs before downloading artifacts (821.3035ms)\n✔ the rollback baseline accepts one marker artifact from a successful installed-evidence dispatch run (423.069167ms)\n✔ the pure baseline validator fails closed on malformed or non-trusted run metadata (0.263417ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1273.997375\n",
+      "stderr": "",
+      "workflowSha256": "11b71378a00a9fe3b8f8b18f6ea43807293ddbddd57b035ddcdd194e666aabe8",
+      "cleanup": {
+        "remaining": ""
+      }
+    }
+  ],
+  "method": "Run identical current fake-gh tests/helper against copied pinned original and current workflow shell. The helper exists for both snapshots, so behavioral RED cannot arise from a missing import.",
+  "cleanup": {
+    "temporaryCopiesAndMarkerArtifactsRemoved": true,
+    "processGroupsGone": true
+  },
+  "limitations": [
+    "No live GitHub operation, downloaded package, dpkg/sudo, installer, app, browser or native helper. Maintainer selection remains necessary; branch trust is unchanged."
+  ]
+}

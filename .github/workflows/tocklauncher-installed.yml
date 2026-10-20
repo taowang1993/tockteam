@@ -224,9 +224,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PRIOR_RUN_ID: ${{ inputs.linux_prior_run_id }}
           PRIOR_DIR: ${{ runner.temp }}/tockteam-linux-prior-${{ inputs.linux_prior_run_id }}
+          PRIOR_RUN_METADATA: ${{ runner.temp }}/tockteam-prior-run-${{ inputs.linux_prior_run_id }}.json
         run: |
           set -euo pipefail
-          test "$(gh run view "$PRIOR_RUN_ID" --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)" = success
+          gh run view "$PRIOR_RUN_ID" --repo "$GITHUB_REPOSITORY" --json conclusion,event,workflowDatabaseId > "$PRIOR_RUN_METADATA"
+          expected_workflow_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tocklauncher-installed.yml" --jq .id)"
+          node scripts/check-installed-baseline-run.mjs "$PRIOR_RUN_METADATA" "$expected_workflow_id"
           gh run download "$PRIOR_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "tocklauncher-installed-linux-x64-$PRIOR_RUN_ID" --dir "$PRIOR_DIR"
           mapfile -d '' prior_debs < <(find "$PRIOR_DIR" -type f -name '*.deb' -print0)
           test "${#prior_debs[@]}" -eq 1

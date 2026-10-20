@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Launcher Smoke and Owned-Process Verification Review",
+  "createdAt": "2026-10-20",
+  "reviewer": "/root/historical_context",
+  "beadsChild": "tockteam-sri5.38",
+  "sourceRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+  "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+  "sourceRevisionNote": "The shared checkout contains concurrent out-of-scope changes. All assigned files were read in full; the installed-evidence workflow plus the two new implementation files were reread completely after the TDD change. No other out-of-scope paths were touched.",
+  "reviewReferences": [
+    {
+      "path": "AGENTS.md",
+      "status": "read"
+    },
+    {
+      "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+      "status": "read"
+    },
+    {
+      "path": ".agents/references/code-simplification.md",
+      "status": "read"
+    },
+    {
+      "path": ".agents/references/security-and-hardening.md",
+      "status": "read"
+    },
+    {
+      "path": ".agents/references/performance-optimization.md",
+      "status": "read"
+    }
+  ],
+  "scope": {
+    "description": "Exhaustive bounded full-file read of 30 launcher smoke, installed-report, Windows owned-process workflow/helper, and directly related test files. Added a narrow TDD fix for prior Linux rollback artifact provenance, with complete current-file reread and final diff coverage. Other caller/configuration and a private provider helper are cross-references only at the ranges listed.",
+    "fullFileCount": 30,
+    "fullFileLineCount": 11489,
+    "relatedTestCount": 14,
+    "workflowCount": 2,
+    "files": [
+      {
+        "path": ".github/workflows/owned-process-windows-proof.yml",
+        "purpose": "Windows owned-process proof workflow",
+        "sha256": "c884fdf73778361d18c76428de932550ada9e05536c2956674e3495ca032d301",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 127,
+        "reviewedRanges": [
+          "1-127"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": ".github/workflows/tocklauncher-installed.yml",
+        "purpose": "Manual multi-platform installed-evidence workflow and Linux rollback artifact admission",
+        "sha256": "11b71378a00a9fe3b8f8b18f6ea43807293ddbddd57b035ddcdd194e666aabe8",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 342,
+        "reviewedRanges": [
+          "1-342"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/launcher-electron-smoke.mjs",
+        "purpose": "Electron launch, renderer/CDP, and lifecycle smoke runner",
+        "sha256": "41fe3955082a50f9cd16e4bc3fd489719e178b09151056d67322070f218c66fb",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 2691,
+        "reviewedRanges": [
+          "1-2691"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/launcher-installed-smoke.mjs",
+        "purpose": "Installed package, persistence, reinstall, Linux rollback, and cleanup smoke runner",
+        "sha256": "7907e9d2ebdad4b7f6acf0482f25450f8c5fe98bcbcd0cdda00631a41849b039",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 1108,
+        "reviewedRanges": [
+          "1-1108"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/launcher-installed-smoke.d.mts",
+        "purpose": "Public declarations for installed smoke helpers",
+        "sha256": "a6dcfe108c6d815b2c2d1453fb15598ed7039648b1edafb02b61adff7c106ae5",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 64,
+        "reviewedRanges": [
+          "1-64"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/launcher-packaged-smoke.mjs",
+        "purpose": "Packaged-app launch and renderer/CDP smoke runner",
+        "sha256": "897d50479078738db2a5febfd53a0d93307e5aea319b239330ca0f3fd100952d",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 1335,
+        "reviewedRanges": [
+          "1-1335"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/launcher-packaged-smoke.d.mts",
+        "purpose": "Public declarations for packaged smoke helpers",
+        "sha256": "8e645eb21452e6e494623af36d2dfbeebffe1a7fb3209f9f045174ce939b7910",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 103,
+        "reviewedRanges": [
+          "1-103"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/launcher-tray-smoke.mjs",
+        "purpose": "macOS tray smoke runner",
+        "sha256": "3d6a8224c7ab853eeafaee9cf64f2c50b12fb2b6469199d2afe04364bc47d880",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 96,
+        "reviewedRanges": [
+          "1-96"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/check-installed-report.mjs",
+        "purpose": "Installed-evidence report schema and identity validator",
+        "sha256": "e7a64ba2f907a03ff4233c909bd96531bbd38e637e902699d62b9105ad3ad421",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 223,
+        "reviewedRanges": [
+          "1-223"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/check-installed-report.d.mts",
+        "purpose": "Public declarations for installed-report validator",
+        "sha256": "d0131fd9bff5e128152cca23fedd881ad07ac700f986c08fc731d7bd0a764ab8",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 6,
+        "reviewedRanges": [
+          "1-6"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/owned-process-windows-proof.mjs",
+        "purpose": "Windows native owned-process proof, cleanup and census helpers",
+        "sha256": "20b85cb587443f74adffbc542bc6d40fd4e17bbe63d1508f734fbbc23f890e7c",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 630,
+        "reviewedRanges": [
+          "1-630"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/owned-process-windows-workflow.mjs",
+        "purpose": "Injected Windows owned-process lifecycle workflow",
+        "sha256": "913e31e71b5ca6a55577ab42e9a72b1223dd1c8e20063d43e29ce0836b243021",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 80,
+        "reviewedRanges": [
+          "1-80"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/owned-process-windows-native.cpp",
+        "purpose": "Windows native handle/job-object proof fixture",
+        "sha256": "3bc60cbb25515ab8b215b06e4fc2c95a4e38d999366113b6648d7a9363891ddd",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 107,
+        "reviewedRanges": [
+          "1-107"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/owned-process-windows-sdk.cpp",
+        "purpose": "Windows SDK ABI and process-handle fixture",
+        "sha256": "831c5642381bd2e6d76b74c74b8810efefbc91b9d7b1d3bb2f721c6260c8f30b",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 151,
+        "reviewedRanges": [
+          "1-151"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/ueli/installed-evidence.mjs",
+        "purpose": "Installed-evidence catalog, report, and workflow audit",
+        "sha256": "5a55edf71619a83b20a817ac9c707d79b2a7b0a44317e4fb7823e79eb6db3435",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 310,
+        "reviewedRanges": [
+          "1-310"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "scripts/runtime-browser-cookies-electron-proof.mts",
+        "purpose": "Electron browser-cookie proof using the packaged CDP adapter",
+        "sha256": "bad69e1f4e0f50778b2d61999e8304b7a22e01d341575e16869d6b7ee2da9078",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 99,
+        "reviewedRanges": [
+          "1-99"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/launcher-cdp-keyboard.test.mjs",
+        "purpose": "CDP keyboard helper unit test",
+        "sha256": "cfa64fe4e953eaaacb6caa6f733c61cf4956eb814df27799b4ab793afcba13cd",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 13,
+        "reviewedRanges": [
+          "1-13"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/launcher-installed-first-use.test.ts",
+        "purpose": "First-use installed launcher and cleanup tests",
+        "sha256": "89ca58a562f1b0f66baa5a3f28b4c525f9d11f5cb6f38cd3b031f3f17853bc51",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 116,
+        "reviewedRanges": [
+          "1-116"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/launcher-installed.test.ts",
+        "purpose": "Installed launcher/report/workflow and package lifecycle tests",
+        "sha256": "3b9967d3e34c90fffe688545fa6caa40b6a614cb8b9dd6249321297be4e36ecf",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 989,
+        "reviewedRanges": [
+          "1-989"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/launcher-integration.test.ts",
+        "purpose": "Static and integration checks for launcher smoke contracts",
+        "sha256": "82fd3056dfeb387717ac10b148923e47c9f1e21f8ed77ce9e66d032ebf0f1f55",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 212,
+        "reviewedRanges": [
+          "1-212"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/launcher-packaged.test.ts",
+        "purpose": "Packaged smoke helpers and policy tests",
+        "sha256": "de6463cf4a6456c0a5ca3a2b00a551436d9e17401c8d3e2d44707ea2bea6b992",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 159,
+        "reviewedRanges": [
+          "1-159"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/launcher-renderer-build.test.ts",
+        "purpose": "Renderer build and smoke-source integrity tests",
+        "sha256": "5b74520686340c4ff3b9a1e699f4d4cb30eeee1bb8191dc23bd957307e12f4d8",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 283,
+        "reviewedRanges": [
+          "1-283"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/model-selection-menu.test.mjs",
+        "purpose": "Installed Electron model-selection menu proof",
+        "sha256": "df34d274d0275e5ad16ba2bde8974c25817b302c5f2d2777e4bf283f67e7feb4",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 339,
+        "reviewedRanges": [
+          "1-339"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/owned-process-windows-proof.test.ts",
+        "purpose": "Windows owned-process proof helpers and lifecycle tests",
+        "sha256": "956e1e6223a385fa96320a240d2cc55ac97e759b90f96ca4f0d2d70d207e8a97",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 325,
+        "reviewedRanges": [
+          "1-325"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/tockcoder-panel.test.mjs",
+        "purpose": "Installed Electron TockCoder panel proof",
+        "sha256": "3e2bd87a8162f2efe232ef338d8fd23c5e010f2ecc36e548569f382d5974e6fd",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 133,
+        "reviewedRanges": [
+          "1-133"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/historical-runner.test.ts",
+        "purpose": "Historical process-runner and process-filter tests",
+        "sha256": "d36f07df0c564989c676d10025747c7d8efd9b9cc5964f05471e545d29f38f3c",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 584,
+        "reviewedRanges": [
+          "1-584"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/launcher-workflow-process.test.ts",
+        "purpose": "Launcher workflow owned-process tests",
+        "sha256": "7b8274807f572a46e518a144ae7a7a62f2f458ade3d5908ebc4a52af37f00b1d",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 250,
+        "reviewedRanges": [
+          "1-250"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/launcher-workflow.test.ts",
+        "purpose": "Launcher workflow state and report tests",
+        "sha256": "37babcc49fb7a254fa3659a15a505f3dd06b5982bf898c2c8b5d7172f5715c56",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 370,
+        "reviewedRanges": [
+          "1-370"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/trusted-raycast-focus-proof-client.test.ts",
+        "purpose": "Related test: Electron smoke Keychain/process residue contract checks",
+        "sha256": "552eb666d3d3a7f4eebfd2cb8d1a1cd59879ddee3760fb3d33697e22a06c6ab7",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 159,
+        "reviewedRanges": [
+          "1-159"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      },
+      {
+        "path": "tests/trusted-raycast-can-i-use-package.test.ts",
+        "purpose": "Related test: installed Can I Use package and launcher contract checks",
+        "sha256": "43107d584d55f832c8c9d11d8a9d54f527d1a11de1c5e1eba4777a51b5700b87",
+        "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+        "lineCount": 85,
+        "reviewedRanges": [
+          "1-85"
+        ],
+        "status": "fully-reviewed",
+        "workingTreeState": "clean-at-review",
+        "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+      }
+    ],
+    "crossReferences": [
+      {
+        "path": "scripts/trusted-raycast-focus-proof-client.ts",
+        "purpose": "Cross-reference only: process census/residue identity comparison; private provider implementation excluded from this review",
+        "reviewedRanges": [
+          "1-141"
+        ],
+        "status": "fully-reviewed-reference-only",
+        "sha256": "4ab1982a0b71f7931caa41d78cf5038ac53a2b6af4b5f7b4fd97021641a3fc01",
+        "revision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "lineCount": 141,
+        "readStartRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "scripts/historical-runner.mjs",
+        "purpose": "Direct caller cross-reference: use of Windows process filter and ownership gate",
+        "reviewedRanges": [
+          "1-25",
+          "112-150"
+        ],
+        "status": "partially-reviewed",
+        "sha256": "0f51147e67c3ba6eb007fcc71ce3818c7aa5c931e2923edbfc566aaa72309f1a",
+        "revision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "lineCount": 499,
+        "readStartRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "package.json",
+        "purpose": "Direct command caller cross-reference: launcher smoke scripts and wrapper commands",
+        "reviewedRanges": [
+          "90-105"
+        ],
+        "status": "partially-reviewed",
+        "sha256": "c51687b20a0ed50c6db91cd09b2f4e15fa4e233296a87f1a797be8a84b6bc500",
+        "revision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "lineCount": 314,
+        "readStartRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": "src/main.ts",
+        "purpose": "Parent-owned runtime cross-reference: packaged/installed smoke flags and macOS mock-Keychain guard",
+        "reviewedRanges": [
+          "283-285"
+        ],
+        "status": "partially-reviewed",
+        "sha256": "e9299d5d31ff7886c3ae7630687c1ea1f3fa595c954bff3d4b708b3556a8a291",
+        "revision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "lineCount": 5225,
+        "readStartRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "purpose": "Artifact-origin cross-reference: pull_request trigger, read-only workflow permissions, current artifact upload step",
+        "reviewedRanges": [
+          "1-32",
+          "88-112"
+        ],
+        "status": "partially-reviewed",
+        "sha256": "fe402b9d4e21173614d61c5aef56c1fb6009efc3304aaef2a690cd2310be7860",
+        "revision": "8d866be4c13f3707f511c637059b5df40724c1d8",
+        "lineCount": 212,
+        "readStartRevision": "8d866be4c13f3707f511c637059b5df40724c1d8"
+      }
+    ],
+    "fileCount": 30,
+    "scriptAndHelperCount": 14,
+    "lineCount": 11489
+  },
+  "findings": [
+    {
+      "number": 1,
+      "id": "CI-01",
+      "severity": "P2",
+      "title": "Prior Linux rollback admission did not authenticate the run before a root package install.",
+      "impact": "A maintainer-supplied successful run ID from a pull_request or other workflow could pass the old conclusion/name checks. The downloaded deb was then installed with sudo before installed payload parity was checked, so its maintainer scripts could run as root on the hosted runner and contaminate installed evidence.",
+      "affectedPath": ".github/workflows/tocklauncher-installed.yml",
+      "relatedPaths": [
+        "scripts/launcher-installed-smoke.mjs",
+        "scripts/check-installed-baseline-run.mjs",
+        "tests/installed-baseline-run.test.mjs"
+      ],
+      "trustPreconditions": [
+        "A contributor causes a pull_request workflow to produce a run-scoped artifact named tocklauncher-installed-linux-x64-<run-id>; fork workflow approval may be required by repository settings.",
+        "A write-authorized maintainer supplies that run ID as the prior installed-evidence baseline. This human selection is required; the path was not automatic.",
+        "The selected artifact contains a deb whose package name matches the candidate; dpkg maintainer scripts can execute before the later installed payload comparison."
+      ],
+      "fixStatus": "Fixed in source; final parent source/diff review, original/current mock replay and focused regression verification pass. Live hosted installation remains unexecuted.",
+      "fix": "The workflow now writes only conclusion/event/workflowDatabaseId JSON to a runner-temp file, obtains the exact workflow ID for .github/workflows/tocklauncher-installed.yml through gh api, and runs a strict Node validator requiring success, workflow_dispatch, and exact workflowDatabaseId before gh run download. The manually selected ref policy remains unchanged.",
+      "verification": {
+        "redCommand": "node --test tests/installed-baseline-run.test.mjs",
+        "redOutcome": "Failed as intended before the fix: the old shell completed successfully for a successful pull_request run instead of rejecting it before download.",
+        "redEvidence": {
+          "kind": "Controlled replay of the pre-fix workflow shell against a shell-only regression harness; the original first-run source was not retained.",
+          "workflowRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+          "workflowSha256": "b3a05bbd399ed64489e1ceb04d7ed00cd64cff0f82ed84f93c49cae90475c540",
+          "harnessSha256": "bd415d644298aabbd7fef545f3000d993d4ea982a51e7bea4103a782e237cae6",
+          "harnessLines": 119,
+          "harnessDescription": "Derived from the final fake-gh workflow-shell harness by removing the new-validator import and pure-validator test, and loading the workflow as it existed at workflowRevision.",
+          "command": "PRE_FIX_WORKFLOW=/tmp/tockteam-installed-baseline-prefx.yml node --test --test-name-pattern='the rollback baseline rejects successful PR' /tmp/tockteam-installed-baseline-prefx.test.mjs",
+          "exitCode": 1,
+          "rawOutput": "✖ the rollback baseline rejects successful PR and other-workflow runs before downloading artifacts (376.598167ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 415.422459\n\n✖ failing tests:\n\ntest at ../../../../private/tmp/tockteam-installed-baseline-prefx.test.mjs:78:1\n✖ the rollback baseline rejects successful PR and other-workflow runs before downloading artifacts (376.598167ms)\n  AssertionError [ERR_ASSERTION]: pull request run should fail validation: \n      at TestContext.<anonymous> (file:///private/tmp/tockteam-installed-baseline-prefx.test.mjs:84:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:14)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 0,\n    operator: 'notStrictEqual',\n    diff: 'simple'\n  }\n",
+          "testEvolution": "The initial RED was shell-only and preceded creation of check-installed-baseline-run.mjs. The pure-validator import and its malformed-metadata test were added only after that initial shell RED; this replay explicitly removes them so its failure is the workflow accepting pull_request metadata, not a missing-module error."
+        },
+        "greenCommand": "node --test tests/installed-baseline-run.test.mjs",
+        "greenOutcome": "Passed 3/3: rejects pull_request and different-workflow metadata before gh run download; accepts a harmless marker .deb from a successful exact-workflow workflow_dispatch run on release/0.1; pure validator rejects malformed fields/types. Re-run after removing an unused test import also passed 3/3. No package installer is invoked.",
+        "additionalCommand": "git diff --check -- .github/workflows/tocklauncher-installed.yml scripts/check-installed-baseline-run.mjs tests/installed-baseline-run.test.mjs",
+        "additionalOutcome": "Passed with no whitespace errors."
+      },
+      "limitation": "No live GitHub artifact was fetched and no dpkg/sudo command ran. The selected ref remains a manually trusted input by design; this fix authenticates workflow identity/event but does not impose a default-branch-only policy."
+    }
+  ],
+  "confirmedFindingCount": 1,
+  "reviewCandidates": [],
+  "observations": [
+    {
+      "claim": "The Linux rollback download is now gated by exact workflow ID, successful conclusion, and workflow_dispatch event before the artifact is fetched; the input-selected ref remains allowed.",
+      "evidence": [
+        {
+          "path": ".github/workflows/tocklauncher-installed.yml",
+          "lines": "221-237"
+        },
+        {
+          "path": "scripts/check-installed-baseline-run.mjs",
+          "lines": "1-47"
+        },
+        {
+          "path": "tests/installed-baseline-run.test.mjs",
+          "lines": "1-120"
+        }
+      ],
+      "basis": "Final full-file read and passing fake-gh workflow-shell tests; no live artifact or installer run."
+    },
+    {
+      "claim": "The installed-evidence workflow uses manually selected prior-run IDs and only checks success plus the expected run-scoped artifact name before passing the downloaded deb to the installed smoke.",
+      "evidence": [
+        {
+          "path": ".github/workflows/tocklauncher-installed.yml",
+          "lines": "4-17,221-248,329-339"
+        },
+        {
+          "path": "scripts/launcher-installed-smoke.mjs",
+          "lines": "919-958,989"
+        }
+      ],
+      "basis": "Static source read plus fake-gh/no-install predicate reproduction; no live artifact was fetched and no installer was run."
+    },
+    {
+      "claim": "The packaged/installed Electron smoke scripts use isolated user-data or temporary roots, bounded launch/cleanup helpers, and test-only launch flags; the tray script is macOS-specific and has no literal caller in the scanned repository paths.",
+      "evidence": [
+        {
+          "path": "scripts/launcher-electron-smoke.mjs",
+          "lines": "1-2691"
+        },
+        {
+          "path": "scripts/launcher-installed-smoke.mjs",
+          "lines": "1-1108"
+        },
+        {
+          "path": "scripts/launcher-packaged-smoke.mjs",
+          "lines": "1-1335"
+        },
+        {
+          "path": "scripts/launcher-tray-smoke.mjs",
+          "lines": "1-96"
+        },
+        {
+          "path": "tests/trusted-raycast-focus-proof-client.test.ts",
+          "lines": "60-71"
+        }
+      ],
+      "basis": "Static source and test read only; no Electron app or browser was launched."
+    },
+    {
+      "claim": "The Windows owned-process proof records bounded handle/worker evidence and attempts identity-checked cleanup; native probes and actual process cleanup were not executed on this macOS review host.",
+      "evidence": [
+        {
+          "path": "scripts/owned-process-windows-proof.mjs",
+          "lines": "1-630"
+        },
+        {
+          "path": "scripts/owned-process-windows-workflow.mjs",
+          "lines": "1-80"
+        },
+        {
+          "path": "scripts/owned-process-windows-native.cpp",
+          "lines": "1-107"
+        },
+        {
+          "path": "scripts/owned-process-windows-sdk.cpp",
+          "lines": "1-151"
+        },
+        {
+          "path": ".github/workflows/owned-process-windows-proof.yml",
+          "lines": "1-127"
+        }
+      ],
+      "basis": "Static source, workflow, and test read only."
+    },
+    {
+      "claim": "The local process identity review used pid/pgid/command patterns as a comparison only; no PID-reuse finding is confirmed for the reviewed scripts.",
+      "evidence": [
+        {
+          "path": "scripts/trusted-raycast-focus-proof-client.ts",
+          "lines": "1-141"
+        },
+        {
+          "path": "scripts/launcher-installed-smoke.mjs",
+          "lines": "1-1108"
+        }
+      ],
+      "basis": "Cross-reference and static review only; no live process signaling was performed."
+    }
+  ],
+  "externalSources": [
+    {
+      "url": "https://cli.github.com/manual/gh_run_download",
+      "supports": "gh run download uses a run ID to select artifacts from one specific workflow run."
+    },
+    {
+      "url": "https://cli.github.com/manual/gh_run_view",
+      "supports": "gh run view exposes conclusion, event, headBranch, headSha, workflowDatabaseId, and workflowName metadata."
+    },
+    {
+      "url": "https://cli.github.com/manual/gh_workflow_run",
+      "supports": "gh workflow run --ref can dispatch against a branch or tag."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow",
+      "supports": "Manual dispatch requires write access and supports selecting a non-default branch with --ref."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+      "supports": "workflow_dispatch requires the workflow file on default branch while a run uses the selected ref; pull_request uses its merge ref/commit."
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target",
+      "supports": "Fork pull_request workflows run PR merge-commit code with a read-only token/no secrets; GitHub warns artifacts from such runs are untrusted."
+    }
+  ],
+  "checks": [
+    {
+      "command": "gh run download --help",
+      "outcome": "exit 0; local CLI help confirms run-id-scoped artifact selection."
+    },
+    {
+      "command": "gh run view --help",
+      "outcome": "exit 0; local CLI exposes conclusion, event, headBranch, headSha, workflowDatabaseId, and workflowName fields."
+    },
+    {
+      "command": "node --test tests/installed-baseline-run.test.mjs",
+      "phase": "RED",
+      "outcome": "Expected failure before the fix: current workflow accepted the mock successful pull_request run and reached the download step."
+    },
+    {
+      "command": "node --test tests/installed-baseline-run.test.mjs",
+      "phase": "GREEN",
+      "outcome": "3/3 passed; fake gh and harmless marker archive exercise the actual extracted workflow shell step and pure validator without invoking dpkg."
+    },
+    {
+      "command": "git diff --check -- .github/workflows/tocklauncher-installed.yml scripts/check-installed-baseline-run.mjs tests/installed-baseline-run.test.mjs",
+      "outcome": "exit 0."
+    }
+  ],
+  "testRuns": [
+    {
+      "command": "node --test tests/installed-baseline-run.test.mjs",
+      "result": "3 passed, 0 failed; isolated temp directories removed in finally; no app/native/package installer."
+    }
+  ],
+  "nonExecution": [
+    "No app, browser, native executable, Windows proof, root build, staging, pack, installer, sudo, dpkg, live GitHub artifact download, or source mutation outside the authorized workflow/helper/test paths was performed.",
+    "Potential Electron/runtime tests were read but not run because they can launch packaged Electron or perform process cleanup; parent owns any runtime verification."
+  ],
+  "openGaps": [
+    {
+      "id": "trusted-ref-policy",
+      "detail": "The repository contract does not establish whether prior installed-evidence baselines may come from release branches/tags or must come from the default branch. The fix deliberately does not impose a main-only policy; the operator-selected ref remains trusted."
+    },
+    {
+      "id": "Windows-native-verification",
+      "detail": "The C++/Windows process proof and real handle cleanup require the hosted Windows workflow; they were not executed on macOS."
+    },
+    {
+      "id": "Electron-runtime-verification",
+      "detail": "No browser/Electron smoke or installed package run was performed; the scripts and tests are statically reviewed."
+    },
+    {
+      "id": "external-CI-settings",
+      "detail": "GitHub repository settings such as fork workflow approvals, branch protections, and collaborator permissions are outside checked-in source and were not inspected."
+    }
+  ],
+  "parentReviewPending": false,
+  "changedFiles": [
+    {
+      "path": ".github/workflows/tocklauncher-installed.yml",
+      "purpose": "Modified Linux prior-run admission to validate run provenance before download",
+      "sha256": "11b71378a00a9fe3b8f8b18f6ea43807293ddbddd57b035ddcdd194e666aabe8",
+      "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+      "lineCount": 342,
+      "reviewedRanges": [
+        "1-342"
+      ],
+      "status": "fully-reviewed",
+      "workingTreeState": "modified-by-reviewer",
+      "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": "scripts/check-installed-baseline-run.mjs",
+      "purpose": "New pure metadata validator and CLI for installed-evidence baseline identity",
+      "sha256": "d8ab132b9ff57ac72ebd721147df8d2720593aa83284ca2453281e42d7de67bd",
+      "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+      "lineCount": 47,
+      "reviewedRanges": [
+        "1-47"
+      ],
+      "status": "fully-reviewed",
+      "workingTreeState": "reviewer-created-untracked",
+      "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    },
+    {
+      "path": "tests/installed-baseline-run.test.mjs",
+      "purpose": "New fake-gh workflow-shell regression and pure metadata-validator tests",
+      "sha256": "1bd0e7d10e25c4f5a04e0e6727f6ce3fe54535788a6080123501dfc5ad193b5d",
+      "revision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7",
+      "lineCount": 120,
+      "reviewedRanges": [
+        "1-120"
+      ],
+      "status": "fully-reviewed",
+      "workingTreeState": "reviewer-created-untracked",
+      "readStartRevision": "7654da64e3a59d4cb96e2578af9899667a7ebbc7"
+    }
+  ],
+  "artifactProvenanceReproduction": {
+    "preFixResult": {
+      "result": "accepted by mocked admission predicates",
+      "checkedRunFields": [
+        "conclusion"
+      ],
+      "unexaminedMetadata": {
+        "workflowName": "Untrusted Pull Request Workflow",
+        "headBranch": "refs/pull/123/head",
+        "headSha": "deadbeef",
+        "event": "pull_request"
+      },
+      "artifactName": "tocklauncher-installed-linux-x64-123",
+      "acceptedDeb": "untrusted-package.deb",
+      "payload": "FAKE DEB MARKER; MUST NEVER BE EXECUTED",
+      "packageInstallerInvoked": false
+    },
+    "persistentHarnessPath": "tests/installed-baseline-run.test.mjs",
+    "persistentHarnessSha256": "d37ec3afae0c802e7bbd728db30964cc2da9795ecadc0f2693675c0a56adbed6",
+    "harnessLines": "1-120",
+    "resultAfterFix": "The same fake-gh workflow-shell test now rejects wrong event/workflow metadata before download and accepts the exact workflow/event marker fixture; it never invokes a package installer."
+  },
+  "parentVerification": {
+    "reviewer": "/root",
+    "sourceReading": "Full current installed workflow, complete new validator/test, and installer1-210/870-1000; no installer execution. Existing 30-file reviewer attestation independently hash/range checked at consolidation.",
+    "originalCurrent": {
+      "command": ".stage/node-runtime/bin/node .beads/reports/2026-10-20-tocktutor-installed-baseline-reproduce.mjs",
+      "report": ".beads/reports/2026-10-20-tocktutor-installed-baseline-parent-reproduction.json",
+      "beforePid": 95769,
+      "afterPid": 95785,
+      "beforeExit": 1,
+      "afterExit": 0,
+      "cleanupVerified": true,
+      "meaning": "Identical current fake-gh tests/helper against pinned original/current workflow; missing-helper failures are impossible."
+    },
+    "focused": {
+      "command": ".stage/node-runtime/bin/node --test tests/launcher-installed.test.ts tests/launcher-integration.test.ts tests/installed-baseline-run.test.mjs",
+      "exitCode": 0,
+      "tests": 44,
+      "pass": 44,
+      "fail": 0
+    },
+    "rootTypes": {
+      "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    "limitations": [
+      "No gh network operation, real artifact, dpkg/sudo, app/native/helper launch or installation.",
+      "Exact workflow/event admission preserves manually trusted release-branch selection; it does not establish a signing/default-branch trust policy."
+    ]
+  }
+}
