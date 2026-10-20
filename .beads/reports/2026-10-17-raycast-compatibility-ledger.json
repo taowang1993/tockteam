@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source9f6d79c72344759aa8141f3ab376e0fdfa153438 adds pure SVG font-context metric resolution with50 Host vectors. Parent17/17 including108 Foundation data vectors and15 JavaScript tests, noEmit0; independent final2/108 vectors, zero findings. All634 saved pins match. Production font/text/native/GUI/installed/human and37-group acceptance remain open.",
+  "checkpoint": "Source20c652a5b7509ab42faf5b2dc5682983b1328fe6 integrates SVG font contexts with resource/copy/geometry paths. Parent27/27 includes593 data cases and15 JavaScript tests within the count; noEmit0, universal production compile-only and independent final3 fixtures passed. All634 saved pins match. Native provider/text/native/GUI/installed/human and37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2471,7 +2471,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "130a7563d74d4e5afefb241dce49f266e68f6d664a0c41b9bc6140bbc8f03841"
+      "sha256": "ab55beae4e59450fabddca4e9ec0c6b0f172a42a5f2c63c751b39ff9a8eabb49"
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
@@ -2479,7 +2479,7 @@
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
-      "sha256": "9ba25a7fd56351daae4c65f3e80cea2a394c1a669f0192fde72bac56d41ac574"
+      "sha256": "784ac8e8ffcab2830a8b51461ba1babb6705a6b396d346e66547454373049f93"
     },
     {
       "path": "src/user-raycast-menu-svg-bounds.h",
@@ -2491,7 +2491,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-gradient.h",
-      "sha256": "9e5b4e0cbc68ffee2a83941ea87ba3bc95eb1d85b8227f3cbb0c01db306801a4"
+      "sha256": "dcf219430d86b7944b43aa45ad59ba8646ca4f7c2c208fa8b46aafe8e52031c7"
     },
     {
       "path": "tests/user-raycast-svg-gradient-native.test.ts",
@@ -2515,7 +2515,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-clip.h",
-      "sha256": "dace62de63cfa345b4ab89b61b9074f33c30ce89ff52021b1060a00fff1ae48c"
+      "sha256": "f3e390e7e00b1ecc4c42e12cf93e555eec37be808f55f954d5c6fb600e986422"
     },
     {
       "path": "tests/user-raycast-svg-clip-native.test.ts",
@@ -2523,7 +2523,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-layout.h",
-      "sha256": "f0439455622b611697799a6703252546e9b74a4b033070313085d73f4ee2a9dd"
+      "sha256": "3dce292626638be1420ac2988a50905921cb080c520e0604cf1d1576274450ca"
     },
     {
       "path": "tests/user-raycast-svg-layout-native.test.ts",
@@ -2531,7 +2531,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-container.h",
-      "sha256": "f6725e552d53f75a317b97f89900cfe38b35031e7eee9969f4db1fb63107a92e"
+      "sha256": "e7c18bec6f96da4582f8ddffa5aecaf5fe67a59b1057e3fe48714262ec5150e2"
     },
     {
       "path": "tests/user-raycast-svg-container-native.test.ts",
@@ -2539,7 +2539,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-mask.h",
-      "sha256": "4458930d9426384909ba74ac0da2c971fc4c6067df01cae18b9297a25ca3823e"
+      "sha256": "e7d96ab83a5f1ab86c2688f4d1eb019c4c51782f76e3df9c3212b0fd287a34d4"
     },
     {
       "path": "tests/user-raycast-svg-mask-native.test.ts",
@@ -2547,7 +2547,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font.h",
-      "sha256": "d3240b4b9e407b96721774f569c7f39b34aef70312335c37257a76d42ac9db7b"
+      "sha256": "4d214bd09c3a411afcf75947b88f6cfde346d30a627e970a66a871b1561848f8"
     },
     {
       "path": "tests/user-raycast-svg-font-native.test.ts",
@@ -9850,6 +9850,30 @@
       "currentConfirmedFindings": 0,
       "productionFontIntegrated": false,
       "productionBridgeIncludesHelper": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 634
+    },
+    "nativeMenuSVGFontGeometry": {
+      "sourceCommit": "20c652a5b7509ab42faf5b2dc5682983b1328fe6",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-geometry.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-geometry.json",
+      "proofSha256": "75196adec272bdc17750d40c8322b5e17e7e066d2467237d772660eb99d2ea91",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.2"
+      ],
+      "parentPassed": 27,
+      "hostModelVectors": 524,
+      "presentationVectors": 58,
+      "syntheticRGBAArrays": 11,
+      "totalDataCases": 593,
+      "javascriptTestsWithinPassedCount": 15,
+      "typecheckExit": 0,
+      "independentPassed": 3,
+      "currentConfirmedFindings": 0,
+      "productionMetricContextIntegrated": true,
+      "actualNativeProviderIntegrated": false,
+      "universalProductionCompileOnly": true,
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 634
