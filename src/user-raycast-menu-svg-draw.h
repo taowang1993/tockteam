@@ -2,6 +2,7 @@
 #import <AppKit/AppKit.h>
 #import <CoreGraphics/CoreGraphics.h>
 #include "user-raycast-menu-svg-walk.h"
+#include "user-raycast-menu-svg-font-native.h"
 
 namespace UserRaycastMenuSVGDraw {
 // All native resources belong to one optional, fixed-size artwork render.
@@ -238,7 +239,8 @@ inline NSImage *render(NSString *source) {
     Owned<CGContextRef> context(CGBitmapContextCreate(nullptr, 32, 32, 8, 128, space.value, kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big));
     if (!context.value) return nil;
     CGContextClearRect(context.value, CGRectMake(0, 0, 32, 32));
-    Sink sink{context.value,space.value}; if (!UserRaycastMenuSVGWalk::walk(*model, sink)) return nil;
+    Sink sink{context.value,space.value};
+    if (!UserRaycastMenuSVGWalk::walk(*model, sink, UserRaycastMenuSVGFontNative::provider())) return nil;
     Owned<CGImageRef> image(CGBitmapContextCreateImage(context.value)); if (!image.value) return nil;
     return [[NSImage alloc] initWithCGImage:image.value size:NSMakeSize(16, 16)];
   } @catch (NSException *) { return nil; }
