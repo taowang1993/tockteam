@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Approved fixed9shape nativecoverage check passes parent+independent; binaryunion9/9 and9216reducedbytes, observedordinaryAAoverlap/seamdifferences.682pins/37requirements/196priorentries preserved;197current entries; arcsintegration/fullgoalopen.",
+  "checkpoint": "Source 94d54755232af3e3335cd203db4c82009daaffc0 adds uncalled boundedstrokecoveragehelper; nativeRED->GREEN, parent10/10 +independent9shape19controls/noEmit0/defaultskip.682pins/37requirements/197priorentriesretained;198current. Arcshookup/fullgoalopen.",
   "goal": {
     "active": true,
     "id": null,
@@ -2475,7 +2475,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "2ab0c2b2bef116efbac4e4404de6312af4971160ceb7bdd6a3e414da2faaf72d"
+      "sha256": "af79bcf89a4c78b35b8bb525915e4a1ef3e6f1462103f91b053500eff91b7ead"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
@@ -2743,7 +2743,7 @@
     },
     {
       "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
-      "sha256": "63fc224bb83c8e3addb5eaae3517f45599454dd3afb76a33644c75381a7109fd"
+      "sha256": "284b8bec84b8672a8a62754f388971ba16b177fdf325906f3a5197830188716e"
     }
   ],
   "verification": {
@@ -11180,6 +11180,32 @@
       "productBehaviorChanged": false,
       "activeArcsAdmissionChanged": false,
       "fullAcceptance": false
+    },
+    "nativeMenuSVGStrokeCoverageHelper": {
+      "sourceCheckpoint": "94d54755232af3e3335cd203db4c82009daaffc0",
+      "issue": "tockteam-qwzg.8.14.13.6.20.5.6.3",
+      "report": ".beads/reports/2026-10-21-raycast-svg-stroke-coverage-helper.md",
+      "proof": ".beads/reports/2026-10-21-raycast-svg-stroke-coverage-helper.json",
+      "proofSha256": "cf2b6f8a13b2bcb81c5c620299faf92f1b6378be0852277f75dd624ecace2848",
+      "behavioralRedVerified": true,
+      "parentTestsPassed": 10,
+      "independentTestsPassed": 1,
+      "pureRows": 437,
+      "nativePathRows": 40,
+      "nativePathBoundaryCalls": 62,
+      "helperDeviceShapes": 9,
+      "helperMappedShapes": 9,
+      "singleOperandCancellationCheck": 1,
+      "helperBudgetCallbackMatrixRows": 19,
+      "typecheckExit": 0,
+      "defaultNativeSkipped": true,
+      "productCallerAdded": false,
+      "activeArcsAdmissionChanged": false,
+      "fullAcceptance": false,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-draw.h",
+        "tests/user-raycast-svg-stroke-coverage-native.test.ts"
+      ]
     }
   },
   "requirements": [
