@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 52acc35a07c1cf360e5270642bf1473425591f4a adds unconnected initial complete-corner construction and fixes normalization underflow. Parent/independent144 cases and noEmit0;674 source pins/37 requirements/183 earlier verification entries preserved with two endpoint pin updates. Both completion flags false; full curved joins/native/full acceptance remain open.",
+  "checkpoint": "Source ea25daf47f8a00301cf9a11cb21abb189f4a3d7e connects reference-circle cuts to unconnected complete-corner geometry. Parent/independent150 cases and noEmit0;674 pins/37 requirements/184 earlier verification entries retained with two arcs pin updates. Both completion flags false; radius adjustment/native/full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2707,11 +2707,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-arcs.h",
-      "sha256": "9b9519975e7035b01cdf75bb62866d89abdf59cf6092e2145e224957fc09514d"
+      "sha256": "357e98a28efb4d26cb55a42dc5e2cd59edfa8a30e03a163583210a88df20c0a7"
     },
     {
       "path": "tests/user-raycast-svg-arcs-native.test.ts",
-      "sha256": "011b5557d589f0e5c4588fa2f88e48970ef05c89165b8d4250914f8621f2222a"
+      "sha256": "6496a9c709b5ee822d0db529e59400b3d8d8562f51419f3df10cdf9b2ca17b9e"
     }
   ],
   "verification": {
@@ -10842,6 +10842,26 @@
       "sourcePaths": [
         "src/user-raycast-menu-svg-stroke-endpoint.h",
         "tests/user-raycast-svg-stroke-endpoint-native.test.ts",
+        "src/user-raycast-menu-svg-stroke-arcs.h",
+        "tests/user-raycast-svg-arcs-native.test.ts"
+      ],
+      "activeArcsAdmissionChanged": false,
+      "runtimeConsumerChanged": false,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGReferenceCuts": {
+      "sourceCheckpoint": "ea25daf47f8a00301cf9a11cb21abb189f4a3d7e",
+      "issue": "tockteam-qwzg.8.14.13.6.20.3.2",
+      "report": ".beads/reports/2026-10-20-raycast-svg-reference-cuts.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-reference-cuts.json",
+      "proofSha256": "cfda1a5a9965901978fdae4d3a7f7a5de3f3bf3f1615fd0faef5c38a84469b00",
+      "totalCases": 150,
+      "arcsCases": 36,
+      "endpointCases": 51,
+      "clippingCases": 63,
+      "typecheckExit": 0,
+      "independentFreshCheck": true,
+      "sourcePaths": [
         "src/user-raycast-menu-svg-stroke-arcs.h",
         "tests/user-raycast-svg-arcs-native.test.ts"
       ],
