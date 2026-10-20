@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Test 6e7f63ed7358d27e687ddf864bafb755aeff0729 verifies shared corner budgets:55 focused/169 independent data rows,59 joined calls/noEmit0.674 pins/37 requirements/186 prior verification entries retained with one fixture pin update. Both completion flags false. Whole-curve bounds issue .20.3.5 and native/full acceptance remain open.",
+  "checkpoint": "Source 3d172e095dfae0015f97b7773ec9398eb620f81d fixes whole curved-corner bounds P2. Parent/independent180 data rows,70 joined calls/noEmit0.674 pins/37 requirements/187 prior verification entries retained with three pin updates. Both completion flags false; native/full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2431,7 +2431,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-geometry.h",
-      "sha256": "40e9c082910249a7e9e3d82fb1a7d688e8d8bcc747dcefc98fde4c98c1507ae2"
+      "sha256": "00846b6730b28a9f3523747084783bba5b8ebb6d5f62ba6f3c6490971abb0a87"
     },
     {
       "path": "tests/user-raycast-svg-geometry-native.test.ts",
@@ -2707,11 +2707,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-arcs.h",
-      "sha256": "23171b686c35af5514821c45634d7b6668f9417dd9bd12719d07bcae169c9eb1"
+      "sha256": "9e8f9cfe4945a5487fc2c597e28f96e9d5c7a58d6bd2c0dc2eb66b3b1a45e0f3"
     },
     {
       "path": "tests/user-raycast-svg-arcs-native.test.ts",
-      "sha256": "211961639e0f538672ba892bf65523d67e62574ba6e19225c609e3bb9937696c"
+      "sha256": "a9f38c224b4f8e64d0110ce809afe458e47c61bfb1ce6d0133c6725332674d74"
     }
   ],
   "verification": {
@@ -10904,6 +10904,29 @@
         "tests/user-raycast-svg-arcs-native.test.ts"
       ],
       "unresolvedHelperBoundsIssue": "tockteam-qwzg.8.14.13.6.20.3.5",
+      "activeArcsAdmissionChanged": false,
+      "runtimeConsumerChanged": false,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGWholeCurveBounds": {
+      "sourceCheckpoint": "3d172e095dfae0015f97b7773ec9398eb620f81d",
+      "issue": "tockteam-qwzg.8.14.13.6.20.3.5",
+      "report": ".beads/reports/2026-10-20-raycast-svg-whole-curve-bounds.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-whole-curve-bounds.json",
+      "proofSha256": "bce60279e1d6a9a62b9de0814981d6b2510b2e238123a15ee591de6a5e39c6d6",
+      "totalRows": 180,
+      "arcsRows": 66,
+      "joinedCalls": 70,
+      "endpointCases": 51,
+      "clipCases": 63,
+      "typecheckExit": 0,
+      "independentFreshCheck": true,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-stroke-arcs.h",
+        "src/user-raycast-menu-svg-geometry.h",
+        "tests/user-raycast-svg-arcs-native.test.ts"
+      ],
+      "confirmedFindingFixed": true,
       "activeArcsAdmissionChanged": false,
       "runtimeConsumerChanged": false,
       "fullAcceptance": false
