@@ -1,0 +1,11 @@
+# SVG Text Character Offsets
+
+Source: 97d984a7ac636cf9414c07ac7c5a261f7020e8c1. The new supplied-data helper maps UTF-16 units to raw Unicode scalars with each original unit offset and length. This prepares for the distinction between SVG position lists, which count Unicode code points, and CoreText string offsets. A surrogate pair becomes one scalar with a two-unit span. Combining marks, joined emoji, variation selectors, whitespace, BOM and other scalar values remain separate and unchanged. See the [SVG character definitions](https://www.w3.org/TR/SVG2/text.html#Definitions).
+
+Input is capped at 65,536 supplied units. One reservation of 1 + unit count occurs before allocation or unit reads; malformed input retains its spent charge. Null is valid only with an empty span, which reserves one unit and returns an empty result. Broken surrogate pairs fail. XML/control admission, the existing cumulative text-byte cap and later whitespace/display filtering stay with callers. These are raw scalar spans, not final addressable positions or glyphs.
+
+**Total confirmed findings: 0.** Independent source review applied all three required references. The compiled nil stub failed 40 of 45 vectors; the implementation then passed all 45. Parent and independent checks each passed one fixture with 45 cases, so the counts overlap. The root TypeScript check exited 0. The fixtures compiled Foundation-only readers for arm64 and x86_64 and executed the current host slice, with private roots identity-checked and removed and owned groups retired. Commands and exact selected-input/custody records are embedded in the proof.
+
+Exact checks used pinned Node 24.20.0 through the bounded runner: `--test --test-concurrency=1 --test-timeout=180000 tests/user-raycast-svg-text-index-native.test.ts` and `node_modules/typescript/bin/tsc --noEmit --pretty false`. The parent RED/GREEN/type runs preserved 69 selected inputs each.
+
+The helper is not connected to production text layout yet. Whitespace processing, glyph shaping, text painting and actual font/API/native-module/GUI/Electron/installed/human acceptance remain open. No root product build or stage ran. The ledger contains 654 checked pins, 37 unique requirement IDs and both completion flags remain false.

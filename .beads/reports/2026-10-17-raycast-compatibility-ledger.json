@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 90199e972b2a5e207dd6072553710adfb4b0719f adds supplied-byte SFNT/TTC preflight before CoreText descriptor creation. Nil-stub RED53/58 then GREEN58; parent focused5/356data, noEmit0; independent5/356data and finalsource review0; parent+independent universal compile-only915344bytes, neverloaded. All652pins checked; full37/native/runtime/installed acceptance remains open.",
+  "checkpoint": "Source 97d984a7ac636cf9414c07ac7c5a261f7020e8c1 adds raw UTF16 scalar-offset mapping for future SVG text layout. CompilednilRED40/45 then GREEN45, rootnoEmit0, independent45/current0/all3refs; universal Foundation readers only. All654pins checked; no productiontextintegration/nativefont/shaping/drawing/installed/full37 acceptance.",
   "goal": {
     "active": true,
     "id": null,
@@ -2624,6 +2624,14 @@
     {
       "path": "tests/user-raycast-svg-font-container-native.test.ts",
       "sha256": "301c93d627c17aceec183f3e83327a742ee4040cdca196355daeb6448cf4d95a"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-index.h",
+      "sha256": "7e45505fa34fcc00181842d23c393d49d9b00a75e3839c15b2dec2a3bf1f39ff"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-index-native.test.ts",
+      "sha256": "1ea06bc1a744cce0ebdb7f3f2395d8a7e39b5c3d256032b1c5762d1421e7fc7b"
     }
   ],
   "verification": {
@@ -10310,6 +10318,28 @@
       "installedChanged": false,
       "fullAcceptance": false,
       "ledgerPins": 652
+    },
+    "nativeMenuSVGTextIndex": {
+      "sourceCommit": "97d984a7ac636cf9414c07ac7c5a261f7020e8c1",
+      "report": ".beads/reports/2026-10-20-raycast-svg-text-index.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-text-index.json",
+      "proofSha256": "119c0b6abe300c8a47498879451c93012867ea79e8e79b6ba71eea6f47cbb299",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.14"
+      ],
+      "parentTests": 1,
+      "parentVectors": 45,
+      "independentTests": 1,
+      "independentVectors": 45,
+      "countsOverlap": true,
+      "redFailedVectors": 40,
+      "currentConfirmedFindings": 0,
+      "productionTextIntegration": false,
+      "actualFontQueriesExecuted": false,
+      "nativeModuleLoaded": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 654
     }
   },
   "requirements": [
