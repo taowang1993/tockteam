@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 79176bc630a1016f72e94f6985dc3bb1915063ce adds bounded literal SVG family-name keys with root-locale case folding and no normalization. Parent9/9 includes154 data cases and6 JavaScript tests within9/noEmit0; independent2/96, zero current findings. All641 pins match; native provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
+  "checkpoint": "Source a1f0a93aba818a8dc9203f4c80484c0f89d1c9b6 preserves one canonical SVG font style coordinate and shares matching with the static API. Parent12/12 includes324 data cases and6 JavaScript tests within12/noEmit0; independent4/231, zero current findings. All642 pins match; native provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2555,7 +2555,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font-face.h",
-      "sha256": "0786cc2953b4bbd0cd52ef973dc77726185c8b1a04944e469ded84d37dfbae11"
+      "sha256": "9a35c9d25d0f1deceb5039f00855c9ec99aed62a9a08e38d48bee0e6af5d03a3"
     },
     {
       "path": "tests/user-raycast-svg-font-face-native.test.ts",
@@ -2580,6 +2580,10 @@
     {
       "path": "tests/user-raycast-svg-font-family-native.test.ts",
       "sha256": "7f584f427ff76d0634ba923e5550d7f2d659e2602f71fa2ae798057139779cde"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-style-native.test.ts",
+      "sha256": "4cc5201f235ba6fa07978607c73a64a8aeaa8b57a952b616c7f22757a96088d5"
     }
   ],
   "verification": {
@@ -10028,6 +10032,33 @@
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 641
+    },
+    "nativeMenuSVGFontStyle": {
+      "sourceCommit": "a1f0a93aba818a8dc9203f4c80484c0f89d1c9b6",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-style.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-style.json",
+      "proofSha256": "a076c6260b739ad5c829a6e02aa33aa9fed78ebbf5d030872a0e1b4187117418",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.8"
+      ],
+      "parentPassed": 12,
+      "syntheticStyledFaceVectors": 75,
+      "syntheticAxisVectors": 60,
+      "syntheticOS2ByteVectors": 43,
+      "syntheticFaceMetadataVectors": 53,
+      "syntheticWeightRangeVectors": 43,
+      "fontHostModelVectors": 50,
+      "totalDataCases": 324,
+      "javascriptTestsWithinPassedCount": 6,
+      "typecheckExit": 0,
+      "independentPassed": 4,
+      "independentDataCases": 231,
+      "currentConfirmedFindings": 0,
+      "productionIntegrated": false,
+      "productionBridgeIncludesHelper": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 642
     }
   },
   "requirements": [
