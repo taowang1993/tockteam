@@ -1,0 +1,167 @@
+{
+  "createdAt": "2026-10-20T00:48:06.508Z",
+  "finding": "WB-CORE-001",
+  "outcome": "passed",
+  "command": "node scripts/tocktutor-workbench-dispatch-proof.mjs --scenario source-default-canvas-base --evidence /private/tmp/tocktutor-canvas-base-parent-20261020 --timeout 60000",
+  "scriptSha256": "5c62342d9dd9e7f407a40f40070d595dba75817083201f7c4eaa6a518f862a5f",
+  "rootPid": 52677,
+  "rootProcessGroup": 52677,
+  "states": [
+    {
+      "name": "initial",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "inlineColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "route": "/tocktutor/One.md",
+      "path": "One.md",
+      "phase": "ready",
+      "documentKind": "markdown",
+      "mode": "source",
+      "tab": "One.md",
+      "canvasRegionVisible": false,
+      "canvasToolbarVisible": false,
+      "baseRegionVisible": false,
+      "sourceEditorVisible": true,
+      "readingViewVisible": false,
+      "settingsDefaultEditingMode": "source",
+      "storedContent": "# One\n",
+      "text": "Files\nCanvas\nCANVAS\nExisting\nOne\nTasks\nBASE\nThree\nTwo\nDispatch Fixture\nOne\n# One\n\n\nOne.md opened.\n0 backlinks\nSource\n1 words\n6 characters",
+      "runtimeErrors": []
+    },
+    {
+      "name": "palette-created-canvas",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "inlineColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "route": "/tocktutor/Created.canvas",
+      "path": "Created.canvas",
+      "phase": "ready",
+      "documentKind": "canvas",
+      "mode": "reading",
+      "tab": "Created.canvas",
+      "canvasRegionVisible": true,
+      "canvasToolbarVisible": true,
+      "baseRegionVisible": false,
+      "sourceEditorVisible": false,
+      "readingViewVisible": false,
+      "settingsDefaultEditingMode": "source",
+      "storedContent": "{\"nodes\":[],\"edges\":[]}\n",
+      "text": "Files\nCanvas\nCANVAS\nCreated\nCANVAS\nExisting\nOne\nTasks\nBASE\nThree\nTwo\nDispatch Fixture\nCreated\nAdd Text Card\nAdd Link Card\nAdd File Card\nAdd Group\n100%\nCreated.canvas opened.\n0 backlinks\nReading\n2 words\n24 characters",
+      "runtimeErrors": []
+    },
+    {
+      "name": "files-existing-canvas",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "inlineColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "route": "/tocktutor/Canvas.canvas",
+      "path": "Canvas.canvas",
+      "phase": "ready",
+      "documentKind": "canvas",
+      "mode": "reading",
+      "tab": "Canvas.canvas",
+      "canvasRegionVisible": true,
+      "canvasToolbarVisible": true,
+      "baseRegionVisible": false,
+      "sourceEditorVisible": false,
+      "readingViewVisible": false,
+      "settingsDefaultEditingMode": "source",
+      "storedContent": "{\"nodes\":[],\"edges\":[]}\n",
+      "text": "Files\nCanvas\nCANVAS\nCreated\nCANVAS\nExisting\nOne\nTasks\nBASE\nThree\nTwo\nDispatch Fixture\nCanvas\nAdd Text Card\nAdd Link Card\nAdd File Card\nAdd Group\n100%\nCanvas.canvas opened.\n0 backlinks\nReading\n2 words\n24 characters",
+      "runtimeErrors": []
+    },
+    {
+      "name": "files-existing-base",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "inlineColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "route": "/tocktutor/Tasks.base",
+      "path": "Tasks.base",
+      "phase": "ready",
+      "documentKind": "base",
+      "mode": "reading",
+      "tab": "Tasks.base",
+      "canvasRegionVisible": false,
+      "canvasToolbarVisible": false,
+      "baseRegionVisible": true,
+      "sourceEditorVisible": false,
+      "readingViewVisible": false,
+      "settingsDefaultEditingMode": "source",
+      "storedContent": "views:\n  - type: table\n    name: Tasks\n",
+      "text": "Files\nCanvas\nCANVAS\nCreated\nCANVAS\nExisting\nOne\nTasks\nBASE\nThree\nTwo\nDispatch Fixture\nTasks\nTasks\n4 Results\nSort\nFilter\nProperties\nSearch\nNew\nFile Name\nExisting\nOne\nThree\nTwo\nTasks.base opened.\n0 backlinks\nReading\n5 words\n39 characters",
+      "runtimeErrors": []
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "workbench-markdown-source.png",
+      "sha256": "4c6993bb927bf03ccf562f4ae23983efa1b441b1395ae9d341c15f5c64fa2b07",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-20-tocktutor-workbench-mode-evidence/workbench-markdown-source.png",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "name": "workbench-palette-created-canvas.png",
+      "sha256": "1e4fe8642a0a73b33ec91871d33d176a71fc224710c9982a09269d6c8b822da4",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-20-tocktutor-workbench-mode-evidence/workbench-palette-created-canvas.png",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "name": "workbench-files-existing-canvas.png",
+      "sha256": "27daf67dfe94b1ab6484f0d2e2beb963205c37ccc16bd00a3b526bf247b0136a",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-20-tocktutor-workbench-mode-evidence/workbench-files-existing-canvas.png",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "name": "workbench-files-existing-base.png",
+      "sha256": "44477e652f9dc95c36d791c98323339ee7dcbd64234023095e9f85d721e7b698",
+      "path": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-20-tocktutor-workbench-mode-evidence/workbench-files-existing-base.png",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "cleanup": {
+    "verified": true,
+    "observedProcesses": 8,
+    "postRunCensusClear": true
+  },
+  "publishedEvidence": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-20-tocktutor-workbench-mode-evidence",
+  "limits": [
+    "Actual source Workbench and controls; Host data is a controlled memory adapter.",
+    "No native Electron, installed artifact, user data, or Obsidian parity acceptance."
+  ]
+}

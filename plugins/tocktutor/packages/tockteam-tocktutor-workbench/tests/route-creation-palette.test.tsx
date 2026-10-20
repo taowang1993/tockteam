@@ -8,13 +8,21 @@ import { WorkbenchRouteController, TockTutorRouteView, type WorkbenchRouteRemote
 const vault = { id: `vault:${'d'.repeat(64)}`, generation: 1 }
 const revision = `file:${'c'.repeat(64)}`
 const ok = <T,>(value: T) => Promise.resolve({ ok: true as const, value })
+
+class MemoryStorage {
+  readonly values = new Map<string, string>()
+  getItem(key: string) { return this.values.get(key) ?? null }
+  setItem(key: string, value: string) { this.values.set(key, value) }
+  removeItem(key: string) { this.values.delete(key) }
+}
+
 afterEach(() => {
   cleanup()
   if (originalClipboard) Object.defineProperty(navigator, 'clipboard', originalClipboard)
   else Reflect.deleteProperty(navigator, 'clipboard')
 })
 
-function fixture() {
+function fixture(storage: MemoryStorage | null = null) {
   const files = new Map([['Notes/Lesson.md', '# Lesson\n'], ['Notes/Other.md', '# Other\n']])
   const folders = new Set(['Notes'])
   const remote = { $on: () => () => {}, tocktutorWorkbench: {
@@ -31,7 +39,7 @@ function fixture() {
     outline: ({ path }: { path: string }) => ok({ generation: 1, path, headings: [] }),
     links: ({ path }: { path: string }) => ok({ generation: 1, path, backlinkDetails: [], backlinks: [], outgoing: [], complete: true, truncated: false, warnings: [] }),
   } } as unknown as WorkbenchRouteRemote
-  const controller = new WorkbenchRouteController(remote, () => {})
+  const controller = new WorkbenchRouteController(remote, () => {}, () => new Date(), storage)
   return { controller, files, folders, remote }
 }
 
@@ -98,6 +106,41 @@ it('creates and opens a valid empty Canvas while retaining the current unsaved n
     expect(controller.getSnapshot().source).toContain('Retain my draft.')
     expect(controller.getSnapshot().saveStatus).toBe('unsaved')
     expect(files.get('Notes/Lesson.md')).toBe('# Lesson\n')
+  } finally { view.unmount(); await controller.dispose() }
+})
+
+it('opens a newly created Canvas in its board view when the Markdown default is Source', async () => {
+  const { controller, files } = fixture(new MemoryStorage())
+  await controller.syncLocation('/tocktutor/Notes%2FLesson.md')
+  expect(controller.updateSettings({ defaultEditingMode: 'source' })).toBe(true)
+  const view = render(<Harness controller={controller} />)
+  try {
+    await command(controller, 'New Canvas')
+    const dialog = await screen.findByRole('dialog', { name: 'New Canvas' })
+    fireEvent.change(within(dialog).getByRole('textbox', { name: 'Canvas Path' }), { target: { value: 'Notes/Map.canvas' } })
+    await act(async () => { fireEvent.click(within(dialog).getByRole('button', { name: 'New Canvas' })) })
+    await waitFor(() => expect(controller.getSnapshot().path).toBe('Notes/Map.canvas'))
+    expect(controller.getSnapshot().mode).toBe('reading')
+    expect(screen.getByRole('toolbar', { name: 'Canvas Actions' })).toBeTruthy()
+    expect(files.get('Notes/Map.canvas')).toBe('{"nodes":[],"edges":[]}\n')
+  } finally { view.unmount(); await controller.dispose() }
+})
+
+it.each([
+  ['Canvas', 'Notes/Map.canvas', '{"nodes":[],"edges":[]}\n', 'toolbar', 'Canvas Actions'],
+  ['Base', 'Notes/Tasks.base', 'views:\n  - type: table\n    name: Tasks\n', 'region', 'Executable Base'],
+] as const)('opens an existing %s from Files in its native view when the Markdown default is Source', async (_kind, path, content, role, label) => {
+  const { controller, files } = fixture(new MemoryStorage())
+  files.set(path, content)
+  await controller.syncLocation('/tocktutor/Notes%2FLesson.md')
+  expect(controller.updateSettings({ defaultEditingMode: 'source' })).toBe(true)
+  const view = render(<Harness controller={controller} />)
+  try {
+    await act(async () => { fireEvent.contextMenu(screen.getByRole('button', { name: path }), { clientX: 12, clientY: 12 }) })
+    await act(async () => { fireEvent.click(await screen.findByRole('menuitem', { name: 'Open in New Tab' })) })
+    await waitFor(() => expect(controller.getSnapshot().path).toBe(path))
+    expect(controller.getSnapshot().mode).toBe('reading')
+    expect(screen.getByRole(role, { name: label })).toBeTruthy()
   } finally { view.unmount(); await controller.dispose() }
 })
 

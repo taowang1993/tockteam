@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { execFileSync, spawn } from 'node:child_process'
 import { createServer } from 'node:http'
 import { lstat, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
@@ -13,10 +14,16 @@ import { buildTailwindCss } from './tailwind.mjs'
 const repo = resolve(import.meta.dirname, '..')
 const packageRoot = join(repo, 'plugins/tocktutor/packages/tockteam-tocktutor-workbench')
 const defaultScenarios = ['split-after-save-navigation', 'overwrite-after-read-navigation', 'valid-append']
+const sourceDefaultScenario = 'source-default-canvas-base'
+const availableScenarios = [...defaultScenarios, sourceDefaultScenario]
 const deferred = `const gate = () => { let resolve; const promise = new Promise(done => { resolve = done }); return { promise, resolve } };
 const gates = { read: gate(), save: gate() };
 const vaults = [{ id:'vault:${'a'.repeat(64)}', generation:1 }, { id:'vault:${'e'.repeat(64)}', generation:2 }];
 const files = new Map([['One.md','# One\\n'],['Two.md','# Two\\n'],['Three.md','# Three\\n'],['Existing.md','# Existing original\\n']]);
+if (localStorage.getItem('tockteam.dispatch-proof.source-default') === 'enabled') {
+ files.set('Canvas.canvas','{"nodes":[],"edges":[]}\\n');
+ files.set('Tasks.base','views:\\n  - type: table\\n    name: Tasks\\n');
+}
 let activeVault = vaults[0], delayedRead = false, delayedSave = false, saveCalls = 0;
 const ok = value => Promise.resolve({ ok:true, value });
 const remote = { $on:() => () => {}, tocktutorWorkbench: {
@@ -58,7 +65,7 @@ function parseArgs(args) {
     else throw new Error(`Unknown argument: ${value}`)
   }
   assert.ok(Number.isSafeInteger(options.timeout) && options.timeout >= 1000 && options.timeout <= 300000, 'Timeout must be 1000..300000 ms')
-  assert.ok(options.scenarios.length > 0 && options.scenarios.every(name => defaultScenarios.includes(name)), 'Use supported scenario names')
+  assert.ok(options.scenarios.length > 0 && options.scenarios.every(name => availableScenarios.includes(name)), 'Use supported scenario names')
   if (options.evidence !== undefined) {
     const evidence=resolve(options.evidence), parent=realpathSync.native(dirname(evidence))
     const roots=[tmpdir(),'/tmp','/private/tmp'].map(path=>realpathSync.native(path))
@@ -71,15 +78,23 @@ function parseArgs(args) {
 
 const stateExpression = `async page=>JSON.stringify(await page.evaluate(()=>{const root=document.querySelector('.tocktutor-workbench');const seat=root?.querySelector('[data-pane-id]');const editor=seat?.querySelector('.cm-content, .ProseMirror, section[aria-label="Reading View"]');const mode=editor?.matches('.cm-content')?'source':editor?.matches('.ProseMirror')?'live-preview':editor?'reading':null;const leaf=decodeURIComponent(location.pathname).split('/').at(-1);const selected=Array.from(document.querySelectorAll('button')).find(button=>button.title===leaf&&button.getBoundingClientRect().x>280&&button.getBoundingClientRect().y<40);return {geometry:[innerWidth,innerHeight,devicePixelRatio],colorScheme:getComputedStyle(document.documentElement).colorScheme,inlineColorScheme:document.documentElement.style.colorScheme,rootSkin:document.documentElement.dataset.tockteamSkin??null,bodySkin:document.body.dataset.tockteamSkin??null,route:decodeURIComponent(location.pathname),phase:root?.getAttribute('data-phase')??null,panes:root?.querySelectorAll('[data-pane-id]').length??0,seatId:seat?.getAttribute('data-pane-id')??null,mode,tab:selected?.title??null,unsaved:selected?.innerText?.trim().startsWith('•')??false,headings:editor?Array.from(editor.querySelectorAll('h1,h2,h3')).map(node=>node.innerText):[],source:editor?.innerText??null,text:root?.innerText??''}}))`
 
+function sourceDefaultStateExpression(settingsKey, session) {
+  return `async page=>JSON.stringify(await page.evaluate(()=>{const root=document.querySelector('.tocktutor-workbench');const path=decodeURIComponent(location.pathname.slice('/tocktutor/'.length));const status=Array.from(root?.querySelectorAll('.tocktutor-statusbar span')??[]).map(node=>node.textContent?.trim());const label=status.find(value=>value==='Reading'||value==='Live Preview'||value==='Source')??null;const mode=label==='Reading'?'reading':label==='Source'?'source':label==='Live Preview'?'live-preview':null;const leaf=path.split('/').at(-1);const selected=Array.from(document.querySelectorAll('button')).find(button=>button.title===leaf&&button.getBoundingClientRect().x>280&&button.getBoundingClientRect().y<40);const canvasRegion=root?.querySelector('[role="region"][aria-label="Canvas Board"]');const canvasToolbar=root?.querySelector('[role="toolbar"][aria-label="Canvas Actions"]');const baseRegion=root?.querySelector('section[aria-label="Executable Base"]');const sourceEditor=root?.querySelector('.cm-content');const readingView=root?.querySelector('section[aria-label="Reading View"]');const visible=node=>!!node&&node.getBoundingClientRect().width>0&&node.getBoundingClientRect().height>0&&getComputedStyle(node).visibility==='visible';const settings=JSON.parse(localStorage.getItem(${JSON.stringify(settingsKey)})??'{}');const errors=JSON.parse(sessionStorage.getItem(${JSON.stringify(session)})??'[]');return {geometry:[innerWidth,innerHeight,devicePixelRatio],colorScheme:getComputedStyle(document.documentElement).colorScheme,inlineColorScheme:document.documentElement.style.colorScheme,rootSkin:document.documentElement.dataset.tockteamSkin??null,bodySkin:document.body.dataset.tockteamSkin??null,route:decodeURIComponent(location.pathname),path,phase:root?.getAttribute('data-phase')??null,documentKind:/\\.canvas$/iu.test(path)?'canvas':/\\.base$/iu.test(path)?'base':'markdown',mode,tab:selected?.title??null,canvasRegionVisible:visible(canvasRegion),canvasToolbarVisible:visible(canvasToolbar),baseRegionVisible:visible(baseRegion),sourceEditorVisible:visible(sourceEditor),readingViewVisible:visible(readingView),settingsDefaultEditingMode:settings.defaultEditingMode??null,storedContent:window.proof.files.get(path)??null,text:root?.innerText??'',runtimeErrors:errors}}))`
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2))
-  if (options.help) { console.log('Usage: node scripts/tocktutor-workbench-dispatch-proof.mjs [--evidence /tmp/owned-dir] [--timeout 60000] [--scenario split-after-save-navigation,overwrite-after-read-navigation,valid-append]'); return }
+  if (options.help) { console.log('Usage: node scripts/tocktutor-workbench-dispatch-proof.mjs [--evidence /tmp/owned-dir] [--timeout 60000] [--scenario split-after-save-navigation,overwrite-after-read-navigation,valid-append,source-default-canvas-base]'); return }
+  const sourceDefaultRun = options.scenarios.includes(sourceDefaultScenario)
   const ownedRoot = options.evidence ? resolve(options.evidence) : await mkdtemp(join(tmpdir(), 'tocktutor-dispatch-proof-'))
   if (options.evidence) await mkdir(ownedRoot,{mode:0o700})
   const ownedStat=await lstat(ownedRoot)
   assert.ok(ownedStat.isDirectory()&&!ownedStat.isSymbolicLink()&&ownedStat.uid===process.getuid()&&(ownedStat.mode&0o777)===0o700,'Evidence directory must be owned, nonsymlinked, and mode 0700')
   const session = `tocktutor-dispatch-${process.pid}`
+  const sourceSettingsKey = `tocktutor.settings.v1.vault:${'a'.repeat(64)}`
+  const sourceWorkbenchStateKey = `tocktutor.workbench.v1.vault:${'a'.repeat(64)}`
   const baseline = processCensus()
+  const rootProcess = baseline.find(row=>row.pid===process.pid)
   const observed = new Map()
   const observe = () => {
     const rows = processCensus()
@@ -101,7 +116,7 @@ async function main() {
     return stdout
   }
   let server, stopped = false, browserOpened = false
-  const result = { rootPid:process.pid, session, evidence:ownedRoot, scenarios:options.scenarios, geometry:[1512,949,2], theme:'dark', skin:null, screenshot:null, states:[], cleanup:{verified:false,remaining:[]} }
+  const result = { rootPid:process.pid, rootProcessGroup:rootProcess?.pgid??null, session, evidence:ownedRoot, scenarios:options.scenarios, geometry:[1512,949,2], theme:'dark', skin:null, screenshot:null, ...(sourceDefaultRun ? { screenshots:[] } : {}), states:[], cleanup:{verified:false,remaining:[]} }
   console.log(JSON.stringify({ event:'proof-start', rootPid:process.pid, session, evidence:ownedRoot }))
   try {
     await writeFile(join(ownedRoot, 'playwright.json'), JSON.stringify({ browser:{browserName:'chromium',launchOptions:{channel:'chromium',headless:true,args:['--use-mock-keychain']},contextOptions:{viewport:{width:1512,height:949},deviceScaleFactor:2,colorScheme:'dark'}} }), {mode:0o600,flag:'wx'})
@@ -121,19 +136,61 @@ async function main() {
     assert.ok(observe()>0,'The owned Playwright browser must be visible in the process census')
     await cli('run-code',`async page => {
       await page.addInitScript(({key})=>{const read=()=>{try{return JSON.parse(sessionStorage.getItem(key)??'[]')}catch{return []}};const record=entry=>{const entries=read();entries.push({...entry,at:new Date().toISOString(),url:location.pathname});sessionStorage.setItem(key,JSON.stringify(entries))};addEventListener('error',event=>record({type:'error',message:event.message,source:event.filename,line:event.lineno}));addEventListener('unhandledrejection',event=>record({type:'unhandledrejection',message:String(event.reason)}));const original=console.error.bind(console);console.error=(...args)=>{record({type:'console.error',message:args.map(String).join(' ')});original(...args)}},{key:${JSON.stringify(session)}});
+      ${sourceDefaultRun ? `await page.addInitScript(({settingsKey,workbenchStateKey,fixtureKey})=>{localStorage.setItem(settingsKey,JSON.stringify({defaultEditingMode:'source'}));localStorage.removeItem(workbenchStateKey);localStorage.setItem(fixtureKey,'enabled')},{settingsKey:${JSON.stringify(sourceSettingsKey)},workbenchStateKey:${JSON.stringify(sourceWorkbenchStateKey)},fixtureKey:'tockteam.dispatch-proof.source-default'});` : ''}
       await page.reload({waitUntil:'domcontentloaded'});
       const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
       await page.locator('.tocktutor-workbench[data-phase="ready"]').waitFor();
       const showFiles=page.getByRole('button',{name:'Show Files',exact:true});if(await showFiles.isVisible())await showFiles.click();
       await page.getByRole('button',{name:'Three.md',exact:true}).waitFor();
       await page.waitForFunction(()=>typeof window.proof.dispatch==='function');
-      await page.locator('.tocktutor-workbench .ProseMirror:visible').first().waitFor();
+      await page.locator(${JSON.stringify(sourceDefaultRun ? '.tocktutor-workbench .cm-content:visible' : '.tocktutor-workbench .ProseMirror:visible')}).first().waitFor();
       const state=await page.evaluate(()=>{const root=document.querySelector('.tocktutor-workbench');const seat=root?.querySelector('[data-pane-id]');const editor=seat?.querySelector('.cm-content, .ProseMirror, section[aria-label="Reading View"]');const mode=editor?.matches('.cm-content')?'source':editor?.matches('.ProseMirror')?'live-preview':editor?'reading':null;const selected=Array.from(document.querySelectorAll('button')).find(button=>button.title==='One.md'&&button.getBoundingClientRect().x>280&&button.getBoundingClientRect().y<40);return {geometry:[innerWidth,innerHeight,devicePixelRatio],theme:getComputedStyle(document.documentElement).colorScheme,inlineColorScheme:document.documentElement.style.colorScheme,rootSkin:document.documentElement.dataset.tockteamSkin??null,bodySkin:document.body.dataset.tockteamSkin??null,route:decodeURIComponent(location.pathname),panes:root?.querySelectorAll('[data-pane-id]').length??0,seatId:seat?.dataset.paneId??null,mode,tab:selected?.title??null,headings:editor?Array.from(editor.querySelectorAll('h1,h2,h3')).map(node=>node.innerText):[]}});
-      if(JSON.stringify(state.geometry)!=='[1512,949,2]'||state.theme!=='dark'||state.inlineColorScheme!=='dark'||state.rootSkin!==null||state.bodySkin!==null||state.route!=='/tocktutor/One.md'||state.panes!==1||state.mode!=='live-preview'||state.seatId===null||state.tab!=='One.md'||JSON.stringify(state.headings)!=='["One"]')throw Error('Initial rendered route/theme/editor state mismatch: '+JSON.stringify(state));
+      const expectedInitialMode=${JSON.stringify(sourceDefaultRun ? 'source' : 'live-preview')};const expectedHeadings=${JSON.stringify(sourceDefaultRun ? [] : ['One'])};
+      if(JSON.stringify(state.geometry)!=='[1512,949,2]'||state.theme!=='dark'||state.inlineColorScheme!=='dark'||state.rootSkin!==null||state.bodySkin!==null||state.route!=='/tocktutor/One.md'||state.panes!==1||state.mode!==expectedInitialMode||state.seatId===null||state.tab!=='One.md'||JSON.stringify(state.headings)!==JSON.stringify(expectedHeadings))throw Error('Initial rendered route/theme/editor state mismatch: '+JSON.stringify(state));
       if(errors.length)throw Error('Browser errors: '+errors.join('; '));
     }`)
     const initial = await snapshotStateAfter(cli)
-    result.states.push({name:'initial',...initial})
+    if (!sourceDefaultRun) result.states.push({name:'initial',...initial})
+    if (sourceDefaultRun) {
+      const captureSourceDefaultState = async (name, expected) => {
+        const state = extractJSON(await cli('run-code',sourceDefaultStateExpression(sourceSettingsKey,session)))
+        assert.deepEqual(state.geometry,[1512,949,2],`${name}: viewport and DPR`)
+        assert.equal(state.colorScheme,'dark',`${name}: computed color scheme`)
+        assert.equal(state.inlineColorScheme,'dark',`${name}: inline color scheme`)
+        assert.equal(state.rootSkin,null,`${name}: root skin`)
+        assert.equal(state.bodySkin,null,`${name}: body skin`)
+        assert.equal(state.route,`/tocktutor/${expected.path}`,`${name}: route`)
+        assert.equal(state.path,expected.path,`${name}: decoded content path`)
+        assert.equal(state.phase,'ready',`${name}: ready phase`)
+        assert.equal(state.documentKind,expected.kind,`${name}: document kind`)
+        assert.equal(state.mode,expected.mode,`${name}: editor mode`)
+        assert.equal(state.settingsDefaultEditingMode,'source',`${name}: persisted Source preference`)
+        assert.equal(state.storedContent,expected.content,`${name}: fixture content`)
+        assert.equal(state.canvasRegionVisible,expected.canvasRegion,`${name}: Canvas Board visibility`)
+        assert.equal(state.canvasToolbarVisible,expected.canvasToolbar,`${name}: Canvas Actions visibility`)
+        assert.equal(state.baseRegionVisible,expected.baseRegion,`${name}: Executable Base visibility`)
+        assert.equal(state.sourceEditorVisible,expected.kind==='markdown',`${name}: Source editor visibility`)
+        assert.deepEqual(state.runtimeErrors,[],`${name}: runtime errors`)
+        const screenshotPath=join(ownedRoot,`workbench-${name}.png`)
+        assert.ok(screenshotPath.startsWith(`${ownedRoot}${sep}`),'Screenshot path must remain under the owned temporary evidence directory')
+        await cli('run-code',`async page=>{await page.screenshot({path:${JSON.stringify(screenshotPath)},scale:'device'})}`)
+        const bytes=await readFile(screenshotPath)
+        assert.equal(bytes.toString('ascii',12,16),'IHDR',`${name}: PNG signature`)
+        const pixels=[bytes.readUInt32BE(16),bytes.readUInt32BE(20)]
+        assert.deepEqual(pixels,[3024,1898],`${name}: screenshot dimensions`)
+        result.screenshots.push({name,path:screenshotPath,sha256:createHash('sha256').update(bytes).digest('hex'),pixels})
+        result.states.push({name,...state})
+        return state
+      }
+      const sourceInitial=await captureSourceDefaultState('markdown-source',{path:'One.md',kind:'markdown',mode:'source',content:'# One\n',canvasRegion:false,canvasToolbar:false,baseRegion:false})
+      result.states[0]={name:'initial',...sourceInitial}
+      await cli('run-code',`async page=>{await page.getByRole('button',{name:'Search Notes',exact:true}).click();await page.getByRole('dialog',{name:'Search Notes'}).waitFor({state:'visible'});await page.getByRole('button',{name:'Commands',exact:true}).click();await page.getByRole('dialog',{name:'Command Palette'}).waitFor({state:'visible'});await page.getByRole('option',{name:'New Canvas',exact:true}).click();const dialog=page.getByRole('dialog',{name:'New Canvas'});await dialog.getByRole('textbox',{name:'Canvas Path'}).fill('Created.canvas');await dialog.getByRole('button',{name:'New Canvas',exact:true}).click();await page.waitForFunction(()=>decodeURIComponent(location.pathname)==='/tocktutor/Created.canvas')}`)
+      await captureSourceDefaultState('palette-created-canvas',{path:'Created.canvas',kind:'canvas',mode:'reading',content:'{"nodes":[],"edges":[]}\n',canvasRegion:true,canvasToolbar:true,baseRegion:false})
+      await cli('run-code',`async page=>{await page.getByRole('button',{name:'Canvas.canvas',exact:true}).click({button:'right'});await page.getByRole('menuitem',{name:'Open in New Tab',exact:true}).click();await page.waitForFunction(()=>decodeURIComponent(location.pathname)==='/tocktutor/Canvas.canvas')}`)
+      await captureSourceDefaultState('files-existing-canvas',{path:'Canvas.canvas',kind:'canvas',mode:'reading',content:'{"nodes":[],"edges":[]}\n',canvasRegion:true,canvasToolbar:true,baseRegion:false})
+      await cli('run-code',`async page=>{await page.getByRole('button',{name:'Tasks.base',exact:true}).click({button:'right'});await page.getByRole('menuitem',{name:'Open in New Tab',exact:true}).click();await page.waitForFunction(()=>decodeURIComponent(location.pathname)==='/tocktutor/Tasks.base')}`)
+      await captureSourceDefaultState('files-existing-base',{path:'Tasks.base',kind:'base',mode:'reading',content:'views:\n  - type: table\n    name: Tasks\n',canvasRegion:false,canvasToolbar:false,baseRegion:true})
+    }
     if (options.scenarios.includes('split-after-save-navigation')) {
       await cli('run-code',`async page=>{ await page.locator('.tocktutor-workbench [data-pane-id] .ProseMirror:visible').first().fill('One edited in browser'); const state=await page.evaluate(()=>{const seat=document.querySelector('.tocktutor-workbench [data-pane-id]');const editor=seat?.querySelector('.cm-content, .ProseMirror');const active=Array.from(document.querySelectorAll('button')).find(button=>button.title==='One.md'&&button.getBoundingClientRect().x>280&&button.getBoundingClientRect().y<40);return {route:decodeURIComponent(location.pathname),seatId:seat?.dataset.paneId??null,mode:editor?.matches('.ProseMirror')?'live-preview':editor?.matches('.cm-content')?'source':'unknown',tab:active?.title??null,unsaved:active?.innerText?.trim().startsWith('•')??false}});if(state.mode!=='live-preview'||state.tab!=='One.md'||state.unsaved!==true)throw Error('Dirty editor state mismatch: '+JSON.stringify(state));await page.evaluate(value=>{window.proof.dirtyState=value},state);await page.evaluate(()=>{window.proof.delaySave();window.proof.pendingResult=window.proof.dispatch({kind:'protocol',operationId:'proof-split',request:{action:'open',file:'Two.md',paneType:'split'}})}); await page.waitForFunction(()=>window.proof.saveStarted); }`)
       const dirtyState = extractJSON(await cli('run-code',`async page=>JSON.stringify(await page.evaluate(()=>window.proof.dirtyState))`))
@@ -167,11 +224,14 @@ async function main() {
     result.consoleErrors=consoleErrors
     await writeFile(join(ownedRoot,'playwright-console-errors.json'),JSON.stringify(consoleErrors,null,2)+'\n',{mode:0o600,flag:'wx'})
     assert.deepEqual(consoleErrors,[],'Browser console/error log must be empty')
-    result.screenshot=join(ownedRoot,'workbench-dispatch-proof.png')
-    await cli('run-code',`async page=>{await page.screenshot({path:${JSON.stringify(result.screenshot)},scale:'device'})}`)
-    const screenshot=await readFile(result.screenshot)
-    assert.equal(screenshot.toString('ascii',12,16),'IHDR','Screenshot must be PNG')
-    assert.deepEqual([screenshot.readUInt32BE(16),screenshot.readUInt32BE(20)],[3024,1898],'Screenshot must be 3024x1898 pixels')
+    if (sourceDefaultRun) result.screenshot=result.screenshots.at(-1)?.path ?? null
+    else {
+      result.screenshot=join(ownedRoot,'workbench-dispatch-proof.png')
+      await cli('run-code',`async page=>{await page.screenshot({path:${JSON.stringify(result.screenshot)},scale:'device'})}`)
+      const screenshot=await readFile(result.screenshot)
+      assert.equal(screenshot.toString('ascii',12,16),'IHDR','Screenshot must be PNG')
+      assert.deepEqual([screenshot.readUInt32BE(16),screenshot.readUInt32BE(20)],[3024,1898],'Screenshot must be 3024x1898 pixels')
+    }
     result.passed=true
   } catch (error) {
     result.passed=false; result.failure=String(error); result.stack=error.stack
@@ -199,8 +259,10 @@ async function main() {
       result.cleanup.observed=[...observed.values()].map(({pid,ppid,pgid,startedAt,command})=>({pid,ppid,pgid,startedAt,command}))
       result.cleanup.baselineSessionRows=baseline.filter(row=>row.command.includes(session)).length
       result.cleanup.censusRows=rows.length
+      result.cleanup.inMemoryEsbuildStopped=stopped
+      result.cleanup.localHttpServerStopped=server?.listening!==true
       const neverOpened=observed.size===0&&baseline.filter(row=>row.command.includes(session)).length===0&&!rows.some(row=>row.command.includes(session))
-      result.cleanup.verified=(observed.size>0||neverOpened)&&result.cleanup.remaining.length===0&&!result.cleanup.closeError&&server?.listening!==true
+      result.cleanup.verified=(observed.size>0||neverOpened)&&result.cleanup.remaining.length===0&&!result.cleanup.closeError&&stopped&&server?.listening!==true
     } catch(error) {
       result.cleanup.censusError=String(error)
       result.cleanup.verified=false

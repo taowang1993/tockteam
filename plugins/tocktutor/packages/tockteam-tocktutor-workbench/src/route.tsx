@@ -2136,7 +2136,8 @@ export class WorkbenchRouteController {
         return false
       }
       const active = group.tabs.find(tab => tab.id === group.activeTabId)
-      const mode = placement === 'current' && active?.path === null ? routeModeFromSession(active.mode) : this.defaultNewTabMode()
+      const requestedMode = placement === 'current' && active?.path === null ? routeModeFromSession(active.mode) : this.defaultNewTabMode()
+      const mode = documentKind(target.path) !== 'markdown' && requestedMode === 'source' ? 'reading' : requestedMode
       this.shellSession = openNoteTab(this.shellSession, groupId, target.path, { mode: sessionModeFromRoute(mode), lastEditingMode: this.snapshot.settings?.defaultEditingMode === 'source' ? 'source' : 'wysiwyg',
         ...(placement === 'current' ? { replaceActive: 'always' as const, pinned: active?.pinned === true } : {}) })
       this.cancelRecoveryOperations()

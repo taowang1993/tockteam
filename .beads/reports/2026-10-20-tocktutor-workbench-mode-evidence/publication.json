@@ -1,0 +1,39 @@
+{
+  "createdAt": "2026-10-20T00:48:06.506Z",
+  "rootPid": 52677,
+  "cleanupRechecked": true,
+  "inspectedImages": [
+    "workbench-markdown-source.png",
+    "workbench-palette-created-canvas.png",
+    "workbench-files-existing-canvas.png",
+    "workbench-files-existing-base.png"
+  ],
+  "allowlist": [
+    {
+      "name": "workbench-markdown-source.png",
+      "source": "/private/tmp/tocktutor-canvas-base-parent-20261020/workbench-markdown-source.png",
+      "sha256": "4c6993bb927bf03ccf562f4ae23983efa1b441b1395ae9d341c15f5c64fa2b07"
+    },
+    {
+      "name": "workbench-palette-created-canvas.png",
+      "source": "/private/tmp/tocktutor-canvas-base-parent-20261020/workbench-palette-created-canvas.png",
+      "sha256": "1e4fe8642a0a73b33ec91871d33d176a71fc224710c9982a09269d6c8b822da4"
+    },
+    {
+      "name": "workbench-files-existing-canvas.png",
+      "source": "/private/tmp/tocktutor-canvas-base-parent-20261020/workbench-files-existing-canvas.png",
+      "sha256": "27daf67dfe94b1ab6484f0d2e2beb963205c37ccc16bd00a3b526bf247b0136a"
+    },
+    {
+      "name": "workbench-files-existing-base.png",
+      "source": "/private/tmp/tocktutor-canvas-base-parent-20261020/workbench-files-existing-base.png",
+      "sha256": "44477e652f9dc95c36d791c98323339ee7dcbd64234023095e9f85d721e7b698"
+    },
+    {
+      "name": "proof.json",
+      "source": "/private/tmp/tocktutor-canvas-base-parent-20261020/proof.json",
+      "sha256": "625562d6b98c51012f5554102960d9b7066ba2f0eaa8166bd8f94597cb0e77dd"
+    }
+  ],
+  "destination": "/Users/taowang/projects/tockteam/.beads/reports/2026-10-20-tocktutor-workbench-mode-evidence"
+}

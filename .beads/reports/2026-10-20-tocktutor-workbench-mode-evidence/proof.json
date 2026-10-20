@@ -1,0 +1,233 @@
+{
+  "rootPid": 52677,
+  "rootProcessGroup": 52677,
+  "session": "tocktutor-dispatch-52677",
+  "evidence": "/private/tmp/tocktutor-canvas-base-parent-20261020",
+  "scenarios": [
+    "source-default-canvas-base"
+  ],
+  "geometry": [
+    1512,
+    949,
+    2
+  ],
+  "theme": "dark",
+  "skin": null,
+  "screenshot": "/private/tmp/tocktutor-canvas-base-parent-20261020/workbench-files-existing-base.png",
+  "screenshots": [
+    {
+      "name": "markdown-source",
+      "path": "/private/tmp/tocktutor-canvas-base-parent-20261020/workbench-markdown-source.png",
+      "sha256": "4c6993bb927bf03ccf562f4ae23983efa1b441b1395ae9d341c15f5c64fa2b07",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "name": "palette-created-canvas",
+      "path": "/private/tmp/tocktutor-canvas-base-parent-20261020/workbench-palette-created-canvas.png",
+      "sha256": "1e4fe8642a0a73b33ec91871d33d176a71fc224710c9982a09269d6c8b822da4",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "name": "files-existing-canvas",
+      "path": "/private/tmp/tocktutor-canvas-base-parent-20261020/workbench-files-existing-canvas.png",
+      "sha256": "27daf67dfe94b1ab6484f0d2e2beb963205c37ccc16bd00a3b526bf247b0136a",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "name": "files-existing-base",
+      "path": "/private/tmp/tocktutor-canvas-base-parent-20261020/workbench-files-existing-base.png",
+      "sha256": "44477e652f9dc95c36d791c98323339ee7dcbd64234023095e9f85d721e7b698",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "initial",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "inlineColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "route": "/tocktutor/One.md",
+      "path": "One.md",
+      "phase": "ready",
+      "documentKind": "markdown",
+      "mode": "source",
+      "tab": "One.md",
+      "canvasRegionVisible": false,
+      "canvasToolbarVisible": false,
+      "baseRegionVisible": false,
+      "sourceEditorVisible": true,
+      "readingViewVisible": false,
+      "settingsDefaultEditingMode": "source",
+      "storedContent": "# One\n",
+      "text": "Files\nCanvas\nCANVAS\nExisting\nOne\nTasks\nBASE\nThree\nTwo\nDispatch Fixture\nOne\n# One\n\n\nOne.md opened.\n0 backlinks\nSource\n1 words\n6 characters",
+      "runtimeErrors": []
+    },
+    {
+      "name": "palette-created-canvas",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "inlineColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "route": "/tocktutor/Created.canvas",
+      "path": "Created.canvas",
+      "phase": "ready",
+      "documentKind": "canvas",
+      "mode": "reading",
+      "tab": "Created.canvas",
+      "canvasRegionVisible": true,
+      "canvasToolbarVisible": true,
+      "baseRegionVisible": false,
+      "sourceEditorVisible": false,
+      "readingViewVisible": false,
+      "settingsDefaultEditingMode": "source",
+      "storedContent": "{\"nodes\":[],\"edges\":[]}\n",
+      "text": "Files\nCanvas\nCANVAS\nCreated\nCANVAS\nExisting\nOne\nTasks\nBASE\nThree\nTwo\nDispatch Fixture\nCreated\nAdd Text Card\nAdd Link Card\nAdd File Card\nAdd Group\n100%\nCreated.canvas opened.\n0 backlinks\nReading\n2 words\n24 characters",
+      "runtimeErrors": []
+    },
+    {
+      "name": "files-existing-canvas",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "inlineColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "route": "/tocktutor/Canvas.canvas",
+      "path": "Canvas.canvas",
+      "phase": "ready",
+      "documentKind": "canvas",
+      "mode": "reading",
+      "tab": "Canvas.canvas",
+      "canvasRegionVisible": true,
+      "canvasToolbarVisible": true,
+      "baseRegionVisible": false,
+      "sourceEditorVisible": false,
+      "readingViewVisible": false,
+      "settingsDefaultEditingMode": "source",
+      "storedContent": "{\"nodes\":[],\"edges\":[]}\n",
+      "text": "Files\nCanvas\nCANVAS\nCreated\nCANVAS\nExisting\nOne\nTasks\nBASE\nThree\nTwo\nDispatch Fixture\nCanvas\nAdd Text Card\nAdd Link Card\nAdd File Card\nAdd Group\n100%\nCanvas.canvas opened.\n0 backlinks\nReading\n2 words\n24 characters",
+      "runtimeErrors": []
+    },
+    {
+      "name": "files-existing-base",
+      "geometry": [
+        1512,
+        949,
+        2
+      ],
+      "colorScheme": "dark",
+      "inlineColorScheme": "dark",
+      "rootSkin": null,
+      "bodySkin": null,
+      "route": "/tocktutor/Tasks.base",
+      "path": "Tasks.base",
+      "phase": "ready",
+      "documentKind": "base",
+      "mode": "reading",
+      "tab": "Tasks.base",
+      "canvasRegionVisible": false,
+      "canvasToolbarVisible": false,
+      "baseRegionVisible": true,
+      "sourceEditorVisible": false,
+      "readingViewVisible": false,
+      "settingsDefaultEditingMode": "source",
+      "storedContent": "views:\n  - type: table\n    name: Tasks\n",
+      "text": "Files\nCanvas\nCANVAS\nCreated\nCANVAS\nExisting\nOne\nTasks\nBASE\nThree\nTwo\nDispatch Fixture\nTasks\nTasks\n4 Results\nSort\nFilter\nProperties\nSearch\nNew\nFile Name\nExisting\nOne\nThree\nTwo\nTasks.base opened.\n0 backlinks\nReading\n5 words\n39 characters",
+      "runtimeErrors": []
+    }
+  ],
+  "cleanup": {
+    "verified": true,
+    "remaining": [],
+    "observed": [
+      {
+        "pid": 52712,
+        "ppid": 1,
+        "pgid": 52712,
+        "startedAt": "Tue Oct 20 08:45:07 2026",
+        "command": "/opt/homebrew/Cellar/node@24/24.22.0/bin/node /Users/taowang/Library/pnpm/global/v11/15e15-18dfc9f9b0953578-0/node_modules/.pnpm/playwright-core@1.64.0-alpha-1790635538000/node_modules/playwright-core/lib/entry/cliDaemon.js tocktutor-dispatch-52677 --config=/private/tmp/tocktutor-canvas-base-parent-20261020/playwright.json"
+      },
+      {
+        "pid": 52713,
+        "ppid": 52712,
+        "pgid": 52713,
+        "startedAt": "Tue Oct 20 08:45:08 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --use-mock-keychain --disable-blink-features=AutomationControlled --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-LzXZtG --remote-debugging-pipe --no-startup-window"
+      },
+      {
+        "pid": 52721,
+        "ppid": 52713,
+        "pgid": 52713,
+        "startedAt": "Tue Oct 20 08:45:08 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (GPU).app/Contents/MacOS/Google Chrome for Testing Helper (GPU) --type=gpu-process --gpu-recent-crash-count=0 --disable-breakpad --headless --enable-unsafe-swiftshader --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-LzXZtG --start-stack-profiler --gpu-preferences=WAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAADAAAAAEAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --shared-files --field-trial-handle=1718379636,r,9054941396398274221,17990359040833537362,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10763634414193149060,6919146120214749421,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=30"
+      },
+      {
+        "pid": 52722,
+        "ppid": 52713,
+        "pgid": 52713,
+        "startedAt": "Tue Oct 20 08:45:08 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --mute-audio --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-LzXZtG --start-stack-profiler --shared-files --field-trial-handle=1718379636,r,9054941396398274221,17990359040833537362,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10763634414193149060,6919146120214749421,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=28"
+      },
+      {
+        "pid": 52723,
+        "ppid": 52713,
+        "pgid": 52713,
+        "startedAt": "Tue Oct 20 08:45:08 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper.app/Contents/MacOS/Google Chrome for Testing Helper --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --mute-audio --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-LzXZtG --shared-files --field-trial-handle=1718379636,r,9054941396398274221,17990359040833537362,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10763634414193149060,6919146120214749421,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=52"
+      },
+      {
+        "pid": 52726,
+        "ppid": 52713,
+        "pgid": 52713,
+        "startedAt": "Tue Oct 20 08:45:08 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --top-chrome-webui --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-LzXZtG --start-stack-profiler --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=2678795851459 --shared-files --field-trial-handle=1718379636,r,9054941396398274221,17990359040833537362,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10763634414193149060,6919146120214749421,4 --trace-process-track-uuid=3190708991934122588 --seatbelt-client=81"
+      },
+      {
+        "pid": 52728,
+        "ppid": 52713,
+        "pgid": 52713,
+        "startedAt": "Tue Oct 20 08:45:08 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-LzXZtG --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=2678795879618 --shared-files --field-trial-handle=1718379636,r,9054941396398274221,17990359040833537362,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10763634414193149060,6919146120214749421,4 --trace-process-track-uuid=3190708993808206286 --seatbelt-client=81"
+      },
+      {
+        "pid": 52729,
+        "ppid": 52713,
+        "pgid": 52713,
+        "startedAt": "Tue Oct 20 08:45:08 2026",
+        "command": "/Users/taowang/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/155.0.8059.12/Helpers/Google Chrome for Testing Helper (Renderer).app/Contents/MacOS/Google Chrome for Testing Helper (Renderer) --type=renderer --noerrdialogs --user-data-dir=/var/folders/fv/18g6fp8n0xnbycsgy4zsj7f40000gn/T/playwright_chromiumdev_profile-LzXZtG --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --disable-blink-features=AutomationControlled --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=2678795879993 --shared-files --field-trial-handle=1718379636,r,9054941396398274221,17990359040833537362,262144 --enable-features=CDPScreenshotNewSurface,SingleAxisScrollContainers --disable-features=AimEnabled,AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=1935764596,r,10763634414193149060,6919146120214749421,4 --trace-process-track-uuid=3190708992871164437 --seatbelt-client=81"
+      }
+    ],
+    "baselineSessionRows": 0,
+    "censusRows": 837,
+    "inMemoryEsbuildStopped": true,
+    "localHttpServerStopped": true
+  },
+  "consoleErrors": [],
+  "passed": true
+}
