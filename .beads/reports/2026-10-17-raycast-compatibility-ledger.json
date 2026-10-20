@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 9e1782517fe77766a78d42d9dc39e392d2a87fa3 adds bounded raw SVG font table metadata with legacy68-byte support. Parent10/10 includes189 data cases and6 JavaScript tests within10/noEmit0; independent4/189, zero current findings. All638 pins match; native provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
+  "checkpoint": "Source 054946a13d6e6bba44ed4d9c86f926ae4feedf0d adds bounded SVG variation metadata normalization. Parent11/11 includes249 data cases and6 JavaScript tests within11/noEmit0; independent5/249, zero current findings. All639 pins match; native provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2555,7 +2555,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font-face.h",
-      "sha256": "d93b20eeb7058e6ed712f3267ee1ff8a7bcc9bd26c4fb78730c1379e3a8b42fd"
+      "sha256": "0786cc2953b4bbd0cd52ef973dc77726185c8b1a04944e469ded84d37dfbae11"
     },
     {
       "path": "tests/user-raycast-svg-font-face-native.test.ts",
@@ -2568,6 +2568,10 @@
     {
       "path": "tests/user-raycast-svg-font-table-native.test.ts",
       "sha256": "c7304f7f7490f50b0073e6f3ac03a4da76ff57f696c5b594d327f87b52b0a758"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-axis-native.test.ts",
+      "sha256": "6e95e1a05f57cd0a7987e058abc24d8bb10a200410db6b8757a46b554e9fc27f"
     }
   ],
   "verification": {
@@ -9966,6 +9970,32 @@
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 638
+    },
+    "nativeMenuSVGFontAxis": {
+      "sourceCommit": "054946a13d6e6bba44ed4d9c86f926ae4feedf0d",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-axis.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-axis.json",
+      "proofSha256": "11e687743d6121574a42c60cc77c1a8a4020451e5f53d0fb049a49eca462757e",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.6"
+      ],
+      "parentPassed": 11,
+      "syntheticAxisVectors": 60,
+      "syntheticOS2ByteVectors": 43,
+      "syntheticFaceMetadataVectors": 53,
+      "syntheticWeightRangeVectors": 43,
+      "fontHostModelVectors": 50,
+      "totalDataCases": 249,
+      "javascriptTestsWithinPassedCount": 6,
+      "typecheckExit": 0,
+      "independentPassed": 5,
+      "independentDataCases": 249,
+      "currentConfirmedFindings": 0,
+      "productionIntegrated": false,
+      "productionBridgeIncludesHelper": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 639
     }
   },
   "requirements": [
