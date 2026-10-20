@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 4a6577a45466e855ec49613fa6f0c00f0bd18880 preserves prepared native arc endpoints with explicit cubics; actual native RED->GREEN, parent+independent9/9 (437pure/40native/62boundary), noEmit0.681pins/37requirements/194priorentries retained; general safe combination and full acceptance open.",
+  "checkpoint": "Source c2c587aa5a6ec3958117b58f5002b34034d458b8 prepares opt-in9shape coverage diagnostic; universalcompile/noEmit0/defaultskip, binaryunexecuted/contextpixelpermissionpending;682pins37requirements196entries, allpriorhistoryandfalsecompletionpreserved.",
   "goal": {
     "active": true,
     "id": null,
@@ -2740,6 +2740,10 @@
     {
       "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
       "sha256": "111c11322f50eebe2dd26ba75c6a7e33cfded77a00b9f40c6492917c11e1da9a"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "sha256": "63fc224bb83c8e3addb5eaae3517f45599454dd3afb76a33644c75381a7109fd"
     }
   ],
   "verification": {
@@ -11136,6 +11140,24 @@
         "src/user-raycast-menu-svg-draw.h",
         "tests/user-raycast-svg-curved-outline-native.test.ts",
         "tests/user-raycast-svg-stroke-emit-native.test.ts"
+      ]
+    },
+    "nativeMenuSVGStrokeCoveragePrepared": {
+      "sourceCheckpoint": "c2c587aa5a6ec3958117b58f5002b34034d458b8",
+      "issue": "tockteam-qwzg.8.14.13.6.20.5.6.2",
+      "report": ".beads/reports/2026-10-21-raycast-svg-stroke-coverage-preparation.md",
+      "proof": ".beads/reports/2026-10-21-raycast-svg-stroke-coverage-preparation.json",
+      "proofSha256": "2a7b4587eec21c997e3a6729bc7d1b1d8fdb0d97a8bf569217f71ce30c8d7d8f",
+      "preparedFixedCases": 9,
+      "compileExit": 0,
+      "typecheckExit": 0,
+      "defaultSkipped": true,
+      "nativeBinaryExecuted": false,
+      "contextsOrPixelsExecuted": false,
+      "activeArcsAdmissionChanged": false,
+      "fullAcceptance": false,
+      "sourcePaths": [
+        "tests/user-raycast-svg-stroke-coverage-native.test.ts"
       ]
     }
   },
