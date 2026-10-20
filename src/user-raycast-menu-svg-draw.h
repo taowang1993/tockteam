@@ -132,7 +132,7 @@ struct ArcsBuilder {
       switch (c.kind) {
         case Kind::Move: CGPathMoveToPoint(supplements.value,nullptr,c.end[0],c.end[1]); break;
         case Kind::Line: CGPathAddLineToPoint(supplements.value,nullptr,c.end[0],c.end[1]); break;
-        case Kind::Arc: CGPathAddArcToPoint(supplements.value,nullptr,c.tangent[0],c.tangent[1],c.end[0],c.end[1],c.radius); break;
+        case Kind::Arc: CGPathAddCurveToPoint(supplements.value,nullptr,c.controls[0][0],c.controls[0][1],c.controls[1][0],c.controls[1][1],c.end[0],c.end[1]); break;
         case Kind::Close: CGPathCloseSubpath(supplements.value); break;
         default: return false;
       }
@@ -190,8 +190,8 @@ inline CGPathRef copyArcsOutline(CGPathRef input,const UserRaycastMenuSVGPaint::
     CGPathApply(builder.supplements.value,&extraCount,countOutline);
     if (!extraCount.outline.valid) return nullptr;
     if (!extraCount.outline.elements) return std::exchange(base.value,nullptr);
-    // ArcToPoint may emit extra native curves/lines. S is its actual output,
-    // and B bounds the actual butt outline; source Plan.count is not S.
+    // Count actual native output rather than assuming the source plan size.
+    // B bounds the actual butt outline and S is the observed supplement size.
     auto plan=UserRaycastMenuSVGStrokeUnion::prepareCommands(baseCount.outline,extraCount.outline.elements,reserve);
     if (!plan) return nullptr;
     Owned<CGMutablePathRef> combined(CGPathCreateMutable()); if (!combined.value) return nullptr;

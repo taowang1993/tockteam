@@ -287,13 +287,22 @@ function checkObservation(row: Observation, vector: Vector): readonly number[] {
   row.strips.forEach((r, i) => assert.ok(i % 2 === 0 ? r.kind === 'Move' : ['Line', 'Quadratic', 'Cubic'].includes(r.kind)))
   if (vector.stripCount !== undefined) assert.equal(strips, vector.stripCount)
   const areas = contourAreas(row.supplements)
+  // Every prepared quarter arc must finish at the stored endpoint, so its
+  // following reconciliation Line has zero length and cannot reverse an edge.
+  row.supplements.forEach((record, index) => {
+    if (record.kind !== 'Cubic') return
+    const next = row.supplements[index + 1]
+    assert.ok(next)
+    assert.equal(next.kind, 'Line', 'one cubic is emitted for one prepared quarter arc')
+    assert.deepEqual(record.points[2], next.points[0], 'native cubic keeps the exact prepared endpoint')
+  })
   for (const area of areas) assert.ok(area < 0, 'fixed native supplement has negative signed area: ' + area)
   if (vector.supplementCount !== undefined) assert.equal(areas.length, vector.supplementCount)
   if (vector.areaTargets) {
     assert.equal(areas.length, vector.areaTargets.length)
     areas.forEach((area, i) => assert.ok(Math.abs(area - vector.areaTargets![i]!) < 0.001, 'native polynomial area agrees with the independent shape within 0.001 square units'))
   }
-  if (vector.curvedSupplement) assert.ok(row.supplements.some(r => r.kind === 'Cubic'), 'ArcToPoint produced an actual cubic')
+  if (vector.curvedSupplement) assert.ok(row.supplements.some(r => r.kind === 'Cubic'), 'prepared arc produced an actual cubic')
   const degree = (kind: string): number => kind === 'Cubic' ? 3 : kind === 'Quadratic' ? 2 : 1
   const copies = row.supplements.length ? 1 + row.base.reduce((total, r) => total + degree(r.kind), 0) : 0
   const expected = [...row.base]

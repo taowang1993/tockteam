@@ -38,7 +38,12 @@ static NSDictionary *planObject(const Plan& plan) {
   NSMutableArray *commands=[NSMutableArray arrayWithCapacity:plan.count];
   for (size_t i=0;i<plan.count;i++) {
     const Command& c=plan.commands[i];
-    [commands addObject:@{@"kind":kindName(c.kind),@"end":@[@(c.end[0]),@(c.end[1])],@"tangent":@[@(c.tangent[0]),@(c.tangent[1])],@"radius":@(c.radius)}];
+    NSMutableDictionary *command=[@{@"kind":kindName(c.kind),@"end":@[@(c.end[0]),@(c.end[1])],@"tangent":@[@(c.tangent[0]),@(c.tangent[1])],@"radius":@(c.radius)} mutableCopy];
+    if (c.kind==Kind::Arc) command[@"controls"]=@[
+      @[@(c.controls[0][0]),@(c.controls[0][1])],
+      @[@(c.controls[1][0]),@(c.controls[1][1])]
+    ];
+    [commands addObject:command];
   }
   return @{@"count":@(plan.count),@"commands":commands};
 }
@@ -84,7 +89,7 @@ int main() {
 type Point = readonly [number, number]
 type Hom = readonly [number | string, number | string, number | string]
 type InputEdge = Readonly<{ points: readonly [Hom, Hom, Hom]; curved: boolean; source: number }>
-type CommandExpected = Readonly<{ kind: 'Move' | 'Line' | 'Arc' | 'Close'; end?: Point; tangent?: Point; radius?: number }>
+type CommandExpected = Readonly<{ kind: 'Move' | 'Line' | 'Arc' | 'Close'; end?: Point; tangent?: Point; radius?: number; controls?: readonly [Point, Point] }>
 type Vector = Readonly<{
   name: string
   edges: readonly InputEdge[]
@@ -99,9 +104,10 @@ type Vector = Readonly<{
   expectedReserveResults: readonly boolean[]
   expected: null | readonly CommandExpected[]
 }>
+type PlannedCommand = Readonly<{ kind: string; end: Point; tangent: Point; radius: number; controls?: readonly [Point, Point] }>
 type Observation = Readonly<{
   name: string
-  shape: null | { count: number; commands: readonly Readonly<{ kind: string; end: Point; tangent: Point; radius: number }>[] }
+  shape: null | { count: number; commands: readonly PlannedCommand[] }
   reserveAmounts: readonly number[]
   reserveResults: readonly boolean[]
   shapeCounts: readonly (number | null)[]
@@ -340,7 +346,111 @@ const vectors: readonly Vector[] = [
     edges: [L([0, 0], [0, 1], 3), L([0, 1], [1, 1], 2), L([1, 1], [1, 0], 1), L([1, 0], [0, 0], 0)],
     denyAt: 2, expectedReserveAmounts: [4, 6], expectedReserveResults: [true, false], expected: null,
   },
+  {
+    name: 'counterclockwise right half-disc uses positive-sweep cubic tangents', radii: [0, 1, 0, 0],
+    edges: [
+      L([0, 0], [0, -1], 2), C(H(0, -1), H(1, 0, 0), H(0, 1), 1), L([0, 1], [0, 0], 0),
+    ],
+    expectedReserveAmounts: [3, 8], expectedReserveResults: [true, true],
+    expected: [
+      cmd('Move', [0, 0]), cmd('Line', [0, -1]), cmd('Arc', [1, 0], [1, -1], 1), cmd('Line', [1, 0]),
+      cmd('Arc', [0, 1], [1, 1], 1), cmd('Line', [0, 1]), cmd('Line', [0, 0]), cmd('Close'),
+    ],
+  },
 ]
+
+const cubicK90 = 4 / 3 * Math.tan(Math.PI / 8)
+const cubicK45 = 4 / 3 * Math.tan(Math.PI / 16)
+const cubicSQ = Math.SQRT1_2
+const clockwiseCircleQuarterControls: readonly [Point, Point][] = [
+  [[1, -cubicK90], [cubicK90, -1]],
+  [[-cubicK90, -1], [-1, -cubicK90]],
+  [[-1, cubicK90], [-cubicK90, 1]],
+  [[cubicK90, 1], [1, cubicK90]],
+]
+const endpointCubicExpectations: Readonly<Record<string, Readonly<Record<number, readonly [Point, Point]>>>> = {
+  'right half-disc splits its arc into two quarter arcs': {
+    2: [[cubicK90, 1], [1, cubicK90]],
+    4: [[1, -cubicK90], [cubicK90, -1]],
+  },
+  'quarter-circle controls split into the prescribed tangent points': {
+    2: [[1, -cubicK45], [cubicSQ * (1 + cubicK45), -cubicSQ * (1 - cubicK45)]],
+    4: [[cubicSQ * (1 - cubicK45), -cubicSQ * (1 + cubicK45)], [cubicK45, -1]],
+  },
+  'reflected left half-disc preserves arc order and radius': {
+    2: [[-cubicK90, -1], [-1, -cubicK90]],
+    4: [[-1, cubicK90], [-cubicK90, 1]],
+  },
+  'translated radius-two half-disc emits physical command radius': {
+    2: [[10 + 2 * cubicK90, 22], [12, 20 + 2 * cubicK90]],
+    4: [[12, 20 - 2 * cubicK90], [10 + 2 * cubicK90, 18]],
+  },
+  'clockwise full circle from two semicircle inputs': {
+    1: clockwiseCircleQuarterControls[0]!,
+    3: clockwiseCircleQuarterControls[1]!,
+    5: clockwiseCircleQuarterControls[2]!,
+    7: clockwiseCircleQuarterControls[3]!,
+  },
+  'twenty-four alternating semicircles fill the exact 98-command limit': Object.fromEntries(
+    Array.from({ length: 12 }, (_, cycle) => clockwiseCircleQuarterControls.map((controls, quarter) => [
+      1 + 8 * cycle + 2 * quarter, controls,
+    ] as const)).flat(),
+  ),
+  ...Object.fromEntries(([1e-300, 1e9] as const).map(radius => [
+    `resolved half-disc radius ${radius} keeps scaled endpoint and tangent data`,
+    {
+      2: [[cubicK90 * radius, radius], [radius, cubicK90 * radius]],
+      4: [[radius, -cubicK90 * radius], [cubicK90 * radius, -radius]],
+    },
+  ])),
+  'counterclockwise right half-disc uses positive-sweep cubic tangents': {
+    2: [[cubicK90, -1], [1, -cubicK90]],
+    4: [[1, cubicK90], [cubicK90, 1]],
+  },
+}
+
+function normalized(vector: Point, label: string): Point {
+  const scale = Math.max(Math.abs(vector[0]), Math.abs(vector[1]))
+  assert.ok(Number.isFinite(scale) && scale > 0, `${label} is a finite nonzero direction`)
+  const x = vector[0] / scale, y = vector[1] / scale, length = Math.hypot(x, y)
+  assert.ok(Number.isFinite(length) && length > 0, `${label} normalizes safely`)
+  return [x / length, y / length]
+}
+function assertArcControls(vector: Vector, row: Observation): void {
+  assert.ok(row.shape, `${vector.name}: expected a command plan`)
+  const byCommand = endpointCubicExpectations[vector.name] ?? {}
+  for (const [rawIndex, expectedControls] of Object.entries(byCommand)) {
+    const commandIndex = Number(rawIndex), got: PlannedCommand = row.shape.commands[commandIndex]!
+    assert.equal(got.kind, 'Arc', `${vector.name}: command ${commandIndex} is an Arc`)
+    assert.ok(Array.isArray(got.controls) && got.controls.length === 2,
+      `${vector.name}: Arc has exactly two fixed-size cubic controls`)
+    for (let controlIndex = 0; controlIndex < 2; controlIndex++) {
+      assertClose(got.controls[controlIndex]![0], expectedControls[controlIndex]![0], `${vector.name}: command ${commandIndex} control ${controlIndex} x`)
+      assertClose(got.controls[controlIndex]![1], expectedControls[controlIndex]![1], `${vector.name}: command ${commandIndex} control ${controlIndex} y`)
+    }
+    const start = row.shape.commands[commandIndex - 1]!.end, end = got.end
+    const firstLeg = normalized([got.controls[0][0] - start[0], got.controls[0][1] - start[1]], `${vector.name}: first cubic handle`)
+    const lastLeg = normalized([end[0] - got.controls[1][0], end[1] - got.controls[1][1]], `${vector.name}: last cubic handle`)
+    const startTangent = normalized([got.tangent[0] - start[0], got.tangent[1] - start[1]], `${vector.name}: start tangent`)
+    const endTangent = normalized([end[0] - got.tangent[0], end[1] - got.tangent[1]], `${vector.name}: end tangent`)
+    const cross = (a: Point, b: Point): number => a[0] * b[1] - a[1] * b[0]
+    const dot = (a: Point, b: Point): number => a[0] * b[0] + a[1] * b[1]
+    assert.ok(dot(firstLeg, startTangent) > 0, `${vector.name}: first cubic handle points along its endpoint tangent`)
+    assert.ok(dot(lastLeg, endTangent) > 0, `${vector.name}: second cubic handle points along its endpoint tangent`)
+    assert.ok(Math.abs(cross(firstLeg, startTangent)) <= 1e-11, `${vector.name}: first cubic handle is tangent`)
+    assert.ok(Math.abs(cross(lastLeg, endTangent)) <= 1e-11, `${vector.name}: second cubic handle is tangent`)
+  }
+  row.shape.commands.forEach((command, commandIndex) => {
+    if (command.kind === 'Arc') {
+      assert.ok(Array.isArray(command.controls) && command.controls.length === 2,
+        `${vector.name}: Arc ${commandIndex} has exactly two fixed-size cubic controls`)
+      for (const [controlIndex, control] of command.controls.entries()) {
+        assert.equal(control.length, 2, `${vector.name}: Arc ${commandIndex} control ${controlIndex} has two coordinates`)
+        assert.ok(control.every(Number.isFinite), `${vector.name}: Arc ${commandIndex} control ${controlIndex} is finite`)
+      }
+    } else assert.equal(command.controls, undefined, `${vector.name}: non-Arc ${commandIndex} carries no cubic controls`)
+  })
+}
 
 async function runOwned(child: ChildProcess, input: string, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {
   let timer: NodeJS.Timeout | undefined, bytes = 0
@@ -404,6 +514,7 @@ test('supplied SVG stroke emit vectors validate and size public commands before 
           assertClose(got.tangent[1], tangent[1], `${vector.name}: command ${commandIndex} tangent y`)
           assertClose(got.radius, want.radius ?? 0, `${vector.name}: command ${commandIndex} radius`)
         })
+        assertArcControls(vector, row)
       } catch (cause) { failures.push(new Error(vector.name, { cause })) }
     })
     if (failures.length) throw new AggregateError(failures, `${failures.length} supplied stroke-emit vectors failed`)

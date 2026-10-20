@@ -5,7 +5,7 @@ namespace UserRaycastMenuSVGStrokeEmit {
 using Point=UserRaycastMenuSVGStrokeClip::Point;
 using Contour=UserRaycastMenuSVGStrokeClip::Contour;
 enum class Kind { Move, Line, Arc, Close };
-struct Command { Kind kind=Kind::Line; Point end{},tangent{}; double radius=0; };
+struct Command { Kind kind=Kind::Line; Point end{},tangent{}; double radius=0; std::array<Point,2> controls{}; };
 struct Plan { std::array<Command,98> commands{}; size_t count=0; };
 inline std::optional<Command> arc(const UserRaycastMenuSVGStrokeClip::Edge& half, double radius) {
   namespace Clip=UserRaycastMenuSVGStrokeClip;
@@ -37,7 +37,17 @@ inline std::optional<Command> arc(const UserRaycastMenuSVGStrokeClip::Edge& half
   if (!(a>tolerance && b>tolerance && chord>tolerance && radius>tolerance)
     || std::abs(a-b)>tolerance || std::abs(a-leg)>tolerance
     || std::abs(chord-span)>tolerance || std::abs(std::fma(weight,weight,-(1+dot)*.5))>epsilon) return {};
-  return Command{Kind::Arc,end,tangent,radius};
+  // Convert the validated <=90-degree circle span using its endpoint
+  // tangents. The explicit cubic keeps the stored endpoint exactly, avoiding
+  // native ArcToPoint connector/reconciliation reversals from rounding.
+  double factor=4/(3*(1+std::hypot(1.0,a/radius)));
+  Command result{Kind::Arc,end,tangent,radius};
+  for (size_t i=0;i<2;++i) {
+    result.controls[0][i]=std::fma(factor,tangent[i]-start[i],start[i]);
+    result.controls[1][i]=std::fma(factor,tangent[i]-end[i],end[i]);
+    if (!std::isfinite(result.controls[0][i]) || !std::isfinite(result.controls[1][i])) return {};
+  }
+  return result;
 }
 template<class Reserve> std::optional<Plan> prepare(const Contour& contour, const std::array<double,4>& radii, Reserve& reserve) {
   namespace Clip=UserRaycastMenuSVGStrokeClip;
@@ -72,8 +82,8 @@ template<class Reserve> std::optional<Plan> prepare(const Contour& contour, cons
       auto half=Clip::normalized(piece); if (!half) return {};
       auto command=arc(*half,radii[size_t(item.source)]); if (!command) return {};
       result.commands[result.count++]=*command;
-      // Public ArcToPoint computes its own endpoint; reconcile the known
-      // endpoint before the next command, including the contour closure.
+      // Retain the admitted command layout. Explicit cubic emission already
+      // ends here, so this Line is exactly zero length in the native path.
       result.commands[result.count++]={Kind::Line,command->end,{},0};
     }
   }
