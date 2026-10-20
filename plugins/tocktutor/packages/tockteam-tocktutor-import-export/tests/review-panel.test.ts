@@ -10,7 +10,14 @@ import {
   ImportExportReviewPanelView,
   type ReviewPanelRemote,
 } from '../dist/review-panel.js'
-import type { CommitResult, InspectRequest, ReviewBindingRequest, ReviewPlanView } from '../src/types.ts'
+import type {
+  BackupPlanView,
+  BackupPrepareRequest,
+  CommitResult,
+  InspectRequest,
+  ReviewBindingRequest,
+  ReviewPlanView,
+} from '../src/types.ts'
 
 const vault = { generation: 2, id: `vault:${'2'.repeat(64)}` }
 const preview: ReviewPlanView = {
@@ -84,7 +91,7 @@ class FakeRemote implements ReviewPanelRemote {
       this.calls.push('cancel')
       return ok({ status: 'cancelled' })
     },
-    'prepare-backup': async (): Promise<RemoteResult<never>> => {
+    'prepare-backup': async (_request: BackupPrepareRequest): Promise<RemoteResult<BackupPlanView>> => {
       this.calls.push('prepare')
       throw new Error('unused')
     },
@@ -159,6 +166,154 @@ test('clears opaque retry state after a terminal Host failure', async () => {
   await controller.startBackup()
   assert.equal(authorizations, 2)
   assert.deepEqual(remote.calls, ['inspect', 'prepare'])
+})
+
+test('cancelling a pending desktop authorization allows a different operation', async () => {
+  const remote = new FakeRemote()
+  remote['tocktutor-import-export']['prepare-backup'] = async () => {
+    remote.calls.push('prepare')
+    return ok({
+      archiveDigest: `sha256:${'d'.repeat(64)}`,
+      createdAt: 1,
+      destinationLabel: 'backup.zip',
+      entries: 1,
+      expiresAt: 10_000,
+      operationId: 'backup-operation',
+      planDigest: `sha256:${'e'.repeat(64)}`,
+      reviewToken: 'backup-secret',
+      totalBytes: 3,
+      vault,
+    } as never)
+  }
+  let resolveAuthorization = (_result: { authorization: string }): void => {}
+  let authorizationStarted = (): void => {}
+  const started = new Promise<void>(resolve => { authorizationStarted = resolve })
+  const pendingAuthorization = new Promise<{ authorization: string }>(resolve => { resolveAuthorization = resolve })
+  const authorizations: string[] = []
+  const controller = new ImportExportReviewController(remote, {
+    async authorize(operation) {
+      authorizations.push(operation)
+      if (authorizations.length === 1) {
+        authorizationStarted()
+        return await pendingAuthorization
+      }
+      return { authorization: `trusted-${operation}` }
+    },
+  })
+
+  const inspecting = controller.startImport('markdown-folder')
+  await started
+  await controller.cancel()
+  resolveAuthorization({ authorization: 'trusted-import-source' })
+  await inspecting
+  await controller.startBackup()
+
+  assert.equal(controller.getSnapshot().phase, 'review')
+  assert.equal(controller.getSnapshot().preview?.operationId, 'backup-operation')
+  assert.deepEqual(authorizations, ['import-source', 'backup'])
+  assert.deepEqual(remote.calls, ['prepare'])
+})
+
+test('a late terminal response cannot clear a newer operation retry authorization', async () => {
+  const deferred = <Value,>() => {
+    let resolve = (_value: Value): void => {}
+    let reject = (_reason?: unknown): void => {}
+    const promise = new Promise<Value>((resolvePromise, rejectPromise) => {
+      resolve = resolvePromise
+      reject = rejectPromise
+    })
+    return { promise, reject, resolve }
+  }
+
+  const outcomes: Array<{ kind: 'import' | 'backup'; authorizations: string[]; retryAuthorizationPreserved: boolean }> = []
+  for (const staleKind of ['import', 'backup'] as const) {
+    const remote = new FakeRemote()
+    const staleResponse = deferred<RemoteResult<never>>()
+    const lostResponse = deferred<RemoteResult<never>>()
+    let staleStarted = (): void => {}
+    let currentStarted = (): void => {}
+    const staleStartedPromise = new Promise<void>(resolve => { staleStarted = resolve })
+    const currentStartedPromise = new Promise<void>(resolve => { currentStarted = resolve })
+    const backupRequests: Array<{ authorization: string }> = []
+    remote['tocktutor-import-export'].inspect = async (request) => {
+      remote.calls.push('inspect')
+      remote.inspectRequests.push(request)
+      if (staleKind === 'import' && remote.inspectRequests.length === 1) {
+        staleStarted()
+        return await staleResponse.promise
+      }
+      if (staleKind === 'backup' && remote.inspectRequests.length === 1) {
+        currentStarted()
+        return await lostResponse.promise
+      }
+      return ok(preview)
+    }
+    remote['tocktutor-import-export']['prepare-backup'] = async (request: BackupPrepareRequest) => {
+      remote.calls.push('prepare')
+      backupRequests.push(request)
+      if (staleKind === 'backup' && backupRequests.length === 1) {
+        staleStarted()
+        return await staleResponse.promise
+      }
+      if (staleKind === 'import' && backupRequests.length === 1) {
+        currentStarted()
+        return await lostResponse.promise
+      }
+      return ok({
+        archiveDigest: `sha256:${'d'.repeat(64)}`,
+        createdAt: 1,
+        destinationLabel: 'backup.zip',
+        entries: 1,
+        expiresAt: 10_000,
+        operationId: 'backup-operation',
+        planDigest: `sha256:${'e'.repeat(64)}`,
+        reviewToken: 'backup-secret',
+        totalBytes: 3,
+        vault,
+      } as never)
+    }
+    const authorizations: string[] = []
+    const controller = new ImportExportReviewController(remote, {
+      async authorize(operation) {
+        const authorization = `${operation}-${String(authorizations.length + 1)}`
+        authorizations.push(authorization)
+        return { authorization }
+      },
+    })
+
+    const staleStart = staleKind === 'import'
+      ? controller.startImport('markdown-folder')
+      : controller.startBackup()
+    await staleStartedPromise
+    await controller.cancel()
+    const currentStart = staleKind === 'import'
+      ? controller.startBackup()
+      : controller.startImport('markdown-folder')
+    await currentStartedPromise
+
+    staleResponse.resolve({
+      ok: false,
+      error: new NoteVaultError('unsupported-type', 'Unsupported source.'),
+    })
+    await staleStart
+    lostResponse.reject(new Error('response lost'))
+    await currentStart
+    assert.equal(controller.getSnapshot().phase, 'error')
+
+    if (staleKind === 'import') await controller.startBackup()
+    else await controller.startImport('markdown-folder')
+
+    assert.equal(controller.getSnapshot().phase, 'review')
+    const retryAuthorizationPreserved = staleKind === 'import'
+      ? backupRequests.length === 2 && backupRequests[0]?.authorization === backupRequests[1]?.authorization
+      : remote.inspectRequests.length === 2
+        && remote.inspectRequests[0]?.authorization === remote.inspectRequests[1]?.authorization
+    outcomes.push({ authorizations, kind: staleKind, retryAuthorizationPreserved })
+  }
+  assert.deepEqual(outcomes, [
+    { authorizations: ['import-source-1', 'backup-2'], kind: 'import', retryAuthorizationPreserved: true },
+    { authorizations: ['backup-1', 'import-source-2'], kind: 'backup', retryAuthorizationPreserved: true },
+  ])
 })
 
 test('retries a lost commit response without repeating approval', async () => {

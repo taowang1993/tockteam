@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "title": "TockTutor Import/Export Package Full-File Implementation Review",
+  "createdAt": "2026-10-20T00:31:12.908Z",
+  "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+  "package": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+  "scope": {
+    "firstPartyFileCount": 34,
+    "initialAssignedLineCount": 8475,
+    "reviewedWorkingTreeLineCount": 8632,
+    "generatedArtifactCount": 53,
+    "generatedStatus": "Parent rebuilt generated dist; this review did not open or independently review individual generated files.",
+    "packageGeneratedFilesModifiedByReviewer": false,
+    "sourceChangesMadeByReviewer": [
+      "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/review-panel.tsx",
+      "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/review-panel.test.ts"
+    ],
+    "parentBuildResult": "Parent-reported nested package rebuild passed; generated dist was regenerated before the packed Loader test."
+  },
+  "reviewBasis": {
+    "repositoryInstructions": "User-provided root AGENTS.md instructions; package and review constraints applied.",
+    "productContract": {
+      "path": ".agents/references/tocktutor.md",
+      "status": "Read before implementation review; current package trace uses package-local source and tests."
+    },
+    "reviewSkill": {
+      "path": "/Users/taowang/.agents/skills/review/SKILL.md",
+      "status": "Read and applied, including all three mandatory perspectives.",
+      "mandatoryReferences": [
+        "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+        "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+        "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+      ]
+    },
+    "historicalContext": {
+      "path": ".beads/reports/2026-10-20-tocktutor-historical-context.json",
+      "status": "Read as historical context. Its historical claims and cited audits are not treated as fresh package verification or counted as findings here."
+    }
+  },
+  "coverage": {
+    "status": "All 34 first-party package source, tests, configuration, scripts, and documentation files read completely in bounded chunks.",
+    "reviewedAreas": [
+      "Archive parsing, path and entry constraints, converters, and all declared import formats",
+      "Import review plan immutability, digest and deadline binding, caller grants, commit, cancellation, recovery, and partial durable results",
+      "Backup planning, serialization, destination publication, cleanup, and recovery results",
+      "Host service contracts, browser client transport, package exports, bundle registration, and Loader composition",
+      "Review panel authorization lifetime, retry/replay ownership, cancellation, disposal, and review/commit presentation",
+      "Test quality and coverage for source, Host, transport, composition, and UI/controller behavior"
+    ],
+    "parentOwnedBoundaries": [
+      "Desktop main/preload/provider implementation is outside this package and was not independently reviewed in this package pass.",
+      "Generated dist files and packed-package output were not reviewed; parent owns final build and persisted regression verification."
+    ]
+  },
+  "confirmedFindingCount": 2,
+  "findings": [
+    {
+      "number": 1,
+      "id": "TTE-01",
+      "severity": "P2",
+      "title": "A late terminal response can erase a newer operation’s retry authorization",
+      "impact": "After canceling one operation and starting the other, a stale import inspect or backup prepare response with a terminal error could clear the current operation’s opaque retry authorization. If the current request then lost its response, retry would authorize and send a new request instead of replaying with the same authorization.",
+      "affectedPath": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/review-panel.tsx",
+      "sourceRanges": [
+        [
+          138,
+          139
+        ],
+        [
+          161,
+          162
+        ]
+      ],
+      "regressionTest": {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/review-panel.test.ts",
+        "ranges": [
+          [
+            217,
+            317
+          ]
+        ]
+      },
+      "fixStatus": "Fixed in source: terminal-response cleanup now requires the response revision to remain current. Parent is rebuilding generated output and will run the persisted test against it."
+    },
+    {
+      "number": 2,
+      "id": "TTE-02",
+      "severity": "P3",
+      "title": "Canceled pending authorization can reserve retry state after the operation ends",
+      "impact": "The Desktop authorization bridge call can resolve after cancellation. Without checking operation revision before recording its opaque authorization, that stale request could repopulate retry state and block a different import or backup operation.",
+      "affectedPath": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/review-panel.tsx",
+      "sourceRanges": [
+        [
+          323,
+          333
+        ]
+      ],
+      "regressionTest": {
+        "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/review-panel.test.ts",
+        "ranges": [
+          [
+            171,
+            215
+          ]
+        ]
+      },
+      "fixStatus": "Fixed in source: authorization is recorded only while its operation revision remains current. Parent is rebuilding generated output and will run the persisted test against it."
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --experimental-strip-types --test --test-name-pattern='a late terminal response cannot clear a newer operation retry authorization' tests/review-panel.test.ts",
+      "workingDirectory": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+      "outcome": "Expected RED before source fix; failed in both overlap directions because the stale terminal response caused an extra authorization (backup-3 or import-source-3). The test imports generated dist, so this is baseline reproduction, not post-fix persisted GREEN."
+    },
+    {
+      "command": "node --test --test-concurrency=1 tests/*.test.ts",
+      "workingDirectory": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+      "outcome": "Parent-reported first post-build full run: 126/127 passed. The sole failure was the new pending-authorization test’s final call-log assertion because its overridden prepare-backup fake did not record the call; fixture corrected and focused review-panel suite now passes 15/15.",
+      "executionNote": "This suite includes tests/loader-composition.test.ts: it runs pnpm pack (which runs prepack build), creates fixture package tarballs, and pnpm install --force --ignore-scripts in a temp consumer. The test removes its temp root in finally."
+    },
+    {
+      "command": "node --experimental-strip-types --test tests/review-panel.test.ts",
+      "workingDirectory": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+      "outcome": "Exit 0; 15 passed, 0 failed after the fake prepare-backup method began recording its call. This ran against the parent-rebuilt dist."
+    },
+    {
+      "command": "pnpm exec tsc -p tsconfig.json --noEmit --pretty false",
+      "workingDirectory": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+      "outcome": "Exit 0 after the source and regression test edits."
+    },
+    {
+      "command": "node --experimental-strip-types --test --test-name-pattern='cancelling a pending desktop authorization' tests/review-panel.test.ts",
+      "workingDirectory": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+      "outcome": "Expected RED before the first source fix; the generated controller returned to error instead of reviewing the different operation. Post-fix persisted GREEN awaits parent generated-output rebuild."
+    }
+  ],
+  "gapsAndLimitations": [
+    "53 tracked dist artifacts were rebuilt by the parent and exercised by the packed Loader test, but were not individually opened or reviewed in this file-by-file source review.",
+    "The first full post-build package unit run had one regression-fixture assertion failure; the fixture was corrected and review-panel.test.ts passed 15/15. Parent owns rerunning the full suite after the correction.",
+    "The full package unit suite performs pnpm pack and pnpm install in an isolated temporary consumer; its temporary root is removed in finally, though process termination before finally can leave it behind.",
+    "Tests launch bounded Node child processes for parser and browser-condition checks, but no Electron/native application or interactive browser is launched.",
+    "External Desktop and Workbench implementation internals were outside this package scope; only package contracts and this package’s caller/consumer behavior were inspected.",
+    "No historical audit assertion was promoted to a fresh confirmation; the separate historical-context report remains descriptive, not verification evidence."
+  ],
+  "generatedArtifacts": {
+    "count": 53,
+    "status": "generated-unverified",
+    "filesRead": 0
+  },
+  "files": [
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/.npmrc",
+      "purpose": "Package-local pnpm configuration",
+      "sha256": "b15d349f40829137f47d3ea2e00d35c88cb5db5e561d40022617ca028a0420c0",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 2,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/README.md",
+      "purpose": "Package scope, host/client architecture, and usage contract",
+      "sha256": "1a1529685f9d26048d2c1dfbdb6ddb9eeff7818e8efc125b55f7dccc5257f0f2",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 29,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/cordis.patch.yml",
+      "purpose": "Host bundle registration patch",
+      "sha256": "225e4b56f571b5777b421c22a01f1f4aa9c78975ff8cbeb01e60d49e39e492a0",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 3,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/package.json",
+      "purpose": "Package exports, dependencies, scripts, and DSH client metadata",
+      "sha256": "1895efad471127cea3acc2d3f6e7074e3fc0b4208463e143bebc27a6a7daa588",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 98,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/scripts/build-client.mjs",
+      "purpose": "Browser client bundle build script",
+      "sha256": "364ee27cf326e7243a1cc852285dc9d042775058e07eaa12623fde134222976c",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 26,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          26
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/scripts/generate-typert.mjs",
+      "purpose": "Protocol type and remote client generation script",
+      "sha256": "71c017aba5714b24585c02b9a66bd8ef4ef0cfaf280dab2c9d0ab900ff205da9",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 106,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/archive.ts",
+      "purpose": "Bounded archive parsing and entry validation",
+      "sha256": "2fb2591983ae83142b60bc5a1c27b076818d66e7f828ae5bef6b9133940220c5",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 372,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          372
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/backup-engine.ts",
+      "purpose": "Backup planning, snapshots, serialization, and publication engine",
+      "sha256": "6d2345f18831500aa6175fea6362a231826b0fec074b24f709c1b9da9813618a",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 681,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          681
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/backup.ts",
+      "purpose": "Backup Host service and operation lifecycle",
+      "sha256": "97b115a65aebbbbf5bf7eb1661b6e6e3405d52ae604f11b7a8363523882c36d7",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 258,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          258
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/client-api.ts",
+      "purpose": "Typed browser client API contracts",
+      "sha256": "9206bbc476ac2796c6e3d39a1a73851e7d009f7a27c9c88194ad803fe91bb69d",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 59,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/client.ts",
+      "purpose": "Browser client plugin entry point",
+      "sha256": "c5381373826378d2c2699a30f8d253910385710f75308c87796256bdcebd111f",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 1,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/core.ts",
+      "purpose": "Shared validation, error, digest, and utility contracts",
+      "sha256": "29ffe90392759fbc8738ec503176e1ac8ee0943e6afaf9fdf924d4d4ccb03b53",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 312,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          312
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/engine.ts",
+      "purpose": "Import inspection, immutable review plan, approval, commit, and recovery engine",
+      "sha256": "84a1aba7189366a4278a98ffb690dfe1c9c0429559213af140647d98377d9ddf",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 813,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          813
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/formats/converters.ts",
+      "purpose": "Supported import format converters and source normalization",
+      "sha256": "0e5ccf4f8a622ca9429c24a6d16147e030ebfcfd1638680cae550d59066280bb",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 1012,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          1012
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/formats/markdown.ts",
+      "purpose": "Markdown folder and archive conversion helpers",
+      "sha256": "9951a3adc16f9ad0408637a0dedccd9a763ef52f74ecabefd9795a0eed14fcea",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 129,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          129
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/index.ts",
+      "purpose": "Host package composition and exported services",
+      "sha256": "9fb463d1a91f4da2e11ef2c1784d45f9f2655f9a3163ac9973ec95b255f70f88",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 158,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          158
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/review-panel.tsx",
+      "purpose": "Import/backup review UI and authorization, retry, cancel, and commit controller",
+      "sha256": "c8c52eff09c36c477870b49dcab0bac9da62e1d6705104f3eeb3c79a4cb8cffd",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 501,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          501
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "modified-by-review-fix",
+      "findings": [
+        "TTE-01",
+        "TTE-02"
+      ],
+      "reviewNotes": "Complete final working-tree file reread after fixes; line range and SHA cover these exact bytes."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/src/types.ts",
+      "purpose": "Import, backup, and review protocol request/result types",
+      "sha256": "aeb7e4d0f509b315038378b906cb68f20604b7fda8669f6603fbf02826219e20",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 118,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/archive.test.ts",
+      "purpose": "Archive parser and hostile-entry test coverage",
+      "sha256": "eaddf9a79ece7635c03bd874b0d59329892a452fcbe082297eac37d2a38f29d0",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 174,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          174
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/backup-engine.test.ts",
+      "purpose": "Backup engine safety, planning, publication, and recovery tests",
+      "sha256": "10396f12ea8922ee1c052172d9f9a107090f37065385de40f424ddfd1e0b425b",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 648,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          648
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/backup.test.ts",
+      "purpose": "Backup Host service tests",
+      "sha256": "74296eb143d999ad1096a30a4ca6cb9673826e84be6f82ba19f0cf6cef333415",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 145,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          145
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/caller-bound.test.ts",
+      "purpose": "Caller authorization and operation binding tests",
+      "sha256": "23e53e15719b450295ed1c48c4564bc9f7273b39cc0c79aa59aa68abdd4920f0",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 221,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          221
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/core.test.ts",
+      "purpose": "Shared validation and utility tests",
+      "sha256": "2e31b743700d5bcf1722f64f233942683e06c3b30364415b6c4046b85d31acb0",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 98,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/desktop-directory-capability.test.ts",
+      "purpose": "Desktop directory capability boundary tests",
+      "sha256": "6e019b191b39b8807fef574666486ed28dcc4d1ecfd08c713e3dbcd2d69fa608",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 86,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          86
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/desktop-host-contract.test.ts",
+      "purpose": "Desktop Host request/result contract tests",
+      "sha256": "9ff74303cb96f8ced0a5919b5ede9554c14d266e6cc6c40a2c6317ad3639b0fd",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 102,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/desktop-host-contract.type-test.ts",
+      "purpose": "Compile-time Desktop Host contract tests",
+      "sha256": "5408220cf76427e6d23ad0cbfc28324dcd2c77554ae0388620835ae54a142598",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 273,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          273
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/engine.test.ts",
+      "purpose": "Import engine review, approval, commit, cancellation, and recovery tests",
+      "sha256": "c257cb507096bbed8e9194fb18a8f94b97a8159ebb847ddcd754dd5fd8afbd8d",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 679,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          679
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/formats.test.ts",
+      "purpose": "Import source converter tests across supported formats",
+      "sha256": "ae7f09dfe0e8e4eca52859dd5a3df309e692f624b4636eef7ab029ee61be23ba",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 357,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          357
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/loader-composition.test.ts",
+      "purpose": "Cordis Loader package and surface composition tests",
+      "sha256": "423d3519890e11456f2658c41b6d56afb28d8117598560dcb3e99419f280b39c",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 377,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          377
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/markdown.test.ts",
+      "purpose": "Markdown conversion tests",
+      "sha256": "39f1cd3450691435386e5d1dbb6f0dbf1ad9823b668e4218240aae4775112567",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 67,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/review-panel.test.ts",
+      "purpose": "Review-panel rendering, lifecycle, and retry controller tests",
+      "sha256": "84ff5ba44b26fbc91636d0072c0ef7a028b6fe908bfd2f3b511480b7d042db57",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 498,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          498
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "modified-by-review-fix",
+      "findings": [
+        "TTE-01",
+        "TTE-02"
+      ],
+      "reviewNotes": "Complete final working-tree file reread after fixes; line range and SHA cover these exact bytes."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tests/transport.test.ts",
+      "purpose": "Browser-to-Host transport tests",
+      "sha256": "d43666d726b0c6770148027e85dbc30406622f70407a8e33cdf6289f5cbebd0d",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 174,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          174
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tsconfig.build.json",
+      "purpose": "TypeScript build inclusion and emission settings",
+      "sha256": "8d13faa5dc9fb74e6e77faf2f9cd62d97820be3c49e13d56e7aa229a086a4698",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 20,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockteam-tocktutor-import-export/tsconfig.json",
+      "purpose": "TypeScript typecheck compiler settings",
+      "sha256": "04b302f148e9e3bb975ca804743678ad1b831fe1ca88b514e41d19b6300a021e",
+      "sourceRevision": "c4f3e754a15482fe296b4a295b11ad1555d8f8d4",
+      "lineCount": 35,
+      "reviewer": "/root/historical_context",
+      "reviewedRanges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "status": "fully-reviewed",
+      "workingTreeStatus": "unchanged-at-review-snapshot",
+      "findings": [],
+      "reviewNotes": "Complete file read in bounded contiguous chunks; line range covers the complete file."
+    }
+  ],
+  "testEnvironmentEffects": {
+    "packageBuildAndPack": "tests/loader-composition.test.ts calls pnpm pack for this package; prepack runs the package build. It then packs sibling fixture packages and runs pnpm install --force --ignore-scripts in a temporary consumer.",
+    "cleanup": "The packed Loader test removes its temporary root recursively in finally; abrupt process termination can bypass finally. Other import/backup tests use temporary vault roots and cleanup blocks.",
+    "childProcesses": [
+      "tests/formats.test.ts starts a Node process with a 3-second timeout for a parser non-stall check.",
+      "tests/desktop-host-contract.test.ts starts a Node process to verify browser export denial."
+    ],
+    "nativeOrInteractiveBrowserLaunch": "None found in assigned package tests."
+  },
+  "reviewNotes": "Fixture correction was made after the parent full-suite run exposed the test-only remote.calls omission. The complete changed test file was reread afterward; its current SHA and line range are recorded. The source fixes and generated output were not changed during this fixture correction.",
+  "parentVerification": {
+    "date": "2026-10-20T00:33:02.893Z",
+    "fullUnitCommand": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node --test --test-concurrency=1 tests/*.test.ts",
+    "cwd": "plugins/tocktutor/packages/tockteam-tocktutor-import-export",
+    "passed": 127,
+    "failed": 0,
+    "log": "/tmp/tocktutor-import-review-final-tests-20261020.log",
+    "packedLoaderCheck": "Fresh packed Host/client Loader composition and forbidden Desktop-caller denial passed; invokes package/dependency prepack builds and a private consumer install; temp consumer removed in finally.",
+    "reactDoctor": {
+      "command": "npx -y react-doctor@latest . --verbose --diff",
+      "version": "0.9.18",
+      "score": 79,
+      "diagnostics": 0,
+      "limitation": "No pre-change score captured; CLI diff compared main to origin/main. No zero-regression score claim."
+    },
+    "browser": {
+      "command": "node scripts/tocktutor-web-viewer-proof.mjs --review-cancellation --evidence /private/tmp/tocktutor-import-browser-parent-20261020 --report .beads/reports/2026-10-20-tocktutor-import-browser-proof.json --timeout 60000",
+      "outcome": "passed three visible UI scenarios; zero runtime errors; exact1512x949 DPR2 dark/no-skin;16 observed child processes stopped and parent post-run census clean",
+      "report": ".beads/reports/2026-10-20-tocktutor-import-browser-proof.json",
+      "publishedEvidence": ".beads/reports/2026-10-20-tocktutor-import-review-evidence"
+    }
+  }
+}

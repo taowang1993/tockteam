@@ -129,13 +129,13 @@ export class ImportExportReviewController {
     const revision = this.begin('import', format)
     try {
       const operation = format === 'restore-backup' ? 'restore-backup' : 'import-source'
-      const authorization = await this.startAuthorization('import', format, operation)
+      const authorization = await this.startAuthorization('import', format, operation, revision)
       if (!this.current(revision)) return
       const response = await this.remote['tocktutor-import-export'].inspect(
         { authorization, format },
         this.abort.signal,
       )
-      if (!response.ok) this.retryStart = undefined
+      if (this.current(revision) && !response.ok) this.retryStart = undefined
       const preview = remoteValue(response)
       if (this.current(revision)) {
         this.approvedOperationId = undefined
@@ -152,13 +152,13 @@ export class ImportExportReviewController {
     if (!this.canStart('backup', format)) return
     const revision = this.begin('backup', format)
     try {
-      const authorization = await this.startAuthorization('backup', format, 'backup')
+      const authorization = await this.startAuthorization('backup', format, 'backup', revision)
       if (!this.current(revision)) return
       const response = await this.remote['tocktutor-import-export']['prepare-backup'](
         { authorization },
         this.abort.signal,
       )
-      if (!response.ok) this.retryStart = undefined
+      if (this.current(revision) && !response.ok) this.retryStart = undefined
       const preview = remoteValue(response)
       if (this.current(revision)) {
         this.approvedOperationId = undefined
@@ -324,9 +324,11 @@ export class ImportExportReviewController {
     kind: ReviewPanelSnapshot['kind'],
     format: ImportInspectFormat,
     operation: DesktopCallerOperation,
+    revision: number,
   ): Promise<string> {
     if (this.retryStart !== undefined) return this.retryStart.authorization
     const authorization = await this.authorize(operation)
+    if (!this.current(revision)) return authorization
     this.retryStart = { authorization, format, kind }
     return authorization
   }

@@ -1,0 +1,31 @@
+{
+  "command": "Parent AST-selected exact source controller, TypeScript transpile in memory; original1b21dace versus current source, no file replacement",
+  "sourceBefore": "cb006b9f17a5bcde22dc06d68d7e50dbcd969420e83ed02b65ce3c51f4e097ba",
+  "sourceAfter": "6477e59a6885a1d1345218836a1bd12e7edb2d0e1734304d1b5d750685c75d97",
+  "before": {
+    "phase": "error",
+    "authorizations": [
+      "import-source"
+    ],
+    "remoteCalls": []
+  },
+  "after": {
+    "phase": "review",
+    "preview": "backup-new",
+    "authorizations": [
+      "import-source",
+      "backup"
+    ],
+    "remoteCalls": [
+      "prepare"
+    ]
+  },
+  "remaining": "Full Desktop/native and overall review gates remain open; compiled package and isolated browser controller flows passed.",
+  "snapshotNote": "The original/current in-memory comparison above was captured after the canceled-authorization guard and before the second terminal-response guard; sourceAfter intentionally identifies that intermediate source.",
+  "finalVerification": {
+    "sourceSha256": "c8c52eff09c36c477870b49dcab0bac9da62e1d6705104f3eeb3c79a4cb8cffd",
+    "compiledUnitTests": "127/127 passed including the two persisted regressions",
+    "visibleBrowserFlow": ".beads/reports/2026-10-20-tocktutor-import-browser-proof.json",
+    "report": ".beads/reports/2026-10-20-tocktutor-import-export-review.json"
+  }
+}
