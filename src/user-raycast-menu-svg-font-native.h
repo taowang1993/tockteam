@@ -2,6 +2,7 @@
 #import <AppKit/AppKit.h>
 #import <CoreText/CoreText.h>
 #include "user-raycast-menu-svg-font-catalog.h"
+#include "user-raycast-menu-svg-font-container.h"
 #include "user-raycast-menu-svg-font-provider.h"
 #include <algorithm>
 #include <cerrno>
@@ -86,6 +87,8 @@ class Context {
       || !sameTime(before.st_mtimespec,after.st_mtimespec) || !sameTime(before.st_ctimespec,after.st_ctimespec) || !reserve(1)) return nullptr;
     // Transfer the completed snapshot; it is never mutated after this point.
     Owned<CFDataRef> data(std::exchange(snapshot.value,nullptr));
+    // Bound declared collection metadata before CoreText materializes it.
+    if (!UserRaycastMenuSVGFontContainer::inspect(CFDataGetBytePtr(data.value),size,reserve)) return nullptr;
     // Descriptors from data include TTC/OTC members, without registration.
     Owned<CFArrayRef> descriptors(CTFontManagerCreateFontDescriptorsFromData(data.value));
     if (!descriptors.value || CFArrayGetCount(descriptors.value)<=0 || CFArrayGetCount(descriptors.value)>256) return nullptr;
