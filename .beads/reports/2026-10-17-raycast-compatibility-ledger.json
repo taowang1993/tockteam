@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 3d172e095dfae0015f97b7773ec9398eb620f81d fixes whole curved-corner bounds P2. Parent/independent180 data rows,70 joined calls/noEmit0.674 pins/37 requirements/187 prior verification entries retained with three pin updates. Both completion flags false; native/full acceptance remain open.",
+  "checkpoint": "Source 7fa1592ec0ef17bb25146df8ef804686551bec76 adds a pure bounded SVG stroke command plan. Parent/independent221 data rows,44prepare/70joined calls/noEmit0.676 pins/37requirements/188 prior verification entries retained with two pin updates/two additions. Both completion flags false; active arcs/native/full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2699,7 +2699,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-clip.h",
-      "sha256": "d7df877844af4ddf1d5fd055360c8ed7f1fc8a149c80f9840442d6989a98e4f3"
+      "sha256": "a3dccdfb3db2cefb173c7e805155c13a21b271fdf7ec5506c3f00274007cf931"
     },
     {
       "path": "tests/user-raycast-svg-stroke-clip-native.test.ts",
@@ -2707,11 +2707,19 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-arcs.h",
-      "sha256": "9e8f9cfe4945a5487fc2c597e28f96e9d5c7a58d6bd2c0dc2eb66b3b1a45e0f3"
+      "sha256": "930ed08dfa34a4cea567c092e5fb88a32190a99d2e3c6d730eaa423e38c4f974"
     },
     {
       "path": "tests/user-raycast-svg-arcs-native.test.ts",
       "sha256": "a9f38c224b4f8e64d0110ce809afe458e47c61bfb1ce6d0133c6725332674d74"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-stroke-emit.h",
+      "sha256": "1daf823ee3b65312bace0d04a45f480e48f2a61f0dc8c3cc458fba77fadd0f97"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-emit-native.test.ts",
+      "sha256": "74a3873fb995e88a6eb0d2e5ce2d7b7d5131dffadef35339e3c65ad1057d029b"
     }
   ],
   "verification": {
@@ -10927,6 +10935,31 @@
         "tests/user-raycast-svg-arcs-native.test.ts"
       ],
       "confirmedFindingFixed": true,
+      "activeArcsAdmissionChanged": false,
+      "runtimeConsumerChanged": false,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGStrokeEmission": {
+      "sourceCheckpoint": "7fa1592ec0ef17bb25146df8ef804686551bec76",
+      "issue": "tockteam-qwzg.8.14.13.6.20.4",
+      "report": ".beads/reports/2026-10-20-raycast-svg-stroke-emission.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-stroke-emission.json",
+      "proofSha256": "bd6b42d36fc6a4eee90fa03e4d2924f7135b8f1b3c94d8ed5d90e5d86375ea7e",
+      "totalRows": 221,
+      "emissionRows": 41,
+      "prepareCalls": 44,
+      "arcsRows": 66,
+      "joinedCalls": 70,
+      "endpointCases": 51,
+      "clipCases": 63,
+      "typecheckExit": 0,
+      "independentFreshCheck": true,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-stroke-emit.h",
+        "src/user-raycast-menu-svg-stroke-clip.h",
+        "src/user-raycast-menu-svg-stroke-arcs.h",
+        "tests/user-raycast-svg-stroke-emit-native.test.ts"
+      ],
       "activeArcsAdmissionChanged": false,
       "runtimeConsumerChanged": false,
       "fullAcceptance": false
