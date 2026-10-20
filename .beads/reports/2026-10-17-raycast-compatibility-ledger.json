@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 3f9f32cf0432dd333d8617f28a742ff2528228ec extends explicit SVG point caps to one all-coincident canonical Path subpath. Behavioral RED2, corrected fixture observation, GREEN315 then365; final6 fixtures538 data/noEmit0; independent3 fixtures422/current0/all3; universal951008 bytes never loaded.662 pins/37 IDs and incomplete flags preserved; native/full acceptance open.",
+  "checkpoint": "Source cc6c7fdff10e5f5392c402d07c1a7f3c55a9558f extends explicit SVG cap handling to entirely zero-length compound paths and admits Move-only pieces without caps. BehavioralRED2 plus reviewed P2 RED3, corrected fixture setup, GREEN367/409/411; final6fixtures584data/noEmit0, independent3fixtures468/current0/all3; universal951552 neverloaded.663pins/37IDs and both incomplete flags preserved; native/full acceptance open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2459,7 +2459,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-paint.h",
-      "sha256": "7f7ddb51cba85a5f0e2f8d20a09ac53cec7af467058899113d9be3b969279eb2"
+      "sha256": "63f05788fad671572a16ccd70b9fb0d0c5d3f5ea9ae34a07e0cda9bdb8be9e69"
     },
     {
       "path": "tests/user-raycast-svg-primitives-native.test.ts",
@@ -2471,15 +2471,15 @@
     },
     {
       "path": "src/user-raycast-menu-svg-walk.h",
-      "sha256": "5888fc23e8b9b069f14fb0b938046e73abe089459d6d5536d507e547dead0294"
+      "sha256": "ee6a4c12c4f46d55e8d6d39170895f90573db3f4e331ef612356fc3b90cc81fc"
     },
     {
       "path": "src/user-raycast-menu-svg-draw.h",
-      "sha256": "461392971dbfa977fb53e4e5541ddf268e1f9556a0dd590ed8f40251dabd10e8"
+      "sha256": "f14fd388029919e79026b9d484851a7db2fe56c74c205d44df3bb8e5d72298a0"
     },
     {
       "path": "tests/user-raycast-svg-walk-native.test.ts",
-      "sha256": "2e849ad1125c883db88c63bea4265a5aaaa6955d2281cde452a78df9481be8e5"
+      "sha256": "7f636098f5f089651b1ad458ea94e780b0dac37bc2a5504d54b3b4d5a41a09d7"
     },
     {
       "path": "src/user-raycast-menu-svg-bounds.h",
@@ -2499,7 +2499,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-work.h",
-      "sha256": "c7c794380516d602160861177b4a0a69b4c623cd597d0adabc91679302c575ec"
+      "sha256": "8180d2e34adb72675c5e24ee2d74c31df4b397d97f7089b0eeb5f614b5f7e7ac"
     },
     {
       "path": "tests/user-raycast-svg-work-native.test.ts",
@@ -2643,11 +2643,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-space.h",
-      "sha256": "7a35a8304897bffc8b3cd667604ec9222ef7a0c0a0a48bb58adfb0b03e245012"
+      "sha256": "7ae6c7255b08568930dfb228c3a097df8992f83cff79c41370493cc65d1621b4"
     },
     {
       "path": "tests/fixtures/user-raycast-svg-stroke-vectors.ts",
-      "sha256": "e8e1ba0095c2d520516c312876d1b6a8dbcd38b3cba0dc456e216c6b9ff3e442"
+      "sha256": "442c3d5a43f77d20272b51829d7ff71d8779c990d8118905aa43baa253cb4a2c"
     },
     {
       "path": "src/user-raycast-menu-svg-text-content.h",
@@ -2664,6 +2664,10 @@
     {
       "path": "tests/user-raycast-svg-text-position-native.test.ts",
       "sha256": "b3c3a79736de373a8bfa293c53681f61c5c53d040fca476286ea519f4e930ee2"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-svg-walk-reader.ts",
+      "sha256": "24b31aaa4a38f380e79ba679948e18d3acb545599fb59eb0a75076214f3d550f"
     }
   ],
   "verification": {
@@ -10549,6 +10553,36 @@
       "installedChanged": false,
       "fullAcceptance": false,
       "ledgerPins": 662
+    },
+    "nativeMenuSVGPointSubpaths": {
+      "sourceCommit": "cc6c7fdff10e5f5392c402d07c1a7f3c55a9558f",
+      "report": ".beads/reports/2026-10-20-raycast-svg-point-subpaths.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-point-subpaths.json",
+      "proofSha256": "e02feaf392d0befd73597b0801371846e9e1d078b543e58b2cb787a36c130166",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.15"
+      ],
+      "currentConfirmedFindings": 0,
+      "parentTests": 6,
+      "parentDataCases": 584,
+      "independentTests": 3,
+      "independentDataCases": 468,
+      "countsOverlap": true,
+      "universal": {
+        "compiled": true,
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "bytes": 951552,
+        "sha256": "b799ccf96749896570ac35fc8d8f35d7d7b358a157e3b5de20bd3733035e4111",
+        "loaded": false
+      },
+      "nativeModuleLoaded": false,
+      "actualDrawingExecuted": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 663
     }
   },
   "requirements": [
