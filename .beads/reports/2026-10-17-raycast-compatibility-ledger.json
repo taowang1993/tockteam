@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 16daedf222b8cb3ca26dda45dc3f2e7a6de94c38 adds default normal SVG font face matching from canonical metadata. Parent9/9 includes146 data cases and6 JavaScript tests within9/noEmit0; independent3/146, zero current findings. All637 pins match; native provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
+  "checkpoint": "Source 9e1782517fe77766a78d42d9dc39e392d2a87fa3 adds bounded raw SVG font table metadata with legacy68-byte support. Parent10/10 includes189 data cases and6 JavaScript tests within10/noEmit0; independent4/189, zero current findings. All638 pins match; native provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2555,7 +2555,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font-face.h",
-      "sha256": "8524deebb4a6f76c24246cd3adee93ca5d444c6322ac7424e747004976e79bde"
+      "sha256": "d93b20eeb7058e6ed712f3267ee1ff8a7bcc9bd26c4fb78730c1379e3a8b42fd"
     },
     {
       "path": "tests/user-raycast-svg-font-face-native.test.ts",
@@ -2564,6 +2564,10 @@
     {
       "path": "tests/user-raycast-svg-font-match-native.test.ts",
       "sha256": "19ce5d39d1b57cefdf1e7fec62727c369850f2a57a80ca6ca9cebabe24cf9dbe"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-table-native.test.ts",
+      "sha256": "c7304f7f7490f50b0073e6f3ac03a4da76ff57f696c5b594d327f87b52b0a758"
     }
   ],
   "verification": {
@@ -9937,6 +9941,31 @@
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 637
+    },
+    "nativeMenuSVGFontTable": {
+      "sourceCommit": "9e1782517fe77766a78d42d9dc39e392d2a87fa3",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-table.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-table.json",
+      "proofSha256": "680f8444f3d145ad4a9d931f6b81975d3092084b3323000226c0271e7a01846e",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.5"
+      ],
+      "parentPassed": 10,
+      "syntheticOS2ByteVectors": 43,
+      "syntheticFaceMetadataVectors": 53,
+      "syntheticWeightRangeVectors": 43,
+      "fontHostModelVectors": 50,
+      "totalDataCases": 189,
+      "javascriptTestsWithinPassedCount": 6,
+      "typecheckExit": 0,
+      "independentPassed": 4,
+      "independentDataCases": 189,
+      "currentConfirmedFindings": 0,
+      "productionIntegrated": false,
+      "productionBridgeIncludesHelper": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 638
     }
   },
   "requirements": [
