@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 28ca3d4a97227a898a60954509b38ffe3bd58002 adds bounded caller-supplied localized font family name-table keys. Parent14/14 includes455data and6JSwithin14/noEmit0; independent3/174data,0currentfindings. All644pins match; native catalog/provider/text/native/GUI/installed/human/full37-group acceptance remains open.",
+  "checkpoint": "Source 788ee2381714b504603b2f23c9621d2b423d917b resolves first-available SVG font metrics using supplied bounded callbacks and the existing canonical matcher/renderer lease. Parent16/16 includes744 data and6JSwithin16/noEmit0; independent3/339data,0findings. All646pins match; native font adapter/text/native/GUI/installed/human/full37-group acceptance remains open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2592,6 +2592,14 @@
     {
       "path": "tests/user-raycast-svg-font-name-native.test.ts",
       "sha256": "67e0325bfaa26ece4987a79fdd6802bd50f24b8585c982f3e7bf951e3d133ade"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-font-provider.h",
+      "sha256": "5e77d10d19e3bf9b261821a98b55423a10530875246bac28b0a23ff38f99c09a"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-provider-native.test.ts",
+      "sha256": "8ec87d963944f6efa0d1686e470c677e1ff04007ecadcedcd6fec26a6745af6b"
     }
   ],
   "verification": {
@@ -10122,6 +10130,30 @@
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 644
+    },
+    "nativeMenuSVGFontProvider": {
+      "sourceCommit": "788ee2381714b504603b2f23c9621d2b423d917b",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-provider.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-provider.json",
+      "proofSha256": "f6a9019339083c53506e394a5cb65a5b763c704413b940079360bf1f9684880f",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.11"
+      ],
+      "parentPassed": 16,
+      "syntheticProviderVectors": 61,
+      "newOrdinaryWalkHostVectors": 6,
+      "totalDataCases": 744,
+      "javascriptTestsWithinPassedCount": 6,
+      "typecheckExit": 0,
+      "independentPassed": 3,
+      "independentDataCases": 339,
+      "currentConfirmedFindings": 0,
+      "productionIntegrated": false,
+      "nativeFontAdapterConnected": false,
+      "ordinaryWalkSuppliedCallbacks": true,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 646
     }
   },
   "requirements": [
