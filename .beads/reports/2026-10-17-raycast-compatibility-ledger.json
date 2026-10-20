@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 231879e53aa677b59864b621e5d16f3bff53b7e8 adds pure checked SVG stroke caps. Final49 cap rows/52calls/noEmit0; fresh independent270 geometry rows.678 pins/37 requirements/189 prior verification entries retained with two additions. Both completion flags false; topology/native/whole acceptance remain open.",
+  "checkpoint": "Source e8754be289cba1553be06b5b1d9dac990cd2f044 adds bounded pure SVG stroke streams. Final73 stream rows and independent343 geometry rows/noEmit0.679 pins/37 requirements/190 prior verification entries retained with one new entry. Both completion flags false; native/whole acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2723,11 +2723,15 @@
     },
     {
       "path": "src/user-raycast-menu-svg-stroke-stream.h",
-      "sha256": "4f1575ae298da64f322cafd42a305ea74e16816584147ab756fd9c839f79e1c2"
+      "sha256": "e939c329de4e8dad5ce238d3e3f315b7e7d238f7d9055c727355939608541a42"
     },
     {
       "path": "tests/user-raycast-svg-stroke-cap-native.test.ts",
       "sha256": "adcce60f8b04b4154c6627409bdb1b488375bb3681f8580ede4fb6b172283968"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-stream-native.test.ts",
+      "sha256": "500f5d9c039eef34eeaea9fa4a62d754c4b37ec9e54a3ba94d66f61a7c488329"
     }
   ],
   "verification": {
@@ -10992,6 +10996,32 @@
       "sourcePaths": [
         "src/user-raycast-menu-svg-stroke-stream.h",
         "tests/user-raycast-svg-stroke-cap-native.test.ts"
+      ],
+      "activeArcsAdmissionChanged": false,
+      "runtimeConsumerChanged": false,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGStrokeStreams": {
+      "sourceCheckpoint": "e8754be289cba1553be06b5b1d9dac990cd2f044",
+      "issue": "tockteam-qwzg.8.14.13.6.20.5.2",
+      "report": ".beads/reports/2026-10-20-raycast-svg-stroke-streams.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-stroke-streams.json",
+      "proofSha256": "2ff03179b740fc8deb212e62bcf7ffa9044bd3ffb7248d1669565efcad9db014",
+      "totalRows": 343,
+      "streamRows": 73,
+      "capRows": 49,
+      "capCalls": 52,
+      "emissionRows": 41,
+      "prepareCalls": 44,
+      "arcsRows": 66,
+      "joinedCalls": 70,
+      "endpointCases": 51,
+      "clipCases": 63,
+      "typecheckExit": 0,
+      "independentFreshCheck": true,
+      "sourcePaths": [
+        "src/user-raycast-menu-svg-stroke-stream.h",
+        "tests/user-raycast-svg-stroke-stream-native.test.ts"
       ],
       "activeArcsAdmissionChanged": false,
       "runtimeConsumerChanged": false,
