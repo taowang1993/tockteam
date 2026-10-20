@@ -1,0 +1,20 @@
+# Bounded SVG Mask Group Composition
+
+Source: 01892272a64ddeb545de53eef0241f52ac3a4b10. Admitted luminance masks now use the existing SVG walk for color coverage and target content. The target is painted as an isolated group and composited through the finished mask once. Nested masks/clips, gradients, embedded image metadata, definition/copy styles, separate region/content coordinates and explicit crop defaults share the existing finite work and ownership rules.
+
+[CSS Masking](https://www.w3.org/TR/css-masking-1/#MaskElement) defines the mask root, conditional crop and inherited styles; its [compositing model](https://www.w3.org/TR/css-masking-1/#intro) applies clipping, masking and opacity to the rendered group. The native adapter uses three bounded32px surfaces, premultiplied sRGB luminance conversion and a monochrome no-alpha coverage image. CoreGraphics owns buffers and snapshots; the clipped state is restored before temporary resources are released. Native child sinks share the existing decoded-image dictionary.
+
+**Total confirmed current source findings: 0.** Parent checks passed **10/10:434 Host-model vectors plus11 synthetic RGBA arrays,445 data cases**, with no failures/skips; noEmit passed. The walk contains162 cases. The independent final review read all three references and passed **3/3,225 Host vectors plus11 synthetic arrays,236 data cases**, zero findings. Counts overlap. The production bridge compiled for arm64 and x86_64: **650752bytes**, SHA-256 6e47b5ff5fad1b170097cc0835127864a6a84e3153ddf2f93be3fd0446f1eeba. It was not loaded or constructed.
+
+The clean observer RED compiled and failed two intended mask outcomes. A first expanded GREEN exposed a fixture pointer-sharing overclaim across distinct image nodes; it was corrected to reuse one image node through use. GREEN then passed150, followed by162 expanded vectors. The first final typecheck found four possibly-undefined test accesses; their guards were corrected after the first independent run retired. Both final parent checks and a fresh independent run then passed on the saved bytes. These fixture corrections are not native product-bug claims.
+
+Final effective commands through the bounded selected-input runner:
+
+```sh
+/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-mask-consumer-final-parent-focused-20261020-b --test --test-concurrency=2 --test-timeout=180000 tests/user-raycast-svg-walk-native.test.ts tests/user-raycast-svg-mask-native.test.ts tests/user-raycast-svg-clip-native.test.ts tests/user-raycast-svg-container-native.test.ts tests/user-raycast-svg-gradient-native.test.ts tests/user-raycast-svg-image-native.test.ts tests/user-raycast-svg-layout-native.test.ts tests/user-raycast-svg-primitives-native.test.ts tests/user-raycast-svg-bounds-native.test.ts tests/user-raycast-svg-work-native.test.ts
+/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-mask-consumer-final-parent-types-20261020-b node_modules/typescript/bin/tsc --noEmit --pretty false
+```
+
+The proof saves nine parent runs and27 once-only wrapper/root/group observations, plus both independent runs and their separate custody. Fixture children belong solely to runOwned; private roots are identity-checked before removal. No historical process was queried again. Text artifacts are bounded to1MiB each; binaries are checksums only and the whole proof is capped at4MiB. All632 saved pins match,37 requirement IDs are unique, and both completion flags remain false.
+
+Actual drawing, font/image queries, image decoding, native pixel/edge/color/alpha parity, screenshots, module/Electron/signed/installed and human acceptance remain unverified. Text/tspan/ex, special and non-scaling strokes and capped degeneracies remain open. No product build/stage, installed/profile changes, account/Keychain/clipboard/OS input, worktree or push occurred. Restart Electron after a later approved build/install; the old installed app is unchanged. The overall implementation continues.
