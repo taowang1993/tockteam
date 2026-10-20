@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 7dd1a3741f461b694a7bda95db795b8f123a9a20 connects bounded SVG clip silhouettes to the existing native artwork adapter. Parent 9/9 with 365 data cases, noEmit 0; independent source/data review is recorded below. Universal 581104-byte bridge compiled but never loaded or drawn. All 630 saved-source pins match. Native pixel/GUI/installed acceptance, masks/text and full 37-group compatibility remain open.",
+  "checkpoint": "Source a6b48ce2169e49fe7a0b7e2455843a34de7e10fa adds pure SVG mask geometry/luminance metadata, 29 Host vectors plus 11 synthetic arrays. Parent3/3 with 105 Host metadata vectors and 11 color arrays, noEmit 0; independent evidence is saved. All 632 saved-source pins match. Production masking, full SVG/native/GUI/installed/human and 37-group acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2536,6 +2536,14 @@
     {
       "path": "tests/user-raycast-svg-container-native.test.ts",
       "sha256": "9a7a17b336022c4cfe59dddcc17224cd4d6b60380aabb4ed58feb25be38c77ba"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-mask.h",
+      "sha256": "4458930d9426384909ba74ac0da2c971fc4c6067df01cae18b9297a25ca3823e"
+    },
+    {
+      "path": "tests/user-raycast-svg-mask-native.test.ts",
+      "sha256": "564ffe8adc54db471dfe8bac2e9542c9c4cc12c32850944fc9f0997520f400cc"
     }
   ],
   "verification": {
@@ -9760,6 +9768,27 @@
       "countsOverlap": true,
       "ledgerPins": 630,
       "independentReceipt": "/tmp/raycast-svg-clip-consumer-fresh-independent-review-20261020-b.json"
+    },
+    "nativeMenuSVGMaskMetadata": {
+      "sourceCommit": "a6b48ce2169e49fe7a0b7e2455843a34de7e10fa",
+      "report": ".beads/reports/2026-10-20-raycast-svg-mask-metadata.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-mask-metadata.json",
+      "proofSha256": "8a7926e478fc616f5635bd6a0abd9ff579e3be26a4335e2c59f4cf34dbe4fbcd",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.9.1"
+      ],
+      "parentPassed": 3,
+      "parentHostMetadataVectors": 105,
+      "syntheticRGBAArrays": 11,
+      "dataCases": 116,
+      "maskMetadataVectors": 29,
+      "typecheckExit": 0,
+      "productionMaskIntegrated": false,
+      "productionBridgeIncludesHelper": false,
+      "currentConfirmedFindings": 0,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 632
     }
   },
   "requirements": [
