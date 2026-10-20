@@ -2,6 +2,130 @@
   "version": 1,
   "files": [
     {
+      "path": "../ui/components.json",
+      "sha256": "be426b25da9c6dc7f9bd51690f7e551a5241d442c1435228dcf636b244493b44"
+    },
+    {
+      "path": "../ui/lib/index.js",
+      "sha256": "9d482add740e79bb739641e6bacd6439d1da2a0601cf9439b605959a621acac4"
+    },
+    {
+      "path": "../ui/package.json",
+      "sha256": "a42c636e619d5d66896f3a3215137c9b38d783d80692f549b9122412529503a9"
+    },
+    {
+      "path": "../ui/scripts/build.mjs",
+      "sha256": "06b629a8a902ea0b16c46c99355e7cf37d2e250f675062ebf0b22a05ad7c66d2"
+    },
+    {
+      "path": "../ui/src/accordion.tsx",
+      "sha256": "c22d9df7201145e4192ad17f43b1079b91d075b0eaf6e76280f907b33e9ed943"
+    },
+    {
+      "path": "../ui/src/alert-dialog.tsx",
+      "sha256": "be01ee055bbd693f7490e5c19211c1245832a6f63633a2a454755a3f22e744ca"
+    },
+    {
+      "path": "../ui/src/alert.tsx",
+      "sha256": "743557702c94292cdee1fa68483f1e1b2ca42d3875ff2b65c114e865cca0fbc6"
+    },
+    {
+      "path": "../ui/src/badge.tsx",
+      "sha256": "a74402c1d50b01f6b0f0935ee56ce4837a39a1f847e5851d5b69a0c688e7c36e"
+    },
+    {
+      "path": "../ui/src/button.tsx",
+      "sha256": "28122e50cf2a76232a3bc5ad6db2dbbef32c8dcbb3e3c99fd3037327349eaa53"
+    },
+    {
+      "path": "../ui/src/card.tsx",
+      "sha256": "584f00c06f723e24edfa4d1f8aa359c0ce26d67eef1e85c61c43e3d9526f01d4"
+    },
+    {
+      "path": "../ui/src/checkbox.tsx",
+      "sha256": "abc04366a1a33c9f03dfb31f148843d8eed03f929691fa6b21aaad96d2bd0b6c"
+    },
+    {
+      "path": "../ui/src/command.tsx",
+      "sha256": "9d31646d207db7c5d3c725fb88b10b3528aae7254f8e4721f3f78a7317673d44"
+    },
+    {
+      "path": "../ui/src/dialog.tsx",
+      "sha256": "93acb991486a196c1fdbacc24497955727bbbf4fb42f763c9605f3fab3a80950"
+    },
+    {
+      "path": "../ui/src/dropdown-menu.tsx",
+      "sha256": "157d941aa4d321d5afa8b9d3cd5cd834427f54e887e0bd9e77b5b234f93fd0af"
+    },
+    {
+      "path": "../ui/src/empty.tsx",
+      "sha256": "ef0414cbc6e91d562253a9dcd12853130363d6faa28ccfb2df5174c91a507189"
+    },
+    {
+      "path": "../ui/src/field.tsx",
+      "sha256": "896b4783c3f9ed71b56cd7a6469562f4cb2d66916186168429896f158319dc4a"
+    },
+    {
+      "path": "../ui/src/index.ts",
+      "sha256": "022aeb00d3d3edc84d40053864f45b1a50247cf752947d17c5bdaa9b976fbf7e"
+    },
+    {
+      "path": "../ui/src/input.tsx",
+      "sha256": "97619424449560be204602d68e684d634d1f432e908e2727d10a477437eaac8b"
+    },
+    {
+      "path": "../ui/src/label.tsx",
+      "sha256": "c2f4c236f6a6a22c77396110931a75ee64b54fd2b6615c30b95d9e8248763c1e"
+    },
+    {
+      "path": "../ui/src/native-select.tsx",
+      "sha256": "30eef634739ce198f03a3a0966039264371c69e0814c376cf0122770eccf5e43"
+    },
+    {
+      "path": "../ui/src/popover.tsx",
+      "sha256": "0a6b2229d4632dfba87e5e4d1cd36785fb214a3337d06e3cafcf4554750c4a60"
+    },
+    {
+      "path": "../ui/src/skeleton.tsx",
+      "sha256": "a85067e4ae00b539a1eb7a31edeb4bf4693eb72e345fd020ff6b343bc70e6162"
+    },
+    {
+      "path": "../ui/src/slider.tsx",
+      "sha256": "5cb1b9591c19fab6db5683b63b7e4cb0abe21d4b8f086138242ffb0c801334de"
+    },
+    {
+      "path": "../ui/src/spinner.tsx",
+      "sha256": "689ae2480629e96c673a2fab300f1b01376d316e3d5a45b9a92f9ef436856c1c"
+    },
+    {
+      "path": "../ui/src/switch.tsx",
+      "sha256": "624e19f4ac2507e7bdf74f9368366ddbfb6bb6e14298296032fc93250d1812c8"
+    },
+    {
+      "path": "../ui/src/textarea.tsx",
+      "sha256": "cbc25fd4e3ef51476ae276487aaf7acb9157c2c23f85c535a6980b7ce7942577"
+    },
+    {
+      "path": "../ui/src/toggle-group.tsx",
+      "sha256": "4fcefe133b22d2dd8b10f59b08f19e1629f45f70aa2f3b385082ba30c7b86633"
+    },
+    {
+      "path": "../ui/src/toggle.tsx",
+      "sha256": "382ded4f2c2f6fd3270da5f2194a54a88d71c5c506f70d4deff4e7d176ca06c0"
+    },
+    {
+      "path": "../ui/src/tooltip.tsx",
+      "sha256": "7bebac3bdb72b19bf7835c0c7214e85ba870f4125f4525044e9b9952de375f9d"
+    },
+    {
+      "path": "../ui/src/utils.ts",
+      "sha256": "381e07bd2b664d4a5814a08af76eb0879b09913f226832104578fbe53ee98dd5"
+    },
+    {
+      "path": "../ui/tsconfig.json",
+      "sha256": "afc92d2284a10dba9621c847cbe56921cb1092c876e30d5bab174ed7b1842e61"
+    },
+    {
       "path": "package.json",
       "sha256": "27e9104eb38eb8da5545db4762c7ec1c0d9bc17821abdf8432c358fbad867265"
     },
@@ -371,7 +495,7 @@
     },
     {
       "path": "packages/tockbot-web-clip/lib/client-api.js",
-      "sha256": "fb6f740be77e2bb45847edd61f05723a9940e7490b08e4377630d20c76fca7b4"
+      "sha256": "2967d9c60d4449281502bb6be10fea268aff5a67a20fa00bcfde78b96f2452f7"
     },
     {
       "path": "packages/tockbot-web-clip/lib/client.d.ts",
@@ -379,11 +503,11 @@
     },
     {
       "path": "packages/tockbot-web-clip/lib/client.js",
-      "sha256": "092e4b6c34736c506824d1c87ecce501ee819b303e772855c4b4cffadba79092"
+      "sha256": "de86f14f626d46a92e2ca39706bd9987e8940d449f72bb687c05672deb432059"
     },
     {
       "path": "packages/tockbot-web-clip/lib/client.js.map",
-      "sha256": "17320414028b1da1a9a85a2a01422994852d9a3f96b6b94d26abf1d35e04e033"
+      "sha256": "e1584a191e044c16f735afc41354e77c8e2a53fb47dd5110f07c7a059941113f"
     },
     {
       "path": "packages/tockbot-web-clip/lib/fetch.d.ts",
@@ -443,7 +567,7 @@
     },
     {
       "path": "packages/tockbot-web-clip/src/client-api.ts",
-      "sha256": "efd0983fa6209652ba0fa05af91f2333b8fdba4d60c78c24594d490e44b1156b"
+      "sha256": "f6cdad498797b0cf35d0407fff2613bb714683a67df7985245c85ea2bc95b870"
     },
     {
       "path": "packages/tockbot-web-clip/src/client.tsx",
