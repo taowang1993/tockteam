@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <set>
 #include <tuple>
 #include <utility>
 #include <vector>
@@ -16,6 +17,47 @@ enum class Style { Normal, Oblique, Italic };
 struct Face { Range weight,width; Style style; Range angle; };
 struct Selected { size_t index; double weight,width,angle; bool italic; };
 struct TableTraits { double weight,width; bool italic,oblique; };
+struct Axis { uint32_t tag; Range values; double defaultValue; };
+struct Variation { Range values; double defaultValue; };
+// Supplied numeric axis metadata only; angle uses CSS's clockwise scale.
+// Italic remains a range, independent of slant. No style is selected here.
+struct Variations { std::optional<Variation> weight,width,angle,italic,optical; };
+inline std::optional<Variations> variations(const std::vector<Axis>& axes, size_t& work) {
+  if (axes.size()>32 || work>8192 || axes.size()>8192-work) return {};
+  auto bounded=[](double value) { return std::isfinite(value) && std::abs(value)<=1e9; };
+  std::set<uint32_t> tags;
+  Variations result;
+  for (const auto& axis:axes) {
+    for (unsigned shift=0;shift<32;shift+=8) {
+      unsigned byte=(axis.tag>>shift)&255;
+      if (byte<32 || byte>126) return {};
+    }
+    if (!tags.insert(axis.tag).second || !bounded(axis.values.minimum) || !bounded(axis.values.maximum)
+      || !bounded(axis.defaultValue) || axis.values.minimum>axis.defaultValue || axis.defaultValue>axis.values.maximum) return {};
+    Variation value{axis.values,axis.defaultValue};
+    switch (axis.tag) {
+      case 0x77676874: // wght
+        if (axis.values.minimum<1 || axis.values.maximum>1000) return {};
+        result.weight=value; break;
+      case 0x77647468: // wdth
+        if (axis.values.minimum<=0) return {};
+        result.width=value; break;
+      case 0x736c6e74: // slnt: OpenType counter-clockwise to CSS clockwise.
+        if (axis.values.minimum<=-90 || axis.values.maximum>=90) return {};
+        result.angle=Variation{{-axis.values.maximum,-axis.values.minimum},-axis.defaultValue}; break;
+      case 0x6974616c: // ital
+        if (axis.values.minimum<0 || axis.values.maximum>1) return {};
+        result.italic=value; break;
+      case 0x6f70737a: // opsz: points; selecting a size belongs to the adapter.
+        if (axis.values.minimum<=0) return {};
+        result.optical=value; break;
+      default: break; // Valid unknown axes keep the font's own defaults.
+    }
+  }
+  // Invalid tail metadata must not publish a partial work charge.
+  work+=axes.size();
+  return result;
+}
 inline std::optional<Match> weight(const std::vector<Range>& faces, double requested, size_t& work) {
   if (!std::isfinite(requested) || requested<1 || requested>1000 || faces.empty() || faces.size()>256
     || work>8192 || faces.size()>8192-work) return {};
