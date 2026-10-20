@@ -50,8 +50,31 @@ export function userRaycastSVGJoinVectors(dataClose: (actual: unknown, expected:
 
   add('miter-clip admits an ellipse with smooth native segments', '<svg><ellipse cx="10" cy="10" rx="6" ry="4" fill="none" stroke="red" stroke-width="2" stroke-linejoin="miter-clip"/></svg>', actual => joined(actual))
   add('unused miter-clip does not discard fill-only artwork', '<svg><path d="M2 2L12 2L12 12Z" fill="blue" stroke="none" stroke-linejoin="miter-clip"/></svg>', actual => {
-    joined(actual); dataClose(Reflect.get(actual.paints[0]!, 'fill'), {none:false,rgba:[0,0,1,1]})
+    joined(actual,[]); dataClose(Reflect.get(actual.paints[0]!, 'fill'), {none:false,rgba:[0,0,1,1]})
   })
+
+  // The observer emits only the distinct clipped join; inert standard joins are omitted.
+  const blueFill=(actual: Observation): void => {
+    joined(actual,[]); dataClose(Reflect.get(actual.paints[0]!, 'fill'), {none:false,rgba:[0,0,1,1]})
+  }
+  add('an unused arcs join preserves a closed path fill', '<svg><path d="M2 2L12 2L12 12Z" fill="blue" stroke="none" stroke-linejoin="arcs"/></svg>', blueFill)
+  add('an unused arcs join preserves a rounded rectangle fill', '<svg><rect x="2" y="3" width="12" height="8" rx="2" fill="blue" stroke="none" stroke-linejoin="arcs"/></svg>', blueFill)
+  add('an unused inherited arcs join preserves an ellipse fill', '<svg><g fill="blue" stroke="none" stroke-linejoin="arcs"><ellipse cx="10" cy="10" rx="6" ry="4"/></g></svg>', blueFill)
+  add('an unused arcs join preserves a referenced fill', '<svg><defs><path id="p" d="M2 2L12 2L12 12Z"/></defs><use href="#p" fill="blue" stroke="none" stroke-linejoin="arcs"/></svg>', blueFill)
+  add('an unresolved stroke paint without fallback leaves an unused arcs join', '<svg><path d="M2 2L12 2L12 12Z" fill="blue" stroke="url(#missing)" stroke-linejoin="arcs"/></svg>', blueFill)
+  add('an unused arcs join preserves gradient fill coordinates', '<svg><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="7" y2="8"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs><path d="M2 2L12 2L12 12Z" fill="url(#g)" stroke="none" stroke-linejoin="arcs"/></svg>', actual => {
+    joined(actual,[]); dataClose(Reflect.get(Reflect.get(actual.paints[0]!, 'fill'), 'geometry'),[3,4,7,8,0])
+  })
+  for(const join of ['arcs','miter-clip']) {
+    add(`zero-width ${join} preserves solid fill`, `<svg><path d="M2 2L12 2L12 12Z" fill="blue" stroke="red" stroke-width="0" stroke-linejoin="${join}"/></svg>`, actual => {
+      blueFill(actual); dataClose(actual.paints[0]!.strokeWidth,0)
+    })
+    add(`font-relative zero-width ${join} preserves fixed-width fill`, `<svg><path d="M2 2L12 2L12 12Z" fill="blue" stroke="red" font-size="0" stroke-width="2em" stroke-linejoin="${join}" vector-effect="non-scaling-stroke" transform="scale(2)"/></svg>`, actual => {
+      blueFill(actual); dataClose(actual.paints[0]!.strokeWidth,0)
+    })
+  }
+  add('an unused arcs join in mask content preserves the target fill', '<svg><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path d="M2 2L12 2L12 12Z" fill="white" stroke="none" stroke-linejoin="arcs"/></mask></defs><rect x="1" y="1" width="20" height="20" fill="blue" mask="url(#m)"/></svg>', actual => joined(actual,[]),{paintCount:2})
+  add('an unresolved stroke paint with a solid fallback keeps active arcs unavailable', '<svg><path d="M2 2L12 2L12 12Z" fill="blue" stroke="url(#missing) red" stroke-linejoin="arcs"/></svg>',undefined,{walked:false,paintCount:0})
 
   return vectors
 }

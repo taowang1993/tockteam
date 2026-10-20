@@ -28,7 +28,7 @@ int main() {
     NSDictionary *style = *computed;
     bool useStroke = [input[@"paint"] isEqual:@"stroke"];
     auto fill = UserRaycastMenuSVGPaint::solid(style[useStroke ? @"stroke" : @"fill"],style[@"color"],[style[useStroke ? @"stroke-opacity" : @"fill-opacity"] doubleValue]);
-    auto stroke = UserRaycastMenuSVGPaint::stroke(style,[input[@"width"] doubleValue],[input[@"height"] doubleValue],[style[@"font-size"][0] doubleValue],[input[@"ex"] doubleValue]);
+    auto stroke = UserRaycastMenuSVGPaint::stroke(style,[input[@"width"] doubleValue],[input[@"height"] doubleValue],[style[@"font-size"][0] doubleValue],[input[@"ex"] doubleValue],input[@"hasJoins"] == nil || [input[@"hasJoins"] boolValue]);
     if (!fill || !stroke) { std::cout << "null\n"; continue; }
     NSMutableArray *rgba = [NSMutableArray array], *dashes = [NSMutableArray array];
     for(double channel:fill->rgba) [rgba addObject:@(channel)];
@@ -40,13 +40,13 @@ int main() {
 }`
 function vectors() {
   type Output = { none: boolean; rgba: number[]; width: number; phase: number; miter: number; cap: number; join: number; dashes: number[]; nonScaling: boolean }
-  type Vector = { name: string; input: { model: unknown; width: number; height: number; ex: number; paint?: string }; expected: Output | null }
+  type Vector = { name: string; input: { model: unknown; width: number; height: number; ex: number; paint?: string; hasJoins?: boolean }; expected: Output | null }
   const base: Output = { none: false, rgba: [0, 0, 0, 1], width: 1, phase: 0, miter: 4, cap: 0, join: 0, dashes: [], nonScaling: false }
   const result: Vector[] = []
-  const add = (name: string, attrs: string, expected: Partial<Output> | null = {}, options: { width?: number; height?: number; ex?: number; paint?: string; definitions?: string } = {}) => {
+  const add = (name: string, attrs: string, expected: Partial<Output> | null = {}, options: { width?: number; height?: number; ex?: number; paint?: string; definitions?: string; hasJoins?: boolean } = {}) => {
     const xml = `<svg><rect ${attrs}/>${options.definitions ?? ''}</svg>`
     const model = userRaycastSVGModel('data:image/svg+xml;base64,' + Buffer.from(xml).toString('base64'))
-    result.push({ name, input: { model, width: options.width ?? 100, height: options.height ?? 50, ex: options.ex ?? 5, paint: options.paint ?? 'fill' }, expected: expected === null ? null : { ...base, ...expected } })
+    result.push({ name, input: { model, width: options.width ?? 100, height: options.height ?? 50, ex: options.ex ?? 5, paint: options.paint ?? 'fill', ...(options.hasJoins === undefined ? {} : {hasJoins:options.hasJoins}) }, expected: expected === null ? null : { ...base, ...expected } })
   }
   add('literal alpha and inherited font metric data', 'fill="#1234" fill-opacity=".5" stroke-width="2em" font-size="20" stroke-linecap="round"', { rgba: [17 / 255, 34 / 255, 51 / 255, 68 / 255 * .5], width: 40, cap: 1 })
   add('default paint and stroke geometry', '')
@@ -64,6 +64,13 @@ function vectors() {
   add('curvature arcs join remains pending', 'stroke-linejoin="arcs"', null)
   add('clipped miter retains a one-width limit', 'stroke-linejoin="miter-clip" stroke-miterlimit="1"', { join: 3, miter: 1 })
   add('clipped fixed-width dashes retain their stroke metrics', 'stroke-linejoin="miter-clip" stroke-linecap="round" stroke-width="4" stroke-dasharray="2 1" vector-effect="non-scaling-stroke"', { join: 3, cap: 1, width: 4, dashes: [2,1], nonScaling: true })
+  for(const join of ['arcs','miter-clip']) {
+    add(`zero-width ${join} is inert`, `stroke-linejoin="${join}" stroke-width="0"`, {width:0})
+    add(`resolved zero-width ${join} is inert`, `stroke-linejoin="${join}" font-size="0" stroke-width="3em"`, {width:0})
+    add(`absent junction ${join} is inert`, `stroke-linejoin="${join}"`, {}, {hasJoins:false})
+    add(`inactive ${join} still rejects overflowing dash metrics`, `stroke-linejoin="${join}" stroke-width="0" stroke-dasharray="1000000000 1"`, null)
+    add(`inactive ${join} still rejects invalid viewport metrics`, `stroke-linejoin="${join}" stroke-width="0"`, null, {width:0})
+  }
   add('non-scaling stroke retains resolved stroke metrics', 'vector-effect="non-scaling-stroke"', { nonScaling: true })
   const diagonal = Math.hypot(100, 50) / Math.sqrt(2)
   add('percent metrics use normalized viewport diagonal', 'stroke-width="2%" stroke-dashoffset="-25%" stroke-dasharray="1ex 25%" stroke-miterlimit="6"', { width: diagonal * .02, phase: -diagonal * .25, dashes: [5, diagonal * .25], miter: 6 })

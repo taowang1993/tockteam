@@ -45,9 +45,9 @@ inline std::optional<Stroke> stroke(NSDictionary *style, double width, double he
   if (!size||!phase||!UserRaycastMenuSVG::number(style[@"stroke-miterlimit"],1)) return {};
   NSArray *caps=@[@"butt",@"round",@"square"], *joins=@[@"miter",@"round",@"bevel"];
   NSUInteger cap=[caps indexOfObject:style[@"stroke-linecap"]], join=[joins indexOfObject:style[@"stroke-linejoin"]];
-  // A standalone Line has no junction, including after dashing. Keep the
-  // closed special values inert there. The native adapter owns clipped joins.
-  if (join==NSNotFound && !hasJoins && UserRaycastMenuSVG::one(style[@"stroke-linejoin"],@[@"miter-clip",@"arcs"])) join=0;
+  // Lines, absent strokes and zero widths have no stroked junction. Keep only
+  // the admitted special values inert; all other metrics still validate.
+  if (join==NSNotFound && (!hasJoins || !*size) && UserRaycastMenuSVG::one(style[@"stroke-linejoin"],@[@"miter-clip",@"arcs"])) join=0;
   if (join==NSNotFound && [style[@"stroke-linejoin"] isEqual:@"miter-clip"]) join=3;
   if (cap==NSNotFound||join==NSNotFound||!UserRaycastMenuSVG::array(style[@"stroke-dasharray"],512)||[style[@"stroke-dasharray"] count]%2) return {};
   Stroke result{*size,*phase,[style[@"stroke-miterlimit"] doubleValue],unsigned(cap),unsigned(join),{}};
