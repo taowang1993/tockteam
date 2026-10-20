@@ -36,6 +36,7 @@ struct Variation { Range values; double defaultValue; };
 // Supplied numeric axis metadata only; angle uses CSS's clockwise scale.
 // Italic remains a range, independent of slant. No style is selected here.
 struct Variations { std::optional<Variation> weight,width,angle,italic,optical; };
+using Coordinates=std::vector<std::pair<uint32_t,double>>;
 inline std::optional<Variations> variations(const std::vector<Axis>& axes, size_t& work) {
   if (axes.size()>32 || work>8192 || axes.size()>8192-work) return {};
   auto bounded=[](double value) { return std::isfinite(value) && std::abs(value)<=1e9; };
@@ -70,6 +71,64 @@ inline std::optional<Variations> variations(const std::vector<Axis>& axes, size_
   }
   // Invalid tail metadata must not publish a partial work charge.
   work+=axes.size();
+  return result;
+}
+inline std::optional<StyledFace> canonical(const TableTraits& table, WeightConvention convention,
+  const std::vector<Axis>& axes, double obliqueAngle, size_t& work) {
+  auto tableWeight=declaredWeight(table.weight,convention);
+  if (!tableWeight || !std::isfinite(table.width) || table.width<=0 || table.width>1e9
+    || !std::isfinite(obliqueAngle) || obliqueAngle<-90 || obliqueAngle>90 || work>=8192) return {};
+  size_t tentative=work+1;
+  auto variable=variations(axes,tentative); if (!variable) return {};
+  StyledFace result{{*tableWeight,*tableWeight},{table.width,table.width},{},{}};
+  if (variable->weight) result.weight=variable->weight->values;
+  if (variable->width) result.width=variable->width->values;
+  if (variable->angle || variable->italic) {
+    // CSS font-style sets at most one axis. A nonneutral default in the
+    // other axis would turn an independent form into an unmodeled mixture.
+    if (variable->angle && (!variable->italic || variable->italic->defaultValue==0)) result.angle=variable->angle->values;
+    if (variable->italic && (!variable->angle || variable->angle->defaultValue==0)) result.italic=variable->italic->values;
+    if (!result.angle && !result.italic) return {};
+  } else if (table.oblique) result.angle=Range{obliqueAngle,obliqueAngle};
+  else if (table.italic) result.italic=Range{1,1};
+  else result.angle=Range{0,0};
+  work=tentative;
+  return result;
+}
+inline std::optional<Coordinates> coordinates(const std::vector<Axis>& axes, const StyledSelected& selected,
+  double sizeCSSPx, size_t& work) {
+  if (!std::isfinite(selected.weight) || selected.weight<1 || selected.weight>1000
+    || !std::isfinite(selected.width) || selected.width<=0 || selected.width>1e9
+    || selected.angle.has_value()==selected.italic.has_value()
+    || (selected.angle && (!std::isfinite(*selected.angle) || *selected.angle<-90 || *selected.angle>90))
+    || (selected.italic && (!std::isfinite(*selected.italic) || *selected.italic<0 || *selected.italic>1))
+    || !std::isfinite(sizeCSSPx) || sizeCSSPx<0 || sizeCSSPx>1e9 || work>=8192) return {};
+  size_t tentative=work+1;
+  auto variable=variations(axes,tentative); if (!variable) return {};
+  if ((selected.angle && variable->italic && variable->italic->defaultValue!=0)
+    || (selected.italic && variable->angle && variable->angle->defaultValue!=0)) return {};
+  Coordinates result; result.reserve(axes.size());
+  for (const auto& axis:axes) {
+    // Reset every axis, including custom axes, so a named instance cannot
+    // carry prior coordinates into the independently selected face.
+    double value=axis.defaultValue;
+    switch (axis.tag) {
+      case 0x77676874: value=selected.weight; break; // wght
+      case 0x77647468: value=selected.width; break; // wdth
+      case 0x736c6e74: if (selected.angle) value=-*selected.angle; break; // slnt
+      case 0x6974616c: if (selected.italic) value=*selected.italic; break; // ital
+      case 0x6f70737a: // opsz is in points; SVG/CSS lengths are in pixels.
+        value=sizeCSSPx*0.75;
+        value=value<axis.values.minimum ? axis.values.minimum : value>axis.values.maximum ? axis.values.maximum : value;
+        break;
+      default: break;
+    }
+    // Matching already selected an in-range value. Do not silently clamp
+    // invalid selections; optical sizing above is the explicit exception.
+    if (value<axis.values.minimum || value>axis.values.maximum) return {};
+    result.emplace_back(axis.tag,value);
+  }
+  work=tentative;
   return result;
 }
 inline std::optional<Match> weight(const std::vector<Range>& faces, double requested, size_t& work) {
