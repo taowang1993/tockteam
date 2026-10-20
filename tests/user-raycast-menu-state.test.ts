@@ -207,3 +207,69 @@ test('unreadable activation state rejects the Desktop start before any runtime o
   await assert.rejects(commands.start({ webContentsId: 61 }, input), /state/)
   assert.equal(created, 0); assert.equal(commands.liveCommandCount, 0); assert.equal(readFileSync(f.state, 'utf8'), 'Preserve Corrupt State')
 })
+
+test('cold saved SVG buttons reproject all appearance wires without reviving handlers or changing state', async t => {
+  const { createUserRaycastDesktopMenu } = await import('../src/user-raycast-desktop-menu.ts')
+  type Snapshot = import('../src/user-raycast-desktop-menu.ts').UserRaycastMacMenuSnapshot
+  const f = fixture(t), input = { arguments: { query: 'SVG Saved 李' } }
+  const svg = (xml: string) => 'data:image/svg+xml;base64,' + Buffer.from(xml).toString('base64')
+  const themed = svg('<svg><rect width="2" height="3" fill="raycast-primary-text"/></svg>')
+  const props = { title: 'Saved SVG 李', tooltip: 'Four Appearances', icon: '', iconLight: themed, iconDark: themed,
+    iconFallbackLight: svg('<svg><text>&#xFEFF;A</text></svg>'),
+    iconFallbackDark: svg('<svg><text>X<tspan>&#xFEFF;🙂</tspan>Y</text></svg>'),
+    iconRenderingLight: 'template', iconFallbackRenderingDark: 'template',
+    iconTintLight: '#f008', iconTintDark: '#1234', iconTintAdjustContrast: false, iconMask: 'roundedRectangle' }
+  const root = tree(props)
+  f.install.activateMenu('first', input, f.selected.digest)
+  f.install.updateMenuButton(f.selected.extensionId, 'first', f.selected.digest, input, root)
+  const before = readFileSync(f.state), reopened = new UserRaycastInstall(f.path), saved = reopened.menuRecords()[0]!
+  assert.deepEqual(saved.button, props)
+  assert.ok(Object.isFrozen(saved.button))
+  assert.equal(saved.digest, f.selected.digest); assert.deepEqual(saved.launch.arguments, input.arguments)
+  const snapshots: Snapshot[] = [], tracking: Array<(open: boolean) => void> = []
+  const clicks: Array<(generation: string, eventId: string, clickType: string) => void> = []
+  let starts = 0, sends = 0, created = 0, stopped = 0
+  const errors: Error[] = []
+  const controller = () => createUserRaycastDesktopMenu({
+    icon: () => reopened.menuIcon('first', saved.digest), open: async () => { starts++ },
+    createNative: (click, track) => {
+      created++; clicks.push(click); tracking.push(track)
+      return { update: wire => { snapshots.push(JSON.parse(wire) as Snapshot) }, close: () => { stopped++ } }
+    }, send: () => { sends++ }, onError: error => { errors.push(error) },
+  })
+  const hot = controller(), cold = controller()
+  try {
+    hot.accept({ webContentsId: 71 }, { type: 'ready', extensionId: f.selected.extensionId, sessionId: 'svg-hot', revision: 0, root })
+    const live = snapshots.at(-1)!
+    hot.close()
+    cold.restore(saved.button!)
+    const restored = snapshots.at(-1)!
+    assert.equal(created, 2); assert.equal(stopped, 1)
+    assert.equal(restored.title, props.title); assert.equal(restored.tooltip, props.tooltip)
+    assert.equal(restored.placeholder, true); assert.equal(restored.rows.length, 1); assert.equal(restored.rows[0]!.eventId, '')
+    assert.deepEqual(restored.artwork, live.artwork)
+    const artwork = restored.artwork; assert.ok(artwork)
+    const decode = (source: string) => {
+      const prefix = 'data:application/vnd.tockteam.svg+json;base64,'
+      assert.ok(source.startsWith(prefix))
+      const bytes = Buffer.from(source.slice(prefix.length), 'base64'); assert.ok(bytes.length <= 65536)
+      return JSON.parse(bytes.toString('utf8'))
+    }
+    const models = [artwork.light, artwork.dark, artwork.fallbackLight, artwork.fallbackDark].map(decode)
+    assert.deepEqual(models.map(model => model.version), [1, 1, 2, 2])
+    assert.notEqual(artwork.light, artwork.dark)
+    assert.deepEqual(models[2].nodes[1].children, [{ utf16: [0xfeff, 65] }])
+    assert.deepEqual(models[3].nodes[1].children, ['X', 2, 'Y'])
+    assert.deepEqual(models[3].nodes[2].children, [{ utf16: [0xfeff, 0xd83d, 0xde42] }])
+    assert.deepEqual([artwork.templateLight, artwork.templateDark, artwork.fallbackTemplateLight, artwork.fallbackTemplateDark], [true, false, false, true])
+    assert.deepEqual([artwork.tintLight, artwork.tintDark, artwork.mask], ['#ff000088', '#11223344', 'roundedRectangle'])
+    assert.equal(starts, 0); assert.equal(sends, 0); assert.deepEqual(errors, [])
+    assert.deepEqual(readFileSync(f.state), before)
+    cold.close()
+    for (const track of tracking) track(true)
+    for (const click of clicks) click(restored.generation, 'action-0', 'left-click')
+    await Promise.resolve()
+    assert.equal(stopped, 2); assert.equal(starts, 0); assert.equal(sends, 0)
+    assert.deepEqual(readFileSync(f.state), before); assert.deepEqual(errors, [])
+  } finally { hot.close(); cold.close() }
+})
