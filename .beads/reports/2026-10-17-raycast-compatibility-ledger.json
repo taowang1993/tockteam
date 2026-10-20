@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source e6733ab6c8ab0fef50b7e8fd164f044e4ac60a56 adds unconnected equal-radius/contact construction. Parent/independent166 cases and noEmit0;674 pins/37 requirements/185 earlier verification entries retained with two arcs pin updates. Both completion flags false; construction acceptance/native/full acceptance remain open.",
+  "checkpoint": "Test 6e7f63ed7358d27e687ddf864bafb755aeff0729 verifies shared corner budgets:55 focused/169 independent data rows,59 joined calls/noEmit0.674 pins/37 requirements/186 prior verification entries retained with one fixture pin update. Both completion flags false. Whole-curve bounds issue .20.3.5 and native/full acceptance remain open.",
   "goal": {
     "active": true,
     "id": null,
@@ -2711,7 +2711,7 @@
     },
     {
       "path": "tests/user-raycast-svg-arcs-native.test.ts",
-      "sha256": "654198781838af6036c212f5008249fe0db39b40f21b02fd1db4b65d00c7f61b"
+      "sha256": "211961639e0f538672ba892bf65523d67e62574ba6e19225c609e3bb9937696c"
     }
   ],
   "verification": {
@@ -10885,6 +10885,25 @@
         "src/user-raycast-menu-svg-stroke-arcs.h",
         "tests/user-raycast-svg-arcs-native.test.ts"
       ],
+      "activeArcsAdmissionChanged": false,
+      "runtimeConsumerChanged": false,
+      "fullAcceptance": false
+    },
+    "nativeMenuSVGCornerBudgets": {
+      "sourceCheckpoint": "6e7f63ed7358d27e687ddf864bafb755aeff0729",
+      "issue": "tockteam-qwzg.8.14.13.6.20.3.4",
+      "report": ".beads/reports/2026-10-20-raycast-svg-corner-budgets.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-corner-budgets.json",
+      "proofSha256": "f65e2bb9c5bb0d9c289953699683434494fc7d6b78cbb8a15ca762a47789c0d5",
+      "parentFocusedRows": 55,
+      "independentRows": 169,
+      "joinedCalls": 59,
+      "typecheckExit": 0,
+      "independentFreshCheck": true,
+      "sourcePaths": [
+        "tests/user-raycast-svg-arcs-native.test.ts"
+      ],
+      "unresolvedHelperBoundsIssue": "tockteam-qwzg.8.14.13.6.20.3.5",
       "activeArcsAdmissionChanged": false,
       "runtimeConsumerChanged": false,
       "fullAcceptance": false
