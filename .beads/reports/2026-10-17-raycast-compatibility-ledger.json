@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 97d984a7ac636cf9414c07ac7c5a261f7020e8c1 adds raw UTF16 scalar-offset mapping for future SVG text layout. CompilednilRED40/45 then GREEN45, rootnoEmit0, independent45/current0/all3refs; universal Foundation readers only. All654pins checked; no productiontextintegration/nativefont/shaping/drawing/installed/full37 acceptance.",
+  "checkpoint": "Source cf3ee7df548fdfe3fe98524e23fecc41157c7ac2 adds source-preserving normal PhaseI whitespace collapse. CompilednilRED43/47 thenGREEN47,rootnoEmit0,independent47/current0/all3refs; universalFoundationreadersonly. All656pins/37IDschecked; productiontext/shaping/native/installed/full acceptanceOPEN.",
   "goal": {
     "active": true,
     "id": null,
@@ -2632,6 +2632,14 @@
     {
       "path": "tests/user-raycast-svg-text-index-native.test.ts",
       "sha256": "1ea06bc1a744cce0ebdb7f3f2395d8a7e39b5c3d256032b1c5762d1421e7fc7b"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-text-space.h",
+      "sha256": "49ddf6858899c60f604d6b2d6f4148a1602144ded0095714a239af9eb7bd4188"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-space-native.test.ts",
+      "sha256": "4fdf934015f1784ceade72b7f3d91105a78e8f5d535c847fae6e6a92958c7eaa"
     }
   ],
   "verification": {
@@ -10340,6 +10348,28 @@
       "installedChanged": false,
       "fullAcceptance": false,
       "ledgerPins": 654
+    },
+    "nativeMenuSVGTextSpace": {
+      "sourceCommit": "cf3ee7df548fdfe3fe98524e23fecc41157c7ac2",
+      "report": ".beads/reports/2026-10-20-raycast-svg-text-space.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-text-space.json",
+      "proofSha256": "0125390e74ff3a019524fa7a6a61a5446c500c4999e41d2f5088c983f2ac1ede",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.15"
+      ],
+      "parentTests": 1,
+      "parentVectors": 47,
+      "independentTests": 1,
+      "independentVectors": 47,
+      "countsOverlap": true,
+      "redFailedVectors": 43,
+      "currentConfirmedFindings": 0,
+      "productionTextIntegration": false,
+      "actualFontQueriesExecuted": false,
+      "nativeModuleLoaded": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 656
     }
   },
   "requirements": [
