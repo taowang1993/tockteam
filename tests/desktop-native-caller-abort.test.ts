@@ -200,3 +200,84 @@ test("caller abort closes a response-gated pop-out after a vault transition", as
   await provider.dispose();
   await channel.stop();
 });
+
+test("caller abort after a vault becomes unavailable rolls back only that open's pop-out", async () => {
+  const g = gate();
+  const windows = new Set<string>();
+  const closed: string[] = [];
+  let generation = 1;
+  let vaultAvailable = true;
+  let announce!: () => void;
+  const responseReady = new Promise<void>((resolve) => {
+    announce = resolve;
+  });
+  let releaseResponse!: () => void;
+  const responseBlocked = new Promise<void>((resolve) => {
+    releaseResponse = resolve;
+  });
+  const owner = new DesktopPopOutOwner({
+    isAvailable: () => true,
+    isCurrent: (request) => request.vaultId === "v" && request.vaultGeneration === generation,
+    native: {
+      close: (windowId) => {
+        closed.push(windowId);
+        windows.delete(windowId);
+      },
+      focus: () => true,
+      isOpen: (windowId) => windows.has(windowId),
+      open: async (relativePath) => {
+        if (relativePath === "pending.md") {
+          g.start();
+          await g.blocked;
+        }
+        windows.add(relativePath);
+        return relativePath;
+      },
+    },
+  });
+  const channel = new DesktopPopOutChannel(owner);
+  const environment = await channel.start();
+  const provider = new DesktopPopOutProvider(
+    environment,
+    async (input, init) => {
+      const response = await fetch(input, init);
+      const body = JSON.parse(String(init?.body)) as {
+        method?: string;
+        request?: { relativePath?: string };
+      };
+      if (body.method === "open" && body.request?.relativePath === "pending.md") {
+        announce();
+        await responseBlocked;
+      }
+      return response;
+    },
+    () => vaultAvailable ? { active: true, generation, id: "v" } : undefined,
+  );
+  const open = (operationId: string, relativePath: string, signal = new AbortController().signal) =>
+    provider.open({
+      identity: { ...identity, operationId, requestId: `request-${operationId}` },
+      relativePath: relativePath as never,
+    }, signal);
+  try {
+    assert.equal((await open("keep-a", "keep-a.md")).status, "opened");
+    assert.equal((await open("keep-b", "keep-b.md")).status, "opened");
+    const controller = new AbortController();
+    const opening = open("pending", "pending.md", controller.signal);
+    await g.started;
+    g.release();
+    await responseReady;
+    generation = 2;
+    vaultAvailable = false;
+    controller.abort();
+    releaseResponse();
+
+    assert.equal((await opening).status, "cancelled");
+    assert.deepEqual([...windows].sort(), ["keep-a.md", "keep-b.md"]);
+    assert.deepEqual(closed, ["pending.md"]);
+  } finally {
+    g.release();
+    releaseResponse();
+    await provider.dispose();
+    await channel.stop();
+  }
+});

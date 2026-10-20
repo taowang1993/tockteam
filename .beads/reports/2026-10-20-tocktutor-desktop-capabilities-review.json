@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "report": "2026-10-20 TockTeam Desktop capability implementation review",
+  "reviewer": "/root/webclip_review",
+  "sourceRevision": "d8e755fd8d2e81554dea203321786d634f732a3f",
+  "scope": {
+    "requestedFileCount": 55,
+    "completeFiles": 55,
+    "totalLines": 13349,
+    "generatedFilesIncluded": 0,
+    "excludedIntegrationPaths": [
+      "src/main.ts",
+      "src/preload.ts"
+    ],
+    "description": "Assigned root Desktop caller, dispatch, picker, pop-out, microphone, print/export, reveal, native-policy, shared host-contract modules, tests, and picker fixtures. Parent owns main/preload integration."
+  },
+  "reviewMethod": {
+    "coverage": "All 55 assigned text files were read completely from first to final line in bounded chunks. After the confirmed fixes, the changed source and test hunks were reread in the final diff; current file hashes and line counts are recorded below. No generated output or test result substituted for source reading.",
+    "areas": [
+      "capability ownership and identity binding",
+      "path confinement and symlink handling",
+      "revision, cursor, and output-schema correctness",
+      "cancellation, lifetime, races, and vault transitions",
+      "persistence and cleanup",
+      "resource and work budgets",
+      "native permission boundaries",
+      "test isolation and cleanup"
+    ],
+    "disposition": "Two confirmed defects were reproduced test-first and fixed in the working tree. All remaining assigned files are fully reviewed; no speculative concerns are counted."
+  },
+  "confirmedFindingCount": 2,
+  "findings": [
+    {
+      "id": "DTP-01",
+      "severity": "P2",
+      "title": "Canceling one pop-out open disposed every provider-owned window",
+      "impact": "After a caller canceled an open whose response had completed, the provider used disposeProvider as rollback. This closed unrelated pop-outs that callers had already opened, including when the vault became unavailable during cancellation.",
+      "affectedPaths": [
+        "src/desktop-popout-provider.ts:87",
+        "src/desktop-popout-channel.ts:91-105",
+        "src/desktop-popout-owner.ts:145-155",
+        "tests/desktop-native-caller-abort.test.ts",
+        "tests/desktop-popout-channel.test.ts"
+      ],
+      "evidence": "A controlled adapter opened keep-a.md and keep-b.md, then canceled a response-gated pending.md open after the vault became unavailable. Before the fix, the result was cancelled but all windows were closed. The channel contract regression also confirmed rollbackOpen was not admitted before the change.",
+      "fixStatus": "Fixed in the working tree with a bearer-authenticated rollbackOpen request containing the exact opening identity and windowId. The owner requires a matching tracked window and full operation/request identity, bypasses current-vault availability only for that rollback, and leaves provider-wide disposal for unload.",
+      "verification": "RED: the two focused new pop-out tests failed for the expected behavior (pre-existing windows were all closed; rollbackOpen received HTTP 400). GREEN: the focused 26-test command below passed; mismatch, absent-record, repeat no-op, vault-loss cancellation, existing same-note, unload, and vault-transition paths are covered.",
+      "number": 1
+    },
+    {
+      "id": "DTS-01",
+      "severity": "P2",
+      "title": "Exact source byte budgets silently omitted later empty entries",
+      "impact": "When scanned bytes reached maxTotalBytes, directory scanning returned before enumerating later children. The returned listing still declared itself complete and untruncated, so a zero-byte file or later directory entry could disappear from an otherwise accepted source inventory.",
+      "affectedPaths": [
+        "src/desktop-picker-owner.ts:1772",
+        "tests/desktop-picker-owner.test.ts"
+      ],
+      "evidence": "With a.md containing three bytes, a later nested empty file, and maxTotalBytes=3, beginSource/listSource returned only a.md with complete=true, truncated=false, and scannedEntries=1. A direct public API regression now asserts the nested directory and empty file remain listed and separately confirms an over-budget tree is rejected.",
+      "fixStatus": "Fixed in the working tree by retaining the entry-count stop and removing only the scannedBytes>=maxTotalBytes early return. The later per-file overflow rejection and sourceRevision budget pass remain in force.",
+      "verification": "RED: node --experimental-strip-types --test tests/desktop-picker-owner.test.ts failed the new exact-budget assertion with actual [a.md] versus expected [a.md, directory, nested/empty.md]. GREEN: the focused 26-test command below passed, including the over-budget rejection assertion.",
+      "number": 2
+    }
+  ],
+  "files": [
+    {
+      "path": "src/desktop-caller-authorization.ts",
+      "purpose": "Desktop capability implementation for caller",
+      "sha256": "16d2f58fefdad37d48ead7357a36e95080cefc521f6a4bd88e42319dbcf60ef5",
+      "lineCount": 235,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          235
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-caller-channel.ts",
+      "purpose": "Authenticated private Host channel for caller",
+      "sha256": "4c3a48befcbd2067a671730d1b2577726c10ea60ba11b18f8cdaa803216ec130",
+      "lineCount": 160,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          160
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-caller-provider.ts",
+      "purpose": "Browser/client provider adapter for caller",
+      "sha256": "c0ebae604c862efa838f92a38ae47711cd2db44cdbec114929532a9172d39e4e",
+      "lineCount": 109,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-dispatch-channel.ts",
+      "purpose": "Authenticated private Host channel for dispatch",
+      "sha256": "c58f961d5a83732143c14686e6146ed3e52977a42f917feb60c5d65d2007cf64",
+      "lineCount": 213,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          213
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-dispatch-owner.ts",
+      "purpose": "Host-side capability owner for dispatch",
+      "sha256": "abc5a33fd225e1b66b3d800cd26ba9c09d9a134c4aac2f48c46be2b1148a5e0c",
+      "lineCount": 293,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          293
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-dispatch-provider.ts",
+      "purpose": "Browser/client provider adapter for dispatch",
+      "sha256": "02e9f400876bd2fe9e0db284f10cd52a72a6576214b6ace2716eb7cf24fb3d4e",
+      "lineCount": 187,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          187
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-microphone-channel.ts",
+      "purpose": "Authenticated private Host channel for microphone",
+      "sha256": "e48e0f67c086148ff9684ded616b1debfd26bec26b2a2f2d453227c2d1b1c812",
+      "lineCount": 135,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-microphone-owner.ts",
+      "purpose": "Host-side capability owner for microphone",
+      "sha256": "82f07d6909b5e0754c1154aa984d40daaea90538045b57a7133f9b6f1bb9e4fa",
+      "lineCount": 135,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-microphone-provider.ts",
+      "purpose": "Browser/client provider adapter for microphone",
+      "sha256": "46a51486b5785c02e786ebe4fe9587b8628362782458bbfc52112a4f377ec39a",
+      "lineCount": 99,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-native-policy.ts",
+      "purpose": "Native capability policy and permission decision boundaries",
+      "sha256": "f6c5f75fff13f576880b17860dcf06fbc934700d692ae9fe02c74f88bb98d8b2",
+      "lineCount": 453,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          453
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-picker-channel.ts",
+      "purpose": "Authenticated private Host channel for picker",
+      "sha256": "99ddad1abc0c888fc41ab2165fd8a4529f6ddcf9c28d85b8776f7e5d7b679ad0",
+      "lineCount": 295,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          295
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-picker-owner.ts",
+      "purpose": "Host-side capability owner for picker",
+      "sha256": "d46578c9f0d2c1a6c9a71ee1fdf7d9b8d82207a8fc271cfbb7f584a087f59862",
+      "lineCount": 2596,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          2596
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-picker-provider.ts",
+      "purpose": "Browser/client provider adapter for picker",
+      "sha256": "dfeaabe4cfc1d8a0a5f483ca05632746d858ff1ca541110ff6e233ac3d57d7b7",
+      "lineCount": 424,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          424
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-popout-channel.ts",
+      "purpose": "Authenticated private Host channel for popout",
+      "sha256": "5da48d62ac39f5fb5ca91f301542364b8c3c594b7cd5bea87a07448b85314d7f",
+      "lineCount": 116,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-popout-owner.ts",
+      "purpose": "Host-side capability owner for popout",
+      "sha256": "4f010603924c5c17f263b222ccfe5e6b2f2b2a290c51fa3f733c8bbae5338cc9",
+      "lineCount": 209,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          209
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-popout-provider.ts",
+      "purpose": "Browser/client provider adapter for popout",
+      "sha256": "7d476954d5589eeffabb432a689aadfee8fc63ffb953a998240c0c4a0843f67f",
+      "lineCount": 115,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-print-export-channel.ts",
+      "purpose": "Authenticated private Host channel for print export",
+      "sha256": "80929a0c1b7bb0a2cf1955d1c81a06e1603de0ee8e9b85816eebad24fd3ae471",
+      "lineCount": 65,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-print-export-owner.ts",
+      "purpose": "Host-side capability owner for print export",
+      "sha256": "43fccf6043ba39939f766db8bdc4ea28cfe1abdc0dd8528f06555c5234e1f7d9",
+      "lineCount": 167,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          167
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-print-export-provider.ts",
+      "purpose": "Browser/client provider adapter for print export",
+      "sha256": "5b7f320cb23a166c10e2fd965732cc81364fffddc692bc090ad8b1024ec47d86",
+      "lineCount": 51,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-reveal-channel.ts",
+      "purpose": "Authenticated private Host channel for reveal",
+      "sha256": "75823187600d2ecfba02f21c7fea7a9867996a2fe898054566309695689b1c50",
+      "lineCount": 262,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          262
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-reveal-native.ts",
+      "purpose": "Native filesystem reveal operation adapter",
+      "sha256": "79bbac573d83815f6baaeb873359b6cd6068cf814667cab6be1e29f53d1ab9c4",
+      "lineCount": 78,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-reveal-provider.ts",
+      "purpose": "Browser/client provider adapter for reveal",
+      "sha256": "3cf50548f1da90dce3d9a9280df826499179a9be7e0dcd9efd8d96a04fbaa8ce",
+      "lineCount": 109,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/desktop-reveal.ts",
+      "purpose": "Desktop reveal command contract and routing helpers",
+      "sha256": "e5d37ff3d39d1de99565aa5dfbf73d2ab305330a0190662d2e17aec630edff2f",
+      "lineCount": 127,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "src/host-contract.ts",
+      "purpose": "Shared typed Desktop capability contracts, operation identities, and result schemas",
+      "sha256": "2d113c9a1be4f1c43d4cb540f15a071b91a3e7d6085edbaef5bc82c336de6ec2",
+      "lineCount": 864,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          864
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-caller-authorization.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for caller (desktop-caller-authorization.test.ts)",
+      "sha256": "26472f933048a2c91834cfa0fa1bd72075eea6e6b459c7e625b6460f99ba4dd8",
+      "lineCount": 152,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-caller-bridge.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for caller (desktop-caller-bridge.test.ts)",
+      "sha256": "4e3b59fdb923a2d050b28c9d7a7f9258fe20f55884ecc7736cbe9ccbb4204108",
+      "lineCount": 85,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-caller-channel.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for caller (desktop-caller-channel.test.ts)",
+      "sha256": "66321f9545e70d8d52350eae96f4bd73ec5edad53132bf768eeae2ebbc77e0b7",
+      "lineCount": 188,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          188
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-dispatch-channel.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for dispatch (desktop-dispatch-channel.test.ts)",
+      "sha256": "1c62af708a925cf615db411751dd09441279d4b95ea684cde674fa177b4e4a34",
+      "lineCount": 214,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          214
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-dispatch-owner.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for dispatch (desktop-dispatch-owner.test.ts)",
+      "sha256": "e5a4d320c2c918acfa11f48d4753379cf17d48a8d080df40d6e16b9eefd0c568",
+      "lineCount": 320,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          320
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-host-contract.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for desktop host contract (desktop-host-contract.test.ts)",
+      "sha256": "dc75c9718a8167b4ea7f37120fca1404d31ab19f20f207b03cc33075be5353a7",
+      "lineCount": 250,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          250
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-microphone-channel.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for microphone (desktop-microphone-channel.test.ts)",
+      "sha256": "135392fc8b85db569a897bf799dd17f7d5119b6de07ed3481cc072036c218cf1",
+      "lineCount": 104,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-microphone-owner.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for microphone (desktop-microphone-owner.test.ts)",
+      "sha256": "fc816ee0afd564acd59d3f0a0f1adb215a83eac176d4a4041392de592e379652",
+      "lineCount": 88,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-native-caller-abort.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for desktop native caller abort (desktop-native-caller-abort.test.ts)",
+      "sha256": "6caea334e15aa956999fb790050ee5bdb24e17b554f492e9fb16ef5af3da52e8",
+      "lineCount": 283,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          283
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-channel.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-channel.test.ts)",
+      "sha256": "f3e916e4c4d9d203f35e13557b13be3f83a3ddce980e009ad454d0f2f6096250",
+      "lineCount": 406,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          406
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-finalize-abort.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-finalize-abort.test.ts)",
+      "sha256": "2ee95b4b077a31b72da90cd2b37ec714e19a4317b0c107362df9e24515795fa0",
+      "lineCount": 126,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-foreign-cleanup.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-foreign-cleanup.test.ts)",
+      "sha256": "581ec412c0eb1c235072c4ac811428eb6defe3a517f3f75fc422f1eb1ffb20ea",
+      "lineCount": 54,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-lifecycle.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-lifecycle.test.ts)",
+      "sha256": "53ecb2ce3209d507b26ff6e3d849bddba7578cee10ec3aa0ba985af59e0c96d6",
+      "lineCount": 1028,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          1028
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-loader-hooks.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-loader-hooks.test.ts)",
+      "sha256": "b4889876d23ebf77db885e6f78e2ea6d2745e99b47782d816f01cab1f6354f8c",
+      "lineCount": 194,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          194
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-owner.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-owner.test.ts)",
+      "sha256": "e65e1d7c7df22424bdc4adfc4984a89f86046d7ee99dc71d9b8937c41374e0d1",
+      "lineCount": 301,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          301
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-post-stability-close.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-post-stability-close.test.ts)",
+      "sha256": "6ebac3e6cc2595153320d1f55c6476dbe25ff8be8e630f9af1813549bd461a1a",
+      "lineCount": 135,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-recovery-foreign-artifact.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-recovery-foreign-artifact.test.ts)",
+      "sha256": "4869a6bef900974b21741076e84494f74fbcbcde88b1f89da4206b40b01380fa",
+      "lineCount": 76,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-residual-boundaries.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-residual-boundaries.test.ts)",
+      "sha256": "f4e97ee20e7a0a2be61d4e906a3a617a2cf48dbfa1358b85961456356b2dc3b3",
+      "lineCount": 229,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          229
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-runtime.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-runtime.test.ts)",
+      "sha256": "10157ce0e63945bb102e6f0c5fcc01a1f9d0975dfd81dfb29a0baf80d7600a3b",
+      "lineCount": 390,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          390
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-symlink-escape.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-symlink-escape.test.ts)",
+      "sha256": "4b77206280767acc49cb38eb82415f1986a49e7db09237c669e10d44aac34263",
+      "lineCount": 20,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-picker-vault-identity.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-vault-identity.test.ts)",
+      "sha256": "a4ca9068a6dea2411147b3f75b2607311760c6c05dc636e44a9044ab2069372d",
+      "lineCount": 71,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-popout-channel.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for popout (desktop-popout-channel.test.ts)",
+      "sha256": "fd7812b37183aa76137cdeb70534296fd526c5e93ae14cb64581d13e225fb8e1",
+      "lineCount": 142,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          142
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-popout-main.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for popout (desktop-popout-main.test.ts)",
+      "sha256": "89c213a097ead1a73a77ab9f926e188bc14b277997b50f2c83000cb22cd75627",
+      "lineCount": 12,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-popout-owner.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for popout (desktop-popout-owner.test.ts)",
+      "sha256": "5eaf1381210b0685d6ae44ead9e68ecb41a50ba74ca07eb518cb91167c5015fc",
+      "lineCount": 237,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          237
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-popout-vault-transition.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for popout (desktop-popout-vault-transition.test.ts)",
+      "sha256": "f070212d6bc28105dca8d93baaa38b9b794e559ce97ceb56e5fe1683183b1e7d",
+      "lineCount": 52,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-print-export-channel.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for print export (desktop-print-export-channel.test.ts)",
+      "sha256": "678b0cf27b5ffa059140366c50cef999e789c9b24d5499ab32aee533203a2017",
+      "lineCount": 60,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          60
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-print-export-owner.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for print export (desktop-print-export-owner.test.ts)",
+      "sha256": "a006e1737b6df1ea5981ec6caeb08d691c4c06eda8f373b66f19fd2e86eb0fc4",
+      "lineCount": 106,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/desktop-reveal.test.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for reveal (desktop-reveal.test.ts)",
+      "sha256": "fc78028ad8070727b06659f635906267962188933f3657829fdc77181198ea1c",
+      "lineCount": 299,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          299
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/fixtures/desktop-picker-crash.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-crash.ts)",
+      "sha256": "1e30cc807e88e7f7dd2e948249755e3997bdd3962cd53aa1b0153d96650b4bbb",
+      "lineCount": 51,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/fixtures/desktop-picker-hook-runner.ts",
+      "purpose": "focused behavior, boundary, lifecycle, and cleanup tests for picker (desktop-picker-hook-runner.ts)",
+      "sha256": "b1d45d0ebd01ee76c9e438409f94087d0b49b6ba29f50f00cfe5f58f6f7c133d",
+      "lineCount": 50,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    },
+    {
+      "path": "tests/fixtures/desktop-picker-no-delete-hook.mjs",
+      "purpose": "Controlled subprocess fixture used by picker cleanup and recovery tests",
+      "sha256": "7e29a90758be0d29367d6cf548dded053cee49a966886da937138c2ba417937b",
+      "lineCount": 129,
+      "status": "fully-reviewed",
+      "reviewedRanges": [
+        [
+          1,
+          129
+        ]
+      ],
+      "reviewer": "/root/webclip_review"
+    }
+  ],
+  "partialFiles": [],
+  "unverifiedConcerns": [],
+  "gaps": [
+    "The complete assigned source/test slice was reviewed, but the full 55-file test suite was not run; only the focused regression and adjacent lifecycle tests below were run.",
+    "No TypeScript build, package build, native launch, Electron launch, browser launch, generated-output verification, or wrapper command was run. Parent owns final integration and build verification."
+  ],
+  "verification": {
+    "red": [
+      {
+        "command": "node --experimental-strip-types --test tests/desktop-picker-owner.test.ts",
+        "outcome": "Expected failure: 6 tests total, 5 passed and the new exact-budget test failed because only a.md was listed; no setup or dependency failure.",
+        "cleanup": "The test releases the picker owner and recursively removes its exact-root, over-budget-root, and active-vault temporary directories in finally."
+      },
+      {
+        "command": "node --experimental-strip-types --test tests/desktop-native-caller-abort.test.ts tests/desktop-popout-channel.test.ts",
+        "outcome": "Expected failures: 9 tests total, 7 passed; the new vault-loss cancellation test observed [] instead of [keep-a.md, keep-b.md], and rollbackOpen was rejected with HTTP 400. No setup or dependency failure.",
+        "cleanup": "The tests release their response gates in finally, dispose the provider, and stop the loopback channel; they use only controlled in-process native-operation adapters."
+      }
+    ],
+    "green": {
+      "command": "node --experimental-strip-types --test tests/desktop-picker-owner.test.ts tests/desktop-native-caller-abort.test.ts tests/desktop-popout-channel.test.ts tests/desktop-popout-owner.test.ts tests/desktop-popout-vault-transition.test.ts",
+      "outcome": "Passed: 26 tests; failed: 0; cancelled: 0; skipped: 0.",
+      "cleanup": "All added temp directories, providers, loopback channels, and mock gates are released by finally/owner cleanup paths; no Electron/native app or child process was launched."
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "outcome": "Passed with no whitespace errors."
+    }
+  },
+  "parentVerification": {
+    "reviewer": "/root",
+    "sourceAndTestDiff": "Read complete4source/3test diff and current provider112/owner198/channel112; independently traced current-vault availability authority and size fingerprint checks.",
+    "reproduction": {
+      "command": ".stage/node-runtime/bin/node --experimental-strip-types .beads/reports/2026-10-20-tocktutor-desktop-reproduce.mjs",
+      "report": ".beads/reports/2026-10-20-tocktutor-desktop-parent-reproduction.json",
+      "outcome": "Pinned original provider closesA/B/C onCcancel; current preservesA/B. Original picker returnsa.md only at3bytes; current includesnested/empty.md."
+    },
+    "focusedTests": {
+      "passed": 26,
+      "failed": 0,
+      "rootPid": 76702,
+      "rootAndGroupStopped": true,
+      "log": "/tmp/tocktutor-desktop-cancellation-parent-20261020.log"
+    },
+    "rootNoEmit": {
+      "passed": true,
+      "log": "/tmp/tocktutor-root-desktop-fixes-types-20261020.log"
+    },
+    "pending": [
+      "Root build and generated Desktop bundle refresh.",
+      "Full native Electron/installed verification; no temporary Electron was launched."
+    ]
+  }
+}

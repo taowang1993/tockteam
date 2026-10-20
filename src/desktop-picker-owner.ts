@@ -1769,7 +1769,7 @@ export class DesktopPickerOwner {
       const children = await readdir(directory, { withFileTypes: true })
       children.sort((left, right) => left.name.localeCompare(right.name))
       for (const child of children) {
-        if (source.ordered.length >= source.limits.maxEntries || scannedBytes >= source.limits.maxTotalBytes) return
+        if (source.ordered.length >= source.limits.maxEntries) return
         const relativePath = relativeRoot === '' ? child.name : `${relativeRoot}/${child.name}`
         const stat = await this.safeLstat(join(directory, child.name))
         if (stat === undefined) continue

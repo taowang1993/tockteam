@@ -100,3 +100,43 @@ test('pop-out provider unload drains a gated open reply and closes the owned win
   await channel.stop()
   assert.deepEqual(closed, ['popout-1'])
 })
+
+test('pop-out rollback requires the exact opening identity and only closes its recorded window', async () => {
+  const windows = new Set<string>()
+  const owner = new DesktopPopOutOwner({
+    isAvailable: () => true,
+    isCurrent: () => true,
+    native: {
+      close: id => { windows.delete(id) },
+      focus: id => windows.has(id),
+      isOpen: id => windows.has(id),
+      open: async () => { windows.add('owned-popout'); return 'owned-popout' },
+    },
+  })
+  const channel = new DesktopPopOutChannel(owner)
+  const environment = await channel.start()
+  const provider = new DesktopPopOutProvider(environment, fetch, () => ({ active: true, generation: 1, id: 'vault' }))
+  const rollback = async (request: unknown): Promise<{ operationId: string; status: string }> => {
+    const response = await fetch(environment.endpoint, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${environment.token}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ method: 'rollbackOpen', request }),
+    })
+    assert.equal(response.ok, true)
+    return await response.json() as { operationId: string; status: string }
+  }
+  try {
+    assert.equal((await provider.open({ identity, relativePath: 'Plan.md' }, new AbortController().signal)).status, 'opened')
+    assert.deepEqual(await rollback({ identity, windowId: 'missing-window' }), { operationId: identity.operationId, status: 'denied' })
+    assert.deepEqual(await rollback({ identity: { ...identity, operationId: 'other-operation' }, windowId: 'owned-popout' }), { operationId: 'other-operation', status: 'denied' })
+    assert.deepEqual(await rollback({ identity: { ...identity, requestId: 'other-request' }, windowId: 'owned-popout' }), { operationId: identity.operationId, status: 'denied' })
+    assert.deepEqual([...windows], ['owned-popout'])
+    assert.deepEqual(await rollback({ identity, windowId: 'owned-popout' }), { operationId: identity.operationId, status: 'closed' })
+    assert.deepEqual([...windows], [])
+    assert.deepEqual(await rollback({ identity, windowId: 'owned-popout' }), { operationId: identity.operationId, status: 'denied' })
+    assert.deepEqual([...windows], [])
+  } finally {
+    await provider.dispose()
+    await channel.stop()
+  }
+})

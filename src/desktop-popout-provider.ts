@@ -84,7 +84,10 @@ export class DesktopPopOutProvider implements TockTeamDesktopPopOut {
         if (method === 'open' && typeof result === 'object' && result !== null
           && (result as Record<string, unknown>).status === 'opened'
           && typeof (result as Record<string, unknown>).windowId === 'string') {
-          await this.request('disposeProvider', {})
+          await this.request('rollbackOpen', {
+            identity: request.identity,
+            windowId: (result as Record<string, string>).windowId,
+          })
         }
         return { operationId: request.identity.operationId, status: 'cancelled' }
       }

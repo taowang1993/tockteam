@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { mkdir, mkdtemp, readFile, realpath, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -174,6 +174,63 @@ test('picker owner consumes opaque source grants and reads bounded path-free ses
   assert.deepEqual(await owner.releaseSource({ session: begun.session }), { status: 'released' })
   assert.deepEqual(await owner.releaseSource({ session: begun.session }), { status: 'already-released' })
   await owner.dispose()
+})
+
+test('picker owner includes later empty entries at the exact source byte limit and rejects over-budget trees', async () => {
+  const exactRoot = await canonicalTemp('tockteam-picker-exact-budget-')
+  const overRoot = await canonicalTemp('tockteam-picker-over-budget-')
+  const activeVault = await canonicalTemp('tockteam-picker-budget-active-')
+  await mkdir(join(exactRoot, 'nested'))
+  await writeFile(join(exactRoot, 'a.md'), 'abc')
+  await writeFile(join(exactRoot, 'nested', 'empty.md'), '')
+  await writeFile(join(overRoot, 'a.md'), 'abc')
+  await writeFile(join(overRoot, 'z.md'), 'x')
+  const dialogs = dialogQueue([exactRoot, overRoot])
+  const owner = new DesktopPickerOwner({
+    isAvailable: () => true,
+    showOpenDialog: async options => options.purpose === 'activate'
+      ? { canceled: false, filePath: activeVault }
+      : await dialogs.open(options),
+    showSaveDialog: async () => ({ canceled: true }),
+  })
+  try {
+    await activate(owner)
+    const exactIdentity = identity('exact-budget')
+    const exactPick = await owner.pick({ identity: exactIdentity, kind: 'source', purpose: 'markdown-folder' }, new AbortController().signal)
+    assert.equal(exactPick.status, 'selected')
+    if (exactPick.status !== 'selected') return
+    const exactSource = await owner.beginSource({
+      authorization: exactPick.authorization,
+      identity: exactIdentity,
+      limits: { ...limits, maxTotalBytes: 3 },
+      purpose: 'markdown-folder',
+    }, new AbortController().signal)
+    const exactListing = await owner.listSource({ limit: 20, session: exactSource.session }, new AbortController().signal)
+    assert.deepEqual(exactListing.entries.map(entry => entry.kind === 'file' ? entry.relativePath : entry.kind), [
+      'a.md', 'directory', 'nested/empty.md',
+    ])
+    assert.equal(exactListing.scannedBytes, 3)
+    assert.equal(exactListing.scannedEntries, 3)
+    assert.equal(exactListing.complete, true)
+    assert.equal(exactListing.truncated, false)
+
+    const overIdentity = identity('over-budget')
+    const overPick = await owner.pick({ identity: overIdentity, kind: 'source', purpose: 'markdown-folder' }, new AbortController().signal)
+    assert.equal(overPick.status, 'selected')
+    if (overPick.status !== 'selected') return
+    await assert.rejects(
+      owner.beginSource({
+        authorization: overPick.authorization,
+        identity: overIdentity,
+        limits: { ...limits, maxTotalBytes: 3 },
+        purpose: 'markdown-folder',
+      }, new AbortController().signal),
+      (error: unknown) => error instanceof TockTeamDesktopGrantError && error.code === 'unsafe-source',
+    )
+  } finally {
+    await owner.dispose()
+    await Promise.all([exactRoot, overRoot, activeVault].map(path => rm(path, { recursive: true, force: true })))
+  }
 })
 
 test('picker owner enforces destination plan purpose and publishes atomically', async () => {

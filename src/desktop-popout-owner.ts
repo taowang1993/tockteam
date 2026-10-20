@@ -44,6 +44,10 @@ function sameOwner(left: NativeOperationIdentity, right: NativeOperationIdentity
     && left.sessionId === right.sessionId && left.windowId === right.windowId
 }
 
+function sameOperation(left: NativeOperationIdentity, right: NativeOperationIdentity): boolean {
+  return sameOwner(left, right) && left.operationId === right.operationId && left.requestId === right.requestId
+}
+
 interface WindowRecord {
   identity: NativeOperationIdentity
   relativePath: string
@@ -138,9 +142,16 @@ export class DesktopPopOutOwner {
     return this.closeRequest(request, signal, true)
   }
 
-  rollbackOpen(windowId: string): void {
-    this.options.native.close(windowId)
-    if (!this.options.native.isOpen(windowId)) this.remove(windowId)
+  rollbackOpen(request: DesktopPopOutWindowRequest): DesktopPopOutCloseResult {
+    const operationId = validIdentity(request?.identity) ? request.identity.operationId : ''
+    if (typeof request !== 'object' || request === null
+      || Object.keys(request).some(key => key !== 'identity' && key !== 'windowId')
+      || !validIdentity(request.identity) || typeof request.windowId !== 'string' || request.windowId.length === 0) {
+      return { operationId, status: 'denied' }
+    }
+    const record = this.byWindow.get(request.windowId)
+    if (record === undefined || !sameOperation(record.identity, request.identity)) return { operationId, status: 'denied' }
+    return { operationId, status: this.closeWindow(request.windowId) ? 'closed' : 'unavailable' }
   }
 
   disposeProvider(): { status: 'closed' | 'unavailable' } {

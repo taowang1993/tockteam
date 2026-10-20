@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { desktopBearerAuthorized } from './desktop-loopback.ts'
+import type { DesktopPopOutOpenRequest, DesktopPopOutWindowRequest } from './host-contract.ts'
 import { DesktopPopOutOwner } from './desktop-popout-owner.ts'
 
 export const DESKTOP_POPOUT_CHANNEL_PATH = '/tockteam/desktop-popout'
@@ -8,7 +9,7 @@ const MAX_BODY_BYTES = 16 * 1024
 
 export interface DesktopPopOutChannelEnvironment { endpoint: string; token: string }
 
-type PopOutMethod = 'open' | 'close' | 'closeAll' | 'disposeProvider'
+type PopOutMethod = 'open' | 'close' | 'closeAll' | 'rollbackOpen' | 'disposeProvider'
 
 async function body(request: IncomingMessage): Promise<Record<string, unknown>> {
   let size = 0
@@ -88,16 +89,19 @@ export class DesktopPopOutChannel {
     try {
       const input = await body(request)
       const method = input.method
-      if ((method !== 'open' && method !== 'close' && method !== 'closeAll' && method !== 'disposeProvider') || typeof input.request !== 'object' || input.request === null) throw new Error('invalid')
+      if ((method !== 'open' && method !== 'close' && method !== 'closeAll' && method !== 'rollbackOpen' && method !== 'disposeProvider') || typeof input.request !== 'object' || input.request === null) throw new Error('invalid')
       const value = method === 'open'
         ? await this.owner.open(input.request as never, signal)
         : method === 'close'
           ? await this.owner.close(input.request as never, signal)
           : method === 'closeAll'
             ? await this.owner.closeAll(input.request as never, signal)
-            : this.owner.disposeProvider()
+            : method === 'rollbackOpen'
+              ? this.owner.rollbackOpen(input.request as DesktopPopOutWindowRequest)
+              : this.owner.disposeProvider()
       if (signal.aborted && method === 'open' && value.status === 'opened' && 'windowId' in value) {
-        this.owner.rollbackOpen(value.windowId)
+        const request = input.request as DesktopPopOutOpenRequest
+        this.owner.rollbackOpen({ identity: request.identity, windowId: value.windowId })
         return
       }
       json(response, value)

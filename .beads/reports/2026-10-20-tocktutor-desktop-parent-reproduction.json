@@ -1,0 +1,74 @@
+{
+  "createdAt": "2026-10-20T01:11:38.736Z",
+  "reviewer": "/root",
+  "baseRevision": "3eaf0596",
+  "beforeSources": {
+    "src/desktop-popout-provider.ts": "08d7e026fa74fa373d0f4f2402eed1b9fee151e62966782425f80db91b91be1d",
+    "src/desktop-picker-owner.ts": "ab2689c89533fc9f4c83efd23040d88a352eb639bef56503338ff9dfc1e42e47"
+  },
+  "method": "Execute pinned pre-fix classes after Node type stripping with current absolute imports; compare current public operations with disposable canonical files and native window adapters.",
+  "popout": {
+    "before": {
+      "before": [
+        "A.md",
+        "B.md",
+        "C.md"
+      ],
+      "after": [],
+      "closed": [
+        "A.md",
+        "B.md",
+        "C.md"
+      ],
+      "status": "cancelled"
+    },
+    "after": {
+      "before": [
+        "A.md",
+        "B.md",
+        "C.md"
+      ],
+      "after": [
+        "A.md",
+        "B.md"
+      ],
+      "closed": [
+        "C.md"
+      ],
+      "status": "cancelled"
+    }
+  },
+  "sourceScan": {
+    "before": {
+      "entries": [
+        "a.md"
+      ],
+      "scannedBytes": 3,
+      "scannedEntries": 1,
+      "complete": true,
+      "truncated": false,
+      "truncationReason": null
+    },
+    "after": {
+      "entries": [
+        "a.md",
+        "nested",
+        "nested/empty.md"
+      ],
+      "scannedBytes": 3,
+      "scannedEntries": 3,
+      "complete": true,
+      "truncated": false,
+      "truncationReason": null
+    }
+  },
+  "cleanup": {
+    "ownedTemporaryRootRemovedInFinally": true,
+    "noBrowserElectronOrServerStarted": true
+  },
+  "limitations": [
+    "Transport dispatch controlled in memory; the separate 26-test gate exercises authenticated HTTP.",
+    "No native Electron or installed-artifact evidence."
+  ],
+  "setupFailure": "First disposable probe used a noncanonical vault id for adoption and returned stale; corrected to the real opaque vault-id shape before the recorded comparison."
+}
