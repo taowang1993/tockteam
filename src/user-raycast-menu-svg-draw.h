@@ -64,17 +64,38 @@ inline void appendCaps(CGMutablePathRef outline, const UserRaycastMenuSVGPaint::
 struct OutlineCounter {
   UserRaycastMenuSVGStrokeUnion::Outline outline;
   UserRaycastMenuSVGWalk::Budget& budget;
+  UserRaycastMenuSVGGeometry::Matrix output;
+  bool positioned=false;
+  OutlineCounter(UserRaycastMenuSVGWalk::Budget& shared,const UserRaycastMenuSVGGeometry::Matrix& mapped)
+    :budget(shared),output(mapped) {
+    for (double value:output) if (!UserRaycastMenuSVGGeometry::bounded(value)) outline.valid=false;
+  }
 };
 inline void countOutline(void *info, const CGPathElement *element) {
   auto& counter=*static_cast<OutlineCounter *>(info);
   if (!counter.outline.valid) return;
-  unsigned degree=0;
-  if (element) switch (element->type) {
-    case kCGPathElementMoveToPoint: case kCGPathElementAddLineToPoint: case kCGPathElementCloseSubpath: degree=1; break;
-    case kCGPathElementAddQuadCurveToPoint: degree=2; break;
-    case kCGPathElementAddCurveToPoint: degree=3; break;
-  }
-  counter.outline.observe(degree,[&](size_t count) { return counter.budget.shape(count); });
+  try {
+    if (!counter.budget.shape(1) || !element) { counter.outline.valid=false; return; }
+    unsigned degree=1; size_t count=0;
+    auto type=element->type;
+    switch (type) {
+      case kCGPathElementMoveToPoint: case kCGPathElementAddLineToPoint: count=1; break;
+      case kCGPathElementAddQuadCurveToPoint: degree=2; count=2; break;
+      case kCGPathElementAddCurveToPoint: degree=3; count=3; break;
+      case kCGPathElementCloseSubpath: break;
+      default: counter.outline.valid=false; return;
+    }
+    if (type!=kCGPathElementMoveToPoint && !counter.positioned) { counter.outline.valid=false; return; }
+    if (count && !element->points) { counter.outline.valid=false; return; }
+    for (size_t i=0;i<count;++i) {
+      double x=element->points[i].x,y=element->points[i].y;
+      if (!UserRaycastMenuSVGGeometry::bounded(x) || !UserRaycastMenuSVGGeometry::bounded(y)
+        || !UserRaycastMenuSVGLayout::point(counter.output,x,y)) {
+        counter.outline.valid=false; return;
+      }
+    }
+    if (counter.outline.record(degree) && type==kCGPathElementMoveToPoint) counter.positioned=true;
+  } catch (...) { counter.outline.valid=false; }
 }
 struct JoinBuilder {
   UserRaycastMenuSVGStrokeJoin::Stream stream;
@@ -337,7 +358,10 @@ struct Sink {
       // Native outline generation/iteration is opaque, like the existing
       // stroke expansion. Apply has no early stop: overflow latches without
       // storing elements, and rejects before any extra copy/cap growth.
-      OutlineCounter count{{},budget}; CGPathApply(outline.value,&count,countOutline);
+      OutlineCounter count{budget,metrics.space.output};
+      if (!count.outline.valid) return false;
+      CGPathApply(outline.value,&count,countOutline);
+      if (!count.outline.valid) return false;
       size_t cost=metrics.cap==1 ? 6 : 10,supplements=corners.commands;
       if (metrics.capDots.size()>(32768-supplements)/cost) return false;
       supplements+=metrics.capDots.size()*cost;
