@@ -17,6 +17,7 @@ struct Frame {
   bool empty;
   NSInteger target;
   InstanceSize instanceSize;
+  std::optional<Matrix> rootOutput{};
 };
 
 inline bool point(const Matrix& matrix, double x, double y, double reach = 0) {
@@ -39,6 +40,7 @@ inline std::optional<Frame> resolve(NSArray *nodes, NSUInteger index, Matrix mat
   Matrix local{1,0,0,1,0,0};
   if (node[@"transform"]) for (NSUInteger i=0; i<6; ++i) local[i]=[node[@"transform"][i] doubleValue];
   std::optional<Clip> clip;
+  std::optional<Matrix> rootOutput;
   bool viewportNode=[kind isEqual:@"svg"] || ([kind isEqual:@"symbol"] && instanced);
   if (viewportNode) {
     double x=0,y=0,w=width,h=height; bool hasWidth=false,hasHeight=false,unused=false;
@@ -60,6 +62,7 @@ inline std::optional<Frame> resolve(NSArray *nodes, NSUInteger index, Matrix mat
     if (index==0) {
       double scale=std::min(32/w,32/h);
       auto fit=multiply(matrix,Matrix{scale,0,0,scale,(32-w*scale)/2,(32-h*scale)/2}); if (!fit) return std::nullopt; matrix=*fit;
+      rootOutput=matrix;
     } else {
       if (!UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"x",width,em,ex,0,x,unused)
         || !UserRaycastMenuSVGPrimitives::detail::axisLength(node,@"y",height,em,ex,0,y,unused)) return std::nullopt;
@@ -95,6 +98,6 @@ inline std::optional<Frame> resolve(NSArray *nodes, NSUInteger index, Matrix mat
       if (hasHeight) instanceSize.height=h;
     }
   }
-  return Frame{matrix,clip,width,height,viewportNode,instance,false,target,instanceSize};
+  return Frame{matrix,clip,width,height,viewportNode,instance,false,target,instanceSize,rootOutput};
 }
 }

@@ -21,30 +21,38 @@ inline std::optional<double> dashPhase(const UserRaycastMenuSVGPaint::Stroke& st
   return phase==0 || phase==*cycle ? 0 : phase;
 }
 inline std::optional<size_t> dashCommands(const UserRaycastMenuSVGPrimitives::Primitive& primitive,
-                                          const UserRaycastMenuSVGPaint::Stroke& stroke) {
+                                          const UserRaycastMenuSVGPaint::Stroke& stroke,
+                                          const UserRaycastMenuSVGGeometry::Matrix& matrix={1,0,0,1,0,0}) {
   using UserRaycastMenuSVGPrimitives::Kind;
+  for (double value:matrix) if (!UserRaycastMenuSVGGeometry::bounded(value)) return {};
   if (stroke.dashes.empty() || !stroke.width || primitive.kind==Kind::Empty) return size_t(0);
   auto cycle=dashCycle(stroke); if (!cycle || !*cycle) return {};
   double length=0; size_t subpaths=1, segments=1;
+  auto edge=[&](double x,double y) { return std::hypot(matrix[0]*x+matrix[2]*y,matrix[1]*x+matrix[3]*y); };
   const auto& v=primitive.values;
-  if (primitive.kind==Kind::Line) length=std::hypot(v[2]-v[0],v[3]-v[1]);
-  else if (primitive.kind==Kind::Rectangle) { length=2*(v[2]+v[3]); segments=10; }
+  if (primitive.kind==Kind::Line) length=edge(v[2]-v[0],v[3]-v[1]);
+  else if (primitive.kind==Kind::Rectangle) { length=2*(edge(v[2],0)+edge(0,v[3])); segments=10; }
   // This also bounds Quartz's cubic approximation to the ellipse, without
   // asking CoreGraphics for native path data or measuring a rendered path.
-  else if (primitive.kind==Kind::Ellipse) { length=16*std::max(v[2],v[3]); segments=6; }
+  else if (primitive.kind==Kind::Ellipse) {
+    // sqrt(||M||1 * ||M||inf) bounds affine stretch and is exactly1 for I.
+    double norm1=std::max(std::abs(matrix[0])+std::abs(matrix[1]),std::abs(matrix[2])+std::abs(matrix[3]));
+    double normInf=std::max(std::abs(matrix[0])+std::abs(matrix[2]),std::abs(matrix[1])+std::abs(matrix[3]));
+    length=16*std::max(v[2],v[3])*std::sqrt(norm1*normInf); segments=6;
+  }
   else if (primitive.kind==Kind::Path) {
     double x=0,y=0,startX=0,startY=0; bool closed=false; subpaths=0; segments=0;
     for (NSArray *command in primitive.path) {
       NSUInteger kind=[command[0] unsignedIntegerValue];
       if (kind==0) { x=startX=[command[1] doubleValue]; y=startY=[command[2] doubleValue]; ++subpaths; closed=false; }
-      else if (kind==3) { length+=std::hypot(startX-x,startY-y); x=startX; y=startY; ++segments; closed=true; }
+      else if (kind==3) { length+=edge(startX-x,startY-y); x=startX; y=startY; ++segments; closed=true; }
       else {
         if (closed) { ++subpaths; startX=x; startY=y; closed=false; }
         // A cubic's control polygon bounds its arc length. Counting every
         // polygon edge is deliberately conservative for straight cubics too.
         for (NSUInteger i=1;i<command.count;i+=2) {
           double nextX=[command[i] doubleValue],nextY=[command[i+1] doubleValue];
-          length+=std::hypot(nextX-x,nextY-y); x=nextX; y=nextY;
+          length+=edge(nextX-x,nextY-y); x=nextX; y=nextY;
         }
         ++segments;
       }

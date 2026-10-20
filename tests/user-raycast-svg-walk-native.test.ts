@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { userRaycastSVGModel } from '../src/user-raycast-svg-model.ts'
 import { menuJPEG } from './fixtures/user-raycast-menu-rasters.ts'
+import { userRaycastSVGStrokeVectors } from './fixtures/user-raycast-svg-stroke-vectors.ts'
 // @ts-expect-error First-party macOS compiler resolver is JavaScript-only.
 import { userRaycastMacToolchain } from '../scripts/user-raycast-applications-build.mjs'
 // @ts-expect-error First-party cleanup owns the exact detached child and its process group.
@@ -178,11 +179,16 @@ struct Observer {
     for (double value : metrics.dashes) [dashes addObject:@(value)];
     [events addObject:@{@"op":@"paint",@"role":role,@"index":@(paints.count)}];
     [timeline addObject:@{@"op":@"paint",@"role":role,@"index":@(paints.count)}];
-    [paints addObject:@{
+    NSMutableDictionary *painted=[@{
       @"kind": kindName(primitive.kind), @"values": valuesArray(primitive.values), @"matrix": matrixArray(matrix),
       @"fill": paintObject(fill), @"stroke": paintObject(stroke), @"strokeWidth": @(metrics.width),
       @"dashes": dashes, @"evenodd": @(evenodd)
-    }];
+    } mutableCopy];
+    if (metrics.nonScaling) {
+      [painted addEntriesFromDictionary:@{@"nonScaling":@YES,@"strokePath":matrixArray(metrics.space.path),
+        @"strokeOutput":matrixArray(metrics.space.output),@"dashPhase":@(metrics.phase)}];
+    }
+    [paints addObject:painted];
     return !failPaint && !( [role hasSuffix:@"/mask"] ? failMaskPaint : [role hasSuffix:@"/target"] ? failTargetPaint : NO );
   }
 };
@@ -261,7 +267,7 @@ int main() {
 }`
 
 type Color = { none?: boolean; rgba?: number[]; kind?: string; matrix?: number[]; geometry?: number[]; stops?: { offset: number; rgba: number[] }[] }
-type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean }
+type Paint = { kind: string; values: number[]; matrix: number[]; fill: Color; stroke: Color; strokeWidth: number; dashes: number[]; evenodd: boolean; nonScaling?: boolean; strokePath?: number[]; strokeOutput?: number[]; dashPhase?: number }
 type ClipEvent = { op: string; level: number; kind?: string; values?: number[]; matrix?: number[]; evenodd?: boolean }
 type Seed = { nodes?: number; commands?: number; offscreen?: number; pixels?: number; resourceWork?: number; fontWork?: number; styles?: number; depth?: number }
 type Observation = { events: { op: string; role: string; index?: number }[]; timeline: { op: string; role: string; index?: number; ok?: boolean; layer?: boolean }[]; read: boolean; walked: boolean; balanced: boolean; pushes: { clip: unknown; matrix: unknown; opacity: number }[]; pops: boolean[]; paints: Paint[]; clips: ClipEvent[]; budget: (Seed & { fontWork?: number }) | null; sourceCount: number; images: { box: number[]; mapping: number[]; matrix: number[]; width: number; height: number; frames: number; bytes: number; orientation: number }[]; fontRequests?: { family: { kind: string; name: string }[]; size: number; weight: number }[]; reservationResults?: boolean[]; reservationAfter?: boolean[]; reservationPrevious?: boolean[] }
@@ -772,7 +778,6 @@ for (const [name, budget] of [
 for (const [name, content] of [
   ['visible text', '<text>pending</text>'],
   ['font metric query', '<rect width="1ex" height="2"/>'], ['special join', '<rect width="1" height="1" stroke="red" stroke-linejoin="arcs"/>'],
-  ['non-scaling stroke', '<rect width="1" height="1" stroke="red" vector-effect="non-scaling-stroke"/>'],
   ['degenerate capped line', '<line stroke="red" stroke-linecap="round"/>'], ['transformed endpoint overflow', '<rect width="2" height="2" transform="scale(1000000000)"/>'],
   ['degenerate capped path', '<path d="M2 2L2 2" stroke="red" stroke-linecap="round"/>'],
   ['empty capped closed subpath', '<path d="M2 2Z" stroke="red" stroke-linecap="square"/>'],
@@ -921,6 +926,8 @@ add('zero explicit mask crop skips deferred text inside its resource','<svg><def
 add('mask charges every actual fixed surface cumulatively','<svg><defs><mask id="m"><rect width="2" height="2"/></mask></defs><rect width="4" height="4" mask="url(#m)"/></svg>',actual=>{
   assert.equal(actual.budget!.offscreen,3); assert.equal(actual.budget!.pixels,4096)
 },{paintCount:2,budget:{}})
+
+vectors.push(...userRaycastSVGStrokeVectors(dataClose))
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
 async function runOwned(child: ChildProcess, input: string, timeoutMs: number, outputLimit: number, onProcess: (pid: number) => void): Promise<Completed> {

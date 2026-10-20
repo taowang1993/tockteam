@@ -33,7 +33,8 @@ int main() {
   std::string line;
   while (std::getline(std::cin, line)) { @autoreleasepool {
     NSData *data = [NSData dataWithBytes:line.data() length:line.size()];
-    auto model = UserRaycastMenuSVG::read(data);
+    NSDictionary *input=[NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+    auto model = UserRaycastMenuSVG::read([NSJSONSerialization dataWithJSONObject:input[@"model"] options:0 error:nil]);
     if (!model) { std::cout << "{\"read\":false}\n"; continue; }
     NSArray *nodes = model->value[@"nodes"];
     NSDictionary *node = [nodes lastObject];
@@ -44,7 +45,9 @@ int main() {
     if (!primitive) { std::cout << "{\"read\":true,\"style\":true,\"primitive\":false}\n"; continue; }
     auto stroke = UserRaycastMenuSVGPaint::stroke(*style, 100, 50, 16, 8);
     if (!stroke) { std::cout << "{\"read\":true,\"style\":true,\"primitive\":true,\"stroke\":false}\n"; continue; }
-    auto commands = UserRaycastMenuSVGWork::dashCommands(*primitive, *stroke);
+    UserRaycastMenuSVGGeometry::Matrix matrix{1,0,0,1,0,0};
+    if (input[@"matrix"]) for (NSUInteger i=0;i<6;++i) matrix[i]=[input[@"matrix"][i] doubleValue];
+    auto commands = UserRaycastMenuSVGWork::dashCommands(*primitive, *stroke, matrix);
     auto phase = UserRaycastMenuSVGWork::dashPhase(*stroke);
     NSMutableArray *dashes = [NSMutableArray arrayWithCapacity:stroke->dashes.size()];
     for (double value : stroke->dashes) [dashes addObject:@(value)];
@@ -63,7 +66,7 @@ int main() {
 }`
 
 type Expected = Readonly<{ kind: string; dashes: readonly number[]; commands: number | null; phase: number | null }>
-type Vector = Readonly<{ name: string; svg: string; expected: Expected }>
+type Vector = Readonly<{ name: string; svg: string; matrix?: readonly number[]; expected: Expected }>
 const vectors: readonly Vector[] = [
   { name: 'tiny dash cycle is rejected before expansion', svg: '<svg><line x2="10" stroke-dasharray="0.000000000001 0.000000000001"/></svg>', expected: { kind: 'Line', dashes: [1e-12, 1e-12], commands: null, phase: 0 } },
   { name: 'no dash array has no derived commands', svg: '<svg><line x2="10"/></svg>', expected: { kind: 'Line', dashes: [], commands: 0, phase: 0 } },
@@ -79,6 +82,17 @@ const vectors: readonly Vector[] = [
   { name: 'ellipse uses conservative radius length and six segments', svg: '<svg><ellipse rx="3" ry="2" stroke-dasharray="2 2"/></svg>', expected: { kind: 'Ellipse', dashes: [2, 2], commands: 128, phase: 0 } },
   { name: 'positive large phase wraps by the dash cycle', svg: '<svg><line x2="10" stroke-dasharray="2 3" stroke-dashoffset="999999997"/></svg>', expected: { kind: 'Line', dashes: [2, 3], commands: 28, phase: 2 } },
   { name: 'negative large phase wraps into the positive cycle', svg: '<svg><line x2="10" stroke-dasharray="2 3" stroke-dashoffset="-999999997"/></svg>', expected: { kind: 'Line', dashes: [2, 3], commands: 28, phase: 3 } },
+  { name: 'host scaling increases line dash work', svg: '<svg><line x2="10" stroke-dasharray="2 3"/></svg>', matrix: [2, 0, 0, 2, 0, 0], expected: { kind: 'Line', dashes: [2, 3], commands: 44, phase: 0 } },
+  { name: 'host translation preserves line dash work without subtracting large points', svg: '<svg><line x2="10" stroke-dasharray="2 3"/></svg>', matrix: [1, 0, 0, 1, 1e9, -1e9], expected: { kind: 'Line', dashes: [2, 3], commands: 28, phase: 0 } },
+  { name: 'host rotation preserves line dash work', svg: '<svg><line x2="10" stroke-dasharray="2 3"/></svg>', matrix: [0, 1, -1, 0, 0, 0], expected: { kind: 'Line', dashes: [2, 3], commands: 28, phase: 0 } },
+  { name: 'host skew measures the transformed diagonal', svg: '<svg><line x2="10" y2="10" stroke-dasharray="2 3"/></svg>', matrix: [1, 0, 1, 1, 0, 0], expected: { kind: 'Line', dashes: [2, 3], commands: 52, phase: 0 } },
+  { name: 'host reflection and unequal scale use positive arc length', svg: '<svg><line x2="10" stroke-dasharray="2 3"/></svg>', matrix: [-3, 0, 0, 2, 0, 0], expected: { kind: 'Line', dashes: [2, 3], commands: 60, phase: 0 } },
+  { name: 'host rectangle uses both transformed edge lengths', svg: '<svg><rect width="30" height="20" stroke-dasharray="5 5"/></svg>', matrix: [2, 0, 0, 3, 0, 0], expected: { kind: 'Rectangle', dashes: [5, 5], commands: 240, phase: 0 } },
+  { name: 'host ellipse has a conservative maximum stretch bound', svg: '<svg><ellipse rx="3" ry="2" stroke-dasharray="2 2"/></svg>', matrix: [2, 0, 0, 3, 0, 0], expected: { kind: 'Ellipse', dashes: [2, 2], commands: 320, phase: 0 } },
+  { name: 'host cubic and closing edge share the transformed control polygon bound', svg: '<svg><path d="M0 0C2 0 2 2 0 2Z" stroke-dasharray="2 2"/></svg>', matrix: [2, 0, 0, 3, 0, 0], expected: { kind: 'Path', dashes: [2, 2], commands: 56, phase: 0 } },
+  { name: 'transformed line just below the work limit is admitted', svg: '<svg><line x2="2047" stroke-dasharray=".5 .5"/></svg>', matrix: [2, 0, 0, 1, 0, 0], expected: { kind: 'Line', dashes: [.5, .5], commands: 32764, phase: 0 } },
+  { name: 'transformed line above the work limit is rejected', svg: '<svg><line x2="2047.5" stroke-dasharray=".5 .5"/></svg>', matrix: [2, 0, 0, 1, 0, 0], expected: { kind: 'Line', dashes: [.5, .5], commands: null, phase: 0 } },
+  { name: 'out-of-policy host matrix is rejected before expansion', svg: '<svg><line x2="10" stroke-dasharray="2 3"/></svg>', matrix: [1e10, 0, 0, 1, 0, 0], expected: { kind: 'Line', dashes: [2, 3], commands: null, phase: 0 } },
 ]
 
 type Completed = Readonly<{ code: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }>
@@ -118,7 +132,7 @@ test('native SVG dash-work admission is bounded from validated geometry', { skip
     assert.equal(built.stderr, '')
 
     const reader = spawn(binary, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
-    const models = vectors.map(vector => userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`))
+    const models = vectors.map(vector => ({ model: userRaycastSVGModel(`data:image/svg+xml;base64,${Buffer.from(vector.svg).toString('base64')}`), matrix: vector.matrix }))
     const input = models.map(value => `${JSON.stringify(value)}\n`).join('')
     const result = await runOwned(reader, input, 15_000, 2 * 1024 * 1024, pid => readerPids.push(pid))
     assert.equal(result.code, 0, `Foundation native reader failed (${result.signal ?? result.code}): ${result.stderr}`)

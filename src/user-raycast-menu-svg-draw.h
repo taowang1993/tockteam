@@ -189,7 +189,8 @@ struct Sink {
     State state(context); CGContextConcatCTM(context,transform(paint.matrix));
     CGContextDrawShading(context,shading.value); return true;
   }
-  bool fillPath(CGPathRef path, const UserRaycastMenuSVGGradient::Paint& paint, bool evenodd) {
+  bool fillPath(CGPathRef path, const UserRaycastMenuSVGGradient::Paint& paint, bool evenodd,
+                const UserRaycastMenuSVGGeometry::Matrix *paintPrefix=nullptr) {
     using UserRaycastMenuSVGGradient::Kind;
     if (paint.kind==Kind::None) return true;
     State state(context); CGContextBeginPath(context); CGContextAddPath(context,path);
@@ -198,6 +199,9 @@ struct Sink {
       CGContextDrawPath(context,evenodd ? kCGPathEOFill : kCGPathFill); return true;
     }
     if (evenodd) CGContextEOClip(context); else CGContextClip(context);
+    // The clip is already in outline coordinates. The gradient still uses
+    // the original shape's user space; apply H before its own paint matrix.
+    if (paintPrefix) CGContextConcatCTM(context,transform(*paintPrefix));
     return shade(paint);
   }
   bool paint(const UserRaycastMenuSVGPrimitives::Primitive& primitive,
@@ -207,10 +211,16 @@ struct Sink {
              const UserRaycastMenuSVGPaint::Stroke& metrics, bool evenodd) {
     using UserRaycastMenuSVGGradient::Kind;
     Owned<CGMutablePathRef> shape(path(primitive)); if (!shape.value) return false;
-    State state(context);
-    CGContextConcatCTM(context, transform(matrix));
-    if (!fillPath(shape.value,fill,evenodd)) return false;
+    {
+      State filled(context); CGContextConcatCTM(context,transform(matrix));
+      if (!fillPath(shape.value,fill,evenodd)) return false;
+    }
     if (stroke.kind==Kind::None || !metrics.width) return true;
+    auto host=transform(metrics.space.path);
+    Owned<CGPathRef> projected(metrics.nonScaling ? CGPathCreateCopyByTransformingPath(shape.value,&host) : nullptr);
+    if (metrics.nonScaling && !projected.value) return false;
+    CGPathRef stroked=metrics.nonScaling ? projected.value : shape.value;
+    State state(context); CGContextConcatCTM(context,transform(metrics.space.output));
     CGContextSetLineWidth(context, metrics.width);
     const CGLineCap caps[] = {kCGLineCapButt, kCGLineCapRound, kCGLineCapSquare};
     const CGLineJoin joins[] = {kCGLineJoinMiter, kCGLineJoinRound, kCGLineJoinBevel};
@@ -219,14 +229,14 @@ struct Sink {
     if (stroke.kind==Kind::Solid) {
       const auto& s=stroke.color.rgba; CGContextSetRGBStrokeColor(context,s[0],s[1],s[2],s[3]);
       CGContextSetLineDash(context,metrics.phase,metrics.dashes.data(),metrics.dashes.size());
-      CGContextBeginPath(context); CGContextAddPath(context,shape.value); CGContextStrokePath(context); return true;
+      CGContextBeginPath(context); CGContextAddPath(context,stroked); CGContextStrokePath(context); return true;
     }
     // Walker bounded dash expansion and projected outline reach before any
     // native path copy. Work is cumulative across all instances in the image.
-    Owned<CGPathRef> dashed(metrics.dashes.empty() ? nullptr : CGPathCreateCopyByDashingPath(shape.value,nullptr,metrics.phase,metrics.dashes.data(),metrics.dashes.size()));
+    Owned<CGPathRef> dashed(metrics.dashes.empty() ? nullptr : CGPathCreateCopyByDashingPath(stroked,nullptr,metrics.phase,metrics.dashes.data(),metrics.dashes.size()));
     if (!metrics.dashes.empty() && !dashed.value) return false;
-    Owned<CGPathRef> outline(CGPathCreateCopyByStrokingPath(dashed.value ?: shape.value,nullptr,metrics.width,caps[metrics.cap],joins[metrics.join],metrics.miter));
-    return outline.value && fillPath(outline.value,stroke,false);
+    Owned<CGPathRef> outline(CGPathCreateCopyByStrokingPath(dashed.value ?: stroked,nullptr,metrics.width,caps[metrics.cap],joins[metrics.join],metrics.miter));
+    return outline.value && fillPath(outline.value,stroke,false,metrics.nonScaling ? &metrics.space.path : nullptr);
   }
 };
 inline NSImage *render(NSString *source) {

@@ -28,7 +28,12 @@ inline bool shapeBounds(const UserRaycastMenuSVGPrimitives::Primitive& primitive
   double reach = !stroke ? 0 : metrics.width*.5*std::max(2.0, metrics.miter);
   if (!bounded(reach)) return false;
   const auto& v = primitive.values;
-  auto check = [&](double x, double y) { return point(matrix,x,y,reach); };
+  auto check = [&](double x, double y) {
+    if (!stroke || !metrics.nonScaling) return point(matrix,x,y,reach);
+    const auto& host=metrics.space.path;
+    double hx=host[0]*x+host[2]*y+host[4], hy=host[1]*x+host[3]*y+host[5];
+    return bounded(hx) && bounded(hy) && point(metrics.space.output,hx,hy,reach);
+  };
   if (primitive.kind == Kind::Rectangle) return check(v[0],v[1]) && check(v[0]+v[2],v[1]) && check(v[0],v[1]+v[3]) && check(v[0]+v[2],v[1]+v[3]);
   if (primitive.kind == Kind::Ellipse) return bounded(2*v[2]) && bounded(2*v[3]) && check(v[0]-v[2],v[1]-v[3]) && check(v[0]+v[2],v[1]-v[3]) && check(v[0]-v[2],v[1]+v[3]) && check(v[0]+v[2],v[1]+v[3]);
   if (primitive.kind == Kind::Line) {
@@ -93,6 +98,7 @@ template<class Sink> struct Walker {
   UserRaycastMenuSVGImage::Resources& images;
   Budget& budget;
   std::array<bool,512>& active;
+  Matrix rootOutput{1,0,0,1,0,0};
   using Bounds=UserRaycastMenuSVGBounds::Bounds;
   using Measure=std::function<std::optional<Bounds>()>;
   using Draw=std::function<bool(Sink&)>;
@@ -142,7 +148,7 @@ template<class Sink> struct Walker {
     auto inherited=resources.referencesAt(region->index,region->scope,0,8192-budget.nodes);
     if (!inherited || budget.nodes>8192-resources.work) return false;
     return sink.masked([&](Sink& coverage) {
-      Walker<Sink> child{nodes,coverage,resources,images,budget,active};
+      Walker<Sink> child{nodes,coverage,resources,images,budget,active,rootOutput};
       if (!coverage.push(area,1)) return false;
       Scope<Sink> cropped{coverage,false};
       Measure contentBox=[&]() -> std::optional<Bounds> {
@@ -155,7 +161,7 @@ template<class Sink> struct Walker {
       // A mask root's own opacity does not apply. Keep its computed value as
       // the parent style, so an explicit child opacity:inherit still works.
       Draw content=[&](Sink& target) {
-        Walker<Sink> painted{nodes,target,resources,images,budget,active};
+        Walker<Sink> painted{nodes,target,resources,images,budget,active,rootOutput};
         for (NSNumber *item in nodes[region->index][@"children"])
           if (!painted.visit(item.unsignedIntegerValue,region->style,*mapped,width,height,depth+2,false,{},region->scope,*inherited,region->ex)) return false;
         return true;
@@ -182,10 +188,14 @@ template<class Sink> struct Walker {
     if (opacity==0) return true;
     auto layout=UserRaycastMenuSVGLayout::resolve(nodes,index,matrix,width,height,em,instanced,overrideSize,UserRaycastMenuSVGPrimitives::Purpose::Paint,ex);
     if (!layout) return false;
+    if (layout->rootOutput) rootOutput=*layout->rootOutput;
     matrix=layout->matrix; auto clip=layout->clip; width=layout->width; height=layout->height;
     bool viewportNode=layout->viewportNode, instance=layout->instance;
     NSInteger target=layout->target; InstanceSize instanceSize=layout->instanceSize;
     if (layout->empty) return true;
+    // The non-inherited value on use itself has no implemented group effect.
+    // Do not silently ignore it or copy it into the referenced descendants.
+    if (instance && ![style[@"vector-effect"] isEqual:@"none"]) return false;
     bool container=instance || viewportNode || [kind isEqual:@"g"];
     bool image=[kind isEqual:@"image"];
     std::optional<UserRaycastMenuSVGImage::Placement> picture;
@@ -206,16 +216,25 @@ template<class Sink> struct Walker {
       fill=UserRaycastMenuSVGGradient::resolve(resources,style[@"fill"],style[@"color"],[style[@"fill-opacity"] doubleValue],bounds->box,width,height,refs.fill);
       stroke=UserRaycastMenuSVGGradient::resolve(resources,style[@"stroke"],style[@"color"],[style[@"stroke-opacity"] doubleValue],bounds->box,width,height,refs.stroke);
       metrics=UserRaycastMenuSVGPaint::stroke(style,width,height,em,ex);
+      if (metrics) {
+        auto space=UserRaycastMenuSVGStrokeSpace::resolve(matrix,rootOutput,metrics->nonScaling);
+        if (!space) return false;
+        metrics->space=*space;
+      }
       if (!fill||!stroke||!metrics || budget.nodes>8192-resources.work
         || !shapeBounds(*primitive,matrix,stroke->kind!=UserRaycastMenuSVGGradient::Kind::None,*metrics)
-        || !paintBounds(*fill,matrix) || !paintBounds(*stroke,matrix)) return false;
+        || !paintBounds(*fill,matrix) || !paintBounds(*stroke,matrix)
+        || (metrics->nonScaling && !paintBounds(*stroke,metrics->space.path))) return false;
       auto phase=UserRaycastMenuSVGWork::dashPhase(*metrics); if (!phase) return false; metrics->phase=*phase;
       if (stroke->kind!=UserRaycastMenuSVGGradient::Kind::None) {
-        auto expanded=UserRaycastMenuSVGWork::dashCommands(*primitive,*metrics);
+        auto expanded=UserRaycastMenuSVGWork::dashCommands(*primitive,*metrics,metrics->space.path);
         if (!expanded || !budget.shape(*expanded)) return false;
       }
       size_t commands=primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Path ? primitive->path.count : primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Rectangle ? 10 : primitive->kind==UserRaycastMenuSVGPrimitives::Kind::Ellipse ? 6 : 2;
       if (!budget.shape(commands)) return false;
+      // The fixed-width path is copied into host coordinates before dashing
+      // or outlining. Reserve its input commands before entering the sink.
+      if (metrics->nonScaling && metrics->width && stroke->kind!=UserRaycastMenuSVGGradient::Kind::None && !budget.shape(commands)) return false;
     }
     if (opacity<1 && !budget.layer()) return false;
     if (!sink.push(clip,opacity)) return false;
@@ -229,7 +248,7 @@ template<class Sink> struct Walker {
       return UserRaycastMenuSVGBounds::resolve(*primitive);
     };
     Draw content=[&](Sink& destination) {
-      Walker<Sink> child{nodes,destination,resources,images,budget,active};
+      Walker<Sink> child{nodes,destination,resources,images,budget,active,rootOutput};
       if (instance) return child.visit(NSUInteger(target),style,matrix,width,height,depth+1,true,instanceSize,tree,refs,context->ex);
       if (container) {
         for (NSNumber *item in node[@"children"]) if (!child.visit(item.unsignedIntegerValue,style,matrix,width,height,depth+1,false,{},tree,refs,context->ex)) return false;

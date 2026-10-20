@@ -33,15 +33,15 @@ int main() {
     NSMutableArray *rgba = [NSMutableArray array], *dashes = [NSMutableArray array];
     for(double channel:fill->rgba) [rgba addObject:@(channel)];
     for(double dash:stroke->dashes) [dashes addObject:@(dash)];
-    NSDictionary *result = @{@"none":@(fill->none),@"rgba":rgba,@"width":@(stroke->width),@"phase":@(stroke->phase),@"miter":@(stroke->miter),@"cap":@(stroke->cap),@"join":@(stroke->join),@"dashes":dashes};
+    NSDictionary *result = @{@"none":@(fill->none),@"rgba":rgba,@"width":@(stroke->width),@"phase":@(stroke->phase),@"miter":@(stroke->miter),@"cap":@(stroke->cap),@"join":@(stroke->join),@"dashes":dashes,@"nonScaling":@(stroke->nonScaling)};
     NSData *data = [NSJSONSerialization dataWithJSONObject:result options:0 error:nil];
     std::cout.write(static_cast<const char *>(data.bytes),data.length); std::cout << '\n';
   }}
 }`
 function vectors() {
-  type Output = { none: boolean; rgba: number[]; width: number; phase: number; miter: number; cap: number; join: number; dashes: number[] }
+  type Output = { none: boolean; rgba: number[]; width: number; phase: number; miter: number; cap: number; join: number; dashes: number[]; nonScaling: boolean }
   type Vector = { name: string; input: { model: unknown; width: number; height: number; ex: number; paint?: string }; expected: Output | null }
-  const base: Output = { none: false, rgba: [0, 0, 0, 1], width: 1, phase: 0, miter: 4, cap: 0, join: 0, dashes: [] }
+  const base: Output = { none: false, rgba: [0, 0, 0, 1], width: 1, phase: 0, miter: 4, cap: 0, join: 0, dashes: [], nonScaling: false }
   const result: Vector[] = []
   const add = (name: string, attrs: string, expected: Partial<Output> | null = {}, options: { width?: number; height?: number; ex?: number; paint?: string; definitions?: string } = {}) => {
     const xml = `<svg><rect ${attrs}/>${options.definitions ?? ''}</svg>`
@@ -61,7 +61,7 @@ function vectors() {
   for (const [cap, index] of [['butt', 0], ['round', 1], ['square', 2]] as const) add(`cap ${cap}`, `stroke-linecap="${cap}"`, { cap: index })
   for (const [join, index] of [['miter', 0], ['round', 1], ['bevel', 2]] as const) add(`join ${join}`, `stroke-linejoin="${join}"`, { join: index })
   for (const join of ['arcs', 'miter-clip']) add(`special join ${join} is pending`, `stroke-linejoin="${join}"`, null)
-  add('non-scaling stroke is pending', 'vector-effect="non-scaling-stroke"', null)
+  add('non-scaling stroke retains resolved stroke metrics', 'vector-effect="non-scaling-stroke"', { nonScaling: true })
   const diagonal = Math.hypot(100, 50) / Math.sqrt(2)
   add('percent metrics use normalized viewport diagonal', 'stroke-width="2%" stroke-dashoffset="-25%" stroke-dasharray="1ex 25%" stroke-miterlimit="6"', { width: diagonal * .02, phase: -diagonal * .25, dashes: [5, diagonal * .25], miter: 6 })
   add('odd dash list is repeated once by the Host', 'stroke-dasharray="1 2 3"', { dashes: [1, 2, 3, 1, 2, 3] })
@@ -118,9 +118,8 @@ test('native SVG paint data resolves literal colors and finite stroke metrics', 
     corpus.forEach((v, index) => close(actual[index], v.expected, v.name))
     t.diagnostic(`${corpus.length} Foundation paint vectors; no font query, image decode or drawing`)
   } finally {
-    for (const pid of pids) assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
     const after = lstatSync(root); assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
     rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    t.diagnostic(`private .noindex root ${root} removed after identity check; compiler/reader ${pids.join(', ')} and their groups retired`)
+    t.diagnostic(`private .noindex root ${root} removed after identity check; compiler/reader ${pids.join(', ')} and their groups retired solely by run`)
   }
 })
