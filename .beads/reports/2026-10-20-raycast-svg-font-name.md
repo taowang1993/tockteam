@@ -1,0 +1,22 @@
+# Localized Font Family Metadata
+
+Source: 28ca3d4a97227a898a60954509b38ffe3bd58002. The reader accepts caller-supplied OpenType name-table bytes and returns literal family keys while preserving naming kinds 1, 16 and 21. Full, subfamily and PostScript names do not become family aliases. Platform family grouping remains an adapter decision. The [OpenType naming specification](https://learn.microsoft.com/en-us/typography/opentype/spec/name) defines the record/storage layout and platform encodings.
+
+The reader handles table versions 0/1 within 65,536 bytes, 512 names and 128 language tags. All name/tag storage spans are checked before any aliases or work are published, even for ignored records. Record and tag counts share an atomic 8,192-unit caller allowance. UTF16 strings above 512 bytes and MacRoman above 256 bytes are skipped before decoding, including overlapping records. Invalid individual strings are skipped; malformed table structure rejects the whole result.
+
+Supported strings are Unicode platform 0 encodings 0..4 and Windows 3 encodings 0/1/10 in UTF16BE, plus Macintosh 1 encoding 0 numeric language 0 in MacRoman. Other encodings and Mac language variants are skipped. Format 1 high language references must index an existing tag; tags receive range checks only. Names have no locale preference. The existing strict 256-byte/root-case-fold helper keeps literal composition, whitespace and U+FEFF; empty names are skipped, duplicate kind/key pairs retain the first entry. This is a bounded metadata reader, not complete font validation, encoding support or installed font discovery.
+
+The compiled nil stub failed **52 intended assertions among 71 cases** after two fixture setup/expectation corrections. Initial implementation passed 70/71 because the test observer decoded a leading UTF-8 BOM away. A byte-hex observer made the unchanged implementation pass 71/71; no product BOM defect was found. Fourteen parent edges expanded to 85. Final parent **14/14 tests** passed **455 data cases**:85 name-table, 46 family-key, 75 styled-face, 60 axis, 43 OS/2, 53 default-face, 43 weight and 50 font Host cases, plus 6 JavaScript tests within 14. Typecheck passed. Independent review passed **3/3 fixtures and 174 data cases**. Counts overlap.
+
+**Total confirmed findings: 0.** The preimplementation design review reinforced the empty-key and predecode size guards; these were prescribed requirements, not introduced code defects.
+
+Final effective commands, through the bounded selected-input runner:
+
+```sh
+/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-font-name-final-parent-focused-20261020-a --test --test-concurrency=2 --test-timeout=180000 tests/user-raycast-svg-font-name-native.test.ts tests/user-raycast-svg-font-family-native.test.ts tests/user-raycast-svg-font-style-native.test.ts tests/user-raycast-svg-font-axis-native.test.ts tests/user-raycast-svg-font-table-native.test.ts tests/user-raycast-svg-font-match-native.test.ts tests/user-raycast-svg-font-face-native.test.ts tests/user-raycast-svg-font-native.test.ts tests/user-raycast-svg-font-values.test.ts
+/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node /tmp/tockteam-raycast-swatch-run.mjs raycast-svg-font-name-final-parent-types-20261020-a node_modules/typescript/bin/tsc --noEmit --pretty false
+```
+
+The proof preserves five parent runs and 15 once-only wrapper/root/group observations, plus independent custody. Fixture children belong solely to runOwned; private roots were identity-checked before removal. No historical process was queried again. Text payloads are capped at 1 MiB per artifact and the proof is below 4 MiB; binaries are checksums only. All 644 saved ledger pins match, 37 requirement IDs remain unique, and both completion flags remain false.
+
+This helper is not production-integrated. The fixtures execute metadata/string operations on synthetic bytes, and universal fixtures execute only the host slice. Native family catalog, metadata/style application, metric provider, text/tspan/glyph rendering and actual native/GUI/Electron/signed/installed/human/full acceptance remain open. No actual font file or font lookup, shaping, image decoding/drawing, pixels, GUI, module loading, product build/stage or installed/profile change occurred in this slice. Restart Electron after a later approved build/install; the installed app is unchanged. The overall implementation continues.
