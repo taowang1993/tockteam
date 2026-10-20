@@ -1,0 +1,48 @@
+{
+  "createdAt": "2026-10-20T02:06:26.038Z",
+  "sourceRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+  "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/launcher-custom-browser.test.ts tests/launcher-command-input.test.ts tests/model-selection-search.test.ts",
+  "rootPid": 2114,
+  "pgid": 2114,
+  "result": {
+    "code": 0,
+    "signal": null
+  },
+  "summary": [
+    "ℹ tests 25",
+    "ℹ suites 0",
+    "ℹ pass 24",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 1",
+    "ℹ todo 0",
+    "ℹ duration_ms 413.159709"
+  ],
+  "log": "/tmp/tocktutor-browser-grants-picker-parent-tests-20261020.log",
+  "inputHashes": [
+    {
+      "path": "tests/launcher-custom-browser.test.ts",
+      "sha256": "5d536cc6e8a3187ca02239f9a77aea0b151fdef18d349a6ed7c3ba695ae3825d",
+      "unchanged": true
+    },
+    {
+      "path": "tests/launcher-command-input.test.ts",
+      "sha256": "425d0c18b4ec302298b94d030a5a1463de4ad458517e123314635c9f7f9f6280",
+      "unchanged": true
+    },
+    {
+      "path": "tests/model-selection-search.test.ts",
+      "sha256": "a62e1733928412f523bf42daf0a126a17590a365bc95a2a068e2458227f9a0d9",
+      "unchanged": true
+    }
+  ],
+  "cleanup": {
+    "verified": true,
+    "remaining": ""
+  },
+  "limitations": [
+    "Browser launch/default effects are fake ports; filesystem grant/app/executable identities and link-race fixtures are private temporary paths.",
+    "One Linux descriptor-anchor case skips on macOS; Windows execution is simulated controller configuration with explicit test-only identitySafeEffects. Production Windows fallback is separately checked.",
+    "Model adaptation mutates only copied temporary fixtures, verifies installed original bytes unchanged and parses adapted JS; no source/staged runtime/build/install/browser/app is modified or launched."
+  ]
+}

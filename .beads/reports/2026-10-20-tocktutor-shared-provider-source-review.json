@@ -1,0 +1,228 @@
+{
+  "reviewer": "/root",
+  "sourceRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+  "issue": "tockteam-sri5.61",
+  "scope": "Complete read of thirteen retained shared local/network/OS provider and renderer extension integration files. Truncated tool ranges were explicitly restored before attestation.",
+  "files": [
+    {
+      "path": "src/launcher-local-extension-contract.ts",
+      "purpose": "Strict full-shape local provider settings parser, bounded fields and deep-frozen settings.",
+      "sha256": "3f76f240097fd191cb41c54c8d27bb15e012ed5ea222f9dcbeacc7d49503bb28",
+      "lineCount": 73,
+      "reviewedRanges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read all exact-key/value checks and callers’ contract; no filesystem or process effect."
+    },
+    {
+      "path": "src/launcher-local-tools.ts",
+      "purpose": "DOM local Base64, Rowland and UUID tools with bounded inputs and output.",
+      "sha256": "46689e6a5a3fa96a7abf98584a9e88001e4646cc1b113a5b05eb2ed22c72f25e",
+      "lineCount": 205,
+      "reviewedRanges": [
+        [
+          1,
+          205
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read all parser/evaluator branches, Unicode encoding, text-only output, finite UUID counts, field events and focus callbacks."
+    },
+    {
+      "path": "src/launcher-local-extensions.ts",
+      "purpose": "Host local calculators, formatting, passwords, UUIDs and private result action ownership.",
+      "sha256": "b038b83a72980076b9f6f9449daa0890c02dd3249c84946e77fbe5a0544ad124",
+      "lineCount": 461,
+      "reviewedRanges": [
+        [
+          1,
+          461
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read calculator AST/allocation guards, formatting recursion, password limits, settings validation, generation-bound opaque copy arguments, invalidation and close."
+    },
+    {
+      "path": "src/launcher-network-url-policy.ts",
+      "purpose": "HTTPS public-host/template and global IP policy.",
+      "sha256": "549c04391cb0027295980d00b4b2f5926cab3bbdd47c94983b0400580b4d6ab0",
+      "lineCount": 144,
+      "reviewedRanges": [
+        [
+          1,
+          144
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read IPv4/IPv6 parsing, special range exclusions, credentials/ports, normalized URL validation and query origin restrictions."
+    },
+    {
+      "path": "src/launcher-network-extension-tool.ts",
+      "purpose": "Browser network-tool UI with suggestion/translation results and accessible action menus.",
+      "sha256": "a757113cf55ffa347457ef1f607abe35ef1d19c3aec8409e93790259f5d84ee4",
+      "lineCount": 298,
+      "reviewedRanges": [
+        [
+          1,
+          298
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read revision guards, debounce, detached-tool checks, result text rendering, keyboard/menu focus and action handoff."
+    },
+    {
+      "path": "src/launcher-network-extensions.ts",
+      "purpose": "Host network requests, bounded JSON parsing, provider projection and current-result navigation/copy authority.",
+      "sha256": "79eeaf30a9ebab574c7a44b162df5b28aae792cf4173bbcbf4b7890c9b811c41",
+      "lineCount": 901,
+      "reviewedRanges": [
+        [
+          1,
+          901
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read fixed origin/path approval, DNS public checks, redirect/body cancellation, cumulative bytes, raw-operation gate, stale query generations, secret redaction, settings digests and lifecycle. Arbitrary custom URLs are browser navigation rather than Host fetch."
+    },
+    {
+      "path": "src/launcher-os-catalog.ts",
+      "purpose": "Finite platform-specific OS/settings and app command records.",
+      "sha256": "faeac06843e0a33ec0d04d17f378f50eb8f8a0db2c1f8cd6cb41c53fc0426a36",
+      "lineCount": 253,
+      "reviewedRanges": [
+        [
+          1,
+          253
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read every constant record and platform discriminator; catalog presence does not prove current OS support."
+    },
+    {
+      "path": "src/launcher-os-process.ts",
+      "purpose": "Fixed OS process invocation builders and injected Linux trash capability implementation.",
+      "sha256": "bb4e729607a8ad9a6df1c86fd65bacf22cc10bf6d68e13076d9496b34fecf549",
+      "lineCount": 346,
+      "reviewedRanges": [
+        [
+          1,
+          346
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read all argv builders and bounded parsing; descriptor anchoring, moved-directory checks and cleanup; Linux helper explicitly remains test/injected only without kernel atomic authority in production. No OS command executed."
+    },
+    {
+      "path": "src/launcher-os-extensions.ts",
+      "purpose": "OS provider catalog and confirmed privileged action execution.",
+      "sha256": "c51d6e8c57ab2ef603104b7b1b6cf152b5c7af5d9af33bb69591747e36d74ca3",
+      "lineCount": 401,
+      "reviewedRanges": [
+        [
+          1,
+          401
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read current catalog generation, source/handler binding, confirmations and revalidation, Linux capability gating, self-invalidating hotkey commands and tracked shutdown. Effects remain injected by previously reviewed main."
+    },
+    {
+      "path": "src/launcher-user-raycast-arguments.ts",
+      "purpose": "Shared renderer prelaunch argument drafts.",
+      "sha256": "b37d3376d8f29f3a62eaa59f973f31864889d466da0609e1e0747e3ccb8c0ec6",
+      "lineCount": 95,
+      "reviewedRanges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read validated launch snapshots, identity signature resets, password disposal, byte limits, listed-option validation, keyboard ownership and combined request snapshots. No extension/native authority granted."
+    },
+    {
+      "path": "src/launcher-user-raycast-fields.ts",
+      "purpose": "Shared inert fields and DOM dropdown/tag-picker controls.",
+      "sha256": "900bce88d11d09cf356d99e47e3de7f06034f1b59890ca8000b948a124d2b62d",
+      "lineCount": 301,
+      "reviewedRanges": [
+        [
+          1,
+          301
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read all field creation and event paths, choice validation, owned selection acknowledgements, paging, composition cancellation, focus retention, document listener removal and disposal. No native popup used."
+    },
+    {
+      "path": "src/launcher-user-raycast-preferences.ts",
+      "purpose": "Shared renderer preferences editor/dialog over restricted bridge.",
+      "sha256": "5b5d4112b2fb64526172222ef157a41e8f6c17d089292e48d97679a3aad3d3a0",
+      "lineCount": 249,
+      "reviewedRanges": [
+        [
+          1,
+          249
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read all generation/identity guards for load/save/chooser, password clearing, unsaved edit retention, presentation acknowledgement, modal focus, dismissal, subscription teardown and disposal. Saved password values stay out of renderer."
+    },
+    {
+      "path": "src/launcher-user-raycast-refresh-settings.ts",
+      "purpose": "Shared background refresh settings projection.",
+      "sha256": "49b47739ff19c1bb5e2d3aec494985c3b010c3401a61892be6c0b1589bffec2c",
+      "lineCount": 83,
+      "reviewedRanges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "5d6d5f660684646e30ac105abfdf07c581e9f523",
+      "notes": "Read command/install identity keyed rows, disabled/pending states, manual-run/enablement gates, exact selection callback and focus retention. No background execution performed."
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "verification": {
+    "mode": "Full static implementation review against already reviewed main, preload, settings/action contracts and provider tests.",
+    "executedProductEffects": false
+  },
+  "limitations": [
+    "No OS command, clipboard, user-folder search, network fetch, browser or native helper executed for this slice.",
+    "OS catalog target support and actual browser appearance still require guarded native/Desktop verification.",
+    "Injected callbacks that ignore cancellation can outlive an owner; this alone is not evidence of a real OS hang.",
+    "No current graphical or platform integration acceptance is inferred from static review."
+  ]
+}

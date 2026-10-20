@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "title": "Workbench Selection and Paste Boundaries",
+  "beadsIssue": "tockteam-sri5.54",
+  "reviewer": "/root",
+  "sourceRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56",
+  "files": [
+    {
+      "path": "src/trusted-raycast-native.ts",
+      "purpose": "Captured own-window versus external-app selection/Paste authority, document lifetime invalidation and bounded legacy clipboard preservation",
+      "sha256": "028e30b406d166a9ce8745c332f1fab9cf363c37d09a32433bf2e8578bdb6b32",
+      "lineCount": 206,
+      "reviewedRanges": [
+        [
+          1,
+          206
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "src/user-raycast-workbench-selection.ts",
+      "purpose": "Fixed isolated-world own-document selected-text extraction, node/text budgets and Host currentness checks",
+      "sha256": "07a40010b3a884fcf9ed8fe2b14a5ee14b4a73cb6380afa53ec667f4913df267",
+      "lineCount": 53,
+      "reviewedRanges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "src/user-raycast-selection.ts",
+      "purpose": "Private selection request/text/Finder snapshot validation and read-channel adapter",
+      "sha256": "7ccd08395d67bacdd0b80b697555529b74620acaa89b6d15928e8bba26854828",
+      "lineCount": 49,
+      "reviewedRanges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "src/user-raycast-paste.ts",
+      "purpose": "Inert prepared Clipboard data, captured target authority, guarded publication/dispatch and receipt cleanup",
+      "sha256": "eac31b7a20438619bbb155ca56c8cf8028d3574b3b838f8c0b9d36c9f214901b",
+      "lineCount": 76,
+      "reviewedRanges": [
+        [
+          1,
+          76
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "src/user-raycast-mac-clipboard.ts",
+      "purpose": "Lazy packaged native bridge admission and inert preparation/publication receipt lifetime",
+      "sha256": "8190c9e4d23e4adef22683c6a261dc85464773b4e48fe461f78dd663cd112325",
+      "lineCount": 69,
+      "reviewedRanges": [
+        [
+          1,
+          69
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "src/user-raycast-clipboard-write.ts",
+      "purpose": "Private canonical text/HTML/file Clipboard wire validation, bounds and publication checks",
+      "sha256": "6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f",
+      "lineCount": 84,
+      "reviewedRanges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "src/user-raycast-files.ts",
+      "purpose": "Bounded canonical file path/options/filename snapshots used by file Paste content",
+      "sha256": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546",
+      "lineCount": 40,
+      "reviewedRanges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/trusted-raycast-paste-target.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "0e476d3d0ad91b2c1ba8ad085ba8d287731c836a866a96645b19cbc824ac08c0",
+      "lineCount": 93,
+      "reviewedRanges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/trusted-raycast-recovery.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "214667275467cb82e1f90cfc395ed93c0b7d15710b5095af89a022b957607230",
+      "lineCount": 12,
+      "reviewedRanges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-policy.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "ed2265812cc9451702f29e7a54e276602665de55bed689229d85a1ddaee11542",
+      "lineCount": 133,
+      "reviewedRanges": [
+        [
+          1,
+          133
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-target.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d",
+      "lineCount": 158,
+      "reviewedRanges": [
+        [
+          1,
+          158
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-read.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "a541aa7a70fc4917199aa10bb08883762120c452977db386d38ebe27f4fc0f23",
+      "lineCount": 177,
+      "reviewedRanges": [
+        [
+          1,
+          177
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-target.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "96425f37be8d218d00388a4d3d61164f96613f59e5615db765ac0bdb54b4edb5",
+      "lineCount": 152,
+      "reviewedRanges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-main.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0",
+      "lineCount": 127,
+      "reviewedRanges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-main.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "7add3a1fd76b9ec0b0d7def8d765ac0c242c309fcb37541441508609368a51b4",
+      "lineCount": 136,
+      "reviewedRanges": [
+        [
+          1,
+          136
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/trusted-raycast-native-effects.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "9fd57ca0078f265a913e06f66bcf467f8826d827edd32a82a611b9f9834a732f",
+      "lineCount": 577,
+      "reviewedRanges": [
+        [
+          1,
+          577
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    },
+    {
+      "path": "tests/trusted-raycast-installed-readiness.test.ts",
+      "purpose": "Shared own-window/native authority, lifecycle, compatibility and recovery regressions; exact static/executed subset noted below",
+      "sha256": "dbc914cc697cc0b5f05e77a18635220a0204420f4a1aa1c3bbb6490f06dcf54c",
+      "lineCount": 71,
+      "reviewedRanges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56"
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "scopeResolution": "These are actual own TockTutor browser-document selection/Paste integration paths. Optional extension internals are not a reason to exclude the captured window, document lifetime, Clipboard preparation and fixed isolated-world read authority. Seven source files and ten tests are fully read; this adds explicitly scoped coverage for dependencies previously outside the mechanical closure.",
+  "contractChecks": [
+    "Owned target capture occurs before launcher focus, binds WebContents/document epoch/URL, and rejects replacement/crash/destruction before and after asynchronous insertion or read. Same-document/subframe navigation preserves ownership.",
+    "Own-window selection executes fixed code only in isolated world1004 with no caller arguments or user gesture. It refuses password/unsupported inputs/iframes and bounds traversal before converting Selection to a string; encoded Unicode result bounds are checked again in Host.",
+    "Rich Paste prepares inert receipts, rechecks original action and target, writes once and dispatches paste before intentional show/focus. Every prepared receipt is discarded even when target/hide fails; invalidation blocks later publication.",
+    "Native bridge load is lazy, Main/macOS-only with exact packaged basename/type/ABI and methods. Unit tests call fake PreparedClipboardBridge instead; no addon is loaded.",
+    "Legacy external paste refuses unpreservable multiple-format Clipboard snapshots and preserves newer content, including identical plain text with changed format/bytes. It does not substitute Clipboard text for actual selected text.",
+    "Main fixtures exercise real SDK/command-owner flow but are static-only in this slice because they prepare/run isolated extension artifacts; native-effects file likewise mixes pure cases with artifact/TTS/network opt-ins."
+  ],
+  "verification": {
+    "report": ".beads/reports/2026-10-20-tocktutor-workbench-selection-parent-tests.json",
+    "tests": 79,
+    "pass": 79,
+    "fail": 0,
+    "rootPid": 920,
+    "cleanupVerified": true
+  },
+  "unverifiedConcerns": [
+    {
+      "area": "Native/browser selection and Paste",
+      "detail": "VM ranges and fake WebContents/Clipboard ports do not establish actual editor selection, Electron isolated-world behavior, native Clipboard restoration, Accessibility target capture or external-app focus. Required native acceptance remains open.",
+      "status": "Verification gap; no confirmed defect"
+    }
+  ],
+  "limitations": [
+    "No actual clipboard, cursor/keyboard/app control, external process selection, native helper or extension build occurred.",
+    "Six explicit pure/VM files executed; Main command-owner, mixed native-effects and installed-renderer-readiness test files were fully read but not run.",
+    "No claims about unrelated optional extension implementation internals or a sandbox for trusted plugin code."
+  ]
+}

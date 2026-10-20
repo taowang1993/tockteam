@@ -1,0 +1,62 @@
+{
+  "createdAt": "2026-10-20T02:00:53.923Z",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/sidebar-runtime-settings.test.ts tests/sidebar-preferences-http.test.ts tests/sidebar-browser-url.test.ts tests/sidebar.test.ts tests/skins.test.ts tests/update-button-state.test.ts",
+  "rootPid": 99244,
+  "pgid": 99244,
+  "result": {
+    "code": 0,
+    "signal": null
+  },
+  "summary": [
+    "ℹ tests 49",
+    "ℹ suites 0",
+    "ℹ pass 49",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 334.913959"
+  ],
+  "log": "/tmp/tocktutor-sidebar-settings-parent-tests-20261020.log",
+  "inputHashes": [
+    {
+      "path": "tests/sidebar-runtime-settings.test.ts",
+      "sha256": "4ee09f18480297c1c9b43422c81669ebbd65bdab320c2f43058aaf4362753e18",
+      "unchanged": true
+    },
+    {
+      "path": "tests/sidebar-preferences-http.test.ts",
+      "sha256": "10682a8aeff62bf2ea0cc25b7ae099d9580de76d98395ff6abbec2cfd6d166c5",
+      "unchanged": true
+    },
+    {
+      "path": "tests/sidebar-browser-url.test.ts",
+      "sha256": "6f5338d3129f12faa7e661e001a0451014c421723a993fce082817774e17cee5",
+      "unchanged": true
+    },
+    {
+      "path": "tests/sidebar.test.ts",
+      "sha256": "be9caa887c5bab831441bd5c9cff541c029f0c712d94e775cb2ceaade34530ff",
+      "unchanged": true
+    },
+    {
+      "path": "tests/skins.test.ts",
+      "sha256": "3df8036896df10d62226d62d986e11a21de78b5bdc620fcd0f952af2f1f30b3a",
+      "unchanged": true
+    },
+    {
+      "path": "tests/update-button-state.test.ts",
+      "sha256": "eba50dd0b08396d3f6b49de678027893168bfe55d4d9c982dc502e1460be647a",
+      "unchanged": true
+    }
+  ],
+  "cleanup": {
+    "verified": true,
+    "remaining": ""
+  },
+  "limitations": [
+    "Temporary filesystem and loopback HTTP server fixtures only; no app/browser/Electron/native helper or real Profile operation.",
+    "Color assertions are token arithmetic or CSS/source checks, not rendered appearance or all-theme screenshot verification."
+  ]
+}

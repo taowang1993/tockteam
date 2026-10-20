@@ -1,0 +1,1188 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "sourceReport": ".beads/reports/2026-10-20-tocktutor-scope-decisions.json",
+  "sourceReportSha256": "c4386b2eb06391c4bbeeb8cd4f992bcba7ea8a4fbb0824588e31b94698c41da9",
+  "status": "partial scope reconciliation; private provider source decisions remain pending",
+  "entries": [
+    {
+      "path": "src/launcher-command-fallbacks.ts",
+      "sha256": "7cf304f3debb7d6f6be3029982cbe7ccbf9ce4b8ae852b9dd966f45e36254913",
+      "disposition": "retain-in-scope",
+      "rationale": "Shared Launcher fallback-setting normalization; current callers include src/launcher-setting-keys.ts:2, src/launcher-settings-contract.ts:7, src/launcher-settings-defaults.ts:7, src/main.ts:222, src/user-raycast-launcher-search.ts:3. Its effect on TockTutor search/result fallback is not excluded by static edges, so retain conservatively.",
+      "scopeResolved": true
+    },
+    {
+      "path": "src/launcher-command-inputs.ts",
+      "sha256": "e7120e7059e4cdd87b8e4af76e2f402828563a30bbb84ecaa2ef0105c1362c8f",
+      "disposition": "retain-in-scope",
+      "rationale": "Generic Launcher command-input state, validation and action submission; current callers are src/launcher.ts:6, tests/launcher-command-inputs.test.ts:4. No direct TockTutor package import exists, but it is a shared Launcher action path, so retain pending parent confirmation of whether specialist actions can use it.",
+      "scopeResolved": true
+    },
+    {
+      "path": "src/launcher-core-search.ts",
+      "sha256": "c2c0e20271f0a30758c8d535601447762eee4ba1b24372010122cf3d6fd81d8e",
+      "disposition": "retain-in-scope",
+      "rationale": "Shared root Launcher search/result coordinator. TockTutor specialist results are projected through the Launcher flow; this shared coordinator owns query/result composition, result leases and action dispatch for the main/IPC path. Keep the shared path in scope.",
+      "scopeResolved": true
+    },
+    {
+      "path": "src/launcher-custom-browser-contract.ts",
+      "sha256": "0523ac826742608037c7a43f91f719ffcb8d370822a88e8ed02a95c228ea159b",
+      "disposition": "retain-in-scope",
+      "rationale": "External-browser configuration/policy ownership is ambiguous for TockTutor link flows. The current static callers are src/launcher-custom-browser.ts:5, src/launcher-custom-browser.ts:7, src/launcher-network-extensions.ts:4, src/launcher-settings-contract.ts:1 and there is no direct TockTutor package import; keep this security-adjacent boundary in scope until parent confirms the separately reviewed TockTutor navigation path fully owns the behavior.",
+      "scopeResolved": false
+    },
+    {
+      "path": "src/launcher-custom-browser.ts",
+      "sha256": "06e11b0b19181aed8837fce4a56eb83cd9406109d00728b4682fac985d2b85e5",
+      "disposition": "retain-in-scope",
+      "rationale": "External-browser configuration/policy ownership is ambiguous for TockTutor link flows. The current static callers are src/main.ts:209, tests/launcher-custom-browser.test.ts:6 and there is no direct TockTutor package import; keep this security-adjacent boundary in scope until parent confirms the separately reviewed TockTutor navigation path fully owns the behavior.",
+      "scopeResolved": false
+    },
+    {
+      "path": "src/launcher-ranking.ts",
+      "sha256": "e994aad74043ecd352761e7d385aba556b13527ed858c1c816cdd92f37f5cff2",
+      "disposition": "retain-in-scope",
+      "rationale": "Shared result-ranking module consumed by the root search coordinator and persistence layer. TockTutor specialist result ordering may pass through this common path; retain it with the shared search contract.",
+      "scopeResolved": true
+    },
+    {
+      "path": "src/trusted-raycast-native.ts",
+      "sha256": "028e30b406d166a9ce8745c332f1fab9cf363c37d09a32433bf2e8578bdb6b32",
+      "disposition": "retain-in-scope",
+      "rationale": "Native selection/clipboard authority owner imported by the Host and Workbench-related integration tests. Parent explicitly retained shared selection/native channels; keep this owner in scope even though TockTutor has no direct package import edge.",
+      "scopeResolved": true
+    },
+    {
+      "path": "tests/trusted-raycast-installed-readiness.test.ts",
+      "sha256": "dbc914cc697cc0b5f05e77a18635220a0204420f4a1aa1c3bbb6490f06dcf54c",
+      "disposition": "retain-in-scope",
+      "rationale": "The assertions target the Raycast installed-renderer readiness flow, but the test imports the shared Launcher preload bridge and readiness is an explicit TockTutor boundary. Retain conservatively; parent can narrow if the separate Launcher window/readiness tests fully cover TockTutor.",
+      "scopeResolved": true
+    },
+    {
+      "path": "tests/trusted-raycast-native-effects.test.ts",
+      "sha256": "9fd57ca0078f265a913e06f66bcf467f8826d827edd32a82a611b9f9834a732f",
+      "disposition": "retain-in-scope",
+      "rationale": "This test exercises the shared native clipboard/selection channel through src/trusted-raycast-native.ts. The feature-specific setup does not remove the shared authority contract; retain.",
+      "scopeResolved": true
+    },
+    {
+      "path": "tests/trusted-raycast-paste-target.test.ts",
+      "sha256": "0e476d3d0ad91b2c1ba8ad085ba8d287731c836a866a96645b19cbc824ac08c0",
+      "disposition": "retain-in-scope",
+      "rationale": "This test exercises the shared native clipboard/selection channel through src/trusted-raycast-native.ts. The feature-specific setup does not remove the shared authority contract; retain.",
+      "scopeResolved": true
+    },
+    {
+      "path": "tests/trusted-raycast-recovery.test.ts",
+      "sha256": "214667275467cb82e1f90cfc395ed93c0b7d15710b5095af89a022b957607230",
+      "disposition": "retain-in-scope",
+      "rationale": "This test directly imports src/launcher-specialists.ts, the reviewed TockTutor/TockCoder result projection and active-runtime destination dispatcher. It is a concrete TockTutor-adjacent integration edge, so retain.",
+      "scopeResolved": true
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-main.test.ts",
+      "sha256": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0",
+      "disposition": "retain-in-scope",
+      "rationale": "This test exercises the shared native clipboard/selection channel through src/trusted-raycast-native.ts. The feature-specific setup does not remove the shared authority contract; retain.",
+      "scopeResolved": true
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-main.test.ts",
+      "sha256": "7add3a1fd76b9ec0b0d7def8d765ac0c242c309fcb37541441508609368a51b4",
+      "disposition": "retain-in-scope",
+      "rationale": "This test exercises the shared native clipboard/selection channel through src/trusted-raycast-native.ts. The feature-specific setup does not remove the shared authority contract; retain.",
+      "scopeResolved": true
+    },
+    {
+      "path": "src/user-raycast-workbench-selection.ts",
+      "sha256": "07a40010b3a884fcf9ed8fe2b14a5ee14b4a73cb6380afa53ec667f4913df267",
+      "disposition": "retain-in-scope",
+      "rationale": "Parent explicitly called out user-raycast-workbench and shared clipboard/selection boundaries; this path is directly related to the trusted native selection/paste owner or its tests, but the current static graph does not demonstrate a direct TockTutor package call. Retain for parent resolution rather than preserve the stale outside-closure exclusion based only on naming. No implementation review credit is claimed.",
+      "scopeResolved": false
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-policy.test.ts",
+      "sha256": "ed2265812cc9451702f29e7a54e276602665de55bed689229d85a1ddaee11542",
+      "disposition": "retain-in-scope",
+      "rationale": "Parent explicitly called out user-raycast-workbench and shared clipboard/selection boundaries; this path is directly related to the trusted native selection/paste owner or its tests, but the current static graph does not demonstrate a direct TockTutor package call. Retain for parent resolution rather than preserve the stale outside-closure exclusion based only on naming. No implementation review credit is claimed.",
+      "scopeResolved": false
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-target.test.ts",
+      "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d",
+      "disposition": "retain-in-scope",
+      "rationale": "Parent explicitly called out user-raycast-workbench and shared clipboard/selection boundaries; this path is directly related to the trusted native selection/paste owner or its tests, but the current static graph does not demonstrate a direct TockTutor package call. Retain for parent resolution rather than preserve the stale outside-closure exclusion based only on naming. No implementation review credit is claimed.",
+      "scopeResolved": false
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-read.test.ts",
+      "sha256": "a541aa7a70fc4917199aa10bb08883762120c452977db386d38ebe27f4fc0f23",
+      "disposition": "retain-in-scope",
+      "rationale": "Parent explicitly called out user-raycast-workbench and shared clipboard/selection boundaries; this path is directly related to the trusted native selection/paste owner or its tests, but the current static graph does not demonstrate a direct TockTutor package call. Retain for parent resolution rather than preserve the stale outside-closure exclusion based only on naming. No implementation review credit is claimed.",
+      "scopeResolved": false
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-target.test.ts",
+      "sha256": "96425f37be8d218d00388a4d3d61164f96613f59e5615db765ac0bdb54b4edb5",
+      "disposition": "retain-in-scope",
+      "rationale": "Parent explicitly called out user-raycast-workbench and shared clipboard/selection boundaries; this path is directly related to the trusted native selection/paste owner or its tests, but the current static graph does not demonstrate a direct TockTutor package call. Retain for parent resolution rather than preserve the stale outside-closure exclusion based only on naming. No implementation review credit is claimed.",
+      "scopeResolved": false
+    },
+    {
+      "path": ".agents/uiux/tocktutor/latest-captures/2026-10-06/proof.json",
+      "sha256": "a84bb96bd2df54bd436c387739b7d0968f7f2cef11979edb2a23814309098fc7",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Metadata was extracted only; the generated proof JSON was not treated as source code or fresh verification.",
+      "producerMetadata": {
+        "producerDescription": "Historical TockTutor capture-run proof manifest; exact producer script/commit hash is not recorded in this JSON.",
+        "producerSourceHash": null,
+        "captureDate": "2026-10-06",
+        "captureReceiptSha256": "971788245f148b11f66910d1740d8d6511ae2466ed672f4addde22c532924318",
+        "sourceBuildProofSha256": "7e18460a5835cd440234c542bba20e13a5c57611a76d294cf4b23b390d585a30",
+        "captures": [
+          {
+            "path": "command-palette.png",
+            "sha256": "90650bc0fdc23429e67f836047f7d36ca86cc4d22b591ea1938d77bc639e3002",
+            "route": "/tocktutor/One.md",
+            "mode": "Command Palette"
+          },
+          {
+            "path": "empty-tab.png",
+            "sha256": "82afbffae966c9fb45e34110397310aa24cbe419c99276e243e84ad18fe9aee9",
+            "route": "/tocktutor",
+            "mode": "Empty New Tab"
+          }
+        ],
+        "acceptance": {
+          "humanVisual": false,
+          "fullFlow": false,
+          "installed": false
+        }
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".agents/uiux/tocktutor/utility-proof.json",
+      "sha256": "632e61954b3bbc5d3549eb5f8b11ae7f15497719b4617e9db4d232d04c3d3a37",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Metadata was extracted only; the generated proof JSON was not treated as source code or fresh verification.",
+      "producerMetadata": {
+        "producerDescription": "Historical TockTutor utility/capture proof manifest; exact producer script hash is not recorded in this JSON.",
+        "producerSourceHash": null,
+        "capturedAt": "2026-09-10",
+        "statusDescription": "Historical evidence; screenshot paths have been replaced by the complete content-alignment recapture.",
+        "supersededBy": ".agents/uiux/tocktutor/content-alignment.json",
+        "captureRuns": [
+          "tocktutor-neutral-recapture-0hQIh9",
+          "tocktutor-tag-tab-capture-NF19Ye"
+        ],
+        "captureCommit": "tutor@f7c56a5e",
+        "sourceFixtureSha256": "sha256:a487cc40dd7e711233a178c2b7bda7620dfaddcd9e50f4bee9f17d2d7b208284",
+        "sourceCaptureSha256": "sha256:a487cc40dd7e711233a178c2b7bda7620dfaddcd9e50f4bee9f17d2d7b208284"
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-09-19T04-25-32-873Z.yml",
+      "sha256": "af4074e397a2f8bf58ab8415f8086d159e9d4250f3a779e5dac798c5f14deab6",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-09-19T04-25-32-873Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-09-19T04-41-04-372Z.yml",
+      "sha256": "af4074e397a2f8bf58ab8415f8086d159e9d4250f3a779e5dac798c5f14deab6",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-09-19T04-41-04-372Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-09-19T08-54-44-763Z.yml",
+      "sha256": "af4074e397a2f8bf58ab8415f8086d159e9d4250f3a779e5dac798c5f14deab6",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-09-19T08-54-44-763Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-09-19T08-57-20-688Z.yml",
+      "sha256": "af4074e397a2f8bf58ab8415f8086d159e9d4250f3a779e5dac798c5f14deab6",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-09-19T08-57-20-688Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-09-19T09-10-03-890Z.yml",
+      "sha256": "470d744d77a65b0b79355bada70e6b7ed7df971f66c7a8bb32d99a535780af54",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-09-19T09-10-03-890Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-09-19T09-10-15-367Z.yml",
+      "sha256": "af4074e397a2f8bf58ab8415f8086d159e9d4250f3a779e5dac798c5f14deab6",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-09-19T09-10-15-367Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-09-19T09-13-59-405Z.yml",
+      "sha256": "af4074e397a2f8bf58ab8415f8086d159e9d4250f3a779e5dac798c5f14deab6",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-09-19T09-13-59-405Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-05T13-43-56-884Z.yml",
+      "sha256": "00e1201879ca13f40ce556b23832ff8db28ce0977034dba26f745bef21723d1a",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-10-05T13-43-56-884Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-05T13-47-35-130Z.yml",
+      "sha256": "00e1201879ca13f40ce556b23832ff8db28ce0977034dba26f745bef21723d1a",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-10-05T13-47-35-130Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-05T15-00-00-957Z.yml",
+      "sha256": "00e1201879ca13f40ce556b23832ff8db28ce0977034dba26f745bef21723d1a",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-10-05T15-00-00-957Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-05T15-19-59-181Z.yml",
+      "sha256": "00e1201879ca13f40ce556b23832ff8db28ce0977034dba26f745bef21723d1a",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-10-05T15-19-59-181Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-05T15-40-30-518Z.yml",
+      "sha256": "00e1201879ca13f40ce556b23832ff8db28ce0977034dba26f745bef21723d1a",
+      "disposition": "historical-generated-evidence",
+      "rationale": "Snapshot content was not opened or treated as fresh browser evidence.",
+      "producerMetadata": {
+        "producerDescription": "Playwright CLI page snapshot serialized under .playwright-cli (producer inferred from path).",
+        "producerSourceHash": null,
+        "captureTimestampFromPath": "2026-10-05T15-40-30-518Z",
+        "applicationSourceHash": null
+      },
+      "sourceCodeReadingCredit": false,
+      "freshProductProofCredit": false
+    },
+    {
+      "path": "scripts/launcher-extension-settings-proof.mts",
+      "sha256": "7cb35c18f1b91cacaa3c7e18cb1fa1187598d7717b4b6945aba15015a0ac09cc",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/tailwind.mjs, src/launcher-persistence.ts, src/launcher-local-extensions.ts, src/trusted-raycast-manager.ts, src/trusted-raycast-trust.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/ueli/check-package-feasibility.mjs",
+      "sha256": "f17b907e52f75ef58952c5ec017666f14f3feb0372fd8f56b0196de5b0c2a7cd",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Standalone Ueli feasibility probe with no runtime TockTutor caller. Current inbound static edges are tests/ueli-package-feasibility.test.ts:11; retain the dedicated feasibility test/script as historical research only, outside implementation review.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/ueli/desktop-release-contract.json",
+      "sha256": "bea9f7505d1382ee2ea672199067ec518f388ed11107c9794624f8a1eef634ce",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Standalone Ueli feasibility contract with no runtime TockTutor caller. Current inbound static edges are none; retain the dedicated feasibility test/script as historical research only, outside implementation review.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-argument-proof.mjs",
+      "sha256": "cbc6fd90ef97647e4b9d741fa4bc97704a68f5478a7d5c52ea9512531cc79a95",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-search-dropdown-proof.mjs, scripts/capture-tocktutor.mjs, src/user-raycast-install.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-command-metadata-proof.mjs",
+      "sha256": "24677501da191cde777057d648877b49bff88d27d2030105eba3d0b1a202e55e",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-argument-proof.mjs, scripts/user-raycast-search-dropdown-proof.mjs, scripts/capture-tocktutor.mjs, scripts/user-raycast-proof-waits.mjs, src/user-raycast-install.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-command-owner-proof.mjs",
+      "sha256": "2f00f5f0e4ce1f6a7b38c0a6a447518184c4649c6a2d0ddfd5ae7088b4571509",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-argument-proof.mjs, scripts/user-raycast-search-dropdown-proof.mjs, scripts/user-raycast-command-metadata-proof.mjs, scripts/capture-tocktutor.mjs, src/user-raycast-install.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-common-shortcuts-proof.mjs",
+      "sha256": "6964f66c043531b31e6f2c296b69bf14ed592cdcb1930908bc8384890e1985d8",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-open-action-proof.mjs, scripts/tailwind.mjs, scripts/capture-tocktutor.mjs, scripts/user-raycast-proof-waits.mjs, src/user-raycast-common-shortcuts.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-detail-link-proof.mjs",
+      "sha256": "38e0babba12e7ffcfb3e7cc3f25860a647bc84f76076341b0045512711589c05",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-detail-markdown-proof.mjs, scripts/capture-tocktutor.mjs, src/trusted-raycast-compat-api.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-detail-markdown-proof.mjs",
+      "sha256": "539a98f2844634f8500a0d8200ce79f77b16fc4b9701854f1dca85ed8db2de33",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-grid-proof.mjs, scripts/tailwind.mjs, scripts/capture-tocktutor.mjs; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-file-picker-proof.mjs",
+      "sha256": "3d67735530f2986ad05da2b6fc3e5f0b5fbcec758a2a9ad0ec35eec8f3f26978",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-argument-proof.mjs, scripts/user-raycast-search-dropdown-proof.mjs, scripts/capture-tocktutor.mjs, scripts/user-raycast-proof-waits.mjs, src/user-raycast-install.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-grid-proof.mjs",
+      "sha256": "bf332f68810883119e2a7a20ff5a23ee5dbc9a47225a6031b81873920ccbcd83",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/tailwind.mjs, scripts/capture-tocktutor.mjs, src/trusted-raycast-compat-api.ts, src/user-raycast-svg.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-installation-proof.mjs",
+      "sha256": "021247f20d08192e252f11cd28cbd7839f8b68dd654c6d5f178d7b7ac9588aa7",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-command-owner-proof.mjs, scripts/user-raycast-search-dropdown-proof.mjs, scripts/user-raycast-proof-waits.mjs, scripts/capture-tocktutor.mjs, src/user-raycast-install.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-open-action-proof.mjs",
+      "sha256": "dc0b6381b87130ccdf1e602f92fac69387ac6667e1bd8d11ce07eb9759caad84",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-build.mjs, scripts/user-raycast-detail-link-proof.mjs, scripts/capture-tocktutor.mjs, scripts/user-raycast-proof-waits.mjs, src/user-raycast-install.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-open-with-proof.mjs",
+      "sha256": "3c56a93f09eaa2a438ef681017677a7174791b556e43b2f4c4d2fb3e152e07e1",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-open-action-proof.mjs, scripts/capture-tocktutor.mjs, scripts/user-raycast-proof-waits.mjs, scripts/tailwind.mjs, src/user-raycast-install.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "scripts/user-raycast-search-dropdown-proof.mjs",
+      "sha256": "3183cfc534c41ab0851a0be430c36663c06087f0838b913bd9df2357f1b90d40",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated feature proof/build harness for the Raycast or Launcher extension UI. Its local dependencies are scripts/user-raycast-open-with-proof.mjs, scripts/user-raycast-open-action-proof.mjs, scripts/tailwind.mjs, scripts/capture-tocktutor.mjs, src/user-raycast-install.ts; this is not the TockTutor capture harness. Shared TockTutor capture/build helpers remain independently in scope.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/fixtures/user-raycast-action-panel.ts",
+      "sha256": "1fa53b1b29ae7505636bd24a8d720a85d9b053e1824d6e4bb9f3e34c51edd0e1",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Raycast action-panel fixture consumed by Raycast-specific tests (tests/user-raycast-action-panel-boundaries.test.ts:3, tests/user-raycast-action-panel-build.test.ts:6, tests/user-raycast-action-panel-renderer.test.ts:4, tests/user-raycast-calendar-renderer.test.ts:3, tests/user-raycast-date-controls-renderer.test.ts:6); no production/TockTutor caller is present.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/trusted-raycast-grid.test.ts",
+      "sha256": "6e7d9758f8da828bc47e95533914adb90d414fafd71b55154dc9901f1d3cb06c",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/ueli-package-feasibility.test.ts",
+      "sha256": "6d12ccf4d82e7325d1d621f062ad4a615e4dd9f542d691a6737f9b549039dbae",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Dedicated Ueli package-feasibility test. Its only product-like dependency is the paired feasibility script; it has no TockTutor runtime or shared host/UI caller.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-action-images.test.ts",
+      "sha256": "8e843202d55611eaf3d08d8b95ede9e9ef8893d2279b0f607c202de50533d062",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-unhidden-alert.ts, src/user-raycast-renderer.ts, src/user-raycast-image-tint.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-action-panel-runtime.test.ts",
+      "sha256": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-command-owner.ts, src/user-raycast-contract.ts, src/user-raycast-manager.ts, src/launcher-preload-bridge.ts, src/user-raycast-renderer.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "sha256": "57499dd152fda7339213a2193f73789eb39898a552604741867eb8aa255efd76",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts, src/user-raycast-common-shortcuts.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-action-style.test.ts",
+      "sha256": "a496bda42071e75481b43f70b22989ac6718ad261df8bcd234824dbfbb13ed03",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-alert-api.test.ts",
+      "sha256": "3bbff39571ebf7f734fb1f3df911e8665d33670ed88d93ad6e947a64d38c7779",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-alert-document.test.ts",
+      "sha256": "7a4dc1b1a6e3d087c2894c735649235c89ae468ede742f65fd22b324f9cb8b99",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-alert-contract.ts, src/user-raycast-alert-document.ts, src/user-raycast-alert-renderer.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-alert-image-document.test.ts",
+      "sha256": "35c23046549fcd5f8be67a5700e2599e566de17e97d9a46710437a5027c5622e",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-alert-contract.ts, src/user-raycast-alert-document.ts, src/user-raycast-alert-renderer.ts, src/user-raycast-image-tint.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-alert-main.test.ts",
+      "sha256": "f995de0d03b44c5eda625851508166d646dbc731140ca09e71751c36eafa4778",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-alert-document.ts, src/user-raycast-alert-contract.ts, scripts/user-raycast-argument-proof.mjs; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-alert-reset.test.ts",
+      "sha256": "c9293898a7a541a4c11258bd52967d1b242ec3cc0b736d6083b9062b541cbbe9",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/launcher-preload-bridge.ts, src/user-raycast-contract.ts, src/user-raycast-install.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-alert-runtime.test.ts",
+      "sha256": "23acf3775d667c1c602fc4a2ea6a653ee7c1b5839e46236b30883f57349892a3",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-command-owner.ts, src/user-raycast-alert-document.ts, src/user-raycast-alert-art-renderer.ts, src/user-raycast-alert-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-appearance.test.ts",
+      "sha256": "a8572469d23dcb0947acc18dfa0ce05a9e03cd2507503e40aa757b71c18a3545",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target Raycast test fixtures; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-child.test.ts",
+      "sha256": "bf242a1c7c0d9477fc5165aee0f3dd301397bd82162eca231b453125f2080b44",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-contract.ts, src/user-raycast-application-lookup.ts, src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-applications.test.ts",
+      "sha256": "f60a9580da3e2d00edacee2a4466112cf62a8a4feef8f5752dcfac7b014e2de8",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-contract.ts, src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-argument-renderer.test.ts",
+      "sha256": "85a5cd1aaad8fdb308e6ba292180f217b9051a9d50866a6c2ccc1ab4685201f9",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-builtin-images.test.ts",
+      "sha256": "4ce36f3659f8380cbf004030adbe14b2d4ff7cd253ec66ad92ad4d61ff7b8263",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-image-constants.ts, src/user-raycast-image-assets.ts, src/user-raycast-grid-content.ts, src/user-raycast-svg.ts, src/user-raycast-svg-content.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-clipboard-api.test.ts",
+      "sha256": "f44500aff6b6240593aa85b1fb62e2198cf4916ce27573978c04048b78f5e78b",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-clipboard-write-api.test.ts",
+      "sha256": "53a6226d80f0db6ecf549f47419c35a04c54ec9d003ed4b1a26c15b5258d2745",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "sha256": "8b70857d21a22a1fee5a478dc011379c5cb293cc742c1f9db0a7cd19b9aaf79e",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-unhidden-alert.ts, src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-command-launch-api.test.ts",
+      "sha256": "e7914c7202e3b35dc10f55ff6005625ba57641746cf95ee31f75a15986063343",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-launch.ts, src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-command-metadata-api.test.ts",
+      "sha256": "1ada84e740d73bf0fc50e56004f4f08405b7585b2703b3d416ee3c7d6dd44271",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-command-metadata-renderer.test.ts",
+      "sha256": "39dd962337d592c8d2a5daf33c86ed3fb59b5e3e4b542d6bf4e5d4ff28c377ee",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-command-owner-renderer.test.ts",
+      "sha256": "79718118b035bd860f69551dfb6eecb2c0cc7ce308292a5de1fb0a6e626d3502",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/user-raycast-contract.ts, src/launcher-preload-bridge.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-common-shortcuts.test.ts",
+      "sha256": "5dfab8840a45f031ed15224cdb1a98e2964ffbca592ee80343c7edeefd888553",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-date-controls-runtime.test.ts",
+      "sha256": "8c57694cb37bf701ed8ea9f83803c684207511a0eea035babf93fc21b43b01fd",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-command-owner.ts, src/user-raycast-contract.ts, src/user-raycast-manager.ts, src/launcher-preload-bridge.ts, src/user-raycast-renderer.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-date-expression-renderer.test.ts",
+      "sha256": "e65854e5f9289ec683615c2945217c4b919882fd493e6f937850490e755274b4",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-date-expression.ts, src/user-raycast-date-renderer.ts, tests/fixtures/user-raycast-action-panel.ts, src/launcher-user-raycast-fields.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-date-expression-runtime.test.ts",
+      "sha256": "abaa28c50c6cb43f23e23c241a325695a8caa3a23e78f137c622dc466328920d",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-command-owner.ts, src/user-raycast-contract.ts, src/user-raycast-manager.ts, src/launcher-preload-bridge.ts, src/user-raycast-renderer.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-date-suggestions.test.ts",
+      "sha256": "447f5ad12b07b76ab584f4d201d1f42f5df443fba57efcc7e3a46e6c59198263",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-date-renderer.ts, src/user-raycast-date-expression.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-deep-link-ingress.test.ts",
+      "sha256": "6147598607ee0854005b34fa4313d184e7878a8415936a4ddc91efc97fffc9c9",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-deep-link-proof.mjs, src/user-raycast-deep-link.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-deep-link.test.ts",
+      "sha256": "8529f1e3b707d4ee4689051a0cf996405e19e6374ae43375f00ad3811241a99f",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-deep-link.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-detail-images-renderer.test.ts",
+      "sha256": "e302acb89c62c1049b97559db6d74b47461885dd8635e04be4dd6c1d74a94dc9",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-unhidden-alert.ts, src/user-raycast-renderer.ts, src/user-raycast-image-tint.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-detail-link-renderer.test.ts",
+      "sha256": "76ae28f38e4127cea287cb27f6d44c3f8f76f4ad368bc41f70fc2187fa510eb7",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/user-raycast-manager.ts, src/launcher-preload-bridge.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-detail-link.test.ts",
+      "sha256": "4bde830a7494e5e7a14d948f070fa882a82fbdd71c3d94b2de1dc491bc46a65f",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, src/user-raycast-install.ts, src/user-raycast-manager.ts, src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-detail-markdown-proof.test.ts",
+      "sha256": "9a2349a44f3635104505a621ab003a71451fb81b7a92576563e8de7a5d5a9122",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target Raycast test fixtures; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-detail-markdown.test.ts",
+      "sha256": "32938ed60b0ad9b27a1d28f0fc4e825bb177136531d3071b1a38781f8f8f9955",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/user-raycast-detail-markdown.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-detail-proof.test.ts",
+      "sha256": "6816b25a747d2d77bb725d806ae38b409fb25ad7f4681e43205cb20cbb8b85b3",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target Raycast test fixtures; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-detail-renderer.test.ts",
+      "sha256": "912d8218daf711da7cb4cb37c5455690506349cb7a1cad76a38ff6ebb697d11c",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-unhidden-alert.ts, src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+      "sha256": "7029bfb6598c7003ea3a9ff64d00b653d3019719f0f8ac5d23664555854605a5",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-unhidden-alert.ts, src/user-raycast-renderer.ts, src/user-raycast-image-tint.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-empty-images-renderer.test.ts",
+      "sha256": "f1542db91b88b2f4faf7a9d94887434734aac59171b2c50cae060e6f8ff330a1",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-unhidden-alert.ts, src/user-raycast-renderer.ts, src/user-raycast-image-tint.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-field-focus.test.ts",
+      "sha256": "26e5995e07f76bafb07dbac954a8248ab682ce9401e9078cbeb72b2149f5fc2d",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/launcher-user-raycast-fields.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-finder-selection-api.test.ts",
+      "sha256": "d929df34f87502a6ccd0da9af9903499021a723ac9c5c78fe6fdb3c6c2873af5",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-activation.test.ts",
+      "sha256": "4b79e43a2a601bb8c4c9d7f9227e055ae3b29fb867e937aa4add020c4c86fe90",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "sha256": "b7aced2dfb0c6e2e3cf3bd74e449708eb972652ecba96569a3cc66f5171797ee",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/user-raycast-image-tint.ts, src/launcher-preload-bridge.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-date-renderer.test.ts",
+      "sha256": "92bbca4ed448310631aa1ebb1215693284bfe637604da84d3a632ff9f968860b",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-date-reset.test.ts",
+      "sha256": "dd0f7d034a0595b7f620483296383b616f9894963f8d88b2b425d8b85b71309d",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, src/user-raycast-install.ts, src/user-raycast-manager.ts, src/user-raycast-renderer.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-entry-focus.test.ts",
+      "sha256": "b1f8bb3f4c8b087da497b29e7f9b7357f4645144ad5987048e5a3c37cc6b8d63",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-files-renderer.test.ts",
+      "sha256": "c02136c339d4daa7098a22ee99fa0a7b22966eb8e74023af2a279d7b5f7bbe31",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-files.test.ts",
+      "sha256": "7b2ff57e5546aa3508717807c110f2a99dc1f610b5a807088f09ee777f326618",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, src/user-raycast-install.ts, src/user-raycast-manager.ts, src/user-raycast-files.ts, src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-navigation.test.ts",
+      "sha256": "447038e11118e421bf65378e8813f68d80e79179a93af9f65a7601126ad37cea",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-presentation.test.ts",
+      "sha256": "842409dff375a8c91a08d654145f3125bd365cc2dc8d32027973dbac8a3a0a12",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, src/user-raycast-install.ts, src/user-raycast-manager.ts, src/user-raycast-renderer.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-form-renderer.test.ts",
+      "sha256": "f54f37c9b029b12b24a1655cb866911201962d9caf8b01fd6af03c09f3c56e17",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-grid-accessory-renderer.test.ts",
+      "sha256": "0b02b8ce9aab8edb069297910ccd8d28abd22b5b8a876d17f4948943c58dc22f",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/user-raycast-image-tint.ts, src/launcher-preload-bridge.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "sha256": "7b7039b7666421a3dbe8a1ea45b8b234a26ccf98870ccebfb47e39c586617cc4",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-unhidden-alert.ts, src/user-raycast-renderer.ts, src/user-raycast-grid-content.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-grid-images.test.ts",
+      "sha256": "01b450d0786ab76622c7db5bff66dd30aa98c526d3cd4efb5aada052dcb853e9",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, src/user-raycast-image-assets.ts, src/user-raycast-grid-content.ts, src/user-raycast-svg.ts, src/user-raycast-install.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-hud-api.test.ts",
+      "sha256": "327d389a6072444591520d5499669414159803671a814f23c8cdc4e42e3deb69",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-hud-document.test.ts",
+      "sha256": "15271a6a6614620de643a0b7f8f0552c6d7655f7527b52a2e6b2d01bac7d96f1",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-hud-document.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-hud-launcher.test.ts",
+      "sha256": "3fbd614e8605e390d78f9e8da8f540463ec554615952237b525abafc6c4f9ca5",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/launcher-contract.ts, src/user-raycast-manager.ts, src/user-raycast-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-image-api.test.ts",
+      "sha256": "cf6c0bf06f45fdf53a7e41ff863a318d37e59c565491855fe11a899f0841f414",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-image-browser-palette.test.ts",
+      "sha256": "e0cda9eeff8f8f808a9c275a6060fd8284e9bb66332e60ec755f83c296d9f644",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-image-browser-palette.ts, src/user-raycast-grid-content.ts, src/user-raycast-svg-content.ts, src/user-raycast-image-tint.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-image-color-modern.test.ts",
+      "sha256": "b3d482f3f52252ffee281da490f5dc1d7fb0046c7ad3903083d19daec713a621",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-image-color.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-image-resource-fallback.test.ts",
+      "sha256": "3bf4e62eda40ee2206e226709668f42c25df4c6b44f084ac46a608191509091c",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, src/user-raycast-install.ts, src/user-raycast-manager.ts, src/user-raycast-item-icon.ts, src/user-raycast-grid-image-renderer.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-installation-renderer.test.ts",
+      "sha256": "a4798474b34838e2a0ab00cdf238080f5e9d5c615816d69de81e5c8d8e3ce95f",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts, src/user-raycast-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-launch-context.test.ts",
+      "sha256": "d39dd00cd6ad6797ee8e7822a7e492f33c98e2b35cca70481f14babbe53812c5",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target Raycast test fixtures; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-child.test.ts",
+      "sha256": "fa17a957c051594d81ca68c65c62d3c6e0b31540c07c00cd0d3a4f3da6182dfe",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, src/user-raycast-install.ts, src/user-raycast-manager.ts, src/user-raycast-list-accessory-renderer.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+      "sha256": "df98358b59cd9d45bed48453f520a33914947c17c091229849589903d11e0d6e",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/user-raycast-image-tint.ts, src/user-raycast-list-accessory-renderer.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-list-image-child.test.ts",
+      "sha256": "7d787258b079c0c3acfc2ae3961d5a1c60aa2f2255b9ad2bb3d4afbe937ddec3",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, src/user-raycast-install.ts, src/user-raycast-manager.ts, src/user-raycast-item-icon.ts, src/user-raycast-grid-content.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-list-images.test.ts",
+      "sha256": "46bba98278450734eda8fd935ddee323778d7b04c5eb0e66aada89e174093b1f",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target tests/fixtures/user-raycast-unhidden-alert.ts, src/user-raycast-renderer.ts, src/user-raycast-image-tint.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-markdown-images-renderer.test.ts",
+      "sha256": "003b858ce2a15a19d3964a7430b4e576d91b7dd7c626da9e8dff0abd45920e22",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/user-raycast-image-tint.ts, src/launcher-preload-bridge.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-markdown-links-renderer.test.ts",
+      "sha256": "965c86b6b79705ac895c22b57ed576ac4740f0f9120758f4c6da24edbeb0820b",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-markdown-tables-renderer.test.ts",
+      "sha256": "0ef68db3319f4b867ff838899e23d0a35fb1cdaa2175496b008e826e02eff421",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-navigation-renderer.test.ts",
+      "sha256": "bf80ecec2eb6447eec1cc43f18391c11703c6e39a75a166827f6ffdec73d0c07",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-open-with-api.test.ts",
+      "sha256": "70cb033236cb97fbfc991d622be5fd7405d4ad8ff4b8be229ed159c298fa21c3",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-owned-glyphs.test.ts",
+      "sha256": "8722d382861098851c7e2b697921dfc6182d9f01dc511fdd1aa8532b78ee871d",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-owned-glyphs.mjs, src/user-raycast-svg.ts, src/user-raycast-svg-content.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-paste-api.test.ts",
+      "sha256": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-pick-date-renderer.test.ts",
+      "sha256": "8934b4319628cccc8cdf6465f562231ee102028c65f09359a909065ac696b2bc",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-pick-date.test.ts",
+      "sha256": "f187b954dd4c566c99711a5bff7eeb415d19f6ee8f1f34d6cfcf057a7d96a2f2",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-contract.ts, src/user-raycast-install.ts, src/user-raycast-manager.ts, scripts/user-raycast-build.mjs, src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-preferences-dialog.test.ts",
+      "sha256": "56396b467d47d76d0221f2fb4ff48a68beb7b5f425efac31599b507fbb7ac785",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/launcher-user-raycast-preferences.ts, src/launcher-preload-bridge.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-preferences-editor-readiness.test.ts",
+      "sha256": "36e2ad76c00872a2f8890230efc429141aa0c91e1ef54abce65b941084137d98",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/launcher-user-raycast-preferences.ts, src/launcher-preload-bridge.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-preferences-open-api.test.ts",
+      "sha256": "82d2d44da9d39202c72d010a8d53d8cf20f735dae7a07308e333220790e68ece",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-preferences-open-proof.test.ts",
+      "sha256": "a334f68840434412c106811031b96cc99b1bab4ee1b0a354aaeead809052b423",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, scripts/user-raycast-argument-proof.mjs, src/user-raycast-install.ts, src/user-raycast-catalog.ts, src/user-raycast-install-selection.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-preferences-renderer.test.ts",
+      "sha256": "e11e6c2fae8ce5003f16986e36a1d9ea644e0c9a113ecaabecec3d5fef917cbd",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-lifecycle.test.ts",
+      "sha256": "ac73463bc8265bb55e579043c983a577458dbf3f0814a7ce75890d998ca5491e",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/launcher-user-raycast-refresh-settings.ts, src/user-raycast-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-refresh-settings-renderer.test.ts",
+      "sha256": "e598ed7b33e7544b2c41215b1d25a974dcf7fbec85340a9ff442c5df72e4f550",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts, src/user-raycast-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-remote-image-packets.test.ts",
+      "sha256": "c42156e3b9703670c38a6ae78a07d4d70b7794588423809b1636b950d14ed207",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-grid-content.ts, src/user-raycast-grid-image-renderer.ts, src/user-raycast-item-icon.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-renderer.test.ts",
+      "sha256": "fb5b3066c9e3ceb50551dd942203221a9894bf17d7a6c7c5fdc95b4cfde663b6",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-api.test.ts",
+      "sha256": "ec4aee15d111872bc45b2645661c907e3759e0b13df06df4b271479e62c7c856",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "sha256": "472e6bb369fe708e6fee64958edbc6b18dd9e3f7058fa7a1d82018f1254b064f",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts, src/user-raycast-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-selection-api.test.ts",
+      "sha256": "3f59ebcfc834f3f009127a3e79063d0ca83105dbaf818f541957c014a659723f",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-svg.test.ts",
+      "sha256": "4ae82f046b7bc7a732e3a6fb072d824000a0444955c5fc5bddcde0aa21dcd3fe",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-grid-content.ts, src/user-raycast-svg.ts, src/user-raycast-svg-content.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-text-size.test.ts",
+      "sha256": "aa6486218174c32e81d899c93463b2bf9f53c1c0799ab9c172f40dec073fee2a",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target Raycast test fixtures; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-toast-api.test.ts",
+      "sha256": "9f38cf256e0c8daffa5c9eeeb4956e6a3b27be2fa5d4da96075e43f9d8050050",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-toast-expiry-renderer.test.ts",
+      "sha256": "a2edd0cd2169f595cac8c3ea70fd766cec9bdf61e41ee7b54ffe8708146983da",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-toast-renderer.ts, src/user-raycast-manager.ts, tests/fixtures/user-raycast-toast-clock.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-toast-expiry-runtime.test.ts",
+      "sha256": "a6801205a884b7bfc0923fbd3575d320f150655eb16fd54442f9a33d2055d031",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-contract.ts, src/user-raycast-manager.ts, tests/fixtures/user-raycast-command-owner.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-toast-renderer.test.ts",
+      "sha256": "6d644e9b56c04f76f340952edfc9e2166af785d2b760c0d2b492cad8e54ae122",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-manager.ts, src/user-raycast-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-toast-retirement-renderer.test.ts",
+      "sha256": "225edf8fea6cab5838c162fad2796193a16076bee45d5690b81e1bba8c105ae8",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/user-raycast-renderer.ts, src/launcher-preload-bridge.ts, src/user-raycast-contract.ts, src/user-raycast-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-unsupported-services.test.ts",
+      "sha256": "8a5ffd7e289ab7c3c70633f88cce8447f7b4325a41f9b191d03fd48ecee1af67",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-window-api.test.ts",
+      "sha256": "a28a951d6c8860e1499c38361e84aedca58c5061ef13c7d2c9e686e9e4154691",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/trusted-raycast-compat-api.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-window-launcher.test.ts",
+      "sha256": "56f67c83891c2cead8cf84bf0f963522b3bd33f0f6604eb32d0195e20c26a938",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target src/launcher-contract.ts, src/user-raycast-manager.ts, src/user-raycast-contract.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    },
+    {
+      "path": "tests/user-raycast-window-proof.test.ts",
+      "sha256": "183f6c16299056d72a74d0d85607a751a09239f0f92f0ead8dad6593b14c2e0d",
+      "disposition": "excluded-from-tocktutor-review",
+      "rationale": "Feature-specific Raycast compatibility test. Its direct imports target scripts/user-raycast-build.mjs, scripts/user-raycast-argument-proof.mjs, src/user-raycast-catalog.ts, src/user-raycast-install-selection.ts, src/user-raycast-command-owner.ts; shared Launcher/Host contracts named in those imports remain separately covered by the referenced parent reports, while this test's assertions are specific to the optional Raycast UI/API.",
+      "coordinatorReason": "Exact optional-feature proof/research/test path; parent checked its recorded per-file caller/dependency rationale against fully read main/preload/profile/search/dispatch/lifecycle and actual own-TockTutor selection/Paste paths. This does not grant reading credit or exclude any shared implementation. Source-only provider exclusions remain pending."
+    }
+  ],
+  "approvedRetains": 18,
+  "historicalMetadataDispositions": 14,
+  "approvedExclusions": 116,
+  "limitations": [
+    "Retained paths receive no source-reading credit from this decision.",
+    "Historical artifacts have incomplete producer source hashes as recorded. They receive no reproducibility/current-runtime/visual-proof credit.",
+    "Computed/export/runtime registration closure still requires independent mapping.",
+    "Source-path exclusion proposals remain unapproved; exact approved optional test/proof/research paths are individually listed. No direct-import absence alone granted an exclusion."
+  ],
+  "coordinatorAssessment": {
+    "reviewer": "/root",
+    "method": "All162 path rationales read with exact omitted output ranges restored;13 current shared owner attestations checked, current own-TockTutor selection/Paste sources and ten integration tests read fully. Approve only enumerated optional feature proof/research/test paths still unread. No source-path exclusion is approved in this pass.",
+    "sourcePathExclusions": 0,
+    "retainedSharedBoundaryReport": ".beads/reports/2026-10-20-tocktutor-workbench-selection-review.json",
+    "generatedProducerHashGapsRemain": true
+  }
+}

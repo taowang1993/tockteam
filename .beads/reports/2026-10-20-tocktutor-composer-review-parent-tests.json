@@ -1,0 +1,72 @@
+{
+  "createdAt": "2026-10-20T01:57:39.919Z",
+  "reviewer": "/root",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/composer-history-bridge.test.ts tests/composer-history-dom.test.ts tests/composer-history-keyboard.test.ts tests/composer-input-history.test.ts tests/input-history.test.ts tests/review-comments.test.ts tests/review-diff.test.ts",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1"
+  },
+  "rootPid": 97582,
+  "pgid": 97582,
+  "result": {
+    "code": 0,
+    "signal": null
+  },
+  "log": "/tmp/tocktutor-composer-review-parent-tests-20261020.log",
+  "summary": [
+    "ℹ tests 37",
+    "ℹ suites 0",
+    "ℹ pass 37",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 436.948541"
+  ],
+  "inputHashes": [
+    {
+      "path": "tests/composer-history-bridge.test.ts",
+      "sha256": "5cfcfcaf40f334a0b4d8b25179f71d02c37042ef89d74299243551295f283efc",
+      "unchanged": true
+    },
+    {
+      "path": "tests/composer-history-dom.test.ts",
+      "sha256": "4a4eb8e72a5dd3ee4ddd4a51720f7beb5c960f0a165bc2775a4b361327422fc7",
+      "unchanged": true
+    },
+    {
+      "path": "tests/composer-history-keyboard.test.ts",
+      "sha256": "f7037faa0f599afda0da648769e86936117052cad3ba4ace5cb7743d68c581cd",
+      "unchanged": true
+    },
+    {
+      "path": "tests/composer-input-history.test.ts",
+      "sha256": "96db858a6812445c443c0d41316747f583b859b0c6e56aedf31433ec9d2878c6",
+      "unchanged": true
+    },
+    {
+      "path": "tests/input-history.test.ts",
+      "sha256": "2a79b66eeb23cb26ca979eea579a827deb7fe4a92ccf11bb8e5c16eb484a0eb5",
+      "unchanged": true
+    },
+    {
+      "path": "tests/review-comments.test.ts",
+      "sha256": "7f095cdf3f5321bfacd4554aa908eea661f73a46d8cacfaf2404834655481e2d",
+      "unchanged": true
+    },
+    {
+      "path": "tests/review-diff.test.ts",
+      "sha256": "547ae006dfd9e7f0b7788d0abfc03503a402a60d570bb18806cb7b35508593b9",
+      "unchanged": true
+    }
+  ],
+  "cleanup": {
+    "verified": true,
+    "remaining": ""
+  },
+  "limitations": [
+    "Pure helper/fake DOM and controlled in-memory storage/service fixtures; Git creates and removes disposable local repositories with global/system Git configuration disabled.",
+    "No generated output, installer, package manager, browser, Electron, native helper or real profile operation."
+  ]
+}

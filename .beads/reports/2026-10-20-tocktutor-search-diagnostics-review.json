@@ -1,0 +1,126 @@
+{
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "scope": "Read-only review of native search diagnostic probes, trace parser, installed search-index consumer driver, and their focused tests.",
+  "files": [
+    {
+      "path": "scripts/probe-search-native-debugger.mjs",
+      "purpose": "Bounded process owner for the native-stack preflight or optional native storage probe.",
+      "sha256": "d37693e6d47e20a40e15103f41022f8512492f29d916435b63a9ce4940dc1699",
+      "lineCount": 24,
+      "reviewedRanges": [[1, 24]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "scripts/probe-search-native-threadpool.mjs",
+      "purpose": "Positive control that exercises sqlite3 native work while JavaScript blocks and marks the traced interval.",
+      "sha256": "f983bed7d37a58361591011e9aff7a5d4197121c96cc1730ed64edd90290367f",
+      "lineCount": 21,
+      "reviewedRanges": [[1, 21]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "scripts/search-native-trace.mjs",
+      "purpose": "Parses bounded Node threadpool trace events, conservatively correlates exclusive request/worker spans, validates owner/control marks, and writes evidence.",
+      "sha256": "fb82eb79a2e85ec04ccf8771aa3944fafb1a5f84519a15aedd9921cea981e118",
+      "lineCount": 81,
+      "reviewedRanges": [[1, 81]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "scripts/test-search-index-consumer.mjs",
+      "purpose": "Creates a temporary profile/vault, packages and installs local note-vault components, exercises real search/read tools, and proves index-child cleanup.",
+      "sha256": "753bdf878ac2a3e83f2d9dac568e567db184b02afc6d977d7636258326b1f426",
+      "lineCount": 176,
+      "reviewedRanges": [[1, 176]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/search-index-consumer.test.ts",
+      "purpose": "Tests SIGINT/SIGTERM cleanup with the harmless interrupt control and contains an environment-gated real-model finalization interruption proof.",
+      "sha256": "24d47a63173859dbc424b6e294fa45c8927923205f8769fe55a4b8d19a4d68db",
+      "lineCount": 97,
+      "reviewedRanges": [[1, 97]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/search-native-trace.test.ts",
+      "purpose": "Tests trace interval attribution, ambiguity handling, identity boundaries, malformed events, marker encoding, control validation, and trace-size limits.",
+      "sha256": "e0b5ac94a120f3719e4cc54956dd664128fb4b15c9652020ade95915217e9f3d",
+      "lineCount": 69,
+      "reviewedRanges": [[1, 69]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    }
+  ],
+  "contextReviewed": [
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/scripts/test-search-index.mjs",
+      "ranges": [[1, 66]],
+      "purpose": "Read the complete trace-runner consumer: traced child launch, output and timeout bounds, process-tree cleanup, and parser invocation. The script was not run."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-process.ts",
+      "ranges": [[60, 115]],
+      "purpose": "Inspected staged child launch, owner admission/settlement, and the start of protocol setup."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-child.ts",
+      "ranges": [[1, 90]],
+      "purpose": "Inspected child bootstrap, native index/lease construction, and search request validation. This file was not fully read."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/search-index-native.ts",
+      "ranges": [[1, 90]],
+      "purpose": "Inspected native storage types, path containment, SQLite callback instrumentation, and progress wrapping. This file was not fully read."
+    },
+    {
+      "path": "plugins/tocktutor/packages/tockbot-note-runtime/tests/native-trace.ts",
+      "ranges": [[1, 28]],
+      "purpose": "Read trace marker emission, owner start/end markers, and heartbeat behavior."
+    }
+  ],
+  "commandsAndResults": [
+    {
+      "command": "git rev-parse HEAD",
+      "result": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "command": "wc -l scripts/probe-search-native-debugger.mjs scripts/probe-search-native-threadpool.mjs scripts/search-native-trace.mjs scripts/test-search-index-consumer.mjs tests/search-index-consumer.test.ts tests/search-native-trace.test.ts",
+      "result": "24, 21, 81, 176, 97, and 69 lines respectively (468 total)."
+    },
+    {
+      "command": "shasum -a 256 scripts/probe-search-native-debugger.mjs scripts/probe-search-native-threadpool.mjs scripts/search-native-trace.mjs scripts/test-search-index-consumer.mjs tests/search-index-consumer.test.ts tests/search-native-trace.test.ts",
+      "result": "Hashes recorded in the six full-read entries above."
+    },
+    {
+      "command": "rg -n \"search-index-child|search-index-ownership|finishNativeTrace|summarizeNativeTrace|probe-search-native|test-search-index-consumer|search-native-trace\" package.json scripts tests plugins/tocktutor/packages/tockbot-note-runtime --glob '!scripts/search-index-native-proof.mjs'",
+      "result": "Located the trace runner/parser and focused tests, the isolated consumer driver and its tests, plus source worker/ownership implementation references. The separately assigned parent proof script was excluded."
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "unverifiedConcerns": [],
+  "limitations": [
+    "Static review only. No assigned probe, consumer proof, test, package command, native addon, browser, app, build, or install was executed.",
+    "The consumer proof is Darwin-only, checks owner-only configured credentials, packages/installs local modules and performs real model requests. These runtime outcomes were not revalidated.",
+    "The signal-control test is platform-gated and launches the consumer driver, so it was not executed. The model finalization proof is additionally opt-in via TOCKTEAM_INDEX_CONSUMER_MODEL=1 and was not executed.",
+    "The parent-owned scripts/search-index-native-proof.mjs was not read or assessed in this slice."
+  ],
+  "cleanup": {
+    "processesStarted": false,
+    "temporaryArtifactsCreated": false,
+    "evidence": "Only source reads, path-reference searches, metadata inspection, and Beads/report operations were used; no native code, child process, or temporary fixture was launched."
+  }
+}

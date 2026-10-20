@@ -1,0 +1,213 @@
+{
+  "reviewer": "/root/outside_inventory",
+  "sourceRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+  "scope": "Read-only complete implementation review of six Launcher discovery and file-search production files. Focus: user-root boundaries, process and worker lifecycle, cancellation/deadlines, SQLite/settings access, action leases, native effects, UI dispatch, and the directly imported contracts. No product edits, builds, app/browser/native launches, real platform scanner execution, or repository test-suite execution. One parent-authorized controlled temp-root probe used the actual Simple File Search scanner with an injected pending Dir.read seam.",
+  "reviewContext": {
+    "repositoryInstructions": "Root AGENTS.md supplied in the task context; src/AGENTS.md, scripts/AGENTS.md, and tests/AGENTS.md were checked and are absent.",
+    "reviewSkill": "/Users/taowang/.agents/skills/review/SKILL.md",
+    "reviewReferences": [
+      "/Users/taowang/.agents/skills/review/references/code-simplification.md",
+      "/Users/taowang/.agents/skills/review/references/security-and-hardening.md",
+      "/Users/taowang/.agents/skills/review/references/performance-optimization.md"
+    ],
+    "productContract": ".agents/references/tocklauncher.md:283-307",
+    "beadsIssue": "tockteam-sri5.59"
+  },
+  "files": [
+    {
+      "path": "src/launcher-discovery-extensions.ts",
+      "purpose": "Host-side discovery provider orchestration, bounded mapping, result/action publication, scan generations, and immediate pre-effect revalidation.",
+      "sha256": "72980d846d9c2659a71c3894b211af1d90f9be3d9360d618776b7edd5c3e3895",
+      "lineCount": 695,
+      "reviewedRanges": [[1, 695]],
+      "status": "fully-reviewed",
+      "revision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-discovery-process.ts",
+      "purpose": "Trusted executable/path resolution, identity and digest validation, fixed native invocations, URL/URI validation, and abortable detached child startup.",
+      "sha256": "13aa84634a2866e7eca05ed0b92f8d3db53d17b7f87350950d627583458717a2",
+      "lineCount": 324,
+      "reviewedRanges": [[1, 324]],
+      "status": "fully-reviewed",
+      "revision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-discovery-scanners.ts",
+      "purpose": "Bounded application/bookmark/IDE scanners, no-follow regular-file reads, SQLite worker reads, and fixed Windows scanner invocation.",
+      "sha256": "a81af924ec8541690d0bc118ca639460615038e265bb23a7507899a0c4f02829",
+      "lineCount": 692,
+      "reviewedRanges": [[1, 692]],
+      "status": "fully-reviewed",
+      "revision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-file-search-scanners.ts",
+      "purpose": "Home/root-bounded search scanners, canonical path and identity checks, bounded directory traversal, and fixed macOS/Windows process calls.",
+      "sha256": "9c5db6d77793124966af654f73ced9805b0249a729dc0d5a018fff1fbdf7ba89",
+      "lineCount": 488,
+      "reviewedRanges": [[1, 488]],
+      "status": "fully-reviewed",
+      "revision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-file-search-tool.ts",
+      "purpose": "Renderer-owned File Search tool DOM, keyboard/focus behavior, current-request handling, and invocation through the restricted bridge.",
+      "sha256": "a9a52b04d314e3f071f97dd81c62273f9bc625a08341e8f0815e7ecf60e858f6",
+      "lineCount": 191,
+      "reviewedRanges": [[1, 191]],
+      "status": "fully-reviewed",
+      "revision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-file-search.ts",
+      "purpose": "File Search and Simple File Search provider orchestration, query deadlines, action leases, per-root results, cancellation, and immediate path revalidation before native effects.",
+      "sha256": "6eb56f3b18b5271b17b6e1fac0b7309689feeae0ad54b987c42637c90c4567e7",
+      "lineCount": 581,
+      "reviewedRanges": [[1, 581]],
+      "status": "fully-reviewed",
+      "revision": "a7212e340222bda962962c29b862d7abbddb0671"
+    }
+  ],
+  "dependencyEdges": [
+    {
+      "from": "src/main.ts:165-168",
+      "to": [
+        "src/launcher-discovery-extensions.ts",
+        "src/launcher-discovery-scanners.ts",
+        "src/launcher-file-search.ts",
+        "src/launcher-file-search-scanners.ts"
+      ],
+      "relationship": "Host imports provider factories and scanner factories; main owns platform/home inputs, scanner/effect adapters, captured identities, and revalidation callbacks.",
+      "provenance": "direct source imports; construction at src/main.ts:1933-2055"
+    },
+    {
+      "from": "src/main.ts:2975",
+      "to": [
+        "discovery.searchInstant",
+        "fileSearch.searchInstant"
+      ],
+      "relationship": "Host search dispatch invokes the discovery and File Search instant-query providers.",
+      "provenance": "direct source callsite; CodeGraph call-flow query"
+    },
+    {
+      "from": "src/launcher.ts:38,544",
+      "to": "src/launcher-file-search-tool.ts",
+      "relationship": "Launcher surface constructs the File Search tool and supplies bridge callbacks and search options.",
+      "provenance": "direct source import and factory call"
+    },
+    {
+      "from": "src/launcher-discovery-extensions.ts:1-12,269-303",
+      "to": [
+        "src/launcher-settings-contract.ts",
+        "src/launcher-discovery-process.ts",
+        "src/launcher-actions.ts"
+      ],
+      "relationship": "Discovery consumes the executable allowlist, path helpers, and shared opaque action/result types.",
+      "provenance": "direct imports and declarations"
+    },
+    {
+      "from": "src/launcher-discovery-scanners.ts:1-13,669-691",
+      "to": [
+        "src/launcher-discovery-process.ts",
+        "src/launcher-discovery-extensions.ts"
+      ],
+      "relationship": "Scanner implementations use shared path/process utilities and implement the discovery scanner interface; provider selection is a runtime registry lookup.",
+      "provenance": "direct imports and returned scanner registry; CodeGraph marks the registry call as a dynamic boundary"
+    },
+    {
+      "from": "src/launcher-file-search-scanners.ts:6-7,436-455",
+      "to": "src/launcher-settings-contract.ts",
+      "relationship": "Windows Everything executable validation uses the shared finite-path allowlist.",
+      "provenance": "direct import and scanner adapter"
+    },
+    {
+      "from": "src/launcher-file-search.ts:1-16,194-205",
+      "to": [
+        "src/launcher-actions.ts",
+        "src/launcher-contract.ts",
+        "src/launcher-settings-contract.ts",
+        "src/launcher-file-search-scanners.ts"
+      ],
+      "relationship": "Provider uses common action records/contracts, renderer setting validation, and scanner entry/identity contracts.",
+      "provenance": "direct imports and exported provider factory"
+    },
+    {
+      "from": "tests/launcher-discovery-extensions.test.ts, tests/launcher-discovery-process.test.ts, tests/launcher-discovery-scanners.test.ts, tests/launcher-file-search-deadline.test.ts, tests/launcher-file-search-scanners.test.ts, tests/launcher-file-search-tool.test.ts, tests/launcher-file-search.test.ts",
+      "to": "the six reviewed production files",
+      "relationship": "Direct provider/scanner/tool tests; complete test-file reads are recorded by the sibling report.",
+      "provenance": ".beads/reports/2026-10-20-tocktutor-discovery-file-search-tests-review.json; source revision matches this review"
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "unverifiedConcerns": [
+    {
+      "concern": "Simple File Search's internal timeout is checked after each filesystem promise resolves. `awaitFileSystem` at src/launcher-file-search-scanners.ts:119-129 awaits lstat/realpath/Dir.read directly; it does not race an in-flight filesystem operation against the deadline. The provider-level `runBounded` at src/launcher-file-search.ts:152-183 does time out the user-facing request and aborts the scanner signal, but its tracked underlying promise can remain in `activeWork` until the filesystem operation settles. A controlled temp-root reproduction used the actual scanner with an injected Dir.read Promise that remained pending after close: with a 40 ms provider scan timeout, `loadIndexedItems` returned in 42 ms, the scanner Promise remained pending both at return and after `provider.close()` returned in 102 ms, the abort path called Dir.close once, and releasing the fake read let the scanner settle. This demonstrates bounded caller response and the behavior of an uncooperative injected operation; it does not establish that a real supported filesystem operation remains stuck after its handle is closed. Repeated scans against a genuinely stalled filesystem remain unverified, so this is not a confirmed finding.",
+      "status": "unverified-environmental-lifecycle-concern",
+      "contractContext": ".agents/references/tocklauncher.md:285-300 describes discovery and Simple File Search as bounded by time; no actual stalled filesystem behavior was tested.",
+      "suggestedVerification": "If prioritized, verify whether any supported real filesystem can leave an operation pending after the abort path closes its directory handle, then determine whether repeated user queries accumulate operational resources. The completed controlled probe did not access user directories or invoke a native scanner."
+    },
+    {
+      "concern": "`runSqliteWorker` in src/launcher-discovery-scanners.ts:67-91 calls `worker.terminate()` but does not await its completion before settling the scanner promise. The worker's fixed source posts a result and closes the database in `finally`, so no lingering worker was observed or reproduced; strict completion ordering between scanner close and worker exit is not demonstrated by the current tests.",
+      "status": "unverified-cleanup-ordering-concern",
+      "suggestedVerification": "A focused worker lifecycle test could assert termination completion after success and abort. No persistent leak, user-visible failure, or security impact is established by static inspection."
+    },
+    {
+      "concern": "The sibling test review notes several source-regex assertions that establish textual fragments rather than exercising their use on every path: tests/launcher-discovery-scanners.test.ts:62-69 and tests/launcher-file-search-tool.test.ts:68-80. Other tests in those files exercise scanner and tool behavior. This is a coverage limitation, not a confirmed implementation defect.",
+      "status": "unverified-test-quality-concern",
+      "provenance": ".beads/reports/2026-10-20-tocktutor-discovery-file-search-tests-review.json"
+    }
+  ],
+  "verification": {
+    "sourceCommands": [
+      {
+        "command": "sha256sum src/launcher-discovery-extensions.ts src/launcher-discovery-process.ts src/launcher-discovery-scanners.ts src/launcher-file-search-scanners.ts src/launcher-file-search-tool.ts src/launcher-file-search.ts",
+        "outcome": "All six hashes recorded above matched the task's pinned source revision."
+      },
+      {
+        "command": "wc -l src/launcher-discovery-extensions.ts src/launcher-discovery-process.ts src/launcher-discovery-scanners.ts src/launcher-file-search-scanners.ts src/launcher-file-search-tool.ts src/launcher-file-search.ts",
+        "outcome": "Line counts 695, 324, 692, 488, 191, and 581 respectively; every line was reviewed."
+      },
+      {
+        "command": "git diff --quiet -- src/launcher-discovery-extensions.ts src/launcher-discovery-process.ts src/launcher-discovery-scanners.ts src/launcher-file-search-scanners.ts src/launcher-file-search-tool.ts src/launcher-file-search.ts",
+        "outcome": "Exit 0; none of the assigned production files was modified."
+      },
+      {
+        "command": "codegraph status",
+        "outcome": "Index has 3,043 files; pending changes reported Added 2, Modified 1; index reports engine v1.6.0. Index was not synchronized or rebuilt."
+      },
+      {
+        "command": "codegraph explore \"TockLauncher discovery and file search production flow: imports and callers of createLauncherDiscoveryExtensions, createLauncherDiscoveryScanners, createLauncherFileSearchExtensions, createLauncherFileSearchScanners, createLauncherFileSearchTool; lifecycle invalidation, effect callbacks, action invocation, and worker teardown\"",
+        "outcome": "Returned current source, caller/dependency graph, and identified the scanner-registry runtime dispatch boundary."
+      },
+      {
+        "command": "codegraph explore \"In src/main.ts, trace initializeLauncher creation and teardown of discovery/fileSearch, refresh/searchInstant invocation and calls into createLauncherDiscoveryExtensions/capturePathIdentity/revalidate/effect callbacks; show current source/callers for waitForLauncherProvidersIdleBounded, invalidateAllLauncherProviders and launcherDiscovery.close\"",
+        "outcome": "Returned Host construction/effect source and lifecycle call graph; some unrelated main.ts sections were elided and were not required for the six-file review."
+      },
+      {
+        "command": "Parent-authorized `python3 - <<'PY'` process-group wrapper launching Node 24.22.0 with `--experimental-strip-types --input-type=module -e <controlled temp-root probe>`; the Node probe imported the reviewed provider/scanner source, created and removed a fresh `mkdtemp` home in `finally`, and injected a Dir whose read Promise was released after timeout/close observation.",
+        "outcome": "Node owned root PID and process group 4699; JSON result: providerResult={kind:'returned',itemCount:0}, providerResponseMs=42, scannerPendingAtProviderResponse=true, scannerPendingAfterProviderClose=true, abortCloseCallsBeforeRelease=1, directoryReadCalls=1, providerCloseMs=102, scannerSettledAfterControlledReadRelease=true. Independently checked the process group after wait; it was no longer alive. The temp root was removed in finally. This exercised only the controlled source seam, not an OS filesystem scanner or user directory."
+      }
+    ],
+    "directTests": {
+      "reportPath": ".beads/reports/2026-10-20-tocktutor-discovery-file-search-tests-review.json",
+      "reportSha256": "7e6b926a1f0f1886ac5297c0673c45bfc4ec7d435fea6a984c9a2dc8cff57db1",
+      "reportRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+      "testFilesFullyRead": 7,
+      "testLinesFullyRead": 2187,
+      "execution": "Not run, as required by the read-only review assignment."
+    },
+    "ownTestExecution": "No repository test suite was run. One controlled temp-root source-seam lifecycle probe was executed under the parent's explicit authorization; its exact result is recorded in sourceCommands.",
+    "buildExecution": "None.",
+    "applicationOrScannerExecution": "No application or native platform scanner was invoked. The controlled probe called the Simple File Search scanner against an empty temporary root with an injected fake directory handle.",
+    "nativeOrBrowserExecution": "None.",
+    "assignedSourceFilesModified": false
+  },
+  "gaps": [
+    "No tests were executed; the sibling test review was static only and this report does not claim runtime test results.",
+    "No real macOS, Windows, or Linux native application effect was invoked; OS integration is outside this read-only source slice.",
+    "The CodeGraph index had pending file changes and an older engine version; it was queried for dependency navigation but deliberately not synchronized or rebuilt.",
+    "Potential behavior on genuinely stalled or remote filesystems and precise worker-exit ordering remain unverified as stated above."
+  ]
+}

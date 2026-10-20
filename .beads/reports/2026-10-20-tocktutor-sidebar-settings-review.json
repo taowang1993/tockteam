@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "title": "Shared Sidebar, Skins, and Update Tests",
+  "beadsIssue": "tockteam-sri5.50",
+  "reviewer": "/root",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "files": [
+    {
+      "path": "tests/sidebar-runtime-settings.test.ts",
+      "purpose": "Serialized revision-guarded runtime settings, startup/reset ordering, conflict and response-loss recovery",
+      "sha256": "4ee09f18480297c1c9b43422c81669ebbd65bdab320c2f43058aaf4362753e18",
+      "lineCount": 142,
+      "reviewedRanges": [
+        [
+          1,
+          142
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/sidebar-preferences-http.test.ts",
+      "purpose": "Real loopback HTTP preference origin/host/Fetch Metadata boundary and temp durable storage",
+      "sha256": "10682a8aeff62bf2ea0cc25b7ae099d9580de76d98395ff6abbec2cfd6d166c5",
+      "lineCount": 93,
+      "reviewedRanges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/sidebar-browser-url.test.ts",
+      "purpose": "HTTP-only restored browser URL restrictions",
+      "sha256": "6f5338d3129f12faa7e661e001a0451014c421723a993fce082817774e17cee5",
+      "lineCount": 18,
+      "reviewedRanges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/sidebar.test.ts",
+      "purpose": "Durable sidebar envelope, session startup/disposal, viewer precedence, titles, coalesced/retry writes and legacy file migration",
+      "sha256": "be9caa887c5bab831441bd5c9cff541c029f0c712d94e775cb2ceaade34530ff",
+      "lineCount": 300,
+      "reviewedRanges": [
+        [
+          1,
+          300
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/skins.test.ts",
+      "purpose": "Skin palette identity/contrast math, TUI migration/preservation, Desktop theme lifecycle and preference persistence/coalescing",
+      "sha256": "3df8036896df10d62226d62d986e11a21de78b5bdc620fcd0f952af2f1f30b3a",
+      "lineCount": 706,
+      "reviewedRanges": [
+        [
+          1,
+          706
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/update-button-state.test.ts",
+      "purpose": "Actionable update status mapping and late initial state/subscription teardown behavior",
+      "sha256": "eba50dd0b08396d3f6b49de678027893168bfe55d4d9c982dc502e1460be647a",
+      "lineCount": 120,
+      "reviewedRanges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/fixtures/tockcoder-panel.ts",
+      "purpose": "Actual shared sidebar UI composition fixture with controlled DSH services, HTTP responses and delayed facts/diff/tree seams",
+      "sha256": "13cb04880998066c426a272be54ad65e2832c0e33a68f0d05f550eb7e1276bee",
+      "lineCount": 146,
+      "reviewedRanges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "contractChecks": [
+    "HTTP reads and writes enforce the same explicit trusted origin/host boundary; requests address only local test server and the finally closes all connections/server.",
+    "Startup session selection and disposed service races covered; newer durable preference changes survive an earlier failed write.",
+    "TUI retains customized theme files and existing durable names while migrating only known retired bytes; no user data root is accessed.",
+    "Skin color checks use named token pairs with light/dark arithmetic, and FakeThemeService models override teardown and synchronous reentrant events.",
+    "Update UI ignores stale initial state after subscription change and no callback after disposal; fake bridge never invokes actual updater.",
+    "The TockCoder panel fixture imports actual sidebar apply() and only replaces external service/network faces. Its held responses and window globals belong to the browser harness lifetime, not a direct Node test."
+  ],
+  "verification": {
+    "report": ".beads/reports/2026-10-20-tocktutor-sidebar-settings-parent-tests.json",
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "rootPid": 99244,
+    "cleanupVerified": true
+  },
+  "unverifiedConcerns": [
+    {
+      "area": "Render and native acceptance",
+      "detail": "Source/CSS checks, controlled services and token contrast math cannot establish final layout, native updater behavior, all-theme rendering or TUI execution.",
+      "status": "Verification limitation; no confirmed bug"
+    }
+  ],
+  "limitations": [
+    "Fixture was fully read but not executed; no standalone browser, app, Electron, native helper, installer or generated build activity.",
+    "Imported implementation files already have separate full-read reports; this slice adds only seven unique unread test/fixture files."
+  ]
+}

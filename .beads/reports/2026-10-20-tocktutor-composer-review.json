@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "title": "Shared Composer and Review Tests",
+  "beadsIssue": "tockteam-sri5.45",
+  "reviewer": "/root",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "files": [
+    {
+      "path": "tests/composer-history-bridge.test.ts",
+      "purpose": "Session-scoped composer write and active trigger menu compatibility regressions",
+      "sha256": "5cfcfcaf40f334a0b4d8b25179f71d02c37042ef89d74299243551295f283efc",
+      "lineCount": 122,
+      "reviewedRanges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/composer-history-dom.test.ts",
+      "purpose": "Fake textarea/contenteditable caret and input recognition tests",
+      "sha256": "4a4eb8e72a5dd3ee4ddd4a51720f7beb5c960f0a165bc2775a4b361327422fc7",
+      "lineCount": 178,
+      "reviewedRanges": [
+        [
+          1,
+          178
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/composer-history-keyboard.test.ts",
+      "purpose": "Unmodified arrows, IME, draft/selection boundary regressions",
+      "sha256": "f7037faa0f599afda0da648769e86936117052cad3ba4ace5cb7743d68c581cd",
+      "lineCount": 83,
+      "reviewedRanges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/composer-input-history.test.ts",
+      "purpose": "Durable user event extraction, identity synchronization, session LRU and one-page loading tests",
+      "sha256": "96db858a6812445c443c0d41316747f583b859b0c6e56aedf31433ec9d2878c6",
+      "lineCount": 136,
+      "reviewedRanges": [
+        [
+          1,
+          136
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/input-history.test.ts",
+      "purpose": "Input history identity, draft restoration, deduplication, cap and navigation reset tests",
+      "sha256": "2a79b66eeb23cb26ca979eea579a827deb7fe4a92ccf11bb8e5c16eb484a0eb5",
+      "lineCount": 71,
+      "reviewedRanges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/review-comments.test.ts",
+      "purpose": "Review comment persistence, migration, session delivery, retry, chip offsets and retention tests",
+      "sha256": "7f095cdf3f5321bfacd4554aa908eea661f73a46d8cacfaf2404834655481e2d",
+      "lineCount": 292,
+      "reviewedRanges": [
+        [
+          1,
+          292
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/review-diff.test.ts",
+      "purpose": "Real local Git patch path/rename/binary/Unicode parsing and line-addressed request tests",
+      "sha256": "547ae006dfd9e7f0b7788d0abfc03503a402a60d570bb18806cb7b35508593b9",
+      "lineCount": 210,
+      "reviewedRanges": [
+        [
+          1,
+          210
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    }
+  ],
+  "method": "Complete current test source reads; CodeGraph full blocks supplemented with exact omitted line ranges. All seven imported helper implementations and shared plugin composition/caret event flow traced; their existing full-read coverage is not counted twice.",
+  "contractChecks": [
+    "Only durable user-source messages contribute history; event sequence identity retains a selected repeated message while adjacent repeated values collapse.",
+    "Active trigger menus and IME/modifier input preserve their keyboard handling; fake DOM tests cover both pinned contenteditable shape and textarea fallback.",
+    "Review comment retirement follows matching user-message delivery after a captured baseline, not optimistic draft clearing; in-memory migration fallback preserves readable comments when storage writes fail.",
+    "Pinned runtime reference offsets account for collapsed detect spans; test models both ordinary file reference and review chip coexistence.",
+    "Real local Git fixtures exercise spaces, octal UTF-8 paths, tabs, trailing spaces, rename-only and binary paths, plus line numbers and browser-without-Buffer decoding."
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "unverifiedConcerns": [
+    {
+      "area": "Rendered caret and browser event integration",
+      "detail": "DOM tests use fake globals and simplified Range behavior. They do not establish actual contenteditable multiline/cross-node browser rendering or guarded Desktop keyboard behavior.",
+      "status": "Verification limitation; no confirmed defect"
+    }
+  ],
+  "verification": {
+    "report": ".beads/reports/2026-10-20-tocktutor-composer-review-parent-tests.json",
+    "tests": 37,
+    "pass": 37,
+    "fail": 0,
+    "rootPid": 97582,
+    "cleanupVerified": true
+  },
+  "limitations": [
+    "No changes to source or tests. No browser/native/installer/build/package activity.",
+    "Seven tests are now fully read; already reviewed helper source was traced for context and is not new reading credit."
+  ]
+}

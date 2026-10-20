@@ -106,10 +106,42 @@ while (changed) {
     }
   }
 }
+// Only explicitly approved, exact-path dispositions affect the closure. A
+// historical artifact never grants implementation-reading or fresh-proof credit.
+const dispositionPath = '.beads/reports/2026-10-20-tocktutor-scope-dispositions.json'
+if (existsSync(join(root, dispositionPath))) {
+  const dispositions = JSON.parse(readFileSync(join(root, dispositionPath), 'utf8'))
+  const dispositionSha256 = createHash('sha256').update(readFileSync(join(root, dispositionPath))).digest('hex')
+  for (const decision of dispositions.entries) {
+    const entry = entries.get(decision.path)
+    if (!entry) throw new Error(`Approved scope path is missing: ${decision.path}`)
+    entry.scope = 'in-scope'
+    entry.scopeDecision = { report: dispositionPath, sha256: dispositionSha256, decision }
+    entry.reasons.push(`Explicit coordinator disposition: ${decision.disposition}`)
+    if (decision.disposition === 'excluded-from-tocktutor-review' && decision.sha256 === entry.sha256) {
+      entry.scope = 'outside-current-closure'
+      entry.status = 'excluded-unrelated'
+      entry.reviewedRanges = []
+      entry.reviewer = dispositions.reviewer
+      entry.reviewNotes = decision.coordinatorReason
+    } else if (decision.disposition === 'historical-generated-evidence' && decision.sha256 === entry.sha256) {
+      entry.kind = 'historical-generated-evidence'
+      entry.status = 'historical-generated-evidence-metadata-inventoried'
+      entry.reviewedRanges = []
+      entry.reviewer = dispositions.reviewer
+      entry.historicalEvidence = { producerMetadata: decision.producerMetadata, sourceCodeReadingCredit: false, freshProductProofCredit: false }
+    } else if (entry.status === 'excluded-unrelated' || decision.sha256 !== entry.sha256) {
+      entry.status = 'unread'
+      entry.reviewedRanges = []
+      entry.reviewer = null
+    }
+  }
+}
 const generatedProvenance = []
 for (const entry of entries.values()) {
   const old = prior.get(entry.path)
-  if (old && old.sha256 === entry.sha256 && old.scope === entry.scope) {
+  if (old && old.sha256 === entry.sha256 && old.scope === entry.scope
+    && entry.scopeDecision?.decision.disposition !== 'historical-generated-evidence') {
     entry.status = old.status
     entry.reviewer = old.reviewer
     entry.reviewedRanges = old.reviewedRanges

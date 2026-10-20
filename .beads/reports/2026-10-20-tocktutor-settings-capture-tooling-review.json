@@ -1,0 +1,155 @@
+{
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "scope": "Static full-file review of settings design/layout Electron proof scripts, their check snippets, staged settings title-case patch, and sidebar settings browser proof.",
+  "files": [
+    {
+      "path": "scripts/settings-design-electron-checks.js",
+      "purpose": "Playwright assertions for UI primitives, Launcher, Marketplace, Assistant, and Sidebar settings behavior and canonical evidence captures.",
+      "sha256": "7e4cbb01dbe1fdef44a1d7c74bababba9885759ad021894cb50190f943af0cd1",
+      "lineCount": 158,
+      "reviewedRanges": [[1, 158]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "scripts/settings-design-electron-proof.mjs",
+      "purpose": "Builds isolated fixture/theme evidence and runs settings-design checks in a hidden Electron renderer attached through CDP.",
+      "sha256": "2a4302eeb7bd6dc0a11c4dc0688aa7cb179c0f935cdb25a155e590661cb9bf23",
+      "lineCount": 73,
+      "reviewedRanges": [[1, 73]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "scripts/settings-layout-electron-proof.mjs",
+      "purpose": "Launches the Desktop with an isolated profile, runs settings page geometry/theme checks over app CDP, and records process cleanup evidence.",
+      "sha256": "b699651229ec525b2211f0d913f73e4dd367e0b480f3d8bb9779cfaa4f93dfb6",
+      "lineCount": 75,
+      "reviewedRanges": [[1, 75]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "scripts/settings-title-case.mjs",
+      "purpose": "Applies exact-label title-case substitutions to staged pinned DSH runtime bundles after validating all anchors.",
+      "sha256": "9077f64584e0f9fdf710e96c8129a0b8f413a192a074c35968bba5ce4f1af382",
+      "lineCount": 49,
+      "reviewedRanges": [[1, 49]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "scripts/sidebar-settings-browser-proof.mjs",
+      "purpose": "Renders the actual Sidebar Settings component in an isolated browser fixture and checks geometry, theme, interaction, responsive layout, and cleanup.",
+      "sha256": "32794ad01ac35636958aec85f7c532dea4fcf0970335734815ec2d1293bc7fb4",
+      "lineCount": 216,
+      "reviewedRanges": [[1, 216]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    }
+  ],
+  "contextReviewed": [
+    {
+      "path": "scripts/settings-layout-electron-checks.js",
+      "ranges": [[1, 78]],
+      "purpose": "Read the complete check snippet consumed by the layout proof, including all-capture geometry/dark/no-skin assertions, selected page/tab capture checks, title alignment assertions, and explicit startup-error exception."
+    },
+    {
+      "path": "scripts/process-cleanup.mjs",
+      "ranges": [[1, 155]],
+      "purpose": "Inspected process group/tree termination and post-termination verification used by Electron proof cleanup."
+    },
+    {
+      "path": "scripts/electron-runtime.mjs",
+      "ranges": [[1, 58]],
+      "purpose": "Inspected the conditional Electron installer helper invoked by proof scripts, including its possible dependency-directory mutation when Electron is absent."
+    },
+    {
+      "path": "scripts/stage-dsh.mjs",
+      "ranges": [[1, 70]],
+      "purpose": "Confirmed settings title-case transformation is imported by the staging path and applied to staged runtime contents."
+    },
+    {
+      "path": "nix/dsh-runtime-pinned.nix",
+      "ranges": [[100, 125]],
+      "purpose": "Confirmed Nix staging invokes the title-case patch on its staged runtime working directory."
+    },
+    {
+      "path": "tests/settings-title-case.test.ts",
+      "ranges": [[1, 150]],
+      "purpose": "Inspected fixture-backed exact replacement/idempotence and pre-write ambiguity checks plus first-party title-case assertions."
+    },
+    {
+      "path": "scripts/tailwind.mjs",
+      "ranges": [],
+      "purpose": "Caller reference only: both browser proof scripts import buildTailwindCss; helper implementation was not read in this slice."
+    },
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "ranges": [],
+      "purpose": "Caller reference only: layout/sidebar proof import process-proof helpers; helper implementation was not read in this slice."
+    }
+  ],
+  "commandsAndResults": [
+    {
+      "command": "git rev-parse HEAD",
+      "result": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "command": "wc -l scripts/settings-design-electron-checks.js scripts/settings-design-electron-proof.mjs scripts/settings-layout-electron-proof.mjs scripts/settings-title-case.mjs scripts/sidebar-settings-browser-proof.mjs",
+      "result": "158, 73, 75, 49, and 216 lines respectively (571 total)."
+    },
+    {
+      "command": "shasum -a 256 scripts/settings-design-electron-checks.js scripts/settings-design-electron-proof.mjs scripts/settings-layout-electron-proof.mjs scripts/settings-title-case.mjs scripts/sidebar-settings-browser-proof.mjs",
+      "result": "Hashes recorded in the five full-read entries above."
+    },
+    {
+      "command": "rg -n \"settings-design-electron-proof|settings-layout-electron-proof|settings-title-case|sidebar-settings-browser-proof|settings-design-electron-checks|settings-layout-electron-checks\" . --glob '!node_modules/**' --glob '!dist/**' --glob '!release/**' --glob '!*.jsonl'",
+      "result": "The title-case patch is invoked by staging and Nix and covered by a focused test. The design/layout check snippets are loaded by their proof runners. Sidebar proof is also named in a separate proof manifest. No package-script caller for these proof runners was found."
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "unverifiedConcerns": [
+    {
+      "type": "latent verification-policy compliance; not a confirmed product defect",
+      "path": "scripts/settings-design-electron-proof.mjs:48",
+      "evidence": "The proof runner launches Electron with mock-keychain and isolated user-data/CDP options, but its environment does not set the repository's extended-display-only launch controls. The renderer is configured hidden and this script is not part of a package-script flow discovered in this review.",
+      "status": "Unverified; the script was not run. Existing presence of this legacy proof does not grant launch authority."
+    },
+    {
+      "type": "latent verification-policy compliance; not a confirmed product defect",
+      "path": "scripts/settings-layout-electron-proof.mjs:36-39",
+      "evidence": "The proof runner launches the Desktop with isolated profile and inactive visual proof flags, but does not set the extended-display-only launch controls used by other app-proof launchers in this repository.",
+      "status": "Unverified; the script was not run. Existing presence of this legacy proof does not grant launch authority."
+    },
+    {
+      "type": "conditional environment mutation; not exercised",
+      "path": "scripts/settings-design-electron-proof.mjs:12,48; scripts/settings-layout-electron-proof.mjs:11,36",
+      "evidence": "Both runners call ensureElectronInstalled(), which removes/recreates node_modules/electron/dist and runs its installer if the Electron binary is missing. This review did not establish whether that helper would take the mutating branch in the current environment.",
+      "status": "No call was made; this is a static execution-boundary note, not a reproduced defect."
+    },
+    {
+      "type": "known error exception in proof coverage; not revalidated",
+      "path": "scripts/settings-layout-electron-checks.js:74-76",
+      "evidence": "The check snippet explicitly excludes messages containing `workspaces.startSession is not a function` from the unexpected-error list, with a comment naming tockteam-0ecj. The known issue remains visible in the returned evidence, but this review did not check its current status or runtime occurrence.",
+      "status": "Unverified test/proof concern; no app was launched and no error was observed."
+    }
+  ],
+  "limitations": [
+    "Static review only. No tests, proof scripts, builds, installs, applications, browsers, Electron processes, or native helpers were executed.",
+    "Screenshot, interaction, and cleanup outcomes were not independently reproduced. Output paths in the reviewed proof runners are temporary evidence directories; no publish step was found in the inspected call paths.",
+    "The two Electron proof runners can conditionally install/repair Electron through ensureElectronInstalled(); they were not invoked, so no dependency state was changed."
+  ],
+  "cleanup": {
+    "processesStarted": false,
+    "temporaryArtifactsCreated": false,
+    "evidence": "Only source reads, metadata inspection, and Beads/report operations were used; no temporary evidence directory, app/browser session, or child process was created."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+  "scope": "Read-only review of six Launcher provider settings components, with narrow parent composition and draft helper context. No scripts, tests, builds, applications, browsers, Electron, or native processes were run; no source files were changed.",
+  "files": [
+    {
+      "path": "src/launcher-discovery-settings.tsx",
+      "purpose": "Discovery-provider settings fields, validation, save handling, and extension-specific visibility.",
+      "sha256": "444ca7a2acb4f86d56c6910b2748b6b73890f5379390a71b4b8b4970645058d3",
+      "lineCount": 127,
+      "reviewedRanges": [[1, 127]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-file-search-settings.tsx",
+      "purpose": "File-search provider settings, folder draft validation and persistence, and request/busy behavior.",
+      "sha256": "ad10566e48cf6092695b302110760d664ece02f6692f732abf0d3722388ac500",
+      "lineCount": 122,
+      "reviewedRanges": [[1, 122]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-local-settings.tsx",
+      "purpose": "Local-provider settings fields, value validation, and extension accordion visibility.",
+      "sha256": "9c67c802e889d2499ebc66ea0f7e7443c0a7464ac604a0dd767ee986c3efef01",
+      "lineCount": 94,
+      "reviewedRanges": [[1, 94]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-network-settings.tsx",
+      "purpose": "Network-provider settings, currency/target/custom-engine drafts, validation, and persistence.",
+      "sha256": "ccb974c95e94939bf03e35396f73f91a3134e2ed5893fb6611a71a1e7eb62c1e",
+      "lineCount": 97,
+      "reviewedRanges": [[1, 97]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-terminal-settings.tsx",
+      "purpose": "Terminal-provider platform defaults, command-prefix draft, and terminal registration persistence.",
+      "sha256": "6642b383495c7447ac5c42c4a604d14592ffc144b54efe7b64e8871a71afece2",
+      "lineCount": 92,
+      "reviewedRanges": [[1, 92]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-workflow-settings.tsx",
+      "purpose": "Workflow provider editor draft lifecycle, validation, dirty state, and save gate behavior.",
+      "sha256": "47d61cde5e6bf15c7f659583031f212ff97e390e66f9dfc1d952967244efc00d",
+      "lineCount": 320,
+      "reviewedRanges": [[1, 320]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    }
+  ],
+  "contextRead": [
+    {
+      "path": "src/launcher-settings.tsx",
+      "ranges": [[180, 210], [265, 295], [420, 445]],
+      "purpose": "Confirmed provider components are kept mounted inside hidden wrappers; ordinary save requests increment/decrement shared busy state; workflow editor is keyed by workflowSnapshotRevision."
+    },
+    {
+      "path": "src/launcher-settings-drafts.ts",
+      "ranges": [[1, 40]],
+      "purpose": "Checked draft synchronization behavior when a main-process snapshot changes during a dirty edit."
+    },
+    {
+      "path": "src/launcher-settings-drafts.tsx",
+      "ranges": [[1, 24]],
+      "purpose": "Checked synced input/select/textarea draft and blur behavior used by the reviewed components."
+    },
+    {
+      "path": "src/launcher-settings-dirty.ts",
+      "ranges": [[1, 16]],
+      "purpose": "Checked dirty-state tracker registration and cleanup."
+    }
+  ],
+  "findings": [],
+  "unverifiedConcerns": [],
+  "limitations": "Static review only. No runtime behavior was reproduced. Parent composition confirms non-workflow provider editors remain mounted while hidden; workflow alone is intentionally remounted when workflowSnapshotRevision changes."
+}

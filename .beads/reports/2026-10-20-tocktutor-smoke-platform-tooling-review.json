@@ -1,0 +1,129 @@
+{
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "scope": "Read-only review of Chromium client smoke scripts, Windows portable archive metadata helper, and Landlock launcher resolution.",
+  "files": [
+    {
+      "path": "scripts/smoke-client-preload.cjs",
+      "purpose": "Provides the restricted Desktop bridge facade used by the bounded Chromium client smoke.",
+      "sha256": "be1c6a0a8f25bf8555c3af55139ab4b4c16301079939535623bdf51c5259fd89",
+      "lineCount": 65,
+      "reviewedRanges": [[1, 65]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "scripts/smoke-client.cjs",
+      "purpose": "Runs the Chromium client graph smoke with bounded navigation, renderer, Tailwind, and app-navigation checks.",
+      "sha256": "71878ebd83729f19f640e22a700cc2eb594782caf3d882bc5622b86878fee47c",
+      "lineCount": 165,
+      "reviewedRanges": [[1, 165]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "scripts/windows-portable-archive.mjs",
+      "purpose": "Builds a bounded Windows portable file manifest and runtime-link marker, and supplies tar arguments.",
+      "sha256": "52e306365c097342201df98282f36a2f3d7f9324e9b27ef1b8b96ed85db7e51a",
+      "lineCount": 133,
+      "reviewedRanges": [[1, 133]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "src/landlock-launcher.ts",
+      "purpose": "Resolves only supported staged Linux Landlock launchers that are executable and pass the host-kernel probe.",
+      "sha256": "a20bf7003350034e022d99acf39b51976d9f54d20c3566e76dc20182e4179f7b",
+      "lineCount": 49,
+      "reviewedRanges": [[1, 49]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    }
+  ],
+  "contextReviewed": [
+    {
+      "path": "tests/smoke-client.test.ts",
+      "ranges": [[1, 180]],
+      "purpose": "Inspected VM replay of the actual smoke-client script, mocked preload bridge calls, and rejection fixtures for missing navigation items, alignment, visibility, Tailwind readiness, and hung navigation."
+    },
+    {
+      "path": "tests/landlock-launcher.test.ts",
+      "ranges": [[1, 75]],
+      "purpose": "Inspected supported architecture/package resolution, containment and probe rejection cases, pinned package assertions, and Marketplace fail-closed behavior."
+    },
+    {
+      "path": "scripts/smoke-runtime.mjs",
+      "ranges": [[1, 80], [360, 424]],
+      "purpose": "Inspected how the client smoke is invoked against the staged runtime and bounded app smoke environment."
+    },
+    {
+      "path": "scripts/launcher-installed-smoke.mjs",
+      "ranges": [[1, 100], [830, 850]],
+      "purpose": "Inspected installed-smoke imports and the Windows archive metadata/archive call path."
+    },
+    {
+      "path": "scripts/build-windows.mjs",
+      "ranges": [[1, 71]],
+      "purpose": "Inspected Windows packaging metadata generation, manifest-based tar arguments, and archive output checks."
+    },
+    {
+      "path": "scripts/install-windows.mjs",
+      "ranges": [[1, 100]],
+      "purpose": "Inspected portable marker validation and runtime-link restoration contract."
+    },
+    {
+      "path": "scripts/windows-portable-archive.d.mts",
+      "ranges": [[1, 43]],
+      "purpose": "Compared exported archive helper signatures and caps with the implementation."
+    },
+    {
+      "path": "src/main.ts",
+      "ranges": [[1430, 1484], [4422, 4449]],
+      "purpose": "Inspected both Desktop call sites for Landlock launcher resolution: Marketplace preview runtime options and production Marketplace platform initialization."
+    },
+    {
+      "path": "plugins/plugin-marketplace/src/host/platform.ts",
+      "ranges": [[343, 394]],
+      "purpose": "Inspected Linux/macOS sandbox launcher selection and fail-closed preview command construction."
+    },
+    {
+      "path": "package.json",
+      "ranges": [[106, 113]],
+      "purpose": "Inspected the declared runtime smoke script entry points."
+    }
+  ],
+  "commandsAndResults": [
+    {
+      "command": "git rev-parse HEAD",
+      "result": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "command": "wc -l scripts/smoke-client-preload.cjs scripts/smoke-client.cjs scripts/windows-portable-archive.mjs src/landlock-launcher.ts",
+      "result": "65, 165, 133, and 49 lines respectively (412 total)."
+    },
+    {
+      "command": "shasum -a 256 scripts/smoke-client-preload.cjs scripts/smoke-client.cjs scripts/windows-portable-archive.mjs src/landlock-launcher.ts",
+      "result": "Hashes recorded in the four full-read entries above."
+    },
+    {
+      "command": "rg -n \"smoke-client-preload|smoke-client\\.cjs|windows-portable-archive|landlock-launcher\" package.json scripts src tests .beads/issues",
+      "result": "Found smoke script/preload references, Windows archive generation and install references, Landlock call sites, and associated tests; relevant call paths are recorded under contextReviewed."
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "unverifiedConcerns": [],
+  "limitations": [
+    "Static review only. No tests or assigned scripts were executed, and no browser, app, native helper, build, install, or generated artifact was launched or changed.",
+    "No runtime behavior was independently exercised in this slice; assertions and caller wiring were inspected as source only."
+  ],
+  "cleanup": {
+    "processesStarted": false,
+    "temporaryArtifactsCreated": false,
+    "evidence": "Only read commands and Beads metadata/report operations were used; no product processes or temporary artifact trees were started."
+  }
+}

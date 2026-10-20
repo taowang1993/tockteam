@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "task": "tockteam-sri5.44",
+  "title": "TockTutor Historical Runner Tooling Review",
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "2090f489ed2c36c4317d264ffc5af9495f7185f9",
+  "reviewRevision": "2090f489ed2c36c4317d264ffc5af9495f7185f9",
+  "currentHeadAtReport": "075efab77ae082bed22a2404bc6570835caaa706",
+  "files": [
+    {
+      "path": "scripts/historical-runner-fixture.mjs",
+      "purpose": "Pins the historical test/tree identities, constructs arm arguments and bounded journal instrumentation, validates journal transitions, and conservatively classifies paired diagnostic results.",
+      "sha256": "b1346b1c04e48eea01bcb2f9cdb171e9990fa2790d046593eef5c00762571e20",
+      "lineCount": 113,
+      "reviewedRanges": [[1, 113]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "2090f489ed2c36c4317d264ffc5af9495f7185f9"
+    },
+    {
+      "path": "scripts/historical-runner-reporter.mjs",
+      "purpose": "Redacts and bounds Node test startup signals and failure summaries, and validates the resulting evidence records.",
+      "sha256": "50b844dc58bad41b7ae687dc7c0cbf662173da212ad5d77f11c4e2a4c00234f4",
+      "lineCount": 129,
+      "reviewedRanges": [[1, 129]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "2090f489ed2c36c4317d264ffc5af9495f7185f9"
+    },
+    {
+      "path": "scripts/historical-runner.mjs",
+      "purpose": "Orchestrates the pinned historical diagnostic, owned child processes, isolated dependency installation, runtime identity evidence, SQLite path probe, and bounded receipt publication and cleanup.",
+      "sha256": "0f51147e67c3ba6eb007fcc71ce3818c7aa5c931e2923edbfc566aaa72309f1a",
+      "lineCount": 499,
+      "reviewedRanges": [[1, 499]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "2090f489ed2c36c4317d264ffc5af9495f7185f9"
+    },
+    {
+      "path": "scripts/historical-sqlite-path-probe.mjs",
+      "purpose": "Creates controlled same-volume SQLite path cases, captures bounded package/native identities and callback outcomes, and validates probe evidence without running the historical tests.",
+      "sha256": "822c063344259f5a2553f328465af52ed62ca4f5e19757685fe72fddfda9a1a3",
+      "lineCount": 129,
+      "reviewedRanges": [[1, 129]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "2090f489ed2c36c4317d264ffc5af9495f7185f9"
+    }
+  ],
+  "pathResolution": {
+    "requestedNamesWereShorthand": true,
+    "actualPaths": [
+      "scripts/historical-runner-fixture.mjs",
+      "scripts/historical-runner-reporter.mjs",
+      "scripts/historical-runner.mjs",
+      "scripts/historical-sqlite-path-probe.mjs"
+    ],
+    "ledgerSource": ".beads/reports/2026-10-20-tocktutor-coverage-ledger.json"
+  },
+  "crossFlowContext": {
+    "ownership": "Confirmed no overlap with the active historical-context or outside-inventory reviewer assignments before reading the four files.",
+    "testsReadAsContext": [
+      {"path":"tests/historical-runner.test.ts","ranges":[[1,180],[305,380],[367,417],[419,535]],"purpose":"Inspected instrumentation, acquisition timeout, cleanup, SQLite evidence and startup reporter contracts; not a full-file read."},
+      {"path":"tests/fixtures/historical-loader-composition.ts.gz","ranges":[],"purpose":"Read only small decompressed context around the two pinned test declarations used by the instrumentation; not a full-file read."}
+    ],
+    "processOwnerContext": [
+      {"path":"plugins/tocktutor/packages/tockbot-note-runtime/src/owned-process.ts","ranges":[[1,144]],"purpose":"Read the complete POSIX owned-process acquisition/termination contract used by executeOwned."},
+      {"path":"plugins/tocktutor/packages/tockbot-note-runtime/src/owned-process-windows.ts","ranges":[[1,240]],"purpose":"Read the Windows process acquisition/ownership setup relevant to diagnostic child lifetimes; this was a partial context read."}
+    ],
+    "reviewReasoning": "The fixture injects bounded phase records around two pinned historical tests. The runner installs a recursively archived pinned tree under a private temporary root, uses explicit configured paths for pnpm, hashes original and loaded identities, applies finite operation deadlines, checks process inventories and cleanup, and publishes only constructed receipt fields. The reporter emits allowlisted failure codes/locations and fixed startup signals rather than raw output. The separate SQLite path probe writes its evidence only after cleanup of each path case; the parent revalidates its schema, paths, hashes, process completion, and bounded evidence file. Existing tests were inspected statically for those contracts.",
+    "executionPolicy": "No assigned script, app, browser, native helper, test, build, or install was executed."
+  },
+  "findings": [],
+  "unverifiedConcerns": [
+    {
+      "path": "scripts/historical-runner.mjs",
+      "lines": [25, 40],
+      "concern": "executeOwned starts a deadline timer that aborts the signal, but it awaits the spawn acquisition promise directly before it can enter the owner cleanup path or race execution against the deadline. A spawn promise that never settles therefore leaves executeOwned pending after the deadline. The existing test covers a late owner that eventually resolves, not a never-settling acquisition. Whether the default platform spawn path can remain pending indefinitely was not established, so this is recorded as an unverified boundedness concern rather than a confirmed runtime defect.",
+      "classification": "Unverified concern; no confirmed defect."
+    }
+  ],
+  "limitations": [
+    "No scripts, tests, builds, installs, browser, Electron, native helper, or application were executed, as required by the assignment.",
+    "The test file and platform process owner were read only as relevant caller/contract context and are not included as full-read file attestations.",
+    "Parent ledgers and reports were not edited.",
+    "The four assigned files had matching hashes at the start and final check, no diff against HEAD, and retained their recorded line counts."
+  ]
+}

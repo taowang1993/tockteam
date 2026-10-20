@@ -1,0 +1,91 @@
+{
+  "reviewer": "/root/gallery_regression_review",
+  "sourceRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+  "scope": "Read-only full-file review of seven Launcher discovery and File Search tests. Test execution was prohibited and none was performed. Production implementation files were not re-reviewed; assertions were assessed against directly imported APIs and the fixtures/effects visible in the assigned tests.",
+  "files": [
+    {
+      "path": "tests/launcher-discovery-extensions.test.ts",
+      "purpose": "Provider-level discovery coverage for defaults, provider mapping, aliases, action publication, scan deadlines/concurrency, revalidation, stale results, cancellation, and Windows-specific elevation/URI cases.",
+      "sha256": "fea8956e4b7be80e8606e8469ecaed19070a25a6133a4ccf80e8aee7d8cae9c4",
+      "lineCount": 447,
+      "reviewedRanges": [[1, 447]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-discovery-process.test.ts",
+      "purpose": "Process/path helper tests for scope checks, fixed argv construction, elevation digest binding, mocked detached spawn, executable resolution, and target revalidation.",
+      "sha256": "80137b580f2ea681224b217e516a2ff921078b962c4f55e0ec136cc01d09f163",
+      "lineCount": 149,
+      "reviewedRanges": [[1, 149]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-discovery-scanners.test.ts",
+      "purpose": "Scanner/parser coverage for application/bookmark/IDE/VS Code discovery, bounded platform-specific traversal, SQLite worker fixture, cancellation, and PowerShell data arguments.",
+      "sha256": "323f1679dedc6af3034d3bd0b3981a466d37638af98a900905453aa6116fc5ea",
+      "lineCount": 301,
+      "reviewedRanges": [[1, 301]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-file-search-deadline.test.ts",
+      "purpose": "Provider-level shared-deadline behavior when one root times out and the clock moves backward.",
+      "sha256": "531475e40fde7954d7d462f67d208a6fc5c50a2181c79ce1f4230d45df3f0cab",
+      "lineCount": 40,
+      "reviewedRanges": [[1, 40]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-file-search-scanners.test.ts",
+      "purpose": "Scanner-level File Search and Simple File Search tests for home/UNC path containment, argv construction, process limits, symlink rejection, identity revalidation, bounds, traversal, cancellation, queue/depth limits, and resource cleanup.",
+      "sha256": "4e56c7bb0981e98e2ba5432b282603f119f7d3c073c541e3aab553b08a67b679",
+      "lineCount": 419,
+      "reviewedRanges": [[1, 419]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-file-search-tool.test.ts",
+      "purpose": "File Search tool UI tests using a small fake DOM for initial query handoff, focus, result action behavior, and a few direct source-text assertions for keyboard semantics/accessibility markers.",
+      "sha256": "7e7f81c54471fc38ef4f1884fce750fe90acd6f4462fab45607cd757b93c6720",
+      "lineCount": 179,
+      "reviewedRanges": [[1, 179]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-file-search.test.ts",
+      "purpose": "Provider-level File Search tests for query routing, opaque/revocable actions, path validation, stale requests, errors, lifecycle/abort behavior, size limits, and effects.",
+      "sha256": "83c925bad56889e3f1b1c166e67c4be96cbdffc8a3a0ebd9540a9333a1c3f688",
+      "lineCount": 652,
+      "reviewedRanges": [[1, 652]],
+      "status": "fully-reviewed",
+      "reviewer": "/root/gallery_regression_review",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "unverifiedConcerns": [
+    {
+      "concern": "Some security/bounds assertions are source-string checks rather than behavioral probes. In tests/launcher-discovery-scanners.test.ts:62-69, regexes require O_NOFOLLOW, O_NONBLOCK, and a Worker constructor in scanner source; in tests/launcher-file-search-tool.test.ts:68-80, regexes require ARIA/keyboard/Escape source fragments. These checks establish textual presence, not that each relevant path uses the control or that rendered interactions work. Other tests in the same files do exercise parsers, scanner behavior, and several focus/action flows; this remains a test-quality limitation, not a confirmed product defect.",
+      "status": "unverified-test-quality-concern"
+    }
+  ],
+  "temporaryAndNativeSideEffects": {
+    "filesystem": "Tests create fixtures under mkdtemp(tmpdir()) and generally remove them in finally blocks. The SQLite scanner fixture creates a temporary state.vscdb, closes DatabaseSync in finally, then removes its temporary root in an outer finally. The Windows UNC case monkeypatches fs.promises.lstat/realpath and calls mock.restore plus syncBuiltinESMExports in finally.",
+    "processes": "No real process is launched by the tests as written: discovery/process tests inject scanner and effect callbacks, including a mocked spawn callback for detached execution; scanner tests inject runFile/execFile callbacks or invoke filesystem scanners on disposable fixtures. No app/browser/Electron/native helper execution is present in reviewed test code.",
+    "execution": "Not run, per assignment. No temp files or native artifacts were created during this review."
+  },
+  "limitations": "Static inspection only; no runtime test results are claimed. Several provider tests use injected validators/effects, so they prove orchestration with those fakes rather than OS integration. Parent owns implementation-level security and final decisions."
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "title": "Browser Grants and Remaining Shared Launcher Presentation",
+  "beadsIssue": "tockteam-sri5.56",
+  "reviewer": "/root",
+  "sourceRevision": "a7212e340222bda962962c29b862d7abbddb0671",
+  "files": [
+    {
+      "path": "src/launcher-custom-browser-contract.ts",
+      "purpose": "Bounded credential-free HTTP(S) URLs and sole inert URL argument template",
+      "sha256": "0523ac826742608037c7a43f91f719ffcb8d370822a88e8ed02a95c228ea159b",
+      "lineCount": 22,
+      "reviewedRanges": [
+        [
+          1,
+          22
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-custom-browser.ts",
+      "purpose": "Identity-bound custom browser grants, private parent/file operations, serialized launch/revoke and abort/disposal",
+      "sha256": "06e11b0b19181aed8837fce4a56eb83cd9406109d00728b4682fac985d2b85e5",
+      "lineCount": 599,
+      "reviewedRanges": [
+        [
+          1,
+          599
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-custom-browser.test.ts",
+      "purpose": "Temporary grant/link/byte-bound/durability/cancellation fixtures with fake native launch ports",
+      "sha256": "5d536cc6e8a3187ca02239f9a77aea0b151fdef18d349a6ed7c3ba695ae3825d",
+      "lineCount": 502,
+      "reviewedRanges": [
+        [
+          1,
+          502
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-extension-settings.ts",
+      "purpose": "First-party extension page ownership/catalog/search/platform/provider alert projection",
+      "sha256": "f98b8de66651a0c8d0c6cae24ea9889c48af22747808fe1e0a4c60732770b8f7",
+      "lineCount": 77,
+      "reviewedRanges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-extension-settings.tsx",
+      "purpose": "Shared extension settings heading and enablement presentation",
+      "sha256": "7870939900ef0889963c0e63a7b5f19387ea1df4c47f2b00766a08cf84fe1e01",
+      "lineCount": 25,
+      "reviewedRanges": [
+        [
+          1,
+          25
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "src/launcher-trusted-extension-settings.tsx",
+      "purpose": "Trusted extension preference draft/revision, redacted proxy, explicit setup and shared busy/lifetime UI",
+      "sha256": "9483a7acea380c2c2c38554631e4f7e34daf36763f1a77c86cc4c9c59fb5baec",
+      "lineCount": 136,
+      "reviewedRanges": [
+        [
+          1,
+          136
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/launcher-command-input.test.ts",
+      "purpose": "Transient command input secrecy, one-shot action/replay and concurrent workflow authority tests",
+      "sha256": "425d0c18b4ec302298b94d030a5a1463de4ad458517e123314635c9f7f9f6280",
+      "lineCount": 51,
+      "reviewedRanges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "scripts/model-selection-search.mjs",
+      "purpose": "Pinned hash-checked staged browser model picker replacement: tabs, favorites, search, efforts and Host selection path",
+      "sha256": "1b546159f0741db175648855496c1a75efb42551e1370d58b4261cfc2a8e708e",
+      "lineCount": 308,
+      "reviewedRanges": [
+        [
+          1,
+          308
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    },
+    {
+      "path": "tests/model-selection-search.test.ts",
+      "purpose": "Disposable staged model picker fixture/idempotence/drift/alias checks and stage/Nix callsites",
+      "sha256": "a62e1733928412f523bf42daf0a126a17590a365bc95a2a068e2458227f9a0d9",
+      "lineCount": 105,
+      "reviewedRanges": [
+        [
+          1,
+          105
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "a7212e340222bda962962c29b862d7abbddb0671"
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "contractChecks": [
+    "Browser grant parent and target dev/ino/canonical paths are bound and revalidated; selected non-file/symlink/grant growth/invalid UTF-8/foreign parent changes fail closed. Windows production custom execution remains unavailable without identitySafeEffects and uses default-browser fallback.",
+    "Private grant writes serialize/size-check before mutation, create exclusive files with restrictive permissions, commit by rename and keep memory consistent at commit before cancellation/durability reporting. Descriptor-relative Linux paths never silently fall back to a replacement raw parent.",
+    "Controller serializes mutations/effects, invalidates generations and aborts current operations; finite native-effect waits let close settle when injected work never resolves. Filesystem identity reuse/snapshot-to-external-launch timing is not eliminated by source checks.",
+    "Trusted settings keep explicit installed/digest/enabled/recovery states distinct, preserve a redacted proxy unless explicitly cleared, use revision writes and an in-flight save guard, and retain hidden page drafts under the existing owning settings lifetime.",
+    "Model picker delegates actual selection/catalog/effort writes to DSH directory; favorites alone use bounded local storage. Pinned original/expected output digests and package/export/containment checks reject upstream or staged-alias drift; replacement uses temp-file rename to break hardlinks.",
+    "Shared root main/preload/profile/dispatch and owning settings lifetime are already fully read in their separate current-hash reports. Optional provider exclusions were not granted from this file review."
+  ],
+  "verification": {
+    "report": ".beads/reports/2026-10-20-tocktutor-browser-grants-picker-parent-tests.json",
+    "tests": 25,
+    "pass": 24,
+    "fail": 0,
+    "skipped": 1,
+    "rootPid": 2114,
+    "cleanupVerified": true
+  },
+  "unverifiedConcerns": [
+    {
+      "area": "Browser/native validation",
+      "detail": "The custom browser tests use fake effects; the Linux descriptor-anchor case skips on macOS. Picker tests assert generated structure and syntax but do not exercise rendered keyboard/focus/effort behavior. Current Electron/all-theme/native acceptance remains open.",
+      "status": "Verification gaps, not confirmed defects"
+    }
+  ],
+  "limitations": [
+    "No app/native/browser launch, credential operation, staged runtime rewrite or package install/build.",
+    "The separate Models saved-key adaptation is under an independently assigned lifecycle fix; its current WIP is not covered by these nine attestations."
+  ]
+}

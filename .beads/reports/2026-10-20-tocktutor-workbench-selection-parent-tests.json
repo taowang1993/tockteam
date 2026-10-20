@@ -1,0 +1,62 @@
+{
+  "createdAt": "2026-10-20T02:03:55.156Z",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 tests/trusted-raycast-paste-target.test.ts tests/trusted-raycast-recovery.test.ts tests/user-raycast-workbench-paste-policy.test.ts tests/user-raycast-workbench-paste-target.test.ts tests/user-raycast-workbench-selection-read.test.ts tests/user-raycast-workbench-selection-target.test.ts",
+  "rootPid": 920,
+  "pgid": 920,
+  "result": {
+    "code": 0,
+    "signal": null
+  },
+  "summary": [
+    "ℹ tests 79",
+    "ℹ suites 0",
+    "ℹ pass 79",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 317.885584"
+  ],
+  "log": "/tmp/tocktutor-workbench-selection-parent-tests-20261020.log",
+  "inputHashes": [
+    {
+      "path": "tests/trusted-raycast-paste-target.test.ts",
+      "sha256": "0e476d3d0ad91b2c1ba8ad085ba8d287731c836a866a96645b19cbc824ac08c0",
+      "unchanged": true
+    },
+    {
+      "path": "tests/trusted-raycast-recovery.test.ts",
+      "sha256": "214667275467cb82e1f90cfc395ed93c0b7d15710b5095af89a022b957607230",
+      "unchanged": true
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-policy.test.ts",
+      "sha256": "ed2265812cc9451702f29e7a54e276602665de55bed689229d85a1ddaee11542",
+      "unchanged": true
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-target.test.ts",
+      "sha256": "9662a6a4927827015cc2e12a1fad0655b34fab4f825f05a612b46c33c97d436d",
+      "unchanged": true
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-read.test.ts",
+      "sha256": "a541aa7a70fc4917199aa10bb08883762120c452977db386d38ebe27f4fc0f23",
+      "unchanged": true
+    },
+    {
+      "path": "tests/user-raycast-workbench-selection-target.test.ts",
+      "sha256": "96425f37be8d218d00388a4d3d61164f96613f59e5615db765ac0bdb54b4edb5",
+      "unchanged": true
+    }
+  ],
+  "cleanup": {
+    "verified": true,
+    "remaining": ""
+  },
+  "limitations": [
+    "Only in-memory clipboard/process/window ports and fixed selected-text JavaScript in node:vm. No actual clipboard, external app, Accessibility, native helper, renderer or extension build.",
+    "Main command-owner, installed-renderer-readiness and mixed trusted native-effects tests were statically read only; not invoked because broader fixtures build/run trusted extension artifacts or import separate app proof tooling."
+  ]
+}

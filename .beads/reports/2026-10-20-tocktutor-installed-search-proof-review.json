@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "title": "Installed Search Proof and Remaining Partial Tests",
+  "beadsIssue": "tockteam-sri5.52",
+  "reviewer": "/root",
+  "sourceRevision": "075efab77ae082bed22a2404bc6570835caaa706",
+  "files": [
+    {
+      "path": "scripts/search-index-native-proof.mjs",
+      "purpose": "Installed search-index lifecycle, lease/contention, Unicode incremental, held native callback, Windows Host death/reopen and strict receipt verification",
+      "sha256": "abe8d510f73b27e9b2e6cf8f52e97491936f9752cfdec8d08cd47984caa172a4",
+      "lineCount": 699,
+      "reviewedRanges": [
+        [
+          1,
+          699
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/smoke-client.test.ts",
+      "purpose": "VM replay of real client smoke/preload with deterministic timer and geometry/negative fixtures",
+      "sha256": "4901e6c7ef8eaf47a82e610bde18272873a01e90334ab21359efd10c01ea7504",
+      "lineCount": 181,
+      "reviewedRanges": [
+        [
+          1,
+          181
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    },
+    {
+      "path": "tests/tockcoder-navigation.test.ts",
+      "purpose": "Compiled current Desktop callbacks through controlled workspace/session faces",
+      "sha256": "8d5d876dc9a31c6e108f486a4a979cda3bae0717c20741b34e60f6e9b4c308bc",
+      "lineCount": 27,
+      "reviewedRanges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "status": "fully-reviewed",
+      "reviewer": "/root",
+      "reviewRevision": "075efab77ae082bed22a2404bc6570835caaa706"
+    }
+  ],
+  "findings": [],
+  "confirmedFindingCount": 0,
+  "contractChecks": [
+    "Search verifier imports native/runtime code only on explicit function calls. It compares installed JavaScript bytes with the expected source-built Runtime before invoking actors.",
+    "Public Runtime and direct actor cases share observed process ownership; tracked indexes close and observed Windows handles release through finally.",
+    "Windows acceptance requires retained non-inheritable Host/child observers, simultaneous live preconditions, actual SQLITE_BUSY contender callback/closed state, unchanged file bytes/identity, Host-only termination, child signaled before finite block expiry, and no-document-read reopen. Emergency cleanup cannot pass.",
+    "Clock fixtures and held-callback wrappers intentionally instrument controlled child operations; those results would be native boundary tests, not uninstrumented production performance claims.",
+    "Smoke tests execute the real smoke/preload text in VM with fake Electron/DOM/clock and assert both failures and deterministic teardown.",
+    "Navigation test transforms current src/client.ts and executes private callbacks against only fake workspace creation/session activation; it neither loads Electron nor exports test APIs into product code."
+  ],
+  "unverifiedConcerns": [
+    {
+      "area": "Native and installed proof",
+      "detail": "Static reading establishes verifier intent/assertions, not successful native execution, installed resolution, process death, file recovery or Windows behavior in this session.",
+      "status": "Required native/installed verification still open on the parent goal."
+    }
+  ],
+  "verification": {
+    "executed": false,
+    "reason": "No assigned native or application script was invoked. The two unchanged tests were fully read; prior partial labels are replaced only by these current complete source reads, not by fresh execution."
+  },
+  "limitations": [
+    "No scripts/tests/native helpers/apps/browser/Electron/build/install were run in this slice.",
+    "Native smoke predicates and receipt schemas are not themselves runtime evidence."
+  ]
+}

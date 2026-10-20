@@ -33,6 +33,14 @@ const reports = [
   'launcher-smoke-review',
   'shared-launcher-core-review',
   'notices-gallery-review',
+  'composer-review', 'historical-tooling-review', 'smoke-platform-tooling-review',
+  'sidebar-settings-review', 'settings-capture-tooling-review',
+  'installed-search-proof-review', 'search-diagnostics-review',
+  'workbench-selection-review', 'browser-grants-picker-review',
+  'launcher-assets-config-review', 'launcher-provider-settings-review',
+  'model-reveal-lifecycle-review', 'discovery-file-search-tests-review',
+  'provider-boundary-tests-review', 'discovery-file-search-source-review',
+  'shared-provider-source-review',
 ]
 const accepted = []
 const staleAttestations = []
