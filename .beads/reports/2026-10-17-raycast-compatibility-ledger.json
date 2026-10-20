@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source20c652a5b7509ab42faf5b2dc5682983b1328fe6 integrates SVG font contexts with resource/copy/geometry paths. Parent27/27 includes593 data cases and15 JavaScript tests within the count; noEmit0, universal production compile-only and independent final3 fixtures passed. All634 saved pins match. Native provider/text/native/GUI/installed/human and37-group acceptance remain open.",
+  "checkpoint": "Source3d84b3de6a44bfe981ab2225daa2be883985e3ef adds bounded pure SVG font-weight matching with43 synthetic range cases. Parent8/8 includes93 data cases and6JavaScript tests within8/noEmit0; independent2/93,1P3precisiongapfixed0current. All636pinsmatch; nativefontselection/text/native/GUI/installed/human/full37-groupacceptance remainsopen.",
   "goal": {
     "active": true,
     "id": null,
@@ -2552,6 +2552,14 @@
     {
       "path": "tests/user-raycast-svg-font-native.test.ts",
       "sha256": "06caa64914b16c3c8414edb949ed9238cd31e5b511e63f8cb1bc70a11bc6a970"
+    },
+    {
+      "path": "src/user-raycast-menu-svg-font-face.h",
+      "sha256": "785b0450bf785ecc9337f7cfbb7c41f88751285c03ac34fee77f447005238a59"
+    },
+    {
+      "path": "tests/user-raycast-svg-font-face-native.test.ts",
+      "sha256": "8f4cd7942514ec6ccc2f9bb8bbbeed9b134660a6dcbb8b76b4dc79f7dd16757d"
     }
   ],
   "verification": {
@@ -9877,6 +9885,30 @@
       "countsOverlap": true,
       "fullAcceptance": false,
       "ledgerPins": 634
+    },
+    "nativeMenuSVGFontFace": {
+      "sourceCommit": "3d84b3de6a44bfe981ab2225daa2be883985e3ef",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-face.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-face.json",
+      "proofSha256": "8eaebf50aa23104fdc952bc8dff50b7a3814f0dbb06e3c2ace649a996241f8ff",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.3"
+      ],
+      "parentPassed": 8,
+      "syntheticCandidateRangeVectors": 43,
+      "fontHostModelVectors": 50,
+      "totalDataCases": 93,
+      "javascriptTestsWithinPassedCount": 6,
+      "typecheckExit": 0,
+      "independentPassed": 2,
+      "independentDataCases": 93,
+      "fixedFindings": 1,
+      "currentConfirmedFindings": 0,
+      "productionIntegrated": false,
+      "productionBridgeIncludesHelper": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 636
     }
   },
   "requirements": [
