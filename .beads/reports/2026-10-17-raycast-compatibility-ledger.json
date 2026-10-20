@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source 152b47963a1dc411c57be3ec0d31d044e8a782a7 adds conservative bounded supplied font-family catalog grouping. Parent16/16 includes586data+6JSwithin16/noEmit0; independent4/262data,0findings. All648pins match; native font adapter/text/native/GUI/installed/human/full37-group acceptance remains open.",
+  "checkpoint": "Source bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56 adds explicit declared font-weight convention conversion. Finalparent4/254data/noEmit0; earlierbroader16/626data+6JSwithin16 beforefixturetypecorrection; independent4/254,current0. All648pins match; native/font/text/full37-group acceptance remainsopen.",
   "goal": {
     "active": true,
     "id": null,
@@ -2555,7 +2555,7 @@
     },
     {
       "path": "src/user-raycast-menu-svg-font-face.h",
-      "sha256": "9a35c9d25d0f1deceb5039f00855c9ec99aed62a9a08e38d48bee0e6af5d03a3"
+      "sha256": "55f4421d8b80c638b7f91132538de7bcf1695a331c52fa0c17f1c02ca94afb0a"
     },
     {
       "path": "tests/user-raycast-svg-font-face-native.test.ts",
@@ -2567,7 +2567,7 @@
     },
     {
       "path": "tests/user-raycast-svg-font-table-native.test.ts",
-      "sha256": "c7304f7f7490f50b0073e6f3ac03a4da76ff57f696c5b594d327f87b52b0a758"
+      "sha256": "07f998c3554d081b2fa6d3c56b37fb8bc4d178171f2e6db6c504d9b48a33e9b9"
     },
     {
       "path": "tests/user-raycast-svg-font-axis-native.test.ts",
@@ -10178,6 +10178,31 @@
       "typecheckExit": 0,
       "independentPassed": 4,
       "independentDataCases": 262,
+      "currentConfirmedFindings": 0,
+      "productionIntegrated": false,
+      "nativeFontAdapterConnected": false,
+      "countsOverlap": true,
+      "fullAcceptance": false,
+      "ledgerPins": 648
+    },
+    "nativeMenuSVGFontConvention": {
+      "sourceCommit": "bbe0d74dbe61a4f2d6a98cd7c859b57cbfe43f56",
+      "report": ".beads/reports/2026-10-20-raycast-svg-font-convention.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-font-convention.json",
+      "proofSha256": "5e6a34f641d36affca14af9551e209c141fc41b37583edd280d8d9334980a706",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.13.1"
+      ],
+      "parentFinalPassed": 4,
+      "parentFinalDataCases": 254,
+      "parentBroaderPassedBeforeFixtureTypeCorrection": 16,
+      "parentBroaderDataCases": 626,
+      "javascriptTestsWithinBroaderCount": 6,
+      "syntheticScalarVectors": 40,
+      "existingRawTableVectors": 43,
+      "typecheckExit": 0,
+      "independentPassed": 4,
+      "independentDataCases": 254,
       "currentConfirmedFindings": 0,
       "productionIntegrated": false,
       "nativeFontAdapterConnected": false,
