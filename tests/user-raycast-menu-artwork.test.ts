@@ -50,6 +50,50 @@ const decodedChunks = (dataURI: string): string[] => {
   return result
 }
 
+test('SVG artwork preserves leading BOM text through bounded private character units', () => {
+  const source = 'data:image/svg+xml;base64,' + Buffer.from('<svg><text>&#xFEFF;A</text></svg>').toString('base64')
+  const output = createUserRaycastMenuArtwork()({ iconLight: source })!
+  assert.ok(output.light)
+  const wire = Buffer.from(output.light.split(',')[1]!, 'base64').toString('utf8')
+  assert.equal(wire.includes('\ufeff'), false, 'literal BOM bytes cannot be consumed as a UTF8 signature by Foundation')
+  assert.equal(JSON.parse(wire).version, 2)
+  assert.deepEqual(JSON.parse(wire).nodes[1].children, [{ utf16: [0xfeff, 65] }])
+  assert.equal(JSON.parse(wire).work.text, 4)
+})
+
+test('private SVG character units distinguish literal escape text and preserve every appearance', () => {
+  const svg = (text: string) => 'data:image/svg+xml;base64,' + Buffer.from(`<svg><text>${text}</text></svg>`).toString('base64')
+  const bom = svg('&#xFEFF;A'), literal = svg('\\ufeffA')
+  const output = createUserRaycastMenuArtwork()({ iconLight: bom, iconDark: bom, iconFallbackLight: bom, iconFallbackDark: literal })!
+  for (const key of ['light', 'dark', 'fallbackLight'] as const) {
+    const model = JSON.parse(Buffer.from(output[key].split(',')[1]!, 'base64').toString('utf8'))
+    assert.equal(model.version, 2); assert.deepEqual(model.nodes[1].children, [{ utf16: [0xfeff,65] }]); assert.equal(model.work.text, 4)
+  }
+  const unchanged = JSON.parse(Buffer.from(output.fallbackDark.split(',')[1]!, 'base64').toString('utf8'))
+  assert.equal(unchanged.version, 1); assert.deepEqual(unchanged.nodes[1].children, ['\\ufeffA'])
+})
+
+test('private SVG wire checks the exact byte limit after character-unit encoding', () => {
+  const svg = (text: string) => 'data:image/svg+xml;base64,' + Buffer.from(`<svg><text>${text}</text></svg>`).toString('base64')
+  const prefix = '\ufeff'.repeat(8000)
+  const base = createUserRaycastMenuArtwork()({ iconLight: svg(prefix) })!.light
+  const gap = 65536 - Buffer.from(base.split(',')[1]!, 'base64').length
+  const tabs = gap % 3 === 0 ? 3 : gap % 3 === 1 ? 2 : 1
+  const padding = (gap - tabs * 2) / 3
+  assert.ok(Number.isInteger(padding) && padding >= 0)
+  const exact = prefix + 'A'.repeat(padding) + '\t'.repeat(tabs)
+  const accepted = createUserRaycastMenuArtwork()({ iconLight: svg(exact), iconDark: fileIconPNG })!
+  assert.equal(Buffer.from(accepted.light.split(',')[1]!, 'base64').length, 65536)
+  assert.equal(accepted.dark, fileIconPNG)
+  // Changing the final unit9 to unit10 grows only its numeric wire spelling.
+  const over = exact.slice(0,-1) + '\n'
+  const raw = userRaycastSVGModel(svg(over))
+  const wire = JSON.stringify({ ...raw, version: 2, nodes: [raw.nodes[0], { ...raw.nodes[1], children: [{ utf16: Array.from({ length: over.length }, (_,i) => over.charCodeAt(i)) }] }] })
+  assert.equal(Buffer.byteLength(wire), 65537)
+  const refused = createUserRaycastMenuArtwork()({ iconLight: svg(over), iconDark: fileIconPNG })!
+  assert.equal(refused.light, ''); assert.equal(refused.dark, fileIconPNG)
+})
+
 test('menu artwork returns MIME-bearing static PNGs and canonical tint, mask, and template metadata', () => {
   const projector = createUserRaycastMenuArtwork()
   const dark = rasterPNG(1, 1), fallbackLight = rasterPNG(2, 1), fallbackDark = rasterPNG(1, 2)

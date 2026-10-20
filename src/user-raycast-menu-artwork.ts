@@ -16,7 +16,16 @@ function imageData(source: unknown, mode: 'light' | 'dark'): UserRaycastMenuImag
   if (typeof source !== 'string' || !/^data:image\/svg\+xml[;,]/i.test(source)) return
   try {
     const model = userRaycastSVGModel(source, userRaycastImageThemePalette({ mode, skinId: null, revision: 1 }))
-    return { encoded: `data:application/vnd.tockteam.svg+json;base64,${Buffer.from(JSON.stringify(model)).toString('base64')}`, pixels: model.work.pixels, orientation: 1 }
+    // Foundation strips leading U+FEFF from JSON string leaves, including
+    // escaped leaves. V2 carries only affected text children as UTF-16 units;
+    // native validation restores them before checking the original model.
+    const needsUnits = model.nodes.some(node => node.children.some(child => typeof child === 'string' && child.startsWith('\ufeff')))
+    const wire = JSON.stringify(needsUnits ? { ...model, version: 2, nodes: model.nodes.map(node => ({ ...node,
+      children: node.children.map(child => typeof child === 'string' && child.startsWith('\ufeff')
+        ? { utf16: Array.from({ length: child.length }, (_, index) => child.charCodeAt(index)) } : child),
+    })) } : model)
+    if (Buffer.byteLength(wire) > 65536) return
+    return { encoded: `data:application/vnd.tockteam.svg+json;base64,${Buffer.from(wire).toString('base64')}`, pixels: model.work.pixels, orientation: 1 }
   } catch { return } // Optional artwork failure preserves text, actions and other appearances.
 }
 

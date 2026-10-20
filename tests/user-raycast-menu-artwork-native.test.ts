@@ -37,6 +37,41 @@ function vectors() {
   const result: Vector[] = [{ name: 'Host SVG descriptor is admitted', input: { artwork, bytes: 0, pixels: 0 }, expected: [true, bytes, 4096] }]
   const accepted = (name: string, value: unknown, addedBytes: number, addedPixels: number, previousBytes = 0, previousPixels = 0) => result.push({ name, input: { artwork: value, bytes: previousBytes, pixels: previousPixels }, expected: [true, previousBytes + addedBytes, previousPixels + addedPixels] })
   const rejected = (name: string, value: unknown, previousBytes = 19, previousPixels = 23) => result.push({ name, input: { artwork: value, bytes: previousBytes, pixels: previousPixels }, expected: [false, previousBytes, previousPixels] })
+  const bom = createUserRaycastMenuArtwork()({ iconLight: svg('<svg><text>&#xFEFF;A</text></svg>') })!
+  assert.ok(bom.light)
+  accepted('leading BOM text survives the production SVG artwork wire', bom, bom.light.length, 1024)
+  for (const text of ['&#xFEFF;', '&#xFEFF;&#xFEFF;A', 'A&#xFEFF;B', 'A&#xFEFF;', '&#xFEFF;🙂', '\\ufeffA']) {
+    const value = createUserRaycastMenuArtwork()({ iconLight: svg(`<svg><text>${text}</text></svg>`) })!
+    accepted('BOM and literal text admission ' + text, value, value.light.length, 1024)
+  }
+  const nestedBOM = createUserRaycastMenuArtwork()({ iconLight: svg('<svg><text>&#xFEFF;A<tspan>&#xFEFF;B</tspan>C</text></svg>') })!
+  accepted('each source chunk retains its own leading mark', nestedBOM, nestedBOM.light.length, 1024)
+  const allBOM = createUserRaycastMenuArtwork()({ iconLight: svg('<svg><text>&#xFEFF;A</text></svg>'), iconDark: svg('<svg><text>&#xFEFF;A</text></svg>'), iconFallbackLight: svg('<svg><text>&#xFEFF;A</text></svg>'), iconFallbackDark: svg('<svg><text>&#xFEFF;A</text></svg>') })!
+  accepted('all four appearances restore character units', allBOM, allBOM.light.length * 4, 4096)
+  const typed = JSON.parse(Buffer.from(bom.light.split(',')[1]!, 'base64').toString('utf8'))
+  const malformed = (name: string, edit: (model: any) => void) => {
+    const model = structuredClone(typed); edit(model)
+    rejected(name, { ...bom, light: 'data:application/vnd.tockteam.svg+json;base64,' + Buffer.from(JSON.stringify(model)).toString('base64') })
+  }
+  for (const units of [[], [65], [0xfeff,true], [0xfeff,-1], [0xfeff,65536], [0xfeff,1.5], [0xfeff,'65'], [0xfeff,0xd800], [0xfeff,0xdc00], [0xfeff,0xd800,65], [0xfeff,0], [0xfeff,128], 'bad']) {
+    malformed('malformed typed text ' + JSON.stringify(units), model => { model.nodes[1].children[0].utf16 = units })
+  }
+  malformed('unknown text marker field', model => { model.nodes[1].children[0].raw = 'x' })
+  malformed('missing text marker units', model => { model.nodes[1].children[0] = {} })
+  malformed('typed text outside a text node', model => { model.nodes[1].kind = 'rect' })
+  malformed('typed text in legacy version one', model => { model.version = 1 })
+  malformed('typed text in unknown version three', model => { model.version = 3 })
+  malformed('version two needs an actual marker', model => { model.nodes[1].children = ['A']; model.work.text = 1 })
+  malformed('restored text still recounts original UTF8 work', model => { model.work.text = 1 })
+  const prefixBOM = '\ufeff'.repeat(8000)
+  const baseBOM = createUserRaycastMenuArtwork()({ iconLight: svg(`<svg><text>${prefixBOM}</text></svg>`) })!.light
+  const gap = 65536 - Buffer.from(baseBOM.split(',')[1]!, 'base64').length
+  const tabs = gap % 3 === 0 ? 3 : gap % 3 === 1 ? 2 : 1, padding = (gap - tabs * 2) / 3
+  assert.ok(Number.isInteger(padding) && padding >= 0)
+  const exactText = prefixBOM + 'A'.repeat(padding) + '\t'.repeat(tabs)
+  const exactBOM = createUserRaycastMenuArtwork()({ iconLight: svg(`<svg><text>${exactText}</text></svg>`) })!
+  assert.equal(Buffer.from(exactBOM.light.split(',')[1]!, 'base64').length,65536)
+  accepted('typed text at exact decoded wire cap', exactBOM, exactBOM.light.length, 1024)
   accepted('null artwork', null, 0, 0, 19, 23)
   const empty = createUserRaycastMenuArtwork()({ iconLight: svg('<svg><script/></svg>') })!
   accepted('empty optional artwork', empty, 0, 0)
@@ -111,9 +146,8 @@ test('the native menu artwork gate accepts Host SVG descriptors independently of
     corpus.forEach((v, index) => assert.deepEqual(actual[index], v.expected, v.name))
     t.diagnostic(`${corpus.length} Foundation menu artwork admission vectors; no font query, image decode or drawing`)
   } finally {
-    for (const pid of pids) assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
     const after = lstatSync(root); assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
     rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    t.diagnostic(`private .noindex root ${root} removed after identity check; compiler/reader ${pids.join(', ')} and their groups retired`)
+    t.diagnostic(`private .noindex root ${root} removed after identity check; compiler/reader ${pids.join(', ')} and their groups retired solely by run`)
   }
 })

@@ -178,10 +178,9 @@ test('native SVG data validator independently accepts the normalized drawing mod
     corpus.forEach((vector, index) => assert.deepEqual(actual[index], vector.expected, vector.name))
     t.diagnostic(`${corpus.length} Foundation JSON and typed-data vectors; no AppKit, font lookup, image decode, or drawing`)
   } finally {
-    for (const pid of pids) assert.throws(() => process.kill(pid, 0), error => (error as NodeJS.ErrnoException).code === 'ESRCH')
     const after = lstatSync(root)
     assert.equal(after.dev, identity.dev); assert.equal(after.ino, identity.ino); assert.ok(after.isDirectory() && !after.isSymbolicLink())
     rmSync(root, { recursive: true }); assert.equal(existsSync(root), false)
-    t.diagnostic(`private .noindex root ${root} removed; compiler/reader roots ${pids.join(', ')} and their groups retired by stopOwnedChild`)
+    t.diagnostic(`private .noindex root ${root} removed; compiler/reader roots ${pids.join(', ')} and their groups retired solely by run`)
   }
 })

@@ -5,6 +5,7 @@
 #include <optional>
 #include <vector>
 #include "user-raycast-menu-raster.h"
+#include "user-raycast-menu-svg-text-index.h"
 
 // Typed private drawing data only. This layer never queries fonts, creates an
 // application, decodes compressed pixels, or invokes a drawing framework.
@@ -269,12 +270,47 @@ inline bool work(NSArray *nodes, NSDictionary *claimed) {
   for (NSUInteger i = 0; i < keys.count; i++) if ([claimed[keys[i]] unsignedIntegerValue] != totals[i]) return false;
   return true;
 }
+// V2 is a private wire escape for leading-FEFF text children. Reconstruct the
+// original strings before the existing closed node/schema/work validation;
+// no consumer receives a second drawing model or a transport marker.
+inline std::optional<NSArray *> restoreTextUnits(NSArray *nodes) {
+  NSMutableArray *restored=[nodes mutableCopy]; size_t total=0; bool found=false;
+  for (NSUInteger index=0;index<nodes.count;++index) {
+    NSDictionary *node=nodes[index]; NSArray *children=node[@"children"];
+    if (!array(children,512)) return {};
+    NSMutableArray *next=nil;
+    for (NSUInteger child=0;child<children.count;++child) {
+      id entry=children[child]; if (![entry isKindOfClass:NSDictionary.class]) continue;
+      if (!one(node[@"kind"],@[@"text",@"tspan"]) || !fields(entry,@[@"utf16"]) || !array(entry[@"utf16"],65536)) return {};
+      NSArray *raw=entry[@"utf16"];
+      if (!raw.count || raw.count>65536-total || !integer(raw[0],0xfeff,0xfeff)) return {};
+      total+=raw.count; std::vector<uint16_t> units; units.reserve(raw.count);
+      for (id value in raw) {
+        if (!integer(value,0,65535)) return {};
+        uint16_t unit=[value unsignedIntegerValue];
+        if ((unit<32 && unit!=9 && unit!=10 && unit!=13) || (unit>=127 && unit<=159)) return {};
+        units.push_back(unit);
+      }
+      // The aggregate unit ceiling is checked before these bounded buffers.
+      if (!UserRaycastMenuSVGTextIndex::characters(units.data(),units.size(),[](size_t) { return true; })) return {};
+      NSString *string=[[NSString alloc] initWithCharacters:units.data() length:units.size()];
+      if (!text(string,65536)) return {};
+      if (!next) next=[children mutableCopy]; next[child]=string; found=true;
+    }
+    if (next) { NSMutableDictionary *copy=[node mutableCopy]; copy[@"children"]=next; restored[index]=copy; }
+  }
+  return found ? std::optional<NSArray *>(restored) : std::nullopt;
+}
 inline std::optional<Model> read(NSData *source) {
   if (![source isKindOfClass:NSData.class] || source.length > 65536) return {};
   NSError *error = nil; id value = [NSJSONSerialization JSONObjectWithData:source options:0 error:&error];
-  if (error || !fields(value, @[@"version", @"nodes", @"work"]) || !integer(value[@"version"], 1, 1) || !array(value[@"nodes"], 512) || ![value[@"nodes"] count]) return {};
+  if (error || !fields(value, @[@"version", @"nodes", @"work"]) || !integer(value[@"version"], 1, 2) || !array(value[@"nodes"], 512) || ![value[@"nodes"] count]) return {};
   NSArray *nodes = value[@"nodes"];
   for (id item in nodes) if (![item isKindOfClass:NSDictionary.class] || ![item[@"kind"] isKindOfClass:NSString.class]) return {};
+  if ([value[@"version"] integerValue]==2) {
+    auto decoded=restoreTextUnits(nodes); if (!decoded) return {}; nodes=*decoded;
+    value=@{@"version":@1,@"nodes":nodes,@"work":value[@"work"]};
+  }
   if (![nodes[0][@"kind"] isEqual:@"svg"]) return {};
   for (id item in nodes) if (!node(item, nodes)) return {};
   if (!work(nodes, value[@"work"])) return {};
