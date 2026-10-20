@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "Source b3bdd4c86608ec9b16e7686f0eb2c22867bed036 adds bounded dash-phase coverage for zero-length basic lines. Behavioral RED4->GREEN278/expanded313,final6Foundationfixtures486data,noEmit0,universalcompile-only0,independentall3review/data. All658pins/37IDschecked; actualnative/installed/fullacceptanceOPEN.",
+  "checkpoint": "Source 12bd5f6d075810e86483b2d4aaff460e8c9e9afb preserves leading-FEFF SVG text via private v2 bounded UTF16 transport with legacy v1 read compatibility. Production Foundation RED2, escaping candidate failed, v2GREEN then16tests248data+13JS/noEmit0/universalcompile-only0,independentall3/current0.658pins37IDs/bothfalse; actualnative/fullacceptanceOPEN.",
   "goal": {
     "active": true,
     "id": null,
@@ -2119,7 +2119,7 @@
     },
     {
       "path": "src/user-raycast-menu-artwork.ts",
-      "sha256": "e6060eb14b1a46067a491a5b6be5c5c9ffe590c516ef78fecd0d6fff3aa469a5"
+      "sha256": "a24ffa03981c3b197a5ca2b0943ddd297aa2356c4b3c62628de6d94bada14dbb"
     },
     {
       "path": "src/user-raycast-menu-symbol.ts",
@@ -2127,7 +2127,7 @@
     },
     {
       "path": "tests/user-raycast-menu-artwork.test.ts",
-      "sha256": "d9354d47e40c9db14e1d4ed30751ba10243d3a31b126a142cb6b0f861aeecdc8"
+      "sha256": "0521a5862fcb0db9f9da36e6e7b418d2a823dd27005c33600ddf68f177051d92"
     },
     {
       "path": "tests/user-raycast-menu-image-contract.test.ts",
@@ -2423,11 +2423,11 @@
     },
     {
       "path": "src/user-raycast-menu-svg.h",
-      "sha256": "7754c6e80562ac20e91a973f82e45021797d1742ebb0263bf3cb06308f016341"
+      "sha256": "8e5650c9247bc27e3f2debde39ca506ea2993d57251ddb55acb85121e1dc9634"
     },
     {
       "path": "tests/user-raycast-svg-model-native.test.ts",
-      "sha256": "fe5d7ad1418a478e04655702c253db5c34e879017d3490677d1d23430f40b112"
+      "sha256": "72b345d62f6040399b1883f1f7dd57125362587bc53d9746bc2edcee8c364508"
     },
     {
       "path": "src/user-raycast-menu-svg-geometry.h",
@@ -2451,7 +2451,7 @@
     },
     {
       "path": "tests/user-raycast-menu-artwork-native.test.ts",
-      "sha256": "bb1a1c4efe805259d989028cbe5795f33fa371198fb4a0df4aa40399d257aa7a"
+      "sha256": "6fda1f77a7ad0477c82504294a7bf6b450f44bfc1f2141d4e80d4b5192c9f386"
     },
     {
       "path": "src/user-raycast-menu-svg-primitives.h",
@@ -10435,6 +10435,29 @@
       "countsOverlap": true,
       "currentConfirmedFindings": 0,
       "squareHostDirectionIsExplicitInterpretation": true,
+      "nativeModuleLoaded": false,
+      "actualDrawingExecuted": false,
+      "installedChanged": false,
+      "fullAcceptance": false,
+      "ledgerPins": 658
+    },
+    "nativeMenuSVGBOMWire": {
+      "sourceCommit": "12bd5f6d075810e86483b2d4aaff460e8c9e9afb",
+      "report": ".beads/reports/2026-10-20-raycast-svg-bom-wire.md",
+      "proof": ".beads/reports/2026-10-20-raycast-svg-bom-wire.json",
+      "proofSha256": "8e9890551410139d034321debb19ade2ae25e9ecdd8069d0f9b615fc25e8955c",
+      "beads": [
+        "tockteam-qwzg.8.14.13.6.10.16.1"
+      ],
+      "confirmedFindingsTotal": 1,
+      "fixedFindings": 1,
+      "currentConfirmedFindings": 0,
+      "parentTests": 16,
+      "parentDataCases": 248,
+      "javascriptTestsWithin16": 13,
+      "independentTests": 16,
+      "independentDataCases": 248,
+      "countsOverlap": true,
       "nativeModuleLoaded": false,
       "actualDrawingExecuted": false,
       "installedChanged": false,
